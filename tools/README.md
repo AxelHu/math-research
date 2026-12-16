@@ -1,0 +1,43 @@
+# Reproduction
+
+[Home](../README.md) · [Papers](../papers/README.md) · [Lean libraries](../formal/README.md)
+
+Start at the root of a clean checkout. Install Lean via elan. This
+[toolchain](../lean-toolchain) and [Mathlib manifest](../lake-manifest.json)
+are pinned. Fetch the cached dependencies once:
+
+~~~sh
+lake exe cache get
+~~~
+
+Follow the verification section of the desired paper. To build every
+library and replay its local declarations, use:
+
+~~~sh
+set -e
+lake build
+for entry in formal/*.lean; do
+    test -f "$entry" || continue
+    name=${entry##*/}
+    lake env leanchecker -v "${name%.lean}"
+done
+~~~
+
+For an individual article, use the library named in its catalogue entry.
+An independent statement or audit, when supplied in the paper folder,
+is checked separately with Lean after building the library.
+The verification notes distinguish complete formalizations from checks
+of key steps.
+
+## Catalogue
+
+With Python 3.11 or later, run the following without network access:
+
+~~~sh
+python3 tools/catalog.py
+~~~
+
+The checker verifies local references, the paper/library match and
+reachability from each registered library. To refresh the paper and Lean
+index pages after adding an entry, use the same command with
+`--write`. Entry numbers are stable and need not be consecutive.
