@@ -12,6 +12,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [130](../papers/sidon-places/) | [`SidonPlaces`](SidonPlaces.lean) | [single file](SidonPlaces.lean) | — | — |
 | [131](../papers/dickson-surfaces/) | [`DicksonSurfaces`](DicksonSurfaces.lean) | [5 modules](DicksonSurfaces/) | — | [129](../papers/sidon-sextics/) |
 | [132](../papers/reciprocal-projections/) | [`ReciprocalProjections`](ReciprocalProjections.lean) | [single file](ReciprocalProjections.lean) | — | — |
+| [133](../papers/quintic-tangents/) | [`QuinticTangents`](QuinticTangents.lean) | [5 modules](QuinticTangents/) | — | — |
 | [134](../papers/sidon-transfer/) | [`SidonTransfer`](SidonTransfer.lean) | [single file](SidonTransfer.lean) | — | — |
 | [136](../papers/prime-switching/) | [`PrimeSwitching`](PrimeSwitching.lean) | [single file](PrimeSwitching.lean) | — | — |
 | [138](../papers/quadratic-progressions/) | [`QuadraticProgressions`](QuadraticProgressions.lean) | [single file](QuadraticProgressions.lean) | — | — |

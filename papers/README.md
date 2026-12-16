@@ -13,6 +13,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 129 | [Sidon polynomials of degree six](sidon-sextics/) | [PDF](sidon-sextics/paper.pdf) · [TeX](sidon-sextics/paper.tex) · [Lean](../formal/SidonSextics.lean) |
 | 130 | [Rational and integral Sidon sequences at all places](sidon-places/) | [PDF](sidon-places/paper.pdf) · [TeX](sidon-places/paper.tex) · [Lean](../formal/SidonPlaces.lean) |
 | 131 | [Rotation covers of Dickson collision surfaces](dickson-surfaces/) | [PDF](dickson-surfaces/paper.pdf) · [TeX](dickson-surfaces/paper.tex) · [Lean](../formal/DicksonSurfaces.lean) |
+| 133 | [Tangent degrees on the Fermat quintic at two](quintic-tangents/) | [PDF](quintic-tangents/paper.pdf) · [TeX](quintic-tangents/paper.tex) · [Lean](../formal/QuinticTangents.lean) |
 | 134 | [Transferring infinite Sidon sets into the primes and other large sets](sidon-transfer/) | [PDF](sidon-transfer/paper.pdf) · [TeX](sidon-transfer/paper.tex) · [Lean](../formal/SidonTransfer.lean) |
 | 136 | [Prime switching and a counting form of Vojta's inequality on surfaces](prime-switching/) | [PDF](prime-switching/paper.pdf) · [TeX](prime-switching/paper.tex) · [Lean](../formal/PrimeSwitching.lean) |
 | 138 | [Sidon progressions inside fourth powers of quadratic values](quadratic-progressions/) | [PDF](quadratic-progressions/paper.pdf) · [TeX](quadratic-progressions/paper.tex) · [Lean](../formal/QuadraticProgressions.lean) |
