@@ -23,6 +23,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 142 | [The low-degree curves on a Fermat sextic and equal sums of higher powers](sextic-contacts/) | [PDF](sextic-contacts/paper.pdf) · [TeX](sextic-contacts/paper.tex) · [Lean](../formal/SexticContacts.lean) |
 | 144 | [Rational trees on a Fermat quintic](quintic-trees/) | [PDF](quintic-trees/paper.pdf) · [TeX](quintic-trees/paper.tex) · [Lean](../formal/QuinticTrees.lean) |
 | 146 | [A star obstruction and rational curves on a Fermat sextic](sextic-trees/) | [PDF](sextic-trees/paper.pdf) · [TeX](sextic-trees/paper.tex) · [Lean](../formal/SexticTrees.lean) |
+| 148 | [Sections of the Fermat sextic and septic in degrees twelve and thirteen](septic-sections/) | [PDF](septic-sections/paper.pdf) · [TeX](septic-sections/paper.tex) · [Lean](../formal/SepticSections.lean) |
 
 ## Algebra, tensors and finite fields
 
