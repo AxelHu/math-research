@@ -18,6 +18,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [136](../papers/prime-switching/) | [`PrimeSwitching`](PrimeSwitching.lean) | [single file](PrimeSwitching.lean) | — | — |
 | [137](../papers/divided-quintic/) | [`DividedQuintic`](DividedQuintic.lean) | [6 modules](DividedQuintic/) | — | [133](../papers/quintic-tangents/), [135](../papers/hermitian-normals/) |
 | [138](../papers/quadratic-progressions/) | [`QuadraticProgressions`](QuadraticProgressions.lean) | [single file](QuadraticProgressions.lean) | — | — |
+| [139](../papers/vertical-quintic/) | [`VerticalQuintic`](VerticalQuintic.lean) | [6 modules](VerticalQuintic/) | — | [133](../papers/quintic-tangents/), [135](../papers/hermitian-normals/), [137](../papers/divided-quintic/) |
 | [140](../papers/prime-fermat/) | [`PrimeFermat`](PrimeFermat.lean) | [single file](PrimeFermat.lean) | — | — |
 | [142](../papers/sextic-contacts/) | [`SexticContacts`](SexticContacts.lean) | [single file](SexticContacts.lean) | — | [140](../papers/prime-fermat/) |
 | [144](../papers/quintic-trees/) | [`QuinticTrees`](QuinticTrees.lean) | [single file](QuinticTrees.lean) | — | — |

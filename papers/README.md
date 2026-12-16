@@ -19,6 +19,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 136 | [Prime switching and a counting form of Vojta's inequality on surfaces](prime-switching/) | [PDF](prime-switching/paper.pdf) · [TeX](prime-switching/paper.tex) · [Lean](../formal/PrimeSwitching.lean) |
 | 137 | [A divided derivative on the Fermat quintic](divided-quintic/) | [PDF](divided-quintic/paper.pdf) · [TeX](divided-quintic/paper.tex) · [Lean](../formal/DividedQuintic.lean) |
 | 138 | [Sidon progressions inside fourth powers of quadratic values](quadratic-progressions/) | [PDF](quadratic-progressions/paper.pdf) · [TeX](quadratic-progressions/paper.tex) · [Lean](../formal/QuadraticProgressions.lean) |
+| 139 | [Inseparable reductions of quintic tangents](vertical-quintic/) | [PDF](vertical-quintic/paper.pdf) · [TeX](vertical-quintic/paper.tex) · [Lean](../formal/VerticalQuintic.lean) |
 | 140 | [Degree bands for curves on prime Fermat surfaces](prime-fermat/) | [PDF](prime-fermat/paper.pdf) · [TeX](prime-fermat/paper.tex) · [Lean](../formal/PrimeFermat.lean) |
 | 142 | [The low-degree curves on a Fermat sextic and equal sums of higher powers](sextic-contacts/) | [PDF](sextic-contacts/paper.pdf) · [TeX](sextic-contacts/paper.tex) · [Lean](../formal/SexticContacts.lean) |
 | 144 | [Rational trees on a Fermat quintic](quintic-trees/) | [PDF](quintic-trees/paper.pdf) · [TeX](quintic-trees/paper.tex) · [Lean](../formal/QuinticTrees.lean) |
