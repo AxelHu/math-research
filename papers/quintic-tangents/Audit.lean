@@ -3,7 +3,7 @@ import Lean.Util.CollectAxioms
 
 /-! Standalone audit, outside the proof imports.
 After building the library, run from the repository root:
-  lake env lean -t0 -DwarningAsError=true papers/dickson-surfaces/Audit.lean
+  lake env lean -t0 -DwarningAsError=true papers/quintic-tangents/Audit.lean
 Only QuinticTangents and its submodules are local in this closure.
 CollectAxioms traverses types and proof terms, including imported dependencies.
 The separate leanchecker --fresh command replays declarations in a clean kernel.
