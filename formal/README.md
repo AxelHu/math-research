@@ -26,3 +26,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [148](../papers/septic-sections/) | [`SepticSections`](SepticSections.lean) | [single file](SepticSections.lean) | — | — |
 | [150](../papers/quintic-zooms/) | [`QuinticZooms`](QuinticZooms.lean) | [single file](QuinticZooms.lean) | — | — |
 | [152](../papers/thirteen-directions/) | [`ThirteenDirections`](ThirteenDirections.lean) | [single file](ThirteenDirections.lean) | — | — |
+| [154](../papers/eight-planes/) | [`EightPlanes`](EightPlanes.lean) | [single file](EightPlanes.lean) | — | — |
