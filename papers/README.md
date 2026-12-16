@@ -18,6 +18,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 138 | [Sidon progressions inside fourth powers of quadratic values](quadratic-progressions/) | [PDF](quadratic-progressions/paper.pdf) · [TeX](quadratic-progressions/paper.tex) · [Lean](../formal/QuadraticProgressions.lean) |
 | 140 | [Degree bands for curves on prime Fermat surfaces](prime-fermat/) | [PDF](prime-fermat/paper.pdf) · [TeX](prime-fermat/paper.tex) · [Lean](../formal/PrimeFermat.lean) |
 | 142 | [The low-degree curves on a Fermat sextic and equal sums of higher powers](sextic-contacts/) | [PDF](sextic-contacts/paper.pdf) · [TeX](sextic-contacts/paper.tex) · [Lean](../formal/SexticContacts.lean) |
+| 144 | [Rational trees on a Fermat quintic](quintic-trees/) | [PDF](quintic-trees/paper.pdf) · [TeX](quintic-trees/paper.tex) · [Lean](../formal/QuinticTrees.lean) |
 
 ## Algebra, tensors and finite fields
 
