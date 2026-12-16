@@ -123,11 +123,12 @@ def lean_index(rows, paths, cross):
     for n, (_, folder, _, lib, _) in rows.items():
         deps = ', '.join(f'[{dep}]({dep}.lean)' for dep in sorted(cross[lib])) or '—'
         size = sum(library(m) == lib for m in paths)
+        source_cell = f'[{size-1} modules]({lib}/)' if size > 1 else f'[single file]({lib}.lean)'
         cited = {ref.split('/')[1] for ref in LOCAL.findall((PAPERS/folder/'paper.tex').read_text())
                  if ref.startswith('papers/')}
         refs = ', '.join(f'[{papers[f]:02}](../papers/{f}/)' for f in sorted(cited, key=papers.get)) or '—'
         page.append(f'| [{n:02}](../papers/{folder}/) | [`{lib}`]({lib}.lean) | '
-                    f'[{size-1} modules]({lib}/) | {deps} | {refs} |')
+                    f'{source_cell} | {deps} | {refs} |')
     return '\n'.join(page) + '\n'
 
 

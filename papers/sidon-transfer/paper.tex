@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Transferring infinite Sidon sets into the primes and other large sets},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\title{\vspace{-11mm}Transferring infinite Sidon sets into the primes\\and other large sets}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+\begin{abstract}
+Every set of positive integers with counting function $x^{1-o(1)}$
+supports exactly the same lower growth exponents of infinite Sidon sets
+as the positive integers. In particular one can require every member
+of the sequence in Erd\H os problem 39 to be prime, without changing
+the problem. This does not settle that problem. The proof translates
+disjoint parts of one source set into separated dyadic shells, with
+a quantitative bound that can use peaks of the source at later scales.
+For prime targets we also give a metric version using the Riemann
+hypothesis: a single rounded dilation typically retains the expected
+number of prime values, even for a prescribed sequence of labels
+satisfying a modest growth condition.
+\end{abstract}
+
+\section{Transfer of counting functions}
+Write $\N=\{1,2,\ldots\}$, $\PP$ for the primes, and $A(x)=|A\cap[1,x]|$.
+A set $A\subseteq\N$ is Sidon if equality of two sums of two members
+implies equality of the unordered pairs, with repetitions allowed.
+For an infinite $A$ write
+\[
+ \underline d(A)=\liminf_{x\to\infty}\frac{\log A(x)}{\log x},
+ \qquad
+ \D_A(x)=\sup_{y\ge x}\frac{A(y)}y .
+\]
+The first is the exponent at \emph{all} sufficiently large scales;
+the second is a nonincreasing majorant of the relative density.
+The distinction between uniform growth and growth along a subsequence
+is important here.
+
+\begin{thm}\label{th:transfer}
+Let $A\subseteq\N$ be infinite Sidon, $S\subseteq\N$ infinite and
+$\epsilon>0$. There is an infinite Sidon set $B\subseteq S$ with
+\begin{equation}\label{eq:profile}
+ B(8x)\gg_\epsilon
+ \frac{S(x)\D_A(x)}{\log x\,(\log\log x)^{1+\epsilon}}
+\end{equation}
+for all sufficiently large $x$. It suffices to translate disjoint finite
+subsets of $A$, with a possible lacunary continuation if their union is finite.
+\end{thm}
+
+\begin{cor}\label{cor:main}
+If $S(x)=x^{1-o(1)}$, then
+\[
+ \{\underline d(B):B\subseteq S\text{ infinite Sidon}\}
+ =
+ \{\underline d(A):A\subseteq\N\text{ infinite Sidon}\}.
+\]
+In particular $\alpha_{\PP}=\alpha_{\N}\ge\sqrt 2-1$, where
+$\alpha_S$ denotes the supremum of the set on the left.
+\end{cor}
+\begin{proof}
+Since $\D_A(x)\ge A(x)/x$, we get $\underline d(B)\ge\underline d(A)$.
+To reduce a positive exponent $\gamma$ to $\beta\in(0,\gamma]$,
+keep the elements of indices $\lceil k^{\gamma/\beta}\rceil$, $k\ge1$;
+to get zero, use indices $2^k$. The reverse inclusion is immediate.
+For the primes use the prime number theorem and Ruzsa's lower bound
+\cite{Ru}; see also \cite{Ci}.
+\end{proof}
+
+The question of the prime supremum was raised in \cite{Ye}, which
+gives a lower bound $2/5$. The corollary improves that bound and
+identifies the two suprema. It does not determine their value.
+The single-set formulation of Erd\H os problem 39 \cite{Er}
+asks whether $\underline d(A)=1/2$ is attained. The difference bound
+$\binom{A(x)}2\le x$ shows that this is the endpoint. Here even
+attainment, not only equality of suprema, transfers to the primes.
+
+One can also smooth a lower bound given only on a sequence.
+\begin{cor}\label{cor:peaks}
+Suppose $X_j\uparrow\infty$, $\log X_{j+1}\le(t+o(1))\log X_j$
+with $1\le t<\infty$, and an infinite Sidon set $A$ has
+$A(X_j)\ge X_j^{\beta-o(1)}$ with $0<\beta\le1/2$.
+Every $S$ as in Corollary~\ref{cor:main} then contains an infinite Sidon set
+with lower exponent at least
+\[
+ \frac{\beta}{\beta+(1-\beta)t}.
+\]
+\end{cor}
+\begin{proof}
+For $X_j\le x\le X_{j+1}$ use
+$x\D_A(x)\ge\max(A(X_j),xA(X_{j+1})/X_{j+1})$.
+Up to $o(1)$ the resulting exponent is bounded below by
+$\max(\beta/u,1-(1-\beta)t/u)$,
+where $u=\log x/\log X_j$. Minimize in $u$.
+\end{proof}
+In particular, square-root peaks at logarithmic ratios strictly below
+$\sqrt 2$ would already improve on $\sqrt 2-1$. They must be peaks
+of \emph{one} Sidon set, not independent finite constructions.
+
+\section{Separated shells and translated pieces}
+The device is to give each shell a narrow interval on one common
+circle. Only the target has to land in these intervals. After the
+target restriction, an ordinary translation average suffices; a
+running total rather than separate rounding at each shell lets the
+source be arbitrarily sparse.
+
+\begin{lem}\label{lem:circle}
+Let $U\subset\N$ be finite and nonempty, $I\subset\R/\mathbb Z$
+an interval of length $0<w<1/2$, and $\theta$ uniform on this circle.
+Then
+\[
+ \Pr\bigl(\#\{u\in U:\theta u\in I\}<w|U|/4\bigr)
+ \le \frac{16}{w^2|U|}.
+\]
+\end{lem}
+\begin{proof}
+Translate the normalized autocorrelation of the indicator of an
+interval of length $w/2$ to the center of $I$, dividing by $w/2$.
+The resulting tent $f$ lies below $\mathbf1_I$, has integral $w/2$,
+and its Fourier coefficients have absolute sum one by Parseval.
+For each nonzero integer $k$ the $L^2(d\theta)$ norm of
+$\sum_{u\in U}e^{2\pi i k u\theta}$ is $\sqrt{|U|}$ by orthogonality.
+The triangle inequality now bounds the standard deviation of
+$\sum_{u\in U} f(\theta u)$ by $\sqrt{|U|}$. Apply Chebyshev.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:transfer}]
+Put $S_j=S\cap[2^j,2^{j+1})$, $s_j=|S_j|$, for $j\ge0$. In each
+pair of shells numbered $2k,2k+1$ choose the larger. Whenever two winning
+indices are consecutive integers, pair them. These pairs are disjoint;
+of each such pair keep the larger.
+The resulting indices $\mathcal J$ have gaps at least two.
+Each original index is assigned to a surviving index of at least
+its size in cardinality and at distance at most two, with multiplicity
+at most four. In particular, for $2^n\le x<2^{n+1}$,
+\begin{equation}\label{eq:coverage}
+ \sum_{\substack{j\in\mathcal J\\ j\le n+2}}s_j\ge S(x)/4 .
+\end{equation}
+
+Take
+\[
+ w_j=\frac{c_\epsilon}{(1+j)(\log(2+j))^{1+\epsilon}},
+ \qquad \sum_{j\ge0}w_j<1/16 .
+\]
+Place successive intervals $I_j$ of lengths $w_j$ in $[0,1/4]$,
+leaving a gap $2w_j$ after $I_j$. By Lemma~\ref{lem:circle} and
+Borel--Cantelli, for some $\theta$ the sets
+$U_j=\{s\in S_j:\theta s\bmod1\in I_j\}$ satisfy
+\[
+ |U_j|\ge w_j s_j/4
+ \quad\text{for every sufficiently large $j$ with }s_j\ge(1+j)^6 .
+\]
+Call the members of $\mathcal J$ satisfying this size and cutoff
+condition active, and let their set be $\mathcal I$.
+
+Write $D_j=\D_A(2^j)$, and take the smallest integer $Y_j\ge2^j$
+with $A(Y_j)/Y_j=D_j$. Such an integer exists since
+$A(y)=O(\sqrt y)$, and the $Y_j$ are nondecreasing.
+For each active $j$, in increasing order, we select a subset
+$B_j\subseteq U_j$ that is a translate of a subset of
+$A\cap[1,Y_j]$ not previously used. Require the total number
+selected through $j$ to be
+\begin{equation}\label{eq:quota}
+ \left\lfloor\frac1{32}\sum_{\substack{i\in\mathcal I\\i\le j}}
+ w_i s_iD_i\right\rfloor .
+\end{equation}
+Indeed $s_iD_i\le A(Y_i)\le A(Y_j)$ for $i\le j$, so at least
+$A(Y_j)/2$ source points remain. Pair every such point with every
+element of $U_j$. Their differences lie in an interval containing
+at most $3Y_j$ integers. Some fixed translation therefore matches at
+least $w_j s_jD_j/24$ distinct pairs. This is enough since the requested
+increment is at most $\lceil w_j s_jD_j/32\rceil$.
+
+To verify the Sidon condition in $\bigcup B_j$, suppose two sums
+agree, with $j$ the largest shell present. Both sides contain a point
+of shell $j$: otherwise one side is strictly less than
+$2\cdot 2^{j-1}$. Remove one such summand on each side. The two
+remaining summands have circle coordinates at distance at most $w_j$,
+so they are in the same shell, by the gaps between the $I_i$, $i\le j$.
+The translations now cancel. The original source pairs coincide
+as multisets, and each used source point has just one image.
+
+Finally the contribution of discarded winners $j\in\mathcal J
+\setminus\mathcal I$ to the sum in \eqref{eq:quota} is bounded,
+since $D_j\ll2^{-j/2}$. For $j\le n+2$ we have $D_j\ge\D_A(x)/4$:
+a witness at $y<2^j$ can be replaced by $2^j\le4x$, and other
+witnesses need no change. Equations \eqref{eq:coverage}
+and \eqref{eq:quota} give \eqref{eq:profile} up to an additive
+constant, since all these shells lie below $8x$. If the constructed
+set is finite, continue it in $S$ by successively taking a point
+more than twice the previous maximum, starting with any point if
+necessary. This preserves the Sidon property. In either case $B(8x)$
+tends to infinity and absorbs the additive constant.
+\end{proof}
+
+\section{Prime values of one rounded dilation}
+For prime targets we can get the natural logarithmic cost by using
+an analytic input. In this section only, we use the Riemann hypothesis
+(RH) in its classical form for $\zeta(s)$; see \cite{RH} for the
+stated result. We make this dependence explicit. The preceding
+sections do not use it.
+
+For any prescribed strictly increasing sequence of integers
+$2\le a_1<a_2<\cdots$, put
+\[
+ T_N=\sum_{j=1}^N\frac1{\log a_j}.
+\]
+Harman \cite{Ha,Ha2} studied prime values of integer parts of dilates
+of real sequences, in particular the infinitely-often question;
+\cite{Ha} also treats asymptotics in the lacunary case. Our purpose
+is a uniform estimate for arbitrary finite sets of integer labels
+and its application in the nonlacunary range.
+
+\begin{thm}[Metric transfer, using RH]\label{th:metric}
+If for some $\epsilon>0$,
+$T_N\gg\sqrt N(\log N)^{1+\epsilon}$ for all sufficiently large $N$,
+then for Lebesgue almost every $\lambda>0$,
+\begin{equation}\label{eq:metric}
+ \#\{j\le N:\lfloor\lambda a_j\rfloor\in\PP\}\sim T_N .
+\end{equation}
+In particular the condition holds if
+$\#\{j:a_j\le x\}\gg(\log x)^{2+\delta}$ for some $\delta>0$
+and all sufficiently large $x$.
+\end{thm}
+If $A$ is Sidon and satisfies this last growth assumption, then for
+almost every $\lambda\in[3,5]$ the set
+$B=\{\lfloor\lambda a\rfloor:a\in A\}\cap\PP$ is Sidon and satisfies
+\[
+ B(\lambda x)\sim\sum_{\substack{a\in A\\2\le a\le x}}\frac1{\log a},
+ \qquad B(5x)\ge(1-o(1))\,\frac{A(x)}{\log x}.
+\]
+Indeed, a sum equality after rounding implies that the original sum
+difference has absolute value less than $2/\lambda$; moreover at most
+one extra term can enter at the upper cutoff. The dilation method
+and the translated-pieces method have different benefits: the former
+can save a logarithm on regular sets, while the latter can move the
+benefit of a later peak to an earlier scale.
+
+\subsection{A smooth prime discrepancy}
+Fix $0<c<C<\infty$ and $\phi\in C_c^\infty(\R)$. Choose
+$\chi\in C_c^\infty((0,\infty))$ equal to one on $[c/2,3C]$.
+For $X$ sufficiently large let
+\[
+ g_X(v)=\sum_{p\in\PP}\chi(p/X)\phi(e^v-p)
+   -\int_0^\infty\chi(y/X)\phi(e^v-y)\,\frac{dy}{\log y}.
+\]
+The integral is over the support of the cutoff, away from $1$.
+We use $\widehat g(t)=\int g(v)e^{-itv}\,dv$.
+
+\begin{lem}[Using RH]\label{lem:fourier}
+For every $L>0$, uniformly in $t\in\R$,
+\[
+ |\widehat g_X(t)|\ll_{\phi,\chi,L} X^{-1/2}(1+|t|/X)^{-L}.
+\]
+\end{lem}
+\begin{proof}
+The transform of $\phi(e^v-y)$ is $y^{-it}w_t(y)$, where
+\[
+ w_t(y)=\int_{\R}\phi\bigl(y(e^u-1)\bigr)e^{-itu}\,du.
+\]
+For $y\asymp X$ and every fixed $j\ge0$, differentiation and
+integration by parts give
+\[
+ |(y\partial_y)^j w_t(y)|\ll_{j,L} X^{-1}(1+|t|/X)^{-L}.
+\]
+Indeed the support has length $O(1/X)$, and each $u$-derivative on
+the amplitude costs $O(X)$. Set
+$f(y)=\chi(y/X)y^{-it}w_t(y)/\log y$ and
+$\widetilde f(s)=\int_0^\infty f(y)y^{s-1}\,dy$.
+The smoothed explicit formula, with the local zero count
+(see e.g.\ \cite[Exercises 20 and 22]{Tao}), gives
+\[
+ \sum_{k\ge1}\Lambda(k) f(k)-\int_0^\infty f(y)\,dy
+ =-\sum_{\rho}\widetilde f(\rho)-\sum_{r\ge1}\widetilde f(-2r),
+ \qquad
+ \#\{\rho:\Im\rho\in[u,u+1]\}\ll\log(2+|u|),
+\]
+where $\rho$ runs over the nontrivial zeros with multiplicities and
+$\Lambda$ is the von Mangoldt function. Under RH, integration by
+parts in $\log y$, keeping $y^{i(\Im\rho-t)}$ as the oscillation,
+yields for every $K>0$
+\[
+ |\widetilde f(\rho)|\ll_K
+ \frac{X^{-1/2}}{\log X}(1+|t|/X)^{-K}
+ (1+|\Im\rho-t|)^{-2}.
+\]
+The last factor sums to $O(\log(2+|t|))$, so $K=L+2$ suffices.
+The trivial zeros contribute $O(X^{-3}(1+|t|/X)^{-K})$ in total.
+Prime powers of exponent at least two have total $\Lambda$-weight
+$O(\sqrt X\log X)$ on the support, so replacing the first sum by
+$\sum_p(\log p)f(p)$ also costs at most the claimed bound.
+The resulting left side is exactly $\widehat g_X(t)$.
+\end{proof}
+
+\subsection{Summation over arbitrary label sets}
+For a finite set $\mathcal A$ of $N$ distinct positive integers,
+omit labels below a fixed dyadic cutoff depending only on $\phi,\chi$,
+and write $\mathcal A_X=\mathcal A\cap[X,2X)$ for the remaining
+dyadic blocks, $M_X=|\mathcal A_X|$. Put
+\[
+ G_X(v)=\sum_{a\in\mathcal A_X} g_X(v+\log a).
+\]
+We claim
+\begin{equation}\label{eq:global}
+ \left\|\sum_XG_X\right\|_{L^2(\R)}^2\ll_{\phi,\chi}N\log(2N),
+\end{equation}
+independently of the largest label. In fact, with
+$P_X(t)=\sum_{a\in\mathcal A_X}a^{it}$, one has
+\[
+ \int_{\R}(1+|t|/X)^{-4}|P_X(t)|^2\,dt\ll X M_X .
+\]
+To see this, majorize the weight by a constant times
+$(1+(t/X)^2)^{-2}$ and expand the square. The Fourier transform of
+the majorant is $O(X(1+X|\xi|)^{-2})$, and the frequencies
+$\log a$ have spacing at least $1/(2X)$. By Lemma~\ref{lem:fourier}
+and Plancherel, $\|G_X\|_2^2\ll M_X$.
+For $X\le Y$ we also have
+\[
+ |\langle G_X,G_Y\rangle|
+ \ll \sqrt{M_XM_Y}\min\{1,\sqrt{X/Y}\sqrt{M_Y}\}.
+\]
+The second bound follows by using $|P_Y|\le M_Y$ and
+$\int(1+|t|/X)^{-4}|P_X(t)|\,dt\ll X\sqrt{M_X}$.
+For each fixed ratio $Y/X=2^k$, the sum of $\sqrt{M_XM_Y}$ is at
+most $N$. Summing $\min(1,2^{-k/2}\sqrt N)$ proves \eqref{eq:global}.
+
+\begin{proof}[Proof of Theorem~\ref{th:metric}]
+Take $\mathcal A=\{a_1,\ldots,a_N\}$. For $\lambda\in[c,C]$ and
+all sufficiently large $a\in[X,2X)$, the cutoff is one throughout
+the relevant translates of $\operatorname{supp}\phi$. Thus in
+$G_X(\log\lambda)$ the integral for this $a$ equals
+$(\int\phi)/\log a+O_\phi((\log a)^{-2})$, uniformly on this interval
+(with constants also depending on $c,C$). These errors together are
+$o(T_N)$ since $T_N\to\infty$ and $a_j\to\infty$.
+
+Fix $\tau>0$ and let $N_k$ be the first index with
+$T_{N_k}\ge(1+\tau)^k$. The overshoot is bounded, and
+$\log N_k\gg_\tau k$. By \eqref{eq:global}, Chebyshev and
+$\sum_k N_k\log(2N_k)/T_{N_k}^2<\infty$, the discrepancy divided
+by $T_{N_k}$ tends to zero almost everywhere on $[c,C]$.
+Apply this to a countable collection of nonnegative smooth upper
+and lower approximations to $\mathbf1_{[0,1)}$ with integrals tending
+to one. This gives \eqref{eq:metric} along $N_k$. By monotonicity,
+passing to all $N$ costs at most a factor $1+\tau$ in either
+direction. Let $\tau\downarrow0$ through a sequence and exhaust
+$(0,\infty)$ by countably many intervals.
+Finally the stated counting assumption gives
+$\log a_N\ll N^{1/(2+\delta)}$ and $T_N\ge N/\log a_N$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Ci} J. Cilleruelo,
+\href{https://doi.org/10.1016/j.aim.2014.01.011}{Infinite Sidon sequences},
+\emph{Adv. Math.} \textbf{255} (2014), 474--486.
+\bibitem{Er} Erd\H os Problems,
+\href{https://www.erdosproblems.com/39}{Problem 39}.
+\bibitem{Ha} G. Harman,
+\href{https://doi.org/10.1112/S0024611597000415}{Metrical theorems on
+prime values of the integer parts of real sequences},
+\emph{Proc. London Math. Soc.} \textbf{75} (1997), 481--496.
+\bibitem{Ha2} G. Harman,
+\href{https://doi.org/10.1112/S0024610701002502}{Metrical theorems on
+prime values of the integer parts of real sequences II},
+\emph{J. London Math. Soc.} \textbf{64} (2001), 287--298.
+\bibitem{RH} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{The extended Riemann hypothesis for Dedekind zeta functions},
+December 11, 2026 edition, case $\mathbb Q$.
+\bibitem{Ru} I. Z. Ruzsa,
+\href{https://doi.org/10.1006/jnth.1997.2192}{An infinite Sidon sequence},
+\emph{J. Number Theory} \textbf{68} (1998), 63--71.
+\bibitem{Tao} T. Tao,
+\href{https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/}{246B, Notes 4: The Riemann zeta function and the prime number theorem},
+2021.
+\bibitem{Ye} tianyi\_ye,
+\href{https://mathoverflow.net/questions/518055/on-sidon-sets-of-primes}{On Sidon sets of primes},
+MathOverflow question 518055, 2026.
+\end{thebibliography}
+\end{document}

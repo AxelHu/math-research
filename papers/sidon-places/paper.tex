@@ -1,0 +1,726 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Rational and integral Sidon sequences at all places},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ph}{\varphi}
+\title{\vspace{-11mm}Rational and integral Sidon sequences at all places}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-6mm}
+\begin{abstract}
+We answer Problems 3 and 5 of Cilleruelo and Ruzsa. There is a sequence
+of positive integers of growth at most $2^{O(\sqrt n)}$ whose first $n$ terms
+have distinct unordered two-term sums separated by $\gg_p(n\log n)^{-2}$
+in every $p$-adic metric. The same sequence, on dividing each term by the
+largest power of two not exceeding it, gives dyadic rationals with the
+same separation bound modulo one. We combine logarithms of primes
+with simultaneous rounding. A deterministic cap and a conditional
+first moment, using distinct upper sieves, handle configurations with
+one previously rounded entry and three fresh primes.
+\end{abstract}
+
+\section{Statement}
+
+For a sequence $u$ and a translation invariant distance $d$, write
+\[
+ \delta_n(u;d)=\min_{\substack{1\le i\le j\le n,\ 1\le k\le l\le n\\
+                                  (i,j)\ne(k,l)}}d(u_i+u_j,u_k+u_l).
+\]
+Use $d_p(x,y)=|x-y|_p$, with $|p|_p=1/p$, and
+$d_\T(x,y)=\norm{x-y}$, where $\norm{\cdot}$ is distance to the nearest
+integer. All logarithms are to base two unless indicated.
+\begin{thm}\label{main}
+There are strictly increasing positive odd integers $a_j\le 2^{O(\sqrt j)}$
+such that for $n\ge2$
+\begin{align}
+ \delta_n(a;d_p)&\gg_p (n\log n)^{-2} &&\text{for every prime }p,\label{ad}\\
+ \delta_n(b;d_\T)&\gg (n\log n)^{-2},
+      && b_j=a_j/2^{\lfloor\log a_j\rfloor}.\label{re}
+\end{align}
+\end{thm}
+
+Cilleruelo and Ruzsa \cite[Theorems 2 and 3]{CR} gave this order of
+separation for real and $p$-adic numbers. They asked whether one could
+take rationals in the first case and ordinary integers in the second
+\cite[Problems 3 and 5, p.~507]{CR}. In \eqref{re} subtracting one
+puts the sequence in $(0,1)$. The constants in \eqref{ad} need not be
+uniform in $p$. We do not address their separate questions about
+removing the logarithmic loss. Nor do we obtain a dense infinite Sidon
+set of ordinary integers in the Archimedean ordering.
+
+Here is the idea. Use logarithms of the first $N$ primes in a fixed
+progression, bounded by $P\asymp N\log N$. Logarithms turn the collision
+test at precision $\epsilon/P^2$ into equality of two products bounded
+by $P^2$. This remains true if the four logarithms have been rounded
+more accurately than that precision. Only $O((\log P)^2)$ entries have
+been rounded more coarsely. Two such old entries leave at most a bounded
+number of completions per assignment. With just one old entry, the
+trivial bound for completions is of order $N$ per entry.
+
+We first save one logarithm by sieving a prime and a product of two large
+primes. This already works with $O(\log P)$ old entries, i.e.\ if
+exponential growth of $a_j$ is allowed. To get the square root in the
+exponent, we need a second saving. For the oldest entries we obtain
+this by Fourier estimates and a sieve in three variables. The other
+old entries still have enough independent random digits to allow
+a conditional first moment argument. We sieve all three factors,
+in thin strips around hyperbolas in one case and on modular hyperbolas
+in the other. The first saving, used as a cap, converts the second
+into a summable probability estimate.
+
+\section{Estimates used for the cap and the mean}
+
+Below $P$ tends to infinity, and integer cutoffs can always be rounded
+down. We include the estimates so that no distribution theorem for
+primes in growing moduli is needed.
+
+\begin{lem}[Upper sieve]\label{sieve}
+Let $r=2$ or $3$. In a finite list of integers, with repetitions allowed,
+suppose the count of multiples of $d$ is
+\[
+        Xg(d)+O(d^2 P^{.98})
+\]
+for every squarefree $d\le P^{.002}$ coprime to a nonzero multiple $B$ of $6$,
+including $d=1$. Here $g$ is multiplicative and
+$1-(1-1/\ell)^r\le g(\ell)\le r/\ell$ at the primes $\ell\nmid B$.
+The number of entries free of prime factors $\le P^{.001}$ outside $B$
+is at most
+\[
+      O\left(\frac{X}{(\log P)^r}
+            \prod_{\ell\mid B}(1-1/\ell)^{-r}+P^{.99}\right).
+\]
+The constants depend at most on the constant in the hypothesis.
+\end{lem}
+\begin{proof}
+Use squarefree indices at most $D=P^{.001}$ coprime to $B$. Set
+$h(\ell)=g(\ell)/(1-g(\ell))$, extend multiplicatively, and put
+$G=\sum_d h(d)$. Choose $\lambda_d$ by
+$\sum_{d:s\mid d}\lambda_d g(d)=\mu(s)h(s)/G$, with $\mu$ the
+M\"obius function. Inversion gives $\lambda_1=1$ and
+$|\lambda_d|\le1/g(d)\le d$. Sum the square of
+$\sum_{d\mid a}\lambda_d$ over entries $a$. The error is
+$O(D^8 P^{.98})$, and the main term is
+\[
+ X\sum_{d,e}\lambda_d\lambda_e g([d,e])
+    =X\sum_s h(s)^{-1}\Big(\sum_{d:s\mid d}\lambda_d g(d)\Big)^2=X/G,
+\]
+by $1/g((d,e))=\sum_{s\mid(d,e)}1/h(s)$. In the product with factors
+$1+h(\ell)$ for $\ell\le D^{1/C}$ outside $B$, the mean log of the
+index under the normalized weights is
+$\sum_\ell g(\ell)\log\ell\ll (\log D)/C$ by the Chebyshev bound
+and partial summation. Take $C$ large, retaining at least half this
+product in $G$. Now $1+h(\ell)\ge(1-1/\ell)^{-r}$, and the product
+of $(1-1/\ell)^{-1}$ over all primes up to $y$ is at least
+$\sum_{j\le y}1/j$.
+\end{proof}
+
+For $r=2$ we apply this to products $zm$ in the following two cases. On an interval or
+progression parametrized by consecutive integers, let $z,m$ be two
+linear forms. Outside the primes dividing their slopes and determinant
+they forbid two distinct residues. The hypothesis holds with
+$g(\ell)=2/\ell$ and $X$ the length in the parameter, by counting
+residues. We shall average the loss by
+\begin{equation}\label{mean}
+   \sum_{1\le|w|\le W}\prod_{\ell\mid w}(1-1/\ell)^{-3}\ll W.
+\end{equation}
+Indeed, expand into divisors; the mean is bounded by
+$\prod_\ell(1+O(\ell^{-2}))$.
+
+The second case has, for squarefree $d_1,d_2\le P^{.002}$ outside $B$,
+\begin{equation}\label{two}
+ \#\{d_1\mid z,\ d_2\mid m\}=\frac X{d_1d_2}+O(P^{.98}).
+\end{equation}
+No coprimality between $d_1,d_2$ is required. Expand
+$1_{\ell\mid zm}=1_{\ell\mid z}+1_{\ell\mid m}-1_{\ell\mid z}1_{\ell\mid m}$
+at each prime dividing $d$. This gives the lemma's hypothesis with
+$g(\ell)=2/\ell-1/\ell^2$ since $3^{\omega(d)}\le d^2$.
+
+\begin{lem}[Short frequency test]\label{freq}
+If $\norm{l\theta}\ge P^{-.90}$ for $1\le l\le P^{.04}$,
+the number of $j\le Y$, $j\in\N=\{1,2,\ldots\}$,
+with $j\theta$ modulo one in an interval $I$ is
+\[
+                       Y|I|+O(P^{.98})\qquad (0\le Y\le 2P).
+\]
+\end{lem}
+\begin{proof}
+Convolve the indicator of $I$ enlarged by $P^{-.02}$ at each end with
+the Fej\'er kernel of order $\lfloor P^{.04}\rfloor$ on $\R/\Z$. This
+majorizes $1_I$ up to additive error $O(P^{-.02})$ since the kernel
+outside that radius has mass $O(P^{-.02})$, by the bound
+$O(P^{-.04}\norm{x}^{-2})$. The Fourier coefficients at nonzero
+frequencies are $O(1/|l|)$, and each geometric sum is $O(P^{.90})$.
+Apply the upper bound also to the complement.
+\end{proof}
+
+\section{A simultaneous rounding}
+
+Use coordinates indexed by $\T$ and by the primes $p$.
+For $\T$ take $q_j$ to be the $j$-th odd prime, and write
+$L(q)=\log q\bmod1$. Products of two odd primes up to $P$ have distinct
+logarithms modulo one, apart from order, separated by at least $1/(2P^2)$:
+for two distinct products $u\ge v$, compare $u$ to $2^k v$ for $k$
+the nearest integer to $\log(u/v)$. They are distinct integers at
+most $2P^2$. The same spacing holds for logarithms of ratios of
+distinct primes, by cross multiplication, and for single primes.
+
+For a prime coordinate $p$ write $\kappa=1$ if $p$ is odd and
+$\kappa=2$ if $p=2$, and $g=1+p^\kappa$. Use the primes $q_j$ in
+the progression $1\bmod p^\kappa$, except at $p=2$ use $5\bmod8$.
+This list and the function $L$ always refer to the coordinate under
+consideration. Define $L(q)\in\Z_p$ by the compatible residues
+\[
+               g^{L(q)}\equiv q\pmod {p^{h+\kappa}}
+                           \qquad (L(q)\bmod p^h).
+\]
+Indeed $v_p(g^{p^i}-1)=\kappa+i$ by induction, giving the full group
+of units congruent to one modulo $p^\kappa$. For $p=2$ each $L(q_j)$
+is odd. At modulus $p^{t+\kappa}>P^2$, a product, ratio of distinct
+primes, or single prime as above is determined by its logarithm
+modulo $p^t$, again by unique factorization.
+
+Choose positive $c_p$ with $\sum_p c_p\log p\le1/2$.
+Independently take $\alpha_\T$ uniform on $[0,1)$ and $\alpha_p$
+Haar uniform on $\Z_p$ (on $2\Z_2$ when $p=2$).
+At entry $j$ put $u=\lceil\sqrt j\rceil$, $M_j=4096u$, and
+\[
+    h_{\T,j}=u,\qquad h_{p,j}=\lfloor c_p\sqrt j\rfloor+1_{p=2},
+       \qquad H_{v,j}=512 h_{v,j}.
+\]
+In the circle coordinate sample $r'_j$ uniformly in the depth-$h_{\T,j}$
+dyadic cell of $\{\alpha_\T+\log q_j\}$. In a prime coordinate sample
+$a'_{p,j}$ uniformly modulo $p^{H_{p,j}}$, subject to
+$a'_{p,j}\equiv\alpha_p+L(q_j)\pmod {p^{h_{p,j}}}$.
+The new digits are independent over all $j,v$, and independent of
+the shifts. Only finitely many prime coordinates are active at each $j$.
+
+Choose an integer $a_j$ in $[2^{M_j},2^{M_j+1})$ so that
+\begin{align}
+ r_j:=a_j/2^{M_j}-1&\text{ lies in the same depth-$H_{\T,j}$
+             dyadic cell as }r'_j,\label{cell}\\
+ a_j&\equiv a'_{p,j}\pmod{p^{H_{p,j}}}
+                            \quad\text{for all }p.\label{crt}
+\end{align}
+The first condition leaves $2^{3584u}$ consecutive choices, and the
+product of the nontrivial moduli in the second is at most
+$2^{512(1+u/2)}$. All solutions are odd. Choose the least solution
+avoiding exact collisions of singles or unordered pair sums among
+the first $j$ terms of both $(a_i)$ on the integers and $(r_i)$ on
+the circle. This is possible: each new equation excludes at most
+two choices, its coefficient after cancellation being $\pm1$ or
+$\pm2$, and there are fewer than $10(j+1)^4$ equations.
+
+When we fix the auxiliary digits and all shifts but one, each $a_j$
+is constant on each class of $\alpha_p\bmod p^{h_{p,j}}$ for a prime,
+or on each member of a partition of the circle shift into at most
+$1+\sum_{i\le j}2^{h_{\T,i}}$ intervals. This includes dependence
+through the earlier choices. Conversely, given all the shifts,
+the auxiliary variables $r'_j,a'_{p,j}$ remain independent. We
+will delete a common set of indices before sorting the integers.
+
+\section{The cap for a single old entry}
+
+Fix one coordinate, suppressing its subscript. For $N=2^l$ take
+$P=C N\log N$ with $C$ depending only on the coordinate, so $q_N\le P$
+eventually by the prime number theorem in the indicated fixed
+progression. Fix $0<\epsilon<10^{-4}$. On the circle test for collisions
+at distance $\le\epsilon/P^2$; at $p$ test for equality modulo $p^t$,
+where $D=p^{t+\kappa}$ is the least power of $p$ at least $P^2/\epsilon$.
+Call an index \emph{fresh} if its precision $h$ satisfies respectively
+\[
+              2^{-h}\le\epsilon/P^2\qquad\text{or}\qquad h\ge t.
+\]
+The other indices are old; there are $O((\log P)^2)$ of them, with implied
+constant depending only on the coordinate for sufficiently large $N$
+(the threshold may depend on $\epsilon$).
+
+Cancel common terms first. We count collisions for which the largest
+remaining index is in $(N/2,N]$. In particular at least one term is
+fresh. All fresh is impossible by the spacing in \S3, since the common
+shift cancels. A one-term equality on each side has at most one fresh
+completion for each old entry. With two or three old terms in a pair
+equality, prescribing their indices and positions leaves at most two
+completions: use the product, ratio or single-prime test of \S3. A
+fresh ratio here has distinct primes by cancellation. Thus all these
+cases cost $O((\log P)^6)$.
+
+Fix the single old index $j$ in the remaining case.
+Write $x,y$ for the fresh primes on one side and $z$ for the fresh prime
+opposite, $m=xy$. Then $z\nmid m$. If any of $x,y,z$ is
+$\le P/(\log P)^4$, the same argument fixing it and $j$ bounds these
+collisions by $O(P/(\log P)^4)$. Below we keep only
+\[
+                 P/(\log P)^4<x,y,z\le P.
+\]
+In particular $z,m$ have no small prime factors. We prove that almost
+surely, for every sufficiently large dyadic $N$, uniformly in the old
+index $j$, the number of possible pairs $(z,m)$ is
+\begin{equation}\label{target}
+        \ll \frac{\epsilon P}{(\log P)^2}+P^{.995}.
+\end{equation}
+The constant does not depend on $\epsilon$. Each such pair costs at
+most two ordered completions. Below, the same list of large-prime
+collisions will also be bounded in mean or for generic parameters.
+
+\subsection{The prime coordinates}
+
+Put $h=h_{p,j}$, $Q=p^{h+\kappa}$ and $L_0=D/Q$.
+Exponentiation gives
+\[
+             m\equiv Rz\pmod D,\qquad
+             R=g^{a_j-\alpha_p}\bmod D,\qquad R\equiv q_j\bmod Q .
+\]
+Fix the auxiliary digits and the other coordinates, and condition on $\alpha_p\bmod p^h$.
+Then $a_j$ is fixed, and $R$ is uniform among the lifts of $q_j\bmod Q$.
+
+First suppose $p^h\le P^{7/4}$. Then $L_0\gg_p P^{1/4}$.
+For $d_1,d_2\le P^{.002}$ coprime to $p$, consider
+\[
+            \theta=(d_1 d_2^{-1} R\bmod D)/D ,
+\]
+where the inverse is taken modulo $D$. This is uniform on a translate
+of the grid of denominator $L_0$. For any $l\le P^{.04}$ the probability
+of $\norm{l\theta}<P^{-.90}$ is $O(P^{-.90}+l/L_0)$.
+Union over $l,d_1,d_2$ and the old indices. The result is summable
+over dyadic $N$, so almost surely all the frequency tests of
+Lemma~\ref{freq} pass eventually. We do not condition simultaneously
+on the old entries: each individual failure probability was bounded
+before taking the union.
+
+Sieve the list $1\le z\le P$, $1\le m\le P^2$ with the displayed
+congruence. Writing $z=d_1 j'$, the test $d_2\mid m$ asks precisely
+that $j'\theta$ modulo one lie in $(0,P^2/(Dd_2)]$.
+Thus \eqref{two} holds with $X=P^3/D$ by Lemma~\ref{freq}.
+Lemma~\ref{sieve} with $B=6p$ gives \eqref{target}.
+
+Now suppose $p^h>P^{7/4}$. In this case
+$L_0\ll_{p,\epsilon} P^{1/4}$. Write $R=q_j+Qb$ with an integer $b$,
+and put $e=(b,L_0)$, $L'=L_0/e$. Since $q_j\ll(\log P)^3$,
+we have $m>q_j z$ for the candidates being counted. Therefore
+\[
+         m=q_j z+Qe w,\qquad 1\le w\le \epsilon L',
+               \qquad w\equiv (b/e)z\pmod{L'}.
+\]
+For each $w$, $z$ is in one progression of step $L'$. The two
+linear forms $z,m$ on it have slopes $L',q_j L'$ and determinant
+up to sign $L'Qe w$. Apply Lemma~\ref{sieve} with the exceptional
+integer $6p q_j w$ and $X=P/L'$. Here one needs only its
+$O(D_0^8)$ error with $D_0=P^{.001}$: in the proof the error per
+divisor is $O(d^2)$ for linear forms, not $O(d^2P^{.98})$.
+The total error over the $w$ is $O_{p,\epsilon}(P^{.258})$.
+Summing the main terms by \eqref{mean} gives
+$O(\epsilon P/(\log P)^2)$ as required.
+
+\subsection{The circle}
+
+Set $h=h_{\T,j}$. The three fresh approximations in \eqref{cell} imply
+$\norm{\log(m/z)-r_j+\alpha_\T}\le 4\epsilon/P^2$.
+For some integer $k$, with $A=2^{k+r_j-\alpha_\T}$ and $\rho=2^k/P$,
+we consequently have
+\begin{align}
+  |m-Az|&\le \Delta=32\epsilon\min(1,\rho),&
+       1\le z&\le Y=\min(P,4P/\rho).\label{strip}
+\end{align}
+Indeed $Az/m$ differs from one by at most $8\epsilon/P^2$.
+We need only $(\log P)^{-9}\le\rho\le(\log P)^5$ by our lower
+bounds on the primes. Notice the summable area bound
+\begin{equation}\label{area}
+                \sum_k \Delta Y\ll\epsilon P .
+\end{equation}
+
+First suppose $2^h\le P^{7/4}$. With the other coordinates and auxiliary digits fixed,
+$r_j$ is constant on $O(j2^h)$ intervals of $\alpha_\T$.
+On each of them the absolute derivative of $A$ is comparable to $2^k$.
+For any $1\le l\le P^{.04}$, $1\le d_1,d_2\le P^{.002}$, it follows that
+\[
+ \Pr\left\{\norm{l A d_1/d_2}<P^{-.90}\right\}
+     \ll P^{-.90}\left(1+\frac{j2^h d_2}{2^k l d_1}\right).
+\]
+Indeed on each monotone piece of image length $s$ the tested part
+of the image has length at most $2P^{-.90}(s+1)$.
+Even after summing over $l,d_1,d_2,k,j$ this is summable over dyadic
+$N$, since $2^k\ge P/(\log P)^9$. Again all the frequency tests pass
+eventually almost surely.
+
+For each $k$ sieve all integer pairs in \eqref{strip}. Since
+$\Delta<1/2$, given $z=d_1 j'$ there is exactly one admissible
+multiple of $d_2$ in the strip if
+$\norm{j'A d_1/d_2}\le\Delta/d_2$, and none otherwise.
+Lemmas~\ref{freq} and~\ref{sieve} thus apply with
+$X=2\Delta Y$ and $B=6$. Sum over $k$ using \eqref{area}.
+
+If $2^h>P^{7/4}$, let $s=\lfloor\alpha_\T+\log q_j\rfloor$.
+Then
+\[
+   A=A_0+\gamma,\qquad A_0=2^{k-s}q_j\in\N,\qquad
+                    |\gamma|\ll 2^k2^{-h}.
+\]
+Here $k\ge s$ for large $P$ because $q_j\ll(\log P)^3$.
+Put $w=m-A_0z$. This integer is nonzero as $z\nmid m$.
+The inequality $|w-\gamma z|\le\Delta$ implies
+$|\gamma|Y\ge1-\Delta$ and
+\[
+       1\le |w|\le 2|\gamma|Y\ll P^{1/4}.
+\]
+For fixed $w$ the interval for $z$ has length at most
+$2\Delta/|\gamma|$. Apply the linear-forms case to $z,A_0z+w$ with
+exceptional integer $6q_j w$, again with total error $O(P^{.258})$
+per $k$. By \eqref{mean} the main terms sum to
+$O(\Delta Y/(\log P)^2)$. This proves \eqref{target} by \eqref{area}.
+
+\section{The oldest entries: a generic three-factor bound}
+
+Write $e(t)=\exp(2\pi i t)$. We recall the elementary exponential
+sum estimates we need. On at most $P$ consecutive integers, for
+complex $|v_j|\le1$ extended by zero, one has for $1\le bH\le P$
+\begin{equation}\label{diff}
+ \Big|\sum v_j\Big|^2\ll
+      P^2/H+(P/H)\sum_{i=1}^H\Big|\sum_j v_{j+bi}\overline{v_j}\Big|.
+\end{equation}
+Average the $H$ translates of the sum by $bi$ and use Cauchy.
+On an interval of length $M\ge1$ with
+$\lambda\le |f''|\le C\lambda$, the sum of $e(f(j))$ is
+\begin{equation}\label{second}
+                    O_C(M\sqrt\lambda+1/\sqrt\lambda).
+\end{equation}
+For $\lambda<1/16$ cut where $f'$ is within $\sqrt\lambda$ of an
+integer. Each such piece has length $O(1/\sqrt\lambda)$, and on each
+remaining piece the sum is $O(1/\sqrt\lambda)$ by telescoping with
+$1/(e(f(j+1)-f(j))-1)$, whose absolute value and total variation
+there have this bound. There are $O_C(1+M\lambda)$ pieces.
+Larger $\lambda$ is immediate.
+
+\begin{lem}\label{char}
+For every nonprincipal multiplicative character modulo the $D$ of
+\S4, extended by zero off the units,
+\[
+                    \max_{Y\le P} \Big|\sum_{j\le Y}\chi(j)\Big|
+                        \ll_{p,\epsilon}P^{.90}.
+\]
+For $P^{.2}\le |l|\le P^{2.2}$ the analogous bound with exponent
+$.91$ holds for $e(l\log j)$.
+\end{lem}
+\begin{proof}
+Use the primitive conductor $p^a$ of $\chi$. Its complete additive
+Fourier sums have modulus at most $p^{a/2}$: at frequencies prime to
+$p$ the moduli agree by multiplication, and at the others they vanish
+by primitivity (multiply by a unit congruent to one modulo $p^{a-1}$
+on which $\chi$ is nontrivial). Now use Parseval. Thus if
+$p^a\le P^{1.6}$, completion of intervals gives $O(p^{a/2}\log(2p^a))$,
+since complete periods sum to zero. Here and below completion uses
+that the normalized Fourier coefficients of an interval within a
+period have absolute sum $O(\log(2\cdot\text{period}))$ by the
+geometric sum bound.
+
+Otherwise apply \eqref{diff} with $b$ a power of $p$ comparable to
+$P^{.6}$ and $H=\lfloor P^{.25}\rfloor$. For $u=bi$ put $v=v_p(u)$,
+$A=a-v$, so $P^{.75}\ll_p p^A\ll_{p,\epsilon}P^{1.4}$.
+The function $\chi(1+u/x)$ on units, zero elsewhere, has period $p^A$.
+All complete additive Fourier sums of it have modulus $O_p(p^{A/2})$.
+Indeed put $c=\lceil A/2\rceil$ and write $x=x_0+p^c y$.
+The ratio of the arguments of $\chi$ at $x$ and $x_0$ is
+\[
+                 1-\frac{p^c u y}{x_0(x_0+u)} \pmod {p^a}.
+\]
+On $1+p^{c+v}\Z$ the character is additive in the increment,
+with a unit frequency modulo $p^{A-c}$ after dividing by $p^{c+v}$,
+by primitivity and $2(c+v)\ge a$. The inner sum with additive
+twist $e(mx/p^A)$ therefore vanishes unless
+$m x_0(x_0+u)$ is congruent to a specified unit modulo $p^{A-c}$.
+This leaves $O_p(1)$ classes for $x_0\bmod p^c$: complete the square
+using $p^2\mid u$ for large $P$, and use the bound of four on the
+number of square roots of a unit modulo a prime power. The latter
+follows by factoring a difference of squares. This proves the claim.
+Thus each correlation in \eqref{diff} costs
+$O_p((P/p^A+\log(2p^A))p^{A/2})\ll_{p,\epsilon}P^{.72}$, as required.
+
+For the real estimate split into dyadic pieces $j\asymp M$,
+discarding $j\le P^{.9}$. Up to $|l|=P^{1.7}$ use
+\eqref{second} with $\lambda\asymp |l|/M^2$, costing
+$O(\sqrt{|l|}+M/\sqrt{|l|})$. Above this apply \eqref{diff}
+with $b=1$ and the same $H$ as before. The second derivative
+of $l\log(1+i/x)$ has magnitude comparable to $|l|i/M^3$.
+Thus each correlation is $O(P^{.78})$ by \eqref{second}.
+This proves the asserted bounds including the dyadic losses.
+\end{proof}
+
+\begin{lem}\label{generic}
+In the prime case take $R$ uniform on the units modulo $D$ and in the
+circle case take $r$ uniform on $\T$. Respectively count
+\begin{equation}\label{modular}
+      xy\equiv Rz\pmod D,\qquad
+      \norm{\log(xy/z)-r}\le 4\epsilon/P^2
+\end{equation}
+with $x,y,z$ primes in $(P/(\log P)^4,P]$.
+Outside a set of probability $O_{p,\epsilon}(P^{-.06})$
+the count is $O(\epsilon P/(\log P)^3+P^{.99})$, with an absolute
+implied constant in the latter bound.
+\end{lem}
+\begin{proof}
+Sieve products $xyz$ of positive integers $\le P$ in each variable,
+restricting to units in the prime case. For each $d_i\le P^{.002}$
+($p\nmid d_i$ in the prime case), impose $d_i\mid x_i$ in the three
+positions. We show that simultaneously the counts are
+\[
+           X/(d_1d_2d_3)+O(P^{.97}),\qquad 0\le X\ll\epsilon P .
+\]
+As in \eqref{two}, inclusion-exclusion at each prime then gives
+Lemma~\ref{sieve} with $r=3$, $g(\ell)=1-(1-1/\ell)^3$ and
+$B=6p$ or $6$, using $7^{\omega(d)}\le d^2$ outside $6$.
+The extra loss from $p$ in this sieve is at most $(1-1/p)^{-3}\le8$.
+
+In the prime case, the principal term in multiplicative Fourier
+inversion has this form with $X=(1-1/p)^3P^3/\ph(D)$ up to $O(1)$.
+Write $S_i(\chi)$ for the character sum over multiples of $d_i$
+up to $P$. The second moment over $R$ of the remaining terms is
+\[
+ \frac1{\ph(D)^2}\sum_{\chi\ne1}|S_1 S_2 S_3|^2
+       \ll_{p,\epsilon} P^{1.80+o(1)} .
+\]
+Indeed apply Lemma~\ref{char} to $S_3$ after removing $d_3$, and
+$\sum_\chi |S_1 S_2|^2\le\ph(D)P^{2+o(1)}$ by orthogonality:
+equal products modulo $D$ are equal as integers, with $P^{o(1)}$
+representations by the divisor bound.
+
+In the circle case take $X$ to be the corresponding continuous volume
+in $(0,P]^3$. At frequency $l$ each factor
+$S_i(l)=\sum_{d_i\mid j,\ j\le P}e(l\log j)$ is
+\[
+        d_i^{-1}\int_0^P e(l\log x)\,dx + O((1+|l|)\log P)
+\]
+by integration over the successive cells, bounding the first cell
+trivially. The integral is $O(P/(1+|l|))$, hence $X\ll\epsilon P$
+by Fourier inversion against the interval, whose coefficients
+are $O(\min(\epsilon/P^2,1/|l|))$. Up to $|l|\le P^{.2}$ this
+comparison costs $O(P^{.4}\log P)$ in all, and the continuous
+tail is $O(P^{.6})$.
+
+To bound the discrete tail note
+\[
+        \sum_{1\le l\le L}|S_1(l) S_2(l)|^2
+                      \le (L+P^2) P^{2+o(1)}.
+\]
+Indeed distinct logs of products modulo one are $1/(2P^2)$-separated
+by the comparison in \S3 even allowing even factors, and each
+occurs with multiplicity at most $P^{o(1)}$ (possible powers of two
+and the divisor bound). Expand the square; the geometric sum costs
+at most $L$ on the diagonal, and the sum of reciprocal distances
+from each point to the others is $O(P^2\log P)$. Now by Parseval
+the second moment of the discrete tail up to $P^{2.2}$ is
+$O(P^{1.82+o(1)})$, summing dyadic bands with Lemma~\ref{char}
+on the third factor. Above $P^{2.2}$ use $|S_3|\le P$ and the
+$O(1/|l|)$ coefficient bound to get $O(P^{1.8+o(1)})$.
+In both cases Chebyshev with threshold $P^{.97}$ and the union over
+the $d_i$ give the claimed exceptional measure.
+\end{proof}
+
+For the old entries with $p^h\le P^{.01}$ or $2^h\le P^{.01}$ the
+lemma applies directly. In the prime case the density of $R$ of
+\S4 with respect to uniform is bounded by $p^{h+\kappa}$.
+In the circle case $r=r_j-\alpha_\T\bmod1$ has density bounded
+by $O(j2^h)$ using the partition in \S3. The resulting exceptional
+probabilities remain summable over dyadic $N$ and all old indices.
+Thus almost surely the three-factor bound holds for these entries
+eventually.
+
+\section{The remaining old entries: a conditional first moment}
+
+Suppose $p^h>P^{.01}$ or $2^h>P^{.01}$, still with the index old.
+Condition on all the shifts. The auxiliary precision $H_{v,j}$ now
+suffices to read $a_j\bmod p^t$, or to determine $r_j$ up to $P^{-5}$.
+For each such $j$ count the large-prime triples of \S4, with $z\nmid xy$,
+by the first test of \eqref{modular} with $R=g^{a'_{p,j}-\alpha_p}$
+or by the second with $r=r'_j-\alpha_\T$ and $5\epsilon$ in place
+of $4\epsilon$. These counts dominate the actual collisions and are
+conditionally independent over $j$ at the coordinate in question.
+We claim that each has conditional expectation
+\begin{equation}\label{third}
+                       \ll \epsilon P/(\log P)^3 ,
+\end{equation}
+uniformly in the shifts. Constants in this estimate do not depend
+on $\epsilon$.
+
+\subsection{Prime coordinate: thin strips}
+
+Write $q=q_j\ll(\log P)^3$, $Q=p^{h+\kappa}$ and $W=P^2/Q$.
+The uniform lift of $q\bmod Q$ gives probability $Q/D\le\epsilon/W$
+to a triple satisfying
+\[
+            xy=Qw+qz,\qquad 1\le w\le W,
+\]
+and zero to any other triple, since $xy>qz$.
+In the above ranges we necessarily have $Qw\gg P^2/(\log P)^8$,
+and $q\nmid w$. For each such $w$ put $L=\max(P/(\log P)^4,Qw/P)$
+and keep positive integers satisfying
+\[
+       L\le x\le P,\qquad Qw/x< y\le(Qw+qP)/x,\qquad
+       xy\equiv Qw\pmod q.
+\]
+We need the count on any pair of residues $x,y\bmod b=qd$ compatible
+with the congruence, $d\le P^{.002}$. It is
+\begin{equation}\label{hyperbola}
+          \frac{qP}{b^2}\ln(P/L)+O(P^{.95}).
+\end{equation}
+Indeed the interval lengths divided by $b$ sum to this main term
+up to a polylogarithmic error. For endpoint errors it suffices to
+sum a fractional part minus its mean along
+\[
+       \frac{C/(x_0+bj)-y_0}{b},\qquad
+       C=Qw\ \text{or}\ Qw+qP.
+\]
+For each $1\le l\le P^{.1}$ the corresponding exponential sum
+with multiplier $l$ is $O(P^{.62})$: the second derivative on
+each dyadic $x$-range is comparable to $l C b/x^3$; use
+\eqref{second}. Thus interval discrepancy is $O(P^{.95})$ by
+the proof of Lemma~\ref{freq} with Fej\'er order $P^{.1}$ and
+enlargement $P^{-.05}$. Integrating the interval estimates handles
+the fractional parts, proving \eqref{hyperbola}.
+
+Sieve $xyz$ with $z=(xy-Qw)/q$. For squarefree $d\le P^{.002}$
+outside $B=6pq w$, the $q-1$ admissible residue pairs modulo $q$
+combine freely with those modulo $d$. For each $\ell\mid d$ the
+forbidden pairs modulo $\ell$ have $x=0$, $y=0$ or $xy=Qw$;
+their proportion is
+\[
+              g(\ell)=(3\ell-2)/\ell^2\ge1-(1-1/\ell)^3.
+\]
+Consequently \eqref{hyperbola}, summed over the residues, gives
+the hypothesis of Lemma~\ref{sieve} with $r=3$,
+$X\le P\ln(W/w)$ and the stated $g$, taking the full main term
+before imposing $d\mid xyz$. The loss from $6pq$ is bounded.
+By \eqref{mean} and partial summation, the sum over $w$ is
+$O(WP/(\log P)^3)$, including errors. This gives \eqref{third}.
+
+\subsection{Circle coordinate: modular hyperbolas}
+
+Again write $q=q_j$. For any fixed triple, the probability in the
+circle test is $O(\epsilon 2^h/P^2)$. As in \S4 let
+$s=\lfloor\alpha_\T+\log q\rfloor$ and
+$A_0=2^{k-s}q\asymp 2^k=\rho P$, where
+$(\log P)^{-9}\le\rho\le(\log P)^5$.
+Then $m=xy=A_0 z+w$, with
+\[
+         1\le |w|\ll P^2 2^{-h}\min(1,\rho).
+\]
+Indeed $w\ne0$ since $z\nmid m$, and $xy/(A_0z)=1+O(2^{-h})$
+since the index is old and the sampled point is in the prescribed
+cell. We have $(w,A_0)=1$, and $xy\ll P^2\min(1,\rho)$.
+By symmetry it is enough to sieve in the rectangle
+\[
+      1\le x\le U=\min(P,C P\sqrt{\rho}),\qquad 1\le y\le P,
+                \qquad xy\equiv w\pmod {A_0}
+\]
+for a sufficiently large absolute $C$. The third variable is
+$z=(xy-w)/A_0$.
+
+For any residues $x,y\bmod d$, $d\le P^{.002}$ prime to $A_0$,
+the rectangle count with the displayed congruence is
+\begin{equation}\label{kl}
+             \frac{\ph(A_0) UP}{A_0^2 d^2}+O(P^{.7}).
+\end{equation}
+Here are details to avoid needing a general Kloosterman sum theorem.
+Put $a=k-s$. For two frequencies $r_1,r_2$ the complete sum over
+$xy\equiv w\bmod 2^a$ of
+$e((r_1x+r_2 y)/2^a)$ has modulus
+\[
+               O(2^{a/2}(r_1,r_2,2^a)^{1/2}).
+\]
+Remove the common power of two by reduction (each solution has that
+many lifts), and suppose one frequency odd. As in Lemma~\ref{char},
+write $x=x_0+2^{\lceil a/2\rceil}j$ and sum over $j$. This
+requires $r_1x_0^2=r_2 w\bmod 2^{\lfloor a/2\rfloor}$, leaving
+only boundedly many possibilities for $x_0$; bounded $a$ is
+immediate. By the Chinese remainder theorem, the estimate modulo
+$A_0$ costs at most an additional factor $q$.
+
+Complete the two intervals in the progression parameters, each of
+length at most $P$, to period $A_0$. Their normalized Fourier
+coefficients are $O(P/A_0+1)$ at zero and $O(1/|r_i|)$ for
+nonzero centered frequencies; the frequencies in the complete sum
+are both multiplied by the unit $d^{-1}$, preserving the gcd.
+The zero pair gives the main term in \eqref{kl} up to
+$O((P+1)/A_0+1)$. For the other pairs bound the square root of
+the gcd by the sum of $2^{t/2}$ over $t\le a$ with $2^t$
+dividing both frequencies. At least one nonzero frequency then
+saves $2^{-t}$ in the harmonic sum, giving a total error of
+$O(2^{a/2}q(P/A_0+1+\log A_0)^2)=O(P^{.7})$.
+
+Now apply Lemma~\ref{sieve} exactly as for \eqref{hyperbola}, with
+$B=6q w$, $X=\ph(A_0)UP/A_0^2$ and $Qw$ replaced by $w$ in the
+forbidden pairs. This costs at most
+\[
+       O\left(\frac{P\min(1,\sqrt\rho)}{\rho(\log P)^3}
+             \prod_{\ell\mid w}(1-1/\ell)^{-3}+P^{.99}\right)
+\]
+for each $w$. By \eqref{mean}, summing and multiplying by the
+probability bound for each triple gives
+\[
+                  \ll \frac{\epsilon P}{(\log P)^3}
+                           \min(\sqrt\rho,1/\rho)
+\]
+per $k$, absorbing the error since $\rho$ is between fixed powers
+of $\log P$. This is summable over the geometric progression in
+$\rho$, proving \eqref{third}.
+
+\section{A common deletion}
+
+For the indices of \S6 truncate the independent dominating counts
+at $B_0=C P/(\log P)^2$, with $C$ large enough for the cap
+\eqref{target}, including both orderings. The truncated counts
+still dominate all the actual large-prime collisions almost surely
+for all sufficiently large dyadic $N$, by \S4. Their sum $S$ has
+conditional mean bounded by $A=C_v\epsilon P/\log P$ for a
+coordinate-dependent constant $C_v$, by \eqref{third}. Since
+$e^u\le1+(e-1)u$ on $[0,1]$, now using $e$ for Euler's number,
+\[
+       \Pr(S\ge 3A\mid\text{shifts})\le
+                          \exp(-(4-e) A/B_0).
+\]
+For fixed $\epsilon$ this is summable over dyadic $N$. With
+\S5 and the small-prime and multiple-old-entry errors in \S4,
+for each fixed coordinate $v$ the number of collisions to be dealt
+with at level $N$, after cancellation, is at most
+\[
+                    C_v'\epsilon N+o_{v,\epsilon}(N)
+\]
+eventually almost surely. Here $C_v'$ is independent of $\epsilon$.
+Choose positive numbers $\eta_v$ summing to less than $1/8$, and for
+each coordinate fix $\epsilon_v$ sufficiently small that the displayed
+bound is eventually $\le\eta_v N$. With probability one all these
+conclusions hold, each from its own starting level. Fix one such
+realization and take those starting levels tending to infinity.
+
+At each dyadic $N$, for each coordinate already started, delete the
+largest remaining index of every collision counted there, using the
+original lists and cancelling common terms before naming that index.
+Every deletion at this stage is in $(N/2,N]$, and there are fewer than
+$N/8$ deletions. Thus the $n$-th surviving index is at most $2n$ in the original order.
+Sort the survivors by increasing $a_j$. This reorders only within a
+fixed $\lceil\sqrt j\rceil$ band, so the first $n$ terms now have
+original indices at most $\lceil\sqrt{2n}\rceil^2\le 8n$.
+For any one coordinate, indices before its start form a finite list
+with no exact collisions, hence a positive minimum gap for the pair
+sums and for the singles. For any comparison among survivors, apply
+the test at the dyadic shell of the largest uncancelled index, or use
+this finite initial bound. In the prime case, failure of equality
+modulo $p^t$ gives distance at least $p^{1-t}>\epsilon_v/P^2$.
+The dyadic shell used for an $n$-term comparison has $N\le16n$.
+Since the retained integers still have $O(\sqrt n)$ bits, this proves
+Theorem~\ref{main} after reindexing.
+
+\begin{thebibliography}{9}
+\bibitem{CR} J. Cilleruelo and I. Z. Ruzsa,
+\href{https://acta.bibl.u-szeged.hu/16046/}{Real and $p$-adic Sidon sequences},
+\emph{Acta Sci. Math. (Szeged)} \textbf{70} (2004), 505--510.
+\end{thebibliography}
+\end{document}
