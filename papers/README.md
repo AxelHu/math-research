@@ -26,6 +26,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 146 | [A star obstruction and rational curves on a Fermat sextic](sextic-trees/) | [PDF](sextic-trees/paper.pdf) · [TeX](sextic-trees/paper.tex) · [Lean](../formal/SexticTrees.lean) |
 | 148 | [Sections of the Fermat sextic and septic in degrees twelve and thirteen](septic-sections/) | [PDF](septic-sections/paper.pdf) · [TeX](septic-sections/paper.tex) · [Lean](../formal/SepticSections.lean) |
 | 150 | [Wild stars on the Fermat quintic](quintic-zooms/) | [PDF](quintic-zooms/paper.pdf) · [TeX](quintic-zooms/paper.tex) · [Lean](../formal/QuinticZooms.lean) |
+| 152 | [Two paths on the Fermat quintic](thirteen-directions/) | [PDF](thirteen-directions/paper.pdf) · [TeX](thirteen-directions/paper.tex) · [Lean](../formal/ThirteenDirections.lean) |
 
 ## Algebra, tensors and finite fields
 

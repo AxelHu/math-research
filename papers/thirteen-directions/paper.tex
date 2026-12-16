@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hmargin=24mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Two paths on the Fermat quintic},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pa}{p_{\mathrm a}}
+\newcommand{\F}{\mathbb F}
+\title{\vspace{-11mm}Two paths on the Fermat quintic}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}\maketitle\vspace{-7mm}
+\begin{abstract}
+We exclude degree thirteen for rational curves defined over the
+rationals on the Fermat quintic surface. One difficulty is that
+even after changing scales at two star centers and their common
+line, the resulting curves can themselves be rational. We find
+two components of multiplicity one and follow nonzero residues on
+the annulus between their charts. Two distinct paths between the
+components would be needed, which is impossible for a degeneration
+of a rational curve. The proof also involves a finite search, for
+which we give code, including an acceleration of the Frobenius
+test by interpolation on a space of adjoints.
+\end{abstract}
+
+\section{Introduction}
+Consider the surface
+\[
+ S:\qquad F=x^5+y^5+z^5+w^5=0\qquad\text{in }\PP^3_{\Q}.
+\]
+Let $L_0,L_1,L_2$ be the lines pairing $x$ with $y,z,w$
+respectively, using opposite coordinates in each of the two
+pairs. The plane $W=x+y+z+w=0$ cuts out these three lines and the
+conic $Q_*$ given there by $x^2+y^2+z^2+w^2=0$.
+\begin{thm}\label{main}
+There is no geometrically integral curve on $S$ defined over $\Q$
+of degree thirteen and geometric genus zero.
+\end{thm}
+Thus, through degree thirteen, the only such genus-zero curves
+are the three lines and $Q_*$, by \cite{QT,WZ}. We do not require
+the normalization to be given with a rational point.
+
+The proof continues the specialization approach of \cite{WZ}.
+There, in the last cases, a change of scale gives a component of
+positive genus. Here the analogous computation at the common line
+leaves a component which can be rational. We retain the information
+about \emph{how} it meets the components seen at another scale.
+The last two sections, independent of the size of the search, treat
+this issue.
+
+\begin{cor}
+Suppose $S(\Q)$ is not Zariski dense. For positive integers
+$a,b,c,d\le B$ with $\{a,b\}\ne\{c,d\}$, the number of ordered
+primitive solutions to
+\[
+                          a^5+b^5=c^5+d^5
+\]
+is $O(B^{1/7})$. Counting all solutions with the same restrictions
+except primitivity gives $c_5 B+O(B^{1/7})$, $c_5\ge0$.
+A subset of the primes omitting only $O(B^{1/7})$ primes through
+$B$ has Sidon fifth powers.
+\end{cor}
+\begin{proof}
+Only finitely many curves need be considered. Apart from finitely
+many points we need only geometrically integral curves over $\Q$,
+by intersecting distinct conjugates. In positive genus we have at
+most a power of $\log(2B)$ points by Faltings and Mordell--Weil
+with height comparison. On a genus-zero normalization with a
+rational point the projective height pulls back to within fixed
+factors of the degree-th power of height on $\PP^1$. The four
+exceptions above give no points $[a:b:-c:-d]$ of interest; the
+remaining degrees are at least fourteen. This gives the primitive
+estimate. Sum $\lfloor B/h\rfloor$ for primitive tuples of maximum
+$h\le B$ and use the $O(B^{-6/7})$ tail of $\sum 1/h$.
+For primes delete the largest prime in every nontrivial tuple;
+such a tuple must be primitive.
+\end{proof}
+By \cite[final corollary]{SS}, assuming truncated Vojta for rational
+points on curves and surfaces as there, all three statements hold
+jointly over every integer exponent $n\ge5$, counting the exponent
+in each tuple and using a single subset of the primes. Neither the
+existence of nontrivial solutions nor finiteness of the primitive
+ones is settled by these bounds.
+
+\section{Presentations and specialization}
+Suppose $C$ is a putative curve in Theorem~\ref{main}, and write $H$
+for the hyperplane class. Number the coordinates from zero. Use
+the three partitions $01|23,02|13,03|12$, indexed by $i=0,1,2$.
+A standard line of family $i$, with ratios $-\zeta^a,-\zeta^b$ in the
+two pairs in the order indicated, has label $25i+5a+b$ for a fixed
+primitive fifth root $\zeta$ and $a,b\in\{0,\ldots,4\}$.
+
+We briefly specify the enumeration from \cite[Section~2]{QT}
+and \cite[Section~2]{WZ}, now for degree $d=13$. Form the matrix
+$M$ of the 75 lines: diagonal $-3$, off diagonal one for meeting
+and zero otherwise. Within a family lines meet if they share one
+index; between families they meet if they are in one of the 125
+translates of $W=0$ by fifth-root scalings. List contacts with
+$C$ in family $i$ by
+\[
+ d-4t_i,\quad t_i,\quad m_{i1},\ m_{i2},\ m_{i3},\ m_{i4},
+\]
+at the origin, on the punctured axes and on the slopes $b/a$.
+Require entries in $[0,d)$, $\sum_r m_{ir}=d-t_i$ and
+$m_{i2}\equiv m_{i3}\pmod5$. For $i\ne j$ the slope
+$r_{ij}=\pm1$ whose lines meet $L_j$ satisfies
+$m_{i,r_{ij}}+m_{j,r_{ji}}=t_i+t_j$. Require the contacts of
+the three lines in each of the 125 planes to sum to at most $d$.
+
+For the full vector $v$ of 75 contacts require $v\in M\Z^{75}$,
+tested as in \cite{WZ} by rational span and Hermite normal form
+on independent rows. For $Mu=v$ require
+$g=1+(d+v^\top u)/2\ge0$; this is the arithmetic genus. Keep the
+least 18 entries under coordinate permutations in lexicographic
+order, and sort the resulting lists by $g$, then lexicographically.
+There are 36 lists $j=0,\ldots,35$. For each, \texttt{classes.txt}
+presents the class as $kH$ minus a multiset of standard lines,
+verified on all 75 contacts in \texttt{lattice.py}. Equality of
+contacts suffices by the line lattice theorem as used in \cite{QT}.
+The code and the finite checks specified here are part of the proof.
+
+In the last three rows use the following presentations:
+\[
+\begin{array}{c|c|c}
+j &[C]& \Delta_j \\\hline
+33&3H-2L_1 & (x-y+z-w)^2\\
+34&3H-L_1-L_2 & (x-y+z-w)(x-y-z+w)\\
+35&3H-Q_* & (x+y-z-w)^2+(x-y+z-w)^2+(x-y-z+w)^2.
+\end{array}
+\]
+Indeed in row 35 the multiset in the file completes to three
+plane sections on adding the three central lines.
+For rows 34 and 35 the cubic cutting out $C$ plus the designated
+part has precisely the form
+\[
+                 G=WQ+\Delta_j\ell
+\]
+for a quadric $Q$ and a linear form $\ell$ in
+$x+y-z-w,x-y+z-w,x-y-z+w$. This follows on restricting to $W=0$.
+For row 33 we simply impose the double line condition in the
+ordinary projective search.
+
+For all rows the complete divisor is cut out by a polynomial $G$,
+by surjectivity of restriction from projective space. Reduce the
+exponent of $x$ below five using $F$ and specialize the coefficients
+after scaling to be integral and primitive. The prescribed part is
+Galois invariant except for rows 4 and 8. Thus $G$ can be taken
+over $\Q$ except in these rows, where it may be taken over
+$\Q(\zeta)$: the divisor determines its section up to scalar.
+For the two exceptions we use a place over 11 with $\zeta$ reducing
+to $-2$, so the residue field is still prime.
+
+We recall from \cite[Section~3]{WZ} the consequences of
+specialization. On the special fiber let $Y$ be the complete
+intersection and $C_0$ the divisor left on subtracting the
+prescribed part. This is the specialization of $C$ by flatness
+and additivity of cycles. After finite extension the normalization
+map extends to a regular semistable model with special fiber a
+tree of rational curves, by properness of stable maps and resolution
+of the nodes of the total space. Specialization commutes with proper
+pushforward. Thus all geometric components of $Y$, including the
+prescribed curves, must have rational normalization.
+
+\input{tests}
+\input{cycles}
+\input{scales}
+\input{paths}
+\begin{thebibliography}{9}
+\bibitem{QT} AxelHu, with Dot, \emph{Rational trees on a Fermat quintic},
+\href{https://github.com/AxelHu/math-research/tree/6a2903403a899ebcbd2fbb03fcc6b2e9fac81e6b/papers/quintic-trees}{preprint}, 2026.
+\bibitem{ST} AxelHu, with Dot, \emph{A star obstruction and rational curves on a Fermat sextic},
+\href{https://github.com/AxelHu/math-research/tree/a8691bf9a1e3901b4d14abe061c5fd51b959293b/papers/sextic-trees}{preprint}, 2026.
+\bibitem{SS} AxelHu, with Dot, \emph{Sections of the Fermat sextic and septic in degrees twelve and thirteen},
+\href{https://github.com/AxelHu/math-research/tree/4f39ee8a3aed631ae149b082e70564c4d115a290/papers/septic-sections}{preprint}, 2026.
+\bibitem{WZ} AxelHu, with Dot, \emph{Wild stars on the Fermat quintic},
+\href{https://github.com/AxelHu/math-research/tree/d425a111034d523581fac12701759c42a4a53185/papers/quintic-zooms}{preprint}, 2026.
+\end{thebibliography}
+\end{document}
