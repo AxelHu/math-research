@@ -15,3 +15,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [134](../papers/sidon-transfer/) | [`SidonTransfer`](SidonTransfer.lean) | [single file](SidonTransfer.lean) | — | — |
 | [136](../papers/prime-switching/) | [`PrimeSwitching`](PrimeSwitching.lean) | [single file](PrimeSwitching.lean) | — | — |
 | [138](../papers/quadratic-progressions/) | [`QuadraticProgressions`](QuadraticProgressions.lean) | [single file](QuadraticProgressions.lean) | — | — |
+| [140](../papers/prime-fermat/) | [`PrimeFermat`](PrimeFermat.lean) | [single file](PrimeFermat.lean) | — | — |
+| [142](../papers/sextic-contacts/) | [`SexticContacts`](SexticContacts.lean) | [single file](SexticContacts.lean) | — | [140](../papers/prime-fermat/) |

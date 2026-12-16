@@ -16,6 +16,8 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 134 | [Transferring infinite Sidon sets into the primes and other large sets](sidon-transfer/) | [PDF](sidon-transfer/paper.pdf) · [TeX](sidon-transfer/paper.tex) · [Lean](../formal/SidonTransfer.lean) |
 | 136 | [Prime switching and a counting form of Vojta's inequality on surfaces](prime-switching/) | [PDF](prime-switching/paper.pdf) · [TeX](prime-switching/paper.tex) · [Lean](../formal/PrimeSwitching.lean) |
 | 138 | [Sidon progressions inside fourth powers of quadratic values](quadratic-progressions/) | [PDF](quadratic-progressions/paper.pdf) · [TeX](quadratic-progressions/paper.tex) · [Lean](../formal/QuadraticProgressions.lean) |
+| 140 | [Degree bands for curves on prime Fermat surfaces](prime-fermat/) | [PDF](prime-fermat/paper.pdf) · [TeX](prime-fermat/paper.tex) · [Lean](../formal/PrimeFermat.lean) |
+| 142 | [The low-degree curves on a Fermat sextic and equal sums of higher powers](sextic-contacts/) | [PDF](sextic-contacts/paper.pdf) · [TeX](sextic-contacts/paper.tex) · [Lean](../formal/SexticContacts.lean) |
 
 ## Algebra, tensors and finite fields
 
