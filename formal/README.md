@@ -8,3 +8,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 
 | No. | Entry point | Source | Imports | Cites |
 | ---: | --- | --- | --- | --- |
+| [129](../papers/sidon-sextics/) | [`SidonSextics`](SidonSextics.lean) | [9 modules](SidonSextics/) | — | — |
