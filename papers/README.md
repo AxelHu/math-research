@@ -29,6 +29,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 150 | [Wild stars on the Fermat quintic](quintic-zooms/) | [PDF](quintic-zooms/paper.pdf) · [TeX](quintic-zooms/paper.tex) · [Lean](../formal/QuinticZooms.lean) |
 | 152 | [Two paths on the Fermat quintic](thirteen-directions/) | [PDF](thirteen-directions/paper.pdf) · [TeX](thirteen-directions/paper.tex) · [Lean](../formal/ThirteenDirections.lean) |
 | 154 | [Eight planes and the reduction of the Fermat septic](eight-planes/) | [PDF](eight-planes/paper.pdf) · [TeX](eight-planes/paper.tex) · [Lean](../formal/EightPlanes.lean) |
+| 156 | [Quadric sections and two gaps on the Fermat septic](septic-quadrics/) | [PDF](septic-quadrics/paper.pdf) · [TeX](septic-quadrics/paper.tex) · [Lean](../formal/SepticQuadrics.lean) |
 
 ## Algebra, tensors and finite fields
 
