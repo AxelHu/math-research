@@ -18,3 +18,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [140](../papers/prime-fermat/) | [`PrimeFermat`](PrimeFermat.lean) | [single file](PrimeFermat.lean) | — | — |
 | [142](../papers/sextic-contacts/) | [`SexticContacts`](SexticContacts.lean) | [single file](SexticContacts.lean) | — | [140](../papers/prime-fermat/) |
 | [144](../papers/quintic-trees/) | [`QuinticTrees`](QuinticTrees.lean) | [single file](QuinticTrees.lean) | — | — |
+| [146](../papers/sextic-trees/) | [`SexticTrees`](SexticTrees.lean) | [single file](SexticTrees.lean) | — | — |
