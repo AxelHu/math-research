@@ -50,3 +50,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 151 | [Linear and real analytic images of self-similar measures](orbit-images/) | [PDF](orbit-images/paper.pdf) · [TeX](orbit-images/paper.tex) · [Lean](../formal/OrbitImages.lean) |
 | 153 | [Null projections and singular projections with interior](gaussian-pins/) | [PDF](gaussian-pins/paper.pdf) · [TeX](gaussian-pins/paper.tex) · [Lean](../formal/GaussianPins.lean) |
 | 162 | [Absolute continuity of arithmetic products of self-similar measures](multiplicative-convolutions/) | [PDF](multiplicative-convolutions/paper.pdf) · [TeX](multiplicative-convolutions/paper.tex) · [Lean](../formal/MultiplicativeConvolutions.lean) |
+| 164 | [Analytic images of products of self-similar measures](resonant-clocks/) | [PDF](resonant-clocks/paper.pdf) · [TeX](resonant-clocks/paper.tex) · [Lean](../formal/ResonantClocks.lean) |
