@@ -36,3 +36,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [156](../papers/septic-quadrics/) | [`SepticQuadrics`](SepticQuadrics.lean) | [single file](SepticQuadrics.lean) | — | — |
 | [158](../papers/semifield-markers/) | [`SemifieldMarkers`](SemifieldMarkers.lean) | [single file](SemifieldMarkers.lean) | — | [132](../papers/reciprocal-projections/) |
 | [160](../papers/trace-directions/) | [`TraceDirections`](TraceDirections.lean) | [single file](TraceDirections.lean) | — | [158](../papers/semifield-markers/) |
+| [162](../papers/multiplicative-convolutions/) | [`MultiplicativeConvolutions`](MultiplicativeConvolutions.lean) | [8 modules](MultiplicativeConvolutions/) | [OrbitImages](OrbitImages.lean) | [151](../papers/orbit-images/) |

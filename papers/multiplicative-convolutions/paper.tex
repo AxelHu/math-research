@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Absolute continuity of arithmetic products of self-similar measures},pdfauthor={AxelHu, with Dot}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\cH}{\mathrm H}
+\newcommand{\cI}{\mathrm I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\dd}{\dim_{\mathrm H}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Cal}{\mathcal C}
+\newcommand{\Om}{\Omega}
+\title{\vspace{-10mm}Absolute continuity of arithmetic products\\ of self-similar measures}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+For independent real self-similar random variables, none identically zero, the product has an absolutely continuous distribution if the sum of their Hausdorff dimensions exceeds one. In particular the arithmetic product of real self-similar sets has positive length under the corresponding dimension condition, excluding a factor $\{0\}$. This answers two conjectures of Banaji and Yu. More generally we prove absolute continuity for vector-valued real analytic observations satisfying a maximal-rank condition on every subspace. There are no separation, homogeneity or arithmetic hypotheses. We condition on contraction data, reserving independent sparse translations for Fourier decay. An exchange argument on several renewal clocks proves that almost every differential retains full entropy on the remaining random measures. We then sum the localized estimates in $L^1$.
+\end{abstract}
+
+\section{Introduction}
+A self-similar probability on the line is the law of the limit of independent compositions of maps $x\mapsto b_a+\rho_a x$, on a finite alphabet with positive probabilities and $0<|\rho_a|<1$. Letters are composed in written order, with the rightmost acting first. We allow arbitrary overlaps, including exact coincidences. We use natural logarithms, Shannon entropy $\cH$, mutual information $\cI$ and the coordinatewise grid $[x]_t=\floor{e^t x}$, with $[x]=[x]_0$. Put
+\[
+        s(\nu)=\liminf_{t\to\infty} t^{-1}\cH([Z]_t),
+                 \qquad Z\sim\nu.
+\]
+For self-similar probabilities this is the almost sure local dimension by exact dimensionality \cite{FH}. Indeed grid and ball exponents agree almost surely along dyadic scales: the probability that the mass of neighboring cells exceeds the mass of the occupied cell by a factor $2^{\eps n}$ is $O(2^{-\eps n})$. Grid information divided by depth is uniformly integrable on bounded supports by counting cells. Bounded changes of depth cost bounded entropy. The proof below works directly with $s$.
+
+\begin{thm}[Arithmetic products]\label{products}
+Let $X_1,\ldots,X_k$ be independent with real self-similar laws $\mu_i$. Suppose no $X_i$ is identically zero and
+\[
+                          \sum_i s(\mu_i)>1.
+\]
+Then $\prod_i X_i$ has an absolutely continuous distribution. If $E_i$ are real self-similar sets, none equal to $\{0\}$, and $\sum_i\dd E_i>1$, then
+$\{\prod_i x_i:x_i\in E_i\}$ has positive Lebesgue measure.
+\end{thm}
+
+These statements give Conjectures 4.6 and 4.5, respectively, of Banaji and Yu \cite{BY}, with the necessary zero-singleton proviso for the set statement. In their measure question the supports are positive and the exponents are correlation dimensions: these do not exceed $s$, by Jensen's inequality and
+$\sum_j\pr([X_i]_t=j)^2\le\pr(|X_i-X_i'|\le e^{-t})$ for independent copies. Their quantitative Fourier estimates give sufficient conditions for positive measure, for instance above a dimension threshold of $0.765\ldots$ for two copies of the same set. The positive length assertion here does not claim nonempty interior.
+
+Here is the more general result. Let $\mu=\prod_{i=1}^k\mu_i$, where the $\mu_i$ are non-point real self-similar probabilities, and write $E=\R^k$, $X=\supp\mu$.
+Let $\Om\subset E$ be connected open meeting $X$, $1\le r<k$, and $F:\Om\to\R^r$ real analytic. The hypothesis is
+\begin{equation}\label{rank}
+ \max_{x\in\Om}\rk(dF_x|_V)=\min(r,\dim V)
+                         \qquad\text{for every linear subspace }V\le E .
+\end{equation}
+
+\begin{thm}\label{main}
+Under \eqref{rank}, if $\sum_i s(\mu_i)>r$ then $F_*(\mu|_\Om)$ is absolutely continuous. Up to null codes one can partition the addresses mapping into $\Om$ into countably many product cylinders, on each of which the image law has a density in $L^{1+\eta}$ for some $\eta>0$ depending on the cylinder.
+\end{thm}
+
+For $r=1$, condition \eqref{rank} just says the gradients span $E$.
+For multiplication it holds since the partial derivatives are distinct monomials. Discarding nonzero constant factors proves the measure assertion of Theorem~\ref{products}. For the set assertion one can choose self-similar probabilities on the sets with $s$ as close to their dimensions as desired. Indeed for large $t$ choose a maximal $e^{-t}$-separated subset of a non-singleton attractor, of cardinality $N_t$. Choose words realizing these points and stop when the contraction first drops to $e^{-t-C}$ or less, with fixed $C$ large. The resulting cylinders have diameter at most $e^{-t}/4$, and contractions at least $e^{-t-O(1)}$. For the uniform law on the subsystem the first $j$ words can be read from the grid at depth $j(t+O(1))$ by separation, giving $s\ge\log N_t/(t+O(1))$. Since $\liminf t^{-1}\log N_t\ge\dd E_i$, the assertion follows.
+
+\begin{cor}\label{examples}
+If $\sum_i s(\mu_i)>1$, distance to \emph{every} fixed center pushes $\mu$ to an absolutely continuous law. If $\sum_i s(\mu_i)>k-1$, the same holds for radial projection from every center, relative to surface measure. More generally if $A$ is an $r\times k$ matrix with every $r$ columns independent and $\sum_i s(\mu_i)>r$, then the joint law of
+\[
+                   A\big((X_i-c_i)^2\big)_{i=1}^k
+\]
+is absolutely continuous for every $c\in E$.
+\end{cor}
+\begin{proof}
+For the last assertion apply Cauchy--Binet to the restriction to an arbitrary $r$-plane. Some minor of a frame is nonzero; its monomial in the factors $x_i-c_i$ has nonzero coefficient. This suffices for \eqref{rank} by extending smaller subspaces and restricting bigger ones. Taking a square root gives the distance assertion since squaring is locally Lipschitz on the target. For directions use affine charts with nonvanishing denominator, on half-spaces. The kernel of the differential is the ray direction, which is not confined to any proper subspace on an open set. Points are null, also a consequence of Lemma~\ref{sublevel} below.
+\end{proof}
+
+\paragraph{Method.}
+We separate out independent translations in each coordinate, conditional on a sequence of finite labels specifying the signed contractions. This combines the sparse convolution method of Shmerkin and Solomyak \cite{SS} with a conditional form of the exchange method from the exact overlaps problem \cite{KK,O,EO}. The sparse part has few large Fourier coefficients by an Erd\H os--Kahane argument. What matters for the rest is not just full dimension of a nonlinear image, but a lower entropy estimate on the random \emph{linear} images obtained at typical base points, with all labels given. We adapt the moving-observer and common-subspace arguments of \cite{OP} to independent clocks with arbitrary relations, giving the details here. The entropy estimate yields a one-scale mass bound after an exponentially small deletion. A frequency-band estimate summed in $L^1$ over cylinders then suffices, even with very small deletion exponents.
+Related localization using $L^1$ Littlewood--Paley norms is central to Algom, Rodriguez Hertz and Wang \cite{ARHW}. Their convolution theorem involves nonlinearity of the underlying dynamics. Here even when taking logarithms to convert multiplication to addition, the transformed systems on positive intervals are smoothly conjugate to similarities; instead we exploit variation of the observer.
+See also Jin and Sahlsten \cite{JS1,JS2} for $L^1$ smoothing methods for linear projections under rotation or Diophantine conditions.
+Section~\ref{weights} weakens the rank condition and gives a finite set of dimension inequalities for joint arithmetic monomials, sharp away from equality.
+
+\section{Independent clocks with revealed labels}\label{clocks}
+We first work in a model independent of $F$. On each arm $1\le i\le k$ take independent identically distributed letters in a finite alphabet $\A_i$, independently across arms. The letters specify similarities $x\mapsto b_{ia}+\rho_{ia}x$ as above, and each carries a finite label which determines $\rho_{ia}$, including its sign. Let $\Cal$ be the entire array of labels, called the calendar. Given $\Cal$, letters remain independent, with the corresponding conditional laws. Denote the coded vector by $U$ and its law given $\Cal=\omega$ by $\nu_\omega$. No nondegeneracy is required for these laws. All coding takes place in a fixed bounded region.
+
+Write $\ell_{ia}=-\log|\rho_{ia}|$, $\ell_i^+=\max_a\ell_{ia}$ and $\ell_-,\ell_+$ for the common minimum and maximum over all arms. For a word on one arm let $\ell_w,\rho_w,b_w$ be its duration (sum of durations), signed ratio and translation. For a tuple $w$ use $b_w$ for the vector of translations.
+
+\subsection{States and equilibrium}
+In $\R^k\times\{\pm1\}^k$ take the closed subgroup generated by the diagonal time translations $(t{\bf1},+)$ and the individual increments $(\ell_{ia},\operatorname{sgn}\rho_{ia})$ acting on their own coordinate only. Identify $(d,\theta)$ with
+$C=\diag(\theta_i e^{-d_i})$. Our compact state space $\mathcal S$ is the closure in this group of the states with $0\le d_i<\ell_i^+$. Starting at $C$, at time $t\ge0$ use on each arm the shortest prefix satisfying $d_i+\ell_{w_i}\ge t$, possibly empty. Denote the tuple by $W_t$ and the new state by
+\[
+                 C_t=e^t C\diag(\rho_{w_i}).
+\]
+It belongs to $\mathcal S$, and is known from $C$ and $\Cal$. With the unused tails $U'$ one has
+\begin{equation}\label{stop}
+                    CU=C b_{W_t}+e^{-t} C_t U'.
+\end{equation}
+The unused arrays are fresh independently of the stopped prefixes (prior to conditioning on their future labels). Parsing successive time intervals gives the same prefixes as stopping once at their total time. In particular $P_t f(C)=\E f(C_t)$ is a Markov semigroup.
+
+\begin{lem}\label{clock}
+There is a stationary probability $m$ on $\mathcal S$ such that for continuous $f$
+\[
+             T^{-1}\int_0^T P_t f(C)\,dt\ \longrightarrow\ \int f\,dm
+\]
+uniformly in $C$.
+\end{lem}
+\begin{proof}
+Restrict Haar measure of the closed subgroup to $d_i\ge0$ and weight by
+$\prod_i q_i(d_i)$ where $q_i(d)=\pr(\ell_{ia}>d)$. Normalize to a probability. The weight has bounded support, positive on a relative open set by diagonal translation. Hyperplanes of any fixed delay are null by the same translations.
+
+Here is a direct invariance check. For each possible tuple of words, change variables from the start state to the end state by translation in the group. At an end delay $u\ge0$, the starting delay on this arm was $u+t-\ell_w\ge0$. For a nonempty word the last duration must exceed $u$; for the empty word there is no such restriction. The sum of
+\[
+                       p_w q_i(u+t-\ell_w)
+\]
+over these possibilities equals $q_i(u)$, where $p_w$ is word probability. Indeed read independent letters in reverse word order, taking the longest prefix of duration at most $u+t$; the next duration must exceed the remainder. Including the empty case, the restriction is exactly that the first duration exceed $u$. Multiplication over arms proves invariance, including the signs.
+
+For $T\ge1$ the averages are equicontinuous: couple close starting states by the same letters. The signs initially agree and the renewals on each arm are shifted by the difference of the initial delays. The set of times up to $T$ with different prefix lengths has length $O((T+1)\max_i|d_i-d_i'|)$ by $\ell_->0$; elsewhere the states are uniformly close. Every uniform subsequential limit $h$ for $T\to\infty$ is continuous and satisfies $P_t h=h$ for all $t$, by the semigroup identity.
+
+From a maximum of $h$ one can reach a dense set of states, and $h$ remains maximal at every such state. To see density, modulo diagonal translations the semigroup of increments is dense in the generated closed group. Indeed the real duration vectors have a strictly positive combination equal to $\mathbf1$, with coefficients $1/(|\A_i|\ell_{ia})$. Arbitrarily large integer multiples of this list are arbitrarily close to lists of even integers, by recurrence on a torus (or the pigeonhole principle). This gives returns arbitrarily close to the identity modulo diagonal time, with all counts arbitrarily large and common elapsed time arbitrarily large. Thus any signed integer combination can be replaced, to arbitrary accuracy modulo diagonal time, by a positive one with arbitrarily large counts. To approach a state with $0<d_i<\ell_i^+$, choose the corresponding words ending on each arm with a maximal-duration letter. The needed common time is positive and can be made arbitrarily large; the strict delay inequalities guarantee exactly the required stopping rule. Such target states are dense by the definition of $\mathcal S$ and small diagonal translations. Therefore $h$ is constant. Its value is fixed by stationarity; compactness proves the assertion.
+\end{proof}
+
+\subsection{Conditional entropy rates}
+For a linear observation $P:E\to\R^a$ put
+\[
+     A_P(C,t)=\cH([PCU]_t\mid\Cal),\qquad
+     \overline A_P(t)=\int A_P(C,t)\,dm(C).
+\]
+Unless explicitly conditioning on a specific calendar, conditional entropy includes averaging. Constants in grid comparisons are uniform on norm-bounded families of $P$ in fixed dimensions. A bounded error in grid units gives only bounded ambiguity and costs $O(1)$ in entropy, including for translated grids.
+
+\begin{lem}\label{rates}
+The function
+\[
+                   D(P)=\lim_{t\to\infty}\overline A_P(t)/t
+\]
+exists, is lower semicontinuous and depends only on the kernel. If $D(P)>u$ on a compact family, uniformly there and for $C\in\mathcal S$, $t,b\ge0$,
+\begin{equation}\label{low}
+              A_P(C,t+b)-A_P(C,t)\ge ub-O(1).
+\end{equation}
+For each $P$ one has
+\begin{equation}\label{high}
+              \overline A_P(t+b)-\overline A_P(t)\le b D(P)+O(1).
+\end{equation}
+\end{lem}
+\begin{proof}
+Condition additionally on the stopped prefix at $t$ when estimating the fine information beyond the coarse grid. Given that prefix, the coarse grid has bounded ambiguity and the fine observation reads the tail at depth $b$ up to a translation. By \eqref{stop} and the chain rule,
+\begin{equation}\label{super}
+             A_P(C,t+b)\ge A_P(C,t)+\E A_P(C_t,b)-C_0.
+\end{equation}
+Here we used the fresh tail calendar after averaging; possible non-nesting costs a constant. Integrating gives superadditivity after subtraction of $C_0$, hence the limit by dividing into equal blocks and a bounded remainder. Equality for identical kernels follows from the bounded grid ambiguity of a fixed linear isomorphism on the image in either direction.
+
+At each fixed block length $j>0$, average the entropy over a known uniform translation of the grid in one unit cube. This is continuous in $P,C$ by dominated convergence and differs from $A_P(C,j)$ by $O(1)$. Subtract a fixed constant to get a continuous minorant $A'_P(C,j)$ of $A_P(C,j)-C_0$ differing by $O(1)$. Thus $D$ is the supremum of the continuous functions $\overline A'_P(j)/j$ on a bounded family. Iterate \eqref{super} in blocks of length $j$ and average over initial offsets in $[0,j]$. For $b\ge j$ this gives
+\[
+            A_P(C,b)\ge j^{-1}\int_0^{b-j}P_t A'_P(\cdot,j)(C)\,dt-O(1).
+\]
+Each $P$ with $D(P)>u$ admits a neighborhood and a $j$ for which $\overline A'_P(j)/j$ is uniformly above $u$. Lemma~\ref{clock} applies uniformly to compact families of continuous functions by a finite net. A finite cover therefore gives $A_P(C,b)\ge ub-O(1)$, and \eqref{super} gives \eqref{low}.
+
+Now take $C$ independent with law $m$ and put
+\[
+                    J_b=\cI(W_b;PCU\mid C,\Cal).
+\]
+It is additive in $b$: the cut of a longer prefix is known from $C,\Cal$, and given the shorter prefix the observation is equivalent to that of the fresh tail in the new state. Use stationarity and the chain rule. Thus $J_b=bJ_1$ by nonnegativity. Also
+\[
+ \overline A_P(t+b)-\overline A_P(t)
+             =\cI(W_b;[PCU]_{t+b}\mid C,\Cal)+O(1),
+\]
+with grid error independent of $t,b$ by \eqref{stop}. For fixed $b$ this information tends to $J_b$ as $t\to\infty$: finite-valued $W_b$ suffices. Indeed first quantize the vector by fixed nested grids translated to have null boundaries, then recover each such fixed label with error tending to zero; martingale convergence on these grids gives the claim. Telescope along $t=0,b,2b,\ldots$ and divide by the number of terms to get $b D(P)=J_b+O(1)$. Hence $J_1=D(P)$ by letting $b$ grow, and data processing proves \eqref{high}.
+\end{proof}
+
+\subsection{Uniform estimates given a calendar}
+Use $\cH_\omega$ for entropy under a particular calendar. The following two consequences will be used at different points.
+\begin{lem}\label{az}
+On a compact family with $D(P)>u>0$, for every starting state $C$, at depth $b$:
+\begin{enumerate}
+\item Outside calendars of probability $O(e^{-cb})$,
+$\cH_\omega([PCU]_b)\ge ub$ simultaneously for all $P$ in the family.
+\item For each fixed $P$ one can remove a submeasure of $\nu_\omega$ of expected mass $O(e^{-cb})$ so that the remainder $\nu_\omega^g$ satisfies
+\[
+             (PC)_*\nu_\omega^g(B(y,e^{-b}))\le e^{-ub}
+                     \qquad\text{for all }y.
+\]
+\end{enumerate}
+The constants are uniform on the family and in $C$.
+\end{lem}
+\begin{proof}
+Fix $u<u'<u''<\inf D(P)$. Use consecutive clock intervals of a large fixed length $j$, fitting $N=\floor{b/j}$ intervals. At current state $C'$ let the block label be $[PC'b_w]_j$ with $w$ the stopped tuple for the next interval. Its entropy given the calendar within that block, averaged over that calendar, is at least $ju''-O(1)$ by \eqref{low} and the bounded tail error in \eqref{stop}. All ambiguity constants below are independent of $j$.
+
+For (1), let $H_i$ be this label entropy for the realized block calendar at step $i$. At fixed $\omega$ the grid entropy is at least $\sum_{i=1}^N(H_i-C_1)-O(1)$ by the conditional version of the chain argument for \eqref{super}, replacing each block reading by its prefix label. Each $H_i$ is bounded for fixed $j$, with conditional expectation given the past at least $ju''-O(1)$. Choosing $j$ sufficiently large, the bounded martingale difference inequality gives the lower bound $u'b$ except with probability $O(e^{-cb})$, for each fixed $P$. Take a finite $e^{-j}$-net in the family: each block entropy changes by $O(1)$ on passing to the net by bounded grid ambiguity. Choosing $j$ to absorb this cost gives (1).
+
+For (2), let $Y_i$ be minus the logarithm of the probability of the observed block label given the block calendar and incoming state. Again these variables are bounded for fixed $j$, with the same conditional expectation bound. For a prescribed final target ball, with $\omega$ fixed, at every step given the previous actual letters, a hit allows only $e^{C_2}$ next block labels: subtract the past and rescale the target, using the bounded tail error. Thus the integral of
+$\exp(\sum_{i=1}^N(Y_i-C_2))$ on a hit is at most one. Indeed at each node, summing the weighted probabilities over the allowed labels gives at most one, so this follows by induction. Delete codes with $\sum(Y_i-C_2)<ub$. Their probability, now averaging over calendars, is exponentially small by the same martingale estimate. Pushing forward the retained codes proves (2).
+\end{proof}
+
+\section{Exchanging independent blocks under strict observations}\label{exchange}
+Write $\pi_V$ for orthogonal projection with kernel $V$, retaining ambient coordinates when convenient. A surjection $P:E\to\R^a$ is called strict if
+\[
+                D(\pi_L P)>D(P)-1
+\]
+for every line $L\le\R^a$. The non-strict inequality always holds by counting lifts in a bounded region. We can use orthonormal image coordinates, or more generally postcompose with any fixed isomorphism, without changing strictness, since the lines being erased just correspond under that isomorphism.
+
+Let $C$ have law $m$, independent of all codes. For a positive integer $n$ write
+\[
+                    Z_n=e^n C b_{W_n}.
+\]
+Thus $Z_n$ differs from $e^n CU$ by a bounded vector. For a linear map $P$ into $\R^a$ and $B>0$ put
+\[
+        J_n(P,B)=\cH\big(\floor{e^{Bn}P Z_n+\xi}\mid C,\Cal,\xi\big)
+\]
+with independent uniform shift $\xi\in[0,1)^a$. This is continuous in $P$ for fixed $n,B$ by dominated convergence. Comparisons for maps with the same kernel cost $O(1)$, even on expanding regions, by comparison at the scale of a single cell.
+
+\begin{prop}[Extra precision]\label{extra}
+For every strict surjection $P$ and each fixed $B>0$,
+\[
+                         J_n(P,B)=n D(P)+o(n).
+\]
+\end{prop}
+
+\subsection{A displacement test}
+Assume $a>0$; there is nothing to prove in rank zero. Write $D=D(P)$. By Lemma~\ref{rates} and compactness choose $\rho>0$ such that
+$D(\pi_LP)>D-1+2\rho$ for all $L$. For each $\eta>0$ and all sufficiently large integers $M$, at every $t\ge\log M$ the following holds for all but $\eta$ of the pairs $(C,\omega)$. For $Y=e^t PCU$ under this fixed calendar and starting state,
+\begin{equation}\label{deficit}
+             \cH_\omega([Y]\mid[Y/M],[\pi_LY])
+                    \le (1-\rho/2)\log M\qquad\text{for every }L.
+\end{equation}
+Here and below any statement giving a simultaneous bound can use the measurable good event from the finite-net proof of Lemma~\ref{az}.
+
+To see this, condition further on the prefix at $t-\log M$. The coarse grid has bounded entropy given this prefix, and the finer projected grid reads a translated fresh tail at depth $\log M$. Its starting state depends only on the calendar read so far. Thus outside $O(M^{-c})$ of the pairs, by Lemma~\ref{az}(1),
+\[
+          \cH_\omega([\pi_LY]\mid[Y/M])
+               \ge (D-1+\rho)\log M-O(1)
+\]
+simultaneously; a nonpositive lower coefficient needs no lemma. Likewise for an arbitrarily small fixed $\gamma>0$ we have
+$\cH_\omega([Y]\mid[Y/M])\ge(D-\gamma)\log M-O(1)$ except with polynomially small failure probability. Its mean is at most $D\log M+O(1)$ by \eqref{high}, since $M$ is integral. Subtract the lower bound and use Markov's inequality on the good pairs. Taking $\gamma$ small enough, outside mass at most $\eta$ (including all earlier failures) this entropy is at most $(D+\rho/4)\log M$. The grid $[Y]$ specifies $[\pi_LY]$ to bounded ambiguity, proving \eqref{deficit}.
+
+Fix constants $0<c_1<c_2$. For such a good pair $(C,\omega)$ there is no coupling of two copies of $Y$ with
+\begin{equation}\label{shift}
+        \pr\{|Y_1-Y_0-z|>\delta\}\le\delta,\qquad
+                   c_1\le |z|\le c_2,\qquad \delta=M^{-2},
+\end{equation}
+once $M$ is sufficiently large. Otherwise iterate the coupling as a stationary Markov chain for $M$ terms. With probability at least $1-M\delta$, the path is within $M\delta$ of the progression starting at its first point with step $z$. On such a path, $([Y_i/M],[\pi_{\R z}Y_i])$ takes boundedly many values and each label $[Y_i]$ occurs boundedly many times, independently of $M$. At a uniform independent index the entropy on the left in \eqref{deficit}, even after conditioning also on the path, is therefore at least $(1-M\delta)(\log M-O(1))$ on average. This contradicts \eqref{deficit}.
+
+\subsection{Detecting a swap}
+Fix $K>0$. Use an independent random shift $s=(i/q)\mathbf1$, where $i$ is uniform on $0,\ldots,q-1$ and $q$ is a large fixed integer. Put
+\[
+         I_t=\cI(W_K;\floor{e^{K+t} PCU+s}\mid C,\Cal,s).
+\]
+Conditioning on the prefix reads the tail with translated grid. By \eqref{stop} and stationarity,
+\[
+               I_t=\overline A_P(K+t)-\overline A_P(t)+O(1).
+\]
+Consequently for $T\le t_1\le t_2\le3T$,
+\begin{equation}\label{growth}
+                 I_{t_2}-I_{t_1}\le o(T)\qquad(T\to\infty)
+\end{equation}
+uniformly in $K$, using \eqref{low} with $u$ arbitrarily close to $D$ and \eqref{high}.
+
+At fixed $C,\Cal$ couple two stopped prefixes $w,w'$ of the appropriate conditional law, independently of the shift. Call it a jump when
+\[
+               c_1\le e^{K+t}|PC(b_w-b_{w'})|\le c_2 .
+\]
+The suffix state after either prefix is the same, a crucial benefit of revealing the calendar. Put $b=\log(q^2+1)$. For $q$ sufficiently large in terms of $M$, and $t\ge\max(\log M,b)$, we claim
+\begin{equation}\label{jump}
+             \pr(\text{jump})\le \eta+C_M (I_{t+b}-I_{t-b}).
+\end{equation}
+The probability includes averaging over starting states and calendars. Indeed reveal the pair, then use a fair bit to select one endpoint, with fresh letters conditioned on the remaining calendar as suffix. When a jump occurs and the suffix state and calendar satisfy \eqref{deficit} at depth $t$, the fine observation laws given the two choices have total variation distance at least $\delta$, for every shift. Otherwise couple the fine labels maximally and then the two suffixes conditionally on the labels. Agreement would force a displacement as in \eqref{shift}, with error at most $\sqrt a\,e^{-b}<\delta$. Thus the fine information about the bit is at least a fixed positive multiple of $\delta^2$, by Pinsker's inequality. At coarse resolution, using identical suffixes gives agreement except on at most $a$ shifts for each suffix: the scaled distance is less than $1/q$. Revealing the suffix, the mean coarse information about the bit is at most $a\log(2)/q$.
+
+For the other pairs the increment of bit information is nonnegative by nesting: $e^b=q^2+1$ preserves the shifted grid boundaries. By the chain rule the mean bit increment is at most the prefix increment, as the observation depends on the pair and bit only via the selected prefix. Finally, the suffix pair of state and calendar has the original product law by stationarity. This proves \eqref{jump}.
+
+Take consecutive adjoining windows of radius $b$ in $[T,3T]$. By telescoping and \eqref{growth}, for all sufficiently large $T$ there is a $t$ in this interval for which every such coupling has jump probability at most $2\eta$. The threshold for $T$ is independent of $K$.
+
+\subsection{Exchanges and successive bits}
+For fixed state and calendar draw edges on the possible $n$-time prefixes of equal conditional probability when
+\begin{equation}\label{ann}
+         c_1 2^{-j}\le |P e^n C (b_w-b_{w'})|\le c_2 2^{-j}.
+\end{equation}
+Choose a maximal matching by any fixed ordering. Its endpoints cover the edges. Averaged over $C,\Cal$, their conditional probability tends to zero as $j\to\infty$, uniformly in $n$.
+
+Indeed take $K=n+j\log 2$, $T=j(\log 2)/4$ and choose $t$ as above. Parse the $K$-time prefix into durations $t,n,K-t-n$. Exchange the middle word with its matched partner, if any, using the state and remaining calendar at time $t$. This is an involution preserving conditional probabilities: the parsing, states and remaining calendar are unaffected, and the middle probabilities agree. The exchanged pair is a jump, since its projected difference scaled by $e^{K+t}$ is exactly $2^j$ times the difference in \eqref{ann} at the middle state. This state and the remaining calendar have the original joint law. Thus the mass of the cover is bounded by $2\eta$, proving the assertion as $\eta$ was arbitrary.
+
+\begin{proof}[Proof of Proposition~\ref{extra}]
+Start with a unit grid on $P Z_n$ with known independent uniform origin and refine it dyadically, keeping this origin. The initial entropy conditioned on $C,\Cal$ and the origin is $nD+o(n)$ by \eqref{stop}. Reveal also the conditional word probability. This costs $O(\log(n+1))$ by counting letter multiplicities, since the total number of consumed letters is $O(n+1)$ and every conditional one-letter probability comes from a finite list.
+
+At mesh $2^{-j}$ fix a small $\zeta>0$ and use the cover for $c_1=\zeta$, $c_2>\sqrt a$. In each occupied parent cell with a specified word probability, choose the first possible word outside the cover, if any. Predict the child by this representative. If the actual word is outside the cover then its observed location differs from the representative by less than $\zeta 2^{-j}$. A mistake requires proximity of the actual point to a child boundary, of probability $O_a(\zeta)$ over the random origin. Including the cover, the mean error is $O_a(\zeta)+o_{j\to\infty}(1)$ uniformly in $n$. Fano's inequality on $2^a$ children and the chain rule show that $O_B(n)$ refinements cost $o(n)$, by first letting $n$ grow then $\zeta\downarrow0$. Grids of comparable mesh, with any known shifts, differ by bounded entropy. This proves the proposition.
+\end{proof}
+
+\section{Full entropy for typical differentials}\label{analytic}
+Return to the original product $\mu$ and open set $\Om$ of Section~1. These now supply observation parameters for a possibly \emph{different} revealed-label model as in Section~\ref{clocks}. There is no coupling between the two in this section.
+
+\begin{lem}\label{sublevel}
+For compact $K\subset\Om$ and any fixed finite-dimensional normed space of real analytic functions on $\Om$, there are $C_*,\alpha>0$ such that
+\[
+          \mu\{x\in K:|f(x)|\le u\}\le C_* u^\alpha
+              \qquad(0<u<1,\ \|f\|=1).
+\]
+\end{lem}
+\begin{proof}
+Every nonzero polynomial has a nonzero value on $X$: each factor of the product support is infinite, so use the univariate assertion successively. Indeed a finite invariant support would be mapped onto itself by each similarity, impossible for positive diameter. By compactness and analyticity, for some $M\ge1$ every unit function has at each point near $K$ some derivative of order at most $M$, including order zero, bounded away from zero uniformly. Otherwise a limiting function has a zero of infinite order, contradicting connectedness. Derivatives through order $M+1$ are uniformly bounded on a compact neighborhood.
+
+Stop the original codes at a common time $t$ from the identity, using the rule in Section~\ref{clocks}. A product cylinder meeting $K$ has map $y\mapsto z+e^{-t} C' y$ with $C'$ uniformly bounded and uniformly invertible. For large $t$, expand $f(z+e^{-t} C'y)$ as a polynomial in $y$ about a fixed point in $X$, through degree $M$. Its coefficient norm is at least $c e^{-Mt}$ and its error on $X$ is $O(e^{-(M+1)t})$. Every polynomial of norm one and degree at most $M$ has absolute value bounded below by a fixed positive number on some product subcylinder of fixed letter length, by the first observation, continuity and a finite cover. Hence a fixed positive fraction of addresses in the original cylinder have $|f|\ge c' e^{-Mt}$. The excluded fraction can be a union of children stopped at $t+J$ for a fixed large $J$, since that stop reads at least the prescribed number of additional letters on every arm. Iterating only on cylinders meeting $K$ while $c'e^{-Mt}>u$ proves the claim.
+\end{proof}
+
+\begin{prop}\label{typical}
+If \eqref{rank} holds and the revealed-label model satisfies $D(\id_E)>r$, then
+\[
+                        D(dF_x)=r
+                 \qquad\text{for }\mu\text{-almost every }x\in\Om.
+\]
+\end{prop}
+\begin{proof}
+The differential has rank $r$ almost everywhere by Lemma~\ref{sublevel}. Suppose the conclusion fails on a set of positive mass in a compact $K\subset\Om$ of full-rank points. At each such failure successively erase lines in the image along which the rate falls by exactly one, stopping when the residual observation is strict. If $l$ lines were erased, then $0\le l<r$, and the remaining kernel $V$ satisfies
+\begin{equation}\label{focus}
+         \dim V=k-r+l,\qquad \rk(dF_x|_V)\le l,\qquad
+                    \lim_{n\to\infty} J_n(\pi_V,B)/n<r-l
+\end{equation}
+for any fixed $B>0$, by Proposition~\ref{extra}. Here the last rate is $D(dF_x)-l$.
+
+We choose the constants for a common-subspace argument. Take $\beta$ so large that the number of all possible ordered pairs of $n$-time words over all starting states and calendars is at most $e^{(\beta-1)n}$ for large $n$; this is possible by $\ell_->0$. Take
+\[
+       a_d=A-2d\quad(0\le d\le k),\qquad
+          a_k>1,\quad \alpha a_k>\beta k+1,\qquad B>A+1,
+\]
+where $\alpha$ is from Lemma~\ref{sublevel} for the span of differential minors of all orders, including the constant function. By taking countably many choices of $l$, rational $s<r-l$ and integer $N$, we may impose the first two conditions of \eqref{focus} and
+\begin{equation}\label{small}
+                    J_n(\pi_V,B)\le sn\qquad(n\ge N)
+\end{equation}
+on an incidence set projecting onto a positive-mass subset of $K$. This incidence set is compact by continuity. Use normalized restriction of $\mu$ to its projection and choose a Borel $V$ over each point, for example by successively selecting the first closed ball of radius $2^{-j}$ from finite covers of the Grassmannian meeting the previously retained compact fiber, and intersecting with that ball. Denote the joint law by $\lambda$.
+
+For each large $n$ maximize $d$ such that some $d$-plane $U_n$ satisfies
+\begin{equation}\label{tube}
+          \lambda\{\|\pi_V|_{U_n}\|\le e^{-a_d n}\}\ge e^{-\beta d n}.
+\end{equation}
+The zero subspace qualifies. Necessarily $d\le l$: otherwise on this event all $(l+1)$-minors of $dF_x$ restricted to an orthonormal frame of $U_n$ are $O(e^{-a_d n})$. At least one such minor, as an analytic function, has norm bounded below uniformly by \eqref{rank} and compactness of frames. Lemma~\ref{sublevel} contradicts \eqref{tube} for large $n$.
+
+Condition $\lambda$ on the event in \eqref{tube}. Fix a starting state $C$. If $y=e^n C(b_w-b_{w'})$ for two candidate words with
+\[
+                 |\pi_{U_n} y|\ge1,\qquad
+                 |\pi_V y|\le\sqrt{k}\,e^{-Bn},
+\]
+then $\|\pi_V|_{U_n+\R y}\|\le e^{-a_{d+1}n}$. Indeed the new orthogonal direction is obtained by subtracting the component on $U_n$, of length $O(e^n)$, and normalizing by a length at least one. Maximality of $d$ bounds the conditional probability for any such pair by $e^{-\beta n}$. By a union bound, outside conditional mass $e^{-n}$, agreement of the fine projected labels in \eqref{small} forces agreement to within one unit after applying $\pi_{U_n}$ to the unprojected vectors, for all pairs simultaneously. This assertion is uniform over the grid shift; the exceptional set may depend on $C$.
+
+Average first over the independent state, calendars and shifts, then over the conditioned incidence law. Reading the natural grid on $\pi_{U_n} Z_n$ from the fine label costs $O(1)$ entropy, including $O(n e^{-n})$ for the bad pairs of state and parameter. Indeed the natural grid has at most $e^{O(n)}$ possibilities, and for fixed good state and parameter each fine cell has only boundedly many possible natural labels. The incidence parameter is independent of the coded vector and its calendar. Using \eqref{small} and restoring $d$ coordinates in a ball of radius $O(e^n)$ gives
+\[
+       \overline A_{\id_E}(n)
+           \le \cH([\pi_{U_n} Z_n]\mid C,\Cal)+dn+O(1)
+           \le (s+l)n+O(1).
+\]
+Since $s+l<r$, this contradicts the hypothesis.
+\end{proof}
+
+\section{Independent spare translations}\label{fourier}
+We now construct the revealed-label model from the original product, using blocks of length $h\ge2$ as letters on each arm. In every original system two letters $a,b$ have different fixed points: otherwise the attractor would be a singleton. Thus $ab$ and $ba$ have the same signed contraction and distinct translations, of difference $\Delta_i=b_{ba}-b_{ab}\ne0$.
+
+The label of an $h$-block specifies its signed contraction and whether it begins with $ab$ or $ba$ in the sense of membership in the pair $\{ab,ba\}$, without distinguishing the two. Call such a block active. On active blocks make the pair canonical, always $ab$, and reserve an independent fair bit recording the exchange. Indeed the two probabilities agree, even after the rest of the block is given. In the revealed-label model keep the original block alphabet with its probabilities, but use the canonical translation on active blocks. Then the original law disintegrates as
+\begin{equation}\label{split}
+              \mu=\E_\omega(\nu_\omega*\sigma_\omega),
+\end{equation}
+where $\nu_\omega$ is the conditional law of this model and $\sigma_\omega$ is a product of independent sparse translation laws. On arm $i$ the latter is the law of
+\begin{equation}\label{coins}
+                 \sum_{j\ {\rm active}}\Delta_i
+                          \left(\prod_{\lambda<j}\rho_{i,\lambda}\right)\xi_{i,j},
+\end{equation}
+where $\rho_{i,\lambda}$ are the signed block contractions known from $\omega$, and $\xi_{i,j}$ are independent fair bits. The sum is independent of the canonical part given $\omega$.
+
+There are only $(h+1)^{O(1)}$ labels on each arm, by multiplicity counting. Consequently for the new model
+\begin{equation}\label{preserve}
+                 D(\id_E)\ge \sum_i s(\mu_i)-O(\log(h+1)/h).
+\end{equation}
+Indeed at time $t$ use the first $N=O(1+t/h)$ blocks on each arm, enough to leave bounded error in grid units at that depth, the implicit constant independent of $h$. With $C$ fixed, the original grid entropy of the scaled vector is $\sum_i\cH([X_i]_t)+O_h(1)$ since all states are uniformly invertible at fixed $h$. Revealing the first $N$ labels and reserved bits costs $O(N\log(h+1))$; for the truncated readings later labels give no information. Given those data we only translate the canonical sum, whose conditional grid entropy differs from $A_{\id_E}(C,t)$ by $O(1)$ after averaging. This proves \eqref{preserve}. Fix $h$ sufficiently large that $D(\id_E)>r$.
+
+\subsection{Small exceptional sets of frequencies}
+Use $\widehat\sigma(\xi)=\int e^{-2\pi i \xi\cdot y}\,d\sigma(y)$; write $\sigma_{i,\omega}$ for an arm marginal. We give the short counting argument for the random sparse factors.
+
+\begin{lem}\label{ek}
+Given $\gamma>0$ and $A_0<\infty$, there are $\delta,c>0$ such that for large $R$ outside calendars of probability $O(R^{-c})$, on each arm
+\[
+     \{\xi\in[-A_0R,A_0R]:|\widehat\sigma_{i,\omega}(\xi)|>R^{-\delta}\}
+\]
+is covered by at most $R^\gamma$ unit intervals.
+\end{lem}
+\begin{proof}
+Work on one arm. Use the first $L=m_0\lceil (\log R)/(m_0\ell_-)\rceil$ blocks, where the durations are those of the new model and $m_0$ is a large fixed integer. Split these into consecutive groups of length $m_0$. At each group containing an active index, choose the first, denoted $j$. By independence and positive probability of activity, for any small $\kappa>0$ one can choose $m_0$ so that outside $O(R^{-c})$ probability the fraction of empty groups is below $\kappa$. This follows from the exponential binomial bound.
+
+For a tested frequency the magnitude of the Fourier transform is bounded by the product over representatives of
+\[
+                  |\cos(\pi v_j)|,\qquad
+         v_j=\xi\Delta_i\prod_{\lambda<j}\rho_{i,\lambda}.
+\]
+Choose $u>0$ so that $2u(1+e^{2m_0\ell_+})<1$. For sufficiently small $\delta>0$ a product above $R^{-\delta}$ allows at most a further fraction $\kappa$ of groups with $\operatorname{dist}(v_j,\Z)>u$. Declare them and the empty groups bad.
+
+Given their locations, encode nearest integers to the phases in reverse order, also using the two endpoints $j=L+1,1$ (with the same phase formula). At $L+1$ there are $O(1)$ possibilities. Between consecutive good groups with no intervening gap the earlier nearest integer is unique given the later one: divide back by the known signed contractions and use the choice of $u$. Across a run of $b\ge1$ bad groups there are at most $O(\exp((b+2)m_0\ell_+))$ choices by rounding, with the same estimate at the two ends even for $b=0$. At $1$ the resulting integer confines $\xi$ to an interval of fixed length. Writing $H_2$ for binary entropy in nats, the logarithm of the covering count is at most
+\[
+           O\big((\kappa+H_2(2\kappa))L+m_0+1\big),
+\]
+with constants independent of $m_0,\kappa$. This includes the choices of positions of at most $2\kappa L/m_0$ bad groups. Choose $\kappa$ small, then $m_0$, then $u,\delta$. This proves the lemma for the finite list of arms.
+\end{proof}
+
+\begin{lem}\label{decay}
+Fix compact $K\subset\Om$ on which $dF_x$ has rank $r$, and constants $0<a_0<A_1<\infty$. There are $\delta,c>0$ such that, uniformly in $C\in\mathcal S$,
+\[
+ (\mu\times\pr_\omega)\left\{(x,\omega):x\in K,\
+     \sup_{a_0 R\le|\xi|\le A_1R}
+          |\widehat\sigma_\omega(C^{\mathsf T}dF_x^{\mathsf T}\xi)|>R^{-\delta}\right\}
+              \ll R^{-c}.
+\]
+Here $x$ and $\omega$ are independent.
+\end{lem}
+\begin{proof}
+For a unit row vector $v$, consider the $(r+1)$-minors of the matrix formed by adjoining $v$ to $dF_x$. At least one minor has analytic norm bounded away from zero uniformly in $v$, since by \eqref{rank} the restriction to $v^\perp$ has rank $r$ somewhere and the sphere is compact. By Lemma~\ref{sublevel},
+\[
+          \mu\{x\in K:\operatorname{dist}(v,\operatorname{row}(dF_x))\le u\}
+                        \ll u^\alpha
+\]
+uniformly: all these minors are $O_K(u)$ on the indicated set.
+
+Apply Lemma~\ref{ek} with $k\gamma<\alpha$ and $A_0$ sufficiently large. For each good calendar, largeness of the product forces the tested vector within $O(1)$ of one of at most $R^{k\gamma}$ specified vectors. Only vectors of norm comparable to $R$ need be considered, by uniform full rank on $K$ and invertibility of the states. Applying $C^{-\mathsf T}$ and normalizing gives a direction within $O(R^{-1})$ of the row space. The preceding estimate and a union bound prove the assertion.
+\end{proof}
+
+\section{Summing localized frequency bands}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\phi$ be a Schwartz function on $\R^r$ whose Fourier transform is smooth, compactly supported and identically one near zero. Put
+$\phi_N(y)=N^r\phi(Ny)$ and $\psi_N=\phi_{2N}-\phi_N$; thus $\psi_N(y)=N^r\psi(Ny)$ with Fourier support in an annulus $a_0N\le|\xi|\le A_1N$. We will show on suitable product cylinders, for the normalized output law $\theta$, that
+\begin{equation}\label{lp}
+                      \|\theta*\psi_N\|_1\ll N^{-c'}
+\end{equation}
+for some $c'>0$ and all large dyadic $N$.
+
+Take an exhaustion by compact subsets $K$ of the open full-rank locus, with interiors covering that locus. In one such $K$, take $\delta$ from Lemma~\ref{decay}, and fix $0<\eps<\min(\delta,r)$. Almost every point of its interior has
+$D(dF_x)>r-\eps$ by \eqref{preserve} and Proposition~\ref{typical}; this is an open condition by Lemma~\ref{rates}. Use the original code grouped in $h$-blocks, with no replacement of translations, stopped from the identity at successive integer times. Almost every address mapping into $\Om$ eventually has its entire product cylinder in one of these open sets
+\[
+              \{x\in\operatorname{int}K:D(dF_x)>r-\eps\}.
+\]
+Take first such cylinders, fixing a witnessing $K$ for each. This is a countable partition up to null codes, since the partitions at successive times refine. Fix one initial cylinder with probability $p_0>0$ and compact image $K_0$ in this open set. Let $\theta$ be its conditional image law under $F$.
+
+Set
+\[
+                    \tau=N^{-2/3},\qquad R=N\tau=N^{1/3}.
+\]
+Subdivide the initial cylinder by continuing the same stopping process from the root to time $-\log\tau$. The possible final states $C$ number at most a polynomial in $\log N$, by counting letter multiplicities. Each final cylinder has conditional input law
+\[
+                       z+\tau C Z,\qquad Z\sim\mu,
+\]
+with fresh independent tails. Take a representative $x$ in this cylinder by sampling its conditional input law independently of the fresh $Z$. Averaged over the final cylinders with their conditional weights, the law of $x$ is dominated by $p_0^{-1}\mu$.
+
+Write $P=dF_x$. The affine approximation
+\[
+                 F(x)+P(z-x)+\tau PCZ
+\]
+has error $O(\tau^2)$ uniformly, by compactness in $\Om$. Replacing the true image by this approximation costs $O(N\tau^2)$ in the $L^1$ norm after convolution, by $\|\nabla\psi_N\|_1=O(N)$. Apply \eqref{split} to the fresh $Z$. By Lemma~\ref{decay} we may discard those $(x,\omega)$ for which the high-frequency factor is not small, at averaged mass $O(R^{-c_1})$ for some $c_1>0$. Indeed take the union over all polynomially many (in $\log N$) possible $C$, using the preceding domination and independence of the fresh calendar. No independence of $x$ and the final state is needed.
+
+Also discard the part in Lemma~\ref{az}(2) with $b=\log R$ and $u=r-\eps$, applied to the compact family $\{dF_x:x\in K_0\}$, at expected mass $O(R^{-c_2})$. Each discard costs only a constant times its mass in $L^1$, by the uniform $L^1$ norm of the convolution kernel. For retained data put $\lambda=(PC)_*\nu_\omega^g$. By the ball bound,
+\[
+                  \int_{|\xi|\le A_1 R}|\widehat\lambda(\xi)|^2\,d\xi
+                               \ll R^\eps .
+\]
+Indeed majorize the cutoff by a Gaussian and use Fourier inversion: on the physical side the kernel is $O(R^r\exp(-cR^2|y|^2))$, and each ball of radius $1/R$ has mass at most $R^{-r+\eps}$.
+
+After convolution with $\psi_N$, the retained affine law at this cylinder, representative and calendar has squared $L^2$ norm bounded by
+\[
+           O\left(\tau^{-r}
+           \int_{a_0 R\le|\xi|\le A_1 R}
+                |\widehat\lambda(\xi)|^2
+                |\widehat\sigma_\omega(C^{\mathsf T}P^{\mathsf T}\xi)|^2\,d\xi\right)
+                 \ll \tau^{-r}R^{-2\delta+\eps}
+\]
+by Plancherel. Before convolution the law is supported in a ball of radius $O(\tau)$ about $F(x)$. On a suitably enlarged ball Cauchy--Schwarz therefore gives $L^1$ norm $O(R^{-\delta+\eps/2})$; outside, rapid decay gives $O_A(R^{-A})$ for every $A>0$. This use of the volume of a \emph{single} cylinder's output ball precedes any summation over cylinders. Averaging by the triangle inequality and adding the discarded mass and Taylor error proves \eqref{lp}.
+
+Finally $\|\theta*\psi_N\|_\infty\ll N^r$. Interpolation with \eqref{lp} gives summability over dyadic $N$ in $L^{1+\eta}$ for sufficiently small $\eta>0$. Telescoping the differences shows that $\theta*\phi_{2^j}$ converges in this space. Its distributional limit is $\theta$, giving the asserted density. The countable cylinder partition proves absolute continuity of the entire restricted image.
+\end{proof}
+
+\section{A weighted criterion and sharp thresholds off equality}\label{weights}
+Write $s_i=s(\mu_i)$ and
+\[
+      r_F(V)=\max_{x\in\Om}\rk(dF_x|_V),\qquad
+      L(V)=\max\Big\{\sum_{i\in I}s_i:
+                       (\pi_V e_i)_{i\in I}\text{ linearly independent}\Big\},
+\]
+where $e_i$ are the coordinate unit vectors. The following relaxation allows partial rank defects.
+
+\begin{thm}\label{weighted}
+The conclusion of Theorem~\ref{main} holds if, instead of its rank and dimension conditions, one has
+\begin{equation}\label{wcond}
+             r_F(V)+L(V)>r
+                      \qquad\text{whenever }r_F(V)<r .
+\end{equation}
+\end{thm}
+\begin{proof}
+Both $r_F$ and $L$ are lower semicontinuous on each Grassmannian; thus the gap in \eqref{wcond} is bounded below by some $\gamma>0$. Also $r_F(V)=r$ for $V=E$ and for each hyperplane, since $L(V)\le\operatorname{codim}V$. This is all the rank information needed for Lemma~\ref{decay} and almost sure full differential rank.
+
+By the proof of \eqref{preserve} we have, simultaneously as a rate bound for every fixed $V$,
+\[
+                D(\pi_V)\ge L(V)-O(\log(h+1)/h).
+\]
+Indeed before revealing the labels, condition on all coordinates outside a maximizing $I$. The remaining vector is read under an injective linear map $\pi_V C|_{\R^I}$, since $C$ is diagonal. The grid comparison cost can depend on $V,h$ but is bounded in $C$ and disappears on taking rates. The label and bit costs remain uniform in $V$. Fix $h$ so the loss is less than $\gamma/2$.
+
+We explain the change to Proposition~\ref{typical}. Use the same contradiction construction through \eqref{tube}. Take a subsequence with fixed $d$ and $U_n\to U$. Necessarily $r_F(U)\le l$: otherwise some $(l+1)$-minor in frames converging to a frame of $U$ has norm bounded away from zero, contradicting \eqref{tube} by exactly the sublevel argument there. For the same reason as before, for this sequence of planes the fine label recovers the natural grid on $\pi_{U_n} Z_n$ to bounded average ambiguity, so
+\[
+                 \overline A_{\pi_{U_n}}(n)\le sn+O(1).
+\]
+But $D(\pi_U)\ge L(U)-\gamma/2>r-l\ge s$. By lower semicontinuity and \eqref{low} on a compact tail of this convergent sequence, the left hand side is at least $u n-O(1)$ for some $u>s$. This contradiction proves the required full rate at typical differentials. All remaining arguments are unchanged.
+\end{proof}
+
+Here is a class where the criterion has an explicit finite form. Let $A$ be an $r\times k$ matrix of rank $r$ with columns $A_i$, and let $\varphi_i$ be non-affine real analytic functions on open intervals. On the product of those intervals take
+\[
+                    F(x)=\sum_i A_i\varphi_i(x_i).
+\]
+Denote by $A_S$ the submatrix on $S\subseteq\{1,\ldots,k\}$.
+
+\begin{cor}\label{finite}
+If
+\begin{equation}\label{cuts}
+         \rk A_S+\sum_{i\notin S}s_i>r
+                        \qquad\text{for every }S\text{ with }\rk A_S<r ,
+\end{equation}
+then $F_*(\mu|_\Om)$ is absolutely continuous. If for some $S$ the left side is strictly less than $r$, then the image measure is singular. This applies in particular to joint arithmetic monomials
+$\big(\prod_i X_i^{A_{ji}}\big)_{j=1}^r$ for positive inputs, by taking logarithms.
+\end{cor}
+\begin{proof}
+Fix $V\le E$ and write $L_x=dF_x|_V$. Choose $x$ where this matrix and all matrices augmented by one column $A_i$ have maximal rank and all $\varphi_i''(x_i)\ne0$. This is possible by analyticity. Near $x$ let $S$ be the constant set of $i$ for which $A_i\in\operatorname{im} L_x$. For any $b$ equal to zero or to one of the $A_i$ with $i\in S$, each solution of $L_x v=b$ extends locally to a differentiable family of solutions by a nonsingular minor. Differentiating in $x_j$ gives $A_j\varphi_j''(x_j)v_j\in\operatorname{im}L_x$, hence $v_j=0$ for $j\notin S$. Thus $\ker L_x\subseteq V\cap\R^S$ and $L_x(V\cap\R^S)$ is exactly the span of the columns of $A_S$. It follows that
+\[
+              r_F(V)=\rk A_S+\dim V-\dim(V\cap\R^S).
+\]
+Choose a maximal independent subfamily of $(\pi_V e_i)_{i\notin S}$. It omits $\dim(V\cap\R^{S^c})$ indices, at most $\dim V-\dim(V\cap\R^S)$. As $s_i\le1$, this proves $r_F(V)+L(V)\ge \rk A_S+\sum_{i\notin S}s_i$. Now apply Theorem~\ref{weighted}.
+
+Conversely, quotient the target by the span of $A_S$. The resulting map depends only on the other coordinates, whose product law is exact dimensional of dimension $\sum_{i\notin S}s_i$ by product balls. A locally Lipschitz image of a full-measure set of this dimension is null in the quotient when the strict reverse inequality holds. The inverse image of a null set under the linear quotient is null, proving singularity.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{ARHW} A.~Algom, F.~Rodriguez Hertz and Z.~Wang,
+\href{https://arxiv.org/abs/2609.36035}{Absolutely continuous convolutions and projections of fractal measures}, 2026.
+\bibitem{EO} AxelHu, with Dot,
+\href{https://github.com/AxelHu/exact-overlaps/blob/main/paper/main.pdf}{Exact overlaps and full slices for self-similar sets and measures in Euclidean space}, preprint, 2026.
+\bibitem{OP} AxelHu, with Dot,
+\href{https://github.com/AxelHu/math-research/blob/main/papers/orbit-images/paper.pdf}{Linear and real analytic images of self-similar measures}, companion preprint, 2026.
+\bibitem{BY} A.~Banaji and H.~Yu,
+\href{https://doi.org/10.1007/s42543-026-00134-5}{Fourier transform of nonlinear images of self-similar measures: quantitative aspects}, Peking Math. J. (2026),
+\href{https://arxiv.org/abs/2503.07508}{arXiv:2503.07508}.
+\bibitem{FH} D.-J.~Feng and H.~Hu,
+\href{https://arxiv.org/abs/1002.2036}{Dimension theory of iterated function systems}, Comm. Pure Appl. Math. \textbf{62} (2009), 1435--1500.
+\bibitem{JS1} X.~Jin and T.~Sahlsten,
+\href{https://arxiv.org/abs/2609.29301v2}{Absolute continuity of projections and dimension conservation for self-similar sets and measures}, 2026.
+\bibitem{JS2} X.~Jin and T.~Sahlsten,
+\href{https://arxiv.org/abs/2611.12607}{Diophantine conditions for absolute continuity of projections for self-similar measures}, 2026.
+\bibitem{KK} S.~Kittle and C.~Kogler,
+\href{https://arxiv.org/abs/2610.10511}{The exact overlaps conjecture for self-similar measures on the real line}, 2026.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line}, 2026.
+\bibitem{SS} P.~Shmerkin and B.~Solomyak,
+\href{https://arxiv.org/abs/1406.0204}{Absolute continuity of self-similar measures, their projections and convolutions}, Trans. Amer. Math. Soc. \textbf{368} (2016), 5125--5151.
+\end{thebibliography}
+
+\end{document}
