@@ -1,0 +1,76 @@
+import ConditionalPowers
+import Lean.Util.CollectAxioms
+
+/-! Standalone audit, outside the proof imports.
+After building the library, run from the repository root:
+  lake env lean -t0 -DwarningAsError=true papers/conditional-powers/Audit.lean
+CollectAxioms traverses types and proof terms, including imported dependencies.
+The separate leanchecker --fresh command replays declarations in a clean kernel.
+-/
+
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let mut audit : CollectAxioms.State := {}
+  let mut m := 0
+  let mut k := 0
+  let mut ts := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`ConditionalPowers).isPrefixOf mod then
+      let mut n := 0
+      let mut t := 0
+      for name in data.constNames do
+        let some ci := env.checked.get.find? name | throwError "missing {name}"
+        if ci.isUnsafe then throwError "unsafe {name}"
+        match ci with
+        | .axiomInfo _ => throwError "axiom {name}"
+        | .thmInfo _ => t := t+1
+        | _ => pure ()
+        let (_, st) := ((CollectAxioms.collect name).run env).run audit
+        audit := st
+        n := n+1
+      logInfo m!"module: {mod} constants: {n} proof constants: {t}"
+      m := m+1
+      k := k+n
+      ts := ts+t
+  for a in audit.axioms do
+    unless [`propext, `Classical.choice, `Quot.sound].contains a do
+      throwError "extra axiom {a}"
+  unless m == 10 do throwError "unexpected count: {m}"
+
+  logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
+
+#print axioms ConditionalPowers.three_charges
+#print axioms ConditionalPowers.path_information
+#print axioms ConditionalPowers.filtered_paths
+#print axioms ConditionalPowers.counting_margin
+#print axioms ConditionalPowers.spread_second
+#print axioms ConditionalPowers.pair_variance
+#print axioms ConditionalPowers.square_characteristic
+#print axioms ConditionalPowers.gaussian_characteristic
+#print axioms ConditionalPowers.many_starts
+#print axioms ConditionalPowers.good_offset
+#print axioms ConditionalPowers.offset_cost
+#print axioms ConditionalPowers.tilt_step
+#print axioms ConditionalPowers.tilt_iterate
+#print axioms ConditionalPowers.retained_mass
+#print axioms ConditionalPowers.target_update
+#print axioms ConditionalPowers.kernel_add
+#print axioms ConditionalPowers.kernel_l1
+#print axioms ConditionalPowers.kernel_l2
+#print axioms ConditionalPowers.extract_tubes
+#print axioms ConditionalPowers.window_exponent
+#print axioms ConditionalPowers.enough_windows
+#print axioms ConditionalPowers.grassmann_count
+#print axioms ConditionalPowers.rounded_loss
+#print axioms ConditionalPowers.codimension_loss
+#print axioms ConditionalPowers.strict_star
+#print axioms ConditionalPowers.full_star
+#print axioms ConditionalPowers.sharp_codimension
+#print axioms ConditionalPowers.chart_kernel
+#print axioms ConditionalPowers.chart_rank
+#print axioms ConditionalPowers.all_rows
+#print axioms ConditionalPowers.moving_test
+#print axioms ConditionalPowers.euler_two
+#print axioms ConditionalPowers.patch_nonconstant
