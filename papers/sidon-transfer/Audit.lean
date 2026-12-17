@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 11 do throwError "unexpected count: {m}"
+  unless m == 14 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms SidonTransfer.align
@@ -69,3 +69,12 @@ run_cmd do
 #print axioms SidonTransfer.Transfer.image_set
 
 #print axioms SidonTransfer.Transfer.main_profile
+
+#print axioms SidonTransfer.Exponents.choose_counts
+#print axioms SidonTransfer.Exponents.attained_eq
+#print axioms SidonTransfer.Exponents.prime_nearFull
+#print axioms SidonTransfer.Exponents.prime_attained_eq
+#print axioms SidonTransfer.Exponents.prime_half_attainment
+#print axioms SidonTransfer.Exponents.half_upper
+
+#print axioms SidonTransfer.Exponents.peak_transfer
