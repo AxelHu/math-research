@@ -1,0 +1,74 @@
+import ProductFibres
+import Lean.Util.CollectAxioms
+
+/-! Standalone audit, outside the proof imports.
+After building the library, run from the repository root:
+  lake env lean -t0 -DwarningAsError=true papers/product-fibres/Audit.lean
+CollectAxioms traverses types and proof terms, including imported dependencies.
+The separate leanchecker --fresh command replays declarations in a clean kernel.
+-/
+
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let mut audit : CollectAxioms.State := {}
+  let mut m := 0
+  let mut k := 0
+  let mut ts := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`ProductFibres).isPrefixOf mod then
+      let mut n := 0
+      let mut t := 0
+      for name in data.constNames do
+        let some ci := env.checked.get.find? name | throwError "missing {name}"
+        if ci.isUnsafe then throwError "unsafe {name}"
+        match ci with
+        | .axiomInfo _ => throwError "axiom {name}"
+        | .thmInfo _ => t := t+1
+        | _ => pure ()
+        let (_, st) := ((CollectAxioms.collect name).run env).run audit
+        audit := st
+        n := n+1
+      logInfo m!"module: {mod} constants: {n} proof constants: {t}"
+      m := m+1
+      k := k+n
+      ts := ts+t
+  for a in audit.axioms do
+    unless [`propext, `Classical.choice, `Quot.sound].contains a do
+      throwError "extra axiom {a}"
+  unless m == 10 do throwError "unexpected count: {m}"
+
+  logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
+
+#print axioms ProductFibres.countable_tests
+#print axioms ProductFibres.invisible_witnesses
+#print axioms ProductFibres.frame_invariance
+#print axioms ProductFibres.synchronized_difference
+#print axioms ProductFibres.mass_pos
+#print axioms ProductFibres.code_ratio
+#print axioms ProductFibres.calendar_entropy
+#print axioms ProductFibres.cube_grid
+#print axioms ProductFibres.grid_cost
+#print axioms ProductFibres.product_null
+#print axioms ProductFibres.dimH_prod_real
+#print axioms ProductFibres.chart_union
+#print axioms ProductFibres.restored_translation
+#print axioms ProductFibres.cut_correction
+#print axioms ProductFibres.joint_rank
+#print axioms ProductFibres.joint_price
+#print axioms ProductFibres.analytic_arc_of_homogeneous
+#print axioms ProductFibres.degree_two_derivative
+#print axioms ProductFibres.line_identity
+#print axioms ProductFibres.leaf_continue
+#print axioms ProductFibres.pin_kills_leaf
+#print axioms ProductFibres.support_injective
+#print axioms ProductFibres.support_unique
+#print axioms ProductFibres.dual_no_segment
+#print axioms ProductFibres.radial_patch
+#print axioms ProductFibres.radial_patch_inv
+#print axioms ProductFibres.iterate_energy
+#print axioms ProductFibres.lifted_net_decay
+#print axioms ProductFibres.rounded_bounds
+#print axioms ProductFibres.combined_deletion
+#print axioms ProductFibres.two_scale_cap
