@@ -33,3 +33,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [154](../papers/eight-planes/) | [`EightPlanes`](EightPlanes.lean) | [single file](EightPlanes.lean) | — | — |
 | [156](../papers/septic-quadrics/) | [`SepticQuadrics`](SepticQuadrics.lean) | [single file](SepticQuadrics.lean) | — | — |
 | [158](../papers/semifield-markers/) | [`SemifieldMarkers`](SemifieldMarkers.lean) | [single file](SemifieldMarkers.lean) | — | [132](../papers/reciprocal-projections/) |
+| [160](../papers/trace-directions/) | [`TraceDirections`](TraceDirections.lean) | [single file](TraceDirections.lean) | — | [158](../papers/semifield-markers/) |
