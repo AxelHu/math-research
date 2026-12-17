@@ -1,0 +1,58 @@
+import SemifieldMarkers
+import Lean.Util.CollectAxioms
+
+/-! Standalone audit, outside the proof imports.
+After building the library, run from the repository root:
+  lake env lean -t0 -DwarningAsError=true papers/semifield-markers/Audit.lean
+Only SemifieldMarkers and its submodules are local in this closure.
+CollectAxioms traverses types and proof terms, including imported dependencies.
+The separate leanchecker --fresh command replays declarations in a clean kernel.
+-/
+
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let mut audit : CollectAxioms.State := {}
+  let mut m := 0
+  let mut k := 0
+  let mut ts := 0
+  let mut own := 0
+  let mut ownTs := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`SemifieldMarkers).isPrefixOf mod then
+      let mut n := 0
+      let mut t := 0
+      for name in data.constNames do
+        let some ci := env.checked.get.find? name | throwError "missing {name}"
+        if ci.isUnsafe then throwError "unsafe {name}"
+        match ci with
+        | .axiomInfo _ => throwError "axiom {name}"
+        | .thmInfo _ => t := t+1
+        | _ => pure ()
+        let (_, st) := ((CollectAxioms.collect name).run env).run audit
+        audit := st
+        n := n+1
+      logInfo m!"module: {mod} constants: {n} proof constants: {t}"
+      m := m+1
+      k := k+n
+      ts := ts+t
+      if (`SemifieldMarkers).isPrefixOf mod then
+        own := own+n
+        ownTs := ownTs+t
+  for a in audit.axioms do
+    unless [`propext, `Classical.choice, `Quot.sound].contains a do
+      throwError "extra axiom {a}"
+  unless m == 1 do throwError "unexpected count: {m}"
+  logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
+
+#print axioms SemifieldMarkers.vanishes_at_origin
+#print axioms SemifieldMarkers.anisotropic_prime
+#print axioms SemifieldMarkers.totalDegree_power
+#print axioms SemifieldMarkers.cancel_numerator
+#print axioms SemifieldMarkers.Diagonal.rotate
+#print axioms SemifieldMarkers.Diagonal.eliminate
+#print axioms SemifieldMarkers.diagonal_lower
+#print axioms SemifieldMarkers.masked_diagonal
+#print axioms SemifieldMarkers.polar
+#print axioms SemifieldMarkers.matched_step
