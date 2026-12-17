@@ -25,6 +25,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 142 | [The low-degree curves on a Fermat sextic and equal sums of higher powers](sextic-contacts/) | [PDF](sextic-contacts/paper.pdf) · [TeX](sextic-contacts/paper.tex) · [Lean](../formal/SexticContacts.lean) |
 | 143 | [One coefficient for quintic tangents](quintic-coefficient/) | [PDF](quintic-coefficient/paper.pdf) · [TeX](quintic-coefficient/paper.tex) · [Lean](../formal/QuinticCoefficient.lean) |
 | 144 | [Rational trees on a Fermat quintic](quintic-trees/) | [PDF](quintic-trees/paper.pdf) · [TeX](quintic-trees/paper.tex) · [Lean](../formal/QuinticTrees.lean) |
+| 145 | [Trace quotients of linear maps in dimension at least five](trace-switching/) | [PDF](trace-switching/paper.pdf) · [TeX](trace-switching/paper.tex) · [Lean](../formal/TraceSwitching.lean) |
 | 146 | [A star obstruction and rational curves on a Fermat sextic](sextic-trees/) | [PDF](sextic-trees/paper.pdf) · [TeX](sextic-trees/paper.tex) · [Lean](../formal/SexticTrees.lean) |
 | 148 | [Sections of the Fermat sextic and septic in degrees twelve and thirteen](septic-sections/) | [PDF](septic-sections/paper.pdf) · [TeX](septic-sections/paper.tex) · [Lean](../formal/SepticSections.lean) |
 | 150 | [Wild stars on the Fermat quintic](quintic-zooms/) | [PDF](quintic-zooms/paper.pdf) · [TeX](quintic-zooms/paper.tex) · [Lean](../formal/QuinticZooms.lean) |
