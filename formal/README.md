@@ -22,6 +22,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [140](../papers/prime-fermat/) | [`PrimeFermat`](PrimeFermat.lean) | [single file](PrimeFermat.lean) | — | — |
 | [141](../papers/quintic-scales/) | [`QuinticScales`](QuinticScales.lean) | [6 modules](QuinticScales/) | — | [133](../papers/quintic-tangents/), [135](../papers/hermitian-normals/), [137](../papers/divided-quintic/), [139](../papers/vertical-quintic/) |
 | [142](../papers/sextic-contacts/) | [`SexticContacts`](SexticContacts.lean) | [single file](SexticContacts.lean) | — | [140](../papers/prime-fermat/) |
+| [143](../papers/quintic-coefficient/) | [`QuinticCoefficient`](QuinticCoefficient.lean) | [4 modules](QuinticCoefficient/) | — | [133](../papers/quintic-tangents/), [137](../papers/divided-quintic/), [139](../papers/vertical-quintic/), [141](../papers/quintic-scales/) |
 | [144](../papers/quintic-trees/) | [`QuinticTrees`](QuinticTrees.lean) | [single file](QuinticTrees.lean) | — | — |
 | [146](../papers/sextic-trees/) | [`SexticTrees`](SexticTrees.lean) | [single file](SexticTrees.lean) | — | — |
 | [148](../papers/septic-sections/) | [`SepticSections`](SepticSections.lean) | [single file](SepticSections.lean) | — | — |
