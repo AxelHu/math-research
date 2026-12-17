@@ -51,6 +51,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 153 | [Null projections and singular projections with interior](gaussian-pins/) | [PDF](gaussian-pins/paper.pdf) · [TeX](gaussian-pins/paper.tex) · [Lean](../formal/GaussianPins.lean) |
 | 155 | [Every pinned distance of a self-similar set above dimension one](rotation-bands/) | [PDF](rotation-bands/paper.pdf) · [TeX](rotation-bands/paper.tex) · [Lean](../formal/PinnedBands.lean) |
 | 157 | [Absolute continuity in every rank from irreducible rotations](tangent-bands/) | [PDF](tangent-bands/paper.pdf) · [TeX](tangent-bands/paper.tex) · [Lean](../formal/TangentBands.lean) |
+| 161 | [Fourier peaks and the flattening of convolution powers](peak-flat/) | [PDF](peak-flat/paper.pdf) · [TeX](peak-flat/paper.tex) · [Lean](../formal/PeakFlat.lean) |
 | 162 | [Absolute continuity of arithmetic products of self-similar measures](multiplicative-convolutions/) | [PDF](multiplicative-convolutions/paper.pdf) · [TeX](multiplicative-convolutions/paper.tex) · [Lean](../formal/MultiplicativeConvolutions.lean) |
 | 164 | [Analytic images of products of self-similar measures](resonant-clocks/) | [PDF](resonant-clocks/paper.pdf) · [TeX](resonant-clocks/paper.tex) · [Lean](../formal/ResonantClocks.lean) |
 | 166 | [Exceptional directions and pinned distances of analytic images](product-fibres/) | [PDF](product-fibres/paper.pdf) · [TeX](product-fibres/paper.tex) · [Lean](../formal/ProductFibres.lean) |
