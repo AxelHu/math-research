@@ -27,3 +27,6 @@ theorem opposite_lengths :
 #print GaussianPins.project
 #print axioms zero_length_169
 #print axioms opposite_lengths
+
+#check GaussianPins.DarkDimensions.rational_dimensions
+#check GaussianPins.DarkDimensions.dense_null_dimensions

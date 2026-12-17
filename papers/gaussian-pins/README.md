@@ -32,8 +32,14 @@ one and two, positivity and finiteness of the corresponding Hausdorff
 measure, its normalization by equal weights, all-direction interval
 inclusion in the projected support, and the residual nullity and pure
 singularity statements. The Fourier argument in Lean uses a recursion
-and Kolmogorov's zero-one law. The additional density-in-dimension
-assertion is a manuscript proof, not a formalized theorem.
+and Kolmogorov's zero-one law. For the null-projection side, [rational dimensions](../../formal/GaussianPins/DarkDimensions.lean)
+gives an end-to-end example at **every rational dimension** strictly between
+one and two, with one dense $G_\delta$ working simultaneously for all of
+them. The base is $(3+4i)^{2q}$ and the square grid has side $5^p$, giving
+dimension $p/q$ exactly. Thus the closed-interval approximation, including
+the endpoints, is formalized for this side. The corresponding claim for
+the **paired** examples (also requiring intervals and singularity for the
+second family at matching dimensions) remains a manuscript proof.
 
 From the repository root after [setup](../../tools/README.md):
 
