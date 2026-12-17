@@ -30,3 +30,19 @@ theorem opposite_lengths :
 
 #check GaussianPins.DarkDimensions.rational_dimensions
 #check GaussianPins.DarkDimensions.dense_null_dimensions
+/-- Paper 153, Theorem 1.1 with the geometric witnesses expanded. -/
+theorem matched_approximation :
+    ∃ G : Set Circle, IsGδ G ∧ Dense G ∧ ∀ t ∈ Icc (1:ℝ) 2, ∀ ε : ℝ, 0 < ε →
+      ∃ s : ℝ≥0, 1 < s ∧ s < 2 ∧ |(s:ℝ)-t| < ε ∧
+        ∃ (c : ℕ) (r : ℝ) (u : Circle) (d e : Fin c → ℂ) (A B : Set ℂ)
+          (μ ν : Measure ℂ) (z : ℂ),
+          0 < r ∧ r < 1 ∧ DenseRange (fun k : ℕ => u^k) ∧
+          (∀ i, GaussianPins.lattice (d i)) ∧ (∀ i, GaussianPins.lattice (e i)) ∧
+          GaussianPins.lattice z ∧ z⁻¹ = (r:ℂ)*(u:ℂ) ∧
+          GaussianPins.Regular r u s d A μ ∧ GaussianPins.Regular r u s e B ν ∧
+          (∀ v ∈ G, volume (project v '' A) = 0 ∧ ν.map (project v) ⟂ₘ volume) ∧
+          (∀ v : Circle, ∃ x z : ℝ, x < z ∧ Icc x z ⊆ project v '' B ∧
+            Icc x z ⊆ (ν.map (project v)).support) :=
+  GaussianPins.Thin.matched_dense_dimensions
+
+#print axioms matched_approximation

@@ -37,9 +37,14 @@ gives an end-to-end example at **every rational dimension** strictly between
 one and two, with one dense $G_\delta$ working simultaneously for all of
 them. The base is $(3+4i)^{2q}$ and the square grid has side $5^p$, giving
 dimension $p/q$ exactly. Thus the closed-interval approximation, including
-the endpoints, is formalized for this side. The corresponding claim for
-the **paired** examples (also requiring intervals and singularity for the
-second family at matching dimensions) remains a manuscript proof.
+the endpoints, is formalized for this side. The full **paired** density theorem is now also formalized in
+[ThinLimit](../../formal/GaussianPins/ThinLimit.lean): for the same base
+and digit cardinality, the second attractor projects to an interval-containing
+set in every direction, but its projected measure is purely singular on
+the same residual set. See the [proof comparison](LeanCoverage.md) for the
+deterministic digit-bank modification and the distinction between exact
+rational attainment on the dark side and approximation for the pair.
+The TeX/PDF's verification paragraph documents the earlier snapshot.
 
 From the repository root after [setup](../../tools/README.md):
 

@@ -1,2 +1,3 @@
 import GaussianPins.Examples
 import GaussianPins.DarkDimensions
+import GaussianPins.ThinLimit
