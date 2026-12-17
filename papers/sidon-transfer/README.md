@@ -9,12 +9,13 @@ Section 3 gives a different transfer into the primes by one rounded dilation. On
 
 ## Verification
 
-**Selected results, not an end-to-end proof.** Lean verifies the shell-alignment and Sidon-preservation argument on an arbitrary index type, the finite translation pigeonhole step and preservation by rounding at every dilation factor at least two. It does not formalize construction of all the pieces, the Fourier and prime estimates, or the counting asymptotics.
+**Selected results, not an end-to-end proof.** Lean verifies the shell-alignment and Sidon-preservation argument on an arbitrary index type, the finite translation pigeonhole step and preservation by rounding at every dilation factor at least two. For arbitrary shell weights, Lean now also constructs the original separated winning shells, with gap ≥2, displacement ≤2, at most four preimages per winner, and one-quarter prefix coverage. Lean checks a two-parameter alternative to the random shell-selection step: choose **one** affine circle tag `u ↦ θu+φ` for all shells. Distinct integer labels have independent uniform tags. The exact variance yields a one-shell failure bound of `4(1−w)/(|U|w)` below half of the expected count. Borel–Cantelli gives one pair of parameters valid at every sufficiently large scale with `|U_j|w_j ≥ (j+1)²`. The added offset cancels from equal pair sums, so the original alignment lemma still applies. This replaces, rather than proves, the one-parameter Fourier lemma as stated. It does not establish the full translation construction, the prime estimates, counting asymptotics, or a new Sidon exponent.
 
 From the repository root, with the pinned Mathlib cache:
 
 ~~~sh
 lake build SidonTransfer
 lake env leanchecker --fresh SidonTransfer
+lake env lean -t0 -DwarningAsError=true papers/sidon-transfer/AffineStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/sidon-transfer/Audit.lean
 ~~~

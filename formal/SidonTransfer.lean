@@ -1,3 +1,5 @@
+import SidonTransfer.AffineShell
+import SidonTransfer.Separated
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Tactic.Linarith
@@ -132,5 +134,25 @@ theorem rounded (hx : Sidon x) {s : ℝ} (hs : 2 ≤ s) :
     · have b : (1 : ℝ) ≤ z := by exact_mod_cast (show 1 ≤ z by omega)
       nlinarith [close.2]
   exact sub_eq_zero.mp (heq.trans hz)
+
+
+/-- The random marks in the shell-occupancy theorem satisfy the exact hypothesis
+used by the paper's unchanged deterministic Sidon argument.  Neither the common
+offset nor the choice of real representatives affects this implication. -/
+theorem translated_affine (hx : Sidon x) (t : ℕ → ℤ)
+    (move : ∀ i, y i = x i + t (r i))
+    (pos : ∀ i, 0 ≤ y i) (gap : ∀ i j, r i < r j → 2*y i < y j)
+    (z : Affine.Torus) (lift : ∀ i, (f i : Affine.Circle) = Affine.phase (y i) z)
+    (rep : ∀ i, 0 ≤ f i ∧ f i ≤ 1/4)
+    (width : ∀ i j, r i = r j → f i - f j ≤ w (r i))
+    (apart : ∀ i j n, r i < r j → r j ≤ n → w n < f j - f i) :
+    Sidon y := by
+  apply translated hx t move pos gap rep _ width apart
+  intro i j k l h
+  have e : ((f i + f j - (f k + f l) : ℝ) : Affine.Circle) = 0 := by
+    rw [AddCircle.coe_sub,AddCircle.coe_add,AddCircle.coe_add,lift,lift,lift,lift,
+      Affine.equal_sums h z,sub_self]
+  obtain ⟨a,ha⟩ := (AddCircle.coe_eq_zero_iff (1:ℝ)).mp e
+  exact ⟨a,by simpa [zsmul_eq_mul] using ha.symm⟩
 
 end SidonTransfer
