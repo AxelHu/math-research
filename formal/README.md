@@ -28,6 +28,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [146](../papers/sextic-trees/) | [`SexticTrees`](SexticTrees.lean) | [single file](SexticTrees.lean) | — | — |
 | [147](../papers/sidon-peaks/) | [`SidonPeaks`](SidonPeaks.lean) | [3 modules](SidonPeaks/) | — | — |
 | [148](../papers/septic-sections/) | [`SepticSections`](SepticSections.lean) | [single file](SepticSections.lean) | — | — |
+| [149](../papers/trace-completion/) | [`TraceCompletion`](TraceCompletion.lean) | [single file](TraceCompletion.lean) | — | — |
 | [150](../papers/quintic-zooms/) | [`QuinticZooms`](QuinticZooms.lean) | [single file](QuinticZooms.lean) | — | — |
 | [152](../papers/thirteen-directions/) | [`ThirteenDirections`](ThirteenDirections.lean) | [single file](ThirteenDirections.lean) | — | — |
 | [154](../papers/eight-planes/) | [`EightPlanes`](EightPlanes.lean) | [single file](EightPlanes.lean) | — | — |

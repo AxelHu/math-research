@@ -41,3 +41,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | No. | Paper and verification notes | Files |
 | ---: | --- | --- |
 | 132 | [Linear projections of inversion on large subspaces of finite fields](reciprocal-projections/) | [PDF](reciprocal-projections/paper.pdf) · [TeX](reciprocal-projections/paper.tex) · [Lean](../formal/ReciprocalProjections.lean) |
+| 149 | [Completing a restricted quadratic form to a nonsingular bilinear map](trace-completion/) | [PDF](trace-completion/paper.pdf) · [TeX](trace-completion/paper.tex) · [Lean](../formal/TraceCompletion.lean) |
