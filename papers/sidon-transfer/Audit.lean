@@ -58,3 +58,8 @@ run_cmd do
 
 #print axioms SidonTransfer.Separated.prefix_coverage
 #print axioms SidonTransfer.Separated.target_gap
+
+#print axioms SidonTransfer.allocate
+#print axioms SidonTransfer.quota_sidon
+#print axioms SidonTransfer.floor_increment
+#print axioms SidonTransfer.shell_budget

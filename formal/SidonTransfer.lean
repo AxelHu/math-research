@@ -156,3 +156,150 @@ theorem translated_affine (hx : Sidon x) (t : ℕ → ℤ)
   exact ⟨a,by simpa [zsmul_eq_mul] using ha.symm⟩
 
 end SidonTransfer
+
+namespace SidonTransfer
+open Finset
+
+/-- Realise a prescribed running quota by disjoint source pieces, one
+translation per shell. The source and target sets may vary arbitrarily and
+need not be nested: the explicit cardinality budget suffices. Empty increments
+do not need a nonempty set of candidate translations. -/
+theorem allocate (A U V : ℕ → Finset ℤ) (K : ℕ → ℕ)
+    (h0 : K 0 = 0) (hK : Monotone K)
+    (cover : ∀ n, ∀ a ∈ A n, ∀ u ∈ U n, u-a ∈ V n)
+    (budget : ∀ n, K n < K (n+1) →
+      (V n).card * (K (n+1)-K n-1) < ((A n).card-K n) * (U n).card) :
+    ∃ (P : ℕ → Finset ℤ) (t : ℕ → ℤ),
+      Pairwise (fun i j => Disjoint (P i) (P j)) ∧
+      (∀ n, P n ⊆ A n ∧ (P n).card = K (n+1)-K n ∧
+        ∀ a ∈ P n, a+t n ∈ U n) ∧
+      ∀ n, ∑ i ∈ range n, (P i).card = K n := by
+  classical
+  let State (n : ℕ) := {T : Finset ℤ // T.card = K n}
+  have step (n : ℕ) (T : State n) : ∃ q : Finset ℤ × ℤ,
+      Disjoint T.1 q.1 ∧ q.1 ⊆ A n ∧ q.1.card = K (n+1)-K n ∧
+        ∀ a ∈ q.1, a+q.2 ∈ U n := by
+    by_cases h : K n < K (n+1)
+    · let D := A n \ T.1
+      have hd : (A n).card-K n ≤ D.card := by
+        rw [← T.property]; exact le_card_sdiff _ _
+      have hb := lt_of_lt_of_le (budget n h) (Nat.mul_le_mul_right _ hd)
+      obtain ⟨t,_,ht⟩ := translate_many D (U n) (V n) (K (n+1)-K n-1)
+        (fun a ha => cover n a (mem_sdiff.mp ha).1) hb
+      obtain ⟨P,hp,hcard⟩ := exists_subset_card_eq (show K (n+1)-K n ≤
+          (D.filter (fun a => a+t ∈ U n)).card by omega)
+      have mem {a} (hm : a ∈ P) := mem_filter.mp (hp hm)
+      exact ⟨(P,t), Finset.disjoint_left.mpr (fun a ha hp' => (mem_sdiff.mp (mem hp').1).2 ha),
+        fun a ha => (mem_sdiff.mp (mem ha).1).1, hcard,fun a ha => (mem ha).2⟩
+    · exact ⟨(∅,0),by simp [Nat.sub_eq_zero_of_le (Nat.le_of_not_gt h)]⟩
+  let q (n : ℕ) (T : State n) := Classical.choose (step n T)
+  have spec (n : ℕ) (T : State n) := Classical.choose_spec (step n T)
+  let advance (n : ℕ) (T : State n) : State (n+1) :=
+    ⟨T.1 ∪ (q n T).1,by
+      rw [card_union_of_disjoint (spec n T).1,T.property,(spec n T).2.2.1]
+      have hmono : K n ≤ K (n+1) := hK (Nat.le_succ n); omega⟩
+  let st (n : ℕ) : State n := Nat.rec (motive:=State) ⟨∅,by simp [h0]⟩ advance n
+  let P (n : ℕ) := (q n (st n)).1
+  let t (n : ℕ) := (q n (st n)).2
+  have eqn (n : ℕ) : (st (n+1)).1 = (st n).1 ∪ P n := rfl
+  have hist : Monotone (fun n => (st n).1) := monotone_nat_of_le_succ
+    (fun n => by change (st n).1 ⊆ (st (n+1)).1; rw [eqn]; exact subset_union_left)
+  have past {i j} (h : i < j) : P i ⊆ (st j).1 := by
+    apply Finset.Subset.trans (s₂ := (st (i+1)).1) _ (hist h)
+    rw [eqn]; exact subset_union_right
+  have sep {i j} (h : i < j) : Disjoint (P i) (P j) :=
+    Disjoint.mono_left (past h) (spec j (st j)).1
+  refine ⟨P,t,fun i j hij => (lt_or_gt_of_ne hij).elim (fun h => sep h) (fun h => (sep h).symm),
+    fun n => (spec n (st n)).2,?_⟩
+  intro n
+  induction n with
+  | zero => simp [h0]
+  | succ n ih =>
+    rw [sum_range_succ,ih,(spec n (st n)).2.2.1]
+    have hmono : K n ≤ K (n+1) := hK (Nat.le_succ n); omega
+
+end SidonTransfer
+
+namespace SidonTransfer
+/-- One source coordinate has at most one use among all allocated pieces. -/
+theorem source_injective {P : ℕ → Finset ℤ}
+    (hd : Pairwise (fun i j => Disjoint (P i) (P j))) :
+    Function.Injective (fun v : {na : ℕ × ℤ // na.2 ∈ P na.1} => v.1.2) := by
+  intro a b hab
+  change a.1.2 = b.1.2 at hab
+  have hij : a.1.1 = b.1.1 := by
+    by_contra hne
+    exact Finset.disjoint_left.mp (hd hne) a.property (hab.symm ▸ b.property)
+  apply Subtype.ext
+  exact Prod.ext hij hab
+
+/-- The quota induction and the shell-alignment proof compose for one infinite
+indexed Sidon family (not unrelated finite solutions). -/
+theorem quota_sidon (X : Set ℤ) (hX : Sidon (fun a : X => a.1))
+    (A U V : ℕ → Finset ℤ) (K : ℕ → ℕ) (hA : ∀ n, (A n : Set ℤ) ⊆ X)
+    (h0 : K 0 = 0) (hK : Monotone K)
+    (cover : ∀ n, ∀ a ∈ A n, ∀ u ∈ U n, u-a ∈ V n)
+    (budget : ∀ n, K n < K (n+1) →
+      (V n).card * (K (n+1)-K n-1) < ((A n).card-K n) * (U n).card)
+    (z : Affine.Torus) (f : ℤ → ℝ) (w : ℕ → ℝ)
+    (pos : ∀ j u, u ∈ U j → 0 ≤ u)
+    (gap : ∀ i j a b, a ∈ U i → b ∈ U j → i < j → 2*a < b)
+    (lift : ∀ j u, u ∈ U j → (f u : Affine.Circle) = Affine.phase u z)
+    (rep : ∀ j u, u ∈ U j → 0 ≤ f u ∧ f u ≤ 1/4)
+    (width : ∀ j a b, a ∈ U j → b ∈ U j → f a - f b ≤ w j)
+    (apart : ∀ i j k a b, a ∈ U i → b ∈ U j → i < j → j ≤ k → w k < f b - f a) :
+    ∃ (P : ℕ → Finset ℤ) (t : ℕ → ℤ),
+      (∀ n, P n ⊆ A n ∧ ∀ a ∈ P n, a+t n ∈ U n) ∧
+      (∀ n, ∑ i ∈ Finset.range n, (P i).card = K n) ∧
+      Sidon (fun v : {na : ℕ × ℤ // na.2 ∈ P na.1} => v.1.2 + t v.1.1) := by
+  classical
+  obtain ⟨P,t,hd,hp,hs⟩ := allocate A U V K h0 hK cover budget
+  refine ⟨P,t,fun n => ⟨(hp n).1,(hp n).2.2⟩,hs,?_⟩
+  let I := {na : ℕ × ℤ // na.2 ∈ P na.1}
+  let Y (v : I) := v.1.2+t v.1.1
+  let orig (v : I) : X := ⟨v.1.2,hA _ ((hp _).1 v.property)⟩
+  have ix : Function.Injective orig := fun _ _ e => source_injective hd (congrArg Subtype.val e)
+  have hx : Sidon (fun v : I => v.1.2) := by
+    intro a b c d h
+    rcases hX (orig a) (orig b) (orig c) (orig d) h with h'|h'
+    · exact Or.inl ⟨ix h'.1,ix h'.2⟩
+    · exact Or.inr ⟨ix h'.1,ix h'.2⟩
+  have mem (v : I) : Y v ∈ U v.1.1 := (hp v.1.1).2.2 v.1.2 v.property
+  exact translated_affine (y:=Y) (r:=fun v : I => v.1.1) (f:=fun v : I => f (Y v))
+    hx t (fun _ => rfl) (fun v => pos _ _ (mem v))
+    (fun a b h => gap _ _ _ _ (mem a) (mem b) h)
+    z (fun v => lift _ _ (mem v)) (fun v => rep _ _ (mem v))
+    (fun a b h => width _ _ _ (mem a) (h.symm ▸ mem b))
+    (fun a b n h e => apart _ _ _ _ _ (mem a) (mem b) h e)
+
+end SidonTransfer
+
+namespace SidonTransfer
+/-- Integer rounding in the running-quota construction, including a tiny
+increment straddling one integer. -/
+theorem floor_increment {p d : ℝ} (hp : 0 ≤ p) (hd : 0 ≤ d)
+    (hi : ⌊p⌋₊ < ⌊p+d⌋₊) :
+    ((⌊p+d⌋₊-⌊p⌋₊-1 : ℕ) : ℝ) < d := by
+  rw [Nat.cast_sub (by omega),Nat.cast_sub (by omega),Nat.cast_one]
+  linarith [Nat.floor_le (by linarith : 0 ≤ p+d),Nat.lt_floor_add_one p]
+
+/-- The paper's source/target resource estimates imply the exact finite
+pigeonhole budget, with its original constants 1/2, 1/4, 3 and 1/32. Here
+`W` is the unrounded target weight and `a/Y` the source density. -/
+theorem shell_budget {a u v k h : ℕ} {Y W : ℝ}
+    (hy : 0 < Y) (hw : 0 ≤ W)
+    (hk : 2*k ≤ a) (hv : (v:ℝ) ≤ 3*Y) (hu : W ≤ 4*(u:ℝ))
+    (inc : ((h-1 : ℕ):ℝ) < W*(a:ℝ)/(32*Y)) :
+    v*(h-1) < (a-k)*u := by
+  have hk' : 2*(k:ℝ) ≤ a := by exact_mod_cast hk
+  have h1 : (v:ℝ)*((h-1:ℕ):ℝ) ≤ 3*Y*((h-1:ℕ):ℝ) :=
+    mul_le_mul_of_nonneg_right hv (by positivity)
+  have h2 := (lt_div_iff₀ (by positivity : 0 < 32*Y)).mp inc
+  have h3 : W*(a:ℝ) ≤ (4*(u:ℝ))*a := mul_le_mul_of_nonneg_right hu (by positivity)
+  have h4 := mul_le_mul_of_nonneg_right hk' (by positivity : 0 ≤ (u:ℝ))
+  have h5 : (v:ℝ)*((h-1:ℕ):ℝ) < ((a:ℝ)-k)*u := by nlinarith [mul_nonneg hw (by positivity : 0 ≤ (a:ℝ))]
+  have hn : ((v*(h-1):ℕ):ℝ) < (((a-k)*u:ℕ):ℝ) := by
+    simpa [Nat.cast_sub (show k ≤ a by omega)] using h5
+  exact_mod_cast hn
+
+end SidonTransfer
