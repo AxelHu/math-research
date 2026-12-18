@@ -153,6 +153,11 @@ import ConditionalPowers.PositiveClockDensity
 import ConditionalPowers.LongestLetterStop
 import ConditionalPowers.JointClockSemigroup
 import ConditionalPowers.ClockReachable
+import ConditionalPowers.ClockWordGroup
+import ConditionalPowers.ClockPositiveSupport
+import ConditionalPowers.ClockStateLaw
+import ConditionalPowers.ClockAverageEnvelope
+import ConditionalPowers.ClockIntegratedCoupling
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

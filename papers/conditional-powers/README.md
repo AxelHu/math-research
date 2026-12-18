@@ -448,9 +448,20 @@ approximation, giving density throughout the closed generated group.
 appends a maximal-duration letter on each arm and reads the result as
 the actual finite prefix of an infinite address. Common shifts show
 the strict-interior targets are dense in the closure of the half-open
-state space. The topological density assertion is independent of the
-probabilities. The integrated coupling and final uniform averaging
-conclusion remain separate.
+state space. The [actual independent address law](../../formal/ConditionalPowers/ClockPositiveSupport.lean)
+then gives strictly positive mass to every realized finite clock
+cylinder, provided each source letter has positive probability. Its
+[concrete state law](../../formal/ConditionalPowers/ClockStateLaw.lean)
+stays in the compact state space, and the closure of the union of its
+supports is exactly that space, with no extra reachability assumption.
+The [finite-arm mismatch bound](../../formal/ConditionalPowers/ClockAverageEnvelope.lean)
+is uniform after normalizing by time, and the
+[time-and-address estimate](../../formal/ConditionalPowers/ClockIntegratedCoupling.lean)
+carries that bound to expected observations by Fubini, assuming
+integrable observation fields and an observation comparison when
+the common letters produce the same stops. The remaining verification
+of those observation hypotheses for the full clock model and its
+uniform time-average convergence are not asserted here.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
