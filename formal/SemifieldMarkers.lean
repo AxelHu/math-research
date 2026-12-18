@@ -10,3 +10,4 @@ import SemifieldMarkers.MovementEnds
 import SemifieldMarkers.PositiveLoss
 import SemifieldMarkers.PencilDegrees
 import SemifieldMarkers.SquareMovement
+import SemifieldMarkers.FiniteDifferences

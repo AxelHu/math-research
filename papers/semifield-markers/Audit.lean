@@ -113,3 +113,9 @@ run_cmd do
 #print axioms SemifieldMarkers.SquareMovement.affine_motion_from_top
 #print axioms SemifieldMarkers.SquareMovement.top_nonzero
 #print axioms SemifieldMarkers.SquareMovement.square_affine_movement
+#print axioms SemifieldMarkers.FiniteDifferences.diff_natDegree
+#print axioms SemifieldMarkers.FiniteDifferences.shift_square
+#print axioms SemifieldMarkers.FiniteDifferences.linear_average_zero
+#print axioms SemifieldMarkers.FiniteDifferences.polynomial_average_le
+#print axioms SemifieldMarkers.FiniteDifferences.multiv_polynomial_sum_le
+#print axioms SemifieldMarkers.FiniteDifferences.diffLoss_le_rpow
