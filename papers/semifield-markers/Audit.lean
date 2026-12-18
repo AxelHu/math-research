@@ -161,3 +161,10 @@ run_cmd do
 #print axioms SemifieldMarkers.GraphUniform.scalarThreshold_mono
 #print axioms SemifieldMarkers.GraphUniform.eventually_ready
 #print axioms SemifieldMarkers.GraphUniform.main_positive
+#print axioms SemifieldMarkers.FixedBudget.fixed_density_bracket
+#print axioms SemifieldMarkers.GraphProportion.graph_proportion_of_density
+#print axioms SemifieldMarkers.GraphProportion.eventually_budgetReady
+#print axioms SemifieldMarkers.GraphProportion.fixed_budget_proportion
+#print axioms SemifieldMarkers.GraphUniform.main_finite_bound
+#print axioms SemifieldMarkers.GraphUniform.main_fixed_budget
+#print axioms SemifieldMarkers.GraphUniform.eventually_fixed_package

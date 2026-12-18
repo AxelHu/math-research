@@ -24,3 +24,6 @@ import SemifieldMarkers.AffineCoordinates
 import SemifieldMarkers.GraphAssembly
 import SemifieldMarkers.ThresholdExtras
 import SemifieldMarkers.GraphUniform
+import SemifieldMarkers.FixedBudget
+import SemifieldMarkers.GraphProportion
+import SemifieldMarkers.UniformProportion
