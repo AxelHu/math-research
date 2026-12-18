@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 296 do throwError "unexpected count: {m}"
+  unless m == 312 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -342,3 +342,23 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.OriginalCalendarSmallBall.original_small_ball_uniform_family_of_drift
 #print axioms MultiplicativeConvolutions.CompactFamilyOriginalSmallBall.original_calendar_small_ball_uniform
 #print axioms MultiplicativeConvolutions.OriginalCalendarConcentrationLemma.original_calendar_concentration_lemma
+#print axioms MultiplicativeConvolutions.FinitePredictionFano.finite_conditional_prediction_fano
+#print axioms MultiplicativeConvolutions.BinaryObservationGap.uniform_binaryMixtureGap
+#print axioms MultiplicativeConvolutions.FiniteMaximumAgreement.matchingCoupling_mismatch
+#print axioms MultiplicativeConvolutions.FiniteMaximumAgreement.remainderMass_detectingLabels
+#print axioms MultiplicativeConvolutions.FiniteObservationCoarsening.conditionalEntropy_le_coarsen
+#print axioms MultiplicativeConvolutions.FairBitCoarsenedInformation.fairBit_binaryInformation
+#print axioms MultiplicativeConvolutions.FairBitCoarsenedInformation.fairBitInformation_nonzero_gap
+#print axioms MultiplicativeConvolutions.LiftFiniteObservedCoupling.liftedCoupling_fst
+#print axioms MultiplicativeConvolutions.LiftFiniteObservedCoupling.liftedCoupling_snd
+#print axioms MultiplicativeConvolutions.LiftFiniteObservedCoupling.lift_maximal_label_match
+#print axioms MultiplicativeConvolutions.DisplacementProgression.progression_label_multiplicity
+#print axioms MultiplicativeConvolutions.DisplacementEntropy.conditionalEntropy_lower_of_atom_cap
+#print axioms MultiplicativeConvolutions.DisplacementEntropyDeficit.conditional_entropy_deficit
+#print axioms MultiplicativeConvolutions.OneSidedMeanTail.upper_tail_with_lower_floor
+#print axioms MultiplicativeConvolutions.FiniteInformationTwoLists.finiteInformation_two_lists
+#print axioms MultiplicativeConvolutions.NearbyVectorGridInformation.nearby_grid_information_bound
+#print axioms MultiplicativeConvolutions.ShiftedActualCalendarInformation.shiftedCalInfo_close
+#print axioms MultiplicativeConvolutions.ExchangeGrowthFromRates.window_information_growth
+#print axioms MultiplicativeConvolutions.ExchangeShiftGeometry.bad_diagonal_shift_card
+#print axioms MultiplicativeConvolutions.ConditionalNestedIncrement.nested_increment_extra_conditioning

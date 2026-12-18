@@ -368,3 +368,16 @@ together with the simultaneous entropy estimate, uniformly on the
 compact observation family and for all admissible starting clock
 states and nonnegative real depths. The later strict-observation
 exchange, analytic and endpoint sections are not claimed here.
+
+The strict-observation exchange section now has verified ingredients:
+finite label maximal matching and its lift to actual observation
+measures, a uniform positive fair-bit information gap for a
+separating event, the entropy bounds for near-progressions and
+finite prediction, the conditional fine/coarse entropy comparison,
+and an at-most-dimension bound for the number of bad discrete
+diagonal shifts. A fixed known shift changes the actual stopped
+prefix information by a bounded amount. A separate real-time
+estimate turns upper/lower entropy increments and a uniform
+comparison into a short-window information growth bound. The
+actual displacement contradiction and exchange proposition are
+not yet asserted.
