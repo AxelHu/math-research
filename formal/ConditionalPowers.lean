@@ -5,6 +5,8 @@ import ConditionalPowers.CylinderDisintegration
 import ConditionalPowers.SubmeasureSlope
 import ConditionalPowers.ActualSlopes
 import ConditionalPowers.ActualGenerative
+import ConditionalPowers.WeightedBandTail
+import ConditionalPowers.WeightedRefinement
 import ConditionalPowers.UpperConditional
 import ConditionalPowers.BoxFibreCounts
 import ConditionalPowers.ExactConditional

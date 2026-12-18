@@ -119,3 +119,6 @@ run_cmd do
 #print axioms ConditionalPowers.ActualSlopes.ae_exact_actual
 #print axioms ConditionalPowers.ActualGenerative.ae_discrete_ball_data_from_L1_tail
 #print axioms ConditionalPowers.ActualGenerative.ae_exact_from_weighted_tails
+#print axioms ConditionalPowers.WeightedBandTail.lintegral_tail_of_smoothing
+#print axioms ConditionalPowers.WeightedBandTail.weighted_smoothing_errors_ne_top
+#print axioms ConditionalPowers.WeightedRefinement.weighted_lintegral_le_of_refinement

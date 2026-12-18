@@ -118,6 +118,16 @@ diameters and the weighted L¹ bounds as inputs, not as conclusions.
 The analytic method that obtains those inputs from parameter tubes
 and the Fourier estimate has not been formalized end to end.
 
+**Transfer from weighted band control.** A weighted fine-cylinder band
+decomposition bounds the coarse-cylinder L¹ norm after refinement.
+A telescoping smoothing sequence then bounds each cutoff error by the
+remaining band tail; Lean interchanges the weighted finite-cylinder
+sum with the frequency sum. Thus aggregate geometric band control
+gives summability of the weighted cutoff errors used above, without
+paying for the number of cylinder cells. This does not establish the
+analytic refinement identities or the band's decay for the original
+conditional convolution model.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
