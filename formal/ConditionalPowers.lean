@@ -64,6 +64,10 @@ import ConditionalPowers.LocalizedBandAverage
 import ConditionalPowers.PullbackTransverse
 import ConditionalPowers.FiniteCellBand
 import ConditionalPowers.JointBandToPhysical
+import ConditionalPowers.JointCellKernel
+import ConditionalPowers.ConditionalCellEstimate
+import ConditionalPowers.BandDeletion
+import ConditionalPowers.CellSupport
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

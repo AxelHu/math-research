@@ -256,6 +256,16 @@ identifies the actual cell characteristic-function modulus with the
 transverse sum. The [joint-to-physical passage](../../formal/ConditionalPowers/JointBandToPhysical.lean)
 then turns a joint frequency/parameter energy bound for any expression
 with that same modulus into the averaged smoothed norm estimate.
+[The assembled local estimate](../../formal/ConditionalPowers/ConditionalCellEstimate.lean)
+uses the actual finite stopped cell, its affine tail and its parameter
+measure to reach the physical averaged bound from the three genuine
+small-ball caps (prefix convolution, tail projection, and parameter
+tubes). The [cell support lemma](../../formal/ConditionalPowers/CellSupport.lean)
+derives the required radius at the original cell center from bounds
+on the prefix and tail vectors, and preserves subprobability mass.
+The [deletion estimate](../../formal/ConditionalPowers/BandDeletion.lean)
+justifies the omitted-mass errors: removing a positive submeasure costs
+at most its mass times the scale-invariant kernel L¹ norm.
 The stopped-prefix flattening and global model-specific multiscale
 argument are not asserted here. The full
 conditional convolution, absolute-continuity and dimension theorems
