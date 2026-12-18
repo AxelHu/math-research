@@ -30,12 +30,12 @@ theorem partition_loss (J : Finset I) {A : Set X} (C G : I→Set X)
   rw [measureReal_diff hGsub hGmeas]
   linarith
 
-theorem power_bound_of_partition_witnesses
-    (f : X→ℝ) (K : Set X) (A : ℕ→Set X) (J : ℕ→Finset I) (C G : ℕ→I→Set X)
+theorem power_bound_of_partition_witnesses {I : ℕ→Type*}
+    (f : X→ℝ) (K : Set X) (A : ℕ→Set X) (J : ∀ n,Finset (I n)) (C G : ∀ n,I n→Set X)
     {c q p B : ℝ} (hq0 : 0<q) (hq1 : q<1) (hp0 : 0<p) (hp1 : p<1) (hc : 0<c) (hB : 0<B)
     (h0 : μ.real (A 0)≤B) (hK : K⊆A 0)
     (hCover : ∀ n,A n=⋃ j∈J n,C n j)
-    (hDisj : ∀ n,Set.PairwiseDisjoint (J n:Set I) (C n))
+    (hDisj : ∀ n,Set.PairwiseDisjoint (J n:Set (I n)) (C n))
     (hC : ∀ n j,j∈J n → MeasurableSet (C n j))
     (hG : ∀ n j,j∈J n → MeasurableSet (G n j))
     (hSub : ∀ n j,j∈J n → G n j⊆C n j)

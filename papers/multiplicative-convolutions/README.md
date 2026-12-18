@@ -53,17 +53,22 @@ finite-order derivative lower bound on a compact family, the Taylor
 remainder along line segments, polynomial witnesses of uniform positive
 mass on products of infinite supports, their stability under signed
 diagonal changes and a higher-order error, and the power-law consequence
-of fixed-mass exclusions across finite disjoint partitions. These ingredients are now assembled into a local one-step
+of fixed-mass exclusions across finite disjoint partitions. These
+ingredients are assembled into a local one-step
 positive-mass witness for the actual rescaled analytic function: the
 Taylor polynomials are multivariate coordinate polynomials, and the
 coefficient norm is uniformly positive on the compact parameter set.
 For the stopped calendar, Lean verifies bounded overshoots and fresh
 letters at the next cut, the actual affine clock identity, the finite
 disjoint partition by first-cut words, and exact independent product
-tails on its cells (including non-uniform symbol weights). Connecting
-these local witnesses into the whole stopped-calendar sublevel
-estimate, and using that estimate in the general measure theorem's
-entropy and Fourier arguments, still require work.
+tails on its cells (including non-uniform symbol weights). A fixed
+number of fresh letters suffices for whole-cylinder exclusions.
+The next coarse stop refines those exclusions, and iterating
+conditional mass loss now proves a power-law bound for the actual
+independent product law when the nonzero scalar analytic function is
+defined on the whole real space. The compact-local, uniform-family
+version on an arbitrary connected open domain, and the remaining
+entropy and Fourier arguments for absolute continuity, are not claimed.
 
 From the repository root:
 

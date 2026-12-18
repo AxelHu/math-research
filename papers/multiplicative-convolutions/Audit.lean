@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 36 do throwError "unexpected count: {m}"
+  unless m == 47 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -87,3 +87,12 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.StoppedCylinders.stopped_partition
 #print axioms MultiplicativeConvolutions.IndependentStoppedTails.joint_event_mass
 #print axioms MultiplicativeConvolutions.ActualClockRescaling.actual_stopped_clock_identity
+#print axioms MultiplicativeConvolutions.UniformCylinderWitness.good_cylinder_enlargement
+#print axioms MultiplicativeConvolutions.CoarseCutRefinement.events_local_at_early_cut_are_late_unions
+#print axioms MultiplicativeConvolutions.CodedPolynomialExclusions.uniform_fixed_depth_polynomial_exclusions
+#print axioms MultiplicativeConvolutions.ActualCylinderLoss.uniform_analytic_cylinder_loss
+#print axioms MultiplicativeConvolutions.ProductCutRefinement.late_cells_refine_product_masks
+#print axioms MultiplicativeConvolutions.StoppedCalendarPowerBound.stopped_calendar_power_law
+#print axioms MultiplicativeConvolutions.ActualStoppedProductIdentity.actual_product_cell_identity
+#print axioms MultiplicativeConvolutions.CodedSublevelPowerLaw.coded_power_bound_from_uniform_witness
+#print axioms MultiplicativeConvolutions.GlobalAnalyticSublevel.global_analytic_sublevel
