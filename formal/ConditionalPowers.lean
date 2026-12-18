@@ -30,6 +30,12 @@ import ConditionalPowers.BandModes
 import ConditionalPowers.GaussianLaw
 import ConditionalPowers.StableCap
 import ConditionalPowers.ObservedGaussian
+import ConditionalPowers.LocalizedTail
+import ConditionalPowers.PhaseDerivatives
+import ConditionalPowers.ParametricWave
+import ConditionalPowers.CoefficientIBP
+import ConditionalPowers.BandGain
+import ConditionalPowers.TorusSeries
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

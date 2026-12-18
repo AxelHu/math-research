@@ -193,10 +193,22 @@ now supplies the uniform Fourier energy bound for actual observed
 finite laws and bounded weights on their source, including weights
 varying within a single observed fibre. Its mass cap is stable
 under a bounded `O(M⁻¹)` observation change at fixed cost.
-What remains in the coefficient argument is the Taylor derivative
-representation and the Fourier-series integration-by-parts step;
-the original stopped-prefix flattening theorem also remains outside
-this proof. The full
+The [coefficient and localization lemmas](../../formal/ConditionalPowers/LocalizedTail.lean)
+now prove the exterior L¹ bound for the actual smoothed and dilated law,
+including the Haar change of scale and arbitrarily high Schwartz tail
+decay. For a linearly varying observation, Lean differentiates the
+actual integral to every order, producing the powers of the phase
+slope as weights on the original source; a bounded scaled drift
+gives a uniform bound on that slope. It proves the Fourier
+integration-by-parts bound with exact polynomial decay for a Schwartz
+amplitude and sums its derivative budgets in outer L². The coefficient
+input of size `M^(β/2)` then yields the exact total squared-energy
+gain `M^(-β/2)` from the transverse operator's `M^(-β)`.
+An arbitrary enumeration of summable actual torus coefficients converges
+pointwise to the original continuous amplitude, and the integral over a
+box containing a cutoff's support equals its ordinary Fourier coefficient.
+The application to the localized multivariate amplitudes of the manuscript,
+and the stopped-prefix flattening theorem, are not asserted here. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 

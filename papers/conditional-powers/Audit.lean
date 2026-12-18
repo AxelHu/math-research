@@ -207,3 +207,16 @@ run_cmd do
 #print axioms ConditionalPowers.ObservedGaussian.observed_gaussian_law
 #print axioms ConditionalPowers.ObservedGaussian.observed_frequency_ball_cap
 #print axioms ConditionalPowers.ObservedGaussian.stable_weighted_frequency_energy
+
+#print axioms ConditionalPowers.LocalizedTail.smoothed_exterior
+#print axioms ConditionalPowers.LocalizedTail.dilated_exterior
+#print axioms ConditionalPowers.LocalizedTail.smoothed_schwartz_tail
+#print axioms ConditionalPowers.PhaseDerivatives.iterated_phase_deriv
+#print axioms ConditionalPowers.ParametricWave.line_observation_derivatives
+#print axioms ConditionalPowers.ParametricWave.bounded_scaled_drift
+#print axioms ConditionalPowers.CoefficientIBP.fourier_coefficient_bound
+#print axioms ConditionalPowers.CoefficientIBP.coefficient_l2
+#print axioms ConditionalPowers.BandGain.exact_modal_rate
+#print axioms ConditionalPowers.BandGain.integrated_series_scale
+#print axioms ConditionalPowers.TorusSeries.enumerated_torus_series
+#print axioms ConditionalPowers.TorusSeries.cutoff_box_coefficient
