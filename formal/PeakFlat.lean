@@ -89,3 +89,12 @@ import PeakFlat.ActualFourierLaw
 import PeakFlat.ConvolutionEntropy
 import PeakFlat.EuclideanGrid
 import PeakFlat.ActualMeshRate
+import PeakFlat.PeakProjectionGeometry
+import PeakFlat.PeakProjectionMeasure
+import PeakFlat.PeakProjectionSystem
+import PeakFlat.PeakProjectionClock
+import PeakFlat.ProjectedDiscreteTraceClock
+import PeakFlat.ProjectedClockEndpoints
+import PeakFlat.FixedComponentReduction
+import PeakFlat.IdentityComponentQuotient
+import PeakFlat.ActualProjectionReduction

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 236 do throwError "unexpected count: {m}"
+  unless m == 245 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -352,3 +352,14 @@ run_cmd do
 #print axioms PeakFlat.PositiveClockMeasureRoots.zero_height_packing_from_hausdorff
 #print axioms PeakFlat.QuantitativeDiscreteTraceClock.quantitative_clock_of_discrete_traces
 #print axioms PeakFlat.DiscreteTraceDimensions.dimension_roots_from_discrete_traces
+
+#print axioms PeakFlat.PeakProjectionGeometry.stop_small_transverse
+#print axioms PeakFlat.PeakProjectionMeasure.peakHeight_orthogonal_reduction
+#print axioms PeakFlat.PeakProjectionSystem.project_selfsimilar_law
+#print axioms PeakFlat.FixedComponentReduction.fixedSpace_scaled_commutes
+#print axioms PeakFlat.IdentityComponentQuotient.finite_fixed_rotation_range
+#print axioms PeakFlat.ActualProjectionReduction.actual_ifs_orthogonal_reduction
+#print axioms PeakFlat.PeakProjectionClock.local_clock_orthogonal_lift
+#print axioms PeakFlat.ProjectedDiscreteTraceClock.actual_clock_from_projected_discrete_traces
+#print axioms PeakFlat.ProjectedClockEndpoints.all_projected_clock_dimension_roots
+#print axioms PeakFlat.ProjectedClockEndpoints.all_projected_clock_spectrum_coefficients
