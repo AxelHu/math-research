@@ -311,6 +311,19 @@ no localized clock is needed. The positive-height group/trace
 reduction, the unit-cover result, and the convolution dimension
 conclusions are not proved by this wrapper.
 
+**Counting unit balls.** The spectrum's minimal internal cover by
+closed unit balls is finite. Its volume is bounded by that count
+times the volume of one unit ball. In the other direction, small
+disjoint balls around a maximal unit-separated subset lie in the
+half-threshold spectrum in the radius-2T ball. Integrating the
+original Fourier moment there bounds the cover count with an
+additional dimension-times-threshold loss. This loss is negligible
+in the paper's leading normalization. Both unit-cover exponents
+therefore have the same leading coefficient as volume, with the
+same localized-clock hypothesis for positive height and no clock
+for zero height. This does not supply the external positive-height
+reduction or the convolution-dimension theorem.
+
 From the repository root:
 
 ```sh
