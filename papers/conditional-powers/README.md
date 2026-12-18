@@ -188,9 +188,15 @@ square-integrable coefficient bounds, the common unit-modulus
 parameter phase does not affect each mode, Fubini integrates the
 estimate over the frequency/parameter product law, and countable
 L² norm summation preserves the gain whenever the coefficient
-square-root budgets are summable. Actual expansion, its analytic
-coefficient estimates and prefix flattening are not established
-by this step. The full
+square-root budgets are summable. The [weighted tail estimate](../../formal/ConditionalPowers/ObservedGaussian.lean)
+now supplies the uniform Fourier energy bound for actual observed
+finite laws and bounded weights on their source, including weights
+varying within a single observed fibre. Its mass cap is stable
+under a bounded `O(M⁻¹)` observation change at fixed cost.
+What remains in the coefficient argument is the Taylor derivative
+representation and the Fourier-series integration-by-parts step;
+the original stopped-prefix flattening theorem also remains outside
+this proof. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 

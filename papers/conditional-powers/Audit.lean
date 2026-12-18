@@ -196,3 +196,14 @@ run_cmd do
 #print axioms ConditionalPowers.BandModes.sum_mode_norm
 #print axioms ConditionalPowers.BandModes.sum_mode_squared
 #print axioms ConditionalPowers.BandModes.integrated_series
+
+#print axioms ConditionalPowers.GaussianLaw.weightedVolume_finite
+#print axioms ConditionalPowers.GaussianLaw.pair_transform_identity
+#print axioms ConditionalPowers.GaussianLaw.gaussian_weighted_law
+#print axioms ConditionalPowers.GaussianLaw.law_kernel_lintegral_cap
+#print axioms ConditionalPowers.GaussianLaw.frequency_ball_law_cap
+#print axioms ConditionalPowers.StableCap.map_unit_scale_stable
+#print axioms ConditionalPowers.StableCap.bounded_linear_perturbation
+#print axioms ConditionalPowers.ObservedGaussian.observed_gaussian_law
+#print axioms ConditionalPowers.ObservedGaussian.observed_frequency_ball_cap
+#print axioms ConditionalPowers.ObservedGaussian.stable_weighted_frequency_energy

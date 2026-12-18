@@ -27,6 +27,9 @@ import ConditionalPowers.OperatorDecay
 import ConditionalPowers.TransverseMoment
 import ConditionalPowers.TransverseOperator
 import ConditionalPowers.BandModes
+import ConditionalPowers.GaussianLaw
+import ConditionalPowers.StableCap
+import ConditionalPowers.ObservedGaussian
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope
