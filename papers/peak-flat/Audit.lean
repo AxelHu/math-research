@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 85 do throwError "unexpected count: {m}"
+  unless m == 91 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -166,3 +166,13 @@ run_cmd do
 #print axioms PeakFlat.ActualSpectrumUpperRate.normalized_spectrum_upper_from_actual_differences
 #print axioms PeakFlat.FractalConcentrationInputs.convolution_max_ball_of_centered_ifs
 #print axioms PeakFlat.FractalConcentrationInputs.upper_spectrum_rate_of_centered_ifs
+
+#print axioms PeakFlat.RenewalWordSummability.renewal_edge_summable
+#print axioms PeakFlat.RenewalWordSummability.word_deviation_sq_summable
+#print axioms PeakFlat.RenewalWordSummability.equal_endpoint_phase_sq_summable
+#print axioms PeakFlat.PhaseIntegerDistance.nearest_integer_square_summable
+#print axioms PeakFlat.PisotTraceLattice.eventual_integer_completed_trace
+#print axioms PeakFlat.PeriodicExponentialGauge.periodic_limit_of_lag_exponent
+#print axioms PeakFlat.CompletedTraceGauge.periodic_phase_of_completed_trace
+#print axioms PeakFlat.MarkovMinorization.minorized_center_contract
+#print axioms PeakFlat.MarkovMinorization.forced_geometric_induction

@@ -186,8 +186,20 @@ spectrum. The boundedness and strict-characteristic-function assumptions
 are discharged for the centered compact affinely spanning similarity
 inputs. Matching lower estimates using the localized extremal peaks,
 and unit covers, are separate.
-The small-ball estimate itself, renewal/Pisot localization, and the full
-spectrum and maximum-cell limits are not claimed as proved here.
+
+**Renewal deviations and the periodic phase gauge.** The actual variance
+identity gives square summability on each edge and every fixed word.
+Comparing two words of the same endpoint and duration gives square
+summability of their phase difference when the common residual is
+bounded away from zero. A uniform nearest-integer estimate transfers
+this to real residuals. If the Pisot classification supplies the
+bounded-denominator completed traces and exponentially small conjugate
+errors, the completed traces are eventually integers, and the phases
+approach a unit periodic limit at a uniform geometric rate. The
+classification and construction of the completed traces are not
+formalized by this result. The finite-state minorization and forced
+geometric estimates apply after this gauge step. The full localization,
+two-sided spectrum and maximum-cell limits are not claimed here.
 
 From the repository root:
 

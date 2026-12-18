@@ -1,3 +1,6 @@
+import PeakFlat.RenewalWordSummability
+import PeakFlat.CompletedTraceGauge
+import PeakFlat.MarkovMinorization
 import PeakFlat.FractalConcentrationInputs
 import PeakFlat.ConvolutionMaxUpper
 import PeakFlat.ExponentialStrongDefect
