@@ -1,2 +1,3 @@
 import SemifieldMarkers.Core
 import SemifieldMarkers.ProgressionAverage
+import SemifieldMarkers.ProgressionApplications
