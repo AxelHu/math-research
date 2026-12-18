@@ -394,3 +394,14 @@ The library also supplies a maximal probability-preserving equal-weight
 prefix involution and the stationary Markov trajectory induced by any
 coupling of a standard Borel probability law with itself. The full
 displacement exclusion and extra-precision proposition are not claimed here.
+
+The stationary displacement lower bound is now proved for the actual
+coupling: a trajectory all of whose steps stay close to a fixed vector has
+boundedly many coarse/transverse labels and bounded repetition of fine labels.
+Uniformly sampling a time gives the stationary observations; averaging over the
+actual paths still forces at least (1 − N δ)(log N − O(1)) conditional entropy.
+The original integer-ratio grids are exactly nested on physical states and
+their mean conditional entropy is the Haar entropy increment. The library also
+records the actual-observation ambiguity bound for bounded projections and the
+quantitative tail estimate for the remaining deficit. This does not yet give
+the simultaneous high-probability deficit, extra precision, or the main theorem.

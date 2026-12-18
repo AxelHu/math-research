@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 324 do throwError "unexpected count: {m}"
+  unless m == 335 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -373,3 +373,18 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.HaarTransportJointException.haar_transport_joint_exception
 #print axioms MultiplicativeConvolutions.OriginalProjectedConditionalGrid.mixed_conditional_grid_tail_lower
 #print axioms MultiplicativeConvolutions.StationaryCouplingTrajectory.stationary_coupling_path
+#print axioms MultiplicativeConvolutions.OriginalNestedDisplacementGrid.original_nested_displacement_entropy
+#print axioms MultiplicativeConvolutions.FinitePathEntropy.mixed_path_lower_bound
+#print axioms MultiplicativeConvolutions.StationarySampledLabels.empirical_mixture_eq
+#print axioms MultiplicativeConvolutions.StationaryPathEntropyBound.stationary_path_label_entropy_lower
+#print axioms MultiplicativeConvolutions.DisplacementLabelCounting.near_path_coarse_transverse_card
+#print axioms MultiplicativeConvolutions.DisplacementLabelCounting.near_path_fine_count
+#print axioms MultiplicativeConvolutions.StationaryGoodPath.stationary_good_path
+#print axioms MultiplicativeConvolutions.DisplacementForcesEntropy.displacement_forces_entropy
+#print axioms MultiplicativeConvolutions.ActualConditionalDisplacementDeficit.actual_deficit_after_extra_readout
+#print axioms MultiplicativeConvolutions.ActualConditionalDisplacementDeficit.measurable_kernel_conditional_information
+#print axioms MultiplicativeConvolutions.DisplacementThresholds.displacement_upper_log_tail
+#print axioms MultiplicativeConvolutions.DisplacementThresholds.no_large_displacement_from_deficit
+#print axioms MultiplicativeConvolutions.ProjectionGridAmbiguity.projection_grid_list
+#print axioms MultiplicativeConvolutions.ProjectionGridAmbiguity.transverse_matrix_near_line
+#print axioms MultiplicativeConvolutions.HaarNestedDisplacementEntropy.haar_nested_displacement_entropy_upper
