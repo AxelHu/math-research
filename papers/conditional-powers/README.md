@@ -475,8 +475,21 @@ residual threshold for the second stop. The [concrete Markov
 semigroup identity](../../formal/ConditionalPowers/ClockConcreteSemigroup.lean)
 now follows for every bounded measurable observation and uses the
 actual stopped transition laws, not an independently assumed
-semigroup. The final assembly of the stationary distribution
-and asymptotic invariance into a uniform limit remains separate.
+semigroup. The product survival density is now normalized against
+[an actual right Haar reference](../../formal/ConditionalPowers/ClockCanonicalHaar.lean)
+on the closed joint group: the box of nonzero density has finite measure
+and a common time shift witnesses a positive-mass relative open set.
+The [finite-word stationarity identity](../../formal/ConditionalPowers/ClockHaarStationary.lean)
+uses reverse codes for source probabilities but multiplies rotations in
+the original chronological order. A separate [clock-window Fubini
+theorem](../../formal/ConditionalPowers/ClockAverageFubini.lean) interchanges
+averaging the actual observation over time and the initial state.
+The finite-word identity must still be matched to the actual transition
+kernel; the final uniform limit and its identification with the Haar
+average are not yet claimed. An auxiliary [compactness
+criterion](../../formal/ConditionalPowers/ClockLimitWithoutMean.lean)
+isolates which mixed-average identities suffice without presupposing
+the stationary mean.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function

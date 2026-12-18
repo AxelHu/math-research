@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 183 do throwError "unexpected count: {m}"
+  unless m == 190 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -276,3 +276,10 @@ run_cmd do
 #print axioms ConditionalPowers.ClockFreshTail.actual_stops_joint_fresh_law
 #print axioms ConditionalPowers.ClockEndpointComposition.endpoint_composes
 #print axioms ConditionalPowers.ClockConcreteSemigroup.actualLaw_semigroup_integral
+#print axioms ConditionalPowers.ClockDensityNormalization.jointDensity_measure_finite_positive
+#print axioms ConditionalPowers.ClockParamMeasurable.bounded_clock_observation_joint_measurable
+#print axioms ConditionalPowers.ClockLimitWithoutMean.limit_from_mixed_averages
+#print axioms ConditionalPowers.ClockHaarMass.clockSubgroup_density_finite_positive
+#print axioms ConditionalPowers.ClockHaarStationary.normalized_word_transports_stationary
+#print axioms ConditionalPowers.ClockCanonicalHaar.normalized_clockHaar_probability
+#print axioms ConditionalPowers.ClockAverageFubini.clockMean_fubini
