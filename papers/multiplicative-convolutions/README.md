@@ -169,3 +169,15 @@ states have a polynomial counting bound. The finite Shannon chain rule,
 ambiguity bounds in both directions, and the calendar determination of
 the original stopping time are also verified. Haar stationarity,
 uniform time averages and the entropy-rate theorem are not claimed.
+
+Haar stationarity is now verified for the **original signed renewal
+process** (Section 2): the product of the survival weights on the
+closed clock group has positive finite Haar mass; normalizing it gives
+a probability. The finite translation sum is identified with the
+actual first-cut Bernoulli cylinder partition, so every measurable
+nonnegative observable of the actual signed states has invariant
+expectation, for every elapsed time. The separate pathwise coupling
+bound controls the Lebesgue measure of times with unequal prefixes by
+the initial delay difference times the number of possible renewals.
+This supersedes the earlier qualification about Haar stationarity;
+uniform time averages and the entropy-rate theorem remain open here.

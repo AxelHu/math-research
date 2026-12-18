@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 147 do throwError "unexpected count: {m}"
+  unless m == 156 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -171,3 +171,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.RevealedClockDeterminesStop.revealed_cut_calendar_measurable
 #print axioms MultiplicativeConvolutions.RevealedClockDeterminesStop.actual_calendar_posterior_simultaneous
 #print axioms MultiplicativeConvolutions.SignedClockGroup.actual_clockGroup_advance
+#print axioms MultiplicativeConvolutions.ClockHaarDensity.normalized_probability
+#print axioms MultiplicativeConvolutions.MultiArmIncomingBalance.incomingWords_sum
+#print axioms MultiplicativeConvolutions.SignedHaarStationarity.haar_stationary_integral
+#print axioms MultiplicativeConvolutions.ClockOutgoingWeights.transitionIntegral_factor
+#print axioms MultiplicativeConvolutions.NormalizedClockStationarity.normalized_stationary_integral
+#print axioms MultiplicativeConvolutions.ClockActualWordCut.actualWords_translation
+#print axioms MultiplicativeConvolutions.ClockWordCylinder.goodWords_partition
+#print axioms MultiplicativeConvolutions.ClockWordCylinder.prefixCylinder_mass
+#print axioms MultiplicativeConvolutions.ActualPhysicalStationarity.original_physical_stationarity
+#print axioms MultiplicativeConvolutions.RenewalCouplingIntervals.volume_badTimes_le
