@@ -228,6 +228,24 @@ Markov power and existence of stationarity. Rapaport's reduction to the
 discrete group and P.V. trace classification are separate, as are the
 remaining peak-height and spectrum lower bounds.
 
+**Realizing the neutral-word and unit gauges.** A positive power of a
+positive-duration label is a central pure shift in the discrete
+clock group, since the finite kernel has a finite conjugation action.
+Moving an exact neutral return word across a letter gives the genuine
+square-summable phase lag. The completed-trace theorem now yields a
+periodic phase on the entire integer clock. A single subsequence in
+the countable compact product supplies simultaneous unit values at
+every clock shift and state; passing the vanishing actual edge
+deviations to the limit gives their cocycle identity. Geometric
+mixing identifies its common constant from the selected subsequence,
+and finite path products telescope to the genuine phase limit when
+the original address sum converges. A positive Markov power also
+gives a uniform landing probability at every late time, and the
+finite averaging comparison transfers a near-extremal peak to one
+specified residual component. The actual extremal subsequence and
+its stopped Fourier mixture, the external Pisot trace classification,
+and full lower spectrum rates are not asserted by these results.
+
 From the repository root:
 
 ```sh

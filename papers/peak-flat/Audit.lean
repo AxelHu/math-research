@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 103 do throwError "unexpected count: {m}"
+  unless m == 112 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -192,3 +192,13 @@ run_cmd do
 #print axioms PeakFlat.FiniteStationaryProbability.finite_stationary_probability
 #print axioms PeakFlat.DiscreteClockWords.discrete_clock_transit_positive
 #print axioms PeakFlat.LabeledRenewalMixing.labeled_gauged_fourier_mixes
+
+#print axioms PeakFlat.ClockCentralPower.label_power_is_central_shift
+#print axioms PeakFlat.NeutralWordPhaseLag.neutral_return_phase_lag
+#print axioms PeakFlat.IntegerPeriodicTraceGauge.integer_periodic_gauge_of_completed_trace
+#print axioms PeakFlat.SimultaneousPeakGauge.simultaneous_unit_gauge
+#print axioms PeakFlat.RealizedGaugeCocycle.realized_unit_cocycle
+#print axioms PeakFlat.IdentifyRenewalLimit.identify_common_geometric_limit
+#print axioms PeakFlat.PathPhaseTelescoping.localized_phase_limit
+#print axioms PeakFlat.MarkovUniformLanding.uniform_landing_of_positive_power
+#print axioms PeakFlat.PeakComponentHeight.component_height_at_limit
