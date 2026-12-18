@@ -79,9 +79,14 @@ the hypotheses for its conditional measures. For the upper argument,
 the ordinary Lipschitz source covers now give the summable fibre
 covers for Lebesgue-almost every output by integrating the counting
 functions, and therefore for an absolutely continuous observation
-law. The construction of suitable source covers from the exact
-dimension of the original law is not needed by this statement and
-is not claimed here.
+law. The source covers are now also obtained by maximal
+separated packing from the exact source dimension, on a countable
+family of measurable full-mass pieces. For a globally Lipschitz
+observation with absolutely continuous observation law and finite
+conditional laws satisfying the disintegration and fibre identities,
+Lean proves the upper local-dimension bound for those actual laws.
+The Fourier/geometric production of the absolutely continuous law
+and the model-specific conditional lower bound still remain.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
