@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 214 do throwError "unexpected count: {m}"
+  unless m == 228 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -322,3 +322,19 @@ run_cmd do
 #print axioms PeakFlat.LocalClockTailError.clipped_joint_path_error
 #print axioms PeakFlat.IndependentBlockMean.joint_block_conditional_mean
 #print axioms PeakFlat.TrueLocalizedTestBounds.true_localized_phase_test_moments
+
+#print axioms PeakFlat.QuantitativeLocalizedGauge.quantitative_localized_gauge_of_periodic_edges
+#print axioms PeakFlat.QuantitativeBlockProbe.central_block_true_probe_error
+#print axioms PeakFlat.QuantitativeBlockRank.central_blocks_geometric_rank_one
+#print axioms PeakFlat.ActualQuantitativeClockRows.actual_raw_block_geometric_row
+#print axioms PeakFlat.LinearClockWidth.linear_clock_width_both_errors
+#print axioms PeakFlat.ClockLargestCellRate.clock_largest_cell_deficit_lower
+#print axioms PeakFlat.SubunitPhaseGroups.subunit_group_mass_bound
+#print axioms PeakFlat.GoodBadMeshCells.good_bad_cells_uniform_phase_bounds
+#print axioms PeakFlat.SubunitCellEntropyFromTests.actual_subunit_entropy_from_negative_tests
+#print axioms PeakFlat.ClockSubunitRate.clock_subunit_deficit_lower
+#print axioms PeakFlat.PolynomialDeficitRoot.root_exact_from_polynomial_lower
+#print axioms PeakFlat.PositiveClockDimensionRoots.clock_infinity_exact_root
+#print axioms PeakFlat.PositiveClockDimensionRoots.clock_subunit_exact_root
+#print axioms PeakFlat.EventualFiniteCovers.fullCover_ae
+#print axioms PeakFlat.EventualFiniteCovers.fullCover_dimH_le

@@ -388,6 +388,8 @@ positive-height infinity endpoint are not asserted here.
 
 **Positive and negative localized tests.** A signed frequency has its true complex normalized Fourier value as a clock-transfer limit. Finite synchronized paths expand both signs of the Riesz test into signed modes, giving the exact limit against the genuine convolution power. Given explicit single-block row and tail errors for a chosen width, the Lean proof derives the respective true test-moment bounds by finite conditioning, without assuming either moment of the original measure. A negative test derives the exponentially small bad set; the low-pass witness controls the actual good-cell count, and the positive test implies the largest-cell dimension loss. These results do not yet select a width linear in the convolution order or complete the below-one and packing dimension endpoints.
 
+**Positive localized-clock mesh rates.** With the represented clock and its normalized peak, the proof now derives geometric row errors, selects a width linear in convolution order, and proves the two missing deficit lower bounds: a constant times peak to order divided by the order for largest cells, and peak to twice the order divided by the order for positive orders below one. The composite statements then give the exact root limits upon using the separately verified upper roots. The below-one step keeps the count and mass of both good and bad cells explicitly. A generic Borel–Cantelli cover bridge is available for the Hausdorff upper bound, but does not itself supply the clock's countable cover. The reduction from arbitrary positive-peak laws to the required represented clock and completed arithmetic traces is still outside this Lean proof.
+
 From the repository root:
 
 ```sh

@@ -66,6 +66,9 @@ import PeakFlat.SubunitRenyiDeficits
 import PeakFlat.HausdorffRate
 import PeakFlat.TrueLocalizedTestBounds
 import PeakFlat.LargestCellFromPhaseTest
+import PeakFlat.QuantitativeLocalizedGauge
+import PeakFlat.PositiveClockDimensionRoots
+import PeakFlat.EventualFiniteCovers
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier
