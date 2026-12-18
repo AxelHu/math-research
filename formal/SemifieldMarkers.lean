@@ -20,3 +20,5 @@ import SemifieldMarkers.PrimeChart
 import SemifieldMarkers.PencilMixing
 import SemifieldMarkers.ElementaryClosing
 import SemifieldMarkers.GeometricPencils
+import SemifieldMarkers.AffineCoordinates
+import SemifieldMarkers.GraphAssembly

@@ -148,3 +148,12 @@ run_cmd do
 #print axioms SemifieldMarkers.GeometricPencils.actual_pencil_solves
 #print axioms SemifieldMarkers.GeometricPencils.actual_linear_pencil_compatibility
 #print axioms SemifieldMarkers.GeometricPencils.actual_square_motion
+#print axioms SemifieldMarkers.AffineCoordinates.affine_eval
+#print axioms SemifieldMarkers.AffineCoordinates.exists_lastChart
+#print axioms SemifieldMarkers.AffineCoordinates.actual_rectangular_motion
+#print axioms SemifieldMarkers.GraphAssembly.original_trace_bounds
+#print axioms SemifieldMarkers.GraphAssembly.common_preserved
+#print axioms SemifieldMarkers.GraphAssembly.finite_square_original_filter
+#print axioms SemifieldMarkers.GraphAssembly.finite_linear_original_filter
+#print axioms SemifieldMarkers.GraphAssembly.eventually_scalarThreshold
+#print axioms SemifieldMarkers.GraphAssembly.positive_at_threshold
