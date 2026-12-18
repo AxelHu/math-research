@@ -271,6 +271,29 @@ argument are not asserted here. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 
+**Conditional prefix bookkeeping and one-block smoothing.**
+The checked [history concentration](../../formal/ConditionalPowers/HistoryConcentration.lean)
+bounds both marked transitions and missed deficient-node witnesses for
+predictable finite tests, including strictly positive numerical
+exponents for the manuscript's two thresholds. The original weighted
+[final-cell sum](../../formal/ConditionalPowers/HistoryDeletion.lean)
+avoids paying the number of possible final cells on the conditional
+exception. The [cell count](../../formal/ConditionalPowers/HistoryCounting.lean)
+does pay the number of cells, and verifies that the extra transverse
+charges absorb it and that one residual block changes only the
+constant. The [conditional variance](../../formal/ConditionalPowers/ConditionalVariance.lean)
+proof subtracts the residual variation before using the conditional
+means. At least half the independent copies then give the
+[near-zero Gaussian bound for the actual normalized sum](../../formal/ConditionalPowers/NormalizedCopies.lean).
+A [positive low-frequency test](../../formal/ConditionalPowers/LowFrequencyBump.lean)
+and a [Gaussian ball inequality](../../formal/ConditionalPowers/CopySmallBall.lean)
+give concrete ways to turn those characteristic functions into ball
+estimates; the Gaussian multiplier and its dimensional constant are
+explicit. The [interpolation calculation](../../formal/ConditionalPowers/GaussianInterpolation.lean)
+combines the scalar small-ball and tail inputs without an extra scale
+loss. These are parts of the conditional prefix flattening argument,
+not a proof of the uniform small-ball cap on all stopped laws.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator

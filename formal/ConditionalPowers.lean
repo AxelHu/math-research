@@ -82,6 +82,15 @@ import ConditionalPowers.ConditionalTail
 import ConditionalPowers.SlopeTransfer
 import ConditionalPowers.BandLimit
 import ConditionalPowers.Histories
+import ConditionalPowers.HistoryConcentration
+import ConditionalPowers.HistoryCounting
+import ConditionalPowers.HistoryDeletion
+import ConditionalPowers.ConditionalVariance
+import ConditionalPowers.CopyFourier
+import ConditionalPowers.NormalizedCopies
+import ConditionalPowers.CopySmallBall
+import ConditionalPowers.LowFrequencyBump
+import ConditionalPowers.GaussianInterpolation
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward
