@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 43 do throwError "unexpected count: {m}"
+  unless m == 54 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -107,3 +107,13 @@ run_cmd do
 #print axioms PeakFlat.ArrayFiniteMixture.band_arrayLaw_of_finite_child_mixtures
 #print axioms PeakFlat.StoppedArrayTransport.exact_band_transport_of_first_stopped_arrays
 #print axioms PeakFlat.ManyFrequencyBlocks.many_factors_in_far_spectrum
+
+#print axioms PeakFlat.AnisotropicGaussian.gaussian_fourier_comp_lower
+#print axioms PeakFlat.PositiveGaussianForm.positive_form_root
+#print axioms PeakFlat.ArrayGaussianCovariance.gaussianCovariance_quadratic
+#print axioms PeakFlat.ArrayGaussianCovariance.gaussianCovariance_uniform_bounds
+#print axioms PeakFlat.UniformGaussianL1.uniform_L1_of_core_and_annulus
+#print axioms PeakFlat.UniformCentralArray.actual_array_uniform_central_band
+#print axioms PeakFlat.ActualCoreFrequency.actual_uniform_core_with_dilated_cutoff
+#print axioms PeakFlat.ActualFrequencyEnvelopes.actual_normalized_array_annulus_bound
+#print axioms PeakFlat.ActualCentralPositivity.actual_central_positivity

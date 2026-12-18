@@ -105,8 +105,22 @@ product over the different finite prefix lists gives genuinely
 independent child arrays with a common dilation and exactly the signed
 transport identity above. A separate estimate shows how the lower
 frequency energy and upper block bounds furnish the required positive
-proportion of tested factors. Uniform Gaussian-density positivity on
-a central ball is still separate.
+proportion of tested factors.
+
+**Central positivity of the genuine signed window.** For centered,
+bounded independent arrays of normalized linear maps with uniform upper
+and lower block energy, the actual covariance has uniform ellipticity.
+Its positive square root represents the matching anisotropic Gaussian
+as a linear image of the standard Gaussian. Haar change of variables
+gives the genuine inverse Fourier transform and a uniform positive
+lower bound on each prescribed spatial ball. The actual array symbol
+with the dilated cutoff converges in L¹ to this matching Gaussian:
+the compact core uses the cubic Taylor bound, the inner tail has a
+uniform Gaussian majorant, and an exponential compact-annulus bound
+absorbs the polynomial support volume. This proves central positivity
+without assuming the signed window is nonnegative outside the ball.
+The uniform tail bound for the stopped random translations and the
+actual small-ball iteration are separate steps.
 The small-ball estimate itself, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 
