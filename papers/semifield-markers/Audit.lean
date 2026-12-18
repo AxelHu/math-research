@@ -140,3 +140,11 @@ run_cmd do
 #print axioms SemifieldMarkers.PrimeChart.traceOnPrimeChart_eval
 #print axioms SemifieldMarkers.PencilMixing.nontrivial_character_bounds
 #print axioms SemifieldMarkers.ElementaryEndgame.manuscript_elementary_eventually_positive
+#print axioms SemifieldMarkers.GeometricPencils.fullCentre_affine
+#print axioms SemifieldMarkers.GeometricPencils.geometry_linearCentre_moves
+#print axioms SemifieldMarkers.GeometricPencils.geometry_square_covers
+#print axioms SemifieldMarkers.GeometricPencils.highPencil_determinant
+#print axioms SemifieldMarkers.GeometricPencils.lowPencil_determinant
+#print axioms SemifieldMarkers.GeometricPencils.actual_pencil_solves
+#print axioms SemifieldMarkers.GeometricPencils.actual_linear_pencil_compatibility
+#print axioms SemifieldMarkers.GeometricPencils.actual_square_motion

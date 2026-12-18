@@ -19,3 +19,4 @@ import SemifieldMarkers.FilterReduction
 import SemifieldMarkers.PrimeChart
 import SemifieldMarkers.PencilMixing
 import SemifieldMarkers.ElementaryClosing
+import SemifieldMarkers.GeometricPencils
