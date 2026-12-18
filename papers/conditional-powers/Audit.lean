@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 54 do throwError "unexpected count: {m}"
+  unless m == 56 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -163,3 +163,11 @@ run_cmd do
 #print axioms ConditionalPowers.RapidTail.tailBase_finite
 #print axioms ConditionalPowers.RapidTail.polynomial_tail
 #print axioms ConditionalPowers.TargetBand.target_integral_with_rapid_tail
+
+#print axioms ConditionalPowers.BothCaps.target_power_from_both_caps
+#print axioms ConditionalPowers.ScaleConstants.gaussian_strength_scale
+#print axioms ConditionalPowers.ScaleConstants.gaussian_cutoff_scale
+#print axioms ConditionalPowers.ScaleConstants.gaussian_decay_scale
+#print axioms ConditionalPowers.ScaleConstants.source_rate_power
+#print axioms ConditionalPowers.ScaleConstants.combined_rate_power
+#print axioms ConditionalPowers.ScaleConstants.exterior_power_rescaling

@@ -20,6 +20,8 @@ import ConditionalPowers.GaussianPower
 import ConditionalPowers.BallCover
 import ConditionalPowers.GaussianAtomic
 import ConditionalPowers.GaussianCap
+import ConditionalPowers.BothCaps
+import ConditionalPowers.ScaleConstants
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

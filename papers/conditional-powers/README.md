@@ -158,7 +158,14 @@ each finite amplitude; weighted Cauchy–Schwarz and Tonelli control the
 actual target integral by the Lebesgue ball term and an exterior error
 decaying at every prescribed power. The bound uses the unit-scale
 target ball cap, accounts for support almost everywhere, and requires
-neither an assumed sampling estimate nor an atomic target. The full
+neither an assumed sampling estimate nor an atomic target.
+[The joint bound](../../formal/ConditionalPowers/BothCaps.lean) now
+combines both ball caps on the same powered amplitude. The
+[exact rescaling](../../formal/ConditionalPowers/ScaleConstants.lean)
+identifies the Gaussian dimensional factor and fixed cutoff and decay
+ratios; the source and target powers multiply to the expected
+`M^(η−α)`, with a separate arbitrary-order exterior error. This
+does not establish the caps uniformly for the conditional model. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 
@@ -168,7 +175,7 @@ bound, the common offset and backward iteration, a finite operator
 interpolation estimate, tube extraction and window exponents, rank
 and codimension calculations, and nonconstancy of the squared-distance
 row along an analytic pin patch. The conditional convolution theorem,
-Fourier estimates, sharp projection-exception bound, and the final
+its remaining scale-specific Fourier estimates, the sharp projection-exception bound, and the final
 unconditional density and dimension conclusions remain manuscript proofs.
 
 From the repository root:
