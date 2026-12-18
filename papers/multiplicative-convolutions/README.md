@@ -181,3 +181,19 @@ bound controls the Lebesgue measure of times with unequal prefixes by
 the initial delay difference times the number of possible renewals.
 This supersedes the earlier qualification about Haar stationarity;
 uniform time averages and the entropy-rate theorem remain open here.
+
+The compact state space, including zero-delay and upper-limit
+boundary states, is invariant under the original first-cut dynamics.
+The signed torus recurrence gives arbitrarily late even-count returns;
+after correcting an integer count vector, actual words ending in any
+prescribed admissible last letter realize arbitrarily close delays and
+exactly prescribed signs. From any initial state the true word
+transitions are dense in the paper's compact state space, at arbitrarily
+late times. For positive letter weights this proves the harmonic
+maximum principle (via a nonnegative observable vanishing at its
+minimum). The multi-arm coupling bound controls the total exceptional
+time, with exact preservation of state displacement elsewhere.
+The separate corrected Fekete lemma gives the asymptotic rate once the
+finite-block entropy inequality has been proved. Uniform Cesàro
+convergence and the application of the entropy-rate lemma are not yet
+claimed.

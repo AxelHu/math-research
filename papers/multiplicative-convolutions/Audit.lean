@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 156 do throwError "unexpected count: {m}"
+  unless m == 170 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -181,3 +181,17 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ClockWordCylinder.prefixCylinder_mass
 #print axioms MultiplicativeConvolutions.ActualPhysicalStationarity.original_physical_stationarity
 #print axioms MultiplicativeConvolutions.RenewalCouplingIntervals.volume_badTimes_le
+#print axioms MultiplicativeConvolutions.CompactClockStateSpace.normalized_carried_by_stateSpace
+#print axioms MultiplicativeConvolutions.MultiArmClockCoupling.state_gap_no_exception
+#print axioms MultiplicativeConvolutions.ClockEvenTorusReturns.late_even_torus_returns
+#print axioms MultiplicativeConvolutions.ClockPositiveEvenReturns.positive_even_common_returns
+#print axioms MultiplicativeConvolutions.ClockSignedCountApproximation.positive_counts_approximate
+#print axioms MultiplicativeConvolutions.AlgebraicSignedClockGroup.clockGroup_le_algebraic_closure
+#print axioms MultiplicativeConvolutions.LetterCountWords.arranged_is_consumed_prefix
+#print axioms MultiplicativeConvolutions.WordShiftCountVector.arranged_wordShift_count
+#print axioms MultiplicativeConvolutions.ClockAlgebraicReach.algebraic_reach
+#print axioms MultiplicativeConvolutions.DenseSignedClockReach.dense_actual_reach
+#print axioms MultiplicativeConvolutions.ActualClockReachClosure.stateSpace_subset_reachClosure
+#print axioms MultiplicativeConvolutions.ClockHarmonicMaximum.original_clock_maximum_principle
+#print axioms MultiplicativeConvolutions.InvariantCompactClockState.groupAdvance_preserves_stateSpace
+#print axioms MultiplicativeConvolutions.EntropyFeketeRate.corrected_entropy_rate
