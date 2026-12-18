@@ -1,0 +1,28 @@
+import TraceCompletion
+
+namespace TraceCompletion.CoordinateStatement
+
+open CoordinateWidth
+
+/-- With the manuscript's prescribed first coordinate, the
+quadratic-extension upper bound uses the nonsquare condition on −κ. -/
+theorem correctedUpper {M : Type*} [Field M]
+    (κ : M) (ns : ∀ t : M, t^2≠-κ) (h2 : (2:M)≠0)
+    (u v x y : M×M) (hs : u+v=x+y)
+    (hq : squareCoordinates κ u+squareCoordinates κ v =
+      squareCoordinates κ x+squareCoordinates κ y) :
+    (u=x ∧ v=y) ∨ (u=y ∧ v=x) :=
+  quadraticGraphSidon κ ns h2 u v x y hs hq
+
+/-- If κ=−1, every nonzero y produces the two nonzero witness
+vectors (y,y), (−y,y). In a trace-zero subspace all four points
+of this pair-sum collision lie in the prescribed domain. -/
+theorem minusOneCollision {M : Type*} [Field M] (y : M) (hy : y≠0) :
+    let a : M×M := (y,y)
+    let b : M×M := (-y,y)
+    squareCoordinates (-1) 0 + squareCoordinates (-1) (a+b) =
+      squareCoordinates (-1) a + squareCoordinates (-1) b ∧
+    ¬ ((0:M×M)=a ∧ a+b=b) ∧ ¬ ((0:M×M)=b ∧ a+b=a) := by
+  simpa only [one_mul] using (signCollision (-1) 1 y (by simp) hy).2
+
+end TraceCompletion.CoordinateStatement

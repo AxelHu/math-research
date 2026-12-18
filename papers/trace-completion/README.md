@@ -16,7 +16,7 @@ group and $N(c)\ne1$. For prime $m$ this includes every symmetric
 axis product, and if $\kappa\in F$ there is no restriction on the
 axis product.
 
-For nonsquare $\kappa$ and odd $q$, quadratic extension squaring uses
+For nonsquare $-\kappa$ and odd $q$, quadratic extension squaring uses
 $m+1$ more outputs. The result restricts a proposed one-coordinate
 saving in a full quadratic Sidon graph. It does not bound general Sidon
 sets or arbitrary nonlinear constructions.
@@ -30,6 +30,15 @@ comparison from the missing twisted row identity to a radical. It also
 checks the two shift equations for a transposed support, the final
 kernel count, and the resulting full-graph obstruction.
 
+[CoordinateWidth](../../formal/TraceCompletion/CoordinateWidth.lean)
+proves the dimension lower bound by opposite-axis restriction and
+checks the upper construction directly for the two stated coordinates.
+For that formula the sufficient condition is that $-\kappa$ is
+nonsquare, as the extra coordinates come from $\sqrt{-\kappa}$.
+The Lean module includes the pair-sum collision when $-\kappa$ is
+square. The sign note concerns only the explicit upper construction;
+see the internal review issue for a trace-zero example.
+
 The geometry of the axis strata, the rank arguments, descent and
 point estimates, the classification input and its reduction to the
 shift equations remain manuscript proofs.
@@ -40,6 +49,7 @@ From the repository root after [setup](../../tools/README.md):
 set -e
 lake build TraceCompletion
 lake env lean -t0 -DwarningAsError=true papers/trace-completion/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/trace-completion/CoordinateStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/trace-completion/Audit.lean
 lake env leanchecker -v TraceCompletion
 lake env leanchecker --fresh -v TraceCompletion
