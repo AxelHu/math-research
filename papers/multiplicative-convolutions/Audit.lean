@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 278 do throwError "unexpected count: {m}"
+  unless m == 290 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -320,3 +320,19 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CompactCalendarBlockConcentration.compact_calendar_block_lower_bound
 #print axioms MultiplicativeConvolutions.CompactCalendarExponentialTail.compact_calendar_exponential_tail
 #print axioms MultiplicativeConvolutions.CompactFamilyOriginalCalendarTail.original_calendar_concentration_uniform
+#print axioms MultiplicativeConvolutions.FiniteLabelSurprisal.integral_labelSurprisal
+#print axioms MultiplicativeConvolutions.PrefixPosteriorPositive.prefixPosterior_ge_word
+#print axioms MultiplicativeConvolutions.CalendarCenterRealizedMass.measurable_centerSurprisal
+#print axioms MultiplicativeConvolutions.CalendarCenterSurprisalBound.centerSurprisal_le_word_budget
+#print axioms MultiplicativeConvolutions.OriginalCenterSurprisalMean.original_center_surprisal_expectation
+#print axioms MultiplicativeConvolutions.CenterSurprisalPrefix.centerSurprisal_depends_on_prefix
+#print axioms MultiplicativeConvolutions.OriginalCenterSurprisalAdapted.centerBlockSurprisal_adapted
+#print axioms MultiplicativeConvolutions.OriginalCalendarSurprisalDrift.centerBlockSurprisal_conditional_lower
+#print axioms MultiplicativeConvolutions.OriginalCenterSurprisalAzuma.center_surprisal_azuma
+#print axioms MultiplicativeConvolutions.FiniteHitLIntegral.inverseHitWeight_lintegral_le
+#print axioms MultiplicativeConvolutions.FiniteHitLIntegral.inverseHitWeight_product_step
+#print axioms MultiplicativeConvolutions.FiniteHitLIntegral.floorWord_mem_allowedGridWords
+#print axioms MultiplicativeConvolutions.CalendarGeometryHit.supported_calendar_observation_split
+#print axioms MultiplicativeConvolutions.CalendarGeometryHit.coordinateHit_rescale
+#print axioms MultiplicativeConvolutions.CalendarGeometryHit.allowedGridWords_of_actual_hit
+#print axioms MultiplicativeConvolutions.ExponentialHitRestriction.exp_hit_restriction

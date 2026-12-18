@@ -340,3 +340,16 @@ at a sufficiently large fixed block length, and a last incomplete
 block comparison, preserve the uniform exponential bound. The second
 half (deleting small probability to obtain a uniform small-ball
 bound) and the main theorem are not yet formalized.
+
+For the second uniform-calendar estimate, the actual realized
+stopped-center surprisal is measurable in the original block-end key
+and bounded by the fixed-length word budget. Its integral is exactly
+the center entropy, including via the original full-calendar
+disintegration. Its predictable mean at the prior cut therefore
+has the original entropy lower bound, and the original path's
+cumulative surprisal has an Azuma lower tail. The affine rescaling
+of a real target ball restricts the next grid label to a bounded
+finite list, whose inverse-label-probability integral is bounded by
+its cardinality. The one-step product and exponential-moment
+restriction are proved; the actual multiblock small-ball bound and
+main theorem are not yet asserted.
