@@ -127,6 +127,11 @@ import ConditionalPowers.BandFiniteMixture
 import ConditionalPowers.FavorableResidue
 import ConditionalPowers.FinalNodeTest
 import ConditionalPowers.RetainedPowerBound
+import ConditionalPowers.EntropyLower
+import ConditionalPowers.CompactEntropyWindows
+import ConditionalPowers.ShiftedEntropy
+import ConditionalPowers.GridShiftLoss
+import ConditionalPowers.EntropyBlock
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

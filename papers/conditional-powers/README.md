@@ -363,6 +363,26 @@ The original source-specific geometric hypotheses of the fixed-offset
 estimates and the final projection and graph theorems are not supplied
 by these statements.
 
+**Pointwise entropy and fixed windows.** The
+[exact-dimension entropy lower bound](../../formal/ConditionalPowers/EntropyLower.lean)
+uses the actual probabilities of the coordinatewise floor partition
+of a conull bounded box. At a fixed map, it gives any strict slope
+below its exact dimension, without treating zero-probability labels
+as positive ones. The [shifted grid argument](../../formal/ConditionalPowers/ShiftedEntropy.lean)
+proves continuity of the averaged fixed-depth label entropy for
+continuous perturbations of the observation and a finite shift law
+with atomless coordinate marginals. A unit-cube shift costs at most
+k log 2, giving an explicit [continuous minorant](../../formal/ConditionalPowers/GridShiftLoss.lean)
+of the unshifted entropy with bounded error. The
+[compact-window argument](../../formal/ConditionalPowers/CompactEntropyWindows.lean)
+takes the finite cover over block depths and absorbs bounded remainders
+once the required uniform Cesaro inputs and block inequalities hold.
+The [coarse/fine/prefix chain](../../formal/ConditionalPowers/EntropyBlock.lean)
+proves the three-observation entropy inequality before the geometric
+overlap costs are inserted.
+The source-specific clock-state stationarity and uniform Cesaro inputs
+are separate and are not formalized here.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
