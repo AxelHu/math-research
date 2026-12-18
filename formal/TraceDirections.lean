@@ -1,5 +1,7 @@
+import TraceDirections.SharpExamples
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -198,5 +200,73 @@ theorem vertical {K : Type*} [Fintype K] (b : K → ℕ) {R : ℕ}
   exact cs.trans (Nat.mul_le_mul_left _ (Nat.add_le_add_left h _))
 
 end Packing
+
+section SignedLayers
+
+open scoped BigOperators
+open SharpExamples
+
+variable {E I : Type*} [Field E] [Fintype E] [Fintype I]
+
+/-- The nonzero directed difference set of a set of points. -/
+def nonzeroDifferences (A : Set (E × E)) : Set (E × E) :=
+  {d | ∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ x-y = d}
+
+/-- A translated copy of the parabola, with an optional minus sign. -/
+def signedLayer (b : E × E) (reversed : Bool) (U : Set E) : Set (E × E) :=
+  (fun x => b + if reversed then -point x else point x) '' U
+
+omit [Fintype E] in
+theorem point_diff_mem_signed (b : E × E) (rev : Bool) (U : Set E) {x y : E}
+    (hx : x ∈ U) (hy : y ∈ U) (hne : x ≠ y) :
+    point x - point y ∈ nonzeroDifferences (signedLayer b rev U) := by
+  have hn : point x ≠ point y := fun h => hne (point_inj h)
+  cases rev
+  · refine ⟨b + point x, ⟨x, hx, rfl⟩, b + point y, ⟨y, hy, rfl⟩,
+      fun e => hn (add_left_cancel e), ?_⟩
+    abel
+  · refine ⟨b + -point y, ⟨y, hy, rfl⟩, b + -point x, ⟨x, hx, rfl⟩, ?_, ?_⟩
+    · intro e
+      exact hn (neg_injective (add_left_cancel e).symm)
+    · abel
+
+/-- Disjoint nonzero differences for the actual signed, translated
+parabola graphs force the packing inequality in the reverse proof. -/
+theorem signed_layer_packing (b : I → E × E) (s : I → Bool)
+    (U : I → Finset E)
+    (hd : Pairwise (fun i j =>
+      Disjoint (nonzeroDifferences (signedLayer (b i) (s i) ↑(U i)))
+        (nonzeroDifferences (signedLayer (b j) (s j) ↑(U j))))) :
+    (∑ i, (U i).card)^2 ≤
+      Fintype.card E * ((∑ i, (U i).card) + Fintype.card I ^ 2) := by
+  classical
+  have hi (i j : I) (hne : i ≠ j) : ((U i) ∩ (U j)).card ≤ 1 := by
+    apply Finset.card_le_one_iff.mpr
+    intro x y hx hy
+    by_contra e
+    exact Set.disjoint_left.mp (hd hne)
+       (point_diff_mem_signed (b i) (s i) _ (Finset.mem_inter.mp hx).1
+         (Finset.mem_inter.mp hy).1 e)
+       (point_diff_mem_signed (b j) (s j) _ (Finset.mem_inter.mp hx).2
+         (Finset.mem_inter.mp hy).2 e)
+  let ind : I → E → ℕ := fun i x => if x ∈ U i then 1 else 0
+  have sq (i : I) (x : E) : ind i x * ind i x = ind i x := by
+    by_cases x ∈ U i <;> simp [ind, *]
+  have inter (i j : I) : (∑ x, ind i x * ind j x) = ((U i) ∩ (U j)).card := by
+    calc
+      _ = ∑ x : E, if x ∈ (U i) ∩ (U j) then 1 else 0 := by
+        apply Finset.sum_congr rfl
+        intro x _
+        by_cases h₁ : x ∈ U i <;> by_cases h₂ : x ∈ U j <;> simp [ind,h₁,h₂]
+      _ = _ := by
+        rw [Finset.sum_boole]
+        have he : (Finset.univ.filter fun x => x ∈ (U i) ∩ (U j)) = (U i) ∩ (U j) := by
+          ext x
+          simp
+        exact congrArg Finset.card he
+  have sum_ind (i : I) : (∑ x, ind i x) = (U i).card := by simp [ind]
+  simpa only [sum_ind] using packing ind sq (fun i j h => (inter i j).trans_le (hi i j h))
+
+end SignedLayers
 
 end TraceDirections
