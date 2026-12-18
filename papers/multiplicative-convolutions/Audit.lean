@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 290 do throwError "unexpected count: {m}"
+  unless m == 296 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -336,3 +336,9 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CalendarGeometryHit.coordinateHit_rescale
 #print axioms MultiplicativeConvolutions.CalendarGeometryHit.allowedGridWords_of_actual_hit
 #print axioms MultiplicativeConvolutions.ExponentialHitRestriction.exp_hit_restriction
+#print axioms MultiplicativeConvolutions.CalendarSurprisalCodeSum.original_calendarSurprisalSum
+#print axioms MultiplicativeConvolutions.OriginalCalendarRemovedMass.removedCalendarCodes_azuma
+#print axioms MultiplicativeConvolutions.OriginalCalendarWeightedBall.weightedCalendarHit_bound
+#print axioms MultiplicativeConvolutions.OriginalCalendarSmallBall.original_small_ball_uniform_family_of_drift
+#print axioms MultiplicativeConvolutions.CompactFamilyOriginalSmallBall.original_calendar_small_ball_uniform
+#print axioms MultiplicativeConvolutions.OriginalCalendarConcentrationLemma.original_calendar_concentration_lemma

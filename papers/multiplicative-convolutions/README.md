@@ -353,3 +353,18 @@ finite list, whose inverse-label-probability integral is bounded by
 its cardinality. The one-step product and exponential-moment
 restriction are proved; the actual multiblock small-ball bound and
 main theorem are not yet asserted.
+
+Both parts of the original uniform-calendar concentration lemma
+are now proved. The true multiblock stopped-code sum agrees with
+the original single clock path, and the full fixed-calendar
+posterior splits into the actual prefix posterior and suffix at
+each block. Induction proves the weighted ball estimate after
+rescaling its center at each step. Removing the low-surprisal codes
+has expected mass at most \(A e^{-ct}\); on every calendar the
+retained readout submeasure assigns at most \(e^{-ut}\) to every
+coordinate ball of radius \(e^{-t}\). In particular this controls
+Euclidean balls of that radius. The constants can be chosen
+together with the simultaneous entropy estimate, uniformly on the
+compact observation family and for all admissible starting clock
+states and nonnegative real depths. The later strict-observation
+exchange, analytic and endpoint sections are not claimed here.
