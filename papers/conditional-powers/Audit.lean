@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 17 do throwError "unexpected count: {m}"
+  unless m == 19 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -85,3 +85,7 @@ run_cmd do
 #print axioms ConditionalPowers.Translation.translation_power
 #print axioms ConditionalPowers.BandLp.actual_sum_some_lp
 #print axioms ConditionalPowers.BandLimit.regular_density_of_bands
+
+#print axioms ConditionalPowers.ConditionalTail.ae_eventually_cylinder_density
+#print axioms ConditionalPowers.ConditionalTail.geometric_weighted_tail
+#print axioms ConditionalPowers.SlopeTransfer.lower_slope_of_ball_bound

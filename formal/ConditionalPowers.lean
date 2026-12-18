@@ -1,3 +1,5 @@
+import ConditionalPowers.ConditionalTail
+import ConditionalPowers.SlopeTransfer
 import ConditionalPowers.BandLimit
 import ConditionalPowers.Histories
 import ConditionalPowers.Characteristic

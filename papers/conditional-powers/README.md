@@ -60,6 +60,17 @@ modulus for translations and some higher integrability
 and geometric estimates providing these inputs in the paper, and the
 subsequent exact conditional dimensions, are not supplied here.
 
+**Two further steps of the conditional-dimension proof.** Given the
+cylinder pushforward densities, uniform low-pass bounds, and a summable
+weighted L¹ error, Lean proves that almost every address eventually
+satisfies the required high-density cutoff at its own prefix. A
+geometric bound on the aggregated band errors above the cutoffs
+implies this summability. Lean separately proves that a bound on the
+conditional ball masses of the form `Cr⁻ˢ μ(B(z,C′r))` transfers
+source local dimension `t` to conditional lower slope at least `t-s`.
+These results do not supply the stopped-cylinder refinement estimate,
+the disintegration or the required ball bound for its restrictions.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
