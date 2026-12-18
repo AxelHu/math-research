@@ -1,3 +1,5 @@
+import SemifieldMarkers.Sharp
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.FieldTheory.ChevalleyWarning
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
@@ -280,6 +282,126 @@ theorem matched_step (B : V →ₗ[k] V →ₗ[k] W) (F : U →ₗ[k] U →ₗ[k
   rw [polar B symmB, mid, add_sub_add_comm, ← map_sub, polar F symmF]
   simp only [map_smul, map_add, map_sub]
   module
+
+omit [Fintype k] in
+/-- The upper centre in §2 exists and is unique in the actual matching
+equation, because multiplication by a nonzero input direction is a
+linear bijection when the input and output dimensions agree. -/
+theorem midpoint_exists_unique [FiniteDimensional k V] [FiniteDimensional k W]
+    (B : V →ₗ[k] V →ₗ[k] W) (F : U →ₗ[k] U →ₗ[k] Z)
+    (J : U →ₗ[k] V) (L : Z →ₗ[k] W) (C : U →ₗ[k] W)
+    (hJ : Function.Injective J) (hd : Module.finrank k V = Module.finrank k W)
+    (hB : ∀ v x, v ≠ 0 → x ≠ 0 → B v x ≠ 0) (y h : U) (hh : h ≠ 0) :
+    ∃! x : V, B (J h) x = L (F h y) + C h := by
+  have hv : J h ≠ 0 := fun e => hh (hJ (by simpa using e))
+  have hI : Function.Injective (B (J h)) := by
+    rw [← LinearMap.ker_eq_bot]
+    ext x
+    simp only [LinearMap.mem_ker,Submodule.mem_bot]
+    exact ⟨fun hx => by_contra fun hn => hB (J h) x hv hn hx,fun hx => by rw [hx,map_zero]⟩
+  have hS := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).mp hI
+  obtain ⟨x,hx⟩ := hS (L (F h y) + C h)
+  exact ⟨x,hx,fun v hv' => hI (hv'.trans hx.symm)⟩
+
+omit [Fintype k] in
+/-- The matching midpoint constraint is unchanged by any nonzero
+rescaling of the direction, before applying either quadratic graph. -/
+theorem midpoint_scale (B : V →ₗ[k] V →ₗ[k] W) (F : U →ₗ[k] U →ₗ[k] Z)
+    (J : U →ₗ[k] V) (L : Z →ₗ[k] W) (C : U →ₗ[k] W)
+    (x : V) (y h : U) (a : k) (ha : a ≠ 0) :
+    B (J (a • h)) x = L (F (a • h) y) + C (a • h) ↔
+      B (J h) x = L (F h y) + C h := by
+  simp only [map_smul,LinearMap.smul_apply,← smul_add]
+  constructor
+  · intro e
+    simpa only [smul_smul,inv_mul_cancel₀ ha,one_smul] using congrArg (fun v : W => a⁻¹ • v) e
+  · exact congrArg (fun v : W => a • v)
+
+omit [Fintype k] in
+/-- Matching step differences and matching midpoints are equivalent
+for every scale with 4b nonzero. This supplies the converse in §2. -/
+theorem matched_step_iff (B : V →ₗ[k] V →ₗ[k] W) (F : U →ₗ[k] U →ₗ[k] Z)
+    (L : Z →ₗ[k] W) (C : U →ₗ[k] W)
+    (symmB : ∀ x y, B x y = B y x) (symmF : ∀ x y, F x y = F y x)
+    (x v : V) (y h : U) (b : k) (hb : 4*b ≠ 0) :
+    (B (x + b • v) (x + b • v) - B (x - b • v) (x - b • v) =
+      (L (F (y + b • h) (y + b • h)) + (2:k) • C (y + b • h)) -
+      (L (F (y - b • h) (y - b • h)) + (2:k) • C (y - b • h))) ↔
+       B v x = L (F h y) + C h := by
+  refine ⟨?_,matched_step B F L C symmB symmF x v y h b⟩
+  intro e
+  have hR : (L (F (y + b • h) (y + b • h)) + (2:k) • C (y + b • h)) -
+      (L (F (y - b • h) (y - b • h)) + (2:k) • C (y - b • h)) =
+        (4*b) • (L (F h y) + C h) := by
+    rw [add_sub_add_comm,← map_sub,polar F symmF]
+    simp only [map_add,map_sub,map_smul]
+    module
+  rw [hR,polar B symmB] at e
+  simpa only [smul_smul,inv_mul_cancel₀ hb,one_smul] using
+    congrArg (fun z : W => (4*b)⁻¹ • z) e
+
+omit [Fintype k] in
+/-- The actual embedded and sheared lower parabola of §1. -/
+def lowGraph (F : U →ₗ[k] U →ₗ[k] Z) (J : U →ₗ[k] V)
+    (L : Z →ₗ[k] W) (C : U →ₗ[k] W) (y : U) : V × W :=
+  (J y,L (F y y)+(2:k) • C y)
+
+omit [Fintype k] in
+private theorem low_second (F : U →ₗ[k] U →ₗ[k] Z) (J : U →ₗ[k] V)
+    (L : Z →ₗ[k] W) (C : U →ₗ[k] W) (hF : ∀ x y, F x y=F y x)
+    (y h : U) (b : k) :
+    (lowGraph F J L C (y+b • h)-lowGraph F J L C (y-b • h)).2 =
+      (4*b) • (L (F h y)+C h) := by
+  change (L (F (y+b • h) (y+b • h))+(2:k) • C (y+b • h)) -
+      (L (F (y-b • h) (y-b • h))+(2:k) • C (y-b • h)) = _
+  rw [add_sub_add_comm,← map_sub,polar F hF]
+  simp only [map_add,map_sub,map_smul]
+  module
+
+omit [Fintype k] in
+/-- Distinct triples of direction representative, centre and nonzero
+scale yield distinct ordered lower differences, exactly as required
+to sum the counts in the finite bound. -/
+theorem low_difference_unique {ι : Type*}
+    (F : U →ₗ[k] U →ₗ[k] Z) (J : U →ₗ[k] V) (L : Z →ₗ[k] W) (C : U →ₗ[k] W)
+    (hF : ∀ x y, F x y=F y x) (hNZ : ∀ h y, h ≠ 0 → y ≠ 0 → F h y ≠ 0)
+    (hJ : Function.Injective J) (hL : Function.Injective L) (h2 : (2:k) ≠ 0)
+    (v : ι → U) (hv : ∀ i, v i ≠ 0)
+    (hrepr : ∀ i j (b d : k), b ≠ 0 → d ≠ 0 → b • v i=d • v j → i=j)
+    (i j : ι) (y z : U) (b d : k) (hb : b ≠ 0) (hd : d ≠ 0)
+    (he : lowGraph F J L C (y+b • v i)-lowGraph F J L C (y-b • v i) =
+      lowGraph F J L C (z+d • v j)-lowGraph F J L C (z-d • v j)) :
+    i=j ∧ y=z ∧ b=d := by
+  have h₁ := congrArg Prod.fst he
+  change J (y+b • v i)-J (y-b • v i) =
+      J (z+d • v j)-J (z-d • v j) at h₁
+  rw [← map_sub,← map_sub] at h₁
+  have hs := hJ h₁
+  have hpre : (2:k) • (b • v i) = (2:k) • (d • v j) := by
+    calc
+      _ = (y+b • v i)-(y-b • v i) := by module
+      _ = _ := hs
+      _ = _ := by module
+  have hscale : b • v i=d • v j := by
+    simpa only [smul_smul,← mul_assoc,inv_mul_cancel₀ h2,one_mul] using
+      congrArg (fun u : U => ((2:k)⁻¹) • u) hpre
+  obtain rfl := hrepr i j b d hb hd hscale
+  have hbd : b = d := by
+    have hz : (b-d) • v i = 0 := by rw [sub_smul,hscale,sub_self]
+    exact sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_right (hv i))
+  subst d
+  have h₂ := congrArg Prod.snd he
+  rw [low_second F J L C hF,low_second F J L C hF] at h₂
+  have h4 : (4:k)*b ≠ 0 := by
+    change (4:k) * b ≠ 0
+    rw [show (4:k) = 2*2 by norm_num]
+    exact mul_ne_zero (mul_ne_zero h2 h2) hb
+  have hf : L (F (v i) y)+C (v i)=L (F (v i) z)+C (v i) := by
+    simpa only [smul_smul,inv_mul_cancel₀ h4,one_smul] using
+      congrArg (fun u : W => (4*b)⁻¹ • u) h₂
+  have hDiff : F (v i) (y-z) = 0 := by rw [map_sub,hL (add_right_cancel hf),sub_self]
+  have hEq : y=z := sub_eq_zero.mp (by_contra fun hn => hNZ (v i) (y-z) (hv i) hn hDiff)
+  exact ⟨rfl,hEq,rfl⟩
 
 end Midpoints
 

@@ -1,7 +1,7 @@
 <!-- 158 additive -->
 # Common differences of filtered semifield graphs
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/SemifieldMarkers.lean) · [Audit](Audit.lean)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/SemifieldMarkers.lean) · [Sharpness statement](SharpStatement.lean) · [Audit](Audit.lean)
 
 Take two quadratic Sidon graphs from symmetric bilinear products without zero divisors. If the common input directions exceed half the upper dimension, the paper gives a lower bound on the number of common nonzero differences remaining after filtering and labelling. At exactly half dimension, one linear trace filter can exclude all common differences.
 
@@ -11,12 +11,13 @@ Take two quadratic Sidon graphs from symmetric bilinear products without zero di
 
 ## Verification
 
-**Selected steps, not an end-to-end proof.** Lean proves primeness of a homogeneous form with only the origin as a rational zero below twice the variable count, the numerator cancellation with a smaller denominator, the three-way diagonal bound (including a separated mask), and the matched-step identity. The applications to the pencils, exponential sums, polynomial slice counts, averaging and final bounds are manuscript arguments.
+**Selected steps, not an end-to-end proof.** Lean proves primeness of a homogeneous form with only the origin as a rational zero below twice the variable count, the numerator cancellation with a smaller denominator, the three-way diagonal bound (including a separated mask), and the matched-step identity. Lean now proves both directions of the midpoint equation, existence and uniqueness of the upper midpoint, its invariance under nonzero rescaling, and injectivity of the ordered lower differences used in the finite-count argument. It also gives the full half-dimensional example: an actual half-degree subfield exists, a nonzero absolute-trace test vanishes on it and attains one above it, both graphs are Sidon, and their nonzero difference sets are disjoint. The applications to the pencils, exponential sums, polynomial slice counts, averaging and positive lower bounds are still manuscript arguments.
 
 From the repository root with the pinned Mathlib cache:
 
 ~~~sh
 lake build SemifieldMarkers
 lake env leanchecker --fresh SemifieldMarkers
+lake env lean -t0 -DwarningAsError=true papers/semifield-markers/SharpStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/semifield-markers/Audit.lean
 ~~~
