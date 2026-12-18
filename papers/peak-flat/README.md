@@ -158,8 +158,21 @@ window error then has the prescribed t^(b*m) rate: the derivative and
 support constants are uniform in the finite index type and the
 polynomial loss is absorbed at a slightly larger rate. Composing the
 first-stopped scaled-isometry factors and removing the common scale
-also preserves the allowed ratio interval. A final uniform assembly
-of the analytic estimates for the complete array family is separate.
+also preserves the allowed ratio interval. The true normalized family is closed under this transition with its
+choice of first-prefix depth and new linear factors. Its block-energy
+upper and lower bounds hold uniformly, even though the finite index
+type changes with the number of copies. The same compact-window
+argument supplies both the central lower bound and a uniform absolute
+upper bound, and the uniform Gaussian tails fix the spatial barrier
+constants before the array and radius are chosen. Combining these
+facts proves the all-scale concentration proposition for the true
+normalized scaled-isometry block arrays, with exponent loss C t^(b m)
+and the same prefactor for all sufficiently large m. The trivial
+identity-block array is identified with the actual convolution power
+by Fourier uniqueness; removing the normalization yields the
+maximum-ball upper bound C r^(d - C t^m) for those convolution powers.
+This is an upper bound on probabilities, not yet the matching
+lower bound for the maximum-cell deficits.
 The small-ball estimate itself, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 

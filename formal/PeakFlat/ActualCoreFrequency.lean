@@ -80,5 +80,40 @@ theorem actual_uniform_core_with_dilated_cutoff {A : ℕ→Type*}
     exact hErr.trans (by simpa only [Fintype.card_fin,Nat.cast_succ,c] using hne.le)
   · exact Eventually.of_forall (fun _ _ u hu=>False.elim (hr ((norm_nonneg u).trans hu)))
 
+
+theorem actual_uniform_core_for_card_tending {I A : ℕ→Type*} [∀ n,Fintype (I n)] [∀ n,Nonempty (I n)]
+    (ν : Measure V) [IsProbabilityMeasure ν] (L : ∀ n,A n→I n→V→L[ℝ] W)
+    (χ : 𝓢(W,ℂ)) (hχ : ∀ u,‖u‖≤1 → χ u=1)
+    {D Q K : ℝ} (hD : 0≤D) (hQ : 0≤Q) (hK : 0<K)
+    (hν : ∀ᵐ x ∂ν,‖x‖≤Q)
+    (hL : ∀ n x i,‖(L n x i).adjoint‖≤D/Real.sqrt (Fintype.card (I n):ℝ))
+    (hCenter : ∀ v : V,(∫ x,phaseArg v x ∂ν)=0)
+    (hnCard : Tendsto (fun n : ℕ=>(Fintype.card (I n):ℝ)) atTop atTop) :
+    ∀ r ε : ℝ,0<ε → ∀ᶠ n : ℕ in atTop,∀ x u,‖u‖≤r →
+      ‖dilatedCutoff χ (K*Real.sqrt (Fintype.card (I n):ℝ)) u*fourier (arrayLaw ν (L n x)) u-
+        arrayGaussianSymbol ν (L n x) u‖≤ε := by
+  intro r ε he
+  by_cases hr : 0≤r
+  · let c := 2*Real.pi*Q*D*r
+    have hc : 0≤c := by positivity
+    have hS : Tendsto (fun n : ℕ=>Real.sqrt (Fintype.card (I n):ℝ)) atTop atTop :=
+      Real.tendsto_sqrt_atTop.comp hnCard
+    have hE : Tendsto (fun n : ℕ=>2*c^3/(Real.sqrt (Fintype.card (I n):ℝ))) atTop (𝓝 0) := by
+      simpa only [div_eq_mul_inv,mul_zero] using
+        ((tendsto_inv_atTop_zero.comp hS).const_mul (2*c^3))
+    filter_upwards [hS.eventually_ge_atTop c,hS.eventually_ge_atTop (r/K),
+      hE.eventually_lt_const he] with n hn hn' hne x u hu
+    have hS₀ : 0<Real.sqrt (Fintype.card (I n):ℝ) := Real.sqrt_pos.mpr (Nat.cast_pos.mpr Fintype.card_pos)
+    have hCut : dilatedCutoff χ (K*Real.sqrt (Fintype.card (I n):ℝ)) u=1 := by
+      apply hχ
+      rw [norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (by positivity)),←div_eq_inv_mul]
+      exact (div_le_one₀ (mul_pos hK hS₀)).mpr
+        (hu.trans (by rw [mul_comm]; exact (div_le_iff₀ hK).mp hn'))
+    rw [hCut,one_mul]
+    have hErr := actual_array_compact_frequency_error ν (L n x) hQ hD hr hν
+      (hL n x) hCenter hn u hu
+    exact hErr.trans (by simpa only [c] using hne.le)
+  · exact Eventually.of_forall (fun _ _ u hu=>False.elim (hr ((norm_nonneg u).trans hu)))
+
 #print axioms actual_uniform_core_with_dilated_cutoff
 end PeakFlat.ActualCoreFrequency

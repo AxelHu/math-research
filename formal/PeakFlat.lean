@@ -1,3 +1,4 @@
+import PeakFlat.ConvolutionMaxUpper
 import PeakFlat.ExponentialStrongDefect
 import PeakFlat.DifferenceBlockCounts
 import PeakFlat.ScaledSimilarityClosure

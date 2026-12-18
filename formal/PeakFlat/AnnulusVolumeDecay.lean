@@ -46,5 +46,33 @@ theorem sqrt_volume_times_rpow_tendsto_zero {q c K : ℝ}
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hrad measureReal_nonneg)
     (Real.exp_pos _).le).trans_eq (by dsimp [C]; rw [mul_pow]; ring)
 
+
+theorem sqrt_volume_times_rpow_real_tendsto_zero {q c K : ℝ}
+    (hq : 0<q) (hq₁ : q<1) (hc : 0<c) (hK : 0≤K) :
+    Tendsto (fun m : ℝ=>(volume : Measure V).real
+      (closedBall (0:V) (K*Real.sqrt m))*q^(c*m)) atTop (𝓝 0) := by
+  let d := finrank ℝ V
+  let C := K^d*(volume : Measure V).real (closedBall (0:V) 1)
+  let β := -(Real.log q*c)
+  have hβ : 0<β := neg_pos.mpr (mul_neg_of_neg_of_pos (Real.log_neg hq hq₁) hc)
+  have hLimit : Tendsto (fun m : ℝ=>C*(m^d)*Real.exp (-β*m)) atTop (𝓝 0) := by
+    have H := tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero d β hβ
+    simpa only [Real.rpow_natCast,mul_assoc,mul_zero] using H.const_mul C
+  apply squeeze_zero' (Eventually.of_forall (fun n=>mul_nonneg measureReal_nonneg (Real.rpow_nonneg hq.le _))) ?_ hLimit
+  filter_upwards [eventually_ge_atTop (1:ℝ)] with m hm
+  have hM : Real.sqrt m≤m := by
+    apply Real.sqrt_le_iff.mpr
+    exact ⟨zero_le_one.trans hm,by nlinarith only [hm,sq_nonneg (m-1)]⟩
+  rw [real_volume_closedBall_scale (by positivity),Real.rpow_def_of_pos hq]
+  have hE : Real.exp (Real.log q*(c*m))=Real.exp (-β*m) := by
+    congr 1
+    dsimp [β]
+    ring
+  rw [hE]
+  have hrad : (K*Real.sqrt m)^d≤(K*m)^d :=
+    pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left hM hK) _
+  exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hrad measureReal_nonneg)
+    (Real.exp_pos _).le).trans_eq (by dsimp [C]; rw [mul_pow]; ring)
+
 #print axioms sqrt_volume_times_rpow_tendsto_zero
 end PeakFlat.AnnulusVolumeDecay

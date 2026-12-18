@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 72 do throwError "unexpected count: {m}"
+  unless m == 81 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -146,3 +146,14 @@ run_cmd do
 #print axioms PeakFlat.ExponentialStrongDefect.strong_window_defect_uniform
 #print axioms PeakFlat.ScaledSimilarityClosure.prefixRows_child_stays_in_ratio_interval
 #print axioms PeakFlat.ScaledSimilarityClosure.factored_adjoint_norm
+
+#print axioms PeakFlat.UniformCentralArray.actual_array_uniform_central_band_and_bound
+#print axioms PeakFlat.ActualCoreFrequency.actual_uniform_core_for_card_tending
+#print axioms PeakFlat.ActualCentralPositivity.actual_central_position_and_bound_for_card_tending
+#print axioms PeakFlat.NormalizedSimilarityFamily.family_prefix_stable
+#print axioms PeakFlat.NormalizedFamilyEnergy.family_uniform_energy
+#print axioms PeakFlat.FamilyCentralEnvelope.family_central_and_global
+#print axioms PeakFlat.FamilySpatialBounds.uniform_family_spatial_bounds
+#print axioms PeakFlat.ConcreteArraySmallBallCap.concrete_array_small_ball_cap
+#print axioms PeakFlat.IdentityArrayLaw.identity_array_is_scaled_convolution
+#print axioms PeakFlat.ConvolutionMaxUpper.convolution_max_ball_upper
