@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 255 do throwError "unexpected count: {m}"
+  unless m == 264 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -374,3 +374,13 @@ run_cmd do
 #print axioms PeakFlat.FiniteProjectedClockKernel.projected_group_is_discrete
 #print axioms PeakFlat.ProjectedClockPairs.signed_generation_of_reduced_pairs
 #print axioms PeakFlat.RestrictedSimilarityRepresentation.actual_fixed_pairs_finite_kernel
+
+#print axioms PeakFlat.UnitaryEigenSplit.orthogonal_invariant_eigenline
+#print axioms PeakFlat.UnitaryScalarExpansion.finite_unitary_scalar_expansion
+#print axioms PeakFlat.RealUnitaryComplexification.complexifiedUnitary_iterate
+#print axioms PeakFlat.RealOrbitExpansion.real_scaled_orthogonal_expansion
+#print axioms PeakFlat.ClockLagExponentialSum.clock_lag_exponential_sum
+#print axioms PeakFlat.ExponentialLagClassification.classified_clock_lags
+#print axioms PeakFlat.ClockFromPisotClassification.projected_clock_from_pisot_tuple_classification
+#print axioms PeakFlat.RajchmanOrientationBridge.transverse_limit_of_wedge_decay
+#print axioms PeakFlat.ClosedLogRange.discrete_of_closed_proper_log_range

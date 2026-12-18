@@ -108,3 +108,12 @@ import PeakFlat.FiniteCompactOperatorImage
 import PeakFlat.FiniteProjectedClockKernel
 import PeakFlat.ProjectedClockPairs
 import PeakFlat.RestrictedSimilarityRepresentation
+import PeakFlat.UnitaryEigenSplit
+import PeakFlat.UnitaryScalarExpansion
+import PeakFlat.RealUnitaryComplexification
+import PeakFlat.RealOrbitExpansion
+import PeakFlat.ClockLagExponentialSum
+import PeakFlat.ExponentialLagClassification
+import PeakFlat.ClockFromPisotClassification
+import PeakFlat.RajchmanOrientationBridge
+import PeakFlat.ClosedLogRange
