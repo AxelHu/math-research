@@ -54,7 +54,9 @@ These facts combine for the actual radial cube construction,
 including any null radial input of dimension one. For every real `0 < δ < 1` Lean now constructs the
 actual two-map compact radial Cantor set in [1,2], proves it null
 with dimension exactly δ, and joins it with the radial cube
-construction. Producing the integer-dimensional null projection
+construction. The radial stereographic parametrization with any
+continuous linear coordinate embedding is real analytic on the entire
+parameter space. Producing the integer-dimensional null projection
 of dimension one, and proving the general exceptional-set upper
 bound, are still separate.
 
@@ -65,7 +67,10 @@ calculation. The geometric arguments checked include analytic
 continuation through a pin along arcs, vanishing of the leaf
 differential at a preimage, strict convexity arguments, the Hausdorff
 dimension bound for countable Lipschitz charts over a product and
-the identities for the sharpness patch. The absolute continuity and
+the identities for the sharpness patch. In the affine case Lean also proves
+that if all these directional derivatives vanish on an open source ball,
+the entire image of the leaf-direction subspace is zero. A leaf with
+nonzero affine image therefore has a nonflat direction. The absolute continuity and
 dimension theorems are manuscript proofs, not end-to-end Lean results.
 
 From the repository root:

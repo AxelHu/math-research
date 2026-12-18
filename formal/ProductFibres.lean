@@ -13,6 +13,8 @@ import ProductFibres.PinSphere
 import ProductFibres.PinRadialPatch
 import ProductFibres.PinCubeDimension
 import ProductFibres.RealRadialCantor
+import ProductFibres.AffineLeaf
+import ProductFibres.AnalyticPatch
 
 /-! Selected arguments for Exceptional directions and pinned distances of
 analytic images. See the paper and its README for the precise scope. -/

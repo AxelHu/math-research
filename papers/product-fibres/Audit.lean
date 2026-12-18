@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 11 do throwError "unexpected count: {m}"
+  unless m == 18 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -94,3 +94,11 @@ run_cmd do
 #print axioms ProductFibres.RealRadialCantor.radii_self_similar
 #print axioms ProductFibres.RealRadialCantor.exists_radial_cantor
 #print axioms ProductFibres.RealRadialCantor.nonintegral_radial_cube_example
+
+#print axioms ProductFibres.AffineLeaf.affine_midpoint_closer
+#print axioms ProductFibres.AffineLeaf.affine_leaf_flat_implies_kernel
+#print axioms ProductFibres.AffineLeaf.affine_flat_image_eq_bot
+#print axioms ProductFibres.AffineLeaf.exists_nonflat_affine_direction
+#print axioms ProductFibres.AnalyticPatch.analyticAt_norm_sq
+#print axioms ProductFibres.AnalyticPatch.analyticAt_chart
+#print axioms ProductFibres.AnalyticPatch.analyticAt_radial_chart
