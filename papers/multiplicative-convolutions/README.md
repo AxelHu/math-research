@@ -328,3 +328,15 @@ joint measurability of the sum, and its stability across a finite
 fixed-block matrix net are proved separately. This does not yet assert
 the full uniform-in-matrix calendar conclusion or the small-mass
 restriction of the paper's concentration lemma.
+
+The first half of the original uniform-calendar estimates is now
+formalized. On a compact matrix family whose original stationary
+entropy rates exceed \(u\geq0\), a common measurable exceptional
+set has probability at most \(A e^{-ct}\) at every nonnegative real
+depth \(t\), uniformly in the admissible starting state. Outside that
+set, the actual full conditional grid entropies are at least \(ut\)
+simultaneously for all matrices in the family. A single finite net
+at a sufficiently large fixed block length, and a last incomplete
+block comparison, preserve the uniform exponential bound. The second
+half (deleting small probability to obtain a uniform small-ball
+bound) and the main theorem are not yet formalized.

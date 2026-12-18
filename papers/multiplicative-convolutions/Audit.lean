@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 273 do throwError "unexpected count: {m}"
+  unless m == 278 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -315,3 +315,8 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ClockObservationFiniteNet.compact_readout_net
 #print axioms MultiplicativeConvolutions.JointCalendarRunMeasurable.centerEntropySum_measurable
 #print axioms MultiplicativeConvolutions.JointCalendarRunMeasurable.centerEntropySum_close_of_readout
+#print axioms MultiplicativeConvolutions.OriginalCalendarSumTail.centerEntropySum_lower_tail
+#print axioms MultiplicativeConvolutions.BlockMarginChoice.choose_block_margin
+#print axioms MultiplicativeConvolutions.CompactCalendarBlockConcentration.compact_calendar_block_lower_bound
+#print axioms MultiplicativeConvolutions.CompactCalendarExponentialTail.compact_calendar_exponential_tail
+#print axioms MultiplicativeConvolutions.CompactFamilyOriginalCalendarTail.original_calendar_concentration_uniform
