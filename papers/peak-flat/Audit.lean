@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 19 do throwError "unexpected count: {m}"
+  unless m == 23 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -77,3 +77,6 @@ run_cmd do
 #print axioms PeakFlat.EntropyCellCounting.log_barrier_oscillation
 #print axioms PeakFlat.EntropyCellCounting.center_sum_from_positive_test
 #print axioms PeakFlat.FourierCellEntropy.fourier_grid_entropy_drop
+
+#print axioms PeakFlat.ActualMeshRate.convolution_mesh_shannon_limsup
+#print axioms PeakFlat.ActualMeshRate.convolution_shannon_dimension_deficit

@@ -18,3 +18,8 @@ import PeakFlat.FrequentPeaks
 import PeakFlat.EuclideanCellEntropy
 import PeakFlat.ActualCellPhase
 import PeakFlat.LogarithmicEntropyDeficit
+
+import PeakFlat.ActualFourierLaw
+import PeakFlat.ConvolutionEntropy
+import PeakFlat.EuclideanGrid
+import PeakFlat.ActualMeshRate

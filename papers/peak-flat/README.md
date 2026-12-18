@@ -52,7 +52,18 @@ proves the Shannon bound with loss coefficient
 gamma squared divided by 16 log Q, where gamma is the actual peak
 height and Q is the upper ratio of successive lacunary frequencies.
 The conclusion holds for actual measurable partitions with the stated
-uniform cell-volume and radius bounds. The paper's global moment and
+uniform cell-volume and radius bounds. The [actual probability-law identities](../../formal/PeakFlat/ActualFourierLaw.lean)
+and [convolution-power argument](../../formal/PeakFlat/ConvolutionEntropy.lean)
+derive, rather than assume, the Fourier recursion and the power
+identity for the paper's normalization. [The Euclidean grid](../../formal/PeakFlat/EuclideanGrid.lean)
+constructs exactly the occupied half-open cells, proves they have the
+correct volumes, and verifies a.e. coverage. [The Shannon dimension
+deficit](../../formal/PeakFlat/ActualMeshRate.lean) now proves a lower
+bound on the deficit even for the upper information dimension of
+each actual convolution power: it is at least a fixed positive
+constant times the extremal Fourier modulus to the power 2m.
+The bound follows from the stronger eventual mesh estimate and the
+definition of the extremal modulus as a limsup. The paper's global moment and
 concentration estimates, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 
