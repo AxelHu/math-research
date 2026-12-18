@@ -75,3 +75,14 @@ run_cmd do
 
 #print axioms ProductFibres.pinned_distance_upper
 #print axioms ProductFibres.pinned_norm_upper
+#print axioms ProductFibres.PinSharpness.dist_sq_of_orthogonal
+#print axioms ProductFibres.PinSharpness.null_radial_pins
+#print axioms ProductFibres.PinSharpness.null_radial_pins_dimH
+#print axioms ProductFibres.PinSharpness.radial_dist_sq
+#print axioms ProductFibres.PinSphere.chart_inner
+#print axioms ProductFibres.PinSphere.chart_unit
+#print axioms ProductFibres.PinSphere.chart_dist_sq
+#print axioms ProductFibres.PinSphere.chart_dist_bounds
+#print axioms ProductFibres.PinRadialPatch.patch_dist_bounds
+#print axioms ProductFibres.PinRadialPatch.dimH_patch_image
+#print axioms ProductFibres.PinRadialPatch.radial_patch_sharpness

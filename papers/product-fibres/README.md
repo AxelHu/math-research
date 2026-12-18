@@ -40,6 +40,18 @@ from [conditional convolution](../conditional-powers/) and does not
 assert that a given pin has a positive-length distance set.
 
 
+**Geometry of the sharp Euclidean examples.** Lean verifies the
+stereographic patch's exact chord formula, its upper and lower
+distance estimates on bounded sets, and the two-sided Lipschitz
+estimates of the radial patch when the radius belongs to [1,2].
+The actual image has the same Hausdorff dimension as its parameter
+set. For every pin perpendicular to the supporting subspace, its
+distance set is contained in a Lipschitz image of the null radius
+set, and the permitted exceptional pins have dimension at least the
+codimension of that subspace. The construction and dimension of the
+self-similar radius input, and the universal exceptional-set upper
+bound, are not asserted by this geometry theorem.
+
 **Selected parts only.** Lean checks countability of the linear tests,
 frame invariance, the rounding and two-scale mass estimates, lifted
 net decay, a finite entropy restoration inequality and its rank
