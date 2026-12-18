@@ -59,3 +59,12 @@ run_cmd do
 #print axioms PeakFlat.Rates.moment_optimized
 #print axioms PeakFlat.Rates.spectrum_rate_of_bounds
 #print axioms PeakFlat.Rates.nth_deficit_rate_of_bounds
+
+#print axioms PeakFlat.Packing.sum_prior_norm
+#print axioms PeakFlat.Packing.position_norm_bound
+#print axioms PeakFlat.Packing.separated_lacunary_positions
+#print axioms PeakFlat.Packing.spectral_volume_lower
+#print axioms PeakFlat.Packing.phase_lipschitz
+#print axioms PeakFlat.Packing.compact_charFun_lipschitz
+#print axioms PeakFlat.Packing.ratio_pow_le_choose
+#print axioms PeakFlat.Packing.compact_characteristic_packing

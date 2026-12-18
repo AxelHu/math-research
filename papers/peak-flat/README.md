@@ -17,8 +17,15 @@ integer moment optimization and exact spectrum coefficient, and the
 nth-root rates for both finite dimensions and the largest cell even
 with the polynomial loss in the lower bound. Lean also checks the
 moment-to-measure inequality on an actual measurable large-value set.
-The estimates for self-similar laws providing these hypotheses are
-not end-to-end formalized.
+For the lower spectrum estimate,
+[the packing step](../../formal/PeakFlat/Packing.lean) now proves
+separation of the lacunary subset sums by their largest differing
+frequency, the exact binomial count and its elementary lower bound,
+and a genuine Lebesgue-volume bound on the superlevel set. A bounded
+probability's characteristic function has an explicit Lipschitz bound
+so each peak supplies an actual disjoint ball. The renewal analysis
+providing the peak values, and the other estimates for self-similar
+laws supplying the remaining hypotheses, are not end-to-end formalized.
 
 From the repository root:
 
