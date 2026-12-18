@@ -146,6 +146,11 @@ import ConditionalPowers.ReverseClockWords
 import ConditionalPowers.ProductClockEquilibrium
 import ConditionalPowers.ClockTimeAverages
 import ConditionalPowers.ClockCoupling
+import ConditionalPowers.ClockRecurrence
+import ConditionalPowers.CompactClockRecurrence
+import ConditionalPowers.ClockReturnWords
+import ConditionalPowers.PositiveClockDensity
+import ConditionalPowers.LongestLetterStop
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

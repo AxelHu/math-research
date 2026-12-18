@@ -421,6 +421,28 @@ equicontinuity for the actual joint state semigroup are established.
 Those geometric inputs and the global projection/graph theorems
 remain separate.
 
+**Clock recurrence and admissible last letters.** The
+[finite torus lemma](../../formal/ConditionalPowers/ClockRecurrence.lean)
+gives arbitrarily late simultaneous, even rounded powers with all
+prescribed planar angles close to full turns. The
+[compact group recurrence](../../formal/ConditionalPowers/CompactClockRecurrence.lean)
+instead uses a joint subsequence of powers and fractional parts.
+For the [actual product words](../../formal/ConditionalPowers/ClockReturnWords.lean)
+this gives positive words with arbitrarily large time and all letter
+counts arbitrarily large, with each arm's normalized duration
+arbitrarily close to zero and each ordered rotation arbitrarily close
+to identity. No commutation of letters is needed.
+[The deep-word closure lemma](../../formal/ConditionalPowers/PositiveClockDensity.lean)
+checks the inverse-by-last-letter and closed-generated-group arguments
+with their stated closure hypotheses.
+[The shortest-prefix criterion](../../formal/ConditionalPowers/LongestLetterStop.lean)
+identifies the true cut when the residual is nonnegative and strictly
+below the last duration, including the simultaneous perturbation-safe
+interior criterion on all arms.
+The remaining link from actual word returns to all generator inverses
+and dense reachability at all states, as well as uniform averaging, is
+not asserted here.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
