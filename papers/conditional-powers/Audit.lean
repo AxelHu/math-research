@@ -236,3 +236,21 @@ run_cmd do
 #print axioms ConditionalPowers.DerivativeEnergy.coordinate_energy
 #print axioms ConditionalPowers.ActualDerivativeBand.actual_directional_energy
 #print axioms ConditionalPowers.ActualDerivativeBand.uniform_directional_energy
+
+#print axioms ConditionalPowers.DirectionalIBP.repeated_at_line
+#print axioms ConditionalPowers.DirectionalIBP.repeated_fourier
+#print axioms ConditionalPowers.DirectionalIBP.directional_coefficient_bound
+#print axioms ConditionalPowers.DirectionalCoefficientEnergy.coefficient_energy_directional
+#print axioms ConditionalPowers.CutAmplitude.weighted_phase_smooth
+#print axioms ConditionalPowers.CutAmplitude.affine_amplitude_smooth
+#print axioms ConditionalPowers.CutDirectional.cut_derivative_formula
+#print axioms ConditionalPowers.CutDirectional.observed_deriv_measurable
+#print axioms ConditionalPowers.CutBandEnergy.cut_deriv_joint_measurable
+#print axioms ConditionalPowers.CutBandEnergy.cut_deriv_frequency_energy
+#print axioms ConditionalPowers.ActualCoefficientDecay.actual_coefficient_decay
+#print axioms ConditionalPowers.LatticeModes.summable_lattice_budget
+#print axioms ConditionalPowers.LatticeModes.schwartz_lattice_coefficients
+#print axioms ConditionalPowers.LatticePeriodization.periodize_continuous
+#print axioms ConditionalPowers.LatticePeriodization.periodize_periodic
+#print axioms ConditionalPowers.LatticePeriodization.periodizedContinuous_apply
+#print axioms ConditionalPowers.LatticeFourier.periodized_coefficient

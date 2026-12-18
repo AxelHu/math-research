@@ -41,6 +41,15 @@ import ConditionalPowers.SpatialBand
 import ConditionalPowers.DerivativeEnergy
 import ConditionalPowers.ScaledBand
 import ConditionalPowers.ActualDerivativeBand
+import ConditionalPowers.DirectionalIBP
+import ConditionalPowers.DirectionalCoefficientEnergy
+import ConditionalPowers.CutAmplitude
+import ConditionalPowers.CutDirectional
+import ConditionalPowers.CutBandEnergy
+import ConditionalPowers.ActualCoefficientDecay
+import ConditionalPowers.LatticeModes
+import ConditionalPowers.LatticePeriodization
+import ConditionalPowers.LatticeFourier
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

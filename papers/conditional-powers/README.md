@@ -221,7 +221,17 @@ now derives a single `O(M^η)` bound from the original small-ball
 cap. Each derivative is expanded into finitely many coordinate
 monomials before the Gaussian step: only their bounded coefficients
 depend on frequency, and the measure weights depend solely on the
-source. The fully cut and periodized multivariable amplitude and the
+source. The [actual multivariable cutoff coefficient](../../formal/ConditionalPowers/ActualCoefficientDecay.lean)
+is now constructed from the original law without atomic approximation.
+For each derivative order `N`, the squared coefficient energy has the
+factor `(1+|w|)^(-2N) M^η`, with a constant uniform in the scale,
+observed law and mode. The proof uses the repeated derivative in the
+frequency direction, and Fubini on the fixed cutoff support. The
+[lattice lemmas](../../formal/ConditionalPowers/LatticeFourier.lean)
+prove continuity and periodicity for the localized amplitude, summable
+Schwartz coefficients and equality of the periodized and ordinary
+coefficients at dual-lattice frequencies. The paper-specific use of
+these coefficients in the actual stopped mixture and the
 stopped-prefix flattening theorem are not asserted here. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
