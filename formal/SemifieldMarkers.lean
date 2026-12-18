@@ -6,3 +6,6 @@ import SemifieldMarkers.FourierMixing
 import SemifieldMarkers.DirectionMix
 import SemifieldMarkers.MonomialLoss
 import SemifieldMarkers.CorrelationTools
+import SemifieldMarkers.MovementEnds
+import SemifieldMarkers.PositiveLoss
+import SemifieldMarkers.PencilDegrees

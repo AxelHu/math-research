@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 14 do throwError "unexpected count: {m}"
+  unless m == 17 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms SemifieldMarkers.vanishes_at_origin
@@ -94,3 +94,14 @@ run_cmd do
 #print axioms SemifieldMarkers.CorrelationTools.roots_count
 #print axioms SemifieldMarkers.CorrelationTools.rational_bad_count
 #print axioms SemifieldMarkers.CorrelationTools.affine_char_zero
+#print axioms SemifieldMarkers.MovementEnds.through_range
+#print axioms SemifieldMarkers.MovementEnds.vanishes_on_inverse_ranges
+#print axioms SemifieldMarkers.MovementEnds.rectangle_obstruction
+#print axioms SemifieldMarkers.MovementEnds.bad_pair_bound_from_two_centres
+#print axioms SemifieldMarkers.PencilDegrees.pencil_prime
+#print axioms SemifieldMarkers.PencilDegrees.cramer_eval
+#print axioms SemifieldMarkers.PencilDegrees.clear_compose_degree
+#print axioms SemifieldMarkers.PencilDegrees.clear_compose_eval
+#print axioms SemifieldMarkers.PencilDegrees.clear_homogeneous_cancellation
+#print axioms SemifieldMarkers.PositiveLoss.epsilon_bound
+#print axioms SemifieldMarkers.PositiveLoss.manuscript_eventually_positive
