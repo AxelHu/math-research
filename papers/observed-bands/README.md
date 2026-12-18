@@ -9,7 +9,11 @@ The general analytic image theorem has two conditions: strict dimension inequali
 
 ## Verification
 
-Lean checks the direction chart's differential, kernel, surjectivity and restriction; a weighted finite exceptional-strip estimate with moving rows using the earlier Schur lemma; averaging with correlated cosets; and the metric argument for passing uniform smoothing bounds to continuity. The manuscript is the proof. These are selected steps, not a formalization of the full argument.
+Lean checks the direction chart's differential, kernel, surjectivity and restriction; a weighted finite exceptional-strip estimate with moving rows using the earlier Schur lemma; averaging with correlated cosets; and the metric argument for passing uniform smoothing bounds to continuity. Lean now also verifies the uniform visible-area reduction for the actual
+radial direction map, once continuously varying L¹ densities of the
+direction laws are given. The compact-set visibility images are checked
+Borel after removing the pin. The dimension and absolute-continuity
+arguments producing those laws are not verified end to end.
 
 From the repository root:
 
