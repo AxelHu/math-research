@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 28 do throwError "unexpected count: {m}"
+  unless m == 36 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -79,3 +79,11 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.DirectionalTaylorRemainder.directional_taylor_remainder
 #print axioms MultiplicativeConvolutions.DiagonalTaylorRescaling.witness_from_diagonal_taylor_error
 #print axioms MultiplicativeConvolutions.PartitionSublevelIteration.power_bound_of_partition_witnesses
+#print axioms MultiplicativeConvolutions.MultilinearTaylorPolynomial.taylorPoly_ne_zero_of_jet
+#print axioms MultiplicativeConvolutions.CompactTaylorCoefficients.nonvanishing_taylorCoefficients
+#print axioms MultiplicativeConvolutions.UniformAnalyticMassLoss.uniform_local_mass_witness
+#print axioms MultiplicativeConvolutions.BernoulliPrefixLaw.mass_prependWord_image
+#print axioms MultiplicativeConvolutions.FirstClockCut.fresh_letters_by_next_cut
+#print axioms MultiplicativeConvolutions.StoppedCylinders.stopped_partition
+#print axioms MultiplicativeConvolutions.IndependentStoppedTails.joint_event_mass
+#print axioms MultiplicativeConvolutions.ActualClockRescaling.actual_stopped_clock_identity
