@@ -1,3 +1,5 @@
+import ConditionalPowers.BoxFibreCounts
+import ConditionalPowers.ExactConditional
 import ConditionalPowers.ConditionalTail
 import ConditionalPowers.SlopeTransfer
 import ConditionalPowers.BandLimit

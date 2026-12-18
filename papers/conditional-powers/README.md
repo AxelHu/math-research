@@ -68,8 +68,20 @@ geometric bound on the aggregated band errors above the cutoffs
 implies this summability. Lean separately proves that a bound on the
 conditional ball masses of the form `Cr⁻ˢ μ(B(z,C′r))` transfers
 source local dimension `t` to conditional lower slope at least `t-s`.
-These results do not supply the stopped-cylinder refinement estimate,
-the disintegration or the required ball bound for its restrictions.
+The measure differentiation step now transfers lower slopes from
+the countable restrictions to their original measure. A dyadic-cover
+theorem proves the upper slope when the light-mass thresholds times
+the numbers of covering balls are summable. Together these give the
+exact local dimension for an actual finite measure from the stated
+countable-restriction and cover hypotheses. These results do not supply
+the stopped-cylinder refinement estimate, the disintegration, or
+the hypotheses for its conditional measures. For the upper argument,
+the ordinary Lipschitz source covers now give the summable fibre
+covers for Lebesgue-almost every output by integrating the counting
+functions, and therefore for an absolutely continuous observation
+law. The construction of suitable source covers from the exact
+dimension of the original law is not needed by this statement and
+is not claimed here.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
