@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 170 do throwError "unexpected count: {m}"
+  unless m == 190 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -195,3 +195,25 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ClockHarmonicMaximum.original_clock_maximum_principle
 #print axioms MultiplicativeConvolutions.InvariantCompactClockState.groupAdvance_preserves_stateSpace
 #print axioms MultiplicativeConvolutions.EntropyFeketeRate.corrected_entropy_rate
+#print axioms MultiplicativeConvolutions.FiniteEntropyConditioning.conditioning_on_extra_reduces
+#print axioms MultiplicativeConvolutions.FiniteEntropyRefinement.fine_given_prefix_le_coarse_plus_refined
+#print axioms MultiplicativeConvolutions.FiniteCoarseFineEntropy.finite_clock_entropy_with_lists
+#print axioms MultiplicativeConvolutions.JointClockMeasurability.measurable_joint_groupAdvance
+#print axioms MultiplicativeConvolutions.ClockExpectationSemigroup.expect_semigroup
+#print axioms MultiplicativeConvolutions.ClockExpectationSemigroup.expect_stationary
+#print axioms MultiplicativeConvolutions.ClockCoupledTimeIntegral.path_time_coupling_integral
+#print axioms MultiplicativeConvolutions.AveragedClockCoupling.averaged_time_coupling
+#print axioms MultiplicativeConvolutions.CesaroShiftDefect.interval_average_shift
+#print axioms MultiplicativeConvolutions.ClockAverageEquicontinuity.average_equicontinuity_on_clockSpace
+#print axioms MultiplicativeConvolutions.RealClockMarkovAverages.expectReal_semigroup
+#print axioms MultiplicativeConvolutions.RealClockMarkovAverages.expectReal_stationary
+#print axioms MultiplicativeConvolutions.ActualClockCesaroDefect.clock_average_defect
+#print axioms MultiplicativeConvolutions.ClockAverageStationaryMean.averageReal_stationary_mean
+#print axioms MultiplicativeConvolutions.CompactClockHarmonic.nonnegative_harmonic_zero_on_stateSpace
+#print axioms MultiplicativeConvolutions.ClockAverageCompactFamily.avgFamily_compactClosure
+#print axioms MultiplicativeConvolutions.ClockContinuousMeanFunctionals.meanLift_continuous
+#print axioms MultiplicativeConvolutions.ClockClusterProperties.cluster_is_harmonic
+#print axioms MultiplicativeConvolutions.UniformSignedClockCesaro.uniform_signed_clock_cesaro
+#print axioms MultiplicativeConvolutions.CompactClockObservableExtension.compact_observable_extension
+#print axioms MultiplicativeConvolutions.ClockCesaroAllObservables.uniform_all_continuous
+#print axioms MultiplicativeConvolutions.ShiftedGridBoundary.ae_shifted_floor_eventually_const

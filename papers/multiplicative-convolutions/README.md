@@ -197,3 +197,17 @@ The separate corrected Fekete lemma gives the asymptotic rate once the
 finite-block entropy inequality has been proved. Uniform Cesàro
 convergence and the application of the entropy-rate lemma are not yet
 claimed.
+
+Uniform Cesàro convergence is now verified for every continuous real
+observable on the original compact signed-clock space, with positive
+letter probabilities and the maximal duration on each arm as its upper
+endpoint. The proof formalizes joint time/path measurability, the
+continuous-time Fubini coupling bound, equicontinuity and compactness
+in the supremum norm, the explicit two-endpoint shift defect, and the
+identification of every harmonic cluster point using the preserved
+stationary mean. The fixed-time extension argument includes signed
+observables. The entropy part now also verifies Jensen conditioning
+monotonicity and the coarse/fine/prefix conditional inequality with
+exactly two finite list-ambiguity costs, as well as almost sure
+stability away from shifted grid boundaries. Identification of the
+actual entropy rate and the main theorem remain unformalized here.
