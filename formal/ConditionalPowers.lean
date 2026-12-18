@@ -13,6 +13,13 @@ import ConditionalPowers.QuadraticKernel
 import ConditionalPowers.MeasureOperator
 import ConditionalPowers.PowerExpansion
 import ConditionalPowers.FourierPowerEnergy
+import ConditionalPowers.DyadicEnergy
+import ConditionalPowers.GaussianMajorant
+import ConditionalPowers.GaussianPairs
+import ConditionalPowers.GaussianPower
+import ConditionalPowers.BallCover
+import ConditionalPowers.GaussianAtomic
+import ConditionalPowers.GaussianCap
 import ConditionalPowers.UpperConditional
 import ConditionalPowers.BoxFibreCounts
 import ConditionalPowers.ExactConditional

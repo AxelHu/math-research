@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 26 do throwError "unexpected count: {m}"
+  unless m == 47 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -139,3 +139,15 @@ run_cmd do
 #print axioms ConditionalPowers.PowerExpansion.norm_powerAmplitude_le
 #print axioms ConditionalPowers.PowerExpansion.merged_power_amplitude_bound
 #print axioms ConditionalPowers.FourierPowerEnergy.character_power_energy
+
+#print axioms ConditionalPowers.DyadicEnergy.lintegral_kernel_shell
+#print axioms ConditionalPowers.DyadicEnergy.atomic_pair_energy
+#print axioms ConditionalPowers.BallCover.finite_ball_cover
+#print axioms ConditionalPowers.BallCover.measure_closedBall_enlarge
+#print axioms ConditionalPowers.GaussianMajorant.fourier_weight_eq_kernel
+#print axioms ConditionalPowers.GaussianMajorant.kernel_dyadic
+#print axioms ConditionalPowers.GaussianPairs.integral_wave_pair
+#print axioms ConditionalPowers.GaussianPairs.integrable_pair
+#print axioms ConditionalPowers.GaussianPower.gaussian_ball_power_energy
+#print axioms ConditionalPowers.GaussianAtomic.gaussian_atomic_energy
+#print axioms ConditionalPowers.GaussianCap.ball_energy_small_ball_cap

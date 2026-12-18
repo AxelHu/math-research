@@ -145,9 +145,13 @@ the L² estimate. Raising a weighted character amplitude to a power
 is verified on the actual independent tuples. The expansion and the
 quadratic integral produce the positive pair energy of the original
 unweighted probabilities, including when distinct tuples have equal
-positions. The analytic decay estimate for the majorant and the
-passage from the Lebesgue frequency bound to the Frostman target
-measure remain separate.
+positions. The Gaussian majorant is now checked on the actual
+Lebesgue frequency ball. Its inverse kernel is explicit and positive,
+its dyadic decay is combined with a finite Euclidean ball-packing
+estimate, and the ball-energy inequality uses the small-ball cap of
+the exact unweighted convolution law, with coincident tuple positions
+counted by their total mass. The passage from this Lebesgue frequency
+bound to the Frostman target measure remains separate.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
