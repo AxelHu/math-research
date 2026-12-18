@@ -139,6 +139,18 @@ of the actual dyadic L1 differences implies absolute continuity.
 This is a conditional criterion, not the production of those band
 bounds from the paper's entropy hypotheses or the main theorem.
 
+For the calendar estimates, the actual finite original-word posterior
+conditioned on the entire infinite revealed label sequence is the
+coordinatewise product on compatible prefixes. This is proved as a
+conditional expectation, not just for cylinder observations of the
+calendar. Bounded predictable information increments have the actual
+conditional Hoeffding/Azuma lower-tail estimate. For a finite word
+tree, the normalized list recurrence is identified with actual path
+probabilities; a retained information budget yields exp(-u) mass.
+A prescribed final hit gives a finite grid list of explicitly bounded
+size after rescaling. These facts do not yet give the lower bound on
+the expected information increments from the entropy rates.
+
 From the repository root:
 
 ```sh
