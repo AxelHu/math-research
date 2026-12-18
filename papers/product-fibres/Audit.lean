@@ -88,3 +88,9 @@ run_cmd do
 #print axioms ProductFibres.PinRadialPatch.radial_patch_sharpness
 #print axioms ProductFibres.PinCubeDimension.dimH_prod_of_interior
 #print axioms ProductFibres.PinCubeDimension.radial_cube_sharpness
+#print axioms ProductFibres.RealRadialCantor.spaced
+#print axioms ProductFibres.RealRadialCantor.radii_interval
+#print axioms ProductFibres.RealRadialCantor.radii_dim
+#print axioms ProductFibres.RealRadialCantor.radii_self_similar
+#print axioms ProductFibres.RealRadialCantor.exists_radial_cantor
+#print axioms ProductFibres.RealRadialCantor.nonintegral_radial_cube_example

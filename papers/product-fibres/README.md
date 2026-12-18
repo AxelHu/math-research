@@ -51,9 +51,12 @@ set, and the permitted exceptional pins have dimension at least the
 codimension of that subspace. Integrated slicing and the existing product-cover bound also prove
 exact product dimension for the radial set times a Euclidean cube.
 These facts combine for the actual radial cube construction,
-including any null radial input of dimension one. Producing the
-self-similar radius input, and proving the universal exceptional-set
-upper bound, are still separate.
+including any null radial input of dimension one. For every real `0 < δ < 1` Lean now constructs the
+actual two-map compact radial Cantor set in [1,2], proves it null
+with dimension exactly δ, and joins it with the radial cube
+construction. Producing the integer-dimensional null projection
+of dimension one, and proving the general exceptional-set upper
+bound, are still separate.
 
 **Selected parts only.** Lean checks countability of the linear tests,
 frame invariance, the rounding and two-scale mass estimates, lifted
