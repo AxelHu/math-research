@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 47 do throwError "unexpected count: {m}"
+  unless m == 61 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -96,3 +96,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ActualStoppedProductIdentity.actual_product_cell_identity
 #print axioms MultiplicativeConvolutions.CodedSublevelPowerLaw.coded_power_bound_from_uniform_witness
 #print axioms MultiplicativeConvolutions.GlobalAnalyticSublevel.global_analytic_sublevel
+#print axioms MultiplicativeConvolutions.SpareFixedPointExchange.two_letters_with_distinct_reversal
+#print axioms MultiplicativeConvolutions.FairCoinFourier.finiteFourier_norm
+#print axioms MultiplicativeConvolutions.InfiniteSparseFourier.infinite_selected_cosine_factors
+#print axioms MultiplicativeConvolutions.SparseCosineBudget.logarithmic_bad_phase_bound
+#print axioms MultiplicativeConvolutions.VariableBadPhaseCount.variable_bad_link_count
+#print axioms MultiplicativeConvolutions.SmallBadPatternCount.variable_bad_links_real_bound
+#print axioms MultiplicativeConvolutions.SparseCalendarGroups.independent_empty_groups_exponential
+#print axioms MultiplicativeConvolutions.CalendarBlocksLaw.iid_blocks_of_disjoint_slots
+#print axioms MultiplicativeConvolutions.ActualSparseSpectrum.actual_sparse_spectrum_cover
+#print axioms MultiplicativeConvolutions.SparseUnitIntervalCover.fixed_radius_unit_intervals

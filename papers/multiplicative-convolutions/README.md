@@ -69,6 +69,14 @@ independent product law when the nonzero scalar analytic function is
 defined on the whole real space. The compact-local, uniform-family
 version on an arbitrary connected open domain, and the remaining
 entropy and Fourier arguments for absolute continuity, are not claimed.
+For the sparse Fourier step, Lean now checks genuine finite and infinite
+fair-coin transforms, the cosine loss of noninteger phases, and the
+large-spectrum cover with explicit counts and a fixed-radius-to-unit
+interval comparison. It verifies the actual signed contraction ratios
+and first and terminal bins, and the exponential empty-group tail for
+disjoint blocks of the original independent calendar. The final
+asymptotic choice of parameters and the uniform row-space transversality
+and frequency-band estimates still remain.
 
 From the repository root:
 
