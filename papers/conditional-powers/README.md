@@ -151,7 +151,16 @@ its dyadic decay is combined with a finite Euclidean ball-packing
 estimate, and the ball-energy inequality uses the small-ball cap of
 the exact unweighted convolution law, with coincident tuple positions
 counted by their total mass. The passage from this Lebesgue frequency
-bound to the Frostman target measure remains separate.
+bound to a Frostman-style target has an actual continuous proof in
+Lean. A compact smooth cutoff yields a Schwartz kernel whose Fourier
+transform is one on a chosen physical ball. This kernel reproduces
+each finite amplitude; weighted Cauchy–Schwarz and Tonelli control the
+actual target integral by the Lebesgue ball term and an exterior error
+decaying at every prescribed power. The bound uses the unit-scale
+target ball cap, accounts for support almost everywhere, and requires
+neither an assumed sampling estimate nor an atomic target. The full
+conditional convolution, absolute-continuity and dimension theorems
+still require the rest of the band and multiscale arguments.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function

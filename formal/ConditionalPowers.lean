@@ -20,6 +20,13 @@ import ConditionalPowers.GaussianPower
 import ConditionalPowers.BallCover
 import ConditionalPowers.GaussianAtomic
 import ConditionalPowers.GaussianCap
+import ConditionalPowers.TargetBand
+import ConditionalPowers.RapidTail
+import ConditionalPowers.SchwartzEnvelope
+import ConditionalPowers.ActualSampling
+import ConditionalPowers.WeightedSampling
+import ConditionalPowers.SamplingTransfer
+import ConditionalPowers.FourierSampling
 import ConditionalPowers.UpperConditional
 import ConditionalPowers.BoxFibreCounts
 import ConditionalPowers.ExactConditional
