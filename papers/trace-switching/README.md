@@ -32,15 +32,21 @@ of the alternative coefficient in non-prime ternary fields and the final
 norm contradiction over the ternary base. It also checks the four-digit
 exclusions in the fiber bound and the rank-one kernel test.
 
-The expansion by trace characters, conversion to carry coordinates,
-choice of positions and extraction of the coefficient relations,
-and the polynomial root argument remain manuscript proofs.
+Lean also establishes unique Frobenius coordinates for all linear maps,
+the ungrouped trace expansion and the missing-value power identity.
+A missing cyclic coefficient interval gives the paper's fiber bound
+by converting the indicator to a polynomial. The exact switching
+classification and invertible output map are derived from the main
+trace-quotient result in [BridgeStatement.lean](BridgeStatement.lean).
+The characteristic-dependent coefficient extraction that proves the
+main trace-quotient assertion remains a manuscript argument.
 
 From the repository root after [setup](../../tools/README.md):
 
 ~~~sh
 set -e
 lake build TraceSwitching
+lake env lean -t0 -DwarningAsError=true papers/trace-switching/BridgeStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/trace-switching/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/trace-switching/Audit.lean
 lake env leanchecker -v TraceSwitching

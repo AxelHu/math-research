@@ -24,7 +24,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [142](../papers/sextic-contacts/) | [`SexticContacts`](SexticContacts.lean) | [single file](SexticContacts.lean) | — | [140](../papers/prime-fermat/) |
 | [143](../papers/quintic-coefficient/) | [`QuinticCoefficient`](QuinticCoefficient.lean) | [4 modules](QuinticCoefficient/) | — | [133](../papers/quintic-tangents/), [137](../papers/divided-quintic/), [139](../papers/vertical-quintic/), [141](../papers/quintic-scales/) |
 | [144](../papers/quintic-trees/) | [`QuinticTrees`](QuinticTrees.lean) | [single file](QuinticTrees.lean) | — | — |
-| [145](../papers/trace-switching/) | [`TraceSwitching`](TraceSwitching.lean) | [6 modules](TraceSwitching/) | — | — |
+| [145](../papers/trace-switching/) | [`TraceSwitching`](TraceSwitching.lean) | [9 modules](TraceSwitching/) | — | — |
 | [146](../papers/sextic-trees/) | [`SexticTrees`](SexticTrees.lean) | [single file](SexticTrees.lean) | — | — |
 | [147](../papers/sidon-peaks/) | [`SidonPeaks`](SidonPeaks.lean) | [3 modules](SidonPeaks/) | — | — |
 | [148](../papers/septic-sections/) | [`SepticSections`](SepticSections.lean) | [single file](SepticSections.lean) | — | — |
