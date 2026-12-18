@@ -1,3 +1,6 @@
+import ConditionalPowers.ClockFreshTail
+import ConditionalPowers.ClockEndpointComposition
+import ConditionalPowers.ClockConcreteSemigroup
 import ConditionalPowers.ConditionalMixtures
 import ConditionalPowers.ConditionalKernel
 import ConditionalPowers.CylinderBall

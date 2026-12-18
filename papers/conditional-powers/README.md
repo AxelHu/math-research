@@ -466,7 +466,16 @@ now verifies the actual observation fields, and the
 uses compactness to control left translation on all states after
 synchronized words. It gives equicontinuity of the actual Cesaro
 averages for continuous ambient observers, uniformly for averaging
-times at least one. The final assembly of the stationary distribution
+times at least one. [Fresh address tails](../../formal/ConditionalPowers/ClockFreshTail.lean)
+proves that, conditional on every actual finite stopped-word fibre,
+the entire unread address has the original independent product law.
+[Actual endpoint concatenation](../../formal/ConditionalPowers/ClockEndpointComposition.lean)
+keeps all group factors in chronological order and uses the exact
+residual threshold for the second stop. The [concrete Markov
+semigroup identity](../../formal/ConditionalPowers/ClockConcreteSemigroup.lean)
+now follows for every bounded measurable observation and uses the
+actual stopped transition laws, not an independently assumed
+semigroup. The final assembly of the stationary distribution
 and asymptotic invariance into a uniform limit remains separate.
 
 **Other selected arguments.** Lean checks information and weight
