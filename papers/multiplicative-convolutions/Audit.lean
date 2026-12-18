@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 95 do throwError "unexpected count: {m}"
+  unless m == 105 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -145,3 +145,6 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.RevealedLabelSparseNoise.measurable_labelNoise
 #print axioms MultiplicativeConvolutions.IndependentNoiseDisintegration.lintegral_conditional_independent_noise
 #print axioms MultiplicativeConvolutions.ActualSpareConditionalConvolution.actual_1d_spare_conditional_convolution
+
+#print axioms MultiplicativeConvolutions.BlockedSpareResampling.actual_blocked_multiarm_disintegration
+#print axioms MultiplicativeConvolutions.BlockedSpareResampling.blocked_spare_nontrivial

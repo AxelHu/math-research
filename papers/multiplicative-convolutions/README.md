@@ -98,8 +98,16 @@ On one arm, Lean also verifies the actual signed translation series and
 the conditional canonical-plus-sparse convolution law for a selected
 pair of equal-probability, equal-slope letters. The spare factor
 depends only on the revealed signed slopes and activation flags; the
-result is stated against all nonnegative measurable tests. The
-multi-arm and full blocked versions are not claimed here.
+result is stated against all nonnegative measurable tests. The same
+identity now applies to the original finite product with arbitrary
+fixed block length h at least two: grouping IID letters does not change
+the coding law, every reversal of the selected first two letters is
+paired irrespective of its suffix, and each pair has the same signed
+slope, mass and oriented translation gap. The activation set has
+positive probability for two positive-mass letters. The exact joint
+conditional law of the canonical series, given the vector of revealed
+labels, is convolved with the independent fair-coin spare factor.
+This does not establish the entropy rates or the main density theorem.
 
 From the repository root:
 
