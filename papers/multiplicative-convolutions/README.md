@@ -107,7 +107,15 @@ slope, mass and oriented translation gap. The activation set has
 positive probability for two positive-mass letters. The exact joint
 conditional law of the canonical series, given the vector of revealed
 labels, is convolved with the independent fair-coin spare factor.
-This does not establish the entropy rates or the main density theorem.
+For the renewal argument of Section 2, the actual joint stopping
+rule for arms with different alphabets and different incoming delays
+now has measurable signed states and measurable fresh tails. A cut
+followed by another cut reads exactly the same word as one combined
+cut. On every true product cylinder, the tail has the original product
+law with precisely the cylinder's mass. These give the signed Markov
+kernel semigroup and the paper's affine stopped-cylinder identity.
+Stationary Haar averaging, entropy rates and the main density theorem
+are not claimed.
 
 From the repository root:
 
