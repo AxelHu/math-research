@@ -428,3 +428,14 @@ rule, so the conditional jump mass is bounded by the **actual shifted-prefix
 information increment**, not by a surrogate. The Haar-integrated jump
 estimate, maximal middle-prefix exchange, extra precision, and main theorem
 remain outside this PR.
+
+The joint law of the real decoded group state and unread calendar gives
+the averaged jump estimate for the original stopped process. In
+particular, a common window in [T,3T] makes the averaged jump probability
+small for every measurable self-coupling of a prefix of any duration;
+the threshold is independent of that duration. The middle-exchange
+infrastructure constructs measurable maximal matchings, factorizes
+concatenated prefix weights, and proves that a weight-preserving middle
+permutation gives an actual self-coupling of the complete prefix. It
+does not yet identify each middle edge with a long-prefix jump or prove
+extra precision or the main theorem.

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 361 do throwError "unexpected count: {m}"
+  unless m == 370 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -418,3 +418,17 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.OriginalCalendarJumpInequality.original_calendar_jump_inequality
 #print axioms MultiplicativeConvolutions.AverageConditionalJumpProbability.conditional_jump_average_bound
 #print axioms MultiplicativeConvolutions.CommonPhysicalJumpWindow.choose_common_physical_jump_window
+#print axioms MultiplicativeConvolutions.HaarDecodedCalendarTail.haar_decoded_calendar_step_joint_law
+#print axioms MultiplicativeConvolutions.HaarShiftWindowSelection.steady_shifted_info_exact_prod_integral
+#print axioms MultiplicativeConvolutions.HaarShiftWindowSelection.original_haar_common_small_shift_window
+#print axioms MultiplicativeConvolutions.JumpShiftResolution.exists_jump_shift_resolution
+#print axioms MultiplicativeConvolutions.HaarCalendarJumpScore.conditionalJumpProbability_band
+#print axioms MultiplicativeConvolutions.HaarCalendarJumpScore.actualTailLaw_from_decodedPair
+#print axioms MultiplicativeConvolutions.HaarOriginalJumpBound.original_haar_jump_bound
+#print axioms MultiplicativeConvolutions.HaarCommonJumpWindow.original_common_small_jump_window
+#print axioms MultiplicativeConvolutions.MeasurableMaximalExchange.graphExchange_edge_cover
+#print axioms MultiplicativeConvolutions.MeasurableMaximalExchange.measurable_exchange_cover_mass
+#print axioms MultiplicativeConvolutions.ConcatenatedPrefixProduct.prefixSplitEquiv
+#print axioms MultiplicativeConvolutions.ConcatenatedPrefixProduct.stoppedPrefixWeight_concat
+#print axioms MultiplicativeConvolutions.MiddlePrefixExchange.middlePermutation_preserves_weight
+#print axioms MultiplicativeConvolutions.MiddlePrefixExchange.permCoupling_column
