@@ -190,3 +190,9 @@ run_cmd do
 #print axioms ConditionalPowers.TransverseMoment.support_power_position
 #print axioms ConditionalPowers.TransverseMoment.transverse_high_moment
 #print axioms ConditionalPowers.TransverseOperator.transverse_fourier_operator
+
+#print axioms ConditionalPowers.BandModes.integrated_mode
+#print axioms ConditionalPowers.BandModes.eLpNorm_two_sq
+#print axioms ConditionalPowers.BandModes.sum_mode_norm
+#print axioms ConditionalPowers.BandModes.sum_mode_squared
+#print axioms ConditionalPowers.BandModes.integrated_series

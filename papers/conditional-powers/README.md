@@ -181,7 +181,16 @@ enlarges the source cap, changes variables in the target, chooses a
 fixed reproducing cutoff for the bounded convolution support, absorbs
 the exterior error, and proves the weighted L² estimate with
 `β=(α−η)/(2p)` for arbitrary amplitudes. This checks the lemma, not
-the subsequent band proposition. The full
+the subsequent band proposition.
+[Parameter-mode summation](../../formal/ConditionalPowers/BandModes.lean)
+checks its final step: with the pointwise operator bound and the
+square-integrable coefficient bounds, the common unit-modulus
+parameter phase does not affect each mode, Fubini integrates the
+estimate over the frequency/parameter product law, and countable
+L² norm summation preserves the gain whenever the coefficient
+square-root budgets are summable. Actual expansion, its analytic
+coefficient estimates and prefix flattening are not established
+by this step. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 
