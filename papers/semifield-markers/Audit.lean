@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 9 do throwError "unexpected count: {m}"
+  unless m == 10 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms SemifieldMarkers.vanishes_at_origin
@@ -75,3 +75,9 @@ run_cmd do
 #print axioms SemifieldMarkers.Progressions.marked_monomial_gf
 #print axioms SemifieldMarkers.Progressions.line_marked_count
 #print axioms SemifieldMarkers.Progressions.sum_line_marked_count
+#print axioms SemifieldMarkers.FiniteGeometry.lineEquiv
+#print axioms SemifieldMarkers.FiniteGeometry.upper_centre_scale
+#print axioms SemifieldMarkers.FiniteGeometry.matching_pair
+#print axioms SemifieldMarkers.FiniteGeometry.sendDiff_injective
+#print axioms SemifieldMarkers.FiniteGeometry.sendCentre_bijective
+#print axioms SemifieldMarkers.FiniteGeometry.finite_graph_bound_of_density
