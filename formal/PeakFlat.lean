@@ -1,3 +1,5 @@
+import PeakFlat.StoppedArrayTransport
+import PeakFlat.ManyFrequencyBlocks
 import PeakFlat.WeightedArrayDefect
 import PeakFlat.AffineWindowLaw
 import PeakFlat.ExponentialWindowRate

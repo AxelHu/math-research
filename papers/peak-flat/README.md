@@ -97,8 +97,16 @@ defect preserves the t^m factor with a polynomial loss in the array size
 and the cutoff scale. The Schwartz Fourier estimate turns this into
 arbitrarily prescribed polynomial spatial decay; a scalar lemma shows
 that a slightly larger exponential rate absorbs the polynomial loss.
-This does not yet produce the finite prefix mixture from actual stopped
-arrays or prove uniform Gaussian-density positivity on a central ball.
+The finite prefix mixture is constructed from the actual self-similar
+measure identity. A uniform finite depth realizes the first crossing
+in each coordinate, and the stopped scale stays in the stipulated
+interval (up to the one-step minimum contraction factor). Taking the
+product over the different finite prefix lists gives genuinely
+independent child arrays with a common dilation and exactly the signed
+transport identity above. A separate estimate shows how the lower
+frequency energy and upper block bounds furnish the required positive
+proportion of tested factors. Uniform Gaussian-density positivity on
+a central ball is still separate.
 The small-ball estimate itself, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 
