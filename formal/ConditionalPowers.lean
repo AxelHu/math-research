@@ -7,6 +7,8 @@ import ConditionalPowers.ActualSlopes
 import ConditionalPowers.ActualGenerative
 import ConditionalPowers.WeightedBandTail
 import ConditionalPowers.WeightedRefinement
+import ConditionalPowers.LocalCriterion
+import ConditionalPowers.TaylorSmoothing
 import ConditionalPowers.UpperConditional
 import ConditionalPowers.BoxFibreCounts
 import ConditionalPowers.ExactConditional

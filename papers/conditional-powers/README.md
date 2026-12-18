@@ -128,6 +128,16 @@ paying for the number of cylinder cells. This does not establish the
 analytic refinement identities or the band's decay for the original
 conditional convolution model.
 
+**Parameter-window and Taylor error steps.** Positive window
+weights and a bound on omitted mass yield a geometric average bound
+for the pointwise minimum over eligible stops. This minimum is
+measurable and attained for each parameter, and Markov plus
+Borel--Cantelli gives an eventual successful stop almost everywhere.
+Lean also checks the quadratic affine-linearization error on the
+actual cylinder and its transfer through a band kernel with an L¹
+translation bound. This gives the smoothing loss appearing next to the
+linearized Fourier term; the latter estimate remains independent.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator

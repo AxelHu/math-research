@@ -122,3 +122,11 @@ run_cmd do
 #print axioms ConditionalPowers.WeightedBandTail.lintegral_tail_of_smoothing
 #print axioms ConditionalPowers.WeightedBandTail.weighted_smoothing_errors_ne_top
 #print axioms ConditionalPowers.WeightedRefinement.weighted_lintegral_le_of_refinement
+#print axioms ConditionalPowers.LocalCriterion.lintegral_stop_bound
+#print axioms ConditionalPowers.LocalCriterion.ae_geometric_of_integral
+#print axioms ConditionalPowers.LocalCriterion.ae_geometric_stop
+#print axioms ConditionalPowers.LocalCriterion.ae_geometric_stop_of_finite_window_sums
+#print axioms ConditionalPowers.TaylorSmoothing.integrated_smoothed_perturbation
+#print axioms ConditionalPowers.TaylorSmoothing.smoothed_perturbation_le
+#print axioms ConditionalPowers.TaylorSmoothing.quadratic_linearization
+#print axioms ConditionalPowers.TaylorSmoothing.cylinder_taylor_smoothing
