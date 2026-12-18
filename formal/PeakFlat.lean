@@ -1,3 +1,6 @@
+import PeakFlat.ActualArrayRecursion
+import PeakFlat.ActualArrayTail
+import PeakFlat.PolynomialBarrierTails
 import PeakFlat.StoppedArrayTransport
 import PeakFlat.ManyFrequencyBlocks
 import PeakFlat.WeightedArrayDefect

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 54 do throwError "unexpected count: {m}"
+  unless m == 60 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -117,3 +117,13 @@ run_cmd do
 #print axioms PeakFlat.ActualCoreFrequency.actual_uniform_core_with_dilated_cutoff
 #print axioms PeakFlat.ActualFrequencyEnvelopes.actual_normalized_array_annulus_bound
 #print axioms PeakFlat.ActualCentralPositivity.actual_central_positivity
+
+#print axioms PeakFlat.ArraySubgaussianTail.vector_sum_subgaussian
+#print axioms PeakFlat.StoppedShiftBounds.prefix_offset_norm
+#print axioms PeakFlat.StoppedShiftLaw.actual_prefix_offsets_subgaussian
+#print axioms PeakFlat.ActualArrayTail.actual_array_tail
+#print axioms PeakFlat.PolynomialBarrierTails.uniform_barrier_for_gaussian_shifts
+#print axioms PeakFlat.PolynomialBarrierTails.unit_ball_upper_by_weight
+#print axioms PeakFlat.PolynomialBarrierTails.exists_barrier_contraction
+#print axioms PeakFlat.ActualArrayRecursion.first_stopped_array_measure
+#print axioms PeakFlat.ActualArrayRecursion.first_stopped_smallBall

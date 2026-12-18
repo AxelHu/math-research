@@ -119,8 +119,21 @@ the compact core uses the cubic Taylor bound, the inner tail has a
 uniform Gaussian majorant, and an exponential compact-annulus bound
 absorbs the polynomial support volume. This proves central positivity
 without assuming the signed window is nonnegative outside the ball.
-The uniform tail bound for the stopped random translations and the
-actual small-ball iteration are separate steps.
+**Stopped translations and the actual probability recursion.** The
+individual stopping-prefix weights sum to one by the true measure
+decomposition. The centered base law forces the mean of each
+stopping offset to be zero, and a geometric contraction invariant
+bounds each offset on the normalized scale independently of its prefix
+depth. Hoeffding's inequality on the genuine product of the discrete
+prefix laws gives a uniform vector Gaussian tail. The same bound holds
+for the initial arrays, and makes the probabilities of actual unit balls
+dominated by a common polynomial envelope. For any probability law of
+the shifts with this tail, the positive transition contracts that
+envelope by a factor of 1/4 outside a fixed radius, and is bounded by a
+constant multiple of the envelope globally. Separately, the genuine
+array measure obeys the stopped affine recursion, giving the exact
+translation and radius of the new closed ball. The uniform iteration of
+this identity together with the signed-window estimate is separate.
 The small-ball estimate itself, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 
