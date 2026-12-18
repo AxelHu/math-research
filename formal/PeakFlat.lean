@@ -69,6 +69,7 @@ import PeakFlat.LargestCellFromPhaseTest
 import PeakFlat.QuantitativeLocalizedGauge
 import PeakFlat.PositiveClockDimensionRoots
 import PeakFlat.EventualFiniteCovers
+import PeakFlat.DiscreteTraceDimensions
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 228 do throwError "unexpected count: {m}"
+  unless m == 236 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -338,3 +338,17 @@ run_cmd do
 #print axioms PeakFlat.PositiveClockDimensionRoots.clock_subunit_exact_root
 #print axioms PeakFlat.EventualFiniteCovers.fullCover_ae
 #print axioms PeakFlat.EventualFiniteCovers.fullCover_dimH_le
+
+#print axioms PeakFlat.LacunaryGoodCovers.good_cover_complement_mass
+#print axioms PeakFlat.LacunaryGoodCovers.good_cover_of_lacunary_negative_tests
+#print axioms PeakFlat.DyadicMeshCoverRate.dyadic_mesh_cover_of_power_bounds
+#print axioms PeakFlat.DyadicMeshCoverRate.full_dyadic_cover_dimH
+#print axioms PeakFlat.DyadicPackingMeasure.ambient_has_packing_rate
+#print axioms PeakFlat.DyadicPackingMeasure.full_dyadic_cover_has_packing_rate
+#print axioms PeakFlat.PackingMeasureComparison.hausdorff_pack_measure_bounds
+#print axioms PeakFlat.PackingMeasureComparison.packingUpperDim_le_rate
+#print axioms PeakFlat.ClockPackingRate.clock_hausdorff_packing_deficits_lower
+#print axioms PeakFlat.PositiveClockMeasureRoots.clock_measure_dimension_exact_roots
+#print axioms PeakFlat.PositiveClockMeasureRoots.zero_height_packing_from_hausdorff
+#print axioms PeakFlat.QuantitativeDiscreteTraceClock.quantitative_clock_of_discrete_traces
+#print axioms PeakFlat.DiscreteTraceDimensions.dimension_roots_from_discrete_traces
