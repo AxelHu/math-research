@@ -1,3 +1,8 @@
+import ConditionalPowers.ClockBindIntegral
+import ConditionalPowers.ClockCesaroStationarity
+import ConditionalPowers.ClockObserverTime
+import ConditionalPowers.ClockStateKernel
+import ConditionalPowers.ClockUniformLimit
 import ConditionalPowers.ClockCodes
 import ConditionalPowers.ClockActualWordProbability
 import ConditionalPowers.ClockActualTransport

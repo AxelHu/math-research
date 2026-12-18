@@ -489,8 +489,15 @@ now identifies the reversed-word source tests with the real stopping
 rule, including equalities and empty words. [Summing the cylinders](../../formal/ConditionalPowers/ClockActualTransport.lean)
 gives the same finite transports with no repeated codes. Therefore the
 [actual transition kernel preserves the normalized Haar survival law](../../formal/ConditionalPowers/ClockInvariantKernel.lean)
-as a probability-measure identity. Uniform convergence of the time
-averages and the limiting observer formula are not yet claimed. An auxiliary [compactness
+as a probability-measure identity. On the compact state space its
+[actual real-time averages](../../formal/ConditionalPowers/ClockCesaroStationarity.lean)
+retain the Haar mean and have a fixed-step harmonicity defect at most
+2 C s / T for an observer bounded by C. The
+[uniform clock limit](../../formal/ConditionalPowers/ClockUniformLimit.lean)
+now identifies the limit of these averages, uniformly in the starting
+state, with the Haar survival integral for each bounded continuous
+ambient observer. This closes the clock equilibrium component, not the
+analytic conditional-convolution or geometric endpoints. An auxiliary [compactness
 criterion](../../formal/ConditionalPowers/ClockLimitWithoutMean.lean)
 isolates which mixed-average identities suffice without presupposing
 the stationary mean.
