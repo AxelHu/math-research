@@ -384,6 +384,8 @@ for every real order above one, in both mesh limits and also
 when the peak height is zero. Orders below one and the
 positive-height infinity endpoint are not asserted here.
 
+**Subunit orders and Hausdorff dimension.** For every order between zero and one, the genuine cell entropy is between Shannon entropy and the logarithm of the number of occupied cells. The exact two-sample coincidence law therefore bounds the upper mth-root rate of both deficit sequences by the squared peak height; at zero peak both limits are zero. The same pair law yields a finite dyadic ball potential. Restricting an arbitrary positive-mass set to a finite-potential level set inside the support gives the ball-growth estimate required by the Hausdorff mass-distribution principle. This controls both actual Hausdorff dimensions of the probability (positive-mass and full-mass infima) and proves their roots tend to zero at zero peak. Matching lower rates at positive height, and packing dimensions, remain separate.
+
 From the repository root:
 
 ```sh

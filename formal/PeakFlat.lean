@@ -62,6 +62,8 @@ import PeakFlat.DiscreteTraceSpectrum
 import PeakFlat.InfinityDeficitRoot
 import PeakFlat.ShannonDeficitExact
 import PeakFlat.RenyiDeficitExact
+import PeakFlat.SubunitRenyiDeficits
+import PeakFlat.HausdorffRate
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier

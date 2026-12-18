@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 187 do throwError "unexpected count: {m}"
+  unless m == 195 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -293,3 +293,13 @@ run_cmd do
 #print axioms PeakFlat.MeshRenyiCollision.integer_renyi_entropy_from_multi_ball
 #print axioms PeakFlat.MeshRenyiDimensions.centered_ifs_renyi_deficit_upper
 #print axioms PeakFlat.RenyiDeficitExact.centered_ifs_renyi_root_exact
+
+#print axioms PeakFlat.SubunitRenyiOrders.shannon_le_subunit_renyi
+#print axioms PeakFlat.SubunitRenyiOrders.subunit_renyi_le_log_card
+#print axioms PeakFlat.MeshSubunitDimensions.centered_ifs_subunit_deficit_upper
+#print axioms PeakFlat.SubunitRenyiDeficits.centered_ifs_subunit_root_bounds
+#print axioms PeakFlat.HausdorffMeasureFromBall.local_ball_bound_implies_dimH
+#print axioms PeakFlat.DyadicBallPotential.finite_dyadic_potential
+#print axioms PeakFlat.HausdorffFromDyadic.dimH_positive_of_difference_cap
+#print axioms PeakFlat.ConvolutionHausdorffLower.centered_ifs_positive_set_hausdorff_lower
+#print axioms PeakFlat.HausdorffRate.centered_ifs_hausdorff_root_bounds
