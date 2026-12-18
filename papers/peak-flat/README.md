@@ -173,6 +173,19 @@ by Fourier uniqueness; removing the normalization yields the
 maximum-ball upper bound C r^(d - C t^m) for those convolution powers.
 This is an upper bound on probabilities, not yet the matching
 lower bound for the maximum-cell deficits.
+
+**Difference arrays and the volume upper exponent.** The two signed
+identity blocks `+I` and `-I` give exactly the scaled difference of two
+independent convolution powers, so the genuine probability of a
+difference ball has the sharper exponent loss C t^(2m). The actual
+difference-ball estimate supplies the uniform even Fourier moment bound
+and the large-spectrum volume estimate. Its log-volume limsup is
+controlled by the corresponding power exponent; optimizing the
+integer moment proves the upper leading coefficient of the volume
+spectrum. The boundedness and strict-characteristic-function assumptions
+are discharged for the centered compact affinely spanning similarity
+inputs. Matching lower estimates using the localized extremal peaks,
+and unit covers, are separate.
 The small-ball estimate itself, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 

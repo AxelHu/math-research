@@ -1,3 +1,4 @@
+import PeakFlat.FractalConcentrationInputs
 import PeakFlat.ConvolutionMaxUpper
 import PeakFlat.ExponentialStrongDefect
 import PeakFlat.DifferenceBlockCounts

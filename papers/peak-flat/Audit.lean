@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 81 do throwError "unexpected count: {m}"
+  unless m == 85 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -157,3 +157,12 @@ run_cmd do
 #print axioms PeakFlat.ConcreteArraySmallBallCap.concrete_array_small_ball_cap
 #print axioms PeakFlat.IdentityArrayLaw.identity_array_is_scaled_convolution
 #print axioms PeakFlat.ConvolutionMaxUpper.convolution_max_ball_upper
+
+#print axioms PeakFlat.DifferenceArrayLaw.difference_adjoint_norm_has_two
+#print axioms PeakFlat.DifferenceArrayLaw.difference_array_is_scaled_difference
+#print axioms PeakFlat.DifferenceMomentUpper.difference_max_ball_upper
+#print axioms PeakFlat.DifferenceMomentUpper.uniform_fourier_moment_from_difference
+#print axioms PeakFlat.ActualSpectrumUpperRate.upper_spectrum_exponent_from_collisions
+#print axioms PeakFlat.ActualSpectrumUpperRate.normalized_spectrum_upper_from_actual_differences
+#print axioms PeakFlat.FractalConcentrationInputs.convolution_max_ball_of_centered_ifs
+#print axioms PeakFlat.FractalConcentrationInputs.upper_spectrum_rate_of_centered_ifs
