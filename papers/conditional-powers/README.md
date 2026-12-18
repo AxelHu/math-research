@@ -439,9 +439,18 @@ with their stated closure hypotheses.
 identifies the true cut when the residual is nonnegative and strictly
 below the last duration, including the simultaneous perturbation-safe
 interior criterion on all arms.
-The remaining link from actual word returns to all generator inverses
-and dense reachability at all states, as well as uniform averaging, is
-not asserted here.
+For the [concrete product clock group](../../formal/ConditionalPowers/JointClockSemigroup.lean),
+each prescribed letter can be placed last in actual positive returns
+and removed without losing arbitrary largeness of the remaining
+letter counts. Common shifts with either sign preserve deep
+approximation, giving density throughout the closed generated group.
+[Dense actual shortest-stop reachability](../../formal/ConditionalPowers/ClockReachable.lean)
+appends a maximal-duration letter on each arm and reads the result as
+the actual finite prefix of an infinite address. Common shifts show
+the strict-interior targets are dense in the closure of the half-open
+state space. The topological density assertion is independent of the
+probabilities. The integrated coupling and final uniform averaging
+conclusion remain separate.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function

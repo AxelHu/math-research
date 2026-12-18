@@ -151,6 +151,8 @@ import ConditionalPowers.CompactClockRecurrence
 import ConditionalPowers.ClockReturnWords
 import ConditionalPowers.PositiveClockDensity
 import ConditionalPowers.LongestLetterStop
+import ConditionalPowers.JointClockSemigroup
+import ConditionalPowers.ClockReachable
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

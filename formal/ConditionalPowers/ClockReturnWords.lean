@@ -78,14 +78,15 @@ theorem block_count_ge [∀ i,DecidableEq (A i)] (i : I) (l : List (A i))
       exact Nat.le_add_right _ _
     · exact (ih h).trans (Nat.le_add_left _ _)
 
-theorem arbitrarily_late_return_words [∀ i,DecidableEq (A i)] (d : ∀ i,A i→ℝ) (hd : ∀ i a,0<d i a)
+theorem arbitrarily_late_return_blocks [∀ i,DecidableEq (A i)] (d : ∀ i,A i→ℝ) (hd : ∀ i a,0<d i a)
     (U : ∀ i,A i→G i) (l : ∀ i,List (A i))
     (hcover : ∀ i a,a∈l i) (hnd : ∀ i,(l i).Nodup)
     (N : ℕ) {ε : ℝ} (hε : 0<ε)
     (V : ∀ i,Set (G i)) (hV : ∀ i,V i∈𝓝 1) :
-    ∃ t : ℕ,N≤t ∧ ∃ w : ∀ i,List (A i),∀ i,
-      |wordDelay d i (w i)-(t:ℝ)|<ε ∧ wordRotation U i (w i)∈V i ∧
-      ∀ a, N≤(w i).count a := by
+    ∃ t : ℕ,N≤t ∧ ∃ m : ∀ i,A i→ℕ, (∀ i a,N≤m i a) ∧
+      ∀ i, let w := (l i).flatMap fun a=>List.replicate (m i a) a
+      |wordDelay d i w-(t:ℝ)|<ε ∧ wordRotation U i w∈V i ∧
+      ∀ a,N≤w.count a := by
   let κ (i : I) : ℝ := Fintype.card (A i)
   have hκ (i : I) : 0<κ i := by
     change (0:ℝ)<(Fintype.card (A i):ℝ)
@@ -113,8 +114,9 @@ theorem arbitrarily_late_return_words [∀ i,DecidableEq (A i)] (d : ∀ i,A i�
     (G:=fun j : Σ i,A i=>G j.1) c hc (fun j=>U j.1 j.2) N hδ
     (fun j=>(W' j.1) j.2) (fun j=>hW' j.1 j.2)
   let w (i : I) : List (A i) := (l i).flatMap fun a=>List.replicate (m ⟨i,a⟩) a
-  refine ⟨t,ht,w,fun i=>⟨?_ ,?_ ,?_⟩⟩
-  · -- Compare the sum of all rounded durations with the common clock.
+  refine ⟨t,ht,fun i a=>m ⟨i,a⟩,fun i a=>(hm ⟨i,a⟩).1,fun i=>⟨?_ ,?_ ,?_⟩⟩
+  · change |wordDelay d i (w i)-(t:ℝ)|<ε
+    -- Compare the sum of all rounded durations with the common clock.
     have hSet : (l i).toFinset = Finset.univ := by
       ext a
       simp only [List.mem_toFinset,Finset.mem_univ,iff_true]
@@ -157,12 +159,28 @@ theorem arbitrarily_late_return_words [∀ i,DecidableEq (A i)] (d : ∀ i,A i�
       _ < ε := by
         have H : δ*(B+1)=ε := div_mul_cancel₀ _ (by linarith only [hB])
         nlinarith only [H,hδ]
-  · dsimp only [w]
+  · change wordRotation U i (w i)∈V i
+    dsimp only [w]
     rw [block_rotation]
     exact hWV i (fun a _=>(hm ⟨i,a⟩).2.2)
   · intro a
+    change N≤(w i).count a
     dsimp only [w]
     exact (hm ⟨i,a⟩).1.trans (block_count_ge i (l i) (fun b=>m ⟨i,b⟩) (hcover i a))
+
+
+theorem arbitrarily_late_return_words [∀ i,DecidableEq (A i)] (d : ∀ i,A i→ℝ) (hd : ∀ i a,0<d i a)
+    (U : ∀ i,A i→G i) (l : ∀ i,List (A i))
+    (hcover : ∀ i a,a∈l i) (hnd : ∀ i,(l i).Nodup)
+    (N : ℕ) {ε : ℝ} (hε : 0<ε)
+    (V : ∀ i,Set (G i)) (hV : ∀ i,V i∈𝓝 1) :
+    ∃ t : ℕ,N≤t ∧ ∃ w : ∀ i,List (A i),∀ i,
+      |wordDelay d i (w i)-(t:ℝ)|<ε ∧ wordRotation U i (w i)∈V i ∧
+      ∀ a,N≤(w i).count a := by
+  obtain ⟨t,ht,m,_,hm⟩ := arbitrarily_late_return_blocks d hd U l hcover hnd N hε V hV
+  exact ⟨t,ht,fun i=>(l i).flatMap fun a=>List.replicate (m i a) a,hm⟩
+
+#print axioms arbitrarily_late_return_blocks
 
 #print axioms block_rotation
 #print axioms block_delay
