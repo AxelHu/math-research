@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 5 do throwError "unexpected count: {m}"
+  unless m == 7 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -54,3 +54,8 @@ run_cmd do
 #print axioms PeakFlat.loss
 #print axioms PeakFlat.compensate
 #print axioms PeakFlat.block_growth
+
+#print axioms PeakFlat.Moment.volume_le_moment
+#print axioms PeakFlat.Rates.moment_optimized
+#print axioms PeakFlat.Rates.spectrum_rate_of_bounds
+#print axioms PeakFlat.Rates.nth_deficit_rate_of_bounds

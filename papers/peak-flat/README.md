@@ -11,13 +11,21 @@ The upper bounds use a signed approximation with a positive barrier. The lower b
 
 ## Verification
 
-The manuscript contains the proof. Lean checks selected components: the negative-part estimate, pointwise barrier and its iteration for a positive transfer, the complex variance identity and lagged state telescope, stability of a complex cone under successive near rank-one transfers, and the block phase and amplification estimates. This is not an end-to-end formalization of the analytic or arithmetic arguments.
+The manuscript contains the proof. Lean checks selected components: the negative-part estimate, pointwise barrier and its iteration for a positive transfer, the complex variance identity and lagged state telescope, stability of a complex cone under successive near rank-one transfers, and the block phase and amplification estimates. The separate [rate statements](RateStatement.lean) check the final limits
+from the paper's analytic bounds, including the zero-peak case: the
+integer moment optimization and exact spectrum coefficient, and the
+nth-root rates for both finite dimensions and the largest cell even
+with the polynomial loss in the lower bound. Lean also checks the
+moment-to-measure inequality on an actual measurable large-value set.
+The estimates for self-similar laws providing these hypotheses are
+not end-to-end formalized.
 
 From the repository root:
 
 ```sh
 lake build PeakFlat
 lake env lean -t0 -DwarningAsError=true papers/peak-flat/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/peak-flat/RateStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/peak-flat/Audit.lean
 lake env leanchecker -v PeakFlat
 lake env leanchecker --fresh -v PeakFlat
