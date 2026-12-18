@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 88 do throwError "unexpected count: {m}"
+  unless m == 95 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -136,3 +136,12 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ProbabilityBadSlices.product_probability_bad_slices
 #print axioms MultiplicativeConvolutions.AnnularEventMeasurability.measurable_annularEvent
 #print axioms MultiplicativeConvolutions.AnnularFourierEndpoint.annular_sparse_fourier_decay
+#print axioms MultiplicativeConvolutions.ActualSpareSeriesSplit.code_eq_translation_series
+#print axioms MultiplicativeConvolutions.ActualSpareSeriesSplit.code_exact_spare_split
+#print axioms MultiplicativeConvolutions.ProductFibreReparameterization.map_product_preserve_fibres
+#print axioms MultiplicativeConvolutions.ProductFibreReparameterization.orientBits_preserves
+#print axioms MultiplicativeConvolutions.SparePairLaw.pickedWord_law
+#print axioms MultiplicativeConvolutions.SpareLawResampling.actual_spare_pair_disintegration
+#print axioms MultiplicativeConvolutions.RevealedLabelSparseNoise.measurable_labelNoise
+#print axioms MultiplicativeConvolutions.IndependentNoiseDisintegration.lintegral_conditional_independent_noise
+#print axioms MultiplicativeConvolutions.ActualSpareConditionalConvolution.actual_1d_spare_conditional_convolution

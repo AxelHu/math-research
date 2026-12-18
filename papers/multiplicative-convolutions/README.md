@@ -93,8 +93,13 @@ sparse-arm transform factors, its joint input/calendar bad event is
 measurable, and outside an event of power-small probability the actual
 differential and any uniformly invertible state have power Fourier
 decay uniformly on the tested annulus. This is the annular estimate,
-not the entropy input, affine-law disintegration, or summation of
-localized frequency bands.
+not the entropy input or summation of localized frequency bands.
+On one arm, Lean also verifies the actual signed translation series and
+the conditional canonical-plus-sparse convolution law for a selected
+pair of equal-probability, equal-slope letters. The spare factor
+depends only on the revealed signed slopes and activation flags; the
+result is stated against all nonnegative measurable tests. The
+multi-arm and full blocked versions are not claimed here.
 
 From the repository root:
 
