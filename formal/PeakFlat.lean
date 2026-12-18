@@ -59,6 +59,8 @@ import PeakFlat.LocalizedClockVolume
 import PeakFlat.LocalizedClockCover
 import PeakFlat.DiscreteClockSpectrum
 import PeakFlat.DiscreteTraceSpectrum
+import PeakFlat.InfinityDeficitRoot
+import PeakFlat.ShannonDeficitExact
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier

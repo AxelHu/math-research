@@ -357,6 +357,21 @@ volume and cover endpoints now need only the represented discrete
 reduction and the arithmetic production of those completed traces.
 This does not formalize Rapaport's reduction or Theorem 5.7.
 
+**The actual order-one and order-infinity mesh dimensions.** The
+occupied half-open cells have total mass one. Their volumes control
+the ambient entropy bound, and the true maximum-ball estimate
+controls order-infinity mesh entropy from below. Pairwise
+coincidence in one cell lies in a genuine difference ball, and
+the squared mass sum controls Shannon entropy via a finite
+positive test. In the centered system both Shannon dimension
+deficits now have the exact Fourier-peak-squared mth-root limit,
+including zero peak, using the already formalized lacunary
+entropy deficit. Both order-infinity deficits have upper mth-root
+rate at most the Fourier peak and the exact zero-peak limit.
+The positive-height order-infinity lower-rate argument, further
+finite orders and the measure's Hausdorff/packing dimensions
+are not claimed here.
+
 From the repository root:
 
 ```sh
