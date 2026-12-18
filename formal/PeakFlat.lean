@@ -11,3 +11,10 @@ import PeakFlat.EntropyPhase
 import PeakFlat.RieszOrthogonality
 import PeakFlat.EntropyCellCounting
 import PeakFlat.FourierCellEntropy
+
+import PeakFlat.LowPassSchwartz
+import PeakFlat.LowPassProbability
+import PeakFlat.FrequentPeaks
+import PeakFlat.EuclideanCellEntropy
+import PeakFlat.ActualCellPhase
+import PeakFlat.LogarithmicEntropyDeficit

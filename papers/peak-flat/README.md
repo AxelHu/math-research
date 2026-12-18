@@ -38,10 +38,23 @@ signed mode of the test. The
 keeps the logarithmic oscillation and cell masses explicit, and
 [the combined finite-grid entropy inequality](../../formal/PeakFlat/FourierCellEntropy.lean)
 includes the exact one-sixteenth constant with the stated Fourier
-and occupied-cell assumptions. Construction and quantitative
-local mass of the low-pass measure, the asymptotic supply of peaks
-for the original laws, and the remaining global endpoints are
-not asserted by this verification.
+and occupied-cell assumptions. [The Euclidean low-pass witness](../../formal/PeakFlat/LowPassProbability.lean)
+now constructs and normalizes the square of the Fourier transform
+of a real smooth compactly supported bump. Its characteristic integral
+vanishes at all frequencies of norm at least one, and its measure is
+bounded below by a positive multiple of volume on every prescribed
+bounded ball. [Peak propagation](../../formal/PeakFlat/FrequentPeaks.lean)
+derives a bounded-gap lacunary sequence from the original contracting
+Fourier recursion and an extremizing sequence. [Rounding](../../formal/PeakFlat/ActualCellPhase.lean)
+uses the genuine masses of the occupied cells, and
+[the logarithmic entropy deficit](../../formal/PeakFlat/LogarithmicEntropyDeficit.lean)
+proves the Shannon bound with loss coefficient
+gamma squared divided by 16 log Q, where gamma is the actual peak
+height and Q is the upper ratio of successive lacunary frequencies.
+The conclusion holds for actual measurable partitions with the stated
+uniform cell-volume and radius bounds. The paper's global moment and
+concentration estimates, renewal/Pisot localization, and the full
+spectrum and maximum-cell limits are not claimed as proved here.
 
 From the repository root:
 
