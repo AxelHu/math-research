@@ -50,8 +50,16 @@ dimensional, their independent finite product has the sum of those
 local dimensions. For the scalar formula, the price minimum is
 indeed attained at the largest rank-zero kernel or at the whole
 space under the stated quotient monotonicity and rank hypotheses.
-Exact dimensionality and the price formula for the nonlinear image
-or the quotient factors remain manuscript proofs.
+The exact-label derivation now also checks the dimension-gap inequality
+for genuine nested subspaces, the maximum-rank version, and equality of
+the attained nested quotient price and the label-price minimum. For the
+return clock, Lean proves the mean absolute deviation bound for finite
+independent return lengths and its bounded rounding correction. With
+the manuscript's coding discrepancy bounds as inputs, the rate transfer
+from independent returns to the ordinary clock is proved by Fekete's
+lemma and a vanishing square-root error. Construction of the coding
+comparison and quotient dimension inputs, and the nonlinear image
+dimension theorem, are not yet covered end to end.
 
 From the repository root:
 

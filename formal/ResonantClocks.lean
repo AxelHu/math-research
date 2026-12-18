@@ -11,3 +11,6 @@ import ResonantClocks.Rank
 import ResonantClocks.Connectors
 import ResonantClocks.Energy
 import ResonantClocks.Matching
+import ResonantClocks.LabelPrice
+import ResonantClocks.ReturnClock
+import ResonantClocks.ReturnVariance
