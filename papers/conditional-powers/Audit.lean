@@ -254,3 +254,21 @@ run_cmd do
 #print axioms ConditionalPowers.LatticePeriodization.periodize_periodic
 #print axioms ConditionalPowers.LatticePeriodization.periodizedContinuous_apply
 #print axioms ConditionalPowers.LatticeFourier.periodized_coefficient
+
+#print axioms ConditionalPowers.TorusChart.chart_eq_iff
+#print axioms ConditionalPowers.TorusChart.exists_periodizedTorus
+#print axioms ConditionalPowers.TorusCharacter.mFourier_chart
+#print axioms ConditionalPowers.TorusCell.ioc_fundamental
+#print axioms ConditionalPowers.TorusCell.coord_measurePreserving
+#print axioms ConditionalPowers.TorusCell.cell_no_overlap
+#print axioms ConditionalPowers.ActualTorusSeries.chart_coefficient
+#print axioms ConditionalPowers.ActualTorusSeries.actual_torus_reconstruction
+#print axioms ConditionalPowers.ActualTorusSeries.supported_torus_series
+#print axioms ConditionalPowers.ActualTorusSeries.actual_affine_parameter_series
+#print axioms ConditionalPowers.StoppedCellPhase.scaled_cell_phase
+#print axioms ConditionalPowers.StoppedCellPhase.actual_cell_transform
+#print axioms ConditionalPowers.StoppedCellPhase.window_phase_split
+#print axioms ConditionalPowers.StoppedCellPhase.bounded_window_drift
+#print axioms ConditionalPowers.StoppedCellPhase.actual_windowed_transform
+#print axioms ConditionalPowers.IntegrateParameterModes.integrate_modes
+#print axioms ConditionalPowers.ParameterAverage.average_cell

@@ -230,9 +230,17 @@ frequency direction, and Fubini on the fixed cutoff support. The
 [lattice lemmas](../../formal/ConditionalPowers/LatticeFourier.lean)
 prove continuity and periodicity for the localized amplitude, summable
 Schwartz coefficients and equality of the periodized and ordinary
-coefficients at dual-lattice frequencies. The paper-specific use of
-these coefficients in the actual stopped mixture and the
-stopped-prefix flattening theorem are not asserted here. The full
+coefficients at dual-lattice frequencies. The [coordinate torus](../../formal/ConditionalPowers/ActualTorusSeries.lean)
+is now the actual unit torus, with the half-open fundamental cell and
+Lebesgue normalization identified explicitly. Its Fourier series
+reconstructs the unperiodized amplitude on the reference cell, and
+the original observed law wherever the cutoff is one. The [stopped cell](../../formal/ConditionalPowers/StoppedCellPhase.lean)
+is the actual pushforward of the nonrenormalized prefix law times
+the retained tail. Its exact split into common window, transverse and
+affine phases is verified, and the series can be integrated over the
+prefix law under a uniform summable envelope. The stopped-prefix
+flattening and global model-specific multiscale argument are not
+asserted here. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 

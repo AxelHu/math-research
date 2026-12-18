@@ -50,6 +50,13 @@ import ConditionalPowers.ActualCoefficientDecay
 import ConditionalPowers.LatticeModes
 import ConditionalPowers.LatticePeriodization
 import ConditionalPowers.LatticeFourier
+import ConditionalPowers.TorusChart
+import ConditionalPowers.TorusCharacter
+import ConditionalPowers.TorusCell
+import ConditionalPowers.ActualTorusSeries
+import ConditionalPowers.StoppedCellPhase
+import ConditionalPowers.IntegrateParameterModes
+import ConditionalPowers.ParameterAverage
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope
