@@ -324,6 +324,24 @@ same localized-clock hypothesis for positive height and no clock
 for zero height. This does not supply the external positive-height
 reduction or the convolution-dimension theorem.
 
+**Realizing the clock in a discrete similarity group.** The adjoint
+of the represented normal form gives the exact frequency shift,
+geometric radius and negative-clock decay. Recenter the actual
+extremizing sequence in a fixed compact annulus to select one
+nonzero limiting frequency. The original finite phased recurrence
+is dominated in absolute value by its unweighted timed Markov
+landing law; the genuine primitive power forces positive landing
+mass into every state. This transfers the extremizing limit to
+every residual clock state. For a positive periodic edge
+approximation, square-summable true edge deviations construct a
+unit gauge, and mixing identifies the normalized Fourier limit
+(up to a single unit factor, fixed in the theorem). Negative-time
+phase decay follows directly from the actual shrinking frequencies.
+The combined endpoint now derives the volume and unit-cover
+coefficients from the represented discrete group and the positive
+periodic edge approximation. The Rapaport reduction and completed
+P.V. traces needed to supply those inputs remain separate.
+
 From the repository root:
 
 ```sh

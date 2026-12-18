@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 156 do throwError "unexpected count: {m}"
+  unless m == 165 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -251,3 +251,15 @@ run_cmd do
 #print axioms PeakFlat.NormalizedCoverSpectrum.normalized_cover_of_volume_and_collisions
 #print axioms PeakFlat.LocalizedClockCover.unit_cover_coefficient_from_localized_clock
 #print axioms PeakFlat.LocalizedClockCover.unit_cover_coefficient_of_zero_peak
+
+#print axioms PeakFlat.ClockFrequencyOrbit.clock_adjoint_shift
+#print axioms PeakFlat.ClockFrequencyOrbit.discrete_clock_radius
+#print axioms PeakFlat.ClockFrequencyOrbit.discrete_clock_decay
+#print axioms PeakFlat.StoppedFourierDomination.actual_stopped_fourier_norm
+#print axioms PeakFlat.ClockCommonPeakHeight.common_height_from_stopped_extremizers
+#print axioms PeakFlat.CenterClockExtremizers.center_extremizing_sequence
+#print axioms PeakFlat.DiscreteClockPeakHeight.actual_discrete_clock_peak_height
+#print axioms PeakFlat.DiscreteClockEarlyPhase.early_discrete_edge_decay
+#print axioms PeakFlat.ActualLocalizedGauge.actual_localized_gauge_of_periodic_edges
+#print axioms PeakFlat.LocalizedDiscreteClock.localized_clock_of_discrete_periodic_edges
+#print axioms PeakFlat.DiscreteClockSpectrum.volume_and_cover_from_discrete_periodic_edges

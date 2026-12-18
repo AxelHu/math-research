@@ -57,6 +57,7 @@ import PeakFlat.Block
 import PeakFlat.ActualCentralPositivity
 import PeakFlat.LocalizedClockVolume
 import PeakFlat.LocalizedClockCover
+import PeakFlat.DiscreteClockSpectrum
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier
