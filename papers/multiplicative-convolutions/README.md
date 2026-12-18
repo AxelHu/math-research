@@ -381,3 +381,16 @@ estimate turns upper/lower entropy increments and a uniform
 comparison into a short-window information growth bound. The
 actual displacement contradiction and exchange proposition are
 not yet asserted.
+
+The next §3 layer now uses the original physical, signed-clock state rather
+than a surrogate: a jointly measurable compact-family calendar exception is
+exponentially small after any nonnegative Haar clock advance; the remaining
+calendar and the next physical starting state have their original joint
+law. Conditioning the projected fine label on the unprojected coarse label
+loses at most the fixed coarse and grid ambiguities relative to the fresh
+projected tail, pointwise for supported calendars. The Haar-averaged shifted
+prefix information satisfies the original uniform short-window growth bound.
+The library also supplies a maximal probability-preserving equal-weight
+prefix involution and the stationary Markov trajectory induced by any
+coupling of a standard Borel probability law with itself. The full
+displacement exclusion and extra-precision proposition are not claimed here.

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 312 do throwError "unexpected count: {m}"
+  unless m == 324 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -362,3 +362,14 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ExchangeGrowthFromRates.window_information_growth
 #print axioms MultiplicativeConvolutions.ExchangeShiftGeometry.bad_diagonal_shift_card
 #print axioms MultiplicativeConvolutions.ConditionalNestedIncrement.nested_increment_extra_conditioning
+#print axioms MultiplicativeConvolutions.HaarShiftedPrefixInformation.steady_shifted_prefix_entropy_gap
+#print axioms MultiplicativeConvolutions.OriginalExchangeInformationGrowth.original_shifted_exchange_window_growth
+#print axioms MultiplicativeConvolutions.MaximalEqualWeightExchange.exists_covering_equal_weight_swap
+#print axioms MultiplicativeConvolutions.SelectedChannelConditionalEntropy.selected_channel_conditional_entropy
+#print axioms MultiplicativeConvolutions.JointUniformCalendarEvent.jointly_measurable_compact_calendar_block_event
+#print axioms MultiplicativeConvolutions.ActualProjectionConditionalEntropy.actual_conditional_labels_compare
+#print axioms MultiplicativeConvolutions.JointCompactOriginalCalendarTail.joint_original_calendar_concentration_uniform
+#print axioms MultiplicativeConvolutions.HaarCalendarTailEvent.haar_calendarStep_preserves_joint_law
+#print axioms MultiplicativeConvolutions.HaarTransportJointException.haar_transport_joint_exception
+#print axioms MultiplicativeConvolutions.OriginalProjectedConditionalGrid.mixed_conditional_grid_tail_lower
+#print axioms MultiplicativeConvolutions.StationaryCouplingTrajectory.stationary_coupling_path
