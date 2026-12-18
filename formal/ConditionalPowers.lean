@@ -158,6 +158,8 @@ import ConditionalPowers.ClockPositiveSupport
 import ConditionalPowers.ClockStateLaw
 import ConditionalPowers.ClockAverageEnvelope
 import ConditionalPowers.ClockIntegratedCoupling
+import ConditionalPowers.ClockTimeMeasurability
+import ConditionalPowers.ClockEquicontinuity
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

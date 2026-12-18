@@ -459,9 +459,15 @@ is uniform after normalizing by time, and the
 [time-and-address estimate](../../formal/ConditionalPowers/ClockIntegratedCoupling.lean)
 carries that bound to expected observations by Fubini, assuming
 integrable observation fields and an observation comparison when
-the common letters produce the same stops. The remaining verification
-of those observation hypotheses for the full clock model and its
-uniform time-average convergence are not asserted here.
+the common letters produce the same stops. The
+[joint time-and-address measurability proof](../../formal/ConditionalPowers/ClockTimeMeasurability.lean)
+now verifies the actual observation fields, and the
+[actual clock equicontinuity argument](../../formal/ConditionalPowers/ClockEquicontinuity.lean)
+uses compactness to control left translation on all states after
+synchronized words. It gives equicontinuity of the actual Cesaro
+averages for continuous ambient observers, uniformly for averaging
+times at least one. The final assembly of the stationary distribution
+and asymptotic invariance into a uniform limit remains separate.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
