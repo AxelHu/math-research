@@ -36,6 +36,11 @@ import ConditionalPowers.ParametricWave
 import ConditionalPowers.CoefficientIBP
 import ConditionalPowers.BandGain
 import ConditionalPowers.TorusSeries
+import ConditionalPowers.BandConvolution
+import ConditionalPowers.SpatialBand
+import ConditionalPowers.DerivativeEnergy
+import ConditionalPowers.ScaledBand
+import ConditionalPowers.ActualDerivativeBand
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

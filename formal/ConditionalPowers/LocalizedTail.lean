@@ -84,16 +84,17 @@ theorem dilated_exterior (g : V → ℂ) (hg : Measurable g)
         ← ENNReal.ofReal_mul (by positivity),
         mul_inv_cancel₀ (pow_ne_zero _ ha.ne'),ENNReal.ofReal_one,one_mul,lintegral_indicator hT]
 
-theorem smoothed_schwartz_tail (g : SchwartzMap V ℂ) (μ : Measure V) [SFinite μ]
-    (c : V) (r s : ℝ) (hs : 0≤s) (hμ : ∀ᵐ y ∂μ, dist y c≤r) (k : ℕ) :
-    ∃ C : ℝ≥0∞, C<∞ ∧ ∀ (a : ℝ), 0<a →
+theorem smoothed_schwartz_tail_uniform (g : SchwartzMap V ℂ) (k : ℕ) :
+    ∃ C : ℝ≥0∞, C<∞ ∧ ∀ (μ : Measure V) [SFinite μ]
+      (c : V) (r s : ℝ) (_ : 0≤s) (_ : ∀ᵐ y ∂μ, dist y c≤r)
+      (a : ℝ), 0<a →
       (∫⁻ x in (closedBall c (r+s))ᶜ, ‖smoothed (dilated g a) μ x‖ₑ) ≤
         C * ENNReal.ofReal (((1+a*s)^k)⁻¹) * μ univ := by
   let N := Module.finrank ℝ V+1+k
   obtain ⟨B,hB,hEnv⟩ := schwartz_envelope g N
   let C := ENNReal.ofReal B * tailBase V
   refine ⟨C,ENNReal.mul_lt_top ENNReal.ofReal_lt_top (tailBase_finite (V:=V)),?_⟩
-  intro a ha
+  intro μ _ c r s hs hμ a ha
   have hm : Measurable (dilated g a) := by
     unfold dilated
     exact (continuous_const.mul (g.continuous.comp (continuous_const.smul continuous_id))).measurable
@@ -113,5 +114,13 @@ theorem smoothed_schwartz_tail (g : SchwartzMap V ℂ) (μ : Measure V) [SFinite
     _ ≤ ENNReal.ofReal B*(ENNReal.ofReal (((1+a*s)^k)⁻¹)*tailBase V) :=
       mul_le_mul_right (polynomial_tail (V:=V) (mul_nonneg ha.le hs) k) _
     _ = _ := by dsimp only [C]; ac_rfl
+
+theorem smoothed_schwartz_tail (g : SchwartzMap V ℂ) (μ : Measure V) [SFinite μ]
+    (c : V) (r s : ℝ) (hs : 0≤s) (hμ : ∀ᵐ y ∂μ, dist y c≤r) (k : ℕ) :
+    ∃ C : ℝ≥0∞, C<∞ ∧ ∀ (a : ℝ), 0<a →
+      (∫⁻ x in (closedBall c (r+s))ᶜ, ‖smoothed (dilated g a) μ x‖ₑ) ≤
+        C * ENNReal.ofReal (((1+a*s)^k)⁻¹) * μ univ := by
+  obtain ⟨C,hC,H⟩ := smoothed_schwartz_tail_uniform g k
+  exact ⟨C,hC,H μ c r s hs hμ⟩
 
 end ConditionalPowers.LocalizedTail

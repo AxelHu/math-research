@@ -220,3 +220,19 @@ run_cmd do
 #print axioms ConditionalPowers.BandGain.integrated_series_scale
 #print axioms ConditionalPowers.TorusSeries.enumerated_torus_series
 #print axioms ConditionalPowers.TorusSeries.cutoff_box_coefficient
+
+#print axioms ConditionalPowers.LocalizedTail.smoothed_schwartz_tail_uniform
+#print axioms ConditionalPowers.BandConvolution.inverse_product
+#print axioms ConditionalPowers.BandConvolution.convolution_schwartz
+#print axioms ConditionalPowers.BandConvolution.band_plancherel
+#print axioms ConditionalPowers.BandConvolution.band_plancherel_lintegral
+#print axioms ConditionalPowers.SpatialBand.cs_integral
+#print axioms ConditionalPowers.SpatialBand.dilation_energy
+#print axioms ConditionalPowers.SpatialBand.closedBall_volume_scaled
+#print axioms ConditionalPowers.SpatialBand.spatial_cell
+#print axioms ConditionalPowers.ScaledBand.inverse_rescale
+#print axioms ConditionalPowers.ScaledBand.local_band_reduction
+#print axioms ConditionalPowers.DerivativeEnergy.expanded_transform
+#print axioms ConditionalPowers.DerivativeEnergy.coordinate_energy
+#print axioms ConditionalPowers.ActualDerivativeBand.actual_directional_energy
+#print axioms ConditionalPowers.ActualDerivativeBand.uniform_directional_energy

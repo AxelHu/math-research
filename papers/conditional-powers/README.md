@@ -207,8 +207,22 @@ gain `M^(-β/2)` from the transverse operator's `M^(-β)`.
 An arbitrary enumeration of summable actual torus coefficients converges
 pointwise to the original continuous amplitude, and the integral over a
 box containing a cutoff's support equals its ordinary Fourier coefficient.
-The application to the localized multivariate amplitudes of the manuscript,
-and the stopped-prefix flattening theorem, are not asserted here. The full
+For the [actual cell law](../../formal/ConditionalPowers/ScaledBand.lean),
+Fourier inversion of the exact characteristic-function product is
+proved by Fubini. Its Plancherel equality, the `M^(-k)` cell volume,
+and the `M^k` frequency change of variables at bandwidth `M²`
+are verified together. The exterior bound has a constant independent
+of the cell, measure and scale. The inside bound is a constant times
+the square root of the true rescaled Fourier energy, with no remaining
+power of `M` from changing coordinates.
+
+The [directional derivative energy](../../formal/ConditionalPowers/ActualDerivativeBand.lean)
+now derives a single `O(M^η)` bound from the original small-ball
+cap. Each derivative is expanded into finitely many coordinate
+monomials before the Gaussian step: only their bounded coefficients
+depend on frequency, and the measure weights depend solely on the
+source. The fully cut and periodized multivariable amplitude and the
+stopped-prefix flattening theorem are not asserted here. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 
