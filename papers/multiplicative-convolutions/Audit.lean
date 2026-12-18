@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 216 do throwError "unexpected count: {m}"
+  unless m == 223 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -246,3 +246,11 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.AveragedOriginalClockEntropy.averaged_original_clock_superadditivity
 #print axioms MultiplicativeConvolutions.EntropyGridGrowth.log_grid_growth
 #print axioms MultiplicativeConvolutions.ContinuousCorrectedFekete.real_rate_from_integer_limits
+#print axioms MultiplicativeConvolutions.HaarStationaryEntropyRate.original_haar_entropy_rate
+#print axioms MultiplicativeConvolutions.EntropyOffsetAveraging.real_time_uniform_linear_lower
+#print axioms MultiplicativeConvolutions.EntropyContinuousMinorants.lowerSemicontinuous_rate
+#print axioms MultiplicativeConvolutions.ObservationKernelAmbiguity.factor_controls_scaled_fibers
+#print axioms MultiplicativeConvolutions.SameKernelGridEntropy.linear_fibers_bounded_entropy
+#print axioms MultiplicativeConvolutions.SameKernelGridEntropy.rates_equal_of_bounded_error
+#print axioms MultiplicativeConvolutions.EntropyInformationRateTelescoping.steady_entropy_upper_increment
+#print axioms MultiplicativeConvolutions.StoppedPrefixGridInformation.affine_prefix_grid_information

@@ -251,3 +251,16 @@ The grid upper bound is linear in depth, and the abstract corrected
 entropy rate is extended from integer to all real depths. Applying
 this to the stationary entropy and then proving the upper increment,
 uniform rate estimates, and main theorem remains separate.
+
+The original Haar-stationary entropy rate now exists, with convergence
+over all real depths and a finite corrected block witness below the
+limit. The proof integrates the actual averaged block inequality against
+the supported invariant clock law, using its stationarity for exactly
+the fresh observation entropy. Independent components establish the
+abstract continuous-minorant and offset-averaging arguments, and the
+scale-independent ambiguity for two linear readouts with the same
+kernel. Also verified are the actual stopped affine prefix information
+identity up to a grid-shift constant and the abstract upper increment
+from convergence and additivity of the exact stopped information.
+Application of those remaining hypotheses, full uniform rates, and the
+main theorem are not claimed here.
