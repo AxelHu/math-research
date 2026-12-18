@@ -400,6 +400,27 @@ tail; it assumes the displayed affine split and bounded prefix radius.
 This does not assert uniform convergence of the clock-state time
 averages or the complete product-clock entropy estimate.
 
+**Clock frames and equilibrium identities.** The
+[normalized frame split](../../formal/ConditionalPowers/ClockFrames.lean)
+recovers both the actual affine translation and the exact exponential
+scale of the residual delay from the realized prefix. The
+[reverse word identity](../../formal/ConditionalPowers/ReverseClockWords.lean)
+counts precisely the possible real-duration reversed branches. The
+[right-invariant equilibrium identity](../../formal/ConditionalPowers/ProductClockEquilibrium.lean)
+then proves invariance of the joint survival density under the
+concrete sum of right-translated prefix measures, on a right-invariant
+reference measure with additive delay maps and the specified branch
+translations. It does not presume that the reference measure is a
+product. The [time-average residual](../../formal/ConditionalPowers/ClockTimeAverages.lean)
+costs at most the two boundary intervals; the
+[coupled-clock exceptional time bound](../../formal/ConditionalPowers/ClockCoupling.lean)
+counts the short intervals where common letters can give different
+stopping prefixes. The [maximal-state and compactness result](../../formal/ConditionalPowers/ClockLimit.lean)
+gives uniform convergence once dense reachability and the required
+equicontinuity for the actual joint state semigroup are established.
+Those geometric inputs and the global projection/graph theorems
+remain separate.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator

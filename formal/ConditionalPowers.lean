@@ -138,6 +138,14 @@ import ConditionalPowers.OrdinaryStop
 import ConditionalPowers.ProductClockStop
 import ConditionalPowers.BlockGridGeometry
 import ConditionalPowers.ClockComposition
+import ConditionalPowers.ClockDensityTransport
+import ConditionalPowers.ClockFrames
+import ConditionalPowers.ClockLimit
+import ConditionalPowers.RealClockStationary
+import ConditionalPowers.ReverseClockWords
+import ConditionalPowers.ProductClockEquilibrium
+import ConditionalPowers.ClockTimeAverages
+import ConditionalPowers.ClockCoupling
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward
