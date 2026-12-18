@@ -237,3 +237,17 @@ calendar with positive realized letter priors is supported on its own
 letter fibers simultaneously, and all its actual coordinate cuts can
 be used in the exact split of the posterior. The application to the
 averaged entropy rate and the final theorem is still incomplete.
+
+The original heterogeneous Bernoulli clock now has an exact conditional
+entropy increment at every nonnegative pair of depths, at every
+admissible physical starting state, almost surely over the full
+calendar. The coordinate-dependent alphabets and cuts, signed-state
+and centered affine identities, and all actual finite grid capacities
+are implemented explicitly. Averaging the resulting original
+inequality over the revealed calendar uses the fresh suffix-calendar
+law of the original process and gives the stated physical Markov
+one-block lower inequality with a scale-independent additive cost.
+The grid upper bound is linear in depth, and the abstract corrected
+entropy rate is extended from integer to all real depths. Applying
+this to the stationary entropy and then proving the upper increment,
+uniform rate estimates, and main theorem remains separate.

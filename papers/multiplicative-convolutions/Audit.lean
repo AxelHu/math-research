@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 207 do throwError "unexpected count: {m}"
+  unless m == 216 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -234,3 +234,15 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ShiftedGridEntropySuperadditivity.shifted_grid_prefix_superadditivity
 #print axioms MultiplicativeConvolutions.ActualGridEntropyComparison.grid_shift_entropy_close
 #print axioms MultiplicativeConvolutions.StoppedAffineGridEntropy.affine_stopped_entropy_superadditivity
+#print axioms MultiplicativeConvolutions.DependentStoppedCalendarLaw.dependent_stopped_posterior_split
+#print axioms MultiplicativeConvolutions.DependentStoppedCalendarLaw.original_path_unflatten
+#print axioms MultiplicativeConvolutions.DependentCalendarActualCut.posterior_clock_actual_cuts
+#print axioms MultiplicativeConvolutions.ActualAffineCalendarCoding.posterior_actual_affine_split
+#print axioms MultiplicativeConvolutions.ActualFreshCalendarAverage.actual_fresh_calendar_averaging
+#print axioms MultiplicativeConvolutions.ClockMatrixObservations.actual_advance_slope_le_one
+#print axioms MultiplicativeConvolutions.ClockMatrixObservations.readout_bound
+#print axioms MultiplicativeConvolutions.ClockMatrixObservations.prefix_center_bound
+#print axioms MultiplicativeConvolutions.OriginalClockBlockEntropy.original_calendar_block_entropy
+#print axioms MultiplicativeConvolutions.AveragedOriginalClockEntropy.averaged_original_clock_superadditivity
+#print axioms MultiplicativeConvolutions.EntropyGridGrowth.log_grid_growth
+#print axioms MultiplicativeConvolutions.ContinuousCorrectedFekete.real_rate_from_integer_limits
