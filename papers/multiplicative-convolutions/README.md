@@ -65,10 +65,13 @@ tails on its cells (including non-uniform symbol weights). A fixed
 number of fresh letters suffices for whole-cylinder exclusions.
 The next coarse stop refines those exclusions, and iterating
 conditional mass loss now proves a power-law bound for the actual
-independent product law when the nonzero scalar analytic function is
-defined on the whole real space. The compact-local, uniform-family
-version on an arbitrary connected open domain, and the remaining
-entropy and Fourier arguments for absolute continuity, are not claimed.
+independent product law. The compact-local, uniform-family sublevel
+estimate is also verified on any connected open domain: only a
+compact neighborhood of the localization set is used for Taylor
+control. The same constants work for a compact family of nonzero
+members of a fixed finite span of analytic functions, including a
+normalized coefficient family. The subsequent entropy and Fourier
+arguments for absolute continuity remain separate.
 For the sparse Fourier step, Lean now checks genuine finite and infinite
 fair-coin transforms, the cosine loss of noninteger phases, and the
 large-spectrum cover with explicit counts and a fixed-radius-to-unit

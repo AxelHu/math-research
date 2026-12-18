@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 67 do throwError "unexpected count: {m}"
+  unless m == 74 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -112,3 +112,10 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.SingleArmSparseExceptional.sparse_cover_at_good_calendar
 #print axioms MultiplicativeConvolutions.SparseExceptionalLemma.sparse_exceptional_single_arm
 #print axioms MultiplicativeConvolutions.SparseExceptionalAllArms.sparse_exceptional_all_arms
+#print axioms MultiplicativeConvolutions.LocalDirectionalTaylor.directional_taylor_remainder_on
+#print axioms MultiplicativeConvolutions.LocalTaylorCoefficients.local_nonvanishing_taylorCoefficients
+#print axioms MultiplicativeConvolutions.LocalCylinderLoss.uniform_local_analytic_cylinder_loss
+#print axioms MultiplicativeConvolutions.UniformStoppedCalendarSmallMass.stopped_calendar_bound_at_scale
+#print axioms MultiplicativeConvolutions.UniformCodedSublevel.uniform_coded_power_bound_from_uniform_witness
+#print axioms MultiplicativeConvolutions.CompactUniformAnalyticSublevel.compact_uniform_analytic_sublevel
+#print axioms MultiplicativeConvolutions.FiniteAnalyticFamilySublevel.finite_analytic_family_sublevel
