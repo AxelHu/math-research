@@ -7,6 +7,7 @@ import ProductFibres.ThroughZero
 import ProductFibres.Normals
 import ProductFibres.Decay
 import ProductFibres.Cylinders
+import ProductFibres.Slicing
 
 /-! Selected arguments for Exceptional directions and pinned distances of
 analytic images. See the paper and its README for the precise scope. -/

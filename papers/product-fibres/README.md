@@ -32,6 +32,14 @@ sharpness examples use [null projections](../gaussian-pins/).
 
 ## Verification
 
+The [slicing statements](SlicingStatement.lean) verify the upper
+Hausdorff dimension bound on distance fibres at Lebesgue-almost every
+radius for **every fixed pin**, including a Lipschitz norm different
+from the ambient norm. This uses the integrated Hausdorff cover argument
+from [conditional convolution](../conditional-powers/) and does not
+assert that a given pin has a positive-length distance set.
+
+
 **Selected parts only.** Lean checks countability of the linear tests,
 frame invariance, the rounding and two-scale mass estimates, lifted
 net decay, a finite entropy restoration inequality and its rank
@@ -48,4 +56,5 @@ From the repository root:
 lake build ProductFibres
 lake env leanchecker --fresh ProductFibres
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/Audit.lean
+lake env lean -t0 -DwarningAsError=true papers/product-fibres/SlicingStatement.lean
 ```

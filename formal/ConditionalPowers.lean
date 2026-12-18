@@ -7,5 +7,9 @@ import ConditionalPowers.Windows
 import ConditionalPowers.Ranks
 import ConditionalPowers.Transverse
 import ConditionalPowers.Rows
+import ConditionalPowers.Coarea
+import ConditionalPowers.GraphUpper
+import ConditionalPowers.FibreMeasure
+import ConditionalPowers.BoxProducts
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/

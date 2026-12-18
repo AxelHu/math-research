@@ -34,6 +34,23 @@ For the integer sharpness examples see [null projections](../gaussian-pins/).
 
 ## Verification
 
+**Integrated slicing and the final dimension comparison.** The
+[independent slicing statements](SlicingStatement.lean) prove the entire
+upper Hausdorff dimension bound for almost every output of an arbitrary
+locally Lipschitz map on a set, including finite lists of mixed norm
+distances and inner products with any fixed tuple of pins. The proof
+sums the Lebesgue volumes of images of Hausdorff covers; it does not
+require the original set to be measurable or to have an upper box
+dimension bound. For the graph formula the proof also verifies the
+configuration-space upper bound from uniform upper box covers on
+countably many pieces, yielding the exact set-side upper bound
+$n t-e$ under that paper input. It also proves the matching essential lower bound
+*from* nonzero absolutely continuous approximating laws whose
+conditional measures on the fibres have the indicated local dimensions.
+Those measures and their dimension formulas are hypotheses of the
+comparison, not outputs of this Lean addition.
+
+
 **Selected arguments only.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
@@ -49,4 +66,5 @@ From the repository root:
 lake build ConditionalPowers
 lake env leanchecker --fresh ConditionalPowers
 lake env lean -t0 -DwarningAsError=true papers/conditional-powers/Audit.lean
+lake env lean -t0 -DwarningAsError=true papers/conditional-powers/SlicingStatement.lean
 ```

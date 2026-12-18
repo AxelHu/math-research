@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 10 do throwError "unexpected count: {m}"
+  unless m == 11 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -72,3 +72,6 @@ run_cmd do
 #print axioms ProductFibres.rounded_bounds
 #print axioms ProductFibres.combined_deletion
 #print axioms ProductFibres.two_scale_cap
+
+#print axioms ProductFibres.pinned_distance_upper
+#print axioms ProductFibres.pinned_norm_upper

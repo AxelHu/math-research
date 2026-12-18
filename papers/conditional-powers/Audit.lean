@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 10 do throwError "unexpected count: {m}"
+  unless m == 14 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -74,3 +74,11 @@ run_cmd do
 #print axioms ConditionalPowers.moving_test
 #print axioms ConditionalPowers.euler_two
 #print axioms ConditionalPowers.patch_nonconstant
+
+#print axioms ConditionalPowers.Coarea.hausdorff_fibre_null
+#print axioms ConditionalPowers.Coarea.dimH_fibre_locally
+#print axioms ConditionalPowers.GraphUpper.graph_essSup
+#print axioms ConditionalPowers.FibreMeasure.mass_lower
+#print axioms ConditionalPowers.FibreMeasure.essSup_eq_of_approximants
+#print axioms ConditionalPowers.BoxProducts.dimH_power_countable
+#print axioms ConditionalPowers.BoxProducts.graph_upper_on_countable_box_products
