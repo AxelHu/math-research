@@ -180,3 +180,13 @@ run_cmd do
 #print axioms ConditionalPowers.UniformScale.joint_budgets_scale
 #print axioms ConditionalPowers.UniformScale.transverse_uniform_band
 #print axioms ConditionalPowers.UniformScale.exists_source_shell_ratio
+
+#print axioms ConditionalPowers.OperatorDecay.bound_homogeneous
+#print axioms ConditionalPowers.OperatorDecay.operator_from_moment
+#print axioms ConditionalPowers.OperatorDecay.operator_from_decay
+#print axioms ConditionalPowers.TransverseMoment.rescale_ball
+#print axioms ConditionalPowers.TransverseMoment.rescale_support
+#print axioms ConditionalPowers.TransverseMoment.enlarge_physical_cap
+#print axioms ConditionalPowers.TransverseMoment.support_power_position
+#print axioms ConditionalPowers.TransverseMoment.transverse_high_moment
+#print axioms ConditionalPowers.TransverseOperator.transverse_fourier_operator

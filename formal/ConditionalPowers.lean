@@ -23,6 +23,9 @@ import ConditionalPowers.GaussianCap
 import ConditionalPowers.BothCaps
 import ConditionalPowers.ScaleConstants
 import ConditionalPowers.UniformScale
+import ConditionalPowers.OperatorDecay
+import ConditionalPowers.TransverseMoment
+import ConditionalPowers.TransverseOperator
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

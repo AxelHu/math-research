@@ -172,7 +172,16 @@ now bounds the high moment by a finite `D M^(η−α) + T M^(-k)`.
 Both coefficients are chosen before the scale, law, amplitude,
 support tuple and exponents; they depend only on the fixed cap
 constants, cutoff radius and Schwartz kernel. A sufficiently large
-constant physical cap multiplier is always available. The full
+constant physical cap multiplier is always available.
+[The transverse Fourier operator lemma](../../formal/ConditionalPowers/TransverseOperator.lean)
+is now formalized at its original physical scale. It assumes exactly
+the two radius-`M⁻¹` small-ball estimates, arbitrary bounded prefix
+positions, and the actual source and target subprobabilities. Lean
+enlarges the source cap, changes variables in the target, chooses a
+fixed reproducing cutoff for the bounded convolution support, absorbs
+the exterior error, and proves the weighted L² estimate with
+`β=(α−η)/(2p)` for arbitrary amplitudes. This checks the lemma, not
+the subsequent band proposition. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 
