@@ -61,6 +61,7 @@ import PeakFlat.DiscreteClockSpectrum
 import PeakFlat.DiscreteTraceSpectrum
 import PeakFlat.InfinityDeficitRoot
 import PeakFlat.ShannonDeficitExact
+import PeakFlat.RenyiDeficitExact
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier

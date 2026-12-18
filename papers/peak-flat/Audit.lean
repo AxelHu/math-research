@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 180 do throwError "unexpected count: {m}"
+  unless m == 187 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -283,3 +283,13 @@ run_cmd do
 #print axioms PeakFlat.MeshShannonCollision.pair_collision_from_matching_cells
 #print axioms PeakFlat.MeshShannonDimensions.centered_ifs_shannon_deficit_upper
 #print axioms PeakFlat.ShannonDeficitExact.centered_ifs_shannon_root_exact
+
+#print axioms PeakFlat.MultiCollisionBlocks.collBlock_two_nonzero
+#print axioms PeakFlat.MultiCollisionLaw.actual_array_is_scaled_multiDifference
+#print axioms PeakFlat.MultiCollisionLaw.same_mesh_multi_collision
+#print axioms PeakFlat.MultiCollisionCap.actual_multi_collision_max_ball
+#print axioms PeakFlat.FiniteRenyiOrders.renyi_le_shannon
+#print axioms PeakFlat.FiniteRenyiOrders.renyi_antitone
+#print axioms PeakFlat.MeshRenyiCollision.integer_renyi_entropy_from_multi_ball
+#print axioms PeakFlat.MeshRenyiDimensions.centered_ifs_renyi_deficit_upper
+#print axioms PeakFlat.RenyiDeficitExact.centered_ifs_renyi_root_exact

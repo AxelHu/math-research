@@ -372,6 +372,18 @@ The positive-height order-infinity lower-rate argument, further
 finite orders and the measure's Hausdorff/packing dimensions
 are not claimed here.
 
+**Every finite real Rényi order above one.** For each integer
+sample count, the true independent difference vector has twice
+the strong-block exponent: any nonzero dual vector has at least
+two nonzero pullbacks. The paper's coincidence event for actual
+occupied mesh cells lies in the corresponding finite vector ball.
+Concavity compares each real order above one with Shannon and a
+suitable larger integer order. The mesh dimension deficits
+therefore have the exact Fourier-peak-squared mth-root limit
+for every real order above one, in both mesh limits and also
+when the peak height is zero. Orders below one and the
+positive-height infinity endpoint are not asserted here.
+
 From the repository root:
 
 ```sh
