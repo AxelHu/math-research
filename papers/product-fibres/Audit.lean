@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 28 do throwError "unexpected count: {m}"
+  unless m == 37 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -116,3 +116,13 @@ run_cmd do
 #print axioms ProductFibres.ImmersionFromInjective.injective_fderiv_somewhere_of_injOn
 #print axioms ProductFibres.GeneralNormRank.general_norm_patch_anchors
 #print axioms ProductFibres.GeneralNormRank.general_norm_dense_anchors
+
+#print axioms ProductFibres.LeafSphereAnchors.spherical_leaf_normal_differences
+#print axioms ProductFibres.CoordinateNormalRank.some_coordinate_minor_invertible
+#print axioms ProductFibres.FlatLeafAnchors.const_on_flat_leaf
+#print axioms ProductFibres.DenseProjectedPairs.dense_projected_pairs_preserve_rank
+#print axioms ProductFibres.FlatLeafDenseWitness.flat_leaf_dense_witness
+#print axioms ProductFibres.PinCoordinateCharts.exists_global_pin_chart
+#print axioms ProductFibres.PinObservationCounting.dimH_of_countable_regular_observations
+#print axioms ProductFibres.ExternalPinBound.dimH_pins_with_flat_leaf_certificates
+#print axioms ProductFibres.ExternalPinFamilies.dimH_pins_fixed_or_moving

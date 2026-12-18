@@ -102,9 +102,22 @@ is injective. A verified local constant-rank argument proves that any
 C¹ injection on an open finite-dimensional patch has injective
 differential somewhere. This yields the same independent-normal rank
 bound and dense-anchor Jacobian for the general strictly convex norm
-patch without assuming nonvanishing curvature. Producing bad-pin leaf
-certificates from the measure and proving the paper's general absolute
-continuity theorem remain separate.
+patch without assuming nonvanishing curvature.
+
+**Complete external-pin geometry given the flat-leaf certificates.**
+Starting from the actual leaf-derivative identity on a convex domain,
+Lean obtains genuine sphere patches by taking complements of the leaf
+derivative kernels, uses true normal derivatives to obtain fixed
+coordinate minors, and preserves their invertibility by perturbing
+both base points and projected directions into a countable dense
+observation family. A single global pin chart is fixed for each
+coordinate choice. This proves the Hausdorff dimension bound of
+ambient dimension minus k for the set of pins supplied with these
+certificates, including both fixed planes and moving unit-normal
+hyperplanes with a zero-dimensional parameter set.
+Producing the certificates from the scalar self-similar measure
+theorem, proving the paper's general absolute continuity theorem,
+and completing integer sharpness remain separate.
 
 From the repository root:
 

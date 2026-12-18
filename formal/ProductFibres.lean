@@ -1,3 +1,4 @@
+import ProductFibres.ExternalPinFamilies
 import ProductFibres.GeneralNormRank
 import ProductFibres.NormalImmersion
 import ProductFibres.EuclideanNormalRank
