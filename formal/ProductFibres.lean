@@ -1,3 +1,5 @@
+import ProductFibres.NormalRank
+import ProductFibres.NoOpenNormals
 import ProductFibres.ImplicitPinCharts
 import ProductFibres.PinEquationJacobian
 import ProductFibres.Tests

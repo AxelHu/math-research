@@ -82,10 +82,17 @@ selects a countable cover and proves that the image of each family of
 regular zeros has Hausdorff dimension at most the number of free pin
 coordinates when the external parameter set has dimension zero.
 This includes a fixed test plane via a singleton parameter set.
-The remaining geometric input is to produce independent normal
-differences and a countable cover of *all* bad pins by such regular
-equation families. Neither that input nor the paper's general
-absolute continuity theorem is assumed to be verified.
+Given adequate dimension of the span of actual normal differences,
+Lean now selects independent rows and actual eliminated pin directions,
+obtains an identity Jacobian before perturbation, and chooses all
+anchor points in a prescribed dense set while preserving invertibility.
+The separate dual-normal lemma rules out positive-dimensional
+relatively open affine patches in the image of smooth norming
+functionals. The remaining geometric input is to prove that the
+normal-difference span has sufficient dimension at every bad pin,
+and to cover all such pins with the corresponding leaf certificates.
+Neither that input nor the paper's general absolute continuity theorem
+is asserted by this verification.
 
 From the repository root:
 
