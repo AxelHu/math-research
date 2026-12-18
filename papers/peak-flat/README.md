@@ -27,6 +27,22 @@ so each peak supplies an actual disjoint ball. The renewal analysis
 providing the peak values, and the other estimates for self-similar
 laws supplying the remaining hypotheses, are not end-to-end formalized.
 
+For the finite-order entropy lower bound, the
+[logarithmic barrier](../../formal/PeakFlat/EntropyBarrier.lean)
+and [Fourier phases](../../formal/PeakFlat/EntropyPhase.lean)
+prove the actual finite-law gain of one sixteenth of the squared
+peak height per mode. [Signed lacunary separation and expansion](../../formal/PeakFlat/RieszOrthogonality.lean)
+prove that a low-pass probability annihilates every nonconstant
+signed mode of the test. The
+[cell count](../../formal/PeakFlat/EntropyCellCounting.lean)
+keeps the logarithmic oscillation and cell masses explicit, and
+[the combined finite-grid entropy inequality](../../formal/PeakFlat/FourierCellEntropy.lean)
+includes the exact one-sixteenth constant with the stated Fourier
+and occupied-cell assumptions. Construction and quantitative
+local mass of the low-pass measure, the asymptotic supply of peaks
+for the original laws, and the remaining global endpoints are
+not asserted by this verification.
+
 From the repository root:
 
 ```sh
