@@ -119,3 +119,11 @@ run_cmd do
 #print axioms SemifieldMarkers.FiniteDifferences.polynomial_average_le
 #print axioms SemifieldMarkers.FiniteDifferences.multiv_polynomial_sum_le
 #print axioms SemifieldMarkers.FiniteDifferences.diffLoss_le_rpow
+#print axioms SemifieldMarkers.RectangularPencil.low_minor_forces_constant
+#print axioms SemifieldMarkers.RectangularPencil.projectedMinor_has_point
+#print axioms SemifieldMarkers.RectangularPencil.minor_cross_identity
+#print axioms SemifieldMarkers.RectangularPencil.rectangular_constant
+#print axioms SemifieldMarkers.RectangularPencil.rectangular_movement
+#print axioms SemifieldMarkers.ElementaryEndgame.eventually_positive_generic
+#print axioms SemifieldMarkers.ElementaryEndgame.eps_power
+#print axioms SemifieldMarkers.ElementaryEndgame.uniform_diffLoss

@@ -11,3 +11,5 @@ import SemifieldMarkers.PositiveLoss
 import SemifieldMarkers.PencilDegrees
 import SemifieldMarkers.SquareMovement
 import SemifieldMarkers.FiniteDifferences
+import SemifieldMarkers.RectangularPencil
+import SemifieldMarkers.ElementaryEndgame
