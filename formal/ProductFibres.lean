@@ -11,6 +11,7 @@ import ProductFibres.Slicing
 import ProductFibres.PinSharpness
 import ProductFibres.PinSphere
 import ProductFibres.PinRadialPatch
+import ProductFibres.PinCubeDimension
 
 /-! Selected arguments for Exceptional directions and pinned distances of
 analytic images. See the paper and its README for the precise scope. -/

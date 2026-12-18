@@ -48,9 +48,12 @@ The actual image has the same Hausdorff dimension as its parameter
 set. For every pin perpendicular to the supporting subspace, its
 distance set is contained in a Lipschitz image of the null radius
 set, and the permitted exceptional pins have dimension at least the
-codimension of that subspace. The construction and dimension of the
-self-similar radius input, and the universal exceptional-set upper
-bound, are not asserted by this geometry theorem.
+codimension of that subspace. Integrated slicing and the existing product-cover bound also prove
+exact product dimension for the radial set times a Euclidean cube.
+These facts combine for the actual radial cube construction,
+including any null radial input of dimension one. Producing the
+self-similar radius input, and proving the universal exceptional-set
+upper bound, are still separate.
 
 **Selected parts only.** Lean checks countability of the linear tests,
 frame invariance, the rounding and two-scale mass estimates, lifted

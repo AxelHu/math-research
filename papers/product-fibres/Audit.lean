@@ -86,3 +86,5 @@ run_cmd do
 #print axioms ProductFibres.PinRadialPatch.patch_dist_bounds
 #print axioms ProductFibres.PinRadialPatch.dimH_patch_image
 #print axioms ProductFibres.PinRadialPatch.radial_patch_sharpness
+#print axioms ProductFibres.PinCubeDimension.dimH_prod_of_interior
+#print axioms ProductFibres.PinCubeDimension.radial_cube_sharpness
