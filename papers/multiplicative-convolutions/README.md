@@ -264,3 +264,16 @@ identity up to a grid-shift constant and the abstract upper increment
 from convergence and additivity of the exact stopped information.
 Application of those remaining hypotheses, full uniform rates, and the
 main theorem are not claimed here.
+
+For the original heterogeneous clock, the Haar-stationary rate is now
+lower semicontinuous on each bounded family of observation matrices
+and invariant under equality of kernels (including different target
+dimensions). Uniform translation smoothing supplies actual continuous
+minorants. Compactness and the original clock Cesaro theorem give the
+uniform lower entropy increment of the rates lemma, for all nonnegative
+real pairs of depths and all admissible starting states. The actual
+dyadic floor observations also generate the exact observation
+sigma-algebra, with almost-sure convergence of the corresponding
+conditional expectations. Additivity and approximation of the original
+exact prefix information, the upper increment, and the main theorem
+are not claimed here.

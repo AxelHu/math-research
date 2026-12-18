@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 223 do throwError "unexpected count: {m}"
+  unless m == 231 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -254,3 +254,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.SameKernelGridEntropy.rates_equal_of_bounded_error
 #print axioms MultiplicativeConvolutions.EntropyInformationRateTelescoping.steady_entropy_upper_increment
 #print axioms MultiplicativeConvolutions.StoppedPrefixGridInformation.affine_prefix_grid_information
+#print axioms MultiplicativeConvolutions.ParametricShiftedClockEntropy.continuous_smoothedMean
+#print axioms MultiplicativeConvolutions.ShiftedMeanBound.mean_shift_error
+#print axioms MultiplicativeConvolutions.ShiftSmoothedStationaryEntropy.lowerSemicontinuous_original_rate_on_budget
+#print axioms MultiplicativeConvolutions.OriginalRateKernelInvariant.original_rates_equal_of_equal_kernel
+#print axioms MultiplicativeConvolutions.OriginalEntropyUniformLower.uniform_lower_rate_from_minorant
+#print axioms MultiplicativeConvolutions.UniformLowerCompactFamily.compact_state_continuous_perturbation
+#print axioms MultiplicativeConvolutions.UniformLowerCompactFamily.compact_uniform_constant
+#print axioms MultiplicativeConvolutions.CompactFamilyOriginalEntropyLower.uniform_lower_increment_original_compact
+#print axioms MultiplicativeConvolutions.CompactFamilyOriginalEntropyLower.uniform_rate_original_compact
+#print axioms MultiplicativeConvolutions.DyadicObservationFiltration.dyadic_conditional_expectation_tendsto
