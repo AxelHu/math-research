@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 139 do throwError "unexpected count: {m}"
+  unless m == 151 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -235,3 +235,10 @@ run_cmd do
 #print axioms PeakFlat.TransferProbeTail.tail_drop_probe_limit
 #print axioms PeakFlat.LimitRankOnePacking.actual_geometric_peaks_from_final_blocks
 #print axioms PeakFlat.TimedUnweightedTransfer.unweighted_products_eq_kernel_power
+
+#print axioms PeakFlat.LocalizedClockVolume.volume_coefficient_from_localized_clock
+#print axioms PeakFlat.LocalizedClockVolume.volume_coefficient_of_zero_peak
+#print axioms PeakFlat.PeaksFromLocalizedClock.actual_peaks_from_localized_clock
+#print axioms PeakFlat.ActualSingleBlockConvergence.actual_central_block_tendsto
+#print axioms PeakFlat.EventuallyWindowRankOne.eventual_window_rank_factors
+#print axioms PeakFlat.TimedUnweightedTransfer.unweighted_products_near_projection

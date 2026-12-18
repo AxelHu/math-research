@@ -292,6 +292,25 @@ derive the rank-one estimates for the concrete one-peak block and
 apply them across these windows; the external reduction and trace
 existence are still outside this formalization.
 
+**The actual volume coefficient from a localized Fourier clock.** The
+unweighted padded transfer tends quantitatively to the actual
+stationary projection. A genuine finite one-peak probe converges to
+the normalized infinite-clock height after removing its last tail.
+The transfer for any selected window converges uniformly to the
+corresponding rank-one block, with a bound independent of the number
+of chosen peaks and of the last finite horizon. Applying this to the
+exact factorization into ordered windows gives geometric subset-sum
+peaks, with the last interval taken to the original Fourier limit.
+The localized-clock theorem applies the actual lower and upper volume
+results without assuming either the subset-sum packing or the
+rank-one transfer estimates. The input still includes compatible
+actual clock frequencies, the normalized single-peak height, and
+exponentially localized edge phases. For zero Fourier peak height,
+the original centered system alone gives the volume coefficient:
+no localized clock is needed. The positive-height group/trace
+reduction, the unit-cover result, and the convolution dimension
+conclusions are not proved by this wrapper.
+
 From the repository root:
 
 ```sh

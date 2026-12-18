@@ -55,6 +55,7 @@ import PeakFlat.Renewal
 import PeakFlat.Cone
 import PeakFlat.Block
 import PeakFlat.ActualCentralPositivity
+import PeakFlat.LocalizedClockVolume
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier
