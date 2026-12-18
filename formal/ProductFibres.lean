@@ -1,3 +1,6 @@
+import ProductFibres.NormalImmersion
+import ProductFibres.EuclideanNormalRank
+import ProductFibres.LocalRankKernel
 import ProductFibres.NormalRank
 import ProductFibres.NoOpenNormals
 import ProductFibres.ImplicitPinCharts

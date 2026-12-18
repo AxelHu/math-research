@@ -88,11 +88,18 @@ obtains an identity Jacobian before perturbation, and chooses all
 anchor points in a prescribed dense set while preserving invertibility.
 The separate dual-normal lemma rules out positive-dimensional
 relatively open affine patches in the image of smooth norming
-functionals. The remaining geometric input is to prove that the
-normal-difference span has sufficient dimension at every bad pin,
-and to cover all such pins with the corresponding leaf certificates.
-Neither that input nor the paper's general absolute continuity theorem
-is asserted by this verification.
+functionals. An immersed smooth normal patch now has an affine span with
+strictly more dimensions than the patch: otherwise its projection to
+a hypothetical low-dimensional affine span would be a local
+diffeomorphism, contradicting the dual-normal lemma.
+For the Euclidean norm the normal map on a sphere is the scaled
+linear Riesz embedding of the immersed sphere patch, so Lean obtains
+the full independent-normal rank and dense-anchor witness in this
+case. The general smooth-norm step that obtains an immersed normal
+patch from its injectivity, and the bad-pin leaf certificates from
+the underlying measure, remain separate. Neither those inputs nor
+the paper's general absolute continuity theorem are asserted by this
+verification.
 
 From the repository root:
 
