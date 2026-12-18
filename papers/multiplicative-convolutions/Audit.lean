@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 335 do throwError "unexpected count: {m}"
+  unless m == 345 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -388,3 +388,17 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ProjectionGridAmbiguity.projection_grid_list
 #print axioms MultiplicativeConvolutions.ProjectionGridAmbiguity.transverse_matrix_near_line
 #print axioms MultiplicativeConvolutions.HaarNestedDisplacementEntropy.haar_nested_displacement_entropy_upper
+#print axioms MultiplicativeConvolutions.DisplacementUpperTailAllRates.displacement_upper_log_tail_all_rates
+#print axioms MultiplicativeConvolutions.HaarProjectedDisplacementLower.haar_projected_displacement_lower
+#print axioms MultiplicativeConvolutions.HaarProjectedDisplacementLower.haar_projected_displacement_lower_all_rates
+#print axioms MultiplicativeConvolutions.OriginalPointwiseDisplacementDeficit.original_pointwise_displacement_deficit
+#print axioms MultiplicativeConvolutions.OriginalDisplacementExclusion.original_displacement_exclusion
+#print axioms MultiplicativeConvolutions.HaarDisplacementUpperTail.haar_displacement_upper_tail
+#print axioms MultiplicativeConvolutions.HaarDisplacementUpperTailAllRates.haar_displacement_upper_tail_all_rates
+#print axioms MultiplicativeConvolutions.HaarDisplacementDeficit.haar_displacement_deficit_with_bounds
+#print axioms MultiplicativeConvolutions.DisplacementLargeScale.eventually_displacement_scale_all_rates
+#print axioms MultiplicativeConvolutions.DisplacementLargeScale.eventually_displacement_scale
+#print axioms MultiplicativeConvolutions.TransverseProjectionFamily.boxAnnulus_transverse_compact
+#print axioms MultiplicativeConvolutions.TransverseProjectionFamily.transverse_row_bound
+#print axioms MultiplicativeConvolutions.TransverseProjectionFamily.transverse_annihilates
+#print axioms MultiplicativeConvolutions.HaarUniformDisplacementExclusion.haar_uniform_displacement_exclusion

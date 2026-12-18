@@ -405,3 +405,15 @@ their mean conditional entropy is the Haar entropy increment. The library also
 records the actual-observation ambiguity bound for bounded projections and the
 quantitative tail estimate for the remaining deficit. This does not yet give
 the simultaneous high-probability deficit, extra precision, or the main theorem.
+
+The original displacement test now has an end-to-end statement under the
+strict compact-family projected-rate gap: for every fixed displacement
+annulus and every exceptional mass η, at all sufficiently large integer
+scales N and uniformly in all times t ≥ log N, the original clock/calendar
+law has one measurable exceptional set of mass at most η. Outside it,
+no original readout coupling can have displacement within N⁻² of any
+vector in the annulus with probability at least 1 − N⁻². The proof includes
+both zero and negative coarse/projection floor cases. The compact family of
+transverse matrices and uniform row bound are explicit. The subsequent
+swap-detection and extra-precision propositions, and the main theorem, are
+not claimed here.
