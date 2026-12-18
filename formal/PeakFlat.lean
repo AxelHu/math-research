@@ -1,3 +1,5 @@
+import PeakFlat.DiscreteClockWords
+import PeakFlat.LabeledRenewalMixing
 import PeakFlat.ActualGaugedRenewalMixing
 import PeakFlat.RenewalWordSummability
 import PeakFlat.CompletedTraceGauge

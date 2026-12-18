@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 96 do throwError "unexpected count: {m}"
+  unless m == 103 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -184,3 +184,11 @@ run_cmd do
 #print axioms PeakFlat.RenewalGaugeCocycle.gauged_renewal_error
 #print axioms PeakFlat.TransitMarkovKernel.timed_forcing_bound
 #print axioms PeakFlat.ActualGaugedRenewalMixing.gauged_renewal_mixes
+
+#print axioms PeakFlat.PositiveMarkovPowers.accessible_consecutive_returns_positive_power
+#print axioms PeakFlat.SignedReturnPrimitivity.positive_power_of_signed_unit
+#print axioms PeakFlat.TransitWalks.letter_base_walk
+#print axioms PeakFlat.LabeledRenewalPrimitivity.actual_transit_kernel_positive_power
+#print axioms PeakFlat.FiniteStationaryProbability.finite_stationary_probability
+#print axioms PeakFlat.DiscreteClockWords.discrete_clock_transit_positive
+#print axioms PeakFlat.LabeledRenewalMixing.labeled_gauged_fourier_mixes

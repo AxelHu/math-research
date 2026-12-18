@@ -214,6 +214,20 @@ This does not yet supply the positive power for the specific similarity
 group, identify every limiting gauge and the peak height, or prove
 the matching lower spectrum bounds.
 
+**Primitivity of the discrete renewal group.** Each label has a real
+positive-probability walk of precisely its duration; finite
+permutations also implement inverse moves by positive repetitions.
+An accessible signed unit return is replaced by two ordinary returns
+of consecutive lengths, so every sufficiently large power is strictly
+positive. For a generated discrete group with a unit clock element and
+a finite clock kernel, the algebraic normal form explicitly supplies
+both transitivity and the signed unit return. A stationary probability
+is constructed from genuine finite Cesàro averages. The labeled mixing
+theorem now derives these inputs instead of assuming positivity of a
+Markov power and existence of stationarity. Rapaport's reduction to the
+discrete group and P.V. trace classification are separate, as are the
+remaining peak-height and spectrum lower bounds.
+
 From the repository root:
 
 ```sh
