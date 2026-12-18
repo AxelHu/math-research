@@ -386,6 +386,8 @@ positive-height infinity endpoint are not asserted here.
 
 **Subunit orders and Hausdorff dimension.** For every order between zero and one, the genuine cell entropy is between Shannon entropy and the logarithm of the number of occupied cells. The exact two-sample coincidence law therefore bounds the upper mth-root rate of both deficit sequences by the squared peak height; at zero peak both limits are zero. The same pair law yields a finite dyadic ball potential. Restricting an arbitrary positive-mass set to a finite-potential level set inside the support gives the ball-growth estimate required by the Hausdorff mass-distribution principle. This controls both actual Hausdorff dimensions of the probability (positive-mass and full-mass infima) and proves their roots tend to zero at zero peak. Matching lower rates at positive height, and packing dimensions, remain separate.
 
+**Positive and negative localized tests.** A signed frequency has its true complex normalized Fourier value as a clock-transfer limit. Finite synchronized paths expand both signs of the Riesz test into signed modes, giving the exact limit against the genuine convolution power. Given explicit single-block row and tail errors for a chosen width, the Lean proof derives the respective true test-moment bounds by finite conditioning, without assuming either moment of the original measure. A negative test derives the exponentially small bad set; the low-pass witness controls the actual good-cell count, and the positive test implies the largest-cell dimension loss. These results do not yet select a width linear in the convolution order or complete the below-one and packing dimension endpoints.
+
 From the repository root:
 
 ```sh

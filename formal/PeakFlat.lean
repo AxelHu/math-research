@@ -64,6 +64,8 @@ import PeakFlat.ShannonDeficitExact
 import PeakFlat.RenyiDeficitExact
 import PeakFlat.SubunitRenyiDeficits
 import PeakFlat.HausdorffRate
+import PeakFlat.TrueLocalizedTestBounds
+import PeakFlat.LargestCellFromPhaseTest
 
 import PeakFlat.Packing
 import PeakFlat.EntropyBarrier

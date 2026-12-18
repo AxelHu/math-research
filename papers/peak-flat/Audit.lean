@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 195 do throwError "unexpected count: {m}"
+  unless m == 214 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -303,3 +303,22 @@ run_cmd do
 #print axioms PeakFlat.HausdorffFromDyadic.dimH_positive_of_difference_cap
 #print axioms PeakFlat.ConvolutionHausdorffLower.centered_ifs_positive_set_hausdorff_lower
 #print axioms PeakFlat.HausdorffRate.centered_ifs_hausdorff_root_bounds
+
+#print axioms PeakFlat.PositiveBlockTests.testExpectation_mean_bounds
+#print axioms PeakFlat.PhaseTestTail.true_phase_bad_mass
+#print axioms PeakFlat.SignedLocalClock.true_signed_local_phase_limit
+#print axioms PeakFlat.FiniteClockPaths.complex_path_transfer
+#print axioms PeakFlat.IndependentSignedTests.jointTestMoment_expansion
+#print axioms PeakFlat.TruePhaseTestLimit.true_independent_phase_test_limit
+#print axioms PeakFlat.ClockPathBlocks.path_sum_join
+#print axioms PeakFlat.ClockPathClipping.norm_pathProduct_sub_pathProduct_le
+#print axioms PeakFlat.ActualRieszCells.actual_occupied_phase_test
+#print axioms PeakFlat.LargestCellFromPhaseTest.infinity_dimension_from_lacunary_phase_tests
+#print axioms PeakFlat.SynchronousClockPaths.jointTestMoment_sync
+#print axioms PeakFlat.BlockExpectation.summed_blockProduct
+#print axioms PeakFlat.BlockTestStability.clipped_block_test_expectations
+#print axioms PeakFlat.ReadingsFromClippedPaths.actual_clipped_block_reading
+#print axioms PeakFlat.ClockPathTestBounds.whole_path_test_moments
+#print axioms PeakFlat.LocalClockTailError.clipped_joint_path_error
+#print axioms PeakFlat.IndependentBlockMean.joint_block_conditional_mean
+#print axioms PeakFlat.TrueLocalizedTestBounds.true_localized_phase_test_moments
