@@ -106,6 +106,18 @@ of each good address piece in the enlarged source ball. This works
 without injectivity of the coding map. The density and tail estimates
 that enter these results are still hypotheses.
 
+**Exact local dimension from the cylinder L¹ input.** The paper's
+stopped-cylinder L¹ tail and uniform low-pass bounds now imply exact
+local dimension `t-k` for almost every actual conditional law with a
+Lipschitz observation on an exact-dimensional source image. The proof
+turns the discrete ball bounds into continuous-radius bounds, transfers
+each image submeasure back to the entire fibre by differentiation, and
+matches the actual upper local slope. The checked theorem takes the
+observation density, stopped-cylinder densities, shrinking cylinder
+diameters and the weighted L¹ bounds as inputs, not as conclusions.
+The analytic method that obtains those inputs from parameter tubes
+and the Fourier estimate has not been formalized end to end.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator

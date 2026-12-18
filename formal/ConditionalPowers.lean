@@ -2,6 +2,9 @@ import ConditionalPowers.ConditionalMixtures
 import ConditionalPowers.ConditionalKernel
 import ConditionalPowers.CylinderBall
 import ConditionalPowers.CylinderDisintegration
+import ConditionalPowers.SubmeasureSlope
+import ConditionalPowers.ActualSlopes
+import ConditionalPowers.ActualGenerative
 import ConditionalPowers.UpperConditional
 import ConditionalPowers.BoxFibreCounts
 import ConditionalPowers.ExactConditional

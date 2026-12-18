@@ -110,3 +110,12 @@ run_cmd do
 #print axioms ConditionalPowers.CylinderBall.mass_bound_of_cells
 #print axioms ConditionalPowers.CylinderDisintegration.goodAddresses_measurable
 #print axioms ConditionalPowers.CylinderDisintegration.ae_good_fibre_ball_bounds
+#print axioms ConditionalPowers.ConditionalMixtures.part_comparison
+#print axioms ConditionalPowers.SubmeasureSlope.discrete_ball_bound
+#print axioms ConditionalPowers.SubmeasureSlope.ae_lower_from_comparison_and_discrete_bound
+#print axioms ConditionalPowers.SubmeasureSlope.ae_map_of_restriction_exhaustion
+#print axioms ConditionalPowers.ActualSlopes.ae_lower_from_good_address_inequality
+#print axioms ConditionalPowers.ActualSlopes.ae_upper_actual
+#print axioms ConditionalPowers.ActualSlopes.ae_exact_actual
+#print axioms ConditionalPowers.ActualGenerative.ae_discrete_ball_data_from_L1_tail
+#print axioms ConditionalPowers.ActualGenerative.ae_exact_from_weighted_tails

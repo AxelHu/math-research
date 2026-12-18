@@ -15,7 +15,7 @@ open FibreMeasure RestrictionSlope
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [SecondCountableTopology X] [HasBesicovitchCovering X]
 
-private theorem part_comparison (η ν : Measure X) [IsFiniteMeasure η] [IsFiniteMeasure ν]
+theorem part_comparison (η ν : Measure X) [IsFiniteMeasure η] [IsFiniteMeasure ν]
     (h : η ≤ ν) :
     ∀ᵐ z ∂η, ∃ C : ℝ, 0<C ∧ ∀ᶠ r : ℝ in 𝓝[>] 0,
       ν.real (ball z r) ≤ C*η.real (ball z (2*r)) := by
