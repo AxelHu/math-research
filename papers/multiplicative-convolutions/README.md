@@ -121,8 +121,15 @@ and the Fourier energy on the entire radius-A/r frequency ball by a
 finite constant times r to minus the dimension times M times the
 total mass. The proof uses an actual Gaussian Fourier inversion and
 the true difference distribution of two independent samples.
-Stationary Haar averaging, entropy rates, and the main density theorem
-are not claimed.
+For a retained affine cylinder, the actual convolution with a
+bounded integrable band is also handled: Fourier multiplication,
+classical Parseval from inversion, the annular Fourier smallness bound,
+and the exact inverse dilation Jacobian. Cauchy--Schwarz uses the
+volume of that cylinder's own enlarged output ball, which cancels the
+Jacobian; the outside contribution is bounded by the actual kernel
+tail, without a density for either input law. These estimates do not
+produce the entropy, stationary Haar averaging, or the main density
+theorem by themselves.
 
 From the repository root:
 

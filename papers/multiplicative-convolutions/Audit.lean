@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 117 do throwError "unexpected count: {m}"
+  unless m == 124 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -153,3 +153,5 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ActualStateCylinder.affine_original_state_identity
 
 #print axioms MultiplicativeConvolutions.FourierSmallBallEnergy.actual_fourier_small_ball_energy
+
+#print axioms MultiplicativeConvolutions.RetainedCylinderL1.smoothed_retained_cylinder_l1
