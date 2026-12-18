@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 255 do throwError "unexpected count: {m}"
+  unless m == 273 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -295,3 +295,23 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.PhysicalGridInformationAverage.steadyGridInformation_binary_tendsto
 #print axioms MultiplicativeConvolutions.HaarOriginalInformationGap.steadyEntropy_information_grid_gap
 #print axioms MultiplicativeConvolutions.OriginalHaarUpperEntropyRate.original_haar_upper_entropy_increment
+#print axioms MultiplicativeConvolutions.NearbyVectorGridEntropy.nearby_grid_entropy_bound
+#print axioms MultiplicativeConvolutions.CalendarBlockCenterEntropy.original_calendar_center_entropy_close
+#print axioms MultiplicativeConvolutions.StoppedMarkedTailLaw.actual_marked_state_and_tail
+#print axioms MultiplicativeConvolutions.OriginalStoppedKeyFiltration.stoppedFiltration
+#print axioms MultiplicativeConvolutions.OriginalStoppedConditionalMean.next_stop_conditional_mean
+#print axioms MultiplicativeConvolutions.CalendarCenterFinitePrefix.centerCalEntropy_depends_only_prefix
+#print axioms MultiplicativeConvolutions.CalendarCenterEntropyMeasurable.mean_center_lower
+#print axioms MultiplicativeConvolutions.PathwiseCalendarEntropyBlock.original_supported_calendar_block_entropy
+#print axioms MultiplicativeConvolutions.PathwiseCalendarCenterEntropy.supported_calendar_center_entropy_close
+#print axioms MultiplicativeConvolutions.CalendarBlockEntropySum.supported_calendar_entropy_sum
+#print axioms MultiplicativeConvolutions.OriginalCalendarCenterDrift.centerBlockReading_conditional_lower
+#print axioms MultiplicativeConvolutions.CalendarRunOriginalPath.calendarRun_actual_path
+#print axioms MultiplicativeConvolutions.OriginalCenterReadingAdapted.centerBlockReading_adapted
+#print axioms MultiplicativeConvolutions.OriginalCenterBlockAzuma.center_readings_azuma
+#print axioms MultiplicativeConvolutions.BlockTailScaling.floor_blocks_target
+#print axioms MultiplicativeConvolutions.BlockTailScaling.exponential_from_blocks
+#print axioms MultiplicativeConvolutions.CalendarCenterNearbyReadout.centerCalEntropy_close_readout
+#print axioms MultiplicativeConvolutions.ClockObservationFiniteNet.compact_readout_net
+#print axioms MultiplicativeConvolutions.JointCalendarRunMeasurable.centerEntropySum_measurable
+#print axioms MultiplicativeConvolutions.JointCalendarRunMeasurable.centerEntropySum_close_of_readout

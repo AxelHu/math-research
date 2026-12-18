@@ -317,3 +317,14 @@ for all nonnegative real times. Together with the earlier lower,
 continuity and equal-kernel results, this completes the rates lemma,
 not the paper's concentration, exchange, or final absolute-continuity
 theorem.
+
+The original renewal path now gives a canonical stopped-key filtration
+at successive blocks. The original fresh-tail law identifies its
+conditional expectation; exact finite-word adaptation and boundedness
+give an Azuma lower-tail estimate for the sum of the actual center-label
+entropies along that path, with any given uniform per-state lower
+expectation. The pathwise comparison for the full fixed-calendar grid,
+joint measurability of the sum, and its stability across a finite
+fixed-block matrix net are proved separately. This does not yet assert
+the full uniform-in-matrix calendar conclusion or the small-mass
+restriction of the paper's concentration lemma.
