@@ -96,6 +96,16 @@ Lean proves the upper local-dimension bound for those actual laws.
 The Fourier/geometric production of the absolutely continuous law
 and the model-specific conditional lower bound still remain.
 
+**Actual disintegration and its stopped-prefix bound.** Lean uses the
+regular conditional law on the coding space, identifies each eligible
+cylinder's conditional mass with the ratio of its pushforward density
+to the observation density, and transports an eventual bound from the
+original address law to almost every conditioned address. A finite
+partition argument verifies the manuscript's bound for the pushforward
+of each good address piece in the enlarged source ball. This works
+without injectivity of the coding map. The density and tail estimates
+that enter these results are still hypotheses.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator

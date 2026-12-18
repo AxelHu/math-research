@@ -102,3 +102,11 @@ run_cmd do
 
 #print axioms ConditionalPowers.ConditionalMixtures.ae_exact_on_part
 #print axioms ConditionalPowers.ConditionalMixtures.exactLocal_weighted_sum
+#print axioms ConditionalPowers.ConditionalKernel.map_restrict_eq_withDensity_condDistrib
+#print axioms ConditionalPowers.ConditionalKernel.condDistrib_density_formula
+#print axioms ConditionalPowers.ConditionalKernel.ae_condDistrib_of_address
+#print axioms ConditionalPowers.ConditionalKernel.ae_condDistrib_fibre
+#print axioms ConditionalPowers.ConditionalKernel.ae_condDistrib_eventually_good
+#print axioms ConditionalPowers.CylinderBall.mass_bound_of_cells
+#print axioms ConditionalPowers.CylinderDisintegration.goodAddresses_measurable
+#print axioms ConditionalPowers.CylinderDisintegration.ae_good_fibre_ball_bounds

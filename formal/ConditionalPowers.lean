@@ -1,4 +1,7 @@
 import ConditionalPowers.ConditionalMixtures
+import ConditionalPowers.ConditionalKernel
+import ConditionalPowers.CylinderBall
+import ConditionalPowers.CylinderDisintegration
 import ConditionalPowers.UpperConditional
 import ConditionalPowers.BoxFibreCounts
 import ConditionalPowers.ExactConditional
