@@ -15,3 +15,7 @@ import SemifieldMarkers.RectangularPencil
 import SemifieldMarkers.ElementaryEndgame
 import SemifieldMarkers.DirectionBounds
 import SemifieldMarkers.TraceCharacter
+import SemifieldMarkers.FilterReduction
+import SemifieldMarkers.PrimeChart
+import SemifieldMarkers.PencilMixing
+import SemifieldMarkers.ElementaryClosing

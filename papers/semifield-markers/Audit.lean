@@ -134,3 +134,9 @@ run_cmd do
 #print axioms SemifieldMarkers.TraceCharacter.trace_filter_character
 #print axioms SemifieldMarkers.TraceCharacter.affinePullback_degree
 #print axioms SemifieldMarkers.TraceCharacter.polynomial_pair_correlation
+#print axioms SemifieldMarkers.FilterReduction.reduce_trace_filter
+#print axioms SemifieldMarkers.PrimeChart.traceCoeffs_eval
+#print axioms SemifieldMarkers.PrimeChart.traceOnPrimeChart_degree
+#print axioms SemifieldMarkers.PrimeChart.traceOnPrimeChart_eval
+#print axioms SemifieldMarkers.PencilMixing.nontrivial_character_bounds
+#print axioms SemifieldMarkers.ElementaryEndgame.manuscript_elementary_eventually_positive
