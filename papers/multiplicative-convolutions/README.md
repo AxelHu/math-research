@@ -83,8 +83,13 @@ positive exponent and sufficiently large R, outside a measurable
 calendar set of probability at most a constant times a negative power
 of R, each arm's actual large Fourier spectrum has a cover by at most
 R to that exponent unit intervals. This applies simultaneously to the
-finite list of arms and does not claim the subsequent uniform row-space
-transversality or frequency-band estimates.
+finite list of arms. The uniform row-space estimate is verified for the
+actual Fréchet differential: a full-rank perpendicular restriction
+supplies a nonzero augmented minor, the finite analytic cofactor family
+controls all unit directions, and the fraction of inputs with distance
+at most u to the row space is bounded by a fixed positive power of u.
+The annular Fourier estimate and later frequency-band argument are
+not claimed here.
 
 From the repository root:
 
