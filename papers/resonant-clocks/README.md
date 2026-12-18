@@ -42,7 +42,16 @@ terminal tests, rank transfer, the connector and bridge identities,
 the energy inequality from a moving net, and the first-success
 involution and trial bound. The library imports the renewal,
 list and common-subspace estimates from the arithmetic products paper.
-The dimension theorems themselves are manuscript proofs.
+Lean now also verifies the resonance equivalence relation, the
+common clock for two commensurable finite lists, and synchronization
+of positive integral durations by repetitions. The product step is
+formalized for actual finite measures: if the factors are exact
+dimensional, their independent finite product has the sum of those
+local dimensions. For the scalar formula, the price minimum is
+indeed attained at the largest rank-zero kernel or at the whole
+space under the stated quotient monotonicity and rank hypotheses.
+Exact dimensionality and the price formula for the nonlinear image
+or the quotient factors remain manuscript proofs.
 
 From the repository root:
 

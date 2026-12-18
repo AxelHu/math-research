@@ -1,3 +1,6 @@
+import ResonantClocks.ProductDimension
+import ResonantClocks.Resonance
+import ResonantClocks.ScalarPrice
 import MultiplicativeConvolutions.Renewal
 import MultiplicativeConvolutions.List
 import MultiplicativeConvolutions.Focus
