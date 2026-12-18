@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 247 do throwError "unexpected count: {m}"
+  unless m == 255 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -285,3 +285,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ParametricFiniteInformation.measurable_finiteInformation
 #print axioms MultiplicativeConvolutions.ActualFiniteInformationMeasurable.measurable_calFiniteInformation
 #print axioms MultiplicativeConvolutions.CalendarExactInformationMeasurable.measurable_safeCalExactInfo
+#print axioms MultiplicativeConvolutions.CalendarInformationBounds.calExactInfo_band
+#print axioms MultiplicativeConvolutions.OriginalClockObservableMeans.haar_fresh_observable_mean
+#print axioms MultiplicativeConvolutions.ActualCalendarInformationComparison.realCalInfo_nonneg_le_exact
+#print axioms MultiplicativeConvolutions.ActualCalendarInformationComparison.original_calendar_information_grid_gap
+#print axioms MultiplicativeConvolutions.HaarExactCalendarInformation.steadyExactInformation_add
+#print axioms MultiplicativeConvolutions.RealGridAgreesDyadic.realCalInfo_binary_tendsto
+#print axioms MultiplicativeConvolutions.PhysicalGridInformationAverage.steadyGridInformation_le_exact
+#print axioms MultiplicativeConvolutions.PhysicalGridInformationAverage.steadyGridInformation_binary_tendsto
+#print axioms MultiplicativeConvolutions.HaarOriginalInformationGap.steadyEntropy_information_grid_gap
+#print axioms MultiplicativeConvolutions.OriginalHaarUpperEntropyRate.original_haar_upper_entropy_increment

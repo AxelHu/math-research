@@ -303,3 +303,17 @@ prefix alphabet, and the exact information on the bounded physical
 slope domain are jointly measurable in state and calendar. The
 remaining integration of this split against the invariant Haar state,
 the upper entropy increment, and the endpoint are not claimed here.
+
+The original entropy-rates lemma is now complete in Lean. The
+mean exact stopped information is additive under the actual joint
+calendar/fresh-state law and the original stationary Haar measure.
+A uniform finite prefix budget gives dominated convergence on the
+true binary depth sequence, as well as data processing for every real
+depth. The actual stationary finite-grid information differs from the
+fine-minus-fresh-tail entropy by at most a single shift cost. The
+lattice slope argument therefore gives the original upper increment
+\( \overline A_P(t+u)-\overline A_P(t) \leq uD(P)+|J|\log 5 \)
+for all nonnegative real times. Together with the earlier lower,
+continuity and equal-kernel results, this completes the rates lemma,
+not the paper's concentration, exchange, or final absolute-continuity
+theorem.
