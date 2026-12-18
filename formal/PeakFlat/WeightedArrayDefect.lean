@@ -19,11 +19,13 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   [MeasurableSpace W] [BorelSpace W]
 
-theorem actual_array_window_defect {I : Type*} [Fintype I]
+universe u
+
+theorem actual_array_window_defect_uniform
     (χ : 𝓢(W,ℂ))
     (hInner : ∀ u,‖u‖≤1 → χ u=1) (hOuter : ∀ u,2≤‖u‖ → χ u=0) (b : ℕ) :
     ∃ (n : ℕ) (C : ℝ), 0≤C ∧
-      ∀ (ν : Measure V) [IsProbabilityMeasure ν] (L : I→V→L[ℝ] W)
+      ∀ {I : Type u} [Fintype I] (ν : Measure V) [IsProbabilityMeasure ν] (L : I→V→L[ℝ] W)
         (A D t ρ R : ℝ) (m : ℕ),
       0≤A → (∀ᵐ x ∂ν,‖x‖≤A) → 0≤D → (∀ i,‖L i‖≤D) →
       0<t → t≤1 → 0<ρ → ρ≤1 → 1≤R →
@@ -36,7 +38,7 @@ theorem actual_array_window_defect {I : Type*} [Fintype I]
   obtain ⟨n,C,hC,hWin⟩ := weighted_compact_window_bound (V:=W) b
   obtain ⟨E,hE,hCut⟩ := cutoffDifference_derivatives_uniform χ n
   refine ⟨n,C*(2^n*E),by positivity,?_⟩
-  intro ν _ L A D t ρ R m hA hν hD hL ht ht₁ hρ hρ₁ hR hGood y
+  intro I _ ν _ L A D t ρ R m hA hν hD hL ht ht₁ hρ hρ₁ hR hGood y
   classical
   let μ := arrayLaw ν L
   let F (ξ : W) := cutoffDifference χ R ρ ξ*fourier μ ξ
@@ -119,5 +121,23 @@ theorem actual_array_window_defect {I : Type*} [Fintype I]
   exact (hWin f B _ hB₁ (by positivity) (hSupp.trans inter_subset_right) hFD y).trans_eq
     (by dsimp [P,K,B]; ring)
 
+theorem actual_array_window_defect {I : Type*} [Fintype I]
+    (χ : 𝓢(W,ℂ))
+    (hInner : ∀ u,‖u‖≤1 → χ u=1) (hOuter : ∀ u,2≤‖u‖ → χ u=0) (b : ℕ) :
+    ∃ (n : ℕ) (C : ℝ), 0≤C ∧
+      ∀ (ν : Measure V) [IsProbabilityMeasure ν] (L : I→V→L[ℝ] W)
+        (A D t ρ R : ℝ) (m : ℕ),
+      0≤A → (∀ᵐ x ∂ν,‖x‖≤A) → 0≤D → (∀ i,‖L i‖≤D) →
+      0<t → t≤1 → 0<ρ → ρ≤1 → 1≤R →
+      (∀ ξ, R≤‖ξ‖ → ‖ξ‖≤2*R/ρ →
+        ∃ G : Finset I, m≤G.card ∧ ∀ i∈G,‖fourier ν ((L i).adjoint ξ)‖≤t) →
+      ∀ y,(1+‖y‖)^b*
+        ‖band (fun ξ=>dilatedCutoff χ R (ρ • ξ)) (arrayLaw ν L) y-
+          band (dilatedCutoff χ R) (arrayLaw ν L) y‖ ≤
+        C*(2*R/ρ)^n*(1+2*Real.pi*(D*A)/t*Fintype.card I)^n*t^m := by
+  obtain ⟨n,C,hC,H⟩ := actual_array_window_defect_uniform (V:=V) χ hInner hOuter b
+  exact ⟨n,C,hC,H (I:=I)⟩
+
+#print axioms actual_array_window_defect_uniform
 #print axioms actual_array_window_defect
 end PeakFlat.WeightedArrayDefect

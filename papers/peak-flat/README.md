@@ -145,8 +145,21 @@ analytic estimates (central lower bound, uniform upper bound, weighted
 defect, and spatial kernel bounds) imply an all-scale upper bound
 whose exponent loss is linear in the defect and whose prefactor has
 no inverse defect loss. Adjacent scales are explicitly controlled.
-The uniform specialization to the paper's exact block family and
-its prescribed exponential rate is still separate from this iteration.
+**Exact annulus block count and exponential rate.** For each list
+of discarded blocks of cardinality below b, the residual sum of norms
+has a strictly positive minimum on the unit sphere. Finitely many
+such minima give the same cutoff for all lists, so every copy has at
+least b large blocks, not only an unspecified positive fraction. For
+the difference projection the adjoint blocks sum to zero, so joint
+injectivity gives b at least 2. The true limsup definition controls
+every sufficiently large frequency, and the product phase therefore
+retains b*m factors below a stricter threshold. The differentiated
+window error then has the prescribed t^(b*m) rate: the derivative and
+support constants are uniform in the finite index type and the
+polynomial loss is absorbed at a slightly larger rate. Composing the
+first-stopped scaled-isometry factors and removing the common scale
+also preserves the allowed ratio interval. A final uniform assembly
+of the analytic estimates for the complete array family is separate.
 The small-ball estimate itself, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 

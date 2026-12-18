@@ -1,3 +1,6 @@
+import PeakFlat.ExponentialStrongDefect
+import PeakFlat.DifferenceBlockCounts
+import PeakFlat.ScaledSimilarityClosure
 import PeakFlat.ActualPrefixCap
 import PeakFlat.ActualWindowBound
 import PeakFlat.ActualArrayRecursion
