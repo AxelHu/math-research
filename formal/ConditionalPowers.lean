@@ -112,6 +112,17 @@ import ConditionalPowers.EntropyFromLabels
 import ConditionalPowers.MeasureLabelEntropy
 import ConditionalPowers.LabelSurprise
 import ConditionalPowers.StoppedWordMass
+import ConditionalPowers.FinalCellConditioning
+import ConditionalPowers.HistoryBlockKernel
+import ConditionalPowers.TerminalCellPotential
+import ConditionalPowers.ConditionalCenters
+import ConditionalPowers.ProductHistory
+import ConditionalPowers.DeficiencyBudget
+import ConditionalPowers.RetainedCopies
+import ConditionalPowers.HistoryMean
+import ConditionalPowers.FiniteGaussianSum
+import ConditionalPowers.ConditionedVarianceBlock
+import ConditionalPowers.ActualProductStep
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

@@ -327,6 +327,24 @@ expected information and the prescribed history-dependent geometry.
 It does not supply the dimension-to-entropy lower bound for the
 full product clocks or the final theorem.
 
+**Conditioned history laws.** The [terminal-cell potential](../../formal/ConditionalPowers/TerminalCellPotential.lean)
+is built by following the original finite transition kernel. It yields
+the exact conditional transitions and the true final-cell weighting
+of missed deficient witnesses. [Conditional centers](../../formal/ConditionalPowers/HistoryMean.lean)
+come from the actual terminal expectation, and the
+[block variance](../../formal/ConditionalPowers/ConditionedVarianceBlock.lean)
+subtracts the real terminal residual variance. The
+[product history](../../formal/ConditionalPowers/ProductHistory.lean)
+transitions are those of the independently conditioned copies; the
+[Gaussian step](../../formal/ConditionalPowers/ActualProductStep.lean)
+is an exact bound on their next-block Gaussian potential in the
+coordinates used by the backward iteration. The
+[retained convolution](../../formal/ConditionalPowers/RetainedCopies.lean)
+counts only tuples whose original copies were all retained and does
+not renormalize them. These statements still take the geometric
+spread/cap inputs at the stopped nodes; they do not claim the complete
+source-specific conditional convolution estimate.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
