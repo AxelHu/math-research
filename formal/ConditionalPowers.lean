@@ -103,6 +103,15 @@ import ConditionalPowers.ActualCopyCaps
 import ConditionalPowers.ActualCopyTest
 import ConditionalPowers.CopyCutoffChoice
 import ConditionalPowers.OffsetRates
+import ConditionalPowers.PredictableHoeffding
+import ConditionalPowers.PredictableNetCap
+import ConditionalPowers.HistoryRestriction
+import ConditionalPowers.LabelNetGeometry
+import ConditionalPowers.SimultaneousFiniteCap
+import ConditionalPowers.EntropyFromLabels
+import ConditionalPowers.MeasureLabelEntropy
+import ConditionalPowers.LabelSurprise
+import ConditionalPowers.StoppedWordMass
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

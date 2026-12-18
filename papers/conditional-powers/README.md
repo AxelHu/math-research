@@ -308,6 +308,25 @@ verify how these retained bounds are combined. The connection to the
 specific stopped laws and the final uniform convolution cap does not
 follow merely from these generic conditional block results.
 
+**The simultaneous label cap.** On the genuine (not necessarily
+atomic) input law, [measured grid-label entropy](../../formal/ConditionalPowers/MeasureLabelEntropy.lean)
+changes by at most the logarithm of the allowed window size under
+bounded label coupling. The [original child distribution](../../formal/ConditionalPowers/LabelSurprise.lean)
+has the corresponding expected surprise and a uniform bounded
+surprise when each possible child mass has a positive lower bound.
+The [ordinary word laws](../../formal/ConditionalPowers/StoppedWordMass.lean)
+have exact product weights at a threshold prefix and bounded
+duration overshoot. The [grid geometry](../../formal/ConditionalPowers/LabelNetGeometry.lean)
+bounds the number of permitted next labels with the past subtracted
+using the original map, prior to evaluating the label at the net map.
+[The finite simultaneous cap](../../formal/ConditionalPowers/SimultaneousFiniteCap.lean)
+deletes one exponentially small part for all net maps, then bounds
+the mass hitting a prescribed target without charging for the number
+of targets. It assumes the uniform lower bound on each block's
+expected information and the prescribed history-dependent geometry.
+It does not supply the dimension-to-entropy lower bound for the
+full product clocks or the final theorem.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
