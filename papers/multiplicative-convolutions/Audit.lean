@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 237 do throwError "unexpected count: {m}"
+  unless m == 247 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -275,3 +275,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ExactPrefixChainRule.exact_labelEntropy_chain
 #print axioms MultiplicativeConvolutions.ObservationEntropyTransport.labelEntropy_pullback
 #print axioms MultiplicativeConvolutions.DyadicLatticeEntropyUpper.dyadic_entropy_upper_increment
+#print axioms MultiplicativeConvolutions.ObservationEntropyAE.labelEntropy_congr_ae
+#print axioms MultiplicativeConvolutions.IndependentExactPrefixEntropy.independent_exact_prefix
+#print axioms MultiplicativeConvolutions.AffineExactPrefixInformation.affine_exact_prefix_information
+#print axioms MultiplicativeConvolutions.ExactInformationLabelEncoding.labelInformation_comp_injective
+#print axioms MultiplicativeConvolutions.FirstCutComposition.calCut_add
+#print axioms MultiplicativeConvolutions.ConcatenatedStoppedLabels.splitWord_injective
+#print axioms MultiplicativeConvolutions.ActualCalendarInformationAdditivity.actual_calendar_information_add
+#print axioms MultiplicativeConvolutions.ParametricFiniteInformation.measurable_finiteInformation
+#print axioms MultiplicativeConvolutions.ActualFiniteInformationMeasurable.measurable_calFiniteInformation
+#print axioms MultiplicativeConvolutions.CalendarExactInformationMeasurable.measurable_safeCalExactInfo

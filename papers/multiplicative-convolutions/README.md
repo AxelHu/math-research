@@ -292,3 +292,14 @@ requires approximation only on a dyadic time mesh, not arbitrary
 nonnested grid convergence. Application of these results to the
 averaged original stopped information and the endpoint remains open
 in the formalization.
+
+For the original Bernoulli clock, the exact information of a longer
+stopped word now splits into that of the shorter word and the exact
+information of the new word under the original fresh suffix posterior.
+The split uses the actual count of clock letters in each coordinate
+and the almost-sure affine identity on the full calendar posterior.
+Both the finite-grid information, despite its calendar-dependent
+prefix alphabet, and the exact information on the bounded physical
+slope domain are jointly measurable in state and calendar. The
+remaining integration of this split against the invariant Haar state,
+the upper entropy increment, and the endpoint are not claimed here.
