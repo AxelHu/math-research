@@ -88,8 +88,13 @@ actual Fréchet differential: a full-rank perpendicular restriction
 supplies a nonzero augmented minor, the finite analytic cofactor family
 controls all unit directions, and the fraction of inputs with distance
 at most u to the row space is bounded by a fixed positive power of u.
-The annular Fourier estimate and later frequency-band argument are
-not claimed here.
+The next annular Fourier estimate is also verified: the actual independent
+sparse-arm transform factors, its joint input/calendar bad event is
+measurable, and outside an event of power-small probability the actual
+differential and any uniformly invertible state have power Fourier
+decay uniformly on the tested annulus. This is the annular estimate,
+not the entropy input, affine-law disintegration, or summation of
+localized frequency bands.
 
 From the repository root:
 

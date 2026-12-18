@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 80 do throwError "unexpected count: {m}"
+  unless m == 88 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -127,3 +127,12 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ActualDifferentialRows.differentialMatrix_analytic
 #print axioms MultiplicativeConvolutions.ActualDifferentialRows.differentialMatrix_mulVec
 #print axioms MultiplicativeConvolutions.DifferentialTransversality.differential_row_distance_sublevel
+#print axioms MultiplicativeConvolutions.SparseFourierBoxes.productSparseFourier_factor
+#print axioms MultiplicativeConvolutions.SparseFourierBoxes.product_sparse_boxes
+#print axioms MultiplicativeConvolutions.RowTubeBoxUnion.box_union_row_tubes
+#print axioms MultiplicativeConvolutions.SlicedAnnularFourier.annular_slice_bound
+#print axioms MultiplicativeConvolutions.CompactDifferentialBounds.compact_vecMul_bounds
+#print axioms MultiplicativeConvolutions.CalendarFourierContinuity.continuous_product_calendar_fourier
+#print axioms MultiplicativeConvolutions.ProbabilityBadSlices.product_probability_bad_slices
+#print axioms MultiplicativeConvolutions.AnnularEventMeasurability.measurable_annularEvent
+#print axioms MultiplicativeConvolutions.AnnularFourierEndpoint.annular_sparse_fourier_decay
