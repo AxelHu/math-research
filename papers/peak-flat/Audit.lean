@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 119 do throwError "unexpected count: {m}"
+  unless m == 128 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -211,3 +211,14 @@ run_cmd do
 #print axioms PeakFlat.NormalizedLowerSpectrum.centered_ifs_actual_spectrum_coefficient_from_peaks
 #print axioms PeakFlat.BlockSandwichRank.scalar_from_one_probe
 #print axioms PeakFlat.LabeledPhaseTransfer.products_difference
+
+#print axioms PeakFlat.PaddedPhaseGauge.genuine_edge_exponential_localization
+#print axioms PeakFlat.IntegerPhaseTails.omitted_phase_product_error
+#print axioms PeakFlat.CrossBlockPhaseTails.left_cross_tail
+#print axioms PeakFlat.CrossBlockPhaseTails.right_cross_tail
+#print axioms PeakFlat.PrimitiveMixingOperator.primitive_power_rank_one
+#print axioms PeakFlat.LocalizedBlockRankOne.localized_block_near_rank_one
+#print axioms PeakFlat.MultipeakTransferBound.multipeak_block_operator_trim
+#print axioms PeakFlat.UniformMultipeakTrim.block_trim_geometric
+#print axioms PeakFlat.RankOneProductLower.near_rank_one_product_lower
+#print axioms PeakFlat.OperatorPackingSpectrum.geometric_peaks_from_rank_one_transfers

@@ -261,6 +261,20 @@ steps toward deriving rather than assuming this packing. No
 end-to-end claim for the paper or for the unit-cover and convolution
 dimension conclusions is made here.
 
+**Uniform phase-block control.** The padded gauge has exactly the
+edge-phase error at late positive ticks, agrees with the unnormalized
+phase at nonpositive ticks, and absorbs the finite transition interval
+into one geometric constant. A positive stochastic power now also
+gives a quantitative operator bound to the stationary rank-one
+projection. Removing external peaks and trimming the own peak in a
+padded finite block has a geometric cost independent of block length
+and of how many separated peaks have been selected. Rank-one block
+deviations are converted through the cone estimate into the actual
+subset-sum peak lower bound whenever the Fourier values are represented
+by those block transfers. The probability/address representation and
+the construction of the infinite final interval remain to be supplied
+for the actual localized peak argument.
+
 From the repository root:
 
 ```sh

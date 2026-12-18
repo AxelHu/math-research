@@ -1,3 +1,8 @@
+import PeakFlat.PrimitiveMixingOperator
+import PeakFlat.LocalizedBlockRankOne
+import PeakFlat.OperatorPackingSpectrum
+import PeakFlat.UniformMultipeakTrim
+import PeakFlat.PaddedPhaseGauge
 import PeakFlat.NormalizedLowerSpectrum
 import PeakFlat.BlockSandwichRank
 import PeakFlat.LabeledPhaseTransfer
