@@ -1,3 +1,6 @@
+import PeakFlat.FourierCollision
+import PeakFlat.ActualMoment
+import PeakFlat.FourierStrict
 import PeakFlat.Rates
 import PeakFlat.Moment
 import PeakFlat.Barrier

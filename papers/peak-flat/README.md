@@ -63,9 +63,20 @@ bound on the deficit even for the upper information dimension of
 each actual convolution power: it is at least a fixed positive
 constant times the extremal Fourier modulus to the power 2m.
 The bound follows from the stronger eventual mesh estimate and the
-definition of the extremal modulus as a limsup. The paper's global moment and
-concentration estimates, renewal/Pisot localization, and the full
-spectrum and maximum-cell limits are not claimed as proved here.
+definition of the extremal modulus as a limsup. [The strict Fourier
+gap](../../formal/PeakFlat/FourierStrict.lean) proves, for a compact
+affinely spanning self-similar law, that this limsup is strictly below
+one and each nonzero frequency has modulus below one.
+
+The [collision law](../../formal/PeakFlat/FourierCollision.lean) is
+the genuine difference of two independent copies of the actual
+convolution power. Its Fourier transform is precisely the corresponding
+even Fourier moment. The low-pass test then bounds the [actual
+Lebesgue moments and large-value spectrum](../../formal/PeakFlat/ActualMoment.lean)
+from a collision small-ball estimate, with a comparison constant
+independent of convolution order. The small-ball estimate itself,
+renewal/Pisot localization, and the full spectrum and maximum-cell
+limits are not claimed as proved here.
 
 From the repository root:
 
