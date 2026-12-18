@@ -277,3 +277,18 @@ sigma-algebra, with almost-sure convergence of the corresponding
 conditional expectations. Additivity and approximation of the original
 exact prefix information, the upper increment, and the main theorem
 are not claimed here.
+
+Conditional entropy and information of a finite stopped label are now
+defined for exact vector observations. The original finite-grid
+information agrees with this definition, including zero-probability
+labels. Conditional Jensen proves data processing for every
+measurable quantization; on bounded observations, the actual nested
+finite dyadic grids converge to the exact information. The exact
+conditional entropy chain rule is verified by passing both the usual
+grid and the grid joined with the shorter prefix to their limiting
+sigma-algebras, and measurable pushforwards transport exact entropy
+without needing a finite target. A separate upper-increment argument
+requires approximation only on a dyadic time mesh, not arbitrary
+nonnested grid convergence. Application of these results to the
+averaged original stopped information and the endpoint remains open
+in the formalization.

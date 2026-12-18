@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 231 do throwError "unexpected count: {m}"
+  unless m == 237 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -264,3 +264,14 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CompactFamilyOriginalEntropyLower.uniform_lower_increment_original_compact
 #print axioms MultiplicativeConvolutions.CompactFamilyOriginalEntropyLower.uniform_rate_original_compact
 #print axioms MultiplicativeConvolutions.DyadicObservationFiltration.dyadic_conditional_expectation_tendsto
+#print axioms MultiplicativeConvolutions.ExactObservationEntropy.labelEntropy_antitone
+#print axioms MultiplicativeConvolutions.ExactObservationEntropy.labelInformation_nonneg
+#print axioms MultiplicativeConvolutions.ExactObservationEntropy.filtration_labelEntropy_tendsto
+#print axioms MultiplicativeConvolutions.ExactObservationEntropy.dyadic_labelInformation_tendsto
+#print axioms MultiplicativeConvolutions.FiniteExactEntropyAgreement.labelInformation_finiteLabel_eq
+#print axioms MultiplicativeConvolutions.DyadicFiniteInformation.dyadic_finiteInformation_tendsto
+#print axioms MultiplicativeConvolutions.DyadicFiniteInformation.quantization_information_le_exact
+#print axioms MultiplicativeConvolutions.ExactPrefixChainRule.finite_labelEntropy_chain
+#print axioms MultiplicativeConvolutions.ExactPrefixChainRule.exact_labelEntropy_chain
+#print axioms MultiplicativeConvolutions.ObservationEntropyTransport.labelEntropy_pullback
+#print axioms MultiplicativeConvolutions.DyadicLatticeEntropyUpper.dyadic_entropy_upper_increment
