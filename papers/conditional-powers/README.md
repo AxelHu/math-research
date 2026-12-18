@@ -165,7 +165,14 @@ combines both ball caps on the same powered amplitude. The
 identifies the Gaussian dimensional factor and fixed cutoff and decay
 ratios; the source and target powers multiply to the expected
 `M^(η−α)`, with a separate arbitrary-order exterior error. This
-does not establish the caps uniformly for the conditional model. The full
+does not establish the caps uniformly for the conditional model.
+Given those caps at their stated scales, the
+[uniform band estimate](../../formal/ConditionalPowers/UniformScale.lean)
+now bounds the high moment by a finite `D M^(η−α) + T M^(-k)`.
+Both coefficients are chosen before the scale, law, amplitude,
+support tuple and exponents; they depend only on the fixed cap
+constants, cutoff radius and Schwartz kernel. A sufficiently large
+constant physical cap multiplier is always available. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 

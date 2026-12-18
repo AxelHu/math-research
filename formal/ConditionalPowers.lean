@@ -22,6 +22,7 @@ import ConditionalPowers.GaussianAtomic
 import ConditionalPowers.GaussianCap
 import ConditionalPowers.BothCaps
 import ConditionalPowers.ScaleConstants
+import ConditionalPowers.UniformScale
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

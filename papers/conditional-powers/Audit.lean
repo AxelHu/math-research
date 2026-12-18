@@ -171,3 +171,12 @@ run_cmd do
 #print axioms ConditionalPowers.ScaleConstants.source_rate_power
 #print axioms ConditionalPowers.ScaleConstants.combined_rate_power
 #print axioms ConditionalPowers.ScaleConstants.exterior_power_rescaling
+
+#print axioms ConditionalPowers.SchwartzEnvelope.targetKernel_of_envelope
+#print axioms ConditionalPowers.TargetBand.target_integral_of_envelope
+#print axioms ConditionalPowers.TargetBand.target_rapid_tail_of_envelope
+#print axioms ConditionalPowers.BothCaps.target_power_fixed_envelope
+#print axioms ConditionalPowers.UniformScale.scaled_sourceBudget
+#print axioms ConditionalPowers.UniformScale.joint_budgets_scale
+#print axioms ConditionalPowers.UniformScale.transverse_uniform_band
+#print axioms ConditionalPowers.UniformScale.exists_source_shell_ratio

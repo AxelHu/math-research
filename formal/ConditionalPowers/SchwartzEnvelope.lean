@@ -42,14 +42,11 @@ theorem polynomial_dyadic {C : ℝ} (hC : 0≤C) (N n : ℕ) {z : V} (hN : (2:�
 
 /-- A uniform mass cap at radius one bounds the full shifted
 Schwartz-kernel integral, at every frequency center. -/
-theorem targetKernel_unit_cap (g : SchwartzMap V ℂ) (ω : Measure V) (A : ℝ≥0∞)
-    (hA : ∀ y, ω (closedBall y 1) ≤ A) (N : ℕ) :
-    ∃ C : ℝ, 0≤C ∧ (∀ z : V, ‖g z‖ ≤ C/(1+‖z‖)^N) ∧
-      ∀ y : V, (∫⁻ x, ‖g (x-y)‖ₑ ∂ω) ≤
+theorem targetKernel_of_envelope (g : SchwartzMap V ℂ) (ω : Measure V) (A : ℝ≥0∞)
+    (hA : ∀ y, ω (closedBall y 1) ≤ A) (N : ℕ) {C : ℝ} (hC : 0≤C)
+    (h : ∀ z : V, ‖g z‖ ≤ C/(1+‖z‖)^N) (y : V) : (∫⁻ x, ‖g (x-y)‖ₑ ∂ω) ≤
         ENNReal.ofReal (C*(2:ℝ)^N) * (ENNReal.ofReal (3^Module.finrank ℝ V)*A) *
         (1-ENNReal.ofReal (((2:ℝ)^N)⁻¹)*ENNReal.ofReal (2^Module.finrank ℝ V))⁻¹ := by
-  obtain ⟨C,hC,h⟩ := schwartz_envelope g N
-  refine ⟨C,hC,h,fun y => ?_⟩
   apply lintegral_kernel_shell ω (fun x => ‖g (x-y)‖ₑ) y (r:=1) zero_lt_one
   · simpa only [NNReal.coe_one] using dyadic_cap ω (r:=(1:ℝ≥0)) zero_lt_one A hA y
   · intro x
@@ -64,6 +61,17 @@ theorem targetKernel_unit_cap (g : SchwartzMap V ℂ) (ω : Measure V) (A : ℝ�
     apply ENNReal.ofReal_le_ofReal
     refine (h (x-y)).trans (polynomial_dyadic hC N n ?_)
     exact lt_of_not_ge fun hw => hx (mem_closedBall.mpr (by simpa [dist_eq_norm] using hw))
+
+/-- A uniform mass cap at radius one bounds the full shifted
+Schwartz-kernel integral, at every frequency center. -/
+theorem targetKernel_unit_cap (g : SchwartzMap V ℂ) (ω : Measure V) (A : ℝ≥0∞)
+    (hA : ∀ y, ω (closedBall y 1) ≤ A) (N : ℕ) :
+    ∃ C : ℝ, 0≤C ∧ (∀ z : V, ‖g z‖ ≤ C/(1+‖z‖)^N) ∧
+      ∀ y : V, (∫⁻ x, ‖g (x-y)‖ₑ ∂ω) ≤
+        ENNReal.ofReal (C*(2:ℝ)^N) * (ENNReal.ofReal (3^Module.finrank ℝ V)*A) *
+        (1-ENNReal.ofReal (((2:ℝ)^N)⁻¹)*ENNReal.ofReal (2^Module.finrank ℝ V))⁻¹ := by
+  obtain ⟨C,hC,h⟩ := schwartz_envelope g N
+  exact ⟨C,hC,h,targetKernel_of_envelope g ω A hA N hC h⟩
 
 omit [FiniteDimensional ℝ V] [BorelSpace V] in
 /-- Outside a doubled frequency-support ball, every translated
