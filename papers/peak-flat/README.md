@@ -342,6 +342,21 @@ coefficients from the represented discrete group and the positive
 periodic edge approximation. The Rapaport reduction and completed
 P.V. traces needed to supply those inputs remain separate.
 
+**The actual integer lags and trace interface.** A contracting
+letter has a fixed point. Translating to that origin makes its
+offset zero, and a genuine central positive power is a neutral
+return word. Comparing the two placements of this word in the
+actual Fourier recurrence proves square summability of the true
+nearest-integer lag errors. Rationally completed traces with
+geometric error then give a single uniform periodic phase
+approximation for the whole finite clock. Fourier translation
+preserves the peak height and normalized gauge values; on positive
+clock edges it preserves the exact phase ratios, so the gauge can
+be transported back to the original centered coordinates. The
+volume and cover endpoints now need only the represented discrete
+reduction and the arithmetic production of those completed traces.
+This does not formalize Rapaport's reduction or Theorem 5.7.
+
 From the repository root:
 
 ```sh

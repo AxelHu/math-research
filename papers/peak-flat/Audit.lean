@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 165 do throwError "unexpected count: {m}"
+  unless m == 173 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -263,3 +263,14 @@ run_cmd do
 #print axioms PeakFlat.ActualLocalizedGauge.actual_localized_gauge_of_periodic_edges
 #print axioms PeakFlat.LocalizedDiscreteClock.localized_clock_of_discrete_periodic_edges
 #print axioms PeakFlat.DiscreteClockSpectrum.volume_and_cover_from_discrete_periodic_edges
+
+#print axioms PeakFlat.ActualNeutralClockLag.central_neutral_clock_word
+#print axioms PeakFlat.ActualNeutralClockLag.square_summable_genuine_neutral_lags
+#print axioms PeakFlat.PeriodicEdgesFromTraces.actual_periodic_edges_of_trace_certificates
+#print axioms PeakFlat.DiscreteClockTraceInput.genuine_periodic_edges_of_discrete_trace_input
+#print axioms PeakFlat.FourierGaugeTranslation.translate_similarity_measure
+#print axioms PeakFlat.FourierGaugeTranslation.local_positive_edge_translate
+#print axioms PeakFlat.RecoverLocalizedGauge.recover_localized_edge_gauge
+#print axioms PeakFlat.ContractingAnchor.affine_fixed_point_of_adjoint_contraction
+#print axioms PeakFlat.LocalizedDiscreteTraces.localized_clock_of_discrete_traces
+#print axioms PeakFlat.DiscreteTraceSpectrum.volume_and_cover_from_discrete_traces
