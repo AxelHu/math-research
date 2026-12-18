@@ -1,3 +1,7 @@
+import PeakFlat.FourierQuadratic
+import PeakFlat.ActualArray
+import PeakFlat.CenteredTaylor
+import PeakFlat.CenteredLaw
 import PeakFlat.FourierCollision
 import PeakFlat.ActualMoment
 import PeakFlat.FourierStrict

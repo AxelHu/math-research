@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 26 do throwError "unexpected count: {m}"
+  unless m == 30 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -84,3 +84,9 @@ run_cmd do
 #print axioms PeakFlat.FourierCollision.fourier_even_collision
 #print axioms PeakFlat.ActualMoment.fourier_even_moment_collision_bound
 #print axioms PeakFlat.ActualMoment.fourier_large_spectrum_from_collision
+#print axioms PeakFlat.FourierQuadratic.actual_fourier_gaussian_near_origin
+#print axioms PeakFlat.ActualArray.arrayLaw_local_gaussian
+#print axioms PeakFlat.ActualArray.arrayLaw_exponential_annulus
+#print axioms PeakFlat.CenteredTaylor.actual_array_normalized_error
+#print axioms PeakFlat.CenteredLaw.centered_phase_mean_zero
+#print axioms PeakFlat.CenteredLaw.centered_modulus_same

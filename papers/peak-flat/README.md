@@ -74,7 +74,16 @@ convolution power. Its Fourier transform is precisely the corresponding
 even Fourier moment. The low-pass test then bounds the [actual
 Lebesgue moments and large-value spectrum](../../formal/PeakFlat/ActualMoment.lean)
 from a collision small-ball estimate, with a comparison constant
-independent of convolution order. The small-ball estimate itself,
+independent of convolution order. The [local Fourier estimates](../../formal/PeakFlat/FourierQuadratic.lean)
+prove a uniform positive difference covariance and a Gaussian modulus
+bound near the origin. For genuine [finite independent
+arrays](../../formal/PeakFlat/ActualArray.lean), the exact characteristic
+product gives both central Gaussian and compact-annulus exponential
+bounds. [Centering](../../formal/PeakFlat/CenteredLaw.lean) is performed
+on the actual law, and the [cubic Taylor
+estimate](../../formal/PeakFlat/CenteredTaylor.lean) yields an explicit
+matching-variance Gaussian approximation error of order 1/sqrt(N)
+under the normalized uniform bound. The small-ball estimate itself,
 renewal/Pisot localization, and the full spectrum and maximum-cell
 limits are not claimed as proved here.
 
