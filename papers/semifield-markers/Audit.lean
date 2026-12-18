@@ -105,3 +105,11 @@ run_cmd do
 #print axioms SemifieldMarkers.PencilDegrees.clear_homogeneous_cancellation
 #print axioms SemifieldMarkers.PositiveLoss.epsilon_bound
 #print axioms SemifieldMarkers.PositiveLoss.manuscript_eventually_positive
+#print axioms SemifieldMarkers.SquareMovement.zero_of_all_evaluations
+#print axioms SemifieldMarkers.SquareMovement.crossing_polynomial_eq
+#print axioms SemifieldMarkers.SquareMovement.square_homogeneous_movement
+#print axioms SemifieldMarkers.SquareMovement.square_matrix_movement
+#print axioms SemifieldMarkers.SquareMovement.line_degree_and_top
+#print axioms SemifieldMarkers.SquareMovement.affine_motion_from_top
+#print axioms SemifieldMarkers.SquareMovement.top_nonzero
+#print axioms SemifieldMarkers.SquareMovement.square_affine_movement
