@@ -40,9 +40,16 @@ nonzero subspace, a nonzero constant factor preserves absolute
 continuity, and a compact arithmetic product with a carried,
 absolutely continuous product law has positive volume. The scalar
 analytic absolute-continuity criterion is still a premise of this
-reduction, not an end-to-end result. The entropy and Fourier bounds
-and the approximation by suitable self-similar subsystems for the set
-version remain manuscript arguments.
+reduction, not an end-to-end result. For the set version, Lean also
+constructs small separated nets from a dimension lower bound, stops
+the original similarity addresses at controlled scales, and constructs
+the actual uniformly weighted subsystem law. Finite-prefix mass and
+separation give Frostman bounds at every sufficiently small scale, and
+the Bernoulli head–tail identity proves the exact stationary law.
+Lean uses these laws, or nonzero Dirac laws for dimension-zero factors,
+to derive the positive-length set conclusion from the measure theorem.
+The general measure theorem's analytic entropy and Fourier estimates
+still require the manuscript proof.
 
 From the repository root:
 

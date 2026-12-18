@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 10 do throwError "unexpected count: {m}"
+  unless m == 18 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -65,3 +65,11 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ProductObservation.positive_product_of_ac
 #print axioms MultiplicativeConvolutions.ProductObservation.reduce_scalar_criterion
 #print axioms MultiplicativeConvolutions.ProductObservation.drop_constant_factor
+
+#print axioms MultiplicativeConvolutions.SeparatedHausdorffNets.abundant_compact_separated_nets
+#print axioms MultiplicativeConvolutions.SeparatedSubsystemCylinders.separated_subsystem_of_net
+#print axioms MultiplicativeConvolutions.PrefixFrostmanMass.frostman_of_prefix_scales
+#print axioms MultiplicativeConvolutions.CompactSubsystemDimension.codedLaw_lower_dimension
+#print axioms MultiplicativeConvolutions.UniformSubsystemLaw.codedLaw_selfsimilar
+#print axioms MultiplicativeConvolutions.ApproximateBySeparatedSubsystem.separated_subsystem_near_dimH
+#print axioms MultiplicativeConvolutions.SetProductReduction.set_product_from_measure_theorem
