@@ -48,8 +48,14 @@ separation give Frostman bounds at every sufficiently small scale, and
 the Bernoulli head–tail identity proves the exact stationary law.
 Lean uses these laws, or nonzero Dirac laws for dimension-zero factors,
 to derive the positive-length set conclusion from the measure theorem.
-The general measure theorem's analytic entropy and Fourier estimates
-still require the manuscript proof.
+For the analytic sublevel estimate, Lean now verifies the uniform
+finite-order derivative lower bound on a compact family, the Taylor
+remainder along line segments, polynomial witnesses of uniform positive
+mass on products of infinite supports, their stability under signed
+diagonal changes and a higher-order error, and the power-law consequence
+of fixed-mass exclusions across finite disjoint partitions. The full
+stopped-calendar application and the general measure theorem's remaining
+analytic entropy and Fourier estimates still require the manuscript proof.
 
 From the repository root:
 
