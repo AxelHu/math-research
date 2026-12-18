@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 25 do throwError "unexpected count: {m}"
+  unless m == 26 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -99,3 +99,6 @@ run_cmd do
 #print axioms ConditionalPowers.MassPacking.cover_of_mass
 #print axioms ConditionalPowers.MassPacking.source_covers_of_exact
 #print axioms ConditionalPowers.UpperConditional.upper_conditional_of_exact_source
+
+#print axioms ConditionalPowers.ConditionalMixtures.ae_exact_on_part
+#print axioms ConditionalPowers.ConditionalMixtures.exactLocal_weighted_sum

@@ -1,3 +1,4 @@
+import ConditionalPowers.ConditionalMixtures
 import ConditionalPowers.UpperConditional
 import ConditionalPowers.BoxFibreCounts
 import ConditionalPowers.ExactConditional

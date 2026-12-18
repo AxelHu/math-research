@@ -34,6 +34,14 @@ For the integer sharpness examples see [null projections](../gaussian-pins/).
 
 ## Verification
 
+A finite countable mixture of finite exact-dimensional measures of the same
+dimension is now checked for actual ball local dimension, including arbitrary
+positive finite weights. This generalizes the local-dimension argument
+for countably many parts in Section 5 and verifies the conditional-mixture
+principle invoked explicitly in #159. The
+existence and lower dimension estimates for the paper’s conditional laws
+are not asserted by the mixture result.
+
 **Integrated slicing and the final dimension comparison.** The
 [independent slicing statements](SlicingStatement.lean) prove the entire
 upper Hausdorff dimension bound for almost every output of an arbitrary

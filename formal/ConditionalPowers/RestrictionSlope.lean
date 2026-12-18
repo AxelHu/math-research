@@ -43,7 +43,7 @@ private theorem restrict_comparison (ν : Measure X) [IsFiniteMeasure ν] (S : S
   simpa only [measureReal_def,ENNReal.toReal_mul,ENNReal.toReal_ofNat] using he
 
 omit [BorelSpace X] [SecondCountableTopology X] [HasBesicovitchCovering X] in
-private lemma lower_from_eventual_power (ν : Measure X) [IsFiniteMeasure ν]
+theorem lower_from_eventual_power (ν : Measure X) [IsFiniteMeasure ν]
     {z : X} (hz : z ∈ ν.support) {d : ℝ}
     (h : ∀ b<d, ∀ᶠ r : ℝ in 𝓝[>] 0, ν.real (ball z r)≤r^b) :
     ∀ b<d, ∀ᶠ r : ℝ in 𝓝[>] 0, b<localSlope ν z r := by
