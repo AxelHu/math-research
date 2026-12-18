@@ -132,6 +132,12 @@ import ConditionalPowers.CompactEntropyWindows
 import ConditionalPowers.ShiftedEntropy
 import ConditionalPowers.GridShiftLoss
 import ConditionalPowers.EntropyBlock
+import ConditionalPowers.EntropyObservations
+import ConditionalPowers.IndependentSuffix
+import ConditionalPowers.OrdinaryStop
+import ConditionalPowers.ProductClockStop
+import ConditionalPowers.BlockGridGeometry
+import ConditionalPowers.ClockComposition
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

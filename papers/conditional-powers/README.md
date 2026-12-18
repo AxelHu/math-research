@@ -383,6 +383,23 @@ overlap costs are inserted.
 The source-specific clock-state stationarity and uniform Cesaro inputs
 are separate and are not formalized here.
 
+**Actual product-clock entropy block.** The
+[independent suffix theorem](../../formal/ConditionalPowers/IndependentSuffix.lean)
+is an equality of the genuine infinite product measures, proved on finite
+measurable cylinders after fixing a disjoint prefix. Actual
+[ordinary stops](../../formal/ConditionalPowers/OrdinaryStop.lean) and
+[product stops](../../formal/ConditionalPowers/ProductClockStop.lean)
+read the shortest prefixes for real durations; their realized fibers are
+exactly those prefix cylinders. The [clock composition argument](../../formal/ConditionalPowers/ClockComposition.lean)
+also handles an interval already covered by an earlier residual delay.
+The [measured entropy inequality](../../formal/ConditionalPowers/EntropyObservations.lean)
+uses the probability of the actual prefix and the conditional tail law.
+The [physical grid block](../../formal/ConditionalPowers/BlockGridGeometry.lean)
+gives concrete windows for the two coarse ambiguities and the recovered
+tail; it assumes the displayed affine split and bounded prefix radius.
+This does not assert uniform convergence of the clock-state time
+averages or the complete product-clock entropy estimate.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
