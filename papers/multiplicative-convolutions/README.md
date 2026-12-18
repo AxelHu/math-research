@@ -34,8 +34,15 @@ bounded-list cost with adaptive states, shifted grids and involution
 steps, common-subspace finite decoding, the sparse coin and
 nearest-integer counting arguments, the absolute continuity implication
 from summable bands, and the rank accounting for weighted cuts.
-The entropy and Fourier estimates and the application to the two
-conjectures are manuscript proofs, not end-to-end Lean theorems.
+Lean now also applies the scalar analytic criterion to the arithmetic
+product map: its probes give the maximal-rank condition on every
+nonzero subspace, a nonzero constant factor preserves absolute
+continuity, and a compact arithmetic product with a carried,
+absolutely continuous product law has positive volume. The scalar
+analytic absolute-continuity criterion is still a premise of this
+reduction, not an end-to-end result. The entropy and Fourier bounds
+and the approximation by suitable self-similar subsystems for the set
+version remain manuscript arguments.
 
 From the repository root:
 

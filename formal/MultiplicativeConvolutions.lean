@@ -1,3 +1,4 @@
+import MultiplicativeConvolutions.ProductObservation
 import MultiplicativeConvolutions.Renewal
 import MultiplicativeConvolutions.List
 import MultiplicativeConvolutions.Exchange

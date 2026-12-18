@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 9 do throwError "unexpected count: {m}"
+  unless m == 10 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -58,3 +58,10 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ac_of_summable_bands
 #print axioms MultiplicativeConvolutions.rank_loss
 #print axioms MultiplicativeConvolutions.weighted_cut
+
+#print axioms MultiplicativeConvolutions.ProductObservation.derivative_probe
+#print axioms MultiplicativeConvolutions.ProductObservation.maximal_rank
+#print axioms MultiplicativeConvolutions.ProductObservation.analytic_observation
+#print axioms MultiplicativeConvolutions.ProductObservation.positive_product_of_ac
+#print axioms MultiplicativeConvolutions.ProductObservation.reduce_scalar_criterion
+#print axioms MultiplicativeConvolutions.ProductObservation.drop_constant_factor
