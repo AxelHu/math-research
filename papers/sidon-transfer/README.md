@@ -17,7 +17,7 @@ The proof follows the separated-shell construction in Section 2: choose separate
 
 **Corollary 1.3 (spacing of peaks)** is formalized in the same statement file. From the original lower bound at peaks of one source set and an eventual logarithmic step ratio bounded by `t+o(1)`, it gives an infinite Sidon subset of every nearly full target with lower exponent at least `β/(β+(1−β)t)`. The proof balances the counts supplied by the previous and next peaks at each intermediate real scale.
 
-Ruzsa’s construction used for the numerical lower bound `√2−1` and the separate RH-based metric prime theorem in Section 3 are not formalized here.
+Ruzsa’s construction used for the numerical lower bound `√2−1` is not formalized here. Section 3 now has a separate **conditional analytic-to-metric reduction** in [MetricStatement.lean](MetricStatement.lean). It checks almost-sure convergence of the actual integer-part prime count to its logarithmic main term as a ratio, assuming the stated summable mean-square errors on arbitrarily fine grids. The Borel–Cantelli step and passage to all sizes use no independence. It also checks the rounded-prime Sidon set, the at-most-one extra cutoff label, and the elementary lower bound for the logarithmic normalizer. The rounded-dilation theorem as stated in the paper is **not** proved from RH: the smooth explicit formula, uniform Fourier estimate, arbitrary-label mean-square bound and smooth-to-sharp approximation remain to be connected.
 
 From the repository root, with the pinned Mathlib cache:
 
@@ -27,5 +27,6 @@ lake env leanchecker --fresh SidonTransfer
 lake env lean -t0 -DwarningAsError=true papers/sidon-transfer/Statement.lean
 lake env lean -t0 -DwarningAsError=true papers/sidon-transfer/AffineStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/sidon-transfer/SpectrumStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/sidon-transfer/MetricStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/sidon-transfer/Audit.lean
 ~~~
