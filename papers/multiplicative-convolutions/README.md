@@ -225,3 +225,15 @@ convergence of the observation, and fine/coarse grids admit a uniform
 finite ambiguity bound even with different shifts and nonnested scales.
 The stopped conditional entropy-rate lemma and the final theorem are
 not claimed here.
+
+For an actual probability law with a finite consumed word and a
+product-distributed remaining path, Lean now proves the shifted-grid
+entropy increment after a stopped affine identity. The proof computes
+the marginals and conditional fiber entropies of the actual observations,
+handles zero-probability fibers, and derives fixed ambiguity constants
+for coarse/fine views and translations of a tail view. The geometric
+identity and the grid bounds may hold merely almost everywhere. A full
+calendar with positive realized letter priors is supported on its own
+letter fibers simultaneously, and all its actual coordinate cuts can
+be used in the exact split of the posterior. The application to the
+averaged entropy rate and the final theorem is still incomplete.

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 200 do throwError "unexpected count: {m}"
+  unless m == 207 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -227,3 +227,10 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ConditionalGridEntropy.measurable_mean_conditionalGridEntropy
 #print axioms MultiplicativeConvolutions.ShiftAveragedEntropyContinuity.shifted_entropy_tendsto
 #print axioms MultiplicativeConvolutions.CalendarInhomogeneousTails.prefix_tail_joint
+#print axioms MultiplicativeConvolutions.ActualObservationChain.actual_obs_entropy_three_labels
+#print axioms MultiplicativeConvolutions.CalendarStoppedPosteriorSplit.stopped_posterior_split
+#print axioms MultiplicativeConvolutions.CalendarPosteriorSupport.posterior_ae_realized_cuts
+#print axioms MultiplicativeConvolutions.IndependentObservationFibers.conditional_obsEntropy_tail
+#print axioms MultiplicativeConvolutions.ShiftedGridEntropySuperadditivity.shifted_grid_prefix_superadditivity
+#print axioms MultiplicativeConvolutions.ActualGridEntropyComparison.grid_shift_entropy_close
+#print axioms MultiplicativeConvolutions.StoppedAffineGridEntropy.affine_stopped_entropy_superadditivity
