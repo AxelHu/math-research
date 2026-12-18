@@ -130,3 +130,12 @@ run_cmd do
 #print axioms ConditionalPowers.TaylorSmoothing.smoothed_perturbation_le
 #print axioms ConditionalPowers.TaylorSmoothing.quadratic_linearization
 #print axioms ConditionalPowers.TaylorSmoothing.cylinder_taylor_smoothing
+#print axioms ConditionalPowers.QuadraticKernel.quadratic_integral
+#print axioms ConditionalPowers.QuadraticKernel.quadratic_integral_le_pair_energy
+#print axioms ConditionalPowers.MeasureOperator.kernel_l2_measure
+#print axioms ConditionalPowers.MeasureOperator.integral_pow_le_integral_pow_subprob
+#print axioms ConditionalPowers.MeasureOperator.kernel_l2_of_power_bound
+#print axioms ConditionalPowers.PowerExpansion.character_power
+#print axioms ConditionalPowers.PowerExpansion.norm_powerAmplitude_le
+#print axioms ConditionalPowers.PowerExpansion.merged_power_amplitude_bound
+#print axioms ConditionalPowers.FourierPowerEnergy.character_power_energy

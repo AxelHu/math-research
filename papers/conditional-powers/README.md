@@ -138,6 +138,17 @@ actual cylinder and its transfer through a band kernel with an L¹
 translation bound. This gives the smoothing loss appearing next to the
 linearized Fourier term; the latter estimate remains independent.
 
+**Transverse Fourier operator.** With a finite law of prefixes and
+the actual integrated target subprobability, Lean checks the
+large-amplitude truncation and the passage from high moments back to
+the L² estimate. Raising a weighted character amplitude to a power
+is verified on the actual independent tuples. The expansion and the
+quadratic integral produce the positive pair energy of the original
+unweighted probabilities, including when distinct tuples have equal
+positions. The analytic decay estimate for the majorant and the
+passage from the Lebesgue frequency bound to the Frostman target
+measure remain separate.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
