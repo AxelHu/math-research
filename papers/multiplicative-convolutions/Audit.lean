@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 190 do throwError "unexpected count: {m}"
+  unless m == 200 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -217,3 +217,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CompactClockObservableExtension.compact_observable_extension
 #print axioms MultiplicativeConvolutions.ClockCesaroAllObservables.uniform_all_continuous
 #print axioms MultiplicativeConvolutions.ShiftedGridBoundary.ae_shifted_floor_eventually_const
+#print axioms MultiplicativeConvolutions.CalendarConditionalPathLaw.posteriorKernel_all_prefixes
+#print axioms MultiplicativeConvolutions.CalendarPrefixMeasureUniqueness.posteriorKernel_eq_conditionalProduct
+#print axioms MultiplicativeConvolutions.FiniteGridObservationEntropy.measurable_parametric_obsEntropy
+#print axioms MultiplicativeConvolutions.ShiftedGridCoarseLists.coarse_list_given_fine_index
+#print axioms MultiplicativeConvolutions.MeasurableFiniteAlphabetProduct.measurable_infinitePi_finite_alphabet
+#print axioms MultiplicativeConvolutions.FiniteCalendarFiberKernel.atom_joint_mass
+#print axioms MultiplicativeConvolutions.IndependentCalendarPosterior.actual_product_condDistrib
+#print axioms MultiplicativeConvolutions.ConditionalGridEntropy.measurable_mean_conditionalGridEntropy
+#print axioms MultiplicativeConvolutions.ShiftAveragedEntropyContinuity.shifted_entropy_tendsto
+#print axioms MultiplicativeConvolutions.CalendarInhomogeneousTails.prefix_tail_joint

@@ -211,3 +211,17 @@ monotonicity and the coarse/fine/prefix conditional inequality with
 exactly two finite list-ambiguity costs, as well as almost sure
 stability away from shifted grid boundaries. Identification of the
 actual entropy rate and the main theorem remain unformalized here.
+
+The full-calendar posterior is now identified, almost everywhere, with
+the actual independent product of the realized letter-fiber laws. This is
+an equality of probability kernels on the entire infinite path space,
+not just a finite-calendar approximation; the proof disintegrates the
+joint label/letter law on every finite cylinder. Concrete inhomogeneous
+product laws split exactly into finite prefixes and infinite tails.
+The probability and entropy of actual finite shifted-grid observations
+are jointly measurable in the parameter and calendar. Averaged entropy
+over a product of atomless shifts converges under almost-sure pointwise
+convergence of the observation, and fine/coarse grids admit a uniform
+finite ambiguity bound even with different shifts and nonnested scales.
+The stopped conditional entropy-rate lemma and the final theorem are
+not claimed here.
