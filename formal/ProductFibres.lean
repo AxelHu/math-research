@@ -1,3 +1,4 @@
+import ProductFibres.GeneralNormRank
 import ProductFibres.NormalImmersion
 import ProductFibres.EuclideanNormalRank
 import ProductFibres.LocalRankKernel

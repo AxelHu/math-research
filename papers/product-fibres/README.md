@@ -95,11 +95,16 @@ diffeomorphism, contradicting the dual-normal lemma.
 For the Euclidean norm the normal map on a sphere is the scaled
 linear Riesz embedding of the immersed sphere patch, so Lean obtains
 the full independent-normal rank and dense-anchor witness in this
-case. The general smooth-norm step that obtains an immersed normal
-patch from its injectivity, and the bad-pin leaf certificates from
-the underlying measure, remain separate. Neither those inputs nor
-the paper's general absolute continuity theorem are asserted by this
-verification.
+case. For a smooth strictly convex norm, the actual derivative
+is the supporting functional by Hahn--Banach and differentiability;
+the resulting normal map on an injectively parametrized sphere patch
+is injective. A verified local constant-rank argument proves that any
+C¹ injection on an open finite-dimensional patch has injective
+differential somewhere. This yields the same independent-normal rank
+bound and dense-anchor Jacobian for the general strictly convex norm
+patch without assuming nonvanishing curvature. Producing bad-pin leaf
+certificates from the measure and proving the paper's general absolute
+continuity theorem remain separate.
 
 From the repository root:
 

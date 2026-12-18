@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 25 do throwError "unexpected count: {m}"
+  unless m == 28 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -111,3 +111,8 @@ run_cmd do
 
 #print axioms ProductFibres.NormalImmersion.immersed_normals_span_strictly_larger
 #print axioms ProductFibres.EuclideanNormalRank.euclidean_dense_anchors_from_immersed_patch
+
+#print axioms ProductFibres.ConstantRankFiber.not_injOn_of_constant_rank
+#print axioms ProductFibres.ImmersionFromInjective.injective_fderiv_somewhere_of_injOn
+#print axioms ProductFibres.GeneralNormRank.general_norm_patch_anchors
+#print axioms ProductFibres.GeneralNormRank.general_norm_dense_anchors
