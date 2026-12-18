@@ -417,3 +417,14 @@ both zero and negative coarse/projection floor cases. The compact family of
 transverse matrices and uniform row bound are explicit. The subsequent
 swap-detection and extra-precision propositions, and the main theorem, are
 not claimed here.
+
+The next step proves the original fixed-state, fixed-calendar jump
+estimate for arbitrary stopped-prefix self-couplings. Fine label agreement
+lifts to an actual nearly fixed displacement, while the average coarse bit
+information is bounded by the at-most-dimension number of bad diagonal
+shifts. The constant does not depend on the size of the stopped alphabet.
+The exact integer coarsening combines with the fair selector channel chain
+rule, so the conditional jump mass is bounded by the **actual shifted-prefix
+information increment**, not by a surrogate. The Haar-integrated jump
+estimate, maximal middle-prefix exchange, extra precision, and main theorem
+remain outside this PR.

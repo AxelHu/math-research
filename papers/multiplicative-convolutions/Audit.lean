@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 345 do throwError "unexpected count: {m}"
+  unless m == 361 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -402,3 +402,19 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.TransverseProjectionFamily.transverse_row_bound
 #print axioms MultiplicativeConvolutions.TransverseProjectionFamily.transverse_annihilates
 #print axioms MultiplicativeConvolutions.HaarUniformDisplacementExclusion.haar_uniform_displacement_exclusion
+#print axioms MultiplicativeConvolutions.CompactStrictReadout.exists_compact_transverse_readout_family
+#print axioms MultiplicativeConvolutions.FineDisplacementDetection.fine_displacement_remainder
+#print axioms MultiplicativeConvolutions.UniformJumpBitInformation.fairBitInformation_uniform_in_alphabet
+#print axioms MultiplicativeConvolutions.CoarseBitAgreement.actual_bit_information_le_shared_suffix_disagreement
+#print axioms MultiplicativeConvolutions.CoarseShiftInformation.coarse_shift_information_total
+#print axioms MultiplicativeConvolutions.SelectedPairJumpChain.weighted_pair_bit_increment
+#print axioms MultiplicativeConvolutions.GeneralIntegerShiftCoarsening.integer_aligned_grid_coarsening
+#print axioms MultiplicativeConvolutions.FairBitNesting.actual_fair_bit_nesting
+#print axioms MultiplicativeConvolutions.QuantitativeJumpBit.quantitative_jump_bit
+#print axioms MultiplicativeConvolutions.WeightedJumpChannel.weighted_jump_channel_bound
+#print axioms MultiplicativeConvolutions.ActualPrefixChannelLaw.prefix_information_eq_channel
+#print axioms MultiplicativeConvolutions.OriginalShiftedPrefixChannel.original_shifted_prefix_eq_channel
+#print axioms MultiplicativeConvolutions.JumpChannelOriginalGrids.actual_jump_channel_bound
+#print axioms MultiplicativeConvolutions.OriginalCalendarJumpInequality.original_calendar_jump_inequality
+#print axioms MultiplicativeConvolutions.AverageConditionalJumpProbability.conditional_jump_average_bound
+#print axioms MultiplicativeConvolutions.CommonPhysicalJumpWindow.choose_common_physical_jump_window
