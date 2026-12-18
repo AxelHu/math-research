@@ -57,6 +57,13 @@ import ConditionalPowers.ActualTorusSeries
 import ConditionalPowers.StoppedCellPhase
 import ConditionalPowers.IntegrateParameterModes
 import ConditionalPowers.ParameterAverage
+import ConditionalPowers.AffineModeBounds
+import ConditionalPowers.FinitePrefixModes
+import ConditionalPowers.ActualPrefixBand
+import ConditionalPowers.LocalizedBandAverage
+import ConditionalPowers.PullbackTransverse
+import ConditionalPowers.FiniteCellBand
+import ConditionalPowers.JointBandToPhysical
 import ConditionalPowers.TargetBand
 import ConditionalPowers.RapidTail
 import ConditionalPowers.SchwartzEnvelope

@@ -238,9 +238,26 @@ the original observed law wherever the cutoff is one. The [stopped cell](../../f
 is the actual pushforward of the nonrenormalized prefix law times
 the retained tail. Its exact split into common window, transverse and
 affine phases is verified, and the series can be integrated over the
-prefix law under a uniform summable envelope. The stopped-prefix
-flattening and global model-specific multiscale argument are not
-asserted here. The full
+prefix law under a uniform summable envelope. The
+[finite-prefix band bound](../../formal/ConditionalPowers/ActualPrefixBand.lean)
+applies this series to the original affine observations, pays the
+transverse operator constant only once, and produces the exact
+`M^(-β/2)` integrated squared energy on an arbitrary frequency
+subset of the bounding ball. The coefficient functions are measurable,
+bounded, and square-integrable under the actual finite frequency law.
+The [transverse pullback](../../formal/ConditionalPowers/PullbackTransverse.lean)
+obtains that operator estimate for a parameter pushforward with the
+two prescribed small-ball caps, allowing a unit-modulus prefix phase.
+The [physical average](../../formal/ConditionalPowers/LocalizedBandAverage.lean)
+uses the real measures and a compact Fourier cutoff supported in the
+chosen band, without imposing a transverse cap near zero frequency.
+The [finite cell kernel](../../formal/ConditionalPowers/FiniteCellBand.lean)
+identifies the actual cell characteristic-function modulus with the
+transverse sum. The [joint-to-physical passage](../../formal/ConditionalPowers/JointBandToPhysical.lean)
+then turns a joint frequency/parameter energy bound for any expression
+with that same modulus into the averaged smoothed norm estimate.
+The stopped-prefix flattening and global model-specific multiscale
+argument are not asserted here. The full
 conditional convolution, absolute-continuity and dimension theorems
 still require the rest of the band and multiscale arguments.
 
