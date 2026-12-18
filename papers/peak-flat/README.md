@@ -246,6 +246,21 @@ specified residual component. The actual extremal subsequence and
 its stopped Fourier mixture, the external Pisot trace classification,
 and full lower spectrum rates are not asserted by these results.
 
+**The actual lower volume exponent once the peak packing is available.**
+Geometric centers and the exact floor-rounded threshold give a
+binomial collection of separated sums. Thickening by the Lipschitz
+bound produces real volumes for the original Fourier normalization
+and strict threshold, and dividing its logarithm by log T yields
+the stated lower exponent with only the dimension-dependent linear
+loss. The leading normalized coefficient of both the liminf and
+limsup is then formalized for a centered compact similarity system
+*conditional on the subset-sum peak packing*. The upper collision
+side is proved from the original similarity data. The transfer
+operators and block sandwich estimates are proved separately as
+steps toward deriving rather than assuming this packing. No
+end-to-end claim for the paper or for the unit-cover and convolution
+dimension conclusions is made here.
+
 From the repository root:
 
 ```sh

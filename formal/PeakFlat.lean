@@ -1,3 +1,6 @@
+import PeakFlat.NormalizedLowerSpectrum
+import PeakFlat.BlockSandwichRank
+import PeakFlat.LabeledPhaseTransfer
 import PeakFlat.ClockCentralPower
 import PeakFlat.IdentifyRenewalLimit
 import PeakFlat.IntegerPeriodicTraceGauge
