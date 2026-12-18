@@ -13,3 +13,5 @@ import SemifieldMarkers.SquareMovement
 import SemifieldMarkers.FiniteDifferences
 import SemifieldMarkers.RectangularPencil
 import SemifieldMarkers.ElementaryEndgame
+import SemifieldMarkers.DirectionBounds
+import SemifieldMarkers.TraceCharacter

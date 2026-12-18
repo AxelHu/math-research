@@ -127,3 +127,10 @@ run_cmd do
 #print axioms SemifieldMarkers.ElementaryEndgame.eventually_positive_generic
 #print axioms SemifieldMarkers.ElementaryEndgame.eps_power
 #print axioms SemifieldMarkers.ElementaryEndgame.uniform_diffLoss
+#print axioms SemifieldMarkers.SquareMovement.affine_direction_witness
+#print axioms SemifieldMarkers.SquareMovement.affine_bad_partners
+#print axioms SemifieldMarkers.TraceCharacter.coordinates_of_character
+#print axioms SemifieldMarkers.TraceCharacter.actual_trace_surj
+#print axioms SemifieldMarkers.TraceCharacter.trace_filter_character
+#print axioms SemifieldMarkers.TraceCharacter.affinePullback_degree
+#print axioms SemifieldMarkers.TraceCharacter.polynomial_pair_correlation
