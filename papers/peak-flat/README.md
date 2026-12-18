@@ -133,7 +133,20 @@ envelope by a factor of 1/4 outside a fixed radius, and is bounded by a
 constant multiple of the envelope globally. Separately, the genuine
 array measure obeys the stopped affine recursion, giving the exact
 translation and radius of the new closed ball. The uniform iteration of
-this identity together with the signed-window estimate is separate.
+this identity is verified next.
+
+**All-scale small-ball iteration from the signed-window estimates.**
+The product prefix probabilities define one positive operator. On real
+parts of the signed windows it gives the dilated frequency cutoff; on
+closed-ball masses it gives the actual smaller-radius recursion.
+The weighted derivative bound makes the initial negative-part weight
+ratio finite. For a prefix-stable class of actual arrays, the remaining
+analytic estimates (central lower bound, uniform upper bound, weighted
+defect, and spatial kernel bounds) imply an all-scale upper bound
+whose exponent loss is linear in the defect and whose prefactor has
+no inverse defect loss. Adjacent scales are explicitly controlled.
+The uniform specialization to the paper's exact block family and
+its prescribed exponential rate is still separate from this iteration.
 The small-ball estimate itself, renewal/Pisot localization, and the full
 spectrum and maximum-cell limits are not claimed as proved here.
 

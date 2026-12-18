@@ -1,3 +1,5 @@
+import PeakFlat.ActualPrefixCap
+import PeakFlat.ActualWindowBound
 import PeakFlat.ActualArrayRecursion
 import PeakFlat.ActualArrayTail
 import PeakFlat.PolynomialBarrierTails

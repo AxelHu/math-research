@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 60 do throwError "unexpected count: {m}"
+  unless m == 67 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -127,3 +127,14 @@ run_cmd do
 #print axioms PeakFlat.PolynomialBarrierTails.exists_barrier_contraction
 #print axioms PeakFlat.ActualArrayRecursion.first_stopped_array_measure
 #print axioms PeakFlat.ActualArrayRecursion.first_stopped_smallBall
+
+#print axioms PeakFlat.DiscretePrefixIntegral.indexLaw_pi_integral
+#print axioms PeakFlat.FiniteShiftKernel.kernel_weight_bounds
+#print axioms PeakFlat.ActualStoppedIteration.actual_prefix_kernel_probability
+#print axioms PeakFlat.ActualStoppedIteration.actual_prefix_kernel_window
+#print axioms PeakFlat.ActualStoppedIteration.actual_prefix_shift_gaussian
+#print axioms PeakFlat.GeometricSmallBall.geometric_probability_barrier
+#print axioms PeakFlat.GeometricSmallBall.geometric_to_all_radii
+#print axioms PeakFlat.GeometricSmallBall.geometric_loss_linear_in_defect
+#print axioms PeakFlat.ActualPrefixCap.prefix_small_ball_from_actual_window
+#print axioms PeakFlat.ActualWindowBound.actual_band_weighted_bound
