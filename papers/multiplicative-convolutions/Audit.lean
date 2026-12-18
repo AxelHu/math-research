@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 61 do throwError "unexpected count: {m}"
+  unless m == 67 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -106,3 +106,9 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CalendarBlocksLaw.iid_blocks_of_disjoint_slots
 #print axioms MultiplicativeConvolutions.ActualSparseSpectrum.actual_sparse_spectrum_cover
 #print axioms MultiplicativeConvolutions.SparseUnitIntervalCover.fixed_radius_unit_intervals
+#print axioms MultiplicativeConvolutions.SparseAsymptoticBudget.bound_cover_budget_by_power
+#print axioms MultiplicativeConvolutions.OrderedSparseRepresentatives.count_nonselected
+#print axioms MultiplicativeConvolutions.OriginalCalendarEmptyGroups.original_calendar_empty_bound
+#print axioms MultiplicativeConvolutions.SingleArmSparseExceptional.sparse_cover_at_good_calendar
+#print axioms MultiplicativeConvolutions.SparseExceptionalLemma.sparse_exceptional_single_arm
+#print axioms MultiplicativeConvolutions.SparseExceptionalAllArms.sparse_exceptional_all_arms

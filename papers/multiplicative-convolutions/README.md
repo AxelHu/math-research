@@ -74,9 +74,14 @@ fair-coin transforms, the cosine loss of noninteger phases, and the
 large-spectrum cover with explicit counts and a fixed-radius-to-unit
 interval comparison. It verifies the actual signed contraction ratios
 and first and terminal bins, and the exponential empty-group tail for
-disjoint blocks of the original independent calendar. The final
-asymptotic choice of parameters and the uniform row-space transversality
-and frequency-band estimates still remain.
+disjoint blocks of the original independent calendar. The endpoint of
+the sparse exceptional-frequency lemma is now formalized: for any
+positive exponent and sufficiently large R, outside a measurable
+calendar set of probability at most a constant times a negative power
+of R, each arm's actual large Fourier spectrum has a cover by at most
+R to that exponent unit intervals. This applies simultaneously to the
+finite list of arms and does not claim the subsequent uniform row-space
+transversality or frequency-band estimates.
 
 From the repository root:
 
