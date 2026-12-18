@@ -114,7 +114,14 @@ followed by another cut reads exactly the same word as one combined
 cut. On every true product cylinder, the tail has the original product
 law with precisely the cylinder's mass. These give the signed Markov
 kernel semigroup and the paper's affine stopped-cylinder identity.
-Stationary Haar averaging, entropy rates and the main density theorem
+The Section 6 small-ball-to-Fourier-energy estimate is verified for
+an arbitrary finite law in finite-dimensional real inner-product
+space. A bound M on every radius-r ball controls Gaussian smoothing
+and the Fourier energy on the entire radius-A/r frequency ball by a
+finite constant times r to minus the dimension times M times the
+total mass. The proof uses an actual Gaussian Fourier inversion and
+the true difference distribution of two independent samples.
+Stationary Haar averaging, entropy rates, and the main density theorem
 are not claimed.
 
 From the repository root:
