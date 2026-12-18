@@ -157,3 +157,7 @@ run_cmd do
 #print axioms SemifieldMarkers.GraphAssembly.finite_linear_original_filter
 #print axioms SemifieldMarkers.GraphAssembly.eventually_scalarThreshold
 #print axioms SemifieldMarkers.GraphAssembly.positive_at_threshold
+#print axioms SemifieldMarkers.ThresholdExtras.eventually_movement_card
+#print axioms SemifieldMarkers.GraphUniform.scalarThreshold_mono
+#print axioms SemifieldMarkers.GraphUniform.eventually_ready
+#print axioms SemifieldMarkers.GraphUniform.main_positive

@@ -22,3 +22,5 @@ import SemifieldMarkers.ElementaryClosing
 import SemifieldMarkers.GeometricPencils
 import SemifieldMarkers.AffineCoordinates
 import SemifieldMarkers.GraphAssembly
+import SemifieldMarkers.ThresholdExtras
+import SemifieldMarkers.GraphUniform
