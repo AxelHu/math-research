@@ -484,9 +484,13 @@ uses reverse codes for source probabilities but multiplies rotations in
 the original chronological order. A separate [clock-window Fubini
 theorem](../../formal/ConditionalPowers/ClockAverageFubini.lean) interchanges
 averaging the actual observation over time and the initial state.
-The finite-word identity must still be matched to the actual transition
-kernel; the final uniform limit and its identification with the Haar
-average are not yet claimed. An auxiliary [compactness
+The [actual shortest-stop cylinder formula](../../formal/ConditionalPowers/ClockActualWordProbability.lean)
+now identifies the reversed-word source tests with the real stopping
+rule, including equalities and empty words. [Summing the cylinders](../../formal/ConditionalPowers/ClockActualTransport.lean)
+gives the same finite transports with no repeated codes. Therefore the
+[actual transition kernel preserves the normalized Haar survival law](../../formal/ConditionalPowers/ClockInvariantKernel.lean)
+as a probability-measure identity. Uniform convergence of the time
+averages and the limiting observer formula are not yet claimed. An auxiliary [compactness
 criterion](../../formal/ConditionalPowers/ClockLimitWithoutMean.lean)
 isolates which mixed-average identities suffice without presupposing
 the stationary mean.
