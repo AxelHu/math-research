@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 128 do throwError "unexpected count: {m}"
+  unless m == 139 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -222,3 +222,16 @@ run_cmd do
 #print axioms PeakFlat.UniformMultipeakTrim.block_trim_geometric
 #print axioms PeakFlat.RankOneProductLower.near_rank_one_product_lower
 #print axioms PeakFlat.OperatorPackingSpectrum.geometric_peaks_from_rank_one_transfers
+
+#print axioms PeakFlat.FiniteTransferResidual.transfer_drop_terminal_limit
+#print axioms PeakFlat.GaugedFiniteTransfer.gauged_transfer_phase_limit
+#print axioms PeakFlat.ActualMultifrequencyRenewal.timed_multifrequency_recurrence
+#print axioms PeakFlat.ActualFourierTransferLimit.true_gauged_fourier_transfer_limit
+#print axioms PeakFlat.MultifrequencyGaugeProduct.gauged_multipeak_eq
+#print axioms PeakFlat.ActualMultiGaugePacking.actual_product_phase_fourier_limit
+#print axioms PeakFlat.FiniteTransferPartition.blocks_exact
+#print axioms PeakFlat.PeakWindows.windows_control
+#print axioms PeakFlat.PeakWindows.windows_lengths_sum
+#print axioms PeakFlat.TransferProbeTail.tail_drop_probe_limit
+#print axioms PeakFlat.LimitRankOnePacking.actual_geometric_peaks_from_final_blocks
+#print axioms PeakFlat.TimedUnweightedTransfer.unweighted_products_eq_kernel_power

@@ -275,6 +275,23 @@ by those block transfers. The probability/address representation and
 the construction of the infinite final interval remain to be supplied
 for the actual localized peak argument.
 
+**The true finite Fourier transfer limit.** The original similarity
+measure equation gives an exact timed recurrence for the sum of
+any fixed finite set of clock frequencies. The product of their
+padded unit gauges gives precisely the product of the individual
+edge phases. Since the terminal residual frequencies decay to
+zero, the true Fourier modulus is the limit of the finite labeled
+products on the ones vector. There is no additional independent
+infinite-path-law assumption for that modulus. Consecutive window
+lengths sum to the full prefix, and their product order is exact.
+The last interval can be kept finite throughout: uniform rank-one
+bounds pass to the same Fourier limit. The unweighted transfer is
+the actual timed stochastic kernel, and the late-tail probe error
+is bounded by a geometric series. The remaining application must
+derive the rank-one estimates for the concrete one-peak block and
+apply them across these windows; the external reduction and trace
+existence are still outside this formalization.
+
 From the repository root:
 
 ```sh
