@@ -83,9 +83,24 @@ bounds. [Centering](../../formal/PeakFlat/CenteredLaw.lean) is performed
 on the actual law, and the [cubic Taylor
 estimate](../../formal/PeakFlat/CenteredTaylor.lean) yields an explicit
 matching-variance Gaussian approximation error of order 1/sqrt(N)
-under the normalized uniform bound. The small-ball estimate itself,
-renewal/Pisot localization, and the full spectrum and maximum-cell
-limits are not claimed as proved here.
+under the normalized uniform bound.
+
+**Signed window defect.** For a genuine finite affine mixture of
+potentially different child probability measures, the Haar Jacobian
+cancels the dilation of the inverse truncated characteristic transform
+and produces exactly the shifted frequency cutoff. The defect vanishes
+off the transition annulus. Derivative norms of an actual bounded
+characteristic function are controlled by the corresponding support
+radius powers. For the true finite independent array, if at least m
+factors have modulus at most t throughout the annulus, the differentiated
+defect preserves the t^m factor with a polynomial loss in the array size
+and the cutoff scale. The Schwartz Fourier estimate turns this into
+arbitrarily prescribed polynomial spatial decay; a scalar lemma shows
+that a slightly larger exponential rate absorbs the polynomial loss.
+This does not yet produce the finite prefix mixture from actual stopped
+arrays or prove uniform Gaussian-density positivity on a central ball.
+The small-ball estimate itself, renewal/Pisot localization, and the full
+spectrum and maximum-cell limits are not claimed as proved here.
 
 From the repository root:
 

@@ -1,3 +1,6 @@
+import PeakFlat.WeightedArrayDefect
+import PeakFlat.AffineWindowLaw
+import PeakFlat.ExponentialWindowRate
 import PeakFlat.FourierQuadratic
 import PeakFlat.ActualArray
 import PeakFlat.CenteredTaylor

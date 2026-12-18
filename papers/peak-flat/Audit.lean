@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 30 do throwError "unexpected count: {m}"
+  unless m == 38 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -90,3 +90,13 @@ run_cmd do
 #print axioms PeakFlat.CenteredTaylor.actual_array_normalized_error
 #print axioms PeakFlat.CenteredLaw.centered_phase_mean_zero
 #print axioms PeakFlat.CenteredLaw.centered_modulus_same
+
+#print axioms PeakFlat.SignedFourierTransport.band_cutoff_transport
+#print axioms PeakFlat.AffineWindowLaw.band_of_genuine_affine_mixture
+#print axioms PeakFlat.BoundedCharacteristicDerivatives.fourier_iterated_derivative_le
+#print axioms PeakFlat.ProductDerivativeLoss.iterated_deriv_product_loss_on_good
+#print axioms PeakFlat.FourierWeightedWindow.weighted_compact_window_bound
+#print axioms PeakFlat.FourierWeightedWindow.window_defect_support
+#print axioms PeakFlat.ScaledCutoffDerivatives.cutoffDifference_derivatives_uniform
+#print axioms PeakFlat.WeightedArrayDefect.actual_array_window_defect
+#print axioms PeakFlat.ExponentialWindowRate.eventual_polynomial_absorbed_by_exponential
