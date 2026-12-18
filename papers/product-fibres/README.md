@@ -73,6 +73,20 @@ the entire image of the leaf-direction subspace is zero. A leaf with
 nonzero affine image therefore has a nonflat direction. The absolute continuity and
 dimension theorems are manuscript proofs, not end-to-end Lean results.
 
+**External pin charts.** Lean verifies the actual Jacobian of the
+paired norm equations: in the eliminated pin coordinates the
+derivative rows are differences of norm derivatives evaluated on the
+chosen pin directions. It constructs the local implicit function from
+an invertible partial derivative, makes the local graph Lipschitz,
+selects a countable cover and proves that the image of each family of
+regular zeros has Hausdorff dimension at most the number of free pin
+coordinates when the external parameter set has dimension zero.
+This includes a fixed test plane via a singleton parameter set.
+The remaining geometric input is to produce independent normal
+differences and a countable cover of *all* bad pins by such regular
+equation families. Neither that input nor the paper's general
+absolute continuity theorem is assumed to be verified.
+
 From the repository root:
 
 ```sh

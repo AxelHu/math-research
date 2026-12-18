@@ -1,3 +1,5 @@
+import ProductFibres.ImplicitPinCharts
+import ProductFibres.PinEquationJacobian
 import ProductFibres.Tests
 import ProductFibres.Frames
 import ProductFibres.Coding
