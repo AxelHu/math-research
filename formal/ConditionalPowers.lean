@@ -123,6 +123,10 @@ import ConditionalPowers.HistoryMean
 import ConditionalPowers.FiniteGaussianSum
 import ConditionalPowers.ConditionedVarianceBlock
 import ConditionalPowers.ActualProductStep
+import ConditionalPowers.BandFiniteMixture
+import ConditionalPowers.FavorableResidue
+import ConditionalPowers.FinalNodeTest
+import ConditionalPowers.RetainedPowerBound
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets
 import ConditionalPowers.Backward

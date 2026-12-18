@@ -345,6 +345,24 @@ not renormalize them. These statements still take the geometric
 spread/cap inputs at the stopped nodes; they do not claim the complete
 source-specific conditional convolution estimate.
 
+**Final-node and weighted-cell estimates.** The
+[terminal hit test](../../formal/ConditionalPowers/FinalNodeTest.lean)
+bounds the probability for the actual centered residual copies by
+the Gaussian potential, without needing a covariance gain at the
+last node. The [common offset](../../formal/ConditionalPowers/FavorableResidue.lean)
+is selected after fixing a retained tuple. The
+[retained power bound](../../formal/ConditionalPowers/RetainedPowerBound.lean)
+transfers the fixed-offset backward costs to the original unnormalized
+convolution; the number of offsets and the remaining time cost constants
+rather than weakening the exponent. The
+[weighted cell estimate](../../formal/ConditionalPowers/BandFiniteMixture.lean)
+uses the original cell probabilities and charges deleted positive measure
+only its mass times the fixed L1 kernel norm, which is dilation invariant.
+The parameter integrand is measurable for actual moving pushforwards.
+The original source-specific geometric hypotheses of the fixed-offset
+estimates and the final projection and graph theorems are not supplied
+by these statements.
+
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
