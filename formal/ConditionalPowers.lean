@@ -1,3 +1,4 @@
+import ConditionalPowers.BandLimit
 import ConditionalPowers.Histories
 import ConditionalPowers.Characteristic
 import ConditionalPowers.Offsets

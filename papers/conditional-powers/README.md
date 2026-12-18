@@ -50,15 +50,24 @@ conditional measures on the fibres have the indicated local dimensions.
 Those measures and their dimension formulas are hypotheses of the
 comparison, not outputs of this Lean addition.
 
+**Regularity from dyadic band bounds.** The independent
+[band regularity statement](BandRegularityStatement.lean) starts from
+the dyadic estimates in Section 5: geometric decay in `L¹`, control of
+`L∞`, a translation estimate for the smoothed laws, and weak convergence.
+It checks that the limit measure has a single `L¹` density with a power
+modulus for translations and some higher integrability
+`L^(1+ε)`. The approximations and differences may be signed. The Fourier
+and geometric estimates providing these inputs in the paper, and the
+subsequent exact conditional dimensions, are not supplied here.
 
-**Selected arguments only.** Lean checks information and weight
+**Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
 interpolation estimate, tube extraction and window exponents, rank
 and codimension calculations, and nonconstancy of the squared-distance
 row along an analytic pin patch. The conditional convolution theorem,
-Fourier estimates, dimension and absolute continuity conclusions are
-manuscript proofs, not end-to-end Lean theorems.
+Fourier estimates, sharp projection-exception bound, and the final
+unconditional density and dimension conclusions remain manuscript proofs.
 
 From the repository root:
 
@@ -67,4 +76,5 @@ lake build ConditionalPowers
 lake env leanchecker --fresh ConditionalPowers
 lake env lean -t0 -DwarningAsError=true papers/conditional-powers/Audit.lean
 lake env lean -t0 -DwarningAsError=true papers/conditional-powers/SlicingStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/conditional-powers/BandRegularityStatement.lean
 ```
