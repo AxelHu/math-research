@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 245 do throwError "unexpected count: {m}"
+  unless m == 255 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -363,3 +363,14 @@ run_cmd do
 #print axioms PeakFlat.ProjectedDiscreteTraceClock.actual_clock_from_projected_discrete_traces
 #print axioms PeakFlat.ProjectedClockEndpoints.all_projected_clock_dimension_roots
 #print axioms PeakFlat.ProjectedClockEndpoints.all_projected_clock_spectrum_coefficients
+
+#print axioms PeakFlat.AlgebraicTraceCompletion.completed_trace_exists_from_embeddings
+#print axioms PeakFlat.FiniteTraceCompletion.arithmetic_input_of_trace_blocks
+#print axioms PeakFlat.PisotConjugacyBlocks.clock_trace_input_from_pisot_blocks
+#print axioms PeakFlat.DiscreteLogarithmicClock.clock_ratios_from_discrete_log
+#print axioms PeakFlat.DiscreteRotationGeneration.signed_words_from_dense_generation
+#print axioms PeakFlat.NoSmallOperatorSubgroups.eq_one_of_all_powers_small
+#print axioms PeakFlat.FiniteCompactOperatorImage.compact_hom_range_finite_of_kills_component
+#print axioms PeakFlat.FiniteProjectedClockKernel.projected_group_is_discrete
+#print axioms PeakFlat.ProjectedClockPairs.signed_generation_of_reduced_pairs
+#print axioms PeakFlat.RestrictedSimilarityRepresentation.actual_fixed_pairs_finite_kernel

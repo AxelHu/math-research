@@ -98,3 +98,13 @@ import PeakFlat.ProjectedClockEndpoints
 import PeakFlat.FixedComponentReduction
 import PeakFlat.IdentityComponentQuotient
 import PeakFlat.ActualProjectionReduction
+import PeakFlat.AlgebraicTraceCompletion
+import PeakFlat.FiniteTraceCompletion
+import PeakFlat.PisotConjugacyBlocks
+import PeakFlat.DiscreteLogarithmicClock
+import PeakFlat.DiscreteRotationGeneration
+import PeakFlat.NoSmallOperatorSubgroups
+import PeakFlat.FiniteCompactOperatorImage
+import PeakFlat.FiniteProjectedClockKernel
+import PeakFlat.ProjectedClockPairs
+import PeakFlat.RestrictedSimilarityRepresentation
