@@ -201,6 +201,19 @@ formalized by this result. The finite-state minorization and forced
 geometric estimates apply after this gauge step. The full localization,
 two-sided spectrum and maximum-cell limits are not claimed here.
 
+**Timed renewal mixing after the gauge.** The limiting gauge is a
+cocycle when simultaneous subsequential limits exist. A neutral return
+word gives its exact periodicity. Dividing the original renewal
+recursion by the unit gauge leaves at most the genuine phase error.
+The labeled deterministic transit states reduce this lagged recursion
+to a one-tick stochastic kernel and introduce no forcing error away
+from the base states. Given an identified strictly positive power
+and its stationary probability, the gauged Fourier ratios converge
+to a common constant, with geometric bounds uniform over states.
+This does not yet supply the positive power for the specific similarity
+group, identify every limiting gauge and the peak height, or prove
+the matching lower spectrum bounds.
+
 From the repository root:
 
 ```sh

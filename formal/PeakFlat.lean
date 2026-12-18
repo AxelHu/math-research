@@ -1,3 +1,4 @@
+import PeakFlat.ActualGaugedRenewalMixing
 import PeakFlat.RenewalWordSummability
 import PeakFlat.CompletedTraceGauge
 import PeakFlat.MarkovMinorization

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 91 do throwError "unexpected count: {m}"
+  unless m == 96 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -176,3 +176,11 @@ run_cmd do
 #print axioms PeakFlat.CompletedTraceGauge.periodic_phase_of_completed_trace
 #print axioms PeakFlat.MarkovMinorization.minorized_center_contract
 #print axioms PeakFlat.MarkovMinorization.forced_geometric_induction
+
+#print axioms PeakFlat.MixedMarkovConvergence.forced_markov_exponential_convergence
+#print axioms PeakFlat.PrimitiveMarkovBlocks.forced_primitive_convergence
+#print axioms PeakFlat.RenewalGaugeCocycle.gauge_edge_of_limits
+#print axioms PeakFlat.RenewalGaugeCocycle.gauge_period_from_neutral_word
+#print axioms PeakFlat.RenewalGaugeCocycle.gauged_renewal_error
+#print axioms PeakFlat.TransitMarkovKernel.timed_forcing_bound
+#print axioms PeakFlat.ActualGaugedRenewalMixing.gauged_renewal_mixes
