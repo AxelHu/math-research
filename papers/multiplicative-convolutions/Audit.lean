@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 139 do throwError "unexpected count: {m}"
+  unless m == 147 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -162,3 +162,12 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CalendarConditionalExpectation.actual_calendar_condExp_word
 #print axioms MultiplicativeConvolutions.PredictableCalendarDrift.bounded_predictable_drift_lower_tail
 #print axioms MultiplicativeConvolutions.CalendarListInformation.list_information_ball_mass
+#print axioms MultiplicativeConvolutions.RenewalIncomingBalance.original_word_renewal_balance
+#print axioms MultiplicativeConvolutions.RenewalIncomingBalance.translate_incoming_cut_guard
+#print axioms MultiplicativeConvolutions.FiniteClockStateCounts.advance_in_possibleStates
+#print axioms MultiplicativeConvolutions.FiniteClockStateCounts.possibleStates_card
+#print axioms MultiplicativeConvolutions.FiniteEntropyComparison.finite_encoding_loss
+#print axioms MultiplicativeConvolutions.FiniteEntropyComparison.mean_log_price_is_entropy
+#print axioms MultiplicativeConvolutions.RevealedClockDeterminesStop.revealed_cut_calendar_measurable
+#print axioms MultiplicativeConvolutions.RevealedClockDeterminesStop.actual_calendar_posterior_simultaneous
+#print axioms MultiplicativeConvolutions.SignedClockGroup.actual_clockGroup_advance

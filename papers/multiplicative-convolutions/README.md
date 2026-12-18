@@ -158,3 +158,14 @@ lake build MultiplicativeConvolutions
 lake env leanchecker --fresh MultiplicativeConvolutions
 lake env lean -t0 -DwarningAsError=true papers/multiplicative-convolutions/Audit.lean
 ```
+
+The signed clock construction now has its actual closed additive group,
+with arbitrary relations among real durations or signs. The stopped
+state agrees with one translation in this group for each realized tuple
+of words. For a fixed end delay, the incoming chronological word sum
+equals the survival probability, with the exact weak stopping and
+strict preceding-crossing guards from the paper. The attainable clock
+states have a polynomial counting bound. The finite Shannon chain rule,
+ambiguity bounds in both directions, and the calendar determination of
+the original stopping time are also verified. Haar stationarity,
+uniform time averages and the entropy-rate theorem are not claimed.
