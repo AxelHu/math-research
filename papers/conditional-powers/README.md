@@ -291,8 +291,22 @@ give concrete ways to turn those characteristic functions into ball
 estimates; the Gaussian multiplier and its dimensional constant are
 explicit. The [interpolation calculation](../../formal/ConditionalPowers/GaussianInterpolation.lean)
 combines the scalar small-ball and tail inputs without an extra scale
-loss. These are parts of the conditional prefix flattening argument,
-not a proof of the uniform small-ball cap on all stopped laws.
+loss. The [actual-copy Gaussian test](../../formal/ConditionalPowers/ActualCopyTest.lean)
+now proves the one-block bound for the actual normalized independent
+tuple: the copy count supplies a Fourier cutoff, the dimensional
+Gaussian calculation controls the frequency integral and its exterior,
+and an orthonormal-coordinate Hoeffding bound gives the tail of the
+very same measure. The positive shell kernel and interpolation return
+the original Gaussian test with the volume gain; without good copies,
+the same Gaussian potential holds without the volume factor. The
+[cutoff choice](../../formal/ConditionalPowers/CopyCutoffChoice.lean) only
+depends on the fixed block resolutions and increment bound. The
+[backward iteration](../../formal/ConditionalPowers/OffsetIteration.lean)
+uses the true predictable count at a fixed offset, and the
+[offset union and rate bounds](../../formal/ConditionalPowers/OffsetRates.lean)
+verify how these retained bounds are combined. The connection to the
+specific stopped laws and the final uniform convolution cap does not
+follow merely from these generic conditional block results.
 
 **Other selected arguments.** Lean checks information and weight
 bookkeeping on finite histories, the near-zero characteristic function
