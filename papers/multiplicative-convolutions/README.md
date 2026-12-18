@@ -127,9 +127,17 @@ classical Parseval from inversion, the annular Fourier smallness bound,
 and the exact inverse dilation Jacobian. Cauchy--Schwarz uses the
 volume of that cylinder's own enlarged output ball, which cancels the
 Jacobian; the outside contribution is bounded by the actual kernel
-tail, without a density for either input law. These estimates do not
-produce the entropy, stationary Haar averaging, or the main density
-theorem by themselves.
+tail, without a density for either input law. The scale-N Schwartz
+kernels have exact dilation, frequency support and L1 normalization;
+their tails satisfy every polynomial moment bound. For coupled output
+maps separated by at most epsilon, the L1 smoothing error is at most
+N times epsilon times the base kernel derivative's L1 norm times
+the mass. A smooth Fourier cutoff equal to one around zero supplies
+the genuine dyadic annular differences. Its low-pass convolutions
+converge weakly against bounded continuous tests, and summability
+of the actual dyadic L1 differences implies absolute continuity.
+This is a conditional criterion, not the production of those band
+bounds from the paper's entropy hypotheses or the main theorem.
 
 From the repository root:
 
