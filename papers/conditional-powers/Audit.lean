@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 209 do throwError "unexpected count: {m}"
+  unless m == 226 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -292,3 +292,12 @@ run_cmd do
 #print axioms ConditionalPowers.ClockUniformLimit.clockMean_uniform_haar
 
 #print axioms ConditionalPowers.OriginalParameterWindows.decompose
+
+#print axioms ConditionalPowers.BandLimit.canonical_density_of_bands
+#print axioms ConditionalPowers.PhysicalBandDensity.data_of_gain
+#print axioms ConditionalPowers.WholeCylinderDensity.piecewise
+#print axioms ConditionalPowers.WholeCylinderDensity.whole
+#print axioms ConditionalPowers.StoppedDensityTails.raw_tails
+#print axioms ConditionalPowers.NormalizeDensity.law
+#print axioms ConditionalPowers.StoppedCutoffs.data
+#print axioms ConditionalPowers.PrefactorBallBounds.from_tail

@@ -153,7 +153,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 have one and the same limiting density in L^1 and L^(1+ε), with a
 power modulus for translations. This theorem does not assume positivity
 of the approximants or of the bands. -/
-theorem regular_density_of_bands {ν μ : Measure E} [ν.IsAddRightInvariant] [SigmaFinite ν]
+theorem canonical_density_of_bands {ν μ : Measure E} [ν.IsAddRightInvariant] [SigmaFinite ν]
     [IsFiniteMeasure μ] [μ.WeaklyRegular]
     (f : ℕ → E → ℝ) (hf : ∀ n, Integrable (f n) ν)
     {c k D : ℝ} (hc : 0<c) (hk : 0≤k) (hD : 0≤D) (A B B₀ : ℝ≥0)
@@ -163,9 +163,10 @@ theorem regular_density_of_bands {ν μ : Measure E} [ν.IsAddRightInvariant] [S
     (grad : ∀ n h, translationError ν (f n) h≤D*(2:ℝ)^n*‖h‖)
     (weak : ∀ u : E → ℝ, Continuous u → ∀ R : ℝ, 0≤R → (∀ x, ‖u x‖≤R) →
       Tendsto (fun n => ∫ x, u x*f n x ∂ν) atTop (𝓝 (∫ x, u x ∂μ))) :
-    ∃ g : E → ℝ, μ=ν.withDensity (fun x => ENNReal.ofReal (g x)) ∧
-      Integrable g ν ∧ (∃ ε : ℝ, 0<ε ∧ MemLp g (ENNReal.ofReal (1+ε)) ν) ∧
-      (∃ C : ℝ, 0<C ∧ ∀ h, translationError ν g h≤C*‖h‖^(min (c/2) (1/2))) := by
+    (total f =ᵐ[ν] fun x => (μ.rnDeriv ν x).toReal) ∧
+    μ=ν.withDensity (fun x => ENNReal.ofReal (total f x)) ∧
+      Integrable (total f) ν ∧ (∃ ε : ℝ, 0<ε ∧ MemLp (total f) (ENNReal.ofReal (1+ε)) ν) ∧
+      (∃ C : ℝ, 0<C ∧ ∀ h, translationError ν (total f) h≤C*‖h‖^(min (c/2) (1/2))) := by
   let diff (n : ℕ) : ℝ := ∫ x, ‖bands f n x‖ ∂ν
   let bnd (n : ℕ) : ℝ := (A:ℝ)*((2:ℝ)^(-c))^n
   have db (n : ℕ) : diff n ≤ bnd n := by
@@ -204,8 +205,24 @@ theorem regular_density_of_bands {ν μ : Measure E} [ν.IsAddRightInvariant] [S
     apply withDensity_congr_ae
     filter_upwards [eq,Measure.rnDeriv_lt_top μ ν] with x hx hx'
     rw [hx,ENNReal.ofReal_toReal hx'.ne]
-  exact ⟨total f,measure_eq,hg,hLp,
+  exact ⟨eq,measure_eq,hg,hLp,
     translation_power ν hg f hf hc ENNReal.toReal_nonneg hD tail grad⟩
+
+/-- Existential version of the canonical density theorem. -/
+theorem regular_density_of_bands {ν μ : Measure E} [ν.IsAddRightInvariant] [SigmaFinite ν]
+    [IsFiniteMeasure μ] [μ.WeaklyRegular]
+    (f : ℕ → E → ℝ) (hf : ∀ n, Integrable (f n) ν)
+    {c k D : ℝ} (hc : 0<c) (hk : 0≤k) (hD : 0≤D) (A B B₀ : ℝ≥0)
+    (h₁ : ∀ n, (∫⁻ x, ‖bands f n x‖ₑ ∂ν)≤(A:ℝ≥0∞)*((2:ℝ≥0∞)^n)^(-c))
+    (hSup : ∀ n, ∀ᵐ x ∂ν, ‖bands f n x‖ₑ≤(B:ℝ≥0∞)*((2:ℝ≥0∞)^n)^k)
+    (hbase : ∀ᵐ x ∂ν, ‖f 0 x‖ₑ≤(B₀:ℝ≥0∞))
+    (grad : ∀ n h, translationError ν (f n) h≤D*(2:ℝ)^n*‖h‖)
+    (weak : ∀ u : E → ℝ, Continuous u → ∀ R : ℝ, 0≤R → (∀ x, ‖u x‖≤R) →
+      Tendsto (fun n => ∫ x, u x*f n x ∂ν) atTop (𝓝 (∫ x, u x ∂μ))) :
+    ∃ g : E → ℝ, μ=ν.withDensity (fun x => ENNReal.ofReal (g x)) ∧
+      Integrable g ν ∧ (∃ ε : ℝ, 0<ε ∧ MemLp g (ENNReal.ofReal (1+ε)) ν) ∧
+      (∃ C : ℝ, 0<C ∧ ∀ h, translationError ν g h≤C*‖h‖^(min (c/2) (1/2))) := by
+  exact ⟨total f,(canonical_density_of_bands f hf hc hk hD A B B₀ h₁ hSup hbase grad weak).2⟩
 
 end Density
 end ConditionalPowers.BandLimit

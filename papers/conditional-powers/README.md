@@ -34,6 +34,19 @@ For the integer sharpness examples see [null projections](../gaussian-pins/).
 
 ## Verification
 
+**Original Lemma 5.1: whole-cylinder density and stopped-tail estimates.** The
+[finite-list criterion](../../formal/ConditionalPowers/CylinderGain.lean) uses a single
+relative scale after summing all actual stopped word laws at a fixed dyadic frequency.
+The [density theorem](../../formal/ConditionalPowers/WholeCylinderDensity.lean) replaces
+an almost-everywhere covering by a countable disjoint covering with entire coding
+cylinders. Each summand has a genuine integrable density, a positive power translation
+modulus and some L^(1+ε) integrability. The empty-prefix case gives one such density
+for the whole law. The [normalized cutoff estimate](../../formal/ConditionalPowers/StoppedCutoffs.lean)
+constructs the actual stopped densities together with summable probability-weighted L¹ errors
+and a uniform exponential bound on their smooth approximations, including early scales.
+These conclusions assume the finite-list gain; they do not supply Proposition 4.2 or
+by themselves prove the conditional dimension or the main geometric applications.
+
 **Original Lemma 6.1 (parameter windows): complete.** The [statement and proof](../../formal/ConditionalPowers/OriginalParameterWindows.lean) start from a Borel probability on Euclidean space, bounded support, and the original small-radius Frostman estimate. For every real first scale at least 2 one gets an exact sum of positive weights times subprobabilities on half-open grid cells, plus a measurable remainder of mass at most `K M^(-c)`. The number of successive squaring scales, `c` and `K` are chosen before `M`; total weight is at most the number of scales. Every piece simultaneously satisfies the stated bound for **all** affine codimension-q planes. The proof covers truncated tubes in the intrinsic rank of the affine direction, counts actual fine grid labels without nesting, and iterates arbitrary measurable remaining cells; it does not assume a discrete parameter law, a covering oracle or an estimate for the remainder.
 
 This closes the parameter-window lemma only. Proposition 4.2's model-specific Fourier estimates, the full cylinder transfer in Lemma 5.1, and the two main applications are not consequences of this build alone.
