@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 547 do throwError "unexpected count: {m}"
+  unless m == 557 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -610,3 +610,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CalendarMixtureEstimate.fixed_representative
 #print axioms MultiplicativeConvolutions.CalendarAffineBand.average_fresh
 #print axioms MultiplicativeConvolutions.OriginalAffineBandEstimate.original_affine_band
+#print axioms MultiplicativeConvolutions.FiberwiseResampling.original_mixture
+#print axioms MultiplicativeConvolutions.TrueRepresentativeMixture.representative_law
+#print axioms MultiplicativeConvolutions.RootRepresentativeDistance.close_to_rep
+#print axioms MultiplicativeConvolutions.ActualTaylorReadout.actual_centered
+#print axioms MultiplicativeConvolutions.CompactQuadraticTaylor.compact_remainder
+#print axioms MultiplicativeConvolutions.PhysicalRepresentativeAverage.original_average
+#print axioms MultiplicativeConvolutions.TaylorBandTransfer.nonlinear_transfer
+#print axioms MultiplicativeConvolutions.ReachedBadMeasurability.root_select
+#print axioms MultiplicativeConvolutions.TrueNonlinearCylinderBand.actual_nonlinear
+#print axioms MultiplicativeConvolutions.OriginalNonlinearBandEstimate.original_nonlinear_band
