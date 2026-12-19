@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 461 do throwError "unexpected count: {m}"
+  unless m == 504 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -472,3 +472,32 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalRegularCoordinate.linear
 #print axioms ConditionalPowers.OriginalProjectedPieces.pass
 #print axioms ConditionalPowers.OriginalGrassmannMeasure.measure
+
+#print axioms ConditionalPowers.OriginalPinProductNull.finite
+#print axioms ConditionalPowers.OriginalPinRankAE.rank
+#print axioms ConditionalPowers.OriginalPinMotionWitness.witness
+#print axioms ConditionalPowers.OriginalPinMotionAE.motion
+#print axioms ConditionalPowers.OriginalStarPatchMotion.actual
+#print axioms ConditionalPowers.OriginalOrderedOutput.density
+#print axioms ConditionalPowers.PinSlab.product
+#print axioms ConditionalPowers.PinSlab.unrestricted
+#print axioms ConditionalPowers.OriginalIndependentStarCap.product
+
+#print axioms ConditionalPowers.LawWindows.common_length
+#print axioms ConditionalPowers.GridJump.uniform_input
+#print axioms ConditionalPowers.AddressFrames.on_actual_frames
+#print axioms ConditionalPowers.GridJump.source_inputs
+#print axioms ConditionalPowers.CellPower.atomic_power
+#print axioms ConditionalPowers.CellPower.floor_mass
+#print axioms ConditionalPowers.CellPower.conditional_law
+#print axioms ConditionalPowers.CellPower.of_finite
+#print axioms ConditionalPowers.FullCellPower.flatten
+#print axioms ConditionalPowers.ProjectionPhysicalBand.raw
+
+#print axioms ConditionalPowers.ProjectionExceptionalSet.image_bound
+#print axioms ConditionalPowers.ProjectionExceptionalSet.combined
+#print axioms ConditionalPowers.ProjectionLawFromInputs.measure
+#print axioms ConditionalPowers.PositivePlaneImages.of_regular_sum
+#print axioms ConditionalPowers.PositivePlaneImages.of_plane_law
+#print axioms ConditionalPowers.PositivePlaneImages.source_positive
+#print axioms ConditionalPowers.PositivePlaneImages.rounded

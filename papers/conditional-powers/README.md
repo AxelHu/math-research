@@ -34,7 +34,45 @@ For the integer sharpness examples see [null projections](../gaussian-pins/).
 
 ## Verification
 
+See the [coverage table](COVERAGE.md) for the current statement of each result and the hypotheses retained.
+
+### From projected dimensions to a common exceptional set
+
+[Projection inputs](ProjectionInputs.md) derives a common grid entropy
+increment and invariance under normalized frames. Its hypotheses include
+the affine coding data, positive letter probabilities, almost sure
+log-ball limits for linear projections and lower semicontinuity. See the
+[grid statement](ProjectionStatement.lean) and its
+[all-past](PastProjectionStatement.lean), [few-history](FewProjectionStatement.lean)
+and [tail](TailProjectionStatement.lean) consequences.
+
+The [conditional convolution statement](ConvolutionStatement.lean) uses
+the restricted conditional law. The [physical band statement](BandProjectionStatement.lean)
+uses orthogonal projection in the original space. These checks cover
+Propositions 3.1 and 4.2 with the projection inputs above.
+
+[The orthogonal measure theorem](GrassmannStatement.lean) gives a Borel
+cover of the exceptions, of dimension at most $k(m-k)+k-\lceil t\rceil$.
+[One cover works for all positive-mass sets](PositiveProjectionStatement.lean),
+including sets measured by outer mass. See the [two projection families
+and rank conditions](ProjectionInputsAndExceptionalSets.md) and the
+[positive-volume deduction](PositivePlaneImages.md). The proofs keep the
+rank and cost tests, analytic nullity, the local dimensions of projections
+and joint projections, semicontinuity, the source and image dimensions and
+the chart Frostman principle as explicit inputs. The single-witness
+corollary requires an appropriate measure for the chosen set.
+
+### Projections and pinned configurations
+
+**Theorem 1.2: simultaneous actual pin rank and transverse differential, and the original pin laws.** The [rank proof](../../formal/ConditionalPowers/OriginalPinRankAE.lean) and [motion proof](../../formal/ConditionalPowers/OriginalStarPatchMotion.lean) use independent analytic nullity, patchwise affine spanning and the actual differential at each pin, including the other unchanged rows at the same tuple. The [source-specific star tube](../../formal/ConditionalPowers/OriginalIndependentStarCap.lean) chooses the power from independent full-affine invariant pin laws before the chart or scale. The eleven pin slab modules use [invariant support](../../formal/ProductFibres/InvariantSupport.lean) for the original laws. The unrestricted coding theorem handles actual positive Bernoulli addresses. This does not claim that the stopped pin family already satisfies the whole finite-list test, or prove smooth unsquaring, conditional dimension for graphs, the set assertions or sharpness.
+
 **Theorem 1.1(1), full Grassmannian nonlinear measure assertion.** [Global theorem](../../formal/ConditionalPowers/OriginalGrassmannMeasure.lean) now treats any actual orthogonal projection, including the density on its plane and both disintegrations. A finite pivot atlas covers every plane and is Lipschitz in the projector gap. The rank-cost inequality is retained at the chosen source witnesses, so the exceptions are entire Schubert varieties with the rounded bound, not just their chart traces. Borel hulls preserve the smaller remainder bound. Linear changes of output preserve the same regular true-cylinder summands and relabel both regular conditional probabilities. The paper's cited source rank, dimension, analytic-nullity and Borel Frostman inputs are explicit. This is not the affine whole-law improvement, set/slice or sharpness theorem, or the pinned and graph assertions.
+
+### Intermediate arguments
+
+The notes below describe each component at the stage where it was proved.
+Where they discuss work then outstanding, see [current coverage](COVERAGE.md)
+and the assembled statements above for subsequent deductions.
 
 **Theorem 1.1(1): ordinary matrix-chart, nonlinear measure conclusion.** [Actual chart law](../../formal/ConditionalPowers/OriginalChartProjectionLaw.lean) concludes a sum of regular true source-cylinder laws and both exact conditional dimensions. It excludes a countable Schubert union with the original rounded bound and a Borel remainder of dimension at most b−r+k. Its [strict pair](../../formal/ConditionalPowers/OriginalStrictPairTest.lean) creates the local parameter ball and a real open source cylinder from one original differential. [The exceptional-set proof](../../formal/ConditionalPowers/OriginalChartExceptionalTest.lean) gets the strict pairs from the attained source formula and analytic scalar zero sets, and tests the actual Borel failure set by Frostman measures. The paper's cited source projection, rank formula, exact-dimensionality, analytic zero-set, and Borel Frostman existence inputs are explicit. No global Grassmann statement, affine endpoint, set/slice application, sharpness or graph theorem is claimed here.
 
@@ -578,9 +616,7 @@ bookkeeping on finite histories, the near-zero characteristic function
 bound, the common offset and backward iteration, a finite operator
 interpolation estimate, tube extraction and window exponents, rank
 and codimension calculations, and nonconstancy of the squared-distance
-row along an analytic pin patch. The conditional convolution theorem,
-its remaining scale-specific Fourier estimates, the sharp projection-exception bound, and the final
-unconditional density and dimension conclusions remain manuscript proofs.
+row along an analytic pin patch. See the [assembled statements](COVERAGE.md) for the use of these arguments.
 
 From the repository root:
 
@@ -590,4 +626,7 @@ lake env leanchecker --fresh ConditionalPowers
 lake env lean -t0 -DwarningAsError=true papers/conditional-powers/Audit.lean
 lake env lean -t0 -DwarningAsError=true papers/conditional-powers/SlicingStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/conditional-powers/BandRegularityStatement.lean
+for f in papers/conditional-powers/*Statement.lean; do
+  lake env lean -t0 -DwarningAsError=true "$f" || exit 1
+done
 ```

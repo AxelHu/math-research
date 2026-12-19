@@ -5,7 +5,7 @@ This tracks the statements in [the manuscript](paper.tex), not the number of com
 | Original result | Verified from the stated inputs? | Evidence and remaining gap |
 |---|---|---|
 | Theorem 1.1, projections | **Global nonlinear measure assertion from the paper's source and Borel Frostman inputs** | [Full Grassmann measure theorem](../../formal/ConditionalPowers/OriginalGrassmannMeasure.lean) on actual orthogonal projectors, parameterized by a finite pivot atlas in the operator-gap metric. Both true disintegrations have the asserted exact local dimensions and the projected law is the sum of original regular cylinder laws. The exceptions are the full countable Schubert varieties with rounded bound and a smaller Borel remainder. The whole-law affine improvement, set approximation, and sharpness are separate. |
-| Theorem 1.2, graphs and pins | **Actual analytic dot/norm row spanning, compact nonlinear pinned-star tube from the original row motion; graph theorem incomplete** | [Analytic row-span proofs](../../formal/ConditionalPowers/OriginalAnalyticStarRows.lean) derive affine spanning on every nonempty open patch for dot-product and squared norm observations. [Uniform star cap](../../formal/ConditionalPowers/OriginalStarUniformTube.lean) constructs the genuine ambient transverse estimate on every chart with the paper’s nonzero isolated row motion, using the all-direction source slab test. Almost-everywhere attainment of that motion and the independence/rank tests, transfer for actual pin-cylinder laws, smooth unsquaring regularity, ordered graph conditional dimension and the set/sharpness passages remain open. |
+| Theorem 1.2, graphs and pins | **Almost-everywhere simultaneous actual star rank/motion on independent source patches; nonlinear tubes from original unrestricted pin laws** | [True pin derivatives](../../formal/ConditionalPowers/OriginalStarPatchMotion.lean) leave the current Euclidean row space in exactly one row, almost surely for the genuine finite product. [All pin laws](../../formal/ConditionalPowers/OriginalIndependentStarCap.lean) provide the common slab exponent before the compact patch and scale are chosen. The [ordered-kernel density step](../../formal/ConditionalPowers/OriginalOrderedOutput.lean) is available. The graph theorem still needs actual stopped pin-cell Fourier/cover transfer, smooth unsquaring, conditional dimension induction and set/endpoint arguments. |
 | Lemma 2.1, simultaneous source caps | **Complete from the cited product inputs** | [All-past, whole-child theorem](../../formal/ConditionalPowers/OriginalSimultaneousCaps.lean): for every positive ordinary past and every further duration, one deletion from the actual conditional law works for every map, radius factor, target, and arbitrary child continuation, including the child translation. Its only outside source results are frame invariance and the unconditional uniform linear-projection entropy bound on strict compact families, both cited in Section 2. These two inputs are explicit hypotheses; they are not themselves verified by this theorem. |
 | Proposition 3.1, conditional convolution powers | **Complete from the cited product inputs** | [Full proposition](../../formal/ConditionalPowers/OriginalFullPower.lean) chooses the initial dimension tolerance before the compact family. It obtains a power-cost deletion of whole words and the original inverse-scale small-ball bound for the unrenormalized convolution in every cell and every transverse orthonormal chart. The [retained-event estimate](../../formal/ConditionalPowers/OriginalRetainedEvent.lean) builds the full multi-offset power directly from the true conditional prefix law and actual final hit event. |
 | Lemma 3.2, few deficient nodes | **Complete from the cited product inputs** | [Original quantitative theorem](../../formal/ConditionalPowers/OriginalFewHistories.lean): after one uniform choice of time step the discarded mass is at most a fixed power of the terminal scale. The deleted set consists of whole actual terminal words and is determined by each path’s own cell, all unit transverse rows and the full doubly conditioned law before deletion. The proof constructs both source mark sets from the Section 2 inputs (unconditional compact-family projection entropy and frame invariance). |
@@ -15,3 +15,29 @@ This tracks the statements in [the manuscript](paper.tex), not the number of com
 | Lemma 6.1, parameter windows | **Complete** | [Original parameter-window theorem](../../formal/ConditionalPowers/OriginalParameterWindows.lean): an actual bounded-support Euclidean Frostman law is decomposed into the stated scales, using its true cell masses and an exceptional mass bound. |
 
 **Dependency boundary.** The paper cites source results for the linear dimension formula, frame invariance, lower semicontinuity, and linear projection entropy. An attained rank-plus-cost minimum may help check a strict center, but a test for strictness alone does not supply finite-block entropy, deletion rates, or the simultaneous source caps.
+
+### From projected dimensions to a common exceptional set
+
+[Projection inputs](ProjectionInputs.md) derives a common grid entropy
+increment and invariance under normalized frames. Its hypotheses include
+the affine coding data, positive letter probabilities, almost sure
+log-ball limits for linear projections and lower semicontinuity. See the
+[grid statement](ProjectionStatement.lean) and its
+[all-past](PastProjectionStatement.lean), [few-history](FewProjectionStatement.lean)
+and [tail](TailProjectionStatement.lean) consequences.
+
+The [conditional convolution statement](ConvolutionStatement.lean) uses
+the restricted conditional law. The [physical band statement](BandProjectionStatement.lean)
+uses orthogonal projection in the original space. These checks cover
+Propositions 3.1 and 4.2 with the projection inputs above.
+
+[The orthogonal measure theorem](GrassmannStatement.lean) gives a Borel
+cover of the exceptions, of dimension at most $k(m-k)+k-\lceil t\rceil$.
+[One cover works for all positive-mass sets](PositiveProjectionStatement.lean),
+including sets measured by outer mass. See the [two projection families
+and rank conditions](ProjectionInputsAndExceptionalSets.md) and the
+[positive-volume deduction](PositivePlaneImages.md). The proofs keep the
+rank and cost tests, analytic nullity, the local dimensions of projections
+and joint projections, semicontinuity, the source and image dimensions and
+the chart Frostman principle as explicit inputs. The single-witness
+corollary requires an appropriate measure for the chosen set.

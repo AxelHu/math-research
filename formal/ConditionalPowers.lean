@@ -1,3 +1,6 @@
+import ConditionalPowers.FullCellPower
+import ConditionalPowers.ProjectionPhysicalBand
+import ConditionalPowers.PositivePlaneImages
 import ConditionalPowers.ClockBindIntegral
 import ConditionalPowers.ClockCesaroStationarity
 import ConditionalPowers.ClockObserverTime
@@ -220,6 +223,9 @@ import ConditionalPowers.OriginalPhysicalBorelTest
 import ConditionalPowers.OriginalPointTransfer
 import ConditionalPowers.OriginalChartProjectionLaw
 import ConditionalPowers.OriginalGrassmannMeasure
+import ConditionalPowers.OriginalStarPatchMotion
+import ConditionalPowers.OriginalOrderedOutput
+import ConditionalPowers.OriginalIndependentStarCap
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
