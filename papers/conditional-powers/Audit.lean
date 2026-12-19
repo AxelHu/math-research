@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 372 do throwError "unexpected count: {m}"
+  unless m == 377 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -380,3 +380,12 @@ run_cmd do
 #print axioms ConditionalPowers.ActualOffsetUnion.bound
 #print axioms ConditionalPowers.ActualOffsetRate.cost
 #print axioms ConditionalPowers.StrictCountingParameters.choose
+
+#print axioms ConditionalPowers.OriginalRawPhysicalBand.raw
+#print axioms ConditionalPowers.OriginalPhysicalGain.gain
+#print axioms ConditionalPowers.RawTransverseChart.exists_chart
+#print axioms ConditionalPowers.RawTransverseChart.tube
+#print axioms ConditionalPowers.OriginalStrictWindow.window
+#print axioms ConditionalPowers.RawBoundedMatrixChart.chart
+#print axioms ConditionalPowers.RawBoundedMatrixChart.transported
+#print axioms ConditionalPowers.RawBoundedMatrixChart.tools_for_chart
