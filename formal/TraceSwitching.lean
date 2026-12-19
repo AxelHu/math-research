@@ -1,3 +1,6 @@
+import TraceSwitching.Linearized
+import TraceSwitching.RootGap
+import TraceSwitching.SwitchCorollary
 import TraceSwitching.Odd
 import TraceSwitching.Even
 import TraceSwitching.Field

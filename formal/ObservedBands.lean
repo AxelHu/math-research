@@ -1,3 +1,4 @@
+import ObservedBands.Visibility
 import ObservedBands.Chart
 import ObservedBands.Exceptional
 import ObservedBands.Frames
