@@ -246,5 +246,9 @@ import ConditionalPowers.OriginalPinCellTest
 import ConditionalPowers.OriginalStarParamLaw
 import ConditionalPowers.OriginalSingleStarGeneric
 import ConditionalPowers.OriginalGraphInductionStep
+import ConditionalPowers.OriginalGeometricGraph
+import ConditionalPowers.OriginalStarEndpoint
+import ConditionalPowers.OriginalAnalyticNormInput
+import ConditionalPowers.OriginalPhysicalLengthStar
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/

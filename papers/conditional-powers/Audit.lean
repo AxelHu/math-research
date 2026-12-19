@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 559 do throwError "unexpected count: {m}"
+  unless m == 614 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -534,3 +534,21 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalGraphRationalProfile.lawSet
 #print axioms ConditionalPowers.OriginalGraphJointLower.from_profile
 #print axioms ConditionalPowers.OriginalGraphInductionStep.append
+
+#print axioms ConditionalPowers.OriginalMixedStarPatch.patch
+#print axioms ConditionalPowers.OriginalMixedStarGlobal.global_data
+#print axioms ConditionalPowers.OriginalMixedStarLaw.law
+#print axioms ConditionalPowers.OriginalPinGrouping.install
+#print axioms ConditionalPowers.OriginalPinImageTransfer.image
+#print axioms ConditionalPowers.OriginalMixedStarExit.exitLaw
+#print axioms ConditionalPowers.OriginalStarNormalize.posterior
+#print axioms ConditionalPowers.OriginalPhysicalStarLaw.graph_input
+#print axioms ConditionalPowers.OriginalGraphBoxSource.powers
+#print axioms ConditionalPowers.OriginalGeometricGraph.star
+#print axioms ConditionalPowers.OriginalGeometricGraph.measure
+#print axioms ConditionalPowers.OriginalStarEndpoint.null_image
+#print axioms ConditionalPowers.OriginalGeometricGraph.sets
+#print axioms ConditionalPowers.OriginalAnalyticNormInput.normEdge
+#print axioms ConditionalPowers.OriginalLengthStarRule.motion
+#print axioms ConditionalPowers.OriginalLengthStarLaw.law
+#print axioms ConditionalPowers.OriginalPhysicalLengthStar.pieces
