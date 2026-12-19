@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 557 do throwError "unexpected count: {m}"
+  unless m == 571 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -620,3 +620,17 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ReachedBadMeasurability.root_select
 #print axioms MultiplicativeConvolutions.TrueNonlinearCylinderBand.actual_nonlinear
 #print axioms MultiplicativeConvolutions.OriginalNonlinearBandEstimate.original_nonlinear_band
+#print axioms MultiplicativeConvolutions.CubicDyadicScales.cylinder_density
+#print axioms MultiplicativeConvolutions.OriginalCylinderDensity.localized_density
+#print axioms MultiplicativeConvolutions.GenuineRateOpenness.genuine_lsc
+#print axioms MultiplicativeConvolutions.CompactReadoutNeighborhood.local_family
+#print axioms MultiplicativeConvolutions.ProperRankHyperplanes.perpendicular_rank
+#print axioms MultiplicativeConvolutions.OriginalFullRankLocus.almost_full
+#print axioms MultiplicativeConvolutions.OriginalDensityCover.global_from_open
+#print axioms MultiplicativeConvolutions.OriginalRegularNeighborhood.neighborhood
+#print axioms MultiplicativeConvolutions.OriginalMainMeasurable.original_main
+#print axioms MultiplicativeConvolutions.RawBlockAddresses.conditional_map
+#print axioms MultiplicativeConvolutions.AnalyticZeroExtension.local_congr
+#print axioms MultiplicativeConvolutions.RawCodedDensityCover.lift_original
+#print axioms MultiplicativeConvolutions.OriginalAnalyticMain.analytic_main
+#print axioms MultiplicativeConvolutions.OriginalTheoremOneTwo.original_theorem_one_two
