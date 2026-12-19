@@ -54,6 +54,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [174](../papers/pencil-components/) | [`PencilComponents`](PencilComponents.lean) | [12 modules](PencilComponents/) | — | [172](../papers/quadratic-rank/) |
 | [175](../papers/critical-tubes/) | [`CriticalTubes`](CriticalTubes.lean) | [5 modules](CriticalTubes/) | — | [167](../papers/joint-cap/) |
 | [176](../papers/elliptic-traces/) | [`EllipticTraces`](EllipticTraces.lean) | [6 modules](EllipticTraces/) | — | [174](../papers/pencil-components/) |
+| [177](../papers/smooth-images/) | [`SmoothImages`](SmoothImages.lean) | [15 modules](SmoothImages/) | — | [151](../papers/orbit-images/), [167](../papers/joint-cap/), [173](../papers/analytic-spectrum/) |
 | [178](../papers/plane-traces/) | [`PlaneTraces`](PlaneTraces.lean) | [2 modules](PlaneTraces/) | — | [174](../papers/pencil-components/), [176](../papers/elliptic-traces/) |
 | [180](../papers/ninth-degree-traces/) | [`NonicTraces`](NonicTraces.lean) | [2 modules](NonicTraces/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/) |
 | [181](../papers/chain-dynamics/) | [`ChainDynamics`](ChainDynamics.lean) | [37 modules](ChainDynamics/) | [AnalyticSpectrum](AnalyticSpectrum.lean) | — |
