@@ -77,3 +77,29 @@ space acted on by $L_x$ differs from the parameter space.
 
 See [RankMinor](../../formal/ResonantClocks/RankMinor.lean) and
 [AlmostMaximal](../../formal/ResonantClocks/AlmostMaximal.lean).
+
+## Nonlinear parameter families
+
+There is a version for a compact set in joint parameter and source
+space, with no assumption that the analytic functions lie in a
+finite-dimensional vector space. Assume joint analyticity near every
+point of the compact set. At each point, its source slice must admit
+analytic continuation to a connected patch on which the slice is
+nonzero somewhere. The patch may depend on the point.
+
+[JointJets](../../formal/ResonantClocks/JointJets.lean) differentiates
+in a single source factor at a time. This gives the jet induction on
+each slice, with Taylor remainders bounded on a joint neighbourhood by
+[JointSlope](../../formal/ResonantClocks/JointSlope.lean). A finite
+cover retains a neighbourhood of the compact set. The generalized
+tube lemma then gives two open neighbourhoods if the original compact
+set is a product. This final strengthening allows the parameters and
+the source region to move at the same time.
+
+For example, fix a base parameter and a compact set of auxiliary
+directions. It is enough to test nonvanishing for those directions
+at that one parameter. The same sublevel exponent and constant work
+for all nearby parameters and every original direction. The
+[statement check](JointStatement.lean) uses the product of the
+original self-similar measures. See also the more general
+[neighbourhood theorem](../../formal/ResonantClocks/JointSublevels.lean).

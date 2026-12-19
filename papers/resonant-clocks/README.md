@@ -42,6 +42,10 @@ and a [proof by one-factor derivatives](SublevelProof.md). These results
 start with the finite systems themselves and their product law. The proof
 reuses the exact-overlaps dependency locked in the Lake manifest.
 
+The [joint parameter theorem](JointStatement.lean) gives a power bound
+for nonlinear analytic families. Uniformity holds on a neighbourhood of
+the compact set on which the hypotheses are tested.
+
 The [class argument](ClassProof.md) verifies the countable test reduction,
 the generic rank minimum of paper 166 and a second proof of the common
 price proposition. [Direct statements](ClassStatement.lean) use the
@@ -87,6 +91,7 @@ From the repository root:
 ```sh
 lake build ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/SublevelStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/JointStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/ClassStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/CanonicalStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/FactorStatement.lean

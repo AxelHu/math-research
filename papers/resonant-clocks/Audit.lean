@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 58 do throwError "unexpected count: {m}"
+  unless m == 62 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -105,3 +105,6 @@ run_cmd do
 #print axioms ResonantClocks.Factor.of_kernel
 #print axioms ResonantClocks.LabelTests.class_factor
 #print axioms ResonantClocks.LabelTests.universal_factor
+#print axioms ResonantClocks.Joint.compact
+#print axioms ResonantClocks.Joint.nearby
+#print axioms ResonantClocks.Joint.product
