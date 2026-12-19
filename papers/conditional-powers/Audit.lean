@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 662 do throwError "unexpected count: {m}"
+  unless m == 696 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -577,3 +577,25 @@ run_cmd do
 #print axioms ConditionalPowers.GPSharpness.dim
 #print axioms ConditionalPowers.GPSharpness.residual
 #print axioms ConditionalPowers.GPSharpness.singular
+
+#print axioms ConditionalPowers.OriginalHeavyFrostman.dimension
+#print axioms ConditionalPowers.OriginalFrostmanCompact.common
+#print axioms ConditionalPowers.OriginalEuclideanFrostman.compact
+#print axioms ConditionalPowers.OriginalFrostmanCapacity.extract
+#print axioms ConditionalPowers.OriginalOpenCertificate.capacity
+#print axioms ConditionalPowers.OriginalDyadicSubmodular.ssa
+#print axioms ConditionalPowers.OriginalDyadicOpen.analytic
+#print axioms ConditionalPowers.OriginalPositiveNet.positive
+#print axioms ConditionalPowers.OriginalNetAtomic.mesh
+#print axioms ConditionalPowers.OriginalBorelFrostman.probability
+#print axioms ConditionalPowers.OriginalBorelFrostman.original
+#print axioms ConditionalPowers.OriginalGrassmannMeasure.measure_fromSource
+#print axioms ConditionalPowers.OriginalAffineGrassmann.law_fromSource
+#print axioms ConditionalPowers.OriginalProjectedApproximant.source_withoutFrostman
+
+#print axioms ConditionalPowers.AnalyticFrostman.compact_law
+#print axioms ConditionalPowers.AnalyticFrostman.domination
+#print axioms ConditionalPowers.AnalyticFrostman.lower_mass
+#print axioms ConditionalPowers.AnalyticFrostman.iff_compact
+#print axioms ConditionalPowers.AnalyticFrostman.null_iff
+#print axioms ConditionalPowers.AnalyticFrostman.null_of_point

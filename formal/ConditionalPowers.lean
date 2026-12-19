@@ -255,5 +255,9 @@ import ConditionalPowers.SharpExceptionEquality
 import ConditionalPowers.SharpExactExamples
 import ConditionalPowers.SharpStarSingular
 import ConditionalPowers.GPSharpness
+import ConditionalPowers.OriginalGrassmannSourceLaw
+import ConditionalPowers.OriginalAffineSourceLaw
+import ConditionalPowers.OriginalApproximantSourceLaw
+import ConditionalPowers.FrostmanTests
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/
