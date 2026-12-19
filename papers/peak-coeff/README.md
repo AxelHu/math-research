@@ -9,6 +9,30 @@ Theorem 1.3 gives a single relative estimate with exponentially small error for 
 
 For two equally weighted digits in base $s\ge3$ the endpoint coefficients are $2$ and $2\cos(\pi/(s+1))$. The two pressures are strictly ordered for every positive argument. Section 7 determines the exact interval of phases for the alternating optimum. Section 8 describes the onset beyond its endpoint, including a periodic correction, the intervals of optimality of the long odd cycles and the smaller gaps between consecutive intervals.
 
+## Alternating return times and all angular harmonics
+
+The [supplement](mixed-pressure.pdf) ([TeX](mixed-pressure.tex)) locates the
+whole interval of optimality of alternating return times $r,r+2$ for each
+sufficiently large odd $r$. The maximizing invariant probability is unique
+even at the two endpoints. The smaller intervals left on the two sides
+have different leading lengths.
+
+For $\psi=(s-1)\omega$, the coefficient of $e^{im\psi}$ in the pressure
+first appears at order $(s-1)m+2$ for every $m\ge1$. Its leading
+coefficient is a positive sum over ordered compositions of $m$.
+The first angle-dependent error in the increment $\log(Z_N/Z_{N-1})$
+occurs at order $(s-1)N+2$. In the difference at $\psi=0,\pi$ one
+replaces $N$ by the least odd integer at least $N$. The ternary
+difference begins
+
+$$
+D_3(t)=\frac{2}{3}t^4-\frac{5}{6}t^6+\frac{179}{180}t^8
+                  -\frac{6017}{3780}t^{10}+O(t^{12}).
+$$
+
+These results are proved in the supplement. The verification below
+describes the formal scope of the main paper.
+
 ## Verification
 
 The [entry point](../../formal/PeakCoeff.lean) imports five groups of results. The [statement file](Statement.lean) lists the Lean declarations. The library builds on [PeakFlat](../../formal/PeakFlat.lean) and its [proofs for the original self-similar law](../../formal/PeakFlat/Bridge/).
@@ -45,4 +69,23 @@ python3 tools/check_peak_pressure.py
 python3 tools/check_peak_window.py
 python3 tools/check_peak_escape.py
 python3 tools/check_peak_carry.py
+~~~
+
+### Supplement checks
+
+[All harmonics](../../tools/check_peak_harmonics.py) uses integer
+derivatives of the finite orbit integrals and rational composition
+sums. It compares frequencies and observation times 1 through 7
+in bases 3 through 7. [Two phases](../../tools/check_peak_finite_pressure.py)
+checks the correction terms by a separate recurrence in bases 3 through 15.
+Both use the standard library. [Periodic competitors](../../tools/check_peak_returns.py)
+uses mpmath to test the two endpoints and the gaps against direct cosine
+averages. These numerical comparisons do not establish global optimality.
+The last two scripts write `pressure-exact.tsv` and `mixed-periods.tsv`
+in the current directory.
+
+~~~sh
+python3 tools/check_peak_harmonics.py
+python3 tools/check_peak_finite_pressure.py
+python3 tools/check_peak_returns.py
 ~~~
