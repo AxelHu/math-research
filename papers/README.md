@@ -75,4 +75,5 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 
 | No. | Paper and verification notes | Files |
 | ---: | --- | --- |
+| 181 | [Quantitative uncrossing of probability laws on lattices of finite rank](chain-dynamics/) | [PDF](chain-dynamics/paper.pdf) · [TeX](chain-dynamics/paper.tex) · [Lean](../formal/ChainDynamics.lean) |
 | 186 | [Frequencies and sharp multiplicities of optimal tables](table-frequencies/) | [PDF](table-frequencies/paper.pdf) · [TeX](table-frequencies/paper.tex) · [Lean](../formal/TableFrequencies.lean) |

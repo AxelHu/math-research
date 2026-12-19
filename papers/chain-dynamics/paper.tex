@@ -1,0 +1,1018 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Quantitative uncrossing of probability laws on lattices of finite rank},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Uc}{\mathcal U}
+\newcommand{\Ch}{\mathcal C}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inc}{\parallel}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title{\vspace{-9mm}Quantitative uncrossing of probability laws\\on lattices of finite rank}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+Take two independent samples from a probability law on a lattice and choose
+their meet or their join with equal probabilities. On a measurable lattice
+with a bounded strictly increasing integer-valued modular rank, repeated
+application converges in total variation to a law on a finite chain.
+The same limit decreases the expectation of every initially integrable
+measurable submodular function. We bound the error after $n$ steps by
+$C/(n+1)$ and the change at step $n$ by $4C/(n+1)^2$, where $C$ depends
+only on the rank. On a four-point lattice both exponents are sharp, with
+limiting constants equal to two. We compare the remaining error with
+distance to the nearest chain law and control the length of each portion
+of the trajectory by the distance between its endpoints. For rank span $d$, the limit map
+is a retraction onto the chain laws with optimal Lipschitz factor $d$.
+Its error is at most $1+\lfloor d/2\rfloor$ times the distance to a
+nearest chain law, and this factor is sharp.
+\end{abstract}
+
+\section{The iteration and the results}\label{s:intro}
+
+In a finite multiset of lattice elements one can replace two incomparable
+entries by their meet and join. For a strictly increasing integral modular
+rank, the sum of squared ranks increases at each such step. If the ranks
+are bounded, this procedure terminates at a chain. The choice of a pair
+presupposes that a unit of mass is available at each of its entries.
+We consider instead the operation that averages over all independent
+pairs. It is defined even for atomless input and selects a single output
+law before any submodular objectives are specified. Its convergence need
+not occur in finitely many steps, even on four points.
+
+Let $L$ be a nonempty lattice with a $\sigma$-algebra $\mathcal A$. Assume
+that the maps $(x,y)\mapsto x\wedge y$ and $(x,y)\mapsto x\vee y$ are
+measurable from $\mathcal A\otimes\mathcal A$ to $\mathcal A$. Suppose
+$r\colon L\to\N$ is measurable and bounded, with $0\in\N$, and satisfies
+\begin{equation}\label{eq:rank}
+ x<y\ \Longrightarrow\ r(x)<r(y),\qquad
+ r(x\wedge y)+r(x\vee y)=r(x)+r(y).
+\end{equation}
+An element of minimum rank is below every $x$, by taking its meet with
+$x$. The dual argument gives a greatest element. Write $\bot,\top$ for
+these endpoints and subtract $r(\bot)$ from the rank. Henceforth
+$r(\bot)=0$ and $r(\top)=d$. We allow missing rank levels. A chain is a
+set of pairwise comparable elements and has cardinality at most $d+1$.
+No topology, countability of $L$, or countable generation of $\mathcal A$
+is assumed.
+
+Write $x\inc y$ if $x,y$ are incomparable. For independent $X,Y$ of law
+$\mu$, define
+\begin{equation}\label{eq:update}
+ \Uc\mu=\tfrac12\Law(X\wedge Y)+\tfrac12\Law(X\vee Y),
+ \qquad p(\mu)=\Pr(X\inc Y).
+\end{equation}
+Let $\Ch$ be the collection of laws carried by a chain, meaning that the
+chain has full measure. For probability laws put
+\[
+ \TV(\mu,\eta)=\sup_{A\in\mathcal A}|\mu(A)-\eta(A)|,\qquad
+ m(\mu)=\inf_{\xi\in\Ch}\TV(\mu,\xi).
+\]
+Given the initial law $\mu_0$, set $\mu_{n+1}=\Uc\mu_n$ and write
+\[
+ p_n=p(\mu_n),\qquad T_n=\sum_{k=n}^\infty p_k,\qquad
+ m_n=m(\mu_n),\qquad
+ F_d=\lfloor d^2/4\rfloor,\quad C_d=4F_d^2(d-1)_+ .
+\]
+Here $t_+=\max(t,0)$. Write $\E_\mu f=\int f\dd\mu$. A real function
+$f$ on $L$ is submodular if
+\[
+ f(x\wedge y)+f(x\vee y)\le f(x)+f(y)\quad(x,y\in L).
+\]
+
+\begin{thm}[A common improving law and uniform rates]\label{t:main}
+The iterates converge in total variation to a law
+$\nu=\Rc\mu_0\in\Ch$. Their incomparable-pair probabilities are
+nonincreasing and satisfy
+\begin{equation}\label{eq:budget}
+ T_0\le \E_{\mu_0}\big[r(d-r)\big]\le F_d.
+\end{equation}
+For every $n\ge0$,
+\begin{align}
+ m_n\ \le\ \TV(\mu_n,\nu)&\le T_n\le 2F_d\,m_n,\qquad
+ T_n^2\le C_d p_n,\label{eq:resid}\\
+ \TV(\mu_n,\nu)&\le T_n\le \frac{C_d}{n+1},\label{eq:time}\\
+ \TV(\mu_n,\mu_{n+1})&\le p_n\le\frac{4C_d}{(n+1)^2}.\label{eq:step}
+\end{align}
+For every measurable real submodular $f$ integrable under $\mu_0$,
+$f$ is integrable at every iterate and
+\begin{equation}\label{eq:objectives}
+ \E_\nu f\le \E_{\mu_{n+1}}f\le \E_{\mu_n}f\le \E_{\mu_0}f .
+\end{equation}
+For finitely supported input this holds for every real submodular
+function, with expectations interpreted as finite sums.
+\end{thm}
+
+For $\eps\ge0$, the bound $C_dp_n\le\eps^2$ certifies a total variation error at most
+$\eps$ without identifying the limiting chain. If $d\le1$, the lattice
+is a chain and the bounds with zero right hand sides hold from time zero.
+
+\begin{thm}[Nearest chains and path length]\label{t:nearest}
+For every law $\mu$ the infimum defining $m(\mu)$ is attained, and
+\begin{equation}\label{eq:nearest}
+ m(\mu)=\min_{K\text{ a chain}}\mu(L\setminus K),\qquad
+ m(\mu)^2\le(d-1)_+p(\mu),\qquad p(\mu)\le 1-(1-m(\mu))^2.
+\end{equation}
+For $0\le n\le k\le\infty$, with $\mu_\infty=\nu$, $T_\infty=0$ and
+$n$ finite,
+\begin{equation}\label{eq:path}
+ \TV(\mu_n,\mu_k)
+ \le\sum_{i=n}^{k-1}\TV(\mu_i,\mu_{i+1})
+ \le T_n-T_k\le F_d\,\TV(\mu_n,\mu_k).
+\end{equation}
+When $d=2$ all inequalities in \eqref{eq:path} are equalities.
+\end{thm}
+
+\begin{thm}[Stability]\label{t:lip}
+The map $\Rc$ fixes every law in $\Ch$ and satisfies
+\[
+ \TV(\Rc\mu,\Rc\eta)\le d\,\TV(\mu,\eta).
+\]
+The same bound holds for $\Uc^n$ for every $n\ge0$. Moreover,
+\[
+   \TV(\mu,\Rc\mu)\le(1+\lfloor d/2\rfloor)m(\mu).
+\]
+For each $d\ge1$
+the constant $d$ for $\Rc$ is attained on the Boolean lattice of rank $d$.
+The comparison with $m(\mu)$ is also sharp there when $d\ge2$.
+\end{thm}
+
+For $d\ge2$, Theorem~\ref{t:cover} bounds the coefficient of $p$ in
+the estimate for $m^2$ by $(2d-1)/3$, improving $C_d$ for $d>2$. Section~\ref{s:sharp} gives a four-point law for which
+$n\TV(\mu_n,\nu)\to2$ and $n^2\TV(\mu_n,\mu_{n+1})\to2$. It also gives
+bounds on the rank dependence in \eqref{eq:nearest}. We do not
+claim that the coefficient $C_d$ in \eqref{eq:time} is optimal.
+
+\section{Mass transfer and the limiting law}\label{s:transfer}
+
+The set $I=\{(x,y):x\inc y\}$ is measurable because
+\[
+ x\inc y\quad\Longleftrightarrow\quad
+ r(x\wedge y)<\min\{r(x),r(y)\}.
+\]
+The diagonal consists of the comparable pairs of equal rank. It is
+therefore measurable, as are its sections, the singletons. These facts
+supply all the separation properties used below.
+
+\begin{lem}[The rank budget]\label{l:budget}
+With $B(x)=r(x)(d-r(x))$ one has
+\[
+  \E_\mu B-\E_{\Uc\mu}B
+   =\E\big[(r(X)-r(X\wedge Y))(r(Y)-r(X\wedge Y))\big]\ge p(\mu).
+\]
+In particular $T_0$ satisfies \eqref{eq:budget}.
+\end{lem}
+
+\begin{proof}
+Put $a=r(X\wedge Y)$, $u=r(X)-a$, $v=r(Y)-a$. The old ranks are
+$a+u,a+v$ and the new ranks are $a,a+u+v$. The rank sum is unchanged
+and the squared-rank sum increases by $2uv$. The independent fair choice
+in \eqref{eq:update} gives the identity. The nonnegative integers $u,v$
+are both positive on $I$. Sum the inequality along the orbit and use
+$0\le B\le F_d$.
+\end{proof}
+
+Write $\rho_n=(\mu_n\otimes\mu_n)|_I$. For a measurable map $g$ we
+denote its image measure by $g_*\rho_n$. With $\pi_1,\pi_2$ the two
+coordinate maps, define
+\[
+ A_n=\tfrac12\big((\pi_1)_*\rho_n+(\pi_2)_*\rho_n\big),\qquad
+ D_n=\tfrac12\big((\wedge)_*\rho_n+(\vee)_*\rho_n\big).
+\]
+These are finite positive measures, each of mass $p_n$.
+On comparable pairs the meet and join merely permute the inputs. Hence
+\begin{equation}\label{eq:balance}
+     \mu_{n+1}+A_n=\mu_n+D_n.
+\end{equation}
+In particular $\TV(\mu_n,\mu_{n+1})\le p_n$. The masses $p_n$ sum to a
+finite number by Lemma~\ref{l:budget}, so both series of measures are
+finite. For each $N$ the partial sum of $A_n$ over $0\le n<N$ is
+dominated by $\mu_0+\sum_{n\ge0}D_n$. Passing to the limit on each
+measurable set gives a positive probability measure
+\[
+       \nu=\Big(\mu_0+\sum_{n\ge0}D_n\Big)-\sum_{n\ge0}A_n .
+\]
+The telescoping identity takes the form
+\begin{equation}\label{eq:tail}
+     \nu+\sum_{k\ge n}A_k=\mu_n+\sum_{k\ge n}D_k .
+\end{equation}
+The two tails have the same mass $T_n$. Thus
+$\TV(\mu_n,\nu)\le T_n\to0$. For any bounded measurable $f$ one also has
+\begin{equation}\label{eq:osc}
+     |\E_{\mu_n} f-\E_\nu f|\le T_n\,\osc(f),\qquad
+     \osc(f)=\sup_{x\in L} f(x)-\inf_{x\in L} f(x).
+\end{equation}
+
+\begin{lem}[Vanishing crossings]\label{l:chain}
+A probability measure $\xi$ belongs to $\Ch$ if and only if $p(\xi)=0$.
+In particular $\nu\in\Ch$.
+\end{lem}
+
+\begin{proof}
+For $p(\xi)=0$, Fubini gives that for $\xi$-almost every $x$, almost
+every $y$ is comparable with $x$. Such $y$ can have the same rank as
+$x$ only if $y=x$. Almost every $x$ lies in a rank level of positive
+measure, since there are only finitely many levels. Consequently almost
+every $x$ has $\xi(\{x\})>0$. Two distinct positive atoms cannot be
+incomparable, since their ordered pair would contribute positive measure
+to $I$. Thus the positive atoms form a chain of at most $d+1$ points
+and carry the full mass. The converse follows directly from the
+definition.
+
+To apply this criterion, replace the two factors in the product law one
+at a time. For any measurable event in $L^2$, the difference in
+probabilities under $\mu_n\otimes\mu_n$ and $\nu\otimes\nu$ is at most
+$2T_n$, by integrating section probabilities and using \eqref{eq:osc}.
+Hence $|p_n-p(\nu)|\le2T_n$. Both $p_n$ and $T_n$ tend to zero.
+\end{proof}
+
+A chain law is fixed by $\Uc$, by \eqref{eq:balance}. This proves that
+$\Rc$ is a retraction. The budget identity also shows that every fixed
+law is a chain law.
+
+\section{Submodular objectives and short flags}\label{s:objectives}
+
+We will use the following consequence of bounded integral rank. It
+allows objectives with no given uniform bound.
+
+\begin{lem}\label{l:lower}
+Every real submodular function on $L$ is bounded below.
+\end{lem}
+
+\begin{proof}
+We prove a lower bound on each interval $[u,v]$ by induction on
+$r(v)-r(u)$. If there is no strict intermediate point, take the smaller
+endpoint value. Otherwise choose $u<z<v$. For $x\in[u,v]$,
+\[
+ f(x)\ge f(x\wedge z)+f(x\vee z)-f(z).
+\]
+The two arguments belong to $[u,z]$ and $[z,v]$ respectively, where the
+induction hypothesis applies. Finally use $u=\bot$ and $v=\top$.
+\end{proof}
+
+Let $f$ be measurable, submodular and integrable under $\mu_0$.
+If $f\ge c$, each of $f(x\wedge y),f(x\vee y)$ lies between $c$ and
+$f(x)+f(y)-c$. Thus each iterate has finite integral and
+\begin{equation}\label{eq:decrease}
+ \E_{\mu_{n+1}} f
+  =\tfrac12\int_{L^2}\big(f(x\wedge y)+f(x\vee y)\big)
+       \dd(\mu_n\otimes\mu_n)(x,y)
+  \le \E_{\mu_n}f .
+\end{equation}
+Let $S$ be the chain of positive atoms of $\nu$. The function equal to
+$f$ on $S$ and $c$ elsewhere is bounded, measurable and bounded above by
+$f$. Apply \eqref{eq:osc} to that function and use \eqref{eq:decrease}
+to obtain \eqref{eq:objectives}. If $\mu_0$ is finitely supported,
+every iterate is finitely supported as well. The comparison then
+requires only finite sums and the same measurable minorant. The chain
+$S$ works simultaneously for every such objective.
+
+\begin{cor}[Simultaneous compression]\label{c:compression}
+Suppose $r=a+b$ for nondecreasing maps $a,b\colon L\to\N$. Let
+$(f_i)_{i\in J}$ be any family as in Theorem~\ref{t:main}, and assume
+for $x\le y$ and every $i$ that
+\begin{align*}
+ a(x)=a(y)&\ \Longrightarrow\ f_i(y)\le f_i(x),\\
+ b(x)=b(y)&\ \Longrightarrow\ f_i(x)\le f_i(y).
+\end{align*}
+There is a probability law $\xi$ on a subchain of $S$ on which $a$ and
+$b$ both increase strictly. It has at most
+$1+\min\{a(\top),b(\top)\}$ positive atoms and satisfies
+$\E_\xi f_i\le \E_\nu f_i$ for all $i$.
+\end{cor}
+
+\begin{proof}
+For each $x\in S$, choose among the $y\in S$ satisfying
+$f_i(y)\le f_i(x)$ for every $i$ a minimizer of $a(y)-b(y)$.
+There is a candidate, namely $x$. Move the mass of $x$ to the chosen
+point and combine equal images. At any image $y$, every $z\in S$
+with $f_i(z)\le f_i(y)$ for all $i$ has $a(z)-b(z)\ge a(y)-b(y)$,
+by transitivity of the comparisons.
+
+For images $y<z$ with $a(y)=a(z)$, the tie condition makes $z$
+an admissible improvement at $y$, while $b(z)>b(y)$ gives a smaller
+value of $a-b$. This is impossible. If $b(y)=b(z)$, interchanging
+their roles gives the same contradiction. Count the strict increases
+of both integer coordinates.
+\end{proof}
+
+The orbit and its limit depend only on the initial law. The final
+compression in Corollary~\ref{c:compression} is allowed to depend on
+the family of objectives.
+
+\section{Distance to the set of chain laws}\label{s:distance}
+
+Fix a probability $\mu$. For a measurable set $S\subset L$ write
+\[
+ p_S=(\mu\otimes\mu)\big(I\cap(S\times S)\big),\qquad
+ b_S(x)=\mu\{y\in S:x\inc y\}.
+\]
+The function $b_S$ is measurable by Fubini and
+$p_S=\int_S b_S(x)\dd\mu(x)$. No conditioning or renormalization is
+used in this notation.
+
+\begin{lem}[Attainment]\label{l:attain}
+Every measurable $S$ contains a chain of maximal $\mu$-mass among
+chains contained in $S$.
+\end{lem}
+
+\begin{proof}
+Induct on the number $N$ of rank levels in $S$. If $S$ contains no
+point of positive mass, every chain in it has measure zero, so the empty chain
+suffices. Otherwise choose a point of mass $a>0$. A chain of mass at
+least $a$ has at most $N$ points and must contain a point of mass at
+least $a/N$. There are only finitely many such points.
+
+For each such $x\in S$, the set of points in $S$ comparable to $x$
+and different from $x$ is measurable. It omits the rank of $x$. Find
+a chain of maximal mass there by induction and adjoin $x$. The largest
+mass among these finitely many choices is at least $a$ and dominates
+the mass of every other chain.
+\end{proof}
+
+\begin{lem}[Eliminating one rank level]\label{l:pivot}
+If $S$ meets at most $N$ rank levels and $K\subset S$ is a chain of
+maximal mass, then
+\[
+       \mu(S\setminus K)^2\le Np_S .
+\]
+\end{lem}
+
+\begin{proof}
+Fix $\delta>0$. Start with $S_0=S$. While $S_i$ is nonempty, put
+$v_i=\inf_{x\in S_i}b_{S_i}(x)$ and choose $x_i\in S_i$ satisfying
+$b_{S_i}(x_i)\le v_i+\delta$. Discard the incomparable neighborhood
+$H_i=\{y\in S_i:y\inc x_i\}$ and retain $x_i$. Continue on
+$S_{i+1}=S_i\setminus(H_i\cup\{x_i\})$. The remaining points are
+comparable with $x_i$ and have different rank from $x_i$. Hence the
+procedure takes at most $N$ steps, and the retained points form a chain.
+
+In the integral for $p_{S_i}$, the contribution from first coordinates
+in $H_i$ is at least $\mu(H_i)v_i\ge v_i^2$. Pairs with both entries
+in $S_{i+1}$ contribute $p_{S_{i+1}}$ and are disjoint from those
+already counted. Therefore
+\[
+             p_{S_{i+1}}+v_i^2\le p_{S_i}.
+\]
+By maximality of $K$ and Cauchy--Schwarz,
+\[
+ \mu(S\setminus K)\le\sum_i\mu(H_i)
+ \le \sum_i v_i+N\delta\le \sqrt{Np_S}+N\delta .
+\]
+Let $\delta$ tend to zero. The same maximal chain $K$ works for every
+$\delta$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:nearest}]
+Apply the last two lemmas to $S=L\setminus\{\bot,\top\}$, where
+$N\le(d-1)_+$. Adjoining both endpoints gives a chain $K$ of maximal
+mass in $L$. Every law carried by any chain $K'$ has distance from
+$\mu$ at least $\mu(L\setminus K')$, by testing the complement.
+Move all the mass outside $K$ to $\top$ and keep the rest in place.
+Every event changes in probability by at most $\mu(L\setminus K)$,
+so this law attains the minimum and the bound for $m(\mu)^2$ follows.
+If two independent observations both lie in $K$, they are comparable.
+The probability of that event is $(1-m(\mu))^2$, which proves the last
+inequality.
+\end{proof}
+
+\section{An estimate for all future transfers}\label{s:potential}
+
+To turn a small present crossing probability into a bound on all future
+movement we construct a submodular function adapted to an arbitrary
+chain. Its value vanishes on that chain, while its submodular inequality
+has slack at least one at every incomparable pair.
+
+\begin{lem}[Interpolation along a chain]\label{l:interp}
+For each chain $K$ and integer $0\le j\le d$, there is a measurable
+supermodular function $h_j$ such that
+\begin{equation}\label{eq:interp}
+ \max\{0,r(x)+j-d\}\le h_j(x)\le\min\{r(x),j\},
+ \qquad h_j(x)=\min\{r(x),j\}\quad(x\in K).
+\end{equation}
+Here supermodularity means that the negative of the function is
+submodular.
+\end{lem}
+
+\begin{proof}
+Adjoin $\bot,\top$ to the chain. For each $u\in L$ put
+$q_u(x)=r(x\wedge u)$. This is measurable. It is supermodular because
+\[
+ (x\wedge u)\vee(y\wedge u)\le(x\vee y)\wedge u,\qquad
+ (x\wedge u)\wedge(y\wedge u)=(x\wedge y)\wedge u,
+\]
+and the sum of the two ranks is preserved by taking meet and join.
+By \eqref{eq:rank},
+\[
+   \max\{0,r(x)+r(u)-d\}\le q_u(x)\le\min\{r(x),r(u)\}.
+\]
+The upper bound is attained when $x$ is comparable with $u$.
+
+If $j$ is the rank of a chain element $u$, use $h_j=q_u$. Otherwise
+take consecutive elements $u<v$ with $r(u)<j<r(v)$ and put
+\[
+ \theta=\frac{j-r(u)}{r(v)-r(u)},\qquad
+ h_j=(1-\theta)q_u+\theta q_v .
+\]
+The bounds in \eqref{eq:interp} follow by interpolating each of the two
+lower and two upper inequalities separately. A chain element is either
+at most $u$ or at least $v$, so the upper bound is exact there.
+\end{proof}
+
+\begin{lem}[Chain potential]\label{l:potential}
+For any chain $K$ there is a measurable $G_K\colon L\to[0,F_d]$
+vanishing on $K$ and satisfying
+\begin{equation}\label{eq:slack}
+ G_K(x)+G_K(y)-G_K(x\wedge y)-G_K(x\vee y)\ge \one_I(x,y).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $c_j(x)=\min\{r(x),j\}$. For a pair $x,y$ arrange the four ranks
+as
+\[
+ a=r(x\wedge y)\le b=\min\{r(x),r(y)\}\le
+ c=\max\{r(x),r(y)\}\le e=r(x\vee y),
+ \qquad b-a=e-c.
+\]
+For $t\in\N$, $\min(t,j)-\min(a,j)$ for $t\ge a$ counts integer
+levels in $(a,t]\cap[0,j]$. Since $(a,b]$ and $(c,e]$ have the same
+length and the first lies to the left, the slack of $c_j$ is
+nonnegative. If $x\inc y$, its slack at $j=b$ equals $b-a\ge1$.
+Thus
+\[
+              G_K=\sum_{j=0}^d(c_j-h_j)
+\]
+satisfies \eqref{eq:slack} by supermodularity of $h_j$. Each summand
+vanishes on $K$ and lies between zero and $\min\{j,d-j\}$ by
+\eqref{eq:interp}. The sum of these upper bounds is
+$\lfloor d^2/4\rfloor$, by pairing the terms from the two ends.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:resid} and \eqref{eq:time}]
+Hold $K$ fixed. Integrating \eqref{eq:slack} under
+$\mu_i\otimes\mu_i$ gives
+\[
+ p_i\le2\big(\E_{\mu_i}G_K-\E_{\mu_{i+1}}G_K\big).
+\]
+Sum from $i=n$ onward and use nonnegativity to obtain
+\[
+ T_n\le2\E_{\mu_n}G_K\le 2F_d\,\mu_n(L\setminus K).
+\]
+Now choose a chain of maximal $\mu_n$-mass and apply \eqref{eq:nearest}.
+Together with \eqref{eq:tail} this proves \eqref{eq:resid}.
+
+Since $T_n^2\le C_d(T_n-T_{n+1})$ and $T_0\ge0$, we have
+$T_0\le C_d$. More generally, take any $\alpha\ge1$ with
+$\alpha T_0\le C_d$. If $(n+\alpha)T_n\le C_d$, then
+\begin{align*}
+ (n+1+\alpha)T_n T_{n+1}
+ &\le C_d T_{n+1}+T_n^2\\
+ &\le C_d T_n .
+\end{align*}
+Divide by $T_n$ if it is positive. Otherwise all later tails vanish.
+This proves $T_n\le C_d/(n+\alpha)$ by induction. Taking $\alpha=1$
+gives \eqref{eq:time}.
+\end{proof}
+
+\section{One-step variation and path length}\label{s:step}
+
+\begin{lem}\label{l:anti}
+For every fixed $z\in L$ the function $b_z(x)=\one_{\{x\inc z\}}$ is
+submodular. Consequently $p(\Uc\mu)\le p(\mu)$.
+\end{lem}
+
+\begin{proof}
+If both $x$ and $y$ are comparable with $z$, so are their meet and
+join. If just one is comparable, the meet is comparable when that
+entry is below $z$, and the join is comparable when it is above $z$.
+If neither is comparable the right hand side of the submodular
+inequality is already two. This proves the first assertion.
+It follows that
+\[
+ b_{\Uc\mu}(z):=\int b_z(x)\dd(\Uc\mu)(x)
+       \le \int b_z(x)\dd\mu(x)=:b_\mu(z).
+\]
+The function $b_\mu$ is measurable by Fubini and submodular by
+integrating $b_x(z)$ in $x$. Hence
+\[
+  p(\Uc\mu)=\E_{\Uc\mu} b_{\Uc\mu}
+       \le \E_{\Uc\mu} b_\mu\le \E_\mu b_\mu=p(\mu).
+\]
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:main}]
+Take $k=\lfloor n/2\rfloor$. Then
+\[
+    (k+1)p_n\le\sum_{i=k}^{2k}p_i\le T_k\le C_d/(k+1).
+\]
+Use $n+1\le2(k+1)$ and \eqref{eq:balance} to get \eqref{eq:step}.
+The previous sections established all the other assertions.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:nearest}]
+The triangle inequality and \eqref{eq:balance} give the first two
+bounds of \eqref{eq:path}. For $k=\infty$, pass to the limit in
+the triangle inequality using $\TV(\mu_k,\nu)\to0$.
+
+For the last bound there is a finite collection of events that works
+for every interval. Put $U_j=\{x:B(x)>j\}$ for $0\le j\le F_d$.
+Since $B$ takes integer values from $0$ through at most $F_d$,
+\[
+                B=\sum_{j=0}^{F_d-1}\one_{U_j}.
+\]
+Lemma~\ref{l:budget} gives
+\begin{align}
+ T_n-T_k
+ &\le \E_{\mu_n}B-\E_{\mu_k}B \notag\\
+ &\le F_d\max_{0\le j\le F_d}\{\mu_n(U_j)-\mu_k(U_j)\}
+ \le F_d\,\TV(\mu_n,\mu_k).\label{eq:witness}
+\end{align}
+The extra event $U_{F_d}=\varnothing$ covers $F_d=0$.
+For $k=\infty$ use \eqref{eq:osc} with $f=B$. If $d=2$, then $F_d=1$,
+so \eqref{eq:path} is a chain of equalities.
+\end{proof}
+
+Taking $k=n+1$ in \eqref{eq:path} gives $p_n\le F_d\TV(\mu_n,\mu_{n+1})$.
+Thus \eqref{eq:resid} also gives a stopping rule based only on successive
+laws,
+\[
+  \TV(\mu_n,\nu)^2\le C_d F_d\,\TV(\mu_n,\mu_{n+1}).
+\]
+
+\section{Stability and optimal approximation by chains}\label{s:stability}
+
+The step \eqref{eq:update} contracts a distance defined using a larger
+class of observables than event indicators. This supplies both an
+input stability estimate and an improved comparison with a nearest chain
+law. The latter estimate concerns $\TV(\mu,\Rc\mu)$ itself. The bound
+for the full tail $T_n$ in \eqref{eq:resid} remains useful for the
+convergence rate.
+
+Let $\mathcal H$ consist of the measurable real functions $f$ on $L$
+satisfying
+\begin{equation}\label{eq:liptest}
+ |f(y)-f(x)|\le r(y)-r(x)\qquad(x\le y).
+\end{equation}
+For probability laws $\mu,\eta$ put
+\[
+ \Delta(\mu,\eta)=
+ \sup_{f\in\mathcal H}|\E_\mu f-\E_\eta f|.
+\]
+
+\begin{lem}\label{l:contract}
+One has
+\[
+   \TV(\mu,\eta)\le\Delta(\mu,\eta)\le d\,\TV(\mu,\eta),
+   \qquad
+   \Delta(\Uc\mu,\Uc\eta)\le\Delta(\mu,\eta).
+\]
+\end{lem}
+
+\begin{proof}
+Every indicator of a measurable set belongs to $\mathcal H$ by
+integrality and strict increase of $r$. For any $f\in\mathcal H$,
+comparison via $x\wedge y$ gives
+\begin{align*}
+ |f(x)-f(y)|&\le r(x)+r(y)-2r(x\wedge y)\\
+             &=r(x\vee y)-r(x\wedge y)\le d .
+\end{align*}
+Thus $f$ is bounded, and its expectation difference is at most
+$\osc(f)\TV(\mu,\eta)$. Indeed one can subtract $\inf f$ and
+integrate the probabilities of the upper level sets over an interval
+of length $\osc(f)$.
+
+For each $z$ put $H_f(x,z)=f(x\wedge z)+f(x\vee z)$. If $x\le y$,
+both arguments increase weakly. By \eqref{eq:liptest} and modularity,
+\begin{align*}
+ |H_f(y,z)-H_f(x,z)|
+ &\le r(y\wedge z)-r(x\wedge z)+r(y\vee z)-r(x\vee z)\\
+ &=r(y)-r(x).
+\end{align*}
+Thus each section of $H_f$ in either coordinate belongs to
+$\mathcal H$. In the product integral of $H_f$, replace
+$\mu\otimes\mu$ first by $\eta\otimes\mu$ and then by
+$\eta\otimes\eta$. Fubini bounds each change in absolute value by
+$\Delta(\mu,\eta)$. The factor $1/2$ in \eqref{eq:update} proves
+the contraction.
+\end{proof}
+
+Iteration and passage to the total variation limits yield
+\begin{equation}\label{eq:uniform}
+ \TV(\Rc\mu,\Rc\eta)\le\Delta(\Rc\mu,\Rc\eta)
+ \le\Delta(\mu,\eta)\le d\,\TV(\mu,\eta).
+\end{equation}
+This proves the Lipschitz bounds of Theorem~\ref{t:lip}.
+
+\begin{thm}[Optimal comparison with a nearest chain]\label{t:compare}
+For a nonempty chain $K$, put
+$e_K(x)=\min_{y\in K}\big(r(x\vee y)-r(x\wedge y)\big)$. Then
+\[
+    \TV(\mu,\Rc\mu)\le\mu(L\setminus K)+\E_\mu e_K .
+\]
+In particular, for every probability law,
+\begin{equation}\label{eq:comp}
+   m(\mu)\le\TV(\mu,\Rc\mu)\le
+                 (1+\lfloor d/2\rfloor)m(\mu).
+\end{equation}
+For each $d\ge2$ the upper factor is attained on a Boolean lattice.
+\end{thm}
+
+\begin{proof}[Proof of the bounds]
+Move each $x$ to the first minimizer in a fixed enumeration of $K$.
+This is a measurable choice among finitely many measurable costs. It
+fixes $K$ since zero cost forces equality. The image law $\xi$ satisfies
+$\TV(\mu,\xi)\le\mu(L\setminus K)$. The proof of Lemma~\ref{l:contract}
+gives $|f(x)-f(y)|\le e_K(x)$ at the chosen $y$ for each $f\in\mathcal H$.
+Hence $\Delta(\mu,\xi)\le\E_\mu e_K$. Use $\Rc\xi=\xi$ and
+\eqref{eq:uniform} in the triangle inequality.
+
+Now choose $K$ of maximal mass containing both endpoints. On $K$ the
+cost vanishes. Elsewhere the two endpoints give
+$e_K(x)\le\min\{r(x),d-r(x)\}\le\lfloor d/2\rfloor$.
+This proves the upper bound in \eqref{eq:comp}. The lower bound follows
+from $\Rc\mu\in\Ch$.
+\end{proof}
+
+\subsection*{Boolean examples for both optimal constants}
+
+In $L=2^{\{1,\ldots,d\}}$ use the cardinality rank, the full
+$\sigma$-algebra and the chain $K_j=\{1,\ldots,j\}$ for $0\le j\le d$.
+Let $\beta$ be uniform on this chain. For a subset $A$ and
+$0<\delta<1/(d+2)$ put
+\[
+         \mu_A=(1-\delta)\beta+\delta\,\delta_A ,
+\]
+where $\delta_A$ is the unit point mass. Coordinate inclusion indicators
+are modular, so their means are unchanged by every iteration and by
+passage to the limit. Their values under $\mu_A$ are
+\[
+ q_i=(1-\delta)\frac{d+1-i}{d+1}+\delta\,\one_{\{i\in A\}},
+       \qquad 1\le i\le d.
+\]
+The bound on $\delta$ gives $1>q_1>\cdots>q_d>0$. In a law on a
+chain, coordinate inclusion events are nested on that chain. Therefore
+a positive atom containing $i+1$ must contain $i$, since otherwise
+the event for $i$ would be contained in the one for $i+1$ on the chain.
+Hence $\Rc\mu_A$ is supported on the $K_j$ and has masses
+\begin{equation}\label{eq:coordinate}
+  1-q_1,\quad q_1-q_2,\quad\ldots,\quad q_{d-1}-q_d,\quad q_d .
+\end{equation}
+
+Let $E$ consist of the even coordinates and $O$ of the odd coordinates.
+For $d\ge1$, the input distance $\TV(\mu_E,\mu_O)$ is $\delta$.
+The differences of coordinate means alternate between $-\delta$ and
+$\delta$. The absolute differences in \eqref{eq:coordinate} are
+$\delta$ at each endpoint and $2\delta$ at each of the $d-1$ internal
+points. Their half-sum is $d\delta$. This proves sharpness in
+Theorem~\ref{t:lip}.
+
+For $d\ge2$, $E$ is incomparable with $K_1$. A chain omitting $E$ loses
+at least $\delta$, while a chain containing $E$ loses the mass
+$(1-\delta)/(d+1)>\delta$ of $K_1$. Thus $m(\mu_E)=\delta$.
+Set $e_i=\one_{\{i\in E\}}$. Relative to $(1-\delta)\beta$, the
+increments of the chain masses of $\Rc\mu_E$, divided by $\delta$, are
+\[
+     1-e_1,\quad e_1-e_2,\quad\ldots,\quad e_{d-1}-e_d,\quad e_d .
+\]
+Their absolute values sum to $1+(d-1)+\one_{\{d\text{ even}\}}$.
+The additional mass discrepancy at $E$ is $\delta$. Taking the
+half-sum gives
+\[
+    \TV(\mu_E,\Rc\mu_E)
+      =\tfrac{\delta}{2}\big(1+d+\one_{\{d\text{ even}\}}\big)
+      =(1+\lfloor d/2\rfloor)\delta ,
+\]
+as required in Theorem~\ref{t:compare}.
+
+\section{A stronger bound for distance to a chain}\label{s:cover}
+
+For $d\ge2$, let $A_d$ denote the supremum of $m(\mu)^2/p(\mu)$ over
+all lattices of rank span $d$ satisfying our assumptions and laws with
+$p(\mu)>0$. Lemma~\ref{l:pivot} gives $A_d\le d-1$. A second argument
+uses the order between neighboring ranks.
+
+\begin{thm}\label{t:cover}
+For every $d\ge2$,
+\[
+            A_d\le \frac{2d-1}{3}.
+\]
+Consequently the estimates \eqref{eq:resid}--\eqref{eq:step} hold with
+$C_d$ replaced by $4F_d^2(2d-1)/3$.
+\end{thm}
+
+\begin{proof}
+We first work on a fixed finite subset $V\subset L$.
+For nonnegative weights $w=(w_x)_{x\in V}$, define
+\[
+ M(w)=\min_{K\text{ a chain}}\sum_{x\in V\setminus K} w_x,\qquad
+ P(w)=\sum_{\substack{x,y\in V\\x\inc y}}w_xw_y,\qquad
+ b_w(x)=\sum_{\substack{y\in V\\x\inc y}}w_y.
+\]
+Only sets $V$ with an incomparable pair need to be considered. We seek
+a homogeneous bound $M(w)^2\le A P(w)$.
+
+\smallskip\noindent
+\emph{Normalization by deleting one point.}
+Minimize $P$ subject to $M\ge1$. Replacing each weight above one by one
+keeps every constraint valid and cannot increase $P$. There are only
+finitely many possible intersections $V\cap K$. Compactness of the unit
+cube gives a minimizer $w$, with $P_*:=P(w)>0$ since the positive
+support is not a chain. Scaling down if needed shows $M(w)=1$.
+By homogeneity $P(v)\ge P_* M(v)^2$ for every $v\ge0$.
+
+For $a=w_x>0$, deleting $x$ decreases $M$ by at most $a$.
+The crossing mass of the remaining weights is $P_*-2a b_w(x)$,
+so
+\[
+       P_*-2a b_w(x)\ge P_*(1-a)^2,\qquad
+       b_w(x)\le P_*(1-a/2).
+\]
+Use the weights $u=w/P_*$ henceforth and discard points of zero
+weight. Then $b_u(x)\le1$ at each remaining point, and
+$M(u)=1/P_*$. It suffices to show $3M(u)\le 2d-1$.
+
+\smallskip\noindent
+\emph{Counting the mass outside a heaviest chain.}
+Take a chain $K$ of maximum $u$-mass among the remaining points and
+adjoin both endpoints. Thus any internal member of $K$ has positive
+weight. Denote its point of rank $i$, when present, by $x_i$.
+Write $W$ for the positive support outside $K$.
+Every $y\in W$ is incomparable with a nonempty set $J(y)$ of chain
+points. Replacing $J(y)$ by $y$ gives a chain, so
+$\sum_{x\in J(y)}u_x\ge u_y$. In particular every antichain
+$H\subset W$ has $u$-mass at most one. Indeed for any $y\in H$,
+\begin{equation}\label{eq:slot}
+        1\ge b_u(y)\ge \sum_{z\in H\setminus\{y\}}u_z+
+                     \sum_{x\in J(y)}u_x\ge\sum_{z\in H}u_z .
+\end{equation}
+The empty antichain has zero mass.
+
+Suppose $g$ of the internal integer ranks are missing from $K$.
+We construct three families of subsets of $W$, each subset having
+mass at most one.
+\begin{enumerate}
+\item For each of the $d-1-g$ internal points $x_i$ of $K$, take
+all $y\in W$ incomparable with $x_i$.
+\item For each missing rank take all points of $W$ of that rank.
+This is an antichain.
+\item For each of the $d$ pairs of consecutive ranks $i,i+1$ take
+one set $H_i$. If neither rank occurs in $K$, take the empty set.
+If only one occurs, take all points of $W$ incomparable with its
+chain element. If both occur, take
+\[
+ H_i=\{y\in W:r(y)=i,\ y<x_{i+1}\}
+       \cup\{z\in W:r(z)=i+1,\ x_i<z\}.
+\]
+This last set is an antichain. If $y$ from the first part were below
+$z$ from the second, then $x_i\vee y$ would be strictly above $x_i$
+and below or equal to both $x_{i+1}$ and $z$. The adjacent ranks
+would force $x_{i+1}=z$, a contradiction.
+\end{enumerate}
+The asserted mass bounds follow from $b_u\le1$ and \eqref{eq:slot}.
+The endpoints, if adjoined with zero weight, have empty incomparable
+neighborhoods.
+
+Count memberships with multiplicity, even if two sets coincide.
+A point $y\in W$ receives $|J(y)|$ memberships in the first family.
+Suppose first that $r(y)=i$ occurs in $K$. Then $y\inc x_i$. For
+each of the two neighboring ranks, if that rank is missing or its
+chain point is comparable with $y$, the corresponding set of the
+third family contains $y$. Thus if $|J(y)|=1$ both sets contain
+$y$, and if $|J(y)|=2$ at least one does.
+
+If the rank of $y$ is missing, $y$ has one membership in the second
+family. Only the case $J(y)=\{x_j\}$ needs another membership.
+No chain point can have rank strictly between $j$ and $r(y)$.
+Such a point would be comparable with $y$ and would place $y$
+and $x_j$ in order by transitivity. Hence the rank immediately
+adjacent to $j$ towards $r(y)$ is missing. The corresponding set
+of the third family contains $y$.
+
+Every point of $W$ is therefore counted at least three times.
+The total mass over the three families is at most
+$(d-1-g)+g+d=2d-1$. This proves the finite assertion.
+
+\smallskip\noindent
+\emph{Passage to an arbitrary law.}
+Take $N$ independent samples $X_1,\ldots,X_N$ of law $\mu$,
+with empirical law $\widehat\mu$. Put $a(x)=\mu(\{x\})$ and
+$D=\int a\dd\mu$. Measurability of the diagonal gives measurability
+of $a$. The sum
+\[
+ Q_N=\sum_{x\in L}\big(\widehat\mu(\{x\})-a(x)\big)^2
+    =\frac1{N^2}\sum_{i,j=1}^N\one_{\{X_i=X_j\}}
+       -\frac2N\sum_{i=1}^N a(X_i)+D
+\]
+has only countably many nonzero terms, since a probability measure
+has at most countably many positive point masses. In the expansion
+we used $\sum_x a(x)^2=D$. The right side is measurable and has
+expectation $(1-D)/N$. Every chain has at most $d+1$ points, so
+its mass under the two laws differs by at most $(d+1)\sqrt{Q_N}$.
+The finite bound, with $A=(2d-1)/3$, now implies pointwise
+\[
+ m(\mu)\le m(\widehat\mu)+(d+1)\sqrt{Q_N}
+         \le\sqrt{A p(\widehat\mu)}+(d+1)\sqrt{Q_N}.
+\]
+The first and last expressions suffice for taking expectations.
+Since $\E p(\widehat\mu)=(1-1/N)p(\mu)$, Cauchy--Schwarz and
+$N\to\infty$ give $m(\mu)^2\le A p(\mu)$.
+Finally, the argument after Lemma~\ref{l:potential} uses the
+squared-distance coefficient only through $T_n^2\le 4F_d^2 A p_n$.
+This proves the rate assertion.
+\end{proof}
+
+\section{Sharp rates and distance estimates}\label{s:sharp}
+
+\subsection*{A single orbit realizing both rates}
+
+Use $L=\{0,1\}^2$ with componentwise order and rank equal to the sum of
+the two coordinates. Let $a=(0,1)$ and $b=(1,0)$. Start with mass
+$1/2$ at each of $a,b$. By symmetry the two middle atoms retain a
+common mass $u_n$. The only incomparable ordered pairs are $(a,b)$ and
+$(b,a)$, and their meet and join are the endpoints. Thus
+\begin{equation}\label{eq:rec}
+ u_0=\tfrac12,\qquad u_{n+1}=u_n-u_n^2,\qquad p_n=2u_n^2.
+\end{equation}
+Inductively $0<u_n\le1/2$, so the iteration never reaches a chain law
+in finitely many steps. Taking reciprocal differences gives
+\[
+  \frac1{u_{n+1}}-\frac1{u_n}=\frac1{1-u_n}\in[1,2],\qquad
+  n+2\le\frac1{u_n}\le 2(n+1).
+\]
+Hence $u_n\to0$ and the reciprocal differences converge to one.
+Their Ces\`aro averages give $n u_n\to1$.
+
+Telescoping \eqref{eq:rec} yields $T_n=2u_n$. The event $\{a,b\}$
+has probability $2u_n$ at time $n$ and probability zero in the limit.
+It attains both the one-step and the limiting total variation bounds.
+Every chain misses at least one of $a,b$, and deleting either leaves a
+chain. Consequently
+\begin{align*}
+ m_n&=u_n,\qquad m_n^2=p_n/2,\\
+ \TV(\mu_n,\nu)&=T_n=2u_n\ge 1/(n+1),\\
+ \TV(\mu_n,\mu_{n+1})&=p_n=2u_n^2 .
+\end{align*}
+In particular,
+\[
+    n\,\TV(\mu_n,\nu)\longrightarrow 2,\qquad
+    n^2\,\TV(\mu_n,\mu_{n+1})\longrightarrow 2 .
+\]
+This shows that the powers in \eqref{eq:time} and \eqref{eq:step}
+cannot be increased even at fixed rank two. The square-root dependence
+of $m$ on $p$ in \eqref{eq:nearest} is also sharp.
+
+\subsection*{The two bounds for the probability of a crossing}
+
+Consider a rank-two lattice with bottom, top and $q\ge2$ mutually
+incomparable middle points. The meet of distinct middle points is the
+bottom and their join is the top. Give the middle layer total mass
+$\alpha\in[0,1]$ divided uniformly, and distribute the remaining mass
+arbitrarily between the endpoints. Then
+\[
+  p=(1-1/q)\alpha^2,\qquad m=(1-1/q)\alpha,\qquad
+  \alpha'=\alpha-(1-1/q)\alpha^2 .
+\]
+For $\alpha>0$ this gives $m^2/p\to1$ as $q\to\infty$.
+For the other bound in \eqref{eq:nearest}, fix $0<m<1$, put mass
+$1-m$ on one middle point and divide $m$ equally among $q$ further
+middle points. Once $m/q\le1-m$, the least mass outside a chain is
+$m$ and
+\[
+               p=1-(1-m)^2-m^2/q .
+\]
+Thus $p\le1-(1-m)^2$ is optimal as a function of $m$ even in rank two.
+
+\subsection*{Dependence on the rank and a rank-three construction}
+
+The rank-two examples and Theorem~\ref{t:cover} show that $A_2=1$.
+In higher rank the next construction gives lower bounds for $A_d$.
+In odd rank the lower bound exceeds $\lfloor d/2\rfloor$.
+
+\begin{prop}\label{p:odd}
+For every integer $h\ge1$,
+\[
+   A_{2h}\ge h,\qquad A_{2h+1}\ge h+\frac{11}{189}.
+\]
+In particular $A_3>1$.
+\end{prop}
+
+\begin{proof}
+We use finite lattices with the full $\sigma$-algebra and measures
+charging neither endpoint. Place several lattices in order, identifying
+each top with the next bottom and declaring earlier elements below later
+ones. Rank shifts by the total span of preceding lattices, giving
+\eqref{eq:rank} inside each constituent and automatically across
+constituents.
+
+Let $m_i,p_i>0$ denote the two parameters of the individual laws, and
+give them respective mixture weights $w_i$. The supports of the laws
+are disjoint. A chain restricts to a chain in each constituent, and
+optimal chains from the constituents can be combined. Crossings occur
+only inside one constituent. Thus
+\[
+     m=\sum_i w_i m_i,\qquad p=\sum_i w_i^2 p_i .
+\]
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:glue}
+  \frac{m^2}{p}\le\sum_i\frac{m_i^2}{p_i},
+  \qquad
+  \text{with equality for }\quad
+  w_i=\frac{m_i/p_i}{\sum_j m_j/p_j}.
+\end{equation}
+Taking $h$ rank-two constituents with uniform laws on $q$ middle points
+and letting $q$ increase gives the asserted bound in even rank.
+
+For odd rank use the subspaces of $\mathbb F_4^3$,
+with intersection, sum and dimension. One may take
+$\mathbb F_4=\mathbb F_2[t]/(t^2+t+1)$. The dimension formula for two
+subspaces is \eqref{eq:rank}. There are $(4^3-1)/(4-1)=21$ lines
+through zero and, by taking kernels of nonzero linear functionals
+modulo scalars, $21$ planes through zero. A plane contains
+$(4^2-1)/(4-1)=5$ lines. The planes through a fixed line correspond
+to the five lines of the two-dimensional quotient.
+
+Use the uniform law on these $42$ subspaces. A chain contains at most
+one line and one plane, and can contain both. A given support point is
+comparable with itself and five points on the other level. Hence
+\[
+   m=1-\frac2{42}=\frac{20}{21},\qquad
+   p=1-\frac6{42}=\frac67,\qquad
+   \frac{m^2}{p}=\frac{200}{189}.
+\]
+This proves the odd bound for $h=1$ directly. For $h>1$, combine this
+rank-three lattice with $h-1$ of the rank-two lattices using
+\eqref{eq:glue}. The resulting ratio is
+$200/189+(h-1)(1-1/q)$, which tends to $h+11/189$.
+\end{proof}
+
+\section{Formal verification guide}\label{s:lean}
+
+{\raggedright
+The accompanying Lean development uses the namespace
+\code{AnalyticSpectrum.Uncross}. The entry \code{ChainDynamics} imports
+\code{ChainDynamics.Stability.Sharp}, including the quantitative core
+\code{ChainDynamics.Theorem} and the stability results. The underlying lattice is supplied with
+a top element, and the numerical parameter is the rank of that element.
+The hypotheses of the present paper give these data after the rank
+normalization in Section~\ref{s:intro}.\par}
+
+\begin{itemize}\raggedright
+\item \code{Dimension.quantitative_uncrossing} gives the common law,
+the simultaneous objective inequalities, monotonicity and both uniform
+rates. The expectation and product-law estimates are fields of
+\code{ChainLimit}. The convergence criterion from a current crossing
+probability is \code{ChainLimit.certified}.
+\item \code{Profile.dynamic_short_flag} proves
+Corollary~\ref{c:compression}. The comparison for initially integrable objectives
+is \code{ChainLimit.improves_integrable}. Its counterpart for finite
+input is \code{ChainLimit.improves_finite}.
+\item \code{Dimension.nearest_tv} gives \eqref{eq:nearest}.
+The interpolation and slack argument is implemented in
+\code{Dimension.chain_potential}. The tail comparison with a best
+chain law in \eqref{eq:resid} is \code{ChainLimit.nearest_comparison}.
+\item \code{Dimension.segment_variation} and
+\code{ChainLimit.tail_variation} give \eqref{eq:path}. The rank events
+in \eqref{eq:witness} are used in \code{Dimension.interval_witness}
+and \code{ChainLimit.tail_witness}.
+\item \code{Dimension.rankDistance_step} proves the contraction in
+Lemma~\ref{l:contract}. The retraction bounds and the comparison with
+a nearest chain are \code{Dimension.tv_retract},
+\code{Dimension.chain_transport} and \code{Dimension.optimal_comparison}.
+The identities proving optimality for every admissible rank are
+\code{Boolean.sharp_lipschitz} and \code{Boolean.sharp_comparison}.
+The formal example uses zero-based coordinates and
+$\delta=1/(2(d+1)+1)$, a particular admissible perturbation.
+\item \code{Diamond.chain_exact} and \code{Diamond.sharp_variation}
+verify the four-point probability orbit, including the two limiting
+constants, with a concrete initial distribution.
+\end{itemize}
+
+The covering argument in Section~\ref{s:cover} and the general
+constructions for $A_d$ in Section~\ref{s:sharp} are proved here on
+paper. The associated Lean bound for $m^2$ uses $(d-1)_+$.
+The estimates for $T_n$ in \eqref{eq:resid} and for the direct
+distance in \eqref{eq:comp} concern different quantities.
+
+\end{document}
