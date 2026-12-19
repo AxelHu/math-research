@@ -192,6 +192,7 @@ import ConditionalPowers.PrefactorBallBounds
 import ConditionalPowers.OriginalTransferFull
 import ConditionalPowers.OriginalMixtureDecay
 import ConditionalPowers.CompactPhysicalBand
+import ConditionalPowers.CompactSourceCap
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
