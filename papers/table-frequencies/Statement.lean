@@ -79,3 +79,37 @@ example {ι σ : Type*} {d : ℕ} {g : ℕ → (ι → ℕ) → σ} {D : ι → 
     ∃ L : ℕ, ∀ m : ℕ, ∃ t < L, wordAt (encode g J) word (m+t) := by
   have hw := coded_frequencies h hf hy
   exact ⟨hw,hw.bounded_gaps hp⟩
+
+section
+open TableFrequencies.Grid TableFrequencies.Steps
+
+#print shift
+#print bill
+#print InBoxes
+#print LocalFive
+#print CutAt
+#check drop_iff_five
+#check drop_iff_boxes
+#check local_iff_boxes
+#check local_certifies_decrease
+#check noGain_iff_box
+#check NoGain.midpoint
+#check tie_forces_midpoint
+
+example {u : Point} {f g : Point → Point}
+    (hf : CutAt u 0 f) (hg : CutAt u 1 g) (hb : charge f origin ≤ 4)
+    (h : LocalFive (charge f origin) g) :
+    charge f origin ≤ 1 ∧ (∀ v, Grid.Small v → charge f origin ≤ charge f v) ∧
+    charge g origin = charge f origin+2 ∧
+    (∀ v, Grid.Small v → charge f origin+2 ≤ charge g v) :=
+  local_certifies_decrease hf hg hb h
+
+example {u : Point} {f g r : Point → Point}
+    (hf : CutAt u 0 f) (hg : CutAt u 2 g) (hr : CutAt u 4 r)
+    (hb : charge f origin ≤ 3)
+    (h : ∀ v, Grid.Small v → charge f origin+4 ≤ charge r v) :
+    charge f origin = 0 ∧ charge g origin = 3 ∧
+    (∀ v, Grid.Small v → 3 ≤ charge g v) :=
+  tie_forces_midpoint hf hg hr hb h
+
+end

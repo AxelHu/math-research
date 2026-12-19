@@ -60,5 +60,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [181](../papers/chain-dynamics/) | [`ChainDynamics`](ChainDynamics.lean) | [37 modules](ChainDynamics/) | [AnalyticSpectrum](AnalyticSpectrum.lean) | — |
 | [182](../papers/trace-reflection/) | [`TraceReflection`](TraceReflection.lean) | [3 modules](TraceReflection/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/) |
 | [184](../papers/secant-completions/) | [`SecantCompletions`](SecantCompletions.lean) | [2 modules](SecantCompletions/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/) |
-| [186](../papers/table-frequencies/) | [`TableFrequencies`](TableFrequencies.lean) | [11 modules](TableFrequencies/) | — | — |
+| [186](../papers/table-frequencies/) | [`TableFrequencies`](TableFrequencies.lean) | [16 modules](TableFrequencies/) | — | — |
 | [188](../papers/binary-transverse/) | [`BinaryTransverse`](BinaryTransverse.lean) | [5 modules](BinaryTransverse/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/), [184](../papers/secant-completions/) |

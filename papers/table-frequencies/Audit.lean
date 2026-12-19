@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 12 do throwError "unexpected count: {m}"
+  unless m == 17 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -52,3 +52,8 @@ run_cmd do
 #print axioms TableFrequencies.Grid.seven_from_band
 #print axioms TableFrequencies.UniformFrequency.bounded_gaps
 #print axioms TableFrequencies.coded_frequencies
+#print axioms TableFrequencies.Steps.drop_iff_boxes
+#print axioms TableFrequencies.Steps.local_iff_boxes
+#print axioms TableFrequencies.Steps.local_certifies_decrease
+#print axioms TableFrequencies.Steps.noGain_iff_box
+#print axioms TableFrequencies.Steps.tie_forces_midpoint
