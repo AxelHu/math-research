@@ -32,6 +32,17 @@ sharpness examples use [null projections](../gaussian-pins/).
 
 ## Verification
 
+The [frame statement](FrameStatement.lean) proves Lemma 3.1 directly
+for products of the invariant probability laws. The two inputs from
+the dimension theory are the almost sure log-ball limits of the
+linear projections and lower semicontinuity. Limits of frames are
+taken in the ordinary operator norm, with invertible limit. See the
+[proof and the two-scale refinement](FramesAndCaps.md).
+The [two-scale statement](TwoScaleStatement.lean) uses the cited
+one-scale estimates and proves the simultaneous mass bound with
+the original radii. It derives the stopped partition and its frame
+bounds directly from the probability equations.
+
 The [slicing statements](SlicingStatement.lean) verify the upper
 Hausdorff dimension bound on distance fibres at Lebesgue-almost every
 radius for **every fixed pin**, including a Lipschitz norm different
@@ -61,7 +72,7 @@ of dimension one, and proving the general exceptional-set upper
 bound, are still separate.
 
 **Selected parts only.** Lean checks countability of the linear tests,
-frame invariance, the rounding and two-scale mass estimates, lifted
+frame invariance, the two-scale restriction of actual measures, lifted
 net decay, a finite entropy restoration inequality and its rank
 calculation. The geometric arguments checked include analytic
 continuation through a pin along arcs, vanishing of the leaf
@@ -126,4 +137,6 @@ lake build ProductFibres
 lake env leanchecker --fresh ProductFibres
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/Audit.lean
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/SlicingStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-fibres/FrameStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-fibres/TwoScaleStatement.lean
 ```
