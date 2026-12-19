@@ -1,0 +1,2862 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The sharp distance from a weighted order to a chain},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\dim_{\rm H}}
+\newcommand{\dimpack}{\dim_{\rm P}}
+\newcommand{\db}{\dim_{\rm B}}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\kl}{\mathsf D}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\title{\vspace{-9mm}The sharp distance from a weighted order to a chain}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+For a finite measure on a lattice of integer rank span $d$,
+let $M$ be the least mass outside a chain and let $P$ be the mass
+of ordered incomparable pairs. We determine the best coefficient in
+$M^2\le A_d P$. It is $\lfloor d/2\rfloor$ for even $d$, with an
+extra $11/189$ for odd $d$. The extra term is forced by a projective
+plane of order four. We characterize equality and give stability
+estimates uniform in the rank, including a sharp total variation
+bound in rank three. Without the full plane the minimum of
+$P/M^2$ in rank three increases by exactly $1/800$. We find the
+sharp stability range up to this gap and the exact optimum for
+large rank capacities and linear support budgets. The upper bound works
+more generally for orders with a restriction on rectangles across
+consecutive ranks. A sampling version allows a small density of
+violations and requires no prescribed rank.
+\end{abstract}
+
+\section{Distance and the parity effect}\label{s:start}
+
+Which distributions have few incomparable pairs? For a probability
+measure, a chain of mass $1-\eta$ leaves at most $2\eta-\eta^2$
+incomparable product mass. This bound is sharp already with just
+one internal rank. We study the other direction. Given that two
+independent samples are usually comparable, how much mass can one
+capture with a single chain?
+
+On a partially ordered set $L$ with jointly measurable order, let
+$\mu$ be a finite nonnegative measure. Write $x\parallel y$ for
+incomparability, and put
+\[
+   P(\mu)=(\mu\otimes\mu)\{(x,y):x\parallel y\},\qquad
+   M(\mu)=\inf_{K\text{ a finite chain}}\mu(L\setminus K).
+\]
+The empty chain is allowed. Singletons are measurable since the
+diagonal is. With bounded height all chains are finite. For a
+probability law on such a space, $M$ is the total variation distance
+to the nearest law carried by a chain. Indeed one can move the
+excess mass onto a point of a given nonempty chain, and its
+complement gives the matching lower bound.
+
+A rank of span $d$ is a strictly increasing integer-valued function
+with minimum zero and maximum $d$. We use no modularity assumption
+in the distance problem. In a lattice the two extremal ranks each
+consist of a single point. The cases $d\le1$ are trivial.
+
+\begin{thm}[Sharp distance]\label{t:main}
+Let $d\ge2$. Over all lattices of rank span $d$ with jointly
+measurable order and all finite measures with $P(\mu)>0$,
+\[
+  \sup\frac{M(\mu)^2}{P(\mu)}
+   = A_d :=
+  \begin{cases}
+    h & d=2h,\\[2pt]
+    h+\dfrac{11}{189} & d=2h+1 .
+  \end{cases}
+\]
+The upper bound does not require a measurable rank. The supremum is
+unchanged if only finite modular lattices with modular rank are used.
+\end{thm}
+
+For modular ranks the upper bound $(2d-1)/3$ and the examples
+giving the displayed lower bound were obtained in \cite[Sections
+8--9]{dyn}. The new part of the sharp distance formula is the upper
+bound. Extending the examples to infinite lattices also realizes
+equality for every $d$. Theorem~\ref{t:equality-all} gives the full
+description when the rank is measurable.
+
+The main difficulty is that a heaviest chain can skip ranks or miss
+the heaviest point of a rank. Removing it leaves a penalty for every
+outside point. We allocate part of this penalty to its neighbors,
+according to which part of the chain can be replaced. This permits
+two extra vertices in a bipartite graph at each pair of thresholds.
+The augmented graph has no four-cycle. The numerical sharpness of
+a count of pairs of neighbors survives integration because the
+adjacent-level error and the diagonal term admit a common inner
+product representation. The remaining minimization is along a path.
+
+Section~\ref{s:finite-bound} proves the finite estimate.
+Section~\ref{s:intrinsic} recovers the least admissible rank bound
+from the order and gives an estimate with errors measured by
+finite samples. Section~\ref{s:finite-width} gives refinements
+using the sizes of individual ranks. Sections~\ref{s:equality-all}
+and~\ref{s:stability-three} identify equality and quantify it in rank
+three. Sections~\ref{s:first-gap} and~\ref{s:sharp-range} give the
+first strict gap, classify its endpoint, and determine the sharp
+bound on the mass off the recovered plane. Section~\ref{s:stability-all}
+gives a deficit estimate independent of $d$ and the first finite
+support formula. Section~\ref{s:absolute-width} proves exact
+formulas for large capacities, including unequal ones. The final
+section explains the formal proof of the upper bound.
+
+\section{The finite bound from forbidden rectangles}
+\label{s:finite-bound}
+
+Let $d\ge2$ be an integer, and let $V^*$ be a finite partially ordered
+set with a strictly increasing map
+$r:V^*\to\{1,\ldots,d-1\}$. Allow some ranks to be empty.
+We use the following restriction on the order.
+\begin{quote}
+If $x<y$ and $r(y)=r(x)+1$, there do not exist $x',y'$ such
+that $x,x'$ are incomparable, $y,y'$ are incomparable, and every
+element of $\{x,x'\}$ is below every element of $\{y,y'\}$.
+\end{quote}
+Thus an edge between consecutive ranks cannot be a side of such a
+rectangle. The other two vertices may have arbitrary ranks.
+
+Assign nonnegative weights $w_x$ to the elements of $V^*$, and write
+$\mu$ for the resulting measure. Let $M(\mu)$ be the minimum weight
+outside a chain and let $P(\mu)$ be the sum of $w_xw_y$ over all
+\emph{ordered} pairs of incomparable elements.
+
+\begin{thm}\label{t:finite-bound}
+Under the rectangle restriction,
+\begin{equation}\label{eq:finite-bound}
+ M(\mu)^2\le A_d P(\mu),\qquad
+ A_d=\left\lfloor d/2\right\rfloor+
+                    \frac{11}{189}\mathbf 1_{\{d\ {\rm odd}\}} .
+\end{equation}
+\end{thm}
+
+The proof will remove a maximum-weight chain and work only with
+the remaining points at each rank. Some incomparable pairs involving
+the chain will be used to compensate for comparable pairs on
+neighboring ranks. We first give the two numerical estimates needed
+for this argument.
+
+\subsection*{Edges and a quadratic form on consecutive ranks}
+
+\begin{lem}\label{l:rank-edge}
+Let a bipartite graph without four-cycles have parts of size
+$2\le n\le m$ and $E$ edges. Put
+\[
+  k_n=\frac n{n-1},\qquad k_m=\frac m{m-1},\qquad
+  g=\frac{nm-E}{(n-1)(m-1)} .
+\]
+Then $g\ge 3/4$ and $\min(k_n,k_m)+g\ge189/100$.
+The second inequality is an equality only at $n=m=21$, $E=105$.
+\end{lem}
+
+\begin{proof}
+Two vertices on the side of size $n$ have at most one common
+neighbor. Thus the degrees $d_j$ on the side of size $m$ satisfy
+$\sum_j d_j(d_j-1)\le n(n-1)$. Cauchy--Schwarz gives
+$E(E-m)\le mn(n-1)$. Write
+$z=m+(n-1)(m+3)/4$. The inequality $E\le z$ gives $g\ge3/4$.
+To prove it, expand
+\[
+ 16\big(z(z-m)-mn(n-1)\big)
+ =(n-1)\big((n+3)m^2+(6-10n)m+9(n-1)\big).
+\]
+The quadratic in parentheses increases for $m\ge n$ and equals
+$(n-1)(n-3)^2$ at $m=n$.
+
+For the second claim put $X=(11m+189)/100$.  Since $k_m\le k_n$,
+we seek $E\le m+(n-1)X$.  It suffices to show
+\[
+   f(n)=X(m+(n-1)X)-mn\ge0.
+\]
+The function is affine in $n$ and $f(1)=m(X-1)>0$. At the other
+endpoint we have
+\[
+   10^4 f(m)=(m-21)(121m^2-2322m+1701).
+\]
+The quadratic is negative on $[2,18]$ and positive on $[19,\infty)$.
+This leaves only $m=19,20$. For these two values
+$f(m-1)=f(m)+m-X^2>0$, so only $n=m$ needs attention.
+There the integral edge bounds are respectively $90$ and $97$,
+both strictly below $m+(m-1)X$. Equality elsewhere requires
+$n=m=21$, when the asserted edge count follows.
+\end{proof}
+
+\begin{lem}\label{l:rank-path}
+For $1\le i\le d-1$ let $0\le h_i\le\sqrt{7/50}$.
+For $x_i\ge0$ put
+\begin{equation}\label{eq:form}
+ Q(x)=\sum_{i=1}^{d-1}(1+h_i^2)x_i^2+
+       2\sum_{i=1}^{d-2}(89/100-h_i h_{i+1})x_i x_{i+1}.
+\end{equation}
+Then $(\sum_i x_i)^2\le A_d Q(x)$.
+\end{lem}
+
+\begin{proof}
+Put $c_i=1+h_i^2\in[1,57/50]$ and
+$g_i=89/100-h_i h_{i+1}\ge3/4$.
+We preserve $\sum_i x_i$ and decrease $Q$ until each maximal run
+of positive coordinates has length at most two.
+
+If four consecutive coordinates are positive, let $v$ equal
+$(1,-2,2,-1)$ on them and vanish elsewhere. We have $\sum_i v_i=0$
+and $Q(v)\le10(57/50)-16(3/4)<0$. Replace $v$ by $-v$ if necessary
+so that the coefficient of $t$ in $Q(x+tv)$ is nonpositive.
+Take the least $t>0$ for which one of the four coordinates vanishes.
+All coordinates stay nonnegative, and $Q$ decreases strictly.
+
+In the absence of four consecutive positive entries, a run of
+three has zeros at its two outer neighbors, with missing neighbors
+also read as zeros. Relabel this run $1,2,3$, and replace
+$(x,y,z)$ there by $(x+y/2,0,z+y/2)$. The decrease in $Q$ is
+\[
+ (2g_1-c_1)xy+(2g_2-c_3)yz+
+       \left(c_2-\frac{c_1+c_3}{4}\right)y^2>0
+\]
+by the bounds on $c_i,g_i$. Each operation reduces the number of
+positive entries. Thus only finitely many operations are needed.
+
+A singleton run of mass $u$ contributes at least $u^2$ to $Q$.
+On a two-index run the quadratic part is
+\[
+  \frac{189}{200}(x_i+x_{i+1})^2
+       +\frac{11}{200}(x_i-x_{i+1})^2
+       +(h_i x_i-h_{i+1}x_{i+1})^2 .
+\]
+If $a$ runs are singletons and $b$ have two indices,
+Cauchy--Schwarz over the runs gives
+\[
+   \left(\sum_i x_i\right)^2
+             \le \left(a+\frac{200}{189}b\right)Q(x).
+\]
+At least $a+b-1$ zeros separate the runs, so $2a+3b\le d$.
+In this numerical bound we can replace two runs of length two by
+three singletons of the same cost and larger contribution. It
+suffices to consider $b=0,1$, giving $A_d$.
+\end{proof}
+
+\subsection*{The cost of replacing a part of a heaviest chain}
+
+Adjoin a formal bottom of rank zero and a formal top of rank $d$,
+both of weight zero. This leaves the rectangle restriction unchanged
+since an endpoint is comparable with every point. Take a chain $K$
+of maximum weight among the positive points and add both endpoints
+to it. Write $V$ for the positive support outside $K$, and put
+\[
+   V_i=\{x\in V:r(x)=i\},\qquad S_i=\sum_{x\in V_i}w_x .
+\]
+In particular $M(\mu)=\sum_{i=1}^{d-1}S_i$. The chain may skip
+ranks, and a point of $K$ need not be a heaviest point of its rank.
+
+For $x\in V$ let $p_x$ and $q_x$ be the last point of $K$ below
+$x$ and the first point of $K$ above $x$. The points of $K$
+incomparable with $x$ are precisely those strictly between $p_x$
+and $q_x$. Denote their total weight by $b_x$. For $x\in V_i$ define
+\begin{align*}
+  s_x^+ &=\max\big(\{w_y:y\in V_{i+1},\ x<y,\ q_y=q_x\}\cup\{0\}\big),\\
+  s_x^- &=\max\big(\{w_z:z\in V_{i-1},\ z<x,\ p_z=p_x\}\cup\{0\}\big).
+\end{align*}
+We have
+\begin{equation}\label{eq:replacement}
+                    b_x\ge w_x+s_x^-+s_x^+ .
+\end{equation}
+Indeed remove the points strictly between $p_x$ and $q_x$ from
+$K$ and insert $x$ together with points attaining the positive
+maxima in these two definitions. All inserted points are ordered
+and strictly between $p_x$ and $q_x$. Maximality of the mass of
+$K$ proves \eqref{eq:replacement}.
+
+Two consequences of the order on $K$ are useful. First, for any
+$x\in V_i$, $y\in V_{i+1}$ with $x<y$,
+\begin{equation}\label{eq:anchor}
+                   p_x=p_y\quad\text{or}\quad q_x=q_y .
+\end{equation}
+In fact $p_x\le p_y$, $q_x\le q_y$, and $p_y<q_x$, since the
+reverse weak inequality would put a chain point strictly between
+$x$ and $y$. If both $p_x<p_y$ and $q_x<q_y$ hold, then
+$x,p_y$ are incomparable, as are $y,q_x$. Indeed $p_y<x$ and
+$y<q_x$ are excluded by the definitions of $p_x,q_y$, while
+$x<p_y$ or $q_x<y$ would put a point strictly between $x$ and $y$.
+The two pairs $\{x,p_y\}$ and $\{y,q_x\}$ now form a forbidden
+rectangle.
+
+Second, for each fixed $y\in V_{i+1}$ there is at most one
+$x\in V_i$ with $x<y$ and $q_x<q_y$. Indeed for two such lower points $x,x'$,
+the larger of $q_x,q_{x'}$ would lie above both. It is
+incomparable with $y$, since it is strictly below $q_y$ and
+cannot lie between $x$ and $y$. We would have a forbidden
+rectangle with lower pair $x,x'$. Dually each $x$ has at most
+one upper neighbor $y$ with $p_x<p_y$.
+
+\subsection*{Adding two vertices to a pair of levels}
+
+Take thresholds $a,b>0$ and form
+\[
+       X=\{x\in V_i:w_x\ge a\},\qquad
+       Y=\{y\in V_{i+1}:w_y\ge b\}.
+\]
+Suppose $n=|X|$ and $m=|Y|$ are positive. The bipartite
+comparability graph on $X,Y$ has no four-cycle by the rectangle
+restriction. Call $x$ light if $s_x^+<b$ and
+$y$ light if $s_y^-<a$. By \eqref{eq:anchor} no edge has two
+light endpoints. Each vertex has at most one light neighbor
+by the second observation above. For example, a light neighbor
+$x$ of $y$ must satisfy $q_x<q_y$, since otherwise
+$s_x^+\ge w_y\ge b$.
+
+Adjoin one vertex to each side, join the new vertices to each
+other, and join each new vertex to precisely the light old
+vertices on the opposite side. The graph still has no four-cycle.
+A cycle of length four using both new vertices would require a
+light--light edge. One using a single new vertex would require
+two light neighbors of an old vertex. An all-old four-cycle was
+already excluded.
+
+Let $I(a,b)$ denote the number of incomparable pairs in $X\times Y$
+and $H(a,b)$ the total number of old vertices that are not light.
+The augmented graph has exactly $I(a,b)+H(a,b)$ missing edges.
+Apply Lemma~\ref{l:rank-edge} with part sizes $n+1,m+1$, exchanging
+the sides if necessary. Its two bounds give
+\begin{equation}\label{eq:augmented}
+  I(a,b)+H(a,b)\ \ge\
+  nm\left(\frac{89}{100}
+     -\min\left\{\frac7{50},\frac1n,\frac1m\right\}\right).
+\end{equation}
+If a side is empty we use the lower bound zero.
+
+\subsection*{Integrating the thresholds}
+
+For each internal rank let $n_i(a)=|\{x\in V_i:w_x\ge a\}|$.
+For $0\le t\le7/50$ put
+\[
+  f_i(t)=\int_{\{a>0:n_i(a)>0\}}n_i(a)
+                       \mathbf 1_{\{t\le 1/n_i(a)\}}\,da .
+\]
+These are integrals of finite step functions. We have
+$0\le f_i\le S_i$ and, writing inner products on $[0,7/50]$,
+\begin{equation}
+  \|f_i\|_2^2
+   \le \int_0^\infty\!\int_0^\infty
+                \min\{n_i(a),n_i(b)\}\,da\,db
+     =\sum_{x\in V_i}w_x^2 .                         \label{eq:diag}
+\end{equation}
+Indeed the inner product of the two interval indicators is the
+minimum of $7/50,1/n_i(a),1/n_i(b)$ when both counts are positive.
+The last equality follows from nesting of the threshold sets.
+
+Let $P_{i,i+1}$ denote the incomparable mass in
+$V_i\times V_{i+1}$, in this orientation only. Integrate
+\eqref{eq:augmented} over $a,b>0$. The integral of $I$ is
+$P_{i,i+1}$. Each lower point counted in $H$ occurs only when
+$a\le w_x$ and $b\le s_x^+$, and dually on the upper level.
+Consequently
+\begin{equation}\label{eq:adj-int}
+ P_{i,i+1}+\sum_{x\in V_i}w_xs_x^+
+          +\sum_{y\in V_{i+1}}w_ys_y^-
+ \ \ge\ \frac{89}{100}S_i S_{i+1}-\langle f_i,f_{i+1}\rangle .
+\end{equation}
+
+Retain in $P(\mu)$ all pairs between $K$ and $V$ and all pairs
+within $V$ on the same or consecutive ranks. The omitted pairs
+give nonnegative contributions. Thus
+\begin{align*}
+ P(\mu)&\ge\sum_i\left(S_i^2-\sum_{x\in V_i}w_x^2\right)
+             +2\sum_{x\in V}w_x b_x+2\sum_i P_{i,i+1}\\
+ &\ge\sum_i (S_i^2+\|f_i\|_2^2)
+     +2\sum_i\left(\frac{89}{100} S_iS_{i+1}
+                                   -\langle f_i,f_{i+1}\rangle\right).
+\end{align*}
+The second inequality uses \eqref{eq:replacement},
+\eqref{eq:diag} and \eqref{eq:adj-int}. Set $h_i=\|f_i\|_2/S_i$
+if $S_i>0$, and zero otherwise. Then $0\le h_i\le\sqrt{7/50}$.
+Cauchy--Schwarz gives $P(\mu)\ge Q(S)$ for the form
+\eqref{eq:form}. Lemma~\ref{l:rank-path} gives \eqref{eq:finite-bound}
+and completes the proof of Theorem~\ref{t:finite-bound}.
+\section{An intrinsic parameter and a sampling estimate}
+\label{s:intrinsic}
+
+For an ordered set $V$, call a pair $x<y$ marked if it occurs as
+one of the four cross pairs in a rectangle of the type excluded
+in Section~\ref{s:finite-bound}. Both witnesses must be in $V$.
+Assign cost $c(x,y)=2$ to marked pairs and cost $1$ to all other
+strict pairs. For $V\ne\varnothing$ put
+\[
+   d(V)=2+\sup_{x_0<\cdots<x_\ell}
+                \sum_{j=1}^{\ell} c(x_{j-1},x_j),
+       \qquad d(\varnothing)=1 .
+\]
+A one-point chain has cost zero. The parameter is monotone under
+restriction of the order.
+
+\begin{prop}\label{p:intrinsic}
+The least $d\ge2$ for which a nonempty $V$ admits an internal rank
+as in Section~\ref{s:finite-bound} is $d(V)$, allowing infinity.
+If $d(V)>d$, it has a subset $S$ of at most
+\[
+                     k=1+\lfloor 3(d-1)/2\rfloor
+\]
+points with $d(S)>d$.
+\end{prop}
+
+\begin{proof}
+Any admissible rank increases by at least $c(x,y)$ across a strict
+pair. Conversely, when $d(V)$ is finite, give a point rank one
+plus the maximum cost of a chain ending there. Appending a point
+verifies the required inequalities.
+
+Take a chain and stop it once its cost reaches $d-1$ or more.
+If it overshoots, count its last pair at cost one. The assigned
+cost is now exactly $d-1$. For each of its $j$ pairs still counted
+at cost two retain two witnesses. With $\ell$ pairs this gives
+at most $\ell+1+2j=d+j\le k$ points, and the retained chain still
+has cost at least $d-1$ in their order.
+\end{proof}
+
+For instance, two antichains of size at least two with the entire
+first below the second have $d(V)=4$, regardless of their sizes.
+Their height alone would allow two consecutive internal ranks.
+Indeed the mass ratio for two large uniform antichains of equal
+mass tends to two, exceeding $A_3$.
+
+We next allow violations. Let $V$ have jointly measurable order
+and let $\mu$ be a probability. Use $M_s(\mu)$ for the infimum of
+the mass outside a chain of at most $s$ points. Let $\theta_d$
+be the probability that the set of $k$ independent samples, with
+repetitions ignored, has parameter greater than $d$. This event
+is measurable by finitely many comparisons. No rank function is
+given.
+
+\begin{thm}[Sampling with errors]\label{t:alter}
+For $d\ge2$ and $k$ as above,
+\begin{equation}\label{eq:alter}
+     M_{d-1}(\mu)
+       \le\sqrt{A_d P(\mu)}+d\,\theta_d^{1/k}.
+\end{equation}
+More precisely, let $b_j$ be the probability that $j$ independent
+samples are distinct and form an inclusion-minimal set with
+parameter greater than $d$. For $t>0$ with
+$\sum_{j=2}^k b_j/(j!t^j)<1$ one may replace the last term by
+\[
+             (d-1)t+\sum_{j=2}^k\frac{b_j}{j!t^{j-1}} .
+\]
+\end{thm}
+
+\begin{proof}
+First suppose the support is finite, with masses $w_x>0$. Keep
+each point independently with probability
+$\min(1,w_x/t)$ and, if kept, give it weight $\max(t,w_x)$.
+The random measure $\nu$ has expected total mass one. Distinct
+weights are independent and the diagonal contributes nothing to
+incomparability, so $\E P(\nu)=P(\mu)$.
+
+Let $Z$ count the minimal violating subsets of the selected
+points. Minimality is tested in each subset's own induced order.
+By Proposition~\ref{p:intrinsic} these subsets have at most $k$
+points. The selection probability of a particular $j$-point
+subset is bounded by its weight product divided by $t^j$.
+Counting its $j!$ enumerations gives
+\[
+             \E Z\le\sum_{j=2}^k b_j/(j!t^j)<1 .
+\]
+No such subset consists entirely of points of initial weight at
+least $t$, since it would then be present with certainty. Delete
+one point of initial weight less than $t$ from each such subset,
+taking the union of these choices. This costs at most $tZ$.
+The remaining measure $\nu'$ is on an admissible order.
+
+A heaviest chain for $\nu'$ in the retained set has at most
+$d-1$ points. Its weight under $\nu'$ exceeds its initial weight
+by at most $(d-1)t$. Thus Theorem~\ref{t:finite-bound} gives
+\[
+     \nu(V)-tZ
+       \le 1-M_{d-1}(\mu)+(d-1)t+\sqrt{A_d P(\nu)} .
+\]
+Take expectations and use Cauchy--Schwarz. This proves the
+refined bound in the finite case.
+
+For general $\mu$ take $N$ independent samples with empirical law
+$\widehat\mu$. For $a(x)=\mu(\{x\})$ put
+\[
+ Q_N=\sum_x(\widehat\mu(\{x\})-a(x))^2
+   =\frac1{N^2}\sum_{u,v=1}^N\mathbf 1_{\{X_u=X_v\}}
+        -\frac2N\sum_{u=1}^N a(X_u)+\int a\,d\mu .
+\]
+Only countably many summands on the left are nonzero.
+Measurability follows from that of the diagonal and Fubini.
+The expectation is $(1-\int a\,d\mu)/N$. By Cauchy--Schwarz
+on each chain of at most $d-1$ points,
+\[
+    M_{d-1}(\mu)\le M_{d-1}(\widehat\mu)+\sqrt{(d-1)Q_N}.
+\]
+Here the empirical quantity is measurable by comparison on the
+finite sample. The expected empirical crossing mass is
+$(1-1/N)P(\mu)$. Each empirical $b_j$ tends in mean square to
+$b_j$. Indeed it is an average over ordered $j$-tuples of sample
+indices, and two such tuples use $2j$ distinct indices apart from
+a proportion $O_j(1/N)$. The same counting proves convergence of
+the mean. Thus the strict condition on $t$ holds with probability
+tending to one. Apply the finite bound on that event and the trivial
+bound one on its complement, take expectations, and let $N$ tend
+to infinity.
+
+Finally $b_j\le\theta_d$ by appending more samples. If $\theta_d>0$
+take $t=\theta_d^{1/k}$. Then $\sum b_j/(j!t^j)\le e-2<1$,
+proving \eqref{eq:alter}. For zero density take $t\downarrow0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Drop the bottom and top of the lattice. This changes neither $M$
+nor $P$. The order on the rest obeys the rectangle condition,
+since the join of the two incomparable lower points of a rectangle
+is strictly between either lower point and either upper one. Thus
+$\theta_d=0$ after normalization, and Theorem~\ref{t:alter} gives
+the bound by homogeneity. Zero internal mass is immediate.
+
+For sharpness, combine lattices by identifying the top of each with
+the bottom of its successor and ordering the constituents accordingly.
+Both $M$ and $P$ add when mass is placed on the open intervals.
+The rank spans add, and modularity of the rank is preserved since
+different constituents are ordered. A rank-two lattice with $N$
+middle elements of equal mass $1/N$ contributes $1-1/N$ to both
+quantities. For even $d$ use $d/2$ such intervals. For odd $d$
+use $(d-3)/2$ and one more interval of rank span three, the lattice
+of subspaces of $\mathbb F_4^3$ with the dimension rank. There
+are $21$ points and $21$ lines, each incident to five on the
+opposite side. Give each internal element mass $5/189$. A chain
+captures at most two vertices and each vertex has $36$ incomparable
+vertices, so
+\[
+                M=40\cdot5/189=P=200/189
+\]
+on this interval. Letting $N\to\infty$ proves sharpness, also
+among finite modular lattices. Replacing each $N$-point layer by
+a copy of $[0,1]$ with Lebesgue probability on the Borel sets
+gives attainment, since distinct points in a layer are incomparable.
+\end{proof}
+
+\section{Finite widths and nonuniform level sizes}
+\label{s:finite-width}
+
+The argument of Theorem~\ref{t:finite-bound} also gives a
+computable improvement when the numbers of points at the different
+ranks are bounded. Here we use $W$ for an upper bound on the number of
+positive points per rank. In particular the result applies if the
+width, in the sense of the largest antichain size, is at most $W$.
+
+\subsection*{A bound depending only on the width}
+
+For integers $n,m\ge1$ put $u=\min(n,m)+1$, $v=\max(n,m)+1$ and
+\begin{align}
+ Z(u,v)&=\left\lfloor
+       \frac{v+\sqrt{v^2+4vu(u-1)}}2\right\rfloor,\notag\\
+ G(n,m)&=\frac{uv-Z(u,v)}{nm},\qquad
+ \kappa(n,m)=\min\left\{\frac15,\frac1n,\frac1m\right\}.
+                                                       \label{eq:width-g}
+\end{align}
+Define
+\[
+ \rho(a,b)=\min\left(\{1\}\cup
+      \{G(n,m)+\kappa(n,m):1\le n\le a,\ 1\le m\le b\}\right).
+\]
+The proof of Lemma~\ref{l:rank-edge} bounds $Z$ itself.
+It gives $G(n,m)\ge3/4$ and
+$G(n,m)+\min(1/n,1/m)\ge89/100$. Thus $89/100\le\rho(a,b)\le1$.
+For $W\ge1$ write
+\[
+ U_W=\frac{1}{1+\min(1/5,1/W)},\qquad
+ V_W=\frac{2}{1+\rho(W,W)},\qquad
+ \eta_W=\max\left\{0,\frac1W-\frac15\right\}.
+\]
+In particular $U_W=W/(W+1)$ when $W\ge5$, and $V_W\le200/189$.
+The latter inequality is strict for $W<20$. Indeed if
+$\kappa(n,m)=1/5$ then $G+\kappa\ge19/20$. Otherwise equality
+requires $n=m=20$ by Lemma~\ref{l:rank-edge}.
+
+\begin{thm}\label{t:width}
+In Theorem~\ref{t:finite-bound}, if at most $W$ positive points
+occur at each rank, then
+\begin{equation}\label{eq:width}
+ M(\mu)^2\le
+ \left(\frac1{B_d(W)}+\frac{\eta_W}{d-1}\right)^{-1}P(\mu),
+ \qquad
+ \begin{cases}
+ B_{2h}(W)=h U_W,\\
+ B_{2h+1}(W)=(h-1)U_W+V_W .
+ \end{cases}
+\end{equation}
+\end{thm}
+
+For example, $W=10$ gives $\rho(10,10)=91/100$ by
+\eqref{eq:width-g}, hence $U_{10}=10/11$ and $V_{10}=200/191$.
+For $W\ge20$, the permitted choice $n=m=20$ already gives
+$V_W=200/189$. For fixed $d$ these upper bounds tend to $A_d$
+as $W$ increases. These estimates need not be optimal at fixed width.
+For a sharp large-width formula see Section~\ref{s:absolute-width}.
+
+\subsection*{A refinement by individual levels}
+
+Keep the chain $K$, sets $V_i$ and masses $S_i$ of the finite proof.
+Take $N_i\ge |V_i|$ for $1\le i\le d-1$. Indices with $N_i=0$
+are unavailable. A singleton at an available index $i$ has value
+$U_{N_i}$, and a pair at consecutive available indices $i,j$ has value
+\[
+                     V_{ij}=\frac{2}{1+\rho(N_i,N_j)} .
+\]
+Choose disjoint singletons and pairs, leaving at least one unused
+index between successive choices. Write $B$ for the largest sum
+of their values. It is computed by the recursion
+\begin{equation}\label{eq:width-dp}
+ D_i=\max\{D_{i-1},\ D_{i-2}+U_{N_i},\
+                         D_{i-3}+V_{i-1,i}\},\qquad B=D_{d-1},
+\end{equation}
+where $D_i=0$ for $i\le0$ and terms with unavailable or nonexistent
+indices are omitted. If $B=0$ then $M(\mu)=0$. Otherwise we claim
+\begin{equation}\label{eq:width-profile}
+             P(\mu)\ge\frac{M(\mu)^2}{B}+
+                      \sum_{i:N_i>0}\eta_{N_i} S_i^2 .
+\end{equation}
+
+\begin{proof}
+Use $[0,1/5]$ in place of $[0,7/50]$ in the definition of $f_i$.
+Let $h_i=\|f_i\|_2/S_i$ on positive levels and zero otherwise.
+For $S_i>0$ we have
+\[
+     \min(1/5,1/N_i)\le h_i^2\le1/5 .
+\]
+Indeed $f_i(t)=S_i$ for $0\le t\le\min(1/5,1/N_i)$.
+The diagonal estimate \eqref{eq:diag} improves to
+\[
+     \sum_{x\in V_i}w_x^2\ge\|f_i\|_2^2+\eta_{N_i} S_i^2 .
+\]
+When $N_i\ge5$ this follows as before. For $1\le N_i<5$ use
+$\sum_{x\in V_i}w_x^2\ge S_i^2/N_i$ and $\|f_i\|_2^2\le S_i^2/5$.
+
+For neighboring available levels the augmented graph in
+\eqref{eq:augmented} has at least $nm G(n,m)$ missing edges.
+Its missing proportion with denominator $nm$ is at least $3/4$
+and at least $\rho(N_i,N_{i+1})-\kappa(n,m)$. Integration as in
+\eqref{eq:adj-int} therefore gives the quadratic lower bound
+\[
+ P(\mu)\ge Q_*(S)+\sum_{i:N_i>0}\eta_{N_i} S_i^2 ,
+ \qquad Q_*(x)=\sum_i c_i x_i^2+2\sum_i g_i x_i x_{i+1},
+\]
+where $c_i=1+h_i^2$ and
+\[
+      g_i=\max\{3/4,\ \rho(N_i,N_{i+1})-h_i h_{i+1}\}.
+\]
+One may take $g_i=1$ on edges incident to an unavailable level.
+
+Repeat the support reduction of Lemma~\ref{l:rank-path}, keeping
+these coefficients fixed. Now $c_i\le6/5$. The four-coordinate
+direction has quadratic value at most $10(6/5)-16(3/4)=0$, so
+the same sign choice and step to the first zero never increase
+the form. The three-coordinate move still decreases it strictly.
+No new positive coordinate is introduced. At a surviving singleton
+$i$ we have $1/c_i\le U_{N_i}$. For a surviving pair $i,j$ put
+$\rho=\rho(N_i,N_j)$. Its quadratic part is at least
+\[
+    \frac{1+\rho}{2}(x_i+x_j)^2+
+    \frac{1-\rho}{2}(x_i-x_j)^2+(h_i x_i-h_j x_j)^2 .
+\]
+Cauchy--Schwarz over the surviving runs proves
+$M(\mu)^2\le B Q_*(S)$, giving \eqref{eq:width-profile}.
+\end{proof}
+
+To obtain Theorem~\ref{t:width}, take $N_i=W$ throughout.
+For $a$ singletons and $b$ pairs we have $2a+3b\le d$.
+The inequalities $3U_W>2V_W$ and $V_W\ge U_W$ give the stated
+value $B_d(W)$, by reducing to $b=0,1$. Finally
+$\sum_i S_i^2\ge M(\mu)^2/(d-1)$.
+
+When the width of the order itself is at most $W$, one may always
+take $N_1,N_{d-1}\le W-1$ in \eqref{eq:width-dp}. Indeed if
+$K$ contains a point of rank one, use that point together with
+$V_1$ as an antichain. Otherwise its least positive point is
+incomparable with every point of $V_1$, since any comparable such
+point could be inserted below it. The empty support is immediate.
+The last rank is dual. In rank two this refinement yields the sharp
+coefficient $(W-1)/W$, attained by equal weights on an antichain
+of size $W$ for $W\ge2$.
+\section{Equality for arbitrary measures}\label{s:equality-all}
+
+Let $L$ be a lattice with a jointly measurable order and a
+strictly increasing measurable integer rank $r$ of minimum zero
+and maximum $d\ge2$. The elements of minimum and maximum rank
+are necessarily the bottom $\bot$ and top $\top$, by taking
+meets and joins. The rectangle restriction holds because the
+join of the two incomparable lower vertices would lie strictly
+between the endpoints of the consecutive-rank edge. We write
+$(z,z')$ for the open order interval between $z$ and $z'$.
+
+For a finite nonnegative measure $\mu$ let $M(\mu)$ be its
+least mass outside a chain and let $P(\mu)$ be the product
+measure of ordered incomparable pairs. The diagonal is measurable
+by joint measurability of the order, so singletons and all chains
+are measurable. We use no topology or countability restriction
+on the measurable space.
+
+\begin{thm}\label{t:equality-all}
+The bound \eqref{eq:finite-bound} holds for $\mu$. When
+$P(\mu)>0$, equality holds precisely for the following measures,
+described up to multiplication by a positive constant.
+There is a chain
+\[
+                   \bot=z_0<z_1<\cdots<z_k=\top
+\]
+such that $\mu$ is carried by its points and the open order
+intervals between successive points. The masses at the $z_j$
+are arbitrary. The successive rank differences are all two in
+even rank. In odd rank exactly one difference is three and all
+others are two.
+\begin{itemize}
+\item On each open interval of rank span two the measure has
+total mass one and all singleton masses are zero.
+\item On the open interval of rank span three, when present,
+the measure gives mass $5/189$ to each of $21$ points and $21$
+lines of a projective plane of order four, and zero elsewhere.
+The points have the lower internal rank, the lines the upper
+one, and incidence is comparability.
+\end{itemize}
+Only the indicated incidence structure on the selected elements
+is required. In particular, equality with finite support and
+$P>0$ requires $d=3$.
+\end{thm}
+
+The normalization in this statement gives $M=P=A_d$. Indeed
+each interval of rank span two contributes one to both quantities
+by measurability of the diagonal and Fubini. In the plane each
+vertex is comparable with itself and five vertices of the other
+rank. Thus $M=40(5/189)=200/189$ on this interval and
+$P=42\cdot36(5/189)^2=200/189$. The intervals are ordered
+and all the $z_j$ are comparable with their union, proving
+sufficiency.
+
+\subsection*{Keeping track of equality for a general measure}
+
+We give a direct extension of the threshold inequalities to
+retain all equality conditions. Take a chain $K$ of maximum
+$\mu$-mass consisting of positive point masses, with the two
+endpoints adjoined. Such a chain exists. Only countably many
+points have positive mass. From chains approaching the supremum,
+pass to a subsequence on which membership stabilizes at each
+of these points. The limiting set of positive points is a chain
+and has the supremal mass by summability. No other zero-mass
+points need to be added.
+
+Use $V=L\setminus K$, $V_i=V\cap\{r=i\}$ and $S_i=\mu(V_i)$.
+The order is measurable, and so are $w_x=\mu(\{x\})$ and the
+two maps $p_x,q_x$ to the finite chain, by the measurable
+diagonal, Fubini and finitely many comparisons. Define
+$b_x,s_x^+,s_x^-$ as before. Each $s_x^\pm$ is a measurable
+supremum over the countably many positive point masses on the
+other rank, adjoining the value zero. A positive supremum is
+attained since only finitely many point masses exceed any
+positive threshold. Thus \eqref{eq:replacement} holds for
+\emph{every} $x\in V$, also when $w_x=0$. Its proof inserts
+$x$ and the available maximizers into the same open interval
+of $K$. The order argument giving \eqref{eq:anchor}, including
+the uniqueness of a neighbor with unequal specified endpoint,
+also applies to all these points.
+
+Write $\mu|_{V_i}=\alpha_i+\lambda_i$, where $\alpha_i$ is
+the restriction to the positive point masses and $\lambda_i$
+has zero singleton masses. Use the same $n_i(a)$ and $f_i$
+as in the threshold proof, counting only positive point masses.
+Each threshold $a>0$ gives a finite set. Tonelli's theorem
+therefore gives \eqref{eq:diag} and the atomic version of
+\eqref{eq:adj-int}, with $\alpha_i(V_i)$ in place of $S_i$.
+The diagonal weight on $V_i\times V_i$ is
+$\int_{V_i} w_x\,d\mu(x)$, by Fubini.
+
+We verify the additional terms for successive ranks.
+Let $N(x)$ denote the set of comparable points on the other
+rank. Then
+\[
+ \int \lambda_{i+1}(N(x))^2\,d\lambda_i(x)
+   =\iint\lambda_i(N(y)\cap N(z))\,
+                d\lambda_{i+1}(y)\,d\lambda_{i+1}(z)=0 .
+\]
+The diagonal has zero product mass and distinct upper points
+have at most one common lower neighbor. Thus the two
+$\lambda$ parts are almost surely incomparable in their
+product measure.
+
+For $\lambda_i$-almost every $x$ there is at most one comparable
+positive point mass $y$ of $\alpha_{i+1}$, since the exceptional
+set is contained in a countable union of singleton sets.
+Moreover for each such $y$ there is at most one lower neighbor
+$x$ with $q_x<q_y$, by the uniqueness observation following
+\eqref{eq:anchor}. Removing this additional countable set leaves
+$q_x=q_y$ whenever $x<y$ with $w_y>0$. Hence
+\[
+ \int\alpha_{i+1}(N(x))\,d\lambda_i(x)
+          \le \int s_x^+\,d\lambda_i(x).
+\]
+The reversed orientation uses $s_y^-$ and the lower endpoints.
+Thus, for any product term involving at least one $\lambda$
+part, its incomparable mass together with the corresponding
+additional integral of $s^\pm$ is at least its full product
+mass. The two added integrals are on the $\lambda$ parts only
+and have not been used for atomic pairs.
+
+Consequently \eqref{eq:adj-int} holds with the sums involving
+$s^\pm$ replaced by integrals over the indicated ranks.
+It is strict if both ranks have positive mass and either
+$\lambda$ part has positive mass, because those product terms
+have coefficient one in the lower bound just proved and only
+$89/100$ on the right. The functions $f_i$ are unchanged.
+Combining with \eqref{eq:replacement} and \eqref{eq:diag}
+exactly as for finite support gives
+\[
+         P(\mu)\ge Q(S),\qquad
+ h_i=\|f_i\|_2/S_i\ \ (S_i>0),\qquad h_i=0\ \ (S_i=0)
+\]
+for \eqref{eq:form}. This also proves the bound for arbitrary
+finite measures directly.
+
+If $P(\mu)=0$, it follows that $\mu$ is carried by $K$. In
+fact the bound up to this point uses only a jointly measurable
+partial order with the rectangle restriction, a measurable
+strict rank and endpoints. These endpoints may be adjoined as
+in the finite proof. We use the lattice operations below to
+identify the intervals in cases of equality.
+
+\subsection*{The ranks outside the chain}
+
+Assume equality with $P(\mu)>0$ and scale $\mu$ by
+$M(\mu)/P(\mu)$, so that $M(\mu)=P(\mu)=A_d$. Then
+$Q(S)=A_d$, and $S$ maximizes $2\sum_i x_i-Q(x)$.
+Every nonnegative error in the proof vanishes. In particular
+\begin{equation}\label{eq:exact-replacement}
+ b_x=w_x+s_x^-+s_x^+\quad\text{for $\mu$-almost every }x\in V ,
+\end{equation}
+and any two ranks of $V$ at distance at least two are comparable
+almost surely in the product of their restricted measures.
+
+By the proof of Lemma~\ref{l:rank-path}, if $a$ and $b$ count the
+positive runs of lengths one and two, then
+\[
+ A_d\le a+(200/189)b,\qquad 2a+3b\le d.
+\]
+Replacing two runs of length two by three singletons strictly
+increases the numerical upper bound at the same cost. Thus
+$b\le1$, and equality requires $b=0$ for even $d$ and $b=1$
+for odd $d$, with $2a+3b=d$. The runs start at rank one and
+end at rank $d-1$, with one vacant rank of $V$ between each
+successive pair, where vacancy means zero mass.
+
+A singleton run has $S_i=1$ and $h_i=0$. Equality in
+\eqref{eq:diag} then forces zero singleton masses on $V_i$.
+On a two-rank run the three squares in the proof of
+Lemma~\ref{l:rank-path} give $S_i=S_{i+1}=100/189$.
+The strictness established above for \eqref{eq:adj-int} implies
+that these two ranks are carried by their positive point masses.
+
+On either rank of this pair almost every positive threshold
+count is at least eight. Indeed if the set of thresholds with
+count between one and seven had positive Lebesgue measure,
+its Cartesian square would give a strict loss in
+\eqref{eq:diag}, since $1/7>7/50$. Thus for almost every pair
+of thresholds with both counts positive, the minimum in
+\eqref{eq:augmented} is $\min(1/n,1/m)$. Equality holds there
+by integration of a nonnegative difference. The second bound
+of Lemma~\ref{l:rank-edge} gives
+\[
+                n=m=20,\qquad E=105
+\]
+for the counts before augmentation and the edge count after
+augmentation. Each rank therefore consists up to null sets of
+twenty points of equal mass
+\[
+                         w=5/189 .
+\]
+Indeed each count is twenty almost everywhere below its largest
+point mass. A twenty-first positive mass or any strict decrease
+among the first twenty would contradict this on a positive
+interval of thresholds.
+
+For thresholds in $(0,w)$ the augmented graph is fixed. It is
+$5$-regular on both sides. On either side the sum of the degrees
+is $105$ and the sum of $d_j(d_j-1)$ is at most $21\cdot20$,
+forcing equality in Cauchy--Schwarz. Every two distinct vertices
+on one side have exactly one common neighbor. On each side
+there are four light old vertices, with the other sixteen
+nonlight. Every old vertex has at least four old neighbors.
+
+\subsection*{Separating the runs}
+
+Consider two consecutive runs, with last rank $i$ of the first
+and first rank $i+2$ of the second. Almost every pair from
+$V_i\times V_{i+2}$ is ordered with the lower element first.
+Each full-measure subset on either side contains at least two
+distinct points. By Fubini choose two distinct lower elements
+below almost every upper element. Their join $z$ has rank $i+1$,
+since it strictly exceeds rank $i$ and is below two distinct
+elements of rank $i+2$. Choose two distinct upper elements
+above $z$ and above almost every lower element. Their meet is
+at least $z$ and has rank at most $i+1$, so it equals $z$.
+Consequently
+\[
+  x<z\ \text{for almost every }x\in V_i,\qquad
+  z<y\ \text{for almost every }y\in V_{i+2}.
+\]
+These conditions determine $z$ uniquely, since the join of two
+distinct lower elements in a common full-measure set must be $z$.
+
+Adjoin the bottom and top to the resulting separators. These
+elements in increasing rank form a chain, with almost all of
+each run between its two adjoining separators. For a singleton
+run one intersects the two full-measure conditions. For a
+two-rank run the conditions hold on every positive point of
+the corresponding end ranks. Each such point has a neighbor
+on the other rank, so both conditions hold throughout the run
+on its positive points.
+
+Every positive point mass of $K$ is comparable with every
+separator. To prove this, for a point mass at $u$ let $B_u$
+be the total mass incomparable with $u$. For $0<t<M(\mu)$
+with $t\le w_u$, deletion of $t$ at $u$ gives
+\[
+ A_d-2t B_u=P(\mu-t\delta_u)
+        \ \ge\ \frac{M(\mu-t\delta_u)^2}{A_d}
+        \ \ge\ \frac{(A_d-t)^2}{A_d}.
+\]
+Here deletion reduces the mass outside any chain by at most $t$.
+In particular $B_u\le1$. If $u$ were incomparable with an
+internal separator $z$ of rank $i+1$, then almost every lower
+element of $V_i$ comparable with $u$ would have to be $u\wedge z$.
+Indeed it lies below $z$, so must lie below $u$ and hence below
+$u\wedge z$, whose rank is at most $i$. Dually on $V_{i+2}$
+the only possible such element up to null sets is $u\vee z$.
+At least one of these two ranks is a singleton run, contributing
+one to $B_u$. The other contributes at least
+$100/189-5/189=95/189$. This contradicts $B_u\le1$.
+Thus the positive points of $K$ lie at the separators or inside
+the same ordered intervals.
+
+\subsection*{Recovering the two added vertices}
+
+On a singleton run the right side of \eqref{eq:exact-replacement}
+is zero almost everywhere. A positive point of $K$ at that
+rank would be incomparable with all of $V_i$, which is impossible.
+This proves the assertion on every interval of rank span two.
+
+Suppose now there is a two-rank run. Let $c,e$ be the masses
+of the lower and upper points of $K$ in its interval, assigning
+zero when the corresponding point is absent. Every lower old
+vertex $x$ is incomparable with the lower chain point if present.
+All chain points outside the interval are comparable with $x$.
+Thus $b_x$ is $c$ or $c+e$, the extra term occurring exactly
+when the upper chain point is present and incomparable with $x$.
+By \eqref{eq:exact-replacement}, $b_x=w$ on the four light
+lower vertices and $b_x=2w$ on the other sixteen, since
+$s_x^-=0$ and $s_x^+$ is either zero or $w$. Both values occur.
+Hence $c=e=w$, and the four light vertices are precisely the
+old neighbors of the upper chain point. The dual argument
+identifies the light upper vertices with the old neighbors of
+the lower chain point. The two chain points are comparable with
+each other, so they realize exactly the two added vertices.
+
+The resulting incidence structure is a projective plane of
+order four. We have the unique common neighbor property on
+both sides. For nondegeneracy, take two points on a line and
+a third off it. Their three joining lines cover only twelve
+points, leaving a fourth point on none of them. This completes
+the necessity proof of Theorem~\ref{t:equality-all}.
+\section{A sharp local stability estimate in rank three}
+\label{s:stability-three}
+
+We use total variation distance in the convention
+$d_{\rm TV}(\nu,\sigma)=\sup_E|\nu(E)-\sigma(E)|$ for probability
+measures. For a plane $\Pi$ as in Theorem~\ref{t:equality-all}
+write $U_\Pi$ for the uniform law on its $42$ vertices.
+Only the two internal ranks matter in this section. Set
+$I=L\setminus\{\bot,\top\}$.
+
+\begin{thm}\label{t:stability-three}
+Let $d=3$, $M(\mu)>0$, and put
+\[
+ \delta=\frac{P(\mu)}{M(\mu)^2}-\frac{189}{200},
+ \qquad \nu=\frac{\mu|_I}{\mu(I)} .
+\]
+If $\delta\le10^{-6}$, there is a unique plane $\Pi$ with
+$d_{\rm TV}(\nu,U_\Pi)<1/50$. It satisfies
+\begin{equation}\label{eq:tv-three}
+ d_{\rm TV}(\nu,U_\Pi)\le\sqrt{\frac{50}{21}\,\delta},
+ \qquad
+ \mu(I\setminus\Pi)\le8\delta M(\mu).
+\end{equation}
+Equality in the distance bound holds precisely when $\nu$ is
+carried by $\Pi$ and is constant on each of its two ranks,
+possibly with different constants. For every $\delta$ in the
+stated range such examples exist on the lattice of subspaces
+of a three-dimensional vector space over the field of order four.
+\end{thm}
+
+The proof first identifies the plane through a gap in the
+threshold estimate. We then use its exact incidence degrees
+to recover the sharp coefficient of the rank imbalance.
+
+\subsection*{A gap away from the plane}
+
+We need the following refinement of Lemma~\ref{l:rank-edge}.
+For a four-cycle-free bipartite graph of sizes $2\le N\le J$
+and $E$ edges, unless $(N,J,E)=(21,21,105)$,
+\begin{equation}\label{eq:edge-gap}
+ \frac{NJ-E}{(N-1)(J-1)}-\frac{89}{100}+\frac{1}{J-1}
+                    \ \ge\ \frac{1}{1600}.
+\end{equation}
+Equivalently $E\le J+(N-1)X$ with $X=(7J+121)/64$.
+Since $E(E-J)\le JN(N-1)$ it suffices that
+$F(N)=X(J+(N-1)X)-JN\ge0$.
+This function is affine with $F(1)>0$, and
+\[
+         4096 F(J)=49J^3-2003J^2+20691J-14641 .
+\]
+The three roots of this cubic lie in $(0,1),(16,17),(23,24)$
+by the signs at the endpoints. For $17\le J\le23$ the table
+gives $4096F(J-1)$, the upper bound $E_*$ obtained by rounding
+down the positive root of $E(E-J)=J^2(J-1)$, and
+$64Z=64(J+(J-1)X)$.
+\[
+\begin{array}{c|rrrrrrr}
+ J &17&18&19&20&21&22&23\\ \hline
+ 4096F(J-1)&11008&7312&4804&3778&4528&7348&12532\\
+ E_*&77&83&90&97&105&112&119\\
+ 64Z&4928&5351&5788&6239&6704&7183&7676
+\end{array}
+\]
+This proves the bound for $N<J$ by affinity and for $N=J$
+by integrality, with precisely the stated exception.
+
+\subsection*{Locating forty large vertices}
+
+Scale the measure to $M(\mu)=1$ and retain the chain $K$ and
+the notation of Section~\ref{s:equality-all}. Thus $S_1+S_2=1$.
+Define
+\begin{align*}
+ D_i&=\int_{V_i} w_x\,d\mu(x)-\|f_i\|_2^2,\\
+ R&=\int_V (b_x-w_x-s_x^--s_x^+)\,d\mu(x),\\
+ H&=P_{1,2}+\int_{V_1}s_x^+\,d\mu(x)
+             +\int_{V_2}s_y^-\,d\mu(y)
+       -\frac{89}{100} S_1S_2+\langle f_1,f_2\rangle .
+\end{align*}
+All four errors are nonnegative. As there are only two internal
+ranks, expansion of the proof gives the identity
+\begin{equation}\label{eq:three-errors}
+ \delta=\frac{11}{200}(S_1-S_2)^2+
+       \|f_1-f_2\|_2^2+D_1+D_2+2R+2H .
+\end{equation}
+In particular $0.497\le S_i\le0.503$.
+
+For positive thresholds $a,b$ write $n=n_1(a)$ and $m=n_2(b)$.
+Call a threshold pair good if both counts are twenty and the
+augmented graph has $105$ edges. Set
+\[
+      B=S_1S_2-\iint_{\rm good} nm\,da\,db .
+\]
+This includes the product mass involving one or two parts
+with zero singleton masses. Such mass costs at least $11/100$
+times its value in $H$, by the proof of \eqref{eq:adj-int}
+for arbitrary measures. For $nm>0$ and $\max(n,m)\ge8$,
+\eqref{eq:edge-gap} costs at least $nm/1600$ in the integrand
+of $H$ on every pair that is not good. To handle the truncation
+at $7/50$, set
+\[
+ u_i=\int_{\{a:1\le n_i(a)\le7\}}n_i(a)\,da .
+\]
+Restricting the loss in \eqref{eq:diag} to the square of this
+threshold set gives $D_i\ge(1/7-7/50)u_i^2=u_i^2/350$.
+It follows that
+\begin{equation}\label{eq:bad-three}
+ B\le1600H+u_1u_2
+     \le1600H+175(D_1+D_2)\le800\delta .
+\end{equation}
+
+Good pairs therefore exist. On each rank take the twenty
+largest point masses in $V_i$ and call these vertices old.
+Write $a_i$ for the smallest of the twenty masses and $b_i'$
+for the next largest mass, using zero if there is no next one.
+The thresholds selecting twenty form $(b_i',a_i]$, with a
+fixed set of selected vertices. Thus for $\{i,j\}=\{1,2\}$,
+\[
+ \tau_i=S_i-20(a_i-b_i')\le B/S_j\le0.00162 .
+\]
+In particular the remaining mass on $V_i$ is at most $\tau_i$,
+$b_i'\le\tau_i/20$, and each old vertex of rank $i$ satisfies
+\[
+       \frac{S_i}{20}-\frac{\tau_i}{20}
+               \le w_x\le\frac{S_i}{20}+\tau_i .
+\]
+Indeed $S_i\ge20a_i$ and $w_x\le S_i-19a_i$.
+
+\subsection*{Recovering the plane}
+
+Fix a good pair. As in Section~\ref{s:equality-all}, the
+augmented graph has degree five on both sides. On each rank
+four old vertices are light and sixteen are not. At any old
+vertex the nonnegative integrand of $R$ is at most
+$\delta/(2w_x)<0.000021$, since $w_x>0.0247$.
+On a light vertex of rank $i$ the relevant $s_x^\pm$ is at
+most $b_j'$, because it cannot be a selected opposite weight.
+On a nonlight vertex it is at least $a_j$. The other $s_x^\pm$
+vanishes. Consequently
+\[
+ \begin{array}{ll}
+  S_i/20-0.000081\le b_x\le S_i/20+0.001722
+                                  &\text{on light vertices},\\
+  b_x\ge 1/20-0.000162             &\text{on nonlight vertices}.
+ \end{array}
+\]
+In particular the light values are strictly smaller.
+If $c_i$ denotes the chain mass at rank $i$, the only possible
+values of $b_x$ are $c_i$ and $c_i+c_j$. The two classes are
+nonempty, so both chain points exist. The light vertices are
+exactly the old neighbors of the opposite chain point. Hence
+the augmented graph is realized on an actual plane $\Pi$.
+
+Let $W_i$ be the mass of rank $i$ on $\Pi$, $W=W_1+W_2$, and
+$T=\mu(I\setminus\Pi)$. We have
+\begin{equation}\label{eq:plane-bounds}
+ \begin{gathered}
+ T\le0.00324,\qquad
+ 1.046<W=1+c_1+c_2-T,\qquad W+T<1.054,\\
+ 0.0247<w_x<0.027,\qquad |w_x-W_i/21|\le0.002
+          \quad(x\in\Pi,\ r(x)=i).
+ \end{gathered}
+\end{equation}
+The last bound follows since all weights of rank $i$, including
+$c_i$, lie in the light-value interval displayed above.
+
+\subsection*{The cost of nonuniform weights on the plane}
+
+Put
+\[
+ t=c_1+c_2-W/21,\qquad
+ \beta=\frac{20}{21}(W_1-W_2),\qquad
+ v_x=w_x-W_i/21\quad(x\in\Pi,\ r(x)=i).
+\]
+The $v_x$ sum to zero on each side. The average edge weight
+$w_x+w_y$ is $W/21$ by regularity. Since the two internal chain
+points maximize the edge weight, $t\ge0$, and
+\[
+ k_{xy}=t-v_x-v_y\ge0,\qquad \sum_{xy}k_{xy}=105t ,
+\]
+where each incidence edge is taken once.
+
+For distinct vertices $x,z$ on the same side with common
+neighbor $y$, $|v_x-v_z|\le k_{xy}+k_{zy}$. Sum over ordered
+pairs on this side. Each edge occurs eight times on the right,
+and the zero mean on this side gives
+\[
+ 21\sum_{r(x)=i,\ x\in\Pi}|v_x|
+ \le\sum_{x,z\ \text{on side }i}|v_x-v_z|\le840t .
+\]
+In particular $\sum_{x\in\Pi}|v_x|\le80t$.
+
+For the ordered incomparable mass restricted to the plane,
+expansion about the two side means gives
+\begin{align}
+ P(\mu|_\Pi)
+ &=\frac{18}{21}W^2+\frac{2}{21}(W_1-W_2)^2
+        +4\sum_{x\in\Pi}v_x^2-\sum_{xy}(v_x+v_y)^2
+                   \notag\\
+ &\ge \frac{189}{200}(1-T+t)^2+
+       \frac{21}{200}\beta^2-0.42t . \label{eq:plane-energy}
+\end{align}
+Indeed each vertex has twenty incomparable vertices on its
+own side and sixteen on the other. The linear terms vanish,
+and the quadratic term in the deviations is
+$-\sum_x v_x^2-2\sum_{xy}v_xv_y$, giving the first line by
+degree five. The numbers $s=v_x+v_y$ have sum zero and lie in
+$[-0.004,t]$ by \eqref{eq:plane-bounds}. Summing
+$(s+0.004)(t-s)\ge0$ gives $\sum_{xy}(v_x+v_y)^2\le0.42t$.
+Also $20W/21=1-T+t$.
+
+An internal element outside the plane is comparable with at
+most one vertex of the plane. Two such neighbors would have a
+common neighbor in the plane, producing a forbidden rectangle.
+Thus the ordered pairs between the plane and its complement in
+$I$ contribute at least $2T(W-0.027)$. After subtracting
+$189/200$, dropping the square of $t-T$ and using $W>1.046$,
+\eqref{eq:plane-energy} yields
+\begin{equation}\label{eq:stability-energy}
+ \delta\ \ge\ \frac{21}{200}\beta^2+1.47t+0.148T
+        \ \ge\ \frac{21}{200}\beta^2+t+T/8 .
+\end{equation}
+This proves the asserted tail estimate, including all mass
+with zero singleton weights.
+
+\subsection*{Sharp distance and moving supports}
+
+Write $U=W+T=1+c_1+c_2$. Comparing first with the two side
+means and then with the common mean gives
+\begin{align*}
+ d_{\rm TV}(\nu,U_\Pi)
+ &\le \frac{T}{U}+\frac{\sum_{x\in\Pi}|v_x|+|W_1-W_2|}{2U}\\
+ &\le \frac{|\beta|}{2}+40t+2T .
+\end{align*}
+For the second inequality use $U\ge1$ and
+$1-20U/21=T/21-t$, so that replacing $|W_1-W_2|/(2U)$ by
+$|\beta|/2$ costs at most $T/42$. Put $e=t+T/8$.
+By \eqref{eq:stability-energy},
+\[
+ d_{\rm TV}(\nu,U_\Pi)\le
+      \sqrt{50/21}\sqrt{\delta-e}+40e
+       \le\sqrt{50/21}\sqrt{\delta}.
+\]
+The last inequality is strict for $e>0$, since
+$\sqrt{50/21}/(2\sqrt{\delta})>40$ on the stated positive
+range. For $e=0$ the tail vanishes and all $v_x=0$. Conversely,
+for weights constant on each side and supported on the plane
+one has $t=T=0$, $\delta=(21/200)\beta^2$ and
+$d_{\rm TV}(\nu,U_\Pi)=|\beta|/2$.
+For instance, assign weights $(1+\beta)/40$ and $(1-\beta)/40$
+per vertex to the two ranks of the plane over the field of order
+four, with $\beta=\sqrt{200\delta/21}$. These weights give $M=1$.
+Finally every vertex of $\Pi$ has $\nu$-mass greater than
+$0.0247/1.054>1/50$. Any different plane omits one of them and
+so has distance greater than $1/50$. This proves
+Theorem~\ref{t:stability-three}.
+
+The plane need not be fixed along a sequence. Take countably
+many disjoint copies of this finite plane lattice identifying
+only their bottom and top. Elements inside different copies
+have meet the bottom and join the top, giving a countable lattice
+with its discrete measurable structure. Uniform measures on
+successive planes have zero deficit and pairwise total variation
+distance one. Thus no fixed limiting plane can be required.
+\section{The first gap in rank three}\label{s:first-gap}
+
+The best constant changes by an explicit amount when a complete
+plane is forbidden. Here a plane means the incidence structure of
+order four in Theorem~\ref{t:equality-all}. In Theorem~\ref{t:first-gap} we exclude planes whose vertices all
+have strictly positive point masses. We allow other elements of
+the ambient lattice to have zero mass.
+
+\begin{thm}\label{t:first-gap}
+Suppose $d=3$, $M(\mu)>0$, and the positive internal point masses
+contain no plane. Then
+\[
+        \frac{P(\mu)}{M(\mu)^2}\ \ge\ \frac{757}{800}
+                  =\frac{189}{200}+\frac1{800}.
+\]
+Equality holds exactly when the internal measure is carried by a
+plane with one incidence deleted, with equal positive mass on its
+$42$ vertices. The masses at the bottom and top are arbitrary.
+\end{thm}
+
+Throughout the proof we omit the bottom and top. The two internal
+ranks are the two parts of a bipartite graph without four-cycles.
+We call the vertices points and lines, in either order. An edge
+means incidence. Conversely every such graph gives a rank-three
+lattice on adjoining the bottom and top, provided it has an edge.
+The uniqueness of a common neighbor, when one exists, gives the
+required joins and meets.
+
+\subsection*{The exceptional small graphs}
+
+We record the precise strengthening of Lemma~\ref{l:rank-edge}
+needed here. For part sizes $2\le N\le J$ and edge count $E$, put
+\[
+        \gamma(N,J,E)=\frac{NJ-E}{(N-1)(J-1)}+\frac1{J-1}.
+\]
+Then $\gamma>357/400$ except at
+\begin{equation}\label{eq:gap-list}
+    (N,J,E)=(20,21,100),\quad(21,21,104),\quad(21,21,105).
+\end{equation}
+The first gives $\gamma=357/400-3/7600$ and the second gives equality.
+
+\begin{proof}
+Put $X=(43J+757)/400$. We seek $E<J+(N-1)X$.
+As in the proof of Lemma~\ref{l:rank-edge}, it suffices that
+$X(J+(N-1)X)-JN>0$. This expression is affine in $N$ and
+positive at $N=1$. At $N=J$ its product with $160000$ is
+\[
+           1849J^3-79547J^2+810747J-573049,
+\]
+whose three roots lie in $(0,1),(14,15),(27,28)$ by direct
+substitution. For completeness the remaining small check is given
+below. With $B(s,e)=k(2e-s(k+1))$, $k=\lfloor e/s\rfloor$,
+the sum of the degrees times one less than the degrees on a side
+of size $s$ is at least $B(s,E)$, by integral convexity.
+The complete list of candidates with $E\ge J+(N-1)X$ is
+\[
+\begin{array}{c|rrrrrrrr}
+ N&19&20&20&21&22&22&24&25\\
+ J&19&20&21&21&22&23&24&25\\
+ E&90&97&100&104,105&112&115&127&135
+\end{array}
+\]
+It is reproduced by the following integer test.
+\begin{verbatim}
+for J in range(15, 28):
+    for N in range(2, J+1):
+        E = J + ((N-1)*(43*J+757)+399)//400
+        while B(J,E) <= N*(N-1) and B(N,E) <= J*(J-1):
+            print(N,J,E)
+            E += 1
+\end{verbatim}
+
+Here are the exclusions. For a vertex of degree $l$ on the side
+of size $N$, the sum of $(5-d)_+$ over its neighbors of degrees
+$d$ must be at least $4l-(N-1)$, by counting the other vertices
+that it reaches in two steps. On the side of size $J$ we have
+\[
+ \sum (d-k)(d-k-1)\le N(N-1)-2kE+k(k+1)J .
+\]
+Every summand is nonnegative.
+
+For $N=J=19$ and $E=90$, use $k=4$ to see that the total
+excess above degree five is at most one and the total deficit
+below five at most six on either side. The total demand from
+vertices of degrees $l\ge5$ is at least
+$2\sum(l-4)_+\ge28$, while the total supply from the opposite
+side is at most $4\cdot6=24$.
+
+For $N=J=20$ and $E=97$, the same bounds on excess and deficit
+are two and five. A vertex of degree at least six needs all five
+units of deficit on the other side. That side would then have
+two vertices of degree six, since the displayed sum with $k=4$
+is at most four. Both would need all five units on the first
+side, which requires at least two common neighbors and is
+impossible. With all degrees at most five the demand is at
+least $\sum(l-4)_+\ge17$ against supply at most $4\cdot3$.
+
+For $N=22$ and $J=22,23$, the bound with $k=5$ gives at most
+one unit of deficit on the side of size $J$, whereas a vertex
+of degree at least six on the other side needs at least three.
+For $N=J=24$ the same one unit of deficit must serve at least
+seven vertices, since degree seven is impossible by the demand
+bound. It can serve at most four.
+Finally for $N=J=25$ both sides consist of ten vertices of
+degree six and fifteen of degree five. Two vertices of degree
+six cannot be adjacent by the same two-step count. The sixty
+edges from the ten vertices of degree six to the fifteen
+opposite vertices of degree five would then count at least
+$15\binom42=90$ pairs among the ten, an impossibility.
+\end{proof}
+
+We also need the structures in \eqref{eq:gap-list}. For the
+$105$-edge graph the argument of Theorem~\ref{t:equality-all}
+gives a plane. In a $20$ by $21$ graph with $100$ edges, integer
+convexity is sharp on the side of size $21$. Its lines have degrees
+four or five and every two points have a common line. Each point
+therefore has degree at least five, since it must reach all the
+other nineteen points. The average degree is five, so every point
+lies on exactly one of the five lines of degree four. These five
+short lines partition the twenty points. Adding the missing point
+incident with all five completes the plane.
+
+In a $21$ by $21$ graph with $104$ edges, every degree is at least
+four by the $20$ by $21$ bound. On either side
+$\sum(d-5)^2\le9$ and $\sum(5-d)=1$, so there are at most five
+vertices of degree four. A vertex of degree at least six would
+need at least four of these as neighbors. Degree seven is therefore
+excluded, and two vertices of degree six on one side would have
+more than one common neighbor. But if one side has a vertex of
+degree six the other has at least four vertices of degree four
+and therefore at least three of degree six. This is impossible.
+There is now precisely one vertex of degree four on each side.
+Call them $x$ and $y$. If they were adjacent, $x$ would fail
+to share a line with five points, whereas only the three other
+points on $y$ could fail to share a line with any point.
+Thus they are nonadjacent, and the four points sharing no line
+with $x$ are exactly the four on $y$. We can add the missing
+incidence, completing the plane.
+
+\subsection*{Necessary conditions on the weights}
+
+Put $r_*=757/800$. First consider finite support and suppose that
+some weights with $M=1$ have $P\le r_*$. On this fixed finite
+graph minimize $P$ subject to $M=1$ and use just the positive
+support of a minimizer. The minimum exists. Indeed at a vertex
+of weight $w>0$ the total incomparable mass is at most $P/(2w)$.
+After deleting all vertices incomparable with this vertex, we have
+a star whose center is comparable with all its leaves. On this star $P\ge M^2$, by the same
+inequality for an antichain. The remaining mass outside a chain
+is at least $1-P/(2w)$, so $w$ is bounded on the indicated
+sublevel set.
+
+Write
+\[
+       r=P,\qquad \alpha=1-r\ge43/800,\qquad
+       C=\max_K\mu(K),\qquad L=C+\alpha .
+\]
+The total mass is $1+C$. If $B_x$ is the incomparable mass at
+$x$, then $B_x\le r$ by deletion of an arbitrarily small weight
+at $x$. Equivalently
+\begin{equation}\label{eq:gap-neighbors}
+                  w_x+\sum_{y\sim x} w_y\ge L .
+\end{equation}
+In particular every vertex has degree at least two, and every
+maximizing chain is an edge. Every positive vertex belongs to
+such an edge. Otherwise varying its weight alone changes $M$
+linearly with slope one locally, and $P-rM^2$ is strictly
+concave along this variation. This contradicts minimality.
+
+Let $X,Y$ denote the sides of the graph. There are exact identities
+\begin{equation}\label{eq:gap-side}
+  \sum_{x\in X}(\deg x-1)w_x=(|Y|-1)L,\qquad
+  \sum_{y\in Y}(\deg y-1)w_y=(|X|-1)L .
+\end{equation}
+To see this, add the same small real number to the weight of
+each point in $X$. The maximum chain mass changes by precisely
+that number, so differentiating $P-rM^2$ in both directions
+gives $\sum_{x\in X} B_x=(|X|-1)r$. Substitute
+$B_x=1+C-w_x-\sum_{y\sim x}w_y$ to obtain the formula over
+$Y$, and interchange the two sides.
+
+\subsection*{A large incidence subgraph}
+
+Fix a maximizing edge as chain $K$ and use the notation of
+Section~\ref{s:stability-three}, with $S_1+S_2=1$. By
+\eqref{eq:three-errors} we have $S_i<0.6$, since
+$r-189/200\le1/800$. At any pair of thresholds with positive
+counts $n,m$ put
+\[
+ \xi=\frac{(n+1)(m+1)-E}{nm}
+       +\min\{7/50,1/n,1/m\}-357/400,
+\]
+where $E$ is the edge count of the augmented graph. The same
+expansion as in \eqref{eq:three-errors} gives
+\begin{align}
+ r-r_*={}&\frac{43}{800}(S_1-S_2)^2+\|f_1-f_2\|_2^2
+     +D_1+D_2+2R \notag\\
+ &\hspace{17mm}+2\iint_{nm>0} nm\,\xi\,da\,db .
+                                              \label{eq:gap-errors}
+\end{align}
+In this rank the integrals count all the nonlight contributions
+exactly, since a positive maximum defining $s^\pm$ is attained.
+For $1\le n,m\le7$ we have $\xi\ge-1/400$. This entire loss is
+absorbed by $D_i\ge u_i^2/350$ from Section~\ref{s:stability-three},
+with strict surplus if either $u_i>0$.
+
+For every other threshold pair the list \eqref{eq:gap-list}
+applies. In all three graphs on that list each old vertex has
+at least one old neighbor. Thus the two added vertices are
+precisely realized by the maximizing edge. Indeed an old lower
+vertex incident with the upper chain vertex is light, since
+every old upper vertex has upper endpoint the top. Conversely,
+a light lower vertex with an old neighbor must have upper endpoint
+strictly below the top, hence equal to the upper chain vertex.
+The dual assertion holds for upper vertices. This excludes
+the $105$-edge case by hypothesis.
+
+If the $100$-edge case never occurs on a set of positive
+threshold area, all the terms left in \eqref{eq:gap-errors}
+are nonnegative. We have $r=r_*$ and almost every pair with
+positive counts must have $n=m=20$ and $104$ edges. Consequently
+all twenty weights outside the chain on each side are equal,
+and $S_1=S_2$ makes their common value $w=1/40$.
+The chain weights also equal $w$. Indeed, on each side both
+light and nonlight vertices occur, as all degrees are four
+or five. By $R=0$ the values of $b_x$ on a side are $w$ on
+light vertices and $2w$ on nonlight vertices. They are exactly
+the chain weight on that side and the sum of the two chain
+weights. The structure of the $104$-edge graph now gives the
+claim.
+
+Suppose instead we have a $20$ by $21$ graph with $100$ edges
+at some threshold pair. Orient the sides so that its twenty
+points are in $X$ and the twenty-one lines in $Y$. Call this
+subgraph the core. Any further line meets at most one core
+point. A further point can meet at most one core line unless
+all its core neighbors are short lines, since only short lines
+fail to intersect in the core. In that case it meets at most
+four of the five, as meeting all five completes a plane.
+The subsets of short lines used by two further points intersect
+in at most one line. For any $p\ge1$ further points the sum of
+their numbers of core neighbors, counting zero as one if necessary,
+is at most $2p+2$. Indeed a subset of size four allows only sizes
+at most two elsewhere. In its absence at most two subsets can
+have size three, as two such subsets already exhaust the five
+lines and meet in one.
+
+We claim that all the lines belong to the core. To bound the
+mass $T_X$ of points outside it, give the two threshold variables
+probabilities $n\,da/S_1$ and $m\,db/S_2$. Denote their count
+probabilities by $p_n,q_m$, respectively. In particular $q_{20}>0$.
+If $n\ge21$ and $m=19$ or $20$, the selected points contain
+all old core points, while the lines retain all or all but one
+of the old core lines. The core contributes at most $96$ or
+$100$ edges respectively, including the chain edge. Every retained
+old core vertex still has an old neighbor. A further point without
+a selected old neighbor can contribute at most one added edge,
+already allowed in the preceding count. Therefore
+\[
+    E\le 2(n-19)+2+
+    \begin{cases}96,&m=19,\\100,&m=20,\end{cases}
+ \qquad
+    \xi\ge\frac{1-19/n}{43}.
+\]
+For the second inequality substitute the first and multiply by
+$nm$. The difference is increasing affine in $n$ and positive
+at $n=21$ for each of the two values of $m$.
+
+The only uncompensated negative term in \eqref{eq:gap-errors}
+has $\xi=-3/7600$ and counts $19,20$ in either order. Hence
+\[
+ \frac{q_{19}+q_{20}}{43}\sum_{n\ge21}(1-19/n)p_n
+ \le\frac3{7600}(p_{19}q_{20}+p_{20}q_{19}).
+\]
+The nineteen old core points are the nineteen largest points
+outside the chain. Integrating their complement gives
+\[
+    T_X=S_1\sum_{n\ge20}(1-19/n)p_n
+       \le S_1(1/20+129/7600)<43/800 .
+\]
+For a further line, its weight plus the weight of its at most
+one core neighbor is at most $C$. All its other neighbors
+together have mass at most $T_X<\alpha$, contradicting
+\eqref{eq:gap-neighbors}. This proves the claim.
+
+\subsection*{Classifying the remaining points}
+
+Let $p$ be the number of points outside the core, $Z$ their
+total mass, and $S$ the set of five short lines. Write $Y_S$ for
+the total weight of $S$, $Y_0$ for that of the other sixteen
+lines, and $W_X,W_Y$ for the two side masses. For a further
+point $z$ put $N_z=\sum_{y\sim z}w_y$. Formula
+\eqref{eq:gap-side} becomes
+\begin{align}
+ 4W_X&=20L+\sum_{z\ {\rm outside}}(5-\deg z)w_z, \notag\\
+ 4W_Y&=(19+p)L+Y_S-\sum_{z\ {\rm outside}} N_z .
+                                              \label{eq:gap-core}
+\end{align}
+Hereafter we use $\alpha\ge43/800>1/19$.
+
+If $p=0$, then $W_X=5L$ and $Y_S=4-35C-39\alpha$.
+Sum the edge constraints $w_x+w_y\le C$ with weight $1/\deg y$
+on each edge. As each point meets one short and four ordinary
+lines, this gives $C\ge W_X/20+W_Y/21$, or
+$79C\ge4+\alpha$. Using only ordinary lines gives
+$Y_0\le16C-4W_X/5$. Since $Y_0=W_Y-Y_S=31C+34\alpha-3$,
+we obtain $19C\le3-38\alpha$. Together these give
+$3021\alpha\le161$, contradicting $\alpha\ge43/800$.
+
+Suppose $p\ge1$. Every further point has at least two neighbors,
+all in $S$, and the pairs of its neighbors cannot recur. In
+particular $p\le10$. We have
+\[
+       \sum_z N_z-Y_S\le 2(p-1)C .
+\]
+Indeed keep a largest neighbor set first. All remaining ones
+have size at most two except possibly a second set of size three,
+in which case its overlap with the first costs at most $C$.
+Using \eqref{eq:gap-core} yields
+\[
+       1+C\ge10L+\tfrac14(p-1)(L-2C).
+\]
+Since $p\le10$ and $19\alpha>1$, this implies $C<\alpha$.
+Thus degree two is impossible by \eqref{eq:gap-neighbors},
+as one incident edge has weight at most $C$ and the remaining
+neighbor has weight at most $C$. Each further point has degree
+three or four. In degree three each pair of its neighbors has
+combined weight at least $\alpha$, by subtracting the edge to
+the third neighbor in \eqref{eq:gap-neighbors}.
+
+If there are two further points they have degree three with
+one common line of weight $y$. Then $Y_S\ge5\alpha/2$.
+Indeed each of the two disjoint pairs of other lines has
+weight at least $\alpha$, and if $y<\alpha/2$ all four other
+lines have weight at least $\alpha-y$. We have
+\[
+ W_X=5L+Z/2,\qquad W_Y=5L+(L-y)/4,\qquad
+                  Z/2\le1-9C-10\alpha .
+\]
+Summing the twenty constraints on the core points and their
+short lines gives $5L-Z/2+4Y_S\le20C$, hence
+$15\alpha\le15C+Z/2\le1+6C-10\alpha$.
+This contradicts $C<\alpha$ and $19\alpha>1$.
+
+For one further point of degree three let $A$ be the weight of
+its three lines and $B$ the weight of the other two short lines.
+Thus $A\ge3\alpha/2$, $B\le2C$, and
+\[
+ W_X=5L+Z/2,\qquad W_Y=5L+B/4,\qquad
+             Z/2=1-9C-10\alpha-B/4 .
+\]
+For the twelve core points on the three lines, bound their
+weights by subtracting the incident short line weight from $C$.
+For the remaining eight points use instead the average over their
+four ordinary lines. Each ordinary line meets each short line
+once. This gives
+\[
+        5L-Z/2+4A+Y_0/2\le20C,\qquad
+        Y_0=5L-A-3B/4 .
+\]
+On substitution,
+\[
+        \tfrac{91}{4}\alpha\le1+\tfrac72 C+B/8
+                         \le1+\tfrac{15}4 C,
+\]
+again impossible.
+
+\subsection*{The plane with one missing edge}
+
+There remains just one further point of degree four. Denote by
+$D$ the sum of its weight and that of the short line it misses.
+The graph is a plane with their mutual incidence deleted. By
+\eqref{eq:gap-core},
+\[
+     1+C=10L+D/4,\qquad
+     36(C-1/20)+(D-1/20)=40(r-r_*)\le0 .
+\]
+Summing all $104$ edge constraints gives $5(1+C)-D\le104C$.
+Together the two inequalities imply $C\ge1/20$ and $D\le C$.
+Thus even the missing edge satisfies the constraint.
+
+Put $t=C-(1+C)/21\ge0$, and let $v_x$ be the weight at each
+vertex minus the mean on its own side. In the completed plane
+$v_x+v_y\le t$ for every edge. In fact $v_y\le5t$ at every
+vertex. For a fixed line $y$, the five incident points have
+deviations summing to at most $5(t-v_y)$, so the other sixteen
+sum to at least $5(v_y-t)$. Sum the eighty edge constraints
+from these sixteen points. Each other line occurs four times,
+giving $25(v_y-t)-4v_y\le80t$. The assertion for points is dual.
+As every vertex is incident with an original maximizing edge,
+also $v_x\ge-4t$ at each vertex. Consequently
+\[
+ C-9t\le D\le 1/20-36(C-1/20),\qquad
+                     t=\tfrac{20}{21}(C-1/20).
+\]
+This forces $C=1/20$, $D=1/20$ and $r=r_*$. Every deviation
+vanishes. If the two weights per vertex are $a,b$, the first
+identity of \eqref{eq:gap-core} and the second give
+$4\cdot21(a-b)=a-b$, so both equal $1/40$.
+
+This proves the finite claim and classifies its equality cases.
+Indeed a law with $P=r_*$ and $M=1$ is itself a minimizer, since
+a strictly smaller minimum has just been excluded. Conversely,
+remove any single incidence in a plane of order four and give
+each vertex weight $1/40$. The minimum mass outside a chain
+is one and the ordered incomparable mass is
+$(42\cdot36+2)/40^2=757/800$.
+
+\subsection*{Arbitrary measures}
+
+Normalize the internal measure to be a probability and sample
+$n$ independent points, writing $\mu_n$ for the empirical law.
+Almost surely the sampled vertices outside the countable set
+of positive point masses are all distinct and create no new
+plane. Indeed if any one of them belonged to a plane it would
+be the unique common neighbor of two of the other sampled
+vertices. Conditioning on the latter two gives probability
+zero, by absence of singleton masses on the indicated part.
+There are only finitely many triples to check.
+
+The empirical masses on the countable set converge almost surely
+in $\ell^1$ to their true masses, by the strong law on finite
+subsets and their complements within that set. The contribution
+of the other sampled vertices to any chain mass is at most $2/n$.
+Thus $M(\mu_n)\to M(\mu)$ almost surely, and
+$\mathbf E P(\mu_n)=(1-1/n)P(\mu)$. Applying the finite inequality,
+also trivial at $M=0$, and taking expectations and limits gives
+the general bound.
+
+Finally suppose equality holds and rescale to $M=1$. The part
+with zero singleton masses has almost surely at most one
+positive-mass neighbor and zero mass of neighbors in that part,
+by the four-cycle argument of Section~\ref{s:equality-all}.
+Consequently its points have incomparable mass at least one
+almost surely. If this part has mass $m>0$, deleting a fraction
+$\epsilon$ of it decreases $P$ by at least
+$2\epsilon m-O(\epsilon^2)$ and leaves $M\ge1-\epsilon m$.
+This contradicts the bound as $r_*<1$. All mass is therefore
+carried by positive vertices. Each such vertex belongs to a
+maximizing chain, by the same strict concavity argument as
+before. Indeed the best chain avoiding a fixed vertex and the
+best chain containing it both exist, by summability, so there
+would otherwise be a strict gap. There are only finitely many
+vertices in maximizing chains. Each such chain contains a weight
+at least $C/2$, of which there are finitely many, and each has
+only finitely many possible positive partners of the prescribed
+remaining weight. The finite equality classification applies.
+\section{Stability up to the first gap}\label{s:sharp-range}
+
+The local estimate of Theorem~\ref{t:stability-three} extends to
+the entire range before the first missing plane. The endpoint has
+exactly the exception found in Theorem~\ref{t:first-gap}.
+
+\begin{thm}\label{t:sharp-range}
+Use the notation of Theorem~\ref{t:stability-three}, and suppose
+$\delta\le1/800$. Either $\delta=1/800$ and the internal law is
+uniform on a plane with one incidence deleted, or there is a
+unique plane $\Pi$ with $d_{\rm TV}(\nu,U_\Pi)<1/12$. In the
+latter case
+\[
+ d_{\rm TV}(\nu,U_\Pi)\le\sqrt{50\delta/21},\qquad
+          \mu(I\setminus\Pi)\le8\delta M(\mu).
+\]
+Equality in the distance bound again holds precisely for a law
+supported on the plane and constant on each side.
+\end{thm}
+
+\subsection*{A quadratic estimate on a plane}
+
+Fix any plane and normalize $M=1$. Write $C$ for the maximum
+internal chain mass, $W$ for the mass on the plane and $T$ for
+the remaining internal mass. Use
+\[
+ t=C-W/21\ge0,\qquad
+ \beta=\tfrac{20}{21}(W_1-W_2),\qquad
+ v_x=w_x-W_i/21\quad(x\text{ on side }i).
+\]
+The chain attaining $C$ may be anywhere. Still
+$20W/21=1-T+t$ and on every incidence $xy$ of the plane,
+$k_{xy}=t-v_x-v_y\ge0$. Put
+\[
+      V=\sum_x v_x^2,\qquad B=\sum_{xy}v_xv_y .
+\]
+We claim the simultaneous bounds
+\begin{equation}\label{eq:sharp-range-quadratic}
+                     V\le420t^2,\qquad V+2B\le420t^2 .
+\end{equation}
+
+Let $A$ be the incidence matrix, $r$ and $c$ the vectors of row
+and column sums of the edge weights $k_{xy}$. Write
+$K=\sum k_{xy}^2$, $R=\|r\|_2^2+\|c\|_2^2$, and $J=r^\top A c$.
+The identity $AA^\top=A^\top A=4I+\mathbf1\mathbf1^\top$ and
+the zero sums of $v$ on the two sides give
+\[
+ K=105t^2+5V+2B,\qquad R=1050t^2+29V+20B,\qquad
+ J=2625t^2+20V+29B .
+\]
+For instance $r=5t\mathbf1-5v_1-Av_2$, using $v_i$ for the
+vector of deviations on side $i$.
+
+Sum products of edge weights over ordered pairs of edges. Equal
+edges contribute $K$. Distinct edges with a common endpoint
+contribute $R-2K$. For disjoint edges there is at most one
+cross incidence by absence of four-cycles. Those with one cross
+incidence contribute $2(J-R+K)$, since summing
+$(r_x-k_{xy})(c_y-k_{xy})$ over the cross edge $xy$ counts
+each unordered pair once. The remaining contribution is
+$(105t)^2-K+R-2J$. Both of the last two contributions are
+nonnegative, so
+\[
+                  4V-11B\le1680t^2,\qquad
+                  2V+5B\le840t^2.
+\]
+According to the sign of $B$, one of these implies both
+inequalities in \eqref{eq:sharp-range-quadratic}.
+
+The plane expansion in Section~\ref{s:stability-three}, now
+retaining the quadratic estimate, gives
+\begin{equation}\label{eq:sharp-range-energy}
+ \delta\ge\frac{21}{200}\beta^2+\frac{189}{200}
+             \big((1-T+t)^2-1\big)-420t^2+2T(W-m),
+\end{equation}
+where $m$ is the greatest vertex weight on the plane.
+Every external element has at most one neighbor on the plane.
+
+Call a plane close if $T<0.02$ and $t<0.001$. On the closed
+rectangle with these weak inequalities use $m\le C$ and
+$W-C=1-T$ in \eqref{eq:sharp-range-energy}. We find
+\[
+       \delta\ge0.105\beta^2+1.89t-420t^2+0.086T .
+\]
+Indeed the coefficient of $T$ before rounding down is
+$0.11-1.055T-1.89t$. At either outer boundary this exceeds the
+allowed deficit after accounting for the indicated $t,T$ terms.
+In the rectangle we necessarily have
+\begin{equation}\label{eq:sharp-range-small}
+           T<0.015,\qquad t<0.00086,\qquad |\beta|<0.11 .
+\end{equation}
+The second bound uses $1.89t-420t^2\ge1.47t$.
+In particular no plane can enter or leave the close range
+through its outer boundary while $\delta\le1/800$.
+
+\subsection*{Locating the plane}
+
+First consider finite support. We show that every law in the
+stated range has a close plane or is the exceptional law.
+In this argument all candidate planes may be taken from the
+finite vertex set, allowing some of their weights to be zero.
+Suppose there is a law with no close plane. Minimize $P$ on
+that closed set subject to $M=1$. The same compactness argument
+as in Section~\ref{s:first-gap} applies. By the strict boundary
+estimate this is a local minimum even without the extra
+restrictions. On its positive support all necessary conditions
+in \eqref{eq:gap-neighbors} and \eqref{eq:gap-side} hold.
+
+If its positive support contains no plane,
+Theorem~\ref{t:first-gap} gives the exceptional law. We exclude
+the alternative that its positive support contains a plane.
+Apply the augmented threshold argument of
+Section~\ref{s:first-gap} to a maximizing edge. Suppose a
+$105$-edge threshold graph occurs, so the twenty largest
+vertices off the chain on each side and the chain vertices
+form a plane. Write the counts and their probabilities as in
+Section~\ref{s:first-gap}. In particular $p_{20},q_{20}>0$. If $n\ge21$ and $m=19$ or $20$, this plane
+contributes at most $5(m+1)$ edges and each further point
+at most one, including any artificial edge. The retained
+vertices of the plane still have old neighbors on the other
+side. Hence in the notation of \eqref{eq:gap-errors},
+\[
+ E\le5(m+1)+n-20,\qquad
+ \xi\ge\frac{43}{400}-\frac{3-16/m}{n}
+             \ge\frac{1-20/n}{18}.
+\]
+Now the only possible negative terms after the small-count
+compensation are at counts $19,20$ in either order or $20,20$,
+all at least $-1/400$. Integrating and canceling $q_{19}+q_{20}$
+as before bounds the large-count contribution by
+$(p_{19}+p_{20})/400$ after division by this factor. The mass of the
+points off this plane is at most
+\[
+ S_1\sum_{n\ge21}(1-20/n)p_n\le18S_1/400<43/800.
+\]
+This excludes external lines by \eqref{eq:gap-neighbors},
+and then excludes external points by the minimum degree.
+
+If no $105$-edge threshold graph occurs, we must have a
+$100$-edge core, since the equality case using only $104$
+edges in Section~\ref{s:first-gap} has no plane. The argument
+excluding further lines in that section still applies. The
+only change is that a further point might meet all five short
+lines. In that case all the others meet at most one core
+line, so the bound $2p+2$ used there for $p=n-19\ge2$
+continues to hold, since $p+4\le2p+2$. Thus all lines are
+core lines. As we assumed a plane in the support, it uses
+all these lines. Any point outside it would have degree at
+most one, which is impossible.
+
+In either case the positive support is exactly a plane.
+Join the given weight vector by a straight segment to the
+uniform vector of mass $1/40$ per vertex. All edges have
+the same weight at that end. Thus the maximum edge weight
+varies affinely and $M=1$ along the segment, even on a short
+extension past the given vector. The quadratic $P$ has a
+local minimum there, so its value at the uniform vector can
+be no smaller. By Theorem~\ref{t:equality-all} this forces
+uniformity, a contradiction to the absence of a close plane.
+
+The constrained minimum, if at most $757/800$, must therefore
+equal $757/800$ and have the exceptional form. Every other
+law with no close plane and at that same value is itself
+a minimizer, so the argument applies to it as well.
+
+\subsection*{The estimates}
+
+On a close plane, each $v_x\le5t$ by the incidence calculation
+in Section~\ref{s:first-gap}, using only the upper constraints.
+By \eqref{eq:sharp-range-small},
+\[
+     m\le(1-T+t+|\beta|)/40+5t<0.033 .
+\]
+Using this in \eqref{eq:sharp-range-energy}, with
+$W=21(1-T+t)/20$, gives
+\begin{equation}\label{eq:sharp-range-tail}
+ \delta\ge0.105\beta^2+1.89t-420t^2+T/8,
+\end{equation}
+since $0.144-1.155T>1/8$ and the mixed term is nonnegative.
+In particular the asserted tail bound holds.
+
+Write $D=\sqrt{50\delta/21}\le1/\sqrt{336}$. By comparison
+with the constant plane mass $W/42$, Cauchy--Schwarz on the
+$42$ entries and \eqref{eq:sharp-range-quadratic},
+\[
+ d_{\rm TV}(\nu,U_\Pi)
+ \le\frac{T+\tfrac12\sqrt{42V+(W_1-W_2)^2}}{W+T}
+ \le\frac{(20/21)T+Q}{1+t-T/21},
+ \qquad Q=\sqrt{\beta^2/4+4000t^2}.
+\]
+By \eqref{eq:sharp-range-tail},
+\[
+        D^2-Q^2\ge\tfrac{50}{21}
+                            \big((1.89-2100t)t+T/8\big).
+\]
+Here $t<0.00086$ and $50/(21\cdot8)>2D$, so $Q+T\le D$,
+strictly unless $t=T=0$. This gives the distance assertion,
+and equality is as in Theorem~\ref{t:stability-three}.
+Every weight on the plane is at least
+$(1-T+t-|\beta|)/40-\sqrt{420}\,t>0.004$.
+
+Two distinct planes omit at least four vertices on each side
+of each other. Indeed a vertex external to one plane has at
+most one neighbor in it, so four of its neighbors are also
+external. Apply the same observation to one of these neighbors.
+The distance between the two uniform laws is therefore at least
+$8/42>2/12$. This proves uniqueness.
+
+\subsection*{Passage to all measures}
+
+For $\delta<1/800$ use the empirical laws of
+Section~\ref{s:first-gap}. Their incomparable masses converge
+in probability to $P$ since the variance is $O(1/n)$, by
+counting pairs of terms sharing an index. Take a subsequence
+with almost sure convergence, including that of the chain and
+point masses as before. The close planes in this subsequence
+eventually use vertices in a fixed finite set, by the uniform
+lower bound $0.004 M$ on each weight and the uniform convergence
+of singleton masses. Pass to a further subsequence with fixed
+plane. The inequalities pass to the limit since the distance
+equals $1-\sum_{x\in\Pi}\min(\nu(\{x\}),1/42)$. The resulting
+plane remains close by \eqref{eq:sharp-range-small}, so the
+same equality argument applies.
+
+At $\delta=1/800$ either there is approximation in total
+variation by laws of smaller ratio or the law is a local
+minimum of $P/M^2$. In the first case use the same finite
+choice of planes, since $M$ is continuous in total variation.
+In the second case deletion of diffuse mass and variation at
+a single positive vertex as at the end of
+Section~\ref{s:first-gap} give finite internal support.
+The finite proof applies. The exceptional law cannot be
+within $1/12$ of any plane. Indeed if the $42$ vertices
+of its deleted plane all belong to a plane then the omitted
+incidence is present, a contradiction. Otherwise one external
+vertex has degree at least four in the deleted plane, of which
+at most one neighbor belongs to the complete plane. Thus at
+least four vertices are omitted, giving distance at least
+$4/42>1/12$.
+\subsection*{The exact tail envelope}
+
+The coefficient $8$ in the tail estimate admits a sharp
+improvement, even pointwise in the deficit. Exclude the
+exceptional law of Theorem~\ref{t:sharp-range}, and write
+$T=\mu(I\setminus\Pi)/M(\mu)$. Put
+\[
+       a=\frac4{25},\qquad b=\frac{2333}{2100}.
+\]
+Then
+\begin{equation}\label{eq:exact-tail}
+       T\le\frac{2\delta}{a+\sqrt{a^2-4b\delta}} .
+\end{equation}
+Equality is possible for every $\delta\in[0,1/800]$. In particular
+the best uniform coefficient in $T\le c\delta$ on this range is
+\[
+                   c=\frac{2}{a+\sqrt{a^2-b/200}} .
+\]
+
+\begin{proof}
+Normalize $M=1$ and retain the notation of
+\eqref{eq:sharp-range-energy}. Use the bound
+$m\le(1-T+t+|\beta|)/40+5t$ without rounding it to a constant.
+Since $W=21(1-T+t)/20$, completing a square gives
+\begin{align*}
+ \delta
+ &\ge aT-bT^2+
+         \frac{21}{200}\left(|\beta|-\frac5{21}T\right)^2 \\
+ &\hspace{9mm}{}+t\left(\frac{189}{100}
+            -\frac{83811}{200}t-\frac{246}{25}T\right).
+\end{align*}
+Here $b=221/200+1/168$. The coefficient of $t$ is strictly
+positive by \eqref{eq:sharp-range-small}. The function
+$g(s)=as-bs^2$ increases on $[0,0.015]$ and
+$g(0.015)>1/800$. Inversion proves \eqref{eq:exact-tail}.
+
+Equality forces $t=0$, hence $V=0$ by
+\eqref{eq:sharp-range-quadratic}, and $|\beta|=5T/21$.
+For $T>0$ the sides have different means. Equality in the
+tail contribution in \eqref{eq:sharp-range-energy} requires
+almost every external element to be incident with a vertex
+of largest weight. All such elements are on the other rank.
+Their ordered incomparable mass must vanish. Since distinct
+elements of a rank are incomparable, the tail is concentrated
+at one point, by Fubini on the diagonal.
+
+Conversely, choose any $s\in[0,0.015]$ with $g(s)\le1/800$.
+Give the two sides constant weights per vertex
+\[
+              \frac{1-s+5s/21}{40},
+              \qquad \frac{1-s-5s/21}{40}.
+\]
+Attach one further vertex of weight $s$ on the lighter side
+to exactly one vertex of the heavier side. This introduces
+no four-cycle and so defines a lattice on adjoining the two
+endpoints. The added weight is smaller than either plane
+weight. The maximal internal chain therefore has weight
+$(1-s)/20$, giving $M=1$ and $t=0$. All of the preceding
+bounds are equalities, with $T=s$ and $\delta=g(s)$.
+At $s=0$ this is the uniform plane law.
+Taking $g(s)=1/800$ gives the sharp linear coefficient,
+since the ratio of the right side of \eqref{eq:exact-tail}
+to $\delta$ increases on the positive range.
+\end{proof}
+\section{Stability uniform in the rank and the finite support optimum}
+\label{s:stability-all}
+
+We use the notation and measurable lattice assumptions of
+Section~\ref{s:equality-all}. Put
+\[
+ b_0=d\bmod 2,\qquad a_0=(d-3b_0)/2,\qquad
+ B=200/189,\qquad A=A_d=a_0+B b_0.
+\]
+It is convenient to use the deficit
+\[
+                 \Delta=P(\mu)-2M(\mu)+A .
+\]
+It is always nonnegative by the sharp bound. If $P(\mu)>0$,
+multiplying the measure by $M(\mu)/P(\mu)$ minimizes this
+deficit over nonnegative scalings and gives
+$\Delta=A-M(\mu)^2/P(\mu)$.
+
+A decomposition will consist of a chain from bottom to top
+with $a_0$ successive rank differences of two and $b_0$ of
+three, in some order. We keep every separator on the chain,
+including the endpoints. On each open interval of span two
+we keep the whole interval. On the open interval of span three,
+if present, we keep exactly the vertices of a plane $\Pi$
+as in Theorem~\ref{t:equality-all}. Let $T$ be the mass outside
+the kept set. On the intervals of span two let $s_j$ be the
+total mass and $m_j$ the largest singleton mass, with zero
+allowed. On the plane write $W_1,W_2$ for the two side masses
+in increasing rank, $W=W_1+W_2$, and put
+\[
+ \omega=20W/21,\qquad \beta=20(W_1-W_2)/21,\qquad
+ t=\max_{xy\ {\rm incident}}(w_x+w_y)-W/21 .
+\]
+In particular $t\ge0$ by regularity. Define
+\[
+  E_\Pi=\frac{189}{200}(\omega-B)^2+
+                  \frac{21}{200}\beta^2+\frac32t
+\]
+when $b_0=1$, and set $E_\Pi=0$ otherwise.
+
+\begin{thm}\label{t:stability-all}
+For every $d\ge2$ and every finite nonnegative measure with
+$\Delta\le10^{-6}$ there is a unique decomposition satisfying
+\begin{equation}\label{eq:stability-all}
+ \frac{T}{8}+\sum_{j=1}^{a_0}
+  \left((s_j-1)^2+(1-\sqrt\Delta)m_j\right)+E_\Pi
+    \ \le\ \Delta .
+\end{equation}
+On the plane, when present, the sum of absolute deviations of
+vertex masses from their respective side means is at most $80t$.
+\end{thm}
+
+The control on $m_j$ allows finite approximations to the layers
+with zero singleton masses. A total variation estimate to an
+equality measure would be impossible for such approximations.
+
+\subsection*{Uniform control of the path}
+
+Use $K,V_i,S_i,f_i,h_i$ from Section~\ref{s:equality-all}.
+In the notation of Lemma~\ref{l:rank-path} put
+\[
+ x_i=S_i,\qquad c_i=1+h_i^2,\qquad
+ g_i=89/100-h_i h_{i+1},\qquad
+ \mathcal D(x)=Q(x)-2\sum_i x_i+A .
+\]
+Thus $1\le c_i\le1.14$ and $0.75\le g_i\le0.89$.
+For these fixed coefficients $\mathcal D$ is nonnegative on
+the whole nonnegative orthant and $0\le\mathcal D(x)\le\Delta$.
+Write $\epsilon=\sqrt\Delta$. For existence at $\epsilon=0$
+use Theorem~\ref{t:equality-all}, so we may assume
+$0<\epsilon\le0.001$ in the construction.
+
+A perturbation increasing coordinate $i$ by $\epsilon$ gives
+\begin{equation}\label{eq:approx-stat}
+       c_i x_i+g_{i-1}x_{i-1}+g_i x_{i+1}\ge1-2\epsilon ,
+\end{equation}
+with missing terms omitted. Indeed a larger violation would
+decrease $\mathcal D$ by more than $\epsilon^2$. If
+$x_i\ge\epsilon$, decreasing it by $\epsilon$ also gives the
+reverse bound with $1+2\epsilon$. In particular every
+$x_i\le1+2\epsilon$.
+
+Call an index small if $x_i\le10\epsilon$, and large otherwise.
+A small index has two large neighbors. Otherwise the left side
+of \eqref{eq:approx-stat} is at most
+$1.14(10\epsilon)+0.89(1+12\epsilon)<1-2\epsilon$.
+There are no four successive entries all greater than
+$3\epsilon$. On these entries the direction $(1,-2,2,-1)$
+has quadratic value at most $-0.6$. Choose its sign to make
+the first-order variation nonpositive and take a step
+$3\epsilon/2$, decreasing $\mathcal D$ by at least
+$1.35\epsilon^2$. It follows that a triple of large entries
+$u,v,w$ would have outside neighbors of size at most
+$3\epsilon$. Replacing the triple by $(u+v/2,0,w+v/2)$
+decreases $\mathcal D$ by at least
+\[
+     0.36 v(u+w)+0.43v^2-6(0.89)\epsilon v>\epsilon^2 ,
+\]
+again impossible. Thus the large runs have length one or two,
+and a single small index separates each successive pair.
+For their counts $a,b$ we have $2a+3b=d$.
+
+Write $z$ for the value at a small index and $u,w$ for the
+two neighbors. Its contribution, including both adjacent
+products, is at least $2z(0.75(u+w)-1)$. At a singleton large
+run \eqref{eq:approx-stat} gives
+$x_i\ge(1-20\epsilon)/1.14>0.85$.
+Thus the small-index contribution is nonnegative between
+singletons. There are at most $2b$ other small indices, each
+costing at worst $-20\epsilon$. Completing squares in the
+large runs as in Lemma~\ref{l:rank-path} gives
+\[
+ \epsilon^2\ge\mathcal D(x)\ge A-a-Bb-40b\epsilon
+           =(3/2-B)(b-b_0)-40b\epsilon .
+\]
+Since $b$ has the parity of $d$, this forces $b=b_0$ and
+$a=a_0$.
+
+The remaining large-run terms after the constant cancellation
+are $(x_i-1)^2+h_i^2x_i^2$ for a singleton and
+\begin{equation}\label{eq:pair-penalty}
+ \frac{189}{200}(u+w-B)^2+\frac{11}{200}(u-w)^2+
+                  (h_i u-h_{i+1} w)^2
+\end{equation}
+for a pair $u=x_i,w=x_{i+1}$. Denote their sum by $J$.
+For the pair this penalty dominates
+$0.11((u-B/2)^2+(w-B/2)^2)$.
+
+We next pay for the small entries without a factor depending
+on the number of ranks. Between two singletons a small entry
+contributes at least $0.55z$. Between a singleton $u$ and
+a member $w$ of a pair, in either order, it contributes at least
+\[
+       0.29z-1.5z(|u-1|+|w-B/2|).
+\]
+Each such neighbor is used at most once since there is at most
+one pair. Adding $(u-1)^2/2+0.055(w-B/2)^2$ bounds this below
+by $0.29z-12z^2\ge z/6$, by completing squares and $z\le0.01$.
+Consequently $\mathcal D(x)\ge J/2+\sum_{\rm small}x_i/6$.
+In particular each singleton is at least $0.99$ and each
+member of the pair is at least $0.51$, by \eqref{eq:pair-penalty}.
+Returning to the original small-index contributions shows that
+each is at least $z/4$. We have proved
+\begin{equation}\label{eq:large-runs}
+ J+\tfrac14\sum_{\rm small}S_i\le\mathcal D(x),\qquad
+ |S_i-1|\le\epsilon\ \text{on singletons},\qquad
+ |S_i-B/2|\le3\epsilon\ \text{on the pair}.
+\end{equation}
+For the last estimate use both squares in
+\eqref{eq:pair-penalty} and the bound $J\le\Delta$. In fact
+$|u-B/2|\le\frac12\sqrt{200/189+200/11}\,\epsilon<3\epsilon$,
+and the same holds for $w$.
+
+\subsection*{Recovering actual separators}
+
+Let $P_{ij}$ be the incomparable mass on $V_i\times V_j$ for
+$i<j$. Write $D_i=\int_{V_i}w_x\,d\mu(x)-\|f_i\|_2^2$,
+$R=\int_V(b_x-w_x-s_x^--s_x^+)\,d\mu(x)$, and let $H_i$
+be the nonnegative difference of the two sides of
+\eqref{eq:adj-int}, using the integral version. Since the
+remaining Cauchy--Schwarz errors are nonnegative,
+\begin{equation}\label{eq:global-errors}
+ \Delta\ge \mathcal D(x)+\sum_i D_i+2R+2\sum_i H_i
+                       +2\sum_{1\le i,\ i+2\le j\le d-1}P_{ij}.
+\end{equation}
+From \eqref{eq:large-runs} we get
+$\sum_{i\ {\rm singleton}}\int_{V_i}w_x\,d\mu(x)\le\Delta$.
+Thus each point mass on such a $V_i$ is at most $\epsilon$.
+
+If there is a pair, apply the threshold argument of
+\eqref{eq:bad-three} to it. For the two ranks $i,j$ the
+bad product mass is at most
+$1600H_i+175(D_i+D_j)\le800\Delta$ with $i$ the lower rank.
+Both $S_i,S_j$ exceed $0.52$, so there is a good threshold
+pair. As in Section~\ref{s:stability-three} there are twenty
+old vertices on each side and four light ones among them.
+On either rank $k$ their weights lie in
+\begin{equation}\label{eq:active-plane}
+ [S_k/20-80\Delta,\ S_k/20+1600\Delta]\subset(0.026,0.029).
+\end{equation}
+Indeed the quantity $\tau_k$ there is at most
+$800\Delta/0.52<1600\Delta$. The largest unselected weight is
+at most $80\Delta$. Each old vertex has at least four old
+neighbors.
+
+At a small index $i+1$ let $q=P_{i,i+2}$. On each adjacent
+rank call a point good if its incomparable mass in the opposite
+$V$-rank is at most $4q$. The excluded mass per rank is at most
+$1/4$ by Markov's inequality, and zero if $q=0$. Choose two
+distinct good lower elements and then two distinct good upper
+elements above both. This is possible since each available rank
+has mass at least $0.52$, each singleton mass is below $0.029$,
+and the two lower choices exclude at most $8q$ further upper
+mass. The join of the two lower points and the meet of the
+two upper points coincide at an element $z$ of rank $i+1$.
+We have
+\[
+  \mu\{x\in V_i:x\not< z\}\le8q,\qquad
+  \mu\{y\in V_{i+2}:y\not>z\}\le8q .
+\]
+Indeed a lower point below both selected upper points is below
+their meet, and the dual assertion holds on the upper side.
+
+Adjoining the bottom and top gives ordered separators. For each fixed
+singleton run the two requirements hold together except on
+mass at most $8\sum_{1\le i,\ i+2\le j\le d-1}P_{ij}$, summing here over all
+distant rank pairs. On a two-index run the bounds hold on every
+old vertex at each end, since $8q<0.026$. Every old vertex has
+an old neighbor, so all forty lie between the two separators.
+In particular each rank adjacent to a separator carries inside
+its prescribed interval a portion of $V_i$ of mass greater than
+$0.99$ for a singleton, or at least $20(0.026)$ for a pair.
+In the latter case we may take just the old vertices.
+
+Let $K'$ be the set of positive chain points incomparable with
+some separator. Their total mass is at most $2\Delta$.
+In fact a point incomparable with a separator is comparable
+with at most one of the indicated points on each adjoining
+rank, by taking its meet and join with the separator. At least
+one rank is a singleton run. Thus each $u\in K'$ has total
+incomparable mass $B_u>1.4$, since
+$0.99-0.001+0.52-0.029>1.4$.
+Deleting $K'$ removes exactly $2\int_{K'} B_u\,d\mu(u)$ from
+$P$, because $K'$ is a chain, and decreases $M$ by at most
+$\mu(K')$. The nonnegative deficit after deletion implies
+$0.8\mu(K')\le\Delta$, as claimed.
+
+\subsection*{Recovering a plane inside its interval}
+
+This step is needed only when $b_0=1$. For an old vertex $x$
+of rank $k$, its exterior $s_x^\pm$ is at most $4\Delta$
+by \eqref{eq:large-runs}. The integrand of $R$ at $x$ is at
+most $\Delta/(2w_x)<20\Delta$. Its $s_x^\pm$ towards the
+other rank is at most $80\Delta$ on a light vertex and at
+least the smallest selected opposite weight on a nonlight
+vertex. Thus \eqref{eq:active-plane} gives
+\[
+ \begin{cases}
+   S_k/20-80\Delta\le b_x\le S_k/20+1704\Delta
+                              &\text{on light vertices},\\
+   b_x>0.052                   &\text{on nonlight vertices}.
+ \end{cases}
+\]
+In the first case $0.026+2\Delta<b_x<0.029$.
+
+Remove from $b_x$ its contribution from $K'$, at most
+$2\Delta$. Among the remaining chain points, all those outside
+the open interval are comparable with $x$. Within it there can
+be at most one point at each rank. The corrected $b_x$ is
+therefore the chain weight on its rank or the sum of the two
+chain weights, allowing zero for an absent point. The strict
+gap between the two classes forces the lower value on light
+vertices and the higher one on the others. Both chain points
+are present, their neighbors are exactly the prescribed light
+vertices on the opposite side, and they realize the augmented
+plane. All its weights belong to $(0.026,0.029)$ and the range
+on each side is at most $1786\Delta<0.002$, by the light
+bounds and \eqref{eq:active-plane}.
+
+\subsection*{Paying for every discarded point}
+
+Let $\rho$ be the restriction of $\mu$ to the kept set of
+the decomposition just constructed. Every discarded element
+has incomparable $\rho$-mass at least $17/16$. We check all
+possible ranks.
+\begin{itemize}
+\item A discarded element at a separator rank is incomparable
+with that separator. The two neighboring portions used in the
+estimate for $K'$ give incomparable mass greater than $1.4$.
+\item A discarded element at a singleton run is incomparable
+with every element of the kept open interval at its rank.
+It must be incomparable with one of the bounding separators,
+by strict rank. Across that separator it can be comparable
+with at most one point of the neighboring portion. This gives
+at least $0.99+0.52-0.029>17/16$.
+\item A discarded element at a plane rank is comparable with at
+most one plane vertex by the forbidden rectangle condition.
+The other vertices give mass at least $41(0.026)>17/16$.
+\end{itemize}
+Since $M(\mu)\le M(\rho)+T$ and the discarded pairs against
+the kept set occur in both orders, we have
+\begin{equation}\label{eq:discard-all}
+         \Delta\ge P(\rho)-2M(\rho)+A+T/8 .
+\end{equation}
+
+Both $P(\rho)$ and $M(\rho)$ add over the ordered intervals,
+and separator masses affect neither. A singleton run of mass
+$s$ and maximal point mass $m$ contributes to the deficit
+\[
+ (s-1)^2+2m-\sum_x w_x^2\ \ge\ (s-1)^2+(2-s)m .
+\]
+The sum is over the positive point masses in this interval.
+For $s\ge2$ the lower bound is at least one since $m\le s$.
+For $s<2$ it is at least $(s-1)^2$.
+
+On the plane $M(\rho|_\Pi)=\omega-t$. Its side deviations
+$v_x=w_x-W_i/21$ satisfy $|v_x|\le0.002$. The edge argument
+of Section~\ref{s:stability-three} gives $\sum_x|v_x|\le80t$.
+The first line of \eqref{eq:plane-energy} and
+$\sum_{xy}(v_x+v_y)^2\le0.42t$ give
+\[
+ P(\rho|_\Pi)-2M(\rho|_\Pi)+B
+   \ge \frac{189}{200}(\omega-B)^2+
+                      \frac{21}{200}\beta^2+1.58t .
+\]
+All contributions are therefore nonnegative. Each singleton
+run has $s<2$ and $|s-1|\le\sqrt{\Delta}$. Substitution gives
+\eqref{eq:stability-all}.
+
+For uniqueness, take any decomposition satisfying
+\eqref{eq:stability-all}. The same side-deviation estimate
+$\sum_x|v_x|\le80t$ holds solely by the plane incidence
+property. At each internal rank subtract its largest point mass
+from its total mass. The remainder is at most $8\Delta$ at a
+separator, greater than $0.99$ on a singleton run and between
+$0.50$ and $0.60$ at a plane rank. Indeed
+$|\omega-B|\le\sqrt{200\Delta/189}$,
+$|\beta|\le\sqrt{200\Delta/21}$, and $80t\le80\Delta$ show
+that each plane weight lies in $(0.026,0.029)$, with the
+remaining mass on that rank at most $8\Delta$. This identifies
+the rank types and the plane vertices, the latter being exactly
+the weights above $0.02$ on the plane ranks. For two candidate
+separators of the same rank the kept portions immediately below
+them have at least two distinct elements in common. Each omits
+mass at most $8\Delta$ on that rank and the mass outside the
+largest singleton exceeds $0.50$. The join of these two
+elements has the separator rank and lies below both candidate
+separators, so they coincide. This proves
+Theorem~\ref{t:stability-all}.
+
+\subsection*{The exact optimum at sufficiently large finite support}
+
+\begin{thm}\label{t:finite-support-optimum}
+Suppose $a_0\ge1$ and
+\[
+    n-42b_0=a_0q+r,\qquad q\ge2,\qquad 0\le r<a_0 .
+\]
+Put $D_n=(a_0-r)/q+r/(q+1)$. If $D_n\le10^{-6}$, the maximum
+of $M(\mu)^2/P(\mu)$ over measures of at most $n$ support points
+with $P(\mu)>0$, allowing the lattice of rank $d$ to vary, is
+\begin{equation}\label{eq:finite-support-optimum}
+                            A_d-D_n .
+\end{equation}
+After scaling to $M=P$, equality requires and suffices that the
+measure be carried by the open intervals of a decomposition as
+above, with no mass at the separators. The singleton runs each
+have total mass one, uniform on $q$ points for $a_0-r$ runs and
+on $q+1$ points for the other $r$. When present the plane has
+mass $5/189$ at each vertex.
+\end{thm}
+
+\begin{proof}
+For the lower bound take rank-two lattices with $q$ or $q+1$
+mutually incomparable internal elements and, when required,
+the subspace lattice of the three-dimensional vector space over
+the field of order four. Identify the top of each lattice with
+the bottom of the next and order the intervals successively.
+With the stated measures a uniform interval on $N$ internal
+elements contributes $1-1/N$ to both $M$ and $P$. The plane
+contributes $B$ to both, proving attainability.
+
+Conversely suppose the ratio is at least $A-D_n$ and scale
+to $M=P$. Then $\Delta\le D_n$, so the construction of
+Theorem~\ref{t:stability-all} gives \eqref{eq:discard-all}.
+Let $N_j$ be the number of positive masses on the $j$th
+singleton run. Each $N_j$ is positive and
+$\sum_j N_j\le n-42b_0$, since all the plane weights are
+positive. On that run the contribution to $2M(\rho)-P(\rho)$
+is at most
+\[
+   (2-s)(s-m)\le 1-1/N_j .
+\]
+Here $s<2$, $m\ge s/N_j$ and $s(2-s)\le1$.
+The plane contribution is at most $B$. Thus
+\[
+                \Delta\ge T/8+\sum_j 1/N_j\ge T/8+D_n .
+\]
+The reciprocal sum is minimized by using the entire budget and
+making any two counts differ by at most one, since transferring
+one from a larger count to a smaller one strictly decreases the
+sum when their difference is at least two. Equality requires
+$T=0$ and uses all support points on the internal ranks of
+the intervals, so no separator can have positive mass.
+Every $N_j\ge2$ at equality and the two scalar inequalities
+then force $s=1$ and $m=1/N_j$, hence uniformity. The plane
+deficit must vanish, forcing $\omega=B$, $\beta=t=0$ and
+the asserted vertex masses.
+\end{proof}
+
+For $d=3$ there are no singleton runs. In this case
+Theorem~\ref{t:equality-all} already gives the exact maximum
+for every $n\ge42$.
+\section{Absolute width thresholds and linear support budgets}
+\label{s:absolute-width}
+
+The small-deficit hypothesis in Theorem~\ref{t:finite-support-optimum}
+can be replaced by an absolute lower bound on $q$. We also obtain
+an exact width formula. Throughout this section the positive support
+is finite, and the ambient lattice is allowed to vary.
+
+\begin{thm}\label{t:absolute-width}
+For $d\ge2$ let $a_0,b_0,A_d,B$ be as in
+Section~\ref{s:stability-all}.
+\begin{enumerate}
+\item If at most $W$ positive points occur at each internal rank
+and $W\ge9600$, the maximum of $M^2/P$ for $P>0$ is
+\[
+                        A_d-a_0/W .
+\]
+The same maximum holds under the stronger requirement that
+the lattice have width at most $W$.
+After normalization to $M=P$, equality holds precisely on the
+ordered intervals of Theorem~\ref{t:equality-all} with each
+span-two interval carrying uniform mass one on $W$ points
+and each plane vertex, when present, carrying mass $5/189$.
+Masses at the separators, including the endpoints, are arbitrary.
+\item For $a_0\ge1$, the value and equality description of
+Theorem~\ref{t:finite-support-optimum} hold whenever $q\ge20000$,
+without a condition on $D_n$.
+\end{enumerate}
+\end{thm}
+
+We give the details because using only a global small-deficit
+estimate would require a width threshold growing with $d$.
+
+\subsection*{A separator forced by two ranks}
+
+For an upper bound it suffices to optimize the weights on a
+fixed admissible finite support. If it contains an incomparable
+pair, minimize $P$ subject to $M\ge1$. Truncating each weight at
+one preserves this constraint and cannot increase $P$.
+Compactness and rescaling give a maximizer of the ratio.
+Normalize it by $M=P>0$. Each positive point $u$ has total
+incomparable mass strictly less than one. Indeed, deleting
+mass $0<h<\min(w_u,M)$ from $u$ leaves $M'\ge M-h$ and
+$P'=M-2h\,\mu\{v:v\parallel u\}$, where $\parallel$ denotes
+incomparability. Optimality gives $(M-h)^2\le M P'$, as required.
+
+Within an order interval of rank span $l$, call an element $z$
+a cut if it is at least two ranks away from either endpoint
+and is comparable with every positive support point in that
+interval. Splitting at a cut makes both $M$ and $P$ additive.
+The mass at the cut contributes to neither quantity. Repeat
+until all the resulting intervals have no cut. On every one
+of them the bound on the incomparable mass of each positive
+point is inherited.
+
+Temporarily consider a single interval, with ranks translated
+to $0,\ldots,l$, omitting any endpoint masses. Use its own
+maximum-weight chain $K$ and its outside ranks $V_i$. Put
+$x_i=S_i$, let $m_i$ be the largest point mass in $V_i$ (zero
+for an empty rank) and write $p_i=x_i-m_i$.
+Every positive point $u\in V_i$ is incomparable with mass
+$x_i-w_u$ on this rank and at least $w_u$ on $K$ by
+\eqref{eq:replacement}. Thus $x_i<1$, and $u$ is incomparable
+with mass less than $1-x_i$ in all the other outside ranks
+together.
+
+\begin{lem}\label{l:two-rank-cut}
+If $|i-j|=2$ and
+\[
+              p_i+p_j>1,\qquad p_j>3(1-x_i),
+\]
+the interval admits a cut at the intervening rank.
+\end{lem}
+
+\begin{proof}
+By duality take $i<j$. Choose two distinct positive points on
+the lower outside rank, possible since $p_i>0$. Their common
+upper neighbors on the other outside rank have mass at least
+$x_j-2(1-x_i)>m_j$. Two distinct such neighbors force the join
+$z$ of the lower points to be at the intervening rank, by strict
+increase of the integer rank. Every common upper neighbor is
+above $z$.
+
+If another positive lower point in $V_i$ is not below $z$,
+it lies below at most
+one of these common neighbors. Indeed, its join with $z$ would
+have to equal any such neighbor by rank. Its incomparable mass
+among them would then be at least $p_j-2(1-x_i)>1-x_i$.
+Hence every positive point on the lower outside rank is below
+$z$. Dually a positive point of the upper outside rank not
+above $z$ misses mass at least $p_i>1-x_j$, which is impossible.
+Finally any point incomparable with $z$ can be comparable
+with at most one of the indicated points on each rank, by its
+meet and join with $z$. It would have incomparable mass at least
+$p_i+p_j>1$, excluding it from the support.
+\end{proof}
+
+\subsection*{A linear deficit on long intervals without cuts}
+
+Set $x_0=x_l=m_0=m_l=0$ and let $\Delta_l=P-2M+A_l$, using
+the measure of this interval only. The $3/4$ edge bound in
+Lemma~\ref{l:rank-edge}, integrated over the augmented graph
+thresholds, retains the entire diagonal term from the
+replacement estimate and gives
+\[
+ P\ge\sum_{i=1}^{l-1}(x_i^2+m_i^2)
+                  +\tfrac32\sum_{i=1}^{l-2}x_i x_{i+1}.
+\]
+In particular
+\begin{equation}\label{eq:absolute-edge-cost}
+ \Delta_l+l/2-A_l\ge\sum_{i=0}^{l-1} e_i,\qquad
+ e_i=\tfrac12\big((x_i+x_{i+1}-1)^2+x_ix_{i+1}
+                             +m_i^2+m_{i+1}^2\big).
+\end{equation}
+Call an index high if $x_i\ge2/5$, and low otherwise.
+When both ends of an edge have the same type, $e_i\ge1/10$.
+Indeed, with $x=2/5+u$ and $y=2/5+v$ we have
+$(x+y-1)^2+xy=1/5+u^2+3uv+v^2$.
+
+For each high index put
+\[
+ Y_i=m_i^2+\min_{y\ge0}\big((x_i+y-1)^2+x_i y\big)
+ =m_i^2+\begin{cases}
+ x_i-5x_i^2/4 & (2/5\le x_i\le2/3),\\
+ (1-x_i)^2 & (x_i\ge2/3).
+ \end{cases}
+\]
+Every incident edge has $e\ge Y_i/2$.
+If $i,j$ are high, $|i-j|=2$, and there is no cut, we claim
+\[
+                         Y_i+Y_j\ge2/17 .
+\]
+First suppose $x_i,x_j\ge2/3$. If $p_i+p_j\le1$, then
+$(1-x_i)+(1-x_j)+m_i+m_j\ge1$, giving $Y_i+Y_j\ge1/4$.
+Otherwise Lemma~\ref{l:two-rank-cut} in both directions gives
+\[
+ 4(1-x_i)+4(1-x_j)+m_i+m_j\ge2 .
+\]
+Cauchy--Schwarz gives the claim. If $2/5\le x_i<2/3$ then
+$Y_i\ge1/9+m_i^2$. A sum below $2/17$ would imply
+$x_j\ge2/3$ and $m_i,m_j,1-x_j<1/\sqrt{153}<1/12$.
+Consequently $p_i>2/5-1/12$, $p_j>5/6$ and
+$p_i>3(1-x_j)$, again forcing a cut. The other case is symmetric.
+
+Let $H$ be the number of edges whose ends have the same type.
+There are $(l-H)/2$ runs of high indices, since the two endpoint
+indices are low. Between successive runs, either one low index
+occurs or there is at least one low-low edge. Hence there are
+at least $(l-H)/2-1-H$ triples of type high-low-high.
+The two edges of such a triple cost at least $1/17$ together.
+Distinct such triples share no edges. We conclude that
+\begin{equation}\label{eq:long-cut-free}
+ \Delta_l+l/2-A_l\ge
+       \frac{l-2}{34}+\left(\frac1{10}-\frac3{34}\right)H .
+\end{equation}
+In even span this already gives a linear bound. In odd span
+$H\ge1$, so for $l\ge17$ the same conclusion follows after
+subtracting $l/2-A_l=3/2-B$.
+
+
+\subsection*{A fixed tolerance for short odd intervals}
+
+We prove that $\Delta_l>1/1600$ on every interval without a
+cut of odd span $l\ge5$. We use only the existence of a cut,
+so the tolerance can be larger than that in the full stability
+theorem. Suppose the contrary and fix
+\[
+             e=1/40,\qquad \tau=2.6e=0.065 .
+\]
+Use $\mathcal D,c_i,g_i$ from Section~\ref{s:stability-all}
+with $d=l$. We have $0\le\mathcal D(x)\le\Delta_l\le e^2$.
+Write
+\[
+ L_i=c_ix_i+g_{i-1}x_{i-1}+g_ix_{i+1}.
+\]
+An increase of any one coordinate by $e$ is feasible, so
+$L_i\ge1-1.07e$. More generally, if $x+ev\ge0$ and
+$Q(v)\le1.14$, then
+$\sum_i v_i(L_i-1)\ge-1.07e$ by expansion.
+
+Call an internal index small if $x_i\le\tau$. Neither end
+of the internal path is small, since $1.14\tau+0.89<1-1.07e$.
+Nor can two consecutive entries $p,q$ be small. Let $a$ be
+the entry just before $p$. If $a<e$, the lower bound at $p$
+fails immediately since $L_p\le1.14\tau+0.89(\tau+e)$. Otherwise let $h$ be the edge coefficient
+between $a$ and $p$, and use the direction which increases $p$
+by one and decreases $a$ by $h/c_a$, using subscripts to name
+the entries. Its quadratic value is $c_p-h^2/c_a\le1.14$.
+The directional bound gives
+\[
+ 1.07e\ge 1-L_p+(h/c_a)(L_a-1)
+ \ge 1-1.14p-0.89q-(h/c_a)(1-hp)
+ \ge 0.11-1.2379\tau>1.07e .
+\]
+Here $h(1-hp)$ is increasing up to $h=0.89$.
+
+No three successive entries are large, where large means
+greater than $\tau$. Indeed, the entries immediately outside
+such a triple must be at most $1.3e$. Otherwise the direction
+$(1,-2,2,-1)$ on the triple and its extra neighbor, with
+either sign feasible and the favorable sign chosen, gives a
+decrease of at least $0.6(1.3e)^2>e^2$. On the triple $u,v,w$
+itself the redistribution to $(u+v/2,0,w+v/2)$ now decreases
+the objective by at least
+\[
+ 0.36v(u+w)+0.43v^2-2(0.89)(1.3e)v>e^2 .
+\]
+Thus there are $a$ singletons and $b$ pairs of large entries
+with $2a+3b=l$. Every singleton has value at least
+$(1-1.07e-1.78\tau)/1.14>0.75$. The small entries between
+singletons have nonnegative contribution. As in
+Section~\ref{s:stability-all}, the others give
+\[
+ e^2\ge (3/2-B)(b-1)-4b\tau .
+\]
+Oddness and the value at $b=3$ imply $b=1$.
+
+Retain the sum $J$ of the singleton and pair penalties defined
+there. We show $\mathcal D(x)\ge J/4$.
+For a small entry $z$ between a singleton $u$ and an end $w$
+of the pair, its contribution is at least
+\[
+ z^2+0.29z+\tfrac32 z\big((u-1)+(w-B/2)\big).
+\]
+Write $z_L,z_R$ for the two possible small entries of this
+kind, with zero for a missing one. Completing squares against
+three quarters of the singleton penalties costs at most
+$\tfrac34(z_L^2+z_R^2)$. For the two pair entries use their
+sum minus $B$ and their difference as variables. The cost
+against three quarters of \eqref{eq:pair-penalty} is at most
+\[
+ \frac3{16}\left(\frac{200}{189}(z_L+z_R)^2+
+                     \frac{200}{11}(z_L-z_R)^2\right).
+\]
+The mixed term is nonpositive, so the two costs together are
+less than $4.4(z_L^2+z_R^2)$ whenever at least one is nonzero.
+Since $0.29-3.4\tau>0$, the asserted bound follows.
+
+Consequently $J\le4e^2$. Every singleton has $x_i\ge0.95$.
+By \eqref{eq:global-errors}, its largest outside weight satisfies
+\[
+ m_i^2\le D_i+\|f_i\|_2^2
+          \le \Delta_l-\mathcal D(x)+J\le4e^2 .
+\]
+For a member $j$ of the pair, Cauchy--Schwarz in the two
+squares of \eqref{eq:pair-penalty} gives
+\[
+ |x_j-B/2|\le\tfrac12\sqrt{200/189+200/11}\sqrt J
+             <0.11,\qquad m_j\le e+\sqrt{0.14}\,x_j.
+\]
+It follows that $p_i\ge0.90$ on the singletons and $p_j>0.23$
+on the pair. There is at least one singleton, and one of them
+is separated from the pair by just one small index. These two
+outside ranks satisfy Lemma~\ref{l:two-rank-cut}, a contradiction.
+
+\subsection*{Paying for the support}
+
+For each final interval put
+$b_l=l\bmod2$ and $a_l=(l-3b_l)/2$. We have proved
+\begin{equation}\label{eq:absolute-gap}
+       \Delta_l>a_l/9600\qquad(l\ge4).
+\end{equation}
+Indeed for odd $5\le l\le15$ use $a_l\le6$ and the fixed
+tolerance just established. In even span or odd span at least
+seventeen, \eqref{eq:long-cut-free} gives the strict inequality
+directly. For odd span the comparison starts at
+$15/34+1/10-3/34-(3/2-B)>7/9600$ and improves with $l$.
+
+Let $N_l$ denote the number of positive points strictly inside
+an interval, with intervals of equal span counted separately.
+For $l=2$ its deficit is at least $1/N_l$ if $N_l>0$, and
+one if $N_l=0$. Indeed for total mass $s$ and largest weight
+$m$ we have $2M-P\le(2-s)(s-m)$. This is nonpositive if
+$s\ge2$, and otherwise at most $1-1/N_l$. For $N_l\ge2$,
+equality with the latter value requires $s=1$ and equal
+weights. For $l=3$ we have $\Delta_l\ge0$, and in fact
+$\Delta_l>10^{-6}$ if $N_l<42$ by
+Theorem~\ref{t:stability-all}, since all plane weights there
+are positive.
+
+Write $b=\sum b_l$ over the final intervals. Then
+\[
+ b\ge b_0,\qquad \sum a_l=a_0-\tfrac32(b-b_0),\qquad
+ \Delta=\sum\Delta_l+(3/2-B)(b-b_0).
+\]
+For the width assertion, $\Delta_l\ge a_l/W$ in all intervals,
+strictly for $l\ge4$. Hence
+\[
+ \Delta\ge a_0/W+(3/2-B-3/(2W))(b-b_0).
+\]
+This proves the upper bound and forces $b=b_0$ at equality.
+All intervals must then be of span two or three with the
+weights in the theorem, by the span-two calculation and
+Theorem~\ref{t:equality-all}. The ordered construction gives
+attainment. Its width is at most $W$, since the plane has
+width $21$ by a perfect matching in its regular incidence graph.
+
+For the support assertion put
+\[
+                 v=\frac1{q(q+1)},\qquad u=(2q+1)v .
+\]
+We claim that in each interval
+\[
+            \Delta_l\ge u a_l+42v b_l-vN_l .
+\]
+For span two with $N_l>0$ this follows from
+\[
+     \frac1{N_l}-u+vN_l
+          =\frac{(N_l-q)(N_l-q-1)}{N_lq(q+1)}\ge0 ,
+\]
+and for $N_l=0$ it is strict. For span three use
+$42v<10^{-6}$ and the preceding support test. For $l\ge4$
+we have $a_l\ge1$ and $u+42v<1/9600$, so
+\eqref{eq:absolute-gap} gives strict inequality.
+Summing, using $\sum N_l\le n$ and $n-42b_0=a_0q+r$, yields
+\[
+ \Delta\ge D_n+(3/2-B-3u/2+42v)(b-b_0)\ge D_n .
+\]
+The coefficient is positive. Equality forces $b=b_0$, no
+span greater than three, no unused support, exactly $42$
+internal points in a plane interval and $q$ or $q+1$ points
+on each span-two interval. The equality cases and attainment
+are exactly those in Theorem~\ref{t:finite-support-optimum}.
+This proves Theorem~\ref{t:absolute-width}.
+
+When both constraints apply and $a_0\ge1$, $W\ge9600$,
+$q\ge20000$, the exact maximum is
+$A_d-\max\{D_n,a_0/W\}$. Indeed, if $W\le q$ the width
+construction fits the total budget, and if $W\ge q+1$ the
+balanced support construction respects the width bound.
+
+\subsection*{An exact recurrence for unequal rank capacities}
+
+Let $W_i$ be the maximum number of positive points permitted
+at rank $i$. When every $W_i\ge9600$, the exact maximum of
+$M^2/P$ is $F_d$, where
+\[
+ F_0=0,\quad F_1=-\infty,\qquad
+ F_j=\max\{F_{j-2}+1-1/W_{j-1},\, F_{j-3}+B\}
+                     \quad(2\le j\le d).
+\]
+Omit the second term for $j=2$. Thus a step of length two
+uses its internal rank to full capacity, and a step of length
+three uses the plane.
+
+Indeed, optimize on a fixed support and split at cuts as
+above. A final interval of span $l\ge4$ contributes strictly
+less to $2M-P$ than the sum of the scores of any tiling of
+that interval with $a_l$ steps of length two and $b_l$ steps
+of length three, by \eqref{eq:absolute-gap}. Shorter intervals
+already satisfy the corresponding sharp bounds. Thus the sum
+is at most $F_d$, and all maximizing patterns can be realized
+by the ordered construction. Equality after the normalization
+$M=P$ requires a maximizing tiling, its indicated internal
+weights, and permits any separator masses within the budgets.
+
+For example, take $d=40000$ with capacities $9600$ on odd
+ranks and $96000$ on even ranks. Using planes at both ends
+and span-two intervals in between gives
+\[
+  2B+19997(1-1/96000)>20000(1-1/9600).
+\]
+Thus restricting the recurrence to the minimum possible number
+of planes would give an incorrect answer.
+
+There is also an exact formula with a simultaneous total budget
+$n$. For simplicity assume $W_i\ge20000$ at every internal rank
+and $n\ge20000a_0+42b_0$. Set $k=20000$. In the recurrence
+allow a step of length two with internal rank $i$ to use any
+integer $k\le N_i\le W_i$, with score $1-1/N_i$ and cost
+$N_i$. A step of length three has score $B$ and cost $42$.
+Then the maximum score of a tiling costing at most $n$ is
+exactly the maximum of $M^2/P$. Equivalently one can keep a
+second index for the remaining budget in the recurrence.
+
+To prove this assertion, use the same decomposition without
+cuts. In each interval of span $l\ge4$ choose the tiling with
+$a_l$ steps of length two, using $k$ points on each, and $b_l$
+planes. For $l=3$ use the plane. For $l=2$ use
+$\max\{k,N_l\}$ points. These changes are made to a numerical
+list of intervals and counts, so the ambient lattice need
+not contain the indicated configurations.
+Let $v=1/[k(k+1)]$. Each replacement increases the score
+relative to $2M-P$ by a nonnegative amount, and by at least
+$v$ times the change in its support count. For $l\ge4$ this
+follows from
+\[
+       \frac1k+(k+42)v<\frac1{9600}
+\]
+and \eqref{eq:absolute-gap}. For $l=3$ use $42v<10^{-6}$ and
+the support test above. For $l=2$ use the reciprocal inequality
+with $q=k$, treating an empty interval by its deficit one.
+
+If the resulting count exceeds $n$, take the excess from
+span-two intervals with more than $k$ points, never reducing
+one below $k$. This is possible because the count with all
+such intervals at $k$ would be
+\[
+     k\sum a_l+42b
+       =k a_0+42b_0+(42-3k/2)(b-b_0)\le n .
+\]
+Each unit removed costs at most $v$ in score. The preceding
+gain pays for the entire excess, proving the upper bound.
+Conversely a maximizing budgeted tiling gives equality by
+the ordered construction. The strict inequalities above
+also force every equality measure, after normalization, to
+have the uniform layers and planes of a maximizing tiling,
+with separator masses allowed only within the remaining budget.
+\section{The formal proof of the sharp upper bound}\label{s:formal}
+
+The accompanying Lean library proves the upper bound of
+Theorem~\ref{t:main} for arbitrary finite measures on a bounded
+join semilattice. Its general version assumes only a bounded
+partial order and the rectangle restriction. The finite proof
+uses the actual maximizing chain, the graphs with the two
+extra vertices, and an exact finite mesh of all positive weight
+thresholds. There are two differences in the final steps that
+may also be useful independently.
+
+First, the path inequality is proved for a linear reward minus
+the quadratic cost. For every real $p$, the reward
+$2p\sum x_i-Q(x)$ is at most $p^2 A_d$. The direction
+$(1,-2,2,-1)$ on the first four entries preserves their sum
+and permits moving to a zero without decreasing the reward,
+including the interaction with the fifth entry. At the zero
+the path splits into a block of length at most three and a
+shorter suffix. The single and double block bounds are $p^2$
+and $200p^2/189$. A triple is bounded by $2p^2$ by moving
+its middle entry to the ends. This gives an induction on path
+length. The ratio estimate follows by taking
+$p=(\sum x_i)/A_d$.
+
+Second, the argument for general measures uses a deterministic
+bound on each sample and integrates only explicit functions of
+one or two variables. For a probability, take $N=k^2$ samples
+with $k$ a positive integer, and use $Q_N$ and $a(x)$ as in
+Section~\ref{s:intrinsic}. Let $m$ be any nonnegative lower
+bound on the mass outside every chain. Choose a heaviest chain
+$C$ on the sample and write $\widehat m$ for its empirical
+outside mass. Then
+\begin{align*}
+ m^2&\le\widehat m^2+2m(m-\widehat m)\\
+ &\le A_d P(\widehat\mu)
+       +2m\sum_{x\in C}(\widehat\mu(\{x\})-a(x))\\
+ &\le A_d P(\widehat\mu)+(d+1)m^2/k+k Q_N.
+\end{align*}
+Here the two endpoints are retained, hence $|C|\le d+1$.
+The right side no longer involves $C$. Integrating one sample
+coordinate at a time yields
+\[
+           k\big(m^2-A_dP(\mu)\big)\le1+(d+1)m^2 .
+\]
+This holds for every $k$. Taking $m=M(\mu)$ proves the desired
+estimate and scaling gives the finite-measure version, the zero
+measure being immediate.
+
+In the namespace \texttt{SharpChain}, the declarations
+\texttt{sharp\_chain} and \texttt{sharp\_measure} cover
+finite support and general measures, respectively. The examples proving optimality, the error tolerance in
+Theorem~\ref{t:alter}, and the refinements concerning equality,
+stability and capacity are proved in the paper.
+
+\begin{thebibliography}{9}
+\bibitem{dyn} AxelHu, with Codex,
+\href{../chain-dynamics/paper.pdf}{\emph{Quantitative uncrossing of
+probability laws on lattices of finite rank}}, preprint 181, 2026.
+\end{thebibliography}
+\end{document}

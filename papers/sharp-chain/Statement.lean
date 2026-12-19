@@ -1,0 +1,37 @@
+import SharpChain
+
+#check SharpChain.RectRank.of_sup
+#check SharpChain.Window.replacement
+#check SharpChain.level_energy
+#check SharpChain.finite_support_geometry
+#check SharpChain.LightConditions.fourFree
+#check SharpChain.edge_estimates
+#check SharpChain.FourFree.kernel_bound
+#check SharpChain.threshold_edges
+#check SharpChain.Mesh.exists_on
+#check SharpChain.overlap_cauchy
+#check SharpChain.adjacent_estimate
+#check SharpChain.Path.pair_bound
+#check SharpChain.Path.descend
+#check SharpChain.Path.gain_bound
+#check SharpChain.Path.path_score
+#check SharpChain.Path.path_bound
+#check SharpChain.bound_levels
+#check SharpChain.sharp_chain
+#check SharpChain.Sample.counts_diagonal
+#check SharpChain.Sample.card_chain
+#check SharpChain.Sample.sample_lower
+#check SharpChain.Sample.lower_mean
+#check SharpChain.Sample.atom_sum
+#check SharpChain.Sample.joint_mean
+#check SharpChain.Sample.sampled_bound
+#check SharpChain.distance_nonneg
+#check SharpChain.measure_bound
+#check SharpChain.sharp_measure
+
+#print SharpChain.RectRank
+#print SharpChain.LinearSet
+#print SharpChain.crossMass
+#print SharpChain.Path.sharp
+#print SharpChain.outsideMasses
+#print SharpChain.chainDistance
