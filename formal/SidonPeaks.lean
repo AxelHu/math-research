@@ -1,3 +1,6 @@
+import SidonPeaks.EvenLayer
+import SidonPeaks.Glue
+import SidonPeaks.FieldTower
 import SidonPeaks.Chords
 import SidonPeaks.Encoding
 
