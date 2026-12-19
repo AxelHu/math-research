@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 25 do throwError "unexpected count: {m}"
+  unless m == 39 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -53,3 +53,33 @@ run_cmd do
 #print axioms LinearRate.Strip.middle_step
 #print axioms LinearRate.Strip.potential_exact
 #print axioms LinearRate.Strip.sharp_order
+#print axioms LinearRate.weighted_step
+#print axioms LinearRate.endpoint_finite
+#print axioms LinearRate.effective_formula
+#print axioms LinearRate.weighted_support
+#print axioms LinearRate.finite_charge_tangent
+#print axioms LinearRate.small_contraction
+#print axioms LinearRate.complementary_cost
+#print axioms LinearRate.both_lines
+#print axioms LinearRate.affine_bounds
+#print axioms LinearRate.risk_three
+#print axioms LinearRate.risk_four
+#print axioms LinearRate.risk_five
+#print axioms LinearRate.potential_internal
+#print axioms LinearRate.internal_loss
+#print axioms LinearRate.regular_contraction
+#print axioms LinearRate.rank_two_small
+#print axioms LinearRate.full_contraction
+#print axioms LinearRate.full_shift
+#print axioms LinearRate.full_current
+#print axioms LinearRate.full_crossing
+#print axioms LinearRate.precise_round
+#print axioms LinearRate.precise_cutoff
+#print axioms LinearRate.full_tail
+#print axioms LinearRate.full_current_sum
+#print axioms LinearRate.full_current_cutoff
+#print axioms LinearRate.full_corrected_tail
+#print axioms LinearRate.full_square_tail
+#print axioms LinearRate.vanishing
+#print axioms LinearRate.full_scaled
+#print axioms LinearRate.full_limsup

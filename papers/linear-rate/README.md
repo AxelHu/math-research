@@ -22,8 +22,9 @@ The Lean theorem applies to a lattice with measurable operations, a measurable s
 - [The local inequality](../../formal/LinearRate/Convex.lean) and [the contraction theorem](../../formal/LinearRate/Contraction.lean) prove $V'<V/(1+\sqrt{2V/d}/3)^2$ whenever $V>0$.
 - [Iteration](../../formal/LinearRate/Shift.lean), [discrete summation](../../formal/LinearRate/Centered.lean) and [tail bounds](../../formal/LinearRate/Uniform.lean) prove the finite-time estimates, including the correction $17p_n/7$ and $T_n^2\le18dp_n$.
 - [Diamonds](../../formal/LinearRate/Strip.lean), [the one-step law](../../formal/LinearRate/StripLaw.lean), [the initial measure](../../formal/LinearRate/StripStart.lean) and [the asymptotic limits](../../formal/LinearRate/StripLimit.lean) give a matching order lower bound for every rank $d\ge2$. They prove $p_n=V_n$, $T_n^2/p_n=2\lfloor d/2\rfloor$ and convergence of both $n^2p_n$ and $nT_n$ to this last quantity.
+- The [finite quadrature](../../formal/LinearRate/Quadrature.lean), [effective rank](../../formal/LinearRate/Effective.lean), [contraction](../../formal/LinearRate/Full.lean) and [corrected tail estimates](../../formal/LinearRate/FullTail.lean) establish the $D_*$ improvement at every step, including zero potential and the asymptotic upper bounds.
 
-The finite-rank correction, the sharp rank-two upper bounds, the total variation equalities, the explicit rank-seven construction, the distributive classification and the large-block asymptotics are manuscript arguments. The library imports the existing iteration and monotonicity results in [ChainDynamics.Step](../../formal/ChainDynamics/Step.lean).
+The sharpness example for the quadrature factor, the sharp rank-two upper bounds, the total variation equalities, the explicit rank-seven construction, the distributive classification and the large-block asymptotics are manuscript arguments. The library imports the existing iteration and monotonicity results in [ChainDynamics.Step](../../formal/ChainDynamics/Step.lean).
 
 ~~~sh
 lake build LinearRate
