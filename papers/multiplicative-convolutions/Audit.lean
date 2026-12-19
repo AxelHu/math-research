@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 475 do throwError "unexpected count: {m}"
+  unless m == 503 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -538,3 +538,31 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.OriginalSourceSupport.centered_infinite_of_original
 #print axioms MultiplicativeConvolutions.SourceClockBounds.bounds
 #print axioms MultiplicativeConvolutions.OriginalTypicalDifferential.typical_differential
+#print axioms MultiplicativeConvolutions.FiniteMixtureEntropyUpper.arbitrary_report_mixture_upper
+#print axioms MultiplicativeConvolutions.FinitePosteriorTable.word_mixture
+#print axioms MultiplicativeConvolutions.FiniteTranslatedGridCost.translated_grid_cost
+#print axioms MultiplicativeConvolutions.PrefixPreservationCost.fixed_prefix_cost
+#print axioms MultiplicativeConvolutions.CanonicalBlockModel.canonical_affine
+#print axioms MultiplicativeConvolutions.BlockLabelMultiplicity.card_labels
+#print axioms MultiplicativeConvolutions.OriginalCanonicalPrefixOffset.prefix_offset
+#print axioms MultiplicativeConvolutions.ActualBlockPrefixCost.original_block_center_cost
+#print axioms MultiplicativeConvolutions.ActualBlockSmallLabelCost.price
+#print axioms MultiplicativeConvolutions.FixedCalendarPrefixLaw.average_prefix
+#print axioms MultiplicativeConvolutions.FixedPrefixGeometry.full_to_fixed
+#print axioms MultiplicativeConvolutions.FixedPrefixGridTransport.close_prefix_grid
+#print axioms MultiplicativeConvolutions.IdentityFullPrefixEntropy.full_fixed_gap
+#print axioms MultiplicativeConvolutions.FixedPriorMeanGap.prior_mean_gap
+#print axioms MultiplicativeConvolutions.FixedPosteriorMeanGap.posterior_mean_gap
+#print axioms MultiplicativeConvolutions.IdentityMatrixBudget.id_budget
+#print axioms MultiplicativeConvolutions.OriginalFiniteDepthPreservation.physical_preservation
+#print axioms MultiplicativeConvolutions.ProductObservationEntropy.obsEntropy_independent
+#print axioms MultiplicativeConvolutions.OriginalGridEntropy.true_product_grid
+#print axioms MultiplicativeConvolutions.DiagonalGridPrice.input_grid_le_diagonal
+#print axioms MultiplicativeConvolutions.RawPhysicalGridGap.raw_to_physical
+#print axioms MultiplicativeConvolutions.EntropyDepthBudget.rate_from_depth
+#print axioms MultiplicativeConvolutions.CanonicalRateParameters.original_bound
+#print axioms MultiplicativeConvolutions.HaarStateColumnBudget.statewise_to_stationary
+#print axioms MultiplicativeConvolutions.CanonicalStationaryPreservation.stationary_preservation
+#print axioms MultiplicativeConvolutions.IntegerGridMarginal.dimension_eventual_bound
+#print axioms MultiplicativeConvolutions.OriginalIdentityPreservation.preserve_identity
+#print axioms MultiplicativeConvolutions.CanonicalLargeBlocks.choose_genuine_blocks
