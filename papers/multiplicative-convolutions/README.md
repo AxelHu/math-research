@@ -1,12 +1,13 @@
 <!-- 162 geometry -->
 # Absolute continuity of arithmetic products of self-similar measures
 
-## Current verified endpoints: both strict cuts, as well as the original analytic, arithmetic and geometric results
+## Current verified endpoint: all thirteen theorem-like statements of paper #162
 
-* [The paper's complete strict finite-cut corollary](../../formal/MultiplicativeConvolutions/OriginalFiniteCutCorollary.lean): positive cuts imply absolute continuity; one strictly negative cut implies singularity. This includes arbitrary real exponent matrices for actual joint monomials on positive inputs. **Equality is deliberately left open.**
-* [Signed scalar exact dimension](../../formal/MultiplicativeConvolutions/ScalarExactInputs.lean), [local-to-lower-entropy comparison](../../formal/MultiplicativeConvolutions/LocalToLowerEntropy.lean), [exact product supports](../../formal/MultiplicativeConvolutions/ProductExactSupports.lean) and [quotient null lift](../../formal/MultiplicativeConvolutions/QuotientNullLift.lean) show how the reverse cut is obtained. The independent source proof of scalar exact-dimensionality is imported from the pinned upstream package rather than assumed as a hypothesis.
-* [Section 7 weighted analytic theorem](../../formal/MultiplicativeConvolutions/BareWeightedCriterion.lean), [Theorem 1.2 with original finite cylinders](../../formal/MultiplicativeConvolutions/OriginalTheoremOneTwo.lean), [Theorem 1.1 on arithmetic products](../../formal/MultiplicativeConvolutions/OriginalArithmeticProductSet.lean), and [Corollary 1.3 including every-center directions](../../formal/MultiplicativeConvolutions/OriginalRadialDirection.lean) retain their previously checked conclusions.
-* The introductory background claim identifying both marginal dimensions, rather than the one-sided comparison needed for singularity, is not asserted here.
+* [Theorem-to-Lean index and exact scope](COVERAGE.md): 13 TeX labels, their hypotheses/conclusions and 24 Lean entry points, plus four dimension checks. No separation or arithmetic assumption is added.
+* **Arithmetic and analytic images.** [Theorem 1.1 (laws)](../../formal/MultiplicativeConvolutions/OriginalArithmeticProduct.lean), [Theorem 1.1 (sets)](../../formal/MultiplicativeConvolutions/OriginalArithmeticProductSet.lean), [Theorem 1.2 (raw cylinder densities)](../../formal/MultiplicativeConvolutions/OriginalTheoremOneTwo.lean), and [Corollary 1.3 (including sphere surface measure)](../../formal/MultiplicativeConvolutions/OriginalRadialDirection.lean).
+* **Weighted criterion and strict cuts.** [Bare analytic weighted criterion](../../formal/MultiplicativeConvolutions/BareWeightedCriterion.lean) and [both directions for separable observations and positive-input monomials](../../formal/MultiplicativeConvolutions/OriginalFiniteCutCorollary.lean). Equality is not claimed.
+* **Dimension conventions.** [Hausdorff/local/entropy agreement](../../formal/MultiplicativeConvolutions/ScalarDimensionAllLaws.lean) and [Banaji–Yu's correlation-dimension hypothesis](../../formal/MultiplicativeConvolutions/OriginalCorrelationDimension.lean). The [arbitrary finite-dimensional analytic-family sublevel bound](../../formal/MultiplicativeConvolutions/OriginalUniformSublevel.lean) is stated on the full unit sphere.
+* **Check:** run the three commands in [COVERAGE.md](COVERAGE.md). This is completion of the mathematical theorem statements in this paper, not a claim about all the other papers or every reference in its bibliography.
 
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/MultiplicativeConvolutions.lean) · [Audit](Audit.lean)
 
@@ -36,7 +37,11 @@ local Fourier estimates; see also [Orbit images](../orbit-images/).
 
 ## Verification
 
-**Selected parts only.** Lean verifies the finite renewal balance,
+### Historical verification notes
+
+The following chronological notes describe earlier snapshots. For current coverage and reproducible verification use [the theorem index](COVERAGE.md).
+
+**Initial snapshot (selected parts only).** Lean verifies the finite renewal balance,
 bounded-list cost with adaptive states, shifted grids and involution
 steps, common-subspace finite decoding, the sparse coin and
 nearest-integer counting arguments, the absolute continuity implication
@@ -582,3 +587,7 @@ Freeze the ordinary and one-column augmented ranks of the actual restricted diff
 The negative cut projects off the span of the retained columns. The resulting analytic readout of the other scalar arms is locally Lipschitz on the open box. Its target dimension is the actual codimension of the cut, and a null set downstairs has null preimage upstairs by disintegration of Haar measure for a surjective linear map. The finite signed affine maps give the sibling scalar self-similar exact-dimensionality theorem its raw invariant law and nondegeneracy hypotheses, without separation. The scalar local dimension is bounded above by the paper's liminf over *all real entropy depths*, via popular cell mass and eventual escape. Exact product balls give the required full-measure set of summed dimension. Both directions are also proved for the actual positive-input real-power monomials, with no boundary claim at equality.
 
 Only the source dependency on the author's already published ExactOverlaps package is added; it is fixed at 1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f and uses the identical mathlib revision. No dependency proof is replaced by an axiom. The paper's separate background identification of the marginal lower entropy dimension *equal* to its a.e. local dimension is not needed for the reverse implication above; at this checkpoint only the required inequality is established.
+
+## Final theorem index and dimension identifications
+
+The [statement index](COVERAGE.md) enumerates all thirteen theorem-like statements of the source and points to their checked Lean declarations. This stage proves the introductory equalities for every original scalar signed self-similar law, including Dirac laws: the real-depth grid entropy ratio actually converges; the value is both the almost-sure local dimension and the full-measure Hausdorff dimension. It also proves the comparison with the lower correlation dimension of two independent copies and instantiates the Banaji–Yu measure conjecture directly. The arithmetic product is additionally stated for actual independent random variables on an arbitrary probability space, with the marginal dimensions defined as the infima of Hausdorff dimensions of Borel sets of full probability. The standalone sublevel bound is expressed for the unit sphere of an arbitrary finite-dimensional normed space of real analytic functions, with no jet or coefficient assumptions. The stationary rate is lower semicontinuous on the entire observation-matrix space, not only budget subtypes, and both original calendar assertions and the lower entropy increment work on arbitrary compact matrix families without external rate certificates. No conclusion is asserted at critical equality; positive length is not asserted to imply interior. Earlier progress notes below the verification section record earlier snapshots and are not the present coverage status.

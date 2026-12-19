@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 640 do throwError "unexpected count: {m}"
+  unless m == 652 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -703,3 +703,18 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ReverseFiniteCuts.reverse_finite_cut
 #print axioms MultiplicativeConvolutions.ExponentialSingularity.map_exp_singular
 #print axioms MultiplicativeConvolutions.OriginalFiniteCutCorollary.monomial_both_cuts
+#print axioms MultiplicativeConvolutions.NeighborEntropyBudget.entropy_budget
+#print axioms MultiplicativeConvolutions.NeighborGridMass.eventual_good
+#print axioms MultiplicativeConvolutions.LowerEntropyToLocal.real_grid_limit
+#print axioms MultiplicativeConvolutions.OriginalScalarDimension.coded_dimension_agrees
+#print axioms MultiplicativeConvolutions.ScalarDimensionAllLaws.all_scalar_dimensions
+#print axioms MultiplicativeConvolutions.ShannonCollision.collision_entropy_le
+#print axioms MultiplicativeConvolutions.CorrelationGridBound.comparison
+#print axioms MultiplicativeConvolutions.OriginalCorrelationDimension.product_of_correlation_dimensions
+#print axioms MultiplicativeConvolutions.OriginalUniformSublevel.unit_sphere
+#print axioms MultiplicativeConvolutions.HausdorffLawProduct.independent_product
+#print axioms MultiplicativeConvolutions.GlobalOriginalRate.compact_original_increment
+#print axioms MultiplicativeConvolutions.GlobalCalendarConcentration.compact_original_calendar
+#print axioms MultiplicativeConvolutions.BareAffineSystem.bare_product
+#print axioms MultiplicativeConvolutions.GlobalOriginalRate.intrinsic_global_lsc
+#print axioms MultiplicativeConvolutions.OriginalFiniteCutCorollary.both_cuts
