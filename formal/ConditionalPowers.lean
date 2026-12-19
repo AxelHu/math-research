@@ -195,6 +195,7 @@ import ConditionalPowers.CompactPhysicalBand
 import ConditionalPowers.CompactSourceCap
 import ConditionalPowers.OriginalSimultaneousCaps
 import ConditionalPowers.StrictTailPhysicalBand
+import ConditionalPowers.OriginalFewHistories
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
