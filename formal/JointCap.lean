@@ -7,3 +7,4 @@ import JointCap.Deletion
 import JointCap.GridPeakScale
 import JointCap.Minimum
 import JointCap.GridFullAccuracy
+import JointCap.TubeLaws

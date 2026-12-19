@@ -94,3 +94,18 @@ import JointCap
 
 #print JointCap.SmallPartitions
 #print JointCap.positivePower
+
+#check JointCap.hit_power
+#check JointCap.Block.mixture_prob
+#check JointCap.Block.tube_step
+#check JointCap.finite_horizon
+#check JointCap.tube_limit
+#check JointCap.tube_limit_closed
+#check JointCap.tube_limit_root
+#check JointCap.finite_tube_laws_of_common_truncations
+#check JointCap.SmallLocalCharges.tube_laws
+#check JointCap.StrictCharges.small_laws
+#check JointCap.small_tube_laws
+
+#print JointCap.RootTubeLaw
+#print JointCap.FiniteTubeLaws
