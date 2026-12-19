@@ -189,6 +189,7 @@ import ConditionalPowers.OriginalParameterWindows
 import ConditionalPowers.WholeCylinderDensity
 import ConditionalPowers.StoppedCutoffs
 import ConditionalPowers.PrefactorBallBounds
+import ConditionalPowers.OriginalTransferFull
 import ConditionalPowers.Ranks
 import ConditionalPowers.Transverse
 import ConditionalPowers.Rows

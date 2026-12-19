@@ -34,7 +34,9 @@ For the integer sharpness examples see [null projections](../gaussian-pins/).
 
 ## Verification
 
-**Original Lemma 5.1: whole-cylinder density and stopped-tail estimates.** The
+**Original Lemma 5.1 (cylinder transfer): complete.** The [geometric statement](../../formal/ConditionalPowers/OriginalTransferFull.lean) starts with contraction codings of the independent Bernoulli arms and a [finite rational list test](../../formal/ConditionalPowers/PhysicalSimilarityCriterion.lean) for the complex Schwartz band differences of the actual word similarities. At a frequency one chooses a single scale for the entire weighted sum. Covers, lists and constants can vary with the requested reciprocal exponent and with the prefix. The regular pieces are whole cylinders with their original masses. The two conditional measures are actual disintegrations: for the observed law the fibre dimension is `dim ρ − k`; for the open-domain restriction of the product law it is `dim μ − k`. Exact dimensionality of those two input laws is a source result, not exact dimensionality of either conditional. The maps are only locally Lipschitz on the stated open domains; neither global Lipschitz constants nor a positive-mass conditioning domain are assumed. A successful empty prefix gives a single regular density. This is the transfer implication in the paper: it does not establish its finite-list premise for strict projection or graph parameters.
+
+**Density and stopped-tail estimates used in the transfer.** The
 [finite-list criterion](../../formal/ConditionalPowers/CylinderGain.lean) uses a single
 relative scale after summing all actual stopped word laws at a fixed dyadic frequency.
 The [density theorem](../../formal/ConditionalPowers/WholeCylinderDensity.lean) replaces
@@ -49,7 +51,7 @@ by themselves prove the conditional dimension or the main geometric applications
 
 **Original Lemma 6.1 (parameter windows): complete.** The [statement and proof](../../formal/ConditionalPowers/OriginalParameterWindows.lean) start from a Borel probability on Euclidean space, bounded support, and the original small-radius Frostman estimate. For every real first scale at least 2 one gets an exact sum of positive weights times subprobabilities on half-open grid cells, plus a measurable remainder of mass at most `K M^(-c)`. The number of successive squaring scales, `c` and `K` are chosen before `M`; total weight is at most the number of scales. Every piece simultaneously satisfies the stated bound for **all** affine codimension-q planes. The proof covers truncated tubes in the intrinsic rank of the affine direction, counts actual fine grid labels without nesting, and iterates arbitrary measurable remaining cells; it does not assume a discrete parameter law, a covering oracle or an estimate for the remainder.
 
-This closes the parameter-window lemma only. Proposition 4.2's model-specific Fourier estimates, the full cylinder transfer in Lemma 5.1, and the two main applications are not consequences of this build alone.
+The window and transfer lemmas do not by themselves prove Proposition 4.2 for the model, or either main application.
 
 A finite countable mixture of finite exact-dimensional measures of the same
 dimension is now checked for actual ball local dimension, including arbitrary
