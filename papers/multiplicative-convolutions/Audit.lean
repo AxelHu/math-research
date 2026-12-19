@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 583 do throwError "unexpected count: {m}"
+  unless m == 589 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -646,3 +646,9 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.SubspaceCoordinatePivot.coordinate_pivot
 #print axioms MultiplicativeConvolutions.FullSparkQuadratic.rank_on_subspace
 #print axioms MultiplicativeConvolutions.OriginalJointSquares.joint_full_spark_squares
+#print axioms MultiplicativeConvolutions.BareNonAtoms.nonatomic
+#print axioms MultiplicativeConvolutions.ProjectiveCharts.kernel_ray
+#print axioms MultiplicativeConvolutions.ProjectiveChartRank.slope_image
+#print axioms MultiplicativeConvolutions.SphericalNullCone.ray_continuous
+#print axioms MultiplicativeConvolutions.SphericalChartMeasure.slope_surface_null
+#print axioms MultiplicativeConvolutions.OriginalRadialDirection.every_center_surface
