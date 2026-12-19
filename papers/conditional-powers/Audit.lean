@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 504 do throwError "unexpected count: {m}"
+  unless m == 520 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -501,3 +501,18 @@ run_cmd do
 #print axioms ConditionalPowers.PositivePlaneImages.of_plane_law
 #print axioms ConditionalPowers.PositivePlaneImages.source_positive
 #print axioms ConditionalPowers.PositivePlaneImages.rounded
+
+#print axioms ConditionalPowers.OriginalAffineEmptyTest.empty
+#print axioms ConditionalPowers.OriginalEmptyTransfer.glue
+#print axioms ConditionalPowers.OriginalAffineGrassmann.law
+#print axioms ConditionalPowers.OriginalProjectionFibres.lower
+#print axioms ConditionalPowers.OriginalPlaneCoarea.upper
+#print axioms ConditionalPowers.OriginalPlaneSetPassage.pass
+#print axioms ConditionalPowers.OriginalCountablePlanes.tail
+#print axioms ConditionalPowers.OriginalProjectedApproximant.source
+#print axioms ConditionalPowers.OriginalHausdorffProjection.set
+#print axioms ConditionalPowers.PlaneSlices.of_inner_mass
+#print axioms ConditionalPowers.ProjectedSetTransfer.transfer
+#print axioms ConditionalPowers.SchubertReadout.bound
+#print axioms ConditionalPowers.ProjectedSetInputs.projections
+#print axioms ConditionalPowers.ProjectedSetConclusion.set_projections
