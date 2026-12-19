@@ -40,7 +40,7 @@ theorem fourier_convolutionPower (ν : Measure V) [IsProbabilityMeasure ν] (m :
     change fourier (convolutionPower ν m ∗ ν) ξ=(fourier ν ξ)^(m+1)
     rw [fourier_conv,ih,pow_succ]
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V] in
+omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V] in
 theorem actual_cell_masses_sum_one {I : Type*}
     (ν : Measure V) [IsProbabilityMeasure ν] (B : Finset I) (cell : I→Set V)
     (hm : ∀ i∈B,MeasurableSet (cell i))
