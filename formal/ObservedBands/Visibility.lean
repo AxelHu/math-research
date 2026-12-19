@@ -87,6 +87,7 @@ theorem direction_continuousOn (p : E) : ContinuousOn (direction p) ({p}ᶜ : Se
     exact norm_ne_zero_iff.mpr (sub_ne_zero.mpr hx)
   exact (C.norm.continuousOn.inv₀ b).smul C.continuousOn
 
+omit [SecondCountableTopology E] in
 /-- Visibility images of compact sets are Borel even though the pin
 is deleted before applying the noncontinuous global observation. -/
 theorem direction_image_measurable {A : Set E} (hA : IsCompact A) (p : E) :
