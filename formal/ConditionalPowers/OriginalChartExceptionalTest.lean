@@ -79,6 +79,7 @@ theorem tests {ι:Type*} [Countable ι] {b k q : ℕ} [∀ i,TopologicalSpace (L
     (∀ f:(∀ i,T i)→ℝ,AnalyticOnNhd ℝ f U → (∃ z∈U,f z≠0) → ∀ᵐ x ∂ξ.restrict U,f x≠0) →
     ∃ (W:ι→Submodule ℝ Z) (L':Set (ι×ℕ)) (R:Set (TubeGridLabels.E b)),
       let Bad:=⋃ l:L',{a:TubeGridLabels.E b|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}
+      (∀ i,t≤Module.finrank ℝ (W i)+h i) ∧
       (∀ l∈L',l.2<k ∧ l.2≤Module.finrank ℝ (W l.1) ∧ (l.2:ℝ)+h l.1≤k) ∧
       (∀ l:L',dimH {a:TubeGridLabels.E b|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}≤
         ((b-(k-l.val.2)*(Module.finrank ℝ (W l.val.1)-l.val.2):ℕ):ℝ≥0∞)) ∧
@@ -89,7 +90,7 @@ theorem tests {ι:Type*} [Countable ι] {b k q : ℕ} [∀ i,TopologicalSpace (L
   intro E' ξ Q φ test grid gridJ zero
   let μ:=addressLaw p
   let Ω:=E' ⁻¹' U
-  obtain ⟨W,L',valid,meas,each,bound,pairs⟩:=OriginalSchubertPairs.pairs μ E' coded U oU zero G analytic H T' coord C hC V whole h hw pos t source (q+k) upper max'
+  obtain ⟨W,L',cost,valid,meas,each,bound,pairs⟩:=OriginalSchubertPairs.pairs μ E' coded U oU zero G analytic H T' coord C hC V whole h hw pos t source (q+k) upper max'
   let Ebad:=⋃ l:L',{a:TubeGridLabels.E b|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}
   let B:=OriginalFailureSet.bad μ Ω test
   have ky:Module.finrank ℝ (Target k)=k:=by simp [Target]
@@ -100,7 +101,7 @@ theorem tests {ι:Type*} [Countable ι] {b k q : ℕ} [∀ i,TopologicalSpace (L
   have jmeas:=OriginalParameterMeasurability.joint Q cq G mG
   have bm:MeasurableSet B:=OriginalFailureSet.measurable μ Ω test (fun n v=>OriginalPhysicalBorelTest.test p (fun i l y=>b' i l+L i l y)
     (fun i l=>measurable_const.add (L i l).continuous.measurable) code hE v _ jmeas d pad hmin hd φ (1/(n:ℝ)))
-  refine ⟨W,L',B\Ebad,valid,each,meas,bm.diff meas,bound,?_,?_⟩
+  refine ⟨W,L',B\Ebad,cost,valid,each,meas,bm.diff meas,bound,?_,?_⟩
   · apply OriginalFailureSet.remainder B Ebad bm meas (b-q) frostman
     intro ν _ good c γ hγ cap
     apply OriginalFailureSet.local_success μ ν Ω test

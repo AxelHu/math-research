@@ -24,6 +24,7 @@ theorem source {ι:Type*} [Countable ι] (μ:Measure X) (U:Set X) (ou:IsOpen U)
     let Q:=fun a:P=>H+(C a).comp T'
     ∃ (W:ι→Submodule ℝ Z) (L:Set (ι×ℕ)),
       let Bad:=⋃ l:L,{a:P|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}
+      (∀ i,t≤Module.finrank ℝ (W i)+h i) ∧
       (∀ l∈L,l.2<k ∧ l.2≤Module.finrank ℝ (W l.1) ∧ (l.2:ℝ)+h l.1≤k) ∧
       (∀ l:L,dimH {a:P|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}≤
           ((b-(k-l.val.2)*(Module.finrank ℝ (W l.val.1)-l.val.2):ℕ):ℝ≥0∞)) ∧
@@ -37,7 +38,7 @@ theorem source {ι:Type*} [Countable ι] (μ:Measure X) (U:Set X) (ou:IsOpen U)
   let j:=fun i=>(fderiv ℝ G (w i)).comp (V i).subtypeL
   let W:=fun i=>(j i).range
   obtain ⟨L,valid,exc,each,bound⟩:=OriginalSchubertExceptions.bound H T' coord C sur W h t high
-  refine ⟨W,L,valid,each,bound,?_⟩;intro a ha
+  refine ⟨W,L,high,valid,each,bound,?_⟩;intro a ha
   let r:=fun i=>OriginalSchubertExceptions.rankOn H T' C (W i) a
   have clean (i:ι):¬(r i<k ∧ (r i:ℝ)+h i≤k):=fun p=>ha (exc ⟨i,p⟩)
   have hit (i:ι):r i=Module.finrank ℝ ((Q a).comp (j i)).range:=by

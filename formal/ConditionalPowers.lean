@@ -219,6 +219,7 @@ import ConditionalPowers.OriginalFrostmanRestriction
 import ConditionalPowers.OriginalPhysicalBorelTest
 import ConditionalPowers.OriginalPointTransfer
 import ConditionalPowers.OriginalChartProjectionLaw
+import ConditionalPowers.OriginalGrassmannMeasure
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood

@@ -25,6 +25,7 @@ theorem pairs {ι:Type*} [Countable ι] (μ:Measure S) [SFinite μ] (E:S→X) (c
     let Q:=fun a:P=>H+(C a).comp T'
     ∃ (W:ι→Submodule ℝ Z) (L:Set (ι×ℕ)),
       let Bad:=⋃ l:L,{a:P|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}
+      (∀ i,t≤Module.finrank ℝ (W i)+h i) ∧
       (∀ l∈L,l.2<k ∧ l.2≤Module.finrank ℝ (W l.1) ∧ (l.2:ℝ)+h l.1≤k) ∧ MeasurableSet Bad ∧
       (∀ l:L,dimH {a:P|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}≤
           ((b-(k-l.val.2)*(Module.finrank ℝ (W l.val.1)-l.val.2):ℕ):ℝ≥0∞)) ∧ dimH Bad≤((b-(⌈t⌉₊-k):ℕ):ℝ≥0∞) ∧
@@ -32,8 +33,8 @@ theorem pairs {ι:Type*} [Countable ι] (μ:Measure S) [SFinite μ] (E:S→X) (c
         E z.2∈U ∧ Module.finrank ℝ (fderiv ℝ G (E z.2)).range=r ∧ Surjective ((Q z.1).comp (fderiv ℝ G (E z.2))) ∧
         ∀ i,i≠whole → (k:ℝ)<Module.finrank ℝ (((Q z.1).comp (fderiv ℝ G (E z.2))).comp (V i).subtypeL).range+h i:=by
   intro k b Q
-  obtain ⟨W,L,valid,each,bound,ae⟩:=OriginalSchubertToSource.source (μ.map E) U ou zero G an H T' coord C sur V whole h hw pos t dim
-  refine ⟨W,L,valid,?_,each,bound,?_⟩
+  obtain ⟨W,L,cost,valid,each,bound,ae⟩:=OriginalSchubertToSource.source (μ.map E) U ou zero G an H T' coord C sur V whole h hw pos t dim
+  refine ⟨W,L,cost,valid,?_,each,bound,?_⟩
   · apply MeasurableSet.iUnion;intro i
     let B:P→(W i.val.1)→L[ℝ]Y:=fun a=>(H.comp (W i.val.1).subtypeL)+(C a).comp (T'.comp (W i.val.1).subtypeL)
     have cont:Continuous B:=continuous_const.add (C.continuous.clm_comp continuous_const)

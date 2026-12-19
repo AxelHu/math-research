@@ -76,6 +76,7 @@ theorem measure {ι:Type*} [Countable ι] {b k q : ℕ} [∀ i,TopologicalSpace 
     exactLocal ξ s → exactLocal ρ t →
     ∃ (W:ι→Submodule ℝ Z) (L':Set (ι×ℕ)) (R:Set (TubeGridLabels.E b)),
       let Bad:=⋃ l:L',{a:TubeGridLabels.E b|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}
+      (∀ i,t≤Module.finrank ℝ (W i)+h i) ∧
       (∀ l∈L',l.2<k ∧ l.2≤Module.finrank ℝ (W l.1) ∧ (l.2:ℝ)+h l.1≤k) ∧
       (∀ l:L',dimH {a:TubeGridLabels.E b|OriginalSchubertExceptions.rankOn H T' C (W l.val.1) a≤l.val.2}≤
         ((b-(k-l.val.2)*(Module.finrank ℝ (W l.val.1)-l.val.2):ℕ):ℝ≥0∞)) ∧
@@ -87,8 +88,8 @@ theorem measure {ι:Type*} [Countable ι] {b k q : ℕ} [∀ i,TopologicalSpace 
   classical
   intro E' ξ Q μ ρ grid gridJ zero sourceED imageED
   let φ:=Classical.choose (OriginalLocalTest.local_test (A:=Letters) (T:=T) (b:=b) (EuclideanSpace.basisFun (Fin k) ℝ))
-  obtain ⟨W,L',R,valid,each,me,re,bound,rb,good⟩:=OriginalChartExceptionalTest.tests hk p L b' code hE rec d hL hmin hd hB hmax pad R₀ hR₀ hr e hdim hq hqb H T' coord C hC G mG U oU analytic coded upper max' V whole all h hw pos t source dim joint hsc hscJ hi hj low minD minJ frostman grid gridJ zero
-  refine ⟨W,L',R,valid,each,me,re,bound,rb,?_⟩;intro a ha
+  obtain ⟨W,L',R,cost,valid,each,me,re,bound,rb,good⟩:=OriginalChartExceptionalTest.tests hk p L b' code hE rec d hL hmin hd hB hmax pad R₀ hR₀ hr e hdim hq hqb H T' coord C hC G mG U oU analytic coded upper max' V whole all h hw pos t source dim joint hsc hscJ hi hj low minD minJ frostman grid gridJ zero
+  refine ⟨W,L',R,cost,valid,each,me,re,bound,rb,?_⟩;intro a ha
   have radius (i:I) (x:ℕ→Letters i):‖code i x‖≤R₀:=by
     let z:Addr Letters:=Function.update (fun j _=>pad j) i x
     have hz:z i=x:=Function.update_self _ _ _
