@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 663 do throwError "unexpected count: {m}"
+  unless m == 676 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -575,3 +575,16 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalGrassmannMeasure.measure_fromProduct
 #print axioms ConditionalPowers.OriginalProjectedApproximant.source_fromProduct
 #print axioms ConditionalPowers.OriginalGeometricGraph.Source.product
+
+#print axioms ConditionalPowers.OriginalAddressGroups.addresses
+#print axioms ConditionalPowers.OriginalGroupedSources.law
+#print axioms ConditionalPowers.OriginalPositiveDomain.normalization
+#print axioms ConditionalPowers.OriginalGeometricGraph.Source.same
+#print axioms ConditionalPowers.OriginalGraphUnscale.law
+#print axioms ConditionalPowers.OriginalGeometricGraph.singleSource
+#print axioms ConditionalPowers.OriginalSourceFamilies.Base.combine_law
+#print axioms ConditionalPowers.OriginalSourceFamilies.Member.pin_eq
+#print axioms ConditionalPowers.OriginalGeometricGraph.Source.family
+#print axioms ConditionalPowers.OriginalSourceFamilies.Member.star
+#print axioms ConditionalPowers.OriginalFamilyGraphSet.sets
+#print axioms ConditionalPowers.OriginalFamilyGraphSet.fromLimit
