@@ -463,3 +463,17 @@ initial state and calendar, not for an assumed predictor law. The
 telescope and the choice of shift/error parameters are checked as
 separate lemmas. This does not yet identify the final untagged entropy
 with the original extra-precision asymptotic.
+
+Section 3's exponential extra-precision limit is now proved for the
+centered stopped word (the affine word evaluated at the coding center,
+minus that center), independent uniform cube origin, physical Haar
+state and original conditional prefix weights. The tolerance is chosen
+before the auxiliary shift denominator. Integer reports, including
+unbounded and negative labels, are compared before and after removing
+the count disclosure, which is paid only once. The final statement has
+no free matching, rate, budget or continuity hypotheses: the rate on
+every readout is identified with the stationary entropy rate in §2,
+and line erasures are placed in one finite budget. The original affine
+intercept in arbitrary coordinates differs from the centered word by a
+calendar-dependent translation; its explicit bridge and the main
+absolute-continuity theorem are not asserted in this stage.

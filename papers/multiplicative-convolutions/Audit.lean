@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 393 do throwError "unexpected count: {m}"
+  unless m == 407 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -456,3 +456,17 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.AveragedTaggedIncrement.original_mean_increment
 #print axioms MultiplicativeConvolutions.RefinementParameters.exists_refinement_parameters
 #print axioms MultiplicativeConvolutions.VanishingRefinementCost.linear_depth_sublinear
+#print axioms MultiplicativeConvolutions.SelectedShiftTelescope.selected_shift_telescope
+#print axioms MultiplicativeConvolutions.OriginalTaggedTelescope.strict_tagged_telescope
+#print axioms MultiplicativeConvolutions.ReportListComparison.grid_comparison
+#print axioms MultiplicativeConvolutions.TaggedEndpointLists.tagged_le_raw_with_type
+#print axioms MultiplicativeConvolutions.DisclosureBudget.disclosure_sublinear
+#print axioms MultiplicativeConvolutions.RawPrefixReadout.rawAt_band
+#print axioms MultiplicativeConvolutions.UnitPrefixCenterEntropy.raw_unit_eq_center
+#print axioms MultiplicativeConvolutions.IntegratedPrefixEndpoints.integrated_coarse_endpoint
+#print axioms MultiplicativeConvolutions.RemoveGridTags.raw_extra_precision_difference
+#print axioms MultiplicativeConvolutions.HaarUnitPrefixRate.actual_unit_prefix_steady_gap
+#print axioms MultiplicativeConvolutions.AveragedPrefixPrecision.normalize_comparison
+#print axioms MultiplicativeConvolutions.CommonTransverseBudget.exists_common_budget
+#print axioms MultiplicativeConvolutions.IntrinsicPrefixRate.intrinsic_lowerSemicontinuous
+#print axioms MultiplicativeConvolutions.StrictPrefixExtraPrecision.original_extra_precision
