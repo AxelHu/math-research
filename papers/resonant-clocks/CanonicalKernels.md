@@ -21,12 +21,14 @@ $F$, of any finite target dimension, the following are equivalent.
 
 The open set in item 2 can be chosen without any mass condition.
 The regular locus in item 3 depends only on $G$ and $U$.
-Adding the quotient $\pi_U$ itself costs zero dimension. A useful
-interpretation follows from the constant rank theorem. On a regular
-patch the kernel of $d(G,\pi_U)$ is $U\cap\ker dG$ and the rank is
-constant. Thus item 3 is local factorization of $F$ through
-$(G,\pi_U)$ there. It makes no assertion about different connected
-components of a global fibre.
+Adding the quotient $\pi_U$ itself costs zero dimension. There is also an analytic characterization. Fix any linear realization
+$L$ of the quotient, so $\ker L=U$. At every regular point in item 3
+there is a local real analytic factorization $F(x)=B(G(x),Lx)$.
+Here $B$ is defined and analytic on an ambient neighbourhood of the
+observed pair. Conversely the existence of such a factor at just
+one point of $\Omega$, even a critical point, suffices for item 1.
+One can fix $U$ and $L$ before choosing the output dimension and $F$.
+There is no assertion of global constancy on disconnected fibres.
 
 ### Proof
 
@@ -56,11 +58,24 @@ maximizing the joint rank on $U$. Its joint rank is at most $r_G(U)$,
 so the maxima agree. Testing at $U$ proves item 1, and rank equality
 at every regular point proves item 3. Item 3 implies item 2.
 
-The Lean proofs are [AnalyticClosure](../../formal/ResonantClocks/AnalyticClosure.lean),
-[FreeObservations](../../formal/ResonantClocks/FreeObservations.lean) and
-[ClassClosure](../../formal/ResonantClocks/ClassClosure.lean). They
-establish the differential conditions. The local factorization
-interpretation above is separate.
+For the analytic assertion take $H=(G,L)$. Its derivative has kernel
+$U\cap\ker dG$. Its rank is $\operatorname{codim}U$ plus the restricted
+rank of $G$. At a regular point $x$ choose a linear projection $A$
+onto the range of $dH_x$ and a projection $R$ onto its kernel. The
+map $(R,AH)$ has invertible derivative at $x$, hence a local analytic
+inverse $\psi$. In these coordinates the derivative of $AH$ is onto
+the second factor. The rank bound near $x$ then forces $A$ to detect
+all of $\operatorname{im}dH$. It follows that $F\circ\psi$ has zero
+derivative in the first coordinate on a small product neighbourhood.
+Fix that coordinate at $Rx$. Composing the resulting slice with $A$
+gives the promised analytic function on the ambient space. Conversely
+any such factor gives item 2 by differentiation.
+
+See [AnalyticClosure](../../formal/ResonantClocks/AnalyticClosure.lean),
+[ClassClosure](../../formal/ResonantClocks/ClassClosure.lean),
+[AnalyticFactor](../../formal/ResonantClocks/AnalyticFactor.lean),
+[ClassFactor](../../formal/ResonantClocks/ClassFactor.lean) and the
+[independent statement](FactorStatement.lean).
 
 ## A pointwise test involving every extra row
 

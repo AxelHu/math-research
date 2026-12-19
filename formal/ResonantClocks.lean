@@ -18,3 +18,4 @@ import ResonantClocks.AlmostMaximal
 import ResonantClocks.ProductTestMinimum
 import ResonantClocks.StrictTests
 import ResonantClocks.ClassClosure
+import ResonantClocks.ClassFactor

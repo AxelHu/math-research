@@ -54,6 +54,8 @@ One kernel works for every additional map. The criterion for strictness
 in the linear case uses only tests of cost below their codimension.
 [Statement checks](CanonicalStatement.lean) specify the dimension and
 entropy formulas needed for these deductions.
+The [local analytic factorization](FactorStatement.lean) is also proved,
+with one quotient fixed before the choice of target dimension.
 
 **Selected parts only.** Lean verifies the polynomial splitting of
 invariant subspaces, posterior and label estimates, affine probe and
@@ -87,6 +89,7 @@ lake build ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/SublevelStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/ClassStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/CanonicalStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/FactorStatement.lean
 lake env leanchecker --fresh ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/Audit.lean
 ```
