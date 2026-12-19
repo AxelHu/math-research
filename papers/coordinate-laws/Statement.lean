@@ -50,3 +50,26 @@ import CoordinateLaws
 #print CoordinateLaws.Optimal.Maximizes
 #print CoordinateLaws.Optimal.logValue
 #print CoordinateLaws.Optimal.value
+
+#check CoordinateLaws.Optimal.slope_mono
+#check CoordinateLaws.Optimal.left_vertex
+#check CoordinateLaws.Optimal.right_vertex
+#check CoordinateLaws.Optimal.gap_step
+#check CoordinateLaws.Optimal.loss_value
+#check CoordinateLaws.Optimal.vertex_dominates
+#check CoordinateLaws.Optimal.worst_order
+#check CoordinateLaws.Optimal.vertices_le_pool
+#check CoordinateLaws.Optimal.pool_le_rows
+#check CoordinateLaws.Optimal.vertices_le_rows
+#check CoordinateLaws.Optimal.strictly_dominated
+#check CoordinateLaws.Optimal.loss_zero
+#check CoordinateLaws.Optimal.loss_one
+#check CoordinateLaws.Optimal.every_worst_order
+
+#print CoordinateLaws.Optimal.pool
+#print CoordinateLaws.Optimal.crossing
+#print CoordinateLaws.Optimal.Critical
+#print CoordinateLaws.Optimal.vertices
+#print CoordinateLaws.Optimal.gap
+#print CoordinateLaws.Optimal.loss
+#print CoordinateLaws.Optimal.Unequal

@@ -11,6 +11,36 @@ Section 4 asks how much of a weighted logarithmic moment of a marginal can be re
 $\log\log M-\log\log\log M-1+o(1)$.
 The loss is zero at orders $0,1,\infty$.
 
+## Supplements on finite subtables
+
+[Optimal subtables](optimal-subtables.pdf) ([TeX](optimal-subtables.tex))
+computes the best row selection for one marginal, the constants in the
+large-table limit and the worst order. For an order of the form
+$q=1+u/\log M$, the limiting maximal loss is $\tfrac12\log V(|u|)$.
+The last section evaluates $V$ in three ranges, with transitions at
+$1.570753\ldots$ and $1.982995\ldots$. A near maximizer has a prescribed
+distribution of log multiplicities under row sampling. The sharp stability
+exponent is one in the open middle range and one half outside it,
+including the transition points. [Numerical checks](../../tools/check_subtable_regimes.py)
+recompute the integrals directly from the lower envelope.
+
+[The sharp number of active orders](active-orders.pdf)
+([TeX](active-orders.tex)) counts positive orders at which two maximizing
+lines of distinct slopes meet. With at most $M$ rows the maximum is
+$K M+O(1)$, where $K=0.636343768709886\ldots$. Four distinct symbols
+suffice for the lower bound. The [rational interval calculation](../../tools/check_active_constants.py)
+bounds the constants with an explicit series remainder.
+
+The finite optimization and the bound by the number of rows are checked
+in Lean below. The sharp asymptotic count, limits and stability estimates
+are paper proofs. Run both auxiliary checks from the repository root
+with Python 3 and assertions enabled.
+
+~~~sh
+python3 tools/check_active_constants.py
+python3 tools/check_subtable_regimes.py
+~~~
+
 ## Verification
 
 The [Lean library](../../formal/CoordinateLaws/) proves the finite extraction upper bounds used in Sections 3 and 4. All names below are in `CoordinateLaws`.
@@ -32,6 +62,18 @@ The declarations below are in `CoordinateLaws.Optimal`.
 
 - `optimal_shape`, `optimal_cap` and `optimal_prefix` give the necessary forms. `finite_maximum` finds an attaining threshold. `exact_loss` gives the exact loss $\log((\sum_i c_i^q)/A_q)/(1+q)$, where $A_q$ is the largest $\exp(\log\sum_i d_i+(q-1)m)$.
 - `exact_rows` realizes a maximizing row subset when full labels have multiplicity at most one. With multiplicity at most $J$, `optimal_rows` bounds the additional loss by $q\log J/(1+q)$. This concerns one marginal at a time. The row subset may depend on the marginal and on $q$.
+
+### Worst order for a fixed table
+
+For each candidate $d$, its unnormalized log score is the line $Q_q(d)=H(d)+q\,m_d$ with $m_d$ the mean log multiplicity. The upper envelope of these lines determines the optimal score. Within the same `CoordinateLaws.Optimal` namespace:
+
+- `worst_order` proves attainment of the maximum extraction loss over $0\le q<\infty$ at zero or at a crossing of two maximizing lines of distinct slopes. At infinity the loss is zero by `CoordinateLaws.extract_infinity`.
+- `vertices_le_rows` bounds the number of these active crossings together with zero by the number of rows. This counts the orders to test after finding the upper envelope.
+- For unequal positive multiplicities, `every_worst_order` proves that every maximizing order is a positive active crossing, differs from one, and has strictly positive loss. The order and both maximizing count vectors are for the same marginal.
+
+For a candidate $d$ maximizing at $q$ with loss $L$, the function
+$\sum_i\exp(t\log c_i-Q_t(d)-(1+t)L)$
+equals one at $t=q$. A tangent line picks an endpoint of the interval on which $d$ is optimal, with loss at least $L$. A positive tangent slope guarantees the right endpoint is finite. The proof uses finite sums and includes the last unbounded interval.
 
 ~~~sh
 lake build CoordinateLaws

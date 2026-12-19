@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=22mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={The sharp number of active orders in subtable extraction}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathrm e}
+\newcommand{\defeq}{\coloneqq}
+\title{\vspace{-9mm}The sharp number of active orders\\in subtable extraction}
+\author{Supplement to \emph{Optimal subtables and the sharp constants for the extraction loss}}
+\date{December 2026}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+For a marginal with $M$ indexed rows, vary the R\'enyi order and count
+the distinct changes of the optimal subtable score line. The largest
+possible number is $K M+O(1)$ with $K=0.636343768709886\ldots$.
+Four positive multiplicities give the lower bound. For the upper bound
+we keep only the final five intervals between successive multiplicities.
+A convex recursion in the entropy of the smaller multiplicities controls
+their contribution and absorbs all earlier switches, including those
+above order one.
+\end{abstract}
+
+\section{The finite problem}
+
+Write the multiplicities in \emph{increasing} order
+$1\le c_1\le\cdots\le c_m$, with $T=\sum_i c_i$.
+A nonempty subtable is specified by integers $0\le d_i\le c_i$ with
+$T_d=\sum_i d_i>0$. Put
+\[
+ m_d=\frac1{T_d}\sum_i d_i\log d_i,\qquad
+ Q_q(d)=\log T_d+(q-1)m_d,\qquad q\ge0,
+\]
+using $0\log0=0$ and natural logarithms. Write $\V(c)$ for zero
+together with the positive orders at which two maximizing lines
+$Q_q(d)$ of different slopes meet. Each such order counts once, even
+in a multiple tie. These are the orders needed to maximize the loss
+$\big(\log\sum_i c_i^q-\max_d Q_q(d)\big)/(1+q)$, as proved in the
+companion note. Here we count the active orders themselves.
+
+\begin{thm}\label{main}
+There is a constant $K$ with
+\[
+ 0.6363437687098862<K<0.6363437687098864
+\]
+such that, for integer $M\to\infty$,
+\[
+ \max_{T=M}|\V(c)|=K M+O(1),\qquad
+ \max_{T\le M}|\V(c)|=K M+O(1).
+\]
+In fact $|\V(c)|\le K T+1683$ for every table. The lower bound holds
+with exactly four symbols and every sufficiently large prescribed $T$.
+\end{thm}
+
+For completeness, we recall the finite reduction. Given $d$ let
+$h_d(n)=n[1+(q-1)(\log n-m_d)]$ with $h_d(0)=0$.
+If changing one count does not decrease its $h_d$, the resulting
+vector $e$ has $\sum_i h_d(e_i)\ge T_d$, so it is nonempty and
+\[
+ Q_q(e)-Q_q(d)\ge\log(T_e/T_d)+T_d/T_e-1>0
+\]
+whenever the count really changes. Hence at a maximum each count
+uniquely maximizes $h_d$ in its own integer interval. For $q\le1$,
+concavity shows that any common maximizing integer on $[0,c_m]$
+gives all these choices by clipping to $c_i$. For $q>1$, the
+increase of $h_d(n)/n$ for positive $n$ gives a complete upper
+level set of the $c_i$.
+
+Thus below one all maximizers are $d_i=\min(c_i,k)$, with
+$1\le k\le c_m$. Above one they retain whole groups of equal multiplicity.
+At one the full table is uniquely optimal. Let $N_-$ count the distinct
+integers $k$ occurring at some $0<q<1$, and let $D$ be the number of
+distinct $c_i$. Then
+\begin{equation}\label{switchcount}
+                    |\V(c)|\le 1+N_-+D .
+\end{equation}
+Indeed the slope assigned to a positive switch by choosing the largest
+maximizing slope strictly increases from one switch to the next.
+This follows by adding the two optimality inequalities at distinct
+orders. At most $D$ upper level sets are nonempty.
+
+\section{Where an integer cap can be optimal}
+
+For a prefix of $j<m$ multiplicities put
+\[
+ A=\sum_{i\le j}c_i,\qquad
+ h=-\sum_{i\le j}\frac{c_i}{A}\log\frac{c_i}{A},\qquad
+ p=\frac{c_j}A,\qquad r=m-j .
+\]
+Here $p$ is the largest normalized weight, so $h\ge-\log p$.
+On the interval $c_j<k<c_{j+1}$ let $k$ vary continuously, and put
+$x=k/A$. Differentiating the score of the clipped vector gives
+\begin{equation}\label{turn}
+ \frac{\dd Q_q}{\dd k}=
+ \frac{r(1-q)}{A+rk}
+ \left(\frac{q}{1-q}-f(x)\right),
+ \qquad f(x)=\frac{\log x+h}{1+rx}.
+\end{equation}
+The function $f$ increases up to $z_r(h)$ and then decreases, where
+$z_r(h)$ is the unique positive root of
+\begin{equation}\label{z}
+                   \log z+h=1+\frac1{rz}.
+\end{equation}
+We call
+\begin{equation}\label{length}
+             A\big(\min(c_{j+1}/A,z_r(h))-p\big)_+
+\end{equation}
+the usable length of this interval. Equal neighboring counts give zero.
+
+\begin{lem}\label{integer}
+The number of active integers $k$ in $(c_j,c_{j+1}]$ below order
+one is at most its usable length plus two.
+\end{lem}
+\begin{proof}
+An interior integer maximizer beats or ties its neighbors. By the
+mean value theorem the derivative is nonnegative somewhere in
+$(k-1,k)$ and nonpositive somewhere in $(k,k+1)$. Thus $f$ cannot
+be strictly decreasing throughout those intervals. In particular
+$k-1<A z_r(h)$. Counting the integers under this bound costs at
+most one beyond the usable length, and the right endpoint costs one.
+\end{proof}
+
+Adding a new multiplicity $Ax$ updates the entropy to
+\[
+ H(h,x)=\log(1+x)+\frac{h-x\log x}{1+x}.
+\]
+For $r\ge2$ write $H_r(h)=H(h,z_r(h))$. Define $K$ as follows.
+Start with one count of size one. For $r=3,2,1$, append the count
+$A z_r(h)$ using the current mass and entropy. The resulting real
+counts, rounded here for display, are
+\[
+       1,\qquad 3.03395649,\qquad 8.04755748,\qquad 23.89068407 .
+\]
+Define $K$ to be the difference between the last and first counts
+divided by the total. Section~\ref{bounds} certifies the numerical bounds.
+
+\section{A convex recursion}
+
+Define functions for $h\ge0$ by
+\begin{equation}\label{phi}
+ \Phi_1(h)=\big((1-K)z_1(h)-K\big)_+,\qquad
+ \Phi_r(h)=(1+z_r(h))\,\Phi_{r-1}(H_r(h))\quad (2\le r\le5).
+\end{equation}
+
+\begin{lem}\label{potential}
+The functions $\Phi_r$ are nonnegative, nonincreasing and convex.
+They satisfy
+\[
+ \Phi_r(0)\le1,\qquad \Phi_r(h)=0\quad(h\ge1.02),\qquad
+ \Phi_5\equiv0 .
+\]
+\end{lem}
+\begin{proof}
+Writing $z=z_r(h)$, implicit differentiation gives
+\[
+ z'=-\frac{rz^2}{1+rz}<0,\qquad z''>0,\qquad
+ H_r'=\frac{1+2z}{(1+z)^2}>0,\qquad
+ 2z'H_r'+(1+z)H_r''=\frac{2z'}{1+z}<0 .
+\]
+The first step follows by taking the positive part of a convex
+decreasing function. In the induction put $\phi=\Phi_{r-1}$.
+The second derivative of $(1+z)\phi(H_r)$ is
+\[
+ z''\phi + \big(2z'H_r'+(1+z)H_r''\big)\phi'
+       +(1+z)(H_r')^2\phi''\ge0
+\]
+on the smooth pieces. At a corner the derivative jumps upwards,
+since the argument $H_r$ increases. Monotonicity is immediate from
+the product of nonnegative nonincreasing functions.
+
+At $h=1.02$ the first function vanishes by \eqref{z} and the bounds
+in Section~\ref{bounds}. For $r\ge2$,
+$e^{-1.02}<z_r(1.02)\le z_2(1.02)<1.5$ and
+$H_x=-(\log x+h)/(1+x)^2$, so
+$H_r(1.02)\ge H(1.02,1.5)>1.02$. This propagates vanishing.
+Also $H_2(H_3(H_4(H_5(0))))>1.10$, so $\Phi_5(0)=0$.
+
+For the remaining endpoint bounds start with $h=0$, $d=1$.
+For $i=r,r-1,\ldots,2$ replace
+$(h,d)$ by $(H_i(h),d/(1+z_i(h)))$, using the old $h$ in both
+coordinates. Write
+\[
+                  K_r=\frac{z_1(h)-d}{1+z_1(h)}
+\]
+at the end of this recursion. Unwinding \eqref{phi} gives
+$\Phi_r(0)=((1-K)z_1(h)-K)_+/d$. Thus $\Phi_r(0)\le1$ is
+equivalent to $K_r\le K$. By definition $K_3=K$, since $d$ records
+the initial mass divided by the current mass. The other inequalities
+are strict by the bounds in Section~\ref{bounds}.
+\end{proof}
+
+Let $L$ be the usable length accumulated through the current largest
+count $Ap$. We permit an initial overestimate $L\le Ap$. Set
+\[
+             d=p-L/A,\qquad \Delta=A\big(d-\Phi_r(h)\big).
+\]
+If the next count is $Ax$, $x\ge p$, update $L$ by adding
+\eqref{length}. The new values are
+\begin{equation}\label{update}
+ A'=A(1+x),\quad p'=\frac{x}{1+x},\quad h'=H(h,x),\qquad
+ d'=\frac{d+(x-\max(p,z_r(h)))_+}{1+x}.
+\end{equation}
+
+\begin{lem}\label{step}
+Suppose $2\le r\le5$. Under \eqref{update} the new
+$\Delta'=A'(d'-\Phi_{r-1}(h'))$ satisfies $\Delta'\ge\Delta$.
+If $x\ge\max(1,z_r(h))+0.1$, then
+$\Delta'\ge\Delta+0.0003 A$.
+\end{lem}
+\begin{proof}
+Put $z=z_r(h)$, $u=\max(1,z)$, $\phi=\Phi_{r-1}$ and
+\[
+                        F(x)=(1+x)\phi(H(h,x)).
+\]
+We have $F(u)\le\Phi_r(h)$. For $z\ge1$ this is equality. Otherwise
+$h>1+1/r$, whence $H(h,1)=\log2+h/2>1.02$ and $F(1)=0$.
+For $x\ge p$, $H_x\le0$ because $h\ge-\log p$. Thus $F$ increases
+weakly on this range. It is convex as well: on smooth pieces
+\[
+       F''(x)=-\frac{\phi'(H(h,x))}{x(1+x)}
+                    +(1+x)H_x^2\phi''(H(h,x))\ge0 ,
+\]
+and the derivative jumps upwards at any corner. This also follows
+from the concavity of binary entropy in $1/(1+x)$.
+
+For $x\ge100$, convexity and the endpoint values of $\phi$ give
+\[
+ F(x)\le\left(1+x-\frac{(1+x)H(h,x)}{1.02}\right)_+
+       \le\left(1+x-\frac{\log(1+x)}{1.02}\right)_+
+       \le x-u-0.3 .
+\]
+Here $u\le z_2(0)<3.2$ and $\log101/1.02>4.5$. On $[u,100]$
+the chord from $u$ to $100$ now gives
+\[
+                  F(x)\le\Phi_r(h)+(1-0.003)(x-u).
+\]
+For $p\le x\le u$ use $F(x)\le F(u)$. In all cases
+$F(x)\le\Phi_r(h)+(x-u)_+$ with the stated saving for $x\ge u+0.1$.
+Since $u\ge\max(p,z)$, substitution in \eqref{update} proves the lemma.
+\end{proof}
+
+\section{The uniform upper bound}
+
+When one count $Ax$ remains, let $L_{\rm end}$ include its interval.
+If $z=z_1(h)\ge p$, then
+\[
+ K T-L_{\rm end}
+   =A\{K(1+x)-\min(x,z)+d\}
+   \ge A\{K-(1-K)z+d\}\ge\Delta .
+\]
+For $z<p$ the interval adds nothing and the corresponding bound is
+$A\{K(1+x)-p+d\}\ge A(2K-1+d)\ge\Delta$.
+
+For $2\le m\le5$ start with $j=1$, $L=0$, $d=1$.
+Lemma~\ref{potential} gives $\Delta\ge0$, so $L_{\rm end}\le KT$
+after repeated applications of Lemma~\ref{step}. The only possible
+positive-order cap with $k\le c_1$ is $c_1$, since the score on this
+range is $\log m+q\log k$. Lemma~\ref{integer} and
+\eqref{switchcount} now give $|\V(c)|\le KT+15$. For one symbol
+the only vertex is zero.
+
+When $m\ge6$, start with the first $m-5$ counts of total mass $A_0$.
+Use their largest count as the initial $L$. This bounds all earlier
+integer caps, without a per-interval rounding error. Here $d=0$ and
+$\Phi_5=0$, so $\Delta=0$. We claim the stronger bound
+\begin{equation}\label{saving}
+                       K T-L_{\rm end}\ge0.0003 A_0 .
+\end{equation}
+It follows at once if any of the four updates in Lemma~\ref{step}
+gains the extra term. Otherwise at each such update $x\le u+0.1$.
+The resulting $H(h,x)$ is bounded below by $H(h,u+0.1)$. The latter
+is increasing in $h$, since $u$ is nonincreasing, $H$ increases in
+its first variable and decreases in its second for arguments at least one.
+Starting at $h=0$ in this lower recursion for $r=5,4,3,2$ gives a final
+entropy above $1.06$. In this case $K-(1-K)z_1(h)>0.01$ and
+$2K-1>0.01$. Since $d\ge0$, the last-interval bounds prove
+\eqref{saving} again.
+
+The first $m-5$ counts use at most $\sqrt{2A_0}$ distinct positive
+integers. The last five add at most five. Applying Lemma~\ref{integer}
+only to the last five intervals gives
+\[
+ |\V(c)|\le KT+16+\sqrt{2A_0}-0.0003 A_0
+           \le KT+16+\frac1{2(0.0003)}<KT+1683 .
+\]
+This saving absorbs all the upper level sets, including those with small
+multiplicity in a long initial portion of the table.
+
+\section{Four symbols attain the coefficient}
+
+In the defining four-count construction replace every ratio $z_r(h)$
+by $z_r(h)-\delta$ for small $\delta>0$. The counts are strictly
+increasing. With $\delta=0$, each of the three intervals in
+\eqref{turn} ends exactly at its turning point. With $\delta>0$ all
+three end strictly before it. The expressions $f$ agree at a breakpoint:
+in the original variables they equal
+$\log k-m_{(\min(c_i,k))_i}$. Thus their concatenation is continuous
+and strictly increasing on $[c_1,c_4]$.
+
+To prescribe the integer total $M$, take $\delta=B/M$, with a fixed
+sufficiently large $B$, and scale the real vector to sum to $M$.
+Round the entries down and distribute the fewer than four remaining
+units, at most one per entry. Before rounding, at each step the slack
+$Az_r(h)-c_{j+1}$ equals $AB/M$, which is at least a fixed positive
+multiple of $B$. The slack functions are smooth and homogeneous of
+degree one near the ray of the unperturbed positive vector. Their
+gradients are therefore uniformly bounded on a small conical
+neighborhood. Rounding costs a bounded amount independent of $B$ for
+all sufficiently large $M$. Choose $B$ to preserve positive slack.
+Smooth dependence of the normalized vector on $\delta$ gives
+\[
+                             c_4-c_1=KM+O(1).
+\]
+
+Now every integer $c_1<k<c_4$ is uniquely optimal at some order
+$0<q<1$: take $q/(1-q)=f(k/A)$ in the relevant interval, using the
+common value at a breakpoint. Formula~\eqref{turn} makes the continuous
+score increase up to $k$ and decrease thereafter, even across the
+breakpoints. Below $c_1$ the score increases for $q>0$.
+The cap $c_1$ wins for sufficiently small positive $q$, since at zero
+it has strictly higher entropy than all larger caps. The full table
+wins just below one. By finiteness each of these unique optima holds
+on an open interval. Between successive different optima there must
+be a switch of distinct slopes. Hence there are at least $c_4-c_1$
+positive switches, proving Theorem~\ref{main}.
+
+\section{Numerical bounds with explicit remainders}\label{bounds}
+
+For ease of checking we give intervals wider than needed. The column
+headed by $h$ is the entropy just before adding the final count in the
+definition of $K_r$.
+\[
+\begin{array}{c|cc}
+ r&h& K_r\\\hline
+ 1&0 &(0.56437,0.56438)\\
+ 2&(0.55013,0.55014)&(0.63391,0.63392)\\
+ 3&(0.82388,0.82389)&(0.6363437687098862,0.6363437687098864)\\
+ 4&(0.99272,0.99273)&(0.62684,0.62685)\\
+ 5&(1.10854,1.10855)&(0.61622,0.61623)
+\end{array}
+\]
+The lower entropy recursion in the proof of \eqref{saving} gives
+successive values in
+\[
+ (0.56154,0.56155),\quad(0.84017,0.84018),\quad
+ (0.99495,0.99496),\quad(1.06500,1.06501).
+\]
+The auxiliary inequalities use $z_2(0)<3.2$, $z_2(1.02)<1.5$,
+$z_1(1.02)<1.741$, $z_1(1.06)<1.70$ and $H(1.02,1.5)>1.02$.
+
+Here is one rational verification procedure. Reduce logarithms to
+$1\le y\le2$ by powers of two and reciprocals. With
+$u=(y-1)/(y+1)$, use
+\[
+ 0\le \log y-2\sum_{j=0}^{39}\frac{u^{2j+1}}{2j+1}
+       \le\frac{2u^{81}}{81(1-u^2)} .
+\]
+To enclose $z_r(h)$, test opposite signs of the increasing residual
+in \eqref{z} on rational endpoints, using the upper entropy bound for
+the lower endpoint and conversely. In the recursions displayed here
+the added ratios exceed one, so $H$ is increasing in $h$ and decreasing
+in the ratio. The accompanying script
+\texttt{check\_active\_constants.py} implements these tests, with
+outward rounding of logarithms to multiples of $10^{-32}$.
+Its preliminary numerical root guesses are used only to propose
+rational endpoints.
+\end{document}

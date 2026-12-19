@@ -1,2 +1,3 @@
 import CoordinateLaws.Realization
 import CoordinateLaws.OptimalRows
+import CoordinateLaws.OrderExtrema
