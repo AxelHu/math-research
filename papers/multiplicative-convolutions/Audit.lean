@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 589 do throwError "unexpected count: {m}"
+  unless m == 615 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -652,3 +652,29 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.SphericalNullCone.ray_continuous
 #print axioms MultiplicativeConvolutions.SphericalChartMeasure.slope_surface_null
 #print axioms MultiplicativeConvolutions.OriginalRadialDirection.every_center_surface
+#print axioms MultiplicativeConvolutions.WeightedCriterion.full_on_codim_one
+#print axioms MultiplicativeConvolutions.ContinuousEntropyMixture.product_entropy_mixture
+#print axioms MultiplicativeConvolutions.IndependentProjectedGrid.independent_translation
+#print axioms MultiplicativeConvolutions.CalendarSubtypeProducts.obsEntropy_map
+#print axioms MultiplicativeConvolutions.ArmReadoutSplitting.radius_mul
+#print axioms MultiplicativeConvolutions.CalendarProjectionLower.cal_lower
+#print axioms MultiplicativeConvolutions.CalendarProjectedAverage.average_lower
+#print axioms MultiplicativeConvolutions.ProjectedStationaryLower.stationary_lower
+#print axioms MultiplicativeConvolutions.ProjectedColumnRank.independent_part
+#print axioms MultiplicativeConvolutions.WeightedProjectedRate.weighted_projected_rate
+#print axioms MultiplicativeConvolutions.UniformEntropyCertificate.local_lower
+#print axioms MultiplicativeConvolutions.LocalNaturalEntropy.lower_near
+#print axioms MultiplicativeConvolutions.CompactWitnessDichotomy.separate
+#print axioms MultiplicativeConvolutions.OriginalCompactTests.original_compact_tests
+#print axioms MultiplicativeConvolutions.WeightedTubeExclusion.excludes_family
+#print axioms MultiplicativeConvolutions.WeightedFailureNull.compact_weighted_failure_null
+#print axioms MultiplicativeConvolutions.CompactReadoutBudget.compact_budget
+#print axioms MultiplicativeConvolutions.ProjectionWitnessFamilies.split
+#print axioms MultiplicativeConvolutions.WeightedCompactTypical.compact_weighted_readout
+#print axioms MultiplicativeConvolutions.WeightedTypicalDifferential.typical_weighted
+#print axioms MultiplicativeConvolutions.WeightedRankEndpoints.perpendicular
+#print axioms MultiplicativeConvolutions.GenuineWeightedBlocks.genuine_weighted
+#print axioms MultiplicativeConvolutions.WeightedNeighborhood.weighted_neighborhood
+#print axioms MultiplicativeConvolutions.WeightedGlobalAssembly.weighted_main
+#print axioms MultiplicativeConvolutions.OriginalWeightedCriterion.original_weighted_criterion
+#print axioms MultiplicativeConvolutions.BareWeightedCriterion.bare_weighted
