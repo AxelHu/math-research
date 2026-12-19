@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 453 do throwError "unexpected count: {m}"
+  unless m == 475 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -516,3 +516,25 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.WordTailError.wordTail_negligible
 #print axioms MultiplicativeConvolutions.IntrinsicDimensionUpper.intrinsic_le_target_dimension
 #print axioms MultiplicativeConvolutions.EntropyForcesHighTube.entropy_forces_high_tube
+#print axioms MultiplicativeConvolutions.RestrictionMinors.rank_le_iff_minors_zero
+#print axioms MultiplicativeConvolutions.SeparatedAnalyticTests.prods
+#print axioms MultiplicativeConvolutions.CompactSeparatedSublevel.sublevel_of_separated
+#print axioms MultiplicativeConvolutions.AnalyticRestrictionTest.separated_restriction
+#print axioms MultiplicativeConvolutions.EuclideanRankTest.opTest_lipschitz
+#print axioms MultiplicativeConvolutions.TubeRankStability.uniform_test_small
+#print axioms MultiplicativeConvolutions.AnalyticTubeRates.eventual_uniform_exclusion
+#print axioms MultiplicativeConvolutions.CommonAnalyticScale.common_scale
+#print axioms MultiplicativeConvolutions.AnalyticHighPlaneSublevel.high_plane_sublevel
+#print axioms MultiplicativeConvolutions.IncidenceTubeMeasure.no_high_tube
+#print axioms MultiplicativeConvolutions.SublevelEntropyContradiction.compact_failure_null
+#print axioms MultiplicativeConvolutions.SublevelZeroRank.bad_rank_null
+#print axioms MultiplicativeConvolutions.CompactSubtypeTransfer.open_null_of_compact_null
+#print axioms MultiplicativeConvolutions.CompactTypicalReadout.compact_typical_readout
+#print axioms MultiplicativeConvolutions.RelabelOriginalCoding.relabel_pushforwards
+#print axioms MultiplicativeConvolutions.PadOriginalAlphabets.source_laws
+#print axioms MultiplicativeConvolutions.OriginalHighPlaneSublevel.original_high_plane_sublevel
+#print axioms MultiplicativeConvolutions.AnalyticActualDifferential.actual_analytic_entries
+#print axioms MultiplicativeConvolutions.OriginalCenteredSupport.centered_infinite
+#print axioms MultiplicativeConvolutions.OriginalSourceSupport.centered_infinite_of_original
+#print axioms MultiplicativeConvolutions.SourceClockBounds.bounds
+#print axioms MultiplicativeConvolutions.OriginalTypicalDifferential.typical_differential

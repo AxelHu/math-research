@@ -1,6 +1,10 @@
 <!-- 162 geometry -->
 # Absolute continuity of arithmetic products of self-similar measures
 
+## Current verified endpoint (typical differentials)
+
+The full Section 4 proposition is proved in [OriginalTypicalDifferential.lean](../../formal/MultiplicativeConvolutions/OriginalTypicalDifferential.lean), theorem `typical_differential`. It concerns the actual derivative at almost every input of the original independent product. The hypotheses do not assume an incidence or a power-sublevel certificate. **The full paper is not end-to-end yet.** The main open assembly steps are the Section 5 identity entropy loss for the canonical blocks, and deriving then summing all Section 6 localized band bounds from the original assumptions. Older paragraphs below record earlier checkpoints, not the current endpoint.
+
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/MultiplicativeConvolutions.lean) · [Audit](Audit.lean)
 
 Let $X_1,\ldots,X_k$ be independent random variables with real
@@ -537,3 +541,5 @@ argument bounding the tube dimension and the entire typical-differential
 proposition are not claimed here.
 
 Recover all physical affine coordinates from an orthogonal complement label and the dim(U) genuine coordinates along U, with bounded local grid ambiguity. This costs at most dim(U)*n+O(1), uniformly on U and its dimension, after integrating over original states and calendars. The bad-word entropy cost is o(n). Combined with the true identity rate, a positive failure incidence therefore forces, at every large n, a qualifying plane with dimension strictly greater than the selected l. The natural rate of any observation is bounded above by its output dimension. This closes the entropy side, but does not by itself exclude the large planes or prove the entire typical-differential proposition.
+
+**Full Section 4 typical-differential proposition.** For a product of independent non-point finite self-similar sources (different alphabets are allowed) and a possibly different revealed-label model, on a connected open domain with the paper's maximal-rank condition on every linear subspace, D(id)>r implies D(dF_x)=r for almost every original input x in that domain. The parameter field is the true analytic Frechet derivative. No full-rank-almost-everywhere, choice of incidence, tube, analytic power-sublevel or exceptional-set certificate is an input. An actual sum of squares of all rank-detecting minors is uniformly Lipschitz on bounded operator balls; the compact family of high-dimensional orthogonal projections gives uniform power sublevels for the original product measure. The exact marginal of the incidence transfers these bounds, excluding the high-dimensional tubes forced by entropy. Compact exhaustion does not assume measurability of the failure set; full rank a.e. and the intrinsic upper bound are derived. Independently weighted source alphabets are padded without changing either coding law. The infinite-support property is deduced from positive probabilities, strict similarities and non-pointness. This is a section-level theorem, not the paper's absolute-continuity or L^(1+eta)-density theorem. The block entropy-preservation and final localized band assembly still need to be connected.
