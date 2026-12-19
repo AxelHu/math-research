@@ -36,6 +36,12 @@ about the full higher-order spectrum or every slice.
 
 ## Verification
 
+The analytic sublevel lemma and its simultaneous restricted-rank
+consequence have an [independent statement check](SublevelStatement.lean)
+and a [proof by one-factor derivatives](SublevelProof.md). These results
+start with the finite systems themselves and their product law. The proof
+reuses the exact-overlaps dependency locked in the Lake manifest.
+
 **Selected parts only.** Lean verifies the polynomial splitting of
 invariant subspaces, posterior and label estimates, affine probe and
 terminal tests, rank transfer, the connector and bridge identities,
@@ -65,6 +71,7 @@ From the repository root:
 
 ```sh
 lake build ResonantClocks
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/SublevelStatement.lean
 lake env leanchecker --fresh ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/Audit.lean
 ```
