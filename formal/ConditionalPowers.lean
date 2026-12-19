@@ -191,6 +191,8 @@ import ConditionalPowers.StoppedCutoffs
 import ConditionalPowers.PrefactorBallBounds
 import ConditionalPowers.OriginalTransferFull
 import ConditionalPowers.OriginalMixtureDecay
+import ConditionalPowers.CompactPhysicalBand
+import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
 import ConditionalPowers.StoppedFloorCells
