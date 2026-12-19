@@ -234,6 +234,7 @@ import ConditionalPowers.OriginalGeometricGraph
 import ConditionalPowers.OriginalStarEndpoint
 import ConditionalPowers.OriginalAnalyticNormInput
 import ConditionalPowers.OriginalPhysicalLengthStar
+import ConditionalPowers.OriginalSharpPaper
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
