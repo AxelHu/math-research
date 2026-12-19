@@ -250,5 +250,10 @@ import ConditionalPowers.OriginalGeometricGraph
 import ConditionalPowers.OriginalStarEndpoint
 import ConditionalPowers.OriginalAnalyticNormInput
 import ConditionalPowers.OriginalPhysicalLengthStar
+import ConditionalPowers.OriginalSharpPaper
+import ConditionalPowers.SharpExceptionEquality
+import ConditionalPowers.SharpExactExamples
+import ConditionalPowers.SharpStarSingular
+import ConditionalPowers.GPSharpness
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/

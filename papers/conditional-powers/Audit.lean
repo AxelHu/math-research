@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 614 do throwError "unexpected count: {m}"
+  unless m == 662 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -552,3 +552,28 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalLengthStarRule.motion
 #print axioms ConditionalPowers.OriginalLengthStarLaw.law
 #print axioms ConditionalPowers.OriginalPhysicalLengthStar.pieces
+
+#print axioms ConditionalPowers.OriginalSharpModel.dimension
+#print axioms ConditionalPowers.OriginalSharpPlaneObstruction.bad
+#print axioms ConditionalPowers.OriginalCantorExample.realize
+#print axioms ConditionalPowers.OriginalSharpIntervalLaw.uniform_split
+#print axioms ConditionalPowers.OriginalSharpProductSource.noninteger
+#print axioms ConditionalPowers.OriginalSharpIndices.noninteger
+#print axioms ConditionalPowers.OriginalSharpInteger.from_scalar
+#print axioms ConditionalPowers.OriginalSharpGP.concrete
+#print axioms ConditionalPowers.OriginalGPDarkLaw.bounds
+#print axioms ConditionalPowers.OriginalGPDarkLaw.source
+#print axioms ConditionalPowers.OriginalGPRotations.trivial
+#print axioms ConditionalPowers.OriginalSharpPaper.line
+#print axioms ConditionalPowers.OriginalSharpPaper.projection
+#print axioms ConditionalPowers.OriginalSharpPaper.star
+
+#print axioms ConditionalPowers.SharpExceptionEquality.exact_locus
+#print axioms ConditionalPowers.SharpExactExamples.noninteger
+#print axioms ConditionalPowers.SharpExactExamples.projection
+#print axioms ConditionalPowers.SharpStarSingular.endpoint
+#print axioms ConditionalPowers.GPAllDirections.line
+#print axioms ConditionalPowers.GPSharpness.projection
+#print axioms ConditionalPowers.GPSharpness.dim
+#print axioms ConditionalPowers.GPSharpness.residual
+#print axioms ConditionalPowers.GPSharpness.singular
