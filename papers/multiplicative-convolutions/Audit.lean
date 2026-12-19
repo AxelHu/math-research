@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 517 do throwError "unexpected count: {m}"
+  unless m == 523 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -580,3 +580,9 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CanonicalSpareDecay.block_annular
 #print axioms MultiplicativeConvolutions.PolylogStateLoss.power_price
 #print axioms MultiplicativeConvolutions.ActualCylinderFourierException.conditioned_fourier_power
+#print axioms MultiplicativeConvolutions.BandLpInterpolation.geometric
+#print axioms MultiplicativeConvolutions.CommonLpBandLimit.test_limit
+#print axioms MultiplicativeConvolutions.DyadicRealTests.bounded_real_test
+#print axioms MultiplicativeConvolutions.LpDensityIdentification.identify
+#print axioms MultiplicativeConvolutions.GeometricBandSummability.summable_masses
+#print axioms MultiplicativeConvolutions.DyadicDensityGain.actual_density_of_band_power
