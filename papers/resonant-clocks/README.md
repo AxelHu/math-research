@@ -48,6 +48,13 @@ price proposition. [Direct statements](ClassStatement.lean) use the
 product of the invariant subspaces. The class rate limits and the linear
 dimension formulas used in the proof are stated explicitly as inputs.
 
+The [least-kernel criterion](CanonicalKernels.md) describes all analytic
+observations that can be added without increasing the image dimension.
+One kernel works for every additional map. The criterion for strictness
+in the linear case uses only tests of cost below their codimension.
+[Statement checks](CanonicalStatement.lean) specify the dimension and
+entropy formulas needed for these deductions.
+
 **Selected parts only.** Lean verifies the polynomial splitting of
 invariant subspaces, posterior and label estimates, affine probe and
 terminal tests, rank transfer, the connector and bridge identities,
@@ -79,6 +86,7 @@ From the repository root:
 lake build ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/SublevelStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/ClassStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/CanonicalStatement.lean
 lake env leanchecker --fresh ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/Audit.lean
 ```
