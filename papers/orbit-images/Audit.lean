@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 4 do throwError "unexpected count: {m}"
+  unless m == 6 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -53,3 +53,6 @@ run_cmd do
 #print axioms OrbitImages.Specializes.spectrum
 #print axioms OrbitImages.Specializes.sublevel
 #print axioms OrbitImages.polynomial_conclusions
+
+#print axioms OrbitImages.FiniteOrbits.finite_orbit_iff_component_fixes_compact
+#print axioms OrbitImages.ConnectedRank.flags_iff_rank
