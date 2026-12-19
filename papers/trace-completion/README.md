@@ -1,7 +1,7 @@
 <!-- 149 algebra -->
 # Completing a restricted quadratic form to a nonsingular bilinear map
 
-[Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/TraceCompletion.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
+[Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/TraceCompletion.lean) · [Statements](Statement.lean) · [Coordinates](CoordinateStatement.lean) · [Audit](Audit.lean)
 
 Let $H$ be the trace-zero hyperplane in $M=\mathbb F_{q^{m+1}}$ over
 $F=\mathbb F_q$. A symmetric bilinear map on $H^2$ with prescribed
@@ -33,11 +33,14 @@ kernel count, and the resulting full-graph obstruction.
 [CoordinateWidth](../../formal/TraceCompletion/CoordinateWidth.lean)
 proves the dimension lower bound by opposite-axis restriction and
 checks the upper construction directly for the two stated coordinates.
-For that formula the sufficient condition is that $-\kappa$ is
-nonsquare, as the extra coordinates come from $\sqrt{-\kappa}$.
-The Lean module includes the pair-sum collision when $-\kappa$ is
-square. The sign note concerns only the explicit upper construction;
-see the internal review issue for a trace-zero example.
+In odd characteristic, the graph on $H^2$ of
+$(x,y)\mapsto(x^2-\kappa y^2,2xy)$ is Sidon **if and only if**
+$-\kappa$ is nonsquare in $M$. If $t^2=-\kappa$, the two linear
+constraints $\operatorname{Tr}(y)=\operatorname{Tr}(ty)=0$ have a
+nonzero solution as soon as $[M:F]>2$. The vectors $(ty,y)$ and
+$(-ty,y)$ then give a pair-sum collision in $H^2$.
+[The independent statement](CoordinateStatement.lean) specializes
+the general linear-functional proof to the field trace.
 
 The geometry of the axis strata, the rank arguments, descent and
 point estimates, the classification input and its reduction to the

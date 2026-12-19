@@ -57,3 +57,6 @@ run_cmd do
 #print axioms TraceCompletion.CoordinateWidth.displayedMapWidth
 #print axioms TraceCompletion.CoordinateWidth.quadraticGraphSidon
 #print axioms TraceCompletion.CoordinateWidth.signCollision
+
+#print axioms TraceCompletion.CoordinateWidth.commonZero
+#print axioms TraceCompletion.CoordinateWidth.hyperplaneSidon_iff

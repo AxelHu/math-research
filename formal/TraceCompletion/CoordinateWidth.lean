@@ -143,4 +143,46 @@ theorem signCollision (κ t y : M) (ht : t^2= -κ) (hy : y≠0) :
     exact hy (congrArg Prod.snd eq.1.symm)
 
 end Upper
+section Hyperplane
+
+variable {F M : Type*} [Field F] [Field M] [Algebra F M]
+
+/-- Two scalar linear constraints leave a nonzero common solution when
+the ambient dimension exceeds two. No separability hypothesis is used. -/
+theorem commonZero (f g : M →ₗ[F] F) (dim : 2 < Module.finrank F M) :
+    ∃ y : M, y ≠ 0 ∧ f y = 0 ∧ g y = 0 := by
+  by_contra h
+  have inj : Function.Injective (f.prod g) := by
+    intro y z eq
+    have diff : (f.prod g) (y - z) = 0 := by rw [map_sub, eq, sub_self]
+    by_contra ne
+    exact h ⟨y - z, sub_ne_zero.mpr ne, congrArg Prod.fst diff, congrArg Prod.snd diff⟩
+  have bound := LinearMap.finrank_le_finrank_of_injective inj
+  exact dim.not_ge (by simpa [Module.finrank_prod] using bound)
+
+/-- On the square of a hyperplane of dimension at least two the
+quadratic graph is Sidon exactly for the nonsquare sign. The two
+equations in the converse are f(y) = f(t*y) = 0. -/
+theorem hyperplaneSidon_iff (f : M →ₗ[F] F) (κ : M)
+    (dim : 2 < Module.finrank F M) (two : (2 : M) ≠ 0) :
+    (∀ u v x y : M × M, u ∈ f.ker.prod f.ker → v ∈ f.ker.prod f.ker →
+      x ∈ f.ker.prod f.ker → y ∈ f.ker.prod f.ker → u + v = x + y →
+      squareCoordinates κ u + squareCoordinates κ v =
+        squareCoordinates κ x + squareCoordinates κ y →
+      (u = x ∧ v = y) ∨ (u = y ∧ v = x)) ↔ ∀ t : M, t ^ 2 ≠ -κ := by
+  constructor
+  · intro sidon t ht
+    obtain ⟨y, hy, fy, fty⟩ := commonZero f (f.comp (LinearMap.mulLeft F t)) dim
+    change f (t * y) = 0 at fty
+    let a : M × M := (t * y, y)
+    let b : M × M := (-(t * y), y)
+    let V := f.ker.prod f.ker
+    have ha : a ∈ V := Submodule.mem_prod.mpr ⟨fty, fy⟩
+    have hb : b ∈ V := Submodule.mem_prod.mpr ⟨f.ker.neg_mem fty, fy⟩
+    obtain ⟨hs, hq, h₁, h₂⟩ := signCollision κ t y ht hy
+    exact (sidon 0 (a + b) a b V.zero_mem (V.add_mem ha hb) ha hb hs hq).elim h₁ h₂
+  · intro ns u v x y _ _ _ _
+    exact quadraticGraphSidon κ ns two u v x y
+
+end Hyperplane
 end TraceCompletion.CoordinateWidth
