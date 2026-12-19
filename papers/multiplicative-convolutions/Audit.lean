@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 379 do throwError "unexpected count: {m}"
+  unless m == 393 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -442,3 +442,17 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.UniformAnnulusCover.strict_dyadic_annulus_cover
 #print axioms MultiplicativeConvolutions.StoppedWeightDisclosure.weight_from_counts
 #print axioms MultiplicativeConvolutions.StoppedWeightDisclosure.countCode_entropy_bound
+#print axioms MultiplicativeConvolutions.UncoveredGridPrediction.actual_parent_prediction
+#print axioms MultiplicativeConvolutions.DyadicShiftPermutation.bad_boundary_shifts
+#print axioms MultiplicativeConvolutions.SuccessiveBitMistakes.original_mistake_mass
+#print axioms MultiplicativeConvolutions.AffineFanoMistake.conditional_fano_affine
+#print axioms MultiplicativeConvolutions.FiniteReportEntropy.mass_sum
+#print axioms MultiplicativeConvolutions.ReportPredictionFano.report_prediction_cost
+#print axioms MultiplicativeConvolutions.DyadicChildBits.vector_child_fibers
+#print axioms MultiplicativeConvolutions.ActualTaggedChildEntropy.tagged_child_entropy
+#print axioms MultiplicativeConvolutions.OriginalSuccessiveBitIncrement.original_successive_bit_increment
+#print axioms MultiplicativeConvolutions.ReportRegularity.report_band
+#print axioms MultiplicativeConvolutions.OriginalTaggedReportMean.taggedAt_band
+#print axioms MultiplicativeConvolutions.AveragedTaggedIncrement.original_mean_increment
+#print axioms MultiplicativeConvolutions.RefinementParameters.exists_refinement_parameters
+#print axioms MultiplicativeConvolutions.VanishingRefinementCost.linear_depth_sublinear

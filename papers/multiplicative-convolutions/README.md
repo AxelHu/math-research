@@ -451,3 +451,15 @@ are decoded from a count vector of polynomial size, giving a logarithmic
 disclosure cost in total prefix length. Neither the successive-bit
 entropy estimate nor the extra-precision proposition or main theorem
 is asserted by this extension.
+
+For successive refinements, a retained representative of each parent
+cell and count code predicts the actual child away from that word's
+boundary. Doubling permutes the uniform odd-denominator grid shifts.
+The weighted prediction error is at most the matching-cover mass plus
+the dimension divided by the denominator; the conditional Fano bound
+therefore controls the actual one-step entropy increase. The estimate
+is proved for the (count, integer grid) reports and averaged over the
+initial state and calendar, not for an assumed predictor law. The
+telescope and the choice of shift/error parameters are checked as
+separate lemmas. This does not yet identify the final untagged entropy
+with the original extra-precision asymptotic.
