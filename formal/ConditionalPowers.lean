@@ -185,6 +185,7 @@ import ConditionalPowers.Offsets
 import ConditionalPowers.Backward
 import ConditionalPowers.Operator
 import ConditionalPowers.Windows
+import ConditionalPowers.OriginalParameterWindows
 import ConditionalPowers.Ranks
 import ConditionalPowers.Transverse
 import ConditionalPowers.Rows
