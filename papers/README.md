@@ -62,3 +62,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 167 | [Simultaneous tube estimates and the minimum Rényi spectrum](joint-cap/) | [PDF](joint-cap/paper.pdf) · [TeX](joint-cap/paper.tex) · [Lean](../formal/JointCap.lean) |
 | 168 | [Conditional convolution, projection exceptions and pinned graphs](conditional-powers/) | [PDF](conditional-powers/paper.pdf) · [TeX](conditional-powers/paper.tex) · [Lean](../formal/ConditionalPowers.lean) |
 | 170 | [Exceptional pins and polynomial observations](moving-exceptions/) | [PDF](moving-exceptions/paper.pdf) · [TeX](moving-exceptions/paper.tex) · [Lean](../formal/MovingExceptions.lean) |
+| 173 | [Low orders and the multifractal spectrum of real analytic images](analytic-spectrum/) | [PDF](analytic-spectrum/paper.pdf) · [TeX](analytic-spectrum/paper.tex) · [Lean](../formal/AnalyticSpectrum.lean) |
