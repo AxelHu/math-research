@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 628 do throwError "unexpected count: {m}"
+  unless m == 640 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -691,3 +691,15 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.OriginalFiniteCuts.positive_finite_cuts
 #print axioms MultiplicativeConvolutions.ExponentialTransport.map_exp_ac
 #print axioms MultiplicativeConvolutions.OriginalMonomialPositive.positive_monomial_cuts
+#print axioms MultiplicativeConvolutions.QuotientNullLift.singular_of_small_factor
+#print axioms MultiplicativeConvolutions.PopularEntropyCells.popular_bounds
+#print axioms MultiplicativeConvolutions.EntropyPopularEvents.popular_mass
+#print axioms MultiplicativeConvolutions.ScalarExactInputs.exact_dimension
+#print axioms MultiplicativeConvolutions.ProductExactSupports.full_product_support
+#print axioms MultiplicativeConvolutions.ExactCellDecay.escape
+#print axioms MultiplicativeConvolutions.LocalToLowerEntropy.local_le_lower
+#print axioms MultiplicativeConvolutions.SeparableCutQuotient.regular_survivor
+#print axioms MultiplicativeConvolutions.ReverseCutGeometry.reverse_geometry
+#print axioms MultiplicativeConvolutions.ReverseFiniteCuts.reverse_finite_cut
+#print axioms MultiplicativeConvolutions.ExponentialSingularity.map_exp_singular
+#print axioms MultiplicativeConvolutions.OriginalFiniteCutCorollary.monomial_both_cuts
