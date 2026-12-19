@@ -190,6 +190,11 @@ import ConditionalPowers.WholeCylinderDensity
 import ConditionalPowers.StoppedCutoffs
 import ConditionalPowers.PrefactorBallBounds
 import ConditionalPowers.OriginalTransferFull
+import ConditionalPowers.OriginalMixtureDecay
+import ConditionalPowers.OriginalStoppedAverage
+import ConditionalPowers.StrictNeighborhood
+import ConditionalPowers.StoppedFloorCells
+import ConditionalPowers.StoppedTailClipping
 import ConditionalPowers.Ranks
 import ConditionalPowers.Transverse
 import ConditionalPowers.Rows

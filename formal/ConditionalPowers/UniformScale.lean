@@ -4,6 +4,7 @@ import ConditionalPowers.ScaleConstants
 /-! Fixed constants in the joint band estimate, independently of
 the two measures and of the dyadic scale. -/
 noncomputable section
+universe uPrefix
 namespace ConditionalPowers.UniformScale
 
 open MeasureTheory Metric Set GaussianPairs PowerExpansion ActualSampling TargetBand
@@ -52,11 +53,11 @@ theorem joint_budgets_scale (V : Type*) [AddCommGroup V] [Module ℝ V]
 
 /-- The two coefficients are chosen from the fixed kernel and cap
 constants before any scale, law, support table or amplitude is supplied. -/
-theorem transverse_uniform_band (g : SchwartzMap V ℂ) (Q : ℝ) (hQ : 0<Q)
+theorem transverse_uniform_band_over_prefixes (g : SchwartzMap V ℂ) (Q : ℝ) (hQ : 0<Q)
     (r : ℝ≥0) (hr : 0<r)
     (hratio : Real.exp (-Real.pi^2*(r:ℝ)^2)*(2:ℝ)^Module.finrank ℝ V < 1)
     (A B : ℝ≥0∞) (hA₀ : A < ∞) (hB₀ : B < ∞) (k : ℕ) :
-    ∃ D T : ℝ≥0∞, D < ∞ ∧ T < ∞ ∧ ∀ (M : ℝ) (_ : 0<M) (α η : ℝ)
+    ∃ D T : ℝ≥0∞, D < ∞ ∧ T < ∞ ∧ ∀ (I : Type uPrefix) [Fintype I] (M : ℝ) (_ : 0<M) (α η : ℝ)
       (ω : Measure V) [IsFiniteMeasure ω] (_ : ω univ ≤ 1)
       (p : I → ℝ) (_ : ∀ i, 0≤p i) (_ : ∑ i,p i ≤ 1)
       (f : I → ℂ) (_ : ∀ i, ‖f i‖≤1) (Z : I → V) (n : ℕ)
@@ -98,7 +99,7 @@ theorem transverse_uniform_band (g : SchwartzMap V ℂ) (Q : ℝ) (hQ : 0<Q)
   refine ⟨D,T,ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.mul_lt_top ht hs),
     ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (RapidTail.tailBase_finite (V:=V)))),?_⟩
-  intro M hM α η ω _ hω1 p hp hp1 f hf Z n hg hA hB hω
+  intro I _ M hM α η ω _ hω1 p hp hp1 f hf Z n hg hA hB hω
   let ρ : ℝ≥0 := r/⟨M,hM.le⟩
   have hρ : 0<ρ := div_pos hr (by exact hM)
   have hE := target_power_fixed_envelope g ω hω1
@@ -122,6 +123,25 @@ theorem transverse_uniform_band (g : SchwartzMap V ℂ) (Q : ℝ) (hQ : 0<Q)
       mul_le_mul_right hTail _
     _ = _ := by dsimp [T]; ac_rfl
 
+/-- Specialization to one fixed finite prefix alphabet. -/
+theorem transverse_uniform_band (g : SchwartzMap V ℂ) (Q : ℝ) (hQ : 0<Q)
+    (r : ℝ≥0) (hr : 0<r)
+    (hratio : Real.exp (-Real.pi^2*(r:ℝ)^2)*(2:ℝ)^Module.finrank ℝ V < 1)
+    (A B : ℝ≥0∞) (hA₀ : A < ∞) (hB₀ : B < ∞) (k : ℕ) :
+    ∃ D T : ℝ≥0∞, D < ∞ ∧ T < ∞ ∧ ∀ (M : ℝ) (_ : 0<M) (α η : ℝ)
+      (ω : Measure V) [IsFiniteMeasure ω] (_ : ω univ ≤ 1)
+      (p : I → ℝ) (_ : ∀ i, 0≤p i) (_ : ∑ i,p i ≤ 1)
+      (f : I → ℂ) (_ : ∀ i, ‖f i‖≤1) (Z : I → V) (n : ℕ)
+      (_ : ∀ v : Fin n → I, 𝓕 (g : V → ℂ) (-powerPosition Z v)=1)
+      (_ : ∀ z, atomic (fun v : Fin n → I => ENNReal.ofReal (powerWeight p v))
+        (powerPosition Z) (closedBall z ((r:ℝ)/M)) ≤
+        A*ENNReal.ofReal (M^(-(Module.finrank ℝ V:ℝ)+η)))
+      (_ : ∀ y, ω (closedBall y 1) ≤ B*ENNReal.ofReal (M^(-α)))
+      (_ : ∀ᵐ x ∂ω, ‖x‖≤Q*M),
+      (∫⁻ ξ, ENNReal.ofReal (‖(∑ i, (p i:ℂ)*f i*wave ξ (Z i))^n‖^2) ∂ω) ≤
+        D*ENNReal.ofReal (M^(η-α)) + T*ENNReal.ofReal ((M^k)⁻¹) := by
+  obtain ⟨D,T,hD,hT,H⟩ := transverse_uniform_band_over_prefixes (V:=V) g Q hQ r hr hratio A B hA₀ hB₀ k
+  exact ⟨D,T,hD,hT,H I⟩
 
 /-- A fixed radius multiplier can always make the source shell
 ratio strictly smaller than one. -/

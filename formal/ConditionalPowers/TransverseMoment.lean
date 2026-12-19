@@ -5,6 +5,7 @@ import ConditionalPowers.BallCover
 and finite prefix laws. The source input here is the original cap at
 radius M⁻¹, not a cap at a larger Gaussian radius. -/
 noncomputable section
+universe uPrefix
 namespace ConditionalPowers.TransverseMoment
 
 open MeasureTheory Metric Set GaussianPairs PowerExpansion ActualSampling FourierSampling
@@ -63,9 +64,9 @@ theorem weighted_amplitude_eq (p : I → ℝ) (Z : I → V) (f : I → ℂ) (ξ 
 
 /-- High moment with uniform coefficients on a physical ball cap at
 radius M⁻¹ and with the target in its original unscaled coordinates. -/
-theorem transverse_high_moment (n : ℕ) (R Q : ℝ) (hR : 0≤R) (hQ : 0<Q)
+theorem transverse_high_moment_over_prefixes (n : ℕ) (R Q : ℝ) (hR : 0≤R) (hQ : 0<Q)
     (A B : ℝ≥0∞) (hAf : A<∞) (hBf : B<∞) (α η : ℝ) :
-    ∃ C : ℝ, 0<C ∧ ∀ (M : ℝ) (_ : 1≤M)
+    ∃ C : ℝ, 0<C ∧ ∀ (I : Type uPrefix) [Fintype I] (M : ℝ) (_ : 1≤M)
       (p : I → ℝ) (_ : ∀ i,0≤p i) (_ : ∑ i,p i≤1)
       (Z : I → V) (_ : ∀ i,‖Z i‖≤R)
       (ω : Measure V) [IsFiniteMeasure ω] (_ : ω univ≤1)
@@ -81,10 +82,10 @@ theorem transverse_high_moment (n : ℕ) (R Q : ℝ) (hR : 0≤R) (hQ : 0<Q)
   obtain ⟨g,hg⟩ := exists_cutoff_kernel (V:=V) (1+n*R) (by positivity)
   obtain ⟨k,hk⟩ := exists_nat_gt (α-η)
   obtain ⟨D,T,hD,hT,H⟩ :=
-    transverse_uniform_band (I:=I) g Q hQ r hr hratio A' B hA' hBf k
+    transverse_uniform_band_over_prefixes (V:=V) g Q hQ r hr hratio A' B hA' hBf k
   let C := D.toReal+T.toReal+1
   refine ⟨C,by positivity,?_⟩
-  intro M hM p hp hp1 Z hZ ω _ hω1 hωQ hA hB f hf
+  intro I _ M hM p hp hp1 Z hZ ω _ hω1 hωQ hA hB f hf
   have hMm : 0<M := by linarith
   let Ω := rescale M ω
   have hcont : Continuous (fun v : V => M • v) := continuous_const.smul continuous_id
@@ -96,7 +97,7 @@ theorem transverse_high_moment (n : ℕ) (R Q : ℝ) (hR : 0≤R) (hQ : 0<Q)
     rw [norm_neg]
     exact (support_power_position Z n hZ v).trans (by linarith)
   have hA₂ (z : V) := enlarge_physical_cap _ hMm r _ hA z
-  have hMom := H M hMm α η Ω hΩ1 p hp hp1 f hf Z n hG
+  have hMom := H I M hMm α η Ω hΩ1 p hp hp1 f hf Z n hG
     (fun z => (hA₂ z).trans_eq (by dsimp [A']; ac_rfl))
     (fun y => (rescale_ball ω hMm y).le.trans (hB _))
     (rescale_support ω hMm hωQ)
@@ -135,5 +136,21 @@ theorem transverse_high_moment (n : ℕ) (R Q : ℝ) (hR : 0≤R) (hQ : 0<Q)
       dsimp [C]
       linarith [mul_le_mul_of_nonneg_left hTail (ENNReal.toReal_nonneg (a:=T)),
         show 0≤M^(η-α) by positivity]
+
+/-- Specialization to one fixed finite prefix alphabet. -/
+theorem transverse_high_moment (n : ℕ) (R Q : ℝ) (hR : 0≤R) (hQ : 0<Q)
+    (A B : ℝ≥0∞) (hAf : A<∞) (hBf : B<∞) (α η : ℝ) :
+    ∃ C : ℝ, 0<C ∧ ∀ (M : ℝ) (_ : 1≤M)
+      (p : I → ℝ) (_ : ∀ i,0≤p i) (_ : ∑ i,p i≤1)
+      (Z : I → V) (_ : ∀ i,‖Z i‖≤R)
+      (ω : Measure V) [IsFiniteMeasure ω] (_ : ω univ≤1)
+      (_ : ∀ᵐ a ∂ω, ‖a‖≤Q)
+      (_ : ∀ z, atomic (fun v : Fin n → I => ENNReal.ofReal (powerWeight p v))
+        (powerPosition Z) (closedBall z M⁻¹) ≤ A*ENNReal.ofReal (M^(-(Module.finrank ℝ V:ℝ)+η)))
+      (_ : ∀ y, ω (closedBall y M⁻¹) ≤ B*ENNReal.ofReal (M^(-α)))
+      (f : I → ℂ) (_ : ∀ i,‖f i‖≤1),
+      (∫ a, ‖(∑ i, (p i:ℂ)*f i*wave (M • a) (Z i))^n‖^2 ∂ω) ≤ C*M^(η-α) := by
+  obtain ⟨C,hC,H⟩ := transverse_high_moment_over_prefixes (V:=V) n R Q hR hQ A B hAf hBf α η
+  exact ⟨C,hC,H I⟩
 
 end ConditionalPowers.TransverseMoment

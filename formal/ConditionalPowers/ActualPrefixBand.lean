@@ -6,6 +6,7 @@ import ConditionalPowers.FinitePrefixModes
 affine amplitude, conditional on the transverse operator bound and
 the original small-ball cap. -/
 noncomputable section
+universe uPrefix
 set_option maxHeartbeats 3500000
 namespace ConditionalPowers.ActualPrefixBand
 open MeasureTheory Set Metric Filter UnitAddTorus TorusChart TorusCharacter TorusCell
@@ -21,7 +22,7 @@ variable {X V W J I K : Type*} [MeasurableSpace X] [Fintype J] [Fintype I] [Fint
 /-- The coefficient and series estimates are used on the original
 stopped-tail affine laws. Only the transverse operator estimate,
 the source cap, and the actual cell bounds are inputs. -/
-theorem affine_prefix_band
+theorem affine_prefix_band_over_prefixes
     (aV : OrthonormalBasis K ℝ V) (b : OrthonormalBasis J ℝ W)
     [DiscreteTopology (lattice b)] [Countable (lattice b)]
     (e : ℕ ≃ (J→ℤ)) (N : ℕ) (hN : Module.finrank ℤ (lattice b)<N) (a : J→ℝ)
@@ -31,7 +32,7 @@ theorem affine_prefix_band
     (hχρ : tsupport (χ : W→ℂ)⊆closedBall 0 ρ)
     (A : ℝ≥0∞) (hAf : A<∞) (β Γ : ℝ) (hΓ : 0≤Γ) :
     ∃ D : ℝ≥0∞, D<∞ ∧
-      ∀ (M : ℝ) (_ : 0<M) (μ : Measure X) [IsFiniteMeasure μ] (_ : μ univ≤1)
+      ∀ (I : Type uPrefix) [Fintype I] (M : ℝ) (_ : 0<M) (μ : Measure X) [IsFiniteMeasure μ] (_ : μ univ≤1)
       (P : I→X→V) (_ : ∀ i, Measurable (P i)) (T : I→X→W→L[ℝ] V)
       (_ : ∀ i, Measurable (fun p : W × X => T i p.2 p.1))
       (_ : ∀ i ξ, Measurable (fun x => (T i x).adjoint ξ))
@@ -66,7 +67,7 @@ theorem affine_prefix_band
     rw [← ENNReal.ofReal_tsum_of_nonneg hq hsQ]
     exact ENNReal.pow_lt_top ENNReal.ofReal_lt_top
   refine ⟨ENNReal.ofReal Γ*Q,ENNReal.mul_lt_top ENNReal.ofReal_lt_top hQ,?_⟩
-  intro M hM μ _ hμ P hP T hTa hT' hTn R' hTb hCap S hS σ _ hσ p hp hp1 Kern hKm hKb hOp
+  intro I _ M hM μ _ hμ P hP T hTa hT' hTn R' hTb hCap S hS σ _ hσ p hp hp1 Kern hKm hKb hOp
   let ν := (volume : Measure V).restrict S
   have hν : ν≤(volume : Measure V).restrict (closedBall 0 (R*M)) :=
     Measure.restrict_mono_set volume hS
@@ -147,5 +148,40 @@ theorem affine_prefix_band
   rw [ENNReal.ofReal_mul hΓ,mul_assoc,exact_modal_rate hM β q hq]
   dsimp only [Q]
   ac_rfl
+
+/-- Specialization to one fixed finite prefix alphabet. -/
+theorem affine_prefix_band
+    (aV : OrthonormalBasis K ℝ V) (b : OrthonormalBasis J ℝ W)
+    [DiscreteTopology (lattice b)] [Countable (lattice b)]
+    (e : ℕ ≃ (J→ℤ)) (N : ℕ) (hN : Module.finrank ℤ (lattice b)<N) (a : J→ℝ)
+    (χ : SchwartzMap W ℂ) (hχ : HasCompactSupport (χ : W→ℂ))
+    (hχs : tsupport (χ : W→ℂ) ⊆ cell b a)
+    (ρ L R : ℝ) (hρ : 0≤ρ) (hL : 0<L) (hR : 0≤R)
+    (hχρ : tsupport (χ : W→ℂ)⊆closedBall 0 ρ)
+    (A : ℝ≥0∞) (hAf : A<∞) (β Γ : ℝ) (hΓ : 0≤Γ) :
+    ∃ D : ℝ≥0∞, D<∞ ∧
+      ∀ (M : ℝ) (_ : 0<M) (μ : Measure X) [IsFiniteMeasure μ] (_ : μ univ≤1)
+      (P : I→X→V) (_ : ∀ i, Measurable (P i)) (T : I→X→W→L[ℝ] V)
+      (_ : ∀ i, Measurable (fun p : W × X => T i p.2 p.1))
+      (_ : ∀ i ξ, Measurable (fun x => (T i x).adjoint ξ))
+      (_ : ∀ i x, ‖T i x‖≤L/M)
+      (R' : I→V→ℝ) (_ : ∀ i ξ x, ‖(T i x).adjoint ξ‖≤R' i ξ)
+      (_ : ∀ i z, μ.map (P i) (closedBall z M⁻¹)≤
+        A*ENNReal.ofReal (M^(-(Module.finrank ℝ V:ℝ)+β/2)))
+      (S : Set V) (_ : S⊆closedBall 0 (R*M))
+      (σ : Measure W) [IsFiniteMeasure σ]
+      (_ : ∀ᵐ u ∂σ, u∈cell b a ∧ χ u=1)
+      (p : I→ℝ) (_ : ∀ i, 0≤p i) (_ : ∑ i,p i≤1)
+      (Kern : V→W→I→ℂ)
+      (_ : ∀ i, Measurable (fun z : V×W => Kern z.1 z.2 i))
+      (_ : ∀ ξ u i, ‖Kern ξ u i‖≤1)
+      (_ : ∀ᵐ ξ ∂(volume : Measure V).restrict S, ∀ f : I→ℂ,
+           (∫ u, ‖applyKernel p (Kern ξ) f u‖^2 ∂σ)≤(Γ*M^(-β))*sigma p f),
+      (let ν := (volume : Measure V).restrict S
+       ∫⁻ z, ENNReal.ofReal (‖applyKernel p (Kern z.1)
+           (fun i => observedTransform μ (fun x => P i x+T i x z.2) 1 z.1) z.2‖^2)
+          ∂ν.prod σ) ≤ D*ENNReal.ofReal (M^(-β/2)) := by
+  obtain ⟨D,hD,H⟩ := affine_prefix_band_over_prefixes (X:=X) aV b e N hN a χ hχ hχs ρ L R hρ hL hR hχρ A hAf β Γ hΓ
+  exact ⟨D,hD,H I⟩
 
 end ConditionalPowers.ActualPrefixBand
