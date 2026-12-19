@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 571 do throwError "unexpected count: {m}"
+  unless m == 578 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -634,3 +634,10 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.RawCodedDensityCover.lift_original
 #print axioms MultiplicativeConvolutions.OriginalAnalyticMain.analytic_main
 #print axioms MultiplicativeConvolutions.OriginalTheoremOneTwo.original_theorem_one_two
+#print axioms MultiplicativeConvolutions.ScalarProjectionBridge.scalar_ac
+#print axioms MultiplicativeConvolutions.ScalarEntropyDimension.dirac_dimension
+#print axioms MultiplicativeConvolutions.ProductLawSplitting.extend_product_ac
+#print axioms MultiplicativeConvolutions.OriginalArithmeticProduct.arithmetic_product
+#print axioms MultiplicativeConvolutions.FrostmanGridInformation.frostman_information
+#print axioms MultiplicativeConvolutions.AttractorEntropyFactors.choose_factor
+#print axioms MultiplicativeConvolutions.OriginalArithmeticProductSet.arithmetic_product_set

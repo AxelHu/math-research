@@ -70,11 +70,12 @@ theorem codedLaw_carries (C : CodingData E m) : codedLaw C E=1 := by
     Set.eq_univ_of_forall (fun w=>C.code_mem w)
   rw [h,measure_univ]
 
-theorem codedLaw_lower_dimension (C : CodingData E m)
+theorem codedLaw_frostman (C : CodingData E m)
     {a g : ℝ} (ha : 0<a) (ha₁ : a<1) (hg : 0<g) (hA : ∀ j,a≤(C.S j).ratio)
     (hSep : ∀ i j,i≠j → ∀ x∈E,∀ y∈E,g≤dist ((C.S i).map x) ((C.S j).map y))
     (s : ℝ≥0) (hs : 0<s) (hPrice : (m:ℝ)⁻¹≤a^(s:ℝ)) :
-    ∀ B : Set V,0<codedLaw C B → (s:ℝ≥0∞)≤dimH B := by
+    ∃ (R : ℝ) (D : ℝ≥0∞),0<R ∧ 0<D ∧ D≠⊤ ∧ (∀ x,codedLaw C {x}=0) ∧
+      ∀ x r,0<r → r≤R → codedLaw C (closedBall x r)≤D*ENNReal.ofReal (r^(s:ℝ)) := by
   let R := g/4
   have hR : 0<R := by positivity
   have hM : 0<(m:ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero (NeZero.ne m))
@@ -100,7 +101,15 @@ theorem codedLaw_lower_dimension (C : CodingData E m)
     exact (measure_mono (singleton_subset_iff.mpr (mem_closedBall_self (by positivity)))).trans (hB n x)
   have hC : 0<max D 1 := one_pos.trans_le (le_max_right _ _)
   have hC' : max D 1≠⊤ := (max_lt hD.lt_top (by norm_num)).ne
-  exact fun B hB' => lower_dimH_of_real_frostman _ B hB' s hs hR hC hC' hAtom
-    (fun x r hr hLe=>(hBound x r hr hLe).trans (mul_le_mul_left (le_max_left _ _) _))
+  exact ⟨R,max D 1,hR,hC,hC',hAtom,fun x r hr hLe=>
+    (hBound x r hr hLe).trans (mul_le_mul_left (le_max_left _ _) _)⟩
+
+theorem codedLaw_lower_dimension (C : CodingData E m)
+    {a g : ℝ} (ha : 0<a) (ha₁ : a<1) (hg : 0<g) (hA : ∀ j,a≤(C.S j).ratio)
+    (hSep : ∀ i j,i≠j → ∀ x∈E,∀ y∈E,g≤dist ((C.S i).map x) ((C.S j).map y))
+    (s : ℝ≥0) (hs : 0<s) (hPrice : (m:ℝ)⁻¹≤a^(s:ℝ)) :
+    ∀ B : Set V,0<codedLaw C B → (s:ℝ≥0∞)≤dimH B := by
+  obtain ⟨R,D,hR,hD,hDf,ha',hb⟩:=codedLaw_frostman C ha ha₁ hg hA hSep s hs hPrice
+  exact fun B hB'=>lower_dimH_of_real_frostman _ B hB' s hs hR hD hDf ha' hb
 
 end MultiplicativeConvolutions.CompactSubsystemDimension

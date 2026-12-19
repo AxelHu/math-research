@@ -35,7 +35,7 @@ theorem exists_scale_inequality {s t c : ℝ} (ht : s<t) (hc : 0<c)
 
 variable {V I : Type*} [MetricSpace V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
 
-theorem separated_subsystem_near_dimH (E : Set V) (hE : IsCompact E) (S : I→Similarity E)
+theorem separated_subsystem_with_frostman (E : Set V) (hE : IsCompact E) (S : I→Similarity E)
     (x₀ : V) (hx₀ : x₀∈E) {a β D : ℝ} (ha : 0<a) (ha₁ : a≤1) (hβ : 0≤β) (hβ₁ : β<1)
     (hS : ∀ i,a≤(S i).ratio ∧ (S i).ratio≤β)
     (hCover : ∀ x∈E,∃ i y,y∈E ∧ (S i).map y=x)
@@ -43,10 +43,8 @@ theorem separated_subsystem_near_dimH (E : Set V) (hE : IsCompact E) (S : I→Si
     (s : ℝ≥0) (hs : 0<s) (hDim : (s:ℝ≥0∞)<dimH E) :
     ∃ (m : ℕ) (hm : m≠0) (C : CodingData E m),
       letI : NeZero m := ⟨hm⟩
-      let ν := codedLaw C
-      (∀ j,0<(C.S j).ratio) ∧ ν E=1 ∧
-        ν=∑ j : Fin m,symbol m {j} • ν.map (C.S j).map ∧
-        ∀ B : Set V,0<ν B → (s:ℝ≥0∞)≤dimH B := by
+      (∀ j,0<(C.S j).ratio) ∧ ∃ (R : ℝ) (K : ℝ≥0∞), 0<R ∧ 0<K ∧ K≠⊤ ∧ (∀ x,codedLaw C {x}=0) ∧
+        ∀ x r,0<r → r≤R → codedLaw C (closedBall x r)≤K*ENNReal.ofReal (r^(s:ℝ)) := by
   obtain ⟨d,hd,hd'⟩ := exists_between hDim
   have hdFin : d≠⊤ := hd'.ne_top
   lift d to ℝ≥0 using hdFin
@@ -102,8 +100,25 @@ theorem separated_subsystem_near_dimH (E : Set V) (hE : IsCompact E) (S : I→Si
     have H : c*(r:ℝ)=a*ρ := by dsimp [c,ρ]; ring
     rw [H] at hPrice
     exact hCount'.trans (by simpa only [mul_comm (m:ℝ)] using mul_le_mul_of_nonneg_right hPrice hMa.le)
-  refine ⟨m,hm,C,fun j=>hq.trans (hF j).1,codedLaw_carries C,codedLaw_selfsimilar C,?_⟩
-  exact codedLaw_lower_dimension C hq hq₁ (by exact_mod_cast (show 0<r/2 by positivity))
+  refine ⟨m,hm,C,fun j=>hq.trans (hF j).1,?_⟩
+  exact codedLaw_frostman C hq hq₁ (by exact_mod_cast (show 0<r/2 by positivity))
     (fun j=>(hF j).1.le) hFSep s hs hInv
+
+theorem separated_subsystem_near_dimH (E : Set V) (hE : IsCompact E) (S : I→Similarity E)
+    (x₀ : V) (hx₀ : x₀∈E) {a β D : ℝ} (ha : 0<a) (ha₁ : a≤1) (hβ : 0≤β) (hβ₁ : β<1)
+    (hS : ∀ i,a≤(S i).ratio ∧ (S i).ratio≤β)
+    (hCover : ∀ x∈E,∃ i y,y∈E ∧ (S i).map y=x)
+    (hD : 0≤D) (hDiam : ∀ x∈E,∀ y∈E,dist x y≤D)
+    (s : ℝ≥0) (hs : 0<s) (hDim : (s:ℝ≥0∞)<dimH E) :
+    ∃ (m : ℕ) (hm : m≠0) (C : CodingData E m),
+      letI : NeZero m := ⟨hm⟩
+      let ν := codedLaw C
+      (∀ j,0<(C.S j).ratio) ∧ ν E=1 ∧
+        ν=∑ j : Fin m,symbol m {j} • ν.map (C.S j).map ∧
+        ∀ B : Set V,0<ν B → (s:ℝ≥0∞)≤dimH B := by
+  obtain ⟨m,hm,C,hpos,R,K,hR,hK,hKf,hAtom,hBall⟩:=separated_subsystem_with_frostman E hE S x₀ hx₀ ha ha₁ hβ hβ₁ hS hCover hD hDiam s hs hDim
+  letI : NeZero m:=⟨hm⟩
+  refine ⟨m,hm,C,hpos,codedLaw_carries C,codedLaw_selfsimilar C,?_⟩
+  exact fun B hb=>lower_dimH_of_real_frostman _ B hb s hs hR hK hKf hAtom hBall
 
 end MultiplicativeConvolutions.ApproximateBySeparatedSubsystem
