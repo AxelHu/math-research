@@ -58,3 +58,68 @@ theorem specialize {X T : Type*} [Finite T]
   polynomial_conclusions c v A score h
 
 end OrbitImagesChecks
+
+#check OrbitLinear.powers_near_component
+#check OrbitLinear.Action.trivial_of_small_powers
+#check OrbitLinear.Action.finite_restriction
+#check OrbitLinear.Action.finite_iff_fixed
+#check OrbitLinear.compact_rotations
+#check OrbitLinear.rotate_projection
+#check OrbitLinear.finite_simultaneous
+#check OrbitLinear.subspace_orbit_iff
+#check OrbitLinear.rotations_iff
+
+#print OrbitLinear.Orth
+#print OrbitLinear.rotations
+#print OrbitLinear.rotate
+#print OrbitLinear.stable
+
+#check OrbitFlags.greatest
+#check OrbitFlags.envelope
+#check OrbitFlags.test_iff_support
+#check OrbitFlags.Test.common_bound
+#check OrbitFlags.Test.estimate
+#check OrbitFlags.test_iff_admissible
+#check OrbitFlags.pair_max
+#check OrbitFlags.vertex_count
+#check OrbitFlags.opt_bracket
+#check OrbitFlags.Bracket.criterion
+#check OrbitFlags.Bracket.unique
+#check OrbitFlags.flag_rank
+#check OrbitFlags.one_chain
+#check OrbitFlags.rank_gap
+#check OrbitFlags.failure
+
+#print OrbitFlags.Admissible
+#print OrbitFlags.Band
+#print OrbitFlags.Flag
+#print OrbitFlags.Test
+#print OrbitFlags.Support
+#print OrbitFlags.Vertex
+#print OrbitFlags.Bracket
+#print OrbitFlags.pair
+
+#check OrbitRange.Model.lower_zero
+#check OrbitRange.Model.lower_top
+#check OrbitRange.Model.lower_increment
+#check OrbitRange.Model.bound
+#check OrbitRange.Model.universal_iff
+#check OrbitRange.Model.worst
+#check OrbitRange.Model.loss_gap
+#check OrbitRange.Model.path_lipschitz
+#check OrbitRange.Model.path_triangle
+#check OrbitRange.Model.parameters
+#check OrbitRange.column_formula
+#check OrbitRange.rotated_quotient
+#check OrbitRange.analytic_rank
+#check OrbitRange.criterion
+#check OrbitRange.analytic_parameters
+
+#print OrbitRange.Model
+#print OrbitRange.Model.valid
+#print OrbitRange.Model.cost
+#print OrbitRange.Model.lower
+#print OrbitRange.Model.score
+#print OrbitRange.Model.path
+#print OrbitRange.Model.quotient
+#print OrbitRange.analytic

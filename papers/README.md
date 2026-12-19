@@ -42,6 +42,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | ---: | --- | --- |
 | 132 | [Linear projections of inversion on large subspaces of finite fields](reciprocal-projections/) | [PDF](reciprocal-projections/paper.pdf) · [TeX](reciprocal-projections/paper.tex) · [Lean](../formal/ReciprocalProjections.lean) |
 | 149 | [Completing a restricted quadratic form to a nonsingular bilinear map](trace-completion/) | [PDF](trace-completion/paper.pdf) · [TeX](trace-completion/paper.tex) · [Lean](../formal/TraceCompletion.lean) |
+| 172 | [The largest components of the Jacobian rank locus for quadratic maps](quadratic-rank/) | [PDF](quadratic-rank/paper.pdf) · [TeX](quadratic-rank/paper.tex) · [Lean](../formal/QuadraticRank.lean) |
 
 ## Geometry and fractals
 
@@ -54,6 +55,10 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 159 | [Visibility from every point and moving rows of analytic maps](observed-bands/) | [PDF](observed-bands/paper.pdf) · [TeX](observed-bands/paper.tex) · [Lean](../formal/ObservedBands.lean) |
 | 161 | [Fourier peaks and the flattening of convolution powers](peak-flat/) | [PDF](peak-flat/paper.pdf) · [TeX](peak-flat/paper.tex) · [Lean](../formal/PeakFlat.lean) |
 | 162 | [Absolute continuity of arithmetic products of self-similar measures](multiplicative-convolutions/) | [PDF](multiplicative-convolutions/paper.pdf) · [TeX](multiplicative-convolutions/paper.tex) · [Lean](../formal/MultiplicativeConvolutions.lean) |
+| 163 | [Peak counting and dimension deficits of large convolution powers](peak-coeff/) | [PDF](peak-coeff/paper.pdf) · [TeX](peak-coeff/paper.tex) · [Lean](../formal/PeakCoeff.lean) |
 | 164 | [Analytic images of products of self-similar measures](resonant-clocks/) | [PDF](resonant-clocks/paper.pdf) · [TeX](resonant-clocks/paper.tex) · [Lean](../formal/ResonantClocks.lean) |
+| 165 | [All orders and all coordinate projections of a self-similar law](coordinate-laws/) | [PDF](coordinate-laws/paper.pdf) · [TeX](coordinate-laws/paper.tex) · [Lean](../formal/CoordinateLaws.lean) |
 | 166 | [Exceptional directions and pinned distances of analytic images](product-fibres/) | [PDF](product-fibres/paper.pdf) · [TeX](product-fibres/paper.tex) · [Lean](../formal/ProductFibres.lean) |
+| 167 | [Simultaneous tube estimates and the minimum Rényi spectrum](joint-cap/) | [PDF](joint-cap/paper.pdf) · [TeX](joint-cap/paper.tex) · [Lean](../formal/JointCap.lean) |
 | 168 | [Conditional convolution, projection exceptions and pinned graphs](conditional-powers/) | [PDF](conditional-powers/paper.pdf) · [TeX](conditional-powers/paper.tex) · [Lean](../formal/ConditionalPowers.lean) |
+| 170 | [Exceptional pins and polynomial observations](moving-exceptions/) | [PDF](moving-exceptions/paper.pdf) · [TeX](moving-exceptions/paper.tex) · [Lean](../formal/MovingExceptions.lean) |

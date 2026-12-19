@@ -1,0 +1,52 @@
+import CoordinateLaws
+
+#check CoordinateLaws.prob_sum
+#check CoordinateLaws.entropy_eq
+#check CoordinateLaws.pressure_eq
+#check CoordinateLaws.extract
+#check CoordinateLaws.extract_infinity
+#check CoordinateLaws.row_extraction
+#check CoordinateLaws.row_infinity
+#check CoordinateLaws.rowError_vanish
+#check CoordinateLaws.moment_abel
+#check CoordinateLaws.extract_threshold
+#check CoordinateLaws.threshold_zero
+#check CoordinateLaws.threshold_one
+#check CoordinateLaws.optimal_order
+#check CoordinateLaws.realize_counts
+#check CoordinateLaws.sharp_row_extraction
+
+#print CoordinateLaws.counts
+#print CoordinateLaws.entropy
+#print CoordinateLaws.prob
+#print CoordinateLaws.score
+#print CoordinateLaws.pressure
+#print CoordinateLaws.scoreInfinity
+#print CoordinateLaws.line
+#print CoordinateLaws.limitLine
+#print CoordinateLaws.rowError
+#print CoordinateLaws.threshold
+
+#check CoordinateLaws.Optimal.improve
+#check CoordinateLaws.Optimal.cap_improves
+#check CoordinateLaws.Optimal.prefix_improves
+#check CoordinateLaws.Optimal.strict_gain
+#check CoordinateLaws.Optimal.optimal_cap
+#check CoordinateLaws.Optimal.optimal_prefix
+#check CoordinateLaws.Optimal.optimal_shape
+#check CoordinateLaws.Optimal.finite_maximum
+#check CoordinateLaws.Optimal.exact_loss
+#check CoordinateLaws.Optimal.row_difference
+#check CoordinateLaws.Optimal.optimal_rows
+#check CoordinateLaws.Optimal.exact_rows
+
+#print CoordinateLaws.Optimal.gain
+#print CoordinateLaws.Optimal.cutoff
+#print CoordinateLaws.Optimal.fullPrefix
+#print CoordinateLaws.Optimal.cap
+#print CoordinateLaws.Optimal.candidate
+#print CoordinateLaws.Optimal.levels
+#print CoordinateLaws.Optimal.Feasible
+#print CoordinateLaws.Optimal.Maximizes
+#print CoordinateLaws.Optimal.logValue
+#print CoordinateLaws.Optimal.value

@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 4 do throwError "unexpected count: {m}"
+  unless m == 7 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -55,3 +55,14 @@ run_cmd do
 #print axioms SidonPeaks.window
 #print axioms SidonPeaks.residual_indices
 #print axioms SidonPeaks.chord_exclusion
+
+#print axioms SidonPeaks.FieldTower.fixed_mono
+#print axioms SidonPeaks.FieldTower.inf_fixed
+#print axioms SidonPeaks.FieldTower.card_fixed
+#print axioms SidonPeaks.FieldTower.stage
+#print axioms SidonPeaks.FieldTower.alternating_chain
+#print axioms SidonPeaks.FieldTower.exists_degree_in_prime_stage
+
+#print axioms SidonPeaks.Glue.sidon_union
+#print axioms SidonPeaks.EvenLayer.sidon_labels
+#print axioms SidonPeaks.EvenLayer.tower_even_layer

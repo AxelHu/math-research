@@ -13,7 +13,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [131](../papers/dickson-surfaces/) | [`DicksonSurfaces`](DicksonSurfaces.lean) | [5 modules](DicksonSurfaces/) | — | [129](../papers/sidon-sextics/) |
 | [132](../papers/reciprocal-projections/) | [`ReciprocalProjections`](ReciprocalProjections.lean) | [single file](ReciprocalProjections.lean) | — | — |
 | [133](../papers/quintic-tangents/) | [`QuinticTangents`](QuinticTangents.lean) | [5 modules](QuinticTangents/) | — | — |
-| [134](../papers/sidon-transfer/) | [`SidonTransfer`](SidonTransfer.lean) | [single file](SidonTransfer.lean) | — | — |
+| [134](../papers/sidon-transfer/) | [`SidonTransfer`](SidonTransfer.lean) | [14 modules](SidonTransfer/) | — | — |
 | [135](../papers/hermitian-normals/) | [`HermitianNormals`](HermitianNormals.lean) | [5 modules](HermitianNormals/) | [QuinticTangents](QuinticTangents.lean) | [133](../papers/quintic-tangents/) |
 | [136](../papers/prime-switching/) | [`PrimeSwitching`](PrimeSwitching.lean) | [single file](PrimeSwitching.lean) | — | — |
 | [137](../papers/divided-quintic/) | [`DividedQuintic`](DividedQuintic.lean) | [6 modules](DividedQuintic/) | — | [133](../papers/quintic-tangents/), [135](../papers/hermitian-normals/) |
@@ -24,24 +24,29 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [142](../papers/sextic-contacts/) | [`SexticContacts`](SexticContacts.lean) | [single file](SexticContacts.lean) | — | [140](../papers/prime-fermat/) |
 | [143](../papers/quintic-coefficient/) | [`QuinticCoefficient`](QuinticCoefficient.lean) | [4 modules](QuinticCoefficient/) | — | [133](../papers/quintic-tangents/), [137](../papers/divided-quintic/), [139](../papers/vertical-quintic/), [141](../papers/quintic-scales/) |
 | [144](../papers/quintic-trees/) | [`QuinticTrees`](QuinticTrees.lean) | [single file](QuinticTrees.lean) | — | — |
-| [145](../papers/trace-switching/) | [`TraceSwitching`](TraceSwitching.lean) | [6 modules](TraceSwitching/) | — | — |
+| [145](../papers/trace-switching/) | [`TraceSwitching`](TraceSwitching.lean) | [9 modules](TraceSwitching/) | — | — |
 | [146](../papers/sextic-trees/) | [`SexticTrees`](SexticTrees.lean) | [single file](SexticTrees.lean) | — | — |
-| [147](../papers/sidon-peaks/) | [`SidonPeaks`](SidonPeaks.lean) | [3 modules](SidonPeaks/) | — | — |
+| [147](../papers/sidon-peaks/) | [`SidonPeaks`](SidonPeaks.lean) | [6 modules](SidonPeaks/) | — | — |
 | [148](../papers/septic-sections/) | [`SepticSections`](SepticSections.lean) | [single file](SepticSections.lean) | — | — |
-| [149](../papers/trace-completion/) | [`TraceCompletion`](TraceCompletion.lean) | [single file](TraceCompletion.lean) | — | — |
+| [149](../papers/trace-completion/) | [`TraceCompletion`](TraceCompletion.lean) | [1 modules](TraceCompletion/) | — | — |
 | [150](../papers/quintic-zooms/) | [`QuinticZooms`](QuinticZooms.lean) | [single file](QuinticZooms.lean) | — | — |
-| [151](../papers/orbit-images/) | [`OrbitImages`](OrbitImages.lean) | [3 modules](OrbitImages/) | — | — |
+| [151](../papers/orbit-images/) | [`OrbitImages`](OrbitImages.lean) | [48 modules](OrbitImages/) | — | — |
 | [152](../papers/thirteen-directions/) | [`ThirteenDirections`](ThirteenDirections.lean) | [single file](ThirteenDirections.lean) | — | — |
-| [153](../papers/gaussian-pins/) | [`GaussianPins`](GaussianPins.lean) | [22 modules](GaussianPins/) | — | — |
+| [153](../papers/gaussian-pins/) | [`GaussianPins`](GaussianPins.lean) | [27 modules](GaussianPins/) | — | — |
 | [154](../papers/eight-planes/) | [`EightPlanes`](EightPlanes.lean) | [single file](EightPlanes.lean) | — | — |
 | [155](../papers/rotation-bands/) | [`PinnedBands`](PinnedBands.lean) | [6 modules](PinnedBands/) | — | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [162](../papers/multiplicative-convolutions/) |
 | [156](../papers/septic-quadrics/) | [`SepticQuadrics`](SepticQuadrics.lean) | [single file](SepticQuadrics.lean) | — | — |
 | [157](../papers/tangent-bands/) | [`TangentBands`](TangentBands.lean) | [4 modules](TangentBands/) | — | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/) |
-| [158](../papers/semifield-markers/) | [`SemifieldMarkers`](SemifieldMarkers.lean) | [single file](SemifieldMarkers.lean) | — | [132](../papers/reciprocal-projections/) |
-| [159](../papers/observed-bands/) | [`ObservedBands`](ObservedBands.lean) | [4 modules](ObservedBands/) | [TangentBands](TangentBands.lean) | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [157](../papers/tangent-bands/) |
-| [160](../papers/trace-directions/) | [`TraceDirections`](TraceDirections.lean) | [single file](TraceDirections.lean) | — | [158](../papers/semifield-markers/) |
-| [161](../papers/peak-flat/) | [`PeakFlat`](PeakFlat.lean) | [4 modules](PeakFlat/) | — | [164](../papers/resonant-clocks/) |
-| [162](../papers/multiplicative-convolutions/) | [`MultiplicativeConvolutions`](MultiplicativeConvolutions.lean) | [8 modules](MultiplicativeConvolutions/) | [OrbitImages](OrbitImages.lean) | [151](../papers/orbit-images/) |
-| [164](../papers/resonant-clocks/) | [`ResonantClocks`](ResonantClocks.lean) | [7 modules](ResonantClocks/) | [MultiplicativeConvolutions](MultiplicativeConvolutions.lean) | [151](../papers/orbit-images/), [162](../papers/multiplicative-convolutions/) |
-| [166](../papers/product-fibres/) | [`ProductFibres`](ProductFibres.lean) | [10 modules](ProductFibres/) | [ConditionalPowers](ConditionalPowers.lean), [ResonantClocks](ResonantClocks.lean) | [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [164](../papers/resonant-clocks/) |
+| [158](../papers/semifield-markers/) | [`SemifieldMarkers`](SemifieldMarkers.lean) | [34 modules](SemifieldMarkers/) | — | [132](../papers/reciprocal-projections/) |
+| [159](../papers/observed-bands/) | [`ObservedBands`](ObservedBands.lean) | [53 modules](ObservedBands/) | [PeakFlat](PeakFlat.lean), [TangentBands](TangentBands.lean) | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [157](../papers/tangent-bands/), [161](../papers/peak-flat/) |
+| [160](../papers/trace-directions/) | [`TraceDirections`](TraceDirections.lean) | [1 modules](TraceDirections/) | — | [158](../papers/semifield-markers/) |
+| [161](../papers/peak-flat/) | [`PeakFlat`](PeakFlat.lean) | [296 modules](PeakFlat/) | — | [164](../papers/resonant-clocks/) |
+| [162](../papers/multiplicative-convolutions/) | [`MultiplicativeConvolutions`](MultiplicativeConvolutions.lean) | [651 modules](MultiplicativeConvolutions/) | [OrbitImages](OrbitImages.lean) | [151](../papers/orbit-images/) |
+| [163](../papers/peak-coeff/) | [`PeakCoeff`](PeakCoeff.lean) | [117 modules](PeakCoeff/) | [PeakFlat](PeakFlat.lean) | [161](../papers/peak-flat/) |
+| [164](../papers/resonant-clocks/) | [`ResonantClocks`](ResonantClocks.lean) | [61 modules](ResonantClocks/) | [MultiplicativeConvolutions](MultiplicativeConvolutions.lean), [ProductFibres](ProductFibres.lean) | [151](../papers/orbit-images/), [162](../papers/multiplicative-convolutions/) |
+| [165](../papers/coordinate-laws/) | [`CoordinateLaws`](CoordinateLaws.lean) | [23 modules](CoordinateLaws/) | — | [151](../papers/orbit-images/) |
+| [166](../papers/product-fibres/) | [`ProductFibres`](ProductFibres.lean) | [64 modules](ProductFibres/) | [ConditionalPowers](ConditionalPowers.lean), [GaussianPins](GaussianPins.lean), [ResonantClocks](ResonantClocks.lean) | [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [164](../papers/resonant-clocks/) |
+| [167](../papers/joint-cap/) | [`JointCap`](JointCap.lean) | [14 modules](JointCap/) | — | [151](../papers/orbit-images/), [157](../papers/tangent-bands/), [159](../papers/observed-bands/) |
 | [168](../papers/conditional-powers/) | [`ConditionalPowers`](ConditionalPowers.lean) | [460 modules](ConditionalPowers/) | [MultiplicativeConvolutions](MultiplicativeConvolutions.lean), [ProductFibres](ProductFibres.lean), [TangentBands](TangentBands.lean) | [153](../papers/gaussian-pins/), [157](../papers/tangent-bands/), [164](../papers/resonant-clocks/), [166](../papers/product-fibres/) |
+| [170](../papers/moving-exceptions/) | [`MovingExceptions`](MovingExceptions.lean) | [105 modules](MovingExceptions/) | — | — |
+| [172](../papers/quadratic-rank/) | [`QuadraticRank`](QuadraticRank.lean) | [18 modules](QuadraticRank/) | — | [170](../papers/moving-exceptions/) |

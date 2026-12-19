@@ -1,3 +1,6 @@
+import ResonantClocks.ProductDimension
+import ResonantClocks.Resonance
+import ResonantClocks.ScalarPrice
 import MultiplicativeConvolutions.Renewal
 import MultiplicativeConvolutions.List
 import MultiplicativeConvolutions.Focus
@@ -8,3 +11,12 @@ import ResonantClocks.Rank
 import ResonantClocks.Connectors
 import ResonantClocks.Energy
 import ResonantClocks.Matching
+import ResonantClocks.LabelPrice
+import ResonantClocks.ReturnClock
+import ResonantClocks.ReturnVariance
+import ResonantClocks.AlmostMaximal
+import ResonantClocks.ProductTestMinimum
+import ResonantClocks.StrictTests
+import ResonantClocks.ClassClosure
+import ResonantClocks.ClassFactor
+import ResonantClocks.JointSublevels
