@@ -9,6 +9,8 @@ import ProductFibres.ImplicitPinCharts
 import ProductFibres.PinEquationJacobian
 import ProductFibres.Tests
 import ProductFibres.Frames
+import ProductFibres.FrameLaw
+import ProductFibres.TwoScale
 import ProductFibres.Coding
 import ProductFibres.Charts
 import ProductFibres.Calendar
