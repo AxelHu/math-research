@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 377 do throwError "unexpected count: {m}"
+  unless m == 391 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -389,3 +389,19 @@ run_cmd do
 #print axioms ConditionalPowers.RawBoundedMatrixChart.chart
 #print axioms ConditionalPowers.RawBoundedMatrixChart.transported
 #print axioms ConditionalPowers.RawBoundedMatrixChart.tools_for_chart
+
+#print axioms ConditionalPowers.OriginalRankGate.joint_onto
+#print axioms ConditionalPowers.OriginalAttainedStrictness.strict
+#print axioms ConditionalPowers.OriginalPlaneRank.transverse
+#print axioms ConditionalPowers.OriginalGrassmannChart.rank_tail
+#print axioms ConditionalPowers.OriginalMovingProjection.eq_projection
+#print axioms ConditionalPowers.OriginalMovingProjection.continuousAt_formula
+#print axioms ConditionalPowers.OriginalGrassmannOperator.rank
+#print axioms ConditionalPowers.OriginalGrassmannOperator.actual
+#print axioms ConditionalPowers.OriginalFixedRankLift.compact
+#print axioms ConditionalPowers.OriginalAffineWindowTube.tube_cap
+#print axioms ConditionalPowers.OriginalMatrixWindows.decompose
+#print axioms ConditionalPowers.OriginalGrassmannWindows.decompose
+#print axioms ConditionalPowers.OriginalRawWindow.push
+#print axioms ConditionalPowers.OriginalPlaneWindowInput.decompose
+#print axioms ConditionalPowers.OriginalRationalWindows.choose
