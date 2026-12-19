@@ -520,3 +520,18 @@ pushforward is a probability measure on the incidence whose first marginal
 is exactly the original measure restricted to the base and divided by its
 mass. This proves the selection and joint-law step; it does not assert
 the subsequent maximal-tube or full typical-differential argument.
+
+The §4 maximal-dimension tube now gives a natural-grid decoder for the
+actual affine stopped words on a high-probability subset of the tube.
+One fixed beta is chosen from all bounded words on all arms *before*
+choosing the incidence, scales, or law. For each physical starting state
+a single exceptional event works for all calendars, words and grid
+origins; its conditional mass is at most exp(-n). Enlarging a plane by one
+genuine transverse vector controls its operator bound on the entire
+larger plane, not only on its generators. A Fubini argument then yields
+the paper's upper bound for the true natural entropy on the complement
+of the maximizing plane under the positive incidence, with an explicit
+fixed list cost plus wordBudget*exp(-n). The proof does not assume joint
+measurability of any choice of exceptional sets. The separate rank/minor
+argument bounding the tube dimension and the entire typical-differential
+proposition are not claimed here.

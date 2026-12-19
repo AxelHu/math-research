@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 435 do throwError "unexpected count: {m}"
+  unless m == 447 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -498,3 +498,15 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.CompactFiberSelection.exists_measurable_section
 #print axioms MultiplicativeConvolutions.CompactIncidenceLaw.normalized_joint_law
 #print axioms MultiplicativeConvolutions.OriginalJointIncidenceLaw.selected_positive_deficit
+#print axioms MultiplicativeConvolutions.MaximalIncidenceTube.conditional_gain
+#print axioms MultiplicativeConvolutions.TubePlaneExtension.extension_bound
+#print axioms MultiplicativeConvolutions.TubeExponentialScales.eventually_enlarge
+#print axioms MultiplicativeConvolutions.TubeBadPairs.simultaneous_bad_pairs
+#print axioms MultiplicativeConvolutions.EuclideanFineCell.decoded_entropy
+#print axioms MultiplicativeConvolutions.UniversalWordPairs.pairBeta_budget
+#print axioms MultiplicativeConvolutions.PhysicalAffineWords.grid_X
+#print axioms MultiplicativeConvolutions.OriginalFineLabelDecoder.fine_label_decoder
+#print axioms MultiplicativeConvolutions.ConditionalDecoderAverage.average_bad_fibers
+#print axioms MultiplicativeConvolutions.RandomAffineReadout.measurable_moving_affineAt
+#print axioms MultiplicativeConvolutions.AveragedFineLabelDecoder.conditioned_affine_mean
+#print axioms MultiplicativeConvolutions.IncidenceEntropyReduction.deficit_tube_reduction
