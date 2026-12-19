@@ -99,8 +99,10 @@ attained pointwise prices, the generic objective therefore attains its
 minimum at a typical point, even if generic attainment has not been
 assumed. The least optimizer and price are constant almost everywhere
 on an open domain of positive mass. On this single full-measure set the
-test works for *all* extra maps, including ones chosen as a function
-of the point. See [CanonicalObservation](../../formal/ResonantClocks/CanonicalObservation.lean).
+test works for every extra linear map, even if its target and the map
+are chosen after the point. The rank criterion only needs attainment
+of the augmented minimum. See [CanonicalObservation](../../formal/ResonantClocks/CanonicalObservation.lean)
+and the uniform statement [all_linear_targets](CanonicalStatement.lean).
 The quotient and label least optimizers need not be identified to use
 either statement.
 
