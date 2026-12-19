@@ -1,3 +1,4 @@
+import TraceCompletion.CoordinateWidth
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.BigOperators.Group.Finset.Pi

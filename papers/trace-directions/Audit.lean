@@ -3,7 +3,7 @@ import Lean.Util.CollectAxioms
 
 /-! Standalone audit, outside the proof imports.
 After building the library, run from the repository root:
-  lake env lean -t0 -DwarningAsError=true papers/semifield-markers/Audit.lean
+  lake env lean -t0 -DwarningAsError=true papers/trace-directions/Audit.lean
 Only TraceDirections and its submodules are local in this closure.
 CollectAxioms traverses types and proof terms, including imported dependencies.
 The separate leanchecker --fresh command replays declarations in a clean kernel.
@@ -43,7 +43,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 1 do throwError "unexpected count: {m}"
+  unless m == 2 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, paper {own} declarations / {ownTs} proof constants; {audit.axioms}"
 
 #print axioms TraceDirections.no_features
@@ -55,3 +55,6 @@ run_cmd do
 #print axioms TraceDirections.reparametrize
 #print axioms TraceDirections.packing
 #print axioms TraceDirections.vertical
+#print axioms TraceDirections.SharpExamples.trace_zero_sharp
+#print axioms TraceDirections.SharpExamples.half_subfield_sharp
+#print axioms TraceDirections.signed_layer_packing

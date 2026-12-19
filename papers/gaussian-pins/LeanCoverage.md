@@ -1,0 +1,14 @@
+# The dimension parameter in Theorem 1.1
+
+The machine statement is [`matched_dense_dimensions`](../../formal/GaussianPins/ThinLimit.lean). The [standalone statement](Statement.lean) spells out the two sets and measures rather than using the packaged predicate. Its quantifiers are important: the residual set of directions is chosen **before** the target dimension and tolerance. All the conclusions apply to the same pair of systems, not to two unrelated sequences.
+
+## What changed from the paper proof?
+
+The proofs of the Gaussian-lattice projection obstruction, residual recurrence, Fourier singularity, equality of similarity and Hausdorff dimensions, normalization of the natural measures, and the interval-from-nets argument use the existing formalization. For the varying dimensions, the new proof uses the paper’s *explicit* small rotation and rounding argument, replacing the probabilistic bank-selection lemma by four deterministic rectangular banks. It does not claim to formalize that probabilistic lemma itself.
+
+1. Fix integers $0<a<b$. At scale $k$ set $m=5^{bk}$, $h=5^{ak}$ and $N=25m$. The common inverse complex base is $z=(3+4i)^{bk+2}$, with modulus $N$.
+2. Each bank is a Gaussian-integer rectangle with coordinates in $[-m,m]\times[-h,h]$. For any direction choose one of the two small rational rotations from the explicit example, then choose the long axis (real or imaginary) whose projection has absolute coefficient at least $2/3$. Quarter turns preserve the fine-grid estimate. For $|t|\le m/2$, rounding along the long axis leaves a residual at most one. An existing fixed square of radius $5\cdot 10^9$ in the rectangle corrects this to at most $1/50 = (m/2)/N$. Thus the interval recurrence runs at every level.
+3. Center the four rectangles at $(\pm2m,\pm2m)$. Since $2h\le m$, the bank centers are at least $4m$ apart and a rectangle has radius at most $m+h$. This gives strong separation. Clear the same fixed rational denominator on the bright side; the dark side keeps the unrotated, unscaled rectangles. Every digit of the dark system has norm at most $6m$, hence the lattice nullity bound applies. The common cardinal $M=4(2m+1)(2h+1)$ is coprime to five, so the existing singularity result applies on the bright side.
+4. Both dimensions are exactly $\log M/\log N$, tending to $1+a/b$. The proof bounds $\log M$ between $\log(mh)$ and $\log(36mh)$ and quantifies the approximation explicitly. Density of rationals covers every target in $[1,2]$, including both endpoints; the realized dimension is strictly between them. A countable intersection makes the residual directions independent of all choices.
+
+The [dark-only theorem](../../formal/GaussianPins/DarkDimensions.lean) additionally realizes *exactly* every rational dimension strictly between one and two. This stronger exact-attainment statement is **not** asserted for the matched pairs.
