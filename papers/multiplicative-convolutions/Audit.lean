@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 370 do throwError "unexpected count: {m}"
+  unless m == 379 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -432,3 +432,13 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ConcatenatedPrefixProduct.stoppedPrefixWeight_concat
 #print axioms MultiplicativeConvolutions.MiddlePrefixExchange.middlePermutation_preserves_weight
 #print axioms MultiplicativeConvolutions.MiddlePrefixExchange.permCoupling_column
+#print axioms MultiplicativeConvolutions.CalendarMiddleGeometry.positive_stoppedPrefix_matches
+#print axioms MultiplicativeConvolutions.MiddleJumpGeometry.middle_scaled_projected_difference
+#print axioms MultiplicativeConvolutions.OriginalMiddleMatching.measurable_originalCover
+#print axioms MultiplicativeConvolutions.RightAssociatedExchange.productWeighted_middle
+#print axioms MultiplicativeConvolutions.MatchedMiddleJumpScore.matched_long_score
+#print axioms MultiplicativeConvolutions.ActualMiddleJumpCoupling.actual_exchange
+#print axioms MultiplicativeConvolutions.StationaryMiddleCover.cover_le_of_jump_bound
+#print axioms MultiplicativeConvolutions.UniformAnnulusCover.strict_dyadic_annulus_cover
+#print axioms MultiplicativeConvolutions.StoppedWeightDisclosure.weight_from_counts
+#print axioms MultiplicativeConvolutions.StoppedWeightDisclosure.countCode_entropy_bound

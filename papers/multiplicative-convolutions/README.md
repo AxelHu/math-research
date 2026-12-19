@@ -439,3 +439,15 @@ concatenated prefix weights, and proves that a weight-preserving middle
 permutation gives an actual self-coupling of the complete prefix. It
 does not yet identify each middle edge with a long-prefix jump or prove
 extra precision or the main theorem.
+
+The next step of §3 now identifies each moved positive-mass middle word
+with a jump of the complete stopped prefix, at its actual calendar cut.
+The resulting coupling has both original marginals. Its integrated
+jump probability equals the mass of the annulus matching cover. For
+strict readouts in the common coefficient budget (including their
+transverse readouts), this mass tends to zero on dyadic scales uniformly
+over all nonnegative prefix durations. Separately, stopped probabilities
+are decoded from a count vector of polynomial size, giving a logarithmic
+disclosure cost in total prefix length. Neither the successive-bit
+entropy estimate nor the extra-precision proposition or main theorem
+is asserted by this extension.
