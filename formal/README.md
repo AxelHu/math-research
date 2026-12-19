@@ -52,3 +52,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [172](../papers/quadratic-rank/) | [`QuadraticRank`](QuadraticRank.lean) | [18 modules](QuadraticRank/) | — | [170](../papers/moving-exceptions/) |
 | [173](../papers/analytic-spectrum/) | [`AnalyticSpectrum`](AnalyticSpectrum.lean) | [16 modules](AnalyticSpectrum/) | — | [151](../papers/orbit-images/), [167](../papers/joint-cap/) |
 | [174](../papers/pencil-components/) | [`PencilComponents`](PencilComponents.lean) | [12 modules](PencilComponents/) | — | [172](../papers/quadratic-rank/) |
+| [176](../papers/elliptic-traces/) | [`EllipticTraces`](EllipticTraces.lean) | [6 modules](EllipticTraces/) | — | [174](../papers/pencil-components/) |
