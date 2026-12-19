@@ -40,7 +40,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [158](../papers/semifield-markers/) | [`SemifieldMarkers`](SemifieldMarkers.lean) | [34 modules](SemifieldMarkers/) | — | [132](../papers/reciprocal-projections/) |
 | [159](../papers/observed-bands/) | [`ObservedBands`](ObservedBands.lean) | [5 modules](ObservedBands/) | [TangentBands](TangentBands.lean) | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [157](../papers/tangent-bands/) |
 | [160](../papers/trace-directions/) | [`TraceDirections`](TraceDirections.lean) | [1 modules](TraceDirections/) | — | [158](../papers/semifield-markers/) |
-| [161](../papers/peak-flat/) | [`PeakFlat`](PeakFlat.lean) | [263 modules](PeakFlat/) | — | [164](../papers/resonant-clocks/) |
+| [161](../papers/peak-flat/) | [`PeakFlat`](PeakFlat.lean) | [296 modules](PeakFlat/) | — | [164](../papers/resonant-clocks/) |
 | [162](../papers/multiplicative-convolutions/) | [`MultiplicativeConvolutions`](MultiplicativeConvolutions.lean) | [651 modules](MultiplicativeConvolutions/) | [OrbitImages](OrbitImages.lean) | [151](../papers/orbit-images/) |
 | [164](../papers/resonant-clocks/) | [`ResonantClocks`](ResonantClocks.lean) | [61 modules](ResonantClocks/) | [MultiplicativeConvolutions](MultiplicativeConvolutions.lean), [ProductFibres](ProductFibres.lean) | [151](../papers/orbit-images/), [162](../papers/multiplicative-convolutions/) |
 | [166](../papers/product-fibres/) | [`ProductFibres`](ProductFibres.lean) | [9 modules](ProductFibres/) | [ResonantClocks](ResonantClocks.lean) | [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [164](../papers/resonant-clocks/) |

@@ -1,0 +1,36 @@
+import PeakFlat
+
+#check PeakBridge.rounding_error_geometric
+#check PeakBridge.clock_lags_geometric
+#check PeakBridge.PeakSystem.bounded_correlation
+#check PeakBridge.PeakSystem.pair_stop
+#check PeakBridge.PeakSystem.relative_exclusion
+#check PeakBridge.PeakSystem.separated_direction
+#check PeakBridge.ScaledAction.powers_meet
+#check PeakBridge.ScaledAction.group_separated
+#check PeakBridge.ScaledAction.discrete_log
+#check PeakBridge.PeakSystem.orbit_reduction
+#check PeakBridge.actual_clock
+#check PeakBridge.centered_endpoints
+#check PeakBridge.Grid.renyi_translate
+#check PeakBridge.Grid.shannon_translate
+#check PeakBridge.Grid.infinity_translate
+#check PeakBridge.Grid.hausdorff_translate
+#check PeakBridge.Grid.packing_translate
+#check PeakBridge.convolution_translate
+#check PeakBridge.uncenter
+#check PeakBridge.support_bound
+#check PeakBridge.flattening_fin
+#check PeakBridge.fourier_peak_flattening
+
+#print PeakBridge.FiniteShifts
+#print PeakBridge.HasClock
+#print PeakFlat.ProjectedDiscreteTraceClock.Clock
+#print PeakBridge.Conclusions
+#print PeakBridge.PaperLimits
+#print PeakBridge.Roots
+#print PeakBridge.SpectrumLimits
+#print PeakFlat.DeficitRootUpper.rootDeficit
+#print PeakFlat.ActualMeshRate.peakHeight
+#print PeakFlat.Rates.rate
+#print PeakFlat.Rates.loss

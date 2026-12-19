@@ -117,3 +117,4 @@ import PeakFlat.ExponentialLagClassification
 import PeakFlat.ClockFromPisotClassification
 import PeakFlat.RajchmanOrientationBridge
 import PeakFlat.ClosedLogRange
+import PeakFlat.Bridge

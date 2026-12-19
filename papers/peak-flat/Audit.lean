@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 264 do throwError "unexpected count: {m}"
+  unless m == 297 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -384,3 +384,26 @@ run_cmd do
 #print axioms PeakFlat.ClockFromPisotClassification.projected_clock_from_pisot_tuple_classification
 #print axioms PeakFlat.RajchmanOrientationBridge.transverse_limit_of_wedge_decay
 #print axioms PeakFlat.ClosedLogRange.discrete_of_closed_proper_log_range
+
+#print axioms PeakBridge.rounding_error_geometric
+#print axioms PeakBridge.clock_lags_geometric
+#print axioms PeakBridge.PeakSystem.bounded_correlation
+#print axioms PeakBridge.PeakSystem.pair_stop
+#print axioms PeakBridge.PeakSystem.relative_exclusion
+#print axioms PeakBridge.PeakSystem.separated_direction
+#print axioms PeakBridge.ScaledAction.powers_meet
+#print axioms PeakBridge.ScaledAction.group_separated
+#print axioms PeakBridge.ScaledAction.discrete_log
+#print axioms PeakBridge.PeakSystem.orbit_reduction
+#print axioms PeakBridge.actual_clock
+#print axioms PeakBridge.centered_endpoints
+#print axioms PeakBridge.Grid.renyi_translate
+#print axioms PeakBridge.Grid.shannon_translate
+#print axioms PeakBridge.Grid.infinity_translate
+#print axioms PeakBridge.Grid.hausdorff_translate
+#print axioms PeakBridge.Grid.packing_translate
+#print axioms PeakBridge.convolution_translate
+#print axioms PeakBridge.uncenter
+#print axioms PeakBridge.support_bound
+#print axioms PeakBridge.flattening_fin
+#print axioms PeakBridge.fourier_peak_flattening

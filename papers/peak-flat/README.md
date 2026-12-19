@@ -11,6 +11,33 @@ The upper bounds use a signed approximation with a positive barrier. The lower b
 
 ## Verification
 
+The [proof for the original probability law](../../formal/PeakFlat/Bridge/Flattening.lean) assembles both main theorems in `PeakBridge.fourier_peak_flattening`. See the [complete statement and definitions](BridgeStatement.lean), the [component statements](Statement.lean) and [rate limits](RateStatement.lean).
+
+The input is a probability on a nontrivial finite-dimensional real inner product space with its Borel structure. The similarities have positive weights summing to one, ratios strictly between zero and one, and a finite alphabet. The probability satisfies the self-similarity equation and its support affinely spans the ambient space. These hypotheses imply the required compact support bound. Neither centering nor a clock presentation is an input to the final theorem.
+
+- At every fixed real order above zero, including Shannon entropy, both mesh deficits have root limit $\theta^2$. At the largest cell the limit is $\theta$. The proof includes $\theta=0$.
+- Hausdorff and packing dimensions are handled for the positive-mass and full-mass conventions. Packing uses countable covers by sets with bounded dyadic upper box growth.
+- The four normalized spectrum limits refer to upper and lower exponents for volume and for the unit-ball covering count. They have the same coefficient, with the zero-height branch stated separately.
+
+The [bridge modules](../../formal/PeakFlat/Bridge/) derive separation from simultaneous stopping, obtain the discrete logarithmic scale on the reduced space and prove geometric decay of the rounding errors using Hankel determinants and finite-dimensional shifts. The translation argument uses the two possible carries per coordinate. The Lean convention uses the positive Fourier sign. The conclusions involve absolute values. The self-similar measure is specified by its probability equation. Construction of an independent address space and illustrative examples are outside the statement.
+
+From the repository root run
+
+~~~sh
+lake build PeakFlat
+lake env lean -t0 -DwarningAsError=true papers/peak-flat/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/peak-flat/RateStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/peak-flat/BridgeStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/peak-flat/Audit.lean
+lake env leanchecker -v PeakFlat
+lake env leanchecker --fresh -v PeakFlat
+~~~
+
+<details>
+<summary>Proof components and their original local hypotheses</summary>
+
+The following notes describe each intermediate statement before the final bridge. References below to outstanding inputs concern the individual components. The final theorem above obtains the required inputs directly.
+
 The manuscript contains the proof. Lean checks selected components: the negative-part estimate, pointwise barrier and its iteration for a positive transfer, the complex variance identity and lagged state telescope, stability of a complex cone under successive near rank-one transfers, and the block phase and amplification estimates. The separate [rate statements](RateStatement.lean) check the final limits
 from the paper's analytic bounds, including the zero-peak case: the
 integer moment optimization and exact spectrum coefficient, and the
@@ -398,13 +425,4 @@ positive-height infinity endpoint are not asserted here.
 
 **Actual exponential sums, with the cited inputs isolated.** Lean constructs the complexification of the genuine real orthogonal operator and splits off its complex eigenlines to expand the actual scalar orbits. The true neutral word lags are thus real exponential sums with bases of modulus the inverse clock contraction. Repeated bases are combined and zero terms removed before applying the explicit Pisot tuple classification schema. The projected-clock constructor then derives its trace input from this schema; the completed traces are not a separate hypothesis. Lean also derives the relative transverse convergence from the wedge-decay estimate and discrete log range from closedness and properness. The remaining cited external results are Rapaport’s non-Rajchman log exclusion and wedge decay, and the Pisot tuple classification itself, not the spectral or trace calculations following them.
 
-From the repository root:
-
-```sh
-lake build PeakFlat
-lake env lean -t0 -DwarningAsError=true papers/peak-flat/Statement.lean
-lake env lean -t0 -DwarningAsError=true papers/peak-flat/RateStatement.lean
-lake env lean -t0 -DwarningAsError=true papers/peak-flat/Audit.lean
-lake env leanchecker -v PeakFlat
-lake env leanchecker --fresh -v PeakFlat
-```
+</details>
