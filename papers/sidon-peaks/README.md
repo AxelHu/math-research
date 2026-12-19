@@ -32,9 +32,24 @@ bound for the new line from raw collision data. The integer checks
 cover no-carry recovery, the translated suffix estimate and the final
 index comparison from spacing and residue windows.
 
-Construction of the field tower, extraction of the scalar by field
-intersection, selection and size estimates for the layers, and the
-asymptotics remain manuscript proofs.
+The [tower statement](TowerStatement.lean) constructs the actual
+finite fields inside one algebraic closure in characteristic `p`. It
+checks their sizes and intersection law, the alternating cyclic
+inclusions and the stated group orders, and the existence and degree
+of generators in the prime-degree extensions. The tower uses no
+assumed field intersection or finite-field cardinality. It also
+constructs the quadratic and cubic evaluation points in that tower
+and proves uniqueness of unordered products of the even-layer labels,
+deriving the common scalar from the intersection instead of assuming it.
+
+The integer conversion now includes the Sidon property of the entire
+union once the translated layers meet the paper's spacing, modular
+window and internal-difference conditions, rather than just the
+numerical exclusion of two residual layer indices.
+
+Selection and size estimates for the Sidon layers, the avoidance of
+collisions between actual layers, the actual preparation
+of all translated layers and the asymptotics remain manuscript proofs.
 
 From the repository root after [setup](../../tools/README.md):
 
@@ -42,6 +57,7 @@ From the repository root after [setup](../../tools/README.md):
 set -e
 lake build SidonPeaks
 lake env lean -t0 -DwarningAsError=true papers/sidon-peaks/Statement.lean
+lake env lean -t0 -DwarningAsError=true papers/sidon-peaks/TowerStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/sidon-peaks/Audit.lean
 lake env leanchecker -v SidonPeaks
 lake env leanchecker --fresh -v SidonPeaks

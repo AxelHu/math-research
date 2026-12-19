@@ -36,18 +36,65 @@ about the full higher-order spectrum or every slice.
 
 ## Verification
 
+The analytic sublevel lemma and its simultaneous restricted-rank
+consequence have an [independent statement check](SublevelStatement.lean)
+and a [proof by one-factor derivatives](SublevelProof.md). These results
+start with the finite systems themselves and their product law. The proof
+reuses the exact-overlaps dependency locked in the Lake manifest.
+
+The [joint parameter theorem](JointStatement.lean) gives a power bound
+for nonlinear analytic families. Uniformity holds on a neighbourhood of
+the compact set on which the hypotheses are tested.
+
+The [class argument](ClassProof.md) verifies the countable test reduction,
+the generic rank minimum of paper 166 and a second proof of the common
+price proposition. [Direct statements](ClassStatement.lean) use the
+product of the invariant subspaces. The class rate limits and the linear
+dimension formulas used in the proof are stated explicitly as inputs.
+
+The [least-kernel criterion](CanonicalKernels.md) describes all analytic
+observations that can be added without increasing the image dimension.
+One kernel works for every additional map. The criterion for strictness
+in the linear case uses only tests of cost below their codimension.
+[Statement checks](CanonicalStatement.lean) specify the dimension and
+entropy formulas needed for these deductions.
+The [local analytic factorization](FactorStatement.lean) is also proved,
+with one quotient fixed before the choice of target dimension.
+
 **Selected parts only.** Lean verifies the polynomial splitting of
 invariant subspaces, posterior and label estimates, affine probe and
 terminal tests, rank transfer, the connector and bridge identities,
 the energy inequality from a moving net, and the first-success
 involution and trial bound. The library imports the renewal,
 list and common-subspace estimates from the arithmetic products paper.
-The dimension theorems themselves are manuscript proofs.
+Lean now also verifies the resonance equivalence relation, the
+common clock for two commensurable finite lists, and synchronization
+of positive integral durations by repetitions. The product step is
+formalized for actual finite measures: if the factors are exact
+dimensional, their independent finite product has the sum of those
+local dimensions. For the scalar formula, the price minimum is
+indeed attained at the largest rank-zero kernel or at the whole
+space under the stated quotient monotonicity and rank hypotheses.
+The exact-label derivation now also checks the dimension-gap inequality
+for genuine nested subspaces, the maximum-rank version, and equality of
+the attained nested quotient price and the label-price minimum. For the
+return clock, Lean proves the mean absolute deviation bound for finite
+independent return lengths and its bounded rounding correction. With
+the manuscript's coding discrepancy bounds as inputs, the rate transfer
+from independent returns to the ordinary clock is proved by Fekete's
+lemma and a vanishing square-root error. Construction of the coding
+comparison and quotient dimension inputs, and the nonlinear image
+dimension theorem, are not yet covered end to end.
 
 From the repository root:
 
 ```sh
 lake build ResonantClocks
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/SublevelStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/JointStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/ClassStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/CanonicalStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/FactorStatement.lean
 lake env leanchecker --fresh ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/Audit.lean
 ```
