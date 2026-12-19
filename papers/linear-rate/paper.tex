@@ -1,0 +1,1521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Linear rank bounds and exact Boolean rates for iteration by meets and joins},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dimpack}{\dim_{\rm P}}
+\newcommand{\db}{\dim_{\rm B}}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\kl}{\mathsf D}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\title{\vspace{-9mm}Linear rank bounds and exact Boolean rates\\for iteration by meets and joins}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Uc}{\mathcal U}
+\newcommand{\inc}{\parallel}
+\begin{abstract}
+Draw two independent samples from a law on a lattice, and retain
+their meet or their join with equal probabilities. For a modular
+rank of span $d$, the probability $p_n$ of drawing incomparable
+elements after $n$ iterations is at most $9d/(2(n+3)^2)$. The
+sum of all remaining crossing probabilities is at most
+$3\sqrt{2dp_n}-17p_n/7$. Linear dependence on the rank in the
+squared estimates is optimal. On distributive lattices we compute
+the limit of $n^2p_n$ for every initial law. Per unit rank the
+largest constant comes from a Boolean block of size seven.
+A single Boolean block of size $k$ has a very different large
+rank behavior. Its constant is asymptotic to
+$36(\log\log k)^4/\pi^4$, with a second term involving
+$\log\log\log k$. The proof uses an exact variance identity
+and comparison at extrema of a convolution equation.
+\end{abstract}
+
+\section{Rank and decay}\label{s:decay}
+
+The iteration studied here converges in total variation to a law
+supported on one chain \cite{chain}. The probability of a crossing
+controls the cost of one step. Its sum over future steps bounds
+the distance to the limit. The earlier argument gives the
+optimal powers of time but leaves a large gap in the dependence
+on the rank. We determine its order for general lattices with a
+modular rank, then solve the asymptotic problem on distributive
+lattices.
+
+
+Let $L$ be a measurable lattice with jointly measurable meet and
+join. Let $r$ be a measurable strictly increasing integer rank
+with minimum zero and maximum $d$, such that
+$r(x\wedge y)+r(x\vee y)=r(x)+r(y)$.
+For a probability measure $\mu$ write
+$\Uc\mu=\tfrac12\Law(X\wedge Y)+\tfrac12\Law(X\vee Y)$ for
+independent $X,Y$ of law $\mu$. Let $\mu_{n+1}=\Uc\mu_n$,
+$p_n=\Pr_{\mu_n\otimes\mu_n}(X\inc Y)$ be the probability of
+incomparability, and $T_n=\sum_{k\ge n}p_k$.
+
+The key quantity measures how far the lower of two ranks lies
+above the rank of the meet. Define
+\[
+ \delta(x,y)=\min\{r(x),r(y)\}-r(x\wedge y),\qquad
+ V(\mu)=\iint\delta(x,y)\dd\mu(x)\dd\mu(y),\qquad V_n=V(\mu_n).
+\]
+The same $\delta$ is the excess of the join rank over the
+larger input rank. In particular $\delta$ is a nonnegative
+integer, positive exactly on incomparable pairs. Thus
+$p_n\le V_n\le\lfloor d/2\rfloor$.
+
+\begin{thm}\label{t:linear-rate}
+For $d\ge2$ and $V=V(\mu)>0$,
+\[
+       V(\Uc\mu)<\frac{V}{(1+\sqrt{2V/d}/3)^2}.
+\]
+For all $n,k\ge0$,
+\begin{equation}\label{eq:uniform-rates}
+ \begin{gathered}
+ V_{n+k}\le \frac{9d/2}{(k+3\sqrt{d/(2V_n)})^2},\qquad
+ p_n\le V_n\le\frac{9d/2}{(n+3)^2},\\
+ T_n\le\frac{9d/2}{n+5/2},\qquad
+ T_n\le 3\sqrt{2d p_n}-\tfrac{17}7p_n .
+ \end{gathered}
+\end{equation}
+A bound involving $1/V_n$ is read as zero when $V_n=0$.
+The dependence on $d$ in the upper bounds on $n^2p_n$,
+$nT_n$ and $T_n^2/p_n$ is optimal up to absolute factors.
+The last ratio is set to zero for $p_n=0$.
+\end{thm}
+
+If $d\le1$ the order is a chain. No assumption that all ranks
+are present is needed. The proof of Theorem~\ref{t:linear-rate}
+occupies Sections~\ref{s:cuts}--\ref{s:uniform-rate}, with
+the lower examples given in Section~\ref{s:examples}.
+Sections~\ref{s:finite-correction} and~\ref{s:full-correction}
+improve the coefficient at all times by accounting for the
+finite number of ranks. Section~\ref{s:rank-two-rate} gives the sharp rank-two
+inequalities. For distributive lattices the answers for crossings
+and for the potential are different. Theorems~\ref{t:boolean-profile}
+and~\ref{t:boolean-potential} give both exact constants, and
+Section~\ref{s:large-block} studies a single large group.
+
+\section{Rank intervals and the two replacements}\label{s:cuts}
+
+Fix $x,y$, and abbreviate the four ranks by
+\[
+ a=r(x\wedge y),\quad b=\min\{r(x),r(y)\},\quad
+ c=\max\{r(x),r(y)\},\quad e=r(x\vee y).
+\]
+Then $a\le b\le c\le e$ and $\delta=b-a=e-c$.
+At an integer $j$ define
+\[
+ s_j(x,y)=\min(b,j)+\min(c,j)-\min(a,j)-\min(e,j).
+\]
+This is the sum of the indicators of exactly $\delta$ nested
+integer intervals,
+\begin{equation}\label{eq:rank-layers}
+ s_j(x,y)=\sum_{h=0}^{\delta-1}
+                   \mathbf 1_{[b-h,c+h]}(j).
+\end{equation}
+Indeed $s_j$ is zero outside $[a,e]$, increases with unit
+slope from $a$ to $b$, is constant up to $c$, and decreases
+with unit slope from $c$ to $e$.
+
+For fixed $z$, the function $x\mapsto r(x\wedge z)$ is
+supermodular. This follows from the modular rank identity
+applied to $x\wedge z,y\wedge z$ and the inclusion
+$(x\wedge z)\vee(y\wedge z)\le(x\vee y)\wedge z$.
+Consequently
+\begin{equation}\label{eq:delta-slack}
+ \delta(x,z)+\delta(y,z)-\delta(x\wedge y,z)-\delta(x\vee y,z)
+                    \ge s_{r(z)}(x,y)\ge0 .
+\end{equation}
+
+Fix $\mu$ and let $\mu'=\Uc\mu$. For a probability measure
+$\eta$ define
+\[
+ S(\mu,\eta)=
+ \iint\sum_{h=0}^{\delta(x,y)-1}
+       \eta\{z:b-h\le r(z)\le c+h\}\dd\mu(x)\dd\mu(y).
+\]
+Replace the first copy of $\mu$ in $V(\mu)$ by $\mu'$ and
+then the second. Applying \eqref{eq:delta-slack} at each
+replacement gives
+\begin{equation}\label{eq:two-replacements}
+ V(\mu)-V(\mu')\ge
+                  \tfrac12 S(\mu,\mu)+\tfrac12 S(\mu,\mu').
+\end{equation}
+
+Write $\sigma=r_*\mu$ for the rank distribution.
+Put $V=V(\mu)$ and $D=d-1$.
+For $1\le j\le d$ let
+\[
+       A_j=\Pr(a<j\le b),\qquad B_j=\Pr(c<j\le e)
+\]
+under the original product law. These count intervals beginning
+at $j$ and ending at $j-1$, respectively. The totals of both
+lists are $V$, and every entry is at most the crossing
+probability $p=\Pr(X\inc Y)$.
+For $\sigma'=r_*\mu'$, the distribution function increases
+at the cut just before $j$ by
+\[
+    \sigma'([0,j-1])-\sigma([0,j-1])=(A_j-B_j)/2.
+\]
+Indeed the lower input rank moves from $b$ to $a$, while the
+higher one moves from $c$ to $e$, with equal weights. Subtracting
+distribution functions at the two cuts of each interval and
+averaging gives the exact identity
+\[
+ S(\mu,\mu')-S(\mu,\mu)
+   =\tfrac12\sum_j(B_j-A_j)(A_j-B_j)
+   =-\tfrac12\sum_j(A_j-B_j)^2 .
+\]
+
+The crossing probability is itself nonincreasing. For fixed $z$,
+the indicator of incomparability with $z$ is submodular. If both
+inputs are comparable with $z$, so are their meet and join. If
+only one is comparable, at least one output is comparable.
+The remaining case is automatic. Replacing the two copies of
+$\mu$ separately proves the claim.
+
+For completeness, comparable pairs contribute no change to
+the symmetrized law under one update, so
+$\TV(\mu_i,\mu_{i+1})\le p_i$. The resulting bound on the
+length of the remaining trajectory in total variation is at
+most the corresponding estimate for $T_n$.
+
+\section{A two-sided count using rank midpoints}
+\label{s:midpoint-rate}
+
+We use both endpoints of each interval to bound its contribution.
+Let $A=D/2$. For every $t\ge0$,
+\begin{equation}\label{eq:midpoint-tangent}
+ tV(\mu)-S(\mu,\mu)\le \frac{D t^3}{6},
+ \qquad S(\mu,\mu)\ge \frac{2V(\mu)^{3/2}}{3\sqrt A}.
+\end{equation}
+
+To see this, let $p_r=\sigma(\{r\})$ be the rank masses.
+For each left endpoint $i\in\{1,\ldots,d-1\}$ lay out the
+masses $p_i,\ldots,p_{d-1}$ in order on the positive real
+axis starting at zero. The midpoint of the piece of rank $r$
+is
+\[
+                  L_i(r)=\sum_{i\le h<r}p_h+p_r/2 .
+\]
+For each right endpoint $j$ use the reverse order on the
+masses $p_j,\ldots,p_1$, with midpoints
+$R_j(r)=\sum_{r<h\le j}p_h+p_r/2$.
+For any interval $[i,j]$ from \eqref{eq:rank-layers}, the
+two input ranks $b,c$ are both in the interval. Therefore
+\[
+ \begin{split}
+ 2(t-\sigma([i,j]))
+   &=(t-L_i(b)-L_i(c))+(t-R_j(b)-R_j(c))\\
+   &\le (t-L_i(b)-L_i(c))_++(t-R_j(b)-R_j(c))_+ .
+ \end{split}
+\]
+For fixed inputs, each left endpoint occurs at most once,
+and each right endpoint occurs at most once. At a given left
+endpoint we may thus drop the requirement that the interval
+be present and simply sum the corresponding positive part over
+both input ranks between $i$ and $d-1$. Their independence gives
+\[
+ \sum_{r,s=i}^{d-1}p_rp_s(t-L_i(r)-L_i(s))_+
+   \le\int_0^\infty\int_0^\infty(t-u-v)_+\dd u\dd v
+   =\frac{t^3}{6}.
+\]
+Indeed each summand is the area of a rectangle times the value
+of a convex function at its center, hence at most its integral
+on that rectangle. Zero masses contribute zero. The right
+endpoints obey the same bound. Summing over the $2D$ endpoints
+gives \eqref{eq:midpoint-tangent}, with the second inequality
+obtained by setting $t=\sqrt{V(\mu)/A}$.
+
+\section{Contraction and the tail estimates}
+\label{s:uniform-rate}
+
+We now prove Theorem~\ref{t:linear-rate}. The two endpoint costs
+control the loss in the second replacement, even at large crossing
+probabilities.
+Put $\lambda=2\sqrt2/3$. At cut $j$ let $\ell_j$ be the expected
+sum of $L_j(b)+L_j(c)$ over the intervals starting at $j$, and
+let $r_j$ be the corresponding expectation of
+$R_{j-1}(b)+R_{j-1}(c)$ for intervals ending at $j-1$.
+An impossible endpoint contributes zero.
+The individual midpoint estimates in Section~\ref{s:midpoint-rate}
+give
+\[
+   t A_j-\ell_j\le t^3/6,\qquad t B_j-r_j\le t^3/6
+                 \qquad(t\ge0).
+\]
+Optimizing separately gives $\ell_j\ge\lambda A_j^{3/2}$ and
+$r_j\ge\lambda B_j^{3/2}$. Since
+$\sum_j(\ell_j+r_j)=2S(\mu,\mu)$, the correction for the second
+replacement yields
+\begin{equation}\label{eq:uniform-local}
+ V(\mu)-V(\Uc\mu)
+ \ge \tfrac12\sum_{j=1}^d
+       \left(\lambda(A_j^{3/2}+B_j^{3/2})
+                       -\tfrac12(A_j-B_j)^2\right).
+\end{equation}
+
+For $u,v\ge0$ with $s=u+v\le1$ we claim
+\begin{equation}\label{eq:uniform-convex}
+ \lambda(u^{3/2}+v^{3/2})-\tfrac12(u-v)^2
+       \ge f(s),\qquad f(s)=s-\frac{s}{(1+\sqrt{s}/3)^2}.
+\end{equation}
+If $s>0$, put $y=\sqrt s$ and $z=|u-v|/s$. Divide by $s^{3/2}$.
+The required inequality becomes
+\[
+   \frac{(1+z)^{3/2}+(1-z)^{3/2}}3-\frac{y z^2}2
+         \ge\frac1{3+y}+\frac3{(3+y)^2}.
+\]
+The left side is affine in $y$ and the right side is convex.
+At $y=0$ use convexity of the power $3/2$. At $y=1$ the left
+side decreases in $z\in[0,1]$, since its derivative is
+\[
+          z\left(\frac1{\sqrt{1+z}+\sqrt{1-z}}-1\right).
+\]
+Its minimum is $2\sqrt2/3-1/2>7/16$, as needed.
+Thus \eqref{eq:uniform-convex} is strict for $s>0$.
+
+For each cut the two events defining $A_j,B_j$ are disjoint,
+so $A_j+B_j\le1$. The function $f$ is convex, since
+$f'(s)=1-(1+\sqrt{s}/3)^{-3}$. Applying \eqref{eq:uniform-convex}
+in \eqref{eq:uniform-local} and using Jensen's inequality with
+$\sum_j(A_j+B_j)=2V$ gives
+\[
+        V(\Uc\mu)\le V-\tfrac d2f(2V/d)
+                  =\frac{V}{(1+\sqrt{2V/d}/3)^2},
+\]
+strictly for $V>0$. Iteration and $V_0\le d/2$ give the first
+line of \eqref{eq:uniform-rates}. Summing by convexity over the
+unit intervals centered at $n+3,n+4,\ldots$ gives the first tail
+bound. For the other one suppose $p_n>0$. Put $C=9d/2$ and
+$h=\sqrt{C/V_n}\ge3$. Monotonicity of $p_i$ gives
+\[
+ T_n\le\sum_{k\ge0}\min\{p_n,C/(k+h)^2\}
+ \le\int_{h-1}^\infty\min\{p_n,C/x^2\}\dd x
+ =2\sqrt{C p_n}-(h-1)p_n,
+\]
+where $h\le\sqrt{C/p_n}$. This already gives $T_n\le3\sqrt{2dp_n}-2p_n$.
+\subsection*{A sharper discrete correction for the tail}
+\label{s:rounded-tail}
+
+The midpoint summation gives the stronger last bound of
+\eqref{eq:uniform-rates}. Write $C=9d/2$ and $p=p_n$.
+Any $h\ge3$ with $h^2V_n\le C$ gives
+\begin{equation}\label{eq:rounded-tail}
+ T_n\le 2\sqrt{Cp}-\left(h-\frac47\right)p.
+\end{equation}
+In particular $T_n\le 3\sqrt{2dp_n}-\frac{17}7p_n$.
+One can take $h=\sqrt{C/V_n}$ when $V_n>0$.
+
+For $p=0$ the conclusion follows by monotonicity. Otherwise put
+$t=\sqrt{C/p}\ge h$ and $m=\lfloor t-h\rfloor+1$. The first $m$
+terms cost at most $mp$. For the rest use
+$p_{n+k}\le C/(k+h)^2$ and sum by the midpoint rule to obtain
+\[
+ T_n\le mp+\frac{C}{u}
+       =\left(2t-h+\frac12+\frac{(u-t)^2}{u}\right)p,
+ \qquad u=m+h-\frac12 .
+\]
+Here $|u-t|\le1/2$ and $u\ge7/2$, so the last quotient is at most
+$1/14$. This proves \eqref{eq:rounded-tail}.
+
+The same argument applies whenever a nonincreasing nonnegative
+sequence satisfies $p_{n+k}\le C/(k+h)^2$ with $C>0$ and $h\ge3$.
+In the more precise estimate one may replace $4/7$ in
+\eqref{eq:rounded-tail} by $1/2+1/(4h+2)$, using $u\ge h+1/2$.
+
+\section{A finite-rank correction to the midpoint bound}
+\label{s:finite-correction}
+
+An endpoint sees only a finite number of rank masses. Define
+\[
+ c_m=1-\frac1{(2m+1)^2}\quad(m\ge1),\qquad
+ D_*=\sum_{m=1}^{d-1} c_m
+     =d-\sum_{m=0}^{d-1}\frac1{(2m+1)^2}.
+\]
+Then $D_*<d-1$ and
+\begin{equation}\label{eq:finite-correction}
+       S(\mu,\mu)\ge\frac{2\sqrt2}{3\sqrt{D_*}}V(\mu)^{3/2}.
+\end{equation}
+Moreover whenever $V_n\le D_*/4$,
+\begin{equation}\label{eq:finite-correction-time}
+   V_{n+k}\le\frac{9D_*/2}{(k+3\sqrt{D_*/(2V_n)})^2},
+   \qquad T_n\le 3\sqrt{2D_*p_n}-(3\sqrt2-1)p_n .
+\end{equation}
+This condition holds for every $n\ge4$ by
+\eqref{eq:uniform-rates}, since $D_*\ge(8/9)(d-1)\ge4d/9$.
+In particular the asymptotic upper bounds on $n^2V_n,nT_n$
+and $T_n^2/p_n$ are $9D_*/2,9D_*/2$ and $18D_*$ respectively.
+
+\subsection*{The sharp quadrature factor for one endpoint}
+
+For $m$ consecutive intervals of lengths $p_i\ge0$ laid out from
+zero with centers $x_i$, we have
+\begin{equation}\label{eq:finite-midpoint-quadrature}
+     \sum_{i,j=1}^m p_i p_j(t-x_i-x_j)_+\le c_m t^3/6
+                              \qquad(t\ge0).
+\end{equation}
+First integrate the second variable as in the midpoint proof.
+The resulting upper bound is $\sum_i p_i g(x_i)$ where
+$g(x)=(t-x)_+^2/2$. Let $l_i$ be the lengths left when the
+intervals are clipped to $[0,t]$, and $r=t-\sum_i l_i$.
+Clipping can only increase the sum when centers are recomputed.
+Indeed for an interval starting at $t-l$ with length $p\ge l$,
+its contribution is $p(l-p/2)_+^2/2$, nonincreasing there.
+For each clipped interval the midpoint sum loses exactly
+$l_i^3/24$ compared with the integral of $g$. The omitted tail
+loses $r^3/6$. By convexity with weights $1,\ldots,1,1/2$,
+\[
+     \sum_i l_i^3+4r^3\ge t^3/(m+1/2)^2.
+\]
+This proves \eqref{eq:finite-midpoint-quadrature}. For $p_i=t/(m+1/2)$
+the omitted length is half a step and each positive kink
+$t-x_i$ is a grid point, giving equality.
+
+For each of the two lists of endpoints, relabel in order of
+the number $m$ of available rank masses, from $1$ to $d-1$.
+Write $a_m$ for $A_j$ on the left or $B_j$ on the right,
+omitting the impossible endpoint. Each list sums to $V$.
+The optimized individual estimates of Section~\ref{s:uniform-rate}
+now give a lower bound $\lambda a_m^{3/2}/\sqrt{c_m}$ for
+the corresponding $\ell_j$ or $r_j$, where $\lambda=2\sqrt2/3$.
+Weighted Jensen on each list with weights $c_m$ proves
+\eqref{eq:finite-correction}.
+
+\subsection*{Using the correction at all sufficiently late steps}
+
+In \eqref{eq:uniform-local} bound $(A_j-B_j)^2\le A_j^2+B_j^2$
+and use the improved endpoint estimates. Each list contributes,
+before the outer factor $1/2$, at least
+\[
+     \sum_m \left(\frac{\lambda a_m^{3/2}}{\sqrt{c_m}}
+                          -\frac{a_m^2}2\right)
+       \ge\sum_m c_m\psi(a_m/c_m),
+       \qquad\psi(u)=\lambda u^{3/2}-u^2/2 .
+\]
+Although $\psi$ is not convex on the whole range, its tangent at
+$x^2=V/D_*\le1/4$ is a lower bound there. Indeed for
+$0\le y=\sqrt{a_m/c_m}\le3/(2\sqrt2)$,
+\[
+ \psi(y^2)-\psi(x^2)-\psi'(x^2)(y^2-x^2)
+   =(y-x)^2\left(\lambda(y+x/2)-(y+x)^2/2\right)\ge0 .
+\]
+The last factor is concave in $(x,y)$ and nonnegative at the
+four corners of $[0,1/2]\times[0,3/(2\sqrt2)]$. Hence
+\[
+ V(\Uc\mu)\le V(1-\lambda x+x^2/2)
+              \le \frac{V}{(1+\lambda x/2)^2}.
+\]
+For the last inequality multiply by $(1+\lambda x/2)^2$.
+The difference from one is
+$x^2(-1/6+5\lambda x/18+x^2/9)$, nonpositive for $x\le1/2$.
+Iteration and the integral estimate of Section~\ref{s:uniform-rate},
+now with shift at least $3\sqrt2$, prove
+\eqref{eq:finite-correction-time}.
+\section{The finite-rank coefficient at every time}
+\label{s:full-correction}
+
+The condition on $V_n$ in \eqref{eq:finite-correction-time}
+can be removed for the reciprocal estimate. Put $C_*=9D_*/2$.
+For every $d\ge2$ and every probability law,
+\begin{equation}\label{eq:full-correction}
+ V(\Uc\mu)\le\frac{V(\mu)}{(1+\sqrt{2V(\mu)/D_*}/3)^2}.
+\end{equation}
+Consequently, with $h=\sqrt{C_*/V_n}$ when $V_n>0$,
+\begin{equation}\label{eq:full-correction-time}
+ \begin{gathered}
+ p_{n+k}\le V_{n+k}\le\frac{C_*}{(k+h)^2},\qquad
+ T_{n+k}\le\frac{C_*}{k+h-1/2},\\
+ T_n\le 2\sqrt{C_*p_n}
+      -\left(h-\frac12-\frac1{4h+2}\right)p_n,\qquad
+ T_n^2\le18D_*p_n .
+ \end{gathered}
+\end{equation}
+Here $h\ge3\sqrt{D_*/d}\ge2$, so the first two bounds hold
+with $h$ replaced by $2$ even when the current state is unknown.
+If $V_n=0$, all the quantities on the left vanish.
+
+\subsection*{A second endpoint estimate}
+
+Keep $\lambda=2\sqrt2/3$. For $0\le a\le1$, set
+\[
+ \phi(a)=
+ \begin{cases}
+ \lambda a^{3/2},&a\le1/2,\\
+ 2a-1+\lambda(1-a)^{3/2},&a\ge1/2.
+ \end{cases}
+\]
+The endpoint costs in Section~\ref{s:uniform-rate} satisfy
+$\ell_j\ge\phi(A_j)$ and $r_j\ge\phi(B_j)$.
+For example, place the consecutive left rank pieces in $[0,1]$
+as in the midpoint argument. On a rectangle corresponding to
+two rank pieces put the constant density equal to the probability
+of the left endpoint event with these two ranks, divided by the
+area of the rectangle. Ignore zero-area rectangles and put the
+density equal to zero off their union. Independence puts the
+density between zero and one. Its integral is $A_j$, and its
+integral against $x+y$ is exactly $\ell_j$, since an affine
+function averages to its midpoint value. For any density $g$
+on the unit square with $0\le g\le1$ and integral $a$, choose
+$t$ so that $\{x+y<t\}$ has area $a$. Integrating
+\[
+           (g-\mathbf1_{\{x+y<t\}})(x+y-t)\ge0
+\]
+shows that the lower triangle, or the complement of the upper
+triangle, minimizes the cost. The integral over the lower
+triangle is $t^3/3$ for $0\le t\le1$. Reflection in the center
+of the square gives the second branch of $\phi$. The right
+endpoint estimate follows with the reverse order of the pieces.
+This argument includes atoms of any size.
+
+For $a,b\ge0$ with $s=a+b\le1$, let
+\[
+  F(a,b)=\phi(a)+\phi(b)-\tfrac12(a-b)^2.
+\]
+Then
+\begin{equation}\label{eq:two-supports}
+ F(a,b)\ge \max\{L_1(s),L_2(s)\},\qquad
+ L_1(s)=\frac{s}{2}-\frac1{24},\quad
+ L_2(s)=\frac{5s}{8}-\frac{53}{384}.
+\end{equation}
+To check the first half of the range, suppose $s\le1/2$
+and write $x=\sqrt{2a}$, $y=\sqrt{2b}$. Direct expansion gives
+\[
+ 24(F(a,b)-L_1(s))=(x+y-1)^2\big(2(x+y)+1-3(x-y)^2\big)\ge0 .
+\]
+The last factor is nonnegative since $|x-y|\le1$ and
+$x+y\ge |x-y|$. Also $L_2\le L_1$ there.
+
+For $s\ge1/2$ take $a\ge b$ and hold $s$ fixed. If $a\le1/2$,
+the derivative of $F(a,s-a)$ is $(x-y)(1-x-y)\le0$, since
+$x^2+y^2=2s\ge1$. If $a\ge1/2$, use $x=\sqrt{2(1-a)}$
+and $y=\sqrt{2b}$. The derivative is now
+$x^2-x+y^2-y\le0$. Thus the minimum in this range is
+\[
+ G(s)=F(s,0)=2s-1+\lambda(1-s)^{3/2}-s^2/2 .
+\]
+It is convex, with $G''(s)=1/\sqrt{2(1-s)}-1\ge0$ on the
+interior. Its tangents at $1/2$ and $7/8$ are exactly $L_1,L_2$.
+This proves \eqref{eq:two-supports}.
+
+\subsection*{Comparison at four pairs of endpoints}
+
+Write $V=V(\mu)$, $V'=V(\Uc\mu)$, $s=2V/d$ and $c=d/D_*$.
+The local bound before \eqref{eq:uniform-local}, with the
+new endpoint estimates, gives
+\[
+  2(V-V')\ge\sum_{j=1}^d F(A_j,B_j)\ge d\max\{L_1(s),L_2(s)\}.
+\]
+Indeed the two events at each cut are disjoint and
+$\sum_j(A_j+B_j)=2V$. Our target is $2(V-V')\ge d H_c(s)$, where
+\[
+ H_c(s)=s-\frac{s}{(1+\sqrt{cs}/3)^2}.
+\]
+This function increases in $c$ and is convex in $s$, with
+$H_c'(s)=1-(1+\sqrt{cs}/3)^{-3}$.
+The ratio $D_*/d$ is increasing, being the running average of
+the increasing sequence $c_m$ starting with $c_0=0$.
+In particular $c\le5/3$ for $d\ge3$, $c\le10/7$ for $d\ge4$,
+and $c\le4/3$ for $d\ge5$.
+
+For $d\ge3$, the previous small-potential proof applies whenever
+$s\le1/(2c)$, in particular when $s\le1/4$.
+In the following table $H_c$ lies below the indicated line
+throughout each interval. The last column gives upper bounds
+on $\sqrt{cs}$ at the two endpoints.
+\[
+\begin{array}{c|c|c|c|c}
+ d& c\ \text{at most} &s\ \text{in}&\text{line}&
+      \text{root bounds}\\ \hline
+ 3 &5/3 &[1/4,1/2]&L_1& 2/3,\ 11/12\\
+ 4 &10/7 &[1/4,7/10]&L_1& 2/3,\ 1\\
+ \ge5 &4/3 &[1/4,3/4]&L_1& 2/3,\ 1\\
+ \ge5 &4/3 &[3/4,1]&L_2& 1,\ 7/6
+\end{array}
+\]
+For each endpoint $z$ and its listed bound $w$ one checks
+$(z-L_i(z))(3+w)^2\le9z$ by substitution. This gives
+$H_c(z)\le L_i(z)$, and convexity proves the comparison between
+endpoints. The last two rows already settle all $d\ge5$.
+
+\subsection*{The small ranks}
+
+Let $r'$ be the mass strictly between the extreme ranks after
+one update. Then $V'\le\lfloor d/2\rfloor(r')^2$ because
+$\delta$ vanishes on a pair containing an extreme point.
+For fixed $d$, the right side of \eqref{eq:full-correction}
+is increasing in $V$.
+
+For $d=3$ each crossing has deficit one and sends at least one
+output to an extreme rank. Thus $r'\le1-V/2$.
+For $s\ge1/2$, so $V\ge3/4$, we have $V'\le25/64$.
+At $V=3/4$ the right side of \eqref{eq:full-correction}
+is at least $(3/4)(3/4)^2=27/64$ since $cs\le1$ there.
+
+For $d=4$ the probability of a pair of deficit two is at
+least $V-1$. Such a pair sends both outputs to extreme ranks.
+For $s\ge7/10$ we have $V\ge7/5$ and
+$V'\le2(2-V)^2\le18/25$. At $V=7/5$ the right side of
+\eqref{eq:full-correction} is at least $(7/5)(3/4)^2=63/80$.
+
+Finally let $d=2$, when $V=p$ is the crossing probability and
+$D_*=8/9$. A crossing sends both outputs to the extremes.
+For $p\ge1/2$ this gives $V'\le(1-p)^2\le1/4$, while
+$p/(1+\sqrt p/2)^2>1/4$ at $p=1/2$. For $p\le1/2$ let $r$
+be the original internal mass. We have $r\ge\sqrt p$,
+$S(\mu,\mu)=pr$ and $S(\mu,\Uc\mu)=p(r-p)$, since the internal
+mass drops by $p$ and the only charged interval is $[1,1]$.
+It follows that $V'\le p(1-\sqrt p+p/2)$, as required because
+\[
+  (1-u+u^2/2)(1+u/2)^2
+      =1+\frac{u^2}{8}(u^2+2u-2)\le1
+      \qquad(0\le u\le1/\sqrt2).
+\]
+This proves \eqref{eq:full-correction} in all ranks.
+
+Iterate the reciprocal inequality and sum by midpoint integration
+to get the first line of \eqref{eq:full-correction-time}. For
+the remaining estimate, when $p_n>0$ set
+$t=\sqrt{C_*/p_n}\ge h$, $m=\lfloor t-h\rfloor+1$ and
+$u=m+h-1/2$. Using monotonicity for the first $m$ terms and
+the midpoint bound for the rest gives
+\[
+ T_n\le mp_n+\frac{C_*}{u}
+      =\left(2t-h+\tfrac12+\frac{(t-u)^2}{u}\right)p_n .
+\]
+Since $|t-u|\le1/2$ and $u\ge h+1/2$, this proves the second
+line. For $p_n=0$ the tail vanishes by monotonicity.
+\section{The sharp one-step bound in rank two}
+\label{s:rank-two-rate}
+
+In rank two every law satisfies
+\begin{equation}\label{eq:rank-two-sharp}
+          p_{n+1}\le p_n(1-\sqrt{p_n/2})^2,
+                 \qquad T_n\le\sqrt{2p_n}.
+\end{equation}
+Both inequalities are equalities when the internal mass is
+split equally between two distinct points. For $p_n>0$ this
+is also necessary for equality in either bound.
+
+Indeed the internal points all have rank one. Write $\nu$
+for the current restriction to them, $r=\nu(L)$, and
+$a(x)=\nu(\{x\})$. Distinct internal points cross, and their
+meet and join are the bottom and top. Hence $p_n$ is the mass
+off the diagonal in $\nu\otimes\nu$ and the new internal law
+is $(1-r+a(x))\,\dd\nu(x)$. For distinct $x,y$ we have
+\[
+ p_n\le r^2-a(x)^2-a(y)^2,\qquad
+ r-\frac{a(x)+a(y)}2
+ \ge r-\sqrt{(r^2-p_n)/2}\ge\sqrt{p_n/2}.
+\]
+The last step is Cauchy--Schwarz applied to
+$\sqrt{r^2-p_n}$ and $\sqrt{p_n}$. Therefore the product of
+the two density factors is at most $(1-\sqrt{p_n/2})^2$,
+by the arithmetic-geometric mean inequality. Integrating
+off the diagonal gives the first bound. Taking square roots
+and summing gives the second. Equality for $p_n>0$ requires
+$2p_n=r^2$ and $a(x)=a(y)=r/2$ for almost every crossing
+pair. This is exactly the stated two-point configuration,
+which persists under iteration. The argument includes
+nonatomic internal laws, since the diagonal is measurable
+by the rank of the meet.
+\section{Examples giving linear growth}\label{s:examples}
+
+First take $h=\lfloor d/2\rfloor$ copies of the four-element
+Boolean lattice, identify each top with the next bottom and
+order the copies successively. If necessary add a final top
+of rank $d$. The shifted cardinality ranks are modular.
+Give each of the $2h$ internal elements mass $u_0=1/(2h)$.
+All the identifications are at points comparable with every
+element. Only the two internal elements of a single copy can
+cross. Their common mass satisfies
+\[
+    u_{n+1}=u_n-u_n^2,\qquad
+    p_n=V_n=2h u_n^2,\qquad T_n=2h u_n .
+\]
+The formula for the tail follows by telescoping. The positive
+sequence decreases to zero and
+$u_{n+1}^{-1}-u_n^{-1}=(1-u_n)^{-1}\to1$, so $nu_n\to1$.
+In particular
+\begin{equation}\label{eq:diamond-speed}
+   T_n^2/p_n=2h,\qquad
+   \lim_n n^2p_n=\lim_n nT_n=2h .
+\end{equation}
+These examples also attain $\TV(\mu_n,\mu_{n+1})=p_n$ and
+$\TV(\mu_n,\mu_\infty)=T_n$ since the internal masses only
+decrease and the remaining masses only increase. This completes
+the proof of Theorem~\ref{t:linear-rate}.
+
+The coefficient one per rank in \eqref{eq:diamond-speed} is
+not optimal. Here is an explicit stronger family on Boolean
+lattices. Let $s=\sqrt7$, let $z$ be the positive root of
+\[
+             f(z)=16z^2+(36s-68)z+63-24s=0 ,
+\]
+and put
+\[
+       x=(5s-13)/4+5z,\qquad y=(3-s)/4-3z,\qquad
+       w=(x,y,z)^{\mathsf T}.
+\]
+These are positive numbers. On the Boolean lattice of rank
+seven assign to each individual vertex of cardinality $i$,
+$1\le i\le6$, mass $u w_{\min(i,7-i)}$, with the remaining
+mass at the endpoints. It suffices to use
+$0<u\le(14x+42y+70z)^{-1}$.
+
+We verify that a single update replaces $u$ by $u-u^2$.
+Set $m_i=w_{\min(i,7-i)}$ on the six internal ranks.
+For a vertex of size $i\le3$ the mass incomparable with it
+divided by $u$ is $(Cw)_i$, where
+\[
+ C=\begin{pmatrix}7&21&35\\7&31&55\\7&33&65\end{pmatrix}.
+\]
+Indeed the number of incomparable vertices of size $j$ is
+$\binom7j-\binom ij-\binom{7-i}{j-i}+\mathbf1_{\{i=j\}}$,
+with invalid binomial coefficients zero. The gain at this
+vertex divided by $u^2$ is
+\[
+ \frac12\sum_{\alpha\in\{-1,1\}}
+  \ \sum_{\substack{k,l\ge1\\k+l\le h_\alpha}}
+     \binom{h_\alpha}k\binom{h_\alpha-k}l\,
+                 m_{i+\alpha k}m_{i+\alpha l},
+ \qquad h_1=7-i,\quad h_{-1}=i .
+\]
+The two inputs add disjoint nonempty sets to the vertex for
+a meet, or remove disjoint nonempty sets for a join. Subtracting
+these gains from $m_i(Cw)_i$ gives the vector of net losses
+divided by $u^2$,
+\[
+ \begin{pmatrix}
+ 7&15&35&-45&-135&-115\\
+ -1&7&-5&31&25&-55\\
+ 0&-3&3&-6&21&59
+ \end{pmatrix}
+ (x^2,xy,xz,y^2,yz,z^2)^{\mathsf T}
+     = w+\tfrac18 f(z)(5,-3,1)^{\mathsf T}=w .
+\]
+Complementation treats the other three ranks.
+
+The crossing probability is $\kappa u^2$, where
+\[
+ \kappa=98x^2+588xy+980xz+1302y^2+4620yz+4550z^2
+                    >13.615 .
+\]
+For an elementary numerical check,
+$2.64575131<s<2.64575132$ gives
+$0.0180862<z<0.0180864$ by substitution into $f$.
+These bounds give $x>0.147620$, $y>0.034302$, and substitution
+of these lower bounds and $z>0.018086$ suffices.
+
+Ordering $h$ copies successively as before and taking a common
+initial parameter $u_0=1/(h(14x+42y+70z))$ gives in rank $7h$
+\[
+      p_n=h\kappa u_n^2,\qquad T_n=h\kappa u_n,\qquad
+      T_n^2/p_n=\lim_k k^2p_k=\lim_k kT_k=h\kappa .
+\]
+Thus the common lower coefficient per rank exceeds $1.945$
+on this subsequence. One can also add up to six ranks by
+a chain at the top, or add copies of the four-element example
+with the same parameter and adjust $u_0$ to normalize the law.
+
+\section{The exact asymptotic crossing constants on distributive lattices}
+\label{s:boolean-rate}
+
+The rank-seven example is extremal per rank among all distributive
+lattices of finite rank. In fact one can compute the limiting
+crossing constant of every orbit. The initial law need not have
+any symmetry.
+
+Start with the Boolean lattice on $d$ coordinates. A random element
+is a bit vector. Group the coordinates with equal probabilities
+of taking the value one, and within each group count coordinates
+that agree almost surely only once. Let $d_1,\ldots,d_l$ be the
+resulting group sizes. Define $h_1=0$ and recursively for $k\ge2$
+\begin{equation}\label{eq:boolean-h}
+ h_k=
+ \begin{cases}
+ \displaystyle \frac12\sum_{j=1}^{k-1}(-1)^j\binom kj h_j,
+                                                 &k\text{ odd},\\[2mm]
+ \displaystyle \frac{1+\sqrt{1-2\sum_{j=1}^{k-1}
+                           (-1)^j\binom kj h_j^2}}2,
+                                                 &k\text{ even}.
+ \end{cases}
+\end{equation}
+The proof below shows that the square roots are real. Put
+\begin{equation}\label{eq:boolean-w}
+ w_{k,i}=-\sum_{j=0}^{k-i}(-1)^j\binom{k-i}j h_{i+j}
+       \quad(1\le i<k),\qquad
+ K_k=4h_k^2-4h_k+\sum_{i=1}^{k-1}\binom ki w_{k,i}^2 .
+\end{equation}
+In particular $K_1=0$.
+
+\begin{thm}\label{t:boolean-profile}
+For every initial law on the Boolean lattice,
+\begin{equation}\label{eq:boolean-limit}
+ \lim_n n^2p_n=\lim_n nT_n=\lim_n T_n^2/p_n
+                        =\sum_{j=1}^l K_{d_j},
+\end{equation}
+with $0/0=0$. On distributive lattices of rank $d$ the largest
+possible common limit equals
+\[
+ \max\Big\{\sum_j K_{k_j}: k_j\ge2,\ \sum_j k_j\le d\Big\},
+\]
+allowing the empty sum. Each choice is realized by successively
+ordered Boolean lattices and, if needed, a chain. In particular
+the sharp universal upper bound per unit rank is $K_7/7$, where
+\[
+             1.945208466<K_7/7<1.945208467.
+\]
+Among the ratios $K_k/k$ this maximum is unique.
+\end{thm}
+
+\subsection*{The trajectory inside one group}
+
+All one-coordinate probabilities are invariant under $\Uc$.
+So is almost sure agreement of two coordinates once it holds.
+For distinct coordinates $i,j$ denote the probabilities of $10$
+and $01$ respectively by $a,b$. The update replaces them by
+$a-ab,b-ab$, since only the two opposed patterns change.
+If $a-b\ne0$, the smaller probability decays geometrically.
+If $a=b>0$, then $na_n\to1$ as in the four-element example.
+
+Fix a group after repetitions have been suppressed. Write
+$\theta$ for the common probability of a one. For each nonempty
+subset $A$ of this group set
+\[
+ f_A=\theta-\Pr(X_i=1\text{ for all }i\in A),\qquad
+ g_A=1-\theta-\Pr(X_i=0\text{ for all }i\in A)
+\]
+at the current time. Both vanish on singletons. For $|A|\ge2$,
+each is at least the probability of a specified opposed pattern
+on a fixed pair in $A$, and at most the sum of such probabilities
+over pairs with one fixed coordinate. Thus their products with
+$n$ are bounded, with lower limits at least one.
+
+Define a linear operator on arrays on nonempty subsets by
+\[
+     (Lf)_A=\sum_{\varnothing\ne B\subseteq A}(-1)^{|B|} f_B .
+\]
+Inclusion-exclusion gives $Lf=g$, $Lg=f$. Writing a prime for
+one update, we have
+\begin{equation}\label{eq:boolean-update}
+  f'_A=f_A-\tfrac12\big(f_A^2+(L(g^2))_A\big),\qquad
+  g'_A=g_A-\tfrac12\big(g_A^2+(L(f^2))_A\big).
+\end{equation}
+Indeed the probability of all ones on $A$ for the meet is
+$(\theta-f_A)^2$. For the join it is
+$1+\sum_{\varnothing\ne B\subseteq A}(-1)^{|B|}(1-\theta-g_B)^2$.
+Taking the average gives the first identity, and interchanging
+zeros and ones gives the second.
+
+We show by induction that for $|A|=k$
+\[
+                    nf_A,\ ng_A\ \longrightarrow h_k.
+\]
+Suppose this is known for the proper nonempty subsets.
+First $n(f_A-g_A)\to0$. For even $k$ this follows by applying
+$L(f-g)=-(f-g)$ at $A$, since the term indexed by $A$ has
+positive sign. For odd $k\ge3$ subtract the two updates to get
+\[
+          f'_A-g'_A=(1-f_A-g_A)(f_A-g_A)+o(n^{-2}).
+\]
+The proper subset terms give the stated error by induction.
+As $\liminf n(f_A+g_A)\ge2$, the absolute value of
+$n(f_A-g_A)$ obeys, at all large times, an upper recurrence
+$z_{n+1}\le(1-1/(2n))z_n+o(1/n)$. Hence it tends to zero.
+For instance for any $\epsilon>0$ the positive part of
+$z_n-\epsilon$ eventually contracts by the indicated factor.
+
+For odd $k$ the identity $Lf=g$ now gives the asserted formula
+for $h_k$. For even $k$ set $y_n=n f_A$. By
+\eqref{eq:boolean-update},
+\[
+ y_{n+1}-y_n=\frac1n\left(y_n-y_n^2-
+      \tfrac12\sum_{j=1}^{k-1}(-1)^j\binom kj h_j^2+o(1)\right).
+\]
+The quadratic in parentheses without the error is strictly
+decreasing on $[3/4,\infty)$. It must have a zero in
+$[1,\infty)$, since otherwise the bounded sequence with lower
+limit at least one would eventually decrease by at least a fixed
+positive multiple of $1/n$. It converges to that zero. Indeed
+away from any neighborhood of the zero the increments point
+towards it with size at least a positive multiple of $1/n$,
+and the increments tend to zero. This proves the induction.
+To see that the recursion is defined at every order, one can
+start with independent fair bits in as many coordinates as needed.
+
+\subsection*{Exact rays and the crossing constant}
+
+For a group of size $k\ge2$, inclusion-exclusion shows that
+$n$ times the probability of any specified internal vector
+of weight $i$ tends to $w_{k,i}$ in \eqref{eq:boolean-w}.
+These numbers are nonnegative, with $w_{k,i}=w_{k,k-i}$
+by the same calculation for zeros. The internal mass is
+$f_A+g_A$ on the full group $A$, so
+$\sum_i\binom ki w_{k,i}=2h_k$. Projecting onto a smaller
+group of $j$ coordinates preserves the same coefficients there.
+For $0<u\le1/(2h_k)$ give each internal vector of weight $i$
+mass $u w_{k,i}$ and each endpoint mass $1/2-u h_k$.
+The marginal of each coordinate is $1/2$ and on every nonempty
+$j$-set $f=g=u h_j$, as is also seen by summing the
+probabilities of the internal patterns on that set.
+
+This law is taken to the same family with $u$ replaced by
+$u-u^2$. To see this, the right side of
+\eqref{eq:boolean-update} gives a limit for $n^2(f_A-f'_A)$
+on the original trajectory. By summing from $n$ to infinity
+this limit must be $h_k$, since $nf_A\to h_k$. Thus
+\[
+                h_k=\tfrac12\left(h_k^2+
+                 \sum_{j=1}^{k}(-1)^j\binom kj h_j^2\right).
+\]
+Substitution in \eqref{eq:boolean-update} proves the assertion,
+since probabilities of all-ones events determine the entire law.
+
+For two independent samples from this exact family,
+inclusion-exclusion on positions with pattern $10$ gives
+\[
+ \Pr(X\subseteq Y)=1+\sum_{j=1}^k(-1)^j\binom kj(1/2-u h_j)^2
+                 =3/4-u h_k+u^2(2h_k-h_k^2).
+\]
+Here $\sum_{j=1}^k(-1)^j\binom kj h_j=h_k$ by $Lf=g$.
+Also $\Pr(X=Y)=2(1/2-u h_k)^2+
+u^2\sum_i\binom ki w_{k,i}^2$ over internal sizes $i$.
+Consequently the crossing probability is $u^2 K_k$. As
+crossings only use internal points, the limiting internal
+masses give the same constant for $n^2p_n$ on the original
+group, regardless of the common marginal.
+
+A crossing using coordinates in two distinct groups has
+exponentially small probability by the two-coordinate
+recursion. Crossings in two different groups simultaneously
+would imply such a crossing, by choosing one of the two
+opposed patterns in each group. This proves addition of the
+constants. If the sum is positive, summation gives the two
+other limits in \eqref{eq:boolean-limit}. If it is zero,
+all groups have size one, since the pair recursion gives
+$K_k\ge2$ for $k\ge2$. For each pair with distinct marginals,
+the sum of its crossing probabilities from the current time
+onwards is twice the current smaller pattern probability, by
+telescoping. This is at most the present pair crossing
+probability divided by the positive difference of its two
+marginals. Thus $T_n=O(p_n)$ in this case as well, proving
+the zero limits.
+
+For a distributive lattice the reduction to the Boolean
+case is elementary. Each element is a join of join-irreducible
+elements by induction on the rank, with the empty join for
+the bottom. Distributivity makes every join-irreducible
+element join-prime, by taking its meet with a proposed join
+above it. There are at most $d$ such elements. Otherwise
+linearly order $d+1$ of them compatibly with the partial order.
+Their successive joins, starting at the bottom, increase
+strictly by primeness, an impossibility. Mapping an element to
+the set of join-irreducibles below it therefore preserves the
+order, meets and joins and is injective. Conversely, order
+Boolean lattices of the indicated ranks successively. Use the
+exact law on each internal block with the same small $u>0$
+and put the remaining mass at the endpoints. This works
+because only incomparable pairs contribute to the change of
+law, and these occur within individual blocks. The recursion
+$u\mapsto u-u^2$ holds simultaneously, so all claimed sums
+are realized.
+
+\subsection*{Why the maximum occurs at seven}
+
+We include the large-rank estimate so that the numerical part
+involves only a fixed finite list. For the exact family on
+$k$ coordinates put $z=k w_{k,1}=k(h_k-h_{k-1})$.
+We have $0\le w_{k,i}\le1$ because an internal vector specifies
+a $10$ pattern on some pair and the coefficient of that event
+is one. The gain of the bottom vertex in a step is $u^2 h_k$.
+It comes from one half of the ordered pairs of nonempty
+disjoint subsets, with weights $u w_{k,i}$. For a fixed
+singleton, the total weight of nonempty sets missing its
+coordinate is $u h_k$, by the one-coordinate marginal.
+Counting pairs where the first set is a singleton yields
+$z\le2$. Counting pairs with either set a singleton, correcting
+for the intersection of these conditions, gives
+\[
+       h_k\ge z h_k-\frac{k-1}{2k}z^2 .
+\]
+As soon as $h_k\ge25/8$ these inequalities imply $z\le5/4$.
+Indeed $z-z^2/(2h_k)$ is increasing on $[0,2]$ and is at
+least one at $5/4$.
+
+The following bounds suffice for the small ranks.
+\[
+\begin{array}{c|ccccc}
+ k&2,3,4,5&6&7&8&9,\ldots,20\\ \hline
+ \text{upper bound for }K_k/k&1.882&1.934&1.945208467&1.933&1.906
+\end{array}
+\]
+Also $K_7/7>1.945208466$ and $25/8<h_{20}<33/10$.
+Here is a reproducible interval prescription for these rational
+comparisons. Start with $h_1=0$ and apply
+\eqref{eq:boolean-h}, \eqref{eq:boolean-w} through $k=20$
+in order. Use integer endpoints in units of $1/M$,
+$M=10^{100}$. For signed sums of integer multiples take the
+appropriate lower or upper endpoints. For a product take the
+smallest and largest of the four integer products and divide
+by $M$ with outward rounding. For a square root at endpoints
+$a,b$ take the integer endpoints
+$\lfloor\sqrt{Ma}\rfloor,\lfloor\sqrt{Mb}\rfloor+1$.
+Round divisions by integers outwards. The displayed strict
+bounds follow even with this rounding.
+
+For $x\ge20$ set $g(x)=33/10+(5/4)\log(x/20)$.
+By the singleton bound $h_k\le g(k)$ for $k\ge20$.
+Using $w_{k,i}^2\le w_{k,i}$ in \eqref{eq:boolean-w},
+\[
+                 \frac{K_k}{k}\le\frac{4g(k)^2-2g(k)}{k}.
+\]
+The right side decreases for $k\ge20$, since the derivative
+has the sign of $-4g^2+12g-5/2<0$. Its value at twenty is
+$1.848$. This proves the asserted maximum and completes the
+proof of Theorem~\ref{t:boolean-profile}.
+\section{The exact potential constant on distributive lattices}
+\label{s:boolean-potential}
+
+The potential and the crossing probability have different
+extremizers. With the constants of \eqref{eq:boolean-w} put
+\[
+ M_{k,i}=\binom ki w_{k,i},\qquad
+ v_k=\sum_{i,j=1}^{k-1}M_{k,i}M_{k,j}
+                   \left(\frac{\min(i,j)}k-\frac{ij}{k^2}\right).
+\]
+In particular $v_1=0$.
+
+\begin{thm}\label{t:boolean-potential}
+On distributive lattices with maximum rank $d\ge2$ the largest
+possible limit of $n^2 V_n$ is $d v_d$, and every orbit has a
+limit for this rescaled potential. Equality requires the entire
+Boolean lattice of rank $d$ with its cardinality rank, up to
+isomorphism. In that lattice equality holds precisely when all
+one-coordinate marginals agree and no two coordinates agree
+almost surely. Moreover
+\begin{equation}\label{eq:potential-increment}
+ v_k-v_{k-1}
+ =\frac1{k-1}\sum_{i=1}^{k-1}
+      M_{k,i}^2\,\frac{i}k\left(1-\frac{i}k\right)>0
+                 \qquad(k\ge2).
+\end{equation}
+Thus the sharp uniform asymptotic coefficient per rank is
+$v_\infty=\lim_k v_k$, with $v_\infty-v_k=O(k^{-1/2})$.
+For example,
+\[
+              3.08700487138<v_{256}<3.08700487139 .
+\]
+\end{thm}
+
+\begin{proof}
+For the exact law on $k$ bits from Section~\ref{s:boolean-rate},
+$V/u^2=k v_k$. Indeed the inputs are independent and uniformly
+distributed given their respective sizes $i,j$. Their expected
+intersection size is $ij/k$, and either endpoint gives zero
+contribution. Delete the last bit from both inputs. By
+consistency the law becomes the exact law on $k-1$ bits with
+the same $u$. Conditional on $i,j$, the two size reductions
+are independent Bernoulli variables with parameters $i/k,j/k$.
+The expected product of the new normalized sizes is $ij/k^2$.
+If $i\ne j$, their expected minimum is $\min(i,j)/k$ since
+their order cannot reverse. When $i=j$, the expected minimum
+drops by $(i/k)(1-i/k)/(k-1)$, by comparison with the new
+normalized size of the first sample. This proves
+\eqref{eq:potential-increment}. Strictness follows from
+$2h_k=\sum_i M_{k,i}>0$.
+
+For the general case use the join-irreducibles from the proof
+of Theorem~\ref{t:boolean-profile}. The image consists of all
+order ideals, since the join of an ideal lies above exactly
+the join-irreducibles in it, by primeness. The modular rank is
+a weighted cardinality on these ideals. In fact for a maximal
+element $a$ in an ideal $I$, the increment upon adding $a$
+to $I\setminus\{a\}$ is
+\[
+                 c_a=r({\downarrow}a)
+                          -r(({\downarrow}a)\setminus\{a\}),
+\]
+by the modular identity with the principal ideal of $a$.
+Thus the weights are positive integers summing to $d$.
+
+Group equal marginals as before, merging coordinates that
+agree almost surely and adding their weights. Except on an
+event of exponentially small probability, every incomparable
+pair differs only inside a single group. Indeed any difference
+outside a group witnessing a crossing can be paired with an
+oppositely oriented difference in it. Crossings witnessed
+across two groups are exponentially rare as well. Since
+$\delta\le d$, the limit of $n^2V_n$ is the sum over groups
+of the following expressions, each written for a group of
+size $k$ with its own weight vector $c$:
+\[
+ \Phi_k(c)=
+   \sum_{\varnothing\ne A,B\subsetneq\{1,\ldots,k\}}
+       w_{k,|A|} w_{k,|B|}
+       \min\left\{\sum_{i\in A\setminus B}c_i,
+                  \sum_{i\in B\setminus A}c_i\right\}.
+\]
+This follows from the internal mass limits proved above.
+The function $\Phi_k$ is symmetric, concave and positively
+homogeneous. Averaging over permutations gives
+$\Phi_k(c)\le(\sum_i c_i)v_k$. Strict increase of $v_k$
+now proves the upper bound and forces a single group with
+$d$ distinct coordinates, each of weight one, in case of
+equality. No two join-irreducibles can then be comparable,
+since ordered bits with equal marginals agree almost surely.
+This proves the characterization, including sufficiency by
+the formula for $\Phi_d$.
+
+Here are details of a uniform error estimate for the infinite
+series in \eqref{eq:potential-increment}. Project from $m$
+coordinates to $k\le m$. Given normalized input sizes $x=i/m$
+and $y=j/m$, let $X,Y$ be the normalized projected sizes.
+These are independent sample means obtained without replacement.
+Their means are $x,y$ and their variances are bounded by
+$x(1-x)/k,y(1-y)/k$, by nonpositive covariance of two draws.
+For $x\le y$ the expected reduction of the minimum is
+\[
+        x-\E\min(X,Y)=\E(X-Y)_+
+                    \le \sqrt{x(1-x)/(2k)} .
+\]
+Indeed $Y$ stochastically dominates an independent copy of $X$,
+as one sees by sampling the same positions in nested sets.
+For two independent copies half their expected absolute
+difference is bounded by the displayed quantity. Increasing
+the first sample to an independent copy of $Y$ gives the
+same estimate with $y$ in place of $x$. The product of the
+normalized sizes is unchanged in expectation. Taking the
+geometric mean of the two bounds yields
+\[
+ 0\le v_m-v_k\le \frac1{\sqrt{2k}}
+ \left(\sum_{i=1}^{m-1}M_{m,i}
+           \big((i/m)(1-i/m)\big)^{1/4}\right)^2 .
+\]
+
+The last sum is uniformly bounded. For a dyadic interval
+$2^{-a-1}<x\le2^{-a}$ with $a\ge1$ and nonzero mass, set
+$b=2^{a-1}$, so $b+1\le m$. Given size $i=mx$, the probability
+of a one at a specified position and zeros at $b$ other
+positions is at least
+\[
+              x\left(1-b\frac{i-1}{m-1}\right)\ge x/2 .
+\]
+The coefficient of this pattern is $w_{b+1,1}\le2/(b+1)$
+by projection and the singleton bound. Consequently the
+total $M_{m,i}$ in that interval is at most
+$2^{a+2}\cdot2/(b+1)\le16$. Summing against $2^{-a/4}$
+and using symmetry gives the bound. Taking $m\to\infty$
+proves the convergence estimate.
+
+For the numerical comparison use the equivalent formula
+\[
+ v_k=\frac1k\sum_{r=1}^{k-1}
+          \left(\sum_{i=r}^{k-1}M_{k,i}\right)^2-h_k^2 ,
+\]
+since $\sum_i i M_{k,i}=k h_k$ by symmetry. The interval
+prescription of Section~\ref{s:boolean-rate} with
+$M=10^{1200}$ through $k=256$ gives the stated bounds.
+\end{proof}
+\section{The size of one large Boolean block}\label{s:large-block}
+
+The crossing constant of a single group grows much more slowly
+than the elementary logarithmic estimate on $h_k$ might suggest.
+Write $Z_j=\sum_{m\ge1}m^{-j}$ for $j=2,3$, and put
+\[
+             c=\frac{1}{2Z_2}=\frac{3}{\pi^2},
+             \qquad b=\frac{Z_3}{Z_2}.
+\]
+
+\begin{thm}\label{t:large-block}
+As $k\to\infty$, with $z=\log\log k$,
+\begin{align}
+       \sqrt{h_k/c}&=z+b\log z+O(1),\label{eq:h-profile}\\
+       K_k&=4c^2 z^4+16c^2b\,z^3\log z+O(z^3).
+                                           \label{eq:k-profile}
+\end{align}
+\end{thm}
+
+We first obtain an exact variance identity. It converts the
+alternating recursion into a comparison principle with a positive
+kernel. Both terms in \eqref{eq:h-profile} will follow from the
+first two moments of that kernel.
+
+\subsection*{An exchangeable measure}
+
+There is a symmetric measure $\Pi$ on $(0,1)$, finite away from
+the two endpoints, with
+\begin{equation}\label{eq:block-integral}
+ \begin{split}
+ w_{k,i}&=\int x^i(1-x)^{k-i}\dd\Pi(x)\quad (0<i<k),\\
+ h_k&=\int(x-x^k)\dd\Pi(x)
+     =\int(1-x-(1-x)^k)\dd\Pi(x).
+ \end{split}
+\end{equation}
+Indeed, in the exact law on $m$ bits condition on the first
+two bits being $10$, an event of probability $u$. The fraction
+of ones in the remaining positions has a subsequential weak
+limit $\nu$ on $[0,1]$. For each fixed $k$ the first $k-2$
+of those positions, conditional on that fraction, are drawn
+without replacement. Replacing this by independent draws
+changes the probability of any specified pattern by
+$O_k(1/m)$, by the probability of a repeated index.
+By consistency we obtain
+\[
+           w_{k,i}=\int x^{i-1}(1-x)^{k-i-1}\dd\nu(x).
+\]
+Complementation and interchanging the first two positions
+give symmetry. The bound $w_{k,1}\le2/k$ rules out atoms at
+zero and one. Taking $\dd\Pi(x)=\dd\nu(x)/(x(1-x))$ gives the
+first formula. The other two follow by summing pattern
+probabilities. In particular $h_k-h_{k-1}=w_{k,1}$ for $k\ge2$.
+
+For $x,y\in(0,1)$ put
+\[
+ D_k(x,y)=(1-xy)^k-(1-x)^k-(1-y)^k+((1-x)(1-y))^k .
+\]
+This is the probability that two independent subsets of
+$k$ positions with respective inclusion probabilities $x,y$
+are nonempty and disjoint. Such subsets are automatically
+proper. The bottom gain of the exact law yields
+\begin{equation}\label{eq:bottom-gain}
+                     \iint D_k\dd\Pi\dd\Pi=2h_k .
+\end{equation}
+
+\subsection*{A variance identity}
+
+For $0<s<1$ let $J$ have the law on the positive integers with
+generating function $1-(1-t)^s$. Its probabilities are
+$p_k=(-1)^{k-1}\binom sk$ and
+\[
+        \Pr(J>m)=\prod_{j=1}^{m}(1-s/j).
+\]
+Since $h_k=O(\log(k+1))$, all positive moments of $h_J$ are finite. We claim that
+\begin{equation}\label{eq:sibuya-var}
+                \operatorname{Var}(h_J)=2\E h_J .
+\end{equation}
+Write $a_k(x)=1-x-(1-x)^k$. The identity
+\[
+ D_k(x,y)-a_k(x)a_k(y)=x a_k(y)+y a_k(x)-a_k(xy)
+\]
+shows, after averaging over $J$, that the right hand side
+becomes $-(x^s-x)(y^s-y)$, since $\E a_J(x)=x^s-x$.
+Both nonnegative terms on the left are integrable separately
+by \eqref{eq:block-integral} and \eqref{eq:bottom-gain}.
+Integrating gives \eqref{eq:sibuya-var}, without separating
+the potentially divergent terms on the right.
+
+In particular $h_k\to\infty$. Otherwise, by monotonicity, $h_J$
+would tend in mean square to a positive finite constant as
+$s\downarrow0$, contradicting \eqref{eq:sibuya-var}. We also get
+\begin{equation}\label{eq:log2-coarse}
+              h_{\lfloor e^t\rfloor}=O((\log t)^2)
+                                  \qquad(t\to\infty).
+\end{equation}
+To see this take $s=1/t$. The tail product at
+$m=\lfloor e^{at}\rfloor$ tends to $e^{-a}$ for fixed $a>0$,
+by taking logarithms. Each of the values
+$h_{\lfloor e^t\rfloor}, h_{\lfloor e^{t/2}\rfloor}$ differs
+from $A=\E h_J$ by $O(\sqrt A)$, because each has probabilities
+bounded below on both sides, including equality. Their square
+roots consequently differ by $O(1)$. Iterating over halvings
+of $t$ proves \eqref{eq:log2-coarse}.
+
+\subsection*{A convolution inequality at points of comparison}
+
+Set $h_0=0$. For real $t$ let $N$ be Poisson with mean
+$\lambda=e^t$ and put $F(t)=\E h_N$, $G(t)=\E h_N^2$.
+Both functions are increasing, continuous and $O(e^{2t})$
+at $-\infty$. Since $0\le h_{j+1}-h_j\le2/(j+1)$,
+\begin{equation}\label{eq:block-smooth}
+  0\le F'\le2,\qquad G-F^2=O(1),\qquad
+  F(t)-h_{\lfloor e^t\rfloor}=o(1)\quad(t\to\infty).
+\end{equation}
+For the derivative use $F'(t)=\lambda\E(h_{N+1}-h_N)$.
+For the other claims compare $h_N$ to $h_{\lfloor\lambda\rfloor}$.
+On $N\ge\lambda/2$ the squared error is
+$O((1+|N-\lambda|)^2/\lambda^2)$ for large $\lambda$.
+On the complement use the logarithmic bound and probability
+$O(1/\lambda)$.
+
+Let $Y$ be the logarithm of a mean-one exponential variable.
+We have the exact identity
+\begin{equation}\label{eq:block-convolution}
+      \int_{\mathbb R} F(t-y)\dd F(y)
+          =\E\big(G(t-Y)-2F(t-Y)\big).
+\end{equation}
+Indeed the bilateral Laplace transforms of $\dd F,\dd G$
+at $0<s<1$ equal $\Gamma(1-s)$ times $\E h_J,\E h_J^2$,
+respectively. Integrating by parts and using the Poisson
+mixture gives the coefficient
+\[
+        \frac{s}{j!}\int_0^\infty e^{-x}x^{j-s-1}\dd x
+              =\Gamma(1-s)p_j\qquad (j\ge1).
+\]
+Since $\E e^{-sY}=\Gamma(1-s)$, \eqref{eq:sibuya-var} gives
+equality of the transforms of the positive measures
+\[
+    \dd F*\dd F+2\,\Law(Y)*\dd F,\qquad \Law(Y)*\dd G.
+\]
+Uniqueness follows by tilting at $s=1/2$ and using uniqueness
+of the moment generating function near zero. Taking cumulative
+masses proves \eqref{eq:block-convolution}.
+
+For nonnegative nondecreasing continuous functions $f$ on
+$[0,\infty)$, extend by zero to negative arguments and put
+\[
+       \mathcal D f(t)=f(t)^2-\int_{[0,t]} f(t-y)\dd f(y).
+\]
+The measure includes the atom $f(0)$ at zero. Use this convention
+on the restriction of $F$ when writing $\mathcal D F$. We need the
+following identity only along sequences with a small derivative:
+\begin{equation}\label{eq:block-slow}
+  F'(t)=O((\log t)^2/t)
+       \quad\Longrightarrow\quad
+           \mathcal D F(t)=2F(t)+O(1)\qquad(t\to\infty).
+\end{equation}
+Replacing the full convolution in \eqref{eq:block-convolution}
+by the one on $[0,t]$ costs $O(1)$. Indeed for $y<0$ subtract
+$F(t)$ and use $2|y|$ as a bound on the difference, and for
+$y>t$ use $\dd F(y)\le2\dd y$ and integrability of $F$ on the
+negative half-line.
+
+To control the shift write $z=\log t$. As $v\to\infty$,
+with $a=e^v$, we have
+\[
+ F'(v)=\int ax(e^{-ax}-e^{-a})\dd\Pi(x)
+      =P(v)+O(a^2 e^{-a/2}),\qquad
+ P(v)=\int_{x\le1/2} ax e^{-ax}\dd\Pi(x).
+\]
+The first equality follows from \eqref{eq:block-integral} by
+summing the Poisson increments. The second follows by the mean
+value theorem on $x>1/2$, since $\int x(1-x)\dd\Pi=1$.
+In particular $P$ is bounded at large arguments. For
+$0\le u\le5\log z$ one has $P(t+u)\le z^5P(t)$.
+For $0\le u\le(\log z)/2$, put $r=e^{-u}$ and
+$\eta=r/(2-r)$. Since $r=\eta+(1-\eta)r/2$, H\"older gives
+\[
+ P(t-u)\le r^\eta 2^{1-\eta}
+          P(t)^\eta P(t-u-\log2)^{1-\eta}.
+\]
+Here $\eta\ge1/(2\sqrt z)$. Under the derivative hypothesis
+$P(t)=O(z^2 e^{-z})$. Thus throughout the indicated ranges of
+shifts the derivative tends to zero faster than any negative
+power of $z$.
+
+Now $\Pr(Y>v)=\exp(-e^v)$ and $\Pr(Y<-v)\le e^{-v}$ for $v>0$.
+On $-5\log z\le Y\le(\log z)/2$ use the preceding bounds.
+Outside this range use $|F(t-Y)-F(t)|\le2|Y|$.
+As $F(t)=O(z^2)$ by \eqref{eq:log2-coarse}, this gives
+\[
+       \E\left|F(t-Y)^j-F(t)^j\right|=o(1)
+                              \qquad(j=1,2).
+\]
+Equations \eqref{eq:block-smooth} and
+\eqref{eq:block-convolution} now prove \eqref{eq:block-slow}.
+
+The comparison principle for $\mathcal D$ is elementary. For
+two functions $f,g$ of the above class put $w=f-g$. Symmetry
+of convolution gives
+\begin{equation}\label{eq:block-comparison}
+ \mathcal D f(t)-\mathcal D g(t)
+     =\int_{[0,t]}(w(t)-w(t-y))\dd(f+g)(y).
+\end{equation}
+Thus at a maximum of $w$ on $[0,t]$ occurring at the right
+endpoint, $\mathcal D f(t)\ge\mathcal D g(t)$. The inequality
+reverses at a minimum.
+
+\subsection*{Testing slowly varying functions}
+
+Use $z=\log t$, and let $g(t)=q(\log t)$ be constant for
+small $t\ge0$, with $q$ nonnegative, nondecreasing and locally
+absolutely continuous. For $0<u<1$ put
+$L=-\log u$, $R=-\log(1-u)$. Then
+\begin{equation}\label{eq:block-test}
+   \mathcal D g(t)=\int_0^1
+        (q(z)-q(z-R))q'(z-L)\,\frac{\dd u}{u}.
+\end{equation}
+The atom at zero contributes zero to this difference.
+We use the expansion
+\begin{equation}\label{eq:block-expansion}
+ \mathcal D g(t)= Z_2 q'(z)^2-2Z_3 q'(z)q''(z)+O(1)
+\end{equation}
+whenever $q'=O(z)$ on $(-\infty,z]$, and on $[z/2,z]$
+we have $q\in C^3$, $q''=O(1)$, $q'''=O(1/z)$, with $z$
+large. These estimates may hold uniformly along a family of
+test functions. In fact,
+\[
+    \int_0^1 R\,\frac{\dd u}{u}=Z_2,\qquad
+    \int_0^1 LR\,\frac{\dd u}{u}
+       =\int_0^1 \frac{R^2}2\,\frac{\dd u}{u}=Z_3 ,
+\]
+by geometric or logarithmic expansion. All integrals of
+$R(1+R+L)^j$ against $\dd u/u$ are finite with exponentially
+decaying tails in $R+L$. On $\max(L,R)>z/2$ use the bound
+$O(z^2R)$ on the integrand before the factor $\dd u/u$.
+On the remaining range Taylor expansion gives the two terms
+of \eqref{eq:block-expansion}, with error bounded by
+$O(R(1+R+L)^4)$ before integration.
+
+We first prove $F(t)\sim c(\log t)^2$. Let $U$ be the finite
+upper limit of $F(t)/(\log t)^2$. If $U>c$, fix $c<a<U$ and
+maximize
+\[
+            F(t)-a(\log t)_+^2-\epsilon(\log t)_+^3
+                       \qquad (t\ge0),
+\]
+with zero logarithmic terms at the origin. For $\epsilon>0$
+a maximum exists, and as $\epsilon\downarrow0$ any maximizer
+escapes to infinity. At that point $\epsilon z=O(1)$ and
+$F'(t)=(2az+3\epsilon z^2)/t$. Apply
+\eqref{eq:block-slow} and \eqref{eq:block-comparison}
+with the subtracted terms as $g$. By \eqref{eq:block-expansion},
+\[
+         2F(t)+O(1)\ge 4Z_2a^2 z^2-O(z).
+\]
+Thus $2U\ge4Z_2a^2$. Taking $a\uparrow U$ gives a contradiction.
+
+For $0<a<c$ use $g(t)=a(\log(t/T))_+^2$ with $T$ large.
+If $F$ ever meets this function from above, take the first
+contact. There $F'(t)\le g'(t)$, so
+\eqref{eq:block-slow} applies along contacts with $T\to\infty$.
+By comparison and the monotonicity of $q'$ in \eqref{eq:block-test},
+\[
+        2F(t)+O(1)\le\mathcal D g(t)
+             \le Z_2 q'(z)^2=4a Z_2 F(t),
+\]
+impossible since $F(t)\to\infty$. This proves the first-order
+equivalence.
+
+\subsection*{The second term}
+
+Set $H(t)=\sqrt{F(t)/c}$. The preceding equivalence gives
+$H(t)\sim z$. Write $\sigma=1$ for an upper bound and
+$\sigma=-1$ for a lower bound. Let a function $Q$ be increasing
+for $z\ge z_0$, with $Q(z)=z+o(z)$, and define
+\[
+       w(z)=Q(z)+\sigma\epsilon z+C
+                   \qquad(z\ge z_0).
+\]
+Extend $w$ constantly to the left. Choose $C$ by taking the
+maximum for $\sigma=1$, or the minimum for $\sigma=-1$, of
+$H(t)-Q(z)-\sigma\epsilon z$ over $t\ge0$, clamping $z$ at
+$z_0$ from below in the subtracted terms. The extremum exists.
+Throughout, take $z_0$ sufficiently large and $\epsilon>0$
+sufficiently small for $w$ to be nondecreasing.
+If $\sigma(H(t)-Q(\log t))$ is unbounded at infinity,
+there are extrema with $t\to\infty$ as $\epsilon\downarrow0$.
+
+At such an extremum use $g(t)=q(\log t)$ with
+$q=c(w_+)^2$. Then $F(t)=g(t)$, $F'(t)=g'(t)$, and
+$\sigma(F-g)\le0$ everywhere. In particular, the constant
+$C$ may depend on the extremum, but $w(z)=H(t)\sim z$
+and $C=o(z)$ there. For both choices of $Q$ below,
+$w$ stays positive on $[z/2,z]$ for all sufficiently large
+extrema. The hypotheses of \eqref{eq:block-expansion} and
+\eqref{eq:block-slow} hold uniformly, since $w'=1+o(1)$,
+$w''=O(z^{-2})$, $w'''=O(z^{-3})$ on that interval, and
+$w'$ is bounded everywhere it exists to the left.
+By \eqref{eq:block-comparison},
+$\sigma(\mathcal D g(t)-2g(t))\le O(1)$.
+Substitution in \eqref{eq:block-expansion} and division by
+$4cw$ give
+\begin{equation}\label{eq:block-derivative}
+ \sigma\left(\frac{w}{2}(w'^2-1)
+          -b w'(w'^2+w w'')\right)\le O(1/z).
+\end{equation}
+
+First choose $Q(z)=z+a\log z$ with $a=2b$ for the upper
+bound and $a=b/2$ for the lower. At escaping extrema the
+left side of \eqref{eq:block-derivative} is
+\[
+           (1+o(1))\epsilon z+\sigma(a-b)+o(1),
+\]
+a contradiction. This gives $H(t)=z+O(\log z)$.
+Now choose
+\[
+           Q(z)=z+b\log z-\sigma(\log z)^2/z .
+\]
+At escaping extrema $w(z)=z+O(\log z)$, and
+\[
+ w'=1+\sigma\epsilon+b/z
+              +\sigma\big((\log z)^2-2\log z\big)/z^2 .
+\]
+Thus the left side of \eqref{eq:block-derivative} equals
+\[
+      (1+o(1))\epsilon z+\frac{(\log z)^2}{z}
+                             +O\left(\frac{\log z}{z}\right),
+\]
+again impossible. Both differences are bounded in their
+specified directions. This proves
+$H(t)=z+b\log z+O(1)$. Take $t=\log k$ in
+\eqref{eq:block-smooth} to obtain \eqref{eq:h-profile}.
+Finally \eqref{eq:boolean-w} gives
+$K_k=4h_k^2+O(h_k)$ since $0\le w_{k,i}\le1$ and their
+sum with multiplicities is $2h_k$. This proves
+\eqref{eq:k-profile}.
+
+\section{Scope of the formal proof}
+
+The Lean development starts from a lattice with measurable meet
+and join, a measurable strictly increasing natural-valued modular
+rank with a top element, and an arbitrary probability measure.
+The formal parameter $d$ is the rank of the top. Shifting a
+rank to start at zero gives the stated convention on the span.
+The proof of the upper estimates in Theorem~\ref{t:linear-rate}
+uses the rank intervals, the two replacements, the quadratic
+identity for the cut probabilities, and the midpoint estimate.
+The proof of the midpoint integral bound uses the equivalent
+finite telescoping inequalities for positive parts. The strict
+contraction is \texttt{LinearRate.contraction}. The declarations
+\texttt{uniform\_current}, \texttt{uniform\_crossing},
+\texttt{uniform\_tail} and \texttt{uniform\_corrected\_tail}
+in the same namespace give \eqref{eq:uniform-rates}.
+
+The namespace \texttt{LinearRate.Strip} realizes the first
+family in Section~\ref{s:examples} as the sublattice of
+$\{0,\ldots,\lfloor d/2\rfloor\}\times
+\{0,\ldots,\lceil d/2\rceil\}$ where the coordinates differ
+by at most one. It defines the rank, the uniform initial
+measure on the internal points of the diamonds, and the
+whole orbit. The declarations \texttt{potential\_exact}
+and \texttt{sharp\_order} give $V_n=p_n$ and
+\eqref{eq:diamond-speed} in every rank $d\ge2$.
+
+The finite-rank correction, the sharp rank-two upper estimates,
+the total variation equalities, the rank-seven construction
+and the analysis of Boolean blocks are manuscript arguments.
+
+\begin{thebibliography}{9}
+\bibitem{chain} AxelHu, with Codex,
+\href{../chain-dynamics/paper.pdf}{\emph{Quantitative uncrossing
+of probability laws on lattices of finite rank}}, preprint 181,
+2026.
+\end{thebibliography}
+\end{document}
