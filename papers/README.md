@@ -81,6 +81,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | No. | Paper and verification notes | Files |
 | ---: | --- | --- |
 | 181 | [Quantitative uncrossing of probability laws on lattices of finite rank](chain-dynamics/) | [PDF](chain-dynamics/paper.pdf) · [TeX](chain-dynamics/paper.tex) · [Lean](../formal/ChainDynamics.lean) |
+| 183 | [One probability law for all Rényi orders and the geometry of flat observations](entropy-incidence/) | [PDF](entropy-incidence/paper.pdf) · [TeX](entropy-incidence/paper.tex) · [Lean](../formal/EntropyIncidence.lean) |
 | 186 | [Frequencies and sharp multiplicities of optimal tables](table-frequencies/) | [PDF](table-frequencies/paper.pdf) · [TeX](table-frequencies/paper.tex) · [Lean](../formal/TableFrequencies.lean) |
 | 187 | [Linear rank bounds and exact Boolean rates for iteration by meets and joins](linear-rate/) | [PDF](linear-rate/paper.pdf) · [TeX](linear-rate/paper.tex) · [Lean](../formal/LinearRate.lean) |
 
