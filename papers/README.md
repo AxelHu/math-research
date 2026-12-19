@@ -70,3 +70,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 170 | [Exceptional pins and polynomial observations](moving-exceptions/) | [PDF](moving-exceptions/paper.pdf) · [TeX](moving-exceptions/paper.tex) · [Lean](../formal/MovingExceptions.lean) |
 | 173 | [Low orders and the multifractal spectrum of real analytic images](analytic-spectrum/) | [PDF](analytic-spectrum/paper.pdf) · [TeX](analytic-spectrum/paper.tex) · [Lean](../formal/AnalyticSpectrum.lean) |
 | 175 | [Critical tube estimates and the cost of combining scales](critical-tubes/) | [PDF](critical-tubes/paper.pdf) · [TeX](critical-tubes/paper.tex) · [Lean](../formal/CriticalTubes.lean) |
+
+## Probability and dynamics
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 186 | [Frequencies and sharp multiplicities of optimal tables](table-frequencies/) | [PDF](table-frequencies/paper.pdf) · [TeX](table-frequencies/paper.tex) · [Lean](../formal/TableFrequencies.lean) |

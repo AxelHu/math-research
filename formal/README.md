@@ -58,3 +58,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [180](../papers/ninth-degree-traces/) | [`NonicTraces`](NonicTraces.lean) | [2 modules](NonicTraces/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/) |
 | [182](../papers/trace-reflection/) | [`TraceReflection`](TraceReflection.lean) | [3 modules](TraceReflection/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/) |
 | [184](../papers/secant-completions/) | [`SecantCompletions`](SecantCompletions.lean) | [2 modules](SecantCompletions/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/) |
+| [186](../papers/table-frequencies/) | [`TableFrequencies`](TableFrequencies.lean) | [11 modules](TableFrequencies/) | — | — |
