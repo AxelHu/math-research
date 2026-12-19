@@ -211,6 +211,7 @@ import ConditionalPowers.OriginalPlaneLocalTest
 import ConditionalPowers.OriginalAnalyticRankTests
 import ConditionalPowers.OriginalAnalyticStarRows
 import ConditionalPowers.OriginalStarUniformTube
+import ConditionalPowers.OriginalSchubertExceptions
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
