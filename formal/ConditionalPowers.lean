@@ -207,6 +207,8 @@ import ConditionalPowers.OriginalPlanePhysicalWindows
 import ConditionalPowers.OriginalWindowCriterion
 import ConditionalPowers.OriginalWindowAnchor
 import ConditionalPowers.OriginalWordCost
+import ConditionalPowers.OriginalPlaneLocalTest
+import ConditionalPowers.OriginalAnalyticRankTests
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
