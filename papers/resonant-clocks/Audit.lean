@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 28 do throwError "unexpected count: {m}"
+  unless m == 38 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -85,3 +85,10 @@ run_cmd do
 #print axioms ResonantClocks.Sublevel.ae_nonzero
 #print axioms ResonantClocks.GenericRank.analytic_minor
 #print axioms ResonantClocks.GenericRank.simultaneous
+#print axioms ResonantClocks.LabelTests.stable_iff
+#print axioms ResonantClocks.LabelTests.countable_class_prices
+#print axioms ResonantClocks.LabelTests.typical_minima
+#print axioms ResonantClocks.LabelTests.class_quotients
+#print axioms ResonantClocks.LabelTests.derivative_price
+#print axioms ResonantClocks.LabelTests.regrouped_derivative
+#print axioms ResonantClocks.LabelTests.product_minimum

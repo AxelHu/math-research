@@ -15,3 +15,4 @@ import ResonantClocks.LabelPrice
 import ResonantClocks.ReturnClock
 import ResonantClocks.ReturnVariance
 import ResonantClocks.AlmostMaximal
+import ResonantClocks.ProductTestMinimum

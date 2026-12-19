@@ -42,6 +42,12 @@ and a [proof by one-factor derivatives](SublevelProof.md). These results
 start with the finite systems themselves and their product law. The proof
 reuses the exact-overlaps dependency locked in the Lake manifest.
 
+The [class argument](ClassProof.md) verifies the countable test reduction,
+the generic rank minimum of paper 166 and a second proof of the common
+price proposition. [Direct statements](ClassStatement.lean) use the
+product of the invariant subspaces. The class rate limits and the linear
+dimension formulas used in the proof are stated explicitly as inputs.
+
 **Selected parts only.** Lean verifies the polynomial splitting of
 invariant subspaces, posterior and label estimates, affine probe and
 terminal tests, rank transfer, the connector and bridge identities,
@@ -72,6 +78,7 @@ From the repository root:
 ```sh
 lake build ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/SublevelStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/ClassStatement.lean
 lake env leanchecker --fresh ResonantClocks
 lake env lean -t0 -DwarningAsError=true papers/resonant-clocks/Audit.lean
 ```
