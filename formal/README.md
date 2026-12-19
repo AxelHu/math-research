@@ -47,3 +47,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [165](../papers/coordinate-laws/) | [`CoordinateLaws`](CoordinateLaws.lean) | [16 modules](CoordinateLaws/) | — | [151](../papers/orbit-images/) |
 | [166](../papers/product-fibres/) | [`ProductFibres`](ProductFibres.lean) | [9 modules](ProductFibres/) | [ResonantClocks](ResonantClocks.lean) | [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [164](../papers/resonant-clocks/) |
 | [168](../papers/conditional-powers/) | [`ConditionalPowers`](ConditionalPowers.lean) | [9 modules](ConditionalPowers/) | [ProductFibres](ProductFibres.lean) | [153](../papers/gaussian-pins/), [157](../papers/tangent-bands/), [164](../papers/resonant-clocks/), [166](../papers/product-fibres/) |
+| [170](../papers/moving-exceptions/) | [`MovingExceptions`](MovingExceptions.lean) | [105 modules](MovingExceptions/) | — | — |
