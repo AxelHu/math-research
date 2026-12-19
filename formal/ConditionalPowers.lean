@@ -209,6 +209,8 @@ import ConditionalPowers.OriginalWindowAnchor
 import ConditionalPowers.OriginalWordCost
 import ConditionalPowers.OriginalPlaneLocalTest
 import ConditionalPowers.OriginalAnalyticRankTests
+import ConditionalPowers.OriginalAnalyticStarRows
+import ConditionalPowers.OriginalStarUniformTube
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
