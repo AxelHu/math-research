@@ -535,3 +535,5 @@ fixed list cost plus wordBudget*exp(-n). The proof does not assume joint
 measurability of any choice of exceptional sets. The separate rank/minor
 argument bounding the tube dimension and the entire typical-differential
 proposition are not claimed here.
+
+Recover all physical affine coordinates from an orthogonal complement label and the dim(U) genuine coordinates along U, with bounded local grid ambiguity. This costs at most dim(U)*n+O(1), uniformly on U and its dimension, after integrating over original states and calendars. The bad-word entropy cost is o(n). Combined with the true identity rate, a positive failure incidence therefore forces, at every large n, a qualifying plane with dimension strictly greater than the selected l. The natural rate of any observation is bounded above by its output dimension. This closes the entropy side, but does not by itself exclude the large planes or prove the entire typical-differential proposition.
