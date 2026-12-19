@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 414 do throwError "unexpected count: {m}"
+  unless m == 426 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -477,3 +477,15 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.FiniteShiftedReportContinuity.tendsto_finite_shift_entropy
 #print axioms MultiplicativeConvolutions.AffineJnContinuity.continuous_affineMean
 #print axioms MultiplicativeConvolutions.NaturalAffineRate.natural_originalJn_rate
+#print axioms MultiplicativeConvolutions.ErasedLineDecode.line_grid_entropy
+#print axioms MultiplicativeConvolutions.PhysicalLineErasure.rawAt_line_erasure
+#print axioms MultiplicativeConvolutions.IntrinsicLineErasure.rate_line_erasure
+#print axioms MultiplicativeConvolutions.FiniteStrictDescent.descent
+#print axioms MultiplicativeConvolutions.ErasureRank.erase_rank_exact
+#print axioms MultiplicativeConvolutions.ErasureChainDimensions.chain_kernel_dimensions
+#print axioms MultiplicativeConvolutions.FailingReadoutWitness.failing_readout_witness
+#print axioms MultiplicativeConvolutions.FiniteReadoutKernel.affine_kernel_bound
+#print axioms MultiplicativeConvolutions.MeanReadoutKernel.kernel_mean_le
+#print axioms MultiplicativeConvolutions.ExtraPrecisionKernelTransfer.originalJn_transfer
+#print axioms MultiplicativeConvolutions.EuclideanKernelProjection.orthMatrix_kernel
+#print axioms MultiplicativeConvolutions.ProjectionDeficitWitness.projection_deficit_witness

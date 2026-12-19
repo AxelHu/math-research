@@ -493,3 +493,17 @@ At each fixed depth the true, unbounded integer-report entropy averaged
 over the independent origin is continuous in the whole readout matrix.
 The subsequent typical-differential and absolute-continuity theorems
 are not asserted by this stage.
+
+The first reduction in §4 (the displayed focus and eventual small
+entropy conditions) now follows for a failing readout. Retaining the
+transverse grid plus just one pivot coordinate bounds the cost of a line
+erasure by one unit of entropy rate. Non-strictness therefore gives an
+exact unit drop. Equal-kernel invariance and rank-nullity show the
+kernel gains precisely one dimension per erasure. The finite descent
+terminates at a strict readout, and its actual fine entropy transfers
+with bounded cost to the genuine Euclidean orthogonal projection with
+the same kernel, even when the output dimensions and independent grid
+origins differ. This yields the required rational strict upper bound
+at all sufficiently large n for that plane. The subsequent common-plane
+incidence/measure argument and the full typical-differential theorem
+are not claimed here.
