@@ -17,7 +17,7 @@ open scoped ENNReal
 variable {I : Type*} [Fintype I] [DecidableEq I] {A G : I→Type*}
 variable [∀ i,Group (G i)]
 
-omit [Fintype I] in
+omit [Fintype I] [DecidableEq I] in
 theorem endpoint_delay_eq
     (d : ∀ i,A i→ℝ) (U : ∀ i,A i→G i) (x : Joint G) (t : ℝ)
     (N : I→ℕ) (hN : ∀ i (y : ℕ→A i),t-delay x i≤elapsed (d i) y (N i))
@@ -42,7 +42,7 @@ theorem prefix_ofFn_add {A : Type*} (z : ℕ→A) (n m : ℕ) :
   rw [List.ofFn_add]
   rfl
 
-omit [Fintype I] in
+omit [Fintype I] [DecidableEq I] in
 theorem endpoint_composes
     (d : ∀ i,A i→ℝ) (U : ∀ i,A i→G i) (x : Joint G) {t u : ℝ} (hu : 0≤u)
     (N : I→ℕ) (hN : ∀ i (y : ℕ→A i),t-delay x i≤elapsed (d i) y (N i))
