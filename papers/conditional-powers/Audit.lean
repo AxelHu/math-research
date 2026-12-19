@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 391 do throwError "unexpected count: {m}"
+  unless m == 405 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -405,3 +405,22 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalRawWindow.push
 #print axioms ConditionalPowers.OriginalPlaneWindowInput.decompose
 #print axioms ConditionalPowers.OriginalRationalWindows.choose
+
+#print axioms ConditionalPowers.OriginalAffineBandScale.scale
+#print axioms ConditionalPowers.OriginalTransferFrequency.choose
+#print axioms ConditionalPowers.OriginalTaylorBand.delta_le
+#print axioms ConditionalPowers.OriginalTaylorCylinder.choose
+#print axioms ConditionalPowers.OriginalStoppedTaylor.choose
+#print axioms ConditionalPowers.OriginalStopScale.identity
+#print axioms ConditionalPowers.OriginalStopScale.budget
+#print axioms ConditionalPowers.OriginalStoppedCylinder.actual
+#print axioms ConditionalPowers.OriginalStoppedCylinder.witnessed
+#print axioms ConditionalPowers.OriginalWitnessTaylor.choose
+#print axioms ConditionalPowers.OriginalPlaneWindowMean.pull
+#print axioms ConditionalPowers.OriginalPlanePhysicalWindows.windows
+#print axioms ConditionalPowers.OriginalWindowAverage.mean
+#print axioms ConditionalPowers.OriginalWindowAverage.source_average
+#print axioms ConditionalPowers.OriginalWindowCriterion.ae_stop
+#print axioms ConditionalPowers.OriginalWindowAnchor.anchor
+#print axioms ConditionalPowers.OriginalWordCost.kernel
+#print axioms ConditionalPowers.OriginalWordCost.words
