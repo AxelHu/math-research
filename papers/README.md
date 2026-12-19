@@ -51,6 +51,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 184 | [Secant divisors and the last transverse degree for a plane curve of degree eleven](secant-completions/) | [PDF](secant-completions/paper.pdf) · [TeX](secant-completions/paper.tex) · [Lean](../formal/SecantCompletions.lean) |
 | 188 | [Frobenius determinants and the last transverse layer for a plane curve of degree eleven](binary-transverse/) | [PDF](binary-transverse/paper.pdf) · [TeX](binary-transverse/paper.tex) · [Lean](../formal/BinaryTransverse.lean) |
 | 196 | [The last transverse layer for plane curves via line arrangements](line-arrangement-cutoff/) | [PDF](line-arrangement-cutoff/paper.pdf) · [TeX](line-arrangement-cutoff/paper.tex) · [Lean](../formal/LineArrangementCutoff.lean) |
+| 198 | [Stabilization of double diagonal sections on plane curves](plane-diagonals/) | [PDF](plane-diagonals/paper.pdf) · [TeX](plane-diagonals/paper.tex) · [Lean](../formal/PlaneDiagonals.lean) |
 
 ## Geometry and fractals
 
