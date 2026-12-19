@@ -227,6 +227,7 @@ import ConditionalPowers.OriginalAffineGrassmann
 import ConditionalPowers.OriginalProjectedApproximant
 import ConditionalPowers.OriginalHausdorffProjection
 import ConditionalPowers.OriginalPinCellTest
+import ConditionalPowers.OriginalStarParamLaw
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
