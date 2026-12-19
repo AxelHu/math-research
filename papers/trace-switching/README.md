@@ -52,6 +52,6 @@ lake env lean -t0 -DwarningAsError=true papers/trace-switching/Audit.lean
 lake env leanchecker -v TraceSwitching
 ~~~
 
-The audit traverses dependencies of all declarations in the seven
+The audit traverses dependencies of all declarations in the ten
 local modules. To replay external imports as well, run
 `lake env leanchecker --fresh -v TraceSwitching`.
