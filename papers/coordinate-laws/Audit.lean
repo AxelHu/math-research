@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 32 do throwError "unexpected count: {m}"
+  unless m == 51 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -84,3 +84,57 @@ run_cmd do
 #print axioms CoordinateLaws.Optimal.loss_zero
 #print axioms CoordinateLaws.Optimal.loss_one
 #print axioms CoordinateLaws.Optimal.every_worst_order
+
+#print axioms CoordinateLaws.Optimal.capLog_strict
+#print axioms CoordinateLaws.Optimal.support_iff
+#print axioms CoordinateLaws.Optimal.unique_cap_iff
+#print axioms CoordinateLaws.Optimal.leadsBelow_iff
+#print axioms CoordinateLaws.Optimal.squareAverage_diff
+#print axioms CoordinateLaws.Optimal.GapFit.last_test
+#print axioms CoordinateLaws.Optimal.GapFit.block
+#print axioms CoordinateLaws.Optimal.GapFit.sandwich
+#print axioms CoordinateLaws.Optimal.GapFit.nine_tests
+#print axioms CoordinateLaws.Optimal.tail_surcharge
+#print axioms CoordinateLaws.Optimal.tail_decomposition
+#print axioms CoordinateLaws.Optimal.stability_budget
+#print axioms CoordinateLaws.Optimal.four_rigidity
+
+#print axioms CoordinateLaws.Optimal.cap_stationary_window
+#print axioms CoordinateLaws.Optimal.cap_one_advantage
+#print axioms CoordinateLaws.Optimal.cap_one_necessary
+#print axioms CoordinateLaws.Optimal.cap_one_exclusion
+
+#print axioms CoordinateLaws.Optimal.equal_slope_max
+#print axioms CoordinateLaws.Optimal.max_between
+#print axioms CoordinateLaws.Optimal.count_active
+#print axioms CoordinateLaws.Optimal.count_caps_upper
+#print axioms CoordinateLaws.Optimal.GapFit.separated_iff
+#print axioms CoordinateLaws.Optimal.GapFit.chain
+#print axioms CoordinateLaws.Optimal.regularGap.count
+#print axioms CoordinateLaws.Optimal.four_prefix_count
+#print axioms CoordinateLaws.Optimal.count_three_gaps
+#print axioms CoordinateLaws.Optimal.four_height_count
+#print axioms CoordinateLaws.Optimal.rounded_upper
+#print axioms CoordinateLaws.Optimal.rounded_budget
+#print axioms CoordinateLaws.Optimal.three_integers
+#print axioms CoordinateLaws.Optimal.inverse_offset_bound
+#print axioms CoordinateLaws.Optimal.Rounding.binary_lower
+#print axioms CoordinateLaws.Optimal.Rounding.Competitive.right
+#print axioms CoordinateLaws.Optimal.Rounding.Competitive.exchange
+#print axioms CoordinateLaws.Optimal.Rounding.Competitive.down
+#print axioms CoordinateLaws.Optimal.Rounding.move_inside
+#print axioms CoordinateLaws.Optimal.Rounding.BinaryModel.lower
+#print axioms CoordinateLaws.Optimal.Rounding.eight_reduction
+#print axioms CoordinateLaws.Optimal.Rounding.eight_and_three
+#print axioms CoordinateLaws.Optimal.Rounding.penalty_transport
+#print axioms CoordinateLaws.Optimal.Rounding.mem_choices
+#print axioms CoordinateLaws.Optimal.Rounding.eight_choices
+#print axioms CoordinateLaws.Optimal.Rounding.finite_rounding
+
+#print axioms CoordinateLaws.Optimal.Rounding.row_tolerance
+#print axioms CoordinateLaws.Optimal.Rounding.scale_bound
+#print axioms CoordinateLaws.Optimal.Rounding.localize
+#print axioms CoordinateLaws.Optimal.Rounding.direct_cost
+#print axioms CoordinateLaws.Optimal.Rounding.candidateBox_card
+#print axioms CoordinateLaws.Optimal.Rounding.candidate_box
+#print axioms CoordinateLaws.Optimal.Rounding.direct_rounding

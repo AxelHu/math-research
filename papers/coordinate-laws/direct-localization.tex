@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Mh}{\widehat M}
+\title{\vspace{-11mm}Localizing the maximizing integer offsets directly}
+\author{Addendum to \emph{Eight rounded tables suffice for active-order maximization}}
+\date{December 2026}
+\begin{document}
+\maketitle\vspace{-8mm}
+Let $X=(x,y,z)=n-p$ where $p\in[0,1)^3$ and $n\in\mathbb Z^3$.
+Put $j=(j_1,j_2,j_3)\ge0$, $J=\sum j_i$, and
+\[
+ R=|x|+|y|+|z|,\qquad \delta=10^{-5}+10^{-7}R,
+ \qquad D=2x+y+z+J .
+\]
+For the rational approximation to the three turning rows write
+\[
+ \Mh=10^{-7}\begin{pmatrix}
+ -30339565&10000000&0\\
+ -6634192&-24338313&10000000\\
+ -7871261&-22447316&-35258716
+ \end{pmatrix}.
+\]
+The following finite argument allows the error in the turning rows to depend on
+the unknown displacement itself.
+
+\begin{lemma}
+Suppose that
+\begin{equation}\label{eq}
+          D\le1.849,\qquad
+          (\Mh X)_i\le1+\delta+\tfrac23j_i\quad(1\le i\le3).
+\end{equation}
+Then $R<10$, $\delta<10^{-4}$, $|x|,|y|,|z|<4$, $D>-1.15$, and $J<5$.
+\end{lemma}
+\begin{proof}
+Divide $X$ and $j$ by $1+\delta$. For the resulting variables the cost
+is at most $1.849$ and the row intercepts in \eqref{eq} become one.
+The first row of the following table bounds the signed coordinates of
+the normalized variables. The second gives the needed bounds after
+localization. The table uses only the indicated intercept $u$, namely
+$D\le1.849$, $j\ge0$ and $\Mh X\le u\mathbf 1+2j/3$.
+\begin{center}
+\begin{tabular}{c|ccc|cc}
+$u$ & $x$ & $y$ & $z$ & $D\ge$ & $J\le$\\\hline
+$1$ & $[-1.332,1.367]$ & $[-1.027,2.865]$ & $[-2.245,1.844]$ & &\\
+$1.0001$ & & & & $-1.1492$ & $4.5115$
+\end{tabular}
+\end{center}
+Here is one exact check of these linear inequalities. There are seven
+bounding planes in six variables. Boundedness follows because the seven
+outward normals span six dimensions and have a strictly positive
+linear dependence. Indeed put $w=-(2,1,1)\Mh^{-1}$. Rational elimination gives
+$0<w_i<1$ for all three entries. Multiply the three row inequalities by
+$w_i$, the cost inequality by one, and $-j_i\le0$ by $1-2w_i/3$.
+Their left sides sum to zero. Thus one can verify the table by solving
+the seven systems obtained by leaving out one plane at a time.
+Equivalently the accompanying Lean proof uses linear arithmetic directly.
+
+Returning to the unscaled variables gives
+\[
+ R\le9(1+\delta),\qquad R\le\frac{90000900}{9999991}<10,\qquad
+ \delta\le\frac{109}{9999991}<10^{-4}.
+\]
+Each absolute coordinate is at most $3(1+\delta)<4$. The second row
+of the table now gives the last two conclusions.
+\end{proof}
+
+\begin{corollary}
+For the eight-table argument the entrywise error
+$|M_{ik}-\Mh_{ik}|\le10^{-7}$ suffices. No separate bound on the inverse
+or on the candidate offsets is required in the rounding step.
+\end{corollary}
+\begin{proof}
+The binary lower bound gives $N-KT\ge2.151$ for a maximizing table.
+The exact identity $N-KT=4-D$ gives the cost bound in \eqref{eq}.
+Stability gives $X=O(1)$, with no specified constant. The upper inequality
+for the overshoots and their linearization therefore yield
+$(MX)_i\le1+2j_i/3+10^{-5}$ eventually. Passing to $\Mh$ adds at most
+$10^{-7}R$ per row. This proves \eqref{eq} without first choosing a box.
+
+The lemma gives $N-KT<5.15$ and, since $J$ is integral, $J\le4$.
+The signed bounds in the first row also imply
+\[
+        -2<x<2,\quad -2<y<3,\quad -3<z<2 .
+\]
+Since $p\in[0,1)^3$, \emph{every} maximizing offset belongs to
+\[
+ \mathcal B=\{-1,0,1,2\}\times\{-1,0,1,2,3\}\times\{-2,-1,0,1,2\}.
+\]
+These one hundred choices include all ties. The eight binary choices still
+suffice for the maximum value. Indeed the competitor satisfies the relaxed
+row bounds with intercept $1.001$.
+If it beats all binary choices, integrality improves $D\le1.849$ to
+$D\le0.849$. The three translations from the companion proof then
+give a binary choice of no greater cost. Thus the same eight choices
+and the same three-integer window suffice.
+\end{proof}
+
+\paragraph{Formal scope.}
+The result \texttt{CoordinateLaws.Optimal.Rounding.direct\_rounding}
+takes the binary score and penalty estimates, the exact cost identity
+for a candidate at least as good as the binary choices, and the three
+displacement-dependent row bounds. It requires no inverse or weight
+hypothesis. The large-total estimates supplying these inputs remain
+analytic results of the companion papers.
+\end{document}

@@ -1,3 +1,10 @@
 import CoordinateLaws.Realization
 import CoordinateLaws.OptimalRows
 import CoordinateLaws.OrderExtrema
+import CoordinateLaws.CapWindow
+import CoordinateLaws.GapPenalty
+import CoordinateLaws.TailStability
+import CoordinateLaws.CapCompetitor
+import CoordinateLaws.ThreeGaps
+import CoordinateLaws.FiniteRounding
+import CoordinateLaws.DirectRounding

@@ -33,12 +33,44 @@ bounds the constants with an explicit series remainder.
 
 The finite optimization and the bound by the number of rows are checked
 in Lean below. The sharp asymptotic count, limits and stability estimates
-are paper proofs. Run both auxiliary checks from the repository root
+are paper proofs. Run the first two auxiliary checks from the repository root
 with Python 3 and assertions enabled.
 
 ~~~sh
 python3 tools/check_active_constants.py
 python3 tools/check_subtable_regimes.py
+~~~
+
+[Stability](stability.pdf) ([TeX](stability.tex)) proves that a bounded
+deficit forces exactly four symbols for all large totals, and pins each
+of their counts to within a bounded error. Among tables with a different
+number of symbols, the best ones eventually have five symbols, one
+occurring once. [Numerical diagnostics](../../tools/check_stability.py)
+illustrate the estimates. The asymptotic statements are proved in the
+supplement.
+
+[Eight rounded tables](eight-tables.pdf) ([TeX](eight-tables.tex))
+uses fractional parts of the first three limiting proportions to
+construct eight candidates. For sufficiently large totals $T$, at least
+one attains the maximum at total exactly $T$, and that maximum belongs to
+$\lfloor KT+3.15\rfloor+\{0,1,2\}$. Each candidate requires at most
+27 comparisons of exact real secant slopes. The [rational checks](../../tools/check_eight_linear.py)
+verify the turning constants and the linear inequalities behind the
+fourteen branches and three translations.
+
+[Direct localization](direct-localization.pdf) ([TeX](direct-localization.tex))
+obtains the rounding bound from linear errors that depend on the
+displacement. All maximizing integer offsets, including ties, lie in
+a box of size 100. The [localization check](../../tools/check_localization.py)
+uses rational arithmetic. No explicit starting total or finite-precision
+rule for near ties is asserted.
+
+Run these three additional scripts with Python 3 and assertions enabled.
+
+~~~sh
+python3 -B tools/check_stability.py
+python3 -B tools/check_eight_linear.py
+python3 -B tools/check_localization.py
 ~~~
 
 ## Verification
@@ -87,3 +119,36 @@ The Python 3 check uses only the standard library. It enumerates all multiplicit
 tool="$PWD/tools/check_coordinate_tables.py"
 (cd "$(mktemp -d)" && python3 -B "$tool")
 ~~~
+
+### Active caps and finite stability bounds
+
+The new statements use `CoordinateLaws.Optimal`.
+
+- `leadsBelow_iff` characterizes the integer caps that uniquely maximize over **all** feasible count vectors on a nonempty open interval in $0<q<1$. With $S=\log T_d$ and $H$ the entropy, every right secant $(H(k)-H(j))/(S(j)-S(k))$ must be positive and greater than every left secant. This includes the two endpoints and excludes isolated ties.
+- `GapFit` records a strict uniform error bound for a normalized family of secant differences. Under that bound, `GapFit.last_test` reduces all right comparisons to the last one for $\varepsilon\le 1/6$. The failed positions form an initial segment measured from the right endpoint for $\varepsilon\le 1/3$. Their number lies between the two perturbed ceiling penalties when the interval contains the lower penalty. `GapFit.nine_tests` reduces the filter to nine positions if $d+\varepsilon\le7$ and $L\ge9$.
+- `tail_surcharge` bounds the entropy cost of each extra positive integer count. `stability_budget` and `four_rigidity` deduce an explicit deviation bound and exclusion of both extra counts and zero padding from the quantitative stability inequality and a lower bound on the attained count.
+
+The finite secant criterion is unconditional for positive input counts. The stability inequality, the analytic estimate giving `GapFit` and the global reduction to eight rounded tables are separate inputs or manuscript results.
+
+### Discrete stationarity for an optimal cap
+
+`cap_stationary_window` proves a discrete estimate at every optimal cap $1\le k<\max_i c_i$ and every $0\le q<1$, including ties. Write $f(k)=\log k-m_k$ using the mean log count of the capped table. Then
+\[
+  \left|\frac{q}{1-q}-f(k)\right|<\frac1k,\qquad
+  \left|q-\frac{f(k)}{1+f(k)}\right|<\frac1k .
+\]
+Apply the strict one-coordinate gain test at $k-1$ and $k+1$ in a fibre longer than $k$. For the upper bound use $(k+1)\log(1+1/k)\le1+1/k$. For the lower bound use $(k-1)\log(k/(k-1))\ge1-1/k$ for $k>1$, with the zero product handled separately. `cap_one_advantage` evaluates the score difference from cap one exactly at the stationary order. If it is at most $-\log(k)/k$ and $k>1$, `cap_one_exclusion` rules out the cap on the entire interval below one. These estimates require no continuous monotonicity assumption.
+
+### Counting leading lines and testing rounded tables
+
+`count_active` and `count_caps_upper` count the original set of active orders including zero. For positive input counts the number equals the number of distinct vectors uniquely optimal at some positive order. This is the number of leading caps below one plus the number of proper upper prefixes leading above one. No general position hypothesis is needed, even at multiple ties.
+
+`four_height_count` proves the formula for the actual set of active orders using nine comparisons at each of the three upper gap endpoints. Its hypotheses are `regularGap` on each gap and `orderedPrefixes` on the four upper level sets. The former asks for a bounded tail of at least ten positions with a normalized secant error bound, strictly increasing record unit secants before that tail, and separation from later secants. The latter asks for ordered slopes and adjacent crossing orders. The proof propagates strict support backwards and handles endpoint caps, integer reversals, and weak comparisons at ties.
+
+The namespace `CoordinateLaws.Optimal.Rounding` contains the direct rational rounding proof. `binary_lower` certifies fourteen linear branches on the full closed unit cube. `move_inside` proves that three integer translations suffice for a nonbinary competitor satisfying the relaxed inequalities. The proofs use rational constants and do not import a computed certificate. `eight_reduction` combines these statements with integer scores and upper and lower bounds on the actual penalties. `finite_rounding` first localizes the competitor from explicit weighted and inverse estimates, then proves attainment among the eight binary choices and membership in the three-integer window.
+
+The uniform analytic estimates giving the hypotheses for large totals, the four-symbol stability inequality and the transcendental bounds on the limiting constants remain external to these Lean results. No numerical threshold for sufficiently large totals is asserted.
+
+### Direct localization
+
+`Rounding.direct_rounding` starts with an unrestricted integer competitor, the binary estimates, the affine score identity and the three row bounds with error $10^{-5}+10^{-7}(|x|+|y|+|z|)$. Linear arithmetic first gives a bound on the displacements themselves. This removes the need for external inverse or weight estimates in the rounding step. Every maximizing offset, including ties, lies in the hundred-element product $[-1,2]\times[-1,3]\times[-2,2]$ over the integers. The eight binary choices still attain the value. `Rounding.candidateBox_card` gives the exact cardinality. Obtaining the initial error estimates uniformly for sufficiently large totals remains an analytic step.
