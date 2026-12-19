@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 55 do throwError "unexpected count: {m}"
+  unless m == 65 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -136,3 +136,11 @@ run_cmd do
 #print axioms ProductFibres.Stop.crossings
 #print axioms ProductFibres.Splice.from_invariant_laws
 #print axioms ProductFibres.Splice.joint.at_scale
+
+#print axioms ProductFibres.Layers.discrete_layers
+#print axioms ProductFibres.Layers.continuous_layers
+#print axioms ProductFibres.Layers.from_product_laws
+#print axioms ProductFibres.Layers.partitions.moving
+#print axioms ProductFibres.Layers.partitions.enlarged
+#print axioms ProductFibres.Layers.dyadic_decay
+#print axioms ProductFibres.Layers.partitions.pair_kernel

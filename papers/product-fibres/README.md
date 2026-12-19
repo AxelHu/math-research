@@ -43,6 +43,14 @@ one-scale estimates and proves the simultaneous mass bound with
 the original radii. It derives the stopped partition and its frame
 bounds directly from the probability equations.
 
+The [finite partition extension](ScalePartitions.md) allows arbitrary
+priorities and nonnegative layer widths after choosing a single
+retained measure. It uses the cited one-scale and dimension inputs
+for every target, including slightly larger admissible exponents.
+The [independent statements](PartitionStatement.lean) give the
+mass bound and the estimate for the rapidly decaying pair kernel
+under those hypotheses.
+
 The [slicing statements](SlicingStatement.lean) verify the upper
 Hausdorff dimension bound on distance fibres at Lebesgue-almost every
 radius for **every fixed pin**, including a Lipschitz norm different
@@ -139,4 +147,5 @@ lake env lean -t0 -DwarningAsError=true papers/product-fibres/Audit.lean
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/SlicingStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/FrameStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/TwoScaleStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-fibres/PartitionStatement.lean
 ```
