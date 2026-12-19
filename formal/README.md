@@ -38,7 +38,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [156](../papers/septic-quadrics/) | [`SepticQuadrics`](SepticQuadrics.lean) | [single file](SepticQuadrics.lean) | — | — |
 | [157](../papers/tangent-bands/) | [`TangentBands`](TangentBands.lean) | [4 modules](TangentBands/) | — | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/) |
 | [158](../papers/semifield-markers/) | [`SemifieldMarkers`](SemifieldMarkers.lean) | [34 modules](SemifieldMarkers/) | — | [132](../papers/reciprocal-projections/) |
-| [159](../papers/observed-bands/) | [`ObservedBands`](ObservedBands.lean) | [5 modules](ObservedBands/) | [TangentBands](TangentBands.lean) | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [157](../papers/tangent-bands/) |
+| [159](../papers/observed-bands/) | [`ObservedBands`](ObservedBands.lean) | [53 modules](ObservedBands/) | [PeakFlat](PeakFlat.lean), [TangentBands](TangentBands.lean) | [151](../papers/orbit-images/), [153](../papers/gaussian-pins/), [155](../papers/rotation-bands/), [157](../papers/tangent-bands/), [161](../papers/peak-flat/) |
 | [160](../papers/trace-directions/) | [`TraceDirections`](TraceDirections.lean) | [1 modules](TraceDirections/) | — | [158](../papers/semifield-markers/) |
 | [161](../papers/peak-flat/) | [`PeakFlat`](PeakFlat.lean) | [296 modules](PeakFlat/) | — | [164](../papers/resonant-clocks/) |
 | [162](../papers/multiplicative-convolutions/) | [`MultiplicativeConvolutions`](MultiplicativeConvolutions.lean) | [651 modules](MultiplicativeConvolutions/) | [OrbitImages](OrbitImages.lean) | [151](../papers/orbit-images/) |

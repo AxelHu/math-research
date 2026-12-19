@@ -3,3 +3,5 @@ import ObservedBands.Chart
 import ObservedBands.Exceptional
 import ObservedBands.Frames
 import ObservedBands.Variation
+import ObservedBands.Visible
+import ObservedBands.ShiftEnergy

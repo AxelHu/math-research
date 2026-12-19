@@ -22,7 +22,7 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\ee}{\mathrm e}
 \title{\vspace{-9mm}Visibility from every point and\\ moving rows of analytic maps}
-\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing.}}
+\author{AxelHu, with Dot\thanks{With substantial assistance from Dot, an AI assistant, in the research and writing. The weighted spectrum and frequency shift arguments and additional Lean checks were developed with Codex.}}
 \date{December 2026 \qquad\textnormal{Preprint}}
 \begin{document}
 \maketitle\vspace{-6mm}
@@ -111,7 +111,24 @@ simultaneously for all maps and centers, by \cite[Lemma~2.1]{tangent}. Stops inc
                     |\widehat{f\lambda}(A^*\eta)|^2\,d\eta
                                      \lesssim \|f\|_\infty^2 M^{k-u}.
 \end{equation}
-Here and below the target of such maps is $\R^k$. Use a smooth majorant of the frequency ball, Fourier inversion and summation on spatial shells. Multiplying $A$ by scalars bounded above and away from zero costs only a constant.
+Here and below the target of such maps is $\R^k$. In fact the bound
+for a subprobability on a ball of frequency radius $T>0$ is
+\begin{equation}\label{corr}
+ \int_{|\eta|\le T}|\widehat{f\lambda}(A^*\eta)|^2\,d\eta
+ \lesssim_k T^k\|f\|_\infty^2
+    (\lambda\times\lambda)\{(z,z'):|A(z-z')|\le T^{-1}\}.
+\end{equation}
+To see this, choose a probability $\kappa$ whose Fourier transform is
+supported on the closed unit ball and which dominates a positive constant
+times volume on that ball. The normalized square modulus of the Fourier
+transform of a nonnegative smooth bump supported sufficiently close to
+the origin works. Substitute $\eta=T\theta$, majorize using $\kappa$ and
+expand the square. Integration in $\theta$ inserts
+$\widehat\kappa(TA(z-z'))$, bounded by one and zero off the indicated
+pairs. This gives \eqref{corr}, hence \eqref{energy} by \eqref{cap}
+(enlarge the frequency ball to ensure $C\ge1$). Multiplying $A$ by
+scalars bounded above and away from zero costs only a constant, by
+covering the enlarged small balls by a bounded number of the original ones.
 \item For every $\epsilon>0$ there is a $\beta>0$ such that
 \begin{equation}\label{spec}
       \{|\xi|\le CM:\ |\widehat\sigma(\xi)|>M^{-\beta}\}
@@ -120,6 +137,110 @@ Here and below the target of such maps is $\R^k$. Use a smooth majorant of the f
 \end{equation}
 This is the sparse-frequency theorem of Banaji and Yu \cite[Theorem~3.10]{BY}; to pass from volume to the stated covering form, apply their theorem with a smaller exponent budget and use the Lipschitz bound at a maximal separated set, decreasing $\beta$.
 \end{enumerate}
+
+\subsection{A common exceptional set for Lipschitz weights}
+
+We record a strengthening of \eqref{spec}. It also allows the weight
+in the parameter integral to depend on the frequency. Write $K=\supp\sigma$
+and $\ee(v)=\exp(-2\pi i v)$.
+
+\begin{lem}\label{simultaneous}
+For any compactly supported probability $\sigma$ on $\R^b$, the unit ball
+covering property \eqref{spec} for every $\epsilon>0$ is equivalent to
+the following simultaneous version. Given $\epsilon>0$ there exists
+$\beta>0$ such that for each fixed $C$ and all sufficiently large $M$
+there are at most $M^\epsilon$ closed unit balls outside which, for
+$|\xi|\le CM$,
+\[
+  \left|\int f(x)\ee(\xi\cdot x)\,d\sigma(x)\right|
+                  \le A M^{-\beta}
+\]
+for every complex function $f$ on $K$ bounded by $A$ with Lipschitz
+constant at most $A$.
+\end{lem}
+
+\begin{proof}
+The constant function gives one implication. For the other, take $K$
+inside the ball of radius $Q>0$ and $0<\rho\le1/(4Q)$.
+For $|z|=1$, $\zeta_j=\ee(j/N)$, $0\le j<N$, put
+\[
+   w_j(z)=\left|N^{-1}\sum_{l=0}^{N-1}(z\overline{\zeta_j})^l\right|^2 .
+\]
+Finite orthogonality and the geometric sum give
+\[
+ \sum_j w_j(z)=1,\qquad
+ \sum_j w_j(z)|z-\zeta_j|^2=|z^N-1|^2/N\le4/N .
+\]
+Let $z_i(x)=\ee(\rho x_i)$, take the product weights $W_j(x)$ over the
+$b$ coordinates, and choose $y_j\in K$ minimizing
+$\sum_i|z_i(y)-\zeta_{j_i}|^2$ on $K$. Since
+$4\rho |x_i-y_i|\le |z_i(x)-z_i(y)|$ on this ball, for $x\in K$
+\[
+ \sum_j W_j(x)|x-y_j|^2\le b/(N\rho^2),\qquad
+ \left|f(x)-\sum_jW_j(x)f(y_j)\right|\le A\sqrt{b/(N\rho^2)} .
+\]
+Each $W_j$ is a trigonometric polynomial with sum of absolute coefficients
+at most one and frequencies in
+$\rho(\{0,\ldots,N-1\}^b-\{0,\ldots,N-1\}^b)$.
+If all the corresponding translates of $\xi$ have Fourier modulus at
+most $B$, the absolute integral in the lemma is at most
+\[
+                    A\left(\sqrt{b/(N\rho^2)}+N^bB\right).
+\]
+
+Use \eqref{spec} at radius $M^2$ with exponent budget $\epsilon/4$ and
+threshold $B=(M^2)^{-\alpha}$ for some $\alpha>0$. This covers all
+frequencies above the threshold by at most $O(M^{\epsilon/2})$ unit
+balls. Choose $\beta>0$ with $6\beta\le1$, $12b\beta<\epsilon/2$ and
+$6b\beta+2\beta\le2\alpha$. Take $N=\lceil M^{4\beta}\rceil\le M^{6\beta}$.
+The shifted frequencies stay within radius $M^2$, and the union over
+at most $N^{2b}$ shifts of the exceptional cover meets the required
+budget. Both errors are $O(M^{-2\beta})$, proving the assertion.
+\end{proof}
+
+For the finite similarity systems used here, \eqref{spec} also follows
+directly from the unit covering exponent of \cite{flattening}. That
+exponent tends to zero as the Fourier threshold exponent decreases to
+zero, including when the Fourier limsup is zero. The argument of
+Lemma~\ref{simultaneous} requires only this qualitative input.
+
+\subsection{A finite net for frequency shifts}
+
+The following argument will let us estimate a moving Fourier factor by
+a single fixed projection. Let $\lambda$ be a finite measure on
+$|z|\le Q$ in $\R^d$, $Q>0$, and $E$ a nonempty compact convex set
+in $\R^d$. Write $F_f=\widehat{f\lambda}$. Suppose $\omega$ is a
+finite measure on a parameter space and $L$ a measurable map to $\R^d$
+such that
+\[
+            \int |F_f(L(t))|^2\,d\omega(t)\le D
+            \qquad (|f|\le 1).
+\]
+For every such $f$ there is a continuous $g_f\ge0$ on $\R^d$ such
+that on $E$ the function $v\mapsto F_f(\xi+v)$ has absolute value
+and Lipschitz constant at most $g_f(\xi)$ and
+\begin{equation}\label{mov}
+            \int g_f(L(t))^2\,d\omega(t)\lesssim_{E,Q,d} D .
+\end{equation}
+Indeed, put $h_f(\xi)=\max_{v\in E}|F_f(\xi+v)|$ and
+$Z=\sup_{|f|\le1}\int h_f(L(t))^2\,d\omega(t)$. This is finite by
+the total masses. For $f_j(z)=z_j f(z)/Q$ the Lipschitz constant
+is at most
+\[
+             \ell_f(\xi)=2\pi Q\sum_{j=1}^d h_{f_j}(\xi)
+\]
+by differentiation along segments. Take a finite $r$-net of $E$
+with $N$ points. Each fixed shift can be absorbed into the weight
+by modulation. Bounding $h_f$ by the sum of the sampled absolute values
+plus $r\ell_f$, then squaring, integrating and taking the supremum,
+gives
+\[
+             Z\le 2N^2D+2(2\pi Qr)^2d^2 Z.
+\]
+Choose $r$ so the last coefficient is less than $1/2$. Thus
+$Z\le 4N^2D$. Take $g_f=h_f+\ell_f$ and use
+$\int g_f(L(t))^2\,d\omega(t)\le(2+2(2\pi Q)^2d^2)Z$.
+The total masses have disappeared. Continuity follows by compactness.
 
 \section{Separating one moving row}
 We prove Proposition~\ref{av} by induction on $k$. At each full rank point put $W_x=\row P_x$. If this space is constant then \eqref{common} says it contains no nonzero $H$-invariant subspace. In that case the Haar band estimate of \cite[\S3]{tangent} applies pointwise in $x$, uniformly on a compact neighborhood of each matrix satisfying \eqref{extra}. Indeed the absence of an invariant part is open by compactness on the Grassmannians; $H$ is normal in $G$, and adjoining all right $G$-rotates preserves the dimension hypotheses. This proves \eqref{average} in that case, including stability.
@@ -137,7 +258,7 @@ Shrink to the balls of the induction and to compact neighborhoods of good matric
              D((A,L))>k+3\delta
                  \qquad (L\perp\row A,\ |L|=1).
 \]
-This holds locally by compactness of the unit normal bundles and lower semicontinuity. Take $0<\gamma,\epsilon<\delta/4$, then $\beta$ in \eqref{spec}, and finally $\tau>0$ with $3\tau<\min(\delta,\beta)$. We can further shrink the neighborhoods so that $D(A)>k-\tau$. All these inequalities are imposed on compact neighborhoods including all right $G$-rotates; the latter inequality also holds on a small thickening. Thus small $C^{k+1}$ perturbations are allowed.
+This holds locally by compactness of the unit normal bundles and lower semicontinuity. Take $0<\gamma,\epsilon<\delta/4$, then $\beta$ in Lemma~\ref{simultaneous}, and finally $\tau>0$ with $4\tau<\min(\delta,\beta)$. We can further shrink the neighborhoods so that $D(A)>k-\tau$. All these inequalities are imposed on compact neighborhoods including all right $G$-rotates; the latter inequality also holds on a small thickening. Thus small $C^{k+1}$ perturbations are allowed.
 
 Put $R=M^3$. Split the frequency cutoff by a smooth function which is one on
 $|\xi\cdot a_x/|a_x||\le R M^{-\gamma}$ and zero outside twice this slab, and by its complement. Both kernels have uniformly bounded $L^1$ norm, by one-dimensional convolution. The estimate on the slab is immediate when $k=1$ since the cutoff there vanishes for large $M$.
@@ -182,12 +303,24 @@ The transform contribution of $u$ apart from $p_u$ is
         \qquad f_u(y,\eta)=
              \widehat\lambda((M r_u) U_u^* L_y^*\eta),
 \]
-where $\ee(t)=e^{-2\pi i t}$. Fix a large integer $n$ and write $g_u(\eta)$ for the sum of the suprema of $|\partial_y^\alpha f_u|$, $|\alpha|\le n$, on a fixed cube with $\supp\sigma$ in its interior. Uniformly in $u$,
+where $\ee(v)=\exp(-2\pi i v)$. On the fixed compact parameter support
+take $g_u(\eta)$ to bound the absolute value and Lipschitz constant of
+$f_u(\cdot,\eta)$. We can do so with
 \begin{equation}\label{am}
                  \int_{|\eta|\le C' M^2} g_u(\eta)^2\,d\eta
-                                             \lesssim_n M^{2\tau}.
+                                             \lesssim M^{2\tau}.
 \end{equation}
-Indeed $M r_u\asymp1$ and each derivative amounts to weighting $\lambda$ by a sum of fixed monomials with bounded coefficients, since $M^{-2}|\eta|=O(1)$. Apply \eqref{energy} at $M^2$ with $L_y U_u$ and use the Sobolev bound on the cube with sufficiently many additional derivatives. This use of arbitrarily many derivatives is on the \emph{linearized} family only.
+Indeed, put $T_u=(Mr_u)A U_u$ and
+$v=(Mr_u)M^{-2}U_u^* B(y-y_0)^*\eta$. Both $|v|$ and its Lipschitz
+constant as a function of $y$ are bounded on the indicated frequency
+ball, uniformly in $u,M,\eta$. Thus \eqref{mov} with $f=1$,
+$L(\eta)=T_u^*\eta$ and $E$ a fixed closed ball gives \eqref{am} by
+\eqref{energy} at scale $M^2$. Only the fixed maps $T_u$ are needed
+here. In particular, \eqref{corr} shows that for the tail alone it
+suffices to have
+$(\lambda\times\lambda)\{|T_u(z-z')|\le M^{-2}\}\lesssim M^{-2k+2\tau}$
+uniformly in $u$.
+
 
 For $u,u'$ in the same cell the phase difference in the parameter has frequency
 \[
@@ -198,25 +331,31 @@ Its norm is $O(M)$. Expanding the square and integrating in $y$ bounds the pair,
        C g_u(\eta)g_{u'}(\eta)
        \left(M^{-\beta}+\mathbf1_{\Lambda\in\mathcal E}\right),
 \end{equation}
-where $\mathcal E$ is a symmetric union of $O(M^\epsilon)$ balls of radius $O(M^\epsilon)$. To see this, cut off $f_u\overline{f_{u'}}$ smoothly inside the parameter cube without changing it on the support and expand in a Fourier series. The absolute coefficient sum is $O(g_u g_{u'})$; terms with frequency beyond $M^\epsilon$ cost $O(M^{-\beta}g_u g_{u'})$ for $n$ sufficiently large. For the rest apply \eqref{spec}, enlarging the exceptional balls by $O(M^\epsilon)$.
+where $\mathcal E$ is a symmetric union of $O(M^\epsilon)$ unit balls.
+In fact $f_u\overline{f_{u'}}$ is bounded by $g_u g_{u'}$ and has
+Lipschitz constant at most $2g_u g_{u'}$. Apply Lemma~\ref{simultaneous}
+off its common exceptional set and the trivial bound on that set.
+Adjoining the reflected balls gives symmetry. In particular neither
+the number of pairs nor the variation of the amplitudes with $\eta$
+costs any additional balls.
 
 \subsection{Paying for an exceptional frequency}
 The functional on the difference $b_u-b_{u'}$ given by testing $\Lambda$ on $z=C^{-1}v$ is
 \[
                        \ell=M^{-1}\eta^*\partial_v A_{x_0}.
 \]
-It has norm $O(M)$, and its component perpendicular to $\row A$ has length $\gtrsim M^{1-\gamma}$, by testing on $(h g)^{-1}e_{x_0}$. Its component in $\row A$ gives a bounded error since $|A(b_u-b_{u'})|=O(1/M)$ and the least nonzero singular value is bounded below. Consequently for fixed $u$ each exceptional ball restricts the other prefixes to a strip of width $O(M^{-1+\gamma+\epsilon})$ in one normalized supplementary coordinate. The strip need not be centered at zero. In the joint coordinates it and the cell, enlarged to contain entire prefixes, can be covered by $O(M^{\gamma+\epsilon})$ balls of radius $1/M$. Thus the row sum against $p_{u'}$ of the parenthesis in \eqref{pair} is at most
+It has norm $O(M)$, and its component perpendicular to $\row A$ has length $\gtrsim M^{1-\gamma}$, by testing on $(h g)^{-1}e_{x_0}$. Its component in $\row A$ gives a bounded error since $|A(b_u-b_{u'})|=O(1/M)$ and the least nonzero singular value is bounded below. Consequently for fixed $u$ each exceptional ball restricts the other prefixes to a strip of width $O(M^{-1+\gamma})$ in one normalized supplementary coordinate. The strip need not be centered at zero. In the joint coordinates it and the cell, enlarged to contain entire prefixes, can be covered by $O(M^\gamma)$ balls of radius $1/M$. Thus the row sum against $p_{u'}$ of the parenthesis in \eqref{pair} is at most
 \[
-          C\left(M^{-k+\tau-\beta}+M^{-k-3\delta+\gamma+2\epsilon}\right).
+          C\left(M^{-k+\tau-\beta}+M^{-k-3\delta+\gamma+\epsilon}\right).
 \]
 This is where the uniformity in the supplementary coordinate is essential.
 
 By symmetry, bounding $g_u g_{u'}$ by $(g_u^2+g_{u'}^2)/2$, then integrating by \eqref{am}, summing the cells and including the Jacobian $M^k$, bounds the localized sum of squares by
 \[
                    C\left(M^{3\tau-\beta}
-                     +M^{2\tau-3\delta+\gamma+2\epsilon}\right).
+                     +M^{2\tau-3\delta+\gamma+\epsilon}\right).
 \]
-Both exponents are negative. This proves the bulk bound on each parameter cylinder and therefore Proposition~\ref{av}.
+Both exponents are at most $-\tau$. This proves the bulk bound on each parameter cylinder and therefore Proposition~\ref{av}.
 
 \section{From angular averages to images}
 Take $\sigma=\mu$ and $P_x=dF_x$. We check \eqref{extra} as in the analytic criterion of \cite[\S4]{tangent}. The exact entropy formula in \cite[\S9]{orbit} gives
@@ -265,6 +404,8 @@ Apply the band criterion and its conditional measure conclusion \cite[Lemma~2.1]
 \href{https://github.com/AxelHu/math-research/blob/main/papers/rotation-bands/paper.pdf}{Every pinned distance of a self-similar set above dimension one}, preprint, 2026.
 \bibitem{tangent} AxelHu, with Dot,
 \href{https://github.com/AxelHu/math-research/blob/main/papers/tangent-bands/paper.pdf}{Absolute continuity in every rank from irreducible rotations}, preprint, 2026.
+\bibitem{flattening} AxelHu, with Dot,
+\href{https://github.com/AxelHu/math-research/blob/main/papers/peak-flat/paper.pdf}{Fourier peaks and the flattening of convolution powers}, preprint, 2026.
 \bibitem{BY} A.~Banaji and H.~Yu,
 \href{https://arxiv.org/abs/2606.09743}{Fourier transform of nonlinear images of self-similar measures: qualitative aspects}.
 \bibitem{Orp} T.~Orponen,
