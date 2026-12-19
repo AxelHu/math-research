@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 523 do throwError "unexpected count: {m}"
+  unless m == 531 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -586,3 +586,11 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.LpDensityIdentification.identify
 #print axioms MultiplicativeConvolutions.GeometricBandSummability.summable_masses
 #print axioms MultiplicativeConvolutions.DyadicDensityGain.actual_density_of_band_power
+#print axioms MultiplicativeConvolutions.MarkedBlockSourceLaw.marked_law
+#print axioms MultiplicativeConvolutions.RootAdmissibleState.root_state
+#print axioms MultiplicativeConvolutions.IntrinsicRetainedCalendar.true_retained
+#print axioms MultiplicativeConvolutions.GenuineRetainedBlocks.original_retained
+#print axioms MultiplicativeConvolutions.CoordinateBallEnergy.energy_power
+#print axioms MultiplicativeConvolutions.TrueBandKernel.true_tail
+#print axioms MultiplicativeConvolutions.CylinderPowerAlgebra.cancel_energy
+#print axioms MultiplicativeConvolutions.RetainedOriginalBand.one_retained_band
