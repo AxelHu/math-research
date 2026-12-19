@@ -1,0 +1,69 @@
+import ConditionalPowers.OriginalAffineGrassmann
+import ConditionalPowers.OriginalBorelFrostman
+import Mathlib.Tactic
+noncomputable section
+set_option maxHeartbeats 1200000
+open MeasureTheory Set Metric
+open scoped ENNReal FourierTransform
+namespace ConditionalPowers.OriginalAffineGrassmann
+open OrdinaryStop TransferStops BernoulliPrepend StoppedAffineProduct StoppedActiveCells StoppedCellWeights
+  StoppedFloorCells StoppedDoubleDeletion BandDeletion LocalizedTail UnitAddTorus TorusChart TorusCell
+  PowerExpansion DyadicEnergy GeometricMixtureDecay FixedKernelFrame TransverseParameterChart
+variable {I : Type*} [Fintype I] [DecidableEq I] {Letters : I→Type*}
+  [∀ i,Fintype (Letters i)] [∀ i,MeasurableSpace (Letters i)] [∀ i,MeasurableSingletonClass (Letters i)]
+  {T : I→Type*} [∀ i,NormedAddCommGroup (T i)] [∀ i,NormedSpace ℝ (T i)]
+  [∀ i,FiniteDimensional ℝ (T i)] [∀ i,MeasurableSpace (T i)] [∀ i,BorelSpace (T i)] [∀ i,SecondCountableTopology (T i)]
+  {F : Type*}
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
+
+local instance kernelCompleteFrostman {k:ℕ} (P:F→L[ℝ]Target k) : CompleteSpace P.ker := by
+  letI : CompleteSpace F:=FiniteDimensional.complete ℝ F
+  exact P.isClosed_ker.isComplete.completeSpace_coe
+
+open Real PhysicalJointRows
+open RawBoundedMatrixChart
+
+open Function WindowCell WindowLayer WindowIteration BandDeletion
+variable {Z Y:Type*} [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z]
+    [MeasurableSpace (Z→L[ℝ]Z)] [BorelSpace (Z→L[ℝ]Z)]
+
+open PhysicalSimilarityCriterion RealStopGeometry FirstGoodCylinders
+
+/-! The formerly external Euclidean Borel Frostman input has been proved uniformly in all dimensions. Other source hypotheses are unchanged. -/
+theorem law_fromSource {ι:Type*} [Countable ι] {m k q : ℕ} [∀ i,TopologicalSpace (Letters i)] [∀ i,DiscreteTopology (Letters i)] [∀ i,BorelSpace (Letters i)] (hk:0<k) (p : ∀ i,Measure (Letters i)) [∀ i,IsProbabilityMeasure (p i)]
+    (L : ∀ i,Letters i→T i→L[ℝ] T i) (b' : ∀ i,Letters i→T i)
+    (code : ∀ i,(ℕ→Letters i)→T i) (hE : ∀ i,Measurable (code i))
+    (rec : ∀ i x,code i x=b' i (x 0)+L i (x 0) (code i (fun j=>x (j+1))))
+    (d : ∀ i,Letters i→ℝ) (hL : ∀ i a x,‖L i a x‖=Real.exp (-d i a)*‖x‖)
+    {bmin B:ℝ} (hmin:0<bmin) (hd:∀ i a,bmin≤d i a) (hB:0≤B) (hmax:∀ i a,d i a≤B)
+    (pad : ∀ i,Letters i) (R₀ : ℝ) (hR₀ : 0≤R₀) (hr : ∀ a:Addr Letters,‖fun i=>code i (a i)‖≤R₀)
+    (e : (∀ i,T i)≃L[ℝ] F)
+
+    [MeasurableSpace (F→L[ℝ]Target k)] [BorelSpace (F→L[ℝ]Target k)]
+    (hdim:k<Module.finrank ℝ F) (hq:1≤q) (hqb:q≤k*(m-k)) (basis:Module.Basis (Fin m) ℝ Z)
+    (G₀:(∀ i,T i)→L[ℝ]Z) (c₀:Z) (rank:Module.finrank ℝ G₀.range=q+k)
+    (V:ι→Submodule ℝ (∀ i,T i)) (whole:ι) (all:V whole=⊤) (h:ι→ℝ) (hw:h whole=0)
+    (pos:∀ i,i≠whole → 0<h i) (t:ℝ) (source:∀ i,t≤Module.finrank ℝ (G₀.comp (V i).subtypeL).range+h i)
+    (dim:((∀ i,T i)→L[ℝ](Fin k→ℝ))→ℝ) (joint:((∀ i,T i)→L[ℝ](Option (Fin k)→ℝ))→ℝ)
+    (hsc:LowerSemicontinuous fun P:F→L[ℝ]Target k=>dim ((EuclideanTailCap.supMap k).comp (P.comp e.toContinuousLinearMap)))
+    (hscJ:LowerSemicontinuous fun z:(F→L[ℝ]Target k)×Metric.sphere (0:F) 1=>
+      joint ((join ((EuclideanTailCap.supMap k).comp z.1) (innerSL ℝ z.2.val)).comp e.toContinuousLinearMap))
+
+    (hi:∀ P B,B∈closure (NormalizedWordOperator.frames L d pad) → dim (P.comp B)=dim P)
+    (hj:∀ P B,B∈closure (NormalizedWordOperator.frames L d pad) → joint (P.comp B)=joint P)
+    (low:∀ M i,dim M≤OriginalChartStrictness.rk M (V i)+h i)
+    (minD:∀ M,∃ i,dim M=OriginalChartStrictness.rk M (V i)+h i)
+    (minJ:∀ M,∃ i,joint M=OriginalChartStrictness.rk M (V i)+h i):
+    let E':=RealStopGeometry.eval code
+    let ξ:=(addressLaw p).map E'
+    let ρ:=ξ.map (fun x=>c₀+G₀ x)
+    DimensionSourceCap.UniformGridInput ξ dim → DimensionSourceCap.UniformGridInput ξ joint →
+    ∃ (W:OriginalPlaneAtlas.Index m k→ι→Submodule ℝ Z) (L':OriginalPlaneAtlas.Index m k→Set (ι×ℕ)) (R:Set (Z→L[ℝ]Z)),
+      let Bad:=⋃ (j:OriginalPlaneAtlas.Index m k) (l:L' j),OriginalGlobalSchubert.variety k (W j l.val.1) l.val.2
+      (∀ j (l:L' j),dimH (OriginalGlobalSchubert.variety k (W j l.val.1) l.val.2)≤
+        ((k*(m-k)-(k-l.val.2)*(Module.finrank ℝ (W j l.val.1)-l.val.2):ℕ):ℝ≥0∞)) ∧
+      dimH Bad≤((k*(m-k)-(⌈t⌉₊-k):ℕ):ℝ≥0∞) ∧ MeasurableSet R ∧ dimH R≤((k*(m-k)-q:ℕ):ℝ≥0∞) ∧
+      ∀ K:Submodule ℝ Z,Module.finrank ℝ K=k → K.starProjection∉Bad∪R →OriginalPlaneRegular.onPlane ρ K:=by
+  exact OriginalAffineGrassmann.law hk p L b' code hE rec d hL hmin hd hB hmax pad R₀ hR₀ hr e hdim hq hqb basis G₀ c₀ rank V whole all h hw pos t source dim joint hsc hscJ hi hj low minD minJ (OriginalBorelFrostman.original (k*(m-k)-q))
+#print axioms law_fromSource
+end ConditionalPowers.OriginalAffineGrassmann
