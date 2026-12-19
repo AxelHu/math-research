@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 503 do throwError "unexpected count: {m}"
+  unless m == 517 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -566,3 +566,17 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.IntegerGridMarginal.dimension_eventual_bound
 #print axioms MultiplicativeConvolutions.OriginalIdentityPreservation.preserve_identity
 #print axioms MultiplicativeConvolutions.CanonicalLargeBlocks.choose_genuine_blocks
+#print axioms MultiplicativeConvolutions.GenuineTypicalBlocks.genuine_typical
+#print axioms MultiplicativeConvolutions.RootClockCylinders.shrink_at_integer_times
+#print axioms MultiplicativeConvolutions.FirstGoodCylinders.restricted_sum
+#print axioms MultiplicativeConvolutions.OriginalLocalCylinderPartition.original_partition
+#print axioms MultiplicativeConvolutions.HeterogeneousAnnularDecay.original_annular
+#print axioms MultiplicativeConvolutions.TrueCylinderGeometry.compact_image
+#print axioms MultiplicativeConvolutions.TrueCylinderResampling.cell_positive
+#print axioms MultiplicativeConvolutions.ActualBoundedFinalStates.true_affine_scale
+#print axioms MultiplicativeConvolutions.StateDiagonalEquivalence.diagonal_bounds
+#print axioms MultiplicativeConvolutions.RepresentativeDiscard.address_state_bad
+#print axioms MultiplicativeConvolutions.OriginalStateDiscard.original_discard
+#print axioms MultiplicativeConvolutions.CanonicalSpareDecay.block_annular
+#print axioms MultiplicativeConvolutions.PolylogStateLoss.power_price
+#print axioms MultiplicativeConvolutions.ActualCylinderFourierException.conditioned_fourier_power
