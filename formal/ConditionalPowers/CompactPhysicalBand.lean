@@ -20,6 +20,10 @@ variable {I : Type*} [Fintype I] [DecidableEq I] {Letters : I→Type*}
   [MeasurableSpace W] [BorelSpace W]
 abbrev Target (k : ℕ) := EuclideanSpace ℝ (Fin k)
 
+local instance kernelComplete {k:ℕ} (P:F→L[ℝ]Target k) : CompleteSpace P.ker := by
+  letI : CompleteSpace F:=FiniteDimensional.complete ℝ F
+  exact P.isClosed_ker.isComplete.completeSpace_coe
+
 /-- Physical part of Proposition 4.2 for the original uncut product.
 The output contains no test convolution on an intermediate cell. The two
 source cap assumptions are *inputs* here: their construction requires the
@@ -47,7 +51,7 @@ theorem compact_power {k : ℕ} (p : ∀ i,Measure (Letters i)) [∀ i,IsProbabi
     let ξ := μ.map (fun a:Addr Letters=>fun i=>code i (a i))
     let c := min (min 1 (β/4)) (min e₁ e₂)
     0<c ∧ ∃ H : ℝ≥0∞,H<∞ ∧ ∃ O : Set (F→L[ℝ] Target k),IsOpen O ∧ D⊆O ∧ ∀ P∈O,
-      ∃ Tr : F→L[ℝ] Coord F (Target k), ∀ (M : ℝ) (_ : 1≤M) (Nw : I→ℕ)
+      ∃ Tr : F→L[ℝ] Coord F (Target k), ‖Tr‖≤1 ∧ (∀ x,‖Tr x‖=‖P.ker.orthogonalProjection x‖) ∧ ∀ (M : ℝ) (_ : 1≤M) (Nw : I→ℕ)
       (hNw : ∀ i x,Real.log M≤elapsed (d i) x (Nw i))
       (h : Words Letters Nw→ℝ) (τ : Measure (∀ i,T i)) [IsFiniteMeasure τ] (_ : τ≤ξ)
       (U : W→L[ℝ](F→L[ℝ] Target k)) (_ : ‖U‖≤KU)
@@ -80,8 +84,8 @@ theorem compact_power {k : ℕ} (p : ∀ i,Measure (Letters i)) [∀ i,IsProbabi
   obtain ⟨hc,H,hH,hMain⟩ := OriginalPhysicalEstimate.physical_power (Y:=Coord F (Target k)) p L b' code hE rec d hL pad R₀ hR₀ hr emb aV b e N hN (fun _=>-1/2) χ hχ hχs (1/3) R (by norm_num) hR hχρ g hg Ω hΩ hΩR hgΩ (1/4) (KP+1) 1 KU (KU*C) (by norm_num) zero_le_one hKU (mul_nonneg hKU hC) n hn Q hQ A_tail A_src A_tube hAt hAs hAp α η hη e₁ e₂ he₁ he₂ C₁ C₂ hC₁ hC₂
   refine ⟨hc,H,hH,O∩V,hO.inter hV,fun P hP=>⟨hDO hP,(hPd P hP).trans_lt (lt_add_one _)⟩,?_⟩
   intro P hp
-  obtain ⟨Tr,q,S,hTr,_,_,_,hsplit⟩ := hChart P hp.1
-  refine ⟨Tr,?_⟩
+  obtain ⟨Tr,q,S,hTr,_,_,hNrm,hsplit⟩ := hChart P hp.1
+  refine ⟨Tr,hTr,hNrm,?_⟩
   intro M hM Nw hNw h τ _ hτ U hu σ _ hσ hbounded Wd pw b₀ z lab obs hh hle hTube hCaps h₁ h₂
   obtain ⟨hsp,hobs,hB⟩ := hsplit U
   have hχσ : ∀ᵐ u ∂σ,u∈cell b (fun _=>-1/2) ∧ χ u=1 ∧ ‖u‖≤(1/4:ℝ) := by

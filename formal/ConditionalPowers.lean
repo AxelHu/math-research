@@ -193,6 +193,8 @@ import ConditionalPowers.OriginalTransferFull
 import ConditionalPowers.OriginalMixtureDecay
 import ConditionalPowers.CompactPhysicalBand
 import ConditionalPowers.CompactSourceCap
+import ConditionalPowers.OriginalSimultaneousCaps
+import ConditionalPowers.StrictTailPhysicalBand
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood
