@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 426 do throwError "unexpected count: {m}"
+  unless m == 435 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -489,3 +489,12 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.ExtraPrecisionKernelTransfer.originalJn_transfer
 #print axioms MultiplicativeConvolutions.EuclideanKernelProjection.orthMatrix_kernel
 #print axioms MultiplicativeConvolutions.ProjectionDeficitWitness.projection_deficit_witness
+#print axioms MultiplicativeConvolutions.CompactProjectionParameters.compact_family
+#print axioms MultiplicativeConvolutions.CoordinateProjectionParameters.proj_mem
+#print axioms MultiplicativeConvolutions.ProjectionRestrictionRank.rank_complement_restriction
+#print axioms MultiplicativeConvolutions.CompactDeficitIncidence.positive_countable_piece
+#print axioms MultiplicativeConvolutions.PositiveDeficitIncidence.compact_positive_deficit
+#print axioms MultiplicativeConvolutions.CompactFiberTree.hit_path
+#print axioms MultiplicativeConvolutions.CompactFiberSelection.exists_measurable_section
+#print axioms MultiplicativeConvolutions.CompactIncidenceLaw.normalized_joint_law
+#print axioms MultiplicativeConvolutions.OriginalJointIncidenceLaw.selected_positive_deficit

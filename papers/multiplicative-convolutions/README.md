@@ -507,3 +507,16 @@ origins differ. This yields the required rational strict upper bound
 at all sufficiently large n for that plane. The subsequent common-plane
 incidence/measure argument and the full typical-differential theorem
 are not claimed here.
+
+The next part of §4 selects a positive compact incidence of parameters and
+actual Euclidean orthogonal projections. A single l, rational q and N
+works on this incidence at every n≥N, with its dimension, rank and
+entropy restrictions retained. Compactness uses the operator topology,
+the two complementary rank bounds and continuity of the genuine finite
+fine-grid entropy. Only countable subadditivity is used to reduce the
+original positive failing set to one positive projection. A Borel section
+over that actual base is constructed by nested closed balls. Its graph
+pushforward is a probability measure on the incidence whose first marginal
+is exactly the original measure restricted to the base and divided by its
+mass. This proves the selection and joint-law step; it does not assert
+the subsequent maximal-tube or full typical-differential argument.
