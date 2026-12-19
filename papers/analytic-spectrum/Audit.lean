@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 17 do throwError "unexpected count: {m}"
+  unless m == 33 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -73,3 +73,34 @@ run_cmd do
 #print axioms AnalyticSpectrum.LabelFlag.nested_gibbs
 #print axioms AnalyticSpectrum.LabelFlag.conditional_gibbs
 #print axioms AnalyticSpectrum.LabelFlag.zero_independent
+
+#print axioms AnalyticSpectrum.Uncross.Operations.change_formula
+#print axioms AnalyticSpectrum.Uncross.Operations.integral_le
+#print axioms AnalyticSpectrum.Uncross.weak_lsc
+#print axioms AnalyticSpectrum.Uncross.Dimension.expected_gain
+#print axioms AnalyticSpectrum.Uncross.Dimension.comparable_ae
+#print axioms AnalyticSpectrum.Uncross.support_ordered
+#print axioms AnalyticSpectrum.Uncross.Dimension.ordered_law
+#print axioms AnalyticSpectrum.Uncross.Ordered.finite
+#print axioms AnalyticSpectrum.Uncross.integral_atoms
+#print axioms AnalyticSpectrum.Uncross.Profile.shorten
+#print axioms AnalyticSpectrum.Uncross.Profile.short_flag
+#print axioms AnalyticSpectrum.Uncross.Profile.quotient_flag
+#print axioms AnalyticSpectrum.Uncross.Dimension.crossing_bound
+#print axioms AnalyticSpectrum.Uncross.Dimension.near_maximizer
+#print axioms AnalyticSpectrum.Uncross.Dimension.budget_drop
+#print axioms AnalyticSpectrum.Uncross.Dimension.crossing_sum
+#print axioms AnalyticSpectrum.Uncross.Dimension.finite_time
+#print axioms AnalyticSpectrum.Uncross.integral_mixture
+#print axioms AnalyticSpectrum.Uncross.upper_convex
+#print axioms AnalyticSpectrum.Uncross.upper_closed
+#print axioms AnalyticSpectrum.Uncross.common_law
+#print axioms AnalyticSpectrum.Uncross.probability_separator
+#print axioms AnalyticSpectrum.Uncross.weighted_minimum
+#print axioms AnalyticSpectrum.Uncross.finite_feasible
+#print axioms AnalyticSpectrum.Uncross.Mixed.feasible
+#print axioms AnalyticSpectrum.Uncross.Profile.mixed_iff_flag
+#print axioms AnalyticSpectrum.Uncross.Profile.quotient_duality
+#print axioms AnalyticSpectrum.Uncross.Profile.threshold_minimax
+#print axioms AnalyticSpectrum.Uncross.Profile.attained_minimax
+#print axioms AnalyticSpectrum.Uncross.Profile.quotient_minimax

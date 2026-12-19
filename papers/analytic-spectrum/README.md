@@ -15,14 +15,20 @@ The dual formula uses one flag of invariant subspaces. In source dimension $d$ w
 
 ## Verification
 
-The library formalizes the finite probability calculations. It includes the following results.
+The library formalizes the finite probability calculations and the abstract minimax and flag arguments in Section 7.
 
 - [Entropy](../../formal/AnalyticSpectrum/Entropy.lean), [cells](../../formal/AnalyticSpectrum/Cells.lean), [variational identity](../../formal/AnalyticSpectrum/Variational.lean) and [Rényi entropies](../../formal/AnalyticSpectrum/Renyi.lean) give the finite optimization with equality conditions and the order-zero case.
 - [Prefix codes](../../formal/AnalyticSpectrum/Prefix.lean) and [costs](../../formal/AnalyticSpectrum/Cost.lean) give the weighted Kraft inequality and the two bounds on the normalized cost, for actual lists of letters.
 - [Coupling](../../formal/AnalyticSpectrum/Coupling.lean) bounds the entropy difference by the logarithm of the maximum row and column support size, uniformly at orders from zero to one. Zero rows and columns are allowed.
 - [Finite flags](../../formal/AnalyticSpectrum/Flag.lean) use arbitrary finite chains of surjective label maps. The two variational identities, explicit optimizer, exact [relative entropy deficit](../../formal/AnalyticSpectrum/FlagGap.lean), stability and uniqueness include order zero.
 
-The analytic dimension and exact-label formulas come from [paper 151](../orbit-images/), and the simultaneous restriction and regular subset results from [paper 167](../joint-cap/). The entropy region, asymptotic spectra, geometric and measure constructions, flag minimization and examples are manuscript arguments. The Python check encloses the displayed numerical values of the four-corner example by rational arithmetic.
+The [uncrossing argument](../../formal/AnalyticSpectrum/Uncross/) works with Borel probabilities on a compact metric lattice with closed order, measurable meet and join, and a continuous strictly increasing modular dimension with values in a finite integer interval.
+
+- [Replacing a pair](../../formal/AnalyticSpectrum/Uncross/Pair.lean) by its meet and join decreases every submodular objective in expectation. The gain in the second moment of the dimension controls the [probability of an incomparable pair](../../formal/AnalyticSpectrum/Uncross/Stability.lean).
+- [Weak lower semicontinuity](../../formal/AnalyticSpectrum/Uncross/Weak.lean) and compactness give an optimal probability supported on a chain. [Compression](../../formal/AnalyticSpectrum/Uncross/Sharp.lean) makes rank and nullity both strictly increasing. The resulting positive flag has at most $1+\min(k,d-k)$ members.
+- [Separation](../../formal/AnalyticSpectrum/Uncross/Separator.lean), [simultaneous feasibility](../../formal/AnalyticSpectrum/Uncross/Feasible.lean) and [minimax](../../formal/AnalyticSpectrum/Uncross/Value.lean) identify the attained short-flag minimum with the supremum of the finite-mixture minima. The quotient formulation states the lower semicontinuity, submodularity, monotonicity and dimension-loss assumptions explicitly.
+
+The analytic dimension and exact-label formulas come from [paper 151](../orbit-images/), and the simultaneous restriction and regular subset results from [paper 167](../joint-cap/). The entropy region, asymptotic spectra, geometric and measure constructions, construction of the subspace lattice and the quotient objectives satisfying these hypotheses, and examples are manuscript arguments. The Python check encloses the displayed numerical values of the four-corner example by rational arithmetic.
 
 ~~~sh
 lake build AnalyticSpectrum

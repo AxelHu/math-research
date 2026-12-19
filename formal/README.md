@@ -50,6 +50,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [168](../papers/conditional-powers/) | [`ConditionalPowers`](ConditionalPowers.lean) | [519 modules](ConditionalPowers/) | [MultiplicativeConvolutions](MultiplicativeConvolutions.lean), [ProductFibres](ProductFibres.lean), [TangentBands](TangentBands.lean) | [153](../papers/gaussian-pins/), [157](../papers/tangent-bands/), [164](../papers/resonant-clocks/), [166](../papers/product-fibres/) |
 | [170](../papers/moving-exceptions/) | [`MovingExceptions`](MovingExceptions.lean) | [105 modules](MovingExceptions/) | — | — |
 | [172](../papers/quadratic-rank/) | [`QuadraticRank`](QuadraticRank.lean) | [18 modules](QuadraticRank/) | — | [170](../papers/moving-exceptions/) |
-| [173](../papers/analytic-spectrum/) | [`AnalyticSpectrum`](AnalyticSpectrum.lean) | [16 modules](AnalyticSpectrum/) | — | [151](../papers/orbit-images/), [167](../papers/joint-cap/) |
+| [173](../papers/analytic-spectrum/) | [`AnalyticSpectrum`](AnalyticSpectrum.lean) | [32 modules](AnalyticSpectrum/) | — | [151](../papers/orbit-images/), [167](../papers/joint-cap/) |
 | [174](../papers/pencil-components/) | [`PencilComponents`](PencilComponents.lean) | [12 modules](PencilComponents/) | — | [172](../papers/quadratic-rank/) |
 | [176](../papers/elliptic-traces/) | [`EllipticTraces`](EllipticTraces.lean) | [6 modules](EllipticTraces/) | — | [174](../papers/pencil-components/) |
