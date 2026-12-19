@@ -49,6 +49,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 180 | [The last transverse degree for a plane nonic in the rank-two Jacobian scheme](ninth-degree-traces/) | [PDF](ninth-degree-traces/paper.pdf) · [TeX](ninth-degree-traces/paper.tex) · [Lean](../formal/NonicTraces.lean) |
 | 182 | [Vanishing and reflection for transverse layers of the rank-two Jacobian scheme](trace-reflection/) | [PDF](trace-reflection/paper.pdf) · [TeX](trace-reflection/paper.tex) · [Lean](../formal/TraceReflection.lean) |
 | 184 | [Secant divisors and the last transverse degree for a plane curve of degree eleven](secant-completions/) | [PDF](secant-completions/paper.pdf) · [TeX](secant-completions/paper.tex) · [Lean](../formal/SecantCompletions.lean) |
+| 188 | [Frobenius determinants and the last transverse layer for a plane curve of degree eleven](binary-transverse/) | [PDF](binary-transverse/paper.pdf) · [TeX](binary-transverse/paper.tex) · [Lean](../formal/BinaryTransverse.lean) |
 
 ## Geometry and fractals
 
