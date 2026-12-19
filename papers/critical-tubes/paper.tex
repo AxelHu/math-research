@@ -1,0 +1,835 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Critical tube estimates and the cost of combining scales},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\dim_{\rm H}}
+\newcommand{\dimpack}{\dim_{\rm P}}
+\newcommand{\db}{\dim_{\rm B}}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\kl}{\mathsf D}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\title{\vspace{-9mm}Critical tube estimates and the cost\\ of combining scales}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+We study simultaneous bounds on tube masses at the critical R\'enyi dimension for finite self-affine systems. When the critical dimension is below the information dimension, the best negative moment of a common density is comparable to the sum of its one-scale costs, including nondecreasing corrections to the radius bound. In particular a correction is necessary. If the one-scale costs stay bounded, the sharp criterion is the summability of the reciprocal powers of the corrections, with no monotonicity requirement. Even disjoint assignments to tubes have cost growing at least linearly with the number of scales. The main estimate controls the overlap between near optimizers at different scales. We also give an endpoint dichotomy from a pointwise condition on exact fibers. Under this condition the costs at different scales combine either by summation or by taking their maximum. The alternative is determined by the information dimensions of minimal invariant subfamilies.
+\end{abstract}
+
+\section{The critical problem}
+
+Let $X$ be the compact attractor of a finite nonempty family of affine contractions
+\[
+       S_i x=b_i+e^{-\ell_i}U_i x,\quad
+           \ell_i>0,\qquad \|U_i\|\le1
+\]
+on a finite-dimensional real normed space $E$. Write $\mu=\sum_i p_i(S_i)_*\mu$ for a probability with positive weights. Overlap, repetitions and singular linear parts are allowed. Let $\cP$ be a nonempty compact family of linear maps from $E$ to another finite-dimensional normed space $Y$, with $P U_i\in\cP$ whenever $P\in\cP$. Write $R\ge1$ for a bound on $\|x\|$, $x\in X$, and $M\ge1$ for a bound on the norms of the observations.
+
+For a compactly supported probability $\tau$ let $\ent_q(\tau,n)$ denote the R\'enyi entropy of its grid masses at mesh $e^{-n}$ in fixed linear coordinates. We use natural logarithms, Shannon entropy at order one, and $(1-q)^{-1}\log\sum h_j^q$ at $q>1$. The cells may be taken to have diameter at most the mesh by a fixed change of coordinates. Put
+\[
+       d_q=\inf_{P\in\cP}\limsup_{n\to\infty}
+                         \frac{\ent_q(P_*\mu,n)}n .
+\]
+The minimum theorem of \cite{JC} shows that the same number is obtained with lower limits and that some observation attains both minima. No rate of convergence for individual observations will be assumed.
+
+Fix a finite $q>1$ and put
+\[
+        a=q-1,\qquad \beta=a/q,\qquad v=d_q.
+\]
+Our main hypothesis is the strict gap
+\begin{equation}\label{gap}
+                              v<d_1.
+\end{equation}
+For a fixed $\eta\ge0$ let $\cF_\eta$ consist of all $F:X\to Y$ such that $\lip_X(F-P)\le\eta$ for some $P\in\cP$. At $\eta=0$ this includes target translations, which are immaterial since the centers are free. Write
+\[
+       T(F,y,r)=\{x\in X:\|F(x)-y\|\le r\},\qquad
+       \cT_n=\{T(F,y,e^{-n}):F\in\cF_\eta,\ y\in Y\}.
+\]
+The test family allows different observations at different tubes, also among tubes of the same width.
+
+For each integer $n\ge1$ define
+\begin{equation}\label{profile}
+ A_n=\sup\left(\int\Phi^\beta\,d\mu\right)^q,\qquad
+ \Phi=e^{vn}\sum_{j=1}^m\lambda_j\ind_{T_j},\quad
+ T_j\in\cT_n,\quad \lambda_j\ge0,\quad\sum_j\lambda_j=1 .
+\end{equation}
+The supremum is over finite tests. In particular $A_n\le e^{avn}$. The profile is always bounded below by a positive constant depending only on the data. Section~\ref{s:duality} identifies $A_n$ with the optimal one-scale negative moment.
+
+For any set $I\subseteq\{1,2,\ldots\}$ of scales and any positive sequence $g=(g_n)$, define
+\begin{equation}\label{opt}
+ \mathcal N_I(g)=\inf_f\int f^{-a}\,d\mu,\qquad
+           \int_T f\,d\mu\le g_n e^{-vn}
+                  \quad(T\in\cT_n,\ n\in I).
+\end{equation}
+Here $f$ is a positive finite measurable function up to null sets. For nonempty $I$ it is integrable, since finitely many tubes of a fixed observation cover $X$. Use the value $+\infty$ if there is no admissible density with finite moment. A constant in the tube estimate can of course be absorbed by rescaling $f$.
+
+\begin{thm}[Addition of scales]\label{addition}
+Under \eqref{gap} there is an $\eta_0>0$ such that for $0\le\eta\le\eta_0$, every $I$ and every positive nondecreasing sequence $g$,
+\begin{equation}\label{add}
+              \mathcal N_I(g)\ \asymp\ \sum_{n\in I} A_n g_n^{-a}.
+\end{equation}
+The upper comparison holds with constant one. The lower constant is independent of $I,g$. If $\sup_n A_n<\infty$, the conclusion holds for \emph{all} positive sequences $g$, with constants also allowed to depend on that supremum. In either case the infimum, when finite and $I\ne\varnothing$, is attained.
+\end{thm}
+
+Thus when the one-scale costs are bounded, a single equivalent measure with finite negative density moment satisfies the critical bound with correction $g$ at all the scales if and only if $\sum_n g_n^{-a}<\infty$. Fractional times introduce no condition on consecutive corrections. For $e^{-n-1}<r\le e^{-n}$ use $r^v g_n$, losing at most $e^v$ by enlargement to $e^{-n}$. In particular the power correction $(1+|\log r|)^\gamma$ works exactly when $\gamma>1/(q-1)$. At equality a further factor $(1+\log(1+|\log r|))^\delta$ works exactly when $\delta>1/(q-1)$. A non-strict finite block hypothesis ensuring bounded one-scale costs is given in Section~\ref{s:potential}.
+
+The necessity of some correction persists for the following weaker test. Put
+\begin{equation}\label{dis}
+ \mathcal D_I(g)=\sup\sum_j
+      g_{n_j}^{-a} e^{avn_j}\mu(E_j)^q,\qquad
+     E_j\subset T_j\in\cT_{n_j},\quad n_j\in I ,
+\end{equation}
+over finite lists of pairwise disjoint measurable assignments $E_j$. The tubes themselves can overlap. H\"older's inequality gives $\mathcal D_I(g)\le\mathcal N_I(g)$.
+
+\begin{thm}[Disjoint assignments]\label{disjoint}
+Under \eqref{gap}, for all positive nondecreasing $g$,
+\begin{equation}\label{dis-lb}
+ \mathcal D_I(g)\ge c\sum_{n\in I} Z_n g_n^{-a},\qquad
+ Z_n=\sup_{P\in\cP}\exp\big(a(vn-\ent_q(P_*\mu,n))\big)\ge c'>0 .
+\end{equation}
+One linear observation per scale suffices for this lower bound. Under that restriction the corresponding upper bound also holds up to a constant. If $Z_n$ is bounded above, both estimates under the restriction hold for arbitrary positive $g$. In particular for $g=1$ there is at least linear growth in the number of scales. When $\sup_n A_n<\infty$ the same summability criterion as in Theorem~\ref{addition} is necessary and sufficient for a uniform bound in \eqref{dis}.
+\end{thm}
+
+The distinction between a maximum and a sum can be decided under a hypothesis on exact fibers. Theorem~\ref{dichotomy} gives the criterion in terms of minimal compact invariant subfamilies. Its proof uses a direct construction of common densities by a positive operator, followed by an analysis of equality in the block inequalities. Theorem~\ref{tree-theorem} allows compensation across different levels of a tree, but then all compact invariant subfamilies must be checked. Two transient examples show why the distinction matters. Without \eqref{gap} even a bounded profile need not incur a cost for combining scales. Lebesgue probability on the unit interval with the identity observation has $d_q=d_1=1$ and a constant density works at every radius.
+
+
+\section{A variational identity for arbitrary tests}\label{s:duality}
+
+Here $\mu$ can be any probability on a measurable space. Let $\mathcal U$ be a nonempty family of nonnegative bounded measurable functions, not necessarily uniformly bounded, with finitely many members whose sum is bounded below by a positive constant. Set
+\[
+             W=\sup_{h\in\operatorname{conv}\mathcal U}
+                              \int h^\beta\,d\mu .
+\]
+
+\begin{prop}\label{dual}
+One has
+\begin{equation}\label{dual-eq}
+ \inf\left\{\int f^{-a}\,d\mu:\quad 0<f<\infty\ \text{a.e.},\
+                \int uf\,d\mu\le1\ \text{for all }u\in\mathcal U\right\}=W^q .
+\end{equation}
+When $W<\infty$ the optimizer exists and is unique up to null sets.
+\end{prop}
+\begin{proof}
+For a feasible $f$, H\"older gives
+\[
+   \int h^\beta\,d\mu
+       \le \left(\int hf\,d\mu\right)^\beta
+                    \left(\int f^{-a}\,d\mu\right)^{1/q}
+       \le \left(\int f^{-a}\,d\mu\right)^{1/q}.
+\]
+Suppose now $0<W<\infty$. Choose a maximizing sequence $h_j$ in the convex hull. There is a constant $c_\beta>0$ such that for $x,y\ge0$,
+\[
+ \left(\frac{x+y}{2}\right)^\beta-\frac{x^\beta+y^\beta}2
+        \ge c_\beta\big(x^{\beta/2}-y^{\beta/2}\big)^2 .
+\]
+Normalize $x+y=2$. Away from $x=y$ the quotient is positive by strict concavity, and at equality its limit is $(1-\beta)/(2\beta)$. Applying the inequality to pairs in the sequence shows that $h_j^{\beta/2}$ is Cauchy in $L^2$. Let its nonnegative limit be $h^{\beta/2}$, so $\int h^\beta\,d\mu=W$. Pass to an almost everywhere convergent subsequence.
+
+For each $u\in\mathcal U$ and $0<t<1$, Fatou's lemma gives
+\[
+                  \int ((1-t)h+tu)^\beta\,d\mu\le W .
+\]
+Put $s=t/(1-t)$. Subtracting $\int h^\beta$ and dividing by $s$ yields
+\[
+ \int\frac{(h+su)^\beta-h^\beta}{s}\,d\mu
+              \le \frac{(1+s)^\beta-1}{s}\, W.
+\]
+The integrand is nonnegative. Its limit at $h=0<u$ is infinite. Thus $h>0$ almost everywhere by the finite covering assumption. A second application of Fatou gives $\int u h^{-1/q}\,d\mu\le W$. The function $f=h^{-1/q}/W$ is feasible, with $\int f^{-a}=W^q$. Strict convexity of the negative power gives uniqueness.
+\end{proof}
+
+Applying this result to the functions $u=e^{vn}\ind_T/g_n$ yields
+\begin{equation}\label{var}
+ \mathcal N_I(g)=
+ \sup\left\{\left(\int\left(\sum_{n\in I}
+                       \frac{\theta_n}{g_n}\Phi_n\right)^\beta d\mu\right)^q:
+    \quad\theta_n\ge0,\quad \sum_n\theta_n=1\right\},
+\end{equation}
+where $\theta$ is finitely supported and each $\Phi_n$ ranges independently over \eqref{profile}. This holds for any nonempty $I$. The case of one scale gives $\mathcal N_{\{n\}}(1)=A_n$. Using subadditivity of the $\beta$-power and then H\"older in the scale index,
+\[
+  \int\left(\sum_n\frac{\theta_n}{g_n}\Phi_n\right)^\beta d\mu
+     \le \sum_n\theta_n^\beta g_n^{-\beta} A_n^{1/q}
+     \le \left(\sum_n A_n g_n^{-a}\right)^{1/q}.
+\]
+This proves the upper bound in \eqref{add}, with no condition on $g$ or on the gap. The problem is the reverse inequality.
+
+
+\section{Decay of the overlap between scales}\label{s:overlap}
+
+We recall the precise inputs from \cite{JC}. Its continuity theorem at one from above and the strict inequality \eqref{gap} allow us to choose
+\begin{equation}\label{small}
+        0<b<a,\qquad q_0=1+b,\qquad
+        \beta_0=b/q_0,\qquad v<w<d_{q_0}.
+\end{equation}
+For some $\eta_0>0$, for any finite list of tubes with observations in $\cF_{\eta_0}$, and any $\lambda_i\ge0$,
+\begin{equation}\label{lowerorder}
+ \int\left(\sum_i\lambda_i\ind_{T(F_i,y_i,r_i)}\right)^{\beta_0} d\mu
+        \le C\left(\sum_i\lambda_i r_i^w\right)^{\beta_0}.
+\end{equation}
+Indeed use the common density with finite negative $b$-moment in \cite[Theorem 1.2]{JC} and H\"older. We may include radii larger than one. We will also use
+\begin{equation}\label{cells}
+ \sum_D (P_*\mu)(D)^{1+b}\le C e^{-bwt}
+ \quad(P\in\cP,\ t\ge0)
+\end{equation}
+over grid cells of mesh $e^{-t}$. This follows from the same density by applying H\"older in each cell and summing the negative moments over disjoint preimages.
+
+For the lower bound at the original order, \cite[Lemma 2.2 and Theorem 2.3]{JC} imply
+\begin{equation}\label{q-lower}
+              \inf_{P\in\cP}\ent_q(P_*\mu,n)\le vn+C .
+\end{equation}
+In fact, if $H$ is the longest letter duration and $J$ is the bound on the number of cells in a clique there, a uniform strict excess over $v(n+H)+\log J$ for the stopped centers would give a lower certificate strictly larger than $v$. The grid entropies of stopped centers and actual readings differ by a bounded amount. This proves \eqref{q-lower} and hence $Z_n\ge c'>0$. A cell is contained in an observed ball of the allowed radius. Taking its whole preimage as the assignment, separately for each occupied cell, gives
+\begin{equation}\label{A-lower}
+             A_n=\mathcal N_{\{n\}}(1)\ge \mathcal D_{\{n\}}(1)\ge Z_n .
+\end{equation}
+
+\paragraph{Stopping at the coarser time.}
+Let $\cW_n$ be the finite complete code of first crossings of duration $n$, including equality. Write $S_u,p_u,\ell_u,U_u$ for the composed map, product probability, duration and product of the normalized linear parts along $u$. Then $n\le\ell_u\le n+H$ and
+\[
+                         \mu=\sum_{u\in\cW_n}p_u(S_u)_*\mu .
+\]
+The pullback of an $\eta$-perturbed observation $F$ by $S_u$, multiplied by $e^{\ell_u}$, is in $\cF_\eta$. Its reference map is $P U_u$ if $P$ was the original one. This uses $\|U_u\|\le1$.
+
+\begin{lem}[Weighted overlap]\label{weighted-overlap}
+For $m>n$ and any two choices of tests in \eqref{profile},
+\begin{equation}\label{weighted-cross}
+ \int\Phi_n^{\beta-\beta_0}\Phi_m^{\beta_0}\,d\mu
+         \le C e^{-\beta_0(w-v)(m-n)} A_n^{1/q}.
+\end{equation}
+\end{lem}
+\begin{proof}
+For $l=n,m$ and $u\in\cW_n$ put
+\[
+   B_{l,u}=e^{vn}\sum_{j:\,T_{l,j}\cap S_u X\ne\varnothing}\lambda_{l,j}
+\]
+using the weights of the chosen $l$-test. On $S_uX$ one has $\Phi_n\le B_{n,u}$. A hit means that the entire $S_uX$ is contained in the ball preimage with the same observation and center and enlarged radius $C_0e^{-n}$, where $C_0=1+2R(M+\eta_0)$. Each enlarged target ball is covered by at most $C_1$ balls of radius $e^{-n}$. Repeating its weight on these balls and normalizing, we get for both $l$
+\begin{equation}\label{B-bound}
+             \sum_{u\in\cW_n}p_u B_{l,u}^{\beta}\le C_1^\beta A_n^{1/q}.
+\end{equation}
+Here the left side is a sum over addresses. The enlarged test dominates $B_{l,u}$ on the entire corresponding piece before normalization, even in case of overlap.
+
+Apply \eqref{lowerorder} to the pullbacks of all $m$-tubes hitting $S_uX$. The remaining tubes have zero contribution there. This gives
+\[
+ \int (\Phi_m\circ S_u)^{\beta_0}\,d\mu
+    \le C\big(e^{v(m-n)} B_{m,u} e^{-w(m-\ell_u)}\big)^{\beta_0}
+    \le C e^{\beta_0 wH} e^{-\beta_0(w-v)(m-n)} B_{m,u}^{\beta_0}.
+\]
+Multiply by $B_{n,u}^{\beta-\beta_0}$, average over $u$, and apply H\"older to the resulting sum with weights $1-\beta_0/\beta$ and $\beta_0/\beta$. Inequality \eqref{B-bound} gives the claim.
+\end{proof}
+
+\paragraph{A selection lemma.}
+Suppose $I$ is finite and $Y_n\ge0$ are integrable with $\int Y_n\,d\mu\ge c_0\gamma_n$, $\gamma_n>0$. Assume for $m>n$ that
+\begin{equation}\label{abstract-overlap}
+       \int\min(Y_n,Y_m)\,d\mu\le
+          C e^{-\kappa(m-n)}\gamma_n^{1-\theta}\gamma_m^\theta,
+          \qquad \kappa>0,\quad 0\le\theta<1.
+\end{equation}
+Given $\eps>0$, there is an integer $L$, depending only on the constants and $\eps$, and a residue class $J\subseteq I$ modulo $L$ such that
+\begin{equation}\label{abstract-select}
+   \sum_{n\in J}\gamma_n\ge L^{-1}\sum_{n\in I}\gamma_n,\qquad
+   \sum_{\substack{n,m\in J\\n<m}}\int\min(Y_n,Y_m)\,d\mu
+                 \le\eps\sum_{n\in J}\gamma_n.
+\end{equation}
+Indeed take a heaviest residue class. Bound the geometric mean on the right of \eqref{abstract-overlap} by the arithmetic mean with weights $1-\theta,\theta$. It suffices to choose $C\sum_{k\ge1}e^{-\kappa kL}\le\eps$. In particular with $\eps<c_0/2$,
+\[
+            \int\max_{n\in J}Y_n\,d\mu\ge
+                      (c_0/2)\sum_{n\in J}\gamma_n ,
+\]
+since the sum of all terms apart from one maximum is bounded pointwise by the sum of pairwise minima.
+
+\begin{proof}[Proof of Theorem~\ref{addition}]
+Take a finite nonempty set $I$, and independent choices in \eqref{profile} with $\int\Phi_n^\beta\ge A_n^{1/q}/2$. Put
+\[
+       \gamma_n=A_n g_n^{-a},\qquad
+       Y_n=\big((\gamma_n/g_n)\Phi_n\big)^\beta .
+\]
+Then $\int Y_n\ge\gamma_n/2$. By \eqref{weighted-cross} and $\min(x,y)\le x^{1-\beta_0/\beta}y^{\beta_0/\beta}$, the overlap on the left of \eqref{abstract-overlap} is at most
+\[
+  C e^{-\beta_0(w-v)(m-n)}
+      \gamma_n^{1-\beta_0}\gamma_m^{\beta_0}(g_n/g_m)^{\beta_0}.
+\]
+This suffices for nondecreasing $g$. Equivalently, the factor following the exponential can be written
+\[
+       \gamma_n^{1-\beta_0/\beta}\gamma_m^{\beta_0/\beta}
+                     (A_n/A_m)^{\beta_0/a}.
+\]
+By \eqref{A-lower} this suffices for arbitrary $g$ when $\sup_n A_n<\infty$. In fact it suffices that $A_n/A_m\le C e^{\xi(m-n)}$ for $n<m$ with $\xi<a(w-v)$.
+
+Select $J$ as above and put $G=\sum_{n\in J}\gamma_n$. In \eqref{var} use weights $\theta_n=\gamma_n/G$ on $J$. The integral there is at least $G^{-\beta}\int\max_{n\in J} Y_n\,d\mu\ge cG^{1/q}$. Raising to power $q$ proves the desired lower bound. Infinite $I$ follows by taking finite subsets, and the empty case is immediate. Attainment follows from Proposition~\ref{dual}.
+\end{proof}
+
+\section{Disjoint pieces with one observation per scale}
+
+We first establish a second overlap estimate, now on the original source rather than on weighted tests. Let $D_n(P,x)$ be the mesh $e^{-n}$ cell containing $Px$ and set
+\[
+   h_n(P,x)=(P_*\mu)(D_n(P,x)),\qquad L_n(P,x)=e^{vn}h_n(P,x).
+\]
+Thus $\int L_n(P,\cdot)^a\,d\mu\le Z_n$ by the definition in \eqref{dis-lb}.
+
+\begin{lem}\label{unweighted}
+Uniformly in $P,Q\in\cP$ and $m>n$,
+\[
+   \int L_n(P,\cdot)^{a-b} L_m(Q,\cdot)^b\,d\mu
+          \le C e^{-b(w-v)(m-n)} Z_n .
+\]
+\end{lem}
+\begin{proof}
+Put $H_n(P,x)=(P_*\mu)(\overline B(Px,C_2 e^{-n}))$, where $C_2=2+4RM$ suffices. Then
+\begin{equation}\label{neighbor}
+          \int (e^{vn}H_n(P,\cdot))^a\,d\mu\le C Z_n .
+\end{equation}
+Indeed for each cell of mass $h$ this ball uses at most a fixed number of neighboring cells, each occurring for at most a fixed number of original cells. Apply $h\,k^a\le(h^{1+a}+a k^{1+a})/(1+a)$ to the pairs of masses.
+
+Fix $u\in\cW_n$ and any $x\in S_uX$. For $z\in\cW_n$ and fine cells $D$ at time $m$ let $h_{z,D}$ be the mass of $D$ under $(Q S_z)_*\mu$. The vector satisfies
+\begin{equation}\label{fine-vector}
+       \|(h_{z,D})_D\|_{1+b}\le C e^{-bw(m-n)/(1+b)} .
+\end{equation}
+In fact, the pulled back target grid has mesh $e^{-(m-\ell_z)}$ and a translation, and the observation becomes $QU_z$. Translations have bounded cell incidences in both directions. Use \eqref{cells} if $m\ge\ell_z$, and the probability bound otherwise, with $\ell_z\le n+H$.
+
+Restrict the fine cells to those with $h_{u,D}>0$. Every $z$ with $h_{z,D}>0$ in one of these cells has $Q S_zX\subseteq\overline B(Qx,C_2 e^{-n})$. Hence the sum of its word probabilities over all such $z$, counted once per word, is at most $H_n(Q,x)$. This uses the decomposition at time $n$, allowing for arbitrary overlap. By the triangle inequality the vector $k_D=\sum_z p_z h_{z,D}$ on the restricted cells has $(1+b)$-norm bounded by the right side of \eqref{fine-vector} times $H_n(Q,x)$. Therefore
+\[
+  \int h_m(Q,S_u y)^b\,d\mu(y)=\sum_D h_{u,D} k_D^b
+       \le C e^{-bw(m-n)} H_n(Q,x)^b ,
+\]
+by H\"older with exponents $1+b$ and $(1+b)/b$. Throughout the same piece $h_n(P,\cdot)\le H_n(P,x)$. Multiply by this bound to the power $a-b$, then average the right side over $x=S_u y$ with $y$ distributed as $\mu$. Sum over $u$ with weights $p_u$ and restore the normalizations. H\"older with weights $(a-b)/a,b/a$ and \eqref{neighbor} prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{disjoint}]
+For a finite nonempty $I$ choose $P_n$ with $\int L_n(P_n,\cdot)^a\,d\mu\ge Z_n/2$. Put
+\[
+           Y_n=g_n^{-a}L_n(P_n,\cdot)^a,\qquad \gamma_n=g_n^{-a} Z_n .
+\]
+By Lemma~\ref{unweighted}, using the geometric mean with weights $1-b/a,b/a$,
+\[
+  \int\min(Y_n,Y_m)\,d\mu
+     \le C e^{-b(w-v)(m-n)}\gamma_n (g_n/g_m)^b .
+\]
+For nondecreasing $g$ this gives \eqref{abstract-overlap} with $\theta=0$. Alternatively the last two factors after the exponential equal
+$\gamma_n^{1-b/a}\gamma_m^{b/a}(Z_n/Z_m)^{b/a}$.
+Thus for bounded $Z_n$ the selection applies to arbitrary $g$.
+
+Choose $J$ in \eqref{abstract-select} with $\eps=1/(4q)$. Assign each source point to a winning scale in $J$ where $Y_n$ is maximal, breaking ties by the least index. At scale $n$ take as pieces the preimages of its occupied cells restricted to the points assigned to $n$. Each piece fits into a tube with observation $P_n$. If an original mass $h$ has been reduced to $h'$, then
+\[
+                         h^q-(h')^q\le q h^a(h-h').
+\]
+The full cost on $J$ before restriction is at least $\sum_{n\in J}\gamma_n/2$. Its loss is at most $q$ times the integral of the sum of all losing $Y_n$, hence at most $\sum_{n\in J}\gamma_n/4$. This proves the lower estimate for finite $I$, and exhaustion suffices in general.
+
+For the upper estimate with one observation $P_n$ at each scale, each tube there meets a bounded number of target cells. Split its piece by those cells and apply the power-mean bound. Within each cell the $q$-powers of the assigned masses sum to at most the $q$-power of the cell mass. Summing in $n$ gives the assertion. Without the restriction, use $\mathcal D_I(g)\le\mathcal N_I(g)$ and Theorem~\ref{addition} for the last statement.
+\end{proof}
+
+\section{A positive operator on measures}\label{s:potential}
+
+Here $v\ge0$ can be arbitrary and we drop \eqref{gap}. At each state $P\in\cP$ choose a finite complete prefix code $\cW(P)$ of nonempty words, and charges $c_{P,u}>0$ on this code. Write $T_*>0$ for a common upper bound on the durations and assume that for some $\eta_*>0$,
+\begin{equation}\label{cap}
+  \sum_{\substack{u\in\cW(P)\\S_uX\cap T(F,y,r)\ne\varnothing}}
+               c_{P,u}\le 1
+  \qquad\big(\lip_X(F-P)\le\eta_*,\quad r\le e^{-T_*}\big).
+\end{equation}
+The codes need not be the same at different states. Put
+\[
+      b_{P,u}=p_u^q c_{P,u}^{1-q}e^{av\ell_u}
+             =p_u\exp\left(a\left(v\ell_u+\log(p_u/c_{P,u})\right)\right),
+      \qquad
+      (\mathcal L M)_P=\sum_{u\in\cW(P)} b_{P,u}(S_u)_* M_{PU_u}
+\]
+for families of finite positive measures on $X$. Each calculation at a root uses only a countable tree of states. We do not need a measurable choice in $P$.
+
+\begin{prop}[Two dominations]\label{dominates}
+Suppose $M_P$ are finite and
+\begin{equation}\label{dom}
+                 M_P\ge\mu,\qquad M_P\ge(\mathcal LM)_P
+                        \qquad(P\in\cP).
+\end{equation}
+For $\eta\le\eta_*/2$ there is one density $0<f\le1$ almost everywhere with $\int f^{-a}\,d\mu<\infty$ and
+\begin{equation}\label{one-density}
+   \int_{T(F,y,r)} f\,d\mu\le e^{vT_*} r^v
+            \qquad(F\in\cF_\eta,\ y\in Y,\ r>0).
+\end{equation}
+In particular this holds if $\sum_{u\in\cW(P)} b_{P,u}\le\rho<1$ for every $P$. If the row sums are merely at most one, then $\sup_n A_n<\infty$ for the same range of perturbations.
+\end{prop}
+
+\begin{proof}
+For a given state $P$ let $\varphi$ be any bounded nonnegative measurable function supported in $T(F,y,e^{-t})$ with $\lip_X(F-P)\le\eta_*$. We claim that
+\begin{equation}\label{test}
+   e^{avt}\left(\int\varphi\,d\mu\right)^q
+                     \le e^{avT_*}\int\varphi^q\,dM_P .
+\end{equation}
+For $t\le T_*$ use Jensen and $M_P\ge\mu$. Otherwise, keeping only the hitting words in the formula for $\int\varphi\,d\mu$ and applying H\"older with \eqref{cap} gives
+\begin{equation}\label{test-step}
+   e^{avt}\left(\int\varphi\,d\mu\right)^q
+      \le \sum_u b_{P,u} e^{av(t-\ell_u)}
+                 \left(\int\varphi\circ S_u\,d\mu\right)^q .
+\end{equation}
+The pulled back test belongs to the same problem at $PU_u$, with remaining time $t-\ell_u$. Iterate until the terminal case, using the second domination at every step. The minimum letter duration is positive.
+
+Take a finite $\eta_*/2$-net $B\subseteq\cP$ and set $M=\mu+\sum_{P\in B}M_P$. Put
+\[
+          f=(d\mu/dM)^{1/a},\quad
+          0\le f\le1,\quad f^q\,dM=f\,d\mu,\quad
+          \int f^{-a}\,d\mu=M\{f>0\}\le M(X).
+\]
+Every allowed tube has a root in $B$ where \eqref{test} applies to $\varphi=f\ind_T$. Replace $M_P$ there by $M$ and cancel $\int_T f\,d\mu$ if positive. This proves \eqref{one-density}.
+
+If the row sums are at most $\rho<1$, the series
+$\sum_{j\ge0}\mathcal L^j\boldsymbol\mu$ (with $\boldsymbol\mu_P=\mu$) satisfies \eqref{dom} and has mass at most $(1-\rho)^{-1}$ at each state.
+
+For row sums at most one, fix $t=n$ separately. Stop each branch the first time its remaining time is at most $T_*$. Start with $\mu$ at each terminal vertex, and propagate measures back to the root by $\mathcal L$ on this finite tree. The resulting root measure has mass at most one, and \eqref{test} at that time follows from the same induction. Applying the net argument at this scale gives a density of negative moment at most $1+|B|$. After multiplication by $e^{-vT_*}$ it is feasible in \eqref{opt} for $I=\{n\},g_n=1$. This gives $A_n\le e^{avT_*}(1+|B|)$.
+\end{proof}
+
+The two dominations are weaker than the single inequality $M\ge\boldsymbol\mu+\mathcal L M$. The least solution of \eqref{dom}, when finite, is obtained by starting with $M^{(0)}=\boldsymbol\mu$ and iterating
+\[
+        M^{(j+1)}_P=\mu\vee(\mathcal LM^{(j)})_P.
+\]
+Here the join of two finite measures has density the maximum of their densities with respect to their sum. Equivalently its mass on $E$ is the supremum of $\mu(A)+(\mathcal L M^{(j)})_P(E\setminus A)$ over measurable $A\subseteq E$. Thus the iteration increases, commutes with increasing limits when the masses stay finite, and is bounded above by every solution. Boundedness of $\sup_j M^{(j)}_P(X)$ separately at every state is necessary and sufficient. For instance, if $b_{P,u}=p_u$ throughout the tree then $M_P=\mu$ works, while the positive series diverges.
+
+\section{An endpoint dichotomy from exact fibers}\label{s:classes}
+
+Return to $v=d_q$, without assuming \eqref{gap}. Call a nonempty compact right-stable subfamily of $\cP$ a \emph{class}. A class is minimal if it contains no strictly smaller class. We use $d_s(\mathcal C)$ for the minimum spectrum restricted to a class $\mathcal C$, including $s=\infty$ with grid entropy $-\log\max_j h_j$.
+
+Our only additional hypothesis in this section is the following pointwise condition. At every $P\in\cP$ there is some finite complete prefix code of nonempty words and some positive charges, possibly depending on $P$, such that
+\begin{equation}\label{fiber-cert}
+ \sup_{y\in Y}\sum_{u:\,y\in PS_u X}c_u\le1,\qquad
+              \sum_u p_u^q c_u^{1-q} e^{av\ell_u}\le1 .
+\end{equation}
+The first condition tests \emph{exact fibers} of the specified linear map. It involves only the incidence pattern of finitely many compact sets. No tolerance or uniform bound on the code lengths is assumed.
+
+\begin{lem}\label{finite-choice}
+Under \eqref{fiber-cert} we may choose the rows of Section~\ref{s:potential} from one finite list, with uniform $\eta_*>0,T_*<\infty$ in \eqref{cap} and row sums at most one.
+\end{lem}
+\begin{proof}
+At each fixed $P$ any subcollection of total charge exceeding one has empty intersection of its projected pieces. Since the pieces are compact and there are only finitely many subcollections, the same exclusions hold for all tubes of some fixed positive radius about $P$. Explicitly, otherwise a sequence of centers with distances tending to zero from every piece of one forbidden subcollection would have a subsequence converging to a common point. For a perturbation $F$, subtract the value of $F-P$ at a fixed point in $X$. The remaining error has supremum at most $2R\lip_X(F-P)$. Thus both a sufficiently small radius and a sufficiently small perturbation are allowed. Giving half the tolerance to variation of the state, use a finite open subcover of $\cP$. Choose $T_*$ large enough for both the radii and the durations. The second inequality is unchanged for every use of a selected row.
+\end{proof}
+
+\begin{thm}[Exact or additive]\label{dichotomy}
+Assume \eqref{fiber-cert}. The following conditions are equivalent.
+\begin{enumerate}
+\item Some common density with finite negative $a$-moment satisfies $\int_T f\,d\mu\le Cr^v$ on a neighborhood $\cF_\eta$, $\eta>0$.
+\item The disjoint bound $\mathcal D_{\N_{\ge1}}(1)<\infty$ holds for the unperturbed observations.
+\item Every minimal class $\mathcal C$ with $d_q(\mathcal C)=v$ has $d_1(\mathcal C)=v$.
+\item For every such minimal class, $d_\infty(\mathcal C)=v$ and $\mu$ itself satisfies the $v$-power tube bound in some positive neighborhood of that class.
+\end{enumerate}
+For all sufficiently small $\eta\ge0$, every nonempty $I$ and every positive sequence $g$ one has
+\begin{equation}\label{two-costs}
+  \mathcal D_I(g)\ \asymp\ \mathcal N_I(g)\ \asymp\
+   \begin{cases}
+     \sup_{n\in I}g_n^{-a} & \text{if these conditions hold},\\
+     \sum_{n\in I}g_n^{-a} & \text{otherwise}.
+   \end{cases}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The first condition implies the second by H\"older. If the third fails, restrict to a minimal class with $d_q(\mathcal C)=v<d_1(\mathcal C)$. Theorem~\ref{disjoint} on that class contradicts the second condition. For use with arbitrary $g$ observe that Lemma~\ref{finite-choice} and Proposition~\ref{dominates} give bounded $A_n$, hence also bounded $Z_n$, even on the whole family. The lower bound on $Z_n$ holds on the critical class by \eqref{q-lower} there. Neither the lower bound nor its proof requires \eqref{gap}.
+
+\paragraph{A tree of equalities.}
+Assume the third condition, and take a minimal class $\mathcal C$ with $d_q(\mathcal C)=d_1(\mathcal C)=v$. Fix the rules from Lemma~\ref{finite-choice}. For the score $s_u=v\ell_u+\log(p_u/c_u)$ at any row, Jensen gives
+\[
+                  \sum_u p_u s_u\le a^{-1}\log\sum_u p_u e^{a s_u}\le0 .
+\]
+The mean vanishes precisely if all $s_u=0$. Call such a row balanced. On every other row the mean is bounded above by a strictly negative constant, by finiteness of the list.
+
+For each $N\ge1$ there exists $P_N\in\mathcal C$ whose entire tree through the first $N$ block steps uses only balanced rows. Otherwise each starting point has a vertex at depth less than $N$ with strictly negative mean. The probability of reaching that vertex under the original address law is bounded below by the $N$-th power of the smallest word probability in the finite list. Group $N$ steps into one complete code and take products of the charges. The resulting score is the sum of the scores along the path. Its mean is uniformly negative by conditioning at each vertex. The grouped rows use only finitely many data and satisfy \eqref{cap} with threshold $NT_*$, by pulling back the tube and summing the charges one level at a time. First increase $v$ slightly while keeping all means negative. Then choose $a'>0$ small enough for the exponential moments at $a'$ to be uniformly less than one, using their derivatives at zero. Proposition~\ref{dominates} at order $1+a'$ gives a common density on $\mathcal C$ with this improved exponent. Summing over grid cells as in \eqref{cells} and using $\ent_1\ge\ent_{1+a'}$ contradicts $d_1(\mathcal C)=v$.
+
+\paragraph{Moving past a partial block.}
+Pass to a subsequence with $P_N\to P\in\mathcal C$. A balanced row satisfies $p_u=e^{-v\ell_u}c_u$. On a tree of such rows, stopping when the remaining time first drops to at most $T_*$ gives
+\[
+                        \mu(T(F,y,r))\le e^{vT_*}r^v
+\]
+whenever the depth suffices for this stopping rule. Indeed the product charges over hitting leaves sum to at most one, and each stopped path has duration at least $-\log r-T_*$. The empty leaf is allowed.
+
+Fix any word $z$ in the original alphabet, any $r>0$ and any $F$ with $\lip_X(F-PU_z)\le\eta_*/2$. Parse $z$ in the block tree of $P_N$. If the word ends inside a block, take all shortest suffixes $s$ that complete that block. At a block boundary take just the empty suffix. These suffixes form a complete prefix code, with $\ell_s\le T_*$, and
+\[
+                        \mu=\sum_s p_s(S_s)_*\mu .
+\]
+Each endpoint $P_NU_{zs}$ has at least $N-|z|-1$ balanced levels left, where $|z|$ counts original letters. For large $N$, the reference error at $P_NU_z$ is at most $\eta_*$ and this remains true after the normalized pullback by $S_s$. At the fixed radius $r$, all the resulting stopping depths are covered once $N$ is large, since the pullback radius is $r e^{\ell_s}\ge r$. Thus
+\[
+   \mu(T(F,y,r))\le\sum_s p_s e^{vT_*}(r e^{\ell_s})^v
+                            \le e^{2vT_*}r^v .
+\]
+This bound is uniform in $z$. In particular no reciprocal of $p_z$ appears. The closure of the successor orbit of $P$ is all of $\mathcal C$ by minimality. Spending half the remaining tolerance covers that entire class. This gives $d_\infty(\mathcal C)\ge v$, while $d_\infty(\mathcal C)\le d_q(\mathcal C)=v$. This proves the fourth condition.
+
+\paragraph{Returning to the whole family.}
+Suppose the fourth condition holds. For each minimal class $\mathcal C$ we have a density $f_\mathcal C$ with finite negative $a$-moment giving the $v$-power tube bound on a positive neighborhood. For a critical class take $1$. Where $d_q(\mathcal C)>v$, apply \cite[Theorem 1.2]{JC} at a strict intermediate exponent and use finiteness for large radii. On an open neighborhood $O_\mathcal C$ of the class in $\cP$, reserving half the tolerance for perturbations, H\"older gives the test inequality
+\[
+   e^{avt}\left(\int\varphi\,d\mu\right)^q\le
+            C_{\mathcal C}\int \varphi^q\,dM_{\mathcal C},
+        \qquad M_{\mathcal C}= f_{\mathcal C}^{-a}\mu .
+\]
+Take $O_\mathcal C$ to be a metric neighborhood of constant radius. It is forward invariant, since right composition by $U_i$ is nonexpanding and preserves $\mathcal C$.
+
+The closed successor orbit of each state contains a minimal class. Indeed a decreasing chain of classes in it has a nonempty compact right-stable intersection. Hence from each state some finite word reaches one of these open neighborhoods. Inverse images for fixed words are open, so finitely many such words and neighborhoods suffice. Denote the chosen neighborhoods by $O_i$, their measures by $M_i$, and take $N\ge1$ at least the largest length of a chosen word. Use a common positive perturbation tolerance at most $\eta_*$ and at most each of the reserved tolerances.
+
+Group $N$ blocks at every state. At least one terminal path reaches the union of the $O_i$, because each block contains a letter, an infinite address may start with the chosen word, and success persists after arrival. Mark every successful leaf $h$ by a valid $i(h)$. The product weights $b_h$ have sum at most one, while the sum over failures is at most $1-b_*^N<1$, using the smallest positive weight $b_*$ of the finite list. Solve
+\[
+ M_P=\mu+\sum_{h\ {\rm successful}} b_h(S_h)_* M_{i(h)}
+                +\sum_{h\ {\rm failed}} b_h(S_h)_*M_{PU_h}
+\]
+by summing the positive series of the failure operator applied to the first two terms. These terms have uniformly bounded mass. The solution is finite at every state. Now apply \eqref{test-step} over $N$ blocks when $t>NT_*$, using the known test bound at successful leaves and induction at failures. For $t\le NT_*$ use $\mu\le M_P$. This gives \eqref{test} with constant $\max(e^{avNT_*},\max_i C_i)$. The net and density argument of Proposition~\ref{dominates} proves the first condition.
+
+Finally in the first case of \eqref{two-costs}, rescale the common density by $\inf_{n\in I} g_n/C$ if positive. For the lower bound use $\mathcal D_{\{n\}}(1)\ge Z_n\ge c$ separately at each scale. In the other case the bad minimal class gives the sum lower bound for every $g$ by the first paragraph. The matching upper bound follows from bounded $A_n$ and \eqref{var}. This proves the dichotomy.
+\end{proof}
+
+\section{A criterion for trees with bounded weight along a subsequence}\label{s:trees}
+
+The pointwise fiber test can fail when some rows have large weights followed by rows of small total weight. There is a version that allows this compensation. In this version the information dimension must be checked on \emph{all} classes.
+
+Fix a finite list of rows as in Section~\ref{s:potential}, with positive charges, a common threshold $T_*$ and positive tolerance $\eta_*$. A tree starts at $P$ and at each vertex of state $Q$ it uses a row satisfying \eqref{cap} at $Q$. The successors have states $QU_u$. The choice can depend on the whole past. A path $h$ has product weight $b_h$, product probability $p_h$, product charge $c_h$ and duration $\ell_h$. Let $B(j)$ be the sum of $b_h$ over depth $j$ at the root. Write $\widetilde B(t)$ for the sum over paths first reaching duration $t$, with the empty path for $t\le0$.
+
+\begin{thm}[Subsequence criterion]\label{tree-theorem}
+Let $v=d_q$. Suppose that for every $P$ there exists a tree at $P$ admitting a sequence of complete finite cuts $D_i$ with minimum depth tending to infinity and with
+\begin{equation}\label{liminf-condition}
+           \liminf_{i\to\infty}\sum_{w\in D_i} b_w <\infty .
+\end{equation}
+Then the first and second conditions of Theorem~\ref{dichotomy} are equivalent to
+\begin{equation}\label{all-classes}
+    d_q(\mathcal C)=v\ \Longrightarrow\ d_1(\mathcal C)=v
+                    \qquad\text{for every class }\mathcal C.
+\end{equation}
+Under \eqref{all-classes} the fourth condition of Theorem~\ref{dichotomy} also follows. The maximum estimate in \eqref{two-costs} holds in this case. Otherwise the disjoint cost satisfies the sum lower bound for nondecreasing $g$. If $\sup_n A_n<\infty$, the full dichotomy \eqref{two-costs} holds for arbitrary $g$ with \eqref{all-classes} deciding the alternative. Bounded $A_n$ for all sufficiently small positive tolerances follows, in particular, when at each $P$ the chosen tree has $\sup_{t>0}\widetilde B(t)<\infty$.
+\end{thm}
+
+One may in particular use cuts at selected depths or durations. Only a root condition is imposed in \eqref{liminf-condition}, with no uniform bound across roots, descendants or depths. The last sufficient condition for bounded $A_n$ follows by stopping at duration $n-T_*$ in the proof of Proposition~\ref{dominates}. Only the finitely many roots of a net are needed. The necessity of \eqref{all-classes} and the sum lower bounds follow by applying Theorem~\ref{disjoint} to any violating class. It remains to obtain a common density assuming \eqref{all-classes}.
+
+\subsection{Two facts about information dimension}
+
+\begin{lem}\label{information-minimal}
+Every class $\mathcal H$ contains a minimal class $\mathcal C$ with $d_1(\mathcal C)=d_1(\mathcal H)$.
+\end{lem}
+\begin{proof}
+Put $s=d_1(\mathcal H)$. Suppose every minimal class has larger information dimension. At each such class choose an exponent strictly between the two. By right continuity in the order and \cite[Theorem 1.2]{JC}, a common density gives this intermediate power bound near that class, with some finite negative moment. As in the proof of Theorem~\ref{dichotomy}, use forward invariant metric neighborhoods, finite arrival words and compactness. This gives a finite list of neighborhoods and $N\ge1$ such that from each state some word of length $N$ reaches one of them. For the finitely many neighborhoods take one exponent $s'>s$ below all their intermediate exponents. Each density may be capped at one and has finite negative $a'$-moment for all sufficiently small $a'>0$.
+
+At order $1+a'$ and exponent $s'$ take as a row all words $u$ of length $N$ with charges $p_u$. The charge condition is automatic. Their weights are $p_u e^{a's'\ell_u}$. The weight of the failures is uniformly less than one for small enough $a'$, since the successful probability at $a'=0$ is at least the smallest length-$N$ word probability. The positive series over failures in the last part of the proof of Theorem~\ref{dichotomy} gives a common density on $\mathcal H$ at $s'$. Summation over cells implies $d_1(\mathcal H)\ge s'$, a contradiction.
+\end{proof}
+
+Let $\mathcal C$ be minimal with $d_1(\mathcal C)=v$. Call the score of an edge $s_u=v\ell_u+\log(p_u/c_u)$, and write $s(h)$ for its sum along a path.
+
+\begin{lem}[No large negative mean]\label{mean-lower}
+On some forward invariant open neighborhood $O$ of $\mathcal C$, every finite tree cut at a complete finite set of leaves satisfies
+\begin{equation}\label{mean-bound}
+                           \sum_h p_h s(h)\ge -D_\mathcal C
+\end{equation}
+with a constant independent of the tree and cut. The rows need only come from the given list and satisfy \eqref{cap} at their states.
+\end{lem}
+\begin{proof}
+For every $P,Q\in\mathcal C$ some nonempty word $z$ satisfies $\|PU_z-Q\|<\eta_*/4$. Indeed the closed successor orbit after any first letter is the entire minimal class. By compactness of $\mathcal C\times\mathcal C$ finitely many words suffice. Let $O$ be the relative $\eta_*/4$-neighborhood of the class. For every $P\in\mathcal C$ and $Q\in O$ one of these words has $\|PU_z-Q\|<\eta_*/2$.
+
+Fix a cut starting at such a $Q$. At $P$ start with all words of length $|z|$ and charges their probabilities, then append the chosen cut to the single word $z$. This gives a complete code. Multiplying the charges gives \eqref{cap} for tolerance $\eta_*/2$ and a sufficiently large threshold, since the error remains at most $\eta_*$ after the first $z$ and the subsequent pullbacks. The new expected score is at most
+\[
+                   v\,\max_z |z|\,H + p_z\sum_h p_h s(h) .
+\]
+The word probabilities in the finite list of arrival words have a positive lower bound. If the original mean is sufficiently negative, this gives strictly negative means throughout $\mathcal C$, using only finitely many compound rows for this fixed cut. Increasing $v$ slightly and tilting to an order just above one contradicts $d_1(\mathcal C)=v$, exactly as in the tree-of-equalities argument.
+\end{proof}
+
+\subsection{A finite potential and nearly balanced subtrees}
+
+On each chosen tree and at any fixed vertex $x$, the cuts $D_i$ induce complete cuts below $x$ for all sufficiently large $i$. Define $h(x)$ to be the liminf of the sums of the products of weights measured from $x$ down to those cuts. The value is finite because each such sum multiplied by the fixed positive path weight to $x$ is at most the total sum at the root. For all sufficiently large indices the induced cut at a vertex is the union of the induced cuts at its children. The recursion at $x$ and Fatou give
+\begin{equation}\label{super-scalar}
+                 \sum_u b_{x,u} h(xu)\le h(x).
+\end{equation}
+In particular for vertices with state in $O$, Jensen and Lemma~\ref{mean-lower} give
+\begin{equation}\label{h-lower}
+                        h(x)\ge c_\mathcal C:=e^{-aD_\mathcal C}>0.
+\end{equation}
+
+Start a tree inside $\mathcal C$. All states remain in that class. Write $c=c_\mathcal C$, $h_0=h(\varnothing)$ and put
+\[
+      s'_{x,u}=s_{x,u}+a^{-1}\log(h(xu)/h(x)),
+      \qquad \Delta(x)=-\sum_u p_u s'_{x,u}.
+\]
+Then $\sum_u p_u e^{a s'_{x,u}}\le1$ and $\Delta(x)\ge0$. Follow a random path with the original probabilities and denote its depth-$j$ vertex by $X_j$. Telescoping and \eqref{mean-bound} give both bounds
+\begin{equation}\label{drifts}
+ \sum_{j\ge0}\E\Delta(X_j)\le D_\mathcal C+a^{-1}\log(h_0/c),\qquad
+ \E\log(h(X_j)/c)\le\log(h_0/c)+aD_\mathcal C .
+\end{equation}
+We use the second estimate because the potential need not be bounded on the tree.
+
+For each $L\ge1$ there is a vertex $x$ with $h(x)\le C_0$ independent of $L$, and $|s'|\le1/L$ throughout the next $L$ levels. To see this, choose $C_0$ so that the probability of $h(X_j)>C_0$ is at most $1/4$ at every depth, by \eqref{drifts}. At a vertex with any outgoing score of magnitude greater than $1/L$,
+\[
+ a\Delta(x)\ \ge\ \sum_u p_u\big(e^{a s'_{x,u}}-1-a s'_{x,u}\big)
+                         \ \ge\ \kappa_L>0 .
+\]
+This uses the positive minimum $p_*$ of the finitely many word probabilities. If the subtree starting at $X_j$ has any such row in its first $L$ steps, the conditional expected sum of $\Delta$ over those steps is at least $p_*^L\kappa_L/a$. By the summable bound in \eqref{drifts}, for fixed $L$ the probability of this event tends to zero with $j$. This proves the assertion.
+
+On each such subtree every path $w$ of at most $L$ steps satisfies
+\[
+        p_w\le e(C_0/c)^{1/a}e^{-v\ell_w}c_w
+\]
+by telescoping the scores. From a vertex below that root the same bound holds with $C_0$ replaced by its potential. We need to control these constants only for finitely many initial words.
+
+The starting states have a subsequential limit $P\in\mathcal C$. The argument at a single root in Theorem~\ref{dichotomy} gives the $\mu$ tube estimate in an $\eta_*/2$-neighborhood of $P$. For a fixed original word $z$ and $\lip_X(F-PU_z)\le\eta_*/4$, use the block completions of that theorem. This handles singular $U_z$ for which the perturbed readout might have no lift to a perturbation of $P$. At each completed vertex after $zs$, \eqref{super-scalar} bounds the starting potential by $C_0 b_*^{-|z|-1}$, where $b_*=\min(1,\min b_{x,u})>0$. At most $|z|+1$ blocks have been read. The remaining depth tends to infinity, and \eqref{h-lower} still holds at all endpoints. Apply the nearly balanced path inequality from the completed vertices with this new starting bound. Averaging over the completions gives a power bound uniform over the $\eta_*/4$-neighborhood of $PU_z$, with a constant allowed to depend on $z$. Finally, finitely many of these neighborhoods, even with half their radius, cover $\mathcal C$ by minimality and compactness. This proves the fourth condition of Theorem~\ref{dichotomy} on every critical minimal class satisfying $d_1=v$.
+
+\subsection{Summing failures with additive drift}
+
+Assume \eqref{all-classes}. For a state $P$, its closed successor orbit is a class $\mathcal H$. If $d_q(\mathcal H)>v$, the density theorem of \cite{JC} supplies a test bound at exponent $v$ on a neighborhood of $\mathcal H$ as before. Otherwise $d_1(\mathcal H)=v$, and Lemma~\ref{information-minimal} supplies a minimal class $\mathcal C\subseteq\mathcal H$ with $d_1(\mathcal C)=v$. Use a forward invariant neighborhood of this class small enough for both the tube bound just proved and \eqref{h-lower}. A finite word from $P$ reaches this neighborhood. As before take a finite open subcover, reserving a common perturbation tolerance, and let $O_*$ denote the union of the chosen neighborhoods where a test bound is available. Thus every state outside $O_*$ admits an arrival word of uniformly bounded length into a chosen neighborhood of the second kind.
+
+Take $N\ge1$ at least this length bound and group $N$ blocks at each vertex outside $O_*$. A grouped leaf whose state lies in $O_*$ is successful. At least one reaches a neighborhood of the second kind, with positive lower bound for $h$, since membership persists. Thus for some uniform $\delta>0$,
+\begin{equation}\label{drift-h}
+        \sum_{w\ {\rm failed}}b_w h(xw)\le h(x)-\delta .
+\end{equation}
+Indeed iterate \eqref{super-scalar} and subtract at least $b_*^N$ times the smallest of the selected lower bounds. If there are no states outside $O_*$ the result is immediate.
+
+Stop at the first successful grouped leaf on every path. Multiply \eqref{drift-h} by the product weight to each still active vertex and sum over successive generations. All intermediate potential terms cancel. The total product weight of \emph{all} active vertices, including the root, is at most $h_0/\delta$. At each active vertex insert a copy of $\mu$ and for immediate successful leaves insert the corresponding test measures with their edge weights, pushing these measures back by the path maps and multiplying by the path weights. The resulting sum is finite, since the total weight of one group is bounded by finiteness of the row list. On a subtree the same construction dominates $\mu$ and the weighted measures of the next grouped children. The test induction at threshold $NT_*$ follows exactly as before. For a root already in $O_*$ simply use its available test measure. Finitely many roots suffice for the density construction. This proves Theorem~\ref{tree-theorem}.
+
+\section{Examples and the role of a fiber hypothesis}
+
+\paragraph{Identical global dimensions, different costs.}
+Use the product of two digit systems with ratio $1/64$ on the line. The maps in an axis are $x\mapsto(x+j)/64$. Use digits $0,63$ with equal weights in the first, and $0,31,63$ with probabilities $(p,(1-p)/2,(1-p)/2)$ in the second. Take $p\in(1/3,1)$ such that
+\[
+                       p^q+2((1-p)/2)^q=2^{1-q}.
+\]
+This solution exists and is unique by strict increase from $3^{1-q}$ to $1$. By separation the order-$q$ dimension on either axis is $v=\log 2/\log 64$. Indeed at depth $n$ the cylinders have diameter at most $64^{-n}$ and any interval of that length meets a bounded number of them. Thus grid entropy differs from the entropy of the $n$ digits by $O(1)$, also at order one. The information dimension equals $v$ on the first axis and is strictly larger on the second, by strict Jensen for unequal weights.
+
+For either axis take one-letter charges $c_u=p_u/h_j$ where $p_u$ is the product probability and $h_j$ the observed digit probability. The fiber sum is at most one and the second sum in \eqref{fiber-cert} is $64^{av}\sum_j h_j^q=1$. For the first observation alone every row is balanced and the maximum case of \eqref{two-costs} holds. Including both observations leaves $d_q=d_1=v$ unchanged but forces the sum case because the second observation by itself is a bad minimal class.
+
+\paragraph{A certificate is not necessary for exact bounds.}
+Take fair binary digits on the unit interval and the identity map. The law is Lebesgue and all sufficiently small Lipschitz perturbations satisfy the exponent-one bound, since the distance between readings is at least $(1-\eta)$ times the distance between points. Here $v=1$. Every cylinder in a complete code has probability $p_u=e^{-\ell_u}$, so the second sum in \eqref{fiber-cert} is $\sum p_u c_u^{-a}$. As each charge is at most one the inequality would force every charge to be one. Two adjacent closed cylinders meet at their common endpoint. This contradicts the fiber test.
+
+\paragraph{The subsequence condition can hold without a pointwise fiber certificate.}
+Let $L\ge3$ and on the maximum-norm plane use the two equally likely maps
+\[
+                  (x,y)\longmapsto ((x+i)/L,x/L),\qquad i=0,L-1 .
+\]
+Let $Q(x,y)=x$ and $P(x,y)=y$. Either state is followed by $Q$ for both letters. Put $v=\log2/\log L$. The $Q$ law is a separated fair digit law of dimension $v$ at every order, and the $P$ law is its rescaling by $1/L$. Take one-letter charges one at $Q$ and $1/2$ at $P$. At $Q$ the distinct observed digits are separated, and at $P$ the total charge is one. Thus \eqref{cap} holds after taking $T_*$ sufficiently large and $\eta_*$ small. The weight sums are one at $Q$ and $2^a$ at $P$. Every nonempty complete cut has total weight at most $2^a$. Theorem~\ref{tree-theorem} applies and gives the maximum case.
+
+But for every nonempty word $u$ the compact set $PS_u X$ has $P_*\mu$ mass $2p_u$, since the first digit is lost and every subsequent one is separated. Integrate the first condition of \eqref{fiber-cert} against $P_*\mu$. It gives $\sum p_u c_u\le1/2$, forcing the second sum $\sum p_u c_u^{-a}$ to be at least $2^a$. Thus no code at $P$ can satisfy \eqref{fiber-cert}.
+\paragraph{A transient observation with bounded one-scale costs.}
+Boundedness of $A_n$ alone cannot replace \eqref{fiber-cert} in the
+criterion using minimal classes. In fact, even the product weights
+of Section~\ref{s:potential} can have uniformly bounded sums at every
+fixed block depth. We give an example in which $d_q=d_1=v$, the only
+critical minimal class satisfies the fourth condition of
+Theorem~\ref{dichotomy}, and nevertheless for every positive $g$
+and every nonempty $I$ the costs are comparable to
+$\sum_{n\in I}g_n^{-a}$.
+
+Take the maximum norm on $\R^3$, ratio $1/16$ and put
+\[
+       v=\log 2/\log16,\qquad \theta=2^{-a/q}.
+\]
+Choose a mode $i\in\{0,1\}$ with probabilities $\theta,1-\theta$,
+and independently choose uniform digits $e\in\{0,4,8,12\}$ and
+$f\in\{0,12\}$. Use the maps
+\[
+ S_{i,e,f}(x,y,z)=\tfrac1{16}\bigl(L_i(x,y),y+e,z+f\bigr),
+     \qquad L_0(x,y)=x,\qquad L_1(x,y)=y+12 .
+\]
+The attractor lies in $[0,1]^3$. For the three coordinate
+observations $P_1,P_2,P_3$ the first state goes to $P_1$ in
+mode zero and $P_2$ in mode one. The other two states are fixed.
+Their separated uniform digits give dimension $2v$ for $P_2$
+and $v$ for $P_3$ at every order, by counting prefixes.
+
+To check the one-scale upper bound, use one letter per block.
+Group the letters by their observed first digit. For a letter $u$
+in a group of probability $h$ take $c_u=p_u/h$. Different groups
+have projected pieces at distance at least $3/16$. Thus
+\eqref{cap} holds for a fixed small $\eta_*>0$ and large $T_*$
+with $2e^{-T_*}+\eta_*<3/16$ and $T_*\ge\log16$.
+The matrix of weight sums $\sum b_{P_i,u}$ grouped by successor is
+\[
+     B=
+     \begin{pmatrix}
+        1 & 2^a(1-\theta)^q &0\\
+        0 & 2^{-a} &0\\
+        0 &0&1
+     \end{pmatrix}.
+\]
+Indeed the first entry is $16^{av}\theta^q=1$. All row sums of
+$B^j$ are bounded independently of $j$, by the geometric series
+in $2^{-a}$. For each starting time $t=n$, stop when the remaining
+time is at most $T_*$. Since all durations agree, the terminal
+depth is constant on the tree. Propagating $\mu$ from the leaves
+as in \eqref{test-step} gives a root measure of uniformly bounded
+mass for each of the three states. The sum of these measures
+and $\mu$ therefore yields, by the density construction in
+Proposition~\ref{dominates}, a feasible one-scale density after
+multiplication by $e^{-vT_*}$, with uniformly bounded negative
+moment. Hence $A_n\le C$ for all $n$ and $0\le\eta\le\eta_*/2$.
+Applying H\"older to the disjoint cell preimages gives
+$\sum_D((P_i)_*\mu)(D)^q\le C e^{-avn}$ at mesh $e^{-n}$.
+This proves $d_q\ge v$, and $P_3$ and monotonicity give
+$d_q=d_1=v$.
+
+The only minimal classes are the two fixed states separately.
+The critical one is $\{P_3\}$. Its rows are balanced, so the
+original measure satisfies the $v$-power bound even for small
+perturbations, by summing the hitting charges down to the same
+stopping depth.
+
+For $j\ge1$ the event that mode one first occurs at position $j$
+is represented by the measurable piece
+\[
+           E_j=\{(x,y,z)\in X:12\cdot16^{-j}\le x\le13\cdot16^{-j}\}.
+\]
+Indeed the earlier digits in $x$ are zero and the remaining
+coordinate is a scaled copy of $y$. These intervals are disjoint,
+and $\mu(E_j)=\theta^{j-1}(1-\theta)$. For each $n\in I$ take
+$j=\lceil n/\log16\rceil$. A $P_1$ tube of radius $e^{-n}$
+contains $E_j$, and
+\[
+        e^{avn}\mu(E_j)^q
+             =e^{avn}2^{-a(j-1)}(1-\theta)^q\ge (1-\theta)^q .
+\]
+At most three integers $n$ give the same $j$. Keeping the largest
+$g_n^{-a}$ in each group and using finite exhaustion gives
+$\mathcal D_I(g)\ge c\sum_{n\in I}g_n^{-a}$. The reverse bound
+for $\mathcal N_I(g)$ follows from \eqref{var} and bounded $A_n$.
+
+Here the larger class $\{P_1,P_2\}$ has $d_q=v<d_1=2v$.
+The pieces $E_j$ give the upper bound $v$ for the order-$q$
+dimension of $P_1$. At order one condition on the first occurrence
+of mode one. For each fixed $j$ the conditional law of $x$ is a
+translated rescaling of the $P_2$ law, of information dimension
+$2v$. The index has finite Shannon entropy, and conditional grid
+entropies at time $n$ are bounded by $n+O(1)$ uniformly in $j$.
+The entropy chain rule and dominated convergence give information
+dimension $2v$ for $P_1$ as claimed.
+
+\paragraph{Even the dimensions of all classes can agree.}
+We keep the values $v,\theta$ above. This time every class has
+$d_q=d_1=v$, and $A_n$ is still bounded for small perturbations.
+The costs still add over all scales. In particular replacing
+minimal classes by all classes in the third condition cannot
+dispense with a further hypothesis.
+
+Use the same mode law, independent uniform digits
+$d\in\{0,\ldots,31\}$ and $e\in\{0,12\}$, and the maps
+\[
+   S_{i,d,e}(x,y,z)=
+   \left(\frac{L_i(x,y,z)}{16},\frac{y+d}{32},\frac{z+e}{16}\right),
+   \qquad
+   L_0(x,y,z)=x,\quad L_1(x,y,z)=12+\frac{y+z}{2}.
+\]
+Again $X\subset[0,1]^3$, and with duration $\log16$ the normalized
+linear parts have norm at most one in the maximum norm. Take
+\[
+       P(x,y,z)=x,\qquad Q_t(x,y,z)=\frac{z+t y}{2},\qquad
+       t\in\{0\}\cup\{2^{-l}:l=0,1,\ldots\}.
+\]
+The successors of $P$ are $P,Q_1$, and each $Q_t$ goes to $Q_{t/2}$.
+This family is compact, and every class contains $Q_0$ by closedness.
+The $Q_0$ law is a rescaled fair Cantor probability of dimension $v$
+at every order.
+
+Let $E_j$ again mean the first occurrence of mode one at $j$.
+With $Y,Z$ denoting the $y,z$ tails after $j$, on $E_j$ we have
+\begin{equation}\label{transient-tail}
+       x=16^{-j}\left(12+\frac{Y+Z}{2}\right),\qquad
+       y=y_{\rm pre}+32^{-j}Y,\qquad z=z_{\rm pre}+16^{-j}Z.
+\end{equation}
+The sets $E_j$ are again the preimages of the disjoint intervals
+$[12,13]16^{-j}$ under $P$. Thus the same pieces prove $\mathcal D_I(g)\ge c\sum_{n\in I}g_n^{-a}$.
+
+We prove the uniform one-scale bound with $\eta\le1/4$.
+Conditional on $E_j$, the entire $z$ address and the first $j$
+digits of $y$, the variable $Y$ is uniform on $[0,1]$. Along
+this conditional fiber,
+\[
+             |\Delta x|=\tfrac12 16^{-j}|\Delta Y|
+                        \ge 32^{-j}|\Delta Y|=|\Delta y|,
+             \qquad \Delta z=0 .
+\]
+Consequently every $F$ with $\lip_X(F-P)\le\eta$ separates these
+points by at least $(1-\eta)|\Delta x|$. Integrating the conditional
+estimate gives
+\[
+       \mu(T(F,u,e^{-n})\mid E_j)\le C\min(1,16^j e^{-n}) .
+\]
+For the part $\Phi_P$ of any test in \eqref{profile} assigned to
+this neighborhood, conditional Jensen gives
+\[
+   \int\Phi_P^\beta\,d\mu\le
+      C\sum_{j\ge1}\theta^j
+          \big(e^{vn}\min(1,16^j e^{-n})\big)^\beta\le C'.
+\]
+Indeed $\theta=16^{-v\beta}$. On the two sides of $j\log16=n$
+the summands decay geometrically with rates $\beta(1-v)$ and
+$\beta v$ in the distance $|j\log16-n|$.
+
+For the other observations condition on $E_j$ and the full $y$
+address. The $z$ digits still have their original independent law.
+Two $z$ addresses agreeing through $j$ satisfy
+$|\Delta x|=|\Delta z|/2$ by \eqref{transient-tail}.
+If they first differ at $l\le j$, then
+\[
+      |\Delta z|\ge (12-12/15)16^{-l},
+      \qquad |\Delta x|\le 16^{-j}/2 .
+\]
+In both cases the source distance is $|\Delta z|$, while the
+difference of $Q_t$ readings has magnitude $|\Delta z|/2$.
+Every $F$ with $\lip_X(F-Q_t)\le\eta$ therefore separates these
+points by at least $|\Delta z|/4$. The fair Cantor law of $z$
+assigns mass at most $C r^v$ to an interval of radius $r$, by
+counting its prefixes. This proves $\mu(T(F,u,r))\le C' r^v$
+uniformly in $t,j$ after averaging the conditional bounds. Jensen
+now gives a bounded integral of the $\beta$-power of the remaining
+part of the test. Subadditivity proves $\sup_n A_n<\infty$.
+
+As above the cell inequality yields $d_q\ge v$ on every class,
+so the presence of $Q_0$ gives $d_q=d_1=v$ on each one. Also
+\eqref{var} gives the matching sum upper bound for
+$\mathcal N_I(g)$. In this example $Q_0$ is approached by the
+successors of $Q_1$ and is never reached in finitely many steps.
+
+\paragraph{A common density with no critical upper bound for the original law.}
+We finally show why the extra conclusion about $d_\infty$ is substantive. Take $q=2$. Let $U,V$ be independent binary numbers with independent digits, each zero with probability $3/4$. Write $\nu$ for their joint law. The sum of the squared dyadic square masses at depth $j$ is $(5/8)^{2j}$. Bounded neighboring multiplicity gives
+\[
+    (\nu\times\nu)\{\|z-z'\|_\infty\le2^{-j}\}\le C(5/8)^{2j}.
+\]
+Thus $I=\iint\|z-z'\|_\infty^{-1}\,d\nu(z)d\nu(z')<\infty$ by a geometric sum, since $2(5/8)^2<1$.
+
+The law $\mu_t$ of $U+tV$, $1\le t\le2$, is generated on the line by four similarities of ratio $1/2$. For a nonzero difference $(b,c)$, put $s=\max(|b|,|c|)$. The set of $t\in[1,2]$ with $|b+tc|\le r$ has length at most $8r/s$. This is immediate for $r\ge s/2$, and otherwise existence of such a $t$ implies $|c|\ge s/4$. At mesh $r=2^{-j}$ it follows that
+\[
+             \int_1^2 r^{-1}\sum_D\mu_t(D)^2\,dt\le8I .
+\]
+Fatou gives a subsequence of histograms bounded in $L^2$ for almost every parameter. Their measures converge weakly to $\mu_t$, so a weakly convergent subsequence in $L^2([0,4])$ yields a density $h\in L^2$. Fix such a parameter. By Cauchy--Schwarz on cells and the bound on the number of cells, $D_2(\mu_t)=D_1(\mu_t)=1$.
+
+Use the identity as the sole reference on the line. The density $f=(1+h)^{-1}$ has $\int f^{-1}\,d\mu_t=1+\int h^2<\infty$, and $f\mu_t$ has Lebesgue density at most one. Perturbations of tolerance $\eta<1$ preserve distances up to a lower factor $1-\eta$, giving the critical common bound. Yet simultaneous zero prefixes of length $j$ have probability $(9/16)^j$ and give $U+tV\le 3\cdot2^{-j}$. Thus the upper infinite-order dimension is at most $-\log(9/16)/\log 2<1$, so the original law fails the critical bound.
+
+\section{General measurable families}
+The comparison of disjoint and weighted tests in \eqref{two-costs} uses structure. For general measurable sets $T_i$ with costs $d_i>0$, call the disjoint cost the supremum of $\sum_j \mu(E_j)^q d_{i_j}^{-a}$ for disjoint $E_j\subset T_{i_j}$. The density cost is \eqref{dual-eq} for the functions $\ind_{T_i}/d_i$. We give a countable example with finite disjoint cost and infinite density cost.
+
+First let $n=2^m$, $m\ge1$, and take a random nonempty subset $S$ of $\{1,\ldots,n\}$. Its size $k$ runs through $1,2,4,\ldots,2^m$ with probabilities proportional to $k^{-\beta}$. Conditional on $k$ use the uniform law. Let $T_i=\{S:i\in S\}$ have unit costs. Equal weights on the tests give density cost at least
+\[
+                 \left(\E (|S|/n)^\beta\right)^q
+                         \ge c n^{-a}(m+1)^q .
+\]
+On the other hand, take $b_i=\pr(\min S=i)$. Merge disjoint assignments with the same label. If $x_i$ are the resulting masses sorted in decreasing order then $\sum_{i\le l}x_i\le\sum_{i\le l} b_i$ for every $l$, since the latter is the mass of the union of any $l$ tests, by symmetry. The $b_i$ decrease. Taking the maximum over $l$ after subtracting $lt$ gives $\sum_i(x_i-t)_+\le\sum_i(b_i-t)_+$. Integration against $q(q-1)t^{q-2}\,dt$ on the positive axis yields $\sum x_i^q\le\sum b_i^q$.
+Now
+\[
+  \pr(\min S=i\mid |S|=k)=
+    \frac k n \frac{\binom{n-i}{k-1}}{\binom{n-1}{k-1}}
+    \le\frac k n \exp\left(-\frac{(i-1)(k-1)}{n-1}\right).
+\]
+Sum with the size probabilities. Up to $k=n/i$ the dyadic geometric sum is bounded by $C(n/i)^{1-\beta}/n$. Above that point the exponential decay gives the same bound, by grouping $k$ according to the dyadic size of $ki/n$. The cases $i=1$ and $k=1$ follow directly. Thus $b_i\le C n^{-\beta}i^{\beta-1}$, giving disjoint cost at most $C n^{-a}(m+1)$.
+
+Finally take the disjoint union of such probability spaces of masses $2^{-j}$ for $j\ge1$, with $m_j=\lceil2^{2j/a}\rceil$, $n_j=2^{m_j}$. Give the tests in component $j$ cost $2^{-j} n_j^{-1}(m_j+1)^{1/a}$ and include the whole space at unit cost. The disjoint cost is at most $1+C\sum_j 2^{-j}$. The density cost is at least $c2^{-j}(m_j+1)^a$ for every $j$, hence infinite.
+
+\begin{thebibliography}{1}
+\bibitem{JC}
+AxelHu, with Codex,
+\emph{Simultaneous tube estimates and the minimum R\'enyi spectrum},
+preprint, 2026.
+\href{https://github.com/AxelHu/math-research/blob/main/papers/joint-cap/paper.pdf}{Paper 167}.
+\end{thebibliography}
+\end{document}

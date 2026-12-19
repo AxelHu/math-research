@@ -52,6 +52,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [172](../papers/quadratic-rank/) | [`QuadraticRank`](QuadraticRank.lean) | [18 modules](QuadraticRank/) | — | [170](../papers/moving-exceptions/) |
 | [173](../papers/analytic-spectrum/) | [`AnalyticSpectrum`](AnalyticSpectrum.lean) | [32 modules](AnalyticSpectrum/) | — | [151](../papers/orbit-images/), [167](../papers/joint-cap/) |
 | [174](../papers/pencil-components/) | [`PencilComponents`](PencilComponents.lean) | [12 modules](PencilComponents/) | — | [172](../papers/quadratic-rank/) |
+| [175](../papers/critical-tubes/) | [`CriticalTubes`](CriticalTubes.lean) | [5 modules](CriticalTubes/) | — | [167](../papers/joint-cap/) |
 | [176](../papers/elliptic-traces/) | [`EllipticTraces`](EllipticTraces.lean) | [6 modules](EllipticTraces/) | — | [174](../papers/pencil-components/) |
 | [178](../papers/plane-traces/) | [`PlaneTraces`](PlaneTraces.lean) | [2 modules](PlaneTraces/) | — | [174](../papers/pencil-components/), [176](../papers/elliptic-traces/) |
 | [180](../papers/ninth-degree-traces/) | [`NonicTraces`](NonicTraces.lean) | [2 modules](NonicTraces/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/) |
