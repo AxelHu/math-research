@@ -36,7 +36,13 @@ rotation group is assumed.
 and simultaneous finite tests of Section 7, the linear row recovery,
 rank accounting and strict-margin implication of Section 9, and the
 finite-certificate, algebraic sublevel and countable-spectrum deductions
-from specialization in Section 10.
+from specialization in Section 10. The new group-action module proves
+that finite orbits are exactly the points fixed by the identity component
+for compact locally connected groups acting continuously on a T₁ space.
+It also proves the connected-case reduction of the flag test to maximal
+rank on every allowed subspace, using actual linear maps and submodule
+intersections. Applying the action theorem to the Grassmannian requires
+the separate identification of the action and its continuity.
 
 The geometric and entropy arguments (including exact dimensionality
 and the specialization inequality itself) remain manuscript proofs.
