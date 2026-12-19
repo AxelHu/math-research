@@ -5,3 +5,5 @@ import JointCap.GridInfinity
 import JointCap.GridCompact
 import JointCap.Deletion
 import JointCap.GridPeakScale
+import JointCap.Minimum
+import JointCap.GridFullAccuracy

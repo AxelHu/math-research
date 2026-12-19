@@ -76,3 +76,21 @@ import JointCap
 
 #print JointCap.OneMeasure
 #print JointCap.GridScaleFormula
+
+#check JointCap.charge_holder_reverse
+#check JointCap.Part.pre_total
+#check JointCap.SmallLocalCharges.blocks
+#check JointCap.small_partitions_of_blocks
+#check JointCap.small_local_criterion
+#check JointCap.grid_uniform_floor
+#check JointCap.all_grid_minimum
+#check JointCap.grid_all_scales
+#check JointCap.ScaleWindow.tight
+#check JointCap.ScaleWindow.current_error
+#check JointCap.ScaleWindow.current_error_at
+#check JointCap.StoppedGrids.root_lowerSemicontinuous
+#check JointCap.StoppedGrids.pointwise_accuracy
+#check JointCap.grid_full_accuracy
+
+#print JointCap.SmallPartitions
+#print JointCap.positivePower

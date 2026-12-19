@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 72 do throwError "unexpected count: {m}"
+  unless m == 91 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -83,3 +83,7 @@ run_cmd do
 #print axioms JointCap.peak_one_measure
 #print axioms JointCap.grid_one_scale
 #print axioms JointCap.StoppedGrids.peak_one_scale
+
+#print axioms JointCap.small_local_criterion
+#print axioms JointCap.grid_all_scales
+#print axioms JointCap.grid_full_accuracy
