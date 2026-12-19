@@ -26,3 +26,27 @@ import CoordinateLaws
 #print CoordinateLaws.limitLine
 #print CoordinateLaws.rowError
 #print CoordinateLaws.threshold
+
+#check CoordinateLaws.Optimal.improve
+#check CoordinateLaws.Optimal.cap_improves
+#check CoordinateLaws.Optimal.prefix_improves
+#check CoordinateLaws.Optimal.strict_gain
+#check CoordinateLaws.Optimal.optimal_cap
+#check CoordinateLaws.Optimal.optimal_prefix
+#check CoordinateLaws.Optimal.optimal_shape
+#check CoordinateLaws.Optimal.finite_maximum
+#check CoordinateLaws.Optimal.exact_loss
+#check CoordinateLaws.Optimal.row_difference
+#check CoordinateLaws.Optimal.optimal_rows
+#check CoordinateLaws.Optimal.exact_rows
+
+#print CoordinateLaws.Optimal.gain
+#print CoordinateLaws.Optimal.cutoff
+#print CoordinateLaws.Optimal.fullPrefix
+#print CoordinateLaws.Optimal.cap
+#print CoordinateLaws.Optimal.candidate
+#print CoordinateLaws.Optimal.levels
+#print CoordinateLaws.Optimal.Feasible
+#print CoordinateLaws.Optimal.Maximizes
+#print CoordinateLaws.Optimal.logValue
+#print CoordinateLaws.Optimal.value

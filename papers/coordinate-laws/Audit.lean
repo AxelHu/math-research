@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 17 do throwError "unexpected count: {m}"
+  unless m == 24 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -56,3 +56,16 @@ run_cmd do
 #print axioms CoordinateLaws.optimal_order
 #print axioms CoordinateLaws.realize_counts
 #print axioms CoordinateLaws.sharp_row_extraction
+
+#print axioms CoordinateLaws.Optimal.improve
+#print axioms CoordinateLaws.Optimal.cap_improves
+#print axioms CoordinateLaws.Optimal.prefix_improves
+#print axioms CoordinateLaws.Optimal.strict_gain
+#print axioms CoordinateLaws.Optimal.optimal_cap
+#print axioms CoordinateLaws.Optimal.optimal_prefix
+#print axioms CoordinateLaws.Optimal.optimal_shape
+#print axioms CoordinateLaws.Optimal.finite_maximum
+#print axioms CoordinateLaws.Optimal.exact_loss
+#print axioms CoordinateLaws.Optimal.row_difference
+#print axioms CoordinateLaws.Optimal.optimal_rows
+#print axioms CoordinateLaws.Optimal.exact_rows
