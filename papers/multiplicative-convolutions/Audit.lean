@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 615 do throwError "unexpected count: {m}"
+  unless m == 628 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -678,3 +678,16 @@ run_cmd do
 #print axioms MultiplicativeConvolutions.WeightedGlobalAssembly.weighted_main
 #print axioms MultiplicativeConvolutions.OriginalWeightedCriterion.original_weighted_criterion
 #print axioms MultiplicativeConvolutions.BareWeightedCriterion.bare_weighted
+#print axioms MultiplicativeConvolutions.OneColumnPerturbation.solution_vanishes
+#print axioms MultiplicativeConvolutions.CutKernelDimensions.rank_cost
+#print axioms MultiplicativeConvolutions.CutCoordinateDeficiency.deficiency
+#print axioms MultiplicativeConvolutions.CutProjectedWeight.weight_and_rank
+#print axioms MultiplicativeConvolutions.CutFromPerturbations.exists_cut
+#print axioms MultiplicativeConvolutions.LocalRankProfiles.locally_constant
+#print axioms MultiplicativeConvolutions.AugmentedRankProfiles.freeze
+#print axioms MultiplicativeConvolutions.NonAffineSlopeVariation.vary_coordinate
+#print axioms MultiplicativeConvolutions.SeparableDifferential.change_one
+#print axioms MultiplicativeConvolutions.FiniteCutCriterion.weighted_of_cuts
+#print axioms MultiplicativeConvolutions.OriginalFiniteCuts.positive_finite_cuts
+#print axioms MultiplicativeConvolutions.ExponentialTransport.map_exp_ac
+#print axioms MultiplicativeConvolutions.OriginalMonomialPositive.positive_monomial_cuts
