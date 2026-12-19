@@ -46,6 +46,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 174 | [Pencils and nonreduced components of the rank-two Jacobian scheme](pencil-components/) | [PDF](pencil-components/paper.pdf) · [TeX](pencil-components/paper.tex) · [Lean](../formal/PencilComponents.lean) |
 | 176 | [Elliptic traces and Lucas multiplicities for the rank-two Jacobian scheme](elliptic-traces/) | [PDF](elliptic-traces/paper.pdf) · [TeX](elliptic-traces/paper.tex) · [Lean](../formal/EllipticTraces.lean) |
 | 178 | [Moving curves and the generic multiplicity of ternary Jacobian components](plane-traces/) | [PDF](plane-traces/paper.pdf) · [TeX](plane-traces/paper.tex) · [Lean](../formal/PlaneTraces.lean) |
+| 180 | [The last transverse degree for a plane nonic in the rank-two Jacobian scheme](ninth-degree-traces/) | [PDF](ninth-degree-traces/paper.pdf) · [TeX](ninth-degree-traces/paper.tex) · [Lean](../formal/NonicTraces.lean) |
 
 ## Geometry and fractals
 

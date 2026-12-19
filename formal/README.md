@@ -54,3 +54,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [174](../papers/pencil-components/) | [`PencilComponents`](PencilComponents.lean) | [12 modules](PencilComponents/) | — | [172](../papers/quadratic-rank/) |
 | [176](../papers/elliptic-traces/) | [`EllipticTraces`](EllipticTraces.lean) | [6 modules](EllipticTraces/) | — | [174](../papers/pencil-components/) |
 | [178](../papers/plane-traces/) | [`PlaneTraces`](PlaneTraces.lean) | [2 modules](PlaneTraces/) | — | [174](../papers/pencil-components/), [176](../papers/elliptic-traces/) |
+| [180](../papers/ninth-degree-traces/) | [`NonicTraces`](NonicTraces.lean) | [2 modules](NonicTraces/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/) |
