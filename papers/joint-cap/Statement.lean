@@ -50,3 +50,29 @@ import JointCap
 #print JointCap.blockMoment
 #print JointCap.blockPressure
 #print JointCap.Heavy
+
+#check JointCap.grid_root_comparison
+#check JointCap.grid_peak_root_comparison
+#check JointCap.normed_grid_comparison
+#check JointCap.compact_grid_comparison
+#check JointCap.gridGaps_gain
+#check JointCap.upper_grid_strong_gain
+#check JointCap.upper_shannon_strong_gain
+#check JointCap.same_time_of_blocks
+#check JointCap.Strong.series
+#check JointCap.Scheme.potential_super
+#check JointCap.Scheme.Super.bound
+#check JointCap.Scheme.Super.common_density
+#check JointCap.Test.law_moment
+#check JointCap.one_measure
+#check JointCap.shannon_one_measure
+#check JointCap.OneMeasure.compact_deletion
+#check JointCap.peak_one_measure
+#check JointCap.grid_minimum
+#check JointCap.peak_minimum
+#check JointCap.upper_min_entropy_floor
+#check JointCap.grid_one_scale
+#check JointCap.StoppedGrids.peak_one_scale
+
+#print JointCap.OneMeasure
+#print JointCap.GridScaleFormula
