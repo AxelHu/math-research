@@ -242,5 +242,7 @@ import ConditionalPowers.Coarea
 import ConditionalPowers.GraphUpper
 import ConditionalPowers.FibreMeasure
 import ConditionalPowers.BoxProducts
+import ConditionalPowers.OriginalPinCellTest
+import ConditionalPowers.OriginalStarParamLaw
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/
