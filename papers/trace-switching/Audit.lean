@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 7 do throwError "unexpected count: {m}"
+  unless m == 10 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -75,3 +75,10 @@ run_cmd do
 #print axioms TraceSwitching.missing
 #print axioms TraceSwitching.tied_coefficient
 #print axioms TraceSwitching.ternary_digit
+#print axioms TraceSwitching.Linearized.unique_coordinates
+#print axioms TraceSwitching.Linearized.trace_expand
+#print axioms TraceSwitching.Linearized.missing_trace_power
+#print axioms TraceSwitching.RootGap.cyclic_missing_lower
+#print axioms TraceSwitching.RootGap.trace_missing_lower
+#print axioms TraceSwitching.SwitchCorollary.classified
+#print axioms TraceSwitching.SwitchCorollary.equivalent_output
