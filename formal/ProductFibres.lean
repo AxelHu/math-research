@@ -11,6 +11,7 @@ import ProductFibres.Tests
 import ProductFibres.Frames
 import ProductFibres.FrameLaw
 import ProductFibres.TwoScale
+import ProductFibres.ScaleRadius
 import ProductFibres.Coding
 import ProductFibres.Charts
 import ProductFibres.Calendar

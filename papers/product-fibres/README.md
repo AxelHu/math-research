@@ -38,6 +38,10 @@ the dimension theory are the almost sure log-ball limits of the
 linear projections and lower semicontinuity. Limits of frames are
 taken in the ordinary operator norm, with invertible limit. See the
 [proof and the two-scale refinement](FramesAndCaps.md).
+The [two-scale statement](TwoScaleStatement.lean) uses the cited
+one-scale estimates and proves the simultaneous mass bound with
+the original radii. It derives the stopped partition and its frame
+bounds directly from the probability equations.
 
 The [slicing statements](SlicingStatement.lean) verify the upper
 Hausdorff dimension bound on distance fibres at Lebesgue-almost every
@@ -134,4 +138,5 @@ lake env leanchecker --fresh ProductFibres
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/Audit.lean
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/SlicingStatement.lean
 lake env lean -t0 -DwarningAsError=true papers/product-fibres/FrameStatement.lean
+lake env lean -t0 -DwarningAsError=true papers/product-fibres/TwoScaleStatement.lean
 ```

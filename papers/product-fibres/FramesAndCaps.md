@@ -63,3 +63,33 @@ The original [whole-cylinder rounding](../../formal/ProductFibres/Cylinders.lean
 remains useful if the next argument genuinely requires a subset of the
 labels with unmodified probabilities. Fractional weights were only used
 for the submeasure conclusion.
+
+## From the original systems to both radii
+
+[TwoScaleStatement](TwoScaleStatement.lean) takes finite positive
+self-similar probability laws, exact log-ball limits and lower
+semicontinuity for the fine observation, and the two cited one-scale
+estimates. All constants precede the scale, pair of projections, and
+the ball centres. The retained measure can depend on the scale and
+projections but is fixed before either centre.
+
+[InvariantSupport](../../formal/ProductFibres/InvariantSupport.lean)
+bounds the mass outside successive balls by the tail mass at the next
+integer radius, which tends to zero. This supplies bounded support
+without moment assumptions. For a positive threshold t below 1,
+[FirstCrossing](../../formal/ProductFibres/FirstCrossing.lean)
+refines an arm whose scale is still larger than t. A finite integer
+budget decreases at each single-letter step. A finished arm has
+scale between t times the least contraction and t. The finite mixture
+is exact by summation of the probability equations.
+
+[CompactFrames](../../formal/ProductFibres/CompactFrames.lean)
+uses the compact balls for the normalized linear part and its inverse,
+inside the closed embedding of the group of units. This supplies
+a single compact family for the fine restrictions. The dimension
+hypothesis passes to the enlarged family by Lemma 3.1. The coarse
+radius is enlarged by a fixed multiple of t coming from the support
+diameter. [ScaleRadius](../../formal/ProductFibres/ScaleRadius.lean)
+sets t to the inverse square root of R and returns the two exponents
+and real masses in the paper. This proof still uses the cited linear
+projection results from Resonant clocks.
