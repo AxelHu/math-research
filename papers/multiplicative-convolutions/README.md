@@ -477,3 +477,19 @@ and line erasures are placed in one finite budget. The original affine
 intercept in arbitrary coordinates differs from the centered word by a
 calendar-dependent translation; its explicit bridge and the main
 absolute-continuity theorem are not asserted in this stage.
+
+Section 3's extra-precision proposition now applies to the literal affine
+intercept at **zero** in the original coordinates, not just the coding
+center. On the support of each conditional word law the signed slope
+is fixed by the actual calendar. The resulting common translation
+changes the integer-grid entropy by a constant independent of scale.
+For every strict readout and fixed nonnegative extra precision, the
+actual affine-intercept entropy divided by depth converges to the
+original stationary rate. The uniform origin on the half-open cube is
+the same measure as on the closed cube. Even without strictness,
+the ordinary unit-grid rate has that value, and the rate is invariant
+under equality of kernels across different target dimensions.
+At each fixed depth the true, unbounded integer-report entropy averaged
+over the independent origin is continuous in the whole readout matrix.
+The subsequent typical-differential and absolute-continuity theorems
+are not asserted by this stage.
