@@ -40,3 +40,17 @@ import AnalyticOverlaps
 #print AnalyticOverlaps.Slot.LocalEndpoints
 #print AnalyticOverlaps.Slot.LocalFirst
 #print AnalyticOverlaps.Slot.GuardModel
+#check AnalyticOverlaps.Field.compact_lower
+#check AnalyticOverlaps.Field.FastOn.executions
+#check AnalyticOverlaps.Field.FastOn.embeddings
+#check AnalyticOverlaps.Limit.product_series
+#check AnalyticOverlaps.Limit.all_refinements
+#check AnalyticOverlaps.Limit.rate_at_parameters
+#check AnalyticOverlaps.Limit.entropy_rate
+#check AnalyticOverlaps.Limit.rate_by_contradiction
+#check AnalyticOverlaps.Field.Attractor.coordinate
+#check AnalyticOverlaps.Field.IntervalBranch.injective
+#check AnalyticOverlaps.Field.common_tubes
+#check AnalyticOverlaps.Field.interval_alternative
+#check AnalyticOverlaps.Field.no_lower_alternative
+#check AnalyticOverlaps.Field.IntervalModel.guarded

@@ -2,3 +2,6 @@ import AnalyticOverlaps.HighGenus
 import AnalyticOverlaps.RealObservation
 import AnalyticOverlaps.FieldAll
 import AnalyticOverlaps.GuardSlots
+import AnalyticOverlaps.FieldEmbedded
+import AnalyticOverlaps.LimitAllLevels
+import AnalyticOverlaps.FieldGuarded
