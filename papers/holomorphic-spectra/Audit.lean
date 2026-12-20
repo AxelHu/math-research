@@ -31,7 +31,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless modules == 9 do throwError "unexpected count {modules}"
+  unless modules == 10 do throwError "unexpected count {modules}"
   logInfo m!"AXIOM_AUDIT_PASS {modules} modules / {declarations} declarations / {proofs} proof constants"
   logInfo m!"Dependencies {audit.axioms}"
 

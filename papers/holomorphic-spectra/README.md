@@ -15,6 +15,8 @@ The library treats an arbitrary compact nonempty set of two real coordinates and
 
 [Profiles](../../formal/HolomorphicSpectra/Profiles.lean) computes the extrema of the limiting functions in Section 9, including the attained quarter-dimension value within that family. The passage from symbolic laws to compact rate pairs, the dimension formulas, the constructions and convergence estimates use the paper proofs.
 
+[CriticalParameters](../../formal/HolomorphicSpectra/CriticalParameters.lean) proves the finite-error estimate at the end of Section 9. For fixed $0<r<d$ and $\lambda>0$, the threshold and constant are uniform over systems satisfying the displayed geometric bounds. A uniform error $\varepsilon$ on the two profiles and initial rate gives simultaneous $O(\varepsilon)$ bounds on the contact point, linear slope and both endpoint slopes. Supplying the hypotheses for the concrete systems in dimensions one and two remains part of the paper.
+
 ## Verification
 
 Use Lean 4.29.0 with the repository dependencies. The Python checks use exact arithmetic and only the standard library. They test congruences in the four-map example, the explicit choice at $q_0=1/2$, and record recovery with noncommuting rotations in dimensions 3, 4, 6 and 9.

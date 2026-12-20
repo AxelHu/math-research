@@ -47,3 +47,19 @@ The construction and convergence of the systems are paper proofs.
 #check HolomorphicSpectra.Profile.peak
 #check HolomorphicSpectra.Profile.quarter
 #check HolomorphicSpectra.Profile.attained_quarter
+
+open HolomorphicSpectra.CriticalParameters
+
+#check Geometry
+#check Approx
+#check stability
+#print axioms HolomorphicSpectra.CriticalParameters.stability
+
+/-- Independent-reader signature: fix the profile before choosing the curves. -/
+example {d r lam : ℝ} (hr : 0 < r) (hrd : r < d) (hl : 0 < lam) :
+    ∃ C > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ {F B : ℝ → ℝ} {u s η a₀ a₁ ε : ℝ},
+      0 ≤ ε → ε ≤ δ → Geometry F B d u s η a₀ a₁ → Approx F B d r lam η ε →
+      (d-r)/lam < u ∧
+      |u-d/lam| ≤ C*ε ∧ |s-lam*(d-r)/d| ≤ C*ε ∧
+      |a₀-lam*r/d| ≤ C*ε ∧ |a₁-lam*(d-r)/d| ≤ C*ε :=
+  stability hr hrd hl
