@@ -108,3 +108,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [114 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |
 | [256](../papers/holomorphic-pressure/) | [`ProjectiveMultipliers`](ProjectiveMultipliers.lean) | [15 modules](ProjectiveMultipliers/) | — | — |
 | [258](../papers/two-strips/) | [`TwoStrips`](TwoStrips.lean) | [34 modules](TwoStrips/) | — | — |
+| [260](../papers/holomorphic-spectra/) | [`HolomorphicSpectra`](HolomorphicSpectra.lean) | [8 modules](HolomorphicSpectra/) | — | — |
