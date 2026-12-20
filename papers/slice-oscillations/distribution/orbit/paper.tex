@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Moving windows and singular lag averages on rotating slices},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Len}{\mathcal L^1}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}{\vartheta}
+\title{\vspace{-9mm}Moving windows and singular lag averages\\[2pt]on rotating slices}
+\author{AxelHu, with Codex\thanks{Codex assisted with the research, writing and Lean formalization.}}
+\date{20 December 2026\qquad\textnormal{Supplement to Preprint \#194}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\var}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Llaw}{\mathsf L}
+\begin{document}
+\maketitle\vspace{-8mm}
+
+
+\begin{abstract}
+A single slice of a rotating planar grid records a bounded sequence of
+normalized cylinder counts. We determine its statistics on all long
+blocks with starts and lags of order at most the block length. Arbitrarily
+long runs of small values occur, yet the first such runs escape every
+linear range. We also find a divergent singular average of measured
+quadratic increments. Both the observation length and the number of
+tested lags can vary independently within the stated range.
+\end{abstract}
+
+\section{A moving target}
+
+Let $K=\{\sum_{j\ge0} b^{-j}d_j\}$ with $b=-117+44i$ and
+$d_j\in\{-6,\ldots,6\}+i\{-6,\ldots,6\}$. Use independent uniform
+digits to obtain a probability $\mu$ on $K$. On $\T=\R/(2\pi\mathbb Z)$
+write $m$ for Haar probability, $|z|_\T$ for distance to zero in
+radians, $\alpha=-\arg b$ and $x_k=x+k\alpha$. Put
+\[
+ P_x(w)=\Re(e^{ix}w),\qquad \ell(x)=\Len(P_xK),\qquad
+ \bar\ell=\int\ell\,dm.
+\]
+The angle $\alpha$ generates a dense subgroup. The projection length
+$\ell$ is bounded, positive almost everywhere and continuously zero
+on a dense $G_\delta$ \cite{CP}. By continuously zero we mean that
+$\ell$ vanishes and is continuous at each point of this set.
+
+Take Lebesgue almost every $x$ and then length almost every $y\in P_xK$.
+At such a typical observation the density $f_x$ of $(P_x)_*\mu$ exists
+and $0<f_x(y)<\infty$. If $A_n(x,y)$ counts all length-$n$ words whose
+projected cylinders contain $y$, set
+\[
+ a_n=(125/169)^n A_n(x,y)/f_x(y).
+\]
+All words are counted at an overlap. We use two inputs from
+\cite{SO,TW}. The sequence $a$ is bounded, with a bound possibly
+depending on $(x,y)$. For each fixed tuple of nonnegative integer lags
+$l=(l_1,\ldots,l_d)$ and each continuous real test $\phi$ on
+$\mathbb S^1\times\R^d$, the empirical mean from the origin tends to
+\[
+ J_\phi(l)=\int_\T \phi\big(e^{iz},(\ell(z+l_j\alpha))_{j=1}^d\big)\,dm(z).
+\]
+These assertions hold on a single full set of observations.
+
+\begin{theorem}\label{t:move}
+For each typical observation on this full set, each $d,\phi$ as above
+and each fixed integer $A\ge0$,
+\[
+ \frac1n\sum_{i<n}\phi\big(e^{ix_{i+s}},(a_{i+s+l_j})_{j=1}^d\big)
+       =J_\phi(l)+o(1)
+ \qquad(n\to\infty)
+\]
+uniformly over all nonnegative integer $s,l$ with $s+l_j\le An$ for
+every $j$. The target on the right may vary with $n$. If $d=0$ the
+start is unrestricted.
+\end{theorem}
+
+\begin{proof}
+Write $0\le a_i\le B$. For every $\delta>0$ we can find continuous
+$g\colon\T\to[0,B]$ satisfying, for all sufficiently large $N$,
+\begin{equation}\label{e:prefix}
+ \frac1N\sum_{i<N}|a_i-g(x_i)|<\delta .
+\end{equation}
+Indeed choose a trigonometric polynomial $P$ with
+$\|\ell-P\|_{L^2(m)}<\delta/2$. The fixed one-coordinate law applied
+to $|a_i-P(x_i)|^2$ gives limiting mean square less than $\delta^2/4$.
+Use Cauchy--Schwarz and clip $\Re P$ to $[0,B]$.
+
+For the moment allow the larger bound $s+l_j\le(A+1)n$.
+Each coordinate error is a sub-sum of the nonnegative errors on
+the prefix of length $(A+2)n$. Its average on the block is at most
+$(A+2)\delta$. Given $\eta>0$, compactness gives a finite $C$ such that
+for $v\in\mathbb S^1$ and $u,w\in[0,B]^d$,
+\[
+ |\phi(v,u)-\phi(v,w)|\le\eta+C\sum_j |u_j-w_j|.
+\]
+Use uniform continuity when the sum is small and boundedness elsewhere.
+The replacement of $a$ by $g$ in the block therefore costs at most
+$\eta+Cd(A+2)\delta$.
+
+For this continuous replacement the averages converge to
+\[
+ J_{\phi,g}(l)=\int_\T\phi\big(e^{iz},(g(z+l_j\alpha))_j\big)\,dm(z)
+\]
+uniformly in the starting phase and all lags. Indeed the functions
+$z\mapsto\phi(e^{i(z+t)},(g(z+t+t_j))_j)$ form a compact family in the
+uniform norm as $(t,t_1,\ldots,t_d)$ varies in $\T^{d+1}$. Apply
+equidistribution to a finite uniform net and use translation invariance.
+
+Thus for all large $n$ the measured average differs from $J_{\phi,g}(l)$
+by at most $2\eta+Cd(A+2)\delta$. Fix any $l$, put $s=0$ and let $n$
+tend to infinity. Every fixed $l$ is eventually allowed by the enlarged
+bound, so the same estimate holds for
+$|J_\phi(l)-J_{\phi,g}(l)|$, with the same constants for all $l$.
+Combine the estimates and take $\eta$ and then $\delta$ small.
+\end{proof}
+
+\section{Long runs and their first occurrence}
+
+\begin{theorem}\label{t:runs}
+Fix $l$, a direction $u\in\mathbb S^1$ and $\eps>0$. There is a
+$c>0$ such that, for each integer $A\ge0$, all sufficiently long
+blocks $[s,s+n)$ with $0\le s\le An$ contain more than $cn$ indices $k$
+satisfying
+\begin{equation}\label{e:small}
+ |e^{ix_k}-u|<\eps,\qquad |a_{k+l_j}|<\eps\quad(1\le j\le d).
+\end{equation}
+In particular, for $0<\delta<\bar\ell$ and every $u$, the first
+starting index $r(n)$ of a run
+\[
+ |e^{ix_{r(n)}}-u|<\delta,\qquad |a_{r(n)+j}|<\delta\quad(0\le j<n)
+\]
+is finite and $r(n)/n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+In the maximum product metric take
+$\phi(w)=(1-\operatorname{dist}(w,(u,0))/\eps)_+$, a continuous
+minorant of the event in \eqref{e:small}. Inside the indicated
+direction arc choose a common continuity zero of all
+$z\mapsto\ell(z+l_j\alpha)$, using the dense $G_\delta$ property.
+The angular integrand is strictly positive on a neighbourhood of
+this point. Hence $J_\phi(l)>0$. Apply Theorem~\ref{t:move} with $A+1$
+and $c=J_\phi(l)/2$, since the fixed lags eventually satisfy $l_j\le n$.
+
+For each fixed run length, take consecutive lags. This gives occurrences
+arbitrarily late and in particular a first one. But the same moving
+window theorem with a single lag zero gives block mean $\bar\ell+o(1)$
+uniformly for $s\le An$. For large $n$ that mean exceeds $\delta$,
+excluding any such run there. This holds for every $A$.
+\end{proof}
+
+\section{A singular average from finite observations}
+
+Define the angular covariance, its variance and the measured energy by
+\begin{align*}
+ R(t)&=\int_\T(\ell(z)-\bar\ell)(\ell(z+t)-\bar\ell)\,dm(z),
+ &\var&=R(0),\\
+ E_{n,s}(k)&=\frac1{2n}\sum_{i<n}(a_{i+s+k}-a_{i+s})^2.
+\end{align*}
+Using lags $(0,k)$ and the two quadratic tests in
+Theorem~\ref{t:move} gives, uniformly for $s+k\le An$,
+\begin{align}
+ \frac1n\sum_{i<n}(a_{i+s}-\bar\ell)(a_{i+s+k}-\bar\ell)&=R(k\alpha)+o(1),
+ \label{e:cov}\\
+ E_{n,s}(k)&=\var-R(k\alpha)+o(1).
+ \label{e:inc}
+\end{align}
+The singular weight below can magnify arbitrarily small errors in
+\eqref{e:inc}. To pass to measured energies we first construct a
+continuous lower bound stable under additive errors.
+
+Write $w_j=|\int(\ell(z)-\bar\ell)e^{-ijz}\,dm(z)|^2$ and let
+$\rho=\sum_{j\in\mathbb Z}w_j\delta_{j\alpha}$ be the centered
+spectrum. For a neighbourhood $U$ of a point of $\supp\rho$ put
+\[
+ D_U(t)=\sum_{j:\,j\alpha\in U} w_j(1-\cos jt),\qquad
+ F(t,d)=\frac{\sqrt d}{|t|_\T^{3/2}}\quad(t\ne0,\ d\ge0),\qquad F(0,d)=0.
+\]
+The series converges uniformly by Parseval, $D_U(0)=0$ and
+$D_\T=\var-R$. The local divergence theorem of \cite{SB} gives
+\begin{equation}\label{e:dini}
+ \int_0^\pi F(t,D_U(t))\,dt=\infty .
+\end{equation}
+Indeed every such $U$ has divergent total square-root mass. In
+particular the full band qualifies since $0\in\supp\rho$.
+
+\begin{theorem}\label{t:div}
+Let $V$ be any neighbourhood of zero in $\T$.
+For every band $U$ as above,
+\[
+ \frac1m\sum_{j<m}\one_V(t_j)F(t_j,D_U(t_j))\longrightarrow+\infty,
+ \qquad t_j=z+j\alpha,
+\]
+uniformly in $z\in\T$. For the actual count data at each typical
+observation and every fixed integer $A\ge1$,
+\begin{equation}\label{e:finite}
+ \frac1m\sum_{j<m}\one_V((r+j)\alpha)
+ F\big((r+j)\alpha,E_{n,s}(r+j)\big)\longrightarrow+\infty
+\end{equation}
+as $n,m\to\infty$, uniformly over $s,r\ge0$ with $s+r+m\le An$.
+In particular $s=r=0$ and $m=n$ are allowed. The normalization counts
+all $m$ tested lags.
+\end{theorem}
+
+\begin{proof}
+For $\tau>0$ put $h_\tau(t)=\max(|t|_\T,\tau)$ and
+$G_\tau(t)=\sqrt{D_U(t)}/h_\tau(t)^{3/2}$.
+These continuous functions lie below $F(t,D_U(t))$ everywhere,
+including at zero, and agree with it off the $\tau$-ball. By Fatou
+and \eqref{e:dini} their means are unbounded as $\tau\downarrow0$.
+
+Choose $\sigma>0$ with the open $\sigma$-ball contained in $V$.
+For any prescribed $L$ choose $\tau$ so small that
+$g=G_\tau-G_\sigma$ has mean greater than $L+1$. Outside $V$ we have
+$g\le0$. Inside $V$ we have $g\le F(t,D_U(t))$. Uniform
+equidistribution of the continuous $g$ proves the first assertion.
+Only membership in $V$ is tested in finite sums.
+
+Moreover, whenever $d\ge0$ and $D_U(t)\le d+\tau^3$,
+\[
+ g(t)\le\one_V(t)F(t,d)+1 .
+\]
+For $t\in V$ with $t\ne0$, use $\sqrt{D_U(t)}\le\sqrt d+\tau^{3/2}$
+and $h_\tau(t)\ge\max(|t|_\T,\tau)$. The cases $t=0$ and $t\notin V$
+follow from $g(t)\le0$.
+
+Now take $U=\T$. By \eqref{e:inc} there is $N$ such that for $n\ge N$
+and all $s+k\le An$ we have $D_\T(k\alpha)\le E_{n,s}(k)+\tau^3$.
+Choose $M$ so that every orbit average of $g$ of length $m\ge M$
+exceeds $L+1$. Starting at $r\alpha$ and using $k=r+j$ gives
+\eqref{e:finite} greater than $L$ whenever $n\ge N$ and $m\ge M$
+and the index bound holds. This proves the joint limit.
+\end{proof}
+
+\section{The range of uniformity}
+
+A simple consequence of Theorem~\ref{t:runs} shows why the restriction
+on observation starts matters. Even with $r=0$ and $m=n$, the infimum of
+the statistic in \eqref{e:finite} over arbitrarily late $s$ is zero
+for every fixed $n\ge1$. Thus the full divergence on linear ranges
+coexists with blocks on which all the weighted terms are simultaneously
+small.
+
+To see this, put
+\[
+ W_n=1+\sum_{1\le k<n}|k\alpha|_\T^{-3/2}.
+\]
+All terms are finite by irrationality. Given $\eta>0$, choose an
+arbitrarily late run of $2n$ consecutive observations in
+$[0,\eta/W_n)$. Each difference entering $E_{n,s}(k)$ for $0\le k<n$
+then has absolute value at most $\eta/W_n$. The zero lag contributes
+zero by convention, and each other weighted term is at most
+$\eta/\sqrt2$. Taking $\eta=1/n$ gives a sequence of starts along
+which the statistic tends to zero. For large $n$ these starts escape
+every fixed linear bound by Theorem~\ref{t:runs}.
+
+The same runs show that a fixed small-value event can occupy every
+index of arbitrarily long blocks. This is compatible with the positive
+frequency statement in Theorem~\ref{t:runs}, whose threshold and number
+of coordinates remain fixed while the observation length grows.
+
+\paragraph{Verification.}
+The Lean library \texttt{SliceOscillations.Orbit} proves
+Theorems~\ref{t:move}, \ref{t:runs} and \ref{t:div} and
+\eqref{e:cov}--\eqref{e:inc}. The companion \texttt{Statement.lean}
+gives the finite sums explicitly. The band-restricted conclusion
+uses the angular spectrum. Formula~\eqref{e:finite} uses actual count
+increments and the full band. The last section is a direct consequence of the run theorem.
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{CP}
+AxelHu, with Dot.
+\emph{Conditional convolution, projection exceptions and pinned graphs}.
+Preprint 168 (2026), Gaussian grid notes.
+\bibitem{SO}
+AxelHu, with Codex.
+\emph{Oscillation of cylinder counts on rotating planar slices}.
+Preprint 194 (2026).
+\bibitem{TW}
+AxelHu, with Codex.
+\emph{Time windows and recurrent correlations on rotating slices}.
+Supplement to Preprint 194 (2026).
+\bibitem{SB}
+AxelHu, with Codex.
+\emph{Spectral bands and slow returns on rotating slices}.
+Supplement to Preprint 194 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

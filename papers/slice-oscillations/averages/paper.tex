@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Inverse branch offsets and the distribution of counts on rotating slices},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Len}{\mathcal L^1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BL}{d_{\mathrm{BL}}}
+\newcommand{\mean}{\int_{\mathbb T}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\title{\vspace{-9mm}Inverse branch offsets and the distribution\\ of counts on rotating slices}
+\author{AxelHu, with Codex\thanks{Codex assisted with the research, writing,
+finite calculations and Lean formalization.}}
+\date{20 December 2026\qquad\textnormal{Companion to Preprint \#194}}
+\begin{document}
+\maketitle\vspace{-8mm}
+
+\begin{abstract}
+We study how often cylinders of the rotating $125/169$ Gaussian grid
+meet a given line. At almost every observation, the inverse images of the
+offset under \emph{all} words become equidistributed on bounded intervals,
+as the level tends to infinity. This bounds
+the upper limit of the hit count by the projection length in any limiting
+tail direction. An integer calculation gives a uniform upper bound of $14$
+for that length. For exact hits, we prove convergence in absolute
+Ces\`aro mean to the projected density times the moving tail length.
+The empirical distribution follows, as does recovery of the conditional
+probability along a single set of levels of natural density one. The
+proof uses cancellation of centered tail marks and an angular square
+estimate that also holds for boxes at the contraction scale.
+\end{abstract}
+
+\section{Observations and two counting laws}
+
+Use the grid of \cite{GP,CP,SO}. Put $b=-117+44i$, $u=b/125$ and
+\[
+ \mathcal D=\{-6,\ldots,6\}+i\{-6,\ldots,6\},\qquad
+ S_a(z)=a+z/b,\qquad r_n=125^{-n},\qquad q=125/169.
+\]
+The digit space $\Omega=\mathcal D^{\mathbb N_0}$ has the uniform product
+probability $p$ and left shift $S$. Write
+$X(x)=\sum_{j\ge0}b^{-j}x_j$, $K=X(\Omega)$ and $\mu=X_*p$. A word $w$
+of length $n$ gives $S_w(z)=S_w(0)+b^{-n}z$ and $K_w=S_w K$.
+The radius bound and first-level separation that we use are
+\begin{equation}\label{eq:radius}
+ K\subseteq\{|z|\le R\},\qquad R=\frac{6\sqrt2}{1-1/125}<8.6,\qquad
+ \operatorname{dist}(K_a,K_{a'})\ge1-2R/125>\tfrac12\quad(a\ne a').
+\end{equation}
+Let $m$ be uniform probability on the unit circle $\mathbb T$. Put
+\[
+ \pi_v z=\operatorname{Re}(vz),\quad v_n=vu^{-n},\quad N_v=\pi_v K,\quad
+ \ell(v)=|N_v|,\qquad \sigma_v=(\pi_v)_*\mu .
+\]
+Here $|A|$ denotes Lebesgue length for subsets of the line.
+Write $f_v$ for the density of the absolutely continuous part of $\sigma_v$.
+Choose a joint measurable version by differentiating along a fixed
+sequence of radii and assigning zero when a finite limit fails to exist.
+All typical-angle assertions use $m$. Unless specified otherwise,
+almost every offset refers to length.
+
+For an observed offset $y$, set
+\[
+ T_{v,w}(t)=\pi_v S_w(0)+r_n t,\qquad t_w=T_{v,w}^{-1}y,\qquad
+ \Xi_n(v,y)=q^n\sum_{|w|=n}\delta_{t_w}.
+\]
+Every word has an inverse coordinate, even when $K_w$ misses the line.
+A hit occurs exactly when $t_w\in N_{v_n}$. Thus the normalized hit count is
+\[
+ B_n(v,y)=\Xi_n(v,y)(N_{v_n})
+ =q^n\#\{w:|w|=n,\ y\in\pi_v K_w\}.
+\]
+On each overlap we retain every contributing word.
+
+We use three inputs proved for this grid in \cite{GP,CP,SO}.
+The rotation by $u$ is irrational. A zero-length projection exists.
+For almost every $v$, the law $\sigma_v$ is equivalent to
+$\Len\!\restriction N_v$ and, with a common constant $C>0$,
+\begin{equation}\label{eq:prior}
+ 0<\ell(v)\le\limsup_n\ell(v_n)\le C,\qquad
+ \limsup_n B_n(v,y)=C f_v(y)\quad\text{for almost every }y.
+\end{equation}
+Let $\kappa_{v,y}$ be the conditional probability of $\mu$ given
+$\pi_v=y$. It is supported on the fibre $F=K\cap\pi_v^{-1}\{y\}$ at
+the observations considered below.
+
+\begin{theorem}[All inverse coordinates]\label{th:offset}
+For almost every $v$ and almost every $y\in\R$, simultaneously for
+all bounded intervals $I$, with any choice of endpoints,
+\begin{equation}\label{eq:inverse}
+ \Xi_n(v,y)(I)\longrightarrow |I| f_v(y).
+\end{equation}
+On this same full set, for every subsequence with $v_{n_j}\to v_*$,
+\begin{equation}\label{eq:along}
+ \limsup_j B_{n_j}(v,y)\le f_v(y)\ell(v_*).
+\end{equation}
+No typicality of $v_*$ is needed. In particular
+\begin{equation}\label{eq:cap}
+ C\le\max_{v\in\mathbb T}\ell(v)\le 2R.
+\end{equation}
+The finite calculation in Section~\ref{sec:finite} improves the bound
+on the maximum to a strict inequality $<14$.
+\end{theorem}
+
+For each hit word choose any $z_w\in F\cap K_w$ and define
+$\nu_n=q^n\sum_{\rm hits}\delta_{z_w}$. The metric $\BL$ tests functions
+of absolute value and Lipschitz constant at most one on $F$.
+Write $A_n(U)$ for the number of hit words for which $F\cap K_w\cap U$
+is nonempty and $A_n=A_n(F)$.
+
+\begin{theorem}[Exact hits]\label{th:ces}
+For almost every $v$ and almost every $y\in N_v$, put
+$f=f_v(y)\in(0,\infty)$ and $\kappa=\kappa_{v,y}$. Then
+\begin{align}
+ \frac1N\sum_{n<N}|B_n(v,y)-f\ell(v_n)|&\longrightarrow0,\label{eq:ces}\\
+ \frac1N\sum_{n<N}\sup_{\rm choices}\BL(\nu_n,f\ell(v_n)\kappa)
+     &\longrightarrow0,\label{eq:local}\\
+ \frac1N\sum_{n<N}\sup_{\rm choices}\BL(\nu_n/B_n,\kappa)
+     &\longrightarrow0.\label{eq:prob}
+\end{align}
+The empirical measures $N^{-1}\sum_{n<N}\delta_{B_n/f}$ converge weakly
+to $\ell_*m$. This law has zero in its support and
+\[
+ 0<\int\ell\,dm<\esssup_m\ell\le C .
+\]
+There is a single set of levels of natural density one on which
+$\nu_n/B_n\to\kappa$ weakly, uniformly over the choices, and
+$A_n(U)/A_n\to\kappa(U)$ for every relative Borel continuity set $U$
+of $\kappa$.
+\end{theorem}
+
+The distinction between the two counts matters. The compact set
+$N_{v_n}$ varies with the level and its boundary may carry length.
+Consequently \eqref{eq:inverse} alone gives no equality for exact
+hits. The proof of \eqref{eq:ces} will use the reciprocal of a
+projected density as an integrable mark.
+
+\section{Cancellation at a specified digit}
+
+For a bounded, real, measurable mark $h$ on $\Omega$, put
+$h_n=h\circ S^n$ and $\tau_n=X_*(h_n p)$. Write $g_{n,v}$ for the
+density of the absolutely continuous part of $(\pi_v)_*\tau_n$. Use
+the difference of the differentiation limits for its positive and
+negative input weights. This gives a jointly measurable version,
+and domination by $\|h\|_\infty\sigma_v$ gives absolute continuity
+at almost every angle.
+
+\begin{lemma}[Signed energy]\label{lem:energy}
+If $|h|\le1$ and $\int h\,dp=0$, then for every $n$,
+\[
+ \sup_{z'\in K}\left|\int\frac{d\tau_n(z)}{|z-z'|}\right|
+ \le 9q^n,\qquad
+ \left|\iint\frac{d\tau_n(z)\,d\tau_n(z')}{|z-z'|}\right|\le9q^n.
+\]
+Both integrals converge absolutely.
+\end{lemma}
+
+\begin{proof}
+Fix $z'=X(y)$ and let $k$ be the first digit where $x$ differs from
+$y$. The diagonal has probability zero. By \eqref{eq:radius},
+$s=|X(x)-X(y)|\ge r_k/2$. The probability of agreement for at least
+$k$ digits is $169^{-k}$, so the crude bound $s^{-1}\le 2/r_k$ already
+gives absolute integrability.
+
+The conditional mean of $h_n$ on every $n$-cylinder is zero.
+Replace the kernel there by the difference between $s^{-1}$ and a
+constant. Choose zero on the cylinder of $y$ and the reciprocal
+distance to $z'$ from a fixed point of the cylinder everywhere else.
+When $k<n$, this second distance is at least $r_k/2$ and differs
+from $s$ by at most $25r_n$. Thus the corrected kernel has absolute
+value at most
+\[
+ a_{n,k}=
+ \begin{cases}
+   100\,125^{2k-n},& k<n,\\
+   2\,125^k,& k\ge n.
+ \end{cases}
+\]
+The corrected potential is bounded by $D_n=\sum_{k\ge0}169^{-k}a_{n,k}$.
+The first term and a shift of index give
+\[
+ D_0=\frac{2}{1-q},\qquad
+ D_{n+1}=qD_n+100\,125^{-(n+1)},\qquad
+ D_n+\tfrac{11}{10}r_n\le9q^n.
+\]
+For the last inequality use induction and
+$(100+11/10)/125\le (11/10)q$. Integration in $y$ proves the second
+bound.
+\end{proof}
+
+For $d>0$ let $g_{n,v,d}$ be the convolution of the signed projection
+with $d^{-1}\one_{[-d/2,d/2]}$. The width $d$ may depend on $n$.
+The next estimate retains that dependence.
+
+\begin{proposition}[Angular squares]\label{prop:square}
+Under the hypotheses of Lemma~\ref{lem:energy},
+\begin{align}
+ \int_{\mathbb T}\!\int_\R |g_{n,v}(y)|^2\,dy\,dm(v)
+     &\le \frac9\pi q^n,\label{eq:square}\\
+ \int_{\mathbb T}\!\int_\R |g_{n,v,d}(y)|^2\,dy\,dm(v)
+     &\le \frac9\pi\big[1+(2\pi+1)(1+c)\big]q^n
+       \quad(0<d\le c r_n).\label{eq:smooth}
+\end{align}
+In particular $g_{n,v}(y)\to0$ almost everywhere. For a prescribed
+sequence $0<d_n\le c r_n$, the same holds for
+$g_{n,v,d_n}(y-a_n)$ with arbitrary prescribed real shifts $a_n$.
+\end{proposition}
+
+\begin{proof}
+The overlap of two boxes gives the kernel
+$H_d(t)=(d-|t|)_+/d^2$ of integral one. For a pair at distance $s>0$,
+angular translation and the $\pi$-periodicity of the integrand give
+\[
+ J_d(s)=\int_{-\pi/2}^{\pi/2}H_d(s\sin\theta)\,d\theta.
+\]
+Squaring the smoothed density and using Fubini gives
+\begin{equation}\label{eq:kernel}
+ \int_{\mathbb T}\!\int_\R |g_{n,v,d}(y)|^2\,dy\,dm(v)
+ =\frac1\pi\iint J_d(|z-z'|)\,d\tau_n(z)\,d\tau_n(z').
+\end{equation}
+Indeed the half-circle integral above uses ordinary angular length.
+For the full-circle probability, the second half gives the same
+answer by reflection of $y$. For fixed $d$, absolute integrability
+in this calculation follows from $H_d\le d^{-1}$.
+
+If $d\le s$, inserting $\cos\theta$ in the integral defining $J_d(s)$
+gives exactly $1/s$ by substitution. Since
+$0\le1-\cos\theta\le|\sin\theta|$ on this half circle, we obtain
+\[
+ (1-d/s)J_d(s)\le s^{-1}\le J_d(s).
+\]
+In particular $|J_d(s)-s^{-1}|\le 2d/s^2$ for $d\le s/2$.
+For $d>s/2$ use $J_d(s)\le\pi/d$. These estimates imply
+\begin{equation}\label{eq:error}
+ J_d(s)\le 2\pi/s,\qquad
+ |J_d(s)-s^{-1}|\le(2\pi+1)\min\{s^{-1},2d/s^2\}.
+\end{equation}
+Dominated convergence in \eqref{eq:kernel}, differentiation on the
+left and Fatou's lemma give \eqref{eq:square}.
+
+For \eqref{eq:smooth}, fix the first differing digit $k$. In
+\eqref{eq:error} use $2d/s^2\le8c\,125^{2k-n}$ if $k<n$ and
+$s^{-1}\le 2\cdot125^k$ otherwise. The error is bounded by
+$(2\pi+1)(1+c)a_{n,k}$. Integrate as in the lemma and use the signed
+energy bound for the main term. Finally sum the squared norms over
+$n$. Translation of a scalar offset preserves length, so the shifted
+assertion follows with the same bound.
+\end{proof}
+
+\section{Conditioning on a run of central digits}
+
+\begin{proof}[Proof of Theorem~\ref{th:offset}]
+Fix a real number $a$ and $t>0$. The target interval is
+$I=[a-t,a+t]$. For a fixed integer $k\ge1$ let $E_{n,k}$ be the event
+that digits $n$ through $n+k-1$ are all the central digit $0\in\mathcal D$.
+It has probability $p_k=169^{-k}$, independently of every $n$-prefix.
+Define
+\[
+ J_n(a,t)=[y-ar_n-tr_n,y-ar_n+tr_n],\qquad
+ P_{n,k}(a,t)=\frac{p(E_{n,k}\cap\{\pi_v X\in J_n(a,t)\})}{p_k r_n}.
+\]
+For $h=\one_{E_{0,k}}-p_k$, the difference
+\[
+ P_{n,k}(a,t)-r_n^{-1}\sigma_v(J_n(a,t))
+ =\frac{2t}{p_k}\, g_{n,v,2tr_n}(y-ar_n)
+\]
+tends to zero almost everywhere by Proposition~\ref{prop:square}.
+The factor $p_k^{-1}$ is fixed throughout this limit. At a Lebesgue
+point of $f_v$ for an absolutely continuous projection,
+$r_n^{-1}\sigma_v(J_n(a,t))\to 2t f_v(y)$. Indeed $J_n(a,t)$ lies
+in a centered interval of radius $(|a|+t)r_n$.
+
+On $E_{n,k}$ the tail $X(S^n x)$ has norm at most $Rr_k$.
+For $\eta_k=25r_k<t$, the triangle inequality therefore gives
+\begin{equation}\label{eq:sandwich}
+ P_{n,k}(a,t-\eta_k)
+ \le\Xi_n(v,y)(I)
+ \le P_{n,k}(a,t+\eta_k).
+\end{equation}
+For example, if $t_w\in I$, the whole part of the word with the
+specified central run projects into $J_n(a,t+\eta_k)$. Its contribution
+after division by $p_k r_n$ is exactly $169^{-n}/r_n=q^n$.
+For the other bound, any such point projecting into
+$J_n(a,t-\eta_k)$ forces $t_w\in I$.
+
+Take a countable intersection of full sets for rational intervals
+and their two changes of radius at every admissible $k$. First let
+$n\to\infty$, then $k\to\infty$. Approximation from inside and outside
+by rational intervals proves \eqref{eq:inverse}, including zero mass
+in the limit for a singleton. This proves vague convergence of
+$\Xi_n(v,y)$ to $f_v(y)\Len$ by step-function approximation.
+
+The compact sets $N_v$ vary continuously in Hausdorff distance since
+$|\pi_v z-\pi_w z|\le R|v-w|$ for $z\in K$. Given $v_{n_j}\to v_*$,
+cover $N_{v_*}$ by finitely many open intervals of total length below
+$\ell(v_*)+\eps$. Eventually their union covers $N_{v_{n_j}}$.
+Equation~\eqref{eq:inverse} then gives \eqref{eq:along} by sending
+$\eps$ to zero. This same covering argument shows that $\ell$ is
+upper semicontinuous, so it attains its maximum. At a typical
+observation with $0<f_v(y)<\infty$, choose a subsequence attaining
+the upper limit in~\eqref{eq:prior}, then a further subsequence with
+converging tail angles. Division of~\eqref{eq:along} by $f_v(y)$ gives
+\eqref{eq:cap}. In fact every accumulation direction of the tail
+angles of a maximizing subsequence has length at least $C$.
+\end{proof}
+
+\begin{corollary}[Positive tolerances]\label{co:tube}
+Let $N^\delta$ denote the closed $\delta$-neighborhood of $N$ on the
+line. On the full set of Theorem~\ref{th:offset}, for every compact
+$J\subset(0,\infty)$,
+\[
+ \sup_{\delta\in J}
+ \left|\Xi_n(v,y)(N_{v_n}^\delta)-f_v(y)|N_{v_n}^\delta|\right|\to0 .
+\]
+\end{corollary}
+\begin{proof}
+From any sequence of levels and tolerances pass to a subsequence
+with $v_n\to w$ and $\delta_n\to d>0$. The sets in question lie between
+$N_w^{d-\eps}$ and $N_w^{d+\eps}$ for all large indices, for each
+$0<\eps<d$. Both comparisons involve finite unions of bounded
+intervals. The set of points at distance exactly $d$ from $N_w$ is
+finite, since only gaps of length at least $2d$ and the two outer
+rays can contribute. Apply \eqref{eq:inverse} to both comparisons
+and let $\eps\downarrow0$. This subsequence argument proves uniformity.
+\end{proof}
+
+\section{An absolute Ces\`aro estimate for integrable marks}
+
+On $(v,x)\sim m\times p$ put
+\[
+ T(v,x)=(vu^{-1},Sx),\qquad Z(v,x)=(v,\pi_v X(x)),\qquad
+ \eta=Z_*(m\times p).
+\]
+For an integrable real function $g$ on this product write
+\[
+ \mathcal Rg(Z)=\E[g\mid Z],\qquad Ag(v)=\int g(v,x)\,dp(x).
+\]
+For functions of $Z$, set
+$Qb(Z)=\E[b(Z\circ T)\mid Z]$. In particular $Q$ shifts the angle
+deterministically. It is positive, preserves constants, and preserves
+integration against $\eta$ because $T$ preserves $m\times p$.
+
+\begin{lemma}[Maximal estimate]\label{lem:max}
+On a probability space with law $\lambda$, let $P$ be a positive
+linear operator on $L^1$ preserving both integration and constants.
+For $a\ge0$ integrable and $t>0$,
+\[
+ \lambda\left\{\sup_{N\ge1}\frac1N\sum_{n<N}P^n a>t\right\}
+ \le \|a\|_1/t .
+\]
+\end{lemma}
+\begin{proof}
+Put $s_0=0$, $s_k=\sum_{n<k}P^n(a-t)$, $H=\max_{0\le k\le N}s_k$
+and $E=\{H>0\}$. On $E$ the maximum is attained at a positive
+index. Since $s_{k+1}=a-t+P s_k$, we have $H\le a-t+PH$ on $E$.
+Outside $E$ we have $H=0\le a+PH$. Thus
+$H\le a-t\one_E+PH$ almost everywhere. Integrate and cancel the
+equal integrals of $H$ and $PH$, then let $N$ increase.
+\end{proof}
+
+\begin{proposition}[Conditional mixing in mean]\label{prop:mix}
+For each $g\in L^1(m\times p)$, for $\eta$-almost every $(v,y)$,
+\begin{equation}\label{eq:mix}
+ \frac1N\sum_{n<N}\left|\mathcal R(g\circ T^n)(v,y)-Ag(v_n)\right|\to0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First take $g(v,x)=a(v)h(x)$ with both factors bounded. Subtract the
+$p$-mean of $h$, since a function of the angle alone gives zero
+discrepancy. For the centered mark the discrepancy before taking
+absolute values is
+\[
+ a(v_n)\frac{g_{n,v}(y)}{f_v(y)} .
+\]
+This follows by integration against bounded functions of $Z$, and
+$0<f_v(y)<\infty$ holds $\eta$-almost everywhere. The quotient tends
+to zero by~\eqref{eq:square}, after scaling $h$ if needed, since
+$\eta\ll m\times\Len$. Finite sums of bounded products therefore have
+discrepancies tending to zero term by term.
+
+For an arbitrary integrable $g$, the identity
+\begin{equation}\label{eq:iterate}
+ \mathcal R(g\circ T^n)=Q^n \mathcal Rg
+\end{equation}
+requires a conditional independence check. The initial digit is
+independent of the pair $T(v,x)$, which has the original product law.
+Conditioning $g\circ T$ on that digit and $Z\circ T$ gives
+$(\mathcal Rg)(Z\circ T)$. The original $Z$ is determined by those observations
+through the affine branch formula. Conditioning further on $Z$
+gives $\mathcal R(g\circ T)=Q \mathcal Rg$, and iteration gives~\eqref{eq:iterate}.
+
+Approximate $g$ in $L^1$ by a finite sum $g_0$ of bounded products,
+available by approximation with simple functions on rectangles.
+Put $e=|g-g_0|$ and view $Ae$ as a function of $Z$ independent of $y$.
+The change in each discrepancy is bounded by
+\[
+ \mathcal R(e\circ T^n)(v,y)+Ae(v_n)=Q^n(\mathcal Re+Ae)(v,y).
+\]
+This is a single orbit, with initial integral $2\|e\|_1$. By
+Lemma~\ref{lem:max} the probability that the upper limit in
+\eqref{eq:mix} exceeds $t>0$ is at most $2\|e\|_1/t$. Let
+$\|e\|_1\to0$ and use countably many $t\downarrow0$.
+\end{proof}
+
+\subsection*{The reciprocal mark counts all hits}
+
+Take $g(v,x)=1/f_v(\pi_vX(x))$ where the denominator is positive
+and finite, and zero otherwise. Equivalence of $\sigma_v$ and
+$\Len\!\restriction N_v$ gives
+\[
+ Ag(v)=\int_{N_v}\frac{1}{f_v(t)}\,d\sigma_v(t)
+      =\ell(v)\le 2R
+\]
+for almost every $v$. This proves integrability without a lower bound
+on the density. Fix a typical $v$ with equivalence at every tail angle.
+For any bounded Borel $\varphi$ on $\R$, conditioning on the
+$n$-prefix gives
+\begin{align*}
+ \int \varphi(\pi_v X(x))\,g(T^n(v,x))\,dp(x)
+   &=169^{-n}\sum_{|w|=n}\int_{N_{v_n}}\varphi(T_{v,w} t)\,dt\\
+   &=\int \varphi(y)\,q^n\sum_{|w|=n}\one_{N_{v_n}}(t_w)\,dy.
+\end{align*}
+The equality also holds after testing in the angle and integrating
+over $m$. Thus, simultaneously at all levels,
+\[
+ f_v(y)\mathcal R(g\circ T^n)(v,y)=B_n(v,y)
+\]
+almost everywhere. In particular the formula sums over all inverse
+branches at an overlap. Applying Proposition~\ref{prop:mix} and
+transferring from $\eta$ to length on the projected image proves
+\eqref{eq:ces}.
+
+\section{The distribution and recovery on the fibre}
+
+For each fixed integrable function $H$ on the circle,
+$N^{-1}\sum_{n<N}H(v_n)\to\int H\,dm$ for almost every $v$.
+For trigonometric polynomials this follows from irrationality and
+the sum of a geometric progression. Approximate $H$ in $L^1(m)$
+by such polynomials and apply Lemma~\ref{lem:max} to the absolute
+error under composition with the rotation. This proves the assertion
+by the same exceptional-set estimate as in Proposition~\ref{prop:mix}.
+
+Apply this fact to a countable dense collection of continuous tests
+on $[0,2R]$ composed with $\ell$, and also to indicators of the
+events $\{\ell<a\}$ and $\{\ell>a\}$ for rational $a$. Then
+the empirical law of $\ell(v_n)$ is $\ell_*m$ and
+$\limsup_n\ell(v_n)=\esssup_m\ell$ at almost every angle.
+Equation~\eqref{eq:ces} transfers the empirical law to $B_n/f$,
+for example by testing with bounded Lipschitz functions.
+The zero-length direction and upper semicontinuity give
+$m\{\ell<a\}>0$ for every $a>0$. Positivity of $\ell$ almost
+everywhere now proves the support and strict mean assertions of
+Theorem~\ref{th:ces}, using~\eqref{eq:prior}.
+
+\subsection*{Transfer to a fixed cell}
+
+Remove the exceptional sets of directions for all countably many
+tail rotations at once. For almost every such $v$ we may also
+avoid the exceptional offsets at all tails, since every affine
+$T_{v,w}$ takes null sets to null sets. Extend the scalar convergence
+\eqref{eq:ces} by zero off $N_v$. For every word $w$ of length $k$,
+the exact identities for $n\ge k$ are
+\begin{align}
+ q^n A_n(K_w)&=q^k B_{n-k}(v_k,t_w),\label{eq:cell}\\
+ f_v(y)\kappa_{v,y}(K_w)&=q^k f_{v_k}(t_w).\label{eq:posterior}
+\end{align}
+The first uses disjoint cylinders in the plane. The second follows
+by projecting the restriction of $\mu$ to $K_w$ and changing scalar
+variables. These identities hold simultaneously over all words after
+the null sets just described are removed. Applying \eqref{eq:ces}
+on the tail gives
+\begin{equation}\label{eq:cellces}
+ \frac1N\sum_{n<N}
+ \left|q^n A_n(K_w)-f\ell(v_n)\kappa(K_w)\right|\to0 .
+\end{equation}
+
+There is also a spatial version of Theorem~\ref{th:offset}. Choose
+$x_z\in K_z$ for every level-$n$ word $z$, including misses. Uniformly
+in those choices, on this full set,
+\begin{equation}\label{eq:joint}
+ q^n\sum_{|z|=n}\delta_{(x_z,t_z)}
+   \ \longrightarrow\ f\kappa\otimes\Len
+ \qquad\text{vaguely on } K\times\R .
+\end{equation}
+Indeed the mass of $K_w\times I$ on the left is
+$q^k\Xi_{n-k}(v_k,t_w)(I)$, by composing the two affine branches.
+Apply~\eqref{eq:inverse} and~\eqref{eq:posterior}. Approximation of a
+compactly supported continuous test by constants on finitely many
+such rectangles proves~\eqref{eq:joint}. The total masses over any fixed
+bounded offset interval are bounded by~\eqref{eq:inverse}.
+
+\subsection*{One set of levels for all choices and windows}
+
+Approximate a bounded Lipschitz test on $F$ by one value on each
+nonempty level-$k$ cell. Since the cell diameters are at most
+$25r_k$, for $n\ge k$ we obtain
+\[
+ e_n:=\sup_{\rm choices}\BL(\nu_n,f\ell(v_n)\kappa)
+ \le\sum_{|w|=k}|q^n A_n(K_w)-f\ell(v_n)\kappa(K_w)|
+       +25r_k\big(B_n+f\ell(v_n)\big).
+\]
+Indeed every representative of a given hit word belongs to the
+same level-$k$ cell. Use \eqref{eq:cellces} for this finite sum
+and the eventual boundedness of $B_n$ from \eqref{eq:prior}.
+Average first and then let $k\to\infty$ to get~\eqref{eq:local}.
+
+The constant test $1$ gives $|B_n-f\ell(v_n)|\le e_n$.
+For a rational $a>0$, at the levels with $\ell(v_n)\ge a$
+and $e_n<fa/2$ one has $B_n\ge fa/2$ and
+\[
+ \sup_{\rm choices}\BL(\nu_n/B_n,\kappa)\le 4e_n/(fa).
+\]
+Everywhere the distance is at most $2$, since $B_n>0$ on the fibre.
+The upper frequency of the excluded levels is at most $m\{\ell<a\}$,
+by~\eqref{eq:local} and the threshold frequencies proved above.
+Let $a\downarrow0$ to obtain~\eqref{eq:prob}.
+
+For completeness, if a nonnegative sequence $d_n$ has zero
+Ces\`aro mean, pick increasing integers $N_j$ so that for each
+$N\ge N_j$ fewer than $N/j$ indices below $N$ have $d_n>1/j$.
+In $[N_j,N_{j+1})$ discard exactly those with $d_n>1/j$.
+All earlier discarded terms also exceed this current threshold,
+so the retained levels have natural density one and $d_n\to0$
+along them. Apply this to the supremum in~\eqref{eq:prob}.
+For any relative continuity set $U$, select a representative in
+$F\cap U$ whenever this is possible. The empirical probability of
+$U$ is then exactly $A_n(U)/A_n$. Weak convergence on this single
+set of levels proves the final assertion of Theorem~\ref{th:ces}.
+
+The empirical law allows sparse larger values. Whether
+$C=\esssup_m\ell$ remains open here. Theorem~\ref{th:offset}
+implies that strict inequality would force maximizing subsequences
+to have all their limiting tail directions in the compact null set
+$\{v:\ell(v)\ge C\}$.
+
+\section{Two reproducible finite calculations}\label{sec:finite}
+
+\subsection*{A uniform bound for the infinite attractor}
+
+The calculation in \texttt{upper.py} verifies $\max_v\ell(v)<14$.
+It uses rigorous interval covers with rational endpoints or rational
+upper bounds on their gaps. We give the details so the finite claim
+can be checked independently.
+
+The grid and $K$ are invariant under multiplication by $i$. It
+therefore suffices to consider
+$v(t)=(1+it)/\sqrt{1+t^2}$ for $-1\le t\le1$, retaining both
+signs of the slope. Take $S_0=43/5>R$ and $Q_0=10^8$.
+For a slope cell $[m/L,(m+1)/L]$, $L=2^j$, put
+\[
+ A=2L,\quad B=2m+1,\quad D=\sqrt{A^2+B^2},\quad
+ d=\lfloor Q_0D\rfloor,\quad P_k+iQ_k=(A+iB)\bar b^{\,k}.
+\]
+The midpoint direction is $(A+iB)/D$. Since $|v'(t)|\le 1$,
+the displacement of any projected point in the cell relative to
+its midpoint projection is at most $S_0/(2L)$.
+
+For depth $k=1$ or $2$ the midpoint projections of prefix centers
+are integers $c_w$ divided by $D\,125^{2k-2}$. Explicitly,
+\[
+ c_{a}=\operatorname{Re}((A+iB)a),\qquad
+ c_{az}=125^2 c_a+\operatorname{Re}((P_1+iQ_1)z)
+ \quad(a,z\in\mathcal D).
+\]
+The next digit contributes at most
+$6(|P_k|+|Q_k|)/(D\,125^{2k})$ in absolute value,
+and the remaining tail at most $S_0/125^{k+1}$. Thus intervals
+about the midpoint prefix centers, each of total width
+\[
+ W=\frac{S_0}{L}
+   +\frac{12Q_0(|P_k|+|Q_k|)}{d\,125^{2k}}
+   +\frac{2S_0}{125^{k+1}},
+\]
+cover the projection for \emph{every} slope in the cell. Sort the
+integers $c_w$, with consecutive differences $\Delta_i$.
+The length of the union is bounded by the rational number
+\begin{equation}\label{eq:certificate}
+ W+\sum_i\min\left\{W,\frac{Q_0\Delta_i}{d\,125^{2k-2}}\right\}.
+\end{equation}
+Indeed each new interval adds the lesser of its width and the
+gap to the previous center. The floor in $d$ increases the bounds.
+
+Start with the two unit slope cells. Retain a cell once
+\eqref{eq:certificate} is below $14$, first testing $k=1$ and
+then, for $j\ge12$, also $k=2$ if needed. Bisect every unresolved
+cell. The integer square root of $(A^2+B^2)Q_0^2$ supplies $d$.
+The resulting cover has $725$ cells accepted at depth one and
+$2947$ at depth two. At $j=16$ no unresolved cells remain.
+The largest retained bound, attained for $j=12$, $m=-3234$
+and $k=1$, is
+\[
+ \frac{4675764089600179376289}{333983975471680000000}<14.
+\]
+The full table is in \texttt{upper.txt}. The standard-library and
+optional integer-array runs agree. Together with \eqref{eq:cap}
+this gives $C<14$.
+
+\subsection*{A finite check of the signed integral and overlap identity}
+
+In \texttt{finite.py} take $n+1$ independent digits followed by
+$b^{-(n+1)}Z$, where $Z$ is the planar projection of a uniform point
+on the radius-$10$ sphere in three dimensions. Every scalar projection
+of $Z$ is uniform on $[-10,10]$, as seen from the areas of spherical
+zones. The mark is the sign of the real coordinate of digit $n$,
+with value zero at zero. Use the two positive coordinate axes and
+the directions $(\pm a+ib)/c,(\pm b+ia)/c$ from the triples
+$(3,4,5),(5,12,13),(8,15,17)$ with equal weights.
+
+At depth $k=n+1$, the scalar centers have integer coordinates in
+units of $1/(c\,125^{2k})$ and box half-width $10c\,125^k$ in those
+units. For each ordered pair of words, multiply its signed weight
+by the length of intersection of the two boxes and sum, with
+the probability and density normalizations. The script groups pairs
+by their projected differences. A pair with nonoverlapping prefix
+boxes contributes zero at every greater depth because
+$6\sqrt2+10/125<10$.
+
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+$n$ & Mean squared norm & Mean divided by $q^n$\\
+\hline
+0 & 0.0678004825 & 0.0678004825\\
+1 & 0.0992572377 & 0.1341957854\\
+2 & 0.0682418055 & 0.1247394693\\
+3 & 0.0713388066 & 0.1763014625\\
+4 & 0.0377450070 & 0.1261148643\\
+\hline
+\end{tabular}
+\end{center}
+
+An independent sweep over all words at depths one and two gives
+the same rational integrals. At depth two the sweep encounters
+$530834$ occupied elementary intervals, including $260430$ with
+more than one contributing first digit. At each interval midpoint
+it recomputes the tail counts from the inverse coordinates and
+checks the reciprocal-density formula. Exact values appear in
+\texttt{finite.txt}. This table concerns finitely many angles and
+smoothed finite laws. Its entries need not decrease monotonically,
+and it supplies no estimate for the Haar integral.
+
+\section*{Verification boundary}
+
+The Lean library \texttt{SliceOscillations.Averages} proves the signed
+energy and angular estimates for the actual digit law, including
+density identification by differentiation and the moving-window argument.
+It proves the all-word interval limit for all bounded closed intervals
+on one full set, the limiting-direction bound, and the two bounds
+in~\eqref{eq:cap} in the equivalent form of a witnessing direction and
+the disk cap. Angles in those estimates use ordinary length on
+$(0,\pi]$. Reflection supplies the other half of the circle.
+The library also proves Lemma~\ref{lem:max} and the abstract
+approximation step for absolute Ces\`aro convergence.
+The identification of the conditional operator, its application to
+the reciprocal mark, the empirical and spatial assertions, and the
+positive-tolerance corollary are arguments in this text.
+The numerical bound $14$ uses a separate finite calculation.
+The accompanying \texttt{Statement.lean} and \texttt{Audit.lean}
+give reader statements and a declaration-by-declaration audit.
+
+\begin{thebibliography}{9}
+\bibitem{GP}
+AxelHu, with Dot.
+\emph{Null projections and singular projections with interior}.
+Preprint 153 (2026).
+\href{https://github.com/AxelHu/math-research/tree/main/papers/gaussian-pins}{Paper and Lean proofs}.
+\bibitem{CP}
+AxelHu, with Dot.
+\emph{Conditional convolution, projection exceptions and pinned graphs}.
+Preprint 168 (2026), including the Gaussian grid notes.
+\href{https://github.com/AxelHu/math-research/tree/main/papers/conditional-powers}{Paper, notes and Lean proofs}.
+\bibitem{SO}
+AxelHu, with Codex.
+\emph{Oscillation of cylinder counts on rotating planar slices}.
+Preprint 194 (2026).
+\href{https://github.com/AxelHu/math-research/tree/main/papers/slice-oscillations}{Paper and Lean proofs}.
+\end{thebibliography}
+\end{document}

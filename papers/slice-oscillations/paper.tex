@@ -1,0 +1,588 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Oscillation of cylinder counts on rotating planar slices},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\dim_{\mathrm H}}
+\newcommand{\Len}{\mathcal L^1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-8mm}Oscillation of cylinder counts\\ on rotating planar slices}
+\author{AxelHu, with Codex\thanks{Codex assisted with the research,
+writing and Lean formalization.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#194}}
+\begin{document}
+\maketitle\vspace{-7mm}
+
+\begin{abstract}
+How many level-$n$ cylinders meet a line? For a separated planar grid
+with $169$ similarities of ratio $1/125$ and a common irrational rotation,
+we prove that the count divided by $(169/125)^n$ has lower limit zero
+for every direction and almost every offset. At typical directions the
+upper limit is a single positive constant times the projected density.
+Along any subsequence attaining this upper limit, the local counts
+recover the conditional probability on all its continuity sets
+simultaneously. This includes all finite unions of cylinders.
+Every nonempty relatively open part of a typical slice has dimension
+$\log 169/\log 125-1$, yet the Hausdorff measure in that dimension
+vanishes. An estimate for closed windows in the source gives the common
+constant and controls the boundary of every local window.
+\end{abstract}
+
+\section{A count with two different limits}
+
+Let $b=-117+44i$ and $u=b/125$. For
+$a\in\{-6,\ldots,6\}+i\{-6,\ldots,6\}$ take the similarity
+$S_a(z)=a+z/b$. Write $K$ for the attractor and $\mu$ for the law of
+the point coded by independent uniform digits. A word $w$ gives
+the cylinder $K_w=S_wK$, with maps composed in address order. Put
+\[
+ d=\frac{\log169}{\log125},\qquad s=d-1,\qquad
+ \rho=125^s=\frac{169}{125},\qquad r_n=125^{-n}.
+\]
+For a unit complex number $v$ write
+\[
+ \pi_v z=\operatorname{Re}(vz),\qquad N_v=\pi_v K,\qquad
+ \sigma_v=(\pi_v)_*\mu,\qquad S(v,y)=K\cap\pi_v^{-1}\{y\}.
+\]
+Write $|A|$ for Lebesgue length. Let $f_v$ be the density of the
+absolutely continuous part of $\sigma_v$ and let $\kappa_{v,y}$ be the
+conditional probability of $\mu$ given $\pi_v=y$. Statements for
+almost every $v=e^{i\theta}$ use Lebesgue measure on real angles.
+For a fixed $v$, almost every $y$ refers to Lebesgue measure on $\R$.
+
+For a window $U\subseteq\C$ define
+\begin{align*}
+ A_n(v,y,U)&=\#\{w: |w|=n,\ K_w\cap S(v,y)\cap U\ne\varnothing\},\\
+ B_n(v,y,U)&=\rho^{-n} A_n(v,y,U),\qquad
+ H(v,y,U)=\limsup_n B_n(v,y,U).
+\end{align*}
+We omit $U$ for the whole plane. Each word counts once, even where
+several projected cylinders overlap. The projected set seen from
+inside a level-$n$ cylinder has direction $v_n=vu^{-n}$. Set
+\[
+ \ell_n(v)=|N_{v_n}|,\qquad L_v=\limsup_n\ell_n(v).
+\]
+
+\begin{theorem}[Total counts]\label{t:total}
+For each $v$, for almost every $y$,
+\begin{equation}\label{eq:all}
+ \liminf_n B_n(v,y)=0,\qquad H(v,y)\le 50 f_v(y)<\infty,\qquad
+ \HH^s(S(v,y))=0 .
+\end{equation}
+There is a constant $0<C\le50$ such that for almost every $v$,
+\begin{equation}\label{eq:top}
+ 0<|N_v|\le L_v\le C,\qquad
+ H(v,y)=C f_v(y)\quad\text{for almost every } y\in\R .
+\end{equation}
+For these directions $\sigma_v$ and $\Len\!\restriction N_v$ are
+equivalent. In particular the upper limit is strictly positive for
+almost every $y$ in the whole image.
+\end{theorem}
+
+Fix a fibre $S=S(v,y)$. Use the relative closure and interior
+\[
+ F_U=\cl{S\cap U},\qquad G_U=S\setminus\cl{S\cap U^c},\qquad
+ \partial_S U=F_U\setminus G_U.
+\]
+The closures are taken in the plane. Since $S$ is compact, they
+agree with the closures in $S$.
+
+\begin{theorem}[Simultaneous local recovery]\label{t:local}
+For almost every $v$ and almost every $y\in N_v$ write
+$\kappa=\kappa_{v,y}$ and $M=C f_v(y)$. Then $0<M<\infty$,
+$\supp\kappa=S$, and the following assertions hold simultaneously.
+\begin{enumerate}
+\item For every subset $U$ of the plane,
+\begin{equation}\label{eq:bounds}
+ M\kappa(G_U)\le M\kappa(G_{F_U})\le H(v,y,U)\le M\kappa(F_U).
+\end{equation}
+In fact $A_n(v,y,U)=A_n(v,y,F_U)$ for every $n$. In particular
+$H(v,y,U)=M\kappa(U)$ whenever
+$\kappa(\partial_S U)=0$, including any union of cylinders at a fixed level.
+\item There is a strictly increasing sequence $(n_j)$ with
+$B_{n_j}(v,y)\to M$. Along \emph{every} sequence tending to infinity
+with this property, for \emph{all} windows with $\kappa(\partial_S U)=0$,
+\begin{equation}\label{eq:simultaneous}
+ B_{n_j}(v,y,U)\longrightarrow M\kappa(U),\qquad
+ \frac{A_{n_j}(v,y,U)}{A_{n_j}(v,y)}\longrightarrow\kappa(U).
+\end{equation}
+\item Every open $U$ meeting $S$ satisfies
+\[
+ \dd(S\cap U)=s,\qquad
+ \lim_{n\to\infty}n^{-1}\log A_n(v,y,U)=\log\rho .
+\]
+Yet for every $\eps>0$ there is an open $U$ with
+$\kappa(U)<\eps$ meeting \emph{every} cylinder that meets $S$, at
+every level, in a point of $S$. For this $U$ all the local counts
+are the total counts.
+\end{enumerate}
+\end{theorem}
+
+The last assertion explains the boundary condition. A relatively dense
+open set of small conditional mass can capture all the words. Such a
+set is chosen after the fibre. The equalities for continuity sets and
+the inequalities for arbitrary subsets share one exceptional set of
+offsets, removed before any window or subsequence is chosen.
+
+\paragraph{Related work.}
+Kempton \cite[Theorem 2.1]{Kcount} recovers the density of an
+absolutely continuous Bernoulli convolution from a normalized upper
+limit of extendible prefix counts in a fixed $\beta$-expansion system.
+His work on slices \cite{Kslice} relates the disintegration problem to
+Hausdorff measure. Rapaport \cite[Theorem 1]{Rap} gives a density
+criterion for critical Hausdorff measure on typical slices of separated
+self-similar sets. Here the tail projection changes at every level.
+Its length has zero lower limit for every starting direction. Our
+argument identifies a common upper-limit factor across directions and
+controls all local windows by their conditional boundary mass.
+We use the explicit null projection from \cite{GP} and the projection
+and slice conclusions recorded with \cite{CP}.
+
+
+\section{The grid and the observation law}
+
+The following are the inputs concerning this grid.
+We give the details of the passage to the whole projected set, since
+it determines which offsets may be discarded.
+
+\begin{lemma}\label{l:inputs}
+The sets $K_a$ are pairwise disjoint, $\operatorname{diam}K\le25$,
+and every tail of $(v_n)$ is dense in the circle. Some direction
+has a projection of length zero. For almost every $v$,
+$\sigma_v$ is absolutely continuous. For such typical directions and
+$\sigma_v$-almost every $y$, the measure $\kappa_{v,y}$ is exact
+dimensional of dimension $s$ and $\dd S(v,y)=s$.
+\end{lemma}
+
+\begin{proof}
+The digit bound $|a|\le12$ puts $K$ in the disc of radius
+$12/(1-1/125)<25/2$. Distinct first-level pieces lie in disjoint
+discs of radius $12/124$ about distinct Gaussian integers.
+The number $u$ has infinite order. Indeed a root of unity in
+$\mathbb Q(i)$ is a Gaussian integer, whereas $u$ is not.
+Thus the rotation is irrational. The zero-length projection is the
+explicit grid case of \cite{GP}. The assertions on typical projections
+and conditional dimensions are the Gaussian grid specialization of the
+projection and slicing results accompanying \cite{CP}.
+\end{proof}
+
+For a word $w$ of length $n$ set
+\[
+ T_{v,w}(t)=\pi_v(S_w0)+r_n t,\qquad Y_{v,w}=\pi_v K_w .
+\]
+Writing $S_wz=S_w0+b^{-n}z$ gives
+\begin{equation}\label{eq:affine}
+ \pi_v S_w=T_{v,w}\pi_{v_n},\qquad
+ Y_{v,w}=T_{v,w}(N_{v_n}),\qquad
+ (\pi_v)_*(\mu\!\restriction K_w)=169^{-n}(T_{v,w})_*\sigma_{v_n}.
+\end{equation}
+The last identity uses independent uniform digits and separation
+in the source. Several sets $Y_{v,w}$ can contain the same $y$.
+
+\begin{lemma}\label{l:whole}
+For almost every $v$, $\sigma_v$ and $\Len\!\restriction N_v$
+are equivalent. For almost every $y\in N_v$, the conclusions of
+Lemma~\ref{l:inputs} on dimensions hold, $\supp\kappa_{v,y}=S(v,y)$,
+and $\dd(S(v,y)\cap U)=s$ for every open $U$ meeting $S(v,y)$.
+\end{lemma}
+
+\begin{proof}
+For $\delta>0$ consider the set of directions $t$ admitting a compact
+$D$ and an open $V\subseteq\R$ with
+\[
+  \pi_t D\subset V,\qquad \mu(D^c)<\delta,\qquad |V|<\delta .
+\]
+This set is open by compactness. Outside it, every Borel set of full
+$\sigma_t$-measure has length at least $\delta$, by regularity.
+An absolutely continuous $\sigma_v$ lies outside one such open set
+with $\delta=1/m$, $m\ge1$. Indeed, a set of sufficiently small length
+has $\sigma_v$-mass less than $1/2$. Apply recurrence to each
+complement on the circle. For almost every $v$ there is a fixed
+$\delta>0$ and infinitely many $n$ for which every Borel set of full
+$\sigma_{v_n}$-measure has length at least $\delta$.
+
+Take a Borel $\sigma_v$-null set $Z$. For \emph{each} word $w$,
+\eqref{eq:affine} gives $\sigma_{v_n}(T_{v,w}^{-1} Z)=0$.
+For $y\in N_v$ and a recurrent $n$, take any level-$n$ word over $y$.
+Its projected set is contained in
+$I_n(y)=[y-25r_n,y+25r_n]$. Hence
+$T_{v,w}^{-1}(I_n(y)\setminus Z)$ has full $\sigma_{v_n}$-measure.
+It follows that $|I_n(y)\setminus Z|\ge\delta r_n$.
+No point of $N_v\cap Z$ can be a density point of $Z$. This proves
+the reverse absolute continuity.
+
+Use this equivalence at all $v_n$ simultaneously, by discarding a
+countable union of angular null sets. For a word $w$, the Borel set
+$Z_w=\{y:\kappa_{v,y}(K_w)=0\}$ is null for
+$(\pi_v)_*(\mu\!\restriction K_w)$ by disintegration.
+Equation~\eqref{eq:affine} and equivalence at $v_n$ imply
+$|Z_w\cap Y_{v,w}|=0$. Discard these exceptional values for all
+words. Every cylinder meeting the fibre now has positive conditional
+mass, even at overlaps. Their diameters tend to zero, and the conditional
+law is carried by the closed fibre almost surely. This proves the
+support statement. Every open piece meeting the fibre therefore has
+positive conditional mass. Exact dimensionality gives dimension at
+least $s$ for that piece, and the dimension of the fibre gives the
+reverse inequality.
+\end{proof}
+
+\section{The lower limit and the critical measure}
+
+For a fixed $v$ we have the exact first moment
+\begin{equation}\label{eq:first}
+ B_n(v,y)=\rho^{-n}\sum_{|w|=n}\mathbf 1_{Y_{v,w}}(y),\qquad
+ \int_{\R} B_n(v,y)\,dy=\rho^{-n}169^nr_n\ell_n(v)=\ell_n(v).
+\end{equation}
+The map $v\mapsto |N_v|$ is upper semicontinuous. An open cover
+of the compact image by a set of length arbitrarily close to $|N_v|$
+contains the entire image at sufficiently nearby directions.
+Lemma~\ref{l:inputs} thus gives $\liminf_n\ell_n(v)=0$ at every $v$.
+By Fatou, $\liminf_n B_n(v,y)=0$ for almost every $y$.
+The same lower limit holds for all windows simultaneously.
+
+For any $a>0$, the words counted in a window cover its part of the
+fibre by sets of diameter at most $25 r_n$. Up to the convention
+for normalizing Hausdorff measure,
+\begin{equation}\label{eq:cover}
+ \HH^a(S(v,y)\cap U)\le 25^a\liminf_n A_n(v,y,U)125^{-na}.
+\end{equation}
+At $a=s$ this proves the critical nullity in~\eqref{eq:all}.
+Conversely, if $\dd(S(v,y)\cap U)=s$ then for each $0<a<s$ we have
+$A_n(v,y,U)>125^{na}$ eventually, since the left side is infinite.
+
+If $y\in Y_{v,w}$, then $Y_{v,w}\subset I_n(y)$. Since each word
+has probability $169^{-n}$,
+\begin{equation}\label{eq:upper}
+ B_n(v,y,U)\le B_n(v,y)\le 125^n\sigma_v(I_n(y))
+ =50\,\frac{\sigma_v(I_n(y))}{|I_n(y)|}.
+\end{equation}
+Differentiation of measures proves $H(v,y)\le50 f_v(y)<\infty$
+almost everywhere. In particular, for a singular projection,
+$B_n(v,y,U)\to0$ for Lebesgue-almost every $y$, simultaneously for
+all $U$. This does not give a limit at a typical offset sampled
+from the singular law. Combining the upper bound with
+\eqref{eq:cover} and letting $a$ increase to $s$ proves the log rate
+in Theorem~\ref{t:local}.
+
+\begin{proposition}[Return scales]\label{p:returns}
+Suppose $\sigma_v\ll\Len$ and $n_j\to\infty$ with
+$\ell_{n_j}(v)\to L$. For every Borel set $A$,
+\[
+ \lim_j\int_A B_{n_j}(v,y)\,dy=L\sigma_v(A).
+\]
+In particular, $H(v,y)\ge L_v f_v(y)$ for almost every $y$.
+\end{proposition}
+
+\begin{proof}
+For a random address $x$ with coded observation $y$ let
+$D_n(x)=r_n^{-1}|Y_{v,x|n}\cap A|$. Its expectation is exactly
+$\int_A B_n(v,t)\,dt$ by the uniform word probabilities.
+Since $Y_{v,x|n}\subset I_n(y)$,
+\[
+ \big|D_n(x)-\ell_n(v)\mathbf1_A(y)\big|
+ \le 50\,\frac{|I_n(y)\cap E_y|}{|I_n(y)|},
+ \quad E_y=\begin{cases} A^c& y\in A,\\ A& y\notin A.\end{cases}
+\]
+The right side tends to zero almost surely by absolute continuity
+and differentiation. The left side is bounded by $25$, so dominated
+convergence gives the assertion.
+
+Choose a sequence realizing $L_v$. For every $k$ and Borel set $A$,
+\[
+ L_v \int_A f_v\,dy\le \int_A \sup_{n\ge k}B_n(v,y)\,dy.
+\]
+Comparison on all Borel sets yields the pointwise inequality almost
+everywhere for each $k$. Intersect the countably many good sets and
+let $k\to\infty$. No integration of an infinite supremum is needed
+after this step.
+\end{proof}
+
+The setwise convergence gives weak convergence in $L^1$ to $L f_v$ by
+uniform approximation of bounded measurable tests by simple functions,
+since \eqref{eq:first} bounds the total mass by $25$.
+Finally, recurrence on the closed superlevel sets of $|N_v|$ at rational
+thresholds gives $L_v\ge|N_v|$ for almost every $v$. This number is
+positive there by Lemma~\ref{l:whole}.
+
+\section{An integral estimate for two windows}
+
+The next estimate compares the upper limit with mass in the source.
+It keeps a source window $U$ and an observation window $A$ separate.
+Define
+\[
+ c(v)=\int_{\R} H(v,y)\,dy.
+\]
+For closed $U$, the set of $(v,y)$ for which $w$ is counted equals the
+image of the circle times $K_w\cap U$ under
+$(v,z)\mapsto(v,\pi_v z)$. This is compact. Thus $H(v,y,U)$ is jointly
+Borel for closed $U$ and $c$ is Borel. Equation~\eqref{eq:upper} gives
+$0\le c(v)\le50$ everywhere.
+
+For $k\ge0$, let $\mathcal W_k$ be the level-$k$ words for which
+\[
+ K_w\cap U\cap\pi_v^{-1}A\ne\varnothing,
+ \qquad p_k=169^{-k}\#\mathcal W_k.
+\]
+Write $D^{[r]}$ for the closed $r$-neighbourhood of $D$, with
+$\varnothing^{[r]}=\varnothing$.
+
+\begin{lemma}[Prefix estimate]\label{l:prefix}
+If $U$ is closed and $A$ is Borel, then for every $k$,
+\begin{equation}\label{eq:prefix}
+ \int_A H(v,y,U)\,dy
+ \le p_k c(v_k)
+ \le \mu\big((U\cap\pi_v^{-1}A)^{[25r_k]}\big)c(v_k).
+\end{equation}
+In particular $c(v)\le c(v_k)$.
+\end{lemma}
+
+\begin{proof}
+Fix $y\in A$. Split each counted word of length $k+n$ at its
+length-$k$ prefix $w$. By \eqref{eq:affine}, $w\in\mathcal W_k$ and
+the suffix is counted at $T_{v,w}^{-1}y$ in direction $v_k$.
+Dropping the source constraint on the suffix gives
+\[
+ B_{k+n}(v,y,U)
+ \le \rho^{-k}\sum_{w\in\mathcal W_k}
+                 B_n(v_k,T_{v,w}^{-1}y).
+\]
+First take the upper limit in $n$ with $k$ fixed. The sum is finite,
+so the upper limit is bounded by the sum of the upper limits. Integrate
+over $A$ and enlarge each integral on the right to the full line. The
+change of variable $y=T_{v,w}t$ contributes exactly
+\[
+ \rho^{-k}r_k \int_{\R} H(v_k,t)\,dt=169^{-k}c(v_k)
+\]
+per prefix. Each active cylinder lies in the displayed neighbourhood
+and carries mass $169^{-k}$. Their union has mass $p_k$, which proves
+both inequalities. Take $U=\C$, $A=\R$ for the last assertion.
+\end{proof}
+
+\begin{proposition}[The common constant]\label{p:common}
+There exists $0<C\le50$ such that, for almost every $v$,
+\begin{equation}\label{eq:orbit}
+ c(v_k)=c(v)=C\quad(k\ge0),\qquad |N_v|\le L_v\le C .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The rotation $v\mapsto vu^{-1}$ preserves normalized arc length, so
+the nonnegative bounded function $c(v_1)-c(v)$ has integral zero.
+This gives invariance almost everywhere. Ergodicity of the irrational
+rotation makes $c$ constant almost everywhere. Removing countably
+many rotated null sets gives the simultaneous equalities.
+For almost every $v$, Proposition~\ref{p:returns} and
+$\int f_v=1$ give $L_v\le c(v)$. The length recurrence at the end of the
+previous section yields $C\ge L_v\ge|N_v|>0$ there.
+\end{proof}
+
+\begin{proposition}[Closed windows]\label{p:closed}
+Fix a direction with $\sigma_v\ll\Len$ and \eqref{eq:orbit}.
+For almost every $y\in\R$, simultaneously for all closed
+$U\subseteq\C$,
+\begin{equation}\label{eq:closed}
+ H(v,y,U)\le C f_v(y)\kappa_{v,y}(U),
+ \qquad H(v,y)=C f_v(y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take closed $A$ and $U$ in \eqref{eq:prefix}. The neighbourhoods
+shrink to the closed set $U\cap\pi_v^{-1}A$, so continuity from above
+and \eqref{eq:orbit} give
+\begin{equation}\label{eq:comparison}
+ \int_A H(v,y,U)\,dy
+ \le C\mu(U\cap\pi_v^{-1}A)
+ = C\int_A f_v(y)\kappa_{v,y}(U)\,dy .
+\end{equation}
+For each fixed closed $U$ the left side is a finite Borel measure in
+$A$, bounded by $c(v)$ on the whole line. Inner regularity extends
+\eqref{eq:comparison} to all Borel $A$, giving the first inequality in
+\eqref{eq:closed} for almost every $y$. For $U=\C$ both full-line
+integrals equal $C$. This proves the equality for the total count,
+completing Theorem~\ref{t:total}.
+
+It remains to remove the dependence on $U$. Use the inequality for
+all complements of finite unions from a countable basis of the plane,
+and fix $y$ outside their combined exceptional set with $f_v(y)$
+finite. For any closed $U$ and compact $D\subset U^c$ there is such
+a finite union $V$ with $D\subset V\subset U^c$. Then
+\[
+ H(v,y,U)\le H(v,y,V^c)
+ \le C f_v(y)\big(1-\kappa_{v,y}(D)\big).
+\]
+Take the supremum of the compact masses in $U^c$. Inner regularity
+of the conditional probability proves the simultaneous assertion.
+\end{proof}
+
+\section{Relative closure and recovery}
+
+Fix $v,y$ satisfying Lemma~\ref{l:whole}, Proposition~\ref{p:closed}
+and~\eqref{eq:all}, with $0<f_v(y)<\infty$. This is permitted for
+almost every $v$ and almost every $y\in N_v$ by equivalence. Abbreviate
+$S=S(v,y)$, $\kappa=\kappa_{v,y}$ and $M=C f_v(y)$. We suppress $v,y$
+in the counts.
+
+Each $K_w\cap S$ is both open and closed in $S$, since all level-$n$
+cylinders are compact, disjoint and cover $K$. Hence a cylinder
+meeting $F_U=\cl{S\cap U}$ already meets $S\cap U$. This proves
+\begin{equation}\label{eq:closure}
+ A_n(U)=A_n(F_U)\quad\text{for every $n$ and every $U\subseteq\C$}.
+\end{equation}
+The identity holds for \emph{every} direction and offset. Applying
+\eqref{eq:closed} to $F_U$ gives $H(U)\le M\kappa(F_U)$.
+Also, $B_n\le B_n(U)+B_n(U^c)$, since every total hit is counted
+at least once on the right. Consequently
+\[
+ M\le H(U)+H(U^c)\le H(U)+M\kappa(F_{U^c}).
+\]
+Since $S\setminus F_{U^c}=G_U$, this gives $M\kappa(G_U)\le H(U)$.
+Apply it also to $F_U$ and use~\eqref{eq:closure} to obtain
+\eqref{eq:bounds}. If $\kappa(\partial_S U)=0$ the bounds coincide,
+with $\kappa(U)$ understood in the completion on the fibre.
+Finite unions of cylinders have empty relative boundary.
+
+Choose any sequence $n_j\to\infty$ with $B_{n_j}\to M$. A strictly
+increasing such sequence exists by the definition of upper limit.
+The same finite-level split yields
+\[
+ \liminf_j B_{n_j}(U)\ \ge\ M-\limsup_j B_{n_j}(U^c)\
+ \ge\ M\kappa(G_U).
+\]
+The upper limit along this sequence is at most $M\kappa(F_U)$.
+For every continuity set this proves the first convergence
+in~\eqref{eq:simultaneous}. Dividing by $B_{n_j}\to M>0$ proves the
+second. These estimates hold pointwise for the fixed fibre. No new
+exceptional set or subsequence depends on $U$.
+
+Finally $\kappa$ has no atoms by exact dimensionality with $s>0$.
+For every word meeting $S$, at every level, choose one point of
+$K_w\cap S$. Their countable set has zero mass and is dense in $S$
+because the cylinder diameters tend to zero. By outer regularity
+an open set containing these points can have mass less than any
+prescribed $\eps>0$. It preserves all the hit words. This proves
+the last part of Theorem~\ref{t:local}.
+
+\section{Representatives from the hit words}
+
+The count ratio has a useful interpretation at all scales, including
+those at which the normalized total is small. Keep the same good
+fibre as in the proof of Theorem~\ref{t:local}. At level $n$ choose
+any one point $x_{n,w}\in S\cap K_w$ for each hit word and form
+\[
+ \nu_n=\rho^{-n}\!\!\sum_{\substack{|w|=n\\ K_w\cap S\ne\varnothing}}
+        \delta_{x_{n,w}}.
+\]
+Its total mass is $B_n$. For finite measures on $S$, let $d_{\rm BL}$
+denote the supremum of the absolute difference of their integrals
+against real functions with supremum norm and Lipschitz constant both
+at most one.
+
+\begin{corollary}\label{c:metric}
+Uniformly over all choices of representatives,
+\begin{equation}\label{eq:metric}
+ d_{\rm BL}(\nu_n,M\kappa)=|B_n-M|+o(1).
+\end{equation}
+Every weak subsequential limit of $\nu_n$ is dominated by $M\kappa$.
+Along any sequence attaining the total upper limit, putting equal
+probability on the chosen representatives recovers $\kappa$ weakly.
+\end{corollary}
+
+\begin{proof}
+Fix a depth $k$ and take $n\ge k$. The cells $D_w=S\cap K_w$ with
+$|w|=k$ partition $S$ after empty pieces are removed. Separation gives
+$\nu_n(D_w)=B_n(K_w)$ for \emph{every} choice of the points. Put
+\[
+ E_{n,k}=\sum_{|w|=k}\big(B_n(K_w)-M\kappa(K_w)\big)_+.
+\]
+For each fixed $k$, $E_{n,k}\to0$ by the closed-window upper bound
+and finiteness of the partition. Approximate a test function by its
+value at one point of each nonempty cell. The error in the difference
+of integrals is bounded by $(B_n+M)25r_k$. The absolute difference for
+the approximating function is at most
+\[
+ \sum_{|w|=k}|B_n(K_w)-M\kappa(K_w)|
+   = M-B_n+2E_{n,k}.
+\]
+The constant test function $1$ gives the lower bound. Thus
+\[
+ 0\le d_{\rm BL}(\nu_n,M\kappa)-|B_n-M|
+ \le 2E_{n,k}+25(B_n+M)r_k.
+\]
+Take the upper limit in $n$ and then let $k$ tend to infinity.
+
+If $\nu$ is a weak limit, the indicators of the cells are continuous
+on $S$, so $\nu(D_w)\le M\kappa(D_w)$ for every cell. Approximating
+nonnegative continuous tests by nonnegative functions constant on
+the cells gives $\nu\le M\kappa$. Along a sequence with $B_n\to M$,
+a limit must have mass $M$, hence equals $M\kappa$. Weak compactness
+on $S$ and division by $B_n\to M>0$ give the probability assertion.
+\end{proof}
+
+The single term $|B_n-M|$ in~\eqref{eq:metric} thus accounts for
+the asymptotic error seen by bounded Lipschitz tests. In particular
+\[
+ \limsup_n\int_S h\,d\nu_n=M\int_S h\,d\kappa
+\]
+for every nonnegative continuous $h$. Indeed, every weak limit gives
+the upper bound and any maximizing sequence gives equality. This
+conclusion also holds simultaneously for all choices of the points.
+
+\paragraph{Scope and verification.}
+The constant is identified as the almost sure value of
+$\int H(v,y)\,dy$. We leave its numerical value and possible equality
+with $L_v$ open. The exceptional angular set in the two typical
+statements is proved null. We make no assertion on its Hausdorff
+dimension. The accompanying Lean file \texttt{Statement.lean}
+restates both theorems directly in terms of the grid and its observed
+law, as well as the setwise assertion of Proposition~\ref{p:returns}.
+The companion \texttt{RecoveryStatement.lean} checks
+Corollary~\ref{c:metric} and the upper limit for nonnegative continuous
+tests. It uses measurable extensions to the plane with bounds on $S$.
+Every continuous function on the closed fibre has such a measurable
+extension by zero. The weak $L^1$ interpretation of setwise convergence
+is given in the paper outside Lean. A separate audit checks the axioms
+of every declaration in the library.
+
+\begin{thebibliography}{9}
+\bibitem{GP}
+AxelHu, with Dot.
+\emph{Null projections and singular projections with interior}.
+Preprint 153 (2026).
+\href{https://github.com/AxelHu/math-research/tree/main/papers/gaussian-pins}{Paper and Lean proofs}.
+
+\bibitem{CP}
+AxelHu, with Dot.
+\emph{Conditional convolution, projection exceptions and pinned graphs}.
+Preprint 168 (2026), including the accompanying Gaussian grid notes.
+\href{https://github.com/AxelHu/math-research/tree/main/papers/conditional-powers}{Paper, notes and Lean proofs}.
+
+\bibitem{Kcount}
+T. Kempton.
+\emph{Counting $\beta$-expansions and the absolute continuity
+of Bernoulli convolutions}. \arX{1203.5698}.
+
+\bibitem{Kslice}
+T. Kempton.
+\emph{Sets of $\beta$-expansions and the Hausdorff measure of slices
+through fractals}. \arX{1307.2091}.
+
+\bibitem{Rap}
+A. Rapaport.
+\emph{On the Hausdorff and packing measures of slices of dynamically
+defined sets}. \arX{1502.05248}.
+\end{thebibliography}
+\end{document}

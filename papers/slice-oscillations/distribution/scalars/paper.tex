@@ -1,0 +1,458 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Stationary laws are mixtures of scaled length records},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Len}{\mathcal L^1}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}{\vartheta}
+\title{\vspace{-9mm}Stationary laws are mixtures\\[2pt]of scaled length records}
+\author{AxelHu, with Codex\thanks{Codex assisted with the research, writing and Lean formalization.}}
+\date{20 December 2026\qquad\textnormal{Supplement to Preprint \#194}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\var}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Llaw}{\mathsf L}
+\newcommand{\sg}{\Gamma}
+\newcommand{\ttor}{\mathsf T}
+\newcommand{\zero}{\mathsf Z}
+\newcommand{\low}{\nu_-}
+\newcommand{\high}{\nu_+}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\bG}{G}
+\newcommand{\TT}{\mathsf S}
+\newcommand{\proj}{P}
+\newcommand{\fr}{\varphi}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\sx}{\sigma}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\dmu}{\mathrm d}
+\begin{document}
+\maketitle\vspace{-8mm}
+
+
+\begin{abstract}
+For a typical slice of a rotating Gaussian digit set, retain the
+phase when passing to limits of translated count records. We show
+that every stationary probability on the resulting compact space
+is a unique mixture of scaled projection-length graphs. The
+random scale belongs to $[0,1]$, is constant along almost every
+stationary trajectory, and is independent of the uniform phase. A common
+multiplicative set controls inclusions between graph supports.
+The proof retains the inverse offset at every occupied prefix.
+The resulting densities satisfy one-sided averaging inequalities
+whose errors telescope.
+\end{abstract}
+
+\section{The classification}
+
+Let $b=-117+44i$, $\Dg=\{-6,\ldots,6\}+i\{-6,\ldots,6\}$ and
+\[
+ K=\Big\{\sum_{j\ge0} b^{-j}d_j:d_j\in\Dg\Big\}.
+\]
+The digits are independent and uniform. Write $m$ for normalized
+Haar measure on $\T=\R/(2\pi\mathbb Z)$. Define $T$ by
+$e^{iTx}=125e^{ix}/b$. This is an irrational rotation
+\cite{CP,SO}. Put $P_x z=\Re(e^{ix}z)$,
+$N_x=P_xK$, $\ell(x)=\Len(N_x)$ and let $\sx_x$ be the probability
+law of the projected series. For $m$-almost every $x$,
+$\sx_x$ is equivalent to $\Len|N_x$ by \cite{CP}. Write $f_x$
+for its density.
+
+Fix such an $x$ and an offset $y\in N_x$ with $0<f_x(y)<\infty$.
+For a length-$n$ word $w$ write $K_w$ for the corresponding
+cylinder. We count every address separately at projection overlaps.
+Set
+\[
+ q=\frac{125}{169},\qquad
+ a_n=\frac{q^n}{f_x(y)}\#\{w\in\Dg^n:y\in P_xK_w\}.
+\]
+In $E=\T\times\R^{\mathbb N_0}$ put
+$\TT(z,u)=(Tz,(u_{i+1})_{i\ge0})$ and define
+\[
+ X=X(x,y)=\big\{p:\TT^{n_j}(x,a)\longrightarrow p
+                \text{ for some }n_j\longrightarrow\infty\big\}.
+\]
+Convergence uses the product topology. A stationary probability
+is an $\TT$-invariant Borel probability with full mass on $X$.
+
+\newpage
+For $c\in[0,1]$ define a graph, a graph law and the set of
+admitted scales by
+\[
+ \Gamma_c(z)=\big(z,(c\ell(T^iz))_{i\ge0}\big),\quad
+ \nu_c=(\Gamma_c)_*m,\quad
+ \cl_X=\{c\in[0,1]:\nu_c(X)=1\}.
+\]
+The map $\Gamma_c$ is Borel, since $\ell$ is upper semicontinuous.
+For $p=(z,u)$ write $r(p)=u_0/\ell(z)$, with value zero when the
+denominator vanishes.
+
+\begin{theorem}\label{th:main}
+For $m$-almost every $x$ and $\Len|N_x$-almost every $y$ the
+following assertions hold simultaneously.
+\begin{enumerate}
+\item The set $\cl_X$ is compact and contains $0,1$. For
+$m$-almost every $z$ all points $\Gamma_c(z)$, $c\in\cl_X$, lie in $X$.
+\item Under every stationary law $\mu$, almost every $p=(z,u)$ satisfies
+\begin{equation}\label{eq:scalar}
+ 0\le r(p)\le 1,\qquad
+ u_i=r(p)\ell(T^iz),\qquad r(\TT^ip)=r(p)\quad(i\ge0).
+\end{equation}
+The joint law of $(r(p),z)$ is $(r_*\mu)\otimes m$.
+\item The stationary laws are exactly
+\begin{equation}\label{eq:mix}
+ \mu=\int_{\cl_X}\nu_c\,\dmu\xi(c),\qquad \xi\in\mP(\cl_X).
+\end{equation}
+The mixing measure is unique and equals $r_*\mu$. The ergodic
+laws are the $\nu_c$ for $c\in\cl_X$. They are pairwise mutually
+singular, with mean current coordinate $c\int\ell\,\dmu m$.
+\end{enumerate}
+\end{theorem}
+
+The classification concerns the probabilities supported on $X$.
+It leaves open which scales strictly between zero and one occur.
+In particular, intermediate means can already be obtained by
+mixing the endpoint laws.
+
+\paragraph{Inputs for a fixed observation.}
+In what follows choose $(x,y)$ in the common full set of
+\cite{IA,LR}. There $X$ is compact, contains the zero section
+and carries $\nu_1$. The sequence $a$ is bounded. Furthermore,
+for every bounded closed interval $I$,
+\begin{equation}\label{eq:offset}
+ \frac{q^n}{f_x(y)}
+ \#\{w\in\Dg^n:R_{x,w}(y)\in I\}\longrightarrow\Len(I),
+\end{equation}
+where $d(w)=\sum_{j<n} b^{-j}w_j$ and
+\[
+ B_{x,w}(t)=P_xd(w)+125^{-n}t,\qquad
+ R_{x,w}(s)=125^n(s-P_xd(w)).
+\]
+These maps are inverse, with $P_xK_w=B_{x,w}(N_{T^nx})$.
+Equation~\eqref{eq:offset} counts all words. Our argument below
+needs it on intervals chosen after the observation.
+
+\newpage
+\section{Retaining the residual offset}
+
+For each $n$ consider the finite measure on $\T\times\R$
+\[
+ G_n=\frac{q^n}{f_x(y)}
+       \sum_{\substack{|w|=n\\y\in P_xK_w}}
+       \delta_{(T^nx,R_{x,w}(y))}.
+\]
+Its mass is $a_n$ and it is supported on the compact incidence graph
+$\mathcal G=\{(z,t):t\in N_z\}$, the image of $\T\times K$ under
+$(z,w)\mapsto(z,P_zw)$. For a $k$-letter word $w$ set
+$H_w(z,t)=R_{z,w}(t)$. This scalar map is continuous.
+
+\begin{lemma}\label{lem:lift}
+For each $(z,u)\in X$ there exist measures $\eta_i$ on $\R$,
+$i\ge0$, of mass $u_i$, satisfying
+\begin{align}
+ 0\le\eta_i&\le\Len|N_{T^iz},\label{eq:bound}\\
+ \eta_{i+k}&\le q^k\sum_{|w|=k}(R_{T^iz,w})_*\eta_i
+                    \qquad(i,k\ge0).\label{eq:chain}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Choose $n_j\to\infty$ realizing the record. The masses are bounded,
+so along a common refinement all $G_{n_j+i}$ converge weakly as
+finite measures on $\mathcal G$. The angular coordinate tends to
+$T^iz$. Thus the $i$th limit is $\delta_{T^iz}\otimes\eta_i$ with
+the required mass and support.
+
+For a compact $A\subset\R$, choose a bounded open $U\supset A$
+of length arbitrarily close to $\Len(A)$. A sufficiently fine
+regular mesh supplies finitely many closed intervals in $U$,
+disjoint except at endpoints, whose union contains an open
+neighbourhood $V$ of $A$. The open-set lower bound for weak
+convergence gives
+\[
+ \eta_i(A)\le\eta_i(V)
+ \le\liminf_j G_{n_j+i}(\T\times V)
+ \le\sum_I\Len(I)\le\Len(U),
+\]
+where the penultimate inequality follows by counting all prefixes
+in the mesh intervals and applying \eqref{eq:offset}. Regularity
+proves \eqref{eq:bound}.
+
+Let $\pi_2$ denote scalar projection. At finite times,
+\[
+ (\pi_2)_*G_{n+k}\le q^k\sum_{|w|=k}(H_w)_*G_n .
+\]
+Indeed any occupied child has an occupied parent. The inverse
+coordinate for the concatenated word is the inverse coordinate
+of the last $k$ digits applied to that of the parent in phase
+$T^nx$. The right side also counts candidates that miss. Passing
+the inequality to the weak limit using nonnegative continuous
+tests proves \eqref{eq:chain}.
+\end{proof}
+
+Retaining the phase keeps the maps $H_w$ fixed throughout this
+passage. No continuity of the indicator of $\mathcal G$ is used.
+
+\newpage
+\section{Averaging along prefixes}
+
+Write $z_i=T^iz$, $\sigma_i=\sx_{z_i}$ and $N_i=N_{z_i}$.
+From now on require $\sigma_i\sim\Len|N_i$ for all $i$, a
+full-measure condition on $z$. By Lemma~\ref{lem:lift} take Borel
+densities $g_i=\dmu\eta_i/\dmu\Len$ with $0\le g_i\le1$.
+The change of variables under $R_{z_i,w}$ has inverse Jacobian
+$125^{-k}$. Since $q^k125^{-k}=169^{-k}$,
+\begin{equation}\label{eq:avg}
+ g_{i+k}(t)\le L_{i,k}g_i(t),\qquad
+ L_{i,k}h(t)=169^{-k}\sum_{|w|=k}h(B_{z_i,w}(t))
+\end{equation}
+for Lebesgue-almost every $t$, hence also $\sigma_{i+k}$-almost
+every $t$.
+
+\begin{lemma}\label{lem:mix}
+For every bounded Borel $h$ and each fixed $i$,
+\[
+ \int L_{i,k}h\,\dmu\sigma_{i+k}=\int h\,\dmu\sigma_i,\qquad
+ \Big\|L_{i,k}h-\int h\,\dmu\sigma_i\Big\|_{L^1(\sigma_{i+k})}
+ \longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Condition on the first $k$ digits. Each prefix has probability
+$169^{-k}$ and the remaining digits have the original product
+law. This proves the equality, including in the presence of
+overlaps. Positivity gives the contraction
+\[
+ \|L_{i,k}h-L_{i,k}h'\|_{L^1(\sigma_{i+k})}
+ \le\|h-h'\|_{L^1(\sigma_i)} .
+\]
+For continuous $h'$ the values of $B_{z_i,w}(t)$, as $t$ runs
+through $N_{i+k}$, lie in a subset of $N_i$ of diameter at most
+$25\cdot125^{-k}$. Uniform continuity on $N_i$ forces the oscillation
+of $L_{i,k}h'$ on $N_{i+k}$ to tend to zero. Its mean is fixed.
+Approximate $h$ in $L^1(\sigma_i)$ by a bounded continuous $h'$.
+The contraction and the error in the mean cost at most twice the
+approximation error.
+\end{proof}
+
+\begin{proposition}\label{prop:collapse}
+There is a scalar $c\in[0,1]$ such that
+$\int|g_n-c|\,\dmu\sigma_n\to0$.
+\end{proposition}
+
+\begin{proof}
+Put $c_i=\int g_i\,\dmu\sigma_i$. The exact defect formula
+\[
+ \|g_{i+k}-L_{i,k}g_i\|_{L^1(\sigma_{i+k})}=c_i-c_{i+k}
+\]
+follows from \eqref{eq:avg} and Lemma~\ref{lem:mix}. Thus
+$c_i\downarrow c$ for some $c\in[0,1]$. For fixed $i$ the triangle
+inequality and the same lemma give
+$\limsup_{k\to\infty}\|g_{i+k}-c\|_{L^1(\sigma_{i+k})}
+\le2(c_i-c)$. Let $i$ increase.
+\end{proof}
+
+\newpage
+\section{Removing the auxiliary choice}
+
+Passing to length requires care since the reference probabilities
+in Proposition~\ref{prop:collapse} vary with time. On the phase
+circle consider the kernels $\lambda_z=\Len|N_z$ and
+$\sigma_z$. Their measurability follows from compactness of
+$\mathcal G$ and the continuous projection of the digit series.
+Use a jointly measurable version $h_z(t)$ of the Radon--Nikodym
+derivative of the absolutely continuous part of $\lambda_z$
+relative to $\sigma_z$. Put
+\[
+ E_j(z)=\int (h_z(t)-j)_+\,\dmu\sigma_z(t),\qquad j\in\mathbb N.
+\]
+These measurable functions decrease to zero at each phase by
+integrability. On the full set of phases used above,
+$\lambda_z=h_z\sigma_z$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take a stationary $\mu$. Its angular marginal is $m$ by uniqueness
+of invariant probability for the irrational rotation \cite{LR}.
+For almost every $p=(z,u)$, choose densities as above. With
+$d_n=\int|g_n-c|\,\dmu\sigma_n$, truncation gives
+\[
+ |u_n-c\ell(z_n)|\le\int |g_n-c|\,\dmu\lambda_{z_n}
+                    \le j d_n+E_j(z_n).
+\]
+Here $|g_n-c|\le1$. To eliminate dependence on the chosen lift
+take the cross difference
+$D_k(p)=|u_0\ell(z_k)-u_k\ell(z)|$ and set
+\[
+ F_{k,j}(p)=
+ \min\{1,(D_k(p)-25(E_j(z)+E_j(z_k)))_+\}.
+\]
+Because $0\le\ell\le25$, for each fixed $k,j$,
+\[
+ 0\le F_{k,j}(\TT^n p)\le25j(d_n+d_{n+k})\longrightarrow0.
+\]
+The left side is a Borel function of the record alone. Stationarity
+and bounded convergence give $\int F_{k,j}\,\dmu\mu=0$. Take
+all $k,j$ simultaneously and let $j$ increase to obtain $D_k=0$.
+All the lengths along the orbit are positive almost surely.
+Since $u_0\in[0,\ell(z)]$ by Lemma~\ref{lem:lift}, this proves
+\eqref{eq:scalar}.
+
+Condition $\mu$ on any positive-probability event $\{r\in A\}$ for
+Borel $A$. This gives another stationary law, so the angular
+marginal remains $m$. This proves independence and
+\eqref{eq:mix} with $\xi=r_*\mu$. Fubini gives $\xi(\cl_X)=1$.
+Conversely, each such mixture is stationary by
+$\TT\Gamma_c=\Gamma_cT$, and pushing forward by $r$ recovers
+$\xi$. Ergodicity forces $r$ to be constant. Each graph law is
+an ergodic factor of the rotation, with the stated mean, and
+different scales have disjoint full sets distinguished by $r$.
+
+Finally $\cl_X$ is closed by continuity in $c$ at each $z$ and
+closedness of $X$, taking a common full set for each convergent
+sequence of scales. A countable dense subset now suffices to get
+one full set of phases for every admitted scale. The two endpoint
+inclusions were recalled on page 2.
+\end{proof}
+
+\newpage
+\section{Inclusions of supports}
+
+Put $Y=\supp\nu_1$ and $M_c(z,u)=(z,cu)$. For any closed set
+$Z\subset E$, write $\cl_Z=\{c\in[0,1]:\nu_c(Z)=1\}$.
+The set $D=\cl_Y$ is independent of the original observation.
+
+\begin{theorem}\label{th:semigroup}
+The set $D$ is a compact multiplicative subsemigroup of $[0,1]$
+containing $0,1$. Every typical $X$ as in Theorem~\ref{th:main}
+satisfies
+\[
+ D\subseteq\cl_X,\qquad \cl_XD\subseteq\cl_X,\qquad
+ \cl_X=\{c\in[0,1]:M_cY\subseteq X\}.
+\]
+For any $a,b\in[0,1]$ with $b>0$,
+\begin{equation}\label{eq:order}
+ \supp\nu_a\subseteq\supp\nu_b\quad\Longleftrightarrow\quad a/b\in D .
+\end{equation}
+Each $d\in D\cap(0,1)$ gives a strictly decreasing chain
+$(\supp\nu_{d^n})_{n\ge0}$. Either $D=[0,1]$ or some
+$\delta\in(0,1)$ satisfies $D\subset[0,\delta]\cup\{1\}$.
+\end{theorem}
+
+\begin{proof}
+The set $Y$ is compact as a closed subset of $X$. Since $M_c$
+is continuous and $(M_c)_*\nu_1=\nu_c$, one has
+\[
+ \supp\nu_c=M_cY.
+\]
+Indeed the compact image has full measure, and the inverse image
+of any closed full set is closed and full for $\nu_1$.
+Thus $c\in\cl_Z$ exactly when $c\in[0,1]$ and $M_cY\subseteq Z$.
+This proves compactness and both multiplication assertions by
+$M_cM_d=M_{cd}$. Every stationary support on $X$ contains the zero
+section by \cite{LR}, so $0\in D$. Clearly $1\in D$.
+
+The maximum of $u_0$ on $Y$ is finite and positive since
+$\ell(z)>0$ for almost all $z$. Comparing the maxima on $M_aY$
+and $M_bY$ shows that the inclusion in \eqref{eq:order} requires
+$a\le b$. For $b>0$ the map $M_b$ is invertible on $E$. Applying
+its inverse gives \eqref{eq:order}, and strict nesting follows
+from the strict decrease in these maxima.
+
+Suppose $D$ contains numbers $d<1$ arbitrarily close to $1$.
+All powers $d^n$ belong to $D$. For $0<t\le1$ choose $n$ with
+$d^{n+1}<t\le d^n$. Then $0\le d^n-t\le1-d$. Closedness now gives
+$t\in D$, proving the alternative.
+\end{proof}
+
+The alternative is a criterion. We do not determine which side
+holds. If the first side holds, every typical $X$ carries all the
+graph laws. Even in that case this argument would classify its
+stationary laws without asserting that every point of $X$ lies
+on one of these graphs.
+
+\newpage
+\section{Verification and a finite check}
+
+Both theorems are formalized in \texttt{SliceOscillations.Scalars}.
+For a direct reading of the formal statements, the file
+\texttt{Statement.lean} gives the
+sequential definition of $X$ and the pushforward formula for
+mixtures. The angular quantifier is written for Lebesgue-almost
+every real representative of $x$. Restricting to one period and
+then normalizing gives $m$. On the null set of zero or infinite
+projected density the formalized normalization returns zero.
+This convention does not enter Theorem~\ref{th:main}.
+
+The proof in Lean takes all the limits of Lemma~\ref{lem:lift}
+along a single ultrafilter refining the original sequence filter.
+It checks truncation via the measurable derivative of two finite
+kernels and the defects under the varying projected laws. In
+particular the conditional law of the suffix is used before any
+addresses can be identified by projection.
+
+\paragraph{Finite offsets.}
+The accompanying \texttt{verify\_residuals.py} enumerates
+$169^3=4\,826\,809$ words per direction and retains the prefixes
+of words whose three-digit projection is exactly zero. For
+direction $(A+iB)/|A+iB|$ the computation multiplies the projected
+sum by $15625^2|A+iB|$, making every contribution an integer.
+Each pair below records the number of retained prefixes and the
+number of distinct residual offsets.
+\[
+\begin{array}{r|ccc}
+ (A,B)&n=1&n=2&n=3\\ \hline
+ (1,0)&(13,1)&(13,1)&(13,1)\\
+ (3,4)&(3,1)&(3,1)&(3,1)\\
+ (-117,44)&(1,1)&(13,1)&(13,1)\\
+ (15581,-117)&(13,13)&(13,1)&(13,1)
+\end{array}
+\]
+The final row distinguishes a collision at the second step from
+a collision at the first. The script verifies the descendant
+inequality at all six ordered pairs of distinct times in
+$\{0,1,2,3\}$.
+
+\paragraph{One-sided averaging.}
+A second calculation starts with the indicator of nonnegative
+projection. After each prefix average at times $i=1,2,3$ it removes
+$2^{3-i}/16$ on nonnegative residuals, clipping at zero. For every
+time pair it checks that the mean loss equals the absolute defect
+against the longer prefix average. Both checks use exact integers.
+They concern the respective finite models and give no test of
+membership in $D$ at intermediate scales.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{CP} AxelHu, with Dot.
+\emph{Conditional convolution, projection exceptions and pinned graphs}.
+Preprint 168 (2026), Gaussian grid notes.
+\bibitem{SO} AxelHu, with Codex.
+\emph{Oscillation of cylinder counts on rotating planar slices}.
+Preprint 194 (2026).
+\bibitem{IA} AxelHu, with Codex.
+\emph{Inverse branch offsets and the distribution of counts on rotating slices}.
+Supplement to Preprint 194 (2026).
+\bibitem{LR} AxelHu, with Codex.
+\emph{Limit records and stationary laws on rotating slices}.
+Supplement to Preprint 194 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

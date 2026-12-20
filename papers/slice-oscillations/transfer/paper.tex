@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Absolute Cesaro transfer for inverse branch sums},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Len}{\mathcal L^1}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}{\vartheta}
+\title{\vspace{-9mm}Absolute Ces\`aro transfer for inverse branch sums}
+\author{AxelHu, with Codex\thanks{Codex assisted with the research, writing and Lean formalization.}}
+\date{20 December 2026\qquad\textnormal{Supplement to Preprint \#194}}
+\begin{document}
+\maketitle\vspace{-8mm}
+
+\begin{abstract}
+For a rotating Gaussian grid, the inverse images of almost every
+observation are equidistributed on bounded offset intervals.
+We extend this statement to an absolute Ces\`aro limit for any fixed
+integrable function of angle and offset. In particular, the moving
+test set may be a projected attractor with no control on its boundary.
+The proof takes place on the infinite product of angle and length.
+It uses a maximal inequality with a moving threshold and gives a
+direct proof of the law for exact hits. We also obtain convergence in
+joint $L^1$ without time averaging.
+\end{abstract}
+
+\section{The law for integrable marks}
+
+Let $\T=\R/(2\pi\mathbb Z)$ have length measure $m$ and set
+$\lambda=m\otimes\Len$. For $x\in\T$ write $v=e^{ix}$ and
+$\pi_x z=\operatorname{Re}(vz)$. Following \cite{CP,SO,OA} put
+\[
+ b=-117+44i,\quad
+ \mathcal D=\{-6,\ldots,6\}+i\{-6,\ldots,6\},\quad
+ S_a z=a+b^{-1}z,\quad q=\tfrac{125}{169}.
+\]
+For a word $w$ of length $n$, $S_w$ is the composition of its maps
+in order. Write $x_n=x-n\arg b$ on $\T$, $r_n=125^{-n}$, and
+\[
+ t_w(x,y)=r_n^{-1}(y-\pi_x S_w0),\qquad
+ \pi_x S_w z=\pi_x S_w0+r_n\pi_{x_n}z .
+\]
+Let $K$ be the attractor and $\mu$ the law with independent uniform
+digits. Write $N_x=\pi_x K$ and $\sigma_x=(\pi_x)_*\mu$. For almost
+every $x$, $\sigma_x$ is absolutely continuous \cite{CP}.
+Write $f(x,\cdot)$ for its nonnegative density, choosing a jointly
+measurable version, for instance by differentiating interval masses.
+Put
+\[
+ L_n g(x,y)=q^n\sum_{|w|=n}g(x_n,t_w(x,y)),\qquad
+ Ag(x)=\int_{\R}g(x,t)\,dt .
+\]
+Every word contributes to $L_n$, including words whose cylinders
+miss the slice. The factor $q^n$ preserves the total integral.
+
+\begin{theorem}\label{th:main}
+For each fixed $g\in L^1(\lambda)$ with real values, put
+$D_n g(x,y)=L_n g(x,y)-f(x,y)Ag(x_n)$. Then
+\begin{align}
+ \frac1N\sum_{n<N}|D_n g(x,y)|&\longrightarrow0
+       &&\text{for $\lambda$-almost every $(x,y)$},\label{eq:ces}\\
+ \|D_n g\|_{L^1(\lambda)}&\longrightarrow0.\label{eq:L1}
+\end{align}
+Each conclusion applies to every fixed representative of $g$.
+\end{theorem}
+
+\begin{corollary}[Moving windows and exact hits]\label{co:hits}
+Let $W\subset\T\times\R$ be measurable with finite area and let
+$W_x$ be its section at $x$. Both conclusions hold for the discrepancy
+\[
+ q^n\#\{w:t_w(x,y)\in W_{x_n}\}-f(x,y)|W_{x_n}|.
+\]
+In particular take $W_x=N_x$. Then the cardinality is the number of
+level-$n$ cylinders meeting the line $\pi_x z=y$.
+\end{corollary}
+\begin{proof}
+Use $g=\one_W$. For the last statement, the graph of the projected
+sets is the compact image of $\T\times K$ by $(x,z)\mapsto(x,\pi_x z)$.
+The affine formula above tests the hit separately for each word.
+When several projected cylinders contain the observation, they are
+all counted.
+\end{proof}
+
+The full set in Theorem~\ref{th:main} can depend on $g$. A single
+null set cannot work for all integrable representatives. At any
+specified $(x,y)$, put $g=1$ on its countable set of inverse images
+$(x_n,t_w(x,y))$ and zero elsewhere. This function is zero in
+$L^1(\lambda)$ but its inverse sums there are $125^n$.
+
+\section{A maximal inequality with a moving threshold}
+
+Write $L=L_1$. Concatenating words gives $L_{k+n}=L_k L_n$ and
+$L_0$ is the identity. Each change of variables
+$(x,y)\mapsto(x_n,t_w(x,y))$ sends $\lambda$ to $r_n\lambda$ by
+Fubini and translation invariance of $m$. Since
+$169^n q^n r_n=1$, the positive operators $L_n$ preserve integrals
+on $L^1$ and are contractions there. They satisfy $L_n1=125^n$ on
+the full product.
+
+\begin{lemma}\label{lem:max}
+For $h\ge0$ in $L^1(\lambda)$, $U$ measurable of finite area, and
+$t>0$,
+\[
+ \lambda\left(U\cap\left\{z:\sup_{N\ge1}
+ \sum_{n<N} L_n(h-t\one_U)(z)>0\right\}\right)
+ \le \|h\|_1/t .
+\]
+\end{lemma}
+\begin{proof}
+Let $a=h-t\one_U$ and $s_k=\sum_{n<k}L_n a$, starting with $s_0=0$.
+Set $H=\max_{0\le k\le N}s_k$ and $E=\{H>0\}$. On $E$ the maximum
+is attained at a positive index, so $H\le a+LH$ by
+$s_{k+1}=a+Ls_k$. Elsewhere $H=0\le LH$. Both $H$ and $LH$ are
+integrable. Integration gives $0\le\int_E a$, hence
+$t\lambda(E\cap U)\le\int_E h$. Let $N$ increase.
+\end{proof}
+
+The comparison level at time $n$ is $tL_n\one_U$.
+Consequently it suffices to know that the orbit of $\one_U$ converges
+to a finite value at the observation.
+
+\begin{lemma}\label{lem:closure}
+Fix a set $G$ of observations and a window $U$ as above. Assume
+$L_n\one_U(z)$ converges to a finite value for $z\in G$.
+Suppose that for every $\eps>0$ some $h\ge0$ in $L^1(\lambda)$
+has $\|h\|_1<\eps$ and for every $z\in G$ there are numbers
+$u_n(z)\to0$ such that
+\[
+ |d_n(z)|\le u_n(z)+L_n h(z)\qquad(n\ge0).
+\]
+Then $N^{-1}\sum_{n<N}|d_n(z)|\to0$ almost everywhere on $U\cap G$.
+\end{lemma}
+\begin{proof}
+For a fixed $t>0$ consider the points of $U\cap G$ where
+\[
+ \frac1N\sum_{n<N}|d_n(z)|
+ > t+\frac{t}{N}\sum_{n<N} L_n\one_U(z)
+\]
+for infinitely many $N$. Their outer measure is at most $\eps/t$
+by Lemma~\ref{lem:max}, because the means of $u_n(z)$ tend to zero.
+Send $\eps$ to zero and intersect the full sets for $t=1/k$,
+$k\ge1$. The comparison averages have a finite limit.
+\end{proof}
+
+\section{Passage from intervals to integrable marks}
+
+By the inverse interval law in \cite{OA}, one full set of observations
+satisfies, simultaneously for all bounded closed intervals $J$,
+\begin{equation}\label{eq:offset}
+ L_n\one_{\T\times J}(x,y)\longrightarrow |J| f(x,y).
+\end{equation}
+The statement on a half-turn suffices. Under $(x,y)\mapsto(x+\pi,-y)$
+the offsets change sign and the scalar law is reflected. The density
+therefore agrees at the paired observations almost everywhere.
+This proves~\eqref{eq:offset} for the full circle. The exceptional set
+remains null after lifting to real angles.
+
+First take $g=\one_{A\times J}$, with $A$ a compact angular set.
+The discrepancy is the difference in~\eqref{eq:offset} multiplied
+by $\one_A(x_n)$, so it tends to zero at every observation satisfying
+that law. The same holds for the indicator of a finite union of
+such boxes, by inclusion and exclusion, and for real linear
+combinations of these indicators. Call this class $\mathcal E$.
+
+Here is the approximation argument in detail. A compact set $F$
+lies in an open set $V$ such that $\lambda(V\setminus F)$ is as
+small as desired. Use the maximum product metric. For a sufficiently
+small $\delta>0$, closed $\delta$-balls centered on $F$ lie in $V$.
+Choose finitely many corresponding open balls covering $F$.
+The union $U$ of the corresponding closed balls is a union of boxes
+as above. For any measurable set $W$ of finite area first choose
+a compact $F\subset W$ with $\lambda(W\setminus F)$ small. Then
+\[
+ \lambda(U\mathbin{\triangle}W)
+ \le \lambda(U\setminus F)+\lambda(W\setminus F).
+\]
+Thus $\mathcal E$ is dense in $L^1(\lambda)$ by simple-function
+approximation.
+
+Fix an integrable Borel $g$. Work at points satisfying~\eqref{eq:offset}
+where the sections of $g$ are integrable at every $x_n$. This is
+a full set by Fubini and rotation invariance. Put
+$J_0=[0,1]$, $j=\one_{\T\times J_0}$. At each such observation we have
+\begin{equation}\label{eq:half}
+ f(x,y)\le 2 L_n j(x,y)
+ \qquad\text{for all sufficiently large $n$.}
+\end{equation}
+This is immediate when $f=0$, and otherwise follows
+from~\eqref{eq:offset} for $J_0$. Choose $g_0\in\mathcal E$, put
+$e=g-g_0$, and take
+\[
+ h(x,y)=|e(x,y)|+2A|e|(x)\one_{J_0}(y).
+\]
+This nonnegative majorant has integral $3\|e\|_1$. Since the angle
+after $n$ steps is the same on every branch,
+\[
+ L_nh=L_n|e|+2A|e|(x_n)L_nj.
+\]
+Consequently, after~\eqref{eq:half} holds,
+\[
+ |D_n g|\le |D_n g_0| + L_n |e| + f A|e|(x_n)
+          \le |D_n g_0| + L_n h .
+\]
+For all $n$ use $u_n=(|D_n g|-L_n h)_+$, which tends to zero.
+Apply Lemma~\ref{lem:closure} on $U=\T\times[-k,k]$ for every positive
+integer $k$ using arbitrarily small $\|e\|_1$.
+This proves~\eqref{eq:ces}. A change of $g$ on a $\lambda$-null set
+has no effect almost everywhere. For the $L_n$ terms this uses the
+change of variables on each of countably many inverse branches.
+For the $Ag(x_n)$ terms it follows by Fubini and rotation invariance.
+
+\subsection*{The exact-hit case with a smaller majorant}
+
+For $W$ compact, an alternative proof of~\eqref{eq:ces} for $\one_W$
+uses $2\lambda(U\setminus W)$ in the approximation step. Choose
+a finite union $U$ of boxes containing $W$ as above. For $V=W,U$
+work with
+\[
+ d_n(V)=L_n\one_V-|V_{x_n}|L_nj.
+\]
+The replacement of $f$ by $L_nj$ changes the discrepancy by a
+term tending to zero, since $|V_x|$ is bounded uniformly in $x$.
+For $E=U\setminus W$ we have
+\[
+ |d_n(W)|\le |d_n(U)|+
+ L_n\big(\one_E+|E_x|\one_{J_0}\big),
+ \qquad \int_{\T\times\R}\big(\one_E+|E_x|\one_{J_0}\big)\,d\lambda
+       =2\lambda(E).
+\]
+The first term tends to zero. This gives the required approximation
+without a positivity assumption on $f$ or a bound on the complexity
+of the sections of $W$.
+
+\section{Norm convergence and a uniform consequence}
+
+For completeness we prove~\eqref{eq:L1} without taking a Ces\`aro
+mean. For a bounded interval $J$, the left side
+of~\eqref{eq:offset} is nonnegative and its integral equals
+$m(\T)|J|$ at every level. The same is true of the limit, since
+$\int f(x,y)\,dy=1$ for almost every $x$. Taking the minimum of
+the two sides gives convergence of the integrals of the minima
+by dominated convergence. Thus~\eqref{eq:offset} holds in $L^1$
+as well. Multiplication by $\one_A(x_n)$, followed by finite
+inclusion and exclusion, gives~\eqref{eq:L1} on $\mathcal E$.
+The uniform bound
+\[
+ \|D_n g\|_1\le \|L_n g\|_1+
+ \int_{\T}|Ag(x_n)|\,dm(x)\le2\|g\|_1
+\]
+extends it to $L^1(\lambda)$. This completes the proof of
+Theorem~\ref{th:main}.
+
+There is a uniform conclusion on individual angles. For a fixed
+angle $x$ let
+\[
+ R_{n,x}\varphi(y)=q^n\sum_{|w|=n}\varphi(t_w(x,y))
+                   - f(x,y)\int_\R\varphi(t)\,dt .
+\]
+\begin{corollary}\label{co:compact}
+For almost every $x$, simultaneously for every nonempty norm-compact
+subset $\mathcal H$ of $L^1(\R)$,
+\[
+ \sup_{\varphi\in\mathcal H}\|R_{n,x}\varphi\|_{L^1(\R)}
+ \longrightarrow 0 .
+\]
+\end{corollary}
+\begin{proof}
+Use the angles where the density has mass one and the interval law
+holds for almost every $y$. The same minimum argument on the line
+gives norm convergence for indicators of bounded intervals. The
+change of variables on each word gives $\|R_{n,x}\|\le2$. Hence the
+conclusion holds for each $\varphi$ by density of step functions,
+with the same set of angles throughout. Use a finite norm net
+in $\mathcal H$ to obtain uniformity.
+\end{proof}
+
+For instance, suppose $x_{n_j}\to u$ and $|N_{x_{n_j}}|\to|N_u|$.
+Then $\one_{N_{x_{n_j}}}\to\one_{N_u}$ in $L^1(\R)$, since the
+compact projections converge in Hausdorff distance and their
+lengths converge. Corollary~\ref{co:compact} thus gives convergence
+of the exact-hit discrepancy in $L^1(dy)$ along that subsequence
+at each angle in its full set. A loss of length along the sequence
+would invalidate the indicator convergence used here.
+
+\section*{Verification boundary}
+
+The library \texttt{SliceOscillations.Transfer} proves
+\eqref{eq:ces} for arbitrary integrable representatives, the
+moving-window and exact-hit instances of~\eqref{eq:ces}, the full-turn
+interval statement, and the compact-set argument with its factor two.
+The proof starts with the interval result proved in the accompanying
+library for \cite{OA}. The unaveraged norm conclusions
+\eqref{eq:L1} and Corollary~\ref{co:compact} are proved in this text.
+No uniform assertion over all marks is made at a fixed observation.
+
+\begin{thebibliography}{9}
+\bibitem{CP}
+AxelHu, with Dot.
+\emph{Conditional convolution, projection exceptions and pinned graphs}.
+Preprint 168 (2026), Gaussian grid notes.
+\bibitem{SO}
+AxelHu, with Codex.
+\emph{Oscillation of cylinder counts on rotating planar slices}.
+Preprint 194 (2026).
+\bibitem{OA}
+AxelHu, with Codex.
+\emph{Inverse branch offsets and the distribution of counts on rotating slices}.
+Companion to Preprint 194 (2026).
+\end{thebibliography}
+\end{document}

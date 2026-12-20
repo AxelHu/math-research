@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A finite slope certificate for all Gaussian slices},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Len}{\mathcal L^1}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}{\vartheta}
+\title{\vspace{-9mm}A finite slope certificate\\[2pt]for all Gaussian slices}
+\author{AxelHu, with Codex\thanks{Codex assisted with the research, writing and Lean formalization.}}
+\date{20 December 2026\qquad\textnormal{Supplement to Preprint \#194}}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\cB}{\overline B}
+\newcommand{\rr}{\lambda_*}
+\newcommand{\dd}{s_*}
+\newcommand{\den}{D}
+\begin{document}
+\maketitle\vspace{-8mm}
+
+\begin{abstract}
+For the rotating $13$ by $13$ grid of Gaussian integers we bound
+the number of descendants hitting a line inside an arbitrary fixed
+subset of the plane. The bound is $10(15/4)^k$ per occupied prefix
+over $k$ levels. It follows from a finite certificate on signed
+slopes. The certificate records one more digit of the projected
+tail and colours the possible rows of each narrow strip. All
+$310$ slope intervals and their transitions are checked by the Lean
+kernel. A divisibility argument improves the exponential rate strictly
+and gives zero Hausdorff measure at exponent $\log(15/4)/\log125$ for
+every slice.
+\end{abstract}
+
+\section{Uniform estimates}
+
+Let $b=-117+44i$, $\Dg=\{-6,\ldots,6\}+i\{-6,\ldots,6\}$ and
+$K=\{\sum_{j\ge0}b^{-j}d_j:d_j\in\Dg\}$, as in \cite{CP,SO}.
+For $|v|=1$ and $y\in\R$ put $P_v z=\Re(vz)$,
+$S_{v,y}=\{z\in K:P_vz=y\}$ and $Tv=125v/b$. For a word $w$ in
+the digits let $K_w$ be the cell obtained by fixing that prefix.
+At every projected overlap count all the words separately. For an
+arbitrary $U\subseteq\C$ let
+\[
+ A_n(U)=\#\{w:|w|=n,\ K_w\cap S_{v,y}\cap U\ne\varnothing\}.
+\]
+Define two rates and their associated dimension exponents by
+\[
+ \lambda=\frac{15}4,\qquad
+ \rr=\lambda(1-10^{-6}),\qquad
+ s=\frac{\log\lambda}{\log125},\qquad
+ \dd=\frac{\log\rr}{\log125}.
+\]
+Thus $0<\dd=0.273750819\ldots<s=0.273751026\ldots<11/40$.
+
+\begin{theorem}\label{th:all}
+For every $v,y,U$ and all $n,k\ge0$,
+\begin{equation}\label{eq:choice}
+ A_n(U)\le A_{n+k}(U)\le
+ \min\{10\lambda^k,\,11\rr^k\}\,A_n(U).
+\end{equation}
+For any $z\in\C$ and $0<\delta\le R$, the part of the slice in
+$\cB(z,R)$ is covered by closed $\delta$-balls centred in that part,
+with their number at most
+\begin{equation}\label{eq:cover}
+ \min\{(1125/8)(R/\delta)^s,\,11\rr^2(R/\delta)^{\dd}\}.
+\end{equation}
+In particular the Assouad dimension of every slice is at most $\dd$.
+In the diameter convention for Hausdorff measure,
+\[
+ \mathcal H^{\dd}(S_{v,y})\le 11\cdot25^{\dd},\qquad
+ \mathcal H^{\dd}(S_{v,y}\cap\cB(z,R))\le11\rr R^{\dd},\qquad
+ \mathcal H^s(S_{v,y})=0.
+\]
+\end{theorem}
+
+The short-scale bounds $13$ in one step and $52$ in two steps from
+\cite{NS} still apply. For longer stretches, the first upper bound in
+\eqref{eq:choice} improves the exponential rate $36400^{1/6}$ of that
+argument. The smaller rate $\rr$ isolates the strict dimension gap.
+
+\newpage
+\section{A signed chart with two tail estimates}
+
+Modulo rotation by a quarter turn, represent the direction by
+$1+i t$ up to real scaling, with $-1\le t\le1$.
+The two endpoints represent the same direction class. One step of
+$T$ in this chart is given by
+\begin{equation}\label{eq:map}
+ F(t)=
+ \begin{cases}
+ (44+117t)/(117-44t),& t\le73/161,\\
+ (44t-117)/(44+117t),& t\ge73/161.
+ \end{cases}
+\end{equation}
+Both branches are increasing. At the seam choose the branch belonging
+to the current closed interval. Either endpoint of the chart is valid
+as output there.
+
+Write $a=\max(|\Re v|,|\Im v|)$, so $1/a=\sqrt{1+t^2}$. Normalize
+projected coordinates by $a$. Since $|d|\le17/2$, the circular
+estimate for the full omitted width is
+$W_0(t)=(17/124)\sqrt{1+t^2}$. To retain the first omitted digit, put
+\[
+ J(t)=|117-44t|+|44+117t|=\max(161+73t,\,73-161t).
+\]
+The centre of a first-level cell is its initial digit. For all such
+cells meeting the same slice the normalized projections of the
+centres lie in an interval of width at most
+\begin{equation}\label{eq:width}
+ W(t)=\frac{12J(t)+125W_0(t)}{15625}.
+\end{equation}
+Indeed, the first omitted digit contributes width at most
+$12(|\Re Tv|+|\Im Tv|)/(125a)=12J(t)/125^2$. The remaining tail
+contributes $W_0(t)/125$ by the geometric series.
+
+Use the minor coordinate as row, translated to $0,\ldots,12$. The
+coarser $W_0<1$ suffices to show that any row contributes at most
+one centre. Subtracting normalized projected coordinates, every
+positive row difference $k$ must satisfy
+\begin{equation}\label{eq:test}
+ \operatorname{dist}(kt,\mathbb Z)\le W(t).
+\end{equation}
+The sign of $t$ matters in \eqref{eq:map} and \eqref{eq:width}.
+Replacing $t$ by its absolute value in the distance alone leaves
+\eqref{eq:test} unchanged.
+
+\subsection*{Integer checks on one interval}
+
+Fix $\den=1\,610\,000$. For a closed interval
+$I=[l/\den,h/\den]\subseteq[-1,1]$ the certificate gives integers
+$A>0$ and $w$ satisfying
+\[
+\begin{aligned}
+ 289(\den^2+i^2)&\le15376A^2 &&(i=l,h),\\
+ 12\max(161\den+73h,\,73\den-161l)+125A&\le15625w.
+\end{aligned}
+\]
+The convexity of the square and the two linear bounds give
+$W_0\le A/\den$ and $W\le w/\den$ throughout $I$.
+
+To demonstrate a cap of $m$ occupied rows, colour the thirteen
+indices with colours $0,\ldots,m-1$. For every equally coloured
+pair at positive distance $k$, check for an integer $j$ that
+\begin{equation}\label{eq:gap}
+ j\den+w<kl,\qquad kh+w<(j+1)\den.
+\end{equation}
+Then \eqref{eq:test} rules out that pair. Each colour occurs on at
+most one occupied row, proving the cap for every offset.
+
+\newpage
+\section{The finite certificate}
+
+The chart is partitioned by $311$ integer cuts in units of $1/\den$,
+including the two endpoints and the seam. Each of the $310$ closed
+intervals carries a cap $m$, a positive integer weight $d$, the
+colouring, the integers $A,w$ and a closed enclosure $[u/\den,v'/\den]$
+of its image. Enclosures are checked by cross multiplication in
+\eqref{eq:map} at both endpoints. The table is the literal constant
+\texttt{Data.chart} in the Lean source.
+
+\begin{lemma}\label{lem:cert}
+Every direction admits a chart entry. For each entry the number of
+first-level hits at any offset is bounded by its cap $m$. Each of
+its directions has a successor entry of weight $e$ satisfying
+\begin{equation}\label{eq:integer}
+ 4md\le 15e,\qquad 750\le d,e\le7500.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two closed children at a cut cover their parent interval.
+At a leaf, check \eqref{eq:gap} with
+$j=\lfloor(kl-w-1)/\den\rfloor$. The thirteen colours are the
+thirteen base-$13$ digits of one integer, starting with row zero.
+The preceding section proves the cap.
+
+For the successor, start at the root with the image enclosure.
+At a cut, descend to the lower child if the enclosure lies entirely
+on its side, including equality. Otherwise descend to the upper
+child if that side contains it. In the remaining case check both.
+Every visited leaf must satisfy \eqref{eq:integer}. Thus even at a
+cut there exists an admissible successor. Repeating the rule
+specifies a path without requiring the two incident weights to agree.
+
+The complete finite check is \texttt{Check.accepted}. It proves
+\texttt{Tree.Good Data.chart = true} by kernel reduction on integers.
+The implications for real slopes and offsets are proved separately
+in \texttt{Dynamics.usable}. The reconstruction script finds $619$
+successor comparisons, including $80$ equalities.
+\end{proof}
+
+\paragraph{Example.}
+On $[-1553006,-1527010]/\den$ the two integers are $306679$ and
+$284743$. The five colour classes are the residues modulo five.
+The only positive differences within them are $5$ and $10$.
+For $5$ one can take $j=-5$, and for $10$ take $j=-10$ in
+\eqref{eq:gap}. The image is enclosed by
+$[-695309,-679259]/\den$. Both successor intervals have weight
+$6200$, and the source has weight $4650$. Here
+$4\cdot5\cdot4650=15\cdot6200$.
+
+\subsection*{Multiplication along a path}
+
+Every prefix hit in $U$ has a continuation hit there. Its next
+generation can have at most $m$ hits, since pulling back the slice
+by that prefix gives direction $T^nv$ and some real offset.
+Choose a path of entries starting at $T^nv$. Multiplication of
+\eqref{eq:integer} over $k$ levels gives
+\[
+ 4^k A_{n+k}(U)d_0\le 15^k A_n(U)d_k.
+\]
+The bound $d_k/d_0\le10$ proves the first upper estimate in
+\eqref{eq:choice}, including the case of an empty initial
+intersection. No projected image needs to be disjoint from any other.
+
+\newpage
+\section{Strict improvement and geometric consequences}
+
+\begin{lemma}\label{lem:rank}
+For an integer $750\le d\le7500$, let $r(d)$ be the largest $j$
+with $4^j\mid d$, and set $D'(d)=d(900000+r(d))$. Every edge
+satisfying \eqref{eq:integer} also satisfies
+\begin{equation}\label{eq:adjusted}
+ 4\,000\,000\,mD'(d)\le14\,999\,985D'(e).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $0\le r(d)\le6$. In an equality $4md=15e$ the coprimality
+of $4$ and $15$ forces $r(e)\ge r(d)+1$. Consequently
+\[
+ 10^6(900000+r(d))\le999999(900000+r(e)).
+\]
+If $4md<15e$, integrality gives $4md\le15e-1$. Use
+\[
+ 10^6(15e-1)900006\le999999\cdot15e\cdot900000
+\]
+for $e\le7500$. Both cases give \eqref{eq:adjusted}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:all}]
+The largest adjusted weight is at most eleven times the smallest.
+Telescoping \eqref{eq:adjusted} proves the remaining count bound
+with $\rr=14999985/4000000$. The strict comparison $s<11/40$
+follows from $(15/4)^{40}<125^{11}$.
+
+Write $r_n=25\cdot125^{-n}$. Level-$n$ cells have diameter at most
+$r_n$. Two distinct cells of that level are at distance greater than
+$2r_n$ since at the first differing digit the separation in the
+rescaled plane is at least $1-17/124$.
+
+Take either $(C,\rho)=(10,\lambda)$ or $(11,\rr)$ and write
+$\alpha=\log\rho/\log125$. Choose $n$ with $r_n\le125R$ and either
+$n=0$ or $R\le r_n$. The ball $\cB(z,R)$ then meets at most one
+level-$n$ cell. Take the least $k$ with $r_{n+k}\le\delta$.
+If $k\ge1$, then $125^{k-1}<125R/\delta$, so
+\[
+ A_{n+k}(\cB(z,R))\le C\rho^k\le C\rho^2(R/\delta)^\alpha.
+\]
+The same final bound holds for $k=0$. Pick a centre from each
+nonempty intersection. This proves both covers, and choosing the
+smaller bound gives \eqref{eq:cover}.
+
+For the adjusted exponent, a level-$(n+k)$ cover inside this ball
+costs at most $11\rr^k r_{n+k}^{\dd}=11r_n^{\dd}
+\le11\rr R^{\dd}$. For the full slice take $n=0$ instead.
+The diameter bound tends to zero with $k$, so these are also
+Hausdorff measure bounds. Finiteness at $\dd<s$ implies vanishing
+at $s$.
+\end{proof}
+
+The gain in \eqref{eq:adjusted} is small. Its purpose is to obtain
+strictness without computing another partition or changing any
+colour class. A rate attached to an integer table can be improved
+by exploiting the divisibility required at its equality edges.
+
+\newpage
+\section{Projection lengths and limiting records}
+
+Let $q=125/169$, $A_i=A_i(\C)$, and $\ell(v)=\Len(P_vK)$.
+Write $f_v$ for the Radon--Nikodym density of the absolutely continuous
+part of the projection of the uniform digit law. Use the zero record
+at zero or infinite density. For every other observation define
+$a_i=q^i A_i/f_v(y)$. A late limit of the observation is a limit of
+$(T^jv,(a_{j+i})_{i\ge0})$ as $j\to\infty$ along a subsequence,
+using coordinatewise convergence for the numerical record.
+
+\begin{corollary}\label{cor:records}
+For every observation, every late limiting record and every
+projection-length record $a_i=\ell(T^iv)$,
+\[
+ a_{n+k}\le
+ \min\{10(q\lambda)^k,\,11(q\rr)^k\}\,a_n
+ \qquad(n,k\ge0).
+\]
+\end{corollary}
+
+\begin{proof}
+Normalize \eqref{eq:choice} at each time and pass to coordinatewise
+limits. For lengths integrate the inequality for $q^i A_i$ in the
+offset before dividing by a density. The $169^i$ projected cells
+each have length $125^{-i}\ell(T^iv)$, hence
+$\int q^i A_i\,dy=\ell(T^iv)$, with all overlaps included.
+\end{proof}
+
+Thus \cite{NS} still supplies the lower ratio bound $q^k$ as well
+as the sharper controls at one and two steps. The new long-range
+bound is uniform even at phases whose projection has zero length.
+
+\subsection*{Reproduction and scope}
+
+The companion file \texttt{verify\_certificate.py} reconstructs
+the table from its cuts. It computes a colouring by trying the
+smallest available number of colours, assigning first those rows
+with the most possible conflicts. For each source and successor
+it raises the successor weight to at least $\lceil4md/15\rceil$,
+starting all weights at $750$, until no increase is needed. For
+this partition the result has $227$ distinct weights. The script
+checks the integer inequalities and can reproduce \texttt{Data.lean}
+byte for byte.
+
+The choice of the cuts was made by a finite search. The proof uses
+only the resulting certificate and is independent of that search and
+of the reconstruction script. The reader file \texttt{Statement.lean}
+states the integer products, the two covers with internal centres,
+the local and global Hausdorff bounds and the record estimates.
+The proof does not require a generic direction or a typical offset.
+We do not assert that either exponent is optimal for the slices.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{CP} AxelHu, with Dot.
+\emph{Conditional convolution, projection exceptions and pinned graphs}.
+Preprint 168 (2026), Gaussian grid notes.
+\bibitem{SO} AxelHu, with Codex.
+\emph{Oscillation of cylinder counts on rotating planar slices}.
+Preprint 194 (2026).
+\bibitem{NS} AxelHu, with Codex.
+\emph{Narrow strips and uniform covering estimates for Gaussian slices}.
+Supplement to Preprint 194 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
