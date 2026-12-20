@@ -48,10 +48,10 @@ for a fixed pair. It does not classify nonatomic invariant probabilities.
 
 ## Verification
 
-[TwoStrips](../../formal/TwoStrips.lean) imports the 34 proof modules.
+[TwoStrips](../../formal/TwoStrips.lean) imports the 35 proof modules.
 [Statement.lean](Statement.lean) checks the exact signatures of the
 main estimates and prints their axioms. [Audit.lean](Audit.lean) checks
-all 35 library modules including the entry module.
+all 36 library modules including the entry module.
 
 | Paper argument | Lean modules and endpoints |
 | --- | --- |
@@ -72,9 +72,17 @@ estimate, the formal input is a Borel measure on the real line, tested
 on periodic open sets. One may use the lift to [0,1). The integral is
 the nonnegative extended-real integral and no finiteness is required.
 
-The asymptotics of the examples, the additional removal of primes of PQ
-by a preliminary iterate, the projection corollary, the entropy
-equivalence and the nonatomic convolution proposition are paper proofs.
+[AtomFreeSeries](../../formal/TwoStrips/AtomFreeSeries.lean) proves the
+probabilistic step of the last proposition. For jointly independent
+measurable real summands with every point mass at most one half, almost
+sure convergence of the ordered sums suffices. The limit and its image
+modulo one have no atoms. The proof omits one unused coordinate in each
+cylinder and approximates the level event by cylinders.
+
+The choice of the independent variables from a vanishing infimum, the
+bound on their atoms, convergence, invariance and weak approximation in
+that proposition remain on paper, as do the example asymptotics,
+preliminary prime removal, the projection corollary and entropy equivalence.
 The exact Python checks below are separate.
 
 ## Reproduction

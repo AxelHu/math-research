@@ -49,3 +49,29 @@ example {r k D : ℕ} {x : ℕ → ℝ} {m : ℤ} {p : ℤ[X]}
 #print axioms TwoStrips.neighborhood_measure
 #print axioms TwoStrips.neighborhood_energy
 #print axioms TwoStrips.finite_log_bound
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped ENNReal BigOperators Topology
+
+namespace TwoStrips.AtomFreeSeries.Check
+
+-- Consumer example: the limit S need not be assumed measurable, and convergence
+-- is the usual ordered one rather than unconditional/absolute convergence.
+example {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (X : ℕ → Ω → ℝ) (S : Ω → ℝ) (m : ∀ j, Measurable (X j))
+    (i : iIndepFun X μ)
+    (c : ∀ᵐ ω ∂μ, Tendsto (fun k ↦ ∑ j ∈ Finset.range k, X j ω) atTop (𝓝 (S ω)))
+    (b : ∀ j t, μ {ω | X j ω = t} ≤ 1 / 2) :
+    (∀ a, μ {ω | S ω = a} = 0) ∧
+      NoAtoms (μ.map S) ∧ NoAtoms (μ.map (fun ω ↦ (S ω : AddCircle (1 : ℝ)))) :=
+  ⟨real_sum_singleton μ X S m i c b,
+    real_sum_noAtoms μ X S m i c b, modOne_sum_noAtoms μ X S m i c b⟩
+
+end TwoStrips.AtomFreeSeries.Check
+
+#print axioms TwoStrips.AtomFreeSeries.real_sum_singleton
+#print axioms TwoStrips.AtomFreeSeries.aemeasurable_sum
+#print axioms TwoStrips.AtomFreeSeries.real_sum_noAtoms
+#print axioms TwoStrips.AtomFreeSeries.modOne_noAtoms
+#print axioms TwoStrips.AtomFreeSeries.modOne_sum_noAtoms
+#print axioms TwoStrips.AtomFreeSeries.tsum_noAtoms
