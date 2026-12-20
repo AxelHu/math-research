@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 787 do throwError "unexpected count: {m}"
+  unless m == 861 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -688,3 +688,80 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalDustEuclidean.weights
 #print axioms ConditionalPowers.OriginalDustEuclidean.linearImage
 #print axioms ConditionalPowers.OriginalDustPaper.euclidean
+
+#print axioms ConditionalPowers.OriginalReturnWords.common_clock
+#print axioms ConditionalPowers.OriginalReturnWords.completion
+#print axioms ConditionalPowers.OriginalReturnWords.Label.connector
+#print axioms ConditionalPowers.OriginalReturnClass.narrow
+#print axioms ConditionalPowers.OriginalReturnClass.block_inside
+#print axioms ConditionalPowers.OriginalReturnClass.auxiliary
+#print axioms ConditionalPowers.OriginalReturnClass.alphabet
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.place
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.enlarge
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Family.distinct
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.compact_law
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.sets
+#print axioms ConditionalPowers.OriginalReturnClass.midpoint
+#print axioms ConditionalPowers.OriginalReturnClass.generators
+#print axioms ConditionalPowers.OriginalReturnClass.rotation_apply
+#print axioms ConditionalPowers.OriginalReturnClass.rotation_prod
+#print axioms ConditionalPowers.OriginalRotationTopology.compact
+#print axioms ConditionalPowers.OriginalReturnClass.dense_loops
+#print axioms ConditionalPowers.OriginalReturnClass.neutral_iff
+#print axioms ConditionalPowers.OriginalReturnClass.dense_component
+#print axioms ConditionalPowers.OriginalReturnClass.finite_rotations
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.restricted
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.approximants
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.restricted_sets
+#print axioms ConditionalPowers.OriginalRotationTopology.step_pow_error
+#print axioms ConditionalPowers.OriginalRotationTopology.power_hit
+#print axioms ConditionalPowers.OriginalRotationTopology.finite_components
+#print axioms ConditionalPowers.OriginalReturnClass.finite_parts
+#print axioms ConditionalPowers.OriginalReturnClass.sufficient_mono
+#print axioms ConditionalPowers.OriginalReturnClass.return_lemma
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.marginal_systems
+#print axioms ConditionalPowers.OriginalReturnClass.recover
+#print axioms ConditionalPowers.OriginalReturnInformation.chain
+#print axioms ConditionalPowers.OriginalReturnInformation.lower
+#print axioms ConditionalPowers.OriginalReturnInformation.entropy_ceiling
+#print axioms ConditionalPowers.OriginalReturnInformation.upper_slope
+#print axioms ConditionalPowers.OriginalReturnInformation.near
+#print axioms ConditionalPowers.OriginalReturnInformation.orthogonal_bounds
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Samples.near
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.simultaneous
+#print axioms ConditionalPowers.OriginalReturnInformation.bounded_label_entropy
+#print axioms ConditionalPowers.OriginalReturnInformation.finite_net
+#print axioms ConditionalPowers.OriginalReturnInformation.dyadic
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.translate
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.fibre_count
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.margin
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.whole_zero
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.price_glb
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.value_lub
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.entropy_bound
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.packing
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.local_box
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.sets
+#print axioms ConditionalPowers.OriginalReturnInformation.mesh_floor
+#print axioms ConditionalPowers.OriginalReturnInformation.mesh_limit
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.affine_cover
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Test.preserve
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Test.rank_change
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.price_change
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.value_change
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Family.raw_eq
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.placed_formula
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.affine_box
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.dimensions
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.set_value
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.affine_value
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.box_value
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.affine_limit
+#print axioms ConditionalPowers.OriginalReturnInformation.rank_stable
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.parameters_compact
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.asTest_onto
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.rank_lsc
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.continuous_quotient
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.test_lsc
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.minimum
+#print axioms ConditionalPowers.OriginalReturnProducts.Sources.Axes.variational

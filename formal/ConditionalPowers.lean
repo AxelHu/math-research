@@ -272,5 +272,8 @@ import ConditionalPowers.OriginalFamilyGraphSet
 import ConditionalPowers.OriginalFamilyStarPieces
 import ConditionalPowers.OriginalAnalyticImages
 import ConditionalPowers.OriginalDustPaper
+import ConditionalPowers.OriginalReturnSetTheorem
+import ConditionalPowers.OriginalReturnLemma
+import ConditionalPowers.OriginalReturnVariationalFormula
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/

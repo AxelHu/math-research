@@ -36,6 +36,17 @@ For the integer sharpness examples see [null projections](../gaussian-pins/).
 
 See the [coverage table](COVERAGE.md) for the current statement of each result and the hypotheses retained.
 
+### Returns in the original systems
+
+[ReturnStatement.lean](ReturnStatement.lean) gives uniform return words
+and a fixed finite family of auxiliary words for the original similarities.
+For the set and box dimension formulas the external inputs include exact
+projected dimensions and the formula for the restricted product laws.
+Analytic observations also use a covering bound on affine slices, proved
+here for affine observations. Lower semicontinuity of projected dimensions
+gives attainment of the inner minimum for each restricted system.
+The outer optimization is a supremum.
+
 ### From projected dimensions to a common exceptional set
 
 [Projection inputs](ProjectionInputs.md) derives a common grid entropy
