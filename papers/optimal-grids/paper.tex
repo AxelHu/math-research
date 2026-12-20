@@ -1,0 +1,934 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Entropy deficits for related circle multipliers and optimal grids},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\snorm}[1]{\lVert#1\rVert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\phase}{\vartheta}
+\newcommand{\law}{\mathop{\rm Law}}
+\newcommand{\dist}{\mathop{\rm dist}}
+\newcommand{\eps}{\varepsilon}
+\title{\vspace{-7mm}Entropy deficits for related circle multipliers\\and optimal grids}
+\author{AxelHu, with Codex\thanks{Codex contributed to the proofs,
+writing, finite certificates and Lean verification.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#240}}
+\begin{document}
+\maketitle\vspace{-7mm}
+
+\begin{abstract}
+We study the finite-scale entropy bound for probabilities on the circle
+invariant under two integer multipliers. When the multipliers are $P$
+and $2P+1$, we prove a weak type estimate, uniform in $P$, for the
+distance to the $(P+1)$-division points. The proof uses a phase lift
+and a discrete heat equation. It gives an entropy estimate beyond the
+division grid and an arithmetic restriction on every nearly extremal
+resolution. For $P$ and $aP+1$ with $a\ge3$, a different estimate
+comes from encoding integer carries on a triangle. On the smaller
+class of Haar mixtures with atoms on a division grid we locate the
+optimal resolution to second order. Rational interval certificates
+exhibit a nonmonotone change of the optimal number of cells.
+\end{abstract}
+
+\section{Statements}
+
+Write $\T=\R/\Z$, $e(x)=\exp(2\pi i x)$ and $\|x\|$ for distance to
+the nearest integer. Put $T_bx=bx$ on $\T$. For a probability $\mu$
+let $H_r(\mu)$ be the entropy in nats of the $r$ equal half-open
+intervals starting at zero. For $1\le k\le r$, $r\ge2$, both integers,
+write
+\[
+ \widehat\mu(k)=\int e(kx)\dd\mu(x),\qquad
+ R=r/k,\quad t=\log R,\quad D=1-|\widehat\mu(k)| .
+\]
+Our object is the excess
+\begin{equation}\label{eq:G}
+ G=|\widehat\mu(k)|\log(r/k)-(\log r-H_r(\mu))
+   =H_r(\mu)-\log k-tD .
+\end{equation}
+Preprint~\cite{remainder} bounds $G$ by a constant depending only on
+two multiplicatively independent multipliers preserving $\mu$. Here
+we let the multipliers vary. We use no result from that paper in the
+proofs. We are interested in the sharp scale of the excess and the
+structure of measures for which it is large.
+
+For arbitrary probabilities the elementary comparison function is
+\[
+ I(t)=\int_0^1\exp(t\cos(2\pi x))\dd x,\qquad
+ e^G\le I(t)+2,\qquad I(t)\sim\frac{e^t}{\sqrt{2\pi t}} .
+\]
+Throughout, $P\ge2$ and $Q=aP+1$ with $a\ge2$ are integers. They
+are coprime, hence multiplicatively independent. In our first three
+theorems $\mu$ is \emph{any} $T_P,T_Q$-invariant probability.
+
+\begin{theorem}[The critical pair]\label{thm:heat}
+Let $Q=2P+1$, $h=P+1$. There is an absolute constant $C$ such that
+\begin{equation}\label{eq:weak}
+       \mu\{x:\|hkx\|>v\}\le C D/v \qquad(v>0).
+\end{equation}
+For $u=\log h\to\infty$ the following bounds hold uniformly in $\mu,r,k$.
+For $R\le h$ the supremum of $G$ is
+\begin{equation}\label{eq:range}
+            \log I(u)+O(\sqrt u/h).
+\end{equation}
+For each fixed $A>0$,
+\[
+ G\le\log I(u)+O_A(1)\qquad (R\le A h u).
+\]
+In the range $R=o(hu)$ one has
+\begin{equation}\label{eq:two}
+            G\le\log I(u)+\log2+o(1).
+\end{equation}
+\end{theorem}
+
+The term $\log2$ allows a narrow neighborhood of a division point
+to meet cells on both sides. The following result treats this issue
+when the elementary entropy bound is nearly saturated. Write
+$\langle y\rangle\in[-1/2,1/2)$ for the signed representative.
+
+\begin{theorem}[Nearly extremal grids]\label{thm:near}
+Let $Q=2P+1$, $h=P+1$. Consider any sequence with $R\to\infty$ and
+\begin{equation}\label{eq:sat}
+                  G=\log I(t)+o(1).
+\end{equation}
+There are centers $\theta_0\in\{0,1/2\}$, possibly varying along
+the sequence, such that for $x$ with law $\mu$,
+\[
+ \big(2\pi\sqrt t\,\langle kP^iQ^j x-\theta_0\rangle\big)_{i,j}
+ \ \Longrightarrow\ \big((-1)^{i+j}Z\big)_{i,j}
+\]
+on each fixed finite set of nonnegative indices, with convergence
+of second moments and $Z$ a standard real Gaussian. If
+$R/h\ge1+\delta$ for some fixed $\delta>0$, then for all sufficiently
+large indices
+\begin{equation}\label{eq:ratio}
+      \frac r{kh}=1+\frac1n,\qquad n\in\N,\quad 1\le n\le1/\delta .
+\end{equation}
+At these parameters the masses on the two sides of division points
+that lie on grid boundaries are each $1/(n+1)+o(1)$ in aggregate,
+as specified in Section~\ref{sec:near}.
+\end{theorem}
+
+This is a necessary condition. We do not claim that every ratio
+in~\eqref{eq:ratio} occurs.
+
+\begin{theorem}[Contracting pairs]\label{thm:cone}
+For each fixed integer $a\ge3$ there is $c_a>0$ such that for all
+$P\ge2$ and sufficiently large $t$ depending only on $a$,
+\[
+                 G\le t-c_a\sqrt{t/\log t}.
+\]
+\end{theorem}
+
+Our last theorem gives an optimization on a specified family.
+Write $\lambda$ for Haar probability and $X_h$ for the set of
+$h$-division points. Consider
+\begin{equation}\label{eq:family}
+ \mu=\beta\lambda+(1-\beta)\nu,\qquad
+ 0\le\beta\le1,\qquad \nu(X_h)=1 .
+\end{equation}
+Use either all such measures or the subclass with $\nu$ symmetric
+under $x\mapsto-x$. Denote by $C_h$ the supremum of $G$ over the
+chosen class and all $r,k$. The statements hold for both suprema
+separately. The full class is invariant under any two multipliers
+congruent to $1\bmod h$. If each multiplier is $\pm1\bmod h$
+and at least one is $-1\bmod h$, the symmetric subclass consists
+precisely of the invariant members of~\eqref{eq:family}.
+
+\begin{theorem}[Optimal division grids]\label{thm:grid}
+Let $h\to\infty$, $u=\log h$ and take the large root
+\[
+ e^{-z_u}=\frac{\sqrt\pi}{16 u z_u^{3/2}},\qquad z_u>3/2 .
+\]
+Then
+\begin{equation}\label{eq:second}
+ C_h=\log I(u)+
+ \frac{\pi}{2\sqrt2\,h\sqrt{u z_u}}
+       \left(1-\frac1{2z_u}+o(1/z_u)\right).
+\end{equation}
+The supremum is attained for all sufficiently large $h$. Every
+maximizer has $k=1$, $r=h-s$ with
+\begin{equation}\label{eq:optimals}
+                \frac{\pi^2 u}{2s^2}=z_u+o(1).
+\end{equation}
+In the symmetric subclass the optimal phase is negative real and
+$s$ is odd. If also $(s,h)=1$, the optimal law for these parameters
+has $\beta=0$ and is the unique Gibbs law specified in
+Section~\ref{sec:opt}.
+\end{theorem}
+
+Thus $s\sim(\pi/\sqrt2)\sqrt{\log h/\log\log h}$, since
+$z_u=\log u+\frac32\log\log u+\log(16/\sqrt\pi)+o(1)$.
+Even for odd $h$, $P=h-1$, $Q=2h-1$, where
+$(P,Q)=(P-1,Q-1)=1$, the best constant for unrestricted invariant
+probabilities is at least $\log h-\frac12\log(2\pi\log h)+o(1)$.
+Theorem~\ref{thm:grid} does not assert a matching upper bound
+outside its stated classes. Section~\ref{sec:cert} gives exact
+maximizers in the symmetric subclass at nine finite values of $h$.
+
+\section{Grid entropy and concentration}\label{sec:gibbs}
+
+For any finite probability vector $(p_j)$ and real $(v_j)$,
+\[
+ H(p)+\sum_j p_jv_j\le \log\sum_j\exp(v_j),
+\]
+with equality precisely when $p_j$ is proportional to $\exp(v_j)$.
+Indeed the difference is relative entropy. Take $\theta$ such that
+$\widehat\mu(k)=|\widehat\mu(k)|e(\theta)$ and put
+$f_\theta(y)=1-\cos(2\pi(y-\theta))$. Thus $\int f_\theta(kx)\dd\mu=D$.
+On each cell $b$ take $v_b=t\sup_{x\in b}\cos(2\pi(kx-\theta))$.
+The upper sum for the corresponding exponential exceeds its
+integral by at most its total variation divided by $r$. This gives
+\begin{equation}\label{eq:universal}
+          e^G\le I(t)+2k(e^t-e^{-t})/r\le I(t)+2 .
+\end{equation}
+The function $I$ is increasing for $t\ge0$ by pairing $x$ with $x+1/2$.
+
+For later use put $g(t)=e^{-t} I(t)$. As $t\to\infty$,
+\begin{equation}\label{eq:laplace}
+ g(t)=\frac{1+O(1/t)}{\sqrt{2\pi t}},\qquad
+ -g'(t)=\frac{1+O(1/t)}{2\sqrt{2\pi}\,t^{3/2}} .
+\end{equation}
+Indeed $v=\sqrt{2t}\sin(\pi x)$ on $[-1/2,1/2]$ gives
+\[
+ g(t)=\frac1{\pi\sqrt{2t}}
+ \int_{-\sqrt{2t}}^{\sqrt{2t}}
+ \frac{e^{-v^2}\dd v}{\sqrt{1-v^2/(2t)}} .
+\]
+For $-g'(t)$ the integrand has the extra factor $v^2/t$.
+On $|v|\le\sqrt t$ the reciprocal square root is $1+O(v^2/t)$.
+On the complement use the exponential decay and integrate the
+reciprocal square root. In particular $I'(t)\sim I(t)$.
+
+Write $Y=kx$ on $\T$. Since $Y,PY,QY$ have the same law,
+$\|a\theta\|\le(a+2)\sqrt{D/8}$ by $f_\theta(y)\ge8\|y-\theta\|^2$
+and $QY=aPY+Y$. Choose the nearest $\theta_0$ with $a\theta_0=0$
+on $\T$. We have
+\begin{equation}\label{eq:center}
+         \E\|Y-\theta_0\|^2\ll_a D .
+\end{equation}
+The estimates below will use this center, including the half-period
+when $a=2$.
+
+
+\section{The critical pair and a discrete heat equation}\label{sec:heat}
+
+We give the weak type estimate with its proof to specify the
+lattice, including the drift of the averaging operator. On a row
+indexed by $j\in\Z$ put $Tf(j)=f(j+1)$, $B=(I+T)/2$ and
+$\nabla=T-I$, with $I$ here denoting the identity. For finitely
+supported complex fields $U$ on $\Z^2$, set
+$\calH U(i,j)=U(i,j)-B U(i-1,j)$.
+
+\begin{lemma}\label{lem:weak}
+For every such field and every $v>0$,
+\[
+       \#\{(i,j):|\nabla^2 U(i,j)|>v\}
+                        \le C v^{-1}\sum_{i,j}|\calH U(i,j)|
+\]
+with an absolute constant.
+\end{lemma}
+
+\begin{proof}
+For finitely supported $F$ put
+\[
+             \calR F(i)=\sum_{n\ge0}\nabla^2 B^n F(i-n).
+\]
+Then $\calR\calH U=\nabla^2 U$ by telescoping. The $\ell^2$ operator
+norm of $\calR$ is at most eight. Indeed at spatial frequency $\xi$
+in radians, the row multiplier for $B$ has modulus $b=|\cos(\xi/2)|$.
+The sum of the moduli of the time convolution coefficients is
+$4(1-b^2)/(1-b)\le8$ for $b<1$ and zero for $b=1$. Apply the
+triangle inequality on $\ell^2$ in time and Parseval in space.
+
+Write $K(n,j)$ for the convolution kernel, so it is zero for $n<0$
+and equals $\nabla^2 B^n\one_{\{0\}}(j)$ otherwise. It is centered
+near $j=-n/2$. For $d=1,2,3,4$ we use
+\begin{align}
+ \sum_j|\nabla^d B^n\one_{\{0\}}(j)|&\ll (n+1)^{-d/2}, \label{eq:d1}\\
+ \sum_j|j+n/2|\,|\nabla^2 B^n\one_{\{0\}}(j)|&\ll(n+1)^{-1/2}. \label{eq:d2}
+\end{align}
+For $b_n(j)=2^{-n}\binom nj$, extended by zero,
+\[
+ b_n(j)-b_n(j-1)=
+     \frac{2(n+1-2j)}{n+1}\,b_{n+1}(j).
+\]
+Hence a first difference has $\ell^1$ norm $O((n+1)^{-1/2})$
+and first absolute moment about its center $O(1)$, by the mean and
+variance of the binomial law. Reflecting the row changes no bound.
+Split $n$ as a sum of $d$ nearly equal integers and convolve one
+first difference from each factor. For~\eqref{eq:d2}, distribute
+the absolute displacement of the convolution over its two factors.
+
+For $L\ge1$ and integer shifts $(v,w)$ with
+$|v|\le L^2$, $|w+v/2|\le2L$, these bounds imply
+\begin{equation}\label{eq:hor}
+ \sum_{\substack{(i,j):\ |i|>10L^2\\\text{or }|j+i/2|>10L}}
+   |K(i-v,j-w)-K(i,j)|\ll1 .
+\end{equation}
+In the strip $|i|\le10L^2$ the spatial displacement on the indicated
+set is greater than $8L$ for both kernels. Use~\eqref{eq:d2} on
+each row and sum $(n+1)^{-1/2}/L$ up to $11L^2$. For $i<-10L^2$
+both terms vanish. For $i>10L^2$ join the two arguments using
+$O(L^2)$ steps along $(2,-1)$ or its negative, at most one step
+along $(1,0)$ or its negative and $O(L)$ horizontal steps. The
+first kind costs $O(i^{-2})$ in row $\ell^1$, since
+$T^{-1} B^2-I=T^{-1}\nabla^2/4$. Each remaining step costs
+$O(i^{-3/2})$ since $B-I=\nabla/2$. All intervening time indices
+are comparable to $i$. Summing
+$O(L^2 i^{-2}+L i^{-3/2})$ proves~\eqref{eq:hor}.
+
+For completeness perform the decomposition on the exact nested
+grid in coordinates $(i,j+\lfloor i/2\rfloor)$. At level $L=2^m$,
+$m\ge0$, use rectangles of lengths $L^2,L$ with integer multiples
+of the lengths as endpoints. Each parent has eight children.
+Choose the maximal rectangles $E$ with average of $|F|$ greater
+than $v$. They are disjoint, have total size at most
+$\snorm{F}_1/v$, and their averages are at most $8v$. Let $g$ agree
+with $F$ off these rectangles and replace $F$ on each by its mean.
+Then $\snorm{g}_2^2\le8v\snorm{F}_1$. The $\ell^2$ bound handles
+$\calR g$ at threshold $v/2$.
+
+Each $b_E=(F-g)\one_E$ has sum zero, and
+$\sum_E\snorm{b_E}_1\le2\snorm{F}_1$. Fix a site of $E$ and
+exclude the translate there of
+$\{|i|\le10L^2,\ |j+i/2|\le10L\}$, of size $O(|E|)$. All
+displacements from the site to $E$ satisfy the shift conditions
+of~\eqref{eq:hor}, since the floor contributes at most one.
+Subtract the kernel at the chosen site in the convolution with
+$b_E$. Outside the exclusion the $\ell^1$ cost is then
+$O(\snorm{b_E}_1)$ by~\eqref{eq:hor}. Summing and using Markov's
+inequality at threshold $v/2$ gives
+$\#\{|\calR F|>v\}\ll\snorm{F}_1/v$. Take $F=\calH U$.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:weak}]
+Take $a=2$ and fix a real representative $y$ of $Y$. For $i,j\ge0$
+write $Y_{i,j}=P^i Q^j y\bmod1$ and $\sigma=(-1)^{i+j}$. Use
+the complex field
+\begin{equation}\label{eq:lift}
+ U(i,j)=e\big(-\sigma P^i Q^j y/h-i\theta_0\big).
+\end{equation}
+Here $i$ in $i\theta_0$ is the integer time index. Direct division
+of the two horizontal phases by the phase at the next time gives
+\[
+       BU(i,j)=U(i+1,j)\cos(2\pi(Y_{i,j}-\theta_0)).
+\]
+Indeed $Q-P=h=P+1$, and the factor $e(\theta_0)$ is $1$ or $-1$.
+In particular $\E|\calH U(i+1,j)|\ll D$ by~\eqref{eq:center}.
+
+Truncate $U$ to $0\le i,j<M$ by zero. The expected $\ell^1$ norm
+of its heat operator is $O(M^2D+M)$, as the boundary involves
+only $O(M)$ sites. Apply Lemma~\ref{lem:weak} and retain the
+$M(M-2)$ sites where the second horizontal difference is unchanged.
+There we have
+\[
+ \frac{\nabla^2 U(i,j)}{U(i,j+1)}
+        =e(-2\sigma QY_{i,j})+e(-2\sigma Y_{i,j})-2 .
+\]
+Its absolute value has the same distribution at all sites, since
+changing $\sigma$ conjugates the expression. Divide by the number
+of retained sites and send $M\to\infty$. We obtain
+\[
+   \Prob\{|e(-2QY)+e(-2Y)-2|>v\}\ll D/v .
+\]
+To recover the original distance without a choice of inverse branch,
+put $A=e(-Y)$, $B'=A^Q$, $X=A^P$, $M=A^h=AX$ and $E=e(\theta_0)$.
+Since $M^4=A^2(B')^2$ and $E^2=1$, we have
+\[
+ \begin{split}
+ 4|M-1|&\le |M^4-1|+6|M-1|^2\\
+ &\le |A^2+(B')^2-2|+
+        14\big(|A-E|^2+|B'-E|^2+|X-E|^2\big).
+ \end{split}
+\]
+Indeed $M^4-1-4(M-1)=(M-1)^2(M^2+2M+3)$.
+For the second line use $|M-1|\le |A-E|+|X-E|$
+and $|(A^2-1)((B')^2-1)|\le4|A-E||B'-E|$.
+The sum of squares has expectation $O(D)$ by~\eqref{eq:center}.
+Markov's inequality and $|M-1|\ge4\|hY\|$ prove~\eqref{eq:weak}.
+\end{proof}
+
+\subsection{Beyond the division grid}
+
+Here and below an estimate with a parameter in the subscript may
+depend on that parameter. Fix $0<\eps<1/2$. From~\eqref{eq:weak},
+\[
+ \E\sqrt{t\|hY\|}\le 1+\int_1^\infty C tD\,v^{-2}\dd v
+              \le 1+C tD.
+\]
+Choose $c_\eps>0$ small enough and put
+\[
+          V(y)=(1-\eps)t f_\theta(y)
+                           +c_\eps\sqrt{t\|hy\|}.
+\]
+Then $\E V(Y)\le tD+c_\eps$, and one may take $c_\eps\to0$
+as $\eps\downarrow0$. The finite entropy inequality in
+Section~\ref{sec:gibbs} shows
+\begin{equation}\label{eq:penalty}
+       e^G\le\frac{e^{c_\eps}}{k}
+          \sum_{b}\sup_{x\in b}\exp(-V(kx)).
+\end{equation}
+Assume $h\le R\le Ahu$, so $t=u+O_A(\log u)$.
+Group the points of the circle by their nearest $j/(hk)$.
+In each such arc the first term in $V$ differs by $O(t/h)$
+from its value at the center. For the second term the sum of
+suprema of the exponential over intersecting cells is at most
+\[
+    2+2r\int_0^\infty\exp(-c_\eps\sqrt{thk\,v})\dd v
+               \le 2+C_\eps R/(ht) .
+\]
+To see this, a superlevel set within the arc is an interval about
+the center meeting at most two plus $r$ times its length many
+cells. Integrate the superlevel counts. This includes a center
+on a grid endpoint. When summing over arcs, counting a cell more
+than once gives an upper bound.
+
+Summing the initial factor over the $hk$ centers and dividing by
+$k$ gives $h g((1-\eps)t)+O(1)$, since the variation over one
+period is at most two. By~\eqref{eq:laplace} and~\eqref{eq:penalty},
+\begin{equation}\label{eq:window}
+ e^G\le (1+o(1))\frac{e^{c_\eps}h}{\sqrt{2\pi(1-\eps)t}}
+                    \left(2+C_\eps R/(ht)\right).
+\end{equation}
+This proves the fixed-$A$ upper bound. For $R=o(hu)$ first take
+the upper limit at fixed $\eps$, then let $\eps\downarrow0$.
+For $R\le h$ use~\eqref{eq:universal}. The matching lower bound
+in~\eqref{eq:range} already follows by taking $r=h,k=1$ and the
+symmetric masses on $X_h$ proportional to
+$\exp(u\cos(2\pi j/h))$. Their directed objective using phase zero
+equals $\log\sum_{j<h}\exp(-u f_0(j/h))=\log(I(u)+O(1))$.
+Both multipliers act by negation on $X_h$. This completes
+Theorem~\ref{thm:heat}.
+
+
+\section{The arithmetic of near equality}\label{sec:near}
+
+\begin{proof}[Proof of Theorem~\ref{thm:near}]
+Denote by $\widetilde\mu$ the law obtained by spreading the mass
+of every $r$-cell uniformly on that cell. Let $\Gamma$ have density
+\[
+       x\longmapsto W(kx),\qquad
+       W(y)=\frac{\exp(t\cos(2\pi(y-\theta)))}{I(t)} .
+\]
+Since the spreading changes $f_\theta(kx)$ by at most $2\pi/R$,
+\begin{equation}\label{eq:KL}
+  0\le\KL(\widetilde\mu\Vert\Gamma)
+        \le\log I(t)-G+2\pi t/R=o(1).
+\end{equation}
+Thus the two laws differ by $o(1)$ in total variation, for instance
+by the elementary square-root bound
+$(\sqrt z-1)^2\le z\log z-z+1$ and Cauchy--Schwarz.
+
+\emph{The limiting angles.}
+Under $\Gamma$ the signed angle
+$2\pi\sqrt t\,\langle kx-\theta\rangle$ has density converging in
+$L^1(\R)$ to the standard Gaussian density. Indeed Taylor expansion
+and~\eqref{eq:laplace} give pointwise convergence, and the densities
+are bounded by $C\exp(-c z^2)$ in the scaled variable $z$.
+The second moments under $\widetilde\mu$ are uniformly integrable
+along the sequence. For any nonnegative bounded $F$,
+\[
+ \int F\dd\widetilde\mu\le
+    \KL(\widetilde\mu\Vert\Gamma)+\log\int\exp(F)\dd\Gamma
+\]
+by comparison with the exponentially tilted law. Take
+$F=c' z^2\one_{\{|z|>M\}}$ with $0<c'<c$ and use truncation.
+The spreading has circular displacement at most $1/R$ after
+multiplication by $k$. Hence the same Gaussian limit and second
+moment convergence hold for the original law. In particular
+$tD\to1/2$ by Taylor expansion and uniform integrability.
+
+Apply~\eqref{eq:weak}. It gives $\sqrt t\|hY\|\to0$ in probability.
+Put $\alpha=\langle\theta-\theta_0\rangle$ and
+$A_{ij}=\langle P^i Q^j Y-\theta_0\rangle$. By~\eqref{eq:center}
+and the choice of the center, $\sqrt t\,\alpha$ is bounded.
+The difference $A_{00}-\langle Y-\theta\rangle$ equals $\alpha$
+except on an event of probability $O(1/t)$. Thus
+$\E\sqrt t\,A_{00}=\sqrt t\,\alpha+o(1)$. Since
+$A_{00}+A_{10}\equiv hY\bmod1$ and each variable tends to zero
+in probability, $\sqrt t(A_{00}+A_{10})\to0$ in probability.
+Its first moment tends to zero by the second moment bound.
+Equal marginals now force $\sqrt t\,\alpha\to0$. In particular
+the scaled $A_{ij}$ have the stated marginal limit with second
+moment convergence. The sums of adjacent $A_{ij}$ in the second
+direction also vanish after scaling, since $Q+1=2h$.
+Adding along fixed paths proves joint convergence. Uniform
+integrability of the squares follows also by the bound
+$|A_{ij}|\le|\langle P^iQ^jY-\theta\rangle|+|\alpha|$,
+so mixed second moments converge as well.
+
+\emph{Occupied cells.}
+Put $\rho=R/h$ and assume $\rho\ge1+\delta$. Choose
+$\eta_t\downarrow0$ slowly enough that
+$\mu\{\|hkx\|\le\eta_t/\sqrt t\}=1-o(1)$.
+The union of cells intersecting these short arcs has $\Gamma$-mass
+$1-o(1)$ by~\eqref{eq:KL}. We show first that $\rho$ is bounded.
+The union is contained in
+$\{\|hkx\|\le\eta_t/\sqrt t+1/\rho\}$. Under $\Gamma$ the density
+of $hkx$ is bounded by $1+C\sqrt t/h$, since an equally spaced
+average of $W$ differs from its integral by at most its variation
+divided by $h$. If $\rho\to\infty$ along a subsequence, the
+displayed set therefore has mass tending to zero, as
+$\sqrt t/(\rho h)=\sqrt t/R\to0$. This is impossible.
+
+We now have $h\asymp R$. Give each $0\le j<hk$ weight
+\[
+    p_j=\frac{W(j/h)}{hk},\qquad
+    \epsilon_t=\rho\eta_t/\sqrt t=o(1/\sqrt t).
+\]
+The weights sum to $1+o(1)$ by the same variation bound.
+Let $J$ have the normalized weights. The arc about $j/(hk)$
+meets at most one cell plus an extra one if
+$\|\rho j\|\le\epsilon_t$. Every cell it meets has
+$\Gamma$-mass $(1+o(1))p_j/\rho$ uniformly, since the variation
+of the log density there is $O(t/h)$. Summing this upper bound
+gives
+\begin{equation}\label{eq:boundary}
+      \Prob\{\|\rho J\|\le\epsilon_t\}\ge\rho-1-o(1).
+\end{equation}
+The law of $J$ on the cyclic group of order $hk$ changes by
+$o(1)$ in total variation under any fixed integer shift, since
+adjacent weights have ratio $\exp(O(t/h))$.
+
+Take a subsequence with $\rho\to\rho_*>1$. For any fixed $m$ for
+which the first $m$ multiples $0,\rho_*,\ldots,(m-1)\rho_*$ are
+distinct modulo one, the $m$ events
+$\|\rho(J+i)\|\le\epsilon_t$, $0\le i<m$, are eventually disjoint.
+Here the cyclic wrap adds an integer since $\rho hk=r$.
+Thus $\rho_*$ cannot be irrational. Writing it in lowest terms
+with denominator $n$ gives $\rho_*-1\le1/n$, hence
+$\rho_*=(n+1)/n$. The corresponding $n$ events cover mass
+$1-o(1)$.
+
+\emph{Exact resonance.}
+On this union,
+\[
+        \|n\rho J\|\le n\epsilon_t+n|n\rho-n-1|=o(1).
+\]
+It follows that $\E e(n\rho J)\to1$. Sum first over the $k$
+indices with a given residue modulo $h$. Their weights coincide,
+so the expectation is zero unless $k$ divides $nr$. Eventually
+\[
+            m=nr/k-(n+1)h
+\]
+is an integer, with $m=o(h)$. The same expectation equals
+$\E e(mJ/h)$. Couple $J/h\bmod1$ to $Y_*$ of density $W$ by
+rounding $hY_*$ down. The discrete laws after rounding differ by
+$o(1)$ in total variation since the log density changes by $O(t/h)$
+on an $h$-cell. As $m=o(h)$, this gives
+$|\E e(mY_*)|\to1$. By the $L^1$ Gaussian density limit the
+modulus is $\exp(-m^2/(2t))+o(1)$, even for varying $m$.
+Consequently $m=o(\sqrt t)$.
+
+The bound for $\|n\rho J\|$ on the union is now $o(1/\sqrt t)$.
+Transferring it by the rounding estimate, with error at most
+$|m|/h$, gives
+$\|mY_*\|\le o(1/\sqrt t)$ with probability $1-o(1)$.
+If $m$ were nonzero along a subsequence, on
+$\|Y_*-\theta\|\le 1/\sqrt t$ the image interval has length
+$o(1)$ and meets at most one such neighborhood of an integer.
+The part of the interval allowed for $Y_*$ has length
+$o(1/(|m|\sqrt t))$ and hence probability $o(1)$.
+The full interval has probability bounded away from zero by the
+Gaussian limit. This contradiction forces $m=0$ eventually.
+Since every convergent subsequence has a further subsequence
+with this exact conclusion, it proves~\eqref{eq:ratio}.
+
+\emph{The two sides.}
+In~\eqref{eq:ratio} we have $n\mid hk$. The boundary nodes are
+exactly $j/(hk)$ with $n\mid j$. Their short arcs meet both
+adjacent cells, and each other node meets only its containing
+cell. For large indices the corresponding cells are all distinct
+between nodes, since the spacing in cell units is $1+1/n$ and the
+short arcs have vanishing length in these units. In total this
+lists $hk+hk/n=r$ cells. The $p_j$ on the boundary nodes sum
+to $1/n+o(1)$ by near invariance under shifts of $J$. The left
+cells have $\Gamma$-mass $1/(n+1)+o(1)$ in aggregate, and so
+do the right cells. Transfer to $\mu$ by~\eqref{eq:KL} and
+discard the $o(1)$ mass outside the short arcs. This gives the
+asserted masses on the left and right parts of those arcs, counting
+the node itself on the right.
+\end{proof}
+
+\section{Integer carries on a contracting triangle}\label{sec:cone}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}]
+Let $a\ge3$ and take the center in~\eqref{eq:center}.
+Write $X_{i,j}=\langle kP^iQ^j x-\theta_0\rangle$ on the
+nonnegative lattice. For $i\ge1$ define the integer
+\[
+          K_{i,j}=a X_{i,j}-X_{i-1,j+1}+X_{i-1,j}.
+\]
+It is integral by $Q=aP+1$ and $a\theta_0=0$ on the circle.
+Each carry has a bounded alphabet depending on $a$ and is
+nonzero with probability $O_a(D)$ by~\eqref{eq:center}.
+Its entropy is $O_a(D\log(e/D))$, interpreted as zero when $D=0$.
+This follows by recording whether it vanishes, then its nonzero value.
+
+Fix $n\ge1$ and record the $n(n+1)/2$ carries with
+$1\le i\le n$, $0\le j\le n-i$. Conditional on the record,
+the possible values of $X_{n,0}$ have diameter at most $(2/a)^n$.
+Indeed the initial row has diameter at most one at each site,
+and two configurations with equal carries have their maximal
+coordinate difference contracted by the factor $2/a$ at every
+step. The point $T_{P^n}x$ therefore lies in the inverse image
+under $T_k$ of an arc of that length. At most $r(2/a)^n+2k$
+cells meet this inverse image. By invariance and subadditivity,
+\[
+ H_r(\mu)\le C_a n^2 D\log(e/D)+\log(r(2/a)^n+2k).
+\]
+Take $n=\lfloor c\sqrt{t/\log t}\rfloor$ with a sufficiently small
+constant $c=c(a)>0$. If $D<t^{-2}$ the first term is $o(1)$.
+Otherwise take $c$ so small that the first term is at most $tD$,
+using $\log(e/D)\le1+2\log t$. In both cases~\eqref{eq:G} gives
+$G\le t-n\log(a/2)+O(1)$ as claimed.
+\end{proof}
+
+
+\section{The division-point optimization}\label{sec:opt}
+
+We now restrict to~\eqref{eq:family}. The following analysis is
+independent of the heat equation estimate. In particular it will
+distinguish between resolutions differing by only a few cells.
+
+\subsection{Excluding other frequencies and large resolutions}
+
+Let $G_\nu$ denote the objective for the atomic part with the same
+$r,k$. The entropy of a mixture satisfies
+\begin{equation}\label{eq:mix}
+ G\le(1-\beta)G_\nu+h_2(\beta)\le\log(1+\exp G_\nu),
+\end{equation}
+where $h_2$ is binary entropy. The second inequality is the
+two-label entropy comparison.
+
+For $r\ge h$ the atoms of $\nu$ occupy distinct cells. If $k\le h$,
+$G_\nu$ is then nonincreasing in $r$. If $k\ge h$, we have
+$G_\nu\le\log(h/k)\le0$. Thus for all $k\ge2$,
+\begin{equation}\label{eq:k2}
+                   e^G\le I(\log(h/2))+3.
+\end{equation}
+Indeed for $r\ge h$ use~\eqref{eq:mix} and~\eqref{eq:universal}
+at $r=h$ when $k\le h$, and for $r<h$ use~\eqref{eq:universal}
+directly. By~\eqref{eq:laplace} the right side is
+$(1/2+o(1))I(u)$.
+
+For $r\ge h$ and $k=1$ put
+\[
+ f_j=\cos(2\pi(j/h-\theta)),\qquad c_j=1-f_j,\qquad
+ Z_h(t,\theta)=\sum_{j=0}^{h-1}e^{-t c_j}.
+\]
+Here $t=\log r$. Assign the potential $t f_j$ to the cell
+containing $j/h$, including when the weight of the atom is zero.
+Assign zero to all remaining cells. Its mean on Haar is zero
+as $\sum f_j=0$. The entropy comparison gives
+\begin{equation}\label{eq:large}
+        e^G\le Z_h(t,\theta)+1-e^{u-t}\le Z_h(u,\theta)
+\end{equation}
+whenever
+\begin{equation}\label{eq:crit}
+                   \sum_j e^{-u c_j}\min(c_j,1)\ge1 .
+\end{equation}
+The second inequality uses
+$1-e^{-v c}\ge(1-e^{-v})\min(c,1)$ for $v,c\ge0$.
+
+For $t\asymp u$, uniformly in the phase,
+\begin{equation}\label{eq:quad}
+ Z_h(t,\theta)=h g(t)+O(u^2/h),\qquad
+ \sum_j c_j e^{-t c_j}=-h g'(t)+O(u^2/h).
+\end{equation}
+Apply the midpoint rule on the interval of length $1/h$ about each
+node. The second derivatives of the integrands are $O((1+t)^2)$.
+As $\min(c_j,1)\ge c_j/2$, equations~\eqref{eq:laplace}
+and~\eqref{eq:quad} give~\eqref{eq:crit} for all large $h$.
+Thus $e^G\le I(u)+O(u^2/h)$ above the division scale at $k=1$.
+
+\subsection{Which cells contain two points?}
+
+For $r<h$, $k=1$, and $e^G\ge I(u)$, necessarily
+$s=h-r=O(\sqrt u)$. In fact~\eqref{eq:universal} first forces
+$r>h/2$, and on this interval the derivative of $I$ is
+$\gg h/\sqrt u$ by~\eqref{eq:laplace}. Write $t=\log r$.
+Each cell contains at least one division point and there are
+exactly $s$ double cells. Their pairs of indices are
+\begin{equation}\label{eq:pairs}
+          (j_\ell,j_\ell+1),\qquad
+          j_\ell=\lfloor h\ell/s\rfloor,\qquad 0\le\ell<s .
+\end{equation}
+Indeed $\lfloor r j/h\rfloor=j-\lceil s j/h\rceil$. Neighbors
+have the same label if and only if $[sj/h,s(j+1)/h)$ contains
+an integer. This accounts for points on grid boundaries as well.
+
+In each cell $b$ put $F_b=\max_{j/h\in b}f_j$. Let $D_*$ be the
+indices removed by deleting the smaller $f_j$ from each pair,
+breaking ties arbitrarily. Set
+\begin{equation}\label{eq:As}
+ A_s(\theta)=\sum_b e^{-t(1-F_b)}
+       = Z_h(t,\theta)-\sum_{j\in D_*}e^{-t c_j}.
+\end{equation}
+For a pure atomic law, $e^{G_\nu}\le A_s(\theta)$ when $\theta$ is
+its Fourier phase. Conversely, assigning probabilities proportional
+to $e^{-t c_j}$ on the retained nodes realizes $\log A_s(\theta)$
+for the directed objective at the chosen phase. The absolute-value
+objective is at least this large.
+
+For a mixture, use the potential $tF_b$ on the full cell law. Since
+$\sum_b F_b=-\sum_{j\in D_*} f_j$,
+\begin{equation}\label{eq:haar}
+     e^G\le A_s(\theta)
+          \exp\left(\frac{\beta t}{r}\sum_{j\in D_*}f_j\right).
+\end{equation}
+Whenever $e^G\ge I(u)$,~\eqref{eq:universal} for the pure law
+and~\eqref{eq:mix} give
+\[
+        \beta\log I(u)\le h_2(\beta)+2/I(u),\qquad
+        \beta\le 8/I(u).
+\]
+For the last assertion use $h_2(\beta)\le\beta\log(e/\beta)$, so
+$x=\beta I(u)$ satisfies $x\log(x/e)\le2$ and $x<8$.
+The possible gain from the exponential factor in~\eqref{eq:haar},
+in units of $e^G$, is therefore $O(us/h)$, since
+$A_s(\theta)=O(I(u))$ by~\eqref{eq:quad}. Finally
+$u-t=s/h+O(s^2/h^2)$, so~\eqref{eq:laplace} and~\eqref{eq:quad}
+yield
+\begin{equation}\label{eq:gain}
+ Z_h(t,\theta)=I(u)+\frac{s}{2\sqrt{2\pi}\,u^{3/2}}
+                   (1+O(1/u))+O(u^2/h).
+\end{equation}
+
+\subsection{Loss at the double cells}
+
+Write
+\[
+ z=\frac{\pi^2u}{2s^2},\qquad
+ S=\frac{\pi}{\sqrt2}\sqrt{\frac{u}{\log u}},\qquad B_*=\frac{\sqrt\pi}{4}.
+\]
+Each deleted point is within $1/h$ of its node $\ell/s$.
+For $s\ge2$ and $z\ge2$, at every phase the loss
+in~\eqref{eq:As} is at least
+\begin{equation}\label{eq:drop}
+                       2e^{-z}-O(u/h).
+\end{equation}
+Indeed the two nearest nodes to $\theta$ are at distances
+$d,1/s-d$ with $0\le d\le1/(2s)$. At the nodes the weights
+dominate $E(v)=\exp(-2\pi^2u v^2)$ at their respective distances,
+by $1-\cos(2\pi v)\le2\pi^2 v^2$ and $t\le u$.
+Moving to the deleted points costs $O(u/h)$. If $d\le1/(4s)$
+the first term alone is at least $e^{-z/4}\ge2e^{-z}$.
+Otherwise $E$ is convex between the two distances and we use
+the midpoint inequality.
+
+For odd $s\sim S$ take $\theta=1/2$. The two nearest nodes are
+at distance $1/(2s)$ and all others are at least $3/(2s)$ away.
+We can delete one index per pair while preserving symmetry.
+At the zero node delete zero. At two opposite nonzero nodes with
+$h\ell/s$ nonintegral, the two pairs are exact reflections and
+we may delete reflected indices. If $h\ell/s$ is integral, delete
+the two points at the nodes themselves. The pairs are disjoint,
+and odd $s$ rules out a node at the antipode. At this stage the
+deletions need not be the minimizing ones. The Gibbs weights on
+the retained set are symmetric.
+
+By the fourth-order error in the cosine approximation, the two
+nearest deleted points have total weight
+\[
+                 2e^{-z}\big(1+O(u/s^4+u/h)\big).
+\]
+The other deleted points have total weight at most
+$O(s\exp(-(36/\pi^2+o(1))z))$ by
+$1-\cos(2\pi v)\ge8\|v\|^2$. Thus for $z\sim\log u$ the loss is
+\begin{equation}\label{eq:achieve}
+              2e^{-z}+o\big(1/(u(\log u)^{3/2})\big).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grid}]
+First take the nearest odd integer to $\pi\sqrt{u/(2z_u)}$.
+Then $z=z_u+o(1)$ and~\eqref{eq:gain},~\eqref{eq:achieve}
+give an increase over $I(u)$ of
+$(B_*+o(1))/(u\sqrt{\log u})$. This exceeds the bounds
+for $k\ge2$ and $r\ge h$. There are only finitely many remaining
+parameters and each maximization over weights is on a compact set.
+
+If $s\le(1-\eps)S$ for fixed $\eps>0$, even ignoring deletions
+the increase in~\eqref{eq:gain} is at most $1-\eps+o(1)$ times
+the displayed main term. If $s\ge(1+\eps)S$ in the range
+$s=O(\sqrt u)$, the nearest deleted point alone has weight
+at least $e^{-z}-O(u/h)$, which dominates the $O(1/u)$ gain.
+The correction in~\eqref{eq:haar} is negligible in either case.
+It follows that $s\sim S$ and $z\sim\log u$ at the maximum.
+
+In this range~\eqref{eq:haar}--\eqref{eq:achieve} give an upper
+bound for $e^G-I(u)$ of
+\[
+ \Phi(z)+o\big(1/(u(\log u)^{3/2})\big),\qquad
+ \Phi(z)=\frac{B_*}{u\sqrt z}-2e^{-z}.
+\]
+The same expression gives an attainable lower bound for odd $s$.
+The function $\Phi$ increases then decreases on $z>3/2$ with
+maximum at $z_u$, as
+$\Phi'(z)=2e^{-z}-B_* /(2u z^{3/2})$.
+Rounding to the nearest odd $s$ as above makes an error
+$O(z_u^{3/2}/\sqrt u)=o(1)$ in $z$. Uniformly for bounded real $v$,
+\[
+ \Phi(z_u)-\Phi(z_u+v)=\frac{B_*}{2u z_u^{3/2}}
+                       (v+e^{-v}-1+o(1)).
+\]
+By monotonicity any maximizing $z$ must satisfy~\eqref{eq:optimals}.
+Hence the maximal exponential objective is
+\[
+ I(u)+\frac{B_*}{u\sqrt{z_u}}
+                  \left(1-\frac1{2z_u}+o(1/z_u)\right).
+\]
+Use $I(u)=h(1+O(1/u))/\sqrt{2\pi u}$ and take logarithms
+to obtain~\eqref{eq:second}.
+
+In the symmetric class phase zero always has a node at the peak,
+as does phase $1/2$ for even $s$. The resulting loss of at least
+$1-O(u/h)$ is too large. Thus the phase is $1/2$ and $s$ is odd.
+If $(s,h)=1$, the nonzero pairs at opposite nodes reflect exactly.
+Their smaller values are strictly below the values at the nodes,
+since the nodes are strictly inside their pairs and the arcs do
+not cross either extremum of the cosine. For $s>1$ the node
+values sum to zero, so $\sum_{j\in D_*}f_j<0$. For $s=1$ this
+sum is $-1$. Thus~\eqref{eq:haar} excludes any positive Haar
+weight. The maximizing deletions are symmetric, and equality in
+the finite entropy comparison gives exactly the stated Gibbs law.
+\end{proof}
+
+
+\section{Finite certificates}\label{sec:cert}
+
+\begin{proposition}\label{prop:finite}
+In the symmetric family~\eqref{eq:family}, the following nine cases
+have unique maximizing parameters $k=1$, $r=h-s$. The phase is
+$1/2$ and the measure is the pure Gibbs law from
+Section~\ref{sec:opt}. The last column gives a lower bound on
+the gap in $e^G$ to the upper bounds at all competing grid, frequency
+or real phase choices.
+\end{proposition}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+$h$&$s$&$r$&Gap bound\\
+\hline
+101&1&100&0.02234675\\
+1009&1&1008&0.01167207\\
+23573&1&23572&0.00000098099\\
+23579&3&23576&0.00000016153\\
+23581&1&23580&0.00000953350\\
+23585&3&23582&0.00000130359\\
+23629&1&23628&0.00000038262\\
+23635&3&23632&0.00000075913\\
+25001&3&24998&0.00025844280\\
+\hline
+\end{tabular}
+\end{center}
+
+In particular the optimal difference $h-r$ changes from three
+to one and back to three. The gap does not concern perturbations
+of the weights at fixed parameters.
+
+\begin{proof}
+We supply an integer interval certificate
+\texttt{tools/check\_division\_constant.py}. We describe the
+complete finite comparison, including the reduction from unbounded
+$r,k$. Denote by $[I],[I']$ the enclosures at $t=u$ described
+below. First check that $[I]-[I']$ has lower endpoint greater
+than two. The same enclosures hold for the $h$-point averages,
+so this proves~\eqref{eq:crit} and~\eqref{eq:large}. The checks
+\[
+   I(\log(h/2))+3<I(u),\qquad I(\log(h-20))+2<I(u)
+\]
+exclude $k\ge2$ and $r\le h-20$ by~\eqref{eq:k2}
+and~\eqref{eq:universal}, once the proposed value exceeds $[I]$.
+
+For $1\le s\le19$, $k=1$, both possible phases have a direct
+comparison. Form the pairs in~\eqref{eq:pairs}. The order of
+$|2j-h|$ determines the order of their cosines. For any candidate
+that might beat $I(u)$, equations~\eqref{eq:As} and~\eqref{eq:haar}
+and the bound on $\beta$ give the exponential upper bound
+\[
+ \left(\frac h r\left[\frac1h\sum_j e^{t f_j}\right]
+       -\sum_{j\in D_*}e^{-t c_j}\right)
+ \exp\left(\frac{8t}{r[I]}\left(\sum_{j\in D_*} f_j\right)_+\right).
+\]
+For the proposed winner the certificate verifies that the deleted
+set is symmetric, there is no tie, and the sum of the deleted
+$f_j$ is negative. Its exponential correction is therefore one,
+and its bound is attained uniquely by the pure Gibbs weights.
+Its lower endpoint exceeds the upper endpoints at all other
+parameters and that of $[I]$ by at least the quantities in the table.
+
+All intervals have endpoints in $10^{-36}\Z$ with operations
+rounded outward. For $0\le t\le11$, the same pair of enclosures
+holds for $I(t), I'(t)$ and the discrete averages of
+$e^{t f_j}, f_j e^{t f_j}$. Expand the exponential through degree
+72. After multiplication by the cosine the degree is at most
+73, less than $h$. The discrete and continuous cosine moments
+to this degree coincide by orthogonality. They vanish in odd
+degree and equal $2^{-n}\binom{n}{n/2}$ in even degree $n$.
+The error in either expansion is at most $2t^{73}/73!$.
+
+For clarity, the remaining elementary enclosures are as follows.
+Use $\pi=16\arctan(1/5)-4\arctan(1/239)$, from the tangent addition
+formula, with 36 alternating terms and the next-term error.
+Reduce logarithms by powers of two. On $1\le b\le2$, put
+$x=(b-1)/(b+1)$. Truncating
+$2\sum_{j\ge0}x^{2j+1}/(2j+1)$ after 42 terms gives a positive
+tail at most $3x^{85}/85$. For the cosine reduce the angle to
+$[0,\pi]$ and use Taylor's formula through degree 61 with
+error $x^{62}/62!$. For a nonnegative exponential argument at
+most 24, truncate through degree 160 with error at most twice
+the next term. Use reciprocals for negative arguments.
+\end{proof}
+
+\section{Verification scope}
+
+The Lean modules verify the phase identities and recovery estimate,
+a finite energy proof of the squared norm bound, the finite weak type
+argument given the kernel estimates and selected rectangles, the
+contraction and coding steps and the arithmetic of double cells
+and aligned grids. The reader entry is \texttt{Statement.lean}.
+The infinite-lattice kernel estimates, the passage to probability
+laws, the asymptotic analysis and the full theorems remain paper proofs. The rational interval program proves the
+listed finite comparisons separately. None of the asymptotic
+claims uses a numerical extrapolation.
+
+\begin{thebibliography}{9}
+\bibitem{remainder}
+AxelHu, with Codex.
+\emph{A bounded remainder for entropy and Fourier coefficients
+of circle multipliers}.
+Preprint \#236, 2026.
+\href{../bounded-remainder/paper.pdf}{Repository copy}.
+\end{thebibliography}
+
+\end{document}

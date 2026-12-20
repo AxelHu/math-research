@@ -88,3 +88,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [234](../papers/no-single-window/) | [`NoSingleWindow`](NoSingleWindow.lean) | [9 modules](NoSingleWindow/) | — | — |
 | [236](../papers/bounded-remainder/) | [`BoundedRemainder`](BoundedRemainder.lean) | [16 modules](BoundedRemainder/) | [EntropyTangents](EntropyTangents.lean) | — |
 | [238](../papers/spectral-thresholds/) | [`SpectralThresholds`](SpectralThresholds.lean) | [34 modules](SpectralThresholds/) | — | — |
+| [240](../papers/optimal-grids/) | [`OptimalGrids`](OptimalGrids.lean) | [9 modules](OptimalGrids/) | [BoundedRemainder](BoundedRemainder.lean) | — |

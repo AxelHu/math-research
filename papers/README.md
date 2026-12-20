@@ -109,6 +109,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 232 | [Entropy tangents and rare orbit segments near Haar measure](entropy-tangents/) | [PDF](entropy-tangents/paper.pdf) · [TeX](entropy-tangents/paper.tex) · [Lean](../formal/EntropyTangents.lean) |
 | 236 | [A bounded remainder for entropy and Fourier coefficients of circle multipliers](bounded-remainder/) | [PDF](bounded-remainder/paper.pdf) · [TeX](bounded-remainder/paper.tex) · [Lean](../formal/BoundedRemainder.lean) |
 | 238 | [Spectral approximation, rational atoms and discrete entropy](spectral-thresholds/) | [PDF](spectral-thresholds/paper.pdf) · [TeX](spectral-thresholds/paper.tex) · [Lean](../formal/SpectralThresholds.lean) |
+| 240 | [Entropy deficits for related circle multipliers and optimal grids](optimal-grids/) | [PDF](optimal-grids/paper.pdf) · [TeX](optimal-grids/paper.tex) · [Lean](../formal/OptimalGrids.lean) |
 
 ## Combinatorics and discrete geometry
 
