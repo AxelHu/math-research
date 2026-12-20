@@ -1,0 +1,51 @@
+import HolomorphicOverlaps
+import Lean.Util.CollectAxioms
+
+/-! Collect the axioms of every declaration in all proof modules and the root import. -/
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let mut audit : CollectAxioms.State := {}
+  let mut modules := 0
+  let mut declarations := 0
+  let mut proofs := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`HolomorphicOverlaps).isPrefixOf mod then
+      let mut count := 0
+      let mut thms := 0
+      for name in data.constNames do
+        let some ci := env.checked.get.find? name | throwError "missing {name}"
+        if ci.isUnsafe then throwError "unsafe {name}"
+        match ci with
+        | .axiomInfo _ => throwError "axiom {name}"
+        | .thmInfo _ => thms := thms + 1
+        | _ => pure ()
+        let (_, st) := ((CollectAxioms.collect name).run env).run audit
+        audit := st
+        count := count + 1
+      logInfo m!"{mod} has {count} constants and {thms} proof constants"
+      modules := modules + 1
+      declarations := declarations + count
+      proofs := proofs + thms
+  for a in audit.axioms do
+    unless [`propext, `Classical.choice, `Quot.sound].contains a do
+      throwError "extra axiom {a}"
+  unless modules == 19 do throwError "unexpected count {modules}"
+  logInfo m!"AXIOM_AUDIT_PASS {modules} modules / {declarations} declarations / {proofs} proof constants"
+  logInfo m!"Dependencies {audit.axioms}"
+
+#print axioms HolomorphicOverlaps.Chart.bend
+#print axioms HolomorphicOverlaps.Chart.constants
+#print axioms HolomorphicOverlaps.Chart.quadratics
+#print axioms HolomorphicOverlaps.Regular.transport
+#print axioms HolomorphicOverlaps.append_inner
+#print axioms HolomorphicOverlaps.ComplexMotion.real_time
+#print axioms HolomorphicOverlaps.Profiles.other_slope
+#print axioms HolomorphicOverlaps.Profiles.motion
+#print axioms HolomorphicOverlaps.Chart.stage
+#print axioms HolomorphicOverlaps.Packet.valid.itinerary
+#print axioms HolomorphicOverlaps.Packet.valid.noncritical
+#print axioms HolomorphicOverlaps.Reach.comp
+#print axioms HolomorphicOverlaps.Stage.flow
+#print axioms HolomorphicOverlaps.Stage.read_flow
