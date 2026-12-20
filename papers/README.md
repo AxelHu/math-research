@@ -136,6 +136,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 264 | [One carry record for a whole fibre of circle multiplication](fibre-entropy/) | [PDF](fibre-entropy/paper.pdf) · [TeX](fibre-entropy/paper.tex) · [Lean](../formal/FibreEntropy.lean) |
 | 268 | [Sparse Fourier returns and block entropy for two and three](sparse-returns/) | [PDF](sparse-returns/paper.pdf) · [TeX](sparse-returns/paper.tex) · [Lean](../formal/SparseReturns.lean) |
 | 276 | [Sharp block entropy bounds from eigenfunction approximation](spectral-sampling/) | [PDF](spectral-sampling/paper.pdf) · [TeX](spectral-sampling/paper.tex) · [Lean](../formal/SpectralSampling.lean) |
+| 286 | [Vertical prediction from joint eigenfunctions of doubling and tripling](vertical-prediction/) | [PDF](vertical-prediction/paper.pdf) · [TeX](vertical-prediction/paper.tex) · [Lean](../formal/VerticalPrediction.lean) |
 
 ## Combinatorics and discrete geometry
 

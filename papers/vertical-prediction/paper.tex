@@ -1,0 +1,627 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Vertical prediction from joint eigenfunctions of doubling and tripling},
+ pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ci}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\calJ}{\mathcal J}
+\title{\vspace{-8mm}Vertical prediction from joint eigenfunctions\\of doubling and tripling}
+\author{AxelHu, with Codex\thanks{Codex contributed to the arguments,
+writing, finite checks and Lean verification.}}
+\date{21 December 2026\qquad \textnormal{Preprint \#286}}
+\begin{document}
+\maketitle\vspace{-5mm}
+
+\begin{abstract}
+Suppose doubling and tripling preserve a probability measure on the
+circle. Let $E_m$ be the best $L^2$ error in approximating the coordinate
+character by a sum of $m$ joint eigenfunctions. We prove that
+$E_m=O(m^{-a})$ with $a>1/3$ forces a purely atomic law of finite
+discrete entropy. At $a=1/3$ we give separate logarithmic criteria for
+atomicity and finite entropy. Below that exponent the entropy of the
+first $n$ binary digits is $O(n^{1-3a}(\log(2n))^{1+2a})$.
+The proof predicts a block of preceding digits from a known suffix.
+It treats crowded spectral intervals by keeping short sums of
+polynomial exponentials in the tripling direction. Two different
+prefixes would then approximate the moduli of a dyadic phase sequence
+by a Hankel matrix of small rank. A correlation bound rules this out.
+\end{abstract}
+
+\section{Results}
+
+Let $\mu$ be a Borel probability on $\T=\R/\Z$ preserved by both
+$T_2$ and $T_3$, where $T_b x=bx$. Write $U_b g=g\circ T_b$,
+$e(x)=\exp(2\pi\ci x)$ and $f(x)=e(x)$. We use
+\[
+ E_m=\inf\big\{\norm{f-F}_{L^2(\mu)}:
+   F\text{ is a sum of at most }m\text{ joint eigenfunctions of }U_2,U_3\big\}.
+\]
+We put $E_0=1$ and, for $m\ge1$,
+\[
+ A_m=\frac1m\sum_{i=0}^{m-1} E_i^2 .
+\]
+The joint eigenspaces are allowed to have multiplicity.
+No ergodicity assumption is made.
+
+For $X\sim\mu$ write $[x]_r=\fl{r\{x\}}$ and $H(n)=H([X]_{2^n})$,
+using Shannon entropy in nats. Thus binary expansions at dyadic points
+end in zeroes. Let $p_{n,\ell}$ denote the least probability of error in
+guessing $[X]_{2^\ell}$ from $[2^\ell X]_{2^n}$. The loss is one
+if any of the $\ell$ bits is wrong.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $c,C>0$ such that the following holds
+for all sufficiently large $n$. Put $K=\fl{\log_2(n/256)}$.
+For integers $1\le\ell\le K-6$ and
+\[
+ 1\le m\le c\,\frac{n^{3/2}2^{-\ell/2}}{\log(2n)}
+\]
+we have
+\begin{equation}\label{eq:main}
+ p_{n,\ell}\le C A_m,\qquad
+ H(n+\ell)-H(n)\le C\log(2n) A_m .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:weight}
+For $b=0$ or $1$ consider the condition
+\begin{equation}\label{eq:weight}
+ \sum_{m\ge1}\frac{(\log(2m))^{2/3+b}}{m^{1/3}} E_m^2<\infty .
+\end{equation}
+For $b=0$ it implies that $\mu$ is purely atomic.
+For $b=1$ it also implies that the discrete entropy is finite.
+In the jointly ergodic case the conclusion of atomicity means
+that $\mu$ is uniform on one finite orbit.
+\end{corollary}
+
+\begin{corollary}\label{cor:powers}
+Suppose $E_m=O(m^{-a})$ with $a>0$.
+\begin{enumerate}
+\item If $a>1/3$, the measure is purely atomic with finite discrete entropy.
+\item If $a=1/3$, then $H(n)=O((\log(2n))^{8/3})$.
+Under $E_m=O(m^{-1/3}(\log(2m))^{-s})$, $s>5/6$ suffices for
+atomicity and $s>4/3$ suffices for finite discrete entropy.
+\item If $0<a<1/3$, then $H(n)=O(n^{1-3a}(\log(2n))^{1+2a})$.
+\end{enumerate}
+\end{corollary}
+
+\subsection*{Scope and previous bounds}
+Burton and Juschenko \cite[Theorem~0.2]{BJ} study entropy at finite
+resolution under approximation by eigenfunctions of doubling.
+If $T_2$ is ergodic, each nonzero eigenspace is one-dimensional.
+Indeed a normalized eigenfunction has modulus one and the quotient
+of two with the same eigenvalue is invariant. Since $U_3$ preserves
+each such space, the errors for doubling alone agree with $E_m$ in
+this case. For a general jointly invariant law our hypotheses concern
+the joint errors.
+
+The single-multiplier estimate in \cite[Theorems~1 and 2]{sampling}
+gives atomicity under summability of the squared errors.
+With joint eigenfunctions, the entropy bound in
+\cite[Theorem~3]{sampling} is $O(n^{1-2a}(\log(2n))^{2a})$
+for $0<a<1/2$. The argument here uses both multipliers throughout
+and is independent of those estimates. It does not show that an
+arbitrary nonatomic jointly invariant measure of zero entropy admits
+an approximation of the required quality. Nor do we assert optimality
+of $1/3$ or of the logarithmic powers.
+
+We call the tripling direction vertical, so the character at $(r,s)$
+is $e(2^r3^s x)$. The key point is that we can predict a vector of
+vertical samples up to a structured remainder. The coefficients of
+that remainder may depend on the unknown point. Its frequencies and
+degree bounds are fixed in advance.
+
+\section{A restriction on dyadic phases}\label{sec:hankel}
+
+For a complex sequence $v=(v_j)_{0\le j<2J}$ write
+$\mathcal H_J(v)=(v_{r+s})_{0\le r,s<J}$. We first prove a
+finite-dimensional inequality.
+
+\begin{lemma}\label{lem:matrix}
+For complex matrices $A,V$ of the same size,
+\[
+ \left|\sum_{r,s} A_{rs}|V_{rs}|^2\right|
+ \le \norm{A}_{\mathrm{op}}\rank(V)
+      \max_r\norm{V_{r,:}}_2\max_s\norm{V_{:,s}}_2 .
+\]
+\end{lemma}
+\begin{proof}
+Take a singular value decomposition $V=\sum_i \sigma_i u_i v_i^*$
+with only the positive singular values. Write $\circ$ for
+entrywise multiplication. Expanding the square gives the upper bound
+\[
+ \norm{A}_{\mathrm{op}}\sum_{i,j}\sigma_i\sigma_j
+ \norm{u_i\circ\overline{u_j}}_2
+ \norm{v_i\circ\overline{v_j}}_2 .
+\]
+Apply Cauchy--Schwarz with weights $\sigma_i\sigma_j$. For the
+left singular vectors we have
+\begin{align*}
+ \sum_{i,j}\sigma_i\sigma_j\norm{u_i\circ\overline{u_j}}_2^2
+ &=\sum_r\left(\sum_i\sigma_i|u_i(r)|^2\right)^2\\
+ &\le\sum_r\left(\sum_i\sigma_i^2 |u_i(r)|^2\right)
+             \sum_i|u_i(r)|^2\\
+ &\le \rank(V)\max_r\norm{V_{r,:}}_2^2.
+\end{align*}
+Use the columns for the right singular vectors.
+\end{proof}
+
+\begin{proposition}\label{pr:dyadic}
+Let $q=2^t\ge128$ divide $J$, let $z=e(a/q)$ with $a$ odd, and
+write $a_j=z^{3^j}$. Suppose
+\begin{equation}\label{eq:modulus}
+ \sum_{j<2J}\big(|v_j|-|a_j-1|\big)^2\le J/68.
+\end{equation}
+Then
+\[
+ q\le3200\,\rank(\mathcal H_J(v))^2 .
+\]
+\end{proposition}
+\begin{proof}
+Put $A=\mathcal H_J((a_j))$, $V=\mathcal H_J(v)$.
+The order of $3$ modulo $2^u$ is $2^{u-2}$ for $u\ge3$.
+Indeed the order modulo $8$ is two and the exponent of $2$
+in $3^{2^s}-1$ is $s+2$ for $s\ge1$, by factoring the next
+difference of squares. Thus the powers of $3$ modulo $q$ run
+through exactly the residues congruent to $1$ or $3$ modulo $8$.
+
+Every row of $A$ has zero sum and zero sum of squares, by summing
+characters over those two progressions. More generally the entry
+$(r,u)$ of $AA^*$ is
+\[
+ \sum_{s<J} e\big(a(3^r-3^u)3^s/q\big),
+\]
+which vanishes unless $q/8$ divides $3^r-3^u$. This requires
+$r\equiv u\bmod(q/32)$. Each row has at most $32J/q$ nonzero
+entries, all of modulus at most $J$. The absolute row sum bound
+for this Hermitian matrix gives
+\begin{equation}\label{eq:matnorm}
+ \norm{A}_{\mathrm{op}}\le\sqrt{32}\,J/\sqrt q .
+\end{equation}
+The two vanishing moments give
+\[
+ \sum_{r,s<J} A_{rs}|A_{rs}-1|^2=-J^2.
+\]
+For $0\le x\le2$ and $y\ge0$ we have
+$|x^2-y^2|\le1/4+17(x-y)^2$, by bounding
+$4|x-y|$ by $1/4+16(x-y)^2$.
+By \eqref{eq:modulus} the sum of the absolute changes in any row
+on replacing $|A_{rs}-1|^2$ by $|V_{rs}|^2$ is at most $J/2$.
+Consequently every row and every column of the symmetric matrix
+$V$ has squared norm at most $5J$ and
+\[
+ J^2/2\le\left|\sum_{r,s<J}A_{rs}|V_{rs}|^2\right|
+ \le \sqrt{32}\,J\,q^{-1/2}\rank(V)\,5J
+\]
+by Lemma~\ref{lem:matrix} and \eqref{eq:matnorm}. Squaring proves
+the claim.
+\end{proof}
+
+\subsection*{Prediction with a structured remainder}
+Fix $K\ge7$, $J=2^K$, a nonnegative integer $N$ and a finite list
+of unit complex numbers $\omega_b$ with positive integers $d_b$.
+Use the space of sequences
+\begin{equation}\label{eq:space}
+ \mathcal V=\left\{v_j=\sum_b\omega_b^j P_b(j):
+    \deg P_b<d_b,\ 0\le j<2J\right\},\qquad R=\sum_b d_b .
+\end{equation}
+Zero polynomials, an empty list and repeated frequencies are allowed.
+Every $v\in\mathcal V$ satisfies $\rank(\mathcal H_J(v))\le R$.
+Indeed the columns belong to the span of
+$(\omega_b^r r^i)_{0\le r<J}$ for $0\le i<d_b$ by the binomial formula.
+
+For each possible known suffix $b'$ let $L_{b'}(j)$ be any prescribed
+complex numbers and $u_{b'}(j)$ any numbers of modulus one. For a
+$K$-bit prefix $a$, form the array
+\[
+ T_{a,b'}(j)=u_{b'}(j)e(3^{N+j}a/2^K).
+\]
+Define
+\begin{equation}\label{eq:score}
+ \mathcal E(a,b')=\inf_{v\in\mathcal V}\frac1J
+     \sum_{j<2J}|T_{a,b'}(j)-L_{b'}(j)-v_j|^2 .
+\end{equation}
+Call a prefix acceptable for $b'$ if some $v$ gives a loss at most
+$1/272$.
+
+\begin{lemma}\label{lem:decoder}
+If $1\le\ell\le K-6$ and $3200R^2\le2^{K-\ell}$, then for each $b'$
+all acceptable prefixes agree modulo $2^\ell$. For any joint
+distribution of $(a,b')$, there is a decoder of $a\bmod 2^\ell$
+from $b'$ with error probability at most
+$272\,\E\mathcal E(a,b')$.
+\end{lemma}
+\begin{proof}
+Take two acceptable prefixes $a,a'$ and the difference $v$ of
+their two approximants. It belongs to the same space.
+By $|x-y|^2\le2|x|^2+2|y|^2$ the squared distance of $v$ from
+$T_{a,b'}-T_{a',b'}$ is at most $J/68$. The moduli of the latter
+array are precisely $|z^{3^j}-1|$ with $z=e(3^N(a-a')/2^K)$.
+If the two residues disagree, the order $q$ of $z$ is greater
+than $2^{K-\ell}$, since $3$ is odd. Thus $q\ge128$ and $q\mid J$.
+Taking moduli cannot increase the distance. Proposition~\ref{pr:dyadic}
+gives $q\le3200R^2$, a contradiction.
+
+Output the common residue if there is an acceptable prefix, and
+zero otherwise. On the rejection event the loss of every approximant
+exceeds $1/272$, so the infimum is at least $1/272$. This proves
+the bound without a choice of minimizing coefficients.
+\end{proof}
+
+\section{A polynomial with a gap}
+
+From now on $n$ is sufficiently large and we set
+\[
+ K=\fl{\log_2(n/256)},\qquad J=2^K,\qquad
+ N=\fl{n/64},\qquad M=\fl{N/8}.
+\]
+In particular $J,M,N$ are all comparable to $n$.
+For $t\in\T$ write $\norm{t}_{\T}$ for its distance to zero.
+With normalized Haar measure on $\T$ put
+\[
+ D_M(t)=\frac1M\sum_{j=0}^{M-1}e(jt),\qquad
+ \calJ(t)=\frac{|D_M(t)|^{16}}{\int_{\T}|D_M|^{16}}.
+\]
+This nonnegative kernel has degree at most $N$, integral one and
+\begin{equation}\label{eq:jackson}
+ \calJ(t)\ll M(1+M\norm{t}_{\T})^{-16},\qquad
+ \int_{\T}\norm{t}_{\T}\calJ(t)\dd t\ll M^{-1}.
+\end{equation}
+Indeed $|D_M(t)|\le\min(1,(2M\norm{t}_{\T})^{-1})$ away from zero
+by a geometric sum. For $\norm{t}_{\T}\le1/(8M)$ every term has
+real part at least $1/2$, which gives the lower bound on the
+normalizing integral.
+
+\begin{lemma}\label{lem:gap}
+Let $\lambda_i$ be any finite list of points on the unit circle,
+with repetitions allowed. If $0<\delta_i\le1/2$ and
+$K\sum_i\delta_i\le1$, there is a polynomial of degree at most $N$
+such that
+\[
+ P(z)=1+z^K Q(z),\qquad
+ \sup_{|z|=1}|P(z)|\le\ee^2,\qquad
+ |P(\lambda_i)|\ll (M\delta_i)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Put $\rho_i=1-\delta_i$ and
+\[
+ W(z)=\prod_i\frac{1-\overline{\lambda_i}z}
+                         {1-\rho_i\overline{\lambda_i}z},
+ \qquad G(z)=[W(z)^{-1}]_{<K},
+\]
+where the brackets keep the Taylor coefficients of degrees strictly
+below $K$ at zero. On the circle, every subproduct in $W$ has
+modulus at most $\prod_i\rho_i^{-1/2}\le\ee$, since
+$\rho_i|1-w|^2\le|1-\rho_i w|^2$ for $|w|=1$.
+For the inverse of one factor, every coefficient of positive degree
+has modulus $\delta_i$. Hence the sum of the moduli of the
+coefficients of $G$ is at most $\prod_i(1+K\delta_i)\le\ee$.
+
+Convolve the boundary values of $WG$ with $\calJ$. The result is
+the restriction of an ordinary polynomial $P$ of degree at most
+$N$, since $WG$ is analytic on a neighborhood of the closed disk.
+Its constant coefficient is one, and its next $K-1$ coefficients
+are zero. Positivity of the kernel gives the supremum bound.
+To evaluate at $\lambda_i$, bound the $i$th factor of
+$W(\lambda_i e(-t))$ by $2\pi\norm{t}_{\T}/\delta_i$ and use the
+uniform bounds on all other factors together and on $G$.
+Now apply \eqref{eq:jackson}. For the empty list take $P=1$.
+\end{proof}
+
+The gap makes all nonconstant terms functions of the point after
+$K$ doublings. We will give different $\delta_i$ to different
+frequencies. This allows a larger error on components of small energy.
+
+\section{Spectral localization and vertical samples}\label{sec:filters}
+
+\begin{proposition}\label{pr:spectral}
+Let $1\le m\le n^{3/2}$. There is a space $\mathcal V$ of the form
+\eqref{eq:space}, with $R\ll mK/n$, and a polynomial $Q(z,w)$
+of degrees at most $N,2N$ and uniformly bounded on the two-torus,
+such that there are sequences $V(x)\in\mathcal V$ with measurable
+coefficients satisfying, for $0\le j<2J$,
+\begin{equation}\label{eq:predict}
+ \norm{U_3^{N+j}f+U_3^j U_2^K Q(U_2,U_3)f - V_j}_2^2\ll A_m .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $f_i$ be the nonzero projections of $f$ onto the distinct
+joint eigenspaces, ordered by decreasing $L^2$ norm. Denote their
+eigenvalues by $(z_i,w_i)$ with $w_i=e(\theta_i)$.
+A sum for one repeated eigenvalue can be combined into one term.
+Distinct spaces are orthogonal by the isometry in a coordinate
+where the eigenvalues differ. The nonzero projections are therefore
+at most countable and
+\[
+ E_j^2=1-\sum_{i\le j}\norm{f_i}_2^2.
+\]
+Use all available indices up to $m$, truncating finite lists
+throughout. Put $F=\sum_{i\le m}f_i$. We have
+\begin{equation}\label{eq:weighted}
+ \norm{f-F}_2^2=E_m^2,\qquad
+ E_m^2+\sum_{i\le m}\frac{i}{m}\norm{f_i}_2^2=A_m
+\end{equation}
+by summation in the opposite order. The first term allows a component
+orthogonal to all joint eigenfunctions.
+
+\subsection*{The weights and the intervals}
+Group the indices into layers $h\ge0$ given by
+$m2^{-h-1}<i\le m2^{-h}$. Set
+\[
+ D_h'=2^{h/16},\qquad \delta_h=2^{h/2}/M.
+\]
+On a nonempty layer $\delta_h\le\sqrt m/M\le1/2$ for large $n$.
+Partition $\T$ into $M$ equal arcs $I_b$ with centers $\xi_b$, and put
+\[
+ B_b(e(t))=\int_{I_b}\calJ(t-u)\dd u .
+\]
+These are nonnegative Laurent polynomials of degrees at most $N$
+on the unit circle and sum to one. Say that $i$ in layer $h$ is
+near $b$ if $\norm{\theta_i-\xi_b}_{\T}\le 2D_h'/M$.
+Each $i$ is near at most $5D_h'$ centers, and
+\begin{equation}\label{eq:far}
+ \sum_{b:\ i\text{ far from }b}B_b(w_i)\ll (D_h')^{-15}
+\end{equation}
+by \eqref{eq:jackson}.
+
+Call $(b,h)$ heavy if the number of near indices from layer $h$
+exceeds
+\[
+ c_0(M/K)2^{-3h/4},
+\]
+with $c_0>0$ a sufficiently small absolute constant. Otherwise
+call it light. At a fixed $b$, combine the near indices from all
+light layers there. To each such index in layer $h$ give
+$\lambda_i=z_i$ and $\delta_i=\delta_h$. The budget of
+Lemma~\ref{lem:gap} is met because
+\[
+ K\sum_i\delta_i\le c_0\sum_{h\ge0}2^{-h/4}\le1.
+\]
+Write the resulting polynomial as $P_b=1+z^K Q_b$. Define
+\[
+ Q(z,w)=w^N\sum_b B_b(w)Q_b(z).
+\]
+This is an ordinary polynomial with the desired degree bounds.
+It has supremum norm at most $1+\ee^2$ on the torus.
+
+\subsection*{The terms kept on heavy intervals}
+For a component indexed by $i$ in layer $h$, the two operators
+on the left of \eqref{eq:predict} act with combined factor
+\begin{equation}\label{eq:transfer}
+ w_i^j\big(w_i^N+z_i^K Q(z_i,w_i)\big)
+    =w_i^{N+j}\sum_b B_b(w_i)P_b(z_i).
+\end{equation}
+The far terms contribute $O(2^{-15h/16})$ by \eqref{eq:far}.
+The near terms from light pairs contribute $O(2^{-h/2})$
+by Lemma~\ref{lem:gap}, since $\sum_b B_b(w_i)=1$.
+
+For each remaining near term let $\tau_{ib}\in[-1/2,1/2]$
+represent $\theta_i-\xi_b$. Replace $w_i^j$ by
+\[
+ T_{ib}(j)=e(j\xi_b)\sum_{r=0}^{d_h-1}
+                \frac{(2\pi\ci j\tau_{ib})^r}{r!},
+ \qquad d_h=\ce{C_0 D_h'} .
+\]
+Here $C_0$ is a sufficiently large absolute constant.
+Since $J/M$ is bounded and $j<2J$, the absolute Taylor remainder
+is at most $(C D_h')^{d_h}/d_h!\le 2^{-d_h}\ll 2^{-h/2}$,
+using the integral remainder for the exponential on the imaginary
+axis. Thus replacing \eqref{eq:transfer} by
+\[
+ W_i(j)=w_i^N\!
+ \sum_{\substack{b:\ i\text{ near }b\\ (b,h)\text{ heavy}}}
+ B_b(w_i)P_b(z_i)T_{ib}(j)
+\]
+costs $O(2^{-h/2})$ in absolute value, uniformly in $i,j$.
+
+Set $V_j(x)=\sum_{i\le m}W_i(j)f_i(x)$. Grouping the terms by
+heavy pairs gives the form \eqref{eq:space}. On layer $h$ the
+number of heavy pairs is at most
+\[
+ \frac{5m2^{-h}D_h'}{c_0(M/K)2^{-3h/4}}
+\]
+by counting incidences. Each costs $d_h$ dimensions, hence
+\[
+ R\ll \frac{mK}{M}\sum_{h\ge0}2^{-h/8}\ll mK/n.
+\]
+Orthogonality gives a squared error on $F$ at most a constant
+times $\sum_{i\le m}(i/m)\norm{f_i}_2^2$, since $2^{-h}<2i/m$.
+
+\subsection*{The residual}
+For completeness, if $U,V$ are commuting isometries then
+$\norm{Q(U,V)}_{\rm op}\le\sup_{|z|=|w|=1}|Q(z,w)|$.
+For a vector $u$, take the finite array $a_{rs}=U^rV^s u$
+for $0\le r,s<L$, zero elsewhere. With $q_{ab}$ the coefficients
+of $Q$, Parseval bounds the sum of squared norms of
+$\sum_{a,b}q_{ab}a_{r+a,s+b}$ by $\norm{Q}_\infty^2 L^2\norm{u}^2$.
+For $0\le r,s<L-2N$ each term of this output array is
+$U^rV^sQ(U,V)u$. Divide by $L^2$ and send $L$ to infinity.
+The error on $f-F$ in \eqref{eq:predict} is consequently $O(E_m)$
+in norm. Combining the two estimates by \eqref{eq:weighted}
+finishes the proof.
+\end{proof}
+
+\section{From spectral estimates to digit prediction}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $a=[X]_{2^K}$ and $b'=[2^K X]_{2^n}$. Use
+Proposition~\ref{pr:spectral} to choose $\mathcal V,Q$, and set
+\[
+ u_{b'}(j)=e(3^{N+j}b'/2^{n+K}),\qquad
+ L_{b'}(j)=-\big[U_3^j Q(U_2,U_3)f\big](b'/2^n).
+\]
+The brackets in the second expression mean evaluation using
+the continuous representative given by the polynomial in the
+two operators on the character. In particular the baseline is
+known from $b'$ alone.
+
+The point $X$ lies within $2^{-n-K}$ of $a/2^K+b'/2^{n+K}$, and
+$\{2^K X\}$ lies within $2^{-n}$ of $b'/2^n$.
+Every coefficient of $Q$ is bounded by its supremum norm on
+the torus, and there are $O(n^2)$ coefficients.
+It follows that the pointwise error on replacing
+\[
+ U_3^{N+j}f(X)+U_3^j U_2^K Q(U_2,U_3)f(X)
+ \quad\text{by}\quad T_{a,b'}(j)-L_{b'}(j)
+\]
+is $O(n^2 2^N3^{2N+2J}2^{-n})$, exponentially small in $n$.
+Since $A_m\ge1/m$, \eqref{eq:predict} implies
+\[
+ \E\mathcal E(a,b')\le
+ \E\frac1J\sum_{j<2J}|T_{a,b'}(j)-L_{b'}(j)-V_j(X)|^2
+ \ll A_m.
+\]
+The comparison is pointwise before integration. The fitting
+coefficients need not be determined by the known suffix.
+
+The rank bound $R\ll mK/n$ and $2^K\ge n/512$ imply
+$3200R^2\le 2^{K-\ell}$ when $c$ in the theorem is small enough.
+Lemma~\ref{lem:decoder} now bounds the error in guessing
+$a\bmod 2^\ell$ from $b'$. The pair $(a\bmod 2^\ell,b')$
+has the same law as $([X]_{2^\ell},[2^\ell X]_{2^n})$ by
+invariance under $T_2^{K-\ell}$. This proves the prediction bound.
+
+Put $p=p_{n,\ell}$ and $h_2(p)=-p\log p-(1-p)\log(1-p)$ with
+$0\log0=0$. Conditioning on the success of the best decoder gives
+\[
+ H(n+\ell)-H(n)\le h_2(p)+p\ell\log2.
+\]
+Here $T_2^\ell$ invariance identifies the suffix entropy with $H(n)$.
+Use $h_2(p)\le p\log(\ee/p)$ and $p\ll A_m$.
+If $p\le A_m$ use monotonicity of $p\log(\ee/p)$, and otherwise
+use $\log(\ee/p)\le\log(\ee/A_m)$. The inequality $A_m\ge1/m$
+finishes the proof.
+\end{proof}
+
+\section{The summability criteria}
+
+\begin{lemma}\label{lem:mistakes}
+For any doubling-invariant probability on the circle and any
+sequence of decoders of one preceding bit from $n$ future bits,
+let $p_n$ be the corresponding error probabilities.
+For every $s\ge1$ the mass of the nonatomic part is at most
+$\sum_{n\ge s}p_n$.
+\end{lemma}
+\begin{proof}
+For a binary word of length $N>s$ begin with its last $s$ bits.
+Predict one more bit at a time, appending each guess at the front.
+There are at most $2^s$ possible reconstructed words.
+At step $n$, the error event using the \emph{true} suffix of
+length $n$ has probability $p_n$ by stationarity.
+The first wrong guess must occur on one of these events.
+Thus the selected $N$-bit cells cover mass at least
+$1-\sum_{n=s}^{N-1}p_n$.
+
+Fix $\delta>0$. The mass of the union of \emph{all} $N$-bit
+cells of individual mass below $\delta$ is at most
+$\sum_{n\ge s}p_n+2^s\delta$. These unions increase with $N$
+and eventually contain every nonatom, since nested binary
+cells shrink to their point. Send $N$ to infinity and then
+$\delta$ to zero.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:weight}]
+For $\ell=1$ in Theorem~\ref{th:main} take
+$m_n=\fl{c'n^{3/2}/\log(2n)}$ with a suitably small constant $c'>0$.
+Ignore finitely many initial indices. We have
+\begin{equation}\label{eq:switch}
+ \sum_n(\log(2n))^b A_{m_n}<\infty
+ \quad\Longleftrightarrow\quad
+ \sum_{m\ge1}m^{-1/3}(\log(2m))^{2/3+b}E_m^2<\infty.
+\end{equation}
+Indeed the coefficient of $E_m^2$ in the sum on the left is
+$\sum_{n:m_n>m}(\log(2n))^b/m_n$. For $m\ge1$ the cutoff index
+is comparable to $u_m=m^{2/3}(\log(2m))^{2/3}$, as seen by
+substitution and eventual monotonicity. Summing over successive
+doublings of that index, the coefficient is comparable to
+\[
+ u_m^{-1/2}(\log(2u_m))^{1+b}
+ \asymp m^{-1/3}(\log(2m))^{2/3+b}.
+\]
+The coefficient of $E_0^2$ is finite.
+
+For $b=0$ the prediction error probabilities are summable, so
+Lemma~\ref{lem:mistakes} gives atomicity. For $b=1$ summing the
+entropy increments gives bounded $H(n)$. Monotone convergence for
+the information in the cell containing $X$ gives finite discrete
+entropy.
+
+Every atom maps to an atom of at least equal mass along either
+axis, so its forward trajectory on that axis eventually repeats.
+A cycle cannot receive an extra positive mass from outside, by
+invariance. Thus every atom is periodic on both axes. Each finite
+joint orbit consists of atoms of equal mass and is invariant
+modulo null sets. Joint ergodicity forces one such orbit to have
+full mass.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:powers}]
+The summability assertions follow by substitution into
+\eqref{eq:weight}. For $a=1/3$, $A_m\ll m^{-2/3}$.
+Theorem~\ref{th:main} with $\ell=1$ gives
+$H(n+1)-H(n)\ll n^{-1}(\log(2n))^{5/3}$.
+
+For $0<a<1/3$ we have $A_m=O(m^{-2a})$ by summation.
+The same choice $\ell=1$ and $m=m_n$ gives
+\[
+ H(n+1)-H(n)\ll n^{-3a}(\log(2n))^{1+2a}.
+\]
+Summing proves the claim.
+\end{proof}
+
+\section*{Verification}
+
+The Lean library \texttt{VerticalPrediction} proves the matrix
+inequality, the dyadic correlation and rank obstruction, the
+rank bound for polynomial exponential sequences with variable
+degrees, and uniqueness of an accepted residue for the finite
+templates. For invariant Borel laws on real representatives it
+proves the summable-error decoder criterion and atomicity under
+summability of the integrated template risks, taking a separate
+infimum over coefficients for each word.
+It also verifies the weighted incidence budgets and the passage
+from explicit multiplier and residual bounds on a list of joint
+eigenfunctions to the risk bound and the one-third exponent for
+atomicity. The existence of those spectral certificates, including
+the analytic filter construction, remains a paper proof. The Shannon
+entropy bounds and logarithmic summability computations are also
+proved on paper.
+The accompanying Python script checks representative finite
+calculations. None of the theorems uses numerical evidence.
+
+\begin{thebibliography}{9}
+\bibitem{BJ}
+P.~Burton and K.~Juschenko.
+\emph{Entropic rates from eigenfunction structure for
+$\times2\times3$}.
+\href{https://arxiv.org/abs/2610.04745}{arXiv:2610.04745}.
+\bibitem{sampling}
+AxelHu, with Codex.
+\emph{Sharp block entropy bounds from eigenfunction approximation}.
+Preprint \#276,
+\href{https://github.com/AxelHu/math-research/tree/1725557bca2f182f8c82a3d10c5e108399e6677b/papers/spectral-sampling}{\texttt{papers/spectral-sampling}}.
+\end{thebibliography}
+\end{document}
