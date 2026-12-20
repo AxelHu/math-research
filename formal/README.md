@@ -122,3 +122,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [284](../papers/attained-profiles/) | [`ExactProfiles`](ExactProfiles.lean) | [12 modules](ExactProfiles/) | — | — |
 | [286](../papers/vertical-prediction/) | [`VerticalPrediction`](VerticalPrediction.lean) | [19 modules](VerticalPrediction/) | — | — |
 | [290](../papers/two-lines/) | [`TwoLines`](TwoLines.lean) | [33 modules](TwoLines/) | — | — |
+| [292](../papers/derivative-decay/) | [`DerivativeDecay`](DerivativeDecay.lean) | [29 modules](DerivativeDecay/) | — | — |

@@ -112,6 +112,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 282 | [The optimal half bound in the plane and nonlinear projections of products](plane-gap/) | [PDF](plane-gap/paper.pdf) · [TeX](plane-gap/paper.tex) · [Lean](../formal/PlaneGap.lean) |
 | 284 | [Attaining the stationary error in low-order dimensions with mixing sources](attained-profiles/) | [PDF](attained-profiles/paper.pdf) · [TeX](attained-profiles/paper.tex) · [Lean](../formal/ExactProfiles.lean) |
 | 290 | [Parallel pieces of planar self-conformal sets](two-lines/) | [PDF](two-lines/paper.pdf) · [TeX](two-lines/paper.tex) · [Lean](../formal/TwoLines.lean) |
+| 292 | [Derivatives and Fourier decay for nonlinear conformal systems with overlaps](derivative-decay/) | [PDF](derivative-decay/paper.pdf) · [TeX](derivative-decay/paper.tex) · [Lean](../formal/DerivativeDecay.lean) |
 
 ## Probability and dynamics
 
