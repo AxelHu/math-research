@@ -116,6 +116,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 236 | [A bounded remainder for entropy and Fourier coefficients of circle multipliers](bounded-remainder/) | [PDF](bounded-remainder/paper.pdf) · [TeX](bounded-remainder/paper.tex) · [Lean](../formal/BoundedRemainder.lean) |
 | 238 | [Spectral approximation, rational atoms and discrete entropy](spectral-thresholds/) | [PDF](spectral-thresholds/paper.pdf) · [TeX](spectral-thresholds/paper.tex) · [Lean](../formal/SpectralThresholds.lean) |
 | 240 | [Entropy deficits for related circle multipliers and optimal grids](optimal-grids/) | [PDF](optimal-grids/paper.pdf) · [TeX](optimal-grids/paper.tex) · [Lean](../formal/OptimalGrids.lean) |
+| 242 | [Finite concentration and information costs under spectral approximation](atomic-profiles/) | [PDF](atomic-profiles/paper.pdf) · [TeX](atomic-profiles/paper.tex) · [Lean](../formal/AtomicProfiles.lean) |
 
 ## Combinatorics and discrete geometry
 

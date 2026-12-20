@@ -1,0 +1,795 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Finite concentration and information costs under spectral approximation},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbf E}
+\newcommand{\pr}{\mathbf P}
+\newcommand{\Hh}{\mathrm H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cost}{\Phi}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\tail}{\mathcal T}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ce}[1]{\lceil#1\rceil}
+\title{\vspace{-8mm}Finite concentration and information costs\\under spectral approximation}
+\author{AxelHu, with Codex\thanks{Codex contributed to the research, proofs, writing, checking and partial formalization.}}
+\date{20 December 2026 \qquad Preprint \#242}
+\begin{document}
+\maketitle\vspace{-7mm}
+\begin{abstract}
+Consider invariant probabilities for multiplication by an integer
+on the circle. Bound the squared error of the best approximation
+to the coordinate by $n$ eigenfunctions at each rank $n$.
+We determine how much probability can escape the largest
+$\exp(m)$ atoms, up to constant factors in the mass and in $m$.
+The lower estimates already hold for finite supports.
+We also give an exact summability test for every increasing
+unbounded doubling cost of the information of a point.
+For Shannon information, uniform integrability requires one
+logarithm in the test, while integrability of the pointwise
+supremum of the tails requires two.
+Sparse periodic words give both types of lower estimate.
+\end{abstract}
+
+\section{Three ways to ask for concentration}
+
+Fix an integer $b\ge2$. Let $T x=bx$ on $\T=\R/\Z$ and
+$e(x)=\exp(2\pi i x)$. For a $T$-invariant Borel probability
+$\rho$, put $Uf=f\circ T$ on complex $L^2(\rho)$ and let
+\[
+ E_n(\rho)=\inf\{\norm{e-F}_2:
+     F\text{ is a sum of at most }n\text{ eigenfunctions of }U\}.
+\]
+We use a nonincreasing sequence $s_n\ge0$ tending to zero and write
+\[
+ \cA(s)=\{\rho:T_*\rho=\rho,\ E_n(\rho)^2\le s_n
+                   \text{ for all } n\ge1\}.
+\]
+Let $\cA_f(s)$ denote the finitely supported members.
+For a real $t\ge0$ the mass left after keeping the largest
+$\fl{\ee^t}$ atoms is
+\[
+   \tail_\rho(t)=\inf\{\rho(\T\setminus A):\#A\le\ee^t\}.
+\]
+The infimum is attained even when $\rho$ has a continuous part.
+Use natural logarithms throughout.
+
+For an integer $m\ge2$ define
+\begin{equation}\label{eq:profile}
+ n_j=m2^j,\qquad a_j=\min\left(1,\frac{1+j}{m}\right),\qquad
+ \Lambda_m(s)=\sum_{j\ge0} a_j n_j s_{n_j}.
+\end{equation}
+
+\begin{theorem}[Finite concentration]\label{th:finite}
+There are positive constants $c,C$ depending only on $b$ such that
+for all $s$ and $m\ge2$,
+\begin{align}
+ \sup_{\rho\in\cA(s)}\tail_\rho(Cm)
+          &\le C\min(1,\Lambda_m(s)),\label{eq:upper}\\
+ \sup_{\rho\in\cA_f(s)}\tail_\rho(cm)
+          &\ge c\min(1,\Lambda_m(s)).\label{eq:lower}
+\end{align}
+In \eqref{eq:lower} one can even replace each $s_{n_j}$ by
+$s_{n_j-1}$. In fact, for any nonnegative nonincreasing budget,
+including one which does not tend to zero,
+\begin{equation}\label{eq:explicit}
+ \sup_{\rho\in\cA_f(s)}\tail_\rho(m/16)
+   \ge (1-\ee^{-1/8})\min\left(1,
+       \frac{(b-1)^2}{8\pi^2}\sum_{j\ge0}a_j n_j s_{n_j-1}\right).
+\end{equation}
+\end{theorem}
+
+The two constants in the arguments of $\tail$ allow a change of
+scale in the logarithm of the number of retained atoms.
+For example, if $s_n=0$ for $n\ge m$, then $\Lambda_m(s)=0$.
+There can still be $b^m-1$ atoms, as the uniform law on the
+$(b^m-1)$-division points shows when $s_n=1$ for $n<m$.
+Section~\ref{sec:exact} gives the exact bound for this case.
+
+Our second question concerns a general cost of information.
+For $X$ with law $\rho$, put
+\[
+      I_\rho(X)=\log\frac{1}{\rho(\{X\})},
+\]
+with value $+\infty$ when $X$ is not an atom.
+Let $\cost:[0,\infty)\to[0,\infty)$ be nondecreasing,
+unbounded and finite valued. Assume that
+\[
+             \cost(2x)\le D\cost(x)\qquad(x\ge1).
+\]
+Thus $\cost(1)>0$, and we set $\cost(\infty)=\infty$. Define
+\begin{equation}\label{eq:weight}
+  H(n,k)=k\log(\ee n/k),\qquad
+  W_\cost(n)=\max_{1\le k\le n}\frac{\cost(H(n,k))}{k},
+\end{equation}
+where the maximum is over integers. Put $H(n,0)=0$.
+
+\begin{theorem}[Information costs]\label{th:cost}
+Every invariant probability satisfies
+\begin{equation}\label{eq:moment}
+  \E_\rho\cost(I_\rho)
+       \le C_{b,D}\left(\cost(1)+
+               \sum_{n\ge1}W_\cost(n) E_n(\rho)^2\right).
+\end{equation}
+For a given $s$ the following are equivalent.
+\begin{enumerate}
+\item $\sum_n W_\cost(n)s_n<\infty$.
+\item The variables $\cost(I_\rho)$ for $\rho\in\cA(s)$
+      are uniformly integrable.
+\item $\sup_{\rho\in\cA(s)}\E_\rho\cost(I_\rho)<\infty$.
+\item $\E_\rho\cost(I_\rho)<\infty$ for every $\rho\in\cA(s)$.
+\item $\sup_{\rho\in\cA_f(s)}\E_\rho\cost(I_\rho)<\infty$.
+\end{enumerate}
+If the series diverges, there is a purely atomic member with
+$E_n^2=o(s_n)$ and $\E_\rho\cost(I_\rho)=\infty$.
+\end{theorem}
+
+Uniform integrability on these different probability spaces means
+that $\sup_\rho \E_\rho[Y_\rho\ind_{\{Y_\rho>M\}}]\to0$ as
+$M\to\infty$, where $Y_\rho=\cost(I_\rho)$.
+
+Finally we ask for a common bound on the tails. Set
+\[
+    B_s(t)=\sup_{\rho\in\cA(s)}\rho\{I_\rho>t\}.
+\]
+This function is nonincreasing even though its optimizing law
+may depend on $t$.
+
+\begin{theorem}[A common tail bound]\label{th:tail}
+For every $\beta>0$,
+\begin{equation}\label{eq:tail}
+  \int_1^\infty t^{\beta-1} B_s(t)\dd t<\infty
+    \quad\Longleftrightarrow\quad
+  \sum_{n\ge1} V_\beta(n)s_n<\infty ,
+\end{equation}
+where
+\[
+ V_\beta(n)=
+   \begin{cases}
+    \log^\beta(1+n),&0<\beta<1,\\
+    \log^2(1+n),&\beta=1,\\
+    n^{\beta-1},&\beta>1 .
+   \end{cases}
+\]
+The same test holds if the supremum is taken only over
+$\cA_f(s)$, or if $\rho\{I_\rho>t\}$ is replaced by
+$\tail_\rho(t)$ in either supremum.
+\end{theorem}
+
+For instance take
+\[
+                 s_n=\frac1{n\log^{5/2}(1+n)}.
+\]
+For $\cost(x)=x$, \eqref{eq:weight} gives $W_\cost(n)=1+\log n$.
+Theorem~\ref{th:cost} gives uniform integrability of the information.
+Theorem~\ref{th:tail} rules out every integrable common tail bound,
+even on finite supports. The distinction arises at $\beta=1$.
+For the other positive powers the two tests agree.
+
+\subsection*{Background}
+The resolution-entropy estimates of Burton and Juschenko
+\cite[Theorem 0.2]{BJ} concern two multipliers.
+For one multiplier the orbit argument of \cite[Section 6]{Fast}
+bounds the uncovered mass at logarithmic size $O_b(2^h)$ by
+a constant times
+$(\sum_{j\ge h}2^{j/2}E_{2^j})^2$ when that sum is finite.
+At $m=2^h$, \eqref{eq:upper} uses the weighted square sum
+$\sum_{j\ge h}\min(1,(1+j-h)/2^h)2^jE_{2^j}^2$.
+The matching examples use sparse periodic words.
+We use the atomicity theorem and predictor of \cite{Thresholds}.
+The three results above concern one multiplier and require
+no ergodicity.
+
+\section{Sampling orbit vectors on a finite set}
+
+We collect the part of the prediction argument that we need.
+By \cite[Theorem 1]{Thresholds}, if $\sum_n E_n^2<\infty$,
+almost every point is periodic. Both upper estimates below can be
+restricted to this case. For \eqref{eq:upper}, finiteness of
+$\Lambda_m(s)$ implies $\sum_n s_n<\infty$ by summing on the
+blocks $[n_j,n_{j+1})$ for large $j$. For \eqref{eq:moment}, use
+$W_\cost(n)\ge\cost(1)$.
+
+An eigenfunction of the isometry $U$ has eigenvalue of modulus one.
+Distinct eigenspaces are orthogonal. Project $e$ onto them, list
+the nonzero projections in order of decreasing norm, and let $F_n$
+be the sum of the first $n$, using all if there are fewer.
+This minimizes the error even when $e$ has an orthogonal remainder.
+On any positive-mass cycle define $R_n(x)$ to be the average of
+$|e-F_n|^2$ along that cycle. These cycles have uniform conditional
+law by invariance. Thus $\E_\rho R_n=E_n^2$.
+
+Let $A$ be a nonempty finite collection of positive-mass periodic
+points, and let $\wt A$ be the union of their orbits.
+The unknown point $X$ can have \emph{any} distribution on $A$.
+Take a common period $P$ and work on $\Z/P\Z$ with normalized
+counting measure and its complex $L^2$ norm $\norm{\cdot}$.
+For $x\in A$ put $u_x(t)=e(T^t x)$.
+Write $V_n$ for the span of the characters $t\mapsto\lambda^t$
+from the eigenvalues used in $F_n$ with $\lambda^P=1$.
+These spaces are nested and have dimension at most $n$.
+An eigenfunction with $\lambda^P\ne1$ vanishes on $\wt A$.
+Thus the corresponding orthogonal projections $\Pi_n$ satisfy
+\begin{equation}\label{eq:local}
+       \norm{u_x-\Pi_n u_x}^2\le R_n(x)
+       \qquad (x\in A)
+\end{equation}
+by comparison with the orbit vector of $F_n$.
+
+\begin{lemma}[Sampling]\label{lem:sampling}
+Let $n_j$ be nondecreasing positive integer ranks, $K\ge1$ an
+integer and $N_j=K n_j$. Using independent public sampling times
+and private randomness, one can send $N_j$ symbols from an alphabet
+of size nine at stage $j$, starting at $j=0$.
+Let $q_j$ be the number of nonzero symbols at that stage.
+From the public times and the received symbols one obtains
+$g_j\in V_{n_j}$. With $r_{-1}=1$ and
+$r_j=\E\norm{u_X-g_j}^2$,
+\begin{equation}\label{eq:rec}
+  r_j\le \E R_{n_j}(X)+\theta r_{j-1},\qquad
+  \E q_j\le B n_j r_{j-1},
+  \qquad
+  \theta=\frac{1+4\sqrt2 b}{K},\quad B=\sqrt2 b K.
+\end{equation}
+If $r_j\to0$, nearest-vector decoding on $A$ has error
+probability tending to zero.
+\end{lemma}
+\begin{proof}
+We recall the construction of \cite[Lemmas 7--8]{Thresholds}.
+Given $g$, for each time $t$ choose a minimizer $y\in\wt A$ of
+\[
+     \sum_{i\ge0} b^{-i}|e(T^i y)-g(t+i)|^2
+\]
+and set $h(t)=e(y)$, using fixed tie rules.
+This depends only on $g$ and $\wt A$. The prediction estimate is
+\begin{equation}\label{eq:prediction}
+     P^{-1}\sum_t|u_x(t)-h(t)|\le2b\norm{u_x-g}^2 .
+\end{equation}
+Indeed unit complex numbers satisfy
+$|z-w|\le b^{-1}|z^b-w^b|+(b-1)|z-w|^2/2$
+by the first-order remainder bound for $z^b$ on the closed disc.
+Iterate this inequality from $e(T^tx),e(y)$.
+The discounted sum of their squared differences is at most
+four times the displayed cost of $T^tx$, by inserting the
+intermediate values of $g$ and using minimality.
+Averaging in $t$ gives \eqref{eq:prediction}.
+
+Start at $g_{-1}=0$. Fix $X$, the past and $g=g_{j-1}$.
+At a fresh uniform time $t$, round each real coordinate $a$ of
+$u_X(t)-h(t)$ to $2\operatorname{sgn}(a)$ with probability $|a|/2$
+and to zero otherwise, independently. The complex symbol $W$ has
+the desired mean $u_X(t)-h(t)$ conditional on $t$. Its probability
+of being nonzero is at most $|u_X(t)-h(t)|/\sqrt2$ and its conditional
+variance is at most $2\sqrt2|u_X(t)-h(t)|$.
+For the character set $\mathcal V$ spanning $V_{n_j}$, put
+$k_t(s)=\sum_{\chi\in\mathcal V}\chi(s)\overline{\chi(t)}$.
+Add to $g$ the average of $N_j$ independent vectors of the form
+\[
+                        (h(t)+W-g(t)) k_t
+\]
+to obtain $g_j$. Public times are sampled with replacement and are
+independent of $X$. The mean of $g_j$ is $\Pi_{n_j}u_X$ since
+$g\in V_{n_j}$. By $\norm{k_t}^2\le n_j$ and \eqref{eq:prediction},
+the conditional variance is at most
+\[
+  \frac{n_j}{N_j}
+   \left(\norm{u_X-g}^2+\frac{2\sqrt2}{P}\sum_t |u_X(t)-h(t)|\right)
+   \le\theta\norm{u_X-g}^2.
+\]
+Now use orthogonality and \eqref{eq:local}. The nonzero probability
+gives the second bound in \eqref{eq:rec}. Finally the orbit
+vectors on $A$ are distinct at time zero. A wrong nearest vector
+requires an error at least half their minimum separation
+if $A$ has more than one point.
+\end{proof}
+
+\section{Counting the points with small weighted error}
+
+\begin{proof}[Proof of \eqref{eq:upper}]
+Assume $\Lambda_m(s)<\infty$, so almost every point is periodic.
+Use the ranks and rates in \eqref{eq:profile}. Choose $K=K_b$
+so that $\theta\le1/8$ in Lemma~\ref{lem:sampling}.
+We will keep all positive-mass atoms $x$ satisfying
+\begin{equation}\label{eq:good}
+                   \sum_{j\ge0}a_j n_j R_{n_j}(x)\le\delta
+\end{equation}
+for a small constant $\delta=\delta_b>0$.
+The discarded mass is at most $\Lambda_m(s)/\delta$.
+
+Take any nonempty finite subset $A$ of the retained points and
+give $X$ the uniform law on $A$. This choice of law is used only
+in the sampling lemma. The spaces and the residuals still come
+from $\rho$. Set
+\[
+ d_j=n_j r_{j-1},\qquad u_j=n_j\E R_{n_j}(X).
+\]
+Then $d_0=m$, $\sum a_j u_j\le\delta$, and
+\[
+       d_{j+1}\le 2 u_j+\tfrac14 d_j,\qquad \E q_j\le B d_j.
+\]
+Choose a positive integer $A_0$ and write
+$\wt a_j=\min(1,(1+j)/(A_0m))$. Then
+$\wt a_j\le a_j$ and $\wt a_{j+1}\le2\wt a_j$.
+Multiplying and summing over finite initial segments gives
+\begin{equation}\label{eq:abs}
+       \sum_{j\ge0}\wt a_j d_j\le 2/A_0+8\delta .
+\end{equation}
+Indeed the shifted sum is at most $4\delta$ plus half the
+unshifted sum, and $\wt a_0d_0=1/A_0$.
+Take $A_0$ large and $\delta$ small, depending only on $b$, so
+that $B(2/A_0+8\delta)\le1/4$.
+
+With probability at least $3/4$ the message through any given
+stage satisfies $\sum_j\wt a_j q_j<1$ over the stages used.
+This forces every $q_j$ with $\wt a_j=1$ to vanish, since the
+counts are integers. Thus
+\begin{equation}\label{eq:short}
+                    \sum_j(1+j)q_j<A_0 m .
+\end{equation}
+The number of strings meeting \eqref{eq:short} is at most
+$\exp(C_b m)$ independent of the stopping stage.
+To see this, give a zero symbol weight $1$ and each of the eight
+other symbols weight $16^{-(j+1)}$ at stage $j$.
+The sum of the products of these weights over all strings is at most
+\[
+       \prod_{j\ge0}(1+8\cdot16^{-(j+1)})^{K m2^j}\le\exp(Km).
+\]
+Every short string has weight at least $16^{-A_0m}$.
+
+Equation~\eqref{eq:abs} implies $r_j\to0$. Stop late enough that
+the decoding error on $A$ has probability at most $1/4$.
+On fixing the public times the input remains uniform on $A$.
+Each short string can correctly identify at most one point, even
+for a randomized encoder. Averaging over times, the probability
+of being both short and correct is at most
+$\exp(C_b m)/\#A$ and at least $1/2$.
+This bounds the size of every such $A$, hence the number of
+retained atoms. Enlarging the constant gives \eqref{eq:upper}.
+\end{proof}
+
+\section{Words with a prescribed number of ones}\label{sec:words}
+
+For $1\le k\le n/2$, let $\nu_{n,k}$ be the uniform law obtained
+by repeating a length-$n$ word with exactly $k$ ones and all other
+digits zero, in base $b$. There are $\binom nk$ choices.
+Each expansion has both digits, so the words give distinct points
+even for $b=2$. The shift permutes the words and $T^n$ fixes
+each point. Words of shorter least period are allowed.
+We have
+\begin{align}
+ \log\binom nk &\ge k\log(n/k)\ge H(n,k)/3,\label{eq:size}\\
+ \int |e(x)-1|^2\dd\nu_{n,k}(x)
+      &\le C_0 k/n,\qquad C_0=4\pi^2/(b-1)^2.\label{eq:energy}
+\end{align}
+The first inequality follows by multiplying
+$(n-i)/(k-i)\ge n/k$ for $0\le i<k$.
+For the second part of \eqref{eq:size}, $\log(n/k)\ge\log2\ge1/2$.
+To prove \eqref{eq:energy}, each binary digit has mean $k/n$.
+Apply weighted Cauchy--Schwarz with weights $b^{-i}$, $i\ge1$,
+then $|e(x)-1|\le2\pi x$ for the chosen nonnegative representative.
+
+\begin{lemma}[Mixing scales]\label{lem:mix}
+Let $n_0\ge2$, $n_j=n_0 2^j$ and choose
+$1\le k_j\le n_j/2$. Let $z_j\downarrow0$ satisfy
+$z_j\le s_{n_j-1}$. Suppose $\sum_j p_j\le1$ and
+\[
+         0\le p_j\le \frac{n_j}{C_0 k_j}(z_j-z_{j+1}).
+\]
+Then
+\begin{equation}\label{eq:mixture}
+       \rho=(1-\sum_j p_j)\delta_0+\sum_j p_j\nu_{n_j,k_j}
+       \quad\text{belongs to }\cA(s).
+\end{equation}
+More precisely, if $n_j$ is the first scale strictly above $r$,
+\[
+                   E_r^2\le C_0\sum_{i\ge j} p_i k_i/n_i.
+\]
+\end{lemma}
+\begin{proof}
+For $r<n_0$ use the constant one as the approximant.
+Otherwise use $e$ on the points fixed by $T^{n_{j-1}}$ and one
+elsewhere. On the periodic support this function is fixed by
+$U^{n_{j-1}}$, since $T$ permutes each cycle. Splitting its
+iterates by the finite Fourier transform gives at most
+$n_{j-1}\le r$ eigenvalues. All earlier components have zero
+error. Each later error is bounded by \eqref{eq:energy}, even
+where several supports overlap. Sum to obtain the estimate
+and use $z_j\le s_{n_j-1}\le s_r$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:lower}]
+Take $n_j=m2^j$ and
+\[
+          k_j=\max\left(1,\fl{\frac{m}{2(j+1)}}\right).
+\]
+Then $2k_j\le m$, $a_jk_j\le1$ and $(j+1)k_j\ge m/4$.
+Indeed $\max(1,\fl{x})\ge x/2$ for $x\ge0$.
+It follows that
+\[
+           \log\binom{n_j}{k_j}\ge k_j(j+1)\log2\ge m/8.
+\]
+Any set of at most $\exp(m/16)$ points therefore misses at least
+$1-\exp(-1/8)$ of each component, since $m\ge2$.
+
+Put $w_j=a_j n_j$. For any $z_j\downarrow0$, Tonelli and
+$w_{j+1}\ge2w_j$ give
+\begin{equation}\label{eq:drop}
+ \sum_j w_j(z_j-z_{j+1})\le\sum_j w_j z_j
+   =\sum_j (z_j-z_{j+1})\sum_{i\le j} w_i
+   \le 2\sum_j w_j(z_j-z_{j+1}).
+\end{equation}
+Fix $J$ and use $z_j=s_{n_j-1}$ for $j<J$, with zero thereafter.
+The proposed masses
+\[
+       v_j=\frac{w_j}{C_0}(z_j-z_{j+1}),\qquad
+       p_j=\frac{v_j}{\max(1,\sum_i v_i)}
+\]
+satisfy the caps in Lemma~\ref{lem:mix} since $a_j k_j\le1$.
+Their total is at least
+$\min(1,(2 C_0)^{-1}\sum_{j<J} w_j s_{n_j-1})$.
+The resulting law has finite support and meets every rank budget.
+Apply the missing-mass estimate, then take the supremum over $J$.
+This proves \eqref{eq:explicit}, even for a divergent series.
+Reducing the constant in the argument of $\tail$ can only increase
+the missing mass, giving \eqref{eq:lower}.
+\end{proof}
+
+\section{The cost of a sparse message}
+
+The weight in \eqref{eq:weight} uses the best number of nonzero
+positions for a given cost. The following bound lets the optimizer
+vary between stages.
+
+\begin{lemma}\label{lem:weight}
+The sequence $W_\cost$ is nondecreasing and
+$W_\cost(2n)\le D W_\cost(n)$. For even $n$ there exists
+$1\le k\le n/2$ with
+\[
+             \cost(H(n,k))/k\ge W_\cost(n)/D .
+\]
+\end{lemma}
+\begin{proof}
+Monotonicity follows at fixed $k$. If $k\le n$ then
+$H(2n,k)\le2H(n,k)$. If $n<k\le2n$, then
+$H(2n,k)\le2n=2H(n,n)$, since $H(N,k)$ increases for
+$0<k\le N$. This proves doubling. For the final claim,
+if a maximizing $k$ exceeds $n/2$, use $n/2$ instead and
+$H(n,n/2)\ge n/2$.
+\end{proof}
+
+\begin{lemma}[Deterministic length bound]\label{lem:length}
+Let $N_j=K2^j$ with $K$ a positive integer.
+For $0\le j<J$, let $0\le q_j\le N_j$ be integers. Then
+\begin{equation}\label{eq:length}
+ \cost\left(\sum_{j<J}H(N_j,q_j)\right)
+    \le D^3\left(\cost(1)+16\sum_{j<J} W_\cost(N_j)q_j\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $L=\sum_{j<J}H(N_j,q_j)$. For $L\le8$ the first term suffices.
+Otherwise put $a=L/8>1$. For a single stage write $N=N_j,q=q_j$.
+We claim
+\begin{equation}\label{eq:charge}
+ \cost(L)H(N,q)
+    \le \cost(L)\min(N,a^2/N)+4 L D^3 W_\cost(N)q .
+\end{equation}
+This is immediate for $q=0$ or $N\le a$.
+For the remaining stages set $h=\log(\ee N/a)\ge1$.
+Since $q\ge1$, monotonicity gives
+$h\le H(N,1)\le H(N,q)\le L$.
+Put $k=\ce{a/h}$. Then $1\le k\le N$, $kh\le a+h\le2L$ and
+$H(N,k)\ge a$. Indeed if $k\le a$, then $H(N,k)\ge kh$,
+and otherwise $H(N,k)\ge k$. Thus
+\[
+        \cost(L)h\le D^3\cost(H(N,k))h
+                    \le 2L D^3 W_\cost(N).
+\]
+Also $H(N,q)\le 2q h+a^2/N$, by applying
+$\log x\le x-1$ to $x=a^2/(Nq)$. These inequalities prove
+\eqref{eq:charge}.
+
+The slack terms sum to at most $6a$. For instance, with
+$V(x)=6ax/(a+x)$ one has
+\[
+    \min(x,a^2/x)\le V(2x)-V(x)
+           =\frac{6a^2 x}{(a+2x)(a+x)}\qquad(x>0),
+\]
+by considering $x\le a$ and $x\ge a$ separately.
+Sum \eqref{eq:charge} and use $6a=3L/4$ to absorb the slack.
+\end{proof}
+
+\subsection{The upper estimate for information}
+
+\begin{proof}[Proof of \eqref{eq:moment}]
+Assume the series on the right converges. Restrict $\rho$ to a
+finite union $A$ of positive-mass cycles with $\rho(A)\ge1/2$
+and renormalize to $\rho_A$. Use Lemma~\ref{lem:sampling} with
+$X$ of law $\rho_A$, $n_j=2^j$ and $K=K(b,D)$ large enough
+that $2D\theta\le1/2$. Then $\E R_{n_j}(X)\le2E_{n_j}^2$.
+Put $w_j=n_j W_\cost(n_j)$. Lemma~\ref{lem:weight} gives
+$w_{j+1}\le2D w_j$. By the same finite summation as in
+\eqref{eq:abs}, using \eqref{eq:rec},
+\begin{align}
+  \sum_{j\ge0}w_j r_{j-1}
+      &\ll_D \cost(1)+\sum_{j\ge0}w_j E_{n_j}^2 \notag\\
+      &\ll_D \cost(1)+\sum_{n\ge1}W_\cost(n) E_n^2 .
+      \label{eq:weighted}
+\end{align}
+For the second bound use the blocks $(2^{j-1},2^j]$, $j\ge1$.
+In particular $r_j\to0$.
+
+We recall the auxiliary distribution on strings from
+\cite[Section 4]{Thresholds}. Give the all-zero string at stage $j$
+probability $1-2^{-j-1}$. Distribute the rest uniformly over
+the $N_j$ possible positive counts and for a fixed count $q$
+uniformly over the $\binom{N_j}{q}8^q$ strings.
+Use the product distribution up to stage $J-1$.
+The negative log probability $\ell$ of the transmitted string
+under this auxiliary law satisfies
+\[
+       \ell\le C\left(1+\sum_{j<J}H(N_j,q_j)\right).
+\]
+For nonzero counts this follows from
+$\log\binom{N_j}q\le H(N_j,q)$ and
+$H(N_j,q)\ge1+\log N_j$. The zero-string costs are summable.
+By doubling, Lemma~\ref{lem:length}, \eqref{eq:rec} and
+$W_\cost(K n_j)\ll_{b,D} W_\cost(n_j)$,
+\begin{equation}\label{eq:transmit}
+       \E\cost(\ell)\ll_{b,D}
+                \cost(1)+\sum_{j\ge0} w_j r_{j-1}.
+\end{equation}
+
+Let $I=I_{\rho_A}(X)$, $I_*=\max_{x\in A}I_{\rho_A}(x)$,
+and let $p_J$ be the error probability of the nearest-vector
+decoder at the last stage. For fixed public times, a string of
+auxiliary mass $q$ correctly identifies at most one point, of
+mass $p$ say. When $q>p$, the contribution of this string on
+correct decoding to $\E\cost((I-\ell)_+)$ is at most
+\[
+        p\cost(\log(q/p))\le C_D q\cost(1),
+\]
+since $\sup_{u\ge0}\ee^{-u}\cost(u)\ll_D\cost(1)$ by doubling.
+On all remaining correctly decoded events together the
+contribution is at most $\cost(0)\le\cost(1)$.
+This uses independence of the public times from the input and
+permits private randomization. Adding the error events gives
+\[
+         \E\cost((I-\ell)_+)\le C_D\cost(1)+p_J\cost(I_*).
+\]
+For nonnegative $x,y$ the cost of $x+y$ is at most
+$D(\cost(1)+\cost(x)+\cost(y))$, by comparison with
+$2\max(1,x,y)$. Apply this to $I\le\ell+(I-\ell)_+$
+and let $J\to\infty$ with $A$ fixed. Equations
+\eqref{eq:weighted} and \eqref{eq:transmit} give the desired
+bound on $\E_{\rho_A}\cost(I_{\rho_A})$, uniformly in $A$.
+On $A$ we have $I_\rho\le I_{\rho_A}+\log2$.
+Use the cost bound once more, multiply by $\rho(A)$ and
+exhaust the cycles to prove \eqref{eq:moment}. No continuity
+of $\cost$ is needed.
+\end{proof}
+
+\subsection{Uniform integrability and the converse}
+
+\begin{proof}[Proof of the equivalences in Theorem~\ref{th:cost}]
+Suppose $\sum_n W_\cost(n)s_n<\infty$.
+Take integers $M_1\ge2$, $M_{i+1}\ge2M_i$, with the tail of
+that series from $M_i$ onwards at most $2^{-i}$.
+Then $\omega(x)=1+\sum_{i\ge1}\ind_{\{x\ge M_i\}}$
+is nondecreasing, unbounded and satisfies $\omega(2x)\le2\omega(x)$.
+Since $H(n,k)\le n$, the cost $\omega\cost$ satisfies
+$W_{\omega\cost}(n)\le\omega(n) W_\cost(n)$, and
+$\sum_n\omega(n)W_\cost(n)s_n<\infty$ by construction.
+Equation~\eqref{eq:moment} applied to this new cost bounds
+$\E_\rho[\omega(I_\rho)\cost(I_\rho)]$ uniformly.
+For $\cost(I_\rho)>\cost(t)$ one has $I_\rho>t$.
+This proves uniform integrability, hence the remaining finiteness
+assertions.
+
+Now assume $\sum_n W_\cost(n)s_n=\infty$.
+Use $n_j=2^{j+1}$, $z_j=s_{n_j}$.
+The sum over $[n_j,2n_j)$ is at most
+$D n_j W_\cost(n_j) z_j$. Apply \eqref{eq:drop} with weights
+$n_j W_\cost(n_j)$ to conclude
+\[
+       \sum_j n_j W_\cost(n_j)(z_j-z_{j+1})=\infty .
+\]
+Choose $k_j$ as in Lemma~\ref{lem:weight} and put
+\[
+    L_j=\log\binom{n_j}{k_j},\qquad
+    v_j=\frac{n_j(z_j-z_{j+1})}{C_0 k_j}.
+\]
+By \eqref{eq:size}, $L_j\ge H(n_j,1)/3\to\infty$.
+The same bound with $k_j$ and doubling give
+$\sum_j v_j\cost(L_j)=\infty$.
+
+Choose successive disjoint finite blocks, numbered from $i=1$.
+On block $i$ require $\cost(L_j)\ge 2^{i+1}$ and take
+$0\le p_j\le v_j/i$ with
+\[
+              \sum_{j\ \mathrm{in\ block}\ i}p_j\cost(L_j)=1.
+\]
+Every tail has infinite capacity for this choice. Put $p_j=0$
+elsewhere. Their sum is at most $1/2$.
+Take the mixture in Lemma~\ref{lem:mix}. On a component with
+$\exp(L_j)$ distinct points, at least half the points have
+$\rho$-mass at most $2\exp(-L_j)$.
+Thus their information is at least $L_j-\log2$.
+For all large $j$ this contributes at least
+$p_j\cost(L_j)/(2D)$ to the mixture expectation.
+The series diverges. This counting argument works even when
+the components overlap. It gives arbitrarily large expectations
+on finite supports by stopping after finitely many blocks and
+putting unused mass at zero.
+
+Finally, for each integer $i\ge1$ all sufficiently late weights
+satisfy $p_j\le v_j/i$. Lemma~\ref{lem:mix} gives
+$E_r^2\le s_r/i$ for all sufficiently large $r$.
+Since $s_r>0$ for every $r$ in the divergent case, this is the
+claimed little-oh improvement.
+\end{proof}
+
+\subsection{Which words maximize the weight?}
+
+For $\cost(x)=x^\beta$, $0<\beta\le1$, the maximum in
+\eqref{eq:weight} occurs at $k=1$.
+For $\beta>1$ it is comparable to $n^{\beta-1}$, as is seen by
+putting $k=n\ee^{-u}$ and maximizing the bounded function
+$\ee^{-(\beta-1)u}(1+u)^\beta$ for $u\ge0$.
+This recovers the information-moment tests of \cite{Thresholds}.
+
+Intermediate Hamming weights are necessary for some other costs.
+For $\theta>0$ put $\cost(x)=x\log^\theta(\ee+x)$.
+Then
+\begin{equation}\label{eq:opt}
+   W_\cost(n)\sim
+   \frac{\theta^\theta}{(1+\theta)^{1+\theta}}\log^{1+\theta}n,
+   \qquad
+   \frac{\log k_n}{\log n}\longrightarrow\frac{\theta}{1+\theta}
+\end{equation}
+for any sequence of maximizing counts $k_n$.
+Indeed, uniformly in $1\le k\le n$,
+\[
+      \log(\ee+H(n,k))=\log k+O(1+\log\log n)
+      \qquad(n\to\infty).
+\]
+With $u=\log k/\log n$ the normalized objective is
+$(1-u)u^\theta+o(1)$ uniformly. The continuous function has a
+unique maximum, approached by taking
+$k=\fl{n^{\theta/(1+\theta)}}$. This proves \eqref{eq:opt}.
+Both a single one and a fixed positive density of ones lose
+order in this example.
+
+\section{A tail bound simultaneous in the information level}
+
+\begin{proof}[Proof of Theorem~\ref{th:tail}]
+For $t\ge0$ one has
+\begin{equation}\label{eq:compare}
+    \tail_\rho(t)\le\rho\{I_\rho>t\},\qquad
+    \rho\{I_\rho>2t\}\le\tail_\rho(t)+\ee^{-t}.
+\end{equation}
+There are at most $\ee^t$ points of mass at least $\ee^{-t}$,
+which gives the first inequality. Among the largest $\fl{\ee^t}$
+atoms, those with mass less than $\ee^{-2t}$ have total mass at
+most $\ee^{-t}$. This gives the second inequality.
+Thus it suffices to treat the supremum of $\tail_\rho(t)$.
+
+If $\sum_n s_n=\infty$, then $\Lambda_m(s)=\infty$ for every $m$,
+by the first paragraph of Section 2.
+The finite-support lower bound in Theorem~\ref{th:finite} already
+forces divergence of the integral.
+Otherwise $\Lambda_m(s)\to0$ as $m\to\infty$.
+Indeed $n_j s_{n_j}$ is at most twice the sum of the $s_n$
+over $(n_j/2,n_j]$, and these intervals are disjoint.
+The truncation in Theorem~\ref{th:finite} therefore has no
+effect for large $m$.
+
+By monotonicity of either supremum, the bounds at $m=2^h$
+and integration over consecutive dyadic intervals show that the
+integral is finite exactly when
+\[
+              \sum_{h\ge1}2^{\beta h}\Lambda_{2^h}(s)<\infty.
+\]
+Constant factors in the argument of the tail are immaterial
+here by a change of variables.
+Reordering this nonnegative series gives
+\[
+    \sum_{j\ge1}2^j s_{2^j} B_j,\qquad
+    B_j=\sum_{h=1}^j 2^{\beta h}
+             \min\left(1,\frac{1+j-h}{2^h}\right).
+\]
+For $0<\beta<1$, splitting at $2^h\le j$ gives
+$B_j\ll_\beta j^\beta$. The term with $h=\fl{\log_2 j}$
+gives the reverse bound for large $j$.
+For $\beta=1$ the summand is $\min(2^h,1+j-h)$,
+so $B_j\asymp j^2$ by considering $j/2\le h\le3j/4$.
+For $\beta>1$ the last term gives $2^{(\beta-1)j}$ and the sum
+is at most this times
+$\sum_{i\ge0}(1+i)2^{-(\beta-1)i}$.
+Thus $B_j\asymp_\beta V_\beta(2^j)$.
+Finally compare the series with $\sum_n V_\beta(n)s_n$ on
+$[2^j,2^{j+1})$ for one inequality and $(2^{j-1},2^j]$ for
+the other.
+\end{proof}
+
+\section{The endpoint of zero spectral error}\label{sec:exact}
+
+The exponential scale in Theorem~\ref{th:finite} becomes exact
+when the error vanishes. There is also a gap unless all points
+lie on a common grid.
+
+\begin{proposition}\label{prop:exact}
+Let $m\ge1$. If $E_m(\rho)=0$, then the support of $\rho$
+has at most $b^m-1$ points. Moreover one of the following holds.
+\begin{enumerate}
+\item There is a complex number $\omega$ with $\omega^{b-1}=1$
+such that $e(x)^{b^m-1}=\omega$ throughout the support.
+\item The support has at most $2(b^{m-1}-1)$ points.
+\end{enumerate}
+For every such $\omega$ the uniform distribution on the entire
+grid in the first alternative attains $b^m-1$ points with
+$E_m=0$.
+\end{proposition}
+\begin{proof}
+The minimizing sum is exact. A monic polynomial of degree $m$
+with nonzero constant term annihilates $e$ under $U$.
+Use its distinct eigenvalues as roots and add roots at one as
+needed. For $z=e(x)$ we get
+\[
+        z^{b^m-1}=R(z)=\sum_{i=0}^{m-1}c_i z^{b^i-1},
+                  \qquad c_0\ne0 .
+\]
+The equality holds almost surely, hence on the support by
+continuity. This proves the first cardinality bound.
+If $R$ has degree $d>0$, the equation $|R(z)|=1$ on the
+unit circle implies
+\[
+                  R(z)R^*(z)-z^d=0,
+\]
+where $R^*$ has the conjugated coefficients in reverse order.
+The coefficient of degree $2d$ is the leading coefficient of
+$R$ times $\overline{c_0}$, so there are at most $2d$ solutions.
+Otherwise $R=\omega$ is constant. Invariance gives
+$\omega^b=\omega$ and $|\omega|=1$.
+Conversely $z\mapsto z^b$ permutes the grid
+$z^{b^m-1}=\omega$, since $\gcd(b,b^m-1)=1$.
+There $U^m e=\omega e$. Splitting the cyclic span using the
+$m$ distinct roots of $y^m-\omega$ gives $E_m=0$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Fast}
+AxelHu, with Codex, \emph{Fast returns force rational atoms for
+circle multipliers}, Preprint \#224 (2026), Section 6.
+
+\bibitem{Thresholds}
+AxelHu, with Codex, \emph{Spectral approximation, rational atoms
+and discrete entropy}, Preprint \#238 (2026).
+
+\bibitem{BJ}
+P.~Burton and K.~Juschenko,
+\emph{Entropic rates from eigenfunction structure for
+$\times2\times3$},
+\href{https://arxiv.org/abs/2610.04745v1}{arXiv:2610.04745v1} (2026).
+\end{thebibliography}
+\end{document}
