@@ -95,6 +95,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 218 | [A uniform bound below one quarter for the Assouad dimension of Gaussian slices](quarter-slices/) | [PDF](quarter-slices/paper.pdf) · [TeX](quarter-slices/paper.tex) · [Lean](../formal/QuarterSlices.lean) |
 | 223 | [Exact overlaps for real analytic contractions on the line](analytic-overlaps/) | [PDF](analytic-overlaps/paper.pdf) · [TeX](analytic-overlaps/paper.tex) · [Lean](../formal/AnalyticOverlaps.lean) |
 | 234 | [No single dimension rate window for a three-map self-similar set](no-single-window/) | [PDF](no-single-window/paper.pdf) · [TeX](no-single-window/paper.tex) · [Lean](../formal/NoSingleWindow.lean) |
+| 246 | [Distinct products and the dimension of real analytic attractors](distinct-pressure/) | [PDF](distinct-pressure/paper.pdf) · [TeX](distinct-pressure/paper.tex) · [Lean](../formal/DistinctPressure.lean) |
 | 248 | [Early saturation in a three-map self-similar set](early-saturation/) | [PDF](early-saturation/paper.pdf) · [TeX](early-saturation/paper.tex) · [Lean](../formal/EarlySaturation.lean) |
 
 ## Probability and dynamics
