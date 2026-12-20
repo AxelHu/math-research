@@ -1,0 +1,31 @@
+import PowerRecovery
+
+#check PowerRecovery.component_integral
+#check PowerRecovery.IsMix.integral
+#check PowerRecovery.IsMix.nonneg
+#check PowerRecovery.response_moment
+#check PowerRecovery.coeff_sum
+#check PowerRecovery.coeff_response
+#check PowerRecovery.denominator_mean
+#check PowerRecovery.Grid.rounded_factor
+#check PowerRecovery.Grid.condition
+#check PowerRecovery.Grid.injective_nodes
+#check PowerRecovery.Protocol.same
+#check PowerRecovery.indistinguishable
+#check PowerRecovery.budget_pair
+#check PowerRecovery.contrast_error
+#check PowerRecovery.budget_lower
+#check PowerRecovery.adaptive_lower
+
+#print PowerRecovery.degree
+#print PowerRecovery.param
+#print PowerRecovery.component
+#print PowerRecovery.moment
+#print PowerRecovery.blend
+#print PowerRecovery.IsMix
+#print PowerRecovery.Protocol
+#print PowerRecovery.Protocol.path
+#print PowerRecovery.Protocol.output
+#print PowerRecovery.WithinBudget
+#print PowerRecovery.FiniteError
+#print PowerRecovery.errorPower

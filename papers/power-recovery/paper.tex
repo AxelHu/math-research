@@ -1,0 +1,929 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Recovery of symmetric densities from power moments},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dimpack}{\dim_{\rm P}}
+\newcommand{\db}{\dim_{\rm B}}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\kl}{\mathsf D}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\title{\vspace{-9mm}Recovery of symmetric densities\\from power moments}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\newcommand{\Law}{\mathcal P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\x}{\lambda}
+\newcommand{\iv}{\infty}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\X}{\overline{\mathbb N}_0}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+We consider convex mixtures of the densities proportional
+to $1-|2x-1|^{2m}$, including the uniform limit.
+We prove that the optimal total variation error from
+the first $N$ even moments has order $N^{-3}$.
+The same order is attainable with at most $N+1$ components
+if their locations are free. Requiring the first $N+1$
+locations instead gives order $N^{-1}$.
+For fixed $1\le p<\infty$, unrestricted linear measurements
+give minimax $L^p$ error with logarithm
+$-\pi\sqrt{N/p}+O_p(\log N)$. The same constant is attained
+by predetermined even integer powers. If powers have order
+at most $2D$, the optimal error has order $(N^2D)^{-1/p}$
+when $D\ge N$ and $(\log D)/\sqrt N$ stays strictly
+below $\pi\sqrt p$. We determine the leading logarithmic
+error across this threshold. The lower bounds allow adaptive
+queries. In the uniform norm the error is exactly $1/2$
+for every finite amount of linear information.
+\end{abstract}
+\section{The problem and the rates}
+
+On $0\le x\le1$ put $y=|2x-1|$ and write
+\[
+  B_m(x)=\frac{2m+1}{2m}(1-y^{2m})\quad(m=1,2,\ldots),
+        \qquad B_\infty(x)=1.
+\]
+Let $\mathcal B$ consist of the probability mixtures of
+these densities. We also consider the subclass $\mathcal B_+$
+where all finite weights are strictly positive and the weight
+at infinity vanishes. This is the family of basis densities
+arising in the study of a Boolean mixing law \cite{mixing}.
+The Legendre moment criterion of \cite{death} characterizes
+the full class by signed divided differences on a quadratic grid.
+
+The error of a rule is the supremum of the $L^p([0,1])$
+error over inputs. Thus at $p=1$ we use twice the total
+variation distance. An algorithm may use $N$ successive
+exact real answers, with each deterministic choice allowed
+to depend on all previous answers. For $D\ge N\ge1$,
+write $R_p(N,D)$ for the infimum of its error when it
+queries
+\begin{equation}\label{eq:query}
+             M_f(z)=\int_0^1 y^z f(x)\dd x,\quad 0\le z\le 2D .
+\end{equation}
+We allow $D=\infty$ with finite queries. Write $A_p(N)$
+when queries can be arbitrary real linear functionals
+on the span of the input class. Continuity of the queries
+is not required. Unless specified, outputs are arbitrary
+elements of $L^p$ and no computational restriction is imposed.
+All lower bounds hold even on $\mathcal B_+$ and all upper
+bounds on $\mathcal B$.
+
+\begin{thm}\label{th:rates}
+Let $1\le p<\infty$. There are positive constants depending
+only on $p$ such that
+\begin{align}
+ c_p\left((N^2D)^{-1/p}+e^{-C_p\sqrt N}\right)
+ &\le R_p(N,D)
+ \le C_p\left((N^2D)^{-1/p}+e^{-c_p\sqrt N}\right),
+         \label{eq:degree}\\
+ c_p e^{-C_p\sqrt N}&\le A_p(N)\le C_p e^{-c_p\sqrt N}.
+         \label{eq:linear}
+\end{align}
+The upper bounds use predetermined distinct positive even
+integer powers and outputs supported on at most $N+1$
+basis densities. For $D=N$ one can use exactly the
+first $N$ even moments.
+\end{thm}
+
+In particular the first $N$ even moments give optimal
+order $N^{-3/p}$. They are equivalent to the Legendre data
+through index $N$ of \cite{death} by triangularity and
+normalization. There the reconstruction using the convex hull
+of the \emph{first} $N+1$ densities has exact worst total
+variation error $(2N+3)^{-1-1/(2N+2)}$, minimax for that
+output restriction even with all the data. The change from
+$N^{-1}$ to $N^{-3}$ in total variation is possible with the
+same bound on the number of components by freeing their locations.
+
+
+The leading constants in the exponents are as follows.
+\begin{thm}\label{th:sharp}
+For fixed $1\le p<\infty$,
+\begin{align}
+ \log A_p(N)&=-\pi\sqrt{N/p}+O_p(\log(2N)),\nonumber\\
+ \log R_p(N,D)&=-\min\left(\pi\sqrt{N/p},\frac{\log(N^2D)}p\right)
+                        +O_p(\log(2N)) . \label{eq:critical}
+\end{align}
+The second estimate is uniform over $D\ge N$, including
+infinite $D$. For every $\epsilon>0$ one also has
+\begin{equation}\label{eq:subcritical}
+ R_p(N,D)\asymp_{p,\epsilon}(N^2D)^{-1/p}
+ \qquad\text{if }\log D\le(\pi\sqrt p-\epsilon)\sqrt N .
+\end{equation}
+The same restrictions on the upper designs and outputs
+as in Theorem~\ref{th:rates} suffice.
+\end{thm}
+
+\begin{thm}\label{th:uniform}
+For any finite $N$ the minimax uniform error with arbitrary
+linear queries is $1/2$, including for $N=0$. The same holds
+for power queries. If outputs must be mixtures with zero mass
+at infinity, both errors are exactly one, even for inputs
+in $\mathcal B_+$.
+\end{thm}
+
+The uniform norm here and below is the essential supremum.
+The proof for arbitrary linear queries uses an infinite
+sequence of inputs giving exactly the same transcript. For
+finite $p$ the upper bound uses the factorization of an
+analytic difference at the known moments. Two distinct
+lower bounds are needed. A rational interpolation formula
+gives the degree restriction and a graded array of poles
+gives the obstruction for arbitrary information.
+
+\subsection*{Related approximation problems}
+
+In logarithmic coordinates the finite mixtures are constants
+minus Laplace transforms of positive measures. For background
+on the metric entropy of Laplace transforms and on exponential
+sum approximation with bounded parameter intervals see
+\cite{glw,koyama}. The upper design here uses a linearly
+decreasing density of points in logarithmic coordinates,
+a principle described for several approximation problems
+by Trefethen, Nakatsukasa and Weideman \cite{tnw}.
+A close scalar estimate is the modified Ganelius product
+bound of Tanaka, Okayama and Sugihara
+\cite[Theorem~4.2]{tos}. With weight $s^{1/p}$ it has
+the same exponential factor $e^{-\pi\sqrt{N/p}}$.
+Our recovery problem requires control along a frequency
+line with an integer grid for the observations, and a
+converse for adaptive linear information. The two kernels
+that enter these arguments have equal integrals, as shown
+in \eqref{eq:area}. We give direct proofs.
+
+\subsection*{Coordinates}
+
+Under Lebesgue measure $y$ is uniform on $[0,1]$. Use the
+odd integer $a=2m+1\ge3$ as the component parameter and
+include $a=\infty$. For the mixing law $\mu$ of $f$,
+direct integration gives
+\begin{equation}\label{eq:stieltjes}
+  (1+z)M_f(z)=\int\frac{a}{a+z}\dd\mu(a)
+                        \qquad(\Re z>-1),
+\end{equation}
+where the fraction at infinity is one. The family of finite
+components converges to the uniform law in every finite $L^p$.
+\section{A bound from the observed powers}
+
+Let two mixtures $f,g$ agree at the distinct positive powers
+$z_1,\ldots,z_N$. Put
+\[
+      H(z)=M_f(z)-M_g(z),\qquad
+      L(s)=\sum_{j=1}^N
+          \min\left(\sqrt{\frac{1+z_j}{s}},
+                     \sqrt{\frac{s}{1+z_j}}\right)
+                       \quad (s>0).
+\]
+We use absolute constants $c,C>0$ which may change from line
+to line.
+
+\begin{lem}\label{lem:fourier}
+For $z_0=-1+1/p+i\xi$ with $1\le p<\infty$, $\xi\in\R$, and $s=|1+z_0|$ one has
+\[
+       |H(z_0)|+s|H'(z_0)|
+               \le C s^{-1}\exp(-c L(s)).
+\]
+\end{lem}
+
+\begin{proof}
+On the right half-plane form
+\[
+      G_\mu(w)=w\int \frac{a}{a-1+w^2}\dd\mu(a)
+\]
+and similarly $G_\nu$ for the other mixing law.
+Both are holomorphic with positive real part. Indeed for
+finite $a$ the real part of the integrand including the factor
+$w$ is
+\[
+        \frac{a(\Re w)(a-1+|w|^2)}{|a-1+w^2|^2}.
+\]
+On compact subsets the integrands are uniformly bounded
+and the value at infinity is $w$. For each $r>0$ the two
+functions $(G-r)/(G+r)$ are bounded in modulus by one.
+Their difference vanishes at $w_j=\sqrt{1+z_j}$. By the
+Schwarz lemma, successively dividing out the zero factors,
+its modulus at $w$ is at most
+\[
+               2\prod_j\left|\frac{w-w_j}{w+w_j}\right|.
+\]
+
+For $|z-z_0|\le s/4$ put $w=\sqrt{1+z}$ with positive
+real part. Then $|w|\asymp\sqrt s$ and $|\arg w|\le3\pi/8$.
+In particular $|a-1+w^2|\ge c(a-1+|w|^2)$, so
+$|G_\mu(w)|,|G_\nu(w)|\le C\sqrt s$. Take $r=\sqrt s$
+and undo the fractions to obtain
+\[
+   |G_\mu(w)-G_\nu(w)|\le C\sqrt s\, e^{-c L(s)}.
+\]
+Here we used
+$1-|(w-w_j)/(w+w_j)|^2=4w_j\Re w/|w+w_j|^2$.
+The identity $H(z)=(G_\mu(w)-G_\nu(w))/w^3$ continues
+$H$ analytically throughout the disk, even when part of it
+is outside the domain of the moment integral.
+Cauchy's estimate at the center now gives the claim.
+\end{proof}
+
+For the upper bounds we can suppose $N$ is sufficiently
+large and $D$ integral, replacing it by its integer part
+when necessary. We exhibit at most $N$ powers with
+\begin{equation}\label{eq:profile}
+      L(s)\ge c\min(\sqrt N,\sqrt{B/s})\qquad(s\ge1),
+     \qquad B=N^2\min(D,N2^{\lfloor\sqrt N\rfloor}).
+\end{equation}
+Set $q=\lfloor\sqrt N\rfloor$, $l=\lfloor N/8\rfloor$,
+$D_*=\min(D,N2^q)$. Take twice the indices in the union
+of the following sets.
+\begin{itemize}
+\item Take all integers from $1$ to $l$ and all integers
+from $D_*-l+1$ to $D_*$.
+\item At $h=0,\ldots,q$ with $2^h N\le D_*$, take
+the last $\lfloor q/4\rfloor$ integers up to $2^hN$.
+\end{itemize}
+The sum of the sizes is at most $N$. For $1\le s\le N$
+the upper half of the first block contributes at least
+$c\sqrt{Ns}$. For $N\le s\le D_*$ one of the dyadic blocks
+gives $c\sqrt N$. For $s\ge D_*$ the block at $D_*$ gives
+$cN\sqrt{D_*/s}$. This proves \eqref{eq:profile}.
+When $D=N$, complete the list with the remaining indices
+up to $N$.
+
+Regard $f,g$ as functions of $y$ and take
+$h(u)=e^{-u}(f(e^{-u})-g(e^{-u}))$ on $u\ge0$,
+extended by zero on the negative half-line. Then $H(i\xi)$
+is its Fourier transform with convention $e^{-i\xi u}$.
+For $j=0,1$, the lemma with $p=1$ and \eqref{eq:profile} give
+\[
+       \int_\R |H^{(j)}(i\xi)|^2\dd\xi
+                 \le C\big(e^{-c\sqrt N}+B^{-1-2j}\big).
+\]
+In fact the square of the bound is at most
+$Cs^{-2-2j}(e^{-c\sqrt N}+e^{-c\sqrt{B/s}})$.
+For the second term use $s\asymp1+|\xi|$ and scale
+$1+|\xi|$ by $B$.
+
+The bounds $0\le f,g\le3/2$ justify Fourier transformation
+of both $h$ and $uh$ in $L^1\cap L^2$. By Plancherel
+and Cauchy--Schwarz,
+\begin{align*}
+ \|f-g\|_1=\|h\|_1
+ &\le C\|h\|_2^{1/2}\|uh\|_2^{1/2}\\
+ &\le C\left((N^2D)^{-1}+e^{-c\sqrt N}\right).
+\end{align*}
+For the first inequality split at $\|uh\|_2/\|h\|_2$
+when $h$ is nonzero. For the second, the product of the
+two polynomial contributions gives $B^{-1}$. Every term
+involving the exponential is still root-exponentially
+small. The bound for finite $p$ follows from the uniform
+bound by interpolation.
+
+Finally choose any member of the class giving the observed
+answers. This choice can be made using at most $N+1$ components.
+Indeed the vector of moments of a single component ranges
+over a compact set in $\R^N$ by \eqref{eq:stieltjes}.
+Its convex hull is compact and Carath\'eodory's theorem
+gives the assertion. For infinite $D$, or arbitrary linear
+information, the same design with cutoff $N2^q$ proves
+the upper bound.
+\section{The restriction on the degree}
+
+We construct a single collection of components which
+works for every choice of the queries. This uniformity
+will allow adaptive choices. Throughout this section $D$
+is finite. Put
+\[
+   L=128N^2D,\qquad t_0=1/2,\quad t_j=j\ (1\le j\le N),
+                      \qquad b_j=L/t_j^2.
+\]
+Choose odd integers $a_j$ with $|a_j-b_j|\le1$ for
+$0\le j\le N$ and an odd integer $a_*$ within one of $1024L$.
+These numbers are distinct and at least three.
+
+\begin{lem}\label{lem:weights}
+For any list $z_1,\ldots,z_N\in[0,2D]$ there are real weights
+$w_j$ such that
+\[
+ \sum_{j=0}^N w_j=1,\qquad
+ \sum_{j=0}^N w_j\frac{a_j}{a_j+z_i}
+              =\frac{a_*}{a_*+z_i} \qquad(1\le i\le N),
+\]
+and $|w_0|\le4$, $|w_j|\le4/j^2$ for $1\le j\le N$.
+\end{lem}
+
+\begin{proof}
+Set $P(a)=\prod_{i=1}^N(a+z_i)$. Interpolate at $a_*$
+the polynomial $P$ times each test function, including
+the constant one. All degrees are at most $N$, even
+when some queries coincide or vanish. Hence we may take
+\[
+  w_j=\frac{P(a_j)}{P(a_*)}\prod_{i\ne j}
+                 \frac{a_*-a_i}{a_j-a_i},\qquad
+  |w_j|\le \frac{P(a_j)}{\prod_{i\ne j}|a_j-a_i|},
+\]
+where the products over $i\ne j$ use the $N+1$ ordinary
+nodes.
+
+The same bound on the weights will follow if the powers
+are arbitrary nonnegative reals with $\sum_i z_i\le2ND$.
+Indeed $P(a_j)\le(a_j+2D)^N$ by the arithmetic and
+geometric mean inequality. For $i\ne j$ put
+\[
+ I_{ji}=\frac{|t_i^2-t_j^2|}{t_i^2},\qquad
+ x_j=\frac{t_j^2}{2N^2}.
+\]
+Then $I_{ji}\ge1/(2N)$ by $|t_i-t_j|\ge1/2$, and
+$|b_i-b_j|=b_j I_{ji}$. In particular the original
+spacings are at least $64D/N\ge64$. The identity
+$b_jx_j=64D$ absorbs both types of rounding error in a
+single estimate,
+\begin{align*}
+ (a_j+2D) I_{ji}
+ &\le (b_j+3D) I_{ji}\\
+ &\le (b_j I_{ji}-2)(1+x_j)
+       \le |a_i-a_j| e^{x_j}.
+\end{align*}
+For the middle inequality the difference is
+$61D I_{ji}-2(1+x_j)\ge0$.
+
+Hence $|w_j|\le e^{t_j^2/(2N)}\prod_{i\ne j}I_{ji}^{-1}$.
+At $j=0$ the product is
+$\prod_{i=1}^N(1-1/(4i^2))^{-1}\le2$ since the
+product of the denominators is at least
+$1-\sum_{i=1}^N1/(4i^2)\ge1/2$.
+At $j\ge1$ it is
+\[
+ \prod_{i\ne j}I_{ji}^{-1}
+   =\frac{2}{4j^2-1}\frac{(N!)^2}{(N-j)!(N+j)!}
+   \le\frac{2}{4j^2-1}\exp(-j^2/(2N)).
+\]
+The equality follows on factoring $i^2-j^2=(i-j)(i+j)$.
+For the inequality write the factorial ratio as the
+product of $1-j/(N+i)$ for $i=1,\ldots,j$.
+This proves the bounds.
+\end{proof}
+
+Choose a probability $\rho$ on the finite parameters with
+all weights positive, putting at least $1/32$ at $a_*$,
+$4/32$ at $a_0$ and $4/(32j^2)$ at $a_j$ for $j\ge1$.
+This is possible since $\sum_{j\ge1}j^{-2}\le2$.
+Run the given algorithm on this input. After it has
+selected all its powers, take the weights of the lemma and put
+\[
+                \sigma=\delta_{a_*}-\sum_{j=0}^N w_j\delta_{a_j}.
+\]
+The laws $\rho\pm\sigma/64$ still have strictly positive
+weights at every finite parameter, and give the same
+answers throughout. This follows by induction on the queries
+using \eqref{eq:stieltjes}.
+
+Write $F_\sigma$ for the signed density obtained by mixing
+with $\sigma$. To distinguish the two laws, consider the
+additional test $z=256L$. Since $a_j\le5L$ and
+$\sum_j|w_j|\le12$,
+\[
+   (1+z)M_{F_\sigma}(z)
+      \ge\frac{a_*}{a_*+z}-\frac{60}{256}>\frac12 .
+\]
+For conjugate exponents $p,p'$ we have
+$\|y^z\|_{p'}\le(1+z)^{-1/p'}$, including $p'=\infty$.
+H\"older's inequality gives
+$\|F_\sigma\|_p\ge(1+z)^{-1/p}/2$. The triangle
+inequality for the two indistinguishable laws proves the
+required lower bound $c_p(N^2D)^{-1/p}$.
+
+With an adaptive total budget $\sum_i z_i\le S$,
+$S\ge2N^2$, the same rates hold with $D=S/(2N)$.
+The lower arguments use only this sum bound or hold for
+arbitrary linear tests. The upper designs obey the budget.
+
+\begin{cor}\label{cor:explicit}
+Even on finite mixtures, the worst $p$th power of the error
+of any rule subject to the total budget $2ND$ is at least
+\[
+                  \frac{52^{-p}}{1+32768 N^2D}.
+\]
+\end{cor}
+
+\begin{proof}
+Set $W_0=4$ and $W_j=4/j^2$ for $j>0$. Run the rule on
+the finite probability law proportional to
+$\delta_{a_*}+\sum W_j\delta_{a_j}$ and call its density
+$f$. Add $\sigma/(1+\sum W_j)$ to the law to get a second
+density $g$. This is a probability law since $w_j\le W_j$.
+As above the transcripts agree and
+$(1+z)(M_g(z)-M_f(z))\ge1/26$ at $z=256L$.
+H\"older gives the assertion. Equivalently, for a common
+output $h$ sum the two elementary estimates
+\[
+ y^z(1+p(52u-1))\le 52^p|u|^p
+                  \quad (u=g-h,\ h-f)
+\]
+and integrate. They follow from the tangent inequality for
+the convex function $|v|^p$ at $v=1$. This is the argument
+in the accompanying Lean proof in the $y$ coordinate.
+\end{proof}
+\section{The sharp lower exponent for linear information}
+
+Two functions on the logarithmic scale will enter, one
+from separating components and one from interpolating the
+measurements. We use
+\[
+  \phi_\theta(t)=\log\left|
+    \frac{\exp(t/2+i\theta)+1}{\exp(t/2+i\theta)-1}
+                       \right|,\qquad
+  g(t)=\phi_0(2t)=\log\coth(|t|/2).
+\]
+The functions $g$ and $\phi_{\pi/4}$ are even and
+nonnegative, decrease on the positive half-line, decay
+exponentially at infinity and have the same integral
+\begin{equation}\label{eq:area}
+       \int_\R g(t)\dd t=\int_\R\phi_{\pi/4}(t)\dd t
+                           =F,\qquad F=\frac{\pi^2}2 .
+\end{equation}
+Indeed expand the two logarithms on $t>0$. Integration
+of $\phi_\theta$ gives
+$8\sum_{k\ge1,\ k\ {\rm odd}}\cos(k\theta)/k^2$,
+with absolutely summable integrals. This equals
+$\pi^2-2\pi\theta$ on $0\le\theta\le\pi$ by the cosine
+series of that linear function. The singularity of $g$
+at zero is integrable.
+
+\begin{lem}\label{lem:separate}
+For distinct finite parameters $a_1,\ldots,a_M$ set
+\[
+             R_i=\prod_{j\ne i}\frac{a_i+a_j}{|a_i-a_j|}.
+\]
+The signed density $F_u$ with weights $u_i$ satisfies
+\[
+     \|F_u\|_p\ge
+       \frac{c|u_i|\,a_i^{-1/p}}
+             {R_i\,[M(1+\log a_i)]^{1/p'}}
+              \qquad (1\le i\le M).
+\]
+\end{lem}
+
+\begin{proof}
+Take the inverse Laplace transform $b_i(x)$, $x\ge0$, of
+\[
+    G_i(s)=\frac{a_i}{(a_i+s)^2}\frac{s-1}{s+1}
+                  \prod_{j\ne i}\frac{s-a_j}{s+a_j}.
+\]
+By partial fractions this is a sum of decaying exponentials
+times polynomials. On the imaginary axis the factors after
+the first have modulus one. Hence
+\[
+      \int_\R |G_i(i\xi)|\dd\xi=\pi,\qquad
+      \int_\R |G_i'(i\xi)|\dd\xi\le CM/a_i .
+\]
+For the second bound the first factor is bounded by $1/a_i$
+and the derivative of each factor with parameter $b$ has
+absolute value $2b/(b^2+\xi^2)$. The derivative of the
+first factor has integral $O(1/a_i)$. Fourier inversion
+and integration by parts give
+\[
+               |b_i(x)|\le C\min(1,M/(a_i x)) .
+\]
+Thus with $h_i(y)=b_i(-\log y)$ on $0<y<1$,
+\[
+      \|h_i\|_{p'}\le
+        C\left(\frac{M(1+\log a_i)}{a_i}\right)^{1/p'} .
+\]
+Indeed integrate the bound against $e^{-x}\dd x$,
+splitting at $1/a_i$ and $1$, then interpolate with the
+supremum norm.
+
+The integral of $h_i(y)$ against component $a$ equals
+$a(G_i(1)-G_i(a))/(a-1)$. Only component $i$ contributes
+and its absolute contribution before weighting is
+$1/(4(a_i+1)R_i)$. Applying H\"older proves the claim.
+\end{proof}
+
+Set $M=N+2$, $T=\pi\sqrt{M/p}$. On $[0,pT]$ the density
+\[
+                        \rho(t)=\frac{T-t/p}{F}
+\]
+has total mass $M$. Choose increasing $t_i$ so that the
+mass to the left of $t_i$ is $i-1/2$. Round $M^3 e^{t_i}$
+to a nearest odd integer $a_i$. For sufficiently large $M$
+these are distinct since the gaps of the $t_i$ are at
+least $F/T$. We claim
+\begin{equation}\label{eq:balancing}
+          \log R_i\le T-t_i/p+O_p(1).
+\end{equation}
+Indeed rounding changes each logarithm $\log a_i$ by
+$O(M^{-3})$, and $|g'(t)|=1/|\sinh t|$ off the origin.
+The total error in $\log R_i$ is therefore $O_p(M^{-3/2})$.
+Before rounding, monotonicity gives
+\begin{align*}
+ \sum_{j\ne i}g(t_j-t_i)
+   &\le\int_0^{pT}g(t-t_i)\rho(t)\dd t\\
+   &\le F\rho(t_i)+\frac1{pF}\int_\R |t|g(t)\dd t .
+\end{align*}
+For $j>i$ use the unit mass interval $[t_{j-1},t_j]$
+and for $j<i$ use $[t_j,t_{j+1}]$. This proves
+\eqref{eq:balancing}.
+
+Take an input putting mass $1/(2M)$ at each $a_i$ plus
+a common half of a probability with all finite weights
+positive and no mass at infinity. Run the algorithm on this
+input. Its chosen $N$ linear tests, together with total
+mass, impose at most $N+1$ homogeneous linear conditions
+on signed changes $u$ supported on the $M$ nodes.
+If the tests were specified only on the span of
+$\mathcal B_+$, this still makes sense since adding any
+one basis density to a fixed member of $\mathcal B_+$
+and dividing by two stays in that class.
+Choose a null vector with $\max |u_i|=1$. Adding and
+subtracting $u/(4M)$ preserves positivity and the whole
+transcript. Using Lemma~\ref{lem:separate}
+at an index with $|u_i|=1$ together with
+\eqref{eq:balancing} gives
+\[
+     A_p(N)\ge \frac{\|F_u\|_p}{4M}
+         \ge \exp\big(-\pi\sqrt{N/p}-O_p(\log(2N))\big).
+\]
+The factor $a_i^{-1/p}$ cancels the $t_i/p$ term in
+the exponent. In particular using the separating functions
+directly, with only one factor $R_i$, is important for
+the constant.
+\section{Sharp upper exponent with integer powers}
+
+The angle $\pi/4$ in \eqref{eq:area} comes from taking a
+square root on a vertical line. To obtain the constant also
+at small frequencies we move the branch point to the left.
+Only a finite set of known poles can intervene. Their cost
+will be covered by a block of small even powers.
+
+\subsection*{Moving the branch point}
+
+Let $A$ be the least even integer at least $\sqrt N$,
+taking $N$ sufficiently large. Set
+\[
+ z_0=-1+1/p+i\xi,\qquad s=|A+z_0|,\qquad t=\log s,\qquad
+ V(t)=\sum_j\phi_{\pi/4}(t-\log(A+z_j)).
+\]
+Suppose that two inputs agree at the listed positive
+distinct powers, whose number is at most $N$. As before
+$H=M_f-M_g$.
+
+\begin{lem}\label{lem:move}
+There is an absolute $C$ such that
+\begin{equation}\label{eq:moved}
+ |1+z_0|\, |H(z_0)|+|1+z_0|^2 |H'(z_0)|
+ \le N^C\exp\left(CA\sqrt{A/s}-V(t)\right).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $U_\mu(z)=(1+z)M_f(z)$ and use
+\eqref{eq:stieltjes} for its meromorphic continuation
+away from the negative poles. On $\Re w>0$, with
+$z=w^2-A$, put
+\[
+ B(w)=\prod_{3\le a<A,\ a\ {\rm odd}}
+      \frac{w-\sqrt{A-a}}{w+\sqrt{A-a}},\qquad
+ G_\mu(w)=w\int_{a>A}\frac{a}{a+z}\dd\mu(a).
+\]
+The second function has nonnegative real part, by the same
+calculation as in Lemma~\ref{lem:fourier}. For $r=\sqrt s$
+consider the function
+\[
+  B(w)\frac{w(U_\mu(z)-U_\nu(z))}
+              {(r+G_\mu(w))(r+G_\nu(w))}.
+\]
+It is holomorphic and bounded by $2/r+2A/r^2$ throughout
+the half-plane. The high part is bounded using
+$|G/(r+G)|\le1$ and $|1/(r+G)|\le1/r$. For a low pole,
+one factor cancels it and
+$|aw/(w+\sqrt{A-a})^2|\le A$ since $A-a\ge1$.
+All other factors have modulus at most one.
+
+The zeros at $w_j=\sqrt{A+z_j}$ therefore supply the
+Schwarz factors of Lemma~\ref{lem:fourier}. Take
+$|z-z_0|\le |1+z_0|/N^2$ and $w=\sqrt{A+z}$. Then
+$\log|w|=t/2+O(N^{-2})$ and
+$|\arg w|\le\pi/4+O(N^{-2})$.
+The product of Schwarz factors is bounded by
+$\exp(-V(t)+O(N^{-1}))$. Indeed the negative logarithm of
+one factor is
+$\phi_{|\arg w|}(2\log |w|-\log(A+z_j))$.
+This decreases in the angle up to $\pi/2$, and both
+first derivatives are uniformly bounded for angles near
+$\pi/4$. On the same disk $|G_\mu|,|G_\nu|\le CA r$
+by the sector estimate and $a/(a-A)\le A+1$ for the high
+finite poles.
+
+To undo $B$ we need
+\[
+                \log |B(w)|^{-1}\le CA\sqrt{A/s}.
+\]
+For $s\ge 8A$ this follows by bounding each logarithm by
+$C\sqrt{A/s}$. For $A-1\le s<8A$, each reciprocal factor
+is $|w+\sqrt{A-a}|^2/|a+z|\le CA/a$.
+The sum of their logarithms is $O(A)$ by integral
+comparison. Undoing the remaining factors costs a polynomial
+in $N$ for $|(1+z)H(z)|$, since $r\asymp |w|$.
+Cauchy's estimate proves \eqref{eq:moved}.
+\end{proof}
+
+\subsection*{Choice of the powers}
+
+As before take $D$ integral or infinite. Let $K=\lceil L A\rceil$
+with $L$ a sufficiently large constant depending only on $p$.
+For $D=\infty$ put $J=0$. For finite $D$ allow any integer
+\[
+                          K\le J\le N/3 .
+\]
+Use first the powers $2,4,\ldots,2K$. For finite $D$ also
+use the last $J$ even powers through $2D$. Put
+\[
+ B_0=A+4K,\quad t_0=\log B_0,\quad M=N-K-J,
+       \qquad T=\pi\sqrt{M/p}.
+\]
+On $u\ge t_0$ use the density
+\[
+              \eta(u)=\frac{(T-(u-t_0)/p)_+}{F},
+                        \qquad \int_{t_0}^\infty\eta=M .
+\]
+Choose the $M$ points $u_i$ of cumulative masses $i-1/2$.
+Keep just those with $u_i\le\log D$, with no cutoff for
+$D=\infty$. Use as powers the nearest even integers to
+$e^{u_i}-A$. These are distinct because the gaps of the
+$u_i$ are at least $F/T$, so the unrounded powers are
+spaced by at least $B_0F/T>4$ for large $L$. They are above
+the first block and, for finite $D$, below the last one.
+
+For $s\le D$ this design gives
+\begin{equation}\label{eq:maintain}
+ V(\log s)-CA\sqrt{A/s}
+     \ \ge\ \left(T-\frac{(\log s-t_0)_+}{p}\right)_+-O_p(1)
+\end{equation}
+with the constant $C$ of \eqref{eq:moved}.
+Here are the details. Write $\phi=\phi_{\pi/4}$ and $t=\log s$.
+The contribution from the rounded central powers differs by
+$O_p(1)$ from
+\[
+                \int_{t_0}^{\log D}\phi(t-u)\eta(u)\dd u.
+\]
+Rounding costs at most $C\sum_i e^{-u_i}=O_p(1)$ by the
+spacing and the bounded derivative of $\phi$. For the
+remaining comparison, the cumulative point count differs
+from the integrated density by at most one at every cutoff,
+and $\phi$ has bounded variation. Integration by parts gives
+the required error.
+
+For $t\ge t_0$ extend the defining formula for $\eta$ to
+the whole real line. Convexity, symmetry and
+\eqref{eq:area} give
+$\int_\R\phi(t-u)\eta(u)\dd u\ge F\eta(t)$.
+Since $\phi(v)\asymp e^{-|v|/2}$, the loss at the left
+endpoint is at most $C_p(T+1)\sqrt{B_0/s}$.
+For finite $D$, the loss at the right endpoint is at most
+$CT\sqrt{s/D}$. This last term is absorbed by the
+contribution of the final block, at least $cJ\sqrt{s/D}$.
+
+The first block contributes at least
+$cK\min(\sqrt{s/K},\sqrt{K/s})$, using its last half.
+Thus for $s\ge B_0$ it covers both the left loss and
+$CA\sqrt{A/s}$, upon taking $L$ large. On
+$A-1\le s\le B_0$, it contributes at least $c\sqrt{KA}$,
+enough to cover $T+CA\sqrt{A/s}$. This proves
+\eqref{eq:maintain}.
+
+\subsection*{Summing the frequency bands}
+
+Use the Fourier transform of
+\[
+ h_p(x)=e^{-x/p}\big(f(e^{-x})-g(e^{-x})\big)\ind_{x\ge0}
+\]
+in the $y$ coordinate. Its value at $\xi$ is $H(z_0)$
+and $\|h_p\|_p=\|f-g\|_p$. Partition frequencies smoothly
+into $|\xi|\le2$ for $S=1$ and $S/2\le|\xi|\le 2S$
+for $S=2,4,\ldots$, with cutoffs bounded by a constant
+and first derivatives by $C/S$. Such a partition follows
+by telescoping dilations of a smooth cutoff equal to one
+on $[-1,1]$ and zero outside $[-2,2]$.
+
+If throughout a band
+\[
+          |H(z_0)|+S|H'(z_0)|\le E/S ,
+\]
+then its inverse transform after the cutoff has $L^p$
+norm at most $C E S^{-1/p}$. Indeed its supremum norm is
+$O(E)$ by integration, and the $L^2$ norms of the inverse
+transform and of its product with $x$ are bounded by
+$CE/\sqrt S$ and $CE/S^{3/2}$ by Plancherel. Splitting
+at $|x|=1/S$ gives an $L^1$ bound $CE/S$ by
+Cauchy--Schwarz. Interpolation proves the estimate.
+The inverse transforms sum to $h_p$ in $L^2$ by dominated
+convergence on the Fourier side, so any absolutely convergent
+$L^p$ sum below represents the same function.
+
+For $S\le D/4$ we have $s\le D$ when $N$ is large.
+Here $|1+z_0|\asymp_p S$ and
+$(\log s-t_0)_+\le\log S+O(1)$.
+By \eqref{eq:moved} and \eqref{eq:maintain} the $L^p$
+bound per band is at most
+\[
+            N^{C_p}\min(e^{-T},S^{-1/p}).
+\]
+Their sum is at most $N^{C'_p}e^{-T}$ since at most
+$O_p(1+T)$ terms precede the geometric tail.
+
+For finite $D$ and $S>D/4$ use Lemma~\ref{lem:fourier}
+on the final $J$ powers alone. This gives the sum
+\[
+           C_p\sum_{S>D/4} S^{-1/p} e^{-c_p J\sqrt{D/S}}
+                         \le C'_p(J^2D)^{-1/p}
+\]
+over dyadic $S$, by scaling at $J^2D$. No polynomial
+loss in $N$ is needed in these bands. We conclude
+\begin{equation}\label{eq:split-upper}
+ R_p(N,D)\le N^{C_p}
+       \exp\left(-\pi\sqrt{(N-K-J)/p}\right)
+       + C_p (J^2D)^{-1/p},
+\end{equation}
+omitting the second term when $D=\infty$. As in the first
+upper bound the outputs need at most $N+1$ components.
+
+For finite $D$ take $J=K$, so that the change in the
+exponent compared to $-\pi\sqrt{N/p}$ is $O_p(1)$ and
+the factor on $(N^2D)^{-1/p}$ is at most polynomial in $N$.
+Together with the two lower bounds this gives
+\eqref{eq:critical}. For \eqref{eq:subcritical} take
+$J=\lceil\delta N\rceil$ with $0<\delta<1/3$ small enough
+that $\pi\sqrt{(1-\delta)p}>\pi\sqrt p-\epsilon$.
+Then the first term of \eqref{eq:split-upper} is negligible
+compared to $(N^2D)^{-1/p}$ and the second has precisely
+that order. For $D=\infty$, $K=O_p(\sqrt N)$ gives the
+sharp upper exponent directly. Since power queries are
+linear, this also gives the upper exponent for $A_p(N)$.
+\section{The uniform endpoint}
+
+For $t=y^2$ the geometric sum gives
+\begin{equation}\label{eq:band}
+              1-t\le B_m\le1+(1-t)/2 ,
+\end{equation}
+including $m=\infty$. Indeed $1-t^m\le m(1-t)$ for
+finite $m$. Thus the diameter is at most one and
+$(B_\infty+B_1)/2=1/2+3(1-t)/4$ is within $1/2$ of
+every input. This proves both upper bounds of
+Theorem~\ref{th:uniform} without any data.
+
+We give the lower argument for linear tests without any
+continuity assumption. The point of the following lemma
+is that the answers will agree exactly. Approximate agreement
+alone would give no control on an adaptive rule.
+
+\begin{lem}\label{lem:fibre}
+Write $\Delta$ for the simplex of nonnegative sequences
+of mass one in the real Banach space $\ell^1(\{1,2,\ldots\})$.
+Fix $0<\epsilon<1$. For any finite adaptive procedure
+querying algebraic linear functionals on this space,
+there are infinitely many indices $m$ and laws
+$\nu_m\in\Delta$, each strictly positive in every coordinate,
+such that the inputs
+\begin{equation}\label{eq:spike}
+                 (1-\epsilon)\delta_m+\epsilon\nu_m
+\end{equation}
+give one common transcript.
+\end{lem}
+
+\begin{proof}
+For the linear map $A:\ell^1\to\R^k$ given by a fixed
+list of tests let
+\[
+ C_A=\overline{A(\Delta)},\qquad
+ V_A=\{\alpha\in\R^k:\alpha\cdot A
+                    \text{ is continuous on }\ell^1\}.
+\]
+We identify a vector with a linear functional by the
+Euclidean inner product.
+
+Every linear functional on $\ell^1$ bounded below on
+$\Delta$ is continuous. Indeed subtract a multiple of the
+total mass to make it positive on the nonnegative cone.
+If it were unbounded above on $\Delta$, take
+$\rho_j\in\Delta$ with values at least $4^j$. Its value
+on $\sum_{j\ge1}2^{-j}\rho_j$ dominates $2^j$ for every
+$j$ by positivity, a contradiction. Two-sided boundedness
+on $\Delta$ implies continuity by taking positive and negative
+parts.
+
+Consequently every closed half-space containing $C_A$
+has normal in $V_A$. By separation $C_A$ is invariant
+under translations by $V_A^\perp$. Fix the law
+$\rho=(2^{-m})_{m\ge1}$. Its image is in the relative
+interior of $C_A$. Indeed any supporting linear functional
+there acts continuously on $\ell^1$ after composition with
+$A$. An extremum at $\rho$ forces equality at every
+$\delta_m$ by strict positivity, hence on $C_A$ by
+continuity on $\ell^1$. This rules out any proper supporting
+hyperplane in the affine hull.
+
+Now simulate the procedure. After $k$ answers we maintain
+a vector $z\in\R^k$ and an infinite subsequence of indices
+such that the answers are
+\[
+    (1-\epsilon)z+\epsilon A\rho,\qquad
+    \alpha\cdot(A\delta_m-z)\longrightarrow0
+                 \quad(\alpha\in V_A)
+\]
+along the subsequence. At $k=0$ this is vacuous.
+When one more test is specified, the new continuous
+combinations whose last coefficient is zero are precisely
+$V_A\times\{0\}$. If there is another combination, normalize
+its last coefficient to one. Its values on $\delta_m$ are
+bounded, so take a subsequence on which they converge.
+Append to $z$ the unique coordinate making that combination
+equal to its limit. If there is no such combination, append
+zero. This defines the next answer and maintains the assertion.
+
+At any stage $z\in C_A$, since it is a limit of translates
+of $A\delta_m$ by $V_A^\perp$. Moreover
+\[
+       b_m=A\rho+\frac{1-\epsilon}{\epsilon}(z-A\delta_m)
+\]
+is in the affine hull of $C_A$ and differs from $A\rho$
+by a vector of $V_A^\perp$ plus a vector tending to zero
+in the direction space of the affine hull. It therefore
+belongs to the relative interior of $C_A$ for all sufficiently
+late indices of the subsequence. Every such point is the
+image of a law with all coordinates positive. To see this,
+move slightly farther from $A\rho$ through the point,
+staying in the relative interior. This moved point lies in
+$A(\Delta)$, since a convex set contains the relative interior
+of its closure. The latter fact follows by taking a small
+simplex around the point in the affine hull and approximating
+its vertices from the set. Mix a preimage of the moved
+point with a positive amount of $\rho$. Taking the resulting
+law for $\nu_m$ proves \eqref{eq:spike} and also shows that
+all intermediate transcripts are admissible.
+\end{proof}
+
+Apply the lemma to the tests composed with the bounded
+linear map $u\mapsto\sum_{m\ge1}u_m B_m$. Its image lies
+in the span of $\mathcal B_+$ by positive and negative
+decomposition and addition of a common full-support law.
+For fixed finite $m$, the distance $\|B_m-B_j\|_\infty$
+tends to one as $j\to\infty$. First take $y<1$ close to
+one, then let $j$ grow. The pointwise test is valid for
+the essential supremum by continuity in the open interval.
+By \eqref{eq:band} the perturbations in \eqref{eq:spike}
+cost at most $\epsilon$ each in this norm. The diameter
+of the common fibre is therefore at least $1-2\epsilon$.
+
+If the common output is itself a mixture with zero mass at
+infinity, it tends to zero as $y\uparrow1$ by dominated
+convergence. Testing it against the same sequence of inputs
+gives an error at least $1-\epsilon$ by the same order of
+limits. Sending $\epsilon$ to zero proves
+Theorem~\ref{th:uniform}.
+\begin{thebibliography}{9}
+\bibitem{mixing} AxelHu, with Codex,
+\href{../boolean-mixing/paper.pdf}{\emph{The Boolean mixing law,
+its real zeros and its asymptotic expansions}}, preprint 189, 2026.
+\bibitem{death} AxelHu, with Codex,
+\href{../death-kernels/paper.pdf}{\emph{Stochastic kernels
+commuting with pure death chains}}, preprint 199, 2026.
+\bibitem{glw} F. Gao, W. V. Li and J. A. Wellner,
+\href{https://doi.org/10.1090/S0002-9939-2010-10448-3}{\emph{How many Laplace transforms of probability measures are there?}}
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{138} (2010), 4331--4344.
+\bibitem{koyama} Y. M. Koyama,
+\href{https://arxiv.org/abs/2301.08931}{\emph{Exponential sum approximations of finite completely monotonic functions}},
+arXiv:2301.08931, 2023.
+\bibitem{tos} K. Tanaka, T. Okayama and M. Sugihara,
+\href{https://arxiv.org/abs/1610.06844}{\emph{An optimal approximation formula for functions with singularities}},
+arXiv:1610.06844, 2016.
+\bibitem{tnw} L. N. Trefethen, Y. Nakatsukasa and J. A. C. Weideman,
+\href{https://doi.org/10.1007/s00211-020-01168-2}{\emph{Exponential node clustering at singularities for rational approximation, quadrature, and PDEs}},
+Numer.\ Math.\ \textbf{147} (2021), 227--254.
+\end{thebibliography}
+\end{document}
