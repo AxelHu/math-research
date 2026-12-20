@@ -125,3 +125,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 197 | [Finite determination of optimal chains for families of measures](chain-optima/) | [PDF](chain-optima/paper.pdf) · [TeX](chain-optima/paper.tex) · [Lean](../formal/ChainOptima.lean) |
 | 209 | [Chain cost spectra and ordinal derivatives](chain-spectra/) | [PDF](chain-spectra/paper.pdf) · [TeX](chain-spectra/paper.tex) · [Lean](../formal/ChainSpectra.lean) |
 | 211 | [Optimality regions and uniform margins for weighted chains](tangent-chains/) | [PDF](tangent-chains/paper.pdf) · [TeX](tangent-chains/paper.tex) · [Lean](../formal/TangentChains.lean) |
+| 217 | [The first failure of domination and the two-form test](exposure-length/) | [PDF](exposure-length/paper.pdf) · [TeX](exposure-length/paper.tex) · [Lean](../formal/ExposureLength.lean) |
