@@ -16,6 +16,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 210 | [A global cost comparison for three equally weighted indicators](three-indicators/) | [PDF](three-indicators/paper.pdf) · [TeX](three-indicators/paper.tex) · [Lean](../formal/ThreeIndicators.lean) |
 | 212 | [Priority chains and sharp stability for indicator tests](priority-chains/) | [PDF](priority-chains/paper.pdf) · [TeX](priority-chains/paper.tex) · [Lean](../formal/PriorityChains.lean) |
 | 214 | [Exact comparison for separated indicator costs and its first transitions](separated-indicators/) | [PDF](separated-indicators/paper.pdf) · [TeX](separated-indicators/paper.tex) · [Lean](../formal/SeparatedIndicators.lean) |
+| 220 | [The cost of restricting test heights](finite-height-deficit/) | [PDF](finite-height-deficit/paper.pdf) · [TeX](finite-height-deficit/paper.tex) · [Lean](../formal/FiniteHeightDeficit.lean) |
 
 ## Additive combinatorics and number theory
 

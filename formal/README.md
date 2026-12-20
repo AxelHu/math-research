@@ -77,3 +77,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [210](../papers/three-indicators/) | [`ThreeIndicators`](ThreeIndicators.lean) | [47 modules](ThreeIndicators/) | — | — |
 | [212](../papers/priority-chains/) | [`PriorityChains`](PriorityChains.lean) | [15 modules](PriorityChains/) | [ThreeIndicators](ThreeIndicators.lean) | — |
 | [214](../papers/separated-indicators/) | [`SeparatedIndicators`](SeparatedIndicators.lean) | [42 modules](SeparatedIndicators/) | [ThreeIndicators](ThreeIndicators.lean) | — |
+| [220](../papers/finite-height-deficit/) | [`FiniteHeightDeficit`](FiniteHeightDeficit.lean) | [21 modules](FiniteHeightDeficit/) | [TwoIndicators](TwoIndicators.lean) | — |
