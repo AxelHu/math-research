@@ -107,6 +107,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 187 | [Linear rank bounds and exact Boolean rates for iteration by meets and joins](linear-rate/) | [PDF](linear-rate/paper.pdf) · [TeX](linear-rate/paper.tex) · [Lean](../formal/LinearRate.lean) |
 | 189 | [The Boolean mixing law, its real zeros and its asymptotic expansions](boolean-mixing/) | [PDF](boolean-mixing/paper.pdf) · [TeX](boolean-mixing/paper.tex) · [Lean](../formal/BooleanMixing.lean) |
 | 191 | [Stability and transitions in rank-two meet and join dynamics](rank-two-dynamics/) | [PDF](rank-two-dynamics/paper.pdf) · [TeX](rank-two-dynamics/paper.tex) · [Lean](../formal/RankTwoDynamics.lean) |
+| 199 | [Stochastic kernels commuting with pure death chains](death-kernels/) | [PDF](death-kernels/paper.pdf) · [TeX](death-kernels/paper.tex) · [Lean](../formal/DeathKernels.lean) |
 | 224 | [Fast returns force rational atoms for circle multipliers](return-entropy/) | [PDF](return-entropy/paper.pdf) · [TeX](return-entropy/paper.tex) · [Lean](../formal/ReturnEntropy.lean) |
 | 230 | [When do rare tests add pairwise?](rare-levels/) | [PDF](rare-levels/paper.pdf) · [TeX](rare-levels/paper.tex) · [Lean](../formal/RareLevels.lean) |
 | 232 | [Entropy tangents and rare orbit segments near Haar measure](entropy-tangents/) | [PDF](entropy-tangents/paper.pdf) · [TeX](entropy-tangents/paper.tex) · [Lean](../formal/EntropyTangents.lean) |
