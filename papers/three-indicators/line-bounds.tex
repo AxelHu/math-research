@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Two more sharp coefficients for the three-clock bound},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Gstar}{G_*}
+\newcommand{\low}{\ell}
+\newcommand{\up}{U}
+\title{\vspace{-9mm}Two more sharp coefficients for the three-clock bound}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+writing, exact checks and formal proofs.}}
+\date{20 December 2026\qquad Addendum to preprint \#210}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+For the random priority bound in preprint \#210 we determine the
+optimal cubic upper correction and the optimal quartic lower correction
+on the entire ray $(1+u,1,1)$, $u\ge0$. The bounds use the same
+coefficients as the expansion at $u=0$. We give two different
+exact checks, one by univariate polynomial arithmetic and one in Lean.
+\end{abstract}
+
+\section{Global estimates on one ray}
+
+Write $G$ for the right hand side of (8) in preprint \#210,
+\emph{A global cost comparison for three equally weighted indicators}.
+For three positive square roots of inverse costs, this is the
+Cauchy--Schwarz bound arising from independent exponential clocks
+with rates equal to the three square roots. Here we take the rates
+$(x,1,1)$, $x=1+u$, and use
+\begin{align*}
+ \Gstar&=63+6\sqrt3-18\sqrt2-18\sqrt6,\\
+ \chi&=(102\sqrt2+78\sqrt6-270-37\sqrt3)/12,\\
+ E(u)&=(1+u)^2\big(\Gstar-G(1+u,1,1)\big)-\chi u^2.
+\end{align*}
+Thus $E(u)$ is the remaining loss after removing the sharp quadratic
+term and clearing its denominator. Set
+\begin{align*}
+ \gamma&=(1467\sqrt2+1029\sqrt6-3606-565\sqrt3)/144
+         =0.0733856600\ldots,\\
+ \delta&=(1535+427\sqrt3-819\sqrt2-449\sqrt6)/576
+         =0.0286873137\ldots .
+\end{align*}
+
+\begin{theorem}\label{thm}
+For every $u\ge0$,
+\begin{equation}\label{sandwich}
+ \gamma u^3-\delta u^4\ \le\ E(u)\
+ \le\ \min\{\gamma u^3,\,\gamma u^3-\delta u^4+10u^5\}.
+\end{equation}
+The least $c$ such that $E(u)\le cu^3$ on this ray is $\gamma$.
+The least $d$ such that $\gamma u^3-du^4\le E(u)$ on this ray is
+$\delta$.
+\end{theorem}
+
+Both conclusions concern the clock bound $G$. The optimal ratio
+of the underlying measurable indicators may have a larger loss.
+The coefficient $10$ is a convenient remainder bound with no
+optimality assertion.
+
+The upper estimate gives another proof of the sharpness assertion
+in Proposition 5 of \#210. Indeed, if $\Gstar-G\ge cQ$ holds for
+all positive sorted triples, then on this ray $Q=u^2/(1+u)^2$,
+hence $c\le\chi+\gamma u$ for all $u>0$. This forces $c\le\chi$.
+
+The two estimates also give
+\[
+ \frac{\Gstar-G(1+u,1,1)}{Q}
+   =\chi+\gamma u-\delta u^2+\varepsilon(u),\qquad
+ 0\le\varepsilon(u)\le10u^3,\qquad u>0.
+\]
+The second upper estimate in \eqref{sandwich} is useful for
+determining $\delta$, while the first remains effective for large $u$.
+
+\newpage
+\section{Upper and lower root substitutions}
+
+For $n=2,3$, let $S$ be the sum of $n$ positive numbers and $m$
+their sum of squares. Put $L=\sqrt m$ and $a=S/\sqrt n$. We use
+\[
+ \low_n=\frac{S(3nm+S^2)}{\sqrt n(nm+3S^2)},\qquad
+ \up_n=\frac{(nm)^2+6nmS^2+S^4}{4\sqrt n S(nm+S^2)}.
+\]
+The arguments of these functions will be $(S,m)$. Direct expansion gives
+\begin{align}
+ L-\low_n&=\frac{(L-a)^3}{m+3a^2},
+ &\up_n-L&=\frac{(L-a)^4}{4a(m+a^2)}.             \label{errors}
+\end{align}
+Since $a\le L$, these approximations bracket $L$.
+Also $\up_n\le(m+a^2)/(2a)$, by $(m-a^2)^2\ge0$.
+
+Put $s=x+2$, $H=x^2+2$, $m=x^2+1$, $A=\sqrt2$, and write
+\[
+ \Phi_w(D,F,L)=\frac{1+w/L-2w/(L+w+D+F)}{DF+wL}.
+\]
+Define the following rational function of the two variable roots,
+keeping the three squared roots $H,m,2$ exact.
+\begin{align}
+ B(L,M)={}&\frac{s^2}{H}
+  +\frac{1}{H}\left(\frac{2sx^3}{(L+A)^2}
+       +\frac{2s(x+1)^2}{m(L+M)^2}\right)\notag\\
+ &+\frac{s(x+1)^2}{(s+x)m^2}\Phi_x(M,M,L)^2
+  +\frac{2s(x+1)x^3}{(s+1)m}\Phi_1(A,M,L)^2.       \label{b}
+\end{align}
+Grouping the two equal labels in (9) and (12) of \#210 gives
+$G(x,1,1)=B(\sqrt H,\sqrt m)$. Let
+\[
+ B_+=B\big(\low_3(s,H),\low_2(x+1,m)\big),\qquad
+ B_-=B\big(\up_3(s,H),\up_2(x+1,m)\big).
+\]
+
+\begin{lemma}\label{bracket}
+For $u\ge0$, $B_-\le G(x,1,1)\le B_+$.
+\end{lemma}
+\begin{proof}
+The upper bound is the root substitution in \#210. For the lower
+bound use Lemma 3 there. The kernel $\Phi_w$ is positive and decreasing
+in all three arguments on a rectangle where $D,F\ge2w/3$ and
+$D+F\ge2L/3$. The pair roots before the upward substitution are
+at least $w$ and their sum is at least $\sqrt H$. To check the
+condition throughout the rectangle, note that
+$\sqrt H\le s\le3\sqrt H$, and consequently
+$3H+s^2\le4s\sqrt H$. Thus
+\[
+ \up_3(s,H)\le\frac{3H+s^2}{2\sqrt3\,s}
+       \le\frac{2}{\sqrt3}\sqrt H\le\frac32\sqrt H .
+\]
+This proves the required lower comparison in both last-stage
+terms of \eqref{b}. The middle terms decrease directly. The root
+$A$ is unchanged by both substitutions.
+\end{proof}
+
+The orders in \eqref{errors} explain the choice of the upward
+substitution. For the pair $(1+u,1)$ the difference $m-a^2$
+is $u^2/2$. For the triple $(1+u,1,1)$ the corresponding difference
+is $2u^2/3$. Thus the lower and upper substitutions agree with
+the actual roots through degrees five and seven, respectively,
+at $u=0$. A single arithmetic mean would in general affect the
+quartic term. These contact orders motivate the formulas. The
+global bounds below use exact coefficient signs.
+
+\newpage
+\section{Polynomial certificates}
+
+For a proposed bound $b$ define
+$e(b)=(\Gstar-b)x^2-\chi u^2$. The exact calculations verify the
+three inequalities below. The last two columns refer to the
+univariate checker described next.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Nonnegative expression & Positive numerator degrees & Denominator degree\\
+\midrule
+$\gamma u^3-e(B_-)$ & $4$ through $125$ & $122$\\
+$e(B_+)-\gamma u^3+\delta u^4$ & $5$ through $96$ & $92$\\
+$\gamma u^3-\delta u^4+10u^5-e(B_-)$ & $5$ through $127$ & $122$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file \path{tools/check_three_clock_line.py} implements
+\eqref{b} directly. Each operation on fractions uses product
+denominators, with no cancellation. The coefficient arrays of
+the numerators and denominators have four signed integer
+coordinates in the basis $1,\sqrt2,\sqrt3,\sqrt6$. Polynomial
+multiplications use ordinary convolution. All denominators have
+positive constant term, and every nonzero coefficient of every
+numerator and denominator in the table is positive in the real
+embedding. To test a vector $(c_j)_{j=1,2,3,6}$, the checker
+puts $z_j=\lfloor10^{50}\sqrt j\rfloor$ and verifies
+\[
+ z_j^2\le10^{100}j<(z_j+1)^2,\qquad
+ \sum_j\big(c_j z_j+\min(c_j,0)\big)>0 .
+\]
+The same integer bounds also give $\gamma,\delta>0$.
+
+The Lean development uses all three labels separately. In
+\texttt{ThreeIndicators.SharpFormula} the three checks use
+the common-denominator scheme of (17)--(19) in \#210. The
+denominators differ from the table because the equal terms are
+kept separate. The theory of packed coefficients in
+\texttt{ThreeIndicators.Soundness} turns each integer check
+into a real inequality. In \texttt{ThreeIndicators.Sharpness},
+\texttt{line\_estimates}, \texttt{gamma\_best} and
+\texttt{delta\_best} prove the stated bounds and optimality.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+By Lemma~\ref{bracket}, $e(B_+)\le E(u)\le e(B_-)$.
+The three coefficient checks give \eqref{sandwich}. If
+$E(u)\le cu^3$ for every $u>0$, then $c\ge\gamma-\delta u$.
+Likewise $\gamma u^3-du^4\le E(u)$ gives $d\ge\delta-10u$.
+Let $u$ decrease to zero in each inequality.
+\end{proof}
+\end{document}
