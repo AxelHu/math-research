@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 47 do throwError "unexpected count: {m}"
+  unless m == 95 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -69,3 +69,25 @@ run_cmd do
 #print axioms WeightedSpectrum.Affine.Example.unit_map_mass
 #print axioms WeightedSpectrum.Affine.Example.unit_counterexample
 #print axioms WeightedSpectrum.Affine.Example.grid_strict
+#print axioms WeightedSpectrum.Four.System.symbol_count
+#print axioms WeightedSpectrum.Four.System.no_fixed_point
+#print axioms WeightedSpectrum.Four.System.exact_overlap
+#print axioms WeightedSpectrum.Four.System.analytic
+#print axioms WeightedSpectrum.Four.System.rational
+#print axioms WeightedSpectrum.Four.System.two_branches_cover
+#print axioms WeightedSpectrum.Four.Example.distinct
+#print axioms WeightedSpectrum.Four.Example.law_rational
+#print axioms WeightedSpectrum.Four.Example.tilt_total
+#print axioms WeightedSpectrum.Four.System.map_mass
+#print axioms WeightedSpectrum.Four.System.mapProb_eq
+#print axioms WeightedSpectrum.Four.System.exact_maximum
+#print axioms WeightedSpectrum.Four.Example.every_stationary_gap
+#print axioms WeightedSpectrum.Four.Example.grid_gap
+#print axioms WeightedSpectrum.Four.Example.grid_liminf_gap
+#print axioms WeightedSpectrum.Four.System.Stationary.converges
+#print axioms WeightedSpectrum.Four.System.strict_test
+#print axioms WeightedSpectrum.Four.System.tight_test
+#print axioms WeightedSpectrum.Four.System.strict_multiples
+#print axioms WeightedSpectrum.Four.Example.all_multiples
+#print axioms WeightedSpectrum.Four.Example.infimum_lt
+#print axioms WeightedSpectrum.Four.Example.two_limits_strict

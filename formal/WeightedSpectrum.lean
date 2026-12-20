@@ -1,3 +1,5 @@
 import WeightedSpectrum.AffineGrid
 import WeightedSpectrum.Resolution
 import WeightedSpectrum.LowOrders
+import WeightedSpectrum.FourGeometry
+import WeightedSpectrum.FourNoFinite
