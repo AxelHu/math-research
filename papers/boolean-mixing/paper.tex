@@ -1,0 +1,2160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The Boolean mixing law, its real zeros and its asymptotic expansions},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dimpack}{\dim_{\rm P}}
+\newcommand{\db}{\dim_{\rm B}}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\kl}{\mathsf D}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\title{\vspace{-9mm}The Boolean mixing law, its real zeros\\and its asymptotic expansions}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+The large-time internal probabilities of a Boolean meet and join
+orbit are the mixed moments of a single law on the unit interval.
+We show that its density is a strictly positive mixture of the
+normalized polynomials $1-(2x-1)^{2m}$, using an exact sign rule
+for products of two such polynomial inputs. The density is analytic
+inside the interval and every positive even derivative is negative.
+All zeros of its Fourier transform are real and simple, with
+one positive zero in each $(2\pi n,2\pi(n+1))$, $n\ge1$.
+The displacement from $2\pi n$ is asymptotic to $\pi/\log n$.
+A threshold identity for the limiting measure determines the
+crossing coefficient, the endpoint density and all its derivatives
+to every logarithmic order from a single translation. We obtain
+the leading correction and a common expansion for two errors
+in the Boolean potential, and identify these errors with a
+Fourier tail to the same precision. Alternating divided
+differences of Legendre coefficients give a two-sided numerical
+bound on the limiting potential.
+\end{abstract}
+
+\section{A law from iteration on finite cubes}
+\label{s:boolean-rate}
+
+From a law on $\{0,1\}^k$, draw two independent vectors.
+Keep their coordinatewise minimum or maximum with equal
+probabilities, using the same choice in all coordinates. Repeat
+on the new law. The finite-dimensional limit theorem
+of \cite{rate} supplies the starting data for this paper.
+We specify exactly which results we use. All logarithms
+are natural.
+
+\subsection*{Finite coefficients}
+
+Assume that the probabilities of a one agree across the
+coordinates, and no two coordinates agree almost surely.
+After $t$ steps, the probability of any specified vector of
+weight $i$, $0<i<k$, multiplied by $t$, tends to $w_{k,i}$
+independently of the starting law. The probability that two independent
+samples are incomparable in the coordinatewise order is the
+crossing probability. Multiplied by $t^2$, it tends
+to $K_k$. Here $h_1=0$ and, for $k\ge2$,
+\begin{equation}\label{eq:boolean-h}
+ h_k=
+ \begin{cases}
+ \displaystyle \frac12\sum_{j=1}^{k-1}(-1)^j\binom kj h_j,
+                                              &k\text{ odd},\\[2mm]
+ \displaystyle \frac{1+\sqrt{1-2\sum_{j=1}^{k-1}
+                          (-1)^j\binom kj h_j^2}}2,
+                                              &k\text{ even}.
+ \end{cases}
+\end{equation}
+The two output coefficients are
+\begin{equation}\label{eq:boolean-w}
+ w_{k,i}=-\sum_{j=0}^{k-i}(-1)^j\binom{k-i}j h_{i+j},
+ \qquad
+ K_k=4h_k^2-4h_k+\sum_{i=1}^{k-1}\binom ki w_{k,i}^2 .
+\end{equation}
+For the potential put $M_{k,i}=\binom ki w_{k,i}$ and
+\[
+ v_k=\sum_{i,j=1}^{k-1}M_{k,i}M_{k,j}
+            \left(\frac{\min(i,j)}k-\frac{ij}{k^2}\right).
+\]
+This is the limiting coefficient per rank of the expected
+difference between the smaller size and the intersection
+size, after multiplication by $t^2$. The relevant identity
+from \cite{rate} is
+\begin{equation}\label{eq:potential-increment}
+ v_k-v_{k-1}
+   =\frac1{k-1}\sum_{i=1}^{k-1}
+          M_{k,i}^2\,\frac ik\left(1-\frac ik\right)>0 ,
+                      \qquad k\ge2.
+\end{equation}
+We use $v_\infty=\lim_k v_k<\infty$.
+
+The finite computations below use directed integer intervals.
+Use endpoints in units of $1/M$ and start at $h_1=0$.
+For a signed linear combination choose lower or upper endpoints
+according to the signs. For a product take the extreme integer
+products over all four corners and divide by $M$ with outward
+rounding. For a square root at integer bounds $a,b$ use
+$\lfloor\sqrt{Ma}\rfloor,\lfloor\sqrt{Mb}\rfloor+1$.
+All divisions by positive integers round outwards.
+
+\subsection*{Integral input and the large block estimate}
+\label{s:large-block}
+
+There is a unique symmetric probability $\nu$ on $(0,1)$
+such that, writing $\dd\Pi(x)=\dd\nu(x)/(x(1-x))$,
+\begin{equation}\label{eq:block-integral}
+\begin{split}
+  w_{k,i}&=\int x^i(1-x)^{k-i}\dd\Pi(x)\quad(0<i<k),\\
+  h_k&=\int (x-x^k)\dd\Pi(x)
+      =\int (1-x-(1-x)^k)\dd\Pi(x).
+\end{split}
+\end{equation}
+In particular $h_k-h_{k-1}=w_{k,1}\le2/k$ and
+$\sum_i M_{k,i}=2h_k$. The disjoint-pair relation of \cite{rate}
+is
+\begin{equation}\label{eq:bottom-gain}
+ \iint D_k(x,y)\dd\Pi(x)\dd\Pi(y)=2h_k,
+ \qquad
+ D_k=(1-xy)^k-(1-x)^k-(1-y)^k+((1-x)(1-y))^k.
+\end{equation}
+This kernel is the probability that two independent Bernoulli
+subsets of $k$ positions of parameters $x,y$ are both nonempty
+and disjoint. These integral identities and the singleton
+bound are proved in \cite{rate}. Uniqueness also follows
+immediately since $w_{i+2,i+1}$ determines the $i$-th moment
+of $\nu$ for every $i\ge0$. Finally, with
+\[
+      Z_j=\zeta(j),\qquad c=\frac1{2Z_2}=\frac3{\pi^2},
+                    \qquad b=\frac{Z_3}{Z_2},
+\]
+the large block theorem of \cite{rate} gives
+\begin{equation}\label{eq:h-profile}
+          \sqrt{h_k/c}=z+b\log z+O(1),\qquad z=\log\log k .
+\end{equation}
+We will resolve the bounded term and all subsequent orders.
+\section{Products of two polynomial densities}
+\label{s:cone-product}
+
+For $m\ge1$ put
+\[
+ P_m(t)=1+t^2+\cdots+t^{2m-2},\qquad
+ B_m(x)=\frac{2m+1}{2m}\big(1-(2x-1)^{2m}\big).
+\]
+The $B_m$ are probability densities on $[0,1]$. With
+$p(x)=x(1-x)$ we have $B_m(x)/p(x)=4(2m+1)P_m(2x-1)/(2m)$.
+The following coefficient rule is what permits iteration.
+
+For integers $m,n\ge1$ and $x=(1-z)/2$ set
+\[
+ K_{m,n}(z)=\int_x^1 P_m(2y-1)P_n(2x/y-1)\,\frac{\dd y}{y},
+ \qquad L_{m,n}(z)=(1-z^2)K_{m,n}(z).
+\]
+The substitution $y\mapsto x/y$ interchanges $m,n$.
+Integration of monomials gives a polynomial in $x$ plus
+a polynomial times $\log x$, hence analyticity for $|z|<1$.
+
+\begin{thm}\label{t:cone-product}
+For every integer $j\ge1$,
+\[
+ [z^{2j}] L_{m,n}(z)
+ \begin{cases}
+    <0,&j\le\min(m,n)\ \text{or}\ j>\max(m,n),\\
+    =0,&\min(m,n)<j\le\max(m,n).
+ \end{cases}
+\]
+Thus the even part of $L_{m,n}$ is a positive sum of
+$1-z^{2j}$ over exactly the indices in the strict range.
+\end{thm}
+
+Indeed the latter assertion follows from the coefficient
+signs by letting $z\uparrow1$. At either endpoint $L_{m,n}$
+tends to zero since $P_m,P_n$ are bounded on $[-1,1]$.
+Monotone convergence shows that the sum of the negated even
+coefficients of positive order equals the constant term.
+
+\subsection*{The low coefficients}
+
+Write $A=2m$, $B=2n$, $k=2j$, $a(y)=(2y-1)^A$,
+$b(y)=(2y-1)^B$, and put
+\[
+ W(y)=\frac1{1-y}+\frac1{2y},\qquad
+ I_{A,B}=\int_x^1(1-a(y))(1-b(x/y))W(y)\dd y.
+\]
+Then
+\begin{equation}\label{eq:cone-split}
+          4L_{m,n}(z)=I_{A,B}+I_{B,A}.
+\end{equation}
+In fact substituting the geometric sums in $K_{m,n}$ leaves
+the weight $(1-x)/((1-y)(y-x))$ in $4L_{m,n}$. This equals
+$1/(1-y)+1/(y-x)$. The substitution $y\mapsto x/y$
+changes $W(y)\dd y$ into
+$(1/(y-x)-1/(2y))\dd y$ with reversed limits.
+
+Suppose $k\le\min(A,B)$. We will show $[z^k]I_{A,B}<0$.
+Use $b(x)=z^B$ to split
+\begin{align}
+ I_{A,B}&=(1-z^B)\int_x^1(1-a)W
+       -\int_x^1(b(x/y)-z^B)W(y)\dd y \notag\\
+   &\hspace{17mm}+\int_x^1a(y)(b(x/y)-z^B)W(y)\dd y .
+                                              \label{eq:cone-low}
+\end{align}
+All three integrals are convergent. In terms containing $a(y)$
+the moving lower limit may be fixed at $1/2$ when computing
+the coefficient of order $k$, since the change is $O(z^{A+1})$.
+In the first term this observation applies on the moving
+segment only, without splitting its integrand at $y=1$.
+There
+\[
+          \int_x^{1/2} W(y)\dd y=\log(1+z)-\tfrac12\log(1-z),
+\]
+whose coefficient is $-1/(2k)$. The middle integral before
+its minus sign, by $t=2x/y-1$, is
+\[
+ \int_{-z}^1(t^B-z^B)
+        \left(\frac1{t+z}-\frac1{2(1+t)}\right)\dd t .
+\]
+For $k<B$ its coefficient is $1/(B-k)$.
+For $k=B$ it is $-H_k+\tfrac12\log2$,
+where $H_k=\sum_{i=1}^k1/i$. These follow by integrating
+$\sum_{i=0}^{B-1}(-z)^i t^{B-1-i}$ and observing that
+$\int_{-z}^0(t^B-z^B)/(1+t)\dd t=O(z^{B+1})$.
+
+For $k<B$ use $r=(1-y)/y$ in the last integral of
+\eqref{eq:cone-low}. Its coefficient is
+\[
+  \binom Bk\int_0^1 (1-r)^A (1+r)^{k-A}r^{B-k-1}
+                      \frac{1+r/2}{1+r}\dd r
+   \le \binom Bk\int_0^1(1-r)^k r^{B-k-1}\dd r=\frac1{B-k}.
+\]
+Thus $[z^k]I_{A,B}\le-1/(2k)$. For $k=B$ the three terms
+instead give
+\[
+ [z^k]I_{A,B}=-\frac1{2k}+H_k-\tfrac12\log 2
+      -\int_{1/2}^1(1-a(y)y^{-k})W(y)\dd y .
+\]
+As $A\ge k$, this integral is at least
+\[
+  \int_0^1 (1-(1-r)^k)
+       \left(\frac1r-\frac1{2(1+r)}\right)\dd r
+                       > H_k-\tfrac12\log 2 .
+\]
+This concludes the low range by \eqref{eq:cone-split}.
+
+\subsection*{The exact gap}
+
+Assume by symmetry $B<k\le A$. Split the defining integral
+of $K_{m,n}$ at $y=1/2$. The fixed part, after multiplication
+by $1-z^2$, is a polynomial of degree at most $B$ in $z$.
+On the moving segment replace $P_m(2y-1)$ by $1/(4y(1-y))$.
+The error is $O(z^{A+1})$. With $t=2x/y-1$, the resulting
+contribution to $4L_{m,n}$ is
+\[
+  \int_{1-2z}^1 (1-t^B)
+       \left(\frac1{1-t}+\frac1{t+z}\right)\dd t .
+\]
+This is a polynomial of degree at most $B$ plus
+$(1-z^B)\log((1+z)/(1-z))$, an odd function. Its coefficient
+of order $k$ vanishes.
+\subsection*{The high coefficients}
+
+\begin{lem}\label{l:cone-high}
+For every integer $j>\max(m,n)$,
+\[
+             [z^{2j}](1-z^2)K_{m,n}(z)<0.
+\]
+\end{lem}
+
+\begin{proof}
+Set $c_N=[z^N]K_{m,n}(z)$ for even $N\ge2\max(m,n)$.
+Let $a,b$ run over the even integers in $[0,2m-2]$ and
+$[0,2n-2]$, respectively. Expand $(1-2y)^a(1-2x/y)^b$.
+Unequal exponents $k,l$ of $y,x/y$ give a multiple of
+$(x^l-x^k)/(k-l)$ after integration, of degree below $N$.
+Equal exponents $k$ give
+$\binom ak\binom bk 4^k x^k\log(1/x)$. For $k<N$,
+\[
+ [z^N](1-z)^k\log\frac2{1-z}
+ =\sum_{h=0}^k\frac{(-1)^h\binom kh}{N-h}
+ =\frac{(-1)^k}{N\binom{N-1}k},
+\]
+by integration of $t^{N-k-1}(t-1)^k$ on $[0,1]$.
+
+Write $R_M(a,b)$ for the expectation of $(-1)^H$, where
+$H$ is the intersection size of independent uniform subsets
+of sizes $a,b$ in an $M$-element set. Counting common
+$k$-subsets in the expansion of $(1-2)^H$ gives
+\[
+ R_M(a,b)=\sum_{k=0}^{\min(a,b)}
+ \frac{(-2)^k\binom ak\binom bk}{\binom Mk}
+ =\frac{[v^b](1-v)^a(1+v)^{M-a}}{\binom Mb}.
+\]
+Thus $c_N=N^{-1}\sum_{a,b}R_{N-1}(a,b)$. Put
+$D=N+1$, $A=2m$, $R=2n-1$ and $q=D-A$, a positive odd integer.
+Summing the geometric progression in $a$ gives
+\[
+ \sum_a(1-v)^a(1+v)^{N-1-a}
+ =\frac{(1+v)^D-(1-v)^A(1+v)^q}{4v}.
+\]
+With $r=b+1$ this yields
+\[
+ c_N=\frac14\sum_{\substack{1\le r\le R\\r\ {\rm odd}}}
+           \frac{D}{r(D-r)}(1-R_D(A,r)).
+\]
+
+For $0<t<1$ write $u=1-t$ and
+$B_q(h)=\binom qh t^hu^{q-h}$, taken as zero outside $0\le h\le q$.
+For even $k\ge0$ put $E_{q,k}=\sum_{0\le h\le k,\ h\ {\rm even}} B_q(h)$.
+Now $1-R_D(A,r)$ is twice the probability of odd intersection.
+Using
+\[
+ \frac{D}{r(D-r)\binom Dr}
+       =\int_0^1 t^{r-1}u^{D-r-1}\,\dd t
+\]
+and grouping by the odd intersection size $i$ and the even
+remainder $h=r-i$ gives, with $J$ the set of positive odd
+integers up to $\min(A-1,R)$,
+\[
+ c_N=\frac12\sum_{i\in J}\binom Ai
+       \int_0^1 t^{i-1}u^{A-i-1}E_{q,R-i}\,\dd t.
+\]
+Replacing $N$ by $N+2$ only changes $q$ to $q+2$ here.
+Conditioning on two additional Bernoulli trials gives
+\[
+ E_{q,k}-E_{q+2,k}
+  =2tu\sum_{h=0}^k(-1)^h B_q(h)+t^2B_q(k)
+  \ge 2tu(1-2t)^q+t^2B_q(k).
+\]
+Indeed the sum is $u^q$ times the degree $k$ Taylor truncation
+of $(1-v)^q$ at zero, evaluated at $v=t/u$. For $k<q$
+the derivative of order $k+1$ is nonpositive on $[0,\infty)$
+since $q-k-1$ is even. For $k\ge q$ the expansion is exact.
+
+Set $F(t)=\sum_{i\in J}\binom Ai t^iu^{A-i}$. The contribution
+of the first lower bound term to $c_N-c_{N+2}$ is
+\[
+ \int_0^1 F(t)(1-2t)^q\,\dd t
+  =\int_0^{1/2}(F(t)-F(1-t))(1-2t)^q\,\dd t\ge0 .
+\]
+In fact $i\mapsto A-i$ pairs the terms present in both sums.
+Every unpaired $i\in J$ has $i<A-i$, so its contribution is
+nonnegative for $t\le1/2$. The term $t^2B_q(R-i)$ contributes
+strictly positively for $i=\min(A-1,R)$ since
+$0\le R-i\le q-1$. Hence $c_N>c_{N+2}$. Take $N=2j-2$.
+\end{proof}
+\section{A positive expansion of the Boolean mixing law}
+\label{s:cone-limit}
+
+\begin{thm}\label{t:positive-expansion}
+The law $\nu$ has a continuous density on $[0,1]$ given by
+\begin{equation}\label{eq:cone-density}
+ f(x)=\sum_{m=1}^\infty \alpha_m B_m(x),
+ \qquad \alpha_m>0,\qquad \sum_m\alpha_m=1.
+\end{equation}
+These weights are unique. The series is analytic in
+$|2x-1|<1$, with precisely this radius about $1/2$.
+The function $f$ is positive on $(0,1)$ and vanishes at
+both endpoints. Every even derivative of positive order is
+strictly negative throughout $(0,1)$.
+\end{thm}
+
+\subsection*{Iteration and passage to the limit}
+
+For a probability measure $\mu$ on $[0,1]$ let
+$\mathcal U\mu$ be the equal mixture of the laws of
+$XY$ and $1-(1-X)(1-Y)$ for independent inputs of law $\mu$.
+Put $\mu_0$ equal to Lebesgue measure on $[0,1]$ and
+$\mu_{t+1}=\mathcal U\mu_t$ for integers $t\ge0$.
+Each law is symmetric and has a density. Set
+\[
+        u_t=\int p\,\dd\mu_t,\qquad
+        \dd\nu_t=p\,\dd\mu_t/u_t .
+\]
+For any fixed number of bits, sampling a parameter according to
+$\mu_t$ and then independent Bernoulli bits with that parameter
+gives exactly the meet and join orbit from the initial mixture.
+Indeed the two independent inputs have independent parameters,
+and conditional on both parameters the updated bits are
+independent given the common choice of meet or join.
+Thus $u_t$ is the probability of a specified $10$ on two bits.
+We have $u_{t+1}=u_t-u_t^2$, so $tu_t\to1$. Moreover
+\[
+ \int x^i\dd\nu_t(x)
+   =\frac1{u_t}\int x^{i+1}(1-x)\dd\mu_t(x)
+                \longrightarrow w_{i+2,i+1}=\int x^i\dd\nu(x)
+        \qquad (i\ge0)
+\]
+by the finite orbit limit in Section~\ref{s:boolean-rate}.
+Consequently $\nu_t$ converges weakly to $\nu$.
+
+Initially $\nu_0$ has density $B_1$. If $\nu_t$ has density a
+probability mixture of the $B_m$, then $\mu_t$ has density a
+nonnegative mixture of the $P_m(2x-1)$. The product density
+of two independent samples is therefore a nonnegative sum of
+the functions $K_{m,n}(1-2x)$, by Tonelli's theorem.
+Symmetrization takes the even part in $z=1-2x$, and
+multiplication by $p(x)$ contributes the factor $(1-z^2)/4$.
+Theorem~\ref{t:cone-product} proves the mixture assertion for
+$\nu_{t+1}$ after normalization.
+
+The functions $B_m$ tend in $L^1$ to the constant density one.
+Consequently any weak limit of these mixtures has density
+$\alpha_\infty+\sum_{m\ge1}\alpha_m B_m$, with nonnegative
+weights summing to one, by extracting limits of the weights
+at each fixed index. A positive $\alpha_\infty$ is impossible.
+Indeed \eqref{eq:block-integral} would give
+\[
+ h_k\ \ge\ \alpha_\infty\int_0^1\frac{x-x^k}{x(1-x)}\dd x
+       =\alpha_\infty\sum_{i=1}^{k-1}\frac1i,
+\]
+contradicting \eqref{eq:h-profile}. The series converges
+uniformly on the real interval and normally in the open disk.
+Its Taylor coefficients at the center give uniqueness.
+The radius cannot be larger, as differentiability at both
+endpoints would give $f(x)=O(p(x))$, hence $\Pi((0,1))<\infty$,
+contrary to $h_k\to\infty$.
+
+\subsection*{Why no coefficient can vanish}
+
+For every $C^2$ function $\psi$ on $[0,1]$ vanishing at both
+ends, \eqref{eq:bottom-gain} gives
+\begin{equation}\label{eq:cone-balance}
+ 2\int\psi\dd\Pi=\iint\left(\psi(x)+\psi(y)-\psi(xy)
+                -\psi(x+y-xy)\right)\dd\Pi(x)\dd\Pi(y).
+\end{equation}
+In fact the functions $1-x-(1-x)^k$ for $k\ge2$ span all
+such polynomials, and the integrand is $D_k$ for those tests.
+The increment inside parentheses vanishes on all four edges
+and has mixed derivative bounded by $C\|\psi\|_{C^2}$.
+Integrating from the nearest corner bounds it by
+$C'\|\psi\|_{C^2}p(x)p(y)$. Polynomial approximation of
+$\psi''$, followed by two integrations and an affine
+correction at the ends, proves the claim.
+
+Let $\pi_m(x)=B_m(x)/p(x)$ and $M_m=\int_0^1\pi_m$.
+Write $T_{mn}$ for $p$ times the symmetrized product density
+from the two finite measures with densities $\pi_m,\pi_n$.
+It is a positive constant times the even part of $L_{m,n}(1-2x)$.
+Using $\psi=p\phi$ with $\phi$ smooth and supported in $(0,1)$
+gives the distributional identity
+\begin{equation}\label{eq:cone-strict}
+  f=\sum_{m,n\ge1}\alpha_m\alpha_n
+       \left(\frac{M_n B_m+M_m B_n}{2}-T_{mn}\right).
+\end{equation}
+The preceding bound justifies summing the differences as units,
+even though the two parts need not sum separately.
+
+In fact the parentheses are bounded in every interior $C^r$
+norm uniformly in $m,n$. We verify the cancellation explicitly.
+In the logarithmic coordinate $u=-\log x$, the densities
+$\pi_m$ become $b_m(u)=e^{-u}\pi_m(e^{-u})$.
+On fixed compact subintervals of $(0,\infty)$ these have
+uniformly bounded derivatives of every fixed order by their
+geometric sums. At zero $b_m(u)\le C/u$ for $0<u<1$.
+Fix an interval $a\le u\le b$ with $a>0$ and take
+$0<\delta<\min(a/3,1,\log 2)$. By reflection about $x=1/2$,
+$\int_0^\delta b_m=M_m/2+O_\delta(1)$. Thus
+\[
+ \int_0^\delta b_m(v)b_n(u-v)\dd v
+     =\tfrac12 M_m b_n(u)+O_{a,b,\delta,r}(1)
+                          \quad\text{in } C^r([a,b]),
+\]
+by subtracting $b_n(u)$ and using $\int_0^\delta v b_m(v)\dd v
+\le C\delta$. The other end of the convolution is the same
+with the indices interchanged, and the integral from $\delta$
+to $u-\delta$ has bounded derivatives. Returning to $x$,
+reflecting and multiplying by $p$ proves the uniform bound.
+
+Consequently \eqref{eq:cone-strict} may be differentiated
+term by term at the center. If $\alpha_j=0$, the coefficient
+of $(1-2x)^{2j}$ in the left side vanishes. For every pair of
+indices with positive weights the first part in parentheses
+also gives zero. The term $-T_{mn}$ has nonnegative coefficient,
+strictly positive whenever $m=n$, by
+Theorem~\ref{t:cone-product}. This is impossible. Thus all
+$\alpha_j$ are positive, proving the remaining assertions
+of Theorem~\ref{t:positive-expansion}.
+\section{All complex zeros and exact interlacing}
+\label{s:real-zeros}
+
+Use the convention $\widehat\nu(z)=\int_0^1 e^{izx}f(x)\dd x$.
+This is an entire function. Put $\lambda_n=2\pi n$ for $n\ge1$.
+
+\begin{thm}\label{t:real-zeros}
+There are strictly positive numbers $b_n$ summing to one
+such that
+\begin{align}
+   f(x)&=\sum_{n\ge1} b_n(1-\cos(\lambda_n x)),
+                                                \label{eq:cosine}\\
+   \widehat\nu(z)&=\frac{e^{iz}-1}{iz}
+         \sum_{n\ge1}b_n\frac{\lambda_n^2}{\lambda_n^2-z^2}.
+                                                \label{eq:stieltjes}
+\end{align}
+The first series converges uniformly on $[0,1]$. In the
+second identity the apparent singularities are removable,
+and in particular $\widehat\nu(\lambda_n)=-b_n/2$.
+All complex zeros are real and simple. They are exactly
+$\pm\xi_n$ with
+\[
+                 2\pi n<\xi_n<2\pi(n+1)\qquad(n\ge1).
+\]
+\end{thm}
+
+\begin{proof}
+For each $B_m$ the coefficients of the cosines of positive
+frequency are strictly negative. Indeed for $H(x)=(2x-1)^{2m}$
+two integrations by parts give
+\[
+   \int_0^1 H(x)\cos(\lambda_n x)\dd x
+       =\lambda_n^{-2}\int_0^1 H''(x)
+                  (1-\cos(\lambda_n x))\dd x>0 .
+\]
+There are no sine coefficients by symmetry. For each $m$
+these bounds give an absolutely convergent Fourier series
+equal to $B_m$ by uniqueness. At zero we see that the
+negated cosine coefficients sum to one. Now mix with the
+weights in \eqref{eq:cone-density} and apply Tonelli to these
+nonnegative coefficients. This proves \eqref{eq:cosine}.
+Integrating term by term gives \eqref{eq:stieltjes}.
+
+As a function of $w=z^2$ the sum in \eqref{eq:stieltjes}
+converges locally normally away from the poles.
+Its imaginary part has the strict sign of $\Im w$ when
+$w$ is nonreal. On the real line it is positive below
+$\lambda_1^2$ and has strictly positive derivative between
+consecutive poles, with limits $-\infty,+\infty$ there.
+This proves the assertion, since at the poles the values
+of $\widehat\nu$ are nonzero.
+\end{proof}
+
+The zeros also determine the law. For instance
+\begin{equation}\label{eq:zero-product}
+ e^{-iz/2}\widehat\nu(z)=\prod_{n\ge1}(1-z^2/\xi_n^2),
+ \qquad \sum_{n\ge1}\frac1{\xi_n^2}
+             =\frac{2\sqrt7-5}{8}.
+\end{equation}
+For a direct proof truncate the sum in \eqref{eq:stieltjes}
+after $M$ terms. It has exactly $M-1$ positive zeros in $z$
+by the same argument and rationality, one in each of the first
+$M-1$ gaps. For each fixed gap its zero tends to the unique
+zero of the infinite sum, by locally uniform convergence.
+Factor this rational function into its zeros and poles with
+constant at zero $\sum_{n\le M}b_n$. The products converge
+locally uniformly away from the poles by comparison with
+$\sum n^{-2}$. Euler's sine product cancels the poles and gives
+the first identity. The coefficient of $-z^2$ is half the
+variance of $\nu$, which equals $(2\sqrt7-5)/8$ after division
+by two since $\int x^2\dd\nu=w_{4,1}=(\sqrt7-2)/2$.
+\section{An exact threshold identity}
+\label{s:primitive}
+
+Let $a=\log 2$ and introduce the logarithmic coordinate
+\[
+ u=-\log x,\quad l(u)=\frac{f(e^{-u})}{1-e^{-u}},\qquad
+ F(t)=\int_a^{\max(a,t)} l(u)\dd u .
+\]
+Thus $l(u)\dd u$ represents $\Pi$. It is $O(1/u)$ at zero
+and decreasing for $u\ge a$ by \eqref{eq:cone-density}.
+Every fixed derivative of $l$ is bounded at infinity.
+For example $f(e^{-u})$ is uniformly bounded in the complex
+strip $\Re u\ge2$, $|\Im u|\le1$ by the convergent series
+there, since $|1-2e^{-u}|<1$. Cauchy's estimates apply.
+
+For a nonnegative nondecreasing continuous function $g$ on
+$[0,\infty)$, extended by zero on the negative half line, set
+\[
+        \mathcal D g(t)=g(t)^2-\int_{[0,t]}g(t-y)\dd g(y).
+\]
+Its measure includes the atom $g(0)$ at zero.
+This quantity is the $\dd g\otimes\dd g$ mass of pairs
+in $[0,t]^2$ with sum greater than $t$.
+
+\begin{prop}\label{p:threshold}
+As $t\to\infty$,
+\begin{equation}\label{eq:primitive-close}
+  h_{\lfloor e^t\rfloor}=F(t)+O((\log t)^2/t),\qquad
+  \mathcal D F(t)=2F(t)+O((\log t)^2/t).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For $t>a$ put $\delta=e^{-t}$. The function
+$\psi_\delta(x)=\mathbf1_{\{x>\delta\}}-x$ has integral $F(t)$
+against $\Pi$, by cancellation at $\delta=1/2$ and symmetry.
+For $k=\lfloor e^t\rfloor$ compare it with $1-x-(1-x)^k$ in
+\eqref{eq:block-integral}. On $u>t$ the absolute difference is
+at most $k e^{-u}$, giving $O(l(t))$ after integration.
+On $t/2\le u\le t$ use $\exp(-e^{t-u}/2)$, giving $O(l(t/2))$.
+On $a\le u\le t/2$ the bound is doubly exponentially small in
+$t$. On $0<u<a$ use $(1-e^{-u})^k\le 2^{1-k}u$.
+In particular $F(t)=h_k+O(1)=O((\log t)^2)$ by
+\eqref{eq:h-profile}. Monotonicity gives
+$l(t)=O((\log t)^2/t)$, establishing the first assertion.
+
+The identity \eqref{eq:cone-balance} for $\psi_\delta$ takes
+the exact form
+\begin{align}
+ 2F(t)
+ &=\iint_{\substack{x,y>\delta\\xy\le\delta}}
+                   \dd\Pi(x)\dd\Pi(y)
+   -\iint_{\substack{x,y\le\delta\\ x+y-xy>\delta}}
+                   \dd\Pi(x)\dd\Pi(y). \label{eq:threshold}
+\end{align}
+Indeed the linear terms cancel, as do pairs on opposite sides
+of $\delta$. To justify the discontinuous test, average it
+first against a smooth probability density in $\delta$
+supported on a compact subinterval of $(0,1/2)$. The averaged
+test is smooth and vanishes at zero and one. Both integrals
+on the right are finite and continuous in $t>a$, as follows.
+The first is the integral of $l(u)l(v)$ for
+$0<u,v<t$, $u+v\ge t$. The part with $u<\epsilon$ is
+locally uniformly $O(\int_0^\epsilon u l(u)\dd u)$ as
+$\epsilon\downarrow0$, and similarly for $v$. The rest has
+continuous integral by dominated convergence. In the second
+put $u=t+r,v=t+s$ in the two logarithmic coordinates.
+The domain is contained in
+\[
+   \Omega=\{r,s\ge0:e^{-r}+e^{-s}>1\},
+   \qquad |\Omega|=\int_0^\infty-\log(1-e^{-s})\dd s=Z_2 .
+\]
+Its indicators converge almost everywhere under variation
+of $t$ and the integrand is at most $l(t)^2$.
+These observations justify Fubini and passage from the
+averaged identity to \eqref{eq:threshold} at every $t>a$.
+
+Now the first integral differs from $\mathcal D F(t)$
+by at most $2l(t-a)\int_0^a u l(u)\dd u$ for $t>2a$.
+The second is at most $Z_2 l(t)^2$. This proves the claim.
+\end{proof}
+
+For two functions $f_1,f_2$ of the class used in defining
+$\mathcal D$, symmetry of convolution gives, with $w=f_1-f_2$,
+\begin{equation}\label{eq:block-comparison}
+ \mathcal D f_1(t)-\mathcal D f_2(t)
+   =\int_{[0,t]}(w(t)-w(t-y))\dd(f_1+f_2)(y).
+\end{equation}
+For $g(t)=q(\log t)$ constant near zero, with $q$ locally
+absolutely continuous, the two-variable description of
+$\mathcal D g$ at $t=e^z$ is particularly simple. Substitute
+$e^{z-s},e^{z-r}$ for the two arguments. The region becomes
+exactly $\Omega$, and the atom at zero contributes nothing.
+\section{A limiting phase and the expansion to all orders}
+\label{s:phase}
+
+The bounded term in \eqref{eq:h-profile} has a limit. More
+precisely, one translation accounts for the freedom remaining
+in the entire expansion. Keep $c=1/(2Z_2)$, $b=Z_3/Z_2$,
+and put $Z_j=\zeta(j)$ also for $j\ge4$.
+
+\begin{thm}\label{t:phase}
+There is a real number $\theta$ and a unique sequence of
+coefficients $a_1,a_2,\ldots$ such that, for every integer
+$m\ge0$,
+\begin{equation}\label{eq:phase}
+ \Phi_m(u)=z+\theta+O_m(z^{-m-1}),\qquad
+ \Phi_m(u)=u-b\log u+\sum_{j=1}^m\frac{a_j}{u^j},
+ \qquad u=\sqrt{h_k/c},\quad z=\log\log k.
+\end{equation}
+The coefficients are given by the recursion below. In particular,
+\[
+ a_1=\frac{b^2}2-\frac{\pi^2}{120},\qquad
+ a_2=b\left(\frac{\pi^2}{30}-\frac{b^2}2\right),
+\]
+and
+\[
+ u=z+b\log z+\theta+
+       \frac{b^2\log z+b\theta-a_1}{z}
+       +O\left(\frac{(\log z)^2}{z^2}\right).
+\]
+For $K_k$ one has $K_k=4h_k^2-4h_k+O(h_k/k)$. Thus the
+same translation determines its expansion to every algebraic
+order in $1/z$.
+\end{thm}
+
+The proof will use only the positive comparison kernel and
+the bounded error in \eqref{eq:h-profile}, in addition to the
+threshold estimate \eqref{eq:primitive-close}.
+We give details of the stability argument since knowing an
+expansion of the comparison functions alone would not rule
+out a slowly varying bounded error.
+
+\subsection*{The formal profiles}
+
+Write
+\[
+ k(s)=-\log(1-e^{-s}),\qquad
+ \mu_{ij}=\iint_\Omega s^i r^j\dd s\dd r .
+\]
+By the change of variables at the end of
+Section~\ref{s:primitive}, for $g(t)=q(\log t)$ as there,
+\begin{equation}\label{eq:phase-kernel}
+ \mathcal D g(e^z)=
+       \iint_\Omega q'(z-s)q'(z-r)\dd s\dd r .
+\end{equation}
+Both coordinate marginals of area are $k(s)\dd s$, whose tail
+is $O(e^{-s})$ at infinity. In particular all moments exist.
+By a beta integral for negative $v,w$ and continuation near zero,
+\[
+ \sum_{i,j\ge0}\frac{\mu_{ij}}{i!j!} v^i w^j
+     =\frac{1}{vw}\left(1-
+       \frac{\Gamma(1-v)\Gamma(1-w)}{\Gamma(1-v-w)}\right).
+\]
+One can also obtain the moments by integrating powers of
+$k(s)$. We use $\mu_{00}=Z_2$, $\mu_{10}=Z_3$ and
+$\mu_{11}=Z_4/4$. For instance the last value is
+$3Z_4/2-Z_2^2/2$, by expanding the logarithm of the gamma
+ratio using the Euler product.
+
+Given $\Phi=\Phi_m$ let $Q(x)=c(\Phi^{-1}(x))^2$ for large $x$,
+using the increasing branch. Extend $Q$ nonnegatively and
+nondecreasingly to the left, locally absolutely continuously
+with bounded derivative there and constant sufficiently far
+to the left. We have $Q'(x)\sim2cx$, $Q''(x)\to2c$. The
+coefficients in \eqref{eq:phase} are chosen so that the residual
+\begin{equation}\label{eq:phase-residual}
+ \iint_\Omega Q'(z-s)Q'(z-r)\dd s\dd r-2Q(z)=O_m(z^{-m}).
+\end{equation}
+This is unchanged by any bounded translation of $z$.
+
+Here is the precise recursion. In the variable $u=\Phi^{-1}(z)$
+write $D_\Phi=(\Phi'(u))^{-1}\partial_u$. Expand in descending
+powers of $u$ the expression
+\begin{equation}\label{eq:phase-recursion}
+ \frac1{4c}\left(
+ \sum_{i,j\ge0}\frac{(-1)^{i+j}\mu_{ij}}{i!j!}
+     D_\Phi^{i+1}(cu^2)D_\Phi^{j+1}(cu^2)-2cu^2\right).
+\end{equation}
+The coefficient of $u^2$ vanishes by the choice of $c$, and
+that of $u$ by the choice of $b$. Adding $a_j u^{-j}$ to
+$\Phi$ for $j\ge1$ first changes the coefficient at $u^{1-j}$,
+by $j a_j$, from the $i=j=0$ term of the sum. Choose $a_j$
+to cancel that coefficient. For example, the constant term
+in \eqref{eq:phase-recursion} is
+\[
+         a_1+\frac32 b^2-2b^2+c\mu_{11}
+          =a_1-\frac12 b^2+\frac{\pi^2}{120}.
+\]
+This gives $a_1$. The coefficient at $u^{-1}$ is
+$2a_2+b^3-2cbZ_4$, giving $a_2$. Indeed
+$D_\Phi(cu^2)/(2c)=u+b+(b^2+a_1)/u+
+(b^3+2ba_1+2a_2)/u^2+O(u^{-3})$. Its next two
+$D_\Phi$ derivatives are $1+b/u+O(u^{-3})$ and
+$-b/u^2+O(u^{-3})$, and $\mu_{20}=2Z_4$.
+
+To justify the expansion, $D_\Phi$ lowers degree by at least
+one on series in descending powers, and all the derivatives
+of $Q$ appearing at finite order are rational functions of $u$
+there. Hence $Q^{(l)}(z)=O_l(z^{2-l})$ for $l\ge1$.
+Use Taylor's formula on $s,r\le z/2$ through total degree
+$m+1$, bounding the integrated remainder by
+$O_m(z^{-m})$ using the moments. The complementary region
+has exponentially small contribution even including the
+Taylor polynomials. This proves \eqref{eq:phase-residual}.
+
+\subsection*{Contraction of the range of translations}
+
+Fix $m$ and use the resulting $\Phi,Q$. For large $x$ put
+\[
+ S(x)=\Phi\big(\sqrt{F(e^x)/c}\big)-x ,
+       \qquad F(e^x)=Q(x+S(x)).
+\]
+By \eqref{eq:primitive-close} and \eqref{eq:h-profile}, $S$ is
+bounded, say by $B\ge1$. We claim that its oscillation on
+each tail satisfies
+\begin{equation}\label{eq:phase-osc}
+ \omega(l):=\sup_{x\ge l}S(x)-\inf_{x\ge l}S(x)=O_m(l^{-m-1}).
+\end{equation}
+The reason is that on some fixed amount of the recent past
+one side of the range has a definite gap. The integral in
+\eqref{eq:block-comparison} lets us move that side inwards.
+We control the effect of this movement on later comparisons
+by a smaller displacement in the opposite direction.
+
+We prove for constants $\delta,C>0$ independent of large $l$,
+with $Z=l+(m+5)\log l$, that
+\begin{equation}\label{eq:phase-contract}
+ \omega(Z+1)\le\max\{(1-\delta)\omega(l), C l^{-m-1}\}.
+\end{equation}
+Assume $\omega=\omega(l)>0$. For some sign $\sigma=\pm1$,
+with $M=\sup_{x\ge l}\sigma S(x)$, the set
+\[
+  E=\{x\in[Z-3,Z-2]:\sigma S(x)\le M-\omega/2\}
+\]
+has length at least $1/2$. This follows by partitioning at
+the midpoint of the range. Let $a>0$ be small, $A>0$ large,
+and assume $\omega>C l^{-m-1}$ with $C$ chosen large in
+terms of $A,a$. These constants will be fixed below.
+For $x\ge Z$ use the comparison
+\[
+  q(x)=Q(x+\sigma U(x)),\qquad
+  U(x)=M+\frac{a\omega}{8}
+   -a\omega\chi(x-Z)+\frac{a\omega}{4}(1-e^{-(x-Z)/2})
+              +\int_Z^x A v^{-m-2}\dd v .
+\]
+Here $\chi$ is a fixed smooth increasing cutoff from zero
+to one on $[0,1]$, constant outside. We take $C$ large
+enough that the integral is at most $a\omega/8$ even at
+infinity. In particular $U(x)\le M-a\omega/2$ for $x\ge Z+1$.
+For $l+L\le x\le Z$ take $U=M+a\omega/8$. On $[l,l+L]$
+decrease it linearly from a fixed large $B_0$ to that value,
+and use $B_0$ earlier. Take $L$ sufficiently large, depending
+only on $B_0,B$, to keep $|U'|\le1/4$ there.
+
+We explain the harmless convention at the far left. For the
+upper comparison fix a sufficiently large $x_0$ from which $S$
+is defined. Use the formula for $Q$ from $x_0+S(x_0)$ onwards
+and extend it constantly to the left by $F(e^{x_0})$. This is
+consistent since $x+S(x)$ is nondecreasing for $x\ge x_0$.
+For the lower comparison extend it down to zero on a fixed
+finite interval and then by zero. Choose $B_0>B+2$ sufficiently large that
+$Q(x+\sigma B_0)$ lies on the prescribed side of $F(e^x)$
+at every $x$. Indeed when $S$ is defined one uses monotonicity,
+and further left the preceding extensions and an increase of
+$B_0$ suffice. Both choices satisfy \eqref{eq:phase-residual}.
+
+We will prove $\sigma S(x)\le U(x)$ for $x\ge Z$. If this
+fails, add $\eta(x-Z)_+$ to $U$ for a sufficiently small
+$\eta>0$ that the inequality still fails somewhere. Then add
+a constant $d_0>0$ to make the comparison exact at the
+maximum of $\sigma S-U$ on $[Z,\infty)$ after the tilt.
+Such a maximum exists. Call its location $z>Z$, and use $U$
+from now on for the modified function, $q(x)=Q(x+\sigma U(x))$
+and $g(t)=q(\log t)$. We have $d_0+\eta(z-Z)\le a\omega$.
+For $a,\eta$ sufficiently small and $l$ large, $|U'|\le1/2$
+where defined, so $g$ is nondecreasing. At $t=e^z$ there
+is contact, $F(t)=g(t)$, with $\sigma(F-g)\le0$ everywhere.
+In particular $F'(t)=g'(t)=O(z/t)$ and
+\begin{equation}\label{eq:phase-gap}
+ \sigma\big(\mathcal D g(t)-2g(t)\big)+J=O_m(z^{-m-2}),\qquad
+ J=\int_{[0,t]}\sigma(g-F)(t-y)\dd(F+g)(y)\ge0 ,
+\end{equation}
+by \eqref{eq:primitive-close} and \eqref{eq:block-comparison}.
+
+Write $\tau=z-Z$. For any fixed $R>2$, when $0<\tau\le R$,
+\begin{equation}\label{eq:phase-gain}
+                         J\ge c_R z^2\omega
+\end{equation}
+for some $c_R>0$. In fact integrate against $\dd g(y)$
+alone where $x=\log(t-y)\in E$. There $U(x)\ge M$, so
+$\sigma(g-F)(t-y)\ge c' z\omega$ by $Q'(v)\sim2cv$.
+The factor $\dd g(y)$ in absolute value is
+$q'(\log y)e^{x-z}\dd x/(1-e^{x-z})$, bounded below by
+$c'_R z\dd x$ since $2\le z-x\le R+3$.
+
+We record the estimate for the displaced profile. With
+\[
+         P=A z^{-m-2}+\eta,\qquad D=a\omega e^{-\tau/2}
+\]
+there are constants $c_1,C_1>0$, independent of $a,A,R$
+in the stated ranges for all sufficiently large $l$, such that
+\begin{align}
+ \sigma(\mathcal D g(t)-2g(t))
+    &\ge -C_1(z^{-m}+a\omega z^2)
+                      &&(0<\tau\le R),\label{eq:phase-near}\\
+ \sigma(\mathcal D g(t)-2g(t))
+    &\ge c_1 z^2(P+D)-C_1(z^{-m}+a\omega z^2 e^{-\tau})
+                      &&(\tau\ge R).\label{eq:phase-far}
+\end{align}
+For the first bound we take $\eta\le a\omega$ and $C\ge A/a$.
+Here are the details. Use the translate
+$q_0(x)=Q(x+\sigma U(z))$ in \eqref{eq:phase-residual}.
+It agrees with $q$ at $z$. For $0<s\le z/2$ write $x=z-s$.
+Since $Q''$ is eventually positive and bounded,
+\[
+ \sigma(q'(x)-q_0'(x))
+ \ge Q'(x+\sigma U(x))U'(x)
+                      -C_2\int_x^z (U'(v))_+\dd v .
+\]
+Throughout the interval, the arguments of $Q'$ differ
+from $x$ by bounded amounts. The integral term is at most
+$C_3(sP+D e^{s/2})$. Negative contributions from $U'(x)$
+are bounded in magnitude by
+\[
+     C_3 a\omega\,\mathbf1_{\{s\ge\tau-1\}}
+                  +C_3\,\mathbf1_{\{s\ge z-l-L\}} .
+\]
+If $\tau\ge R$ and $s\in[1/4,1/2]$, then $U'(x)\ge(P+D)/8$.
+
+Subtract the integrands in \eqref{eq:phase-kernel} by replacing
+one derivative at a time. On $s,r\le z/2$, each other derivative
+is between positive constants times $z$. On the square
+$[1/4,1/2]^2\subset\Omega$ the positive term in the last case
+therefore contributes at least a constant times $z^2(P+D)$.
+Integrating the negative terms using the marginal $k(s)\dd s$
+costs at most
+\[
+ C_4\left(z(P+D)+z^2a\omega e^{-\tau}
+                        +z^2e^{-(z-l-L)}\right).
+\]
+Here $\int_0^\infty(s+e^{s/2})k(s)\dd s<\infty$ and
+$z^2e^{-(z-l-L)}=O_m(z^{-m})$ by the choice of $Z$.
+On the remaining region of $\Omega$ both products together
+give $O(z^2e^{-z/2})$ in absolute value. For $\tau\ge R$
+absorb $C_4 z(P+D)$ into the positive contribution. For
+$\tau\le R$ use $P+D=O(a\omega)$ by the assumptions on
+$\eta,\omega,C$. This proves the two estimates.
+
+Now choose $R$ so large that $C_1e^{-R/2}<c_1/2$. Choose $A$
+so large that $c_1 A>2C_1$. Then \eqref{eq:phase-far}
+contradicts \eqref{eq:phase-gap} for $\tau\ge R$.
+Choose $a$ small enough that $C_1 a<c_R/2$, and then $C$
+large enough for the preceding conditions. For $\tau\le R$
+the bounds \eqref{eq:phase-gain} and \eqref{eq:phase-near}
+also contradict \eqref{eq:phase-gap}, since
+$z^2\omega>Cz^2 l^{-m-1}\ge C z^{1-m}$. No contact is possible.
+This proves \eqref{eq:phase-contract} with $\delta=a/2$.
+
+To deduce \eqref{eq:phase-osc}, start at any sufficiently
+large $l$ and iterate $l\mapsto l+(m+5)\log l+1$. The ratios
+of successive values tend to one. Thus $l^{m+1}\omega(l)$
+is bounded along this sequence by \eqref{eq:phase-contract},
+and between successive values by monotonicity.
+
+\subsection*{Returning to integer block sizes}
+
+The decreasing closed intervals from the tail infimum to the
+tail supremum shrink to a point $\theta$, and
+$S(z)=\theta+O_m(z^{-m-1})$. This point is independent of $m$
+since successive $\Phi_m$ differ by $o(1)$ at infinity.
+Taking $t=\log k$ in \eqref{eq:primitive-close} gives
+$|F(t)-h_k|=O(z^2e^{-z})$. This proves
+\eqref{eq:phase}. The expansion at $m=1$ follows by substitution,
+using $\Phi_1'\to1$. Uniqueness also follows directly by
+subtracting two expansions and considering the first
+different coefficient.
+
+Finally the integral in \eqref{eq:block-integral} is log-convex
+in $i$ for $1\le i\le k-1$ by H\"older's inequality. Both
+extreme values are $w_{k,1}\le2/k$. Consequently the last
+sum in \eqref{eq:boolean-w} is at most $4h_k/k$, as asserted.
+\subsection*{Recovering the density without differentiating an error}
+
+With $Q_m(z)=c(\Phi_m^{-1}(z))^2$ at large arguments put
+$l_m(u)=Q'_m(\log u+\theta)/u$. For every $m\ge1$,
+\begin{equation}\label{eq:pointwise-series}
+            l(u)=l_m(u)+O_m(1/(u(\log u)^{m+1})).
+\end{equation}
+To see this, take a higher order $n=2m+4$. We have
+\begin{equation}\label{eq:primitive-series}
+  F(u)=Q_n(\log u+\theta)+O_n((\log u)^{-n})
+\end{equation}
+by the preceding proof and $Q'_n(z)=O_n(z)$.
+Let $s=\log u$. Sandwich $l(u)$ between the right and left
+difference quotients of $F$ of step $u s^{-m-2}$ using
+monotonicity. Replacing $F$ by its profile costs at most
+$O_n(s^{m+2-n}/u)$ in each quotient. The difference from
+$l_n(u)$ after replacement is $O_n(s^{-m-1}/u)$ by
+$l_n'=O_n(s/u^2)$ throughout the interval.
+Finally $\Phi_n-\Phi_m=O(z^{-m-1})$ with first derivative
+$O(z^{-m-2})$ at argument $z$. As $\Phi_m',\Phi_n'\to1$ and
+$\Phi_m''=O(z^{-2})$, their inverses differ by $O(z^{-m-1})$
+and the derivatives of the inverses by $O(z^{-m-2})$.
+Hence $Q_n'-Q_m'=O(z^{-m-1})$, proving
+\eqref{eq:pointwise-series}. In particular
+\[
+          f(x)\sim\frac{2c\log\log(1/x)}{\log(1/x)}
+                            \qquad (x\downarrow0).
+\]
+\section{The endpoint expansion can be differentiated}
+\label{s:derivative-profile}
+
+Write $l(u)=f(e^{-u})/(1-e^{-u})$ for the density of the image
+of $\Pi$ under $x\mapsto-\log x$, and put
+\[
+   Q_m(z)=c(\Phi_m^{-1}(z))^2,\qquad
+        l_m(u)=Q_m'(\log u+\theta)/u
+\]
+at large arguments. We use the pointwise estimate
+$l-l_m=O_m(1/(u(\log u)^{m+1}))$, interior smoothness and
+the coarse bounds $l^{(j)}(u)=O_j(1)$ at infinity for all
+fixed $j$. At zero we need only $l(u)=O(1/u)$.
+
+\begin{thm}\label{t:derivative-profile}
+For every fixed integer $j\ge0$ and $m\ge1$,
+\begin{equation}\label{eq:derivative-series}
+    l^{(j)}(u)=l_m^{(j)}(u)
+          +O_{j,m}\left(\frac1{u^{j+1}(\log u)^{m+1}}\right)
+          \sim (-1)^j j!\,\frac{2c\log u}{u^{j+1}} .
+\end{equation}
+In particular for fixed $j\ge1$,
+\begin{equation}\label{eq:derivative-physical}
+ f^{(j)}(x)\sim (-1)^{j-1}(j-1)!
+          \frac{2c\log\log(1/x)}{x^j(\log(1/x))^2}
+                                      \qquad(x\downarrow0).
+\end{equation}
+\end{thm}
+
+\subsection*{The scaled equation}
+
+Set $s=\log T$ and $w(x)=T l(Tx)/(2cs)$. In
+\eqref{eq:cone-balance} take $G(x)=\psi(-(\log x)/T)$
+for smooth compactly supported tests on $(0,\infty)$.
+Splitting into the two orders of the coordinates
+gives
+\begin{align*}
+ \frac1{2cs}\int w\psi
+  &=\int_0^\infty w(y)\int_y^\infty w(x)
+                    [\psi(x)-\psi(x+y)]\dd x\dd y+Q(\psi),\\
+ Q(\psi)&=\int_0^\infty w(u)\int_0^u w(y)
+          [\psi(y)-\psi(z(u,y))]\dd y\dd u,\\
+ z(u,y)&=-T^{-1}\log(e^{-Tu}+e^{-Ty}-e^{-T(u+y)}).
+\end{align*}
+For $x$ in $[1/2,2]$ the density of $Q$ is
+\begin{equation}\label{eq:cone-shift}
+ Q^*w(x)=\int_x^\infty w(u)
+     \left[w(x)-\mathbf 1_{\{x\le b(u)\}}J_u(x)w(t_u(x))\right]\dd u,
+\end{equation}
+where
+\[
+ b(u)=u-T^{-1}\log(2-e^{-Tu}),\qquad
+ t_u(x)=-T^{-1}\log\frac{e^{-Tx}-e^{-Tu}}{1-e^{-Tu}},\qquad
+ J_u(x)=\frac1{1-e^{T(x-u)}} .
+\]
+Indeed $b(u)=z(u,u)$, and the last two quantities are the inverse
+and its derivative in the second variable, used only for
+$x\le b(u)$. The change of variables can first be made for
+bounded $u$. At infinity the two terms together decay
+exponentially in $u$ for each fixed $T$, by local smoothness
+and the displayed formulas. The same holds for each fixed
+number of $x$ derivatives away from the moving boundary.
+Also $|Q(\psi)|\le C T^{-2}\|\psi'\|_\infty$ for tests supported
+in $(1/2,2)$, since $0\le y-z(u,y)\le e^{T(y-u)}/T$,
+$w$ is uniformly bounded on $[1/4,\infty)$, and only $y$ in
+$[1/2,3]$ can contribute.
+
+\subsection*{A comparison at derivative order $j$}
+
+Suppose \eqref{eq:derivative-series} holds through order $j-1$
+for all $m$, where $j\ge1$. Fix $m$ and take $n>m$ with
+$n+2\ge(m+2)(j+3)$. We may prove the estimate at order $j$
+with $l_n$ in place of $l_m$. Indeed $\Phi_n-\Phi_m$ and its
+$i$-th derivatives are $O_{i,m,n}(z^{-m-1-i})$. The same bounds
+hold for the difference of the inverses by the mean value
+theorem and successive implicit differentiation, using
+$\Phi_m',\Phi_n'\to1$ and $\Phi_m^{(i)},\Phi_n^{(i)}=O_i(z^{-i})$
+for $i\ge2$. Thus
+$l_n^{(j)}-l_m^{(j)}=O_{j,m,n}(u^{-j-1}(\log u)^{-m-1})$.
+
+For fixed large $u_0$ and $B\ge1$ maximize
+\[
+      W_B(u)|(l-l_n)^{(j)}(u)|,\qquad
+      W_B(u)=\frac{u^{j+1}(\log u)^{m+1}}{(1+u/B)^{j+3}},
+                      \qquad u\ge u_0 .
+\]
+The maximum exists by the coarse derivative bound. If these
+maxima $M$ were unbounded, take a sequence with $M\to\infty$,
+at maximizing arguments $T\to\infty$. Use $w,s$ as above and
+put $L(x)=T l_n(Tx)/(2cs)$, $e=w-L$, $\epsilon=s^{-n-2}$.
+On each compact interval of $(0,\infty)$,
+\[
+        \|e\|_{C^{j-1}}=O(\epsilon),\qquad
+        \|L\|_{C^i}=O_i(1)\quad\text{for every fixed }i .
+\]
+Let $\Lambda=|e^{(j)}(1)|$, $\omega=\operatorname{sign}e^{(j)}(1)$.
+The maximum gives
+\begin{equation}\label{eq:cone-max}
+ \Lambda=\frac{M(1+T/B)^{j+3}}{2cs^{m+2}},\qquad
+ |e^{(j)}(x)|\le(1+C|x-1|)\Lambda\quad(1/2\le x\le2),
+\end{equation}
+since $W_B(T)/W_B(Tx)\le1+C|x-1|$ uniformly in $B$.
+
+Fix $0<\eta<1/8$. For $1/2\le x\le2$ write
+\[
+ \begin{split}
+ a(x)&=\int_\eta^x w(y)\dd y-\frac1{2cs},\qquad
+ Dg(x)=\int_0^\eta w(y)[g(x)-g(x-y)]\dd y,\\
+ Cg(x)&=\int_\eta^{x/2} w(y)g(x-y)\dd y,\qquad
+ S(x)=a(x)L(x)+DL(x)-CL(x).
+ \end{split}
+\]
+Changing variables in $\psi(x+y)$ gives the pointwise equation
+\begin{equation}\label{eq:cone-equation}
+                        ae+De-Ce+S+Q^*w=0 .
+\end{equation}
+Here $a(1)\to\log(1/\eta)$ and
+$\int_0^\eta y w(y)\dd y\le C\eta$ for large $T$,
+since $u l(u)=O(\log(2+u))$ on the positive half-line.
+
+First $S^{(j)}(1)=O_\eta(s^{-m-2})$. Replace $w$ by $L$ in
+$a,C$ only to form $S_0$. The $C^j$ cost is $O_\eta(\epsilon)$,
+since differentiating the upper limits uses at most $j-1$
+derivatives of $w-L$. The $C^{j+1}$ norm of $S_0$ is bounded
+by the first moment estimate in $D$. For tests supported
+in $(1/2,2)$, \eqref{eq:cone-equation} gives
+\[
+       \left|\int S_0\psi\right|
+                     \le C_\eta(\epsilon+T^{-2})\|\psi\|_{C^1}.
+\]
+In $De$ translate the test, and use the bound for $Q(\psi)$.
+Smooth at radius $r=s^{-m-2}$. The error at derivative order
+$j$ is $O_\eta(r)$ and the smoothed derivative is bounded by
+$C_\eta(\epsilon+T^{-2})r^{-j-2}$ by the last test estimate.
+The choice of $n$ proves the claim.
+
+Apply $\omega\partial_x^j$ at $x=1$ to
+\eqref{eq:cone-equation}. The first term gives
+$a(1)\Lambda+O_\eta(\epsilon)$. The second is at least
+$-C\Lambda\int_0^\eta y w(y)\dd y\ge-C'\eta\Lambda$
+by \eqref{eq:cone-max}, with $C'$ independent of $\eta$.
+The contribution of $Ce$ is $O_\eta(\epsilon(1+\Lambda))$.
+Indeed when $w(y)$ is replaced by $L(y)$, change variables
+to $x-y$ before differentiating. In the integral with $e(y)$
+left over, use \eqref{eq:cone-max} on $1-y\in[1/2,1-\eta]$.
+All boundary terms contain only derivatives through order
+$j-1$.
+
+\subsection*{The compressed shifts}
+
+It remains to bound $\omega\partial_x^j(Q^*w)(1)$ from below.
+In \eqref{eq:cone-shift} split the integral at the fixed point
+$U=1+R/T$, where $R=(j+4)\log T$. For $u\ge U$ put
+$D_u=e^{T(1-u)}$. At $x=1$ the formulas give
+\[
+   |\partial_x^i(J_u-1)|\le C_i T^i D_u,\qquad
+   |\partial_x^i(t_u-\mathrm{id})|\le C_i T^{i-1}D_u
+                    \qquad(i\ge0).
+\]
+In the inner bracket the $L$ terms after $j$ derivatives
+cost at most $C T^j D_u$. For $e$ the leading terms are
+\[
+        e^{(j)}(1)-J_u(1)^{j+1}e^{(j)}(t_u(1)),
+\]
+since $\partial_x t_u=J_u$. Every other term contains a
+differentiated $J_u$ and derivatives of $e$ of order at most
+$j-1$, costing at most $C T^j D_u$. As
+$t_u(1)=1+O(D_u/T)$, the leading terms multiplied by $\omega$
+are at least $-C\Lambda D_u$ by \eqref{eq:cone-max}. Thus the
+far contribution is bounded below by
+$-C(\Lambda+T^j)e^{-R}/T$.
+
+On $x\le u\le U$ put $r=u-x$. The near integral becomes
+\[
+  \int_0^{U-x}w(x+r)w(x)\dd r-
+       \int_{r_0(x)}^{U-x}w(x+r)J(r)w(\tau(x,r))\dd r ,
+\]
+where
+\[
+ \begin{split}
+ r_0(x)&=T^{-1}\log(1+\sqrt{1-e^{-Tx}}),\qquad
+       J(r)=(1-e^{-Tr})^{-1},\\
+ \tau(x,r)&=x-T^{-1}\log(1-e^{-Tr})
+                        +T^{-1}\log(1-e^{-T(x+r)}).
+ \end{split}
+\]
+Indeed $b(x+r_0(x))=x$. At fixed $r\ge r_0(1)$ the pure
+$x$ derivatives of $\tau$ are bounded at $x=1$, and $J(r)$
+is bounded. The integrals of the $j$-th pure $x$ derivatives
+therefore cost $O((1+\Lambda)R/T)$ by \eqref{eq:cone-max}.
+Boundary terms at $r_0$ are exponentially small, as each
+contains a positive-order derivative of $r_0$, bounded by
+a polynomial in $T$ times $e^{-T}$. The remaining factors
+there grow at most polynomially since they involve derivatives
+of $w$ through order $j-1$ only.
+
+At $r=U-x$ the two upper boundary terms combine into mixed
+derivatives of $w(x+r)[w(x)-J(r)w(\tau(x,r))]$ through order
+$j-1$. At $x=1$, $r=R/T$, they are
+$O(\epsilon+T^j e^{-R})$. In fact for the $L$ part of the
+bracket use the bounds $O(T^j e^{-R})$ on $J-1,\tau-x$ and
+their mixed derivatives through order $j-1$. For the $e$ part
+use the induction bound. This controls all the boundary terms.
+
+Together these estimates in \eqref{eq:cone-equation} imply
+\[
+      (\log(1/\eta)-C'\eta-o_\eta(1))\Lambda
+                                    \le C_\eta s^{-m-2}.
+\]
+Choose $\eta$ small and then $T$ large. This contradicts
+\eqref{eq:cone-max} as $M\to\infty$. Letting $B\to\infty$
+in the uniform maximum bound proves the induction step.
+
+Finally $Q_m'(z)\sim2cz$ and every higher derivative is
+bounded at infinity. This gives the leading term in
+\eqref{eq:derivative-series}. In $\partial_x^j l(-\log x)$
+the coefficient of $l'(-\log x)$ is $(-1)^j(j-1)!x^{-j}$,
+and higher derivatives of $l$ are $o(l')$ at infinity.
+Using $f(x)=(1-x)l(-\log x)$ proves
+\eqref{eq:derivative-physical}.
+\subsection*{The two errors in the threshold equation}
+
+Write $m_j=\int_0^a u^j l(u)\dd u$ for $j\ge1$, and let $G$
+have distribution function $\exp(-e^{-v})$ at $v\in\R$. For
+each fixed integer $N\ge0$ the following refinements hold.
+\begin{align}
+ h_{\lfloor e^t\rfloor}-F(t)
+   &=\sum_{j=0}^N\frac{\E G^{j+1}}{(j+1)!}\,l^{(j)}(t)
+                  +O_N\big(l(t)t^{-N-1}\big),\label{eq:primitive-correction}\\
+ \mathcal D F(t)-2F(t)
+   &=-2\sum_{j=0}^N\frac{(-1)^j m_{j+1}}{(j+1)!}\,l^{(j)}(t)
+      +\sum_{i+j\le N}\frac{\mu_{ij}}{i!j!}\,l^{(i)}(t)l^{(j)}(t)
+                +O_N\big(l(t)t^{-N-1}\big).
+                                      \label{eq:threshold-correction}
+\end{align}
+For the first, on $u\ge a$ replace
+$(1-e^{-u})^{\lfloor e^t\rfloor}$ by $\exp(-e^{t-u})$.
+With $z=e^{t-u}$ the pointwise error is
+$O(e^{-t}(z+z^2)e^{-z/2})$, by the logarithm series
+and the mean value theorem. The integral error is $O(e^{-t})$.
+Keep the original exponentially small contribution for $u<a$.
+The kernel at $v=u-t$ becomes
+$\mathbf1_{\{v>0\}}-\pr(G\le v)$, whose $j$-th moment is
+$\E G^{j+1}/(j+1)$ by integration by parts. Taylor expansion
+on $|v|\le t/2$ using \eqref{eq:derivative-series} and the
+exponential tails give \eqref{eq:primitive-correction}.
+
+For $t>2a$ the first integral on the right of
+\eqref{eq:threshold} is exactly
+\[
+    \mathcal D F(t)+2\int_0^a l(u)\int_{t-u}^t l(v)\dd v\dd u .
+\]
+In the second integral the part of $\Omega$ omitted has area
+$\int_0^\infty -\log(1-e^{-t-r})\dd r=O(e^{-t})$.
+Expand both integrals to the stated order. All positive-order
+moments on the short interval and all moments over $\Omega$
+are finite. The derivative bound
+$|l^{(j)}(u)|\le C_j l(t)t^{-j}$ for $u\ge t/2$ controls the
+remainders. This proves \eqref{eq:threshold-correction}.
+\section{Uniform complex asymptotics and zero locations}
+\label{s:spectral-zeros}
+
+The leading Fourier term vanishes at every $2\pi n$.
+We find the displacement of the zeros in
+Theorem~\ref{t:real-zeros} by resolving a second scale.
+
+Write $g(u)=f(e^{-u})$ and, for real $\beta$, put
+\[
+  d_j(\beta)=[w^j]\Gamma(1-w)e^{i\beta w},\qquad
+  D_N(v,\beta)=\sum_{j=0}^N d_j(\beta)g^{(j)}(v),
+  \qquad D_N(v)=D_N(v,-\pi/2).
+\]
+In particular $d_0=1$ and $d_1(\beta)=\gamma_E+i\beta$,
+where $\gamma_E$ is Euler's constant. In this section $N$ is
+a nonnegative integer.
+
+\begin{thm}\label{t:spectral-zeros}
+For the positive zeros $\xi_n$ of Theorem~\ref{t:real-zeros}
+write $V=\log\lambda_n$. Then
+\begin{align}
+  \xi_n&=\lambda_n+2\arg D_N(V)+O_N(V^{-N-1}),
+                                  \label{eq:spectral-phase}\\
+  \xi_n-\lambda_n
+       &=-\pi\frac{g'(V)}{g(V)}+O(V^{-2})
+                      \sim\frac{\pi}{V}, \label{eq:spectral-displacement}\\
+  \widehat\nu(\lambda_n)
+       &=\frac{\pi}{\lambda_n}g'(V)
+                 +O\left(\frac{\log V}{\lambda_n V^3}\right)
+                    \sim-\frac{2\pi c\log V}{\lambda_n V^2}.
+                                  \label{eq:integer-sign}
+\end{align}
+The argument in \eqref{eq:spectral-phase} tends to zero.
+\end{thm}
+
+The expansion keeps
+the true density and its derivatives at the endpoint scale.
+At each of its orders these can in turn be expanded to all
+orders in $1/\log V$ by the preceding endpoint estimates.
+In particular, for each fixed $j\ge0$ we use
+\begin{equation}\label{eq:zero-derivatives}
+  g^{(j)}(v)\sim 2c(-1)^j j!\,\frac{\log v}{v^{j+1}} .
+\end{equation}
+
+\subsection*{An expansion uniform up to the imaginary axis}
+
+Let $z=\rho e^{i\alpha}$ with $0\le\alpha\le\pi/2$,
+$v=\log\rho$ and $\eta=\Im z$. Then
+\begin{equation}\label{eq:spectral-quadrant}
+ \widehat\nu(z)=\frac{i}{z}
+       \left(D_N(v,\alpha-\pi/2)-e^{iz}\overline{D_N(v)}\right)
+               + O_N\left(\frac{\log v}{\rho v^{N+2}}\right).
+\end{equation}
+To prove this take a smooth cutoff $\chi$ with
+$\chi(x)+\chi(1-x)=1$ on $[0,1]$, $\chi=1$ on $[0,1/4]$
+and $\chi=0$ for $x\ge3/4$. Let $G(u)=\chi(e^{-u})g(u)$
+on $u>0$, extended by zero. This function and all its derivatives
+are bounded. By symmetry the integral multiplied by $\rho$ is
+\[
+ \int_0^\infty
+  \left(e^{-p t}+e^{iz} e^{p t}\right)G(v-\log t)\dd t,
+       \qquad p=-iz/\rho .
+\]
+
+First consider the term $e^{-pt}$. For $|p|=1$, $\Re p\ge0$
+we claim
+\begin{equation}\label{eq:zero-laplace}
+ \int_0^\infty e^{-pt}G(v-\log t)\dd t
+        =\frac1p D_N(v,\arg p)
+                +O_N\left(\frac{\log v}{v^{N+2}}\right).
+\end{equation}
+Indeed replace the amplitude by its Taylor polynomial
+$\sum_{j=0}^N(-\log t)^jg^{(j)}(v)/j!$. Polynomial integrals
+on the boundary are taken in the Abel sense. They give exactly
+the stated main term by differentiating
+$\int_0^\infty e^{-pt}t^{-w}\dd t=p^{w-1}\Gamma(1-w)$
+first for $\Re p>0$ and taking the limit.
+
+Here are uniform error bounds justifying this prescription.
+Call the Taylor remainder $E_v(t)$. For $0<t\le2$ its absolute
+value is at most $C_N(1+|\log t|)^{N+1}\log v/v^{N+2}$
+by \eqref{eq:zero-derivatives}. Use a smooth dyadic partition
+above one. On a piece at $t\asymp R$ with $1\le R\le e^{v/2}/2$,
+the same bound with $|\log t|$ replaced by $1+\log R$ holds
+for $E_v$ and its first two derivatives under $t\partial_t$.
+Indeed differentiate the Taylor polynomial in $\log t$
+and apply the corresponding remainder bound, or use the direct
+derivative estimate if the polynomial has disappeared.
+Twice integrating by parts against $e^{-pt}$ bounds this
+piece by
+\[
+     C_N R^{-1}(1+\log R)^{N+1}\log v/v^{N+2}.
+\]
+For larger $R$ one may instead use
+$C_N R^{-1}(1+\log R)^{N+1}$ by boundedness of the derivatives.
+Both sums have the required bound. This also works with
+$p+\epsilon$ in place of $p$ for $\epsilon>0$, so the Abel limit
+gives the original integral with its stated error.
+
+In the reflected term replace $e^{iz}e^{pt}$ by
+$e^{iz}e^{-it}$. On $t\le2\rho^{1/4}$ the difference is
+at most $C e^{-\eta/2}\eta t/\rho$, since $|p+i|\le2\eta/\rho$.
+With a smooth cutoff the integral there costs $O(\rho^{-1/2})$.
+The remaining two integrals are $O(\rho^{-1/4})$ by the same
+dyadic integrations by parts, applied to $G(v-\log t)$.
+The reflected exponential has modulus at most one throughout
+the support of this amplitude and its derivatives.
+Apply \eqref{eq:zero-laplace} with $p=i$ and use
+$e^{-\eta}|1-z/\rho|=O(1/\rho)$. This proves
+\eqref{eq:spectral-quadrant}.
+
+\subsection*{The displacement}
+
+By reality of $f$ and its symmetry,
+\[
+   \widehat\nu(-\overline z)=\overline{\widehat\nu(z)},\qquad
+   \widehat\nu(-z)=e^{-iz}\widehat\nu(z).
+\]
+Every zero has an image in the closed first quadrant. At such
+a zero of large modulus, \eqref{eq:spectral-quadrant} with
+$N=0$ gives $|1-e^{iz}|=O(1/v)$. Consequently $\eta=O(1/v)$
+and $\Re z$ is within $O(1/v)$ of a multiple of $2\pi$.
+
+On $|z-\lambda_n|\le1$ in the upper half plane, the arguments
+$v,\alpha-\pi/2$ in \eqref{eq:spectral-quadrant} can be
+replaced by $V,-\pi/2$ at cost $O_N((\log V)/(\lambda_n V))$
+inside the parentheses, by \eqref{eq:zero-derivatives}.
+The same expansion holds in the lower half disk by the two
+symmetries. Thus throughout the disk,
+\[
+ \frac{z}{i}\widehat\nu(z)
+       =D_N(V)-e^{iz}\overline{D_N(V)}
+                      +O_N\left(\frac{g(V)}{V^{N+1}}\right).
+\]
+Use $N=0$ on the boundary. Since $|1-e^{iz}|$ is bounded below
+there, Rouch\'e's theorem gives exactly one zero counted with
+multiplicity. It must be real by conjugation symmetry.
+For arbitrary $N$, divide by $\overline{D_N(V)}\sim g(V)$
+at this real zero to obtain \eqref{eq:spectral-phase}.
+The case $N=1$ gives \eqref{eq:spectral-displacement}, and
+substituting $z=\lambda_n$ gives \eqref{eq:integer-sign}.
+Since the displacement is positive and tends to zero,
+the zero just found belongs to $(\lambda_n,\lambda_{n+1})$,
+as required for the indexing in Theorem~\ref{t:spectral-zeros}.
+\subsection*{Spacings and higher differences}
+
+The displacement in \eqref{eq:spectral-displacement} also
+determines differences on the fine scale of consecutive zeros.
+Write $\delta_n=\xi_n-2\pi n$ and
+$\Delta a_n=a_{n+1}-a_n$. For every fixed integer $j\ge1$,
+\begin{equation}\label{eq:spectral-gaps}
+       \Delta^j\delta_n\sim
+          \frac{(-1)^j(j-1)!\,\pi}{n^j(\log n)^2}.
+\end{equation}
+In particular the spacings eventually increase strictly to
+$2\pi$ from below. The threshold may depend on $j$.
+
+Indeed on the real axis use the exact amplitude
+\[
+           D(v)=-i\int_0^\infty e^{it}G(v-\log t)\dd t.
+\]
+For $\lambda=e^v$ we have
+$\lambda\widehat\nu(\lambda)/i=D(v)-e^{i\lambda}\overline{D(v)}$.
+Differentiation at any finite $v$ is legitimate by boundedness
+of the derivatives and locally uniform upper support in $t$.
+Repeat the proof of \eqref{eq:zero-laplace} for $G^{(j)}$
+at $p=-i$, retaining two terms. For every fixed $j\ge0$,
+\[
+    D^{(j)}(v)=g^{(j)}(v)+(\gamma_E-i\pi/2)g^{(j+1)}(v)
+                    +O_j((\log v)/v^{j+3}).
+\]
+The derivative estimates \eqref{eq:zero-derivatives} give
+$(g'/g)^{(j)}(v)\sim(-1)^{j+1}j!/v^{j+1}$ by the quotient
+rule. For example the functions $g(vx)/g(v)$ converge to
+$1/x$ with all fixed derivatives on $[1/2,2]$.
+Dividing the preceding display by $g$ in the expansion of
+$D/g$, the error after $j$ differentiations is $O_j(v^{-j-2})$.
+Thus for $\alpha(v)=2\arg D(v)$ on the branch tending to zero,
+the Taylor expansion of the logarithm gives
+\[
+  \alpha^{(j)}(v)=-\pi(g'/g)^{(j)}(v)+O_j(v^{-j-2})
+                          \sim (-1)^j j!\pi/v^{j+1}.
+\]
+Set $a(x)=\alpha(\log x)$. For $j\ge1$ the leading term in
+$a^{(j)}(x)$ comes from $\alpha'$, giving
+$a^{(j)}(x)\sim (-1)^j(j-1)!\pi/(x^j(\log x)^2)$.
+
+The equation $\lambda(t)-a(\lambda(t))=2\pi t$ has a unique
+smooth solution at large positive arguments, since $a'\to0$.
+It interpolates the large positive zeros at integral $t$.
+For $\delta(t)=\lambda(t)-2\pi t$ the first derivative is
+$2\pi a'(\lambda(t))/(1-a'(\lambda(t)))$. At each higher order
+$j$, implicit differentiation gives
+\[
+ (1-a'(\lambda))\delta^{(j)}
+          =a^{(j)}(\lambda)(\lambda')^j
+                  +O_j(t^{-j}(\log t)^{-4}).
+\]
+Indeed every omitted term contains a derivative of $a$ of
+order at least two and a derivative of $\lambda$ of order
+between two and $j-1$, so the estimate follows by induction.
+As $\lambda(t)\sim2\pi t$ and $\lambda'(t)\to2\pi$, this proves
+the stated equivalent for the ordinary derivatives of $\delta$.
+Integrating $\delta^{(j)}(n+t_1+\cdots+t_j)$ over $[0,1]^j$
+proves \eqref{eq:spectral-gaps}.
+\subsection*{The real axis at logarithmic accuracy}
+
+For $v=\log\xi$ and any fixed integer $m\ge1$,
+\begin{equation}\label{eq:sharp-fourier}
+ \widehat\nu(\xi)=\frac{e^{i\xi}-1}{i\xi}\,l_m(v)
+       +O_m\left(\frac1{\xi v(\log v)^{m+1}}\right)
+                       \qquad(\xi\to+\infty).
+\end{equation}
+Indeed take $N=0$ in \eqref{eq:spectral-quadrant} and use
+$g(v)=(1-e^{-v})l(v)$ and \eqref{eq:pointwise-series}.
+In particular for real $\delta$,
+\[
+  \int_{|\xi|\ge3}|\xi|(\log|\xi|)^\delta
+                 |\widehat\nu(\xi)|^2\dd\xi<\infty
+              \quad\Longleftrightarrow\quad \delta<1 .
+\]
+The upper estimate follows from $l_m(v)\sim2c(\log v)/v$.
+For divergence restrict to $|\sin(\xi/2)|\ge1/2$.
+This set occupies a fixed proportion of each period,
+and the weight $(\log\xi)^{\delta-2}(\log\log\xi)^2/\xi$
+varies by a ratio tending to one on a period.
+\section{Two errors in the Boolean potential}
+\label{s:potential-series}
+
+Keep $g(u)=f(e^{-u})$ and write $T=\log k$, $s=\log T$.
+Define
+\[
+  A=\int_0^1\frac{f(x)^2}{x(1-x)}\dd x,\qquad
+  E_k=A-k(k+1)(v_k-v_{k-1}),\qquad
+  H_k^*=A-(k+1)(v_\infty-v_k).
+\]
+By symmetry $A=2\int_0^\infty g(u)^2\dd u<\infty$, using
+\eqref{eq:pointwise-series}. Set
+\[
+ \mathcal A_m(T)=2\int_T^\infty l_m(u)^2\dd u
+     =\frac{2}{T}\int_0^\infty e^{-v}Q_m'(s+\theta+v)^2\dd v .
+\]
+
+\begin{thm}\label{t:potential-series}
+Both errors tend monotonically to zero. We have $E_2=E_3=A-6$,
+$E_{k+1}<E_k$ for $k\ge3$ and $H^*_{k+1}<H^*_k$ for $k\ge2$.
+For every fixed
+$m\ge1$ either error is
+\begin{equation}\label{eq:series-transfer}
+       \mathcal A_m(T)+O_m(1/(Ts^m)).
+\end{equation}
+In particular, putting $B_s=b\log s+\theta$, either error
+multiplied by $T/(8c^2)$ equals
+\begin{equation}\label{eq:series-sample}
+      (s+B_s+b+1)^2+2b(B_s+b+1)+1+O((\log s)^2/s).
+\end{equation}
+The first differences between these quantities and the
+one-sided spectral tail $I_k=\int_k^\infty \xi|\widehat\nu(\xi)|^2\dd\xi$
+are given by
+\begin{equation}\label{eq:potential-gaps}
+        E_k-H_k^*\sim 8c^2\frac{s^2}{T^2},\qquad
+        E_k-I_k\sim\frac{10}{\pi^2}\frac{s^2}{T^3}.
+\end{equation}
+\end{thm}
+
+These formulas in particular give $v_\infty-v_k\sim A/k$.
+To distinguish the last two scales we retain the actual
+function $g$ whenever an expansion in $1/s$ alone would
+lose the desired precision.
+
+\subsection*{Nested projections and the exact variance loss}
+
+For $1\le i<k$ let $X_{k,i}$ have the beta distribution
+with parameters $i,k-i$, and put $\bar f_{k,i}=\E f(X_{k,i})$.
+From \eqref{eq:block-integral},
+\[
+ M_{k,i}=\frac{k}{i(k-i)}\bar f_{k,i},\qquad
+ k(k+1)(v_k-v_{k-1})
+       =2\frac{k+1}{k-1}\sum_{i=1}^{k-1}\frac{\bar f_{k,i}^2}{i},
+\]
+using \eqref{eq:potential-increment} and symmetry.
+
+Let $X$ have density $6p(x)$ and draw independent Bernoulli
+variables conditionally on $X$ with success probability $X$.
+Project $Z=f(X)/p(X)$ onto the first $k-2$ observations.
+The probability of $i-1$ successes is
+$6i(k-i)/((k-1)k(k+1))$ and the projected value there is
+$k(k+1)\bar f_{k,i}/(i(k-i))$, by beta integration.
+Thus the displayed quantity is one sixth the squared norm of
+this projection, increasing to $\E Z^2/6=A$ since the whole
+sequence determines $X$ almost surely. Also
+\begin{equation}\label{eq:potential-average}
+ H_k^*=\sum_{j>k}\frac{k+1}{j(j+1)}E_j,
+\end{equation}
+a decreasing tail average with the same limit.
+
+The first Bernoulli observation leaves the projection at its
+mean $6$, by symmetry. From then on the squared norms increase
+strictly. Indeed given that the first $k-2$ trials all
+succeeded, the posterior law is beta with parameters $k,2$.
+Under this law the conditional expectation of $X$ given
+$r=|2X-1|$ is
+\[
+  \tfrac12+\frac r2
+    \frac{(1+r)^{k-2}-(1-r)^{k-2}}
+         {(1+r)^{k-2}+(1-r)^{k-2}},
+\]
+strictly increasing for $k\ge3$. By the positive mixture
+\eqref{eq:cone-density}, $Z$ is also a strictly increasing
+function of $r$. Their posterior covariance is positive by
+taking differences of independent copies. Thus the next trial
+changes the conditional mean with positive probability.
+This proves the strict assertions.
+
+The sum of the densities of $X_{k,i}$ weighted by $1/i$
+is exactly $(1-(1-x)^{k-1})/x$ by the binomial theorem.
+Replacing $\bar f_{k,i}^2$ by the second moment therefore gives
+\begin{equation}\label{eq:beta-loss}
+ \frac{E_k}{2}=
+ \int_0^1 (1-x)^{k-1}f(x)^2\,\frac{\dd x}{x}
+   +\sum_{i=1}^{k-1}\frac{\operatorname{Var}f(X_{k,i})}{i}
+   -\frac2{k-1}\sum_{i=1}^{k-1}\frac{\bar f_{k,i}^2}{i}.
+\end{equation}
+The last term is $O(1/k)$ by the projection bound.
+
+\subsection*{Uniform reduction to a gamma variable}
+
+Write $Y_i$ for a gamma variable of shape $i$ and unit rate.
+For each fixed $N\ge2$ we claim that
+\begin{align}
+ \frac{E_k}2
+   &=\int_T^\infty g(u)^2\dd u+
+     \sum_{r+j\le N} e_{rj}\,g^{(r)}(T)g^{(j)}(T)
+               + O_N(s^2/T^{N+3}),\label{eq:potential-local-symbol}\\
+ \sum_{r,j\ge0} e_{rj} v^r w^j
+   &=\frac{1}{v+w}\left(1-
+       \frac{\Gamma(1-v)\Gamma(1-w)\Gamma(1+v+w)}
+            {\Gamma(1+v)\Gamma(1+w)}\right).
+                                     \label{eq:potential-symbol}
+\end{align}
+The quotient is analytic near the origin since the numerator
+vanishes for $v+w=0$.
+
+For the integral in \eqref{eq:beta-loss} substitute $y=kx$
+and subtract $\int_T^\infty g^2$. The resulting weight against
+$\dd y/y$ is
+\[
+          (1-y/k)_+^{k-1}-\mathbf 1_{\{0<y<1\}},
+\]
+multiplying $g(T-\log y)^2$ on $0<y<k$.
+The weight is $O(y)$ for $y<1$ and $O(e^{-y/2})$ for $y\ge1$.
+Its integral against $y^{-z}\dd y/y$ is
+\[
+    \frac{1-A_k(z)\Gamma(1-z)}{z},\qquad
+          A_k(z)=k^{-z}\frac{\Gamma(k)}{\Gamma(k-z)} ,
+\]
+first by beta integration for $\Re z<0$, then by continuation.
+Uniformly on a small fixed disk, $A_k(z)=1+O(1/k)$ by
+Stirling's formula. The same error applies after division
+of the difference by $z$, on a slightly smaller disk.
+Taylor expansion of $g(T-\log y)^2$ thus gives the coefficients
+of $(1-\Gamma(1-v-w))/(v+w)$ for the contribution at orders
+$r+j\le N$. The remainder is $O_N(s^2/T^{N+3})$ by
+\eqref{eq:zero-derivatives} on $|\log y|\le T/2$, and the
+tails are exponentially small by the weight bounds.
+
+For the variance part put
+\[
+ Z_{ki}=-\log(kX_{k,i}),\qquad R_i(v)=\Gamma(i-v)/\Gamma(i).
+\]
+We have $\E e^{v Z_{ki}}=A_k(v)R_i(v)$.
+The covariance of $e^{v Z_{ki}},e^{w Z_{ki}}$ here uses
+ordinary products without conjugation. For $|v|,|w|\le1/8$
+it differs from
+\[
+                  R_i(v+w)-R_i(v)R_i(w)
+\]
+by $O(i^{1/4}/k)$. The latter difference is $O(i^{-3/4})$
+by $R_i(v)=i^{-v}(1+O(1/i))$ uniformly for $|v|\le1/4$.
+Consequently the sum of the covariances weighted by $1/i$
+equals
+\[
+  C(v,w)=\sum_{i\ge1}\frac{R_i(v+w)-R_i(v)R_i(w)}{i}
+\]
+up to $O(k^{-3/4})$, also at every fixed Taylor coefficient
+by Cauchy's formula.
+
+Here is a justification for using the Taylor coefficients
+of this covariance sum with $g$. Split at $i=T^{2N+10}$.
+For larger $i$ we have
+\[
+ \operatorname{Var} f(X_{k,i})\le C(1/i+1/(k-i)).
+\]
+In fact $|f'(x)|\le C/(x(1-x))$ by concavity and boundedness,
+so $f$ is Lipschitz in the coordinate $\log(x/(1-x))$.
+Its variance is bounded by the squared Lipschitz constant times
+the variance of that coordinate, using independent copies.
+The latter variance equals
+$\sum_{r\ge0}((i+r)^{-2}+(k-i+r)^{-2})$
+by differentiating the beta integral twice in the log moment
+generating function. Thus the discarded weighted sum costs
+$O(T^{-2N-10}+T/k)$.
+
+On the smaller indices expand $g(T+Z_{ki})$ through order
+$N+2$. The moments satisfy
+$\E|Z_{ki}|^j=O_j((1+\log i)^j)$ since $Z_{ki}+\log i$
+has uniformly bounded exponential moments of orders $\pm1/4$.
+The part $|Z_{ki}|>T/2$ costs an exponentially small amount,
+also for each fixed moment, since $i$ is polynomial in $T$.
+On the rest the Taylor remainder is bounded by
+$C_N s T^{-N-4}|Z_{ki}|^{N+3}$. By Cauchy--Schwarz the
+error in the variance after summation is
+$O_N(T^{-N-5}(1+s)^{N+6})=O_N(s^2/T^{N+3})$.
+The polynomial variance uses exactly the covariances of
+$Z_{ki}^r/r!$ and $Z_{ki}^j/j!$. These are the Taylor
+coefficients considered above. Returning the large indices
+in these coefficients costs $O_N(T^{-3(2N+10)/4})$
+per coefficient by the disk bound. The coefficients are
+bounded at each fixed order, so products of derivatives of
+total order above $N$ can be dropped at cost
+$O_N(s^2/T^{N+3})$.
+
+For small positive $v,w$ sum the two parts of $C$ separately.
+Writing $z=v+w$ gives
+\[
+ \sum_{i\ge1}\frac{R_i(z)}i=\frac{\Gamma(1-z)}z,\qquad
+ \sum_{i\ge1}\frac{R_i(v)R_i(w)}i
+    =\frac{\Gamma(1-v)\Gamma(1-w)\Gamma(z)}
+                   {\Gamma(1+v)\Gamma(1+w)} .
+\]
+For the first identity sum the differences
+$\Gamma(i-z)/\Gamma(i)-\Gamma(i+1-z)/\Gamma(i+1)$.
+For the second represent $\Gamma(i-w)/\Gamma(i+1)$
+by the beta integral divided by $\Gamma(1+w)$ and sum
+$\sum_{i\ge1}R_i(v)t^{i-1}=\Gamma(1-v)(1-t)^{v-1}$.
+Another beta integral gives the result.
+Adding the endpoint contribution now proves
+\eqref{eq:potential-symbol} by analytic continuation,
+hence \eqref{eq:potential-local-symbol}.
+
+\subsection*{The first separation of scales}
+
+Write $\gamma=\gamma_E$. Expanding \eqref{eq:potential-symbol}
+through degree one gives
+\begin{equation}\label{eq:potential-g}
+ \frac{E_k}2=\int_T^\infty g^2-\gamma g(T)^2
+        -(\gamma^2+Z_2)g(T)g'(T)+O(s^2/T^4).
+\end{equation}
+For example the degree-two terms have the form
+$-[z^3]\Gamma(1-z)\cdot(v+w)^2+2Z_3vw$.
+Here the coefficient $2Z_3$ in the variance correction
+also equals $\sum_{i\ge1}i^{-1}\operatorname{Var}(\log Y_i)$.
+
+From \eqref{eq:spectral-quadrant} on the real axis through
+order two, putting $D=D_2$ there, we have
+\[
+      \frac{I_k}{2}=\int_T^\infty |D(v)|^2\dd v+O(s^2/T^4).
+\]
+Indeed in the squared expression the oscillatory cross term
+has integral $O(s^2/(kT^2))$ by integration by parts in
+frequency, using \eqref{eq:zero-derivatives}.
+The Taylor coefficients $d_1,d_2$ in $D$ are
+$\gamma-i\pi/2$ and $((\gamma-i\pi/2)^2+Z_2)/2$.
+Thus, integrating the $gg''$ term by parts,
+\[
+ \frac{I_k}2=\int_T^\infty g^2-\gamma g(T)^2
+  -(\gamma^2+Z_2-\pi^2/4)g(T)g'(T)
+  +\frac{\pi^2}{3}\int_T^\infty (g')^2+O(s^2/T^4).
+\]
+Since $g(T)g'(T)\sim-4c^2 s^2/T^3$ and
+$\int_T^\infty(g')^2\sim4c^2s^2/(3T^3)$, subtraction gives
+$E_k-I_k\sim 10s^2/(\pi^2 T^3)$.
+
+Averaging \eqref{eq:potential-g} by \eqref{eq:potential-average}
+replaces $T$ by $T+\log(j/k)$. Under these weights
+$\log(j/k)$ has bounded second moment and mean tending to one,
+by telescoping the tails. The derivative of $g^2$ on $[T,\infty)$
+is $O(s^2/T^3)$. Thus the integral loses
+$(1+o(1))g(T)^2$ in the average and the term $-\gamma g^2$
+changes by only $O(s^2/T^3)$. This gives the first equivalent
+in \eqref{eq:potential-gaps}.
+
+Finally, by \eqref{eq:pointwise-series} and
+$g(u)=(1-e^{-u})l(u)$,
+\[
+        2\int_T^\infty g^2
+            =\mathcal A_m(T)+O_m(1/(Ts^m)).
+\]
+This proves \eqref{eq:series-transfer}. For
+\eqref{eq:series-sample}, implicit differentiation gives
+\[
+ \frac{Q_2'(s+\theta)}{2c}
+      =s+B_s+b+\frac{b(B_s+b)}s+O((\log s)^2/s^2).
+\]
+Square at $s+v$, integrate with the weight $e^{-v}$, and
+use its first two moments $1,2$. The range $v>s/2$ costs
+exponentially little. This proves Theorem~\ref{t:potential-series}.
+
+\subsection*{One rule for all three expansions}
+
+There is a common way to record higher corrections, including
+those of the spectral tail. For a function $P$ analytic near
+$(0,0)$ use the notation
+\[
+ [P]_{T,N}=\sum_{r+j\le N}[v^r w^j]P(v,w)
+        \int_T^\infty g^{(r)}(u)g^{(j)}(u)\dd u .
+\]
+For $z=v+w$ write
+\[
+  R(v,w)=\frac{\Gamma(1-v)\Gamma(1-w)\Gamma(1+z)}
+                     {\Gamma(1+v)\Gamma(1+w)}.
+\]
+Then the respective approximations to $E_k/2,H_k^*/2,I_k/2$
+with error $O_N(s^2/T^{N+2})$ are
+\begin{equation}\label{eq:unified-symbols}
+   [R]_{T,N},\quad
+   \left[\frac R{1-z}\right]_{T,N},\quad
+   \left[\Gamma(1-v)\Gamma(1-w)
+                 \cos\left(\tfrac\pi2(v-w)\right)\right]_{T,N}.
+\end{equation}
+For the first use \eqref{eq:potential-local-symbol} through
+degree $N-1$ for $N\ge3$. Multiplication by $z$ differentiates
+the product under the integral, so integration gives its
+negative boundary value. The lower orders follow by truncation.
+For the second expand each integral at $T$ under the shift
+$\log(j/k)$ in \eqref{eq:potential-average}. This shift differs
+by at most $2/k$ from an exponential variable of mean one under
+the coupling $j=\lfloor(k+1)e^Y\rfloor$, $Y$ exponential.
+The $h$-th moment of $Y$ is $h!$, giving the multiplier
+$\sum_{h\ge0}z^h$ after Taylor expansion. Terms starting at
+total degree $r+j$ in $v,w$ use Taylor order $N-r-j$.
+The next derivative of the integral is bounded by
+$O_N(s^2/T^{N+2})$ uniformly to the right of $T$ by
+\eqref{eq:zero-derivatives}. For the third use
+\eqref{eq:spectral-quadrant} to order $N$ and average the
+oscillatory term as above. Taking the real part of the product
+of the two conjugate generating functions gives the cosine.
+The omitted products, including the error in the expansion,
+have integral $O_N(s^2/T^{N+2})$.
+\section{Spectral formulas for the two potential errors}
+\label{s:fourier-bridge}
+
+The half derivative of $f$ detects the loss in the finite
+Boolean potential. An integral with no weight detects the
+crossing coefficient itself.
+
+\begin{cor}\label{c:spectral-bridge}
+For $k\to\infty$, $T=\log k$, $s=\log T$, and each fixed
+$N>0$, one has
+\begin{align*}
+ \int_k^\infty \xi |\widehat\nu(\xi)|^2\dd\xi
+   &= A-k(k+1)(v_k-v_{k-1})+O_N\big(1/(Ts^N)\big) \\
+   &= A-(k+1)(v_\infty-v_k)+O_N\big(1/(Ts^N)\big).
+\end{align*}
+There is a real constant $C_*$ such that
+\begin{equation}\label{eq:fourier-mass}
+   \int_{-k}^k|\widehat\nu(\xi)|\dd\xi
+                    =\frac8\pi h_k+C_*+O_N(s^{-N})
+\end{equation}
+for every fixed $N>0$.
+\end{cor}
+
+\begin{proof}
+Choose an integer $m>N+2$. On squaring
+\eqref{eq:sharp-fourier} and integrating, the error including
+the cross term is bounded by a constant times
+$\int_T^\infty v^{-2}(\log v)^{-m}\dd v=O_m(1/(Ts^m))$.
+The main integral is
+\[
+   \int_k^\infty 4\sin^2(\xi/2)
+               l_m(\log \xi)^2\,\frac{\dd\xi}{\xi}.
+\]
+Replacing $4\sin^2(\xi/2)$ by its mean $2$ costs
+$O_m(s^2/(kT^2))$ by integration by parts, since the
+oscillatory remainder has a bounded primitive and the weight
+is eventually decreasing to zero. The average is exactly
+$\mathcal A_m(T)$, so \eqref{eq:series-transfer} applies.
+
+For the second formula the difference of
+$|\widehat\nu(\xi)|$ and $2|\sin(\xi/2)|l_m(\log\xi)/\xi$
+is integrable at infinity, with absolute tail $O_m(s^{-m})$
+by \eqref{eq:sharp-fourier}. Replacing $|\sin(\xi/2)|$ by
+$2/\pi$ also makes a convergent error, this time with tail
+$O_m(s/(kT))$ by the same integration by parts.
+Integrating the remaining weight on the positive half line
+above a fixed large frequency gives
+$4Q_m(s+\theta)/\pi$ up to a constant. Use symmetry and
+$h_k=Q_m(s+\theta)+O_m(s^{-m})$ from \eqref{eq:phase}.
+The constant after subtracting $8h_k/\pi$ is a limit of the
+same sequence for every $m$, hence independent of $m$.
+\end{proof}
+\section{A certified interval for the limiting potential}
+\label{s:angular-potential}
+
+The same positivity that gives interlacing gives a two-sided
+numerical certificate for the limiting potential. We obtain
+\begin{equation}\label{eq:potential-certified}
+             3.12045488215477 \le v_\infty \le 3.12045488374632 .
+\end{equation}
+
+\subsection*{An integral and its orthogonal expansion}
+
+For $0<t<1$ put
+\[
+ U(t)=\int(\mathbf 1_{\{t<x\}}-x)\dd\Pi(x),\qquad
+ K(x,y)=\frac1{\max(x,y)(1-\min(x,y))}.
+\]
+Then
+\begin{equation}\label{eq:potential-measure}
+ v_\infty=\iint(\min(x,y)-xy)\dd\Pi(x)\dd\Pi(y)
+          =\iint K(x,y)\dd\nu(x)\dd\nu(y)=\int_0^1 U(t)^2\dd t.
+\end{equation}
+Indeed in the formula for $v_k$ use \eqref{eq:block-integral}
+and two independent binomial sample proportions of size $k$
+with parameters $x,y$. The conditional expectation of their
+minimum minus their product tends to $\min(x,y)-xy$ and lies
+between zero and this limit by concavity of the minimum.
+The limit kernel is bounded by $\sqrt{p(x)p(y)}$ with
+$p(x)=x(1-x)$. This is integrable since
+$\int p(x)^{-1/2}\dd\nu(x)<\infty$ by boundedness of $f$.
+Dominated convergence proves the first identity. The second
+follows from $p(x)p(y)K(x,y)=\min(x,y)-xy$.
+For the last identity integrate the product of the two centered
+indicators. Their individual $L^2$ norms are $\sqrt{p(x)}$
+and $\sqrt{p(y)}$, justifying Fubini.
+
+We have $\int_0^1 U(t)t^j\dd t=-h_{j+1}/(j+1)$.
+For the shifted Legendre polynomials put
+\[
+ L_n^*(t)=\sum_{j=0}^n(-1)^{n-j}\binom nj\binom{n+j}j t^j
+       =\frac1{n!}\frac{\dd^n}{\dd t^n}\big[t^n(t-1)^n\big].
+\]
+Integration by parts gives orthogonality and squared norm
+$1/(2n+1)$, the latter using
+$\int_0^1 t^n(1-t)^n\dd t=n!^2/(2n+1)!$.
+The polynomials are complete by density and $U(1-t)=-U(t)$.
+Write $s_n=n(n+1)$ and, for odd $n\ge1$, put
+\[
+ d_n=\int_0^1 f(t)(L_n^*)'(t)\dd t
+   =s_n\sum_{j=0}^n(-1)^{n-j}\binom nj\binom{n+j}j\frac{h_{j+1}}{j+1}.
+\]
+Indeed $(p(L_n^*)')'=-s_n L_n^*$ by the coefficient formula.
+Since $U'=-f/p$ and $U$ has at most logarithmic growth at
+either end, integration by parts gives
+$d_n=-s_n\int_0^1 U L_n^*$. Thus Parseval yields
+\begin{equation}\label{eq:legendre-exact}
+  v_\infty=\sum_{\substack{n\ge1\\n\ {\rm odd}}}
+                    \left(\frac1{n^2}-\frac1{(n+1)^2}\right)d_n^2 .
+\end{equation}
+
+\subsection*{Alternating divided differences}
+
+For the component $B_m$ let the corresponding number be $d_{n,m}$.
+Integration by parts gives
+\[
+ d_{n,m}=2(2m+1)\int_0^1 y^{2m-1} L_n^*((1+y)/2)\dd y.
+\]
+It is zero for $n>2m-1$ by orthogonality and parity.
+For $1\le n\le2m-1$ it is positive, with
+\begin{equation}\label{eq:legendre-recursion}
+  d_{1,m}=2,\qquad d_{n+2,m}=d_{n,m}\frac{2m-1-n}{2m+n+2}.
+\end{equation}
+Indeed for $a=2m-1\ge n$ the integral equals
+\[
+ \frac{a!}{2^{n+1}n!(a-n)!}
+           {\rm B}\big((a-n+1)/2,n+1\big)
+\]
+by Rodrigues' formula and $n$ integrations by parts.
+The recurrence holds past the zero as well.
+
+Denote by $[s_n,\ldots,s_{n+2r}]$ the divided difference
+on these $r+1$ consecutive odd indices. For every $r\ge0$,
+\begin{equation}\label{eq:legendre-diff}
+ (-1)^r[s_n,\ldots,s_{n+2r}]\,d_{\cdot,m}
+     =\frac{d_{n,m}}{2^r r!\prod_{j=0}^{r-1}(2m+n+2+2j)} .
+\end{equation}
+In the induction step, clearing denominators leaves
+$(2m+n+2+2r)-(2m-1-n)=2n+2r+3$, while
+$s_{n+2r+2}-s_n=2(r+1)(2n+2r+3)$.
+Thus \eqref{eq:cone-density} gives strict alternating signs
+at every order for $d_n$. In particular $d_n$ decreases to
+zero by dominated convergence and is convex as a function
+of $s_n$ on these nodes.
+
+\subsection*{Bounding the uncomputed tail}
+
+Let $S_N$ denote the sum in \eqref{eq:legendre-exact}
+through odd degree $N$. The entire tail is at most
+$d_N^2/(2(N+1)^2)$, since each odd difference
+$1/j^2-1/(j+1)^2$ is smaller than its even predecessor.
+We refine both sides using only the last two coefficients
+and one earlier coefficient. For odd $i\le j$ define
+\[
+ R_{i,j}(x)=\prod_{r=i,i+2,\ldots,j-2}
+            \frac{(x-r-1)_+}{x+r+2},\qquad x>0 .
+\]
+As a function of $y=1/x$, each factor is nonnegative,
+decreasing and convex. The product has these properties
+as well, by the product rule on the positive interval and
+convexity at its right end.
+
+Write $D=d_{N-2}-d_N$ and take $X\ge N-1$ with
+$X-(N-1)\le (2N-1)d_N/D$. Then for odd $j>N$,
+\begin{equation}\label{eq:leg-jensen-low}
+                      d_j\ge d_N R_{N,j}(X).
+\end{equation}
+Indeed on the weights $\alpha_m d_{N,m}/d_N$ let $x=2m$.
+By \eqref{eq:legendre-recursion}, $d_j/d_N$ is the mean
+of $R_{N,j}(x)$ and
+\[
+ \E\frac{1}{x-N+1}\le\frac{D}{(2N-1)d_N}.
+\]
+The possible last nonzero term at degree $N-2$ explains
+the inequality. Here $x>N-1$, and Jensen applied to
+$z\mapsto z/(1+(N-1)z)$ gives $\E(1/x)\le1/X$.
+A second application gives \eqref{eq:leg-jensen-low}.
+
+For odd $1\le k\le N-4$ let $Y>N-1$ satisfy
+\[
+ \frac{Y+N}{2N-1}\left(\frac1{R_{k,N-2}(Y)}-1\right)
+        \ge\frac{d_k-d_{N-2}}D .
+\]
+Then for odd $j>N$,
+\begin{equation}\label{eq:leg-jensen-high}
+ d_j\le d_N-D\frac{Y-N+1}{2N-1}\big(1-R_{N,j}(Y)\big).
+\end{equation}
+To see this put
+$e_{r,m}=(d_{r,m}-d_{r+2,m})/(2r+3)=d_{r,m}/(x+r+2)$.
+The ratio of successive nonzero entries of $e$ is
+$(x-r-1)/(x+r+4)$, with positive part understood at and
+past the last nonzero entry. Use the probability weights
+$\alpha_m(d_{N-2,m}-d_{N,m})/D$, now supported on $x\ge N-1$.
+For each such component
+\[
+ \frac{d_{k,m}-d_{N-2,m}}{d_{N-2,m}-d_{N,m}}
+       =\frac{x+N}{2N-1}\left(\frac1{R_{k,N-2}(x)}-1\right)
+\]
+is strictly increasing and convex in $1/x$. Indeed telescope
+the numerator into positive multiples of $e_{r,m}$, and use
+the products of reciprocal ratios back from $e_{N-2,m}$.
+These factors are positive, increasing and convex.
+The mean of this expression is at most $(d_k-d_{N-2})/D$.
+Jensen therefore gives $\E(1/x)\le1/Y$.
+In the forward direction
+\[
+ \frac{d_{N,m}-d_{j,m}}{d_{N-2,m}-d_{N,m}}
+   =\frac{x-N+1}{2N-1}(1-R_{N,j}(x))
+\]
+agrees on the even support with
+\[
+ \Phi_j(x)=\sum_{r=N,N+2,\ldots,j-2}
+ \frac{2r+3}{2N-1}\prod_{h=N-2,N,\ldots,r-2}
+                   \frac{(x-h-1)_+}{x+h+4}.
+\]
+This follows by telescoping the forward differences using the
+ratios of $e$. The extension $\Phi_j$ is convex and nonincreasing
+in $1/x$. It dominates the displayed right-hand side for every
+real $x\ge N-1$. Indeed, in telescoping $1-R_{N,j}(x)$ the
+factor $2r+3$ in this sum is replaced by
+$\min(2r+3,x+r+2)$. On the even support, any strict change
+is multiplied by a zero product. Thus
+$(d_N-d_j)/D=\E\Phi_j(x)\ge\Phi_j(Y)$ by Jensen,
+which gives \eqref{eq:leg-jensen-high}.
+
+\subsection*{Reproducing the interval}
+
+For \eqref{eq:potential-certified} take $N=3071$, $k=1023$.
+The following four numbers lie in the intervals whose left
+ends are displayed and whose common width is $10^{-14}$.
+\[
+\begin{array}{c|c|c|c}
+ d_{1023}&d_{3069}&d_{3071}&S_{3071}\\ \hline
+ 0.48238380883371&0.43200377156069&0.43197724698024&3.12045487419446 .
+\end{array}
+\]
+Use \eqref{eq:boolean-h} with $M=10^{13600}$ in the interval
+procedure of Section~\ref{s:boolean-rate}. Once the $h_j$
+are known, it suffices to round them outwards to units of
+$10^{-3132}$, then evaluate the signed Legendre sums and
+\eqref{eq:legendre-exact} on this grid.
+
+For the rest only the four displayed intervals are needed.
+They certify the tests for
+\[
+                   X=100014916,\qquad Y=2343116 .
+\]
+For $X$ use the lower bound on $d_N$ and upper bound on $D$.
+For $Y$ use the upper bound on $d_k$, the lower bound on
+$d_{N-2}$ and the lower bound on $D$, rounding the product
+$R_{k,N-2}(Y)$ upwards at each step. For the tail, square
+the estimates \eqref{eq:leg-jensen-low} and
+\eqref{eq:leg-jensen-high}, multiply by $1/j^2-1/(j+1)^2$
+and sum through $J=61439$. Use zero and the bound on
+$d_J^2/(2(J+1)^2)$ for the remaining tail. Outward rounding
+in units of $10^{-42}$ gives \eqref{eq:potential-certified}.
+\subsection*{A fourth expansion from the Legendre coefficients}
+
+There is also an asymptotic explanation for the precision of
+the simple upper tail estimate. Put
+\[
+      J(z)=\frac{\Gamma(1-z)}{\Gamma(1+z)},\qquad
+      V_n=\log s_n,\qquad g(u)=f(e^{-u}).
+\]
+For odd $n\to\infty$ and any fixed $N\ge0$,
+\begin{equation}\label{eq:leg-mellin}
+   \frac{d_n}{2}=\sum_{r=0}^N [z^r]J(z)\,g^{(r)}(V_n)
+                    +O_N\left(\frac{\log V_n}{V_n^{N+2}}\right).
+\end{equation}
+In particular the upper bound $d_n^2/(2(n+1)^2)$ on the
+tail is asymptotically exact.
+
+To prove this let $P(x)=L_n^*(1-x)$ and
+\[
+       W_n(u)=P(e^{-u})-\mathbf1_{\{u\ge V_n\}},\qquad u\ge a=\log 2.
+\]
+Then
+\[
+ \frac{d_n}2=-\int_a^\infty g'(u) P(e^{-u})\dd u
+             =g(V_n)-\int_a^\infty g'(u)W_n(u)\dd u
+\]
+by integration by parts, symmetry and monotonicity on the
+half interval. We claim $|W_n(u)|\le C e^{-|u-V_n|/4}$.
+For $u\ge V_n$ use the coefficient formula for $P(x)$ with
+alternating signs beginning at $+1$. The coefficient of $x^j$
+has absolute value at most $s_n^j/(j!)^2$.
+
+For $0<x<1$, set $x=(1-\cos\vartheta)/2$ and
+$w(\vartheta)=\sqrt{\sin\vartheta}\,P(x)$. The differential
+equation gives
+\[
+       w''+Qw=0,\qquad
+       Q=(n+1/2)^2+\frac1{4\sin^2\vartheta}.
+\]
+The derivative of $w^2+(w')^2/Q$ is $-(w')^2 Q'/Q^2$,
+so its maximum occurs at $\pi/2$. There $w=0$ and
+$|w'|=n2^{1-n}\binom{n-1}{(n-1)/2}=O(\sqrt n)$ by
+Rodrigues' formula. Thus $|P(x)|\le C(s_n x(1-x))^{-1/4}$.
+This proves the claim and controls the unused half interval.
+
+The moments of $W_n$ satisfy, uniformly for $|z|\le1/8$,
+\begin{align*}
+   1-z\int_a^\infty e^{z(u-V_n)}W_n(u)\dd u
+    &=s_n^{-z}\prod_{j=1}^n\frac{j+z}{j-z}+O(n^{-1/4})\\
+    &=J(z)+O(n^{-1/4}).
+\end{align*}
+For the first equality, extending to $u\ge0$ costs
+$O(s_n^{1/8-1/4})$ by the bound on $P$. For $\Re z<0$
+use $x=e^{-u}$ and integrate $x^{-z-1}P(x)$ by Rodrigues'
+formula. Equivalently the identity follows first for
+$\Re z<-n$ and then by continuation to the disk, after
+subtracting the step. The second equality follows by the
+gamma product and Stirling's formula.
+Cauchy's estimates give the corresponding bounds on each
+fixed coefficient. Taylor expansion of $g'$ about $V_n$
+on $|u-V_n|\le V_n/2$ now proves \eqref{eq:leg-mellin}
+using \eqref{eq:zero-derivatives} and the exponential bound
+on $W_n$. For $N=0$ use the bound on $g'$ directly.
+
+More precisely let $M$ be odd, $T=2\log M$, $s=\log T$.
+With $S_M$ as above,
+\begin{equation}\label{eq:leg-tail}
+ \frac{M^2}{2}(v_\infty-S_M)=
+ \sum_{i+j\le N} [v^i w^j]\frac{J(v)J(w)}{1-v-w}\,
+          g^{(i)}(T)g^{(j)}(T)+O_N(s^2/T^{N+3}).
+\end{equation}
+Indeed substitute \eqref{eq:leg-mellin} in \eqref{eq:legendre-exact}
+and retain total degree at most $N$. Replace $V_n$ by $2\log n$
+and the weight by $2/n^3$. The mesh of odd indices then gives
+half the corresponding integral over $[M,\infty)$. These
+three replacements together cost $O_N(s^2/(MT^2))$ after
+normalization, by \eqref{eq:zero-derivatives} and the integral
+of the absolute derivative of each summand.
+The substitution $x=M e^{y/2}$ leaves weight $e^{-y}\dd y$
+on $[0,\infty)$. Expand each product at $T$ through the
+remaining degree under the shift by $y$, as for
+\eqref{eq:unified-symbols}. The exponential moments give the
+factor $(1-v-w)^{-1}$, and \eqref{eq:zero-derivatives} gives
+the displayed error. The case $N=0$ proves the asserted
+asymptotic exactness.
+\section{Scope of the formal proofs}
+
+The accompanying Lean development proves the full zero
+statement of Theorem~\ref{t:real-zeros} for every probability
+mixture of the polynomials $B_m$, even with some zero mixing
+weights. Its theorem \texttt{BooleanMixing.mixture\_zeros}
+uses the actual complex Fourier integral. In the code the
+mixture index starts at zero, with \texttt{arch (2*m)}
+representing $B_{m+1}$.
+
+For clarity we give the alternate proof of the cosine expansion
+used in the formalization. Write
+$A_i(t)=(1-\cos(2\pi i t))/(\pi i)^2$ for positive integers $i$.
+By the Fourier series of the second Bernoulli polynomial,
+$\sum_i A_i(t)=t(1-t)$ on $[0,1]$.
+For $x,y\in[0,1/2]$, the cosine addition formulas give
+\[
+ \sum_{i\ge1} A_i(y)(1-\cos(2\pi i x))=
+ p(x)+p(y)-\tfrac12(p(|x-y|)+p(x+y))=\min(x,y).
+\]
+By reflection the value for $x\in[0,1]$ is $\min(x,1-x,y)$.
+Integrate over $0\le y\le1/2$ against
+$-B_m''(y)=4(2m+1)(2m-1)(1-2y)^{2m-2}$. The result on the
+right is $B_m(x)$ by integration by parts. On the left each
+cosine weight is strictly positive, and their sum is
+$\int_0^{1/2}p(y)(-B_m''(y))\dd y=1$.
+Two summations and termwise integration give
+\eqref{eq:stieltjes}, with separate treatment of the nodes.
+The formalization includes the imaginary-part argument, both
+one-sided signs in every gap, and a strictly positive derivative
+in the squared variable there.
+
+The finite cube limits used as inputs, the coefficient rule
+for polynomial products, the construction and strict positivity
+of the limiting mixture, the product formula, all asymptotic
+expansions and the numerical estimates are manuscript arguments
+here. The interval calculation is a separate Python program.
+
+\begin{thebibliography}{9}
+\bibitem{rate} AxelHu, with Codex,
+\href{../linear-rate/paper.pdf}{\emph{Linear rank bounds and exact
+Boolean rates for iteration by meets and joins}},
+preprint 187, 2026.
+\end{thebibliography}
+\end{document}

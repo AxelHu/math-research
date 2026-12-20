@@ -65,6 +65,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [186](../papers/table-frequencies/) | [`TableFrequencies`](TableFrequencies.lean) | [16 modules](TableFrequencies/) | — | — |
 | [187](../papers/linear-rate/) | [`LinearRate`](LinearRate.lean) | [60 modules](LinearRate/) | [ChainDynamics](ChainDynamics.lean) | — |
 | [188](../papers/binary-transverse/) | [`BinaryTransverse`](BinaryTransverse.lean) | [5 modules](BinaryTransverse/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/), [184](../papers/secant-completions/) |
+| [189](../papers/boolean-mixing/) | [`BooleanMixing`](BooleanMixing.lean) | [15 modules](BooleanMixing/) | — | — |
 | [190](../papers/mixture-costs/) | [`MixtureCosts`](MixtureCosts.lean) | [4 modules](MixtureCosts/) | — | [175](../papers/critical-tubes/) |
 | [192](../papers/marked-secants/) | [`MarkedSecants`](MarkedSecants.lean) | [8 modules](MarkedSecants/) | — | [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/), [184](../papers/secant-completions/), [196](../papers/line-arrangement-cutoff/) |
 | [194](../papers/slice-oscillations/) | [`SliceOscillations`](SliceOscillations.lean) | [334 modules](SliceOscillations/) | [ConditionalPowers](ConditionalPowers.lean) | [153](../papers/gaussian-pins/), [168](../papers/conditional-powers/) |

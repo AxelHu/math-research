@@ -105,6 +105,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 183 | [One probability law for all Rényi orders and the geometry of flat observations](entropy-incidence/) | [PDF](entropy-incidence/paper.pdf) · [TeX](entropy-incidence/paper.tex) · [Lean](../formal/EntropyIncidence.lean) |
 | 186 | [Frequencies and sharp multiplicities of optimal tables](table-frequencies/) | [PDF](table-frequencies/paper.pdf) · [TeX](table-frequencies/paper.tex) · [Lean](../formal/TableFrequencies.lean) |
 | 187 | [Linear rank bounds and exact Boolean rates for iteration by meets and joins](linear-rate/) | [PDF](linear-rate/paper.pdf) · [TeX](linear-rate/paper.tex) · [Lean](../formal/LinearRate.lean) |
+| 189 | [The Boolean mixing law, its real zeros and its asymptotic expansions](boolean-mixing/) | [PDF](boolean-mixing/paper.pdf) · [TeX](boolean-mixing/paper.tex) · [Lean](../formal/BooleanMixing.lean) |
 | 224 | [Fast returns force rational atoms for circle multipliers](return-entropy/) | [PDF](return-entropy/paper.pdf) · [TeX](return-entropy/paper.tex) · [Lean](../formal/ReturnEntropy.lean) |
 | 230 | [When do rare tests add pairwise?](rare-levels/) | [PDF](rare-levels/paper.pdf) · [TeX](rare-levels/paper.tex) · [Lean](../formal/RareLevels.lean) |
 | 232 | [Entropy tangents and rare orbit segments near Haar measure](entropy-tangents/) | [PDF](entropy-tangents/paper.pdf) · [TeX](entropy-tangents/paper.tex) · [Lean](../formal/EntropyTangents.lean) |

@@ -1,0 +1,30 @@
+import BooleanMixing
+
+#check BooleanMixing.Spectrum.imaginary
+#check BooleanMixing.Spectrum.only_real
+#check BooleanMixing.Spectrum.gap_deriv
+#check BooleanMixing.Spectrum.root
+#check BooleanMixing.Spectrum.all_zeros
+#check BooleanMixing.Representation.simple
+#check BooleanMixing.Representation.zero_set
+#check BooleanMixing.green_tent
+#check BooleanMixing.bend_mass
+#check BooleanMixing.bend_tent
+#check BooleanMixing.cosWeight_pos
+#check BooleanMixing.cosWeight_mass
+#check BooleanMixing.arch_cosine
+#check BooleanMixing.fourier_node
+#check BooleanMixing.fourier_regular
+#check BooleanMixing.fourier_zeros
+#check BooleanMixing.mixedWeight_pos
+#check BooleanMixing.mixedWeight_mass
+#check BooleanMixing.mixture_cosine
+#check BooleanMixing.mixture_fourier
+#check BooleanMixing.mixture_zeros
+
+#print BooleanMixing.frequency
+#print BooleanMixing.arch
+#print BooleanMixing.mixture
+#print BooleanMixing.fourier
+#print BooleanMixing.mixedWeight
+#print BooleanMixing.Spectrum
