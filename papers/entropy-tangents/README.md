@@ -16,7 +16,7 @@ away from Haar concentrate at a common fixed point. Theorem 2 specifies
 the multiplier for these segments even when the original integers share
 prime factors. Theorem 4 gives an additive constant at coefficient one
 for phases in any closed set missing the common fixed points. The argument here leaves the uniform
-bounded remainder at extremal phases open.
+bounded remainder at extremal phases open. See [Preprint 236](../bounded-remainder/paper.pdf) for that bound.
 
 Theorems 1, 2 and 4 and the first bound in Corollary 3 are independent of
 Preprint 224. Only (7), which combines the estimates at the two ends,

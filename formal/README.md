@@ -85,3 +85,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [230](../papers/rare-levels/) | [`RareLevels`](RareLevels.lean) | [35 modules](RareLevels/) | [TwoIndicators](TwoIndicators.lean) | — |
 | [232](../papers/entropy-tangents/) | [`EntropyTangents`](EntropyTangents.lean) | [12 modules](EntropyTangents/) | — | — |
 | [234](../papers/no-single-window/) | [`NoSingleWindow`](NoSingleWindow.lean) | [9 modules](NoSingleWindow/) | — | — |
+| [236](../papers/bounded-remainder/) | [`BoundedRemainder`](BoundedRemainder.lean) | [16 modules](BoundedRemainder/) | [EntropyTangents](EntropyTangents.lean) | — |

@@ -1,0 +1,1178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A bounded remainder for entropy and Fourier coefficients of circle multipliers},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\I}{\mathcal I}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\kl}{\mathrm{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\emod}[1]{e_{#1}}
+\newcommand{\mass}[1]{\lVert #1\rVert}
+\newcommand{\law}{\mathcal L}
+\newcommand{\defi}[2]{D_{#1}(#2)}
+\newcommand{\push}[1]{(T_{#1})_*}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\pp}{p_0}
+\newcommand{\qq}{q_0}
+\newcommand{\fq}{\widehat\mu}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cross}{\mathsf I}
+\newcommand{\lawvar}{\mathop{\rm Law}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HHaar}{\lambda}
+\title{\vspace{-7mm}A bounded remainder for entropy and Fourier\\coefficients of circle multipliers}
+\author{AxelHu, with Codex\thanks{Codex contributed to the proof, writing,
+finite checks and Lean verification.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#236}}
+\begin{document}
+\maketitle\vspace{-7mm}
+
+\begin{abstract}
+Let two multiplicatively independent integers act on the circle.
+We prove that the entropy deficit of any jointly invariant probability
+at resolution $r$ is at least $|\widehat\mu(k)|\log(r/k)-O(1)$
+for every $1\le k\le r$. The remainder depends only on the two
+multipliers. Mixtures of Haar measure and equally spaced atoms
+show sharpness of the dependence on $k$ and on the Fourier coefficient.
+The proof separates two kinds of entropy loss by averaging over a
+square of orbit points. At a hypothetical sequence of large errors
+the local information at an intermediate scale must be nearly binary.
+A residue of each digit then transfers that information across the
+other multiplier, even when the two integers have common factors.
+\end{abstract}
+
+\section{Statement and outline}
+
+Write $\T=\R/\Z$, $T_bx=bx$, $e(x)=\exp(2\pi i x)$ and
+$\lambda$ for Haar probability. We write $\mu(f)=\int f\dd\mu$ and
+$\fq(k)=\mu(e(k\cdot))$. Use natural logarithms and let $H_r$
+be the entropy of the partition into $r$ equal half-open intervals
+starting at zero. Define $D_r(\mu)=\log r-H_r(\mu)$.
+
+\begin{theorem}\label{thm:main}
+Let $P,Q\ge2$ be integers with $\log P/\log Q$ irrational. There
+is a constant $C_{P,Q}$ such that every $T_P,T_Q$-invariant
+probability $\mu$ on $\T$ satisfies
+\begin{equation}\label{eq:main}
+ D_r(\mu)\ \ge\ |\fq(k)|\log(r/k)-C_{P,Q}
+ \qquad(r\ge2,\ 1\le k\le r,\ r,k\in\mathbb Z).
+\end{equation}
+\end{theorem}
+
+For example, the theorem bounds every Fourier coefficient with
+$k<r$ by $(D_r+C_{P,Q})/\log(r/k)$. It also gives
+\[
+ H_r(\mu)\le \log k+(1-|\fq(k)|)\log r+C_{P,Q}
+\]
+for all $k\ge1$. The coefficient of the logarithm in
+\eqref{eq:main} is sharp even with $k$ varying. For
+$(k,PQ)=1$, take
+$\mu=(1-a)\lambda+a\lambda_k$, where $\lambda_k$ is uniform on
+the $k$-division points. Then $\fq(k)=a$. At $r=kM$ the positions
+of the occupied cells give exactly
+\[
+ D_{kM}(\mu)
+   =\log M-H_M((1-a)\lambda+a\delta_0)
+   =a\log M-h_2(a)+o(1)
+\]
+as $M\to\infty$ for fixed $a\in[0,1]$, where $h_2$ is binary entropy.
+In particular $C_{P,Q}\ge\log2$.
+
+It suffices to prove the result at $k=1$. Indeed given the branch
+of $T_k$ and the cell of $kx$ in the grid of size $R=\lceil r/k\rceil$,
+the point $x$ has at most two possible $r$-cells. At $k<r$,
+\[
+ H_r(\mu)\le H_R((T_k)_*\mu)+\log k+\log2,\qquad
+ 0\le\log(kR/r)\le\log2 .
+\]
+The image is jointly invariant and its first coefficient is $\fq(k)$.
+The case $k=r$ follows from $D_r\ge0$.
+
+\paragraph{Background.}
+The rigidity input is the nonergodic positive entropy theorem of
+Rudolph and Johnson \cite{rudolph,johnson,blmv}. It asserts that
+a jointly invariant probability dominates $w\lambda$, where $w$ is
+its entropy for one multiplier divided by the logarithm of that
+multiplier. We use the form in \cite[Theorem 1.3]{blmv}.
+Related finite entropy and Fourier estimates appear in
+\cite{bj,bjreturn}. The two endpoint estimates in
+\cite{returns,tangents} permit an arbitrarily small loss in the
+slope, with a constant depending on that loss. Our proof bounds the
+remainder for the exact slope, uniformly even along phases approaching
+a common fixed point. We make no claim of an explicit value for the
+constant.
+
+\paragraph{Proof strategy.}
+At a scale where the excess over the proposed bound sets a record,
+the mutual information between consecutive words in two different
+bases is small. An orbit square separates the measure into two
+subprobabilities, one carrying a small displacement from zero and
+the other a small entropy deficit. On shorter scales a near equality
+must hold on each part. On the second part the rare segment theorem
+of \cite{tangents} forces all deficit onto words concentrated near
+zero. On the first part we transfer the high conditional entropy
+of a digit at points away from zero to high entropy of a whole word
+there. Consequently a single local information function is nearly
+zero or one on both parts. A second transfer, now of a whole word,
+makes those values stable on the large orbit square. Moving the
+values to its starting point contradicts the original separation.
+We begin with the elementary counting fact needed to handle long
+strings of digits near zero.
+
+\section{Marked orbit points}\label{sec:marks}
+
+We use $\|x\|$ for distance to zero in $\T$. Consider a two-sided
+array $z_{i,j}\in\T$, $i,j\in\Z$, with
+$z_{i+1,j}=a z_{i,j}$ and $z_{i,j+1}=b z_{i,j}$.
+
+\begin{lemma}\label{lem:marks}
+Let $a,b\ge2$ be multiplicatively independent integers.
+For every sufficiently small fixed $u>0$, mark points of the
+array with $\|z_{i,j}\|\ge u$. There are $c>0$ and
+$0<\alpha<1$, depending only on $a,b,u$, such that every
+axis-parallel square of integer radius $M\ge1$ centered at a
+mark contains at least $c M^{1+\alpha}$ marks.
+\end{lemma}
+
+\begin{proof}
+We adapt the grid argument of \cite{returns}.
+Put $A=a$ and replace $b$ by a power $B=b^r>A$ for which
+$v_\ell(B)\ge2v_\ell(A)$ at every common prime. We may pass to
+every $r$th row through the chosen center and convert radii back
+at a fixed cost. Write
+\[
+ g_*=(A,B),\quad U=A/g_*,\quad V=B/g_* .
+\]
+Then $(U,V)=(U,g_*)=1$, $g_*\mid V$ and $U<V$.
+For $\ell\mid V$ put $a_\ell=v_\ell(V)$ and $b_\ell=v_\ell(A)$.
+Take $u>0$ so small that
+\[
+ u(U+V)<1/4,\qquad
+ 2u(V^{b_\ell}+U^{b_\ell}A^{a_\ell})<1
+ \quad(\ell\mid V).
+\]
+
+\emph{Propagation.}
+In lattice coordinates $(x,y)$ use $t=x+y$ and $w=-y$.
+At a fixed time take representatives $r_i\in[-1/2,1/2)$ along
+the line with step $(1,-1)$, starting at a mark $r_0$. Then
+\[
+ k_i=V r_{i+1}-U r_i\ \in\Z .
+\]
+Indeed the two points have a common predecessor with multipliers
+$B$ and $A$, and $VA=UB$. If the three next-layer points
+$A r_i$, $i=-1,0,1$, were all unmarked, their nearest integers
+$n_i$ would satisfy $V n_{i+1}-U n_i\equiv0\bmod A$, since the
+left side differs from $A k_i$ by less than one. The first
+congruence modulo $U$ and the second modulo $g_*$ give
+$U\mid n_0$ and $g_*\mid n_0$. Thus $A\mid n_0$, contradicting
+$\|r_0\|\ge u$. We can follow a path of marks increasing $t$
+by one and changing $w$ by at most one at each step.
+
+\emph{A sparse layer.}
+Fix a large integer $m$ and an arbitrary positive integer $K$.
+Put $H=mK$ and $b_*=\lceil\log m\rceil$. Use any translated
+half-open grid of side $K$ in $(t,w)$. At a point of the path
+divide $i=-H,\ldots,-1$ into $m$ intervals of $K$ positions.
+If at least $b_*$ intervals contain a nonzero $k_i$, this time
+layer meets $\gg b_*$ occupied $w$-bands. Indeed such a $k_i$
+has a marked endpoint and each band sees only a bounded number
+of the intervals. In this case advance one step.
+
+Otherwise the trailing run of zeros is bounded in length since
+$|r_0|\ge u$ and $U/V<1$. Removing the fewer than $b_*$ occupied
+intervals leaves a run of at least $L=\lfloor H/(4b_*)\rfloor$
+zeros followed by some nonzero $k_i$, for $m$ sufficiently large.
+Consequently $|r_i|\le(U/V)^L/2$ and $0<|k_i|<V$.
+Let
+\[
+ y_j=r_{i+j}-(U/V)^j r_i\quad(j\ge1),\qquad
+ T=\lfloor c_1L\rfloor,\qquad
+ 0<c_1<\min\{1/4,\log(V/U)/(2\log A)\}.
+\]
+Then $V^j y_j\in\Z$, $y_1=k_i/V\notin\Z$ and
+$V y_{j+1}\equiv U y_j\bmod1$. For $0\le s<T$ and every $j\ge1$,
+the ideal value $A^s y_j$ differs from $A^s r_{i+j}$ by at most
+$A^T(U/V)^L/2<u$, uniformly for large $m$.
+
+\emph{Choosing the direction.}
+For each $\ell\mid V$ that ever appears in a reduced denominator
+of $y_j$, write $j_\ell$ for the first occurrence and
+$e_\ell\in[1,a_\ell]$ for its exponent there. From then on its
+exponent grows by $a_\ell$ at every step, since $(U,V)=1$.
+Thus in $A^s y_j$ the exponent is exactly
+\[
+ (a_\ell j-b_\ell s-c_\ell)_+,\qquad
+ c_\ell=a_\ell j_\ell-e_\ell\ge0 .
+\]
+Use just these primes in the lower envelope
+$L_*(s)=\min_\ell(b_\ell s+c_\ell)/a_\ell$.
+Some $j_\ell=1$, so $0\le L_*(s)\le1+C_2 s$ with
+$C_2=\max_{\ell\mid V} b_\ell/a_\ell$. On a subinterval of
+$[0,T-1]$ of length $\gg T$, a single line realizes the minimum.
+Take its step $(a',b')=(a_\ell,b_\ell)$ and consecutive integer
+samples $s=s_0+n a'$ in the subinterval. There are $\gg T$
+samples. For a positive integer $d$ follow
+\[
+ j(s)=\lfloor L_*(s)\rfloor+d,\qquad z_s=A^s y_{j(s)} .
+\]
+The denominator of $z_s$ is nontrivial since $j(s)>L_*(s)$,
+and divides $V^d$ since each exponent is at most $a_\ell d$.
+Also $j(s+a')=j(s)+b'$. Hence
+\[
+ \|z_s\|\ge V^{-d},\qquad
+ V^{b'}z_{s+a'}\equiv U^{b'}A^{a'}z_s\bmod1 .
+\]
+When both distances are below $2u$ the congruence becomes equality
+on small signed representatives. Its real multiplier
+$A^{a'+b'}B^{-b'}$ differs from one by multiplicative independence,
+also when $b'=0$. Thus in one direction or the other the magnitudes
+in any run of small samples grow geometrically from at least $V^{-d}$
+to at most $1/2$. In every $C_3d$ consecutive samples there is
+one at distance at least $2u$, giving an actual mark. One constant
+$C_3$ suffices for all the possible directions.
+
+\emph{Counting and iteration.}
+Take an integer $C_4>C_2+3$ and use distances
+$d=C_4 K,2C_4 K,\ldots$ up to $c_2 T$ with $c_2>0$ sufficiently
+small. Each ray gives $\gg T/d$ distinct occupied time bands by
+using alternate blocks of $C_3d$ samples. Distinct rays cannot meet
+the same grid cell, since within one time band the integer part of
+the envelope varies by at most $C_2K+1$. This gives
+$\gg(T/K)\log(T/K)\gg(T/K)\log m$ occupied cells. In this case
+advance $T$ steps along the original path.
+
+Continue until the path has advanced at least $H$ steps. If
+single steps account for at least $H/2$, each time band is counted
+at most $K$ times by them. Otherwise the time intervals of the
+long steps have total length at least $H/2$, and each time band
+meets at most two such intervals since $T\ge K$. In either case
+$\gg m\log m$ cells are occupied. All the exhibited marks lie
+within radius $O(H)$, since $j(s)=O(T+1)$.
+
+Choose one exhibited mark per cell, and keep the largest color
+class of the two cell indices modulo ten. The retained marks have
+pairwise distance greater than $2K$ in the original supremum metric.
+Writing $F(R)$ for the minimum count in radius $R$ at marked
+centers, we obtain $F(C_5mK)\ge c_5m\log m\,F(K)$ with a fixed
+integer $C_5$ and fixed $c_5>0$. Choose $m$ with
+$c_5\log m>C_5$. Iteration and monotonicity prove the assertion.
+\end{proof}
+
+\section{A record scale and two subprobabilities}\label{sec:split}
+
+\paragraph{Adjusting the multipliers.}
+Take reduced fractions
+\[
+ \frac ba=\min_{\ell\mid Q}\frac{v_\ell(P)}{v_\ell(Q)},\qquad
+ \frac dc=\min_{\ell\mid P}\frac{v_\ell(Q)}{v_\ell(P)},\qquad
+ p=P^a/Q^b,\quad q=Q^c/P^d ,
+\]
+where the minima are over primes. Independence gives $ac-bd>0$.
+The new multipliers are independent integers greater than one.
+At a prime attaining either minimum one new valuation is zero and
+the other strictly positive. Thus the largest divisors $\pp\mid p$
+and $\qq\mid q$ coprime to $q$ and $p$, respectively, are both
+greater than one. The measure remains invariant, for example
+$(T_p)_*\mu=(T_p)_*(T_{Q^b})_*\mu=(T_{P^a})_*\mu$. We work with
+the pair $p,q$ from now on. No invariance under $\pp$ or $\qq$
+is needed.
+
+\paragraph{Choosing a hypothetical counterexample.}
+It suffices to use $r=p^N$ since comparable grids have entropies
+differing by a bounded amount, by counting intersecting cells.
+Write
+\[
+ a=|\fq(1)|,\qquad G_n=a n\log p-D_{p^n}(\mu),\qquad G_0=0 .
+\]
+Suppose the excess $G_N$ is unbounded along a sequence. Replace
+each $N$ by an index of maximum excess up to that point. The
+sequence $G_n$ is concave, since the increments of word entropy
+of a stationary digit process are nonincreasing. Thus, writing
+$G=G_N$ before the next translation,
+\[
+ G\to\infty,\qquad
+ (n/N)G\le G_n\le G\quad(0\le n\le N),\qquad
+ b_*:=G/(N\log p)\to0 .
+\]
+The last assertion follows from the first bound in
+\cite[Corollary 3]{tangents} with arbitrarily small loss in the
+slope. By \cite[Theorem 4]{tangents}, any limiting phase of
+$\fq(1)$ must correspond to a common fixed point of $p,q$.
+Take a subsequence and translate this point to zero. Translation
+changes each grid entropy by at most $\log2$ and preserves joint
+invariance. In the translated sequence we therefore have
+\begin{equation}\label{eq:record}
+ (n/N)G-O(1)\le G_n\le G+O(1)
+ \quad(0\le n\le N),\qquad
+ \zeta:=\fq(1)/a\longrightarrow1.
+\end{equation}
+Put $f_\zeta(x)=\Re(\overline\zeta e(x))$ and $g(x)=1-\Re e(x)$.
+Thus $a=\mu(f_\zeta)$.
+
+\paragraph{Information on an event.}
+For a positive measure $\nu$ of mass $w\le1$ put
+\[
+ \HH_r(\nu)=w H_r(\nu/w)/\log r,\qquad
+ \DD_r(\nu)=w-\HH_r(\nu)
+\]
+with both zero at $w=0$. If $I_r(x)$ is the cell containing $x$,
+define
+\[
+ c_r(x)=\left(1+\frac{\log\mu(I_r(x))}{\log r}\right)_+ .
+\]
+Set this to zero on null cells. For every $0\le\nu\le\mu$,
+\begin{equation}\label{eq:info}
+ \DD_r(\nu)=\int c_r\dd\nu+O(1/\log r).
+\end{equation}
+In fact without truncation the discrepancy times $\log r$ is
+$w$ times the relative entropy of the cell law under $\nu/w$
+with respect to the cell law under $\mu$, at most $w\log(1/w)$.
+Truncation costs at most $1/e$ in the same units, by
+$-u\log u\le1/e$ applied to $u=r\mu(I)$ on small cells.
+It follows that comparable grids have
+$\|c_r-c_{r'}\|_{L^1(\mu)}=O(1/\log r)$, by applying
+\eqref{eq:info} on the positive and negative difference sets.
+
+For $u\log p+v\log q\le N\log p$ put
+\[
+ R=\lfloor p^u x\rfloor,\quad
+ Z=\lfloor q^v T_{p^u}x\rfloor,\quad
+ R'=\lfloor p^u T_{q^v}x\rfloor .
+\]
+Here and below we take the representative in $[0,1)$ before
+forming a label. For $x$ with law $\mu$,
+\begin{align}
+ \cross(R;Z)&=H_{p^u}(\mu)+H_{q^v}(\mu)-H_{p^u q^v}(\mu)
+              =O(G+1), \label{eq:mutual}\\
+ R'&\equiv q^v R+Z\pmod {p^u}. \label{eq:carry}
+\end{align}
+Indeed $(R,Z)$ encodes the single integer label in the product
+grid, and \eqref{eq:record} applies to each entropy after replacing
+the grid size by a comparable power of $p$. Given $Z$, the residues
+of $R,R'$ modulo $\pp^u$ correspond by a permutation. The two
+residues also have the same marginal law. Their mutual informations
+with $Z$ are therefore equal and bounded by \eqref{eq:mutual}.
+Conditioning on any binary label increases an average mutual
+information by at most $\log2$, by the chain rule.
+
+\paragraph{Averaging a square.}
+Let
+\[
+ \theta_x=N^{-2}\sum_{0\le i,j<N}\delta_{p^i q^j x},
+ \qquad W(x)=\theta_x(g).
+\]
+Choose a Lipschitz $A:[0,2]\to[0,1]$ equal to one on $[0,1/4]$
+and zero on $[1/2,2]$, and let $B=1-A$. Define
+\[
+ \nu_A=\int A(W(x))\,\theta_x\dd\mu(x),\qquad
+ \nu_B=\int B(W(x))\,\theta_x\dd\mu(x).
+\]
+Then $\nu_A+\nu_B=\mu$. For an auxiliary length $m_*\le N$
+with $m_* b_*\to\infty$, set
+\begin{equation}\label{eq:scale}
+ E=\nu_A(g)=\int A(W)W\dd\mu,\qquad
+ D=\DD_{p^{m_*}}(\nu_B),\qquad s=b_*+E+D .
+\end{equation}
+The choice of $m_*$ will be made in Section~\ref{sec:tight}.
+In particular $Ns\to\infty$ and $s$ is bounded.
+
+We have
+\begin{equation}\label{eq:tv}
+ \|(T_a)_*\nu-\nu\|_{\TV}=O(s/N)
+ \qquad(a=p,q,\ \nu=\nu_A,\nu_B).
+\end{equation}
+Here total variation controls the integral against any function
+bounded by one. To prove this, first note that
+$M=\mu\{1/8\le W\le5/8\}=O(s)$. The part weighted by $A$ is at
+most $8E$. Let $\sigma$ be the average of $\theta_x$ weighted
+by $B$ on this event and let $w_0$ be its mass. If $w_0>0$ then
+$\sigma/w_0$ has cosine mean at least $3/8$ and changes by
+$O(1/N)$ under either generator, by the boundary of the square.
+Thus its first $c m_*$ shifts by $p$ have cosine means at least
+$1/4$, for a sufficiently small fixed $c>0$. A fixed length $K$
+with cosine variation below $1/16$ in each $p^K$-cell makes all
+these block laws a fixed distance from uniform. Splitting into
+disjoint $K$-blocks gives $\DD_{p^{m_*}}(\sigma)\gg w_0$.
+Equation \eqref{eq:info} yields $w_0\ll D+1/m_*=O(s)$.
+
+Use the stationary two-sided extension with coordinates $x_{i,j}$.
+It exists by sampling the southwest corner of any finite rectangle
+with law $\mu$ and propagating. These finite laws are consistent
+by invariance. In the extension $\nu_A$ is the law at $(0,0)$
+weighted by
+\[
+ w_A(\mathbf x)=N^{-2}\sum_{0\le i,j<N} A(W(x_{-i,-j})).
+\]
+A one-step shift changes each $W$ by $O(1/N)$, and the change
+in $A$ is supported on the band just estimated. This proves
+\eqref{eq:tv}. The bound persists if from $\nu_B$ we subtract
+any average of squares of total mass $O(s)$, by the boundary
+estimate. We will also use $w_+$, obtained by replacing $A(W)$
+in $w_A$ by $\ind_{\{W<5/8\}}$. Its energy, the integral against
+$g(x_{0,0})$, is at most $E+2M=O(s)$. All translates of $w_A$
+through $o(N)$ steps in either direction are bounded pointwise by
+$w_+$. Finitely many intermediate enlargements between $1/2$ and
+$5/8$ are available as well.
+
+\paragraph{Shorter words.}
+For $\nu$ satisfying \eqref{eq:tv} and $1\le n\le m\le N$
+with $ns\to\infty$,
+\begin{equation}\label{eq:shorter}
+ \DD_{p^m}(\nu)=O(s)\quad\Longrightarrow\quad
+ \DD_{p^n}(\nu)=O(s).
+\end{equation}
+Split the word into $\lfloor m/n\rfloor$ full blocks and a remainder.
+Shifting changes the law by $O(s)$ in total variation, so the
+unnormalized entropy of each full block changes by $O(sn)+O(1)$.
+This follows by separating the common part of the laws and paying
+at most $\log 2$ for a mixture. The remaining block has nonnegative
+deficit. More generally, for two subprobabilities of equal mass at
+total variation distance $\Delta\le1/2$, the difference of their
+mass-weighted entropies on $r$ cells is at most
+\begin{equation}\label{eq:continuity}
+ C\big(\Delta\log r+\Delta\log(e/\Delta)\big).
+\end{equation}
+Use the same common part and the binary entropy of the choice.
+
+\section{The local estimate near Haar}\label{sec:haar}
+
+The next lemma adapts the argument of \cite{tangents} to measures
+whose failure of invariance is small in total variation. We include
+the changes in detail since the error must be small compared with
+$s$, which can tend to zero.
+
+\begin{lemma}\label{lem:haar}
+Let $0\le\nu\le\mu$ satisfy \eqref{eq:tv},
+$m=o(N)$, $ms\to\infty$ and $\DD_{p^m}(\nu)=O(s)$. Then
+\begin{equation}\label{eq:haar}
+                 |\nu(e)|\le \DD_{p^m}(\nu)+o(s).
+\end{equation}
+Suppose also
+\begin{equation}\label{eq:heq}
+ \Re\nu(e)=\DD_{p^m}(\nu)+o(s),\qquad
+ \DD_{p^m}(\nu)/s\to d>0 .
+\end{equation}
+For any fixed $0<\tau<1$ put
+\[
+ n_0=\lfloor\tau m\rfloor,\qquad
+ J=\lfloor (n_0-\sqrt m)\log p/\log q\rfloor,\qquad
+ \eta_x=J^{-1}\sum_{j<J}\delta_{q^j x}.
+\]
+Then
+\begin{equation}\label{eq:rare}
+ s^{-1}(\eta_\cdot)_*\nu\longrightarrow d\,\delta_{\delta_0}
+ \quad\text{vaguely on }\mP(\T)\setminus\{\lambda\}.
+\end{equation}
+Here $\mP(\T)$ denotes the probability measures with their weak
+topology.
+\end{lemma}
+
+\begin{proof}
+Pass to a subsequence with $\DD_{p^m}(\nu)/s\to d\ge0$,
+and put $w=\nu(1)$, $K_n=n\log p\,\DD_{p^n}(\nu)$.
+We omit zero measures when taking a normalization. All estimates
+below are in mass-weighted units. We first prove
+\eqref{eq:haar} with $\tau=1/2$ and then use that conclusion to
+handle arbitrary $\tau$ in \eqref{eq:rare}.
+
+\emph{The entropy of a segment.}
+For $\tau=1/2$, splitting into two full blocks gives
+$2K_{n_0}\le K_m+o(sm)$. Indeed a shift of length $m$ has total
+variation cost $O(ms/N)=o(s)$ and the entropy change is $o(sm)$
+by the common part bound. Thus
+\begin{equation}\label{eq:budget}
+                  K_{n_0}\le(d+o(1))sJ\log q.
+\end{equation}
+For other $\tau$ after \eqref{eq:haar} is proved, use
+\eqref{eq:shorter}, \eqref{eq:haar} and \eqref{eq:heq} at length
+$m-n_0$ to get
+$K_{m-n_0}\ge(d+o(1))s(m-n_0)\log p$.
+Then $K_m\ge K_{n_0}+K_{m-n_0}-o(sm)$ gives
+\eqref{eq:budget} again.
+
+Let $\Pi_m=s^{-1}(\eta_\cdot)_*\nu$ off Haar. As in
+\cite[Lemma 5]{tangents}, these measures have bounded mass on
+each compact subset off Haar. Each vague subsequential limit $\Pi$
+is supported on $T_q$-invariant probabilities, is invariant under
+$\xi\mapsto(T_p)_*\xi$, and satisfies
+\[
+               \int(1-h_q(\xi)/\log q)\dd\Pi(\xi)\le d ,
+\]
+where $h_q$ is the measure entropy of $T_q$. To see the scaling,
+spread the mass in each $p^{n_0}$-cell uniformly. The change in
+the empirical measure in bounded Lipschitz distance is
+$O(p^{-\sqrt m})=o(s)$. In the finite-event entropy bound used
+in that lemma, multiply the probability inequality by $w$. The
+relative entropy cost becomes $K_{n_0}$ and the cost of a fixed
+finite partition divided by $sJ$ tends to zero. Thus the same
+Haar large deviation bound and \eqref{eq:budget} give the stated
+conclusions. The fixed $p$-shift costs $O(s/N)=o(s)$ in total
+variation. By \cite[Lemma 6]{tangents} there is a positive singular
+measure $\rho$ of mass at most $d$ invariant under $p,q$ with
+\begin{equation}\label{eq:bary}
+ \int \xi(e_h)\dd\Pi(\xi)=\rho(e_h),\qquad
+ \int |\xi(e_h)|\dd\Pi(\xi)\le \rho(1)\quad(h\ne0),
+\end{equation}
+where $e_h(x)=e(hx)$. That argument uses only the limiting
+invariance, entropy bound and Rudolph--Johnson theorem.
+
+\emph{A choice of conditioning length.}
+For fixed depth $D_0$ take $R=\lfloor p^{D_0}x\rfloor$ and
+$B_n=\lfloor p^n T_{p^{D_0}}x\rfloor$. Under $\nu/w$ write
+$\pi_{B_n}$ for the conditional law of $R$. Its expected relative
+entropy from uniform on $p^{D_0}$ labels, multiplied by $w$, is
+\begin{equation}\label{eq:cost}
+ K_{n+D_0}-K_n((T_{p^{D_0}})_*\nu)
+                 =K_{n+D_0}-K_n+o(s)
+\end{equation}
+uniformly for $n+D_0\le m$. This is the chain rule followed by
+\eqref{eq:continuity} with $\Delta=O_{D_0}(s/N)$, since
+$Ns\to\infty$ and $m=o(N)$. Fix $\tau<\rho_1<\rho_2<1$.
+Averaging over $\rho_1m\le n\le\rho_2m$ gives a choice of $n$
+with cost $\le C D_0s$, by telescoping and monotonicity of $K_n$.
+The constant is independent of $D_0$, which is fixed before
+passing to the limit.
+
+\emph{No first Fourier contribution escapes at Haar.}
+For clarity we record how the second moment argument of
+\cite[Sections 3--4]{tangents} applies. Fix a row count $b$, set
+$D_0=(q+2)b$, $M=p^{D_0}$ and write
+\[
+ F(x)=\frac1{bJ}\sum_{i<b,j<J} e(p^i q^j x),\qquad
+ V(y)=\frac1M\sum_{r<M}|F((y+r)/M)|^2 .
+\]
+The separation and digit estimates
+\cite[Lemmas 7--8]{tangents} give
+\begin{equation}\label{eq:moment}
+ \int V(T_Mx)\dd\nu(x)
+      \ll \frac{1}{bJ}+\frac{s}{b^2}+o_b(s).
+\end{equation}
+Indeed orthogonality leaves in each row sums of squares over
+classes of size at most $1+\lfloor J/b\rfloor$. The digit estimate
+for that row, in mass-weighted units, costs
+$4wJ+16(1+\lfloor J/b\rfloor)(K_m+O(1))+O_q(1)$.
+The grid comparison uses $q^J<p^m$. Replacing $\nu$ by
+$(T_{p^i})_*\nu$ in the normalized row costs $O_b(s/N)$ since
+the integrand after division by $J^2$ is bounded. Summing and
+dividing by $b^2$ gives \eqref{eq:moment} with a main constant
+independent of $b$.
+
+Choose a Lipschitz function $\chi$ supported within distance
+$2\delta$ of $\lambda$ and equal to one within $\delta$, with
+$0\le\chi\le1$. Replace $T_Mx$ by $B_n/p^n$ retaining the branch
+$R$. The error for the cutoff and the second moment is
+$O_{b,\delta}(q^Jp^{-n})=o(s)$. The sum of $F$ over the branches
+is zero. Write $\psi(z)=z\log z-z+1$. The estimate
+$|z-1|\le2\sqrt{\psi(z)}+\psi(z)$ applied to
+$z=M\pi_{B_n}(r)$ and Cauchy--Schwarz bound the square-root term
+in $\int\chi(\eta_{T_Mx}) F(x)\dd\nu(x)$ by
+\[
+ O\big(\sqrt{bs}\sqrt{1/(bJ)+s/b^2}\big)+o_b(s)
+          =O(s/\sqrt b)+o_b(s).
+\]
+The other term is bounded by $Cbs$ times the supremum of $|F|$
+on the chosen fibers. For fixed $b$ this supremum tends to zero
+in upper limit as $m\to\infty$ then $\delta\downarrow0$. Otherwise
+one obtains a $T_q$-invariant empirical limit whose $T_M$-image
+is Haar, but on which the row average of characters is nonzero.
+Such a limit is absolutely continuous because $T_M$ maps null
+sets to null sets, hence is Haar by the Riemann--Lebesgue lemma.
+
+For the complementary cutoff, vague convergence and then
+\eqref{eq:bary} give the integral divided by $s$ tending to
+$\rho(e)$ as $\delta\downarrow0$, since $\rho$ is $T_p$-invariant.
+In this step $\eta_{T_Mx}=(T_M)_*\eta_x$ exactly. Finally
+$|\nu(F)-\nu(e)|=O((J+b)s/N)=o(s)$. Sending $b\to\infty$
+yields $\nu(e)/s\to\rho(e)$ on this subsequence, proving
+\eqref{eq:haar}.
+
+\emph{Equality.}
+Under \eqref{eq:heq}, $\rho=d\delta_0$. The layer argument
+of \cite[Section 6]{tangents} gives $\Pi$ supported on
+$\xi_u=(1-u)\lambda+u\delta_0$, $0<u\le1$, with
+$\int u\dd\Pi=d$. In fact each finite layer of positive mass
+has normalized barycenter a mixture of $\lambda,\delta_0$,
+and the $T_q$ averages of continuous functions in that mixture
+give the assertion for its constituents.
+
+Take $n_1=\lfloor\rho_1m\rfloor$. The bound \eqref{eq:haar}
+now proved gives $K_{n_1}\ge(d+o(1))s n_1\log p$. Averaging
+\eqref{eq:cost} with $D_0=1$ over $n_1\le n<m$ gives a
+conditioning length with cost at most $(d+o(1))s\log p$.
+Apply the two label estimates of \cite[Sections 6.1--6.3]{tangents}.
+For $0<\epsilon<1/4$ they yield
+\[
+ d\log p\ \ge\ (\log\pp)\Pi\{u>\epsilon\}
+             +\log(p/\pp)\int(u-2\epsilon)_+\dd\Pi .
+\]
+Here the first list consists of a single residue modulo $\pp$.
+At visits near zero the second list contains just the nearest
+branch. To check the approximation errors, replacing the current
+law by its $p$-image costs $O(s/N)$. In the forward and backward
+sliding-window estimates, each shift by $q^j$, $0\le j<J$,
+costs at most $O(Js/N)=o(s)$, and the estimates average these
+errors. Grid errors are $O(q^J p^{-n})$. Thus the event masses
+in those estimates are divided by $s$ with the same limiting
+bounds, including when $p/\pp>1$. Letting $\epsilon\downarrow0$
+gives mass at most $d$ since $\pp>1$. As $\int u\dd\Pi=d$,
+only $u=1$ is possible and \eqref{eq:rare} follows.
+\end{proof}
+
+\section{The local estimate at zero}\label{sec:zero}
+
+Here $m=o(N)$ and $ms\to\infty$. We use the marked point count
+and the finite addition argument from \cite{returns}. Localization
+matters because the full measure $\mu$ can have much greater energy
+than $\nu_A$.
+
+\begin{lemma}\label{lem:visible}
+Fix a sufficiently small threshold $u$ in Lemma~\ref{lem:marks}
+and let $b=p$ or $q$. At any initial shift of length $O(m)$,
+for $1\le t\le C m$ the following masses under $\nu_A$ satisfy
+\begin{align}
+ \Prob(\text{a mark during the first }t\text{ shifts by } b)
+       &\ll s t^{1-\alpha},\label{eq:hit}\\
+ \Prob(\text{a mark now and none in the next }t\text{ shifts})
+       &\ll s(t+1)^{-\alpha}.\label{eq:gap}
+\end{align}
+For the reverse entropy chain of a length-$m$ standard $b$-word,
+call a position visible if its suffix has at least $K$ digits
+and the first $K$ of them are neither all zero nor all $b-1$.
+The contribution of the invisible suffixes to the mass-weighted
+word entropy is at most
+\begin{equation}\label{eq:hidden}
+              \omega(K)s m+o(sm),\qquad \omega(K)\to0 .
+\end{equation}
+The limit in the error term is taken with $K$ fixed.
+\end{lemma}
+
+\begin{proof}
+An occurrence in \eqref{eq:hit} forces $\gg t^{1+\alpha}$ marks
+in a square of radius $O(t)$. Integrate the count with weight
+$w_A$ on the extension. Shift every summand to the origin using
+stationarity, dominate the translated weight by $w_+$ and use
+its $O(s)$ energy. Each summand has integral $O(s)$, proving
+\eqref{eq:hit}. The events in \eqref{eq:gap} shifted to $t$
+successive sites are disjoint. Enlarge the weight once, sum over
+these sites and use \eqref{eq:hit} for that enlarged weight,
+with one further enlargement. All shifts are $o(N)$.
+
+For \eqref{eq:hidden} take $u<\min(1/(4b),b^{-2})$ and
+$b^{-c_b}<u$ with $c_b$ fixed. For a suffix starting with a run
+of zeros predict the present digit as zero, and for a run of
+$b-1$ predict $b-1$. When the run has length at least $K\ge1$,
+a wrong prediction places the present point at distance at least
+$1/(2b)$ from zero. If the first $t-1$ suffix digits agree in
+this way, then after $i$ steps the distance is at most $b^{-(t-i)}$
+for $1\le i<t$. In particular there is no mark for
+$1\le i\le t-c_b$.
+
+At a fixed position group the suffixes according to the first
+place $j>K$ breaking the run. The mass of each group is $O(s)$.
+After $j-1$ steps the first two digits consist of zero followed
+by a nonzero digit or $b-1$ followed by a smaller digit. The
+distance is at least $b^{-2}$. By \eqref{eq:gap} the masses
+$\delta_j$ of wrong predictions satisfy
+$\sum_{j\ge t}\delta_j\ll st^{-\alpha}$. The conditional entropy
+contribution of the group is at most
+$\delta_j\log(C's/\delta_j)$ by recording whether there is an
+error and, if necessary, the true digit. By concavity the sum over
+$t\le j<2t$ is $O(st^{-\alpha}\log(2t))$. Summation over dyadic
+ranges gives the asserted vanishing coefficient.
+
+For suffixes with no break, sum the error masses over suffix
+lengths from $K$ to $m-1$. Equation \eqref{eq:gap} gives a total
+at most $B_0=C s m^{1-\alpha}$. The entropy cost is at most
+$B_0\log(C'm/B_0)=o(sm)$ since eventually $1/s\le m$.
+The last $K$ positions cost at most $K\log b$.
+\end{proof}
+
+We will use also
+\begin{equation}\label{eq:phase}
+ \int\|x\|\dd\nu_A(x)=O(s),\qquad
+ \nu_A(1-f_\zeta)\ge E-o(s).
+\end{equation}
+For the first estimate split by the first mark in the $b$-orbit.
+A first mark at time $j\le m$ has mass $O(s)$ by \eqref{eq:hit}
+at that site. The initial distance is $O(b^{-j})$, since prior to
+a mark the small representative grows by $b$ without a carry.
+The unmarked tail costs $O(b^{-m})$. The second estimate follows
+since the cosine term in the change is bounded below by
+$-(1-\Re\zeta)E$ and the sine term by $-O(|1-\zeta|s)$.
+
+\begin{lemma}\label{lem:atom}
+For $m=o(N)$, $ms\to\infty$ we have
+\begin{equation}\label{eq:atom}
+                      \HH_{p^m}(\nu_A)\le E+o(s).
+\end{equation}
+If $E/s\to e_0$ and $\HH_{p^m}(\nu_A)=E+o(s)$, then
+$\nu_A/s\to e_0\lambda$ vaguely on $\T\setminus\{0\}$.
+\end{lemma}
+
+\begin{proof}
+For any $C^2$ function $F\ge0$ on the circle with
+$F(0)=0$ and $\lambda(F)=1$, we prove
+\begin{equation}\label{eq:test}
+                 \HH_{p^m}(\nu_A)\le\nu_A(F)+o(s).
+\end{equation}
+Write $w=\nu_A(1)$. When $w=O(s)$, take a weak limit of
+$\nu_A/s$. The normalized entropy is bounded above in the limit
+by its Haar mass. Indeed split into fixed length blocks, use
+\eqref{eq:tv} over $m$ shifts and let the block length tend to
+infinity. At a grid endpoint there are at most two possible limiting
+labels, costing at most $\log2$ per block under the normalized law.
+Apply Rudolph--Johnson. This proves \eqref{eq:test} in this case.
+
+It remains to consider subsequences with $w/s\to\infty$.
+Put $t=s/w$, $\xi=\nu_A/w$, fix $\eta>0$ and let $Z$ be the sum
+on $\T$ of $k=\lfloor\eta/t\rfloor$ independent samples from $\xi$.
+For fixed $K$ the probability of visibility at any position is
+$O_K(t)$. Indeed the point after one further shift is at distance
+at least $p^{-K}$ from zero, and \eqref{eq:tv} controls the shifts.
+
+Encode the $m$ digits of each sample by its integer cell label and
+add modulo $p^m$. Reveal the sum from the least significant digit,
+giving additionally all individual suffixes at each step. The
+carry is then known. The conditional sum modulo $p$ of independent
+digits has entropy at least that of any summand, by conditioning
+on the others. Use only the disjoint events where exactly one
+suffix is visible. The sum of cell labels differs from the cell
+label of $Z$ by at most $k$ possible carries modulo $p^m$. Thus
+Lemma~\ref{lem:visible} gives
+\begin{equation}\label{eq:addition}
+ \begin{split}
+ H_{p^m}(\law(Z))+\log(k+2)
+ \ \ge\ &k(1-C_K t)^{k-1}\\
+        &{}\cdot[H_{p^m}(\xi)-\omega(K)tm-o(tm)] .
+ \end{split}
+\end{equation}
+Each generator changes the sum law in total variation by
+$O(kt/N)=O_\eta(1/N)$. The same fixed-block argument gives
+\[
+ \frac{H_{p^m}(\law(Z))}{m\log p}
+ \le \E F(Z)+o(1)
+ \le k\xi(F)+O_F(k^2t^2)+o(1).
+\]
+The second estimate uses \eqref{eq:phase} and
+$|F(x+y)-F(x)-F(y)|\le\|F''\|_\infty\|x\|\|y\|$.
+Divide \eqref{eq:addition} by $ktm\log p$ and use $kt\to\eta$,
+$tm\to\infty$. First let $N\to\infty$, then $\eta\downarrow0$,
+and finally $K\to\infty$. This proves \eqref{eq:test}.
+
+Taking $F=g$ gives \eqref{eq:atom}. At equality, for any real $C^2$
+test $\phi$ supported away from zero apply \eqref{eq:test} to
+$(g\pm c\phi)/(1\pm c\lambda(\phi))$ with $c>0$ sufficiently
+small. We obtain $\nu_A(\phi)/s\to e_0\lambda(\phi)$. Compact
+subsets off zero have bounded mass under $\nu_A/s$ by the energy
+bound, proving vague convergence.
+\end{proof}
+
+\section{Choosing a scale with equality at both ends}\label{sec:tight}
+
+For each fixed integer $L\ge2$ first take $m_*=\lfloor N/L\rfloor$
+in \eqref{eq:scale}. Set $m=\lfloor\sqrt{N/s}\rfloor$.
+Then $m=o(N)$, $ms\to\infty$ and eventually $m\le m_*$.
+By \eqref{eq:shorter}, Lemma~\ref{lem:haar} applies to $\nu_B$.
+Using \eqref{eq:info}, \eqref{eq:phase} and Lemma~\ref{lem:atom}
+we obtain
+\begin{equation}\label{eq:both}
+ \begin{split}
+ a-\DD_{p^m}(\mu)
+   ={}&\HH_{p^m}(\nu_A)-\nu_A(1-f_\zeta)\\
+     &{}+\nu_B(f_\zeta)-\DD_{p^m}(\nu_B)+O(1/m)
+       \ \le\ o(s).
+ \end{split}
+\end{equation}
+By \eqref{eq:record} the left side is at least $b_*-O(1/m)$,
+so $b_*=o(s)$ for every fixed $L$.
+
+We now take $L=L_N\to\infty$ sufficiently slowly and set
+\begin{equation}\label{eq:chosen}
+ m=m_*=\lfloor N/L\rfloor,\qquad l=\lfloor m\log p/\log q\rfloor,
+ \qquad Lb_*=o(s),\qquad L=o(G).
+\end{equation}
+Here $s$ always uses the indicated $m_*$ in \eqref{eq:scale}.
+This diagonal choice is possible by the preceding fixed-$L$
+conclusion. In particular $mb_*\to\infty$ and
+\begin{equation}\label{eq:smallmut}
+                           G=o(sm).
+\end{equation}
+Equation \eqref{eq:both} holds again. Each of the two differences
+on the right is bounded above by $o(s)$, so both attain equality
+up to $o(s)$. Since $|\nu_B(e)|=O(s)$ and $\zeta\to1$, we have
+\begin{equation}\label{eq:tight}
+ E=\HH_{p^m}(\nu_A)+o(s),\qquad
+ D=\DD_{p^m}(\nu_B)=\Re\nu_B(e)+o(s).
+\end{equation}
+The same normalized entropies on $q^l$-cells differ by $o(s)$.
+Pass to a subsequence with
+\[
+                       E/s\to e_0,\qquad D/s\to d,\qquad e_0+d=1 .
+\]
+In the remaining proof put $c=c_{p^m}$. The letter $c$ now
+denotes this information function.
+
+\section{Two values for the local information}\label{sec:two}
+
+We will show that
+\begin{equation}\label{eq:two}
+                   \int\min\{c,1-c\}\dd\mu=o(s).
+\end{equation}
+The two subprobabilities require different arguments.
+
+\subsection{Words carrying the deficit near Haar}
+
+If $d=0$ then $\int c\dd\nu_B=o(s)$ by \eqref{eq:info}.
+Otherwise fix $0<\epsilon<1/4$ and use
+Lemma~\ref{lem:haar} with $\tau=1-\epsilon$. Choose $K$ large
+enough that $2\log2/(K\log q)<\epsilon$. Let $U$ be an open
+arc about zero of length less than $\min(q^{-K},1/4)$ and put
+\[
+                   F=\{x:\eta_x(U)>1-\delta\}
+\]
+for small fixed $\delta>0$. The open and closed arc bounds in
+\eqref{eq:rare} give $\nu_B(F)=(d+o(1))s$.
+
+A length-$J$ word of a point of $F$ has a class of block starts
+modulo $K$ with at most $O(\delta J/K+1)$ exceptional blocks.
+All other full blocks of length $K$ in the class are either all
+zero or all $q-1$. Recording the offset, the exceptional positions
+and their digits, the choices of the two constant words and the
+two incomplete ends uses at most $2\epsilon J\log q$ nats for
+small enough $\delta$ and large $J$. This follows from the
+binomial entropy bound after fixing $K$. Each $q^J$-cell meets
+at most $p^m/q^J+2$ cells of the $p^m$ grid. Thus by
+\eqref{eq:info},
+\begin{equation}\label{eq:rareword}
+              \int_F(1-c)\dd\nu_B\le(3\epsilon d+o(1))s .
+\end{equation}
+The last grid comparison accounts for at most
+$(\epsilon d+o(1))s$ in these units. Since
+$\int c\dd\nu_B=(d+o(1))s$, the integral of $c$ outside $F$
+is at most $(3\epsilon d+o(1))s$ as well. Let $\epsilon\downarrow0$.
+This proves \eqref{eq:two} on $\nu_B$.
+
+\subsection{Visible entropy near zero}
+
+Write $\nu=\nu_A$. If $e_0=0$ then $\int(1-c)\dd\nu=o(s)$.
+Suppose $e_0>0$. Lemma~\ref{lem:atom} gives local convergence
+to $e_0\lambda$ after division by $s$ away from zero.
+For $0\le i<m$ set $\nu_i=(T_{p^i})_*\nu$. At $y$ with this
+law put
+\[
+          B_i(y)=\lfloor p^{m-i-1} T_p y\rfloor,\qquad
+          R_i(y)=\lfloor p y\rfloor .
+\]
+Write $h_i(y)$ for the entropy of $R_i$ given the value $B_i(y)$
+under $\nu_i$, divided by $\log p$. Use any probability vector
+on a suffix of mass zero. Thus $h_i$ is a function of the
+suffix with values in $[0,1]$. For the length-$l$ word in base
+$q$ use $k_j$ and $\nu'_j=(T_{q^j})_*\nu$ analogously.
+
+For fixed $0<\delta<1/4$ set $F_\delta=\{y:\|y\|\ge\delta\}$.
+We claim
+\begin{align}
+ \frac1m\sum_{i<m}\int_{F_\delta}(1-h_i)\dd\nu_i
+                    &=o(s),\label{eq:visible}\\
+ \frac1m\sum_{i<m}\int_{F_\delta^c} h_i\dd\nu_i
+                    &\le(2\delta e_0+o(1))s .\label{eq:invisible}
+\end{align}
+The corresponding statements hold in base $q$. To verify the
+first, fix $K$ in \eqref{eq:hidden}. Except in the last $K$
+positions the visible set is
+$U_K=\{T_p y\in[p^{-K},1-p^{-K})\}$. Its closure misses zero
+and its boundary has Haar mass zero. All $\nu_i$ differ from
+$\nu$ by $o(s)$ in total variation. Thus the mass of the visible
+set is at most $(e_0+o(1))s$, while the average entropy there is
+at least $(e_0-O(\omega(K))-o(1))s$ by \eqref{eq:tight}
+and \eqref{eq:hidden}. The Haar mass of $F_\delta\setminus U_K$
+tends to zero. Use vague convergence and then $K\to\infty$.
+The second assertion follows by subtracting from the total entropy.
+
+\subsection{Transporting the entropy of a residue}
+
+Let $a_i(y)$ be the entropy of $R_i\bmod\pp$ given the full
+suffix, divided by $\log\pp$. At every suffix, the digit entropy
+is between the entropy of the residue and that entropy plus
+$\log(p/\pp)$. Thus \eqref{eq:visible}--\eqref{eq:invisible}
+hold for $a_i$ with $2\delta e_0$ replaced by $2C_p\delta e_0$,
+where $C_p=\log p/\log\pp$.
+
+\begin{lemma}\label{lem:transport}
+With the preceding notation,
+\begin{equation}\label{eq:transport}
+ \sup_{0\le j<l}\frac1m\sum_{i<m}\int
+         |a_i(y)-a_i(T_{q^j}y)|^2\dd\nu(y)=o(s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First work in the ambient stationary probability $\mu$.
+Use $a_i^*$ for the functions defined using $\mu$ instead of
+$\nu_i$. Put
+\[
+ Z=\lfloor q^j T_{p^m}x\rfloor,\quad R=\lfloor p^m x\rfloor,
+ \quad y=T_{p^i}x,\quad y'=T_{q^j}y.
+\]
+Use primes for the suffix and digit of $y'$. With $n=m-i-1$,
+\[
+ B_i'=(q^j B_i+Z)\bmod p^n,\qquad
+ R_i'\equiv q^j R_i+\lfloor(q^j B_i+Z)/p^n\rfloor\pmod p .
+\]
+Consequently given $B_i,Z$ the two residues modulo $\pp$
+differ by a permutation of labels. The new suffix is determined
+by $B_i,Z$. Recovering the old suffix from $B_i',Z$ may be
+impossible.
+
+The loss of entropy on refining $B_i$ to $(B_i,Z)$ for the
+old residue is
+$\cross(R_i\bmod\pp;Z\mid B_i)\le\cross(R_i;Z\mid B_i)$.
+The loss on refining $B_i'$ to $(B_i,Z)$ for the new residue
+is the same. Indeed the mean entropies before refinement agree
+by stationarity and after refinement they agree at every atom.
+The reverse chain rule and \eqref{eq:mutual} give
+\begin{equation}\label{eq:reverse}
+             \sum_{i<m}\cross(R_i;Z\mid B_i)
+                   =\cross(R;Z)=O(G+1).
+\end{equation}
+
+On a fixed simplex, normalized entropy is Lipschitz in the
+vector of square roots, since $v^2\log v^2$ has bounded derivative
+on $[0,1]$. The sum of squared differences of square roots is at
+most relative entropy. Compare each side to its refined conditional
+distribution and use the two equal losses. By \eqref{eq:reverse}
+and \eqref{eq:smallmut},
+\[
+ \frac1m\sum_{i<m}\int
+       |a_i^*(y)-a_i^*(T_{q^j}y)|^2\dd\mu(y)
+                 \ll (G+1)/m=o(s)
+\]
+uniformly in $j<l$. The left side can decrease when $\mu$ is
+replaced by $\nu$.
+
+To return to $a_i$, let $w=\nu(1)$. The chain rule for relative
+entropy, with the digit projected to its residue after conditioning,
+gives
+\[
+ \sum_{i<m}\int|a_i-a_i^*|^2\dd\nu_i
+ \ll w\,\kl\big((\nu/w)_{p^m}\Vert\mu_{p^m}\big)
+ \le w\log(1/w)\le 1/e .
+\]
+Here subscripts on the measures denote cell laws. After division
+by $m$ the measure $\nu_i$ in each integral can be changed to
+$\nu$ or $(T_{q^j})_*\nu$ with total error
+$O((m+l)s/N)=o(s)$, since the functions are bounded. The
+triangle inequality proves \eqref{eq:transport}.
+\end{proof}
+
+\subsection{From one digit to a whole word}
+
+Put $F=F_\delta$. Restrict \eqref{eq:transport} to $F$ and use
+Cauchy--Schwarz with $\nu(F)=O(s)$ to obtain an $o(s)$ bound
+for the first absolute moment there. By \eqref{eq:visible} for
+$a_i$ and \eqref{eq:tv},
+\[
+        \frac1{ml}\sum_{i,j}\int_F(1-a_i(T_{q^j}y))\dd\nu(y)=o(s).
+\]
+On the part where $T_{q^j}y\notin F$, the contribution of
+$a_i(T_{q^j}y)$ is at most $(2C_p\delta e_0+o(1))s$ by
+\eqref{eq:invisible} for $a_i$ and \eqref{eq:tv}. Adding gives
+\[
+ \frac1l\sum_{j<l}\int_F\ind_{F^c}(T_{q^j}y)\dd\nu(y)
+                       \le(2C_p\delta e_0+o(1))s.
+\]
+Apply \eqref{eq:visible} in base $q$ to conclude
+\begin{equation}\label{eq:qentropy}
+ \frac1l\sum_{j<l}\int_F(1-k_j(T_{q^j}y))\dd\nu(y)
+                       \le(2C_p\delta e_0+o(1))s .
+\end{equation}
+
+Let $L_j(y)$ be the negative log probability of digit $j$ in
+the $q$-word given its suffix, divided by $\log q$. Then
+$L_j-k_j(T_{q^j}y)$ are martingale differences in the reverse
+order. Each second moment is bounded since $\sum u_i\log^2 u_i$
+is bounded on the fixed simplex. By orthogonality,
+\[
+ \left|\frac1l\sum_{j<l}\int_F
+        (L_j-k_j\circ T_{q^j})\dd\nu\right|
+               \ll \sqrt{s/l}=o(s).
+\]
+The sum of the $L_j$ is the negative log probability of the
+whole $q^l$-cell under $\nu/\nu(1)$ divided by $\log q$.
+Conditioning on $F$ changes its mass-weighted contribution by at
+most $\log2/\log q$. By \eqref{eq:qentropy}, \eqref{eq:info}
+and comparison of the $p^m$ and $q^l$ grids,
+\begin{equation}\label{eq:low}
+                  \int_F c\dd\nu\le(2C_p\delta e_0+o(1))s .
+\end{equation}
+Since $\nu(F)=((1-2\delta)e_0+o(1))s$ and
+$\int(1-c)\dd\nu=(e_0+o(1))s$, we get
+$\int_{F^c}(1-c)\dd\nu\le((2+2C_p)\delta e_0+o(1))s$.
+Letting $\delta\downarrow0$ proves \eqref{eq:two} on $\nu_A$,
+completing the proof of that formula.
+
+\section{Transport over the square and conclusion}
+
+\begin{lemma}\label{lem:stable}
+The function $c=c_{p^m}$ satisfies
+\begin{equation}\label{eq:stable}
+ \sup_{0\le i,j\le N}
+ \int |c(T_{p^i q^j}x)-c(x)|\dd\mu(x)=o(s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First fix $j$ with $m\log p+j\log q\le N\log p$.
+Take $u=m,v=j$ in \eqref{eq:mutual}--\eqref{eq:carry}.
+Consider
+\[
+ U=\{c(x)\le1/2\},\quad U'=\{c(T_{q^j}x)\le1/2\},\quad
+ V=U\setminus U',\qquad w=\mu(V).
+\]
+If $w>0$, using conditional entropy given the event $V$, we have
+\[
+ w H(R\mid V)\ge w m\log p-o(sm),\qquad
+ w H(R'\mid V)\le o(sm).
+\]
+These are \eqref{eq:info} and \eqref{eq:two} for $\mu|_V$
+and $(T_{q^j})_*(\mu|_V)\le\mu$, respectively. Now let
+$L=R\bmod\pp^m$ and $L'=R'\bmod\pp^m$. Each residue has at most
+$(p/\pp)^m$ lifts, so
+\[
+ w H(L\mid V)\ge w m\log\pp-o(sm),\qquad
+ w H(L'\mid V)\le o(sm).
+\]
+But given $Z$ the two residues are permutations of one another.
+By the binary conditioning bound following \eqref{eq:carry},
+the difference of the last two weighted entropies is at most
+$2\cross(R;Z)+2\log2=O(G+1)=o(sm)$ in absolute value.
+Hence $w=o(s)$ uniformly. By stationarity $\mu(U)=\mu(U')$,
+so the symmetric difference also has mass $o(s)$.
+Equation \eqref{eq:two} gives the required $L^1$ estimate for
+this shift.
+
+Split longer shifts into a bounded number of such shifts and
+use stationarity. Interchange $p,q$ and use $\qq>1$ and
+$\|c_{p^m}-c_{q^l}\|_1=O(1/m)=o(s)$ to obtain the estimate in
+the other direction. Combining the two proves \eqref{eq:stable}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Suppose $d>0$. On the event in \eqref{eq:rareword}, the
+$\nu_B$ mass is $(d+o(1))s$ and the integral of $1-c$ is at
+most $(3\epsilon d+o(1))s$. In the average defining $\nu_B$
+replace $c(T_{p^i q^j}x)$ by $c(x)$, using \eqref{eq:stable}.
+For fixed sufficiently small $\epsilon$, it follows that
+\[
+         V(x)=B(W(x))\ind_{\{c(x)>7/8\}}
+           \quad\text{satisfies}\quad \int V\dd\mu\ge ds/2 .
+\]
+Its mass $w_0$ is $O(s)$ by \eqref{eq:info}, \eqref{eq:tight}
+and \eqref{eq:stable}. Set $\sigma=\int V(x)\theta_x\dd\mu(x)$.
+Then $\Re\sigma(e)\le3w_0/4$ since $B(W)>0$ requires $W\ge1/4$.
+On the other hand $\DD_{p^m}(\sigma)\ge7w_0/8-o(s)$ by
+\eqref{eq:info} and \eqref{eq:stable}. Apply
+Lemma~\ref{lem:haar} to $\nu_B-\sigma$. It satisfies
+\eqref{eq:tv} by the square boundary bound, and its deficit is
+$\DD_{p^m}(\nu_B)-\DD_{p^m}(\sigma)+o(s)$ by \eqref{eq:info}.
+The resulting strict loss of at least $w_0/8-o(s)$ contradicts
+\eqref{eq:tight}. Thus $d=0$.
+
+If $e_0>0$, take fixed small $\epsilon>0$, then
+$\delta>0$ sufficiently small compared with $\epsilon$.
+By \eqref{eq:low} and \eqref{eq:stable}, the same replacement
+in $\nu_A$ gives
+\[
+        V(x)=A(W(x))\ind_{\{c(x)<\epsilon\}}
+          \quad\text{satisfies}\quad \int V\dd\mu\ge e_0s/2 .
+\]
+Again the mass $w_0$ is $O(s)$. With $\sigma=\int V\theta_x\dd\mu$
+we have $\sigma(g)\le w_0/2$ and
+$\DD_{p^m}(\sigma)\le\epsilon w_0+o(s)$.
+The square boundary bound gives total variation cost at most
+$2w_0/N$ for one shift. Lemma~\ref{lem:haar} implies
+$\Re\sigma(e)\le\epsilon w_0+o(s)$, contradicting
+$\Re\sigma(e)\ge w_0/2$. This excludes $e_0>0$ as well, contrary
+to $d+e_0=1$. The proof is complete.
+\end{proof}
+
+\section{Verification scope}
+
+The accompanying Lean files cover finite steps of the proof,
+including the propagation and residue calculations, entropy
+inequalities and the final separation of the two cases.
+The probabilistic compactness arguments, the local entropy
+estimates and the complete theorem above are paper proofs.
+The reader entry \texttt{Statement.lean} records the interfaces.
+The independent examples in
+\texttt{tools/check\_bounded\_remainder.py} include noninvertible
+suffix maps and rational rays with changes of slope. The argument
+does not rely on the numerics.
+
+\begin{thebibliography}{99}
+
+\bibitem{returns}
+AxelHu, with Codex.
+\emph{Fast returns force rational atoms for circle multipliers}.
+Preprint \#224, 2026.
+\href{../return-entropy/paper.pdf}{Repository copy}.
+
+\bibitem{tangents}
+AxelHu, with Codex.
+\emph{Entropy tangents and rare orbit segments near Haar measure}.
+Preprint \#232, 2026.
+\href{../entropy-tangents/paper.pdf}{Repository copy}.
+
+\bibitem{blmv}
+J.~Bourgain, E.~Lindenstrauss, P.~Michel and A.~Venkatesh.
+\href{https://math.huji.ac.il/~elon/Publications/Effective_Furst.pdf}
+{Some effective results for $\times a\times b$}.
+\emph{Ergodic Theory Dynam. Systems} \textbf{29} (2009), 1705--1722.
+
+\bibitem{bj}
+P.~Burton and K.~Juschenko.
+\emph{Rudolph-Johnson without dynamics: endomorphic rigidity on the circle}.
+\href{https://arxiv.org/abs/2610.07317v1}{arXiv:2610.07317v1}, 2026.
+
+\bibitem{bjreturn}
+P.~Burton and K.~Juschenko.
+\emph{Entropic rates from eigenfunction structure for $\times2\times3$}.
+\href{https://arxiv.org/abs/2610.04745v1}{arXiv:2610.04745v1}, 2026.
+
+\bibitem{johnson}
+A.~S.~A.~Johnson.
+Measures on the circle invariant under multiplication by a nonlacunary
+subsemigroup of the integers.
+\emph{Israel J. Math.} \textbf{77} (1992), 211--240.
+
+\bibitem{rudolph}
+D.~J.~Rudolph.
+\href{https://doi.org/10.1017/S0143385700005629}
+{$\times2$ and $\times3$ invariant measures and entropy}.
+\emph{Ergodic Theory Dynam. Systems} \textbf{10} (1990), 395--406.
+\end{thebibliography}
+
+\end{document}
