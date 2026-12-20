@@ -1,0 +1,707 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Entropy and the cost of mixing tests},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\kind}{K_{\rm ind}}
+\newcommand{\kunit}{K_{\rm unit}}
+\newcommand{\kfun}{K_{\rm fun}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Fr}{Fr\'echet}
+\title{\vspace{-8mm}Entropy and the cost of mixing tests}
+\author{AxelHu, with Codex\thanks{Codex assisted with the proofs,
+independent checks and formalization.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#190}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+We compare a mixture of nonnegative tests with the best assignment
+of disjoint parts of a probability space to the individual tests.
+For indicators with arbitrary positive costs the sharp penalty,
+in a natural power scale, is the Shannon entropy of the mixture
+divided by $\Gamma(1/q)^{q/(q-1)}$, up to a bounded additive error
+depending only on $q>1$. The same estimate holds for equal costs.
+For general functions the penalty is given exactly by a fractional
+moment of a sum of independent \Fr\ variables. On the entropy scale
+it has an additional logarithmic term. We characterize convergence
+to this larger optimum by the joint laws of ratios of tests under
+changes of measure. The optima for indicators and general functions
+are strictly different at every nontrivial mixture of finite entropy.
+\end{abstract}
+
+\section{The comparison}
+
+Let $q>1$ and write
+\[
+ u=1/q,\qquad \beta=1-u,\qquad p=1/\beta,\qquad G=\Gamma(u).
+\]
+All logarithms are natural. Let $\lambda=(\lambda_i)_{i\in I}$
+be a probability vector on its finite or countable positive support.
+A model consists of a probability space $(\Omega,\mu)$ and measurable
+tests $U_i\ge0$, finite almost everywhere. Define
+\begin{align}
+ N(\lambda)&=\left(\int\Big(\sum_i\lambda_i U_i\Big)^\beta
+                 \,d\mu\right)^q,\label{eq:N}\\
+ D&=\sup_{(E_i)}\sum_i\left(\int_{E_i}U_i^\beta\,d\mu\right)^q
+                                                       \label{eq:D}
+\end{align}
+where the $E_i$ are pairwise disjoint measurable sets. Empty sets
+are allowed and finite assignments suffice by truncation.
+Consider the three sharp constants
+\begin{equation}\label{eq:penalty}
+ K(\lambda)=\sup_{0<D<\infty}\left(\frac{N(\lambda)}{D}\right)^{1/(q-1)}
+\end{equation}
+over the following classes of models.
+\begin{itemize}
+\item $\kunit$ for $U_i=\ind_{T_i}$,
+\item $\kind$ for $U_i=h_i\ind_{T_i}$ with $0<h_i<\infty$,
+\item $\kfun$ for all nonnegative tests.
+\end{itemize}
+In the second class $d_i=1/h_i$ is the cost of the test. The
+assignment term is $d_i^{1-q}\mu(E_i)^q$ for $E_i\subset T_i$,
+a restriction that entails no loss. Common scaling of the measure
+or of all tests leaves the quotient unchanged.
+
+\begin{theorem}\label{th:entropy}
+Let $H=\sum_i\lambda_i\log(1/\lambda_i)$. There is a finite $C_q$,
+independent of the weights, their number and the test costs, such that
+\begin{equation}\label{eq:sandwich}
+ H-p(1+u)\ \le\ G^p\kunit(\lambda)\
+ \le\ G^p\kind(\lambda)\ \le\ H+C_q .
+\end{equation}
+If $H=\infty$, some single model of indicators with positive costs
+has $D<\infty$ and $N(\lambda)=\infty$, with one of its positive-weight
+tests equal to one on the whole space.
+\end{theorem}
+
+For equal costs $N(\lambda)\le1$ after setting the heights equal to
+one. Thus infinite entropy makes the supremum in \eqref{eq:penalty}
+infinite even with unit costs, whereas an individual model with
+infinite numerator requires unbounded heights.
+
+\begin{theorem}\label{th:frechet}
+Let $X_i$ be independent with $\Prob(X_i\le x)=e^{-1/x}$ for $x>0$.
+Then
+\begin{equation}\label{eq:exact}
+             G^p\kfun(\lambda)
+        =\left(\E\Big(\sum_i\lambda_i X_i\Big)^\beta\right)^p .
+\end{equation}
+The optimum is attained, even if each test is required to be bounded
+by its own finite constant. Uniformly for finite $H\to\infty$,
+\begin{equation}\label{eq:second}
+ G^p\kfun(\lambda)=
+ H+\log H+1-2\gamma-\psi(u)
+       +O_q\!\left(\frac{(1+\log H)^2}{H}\right),
+\end{equation}
+where $\gamma=-\Gamma'(1)$ and $\psi=\Gamma'/\Gamma$.
+For every $0<H<\infty$ we have
+$\kind(\lambda)<\kfun(\lambda)$.
+\end{theorem}
+
+The strict inequality for a fixed vector does not follow from the
+asymptotic expansions. The proof in Section~\ref{s:ratios} also
+applies to sequences of models on changing probability spaces.
+
+\subsection*{Density costs and previous results}
+
+Suppose each $U_i$ is bounded and some finite subsum is bounded
+below by a positive constant almost everywhere. The variational
+identity of \cite[Section 2]{CT} gives
+\begin{equation}\label{eq:density}
+ \inf_{\substack{0<f<\infty\ \mathrm{a.e.}\\
+                 \int U_i f\,d\mu\le1\ \text{for all }i}}
+         \int f^{1-q}\,d\mu
+       =\sup_\lambda N(\lambda).
+\end{equation}
+Here we vary the weights over all probability vectors, allowing
+zero entries. It suffices to use finite mixtures. Normalizing
+successive finite prefixes and using monotone convergence shows
+that allowing countable mixtures gives the same value.
+For indicators the constraints read $\int_{T_i}f\,d\mu\le d_i$.
+Disjoint assignments with a repeated label can be merged, increasing
+or preserving the objective because $q>1$.
+
+Section 9 of \cite{CT} uses a distribution on random subsets to
+separate these costs for one countable family. Here the weights are
+prescribed. Theorem~\ref{th:entropy} determines exactly which vectors
+can witness an infinite numerator at bounded disjoint cost. For $n$
+indicator tests covering the space, the supremum of the ratio of
+\eqref{eq:density} to $D$ over all models is
+\begin{equation}\label{eq:n}
+ G^{-q}(\log n)^{q-1}\left(1+O_q(1/\log n)\right).
+\end{equation}
+Indeed $H\le\log n$, deleting zero-weight labels can only decrease
+$D$, and our lower construction works for uniform weights, equal
+costs and a finite cover.
+
+The discrete assignment problem with convex powers is related to
+the set covering objectives in \cite{CD}. We use a maximum
+representation of assignments valid on arbitrary measure spaces.
+The max-stability of \Fr\ variables, as used for example in
+\cite{ST}, gives the exact comparison for general functions.
+The distribution of ratios in Section~\ref{s:ratios} is the
+logistic spectral law of \cite[Proposition 8]{DEO} in different
+coordinates. We derive it here from the assignment problem.
+The coefficient in \eqref{eq:sandwich} for arbitrary heights
+requires a separate argument. A common correction in the exponential
+race below removes the logarithmic loss in \eqref{eq:second}.
+
+\section{An identity for unrestricted tests}\label{s:maximum}
+
+For $z\in\ell^1_+(I)$ write $|z|=\sum_i z_i$ and
+\[
+     M(z)=\int\sup_i(z_i U_i)^\beta\,d\mu .
+\]
+For any finite set of labels, assigning each point to its largest
+term, breaking ties in a fixed order, maximizes the integral.
+Conversely, for a fixed assignment with masses
+$a_i=\int_{E_i}U_i^\beta\,d\mu$, the supremum of $\sum_i z_i^\beta a_i$
+over $|z|=1$ is $\norm{a}_q$ by duality. Truncation gives
+\begin{equation}\label{eq:maximum}
+ D^{1/q}=\sup_{|z|=1}M(z),\qquad
+ M(z)\le D^{1/q}|z|^\beta,\qquad
+ |M(z)-M(z')|\le D^{1/q}\norm{z-z'}_1^\beta.
+\end{equation}
+The last inequality follows by subadditivity and monotonicity when
+$D<\infty$.
+
+A standard \Fr\ variable $X$ has reciprocal exponential of mean one
+and $\E X^\beta=G$. By multiplying distribution functions we find
+\[
+ \sup_i b_i X_i\ \stackrel{\rm law}{=}\ \Big(\sum_i b_i\Big) X
+ \quad(b_i\ge0),
+\]
+with an infinite supremum almost surely if the coefficient sum is
+infinite. Set $Z_i=\lambda_i X_i$ and $S=\sum_i Z_i$. Tonelli's
+theorem and \eqref{eq:maximum} give
+\begin{equation}\label{eq:expect}
+                 G N(\lambda)^{1/q}
+             =\E M(Z)\ \le\ D^{1/q}\E S^\beta .
+\end{equation}
+When $S=\infty$ we use the defining integral for $M$, or take limits
+over finite coordinate sets.
+
+For equality, take independent standard \Fr\ tests $U_i$ on the
+underlying probability space. Then $M(z)=G|z|^\beta$, so $D=G^q$
+and equality holds in \eqref{eq:expect}. This proves \eqref{eq:exact}
+since $p/q=1/(q-1)$. For bounded individual tests choose $c_i>0$
+summing to one and set $B=G^{-1}\sum_i c_i U_i^\beta$. Then
+$B>0$ almost surely and $\int B\,d\mu=1$. Replace $\mu$ by $B\mu$
+and $U_i$ by $U_i/B^p$. All assignment integrals and the mixture
+integral are unchanged, and the new tests are bounded by $(G/c_i)^p$.
+For finitely many labels the weighted sum of their $\beta$ powers
+is the constant $G$, hence the finite covering hypothesis in
+\eqref{eq:density} holds.
+
+\begin{corollary}\label{cor:uniform}
+On $n$ labels the unique choice of weights maximizing $\kfun$ is
+the uniform vector, even allowing zero entries. The supremum over
+families of $n$ bounded tests satisfying the covering hypothesis
+of the ratio of \eqref{eq:density} to $D$ is exactly
+\[
+          G^{-q}\left[\E\left(n^{-1}\sum_{i=1}^n X_i\right)^\beta\right]^q .
+\]
+\end{corollary}
+\begin{proof}
+The expectation in \eqref{eq:exact} before the power $p$ is symmetric
+and strictly concave on the simplex. Two different coefficient vectors
+give different linear combinations almost surely by independence
+and continuity of the variables. Average over permutations. The
+bounded model constructed above attains the comparison for the
+uniform mixture, hence for the density cost as well.
+\end{proof}
+
+\section{Indicators with unequal heights}\label{s:race}
+
+We prove the upper estimate of Theorem~\ref{th:entropy}. Work first
+with finitely many labels. Write
+\[
+ H_i=\log h_i,\qquad w_i=\lambda_i h_i,\qquad
+ s=\sum_i w_i\ind_{T_i},\qquad
+ a_i(x)=w_i\ind_{T_i}(x)/s(x)\quad(s(x)>0).
+\]
+One obstruction to using \eqref{eq:expect} directly is the
+large contribution of very small exponential clocks. We truncate
+the dual weights at the individual heights, and compensate for
+all the resulting losses with a single function of the log scale.
+
+\subsection*{Weighted winners}
+
+Draw independent mean-one exponential clocks $t_i$. Give $x$ with
+$s(x)>0$ to the label minimizing $t_i/w_i$ among those available
+at $x$. Use the same clocks everywhere. The assigned sets $E_i$
+are jointly measurable in the point and clocks, with ties settled
+by index. Let $f_i$ be bounded nonnegative Borel functions on $\R$.
+H\"older on the product of probability and counting measure gives
+\begin{align}
+ L&=\E\sum_i h_i^\beta\mu(E_i)\lambda_i^\beta
+                  t_i^{-\beta}f_i(\log(w_i/t_i))\notag\\
+ &\le D^{1/q}
+ \left(\sum_i\lambda_i\int_\R f_i(v)^p e^{-w_ie^{-v}}\,dv\right)^\beta .
+                                                        \label{eq:dual}
+\end{align}
+Indeed, $(h_i^\beta\mu(E_i))_i$ has $q$-th power sum at most
+$D$ in every realization. The other factor uses $\beta p=1$
+and $dt_i/t_i=-dv$.
+
+For $x\in T_i$, conditional on $t_i$, the other clocks give label $i$
+the win with probability $\exp[-t_i(s-w_i)/w_i]$. Multiplication
+by the clock density and substitution $y=t_i s/w_i$ now give
+\begin{equation}\label{eq:race}
+ L=G\int_{s>0}s^\beta\sum_i a_i(x)
+       \E f_i(\log s-\log Y)\,d\mu(x),\qquad
+ Y\sim{\rm Gamma}(u,1).
+\end{equation}
+The density of $Y$ is $y^{u-1}e^{-y}/G$ for $y>0$.
+The coefficient at $x\in T_i$ is
+$w_i^\beta(w_i/s)^u=w_i s^{-u}=s^\beta a_i(x)$.
+
+\subsection*{One correction for all heights}
+
+Set
+\[
+ k(v)=e^{-u|v|},\quad b(v)=\sum_j\lambda_j k(v-H_j),\quad
+ m=\E k(\log Y)>0,\quad A=\frac{1}{m\Gamma(1+u)},\quad B=\frac1m.
+\]
+Choose the weights
+\begin{equation}\label{eq:profile}
+ f_i(v)=\ind_{\{v\le H_i\}}+A k(v-H_i)+B b(v).
+\end{equation}
+The triangle inequality implies $\E k(v-\log Y)\ge m k(v)$
+and the same estimate holds for $b$. For $v\le H_i$ the probability
+lost from the first term is
+\[
+ \Prob(Y<e^{v-H_i})\le \frac{e^{u(v-H_i)}}{uG}
+                    =\frac{k(v-H_i)}{\Gamma(1+u)}.
+\]
+It is covered by the second term. Thus for all real $v$,
+\[
+ \E f_i(v-\log Y)\ \ge\ \ind_{\{v\le H_i\}}+b(v).
+\]
+At $v=\log s(x)$ we have
+\[
+ \sum_{H_i<v}a_i(x)
+ \le\sum_{H_i<v}\lambda_i e^{H_i-v}
+ \le\sum_i\lambda_i k(v-H_i)=b(v).
+\]
+Since $\sum_i a_i(x)=1$, the common term compensates for the
+omitted indices in full. By \eqref{eq:race}, $L\ge G N(\lambda)^{1/q}$.
+
+\subsection*{The cost of the correction}
+
+On $[0,1+A+B]$ the function $r^p$ is Lipschitz with constant
+$C=p(1+A+B)^{p-1}$. Hence
+\[
+ f_i(v)^p\le\ind_{\{v\le H_i\}}+
+                  C\big(Ak(v-H_i)+Bb(v)\big).
+\]
+The two kernels have integral $2/u$. For the first term of the
+right side the integral in \eqref{eq:dual} is
+\[
+ \int_{-\infty}^{H_i}e^{-w_ie^{-v}}\,dv
+      =\int_{\lambda_i}^\infty e^{-t}\frac{dt}{t}
+      \le\log(1/\lambda_i)+1 .
+\]
+This proves
+\begin{equation}\label{eq:upper}
+ G N(\lambda)^{1/q}\le D^{1/q}(H+C_q)^\beta,\qquad
+              C_q=1+2C(A+B)/u .
+\end{equation}
+No ratio of two heights occurs in $C_q$.
+
+For countably many labels take finite prefixes with masses
+$r_n\uparrow1$ and normalized vectors $\lambda^{(n)}$. The
+unnormalized prefix integral on the left of \eqref{eq:upper}
+has an extra factor $r_n^\beta$. On the right the assignment
+cost is at most $D$, and
+\[
+ r_n H(\lambda^{(n)})
+ =\sum_{i\le n}\lambda_i\log(1/\lambda_i)+r_n\log r_n\to H .
+\]
+Monotone convergence proves the claim. We have used only finite
+exponential races.
+
+\section{An exchangeable lower construction}\label{s:lower}
+
+Fix finitely many positive weights with $H>0$. Define the cumulative
+mass of small labels and the associated mixing measure by
+\[
+ P(t)=\sum_{\lambda_i\le t}\lambda_i,\qquad
+              d\nu(t)=P(t)^u t^{-1-\beta}\,dt,\qquad 0<t\le1 .
+\]
+This measure is finite since $P$ vanishes below the smallest weight.
+Conditional on $t$, select the labels independently with probability
+$t$ each. Let $I_i$ indicate selection of label $i$ and use $U_i=I_i$.
+The distribution of the random subset is exchangeable even when the
+weights are unequal. We compute with unnormalized mass. We can remove
+the empty subset, aggregate by membership pattern and normalize at
+the end, obtaining a finite probability model covered by the tests.
+
+\subsection*{The assignment bound}
+
+Give the entire mass of each nonempty subset to its first label.
+The winning masses in order are
+\[
+       b_j=\int_0^1 P(t)^u t^{u-1}(1-t)^{j-1}\,dt .
+\]
+These masses decrease. If $x_j$ are any other assigned masses in
+decreasing order, their first $k$ terms sum to at most the mass
+of the union of $k$ tests. Exchangeability identifies this with
+$\sum_{j=1}^k b_j$. Maximizing the partial sums after subtracting
+$k r$ for $r\ge0$ yields
+$\sum_j(x_j-r)_+\le\sum_j(b_j-r)_+$. Integrating against
+$q(q-1)r^{q-2}\,dr$ proves $D=\sum_j b_j^q$.
+
+Put $C_j=\mathrm B(u,j)=G\Gamma(j)/\Gamma(j+u)$ for $j\ge1$.
+Jensen's inequality for the beta probability gives
+\[
+ b_j^q\le C_j^{q-1}\int_0^1 P(t)t^{u-1}(1-t)^{j-1}\,dt .
+\]
+Since $(1-u)(j+u)+u(j-1+u)=j$, log-convexity of $\Gamma$ gives
+\[
+ \Gamma(j)^q\le\Gamma(j+u)^{q-1}\Gamma(j-1+u),\qquad
+ C_j^{q-1}\le G^{q-1}\frac{\Gamma(j-1+u)}{\Gamma(j)}.
+\]
+The binomial series now gives
+$\sum_{j\ge1} C_j^{q-1}(1-t)^{j-1}\le G^q t^{-u}$.
+This includes the first winner. Consequently
+\begin{equation}\label{eq:assignment}
+ D\le G^q\int_0^1 P(t)\,\frac{dt}{t}=G^q H .
+\end{equation}
+
+\subsection*{Estimating the mixture}
+
+At fixed $t$ first discard the labels with $\lambda_i>t$ and put
+$W=\sum_{\lambda_i\le t}\lambda_i I_i$. With $\E_t$ denoting
+conditional expectation at this $t$, we get
+\begin{align*}
+ \E_t\left(\sum_i\lambda_i I_i\right)^\beta
+ &\ge \E_t W^\beta
+   =\sum_{\lambda_i\le t}t\lambda_i\,\E_t[W^{-u}\mid I_i=1]\\
+ &\ge \sum_{\lambda_i\le t}t\lambda_i (tP(t)+\lambda_i)^{-u}.
+\end{align*}
+Indeed the negative power is taken only on $I_i=1$, and there
+$W$ has conditional mean $tP(t)+(1-t)\lambda_i$. We used convexity
+and decrease of $r^{-u}$. Integration with respect to $\nu$ yields
+\[
+ N(\lambda)^{1/q}\ge
+ \sum_i\lambda_i\int_{\lambda_i}^1
+       \left(1+\frac{\lambda_i}{tP(t)}\right)^{-u}\frac{dt}{t}.
+\]
+Put $P_i=P(\lambda_i)$. Relative to $\log(1/\lambda_i)$ the loss
+in the $i$-th integral is at most $\log(1/P_i)+u$. On the first
+part up to $\lambda_i/P_i$ discard the integrand. On the remaining
+part the loss is bounded by
+\[
+ \int_{\lambda_i/P_i}^1\frac{u\lambda_i}{P_i t}\,\frac{dt}{t}
+                          =u(1-\lambda_i/P_i)\le u .
+\]
+Sorting the weights in increasing order and grouping ties, the
+weighted sum of $\log(1/P_i)$ is a right endpoint sum for the
+decreasing function $-\log r$ on $(0,1]$. It is at most one.
+Together with \eqref{eq:assignment}, this proves for the model
+itself
+\begin{equation}\label{eq:model}
+ G^p(N(\lambda)/D)^{1/(q-1)}
+       \ \ge\ H\left(1-\frac{1+u}H\right)_+^p
+       \ \ge\ H-p(1+u).
+\end{equation}
+For a single positive weight the sharp constants are all one.
+For countably many weights, making tests outside a finite prefix
+empty gives $\kunit(\lambda)\ge r_n\kunit(\lambda^{(n)})$ with
+the notation of Section~\ref{s:race}. This proves \eqref{eq:sandwich}.
+
+\subsection*{One model in the infinite-entropy case}
+
+Reserve any one positive label for the whole space with height one.
+Divide the other labels into successive finite blocks $J_j$,
+$j\ge1$, with masses $r_j$ and conditional entropies $H_j$, such that
+\[
+              r_j H_j\ge p(1+u)+2^{j/(q-1)}.
+\]
+Every tail still has infinite entropy. In forming a block we only
+lose $-r_j\log r_j\le1/e$ from its partial entropy, so the choices
+can be made successively.
+
+In block $j$ use the probability model of \eqref{eq:model} with
+normalized weights. Write its two costs as $N_j,D_j$, and put
+$K_j=(N_j/D_j)^{1/(q-1)}$. Take the disjoint union of the blocks,
+giving them masses $c_j=2^{-j}$. Set all tests from $J_j$ to zero
+off their block and give them height
+\[
+                h_j=\left(\frac{2^{-j}}{c_j^qD_j}\right)^{1/(q-1)}
+\]
+on their respective sets. Each assignment costs at most
+$1+\sum_j 2^{-j}=2$. Dropping only the whole-space term gives
+\[
+ N(\lambda)^{1/q}
+ \ge\sum_j c_j h_j^\beta r_j^\beta N_j^{1/q}
+ =\sum_j2^{-j/q}(r_jK_j)^\beta
+ \ge G^{-1}\sum_j1=\infty.
+\]
+Here $r_j K_j\ge G^{-p}2^{j/(q-1)}$. This finishes the proof of
+Theorem~\ref{th:entropy}. The model also meets the assumptions
+of \eqref{eq:density}.
+
+\section{The additional logarithm}\label{s:log}
+
+We now prove \eqref{eq:second}. Assume $H<\infty$.
+The small-argument estimate must be uniform even when there are
+infinitely many tiny weights. Let $L(t)=1+|\log t|$ and set
+\[
+ g(t)=\E e^{-tX}=\int_0^\infty e^{-z-t/z}\,dz .
+\]
+We first verify
+\begin{equation}\label{eq:g}
+ \log g(t)=t\log t+(2\gamma-1)t+O(t^2L(t)^2)
+                    \qquad(0<t\le t_0)
+\end{equation}
+for some fixed $0<t_0<1$. For $t>0$, differentiating under the
+integral sign and cutting off at $z=1$ gives
+\[
+ -g'(t)=\int_t^\infty e^{-v}\frac{dv}{v}
+   +\int_0^\infty(e^{-z}-\ind_{\{z<1\}})e^{-t/z}\frac{dz}{z}.
+\]
+Integration by parts on $(0,1)$ and $(1,\infty)$ gives
+$\int_0^\infty(e^{-z}-\ind_{\{z<1\}})\,dz/z=\Gamma'(1)=-\gamma$.
+Thus the first term is $-\log t-\gamma+O(t)$, and the second
+is $-\gamma+O(tL(t))$ by $1-e^{-t/z}\le\min(1,t/z)$ on the three
+intervals cut out by $t$ and $1$. Integrate from zero, using
+$g(0)=1$, and take the logarithm to obtain \eqref{eq:g}.
+
+Since $\sum_i\lambda_i^2\log^2\lambda_i
+\le\sup_{0<x\le1} x\log^2 x$, the total remainder for
+$g(t\lambda_i)$ on the log scale is $O(t^2L(t)^2)$.
+By independence and bounded convergence, for $\Phi(t)=\E e^{-tS}$
+we obtain
+\begin{equation}\label{eq:phi}
+ \Phi(t)=e^{-Ht}
+  \left(1+t(\log t+2\gamma-1)+O(t^2L(t)^2)\right),\qquad 0<t\le t_0 .
+\end{equation}
+All bounds in the parentheses are absolute. In particular
+$\Phi(0+)=1$, so $S$ is finite almost surely. The identity
+\[
+ x^\beta=\frac{\beta}{G}\int_0^\infty(1-e^{-tx})\,\frac{dt}{t^{1+\beta}}
+                   \qquad (x\ge0)
+\]
+follows by integration by parts. Tonelli and \eqref{eq:phi} show
+$\E S^\beta<\infty$ for each finite entropy.
+
+For $H\ge1$, subtract the identity at $x=H$ from its expectation at
+$x=S$, giving
+\[
+ \E S^\beta-H^\beta
+       =\frac{\beta}{G}\int_0^\infty(e^{-Ht}-\Phi(t))\,
+                                        \frac{dt}{t^{1+\beta}} .
+\]
+On $[t_0,\infty)$ the difference contributes $O_q(e^{-Ht_0})$
+by monotonicity. Insert \eqref{eq:phi} below $t_0$ and extend the
+main term to infinity, with another exponentially small error.
+The substitution $v=Ht$ gives
+\begin{align*}
+ \E S^\beta-H^\beta
+ &=\frac{\beta H^{\beta-1}}{G}\int_0^\infty
+       e^{-v}v^{u-1}\big(\log H-\log v+1-2\gamma\big)\,dv\\
+ &\quad+O_q\big(H^{\beta-2}(1+\log H)^2\big)\\
+ &=\beta H^{\beta-1}\big(\log H+1-2\gamma-\psi(u)\big)
+      +O_q\big(H^{\beta-2}(1+\log H)^2\big).
+\end{align*}
+For the error integral we used
+$\int_0^\infty e^{-v}v^{1-\beta}(1+|\log v|)^2\,dv<\infty$.
+Raising to the power $p$ after factoring out $H^\beta$ proves
+\eqref{eq:second}. In particular the difference between the two
+penalties after multiplication by $G^p$ is $\log H+O_q(1)$.
+
+\section{Equality and stability for a prescribed mixture}\label{s:ratios}
+
+Suppose $H<\infty$ and keep every $\lambda_i>0$. Normalize each
+model to $D=1$ by a common change of scale. For label $i$ put
+$d\mu_i=U_i^\beta\,d\mu$, a measure of mass at most one. It gives
+no mass to $U_i=0$. For any finite $J\subset I\setminus\{i\}$
+and $r_j>0$ put
+\[
+ F_{i,J}(r)=\mu_i\big\{U_j/U_i\le r_j\ \text{for every }j\in J\big\},
+ \qquad
+ F_J^*(r)=\left(1+\sum_{j\in J}r_j^{-1}\right)^{-u}.
+\]
+For $J=\varnothing$ these are the mass of $\mu_i$ and one. The
+second formula is the joint distribution function of $(YX_j)_{j\in J}$
+for $Y$ of law $\mathrm{Gamma}(u,1)$ independent of the standard
+\Fr\ variables. This follows by conditioning on $Y$.
+After taking $\beta$ powers of the ratios one recovers the
+logistic spectral description in \cite[Proposition 8]{DEO}.
+
+\begin{theorem}\label{th:stability}
+For a sequence of models with $D=1$, possibly on different spaces,
+the following are equivalent.
+\begin{enumerate}
+ \item $N_n(\lambda)^{1/(q-1)}\to\kfun(\lambda)$.
+ \item $M_n(z)\to |z|^\beta$ for every finitely supported $z\ge0$.
+ \item $F^{(n)}_{i,J}(r)\to F^*_J(r)$ for every $i,J,r$ as above.
+\end{enumerate}
+In particular the maximizing models are the same for all positive
+mixtures of finite entropy on $I$.
+\end{theorem}
+
+\begin{proof}
+The random vector $Z=(\lambda_i X_i)$ has full support in
+$\ell^1_+(I)$. It belongs to this cone almost surely by
+Section~\ref{s:log}. For a ball about a vector of finite support,
+take a large finite set of coordinates containing that support.
+The random tail has norm less than half the radius with positive
+probability. By independence the remaining coordinates can
+simultaneously meet the other half of the tolerance.
+Finite vectors are dense.
+
+By \eqref{eq:expect}, the first assertion means
+$\E[S^\beta-M_n(Z)]\to0$. The functions $|z|^\beta-M_n(z)$
+are nonnegative and uniformly H\"older with constant two and exponent
+$\beta$ by \eqref{eq:maximum}. A deficit bounded below at any one
+point along a subsequence would persist on a fixed ball of positive
+probability. This proves the second assertion. Conversely, the second
+assertion implies convergence for all $z\in\ell^1_+$ by the same
+modulus of continuity, so dominated convergence against the law
+of $Z$ proves the first.
+
+For the implication from the second to the third, vary only $z_i$
+by setting $z_i=x^p$, set $z_j=1/r_j$ for $j\in J$ and put the
+remaining coordinates equal to zero. As a function of $x>0$ the
+integral $M_n(z)$ is convex, being the integral of a maximum of
+two affine functions of $x$. Its right derivative at $x=1$ equals
+$F^{(n)}_{i,J}(r)$, including ties. Indeed the difference quotients
+are bounded by $U_i^\beta$ in that model. The limiting function
+\[
+                 \left(x^p+\sum_{j\in J}r_j^{-1}\right)^\beta
+\]
+is differentiable at one with derivative $F^*_J(r)$. The right
+derivatives converge by bounding them between left and right
+secant slopes with fixed endpoints, then letting both endpoints
+approach one.
+
+Finally let $z$ have finite nonempty positive support $A$ and
+assign winners in that set. For $i\in A$ the mass under $\mu_i$
+of the region assigned to $i$ lies between the strict and non-strict
+versions of $F_{i,A\setminus\{i\}}$ with $r_j=z_i/z_j$.
+For the strict version use the non-strict one at $(1-\varepsilon)r$
+as a lower bound, then let $\varepsilon\downarrow0$. Both limits
+are $(z_i/|z|)^u$. Summing the winning contributions gives
+\[
+                   \lim_n M_n(z)=\sum_{i\in A}
+                       z_i^\beta(z_i/|z|)^u=|z|^\beta .
+\]
+This proves the converse. Apply the equivalences to constant
+sequences to obtain the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+If $0<H<\infty$ then $\kind(\lambda)<\kfun(\lambda)$. More
+generally the supremum is strictly smaller than $\kfun(\lambda)$
+if for one fixed pair $i\ne j$ there is a uniform finite bound
+on the number of positive values that $U_j/U_i$ takes almost
+everywhere under $\mu_i$.
+\end{corollary}
+\begin{proof}
+If the bound is $m$, take $m+1$ disjoint intervals $(a,b]$
+with $0<a<b<\infty$. The limiting one-variable distribution
+function $(1+1/r)^{-u}$ is strictly increasing. Along a maximizing
+sequence each of these intervals must eventually have positive
+mass, which is impossible. For indicators with positive heights
+there is at most one positive ratio. This proves the last part of
+Theorem~\ref{th:frechet}.
+\end{proof}
+
+\begin{corollary}\label{cor:cover}
+For an infinite positive support of finite entropy the optimum
+$\kfun(\lambda)$ cannot be attained by individually bounded tests
+admitting a finite subfamily with sum bounded below by a positive
+constant. The supremum under this extra restriction is unchanged.
+\end{corollary}
+\begin{proof}
+Let $J$ be a finite subfamily with sum at least $c>0$, and choose
+$i\notin J$. Under $\mu_i$ we would have
+$\sum_{j\in J} U_j/U_i\ge c/\norm{U_i}_\infty$ almost everywhere
+in a maximizing model, where $\mu_i$ has mass one.
+This contradicts $F_J^*(r)>0$ for arbitrarily small positive
+thresholds. To approximate the optimum, use the bounded optimal
+model on each finite prefix and set all remaining tests to zero.
+By \eqref{eq:exact}, its score for the original mixture, multiplied
+by $G^p$, is $(\E(\sum_{i\le n}\lambda_i X_i)^\beta)^p$.
+The finite family covers by Section~\ref{s:maximum}, and the
+scores converge by monotone convergence.
+\end{proof}
+
+\subsection*{A positive bound using only three directions}
+
+One can certify a strict gap for every fixed $\lambda$ using just
+two positive labels. Fix $i\ne j$, take $T=\{1/4,1/2,3/4\}$ and put
+\[
+ z_t=t e_i+(1-t)e_j,\quad d_t=(t^\beta,(1-t)^\beta),\quad
+ c_\beta=1-\tfrac12\max_{\substack{s,t\in T\\s\ne t}}\norm{d_s+d_t}_p .
+\]
+Strict convexity of the $\ell^p$ ball gives $c_\beta>0$.
+For $0<H<\infty$ we have
+\begin{equation}\label{eq:ball}
+ G\big(\kfun(\lambda)^\beta-\kind(\lambda)^\beta\big)
+ \ \ge\ \tfrac12 c_\beta\min_{t\in T}
+       \Prob\big(\norm{Z-z_t}_1<(c_\beta/4)^p\big)>0 .
+\end{equation}
+
+Indeed, with $D=1$ each value $M(z_t)$ for indicators is the larger
+of $d_t\cdot a$ for the two possible assignments giving the entire
+overlap to one or the other label. Both vectors $a$ of assigned
+integrals have $\norm{a}_q\le1$, and the same two vectors work for
+all $t$. Thus two of the three maxima use a common vector. Their
+sum is at most $2(1-c_\beta)$ by H\"older. At least one deficit
+$1-M(z_t)$ is therefore at least $c_\beta$. By \eqref{eq:maximum}
+the deficit $|z|^\beta-M(z)$ is at least $c_\beta/2$ throughout
+the indicated ball. Taking expectations and then the supremum
+over indicator models proves \eqref{eq:ball}.
+
+\section*{Verification and scope}
+
+The Lean files accompanying this paper establish the deterministic
+correction inequality and its integrated version for a probability
+law on log scales with the stated tail and kernel moment bounds.
+At order two they also verify the common-assignment argument for
+three directions with the concrete deficit $1/120$.
+The exponential race, the identification of the law, the lower
+constructions, the moment expansion and the characterization
+of convergence are proved in the text. The companion exact
+calculation illustrates the assignment bound and the gap
+estimate at order two.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CT}
+AxelHu, with Codex.
+\emph{Critical tube estimates and the cost of combining scales}.
+\href{https://github.com/AxelHu/math-research/tree/main/papers/critical-tubes}{Preprint \#175}.
+
+\bibitem{CD}
+J.~Cardinal and C.~Dumeunier.
+\emph{Set covering problems with general objective functions}.
+\href{https://arxiv.org/abs/0802.2184}{arXiv:0802.2184}.
+
+\bibitem{DEO}
+C.~Dombry, S.~Engelke and M.~Oesting.
+\emph{Exact simulation of max-stable processes}.
+\href{https://arxiv.org/abs/1506.04430}{arXiv:1506.04430}.
+
+\bibitem{ST}
+S.~A.~Stoev and M.~S.~Taqqu.
+\emph{Max-stable sketches: estimation of $L_p$-norms, dominance
+norms and point queries for non-negative signals}.
+\href{https://arxiv.org/abs/1005.4344}{arXiv:1005.4344}.
+\end{thebibliography}
+\end{document}
