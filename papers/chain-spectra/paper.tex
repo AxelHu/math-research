@@ -1,0 +1,1014 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Chain cost spectra and ordinal derivatives},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\kk}{\operatorname{ker}}
+\newcommand{\ns}{\mathbin{\#}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\Ch}{\mathcal C}
+\newcommand{\htp}{\mathrm{ht}}
+\newcommand{\ex}{\mathrm{Ext}}
+\newcommand{\Fan}{\mathrm{Fan}}
+\newcommand{\eps}{\varepsilon}
+\title{\vspace{-9mm}Chain cost spectra and ordinal derivatives}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+For a countable poset with summable positive weights we study the
+closure of the costs of finite chains. Every ordinal derivative is
+the image of the corresponding derivative of the full chain space.
+The strict right accumulation set stays fixed throughout the process
+and consists of the costs of infinite chains. In the absence of
+infinite chains the spectrum has order type $\omega^\alpha m+1$
+for an infinite poset. Its last level comes from all the chains of
+a finite poset, and we determine exactly which last posets and
+heights occur. We give a sharp vertex threshold for prescribing both
+the original comparisons and the surviving comparisons.
+The proofs give two local tests for continuous maps
+to preserve all derivatives. On hereditary families a test on
+one-point extensions suffices, even for sums with cancellation.
+On compact rectangles the exact condition is finiteness of the
+fibres in each separate variable. This gives an attained formula
+for the point ranks of compact sumsets.
+\end{abstract}
+\section{From a single gap to the cost spectrum}\label{sec:intro}
+
+Let $P$ be a countable partially ordered set. Assign $w_x>0$ to
+$x\in P$, with $\sum_x w_x<\infty$. Write $\Ch(P)$ for the space
+of all chains including $\varnothing$, with the topology inherited
+from the Boolean cube $2^P$. For a constant $c\in\R$ put
+\begin{equation}\label{eq:cost}
+ d(C)=c-\sum_{x\in C}w_x,\qquad
+ E_{\fin}=\{d(C): C\in\Ch(P),\ |C|<\infty\},\quad
+ E=\overline{E_{\fin}}.
+\end{equation}
+For instance, for a finite measure with measurable singletons, take
+the positive point masses as $P$ with the induced order, and take
+$c$ to be the total mass. Intersecting a finite chain with $P$
+preserves its cost, so this describes exactly the original finite
+costs. It does not require measurability of the order. In the
+setting of \cite{chains}, whether $\min E$ is isolated from above
+decides whether there is a positive gap from optimality. Here we
+track all the values, including coincidences between different
+chains, through repeated removal of isolated points.
+
+For a closed subset $K$ of a Hausdorff space write $K^{(0)}=K$,
+$K^{(\xi+1)}=(K^{(\xi)})'$ for the set of accumulation points,
+and take intersections at limit ordinals. Write $\kk K$ for the
+perfect kernel, the eventual constant value. Stabilization follows
+since a point lost at a strict step is never recovered. Each
+perfect subset of $K$ survives every step. Let $r_K(x)$ be the
+largest $\xi$ with $x\in K^{(\xi)}$, and put $r_K(x)=\infty$
+on $\kk K$. A first loss cannot occur at a limit. We use $\infty$
+above all ordinals and make it absorbing for the natural sum
+$\ns$ defined in Section~\ref{sec:rect}.
+
+\begin{thm}\label{th:overview}
+Let $K=\Ch(P)$. For every ordinal $\xi$,
+\begin{align}
+ E^{(\xi)}&=d(K^{(\xi)}),&
+ r_E(t)&=\max_{d(C)=t}r_K(C)\qquad(t\in E).\label{eq:main}
+\end{align}
+For $S=E_{\fin}$ and for every $S=E^{(\xi)}$ one has
+\begin{equation}\label{eq:right}
+ \{t:\ \forall\eps>0,\ S\cap(t,t+\eps)\ne\varnothing\}
+ =\{d(C): C\in K,\ C\text{ infinite}\}.
+\end{equation}
+The closure of this set is $\kk E$. If $P$ is infinite and has
+no infinite chain, $E$ is well ordered in the usual increasing
+order, of type
+\[
+                   \omega^\alpha m+1,\qquad
+ \alpha=r_K(\varnothing),\qquad m=|d(K^{(\alpha)})|.
+\]
+Here $\alpha$ is a nonzero countable ordinal and $m$ is a positive
+integer. Every such pair occurs.
+\end{thm}
+
+There is further structure hidden by $m$. The family $K^{(\alpha)}$
+is itself exactly the family of chains of a finite order on its
+surviving vertices. Its comparisons are obtained by testing just
+the two-element sets. A tail exchange proves this and leads to a
+realization theorem with prescribed height
+(Sections~\ref{sec:last}--\ref{sec:joint}). The sharp threshold
+for arbitrary prescribed pairs is Theorem~\ref{th:threshold}.
+
+We use two general facts about continuous images. The first,
+in Section~\ref{sec:local}, tests all closed hereditary
+subfamilies by very small families. The second,
+in Section~\ref{sec:rect}, characterizes preservation on all
+compact subrectangles. Both allow infinite fibres.
+Compact hereditary families with ordinal ranks, including
+families of chains, occur in the work of Brech, Lopez-Abad and
+Todorcevic \cite{blt}. The natural sum for products is classical,
+see for instance Milliet \cite[Proposition~3]{milliet}. We supply
+the rank arguments to make clear how passing to an image affects
+point ranks and how the topology interacts with the order on $P$.
+
+\begin{lem}\label{lem:lift}
+For $f:K\to Y$ continuous, $K$ compact Hausdorff and $Y$
+Hausdorff,
+\[
+                      f(K)^{(\xi)}\subseteq f(K^{(\xi)}).
+\]
+If equality holds for all $\xi$, then $\kk f(K)=f(\kk K)$ and
+$r_{f(K)}(y)=\max_{x\in f^{-1}(y)}r_K(x)$ for every $y\in f(K)$.
+\end{lem}
+\begin{proof}
+At the first step, if $f^{-1}(y)$ misses $K'$, its points are
+isolated. Its complement is compact and its image misses $y$,
+so $y$ is isolated in $f(K)$ if present. Iteration gives the
+successor case by monotonicity. At a limit ordinal, intersect
+the nested compact sets $f^{-1}(y)\cap K^{(\xi)}$ over the
+preceding stages. For the last claims take a common stabilization
+stage for the two spaces, or the last stage containing $y$.
+\end{proof}
+\section{Testing a map on one-point extensions}\label{sec:local}
+
+Let $I$ be any set. A family $\K\subseteq 2^I$ is hereditary if it
+contains every subset of each member. No closedness is assumed in
+the local test. For $F$ finite put
+\[
+ \ex_{\K}(F)=\{i\in I\setminus F:F\cup\{i\}\in\K\}.
+\]
+For a continuous $f:\K\to Y$ with $Y$ Hausdorff call such an $i$
+\emph{visible at $F$} if
+\begin{equation}\label{eq:visible}
+ \exists\,G\subseteq F,\qquad
+ f(G)=f(F),\qquad f(G\cup\{i\})\ne f(G).
+\end{equation}
+It is important to allow the witness $G$ to be smaller than $F$.
+For $B\subseteq\ex_{\K}(F)$ write
+\[
+ \Fan(F,B)=2^F\ \cup\
+ \{G\cup\{i\}:G\subseteq F,\ i\in B\}.
+\]
+This closed hereditary family is cut out by requiring every
+coordinate outside $F\cup B$ to vanish and at most one in $B$
+to be present.
+
+\begin{thm}\label{th:fan}
+For $\K$ hereditary and $f$ as above the following are equivalent.
+\begin{enumerate}
+\item For every finite $F\in\K$ all but finitely many elements
+of $\ex_{\K}(F)$ are visible at $F$.
+\item For every such $F$ and every infinite $B\subseteq\ex_{\K}(F)$,
+$f(F)\in f(\Fan(F,B))'$.
+\item For every closed hereditary $\HH\subseteq\K$ and every
+ordinal $\xi$,
+\[
+              f(\HH)^{(\xi)}=f(\HH^{(\xi)}).
+\]
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+For a finite $F$ and any hereditary family $\HH$,
+\begin{equation}\label{eq:local}
+                F\in\HH'\quad\Longleftrightarrow\quad
+                |\ex_{\HH}(F)|=\infty.
+\end{equation}
+Infinitely many distinct one-point extensions converge to $F$
+off finite sets of indices. Conversely a neighbourhood can require
+every coordinate in $F$ to be present and any fixed finite set of
+outside coordinates to be absent. A different member in such a
+neighbourhood supplies a new one-point extension by heredity.
+Every infinite member is an accumulation point by deletion of
+one element outside a prescribed finite set. Thus the derivative
+of a closed hereditary family is hereditary. Indeed a finite
+subset of an infinite member has infinitely many extensions,
+and a subset of a finite member of $\HH'$ inherits its extensions.
+The same holds at all stages by intersection.
+
+If (1) holds and $F\in\HH'$ is finite, infinitely many distinct
+extensions in $\HH$ have a common witness $G$ by finiteness of
+$2^F$. Their extensions of $G$ also belong to $\HH$. Their
+images differ from $f(F)$ and converge to it. If $C\in\HH'$ is
+infinite, apply the finite argument to every finite subset of $C$
+and use continuity and closedness of $f(\HH)'$. This proves
+$f(\HH')\subseteq f(\HH)'$. The local condition passes to each
+hereditary subfamily since each witness is a subset of the
+specified extension. Now iterate, using Lemma~\ref{lem:lift}
+and the compact fibre argument there at limits. This proves (3),
+which gives (2) by \eqref{eq:local}.
+
+Suppose (1) fails and let $B$ consist of the invisible extensions
+at some $F$. Over any $G\subseteq F$ with $f(G)=f(F)$ every
+extension in the fan has that same image.
+For each of the finitely many other $G$, a neighbourhood of
+$f(F)$ misses $f(G)$ and all but finitely many of those
+extension images, by separation and continuity at $G$.
+Intersect these neighbourhoods and remove any remaining
+exceptional images distinct from $f(F)$. The resulting
+neighbourhood isolates $f(F)$, contradicting (2).
+\end{proof}
+
+For an example of the witness in \eqref{eq:visible}, take
+$\K=\Fan(\{p\},\N)$ with $p\notin\N=\{1,2,\ldots\}$.
+Set $f(\{n\})=1/n$ and all other values equal to zero.
+This continuous map satisfies (1). At $\{p\}$ the witness
+must be $\varnothing$, since all extensions of $\{p\}$ itself
+have value zero.
+
+\begin{cor}\label{cor:sums}
+Let $w_i$ belong to a Banach space and $\sum_{i\in I}\|w_i\|<\infty$.
+The map $C\mapsto\sum_{i\in C}w_i$ has property (3) precisely
+when there are finitely many $i$ with $\{i\}\in\K$ and $w_i=0$.
+\end{cor}
+\begin{proof}
+Continuity follows by uniform approximation with finite sums.
+The change on adding $i$ is always $w_i$. This proves sufficiency
+and gives necessity at $\varnothing$ when $\K$ is nonempty.
+\end{proof}
+
+Thus cancellation between different coordinates can leave large
+fibres without affecting this test. For example, taking the two
+weights $2^{-n},-2^{-n}$ for each $n$ gives continuum many sets
+of sum zero in the full cube. The criterion also applies to any
+continuous strictly decreasing real function of inclusion,
+using $G=F$.
+\section{The kernel and one-sided accumulation}\label{sec:ker}
+
+Let $\K\subseteq 2^I$ be closed and hereditary. Put
+$\K_{\fin}=\{F\in\K: |F|<\infty\}$ and $\K_\infty=\K\setminus\K_{\fin}$.
+For $S\subseteq\R$ write $R(S)$ for the set on
+the left of \eqref{eq:right}.
+
+\begin{prop}\label{pr:perfect}
+One has
+\[
+ \kk\K=\{C:\exists\,T\in\K_\infty,\ C\subseteq T\}
+       =\overline{\K_\infty}.
+\]
+For every map satisfying Theorem~\ref{th:fan},
+$\kk f(\K)=f(\kk\K)=\overline{f(\K_\infty)}$.
+\end{prop}
+\begin{proof}
+For each $T\in\K_\infty$ the cube $2^T$ is a closed perfect
+subset of $\K$, with its infinite members dense. Conversely,
+start at a finite $F\in\kk\K$. Since requiring all of $F$ to
+be present is an open condition, a different member of the
+perfect kernel contains $F$. Repeat if this extension is finite.
+If the process never reaches an infinite member, the union of
+the increasing sequence of finite sets is an infinite member
+by closedness. This proves the first statement. Apply
+Lemma~\ref{lem:lift}, Theorem~\ref{th:fan} and continuity on
+compact sets for the second.
+\end{proof}
+
+\begin{thm}\label{th:above}
+For continuous $f:\K\to\R$ strictly decreasing under inclusion,
+\[
+ R(f(\K_{\fin}))= R(f(\K)^{(\xi)})=f(\K_\infty)
+ \qquad\text{for all }\xi.
+\]
+Every point outside $\kk f(\K)$ has only finitely many preimages.
+\end{thm}
+\begin{proof}
+If $t$ is approached from above by values in $f(\K)$,
+then $t\in f(\K)$ by compactness. If every $F$ with $f(F)=t$
+were finite, the open sets $\{C\in\K:F\subseteq C\}$ for all
+such $F$ would cover this fibre and have all values at most $t$.
+The complement of their union has compact image missing $t$,
+which is impossible. Conversely, for infinite $C$ the finite
+subsets tend to $C$ under inclusion, giving values strictly
+above $f(C)$. Deleting a single element of $C$ off finite sets
+gives the same approximation by values of infinite members.
+These belong to $\kk f(\K)$ by Proposition~\ref{pr:perfect}.
+Finally a fibre consisting of finite members is discrete by
+the same open sets, hence finite by compactness.
+\end{proof}
+
+The chain space is closed since a failure is witnessed by two
+coordinates. Summability gives continuity in \eqref{eq:cost}
+and positivity gives strict decrease. The finite members are
+dense by truncation. Thus $E=d(K)$, and \eqref{eq:main},
+\eqref{eq:right} and the kernel statement in
+Theorem~\ref{th:overview} follow. At $t=\min E$ the right
+gap is positive precisely when all minimizing chains in $K$
+are finite, as in \cite{chains}. In particular a value can
+be isolated from the right and still lie in the perfect kernel.
+For example, on an infinite total order $d(\varnothing)=c$
+has both properties.
+
+If $P$ has no infinite chain, each cost is the cost of a finite
+chain and $E$ is well ordered. Indeed, a nonempty subset with
+unattained infimum would give a point in $R(E)$. The value at
+$\varnothing$ has highest rank, since all derivatives of $K$
+are hereditary and ranks pass to $E$ by a maximum. In the next
+sections we compute individual ranks by splitting chains and
+describe the last derivative.
+\section{Images of compact rectangles}\label{sec:rect}
+
+The Hessenberg natural sum $a\ns b$ adds the coefficients of
+like powers of $\omega$ in Cantor normal form. It is associative,
+commutative and strictly increasing in each ordinal argument by
+lexicographic comparison. Equivalently
+\begin{equation}\label{eq:sum}
+ \gamma<a\ns b\ \Longleftrightarrow\
+ (\exists\,i<a,\ \gamma\le i\ns b)
+ \ \text{ or }\,
+ (\exists\,j<b,\ \gamma\le a\ns j).
+\end{equation}
+Indeed, in a nonempty sum take a term of the smallest exponent
+$\eta$ in either argument. Replace one copy of $\omega^\eta$
+there by any $\delta<\omega^\eta$. This ranges up to the sum
+from below, including its predecessor when $\eta=0$, which
+proves the forward implication. The reverse follows by strict
+increase.
+
+Let $K,L$ be compact Hausdorff and $f:K\times L\to Z$
+continuous with $Z$ Hausdorff. Say the sections have finite
+fibres if $x\mapsto f(x,y)$ for each $y$ and $y\mapsto f(x,y)$
+for each $x$ are finite-to-one. No common bound on the sizes is
+required.
+
+\begin{thm}\label{th:rect}
+The following conditions are equivalent.
+\begin{enumerate}
+\item The sections have finite fibres.
+\item $f(A\times B)'=f((A\times B)')$ for every compact
+$A\subseteq K$, $B\subseteq L$.
+\item For every such $A,B$ and every ordinal $\xi$,
+\begin{align}
+ f(A\times B)^{(\xi)}
+ &=f((A\times B)^{(\xi)})\label{eq:rect}\\
+ &=\{f(x,y): \exists\, a,b,\ x\in A^{(a)},\
+       y\in B^{(b)},\ \xi\le a\ns b\}.\notag
+\end{align}
+\end{enumerate}
+Under these conditions, for $z$ in the image,
+\begin{equation}\label{eq:prod}
+ r_{f(K\times L)}(z)=\max_{f(x,y)=z}
+                         \big(r_K(x)\ns r_L(y)\big).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+If a section has an infinite fibre, that fibre times the fixed
+singleton, in the appropriate order, is an infinite compact
+rectangle. Its derivative is nonempty, yet the singleton image
+has empty derivative. This proves necessity. Assume (1), which
+passes to compact subrectangles, so it suffices to establish
+(3) on $K\times L$.
+
+First suppose $x\in K^{(a)}$ and $y\in L^{(b)}$. We claim
+\begin{equation}\label{eq:lower}
+                 f(x,y)\in f(K\times L)^{(a\ns b)}.
+\end{equation}
+Induct on $a\ns b$. For every $\gamma<a\ns b$, suppose first
+that $i<a$ works in \eqref{eq:sum}. Every neighbourhood of $x$
+contains infinitely many points of $K^{(i)}$ because
+$x\in K^{(i+1)}$ and finite sets are closed. In the inverse
+image of any neighbourhood of $f(x,y)$ under the section at $y$,
+choose such a point $u$ outside the finite fibre of $f(x,y)$.
+By induction $f(u,y)$ belongs to the $\gamma$-th derivative of
+the image. Hence $f(x,y)$ belongs to the next derivative.
+The other alternative works with $y$ varying. This proves
+\eqref{eq:lower} for both successor and limit sums, the zero
+case being immediate.
+
+For the upper bound on the product itself, let $a=r_K(x)$,
+$b=r_L(y)$ be ordinal ranks. Choose neighbourhoods isolating
+$x$ in $K^{(a)}$ and $y$ in $L^{(b)}$. Every other pair in
+their product has coordinate ranks at most $a,b$, with one
+strict inequality. By induction on $a\ns b$ the rank of each
+such pair is smaller than $a\ns b$. This isolates $(x,y)$ if
+it survives to that level, proving the upper bound. Applying
+\eqref{eq:lower} to the identity proves
+\[
+                 r_{K\times L}(x,y)=r_K(x)\ns r_L(y),
+\]
+also when either coordinate has infinite rank, since it can
+then be tested at every ordinal. Together with
+Lemma~\ref{lem:lift} and \eqref{eq:lower} for $f$, this proves
+both equalities in \eqref{eq:rect}. Apply the maximum assertion
+of the lemma to obtain \eqref{eq:prod}.
+\end{proof}
+
+\begin{cor}\label{cor:sum}
+For compact sets $A,B$ in a Hausdorff topological group,
+written additively,
+\[
+ r_{A+B}(z)=\max_{x+y=z,\ x\in A,\ y\in B}
+               (r_A(x)\ns r_B(y))\qquad(z\in A+B).
+\]
+In particular $\kk(A+B)=((\kk A)+B)\cup(A+(\kk B))$.
+\end{cor}
+\begin{proof}
+Translations on either side are injective. The sum of two
+ordinal ranks is an ordinal, and the maximum is attained.
+\end{proof}
+
+For example, if $A$ is uncountable then zero in $A+(-A)$ has
+uncountably many representations. The corollary still applies
+because fixing either summand determines the other.
+
+\begin{thm}\label{th:box}
+Let $f:\prod_{i\in J}K_i\to Z$ be continuous, with compact
+Hausdorff factors and Hausdorff target. The index set $J$ is
+arbitrary. The following are equivalent.
+\begin{enumerate}
+\item There is no infinite compact box $\prod_i A_i$ on which
+$f$ is constant.
+\item On every compact box $B$ one has $f(B)'=f(B')$.
+\item On every compact box $B$ one has
+$f(B)^{(\xi)}=f(B^{(\xi)})$ for all $\xi$.
+\end{enumerate}
+For finitely many factors it suffices to test fibres of the
+one-variable sections with all other variables fixed.
+\end{thm}
+\begin{proof}
+The same constant-image obstruction gives (2) implies (1).
+Assume (1) and consider a nonempty box. If infinitely many
+factors vary, every basic neighbourhood of each point in the
+box contains an infinite compact subbox through that point.
+Just freeze the finitely many restricted coordinates. Thus
+every neighbourhood of its image contains another image value.
+Both the box and its image are perfect.
+
+If only finitely many factors vary, each one-variable section has
+finite fibres. The product rank is the natural sum of all
+coordinate ranks by iteration. The proof of \eqref{eq:lower}
+works for this finite sum, since for any smaller ordinal
+one can reduce one argument and still reach it by
+\eqref{eq:sum} or the smallest-exponent argument there.
+Lemma~\ref{lem:lift} gives the other inclusion. This proves
+(3), which implies (2). For a finite product any infinite box
+has an infinite factor, proving the last statement.
+\end{proof}
+
+In an infinite product of two-point spaces a constant map
+has finite fibres in each one-variable section. This explains
+the extra test in Theorem~\ref{th:box}.
+\section{Intervals and the last surviving chains}\label{sec:last}
+
+For any subposet $A$ write $\rho(A)=r_{\Ch(A)}(\varnothing)$.
+The rank is monotone under inclusion by the closed embedding
+obtained by setting all other coordinates to zero. For a finite
+chain $F=\{x_1<\cdots<x_l\}$ in $P$, let $A_0,\ldots,A_l$
+be the open gaps
+\[
+ (-\infty,x_1),\ (x_1,x_2),\ldots,(x_{l-1},x_l),\ (x_l,\infty),
+\]
+with just $P$ for $F=\varnothing$. In a partial order these
+conditions require the indicated comparisons. Every extra
+point of a chain containing $F$ belongs to one of the gaps.
+
+\begin{prop}\label{pr:gaps}
+For $K=\Ch(P)$ one has
+\begin{equation}\label{eq:gaps}
+ r_K(F)=\rho(A_0)\ns\cdots\ns\rho(A_l).
+\end{equation}
+More generally the rank of the union of $F$ and chains $C_i$
+in the respective gaps is the natural sum of the
+$r_{\Ch(A_i)}(C_i)$.
+\end{prop}
+\begin{proof}
+The clopen neighbourhood of chains containing $F$ is homeomorphic
+to $\prod_i\Ch(A_i)$ by restriction, with inverse given by union
+with $F$. All comparisons across different factors follow from
+transitivity through $F$. The derivatives of an open subspace
+are the restrictions of those of the space, by induction using
+neighbourhoods in the open set. Apply the product formula.
+\end{proof}
+
+Suppose for now that $P$ has no infinite chain. By
+Proposition~\ref{pr:perfect}, $K$ has empty perfect kernel.
+Its last nonempty derivative is $H=K^{(\alpha)}$ for
+$\alpha=\rho(P)$ by heredity. This ordinal is countable since
+$K$ is countable and a point is lost at each step before
+extinction. The compact discrete family $H$ is finite.
+
+\begin{thm}\label{th:last}
+Put $V=\{x:\{x\}\in H\}$ and let $R$ be the order induced by
+$P$ on $V$. Define
+\begin{equation}\label{eq:q}
+       x<_Q y\quad\Longleftrightarrow\quad
+       x<_R y\ \text{ and }\ \{x,y\}\in H.
+\end{equation}
+Then $Q$ is a partial order and $H=\Ch(Q)$, considered as a
+family of subsets of $P$.
+\end{thm}
+\begin{proof}
+For $C,D\in H$ containing $y$, exchange the parts strictly
+above $y$. On the relatively clopen subspace of $K\times K$
+where both chains contain $y$ this is an involutive homeomorphism.
+Indeed it swaps the two coordinates at each index outside
+$(-\infty,y]$, and transitivity ensures that the results are
+chains. The pair rank is $\alpha\ns\alpha$ both before and
+after the swap. Since neither resulting chain can have rank
+above $\alpha$, strict increase of the natural sum puts both
+in $H$.
+
+In particular, from $\{x,y\},\{y,z\}\in H$ with $x<y<z$ one
+obtains $\{x,y,z\}\in H$ and hence $\{x,z\}\in H$. This proves
+transitivity. Every member of $H$ is a $Q$-chain by heredity.
+Conversely, a $Q$-chain of length at least three can be formed by
+splicing its first pair to the chain omitting its first element
+at their common vertex. Induction, with the empty chain and
+singletons included, proves the result.
+\end{proof}
+
+The conclusion uses the order. In a graph start with a triangle
+and, for each edge, add infinitely many new vertices each adjacent
+only to the two ends of that edge. In the family of all cliques
+the first derivative consists of the empty set, the original
+vertices and the three original edges, by \eqref{eq:local}. It
+omits the triangle and has empty next derivative. Thus a last
+family of cliques need not itself be the clique family of a graph.
+
+The interval formula also recovers lower ranks from pairs. For
+$F=\{x_1<\cdots<x_l\}$ with $l\ge2$, abbreviate $r_K$ to $r$.
+Then
+\begin{equation}\label{eq:pairs}
+ r(F)\ns\mathop{\sum\nolimits^{\#}}\limits_{i=2}^{l-1}r(\{x_i\})
+     =\mathop{\sum\nolimits^{\#}}\limits_{i=1}^{l-1}r(\{x_i,x_{i+1}\}).
+\end{equation}
+Here $\sum^{\#}$ denotes a finite natural sum, zero for no terms.
+Expand both sides by \eqref{eq:gaps}. The internal gaps occur
+once each on both sides, with exactly the same initial and final
+segments. For ordinal ranks, coefficientwise cancellation
+determines $r(F)$, even when $F$ does not survive to the last
+derivative. The identity also holds with infinite ranks under
+the absorbing convention, where cancellation can fail.
+\section{Prescribing all the interval ranks}\label{sec:real}
+
+We now construct countable posets. Height is the supremum of
+chain cardinalities, with height zero for the empty set. First
+we need blocks with no extraneous chains at the last level.
+
+\begin{lem}\label{lem:block}
+For every countable ordinal $a$ there is a countable poset
+$P_a$ without infinite chains such that $\rho(P_a)=a$ and
+$\Ch(P_a)^{(a)}=\{\varnothing\}$. For finite $a$ the height
+can be taken to be $a$.
+\end{lem}
+\begin{proof}
+Take $P_0=\varnothing$. For $a>0$ choose $b_n<a$ with
+$b_n+1$ nondecreasing and of supremum $a$, constant at a
+successor. Form incomparable blocks indexed by $n\in\N$.
+In the $n$-th put a new bottom element $v_n$ below a copy of
+$P_{b_n}$. No infinite chain is introduced. Every nonempty
+chain is confined to one block and has a clopen neighbourhood
+there. Within the block the chain space is the product of the
+previous chain space with a two-point discrete space. Thus all
+nonempty chains in it have rank at most $b_n$ and $\{v_n\}$
+has rank $b_n$. For each $b<a$ infinitely many of these
+singletons lie in the $b$-th derivative. They accumulate at
+the empty chain, so it has rank at least $a$. It is therefore
+alone at that stage and has rank exactly $a$. The assertion
+about finite height follows at once by induction.
+\end{proof}
+
+Let $R$ be a finite order on $V$. Adjoin a formal bottom $o$
+and top $t$ and call the resulting order $\widehat R$.
+A path is any strictly increasing list, allowing arbitrary
+comparable steps. For a path $\pi$ from $o$ to $t$ write
+$V_\pi$ for its internal vertices. Assign a countable ordinal
+$g(u,v)$ to every strict comparison of $\widehat R$.
+
+\begin{thm}\label{th:gaps}
+There exists a countable poset $P$ without infinite chains,
+inducing $R$ on $V$, in which
+\[
+     \rho((u,v)_P)=g(u,v)\qquad(u<_{\widehat R}v)
+\]
+with formal endpoints interpreted as unbounded cuts, if and
+only if
+\begin{equation}\label{eq:tri}
+       g(u,v)\ns g(v,w)\le g(u,w)\qquad(u<v<w).
+\end{equation}
+One can arrange that every chain of highest rank is contained
+in $V$. If $g(o,t)$ is finite the least possible height is
+\begin{equation}\label{eq:height}
+       \max_{\pi:o\to t}\left(|V_\pi|+\sum_{e\in\pi}g(e)\right),
+\end{equation}
+where $e$ ranges over consecutive steps.
+\end{thm}
+
+\begin{proof}
+For necessity apply \eqref{eq:gaps} to the singleton $v$ in
+the interval $(u,w)$. If $P$ has finite height $h$, a chain
+$F$ has rank at most $h-|F|$ by descending induction on
+$|F|$ using \eqref{eq:local} in each derivative. Thus the
+height of each gap is at least its rank. Filling all gaps
+along any one path simultaneously proves the lower bound
+in \eqref{eq:height}. The bound holds trivially for infinite
+height.
+
+For each strict comparison $u<v$ insert a separate copy of
+$P_{g(u,v)}$ between $u$ and $v$, including when there are
+already marked points between them. Take the transitive
+closure, then remove $o,t$. Comparisons between distinct
+blocks require that the exit of the first precede or equal
+the entrance of the second. A marked point below a block must
+be at or below its entrance, and dually above it. These
+rules follow by tracing the generating relations, so they
+give an order and add no comparisons on the marked points.
+Every chain uses finitely many blocks and is finite.
+
+For any two endpoints $u<v$, the chain space of their open
+interval is the finite union over $u$-to-$v$ paths of the
+following closed subspaces. Use an arbitrary subset of the
+internal path vertices, together with an arbitrary chain in
+each of the blocks traversed. The comparison rules just given
+allow the entrance and exit points of the used blocks and all
+marked points in a chain to be placed on one path. Each
+subspace is a product of the indicated chain spaces with a
+finite discrete cube. The highest rank on that path is the
+natural sum of the edge labels, attained precisely when all
+block chains are empty by Lemma~\ref{lem:block}.
+
+Point ranks in a finite closed union are the maximum over
+its pieces containing the point. Indeed derivatives distribute
+over finite unions, at a limit because a point disappearing
+from each of finitely many descending families has disappeared
+from all by the largest of finitely many stages. Now
+\eqref{eq:tri} bounds every path sum by $g(u,v)$, and the
+direct step attains it. This proves the required interval
+ranks and excludes all unmarked points from chains of highest
+rank in the whole poset. When $g(o,t)$ is finite, all block
+heights equal their prescribed ranks, giving equality in
+\eqref{eq:height}.
+\end{proof}
+
+The construction also gives a useful variant for arbitrary
+initial edge labels. The resulting gap ranks are the maxima
+of the path sums between the given endpoints. The highest
+chains of the whole poset are exactly the subsets of the
+internal vertex sets of maximizing paths. These statements
+use the product and finite union arguments before applying
+\eqref{eq:tri}.
+\section{The ambient order and the surviving order}\label{sec:joint}
+
+For a nonzero countable ordinal $\alpha$ write
+\[
+ \alpha=\omega^{\eta_1}n_1+\cdots+\omega^{\eta_d}n_d,
+ \qquad \eta_1>\cdots>\eta_d,\qquad n_i\ge1 .
+\]
+Let $D_\alpha$ be the box $0\le b_i\le n_i$ of integer
+coefficient vectors, identified with the corresponding ordinals.
+The ordinary ordinal order $<$ is lexicographic, and
+$\sqsubseteq$ denotes coordinatewise comparison. Use
+$\widehat Q$ and $\widehat R$ for the extensions with endpoints
+as before. Write $Q\subseteq R$ for inclusion of comparisons
+on the same finite vertex set $V$.
+
+\begin{thm}\label{th:two}
+A pair $Q\subseteq R$ occurs in Theorem~\ref{th:last} at
+highest rank $\alpha$ if and only if there is a labeling
+$p:V\to D_\alpha$ with
+\begin{equation}\label{eq:grid}
+\begin{aligned}
+ p(u)&\sqsubseteq p(v) &&(u<_Qv),\\
+ p(u)&<p(v) &&(u<_R v,\ u\not<_Q v).
+\end{aligned}
+\end{equation}
+For finite $\alpha$, height exactly $h<\infty$ is possible
+if and only if such a labeling, extended by $p(o)=0$ and
+$p(t)=\alpha$, also satisfies, on every $\widehat R$ path
+from $o$ to $t$,
+\begin{equation}\label{eq:htlabel}
+ |V_\pi|+\sum_{\substack{(u,v)\in\pi\\u<_{\widehat Q}v}}
+                   (p(v)-p(u))\le h.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+In an actual realization set $p(v)=\rho((-\infty,v))$,
+$q(v)=\rho((v,\infty))$. For every $v\in V$,
+$p(v)\ns q(v)=\alpha$ by \eqref{eq:gaps}, so both ranks use
+only coefficients in $D_\alpha$. For $u<_R v$ put
+$b=\rho((u,v))$. Then
+\[
+ p(u)\ns b\le p(v),\qquad
+ r_K(\{u,v\})=p(u)\ns b\ns q(v).
+\]
+Thus equality in the first comparison holds exactly on $Q$
+by strict increase. In that case $p(u)\sqsubseteq p(v)$
+and $b$ is the coefficientwise difference. Otherwise
+$p(u)<p(v)$. This proves \eqref{eq:grid}, and the lower
+bound of Theorem~\ref{th:gaps} gives \eqref{eq:htlabel}
+by ignoring gaps on steps outside $\widehat Q$.
+
+Conversely use the path construction following
+Theorem~\ref{th:gaps}. Give every $\widehat Q$ step the
+coefficientwise difference $p(v)-p(u)$, and all remaining
+steps label zero. Sum along a path from $o$ to $t$. In
+integer vectors the difference between the vector of $\alpha$
+and the path sum is
+\[
+       \sum_{\substack{(u,v)\in\pi\\u\not<_{\widehat Q}v}}
+                   \big(p(v)-p(u)\big).
+\]
+Some lower coefficients of a summand may be negative. Its
+first nonzero coefficient is positive, hence any nonempty sum
+is lexicographically positive. This compares the ordinals
+even if a coefficient of the path sum exceeds the corresponding
+$n_i$. Exactly the $\widehat Q$ paths maximize, including the
+direct step.
+Their internal vertex subsets give exactly
+$\Ch(Q)$. Formula \eqref{eq:htlabel} bounds the constructed
+height as claimed. If necessary take the incomparable union
+with a finite chain of height $h$. This leaves the positive
+last rank and its family unchanged by the finite closed
+union rule.
+\end{proof}
+
+Consequently, if only $Q$ is prescribed it can be arbitrary.
+Take $R=Q$ and use constant labels on $V$. At finite rank
+$\alpha$ the precise height condition then reduces to
+$\htp(Q)+\alpha\le h$, by telescoping along a longest
+$Q$-chain. This is necessary in every ambient order as well.
+
+Call a step of an $R$-path lost if it does not belong to $Q$.
+Their number on any path is at most
+\begin{equation}\label{eq:bound}
+                   N-1,\qquad N=|D_\alpha|=\prod_i(n_i+1).
+\end{equation}
+This is sharp by taking an $R$-chain through the labels in
+order and $Q$ an antichain. Only consecutive steps in the
+chosen list are counted. The number of lost pairs among all
+its vertices can be arbitrarily large at fixed $\alpha$.
+For example two consecutive groups, each internally a chain
+in $Q$ but with no $Q$ comparisons across the groups, may
+have labels $0$ and $\alpha$ respectively.
+
+For $d=1$, \eqref{eq:bound} on all paths suffices. Assign
+to each vertex the greatest number of lost steps on a path
+ending there, as its single coefficient. Extending a path
+shows both parts of \eqref{eq:grid}. Several exponents lead
+to a different conclusion.
+\section{A sharp threshold in the number of vertices}\label{sec:size}
+
+Put
+\[
+ S=\sum_i n_i,\qquad M=\max_i n_i,\qquad
+ b=\min\{\lfloor S/2\rfloor,S-M\},\qquad L=S+1+b.
+\]
+
+\begin{thm}\label{th:threshold}
+Every pair $Q\subseteq R$ on at most $L$ vertices is realizable
+at rank $\alpha$. There is a pair on $L+1$ vertices which is
+not. If $d\ge2$ the latter pair can even satisfy the path
+bound \eqref{eq:bound}.
+\end{thm}
+
+For example, at $\alpha=\omega+1$ one has $L=N=4$.
+On the chain $1<2<3<4<5$ keep only $2<3$ and $2<4$ as
+strict comparisons in $Q$. At most three steps are lost on
+any path. Labeling the five vertices would force the list
+$0,1,1,\omega,\omega+1$ on account of the three required
+increases between neighbours. The comparison $2<_Q4$ fails
+since $1\not\sqsubseteq\omega$.
+
+We first solve an extremal problem in the coefficient box.
+Write $e_i$ for the $i$-th unit vector, with coordinate 1
+the most significant.
+
+\begin{lem}\label{lem:list}
+The longest strictly lexicographically increasing list in
+$D_\alpha$ satisfying
+\begin{equation}\label{eq:twoapart}
+        z_i\sqsubseteq z_j\qquad(j\ge i+2)
+\end{equation}
+has length $L$. There is an extremal list whose incomparable
+pairs are disjoint consecutive pairs, with at least one
+unused position between any two such pairs.
+\end{lem}
+
+\begin{proof}
+Regard the $S$ units as objects of $d$ colours. Match $b$
+disjoint pairs of different colours. If one colour occurs
+more than half the time, match every other unit to that
+colour. Otherwise one can repeatedly match the two largest
+remaining classes. When the largest size is at most the
+ceiling of half the remaining total, this inequality persists
+after the step, since all classes attaining the ceiling are
+decreased. This leaves at most one unit.
+
+Start the list at zero. From the current endpoint $x$ process
+a single unit by adding it. For a matched pair $e_i<e_j$
+in lexicographic order append
+\[
+                    x+e_i,\quad x+e_j,\quad x+e_i+e_j.
+\]
+This gives $L$ entries with exactly the announced pattern.
+
+For the upper bound call the sum of the coordinates the
+level of an entry. By \eqref{eq:twoapart} each level occurs
+at most twice and a repeated level occupies two adjacent
+positions. The levels $0,S$ occur at most once. We prove
+two bounds for the number $D$ of repeated levels.
+
+\emph{First bound.} Consecutive levels cannot both repeat.
+Suppose the two pairs are $p,q$ at level $a$ and $r,s$ at
+level $a+1$, necessarily in that order by \eqref{eq:twoapart}.
+Then $p,q\sqsubseteq s$ and $p\sqsubseteq r$, whence
+\[
+            p=s-e_i,\quad q=s-e_j,\quad r=s-e_i+e_k.
+\]
+The inequalities $p<q$ and $r<s$ force $e_i$ to be more
+significant than both $e_j$ and $e_k$. But
+$r-q=e_j+e_k-e_i$ is then lexicographically negative,
+contrary to $q<r$. Thus $D\le\lfloor S/2\rfloor$.
+
+\emph{Second bound.} Fix $a$ with $n_a=M$. For $i\ne a$
+and $1\le l\le n_i$ call $z_i\ge l$ a threshold, where
+$z_i$ now denotes a coordinate of a vector $z$. There are
+$S-M$ thresholds. Choose for each repeated pair $p,q$
+a threshold whose truth value changes, as follows.
+If some coordinate other than $a$ decreases, choose any
+threshold crossed downwards in such a coordinate. Otherwise
+choose a threshold crossed upwards in the first increasing
+coordinate other than $a$. In the latter case coordinate $a$
+must decrease because levels are equal, so the chosen
+coordinate $i$ precedes $a$ by lexicographic increase.
+
+A threshold chosen twice, in pairs $h,k$ and $p,q$ in
+that order, has values $0,1,0,1$ on them. Indeed
+$h\sqsubseteq p,q$ and $k\sqsubseteq q$, and the value
+changes within each pair. In particular $k,p$ must be
+neighbours. There cannot be a third use. In both pairs
+the choice was an upward crossing, so all coordinates
+other than $a$ are nondecreasing within each pair.
+Between $k$ and $p$ the chosen coordinate $i<a$ drops.
+Since $k<p$, some $j<i$ increases, giving
+\[
+                  h_j\le k_j<p_j\le q_j.
+\]
+The threshold $z_j\ge k_j+1$ changes at exactly this one
+boundary in the entire list, by \eqref{eq:twoapart} and
+these inequalities. It was chosen by no repeated pair and
+can serve only this conflict. Use it for the second pair
+instead. This removes every duplication and proves
+$D\le S-M$. The list has length at most $S+1+D$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:threshold}]
+For $|V|\le L$ take a linear extension of $R$ and align it
+with a prefix of the constructed list. Group consecutive
+vertices into maximal runs joined by $Q$ steps. Give every
+member of a run the label at one selected position in that
+run. For length at least two select a position outside the
+incomparable pairs if possible. Otherwise the run is just
+one such pair, and either position works. Thus across
+runs the only possible failure of coordinatewise increase
+is between two consecutive singleton runs. Their two vertices
+are not related by $Q$ by construction. All steps between
+different runs increase strictly in lexicographic order.
+Within a run all comparisons are in $Q$ by transitivity.
+This proves \eqref{eq:grid}.
+
+For an obstruction on $L+1$ vertices take a chain and keep
+every comparison except those between neighbours. This is a
+partial order. Its labels would be a strictly increasing list
+satisfying \eqref{eq:twoapart}, which is impossible. If
+$L<N$, at most $L\le N-1$ steps are lost, so this also
+gives the last assertion.
+
+Finally suppose $L=N$ and $d\ge2$. In the lexicographic list
+of all $N$ labels take neighbours $A<B$ at a carry, so
+$A\not\sqsubseteq B$. Such a pair occurs already when the
+last coordinate first resets. Duplicate $A$ in the list
+to index a chain of length $N+1$. Keep just the comparisons
+from the first copy of $A$ to the second, and from the first
+copy to $B$. At most $N-1$ steps are lost, since the only
+path with $N$ steps uses the retained step between copies.
+All adjacent steps except that one force strict increase,
+so the duplicated list is the only possible choice of labels.
+The retained comparison to $B$ violates \eqref{eq:grid}.
+\end{proof}
+
+The auxiliary script \texttt{check\_grids.py} checks the list
+maximum by dynamic programming, storing the last entry and
+the coordinatewise maximum of all earlier entries. It agrees
+on all 485 ordered positive shapes of total at most 10 and box
+size at most 128. For $\alpha=\omega+1$ it also enumerates
+pairs of orders respecting a fixed linear extension. Through
+four vertices none satisfying \eqref{eq:bound} fails the label
+test. With five vertices 44 of 11,872 such pairs fail it.
+These counts are for labeled pairs, with no quotient by
+isomorphism.
+\section{The order type and the leading coefficient}\label{sec:type}
+
+We finish Theorem~\ref{th:overview} and describe the role of
+coincident values in its leading coefficient.
+
+\begin{proof}[Proof of the order type and realization assertions]
+Suppose $P$ is infinite with no infinite chain. We have already
+proved that $E$ is well ordered, with last derivative $d(H)$,
+containing the largest value $c$. Also $\alpha\ge1$ by the
+infinitely many singletons. Compactness and the order give
+a homeomorphism to the ordinal interval $[0,\theta]$ by the
+increasing bijection. Indeed its map from $E$ to the ordinal
+interval is continuous since order rays in $E$ are relatively
+open, and the target is Hausdorff.
+
+For $\xi>0$, the $\xi$-th derivative of $[0,\theta]$ consists
+of the nonzero multiples $\omega^\xi\gamma\le\theta$. For
+$\xi=1$ these are exactly the nonzero limits. On passing to
+the next step, a multiple remains precisely when the factor
+$\gamma$ is itself a nonzero limit, by strict increase and
+continuity of multiplication on the left by $\omega^\xi$.
+At a limit stage use Cantor normal form, since divisibility
+on the left by $\omega^\xi$ is equivalent for nonzero ordinals
+to having least exponent at least $\xi$. Thus the last point
+$\theta$ lies at level $\alpha$ and there are exactly
+$m=|d(H)|$ points at that level. This forces
+$\theta=\omega^\alpha m$, proving the formula.
+
+Conversely take the ordinal sum of an antichain of size
+$m-1$ and $P_\alpha$ of Lemma~\ref{lem:block}, putting every
+element of the first below every element of the second. The
+chain space is the product. Its last derivative is the empty
+chain and the $m-1$ singletons from the first part. Give
+those vertices distinct positive weights and the remaining
+ones arbitrary summable positive weights. The formula now
+gives the desired type.
+\end{proof}
+
+\begin{cor}\label{cor:height}
+At fixed finite height $h\ge1$, for infinite $P$ the possible
+pairs are exactly
+\[
+ 1\le\alpha<h,\quad m\ge1,\qquad\text{or}\qquad
+ \alpha=h,\quad m=1 .
+\]
+For fixed $P$ without infinite chains the least and largest
+possible values of $m$ are
+$\htp(Q)+1$ and $|\Ch(Q)|$ respectively.
+\end{cor}
+\begin{proof}
+At height $h$ the rank bound $h-|F|$ leaves only the empty
+chain at rank $h$ if that rank occurs. For smaller ranks
+the preceding construction uses height at most $\alpha+1$.
+One can add an incomparable finite chain of height $h$
+without changing the last derivative. On fixed $P$ the
+prefixes of a longest chain of $Q$ have strictly different
+costs. Equal weights on $V$ attain this lower bound, and
+weights with distinct subset sums on $V$ attain the upper
+bound. Weights away from $V$ are arbitrary subject to positivity
+and summability.
+\end{proof}
+
+\begin{prop}\label{pr:add}
+For the ordinal sum of two nonempty countable posets with
+no infinite chains, let the last ranks and cardinalities of
+the last cost sets be $(a,m)$ and $(b,n)$. Use the two
+systems of weights together and add the constants in
+\eqref{eq:cost}. The new rank is $a\ns b$, and the new last
+cost set is the sumset of the old ones. Its cardinality
+lies in $[m+n-1,mn]$, and multiplying the second set of
+weights by any positive scalar outside a finite exceptional
+set gives $mn$.
+\end{prop}
+
+\begin{proof}
+The space is a product and its cost is the sum of the two
+costs. By Corollary~\ref{cor:sum} and strict increase of
+$\ns$, a highest rank sum is attained exactly by using two
+highest ranks in at least one representation. Increasing
+the first coordinate through all its $m$ values and then
+the second through its remaining $n-1$ values gives
+$m+n-1$ distinct sums. For the upper bound count pairs.
+Equalities between the sums of two distinct pairs rule out
+at most one positive scalar per pair of pairs.
+\end{proof}
+
+For general compact well-ordered subsets of $\R$ the
+sumset rank formula still holds, but the ordinal type can have
+a lower-order tail after its last point of highest rank.
+In the chain problem heredity and positivity place a highest
+rank at the greatest cost. This is what makes the displayed
+order type in Theorem~\ref{th:overview} exact.
+
+\begin{thebibliography}{9}
+\bibitem{chains}
+AxelHu, with Codex,
+\emph{Finite determination of optimal chains for families of
+measures}, preprint 197, this collection, 2026.
+\bibitem{blt}
+C.~Brech, J.~Lopez-Abad and S.~Todorcevic,
+\href{https://arxiv.org/abs/1607.06135}{\emph{Homogeneous families
+on trees and subsymmetric basic sequences}}, arXiv:1607.06135.
+\bibitem{milliet}
+C.~Milliet,
+\href{https://arxiv.org/abs/1104.0287}{\emph{A remark on Cantor
+derivative}}, arXiv:1104.0287.
+\end{thebibliography}
+\end{document}
