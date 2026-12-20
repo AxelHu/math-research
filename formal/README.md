@@ -82,6 +82,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [208](../papers/penultimate-even/) | [`PenultimateEven`](PenultimateEven.lean) | [12 modules](PenultimateEven/) | [PlaneDiagonals](PlaneDiagonals.lean) | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [196](../papers/line-arrangement-cutoff/), [198](../papers/plane-diagonals/), [200](../papers/exterior-lifting/), [204](../papers/even-cotangent-top/) |
 | [209](../papers/chain-spectra/) | [`ChainSpectra`](ChainSpectra.lean) | [37 modules](ChainSpectra/) | — | — |
 | [210](../papers/three-indicators/) | [`ThreeIndicators`](ThreeIndicators.lean) | [47 modules](ThreeIndicators/) | — | — |
+| [211](../papers/tangent-chains/) | [`TangentChains`](TangentChains.lean) | [92 modules](TangentChains/) | [ChainOptima](ChainOptima.lean) | — |
 | [212](../papers/priority-chains/) | [`PriorityChains`](PriorityChains.lean) | [15 modules](PriorityChains/) | [ThreeIndicators](ThreeIndicators.lean) | — |
 | [214](../papers/separated-indicators/) | [`SeparatedIndicators`](SeparatedIndicators.lean) | [42 modules](SeparatedIndicators/) | [ThreeIndicators](ThreeIndicators.lean) | — |
 | [218](../papers/quarter-slices/) | [`QuarterSlices`](QuarterSlices.lean) | [15 modules](QuarterSlices/) | [SliceOscillations](SliceOscillations.lean) | — |
