@@ -118,3 +118,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [272](../papers/lattice-stationarity/) | [`LatticeStationarity`](LatticeStationarity.lean) | [13 modules](LatticeStationarity/) | — | — |
 | [276](../papers/spectral-sampling/) | [`SpectralSampling`](SpectralSampling.lean) | [31 modules](SpectralSampling/) | — | — |
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
+| [282](../papers/plane-gap/) | [`PlaneGap`](PlaneGap.lean) | [34 modules](PlaneGap/) | — | — |

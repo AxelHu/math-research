@@ -109,6 +109,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 266 | [Low-order dimensions with arbitrary rotations](rotating-products/) | [PDF](rotating-products/paper.pdf) · [TeX](rotating-products/paper.tex) · [Lean](../formal/RotatingProducts.lean) |
 | 272 | [Stationary optimization for similarity systems with virtually cyclic linear parts](lattice-stationarity/) | [PDF](lattice-stationarity/paper.pdf) · [TeX](lattice-stationarity/paper.tex) · [Lean](../formal/LatticeStationarity.lean) |
 | 278 | [The optimal quarter bound for low-order dimensions on the line](quarter-gap/) | [PDF](quarter-gap/paper.pdf) · [TeX](quarter-gap/paper.tex) · [Lean](../formal/QuarterGap.lean) |
+| 282 | [The optimal half bound in the plane and nonlinear projections of products](plane-gap/) | [PDF](plane-gap/paper.pdf) · [TeX](plane-gap/paper.tex) · [Lean](../formal/PlaneGap.lean) |
 
 ## Probability and dynamics
 
