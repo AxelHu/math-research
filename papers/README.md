@@ -106,6 +106,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 260 | [Low-order dimensions for holomorphic systems and the failure of stationary optimization](holomorphic-spectra/) | [PDF](holomorphic-spectra/paper.pdf) · [TeX](holomorphic-spectra/paper.tex) · [Lean](../formal/HolomorphicSpectra.lean) |
 | 262 | [Exact overlaps and dimension for conformal systems in higher dimensions](mobius-overlaps/) | [PDF](mobius-overlaps/paper.pdf) · [TeX](mobius-overlaps/paper.tex) · [Lean](../formal/MobiusOverlaps.lean) |
 | 266 | [Low-order dimensions with arbitrary rotations](rotating-products/) | [PDF](rotating-products/paper.pdf) · [TeX](rotating-products/paper.tex) · [Lean](../formal/RotatingProducts.lean) |
+| 272 | [Stationary optimization for similarity systems with virtually cyclic linear parts](lattice-stationarity/) | [PDF](lattice-stationarity/paper.pdf) · [TeX](lattice-stationarity/paper.tex) · [Lean](../formal/LatticeStationarity.lean) |
 
 ## Probability and dynamics
 
