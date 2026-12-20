@@ -85,6 +85,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [211](../papers/tangent-chains/) | [`TangentChains`](TangentChains.lean) | [92 modules](TangentChains/) | [ChainOptima](ChainOptima.lean) | — |
 | [212](../papers/priority-chains/) | [`PriorityChains`](PriorityChains.lean) | [15 modules](PriorityChains/) | [ThreeIndicators](ThreeIndicators.lean) | — |
 | [214](../papers/separated-indicators/) | [`SeparatedIndicators`](SeparatedIndicators.lean) | [42 modules](SeparatedIndicators/) | [ThreeIndicators](ThreeIndicators.lean) | — |
+| [215](../papers/sharp-remainder/) | [`SharpRemainder`](SharpRemainder.lean) | [25 modules](SharpRemainder/) | — | — |
 | [218](../papers/quarter-slices/) | [`QuarterSlices`](QuarterSlices.lean) | [15 modules](QuarterSlices/) | [SliceOscillations](SliceOscillations.lean) | — |
 | [220](../papers/finite-height-deficit/) | [`FiniteHeightDeficit`](FiniteHeightDeficit.lean) | [21 modules](FiniteHeightDeficit/) | [TwoIndicators](TwoIndicators.lean) | — |
 | [223](../papers/analytic-overlaps/) | [`AnalyticOverlaps`](AnalyticOverlaps.lean) | [90 modules](AnalyticOverlaps/) | — | — |

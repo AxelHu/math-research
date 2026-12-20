@@ -109,6 +109,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 191 | [Stability and transitions in rank-two meet and join dynamics](rank-two-dynamics/) | [PDF](rank-two-dynamics/paper.pdf) · [TeX](rank-two-dynamics/paper.tex) · [Lean](../formal/RankTwoDynamics.lean) |
 | 199 | [Stochastic kernels commuting with pure death chains](death-kernels/) | [PDF](death-kernels/paper.pdf) · [TeX](death-kernels/paper.tex) · [Lean](../formal/DeathKernels.lean) |
 | 207 | [Recovery of symmetric densities from power moments](power-recovery/) | [PDF](power-recovery/paper.pdf) · [TeX](power-recovery/paper.tex) · [Lean](../formal/PowerRecovery.lean) |
+| 215 | [Sharp second remainders for rank-two meet and join dynamics](sharp-remainder/) | [PDF](sharp-remainder/paper.pdf) · [TeX](sharp-remainder/paper.tex) · [Lean](../formal/SharpRemainder.lean) |
 | 224 | [Fast returns force rational atoms for circle multipliers](return-entropy/) | [PDF](return-entropy/paper.pdf) · [TeX](return-entropy/paper.tex) · [Lean](../formal/ReturnEntropy.lean) |
 | 230 | [When do rare tests add pairwise?](rare-levels/) | [PDF](rare-levels/paper.pdf) · [TeX](rare-levels/paper.tex) · [Lean](../formal/RareLevels.lean) |
 | 232 | [Entropy tangents and rare orbit segments near Haar measure](entropy-tangents/) | [PDF](entropy-tangents/paper.pdf) · [TeX](entropy-tangents/paper.tex) · [Lean](../formal/EntropyTangents.lean) |
