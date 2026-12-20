@@ -104,6 +104,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 254 | [Exact overlaps for holomorphic iterated function systems](holomorphic-overlaps/) | [PDF](holomorphic-overlaps/paper.pdf) · [TeX](holomorphic-overlaps/paper.tex) · [Lean](../formal/HolomorphicOverlaps.lean) |
 | 256 | [Distinct products and the dimension of holomorphic attractors](holomorphic-pressure/) | [PDF](holomorphic-pressure/paper.pdf) · [TeX](holomorphic-pressure/paper.tex) · [Lean](../formal/ProjectiveMultipliers.lean) |
 | 260 | [Low-order dimensions for holomorphic systems and the failure of stationary optimization](holomorphic-spectra/) | [PDF](holomorphic-spectra/paper.pdf) · [TeX](holomorphic-spectra/paper.tex) · [Lean](../formal/HolomorphicSpectra.lean) |
+| 262 | [Exact overlaps and dimension for conformal systems in higher dimensions](mobius-overlaps/) | [PDF](mobius-overlaps/paper.pdf) · [TeX](mobius-overlaps/paper.tex) · [Lean](../formal/MobiusOverlaps.lean) |
 
 ## Probability and dynamics
 
