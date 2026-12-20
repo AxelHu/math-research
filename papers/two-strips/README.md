@@ -48,10 +48,10 @@ for a fixed pair. It does not classify nonatomic invariant probabilities.
 
 ## Verification
 
-[TwoStrips](../../formal/TwoStrips.lean) imports the 35 proof modules.
+[TwoStrips](../../formal/TwoStrips.lean) imports 41 proof modules.
 [Statement.lean](Statement.lean) checks the exact signatures of the
 main estimates and prints their axioms. [Audit.lean](Audit.lean) checks
-all 36 library modules including the entry module.
+all 42 library modules including the entry module.
 
 | Paper argument | Lean modules and endpoints |
 | --- | --- |
@@ -79,10 +79,28 @@ sure convergence of the ordered sums suffices. The limit and its image
 modulo one have no atoms. The proof omits one unused coordinate in each
 cylinder and approximates the level event by cylinders.
 
-The choice of the independent variables from a vanishing infimum, the
-bound on their atoms, convergence, invariance and weak approximation in
-that proposition remain on paper, as do the example asymptotics,
-preliminary prime removal, the projection corollary and entropy equivalence.
+The last proposition now has a complete Lean proof.
+[CircleAtoms](../../formal/TwoStrips/CircleAtoms.lean) treats the
+single factors. [CriticalLaw](../../formal/TwoStrips/CriticalLaw.lean)
+uses Haar measure to witness nonemptiness, then chooses a sequence
+of invariant circle probabilities from the real energy infimum.
+[ProductInvariance](../../formal/TwoStrips/ProductInvariance.lean) and
+[SeriesMoment](../../formal/TwoStrips/SeriesMoment.lean) give the
+product construction, invariance, summability and weak convergence.
+[InvariantSeries](../../formal/TwoStrips/InvariantSeries.lean) puts
+these together with atomlessness.
+
+[Vanishing](../../formal/TwoStrips/Vanishing.lean) also records the
+elementary converse. For each fixed $P\ge2$, the infimum for
+$h=P+1$ vanishes if and only if the point mass at zero is the weak
+limit of a sequence of nonatomic invariant probabilities, all
+different from Haar measure. Indeed a nonatomic probability misses
+the finite grid, and squared distance from zero is bounded and
+continuous. The equivalence leaves the value of the infimum open.
+
+The example asymptotics, preliminary prime removal, projection
+corollary and the earlier equivalence involving entropy saturation
+remain paper proofs.
 The exact Python checks below are separate.
 
 ## Reproduction

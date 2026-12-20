@@ -75,3 +75,32 @@ end TwoStrips.AtomFreeSeries.Check
 #print axioms TwoStrips.AtomFreeSeries.modOne_noAtoms
 #print axioms TwoStrips.AtomFreeSeries.modOne_sum_noAtoms
 #print axioms TwoStrips.AtomFreeSeries.tsum_noAtoms
+
+/-! Exact circle statement of the final proposition, including its converse. -/
+
+namespace TwoStrips.CriticalReader
+
+open Filter
+open scoped Topology
+
+abbrev Circle := AddCircle (1 : ℝ)
+
+example (P : ℕ) (hP : 2 ≤ P) :
+    sInf {e : ℝ | ∃ ν : ProbabilityMeasure Circle,
+      (ν : Measure Circle).map (fun z => P • z) = ν ∧
+      (ν : Measure Circle).map (fun z => (2*P+1) • z) = ν ∧
+      (ν : Measure Circle) {z | (P+1) • z = 0} = 0 ∧
+      e = ∫ z : Circle, ‖z‖^2 ∂(ν : Measure Circle)} = 0 ↔
+    ∃ σ : ℕ → ProbabilityMeasure Circle,
+      (∀ i, (σ i : Measure Circle).map (fun z => P • z) = σ i ∧
+        (σ i : Measure Circle).map (fun z => (2*P+1) • z) = σ i ∧
+        NoAtoms (σ i : Measure Circle) ∧ (σ i : Measure Circle) ≠ volume) ∧
+      Tendsto σ atTop (𝓝 (⟨Measure.dirac (0:Circle),inferInstance⟩ :
+        ProbabilityMeasure Circle)) := by
+  simpa only [Critical.energies,Critical.admissible,Critical.invariant,Critical.approximation,
+    Critical.origin,and_assoc] using Critical.vanishing_iff P hP
+
+#print axioms TwoStrips.Critical.arbitrarily_small
+#print axioms TwoStrips.Critical.vanishing_iff
+
+end TwoStrips.CriticalReader
