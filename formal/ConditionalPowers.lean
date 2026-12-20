@@ -271,5 +271,6 @@ import ConditionalPowers.OriginalGraphSingleSource
 import ConditionalPowers.OriginalFamilyGraphSet
 import ConditionalPowers.OriginalFamilyStarPieces
 import ConditionalPowers.OriginalAnalyticImages
+import ConditionalPowers.OriginalDustPaper
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/
