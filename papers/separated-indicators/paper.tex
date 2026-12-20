@@ -1,0 +1,601 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact comparison for separated indicator costs and its first transitions},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dx}{\mathrm d}
+\newcommand{\all}{[n]}
+\newcommand{\Ph}{\mathcal P}
+\newcommand{\KK}{K_q(\lambda,h)}
+\newcommand{\act}{\mathcal I}
+\newcommand{\match}{\mathcal M}
+\newcommand{\sg}{\sigma}
+\newcommand{\wt}{\omega}
+\newcommand{\ind}{\mathbf1}
+\title{\vspace{-8mm}Exact comparison for separated indicator costs\\and its first transitions}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+formal proofs, writing and exact-arithmetic checks.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#214}}
+\begin{document}
+\maketitle\vspace{-7mm}
+
+\begin{abstract}
+For every finite family of indicator tests, every real order $q>1$
+and all positive mixture weights, we characterize exactly when the
+ordered upper bound on the mixture-to-assignment ratio is attained.
+Only adjacent pairs need to be tested. We obtain the best uniform
+threshold on consecutive cost ratios. Across every boundary point
+of the equality region, a weighted isotonic regression gives the
+exact answer in a full neighborhood, including simultaneous transitions.
+Farther away we characterize the validity of this regression by a
+linear feasibility test on matchings of a path. Rational examples
+separate failures of the marginal constraints from failures caused by
+the other membership patterns.
+\end{abstract}
+
+\section{The ordered bound}
+
+Fix $n\ge2$, $q>1$, $p=q/(q-1)$ and $\beta=1/p$. Let $\lambda_i>0$
+be mixture weights and $h_1\ge\cdots\ge h_n>0$ the heights, or
+reciprocals of the test costs. A probability mixture has
+$\sum_i\lambda_i=1$. We allow any positive sum, since the quantity
+below scales linearly with the weights. For measurable tests $T_i$
+on a probability space let $A(\omega)=\{i:\omega\in T_i\}$ and set
+\begin{align}
+ \Lambda_A&=\sum_{i\in A}\lambda_i h_i,\qquad
+ L=\int\Lambda_{A(\omega)}^\beta\,\dx\mu,\notag\\
+ D&=\sup_{E_i}\sum_{i=1}^n h_i^{q-1}\mu(E_i)^q,\qquad
+ \KK=\sup_{D>0}\left(\frac{L^q}{D}\right)^{1/(q-1)} .\label{model}
+\end{align}
+The first supremum ranges over pairwise disjoint measurable
+$E_i\subseteq T_i$. The second ranges over all spaces and tests.
+This is the fixed-mixture problem of preprint \#202, here with the
+heights also fixed. A common rescaling of the measure preserves
+the ratio.
+
+With $S_i=\{i,i+1,\ldots,n\}$, abbreviate $\Lambda_{S_i}$ to
+$\Lambda_i$. Define
+\begin{equation}\label{U}
+ U=\sum_{i=1}^n\frac{\Lambda_i}{h_i}
+   =\sum_i\lambda_i+\sum_{i<j}\lambda_j\frac{h_j}{h_i},\qquad
+ u_i=\frac{h_{i+1}}{h_i},\qquad
+ r_i=\left(\frac{\Lambda_{i+1}}{\Lambda_i}\right)^{1/q}.
+\end{equation}
+
+\begin{theorem}\label{main}
+One has $\KK\le U$. Equality holds if and only if
+\begin{equation}\label{criterion}
+ (u_i+r_i)^q\le u_i+r_i^q\qquad (1\le i<n).
+\end{equation}
+In that case the maximizing models have, up to a common factor,
+only the nonempty membership masses
+\begin{equation}\label{m}
+ \mu\{A=S_i\}=m_i=\frac{\Lambda_i^{1/q}}{h_i}
+ \qquad (1\le i\le n).
+\end{equation}
+The mass outside all tests has no effect.
+\end{theorem}
+
+For $q=2$ the conditions become $2\sqrt{\Lambda_{i+1}/\Lambda_i}
+\le1-u_i$. In particular, with equal normalized weights
+$\lambda_i=1/n$ the exact value throughout this region is
+\[
+ n\KK=n+\sum_{i<j} h_j/h_i .
+\]
+Thus the first correction to the disjoint value is explicit even
+when the number of labels is arbitrary. Section~\ref{sec:threshold}
+gives a sharp uniform condition for this formula. Theorems
+\ref{global} and~\ref{local} treat the first changes after equality
+in \eqref{criterion}.
+
+\subsection*{Priority assignments and compactness}
+
+For an ordering of the labels, give each point with $A\ne\varnothing$
+to the first member of $A$ in that order. One of these finitely
+many priority assignments attains $D$. To see this, start with any
+disjoint assignment of masses $b_i$. Pick $i$ maximizing $h_i b_i$
+and give it all of its test, deleting that test from the other
+assigned sets. The derivative of $h_j^{q-1}b^q$ at $b=b_j$ is
+$q(h_j b_j)^{q-1}$. By convexity the gain at $i$ pays for all
+deletions, as their total mass is at most the mass added. Recurse
+on the remaining points and labels. The argument also works at zero
+mass since $q>1$.
+
+Writing $v_A=\mu\{A(\omega)=A\}$, discard the empty pattern and
+rescale the others to sum to one. On this finite simplex $D$ is the
+maximum of finitely many continuous functions and is strictly
+positive. Every point of the simplex has an atomic realization.
+The outer supremum in \eqref{model} is therefore attained.
+
+Take the natural order and set
+\begin{equation}\label{coordinates}
+ x_i=h_i^\beta,\qquad y_i=x_i\mu\{\min A=i\},\qquad
+ B_i=(\Lambda_i/h_i)^\beta .
+\end{equation}
+The event $\{\min A=i\}$ always requires $A\ne\varnothing$. Since
+$A\subseteq S_i$ there, we get
+\begin{equation}\label{holder}
+ L\le\sum_i B_i y_i
+ \le U^{1/p}\left(\sum_i y_i^q\right)^{1/q}
+ \le U^{1/p}D^{1/q}.
+\end{equation}
+Equality in the first step requires every nonempty pattern of
+positive mass to be a suffix $S_i$, because all weights and heights
+are positive. Equality in H\"older's inequality then gives
+$y_i\propto B_i^{p-1}$, or exactly \eqref{m} after rescaling.
+It remains to decide whether the natural assignment is optimal
+on these masses.
+
+\section{Why adjacent intervals suffice}
+
+Consider any model with mass $m_i>0$ on each $S_i$ and no other
+nonempty patterns. A priority assignment partitions $\all$ into
+consecutive blocks, giving the entire mass of $[a,b]$ to label $b$.
+Indeed the first choice $b$ receives all layers $1,\ldots,b$, after
+which labels up to $b$ are irrelevant. Each interval partition is
+realized by taking its right endpoints in increasing order and then
+the unused labels.
+
+\begin{lemma}\label{blocks}
+The partition into singletons is optimal if and only if no merge
+of adjacent singletons improves the cost. Under these conditions
+every block of length at least three gives a strict loss. The tight
+partitions consist precisely of disjoint tied adjacent pairs and
+the remaining singletons.
+\end{lemma}
+
+\begin{proof}
+Let $f(v)=v^q$ on $[0,\infty)$ and let $s(a,b)=(f(b)-f(a))/(b-a)$
+for $0\le a<b$. A label of height $h$ holding mass $M$ incurs
+$f(hM)/h$. Its increase in cost upon adding $m>0$ is
+\begin{equation}\label{increment}
+ m\,s(hM,h(M+m)).
+\end{equation}
+As $f$ is strictly convex, the secant is strictly increasing in
+either endpoint with the other fixed. With $c_i=h_i m_i$, the
+adjacent test is precisely
+\begin{equation}\label{slope}
+ s(c_{i+1},h_{i+1}(m_i+m_{i+1}))\le s(0,c_i)=c_i^{q-1}.
+\end{equation}
+Since its first argument is positive, this implies
+\begin{equation}\label{strict}
+ h_{i+1}(m_i+m_{i+1})<c_i,\qquad h_{i+1}<h_i .
+\end{equation}
+By backward induction, for $a\le b$,
+\begin{equation}\label{backward}
+ h_b\sum_{j=a}^b m_j\le c_a,
+ \qquad\text{strictly if }a<b .
+\end{equation}
+Indeed the induction step bounds the left side by
+$h_{a+1}m_a+c_{a+1}<c_a$.
+
+Now let $M=\sum_{j=i+1}^b m_j$ with $b\ge i+1$. By
+\eqref{backward}, the endpoints $h_bM,h_b(M+m_i)$ lie at or below
+those on the left of \eqref{slope}, both strictly when $b>i+1$.
+By \eqref{increment} the gain from appending layer $i$ to the
+mass assigned to $b$ is at most its own singleton cost, strictly
+less for $b>i+1$. Summing backwards proves the assertion for each
+block. Necessity follows by taking a partition with a single pair.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For arbitrary positive masses, putting $r_i=c_{i+1}/c_i$ and
+$u_i=h_{i+1}/h_i$ converts \eqref{slope} to
+$(u_i+r_i)^q\le u_i+r_i^q$. For \eqref{m}, these are just the
+ratios in \eqref{U}. Apply Lemma~\ref{blocks} to
+\eqref{holder} and use attainment. In particular tied heights
+always preclude equality in the ordered bound.
+\end{proof}
+
+\section{The best uniform separation threshold}\label{sec:threshold}
+
+\begin{theorem}\label{threshold}
+Fix $M>0$. Under $\lambda_{i+1}/\lambda_i\le M$ the largest
+$u$ for which $u_i\le u$ guarantees $\KK=U$ in every finite
+dimension is
+\begin{equation}\label{cutoff}
+ u_*=\big((1+M)^{1/q}-M^{1/q}\big)^p .
+\end{equation}
+For any fixed $n\ge2$ the largest such ratio $u_n$ is the unique
+solution in $(0,1)$ of
+\begin{equation}\label{finite}
+ (u+R_n(u))^q=u+R_n(u)^q,\qquad
+ R_n(u)=\left(\frac{\sum_{j=1}^{n-1}(Mu)^j}
+                         {1+\sum_{j=1}^{n-1}(Mu)^j}\right)^{1/q}.
+\end{equation}
+The sequence $u_n$ decreases strictly to $u_*$.
+\end{theorem}
+
+\begin{proof}
+For $u>0,r>0$ put $\phi(u,r)=((u+r)^q-r^q)/u$.
+This is a secant slope and increases strictly in each variable.
+If $u_i\le u$, bounding each later $\lambda_jh_j$ by a geometric
+progression from $\lambda_i h_i$ gives $r_i\le R_n(u)$.
+Both upper bounds hold with equality for $i=1$ when
+$\lambda_i\propto M^{i-1}$ and $h_i=u^{i-1}$.
+Since $R_n$ increases strictly, the worst slope
+$\phi(u,R_n(u))$ increases from zero to a value above one as $u$
+runs from zero to one. For the first limit use the derivative
+bound $q(u+R_n(u))^{q-1}$. This proves the finite assertion,
+including sharpness. Increasing $n$ increases each worst slope.
+
+For $u>0$, direct cancellation gives
+\[
+ \phi(u,(Mu)^{1/q})\le1
+ \quad\Longleftrightarrow\quad
+ (u^{1/p}+M^{1/q})^q\le1+M
+ \quad\Longleftrightarrow\quad u\le u_* .
+\]
+At $u=u_*$ this secant has slope one. Its left endpoint is
+positive, hence its right endpoint is below one by comparison with
+$s(0,1)$. Thus $Mu_*<1$. Now $R_n(u_*)<(Mu_*)^{1/q}$ for every
+finite $n$, giving $u_n>u_*$. For each $u>u_*$ sufficiently close
+to $u_*$, one still has $Mu<1$, so $R_n(u)\to(Mu)^{1/q}$ and
+eventually the worst slope exceeds one. This proves convergence.
+\end{proof}
+
+With equal weights $u_*=(2^{1/q}-1)^p$. For $q=2$ this is
+$3-2\sqrt2$. All tests in \eqref{criterion} are strict in each
+finite dimension at the dimension-free threshold.
+
+\section{Weighted decreasing regression}\label{sec:regression}
+
+For the rest of the paper take $h_1>\cdots>h_n>0$. We seek the
+true value after one or more tests in \eqref{criterion} fail. For
+$1\le i<n$ define $w_i=x_{i+1}/x_i$ and let $\tau_i$ be the unique
+positive solution of
+\begin{equation}\label{tau}
+ (w_i+\tau_i)^q=1+\tau_i^q.
+\end{equation}
+The difference of the two $q$-th powers on opposite sides increases
+strictly from $w_i^q<1$ to infinity. For suffix masses $m_i$ put
+$y_i=x_i m_i$. The adjacent criterion now becomes
+$y_{i+1}\le\tau_i y_i$. Write
+\[
+ \mathcal C=\{y\in\R_{\ge0}^n:y_{i+1}\le\tau_i y_i\}.
+\]
+Positive vectors in $\mathcal C$ therefore yield suffix models
+whose cost $D$ is $\sum_i y_i^q$.
+
+Set $\sigma_1=1$, $\sigma_{i+1}=\tau_i\sigma_i$ and
+\begin{equation}\label{fit}
+ d_i=B_i/\sigma_i^{q-1},\qquad \omega_i=\sigma_i^q .
+\end{equation}
+Let $\widehat d_i$ denote the decreasing isotonic regression of
+$d_i$ with weights $\omega_i$. Explicitly, take the least concave
+majorant of the points
+\[
+ \left(\sum_{j\le i}\omega_j,\ \sum_{j\le i}\omega_j d_j\right)
+       \quad(0\le i\le n)
+\]
+and read off its successive slopes on the original intervals.
+Equivalently, start with singletons and merge consecutive blocks
+whose weighted means increase across their common boundary.
+Merging replaces the two segments by their chord above them.
+At termination the polygon is concave, majorizes the original
+points and has all its vertices among them, so it is the least
+such majorant. All fitted means are positive.
+
+Define
+\begin{equation}\label{proj}
+ V_i=\sigma_i^{q-1}\widehat d_i,\qquad
+ y_i=V_i^{p-1},\qquad
+ P=\sum_i V_i^p=\sum_i y_i^q .
+\end{equation}
+Hereafter $y$ always denotes this fitted vector. For an index
+block $I$ of the fit its contribution to $P$ is
+\begin{equation}\label{blockcost}
+ \frac{(\sum_{i\in I}\sigma_i B_i)^p}
+      {(\sum_{i\in I}\sigma_i^q)^{p-1}} .
+\end{equation}
+
+\begin{proposition}\label{fitbound}
+One has $P\le\KK\le U$. The value $P$ is attained by the suffix
+model $m_i=y_i/x_i$ and is optimal among positive suffix models
+with the natural order maximizing their assignment cost.
+\end{proposition}
+
+\begin{proof}
+The vector $y$ is in $\mathcal C$ since $y_i/\sigma_i=
+\widehat d_i^{p-1}$ is nonincreasing. Set $\alpha_0=\alpha_n=0$ and
+\begin{equation}\label{alpha}
+ \alpha_i=\frac{\sum_{j\le i}\sigma_j(V_j-B_j)}{\sigma_{i+1}}
+                         \qquad(1\le i<n).
+\end{equation}
+The numerator is the height of the majorant above the original
+point. It is nonnegative and vanishes wherever the slope drops.
+Taking differences yields
+\begin{equation}\label{KKT}
+ B_i=V_i+\alpha_{i-1}-\tau_i\alpha_i,\qquad
+ \alpha_i(y_{i+1}-\tau_i y_i)=0\quad(i<n),
+\end{equation}
+where the last term in the first identity is omitted at $i=n$.
+Thus $B\cdot v\le V\cdot v$ for $v\in\mathcal C$, with equality
+at $v=y$. H\"older gives $V\cdot v\le P^{1/p}\|v\|_q$, again with
+equality at $y$. On the fitted suffix model $L=D=P$ after the
+specified rescaling. This proves the claim.
+\end{proof}
+
+\section{Which fitted vectors are globally optimal?}
+
+Call an edge $i$ active when $y_{i+1}=\tau_i y_i$, and write
+$\act$ for the active edge set. Let $\match$ consist of the
+matchings of this subgraph of the path, including the empty
+matching. For $i\in\act$ put
+\begin{equation}\label{swap}
+ Z_i=(w_i y_i+y_{i+1})^{q-1},\qquad
+ \Delta_i=Z_i-V_{i+1}>0,\qquad
+ \theta_i=\alpha_i/\Delta_i.
+\end{equation}
+Set $\theta_i=0$ at inactive edges and $\theta_0=\theta_n=0$.
+For $M'\in\match$ define the vector $Y(M')$ by starting with $y$
+and replacing $(y_i,y_{i+1})$ by $(0,w_i y_i+y_{i+1})$ for every
+edge in $M'$. The entries are the scaled loads of a tight priority
+assignment on the fitted model by Lemma~\ref{blocks}. In particular
+$\sum_j Y_j(M')^q=P$. Define
+\begin{equation}\label{supports}
+ G_j(M')=x_j Y_j(M')^{q-1},\qquad
+ g_A(M')=\max_{j\in A} G_j(M') \quad(A\ne\varnothing).
+\end{equation}
+
+\begin{theorem}\label{global}
+The equality $\KK=P$ holds if and only if there exists a probability
+distribution $\pi$ on $\match$ satisfying
+\begin{align}
+ \sum_{M'\ni i}\pi_{M'}&=\theta_i
+                         &&(1\le i<n),\label{edges}\\
+ \sum_{M'\in\match}\pi_{M'}g_A(M')&\ge\Lambda_A^\beta
+                         &&(\varnothing\ne A\subseteq[n]).\label{patterns}
+\end{align}
+Thus a global test for this candidate is a finite linear feasibility
+problem. In particular $\theta_{i-1}+\theta_i>1$ for any $i$
+forces strict inequality $\KK>P$.
+\end{theorem}
+
+\begin{proof}
+Fix a matching. For arbitrary membership masses $v_A$ assign each
+pattern to a label maximizing $G_j(M')$ on it. If $b_j$ denotes the
+assigned mass, then
+\[
+ \sum_A v_A g_A(M')
+   =\sum_j x_j b_j Y_j(M')^{q-1}
+   \le D(v)^{1/q}P^{1/p}.
+\]
+Average over $\pi$ and use \eqref{patterns}. This proves sufficiency.
+
+To prove necessity, suppose $\KK=P$. Write $v^*$ for the fitted
+suffix masses and $\ell_A=\Lambda_A^\beta$. For every $v\ge0$,
+\[
+ \ell\cdot v-D(v)/q\le P^{1/p} D(v)^{1/q}-D(v)/q\le P/p,
+\]
+with equality at $v^*$. We claim $\ell$ is coordinatewise bounded
+above by a convex combination of the gradients of the tight
+permutation costs divided by $q$ at this model. Otherwise the
+compact convex hull of these gradients is disjoint from the closed
+convex set $\ell+\R^{2^n-1}_{\ge0}$. Strict separation gives a
+vector $v\ge0$ whose scalar product with $\ell$ exceeds that with
+every tight gradient. The right derivative of $D/q$ in this
+direction is the maximum of these latter scalar products, since
+$D$ is the maximum of finitely many differentiable costs on the
+nonnegative orthant with one-sided derivatives at zero. Moving a
+short positive distance from $v^*$ in direction $v$ contradicts
+optimality.
+
+By Lemma~\ref{blocks} each tight permutation corresponds to a
+matching. Its gradient coordinate at $A$ is $G_j(M')$ at the first
+label of $A$ in that permutation, hence is at most $g_A(M')$.
+Collecting the weights gives \eqref{patterns}. On every suffix
+$S_i$ this inequality is an equality, since all fitted masses are
+positive and both sides have scalar product $P$ with $v^*$.
+
+It remains to determine the edge probabilities. In a tight
+partition the nonzero $G_j$ decrease strictly from one block
+endpoint to the next. Indeed for a block $[a,b]$ its endpoint has
+$G_b=(h_b\sum_{j=a}^b m_j)^{q-1}$, bounded by $c_a^{q-1}$
+by \eqref{backward} and at least $c_b^{q-1}$. The sequence
+$c_j=h_jm_j$ decreases strictly by \eqref{strict}. Thus
+$g_{S_i}$ is the coefficient at the endpoint of the block
+containing $i$. With no pairs, $(g_{S_i}/x_i)_i=V$.
+An edge $i$ changes its two entries by
+\begin{equation}\label{change}
+ (w_i Z_i-V_i, Z_i-V_{i+1})=\Delta_i(-\tau_i,1).
+\end{equation}
+The identity follows by multiplying the first change by $y_i$
+and the second by $y_{i+1}$. Their sum vanishes by the tied cost.
+The vectors $-\tau_i e_i+e_{i+1}$ are linearly independent,
+as seen from their successive first nonzero coordinates. Since
+$\ell_{S_i}/x_i=B_i$, the required expectation in the suffix
+coordinates is precisely \eqref{KKT}. This forces \eqref{edges}.
+The last assertion follows since neighboring edges are disjoint
+events.
+\end{proof}
+
+\section{A neighborhood across every first transition}\label{sec:local}
+
+There is a useful sufficient test that avoids the matching
+variables. For $i<n$ let
+\[
+ A_i=\left(\frac{\Lambda_i-\lambda_{i+1}h_{i+1}}{h_i}\right)^\beta .
+\]
+When $i\notin\act$ interpret $\theta_i w_i Z_i$ as zero.
+
+\begin{theorem}\label{local}
+Suppose
+\begin{align}
+ \theta_{i-1}+\theta_i&\le 1 &&(1\le i\le n),\label{capacity}\\
+ \theta_i w_i Z_i&\le B_i-A_i &&(1\le i<n).\label{simple}
+\end{align}
+Then $\KK=P$. If all inequalities are strict, the fitted suffix
+masses are the unique maximizing nonempty masses up to scale.
+For fixed $n$ and $q$, every positive parameter point $(\lambda,h)$
+satisfying \eqref{criterion} has a full neighborhood on which this
+strict sufficient test holds. In particular, the formula for $P$
+continues the exact optimum across any number of simultaneous
+first transitions.
+\end{theorem}
+
+\begin{proof}
+Condition \eqref{capacity} realizes the edge probabilities on
+matchings. Choose a uniform point in $[0,1)$. Select each odd edge
+$i$ on $[0,\theta_i)$ and each even edge on $[1-\theta_i,1)$.
+Neighboring intervals are disjoint, and every edge has its required
+probability. The finitely many endpoints give a finite law.
+By \eqref{change} and \eqref{KKT}, the resulting mixture has
+$\sum_{M'}\pi_{M'}g_{S_i}(M')=x_i B_i$.
+
+Fix a nonempty pattern $A$ with $i=\min A$. For $i=n$ it is a
+suffix. For $i<n$, if $i+1\in A$, then $g_A=g_{S_i}$ for every
+matching since the first block endpoint in $S_i$ is either $i$ or
+$i+1$. If $i+1\notin A$, the only possible loss against $g_{S_i}$
+is when the outgoing edge $i$ is selected, and the loss is then
+at most $x_i w_i Z_i$. Hence the expected value is at least
+$x_i(B_i-\theta_i w_i Z_i)\ge x_i A_i\ge\Lambda_A^\beta$.
+This proves \eqref{patterns}. Strictness in \eqref{simple} forces
+strict inequality for every nonsuffix, since if $i+1\in A$ a proper
+subset of $S_i$ already has strictly smaller weight.
+
+If both \eqref{capacity} and \eqref{simple} are strict, increase all
+marginals by a common factor $1/(1-\varepsilon)$ for sufficiently
+small $\varepsilon>0$.
+Mix the resulting law with mass $\varepsilon$ at the empty matching
+to restore the desired marginals. An extremizer must now have only
+suffixes and attain equality in the H\"older step of the proof of
+Theorem~\ref{global} for the empty matching. It follows that its
+scaled loads are a common multiple of $y$.
+
+At a point satisfying \eqref{criterion}, heights are strictly
+decreasing and $d$ is already nonincreasing. Thus $V=B$ and
+$\alpha_i=0$ for every $i$. Each $\tau_i$ is continuous by the
+strict equation \eqref{tau}. The fitted vector is continuous in
+the positive weights and heights. Indeed along any convergent
+sequence one can pass to a subsequence with a fixed fitted block
+partition. Its weighted means converge. The resulting polygon
+remains a concave majorant with vertices at data points, which
+identifies the limit uniquely. For any edge that remains active
+along a subsequence, $\Delta_i$ has a positive limit by
+\eqref{swap}. Hence every $\theta_i$ tends to zero.
+Since $B_i-A_i>0$ for all $i<n$, both tests hold strictly on a
+neighborhood.
+\end{proof}
+
+\begin{corollary}\label{loss}
+In these neighborhoods the loss $U-\KK$ is comparable to
+$\sum_i\omega_i(d_i-\widehat d_i)^2$. At $q=2$ the two quantities
+are equal. If only one pair $i,i+1$ forms a nonsingleton fitted
+block at order two, the loss is
+\begin{equation}\label{pairloss}
+ U-K_2(\lambda,h)=\frac{(B_{i+1}-\tau_i B_i)^2}{1+\tau_i^2},
+ \qquad \tau_i=\frac{1-w_i^2}{2w_i}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $(q-1)p=q$, subtract \eqref{proj} from $U$ and use
+the zero weighted residual on each fitted block. This gives
+\[
+ U-P=\sum_i\omega_i\big(
+ d_i^p-\widehat d_i^p-p\widehat d_i^{p-1}(d_i-\widehat d_i)\big).
+\]
+Locally $d_i$ and $\widehat d_i$ stay in a common compact subinterval
+of $(0,\infty)$. The second derivative of $s^p$ has positive lower
+and finite upper bounds there. At $p=2$ each parenthesis is exactly
+a square, and \eqref{pairloss} follows from \eqref{blockcost}.
+\end{proof}
+
+\section{Examples and checks}
+
+Take $q=2$, $x_i=2^{1-i}$ and $B_i=b^{i-1}$ with $3/4<b<2$.
+Use raw weights $\lambda_i=(\Lambda_i-\Lambda_{i+1})/h_i$, where
+$\Lambda_i=(x_i B_i)^2$ and $\Lambda_{n+1}=0$.
+Every $w_i=1/2$, every $\tau_i=3/4$ and all indices form a single
+fitted block. The following numbers are for the raw weights unless
+a normalization is explicit.
+
+\paragraph{Simultaneous transitions.}
+For $n=3$ and $b=19/25$, both edges are active and
+$(\theta_1,\theta_2)=(853/37898,1550/56847)$. Both tests in
+Theorem~\ref{local} are strict. The exact optimum after dividing
+by the weight sum is $718129202/632596289$.
+
+For $n=3$ and $b=4/5$, the first inequality in \eqref{simple}
+fails. Nevertheless the full test succeeds, with
+\[
+ V=\frac1{12025}(12544,9408,7056),\qquad
+ \theta_1=\frac{173}{1568},\qquad \theta_2=\frac{20}{147}.
+\]
+The two single-edge probabilities determine the law, leaving mass
+$1-\theta_1-\theta_2$ at the empty matching. For the pattern
+$\{1,3\}$, the contribution when the first edge is selected includes
+the positive coefficient of label 3. The estimate \eqref{simple}
+drops this contribution. All four nonsuffix inequalities in
+\eqref{patterns} are strict by squaring their nonnegative sides.
+Here $P=614656/300625$ and the weight sum is $1117/625$.
+The exact optimum for normalized weights is $614656/537277$.
+
+\paragraph{Incompatible probabilities.}
+For $n=3$ and $b=1$,
+\[
+ y=(16,12,9)/13,\qquad P=37/13,\qquad
+ (\theta_1,\theta_2)=(1/2,2/3).
+\]
+The two probabilities cannot coexist in a matching law.
+An explicit improvement uses only suffixes. Put $d_1'=0$ and
+$d_{i+1}'=\tau_i d_i'+1/\Delta_i$ for $i=1,2$.
+Replace $y$ by $y+d'/1000$ and divide each entry by $x_i$ to
+obtain the new masses. Taking the maximum over all six orders
+gives
+\[
+ L^2/D=12661164412009/4448011767121>37/13 .
+\]
+
+\paragraph{A missing membership pattern.}
+For $n=2$ and $b=6/5$, one has
+$y=(152,114)/125$, $P=1444/625$, and $\theta_1=9/19$.
+The marginal is feasible, but at $A=\{1\}$ the expected support
+is $16/25$, below $\Lambda_A^{1/2}=4/5$.
+Add mass $1/1000$ at $\{1\}$ and increase the mass at $\{2\}$ by
+$4/1000$. Direct evaluation gives
+$L^2/D=133818624/57912125>1444/625$.
+
+\paragraph{The finite support principle.}
+The separation step in Theorem~\ref{global} also gives a useful
+criterion without the path structure. Let $A_a$ be any finite
+nonempty family of nonnegative matrices of the same size.
+Suppose $x\ge0$, $c\cdot x=P\ge0$, and
+$\|A_a x\|_q^q\le P$ for every $a$. Then
+\[
+ c\cdot v\le P^{1/p}\max_a\|A_a v\|_q\qquad(v\ge0)
+\]
+holds exactly when a convex combination of
+$A_a^{\mathsf T}(A_a x)^{q-1}$ for the indices with
+$\|A_a x\|_q^q=P$ dominates $c$ entrywise. The vector power is
+coordinatewise. Indeed, repeat the separation argument with
+$D(v)=\max_a\|A_a v\|_q^q$, whose active gradients divided by $q$
+are the displayed vectors. Conversely, each such vector paired with
+$v$ is at most $P^{1/p}\|A_a v\|_q$ by H\"older. In the application,
+each column represents a nonempty pattern, with its only nonzero
+entry $h_j^\beta$ in the row of its assigned label $j$.
+
+\paragraph{Verification.}
+The accompanying Python program checks these examples by fractions,
+including every priority permutation and all tight load vectors.
+It also compares the adjacent test with exhaustive priority orders
+in 1,872 rational models at orders $2,3,4,5$.
+The general results use the proofs above. The Lean modules cover
+the ordered upper bound on measurable spaces, the adjacent-to-block
+implication for real orders, the scalar threshold comparison, the
+balance identities for the fitted vector, the coefficient change
+for a tied pair and the joint realization of the edge marginals.
+They also prove the finite support principle above in both directions
+and a support bound directly on measurable spaces. The reductions
+to suffixes and matching coordinates and the neighborhood theorem
+remain paper arguments.
+
+\end{document}

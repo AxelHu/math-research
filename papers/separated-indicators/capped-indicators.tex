@@ -1,0 +1,986 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Singleton corrections and the second transition for geometric indicators},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\gamma_*}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\KK}{K_n}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+\title{\vspace{-8mm}Singleton corrections and the second transition\\
+for geometric indicators}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+formal proofs, writing and interval checks.}}
+\date{20 December 2026\qquad\textnormal{Second supplement to preprint \#214}}
+\begin{document}
+\maketitle\vspace{-7mm}
+
+\begin{abstract}
+We determine what happens after the fitted suffix model loses
+optimality in the geometric problem at order two. Adding singleton
+patterns gives a tridiagonal box problem. For every dimension and an
+explicit interval of ratios, this problem is exact on the enlarged
+class. A further test involving only the last label characterizes its
+global optimality. The two transitions are exponentially close, with
+a change of the leading constant when two constraints nearly tie.
+Beyond the second transition the remaining gain is of cubic order
+in the singleton loads. A discrete obstacle calculation gives a
+uniform expansion for the unrestricted value, including its
+logarithmic correction.
+\end{abstract}
+
+\section{Models and the finite theorem}
+
+For $n\ge2$, let $T_1,\ldots,T_n$ be measurable tests on a finite
+measure space. For heights $h_i=x_i^2$ define
+\[
+ L=\int\sqrt{\sum_{i=1}^n h_i\ind_{T_i}}\,d\mu,\qquad
+ D=\sup_{E_i}\sum_{i=1}^n h_i\mu(E_i)^2,\qquad K=\sup_{D>0} L^2/D .
+\]
+The first supremum is over disjoint measurable $E_i\subseteq T_i$,
+and the second over spaces and tests. The weights are one.
+For weights $1/n$ divide $K$ and its bounds by $n$. A common
+rescaling of the measure preserves $L^2/D$. A pattern is the
+nonempty set of tests containing a point.
+
+Use the notation of the first supplement, with
+\begin{equation}\label{parameters}
+ .999\le t<1,\quad \delta=1-t,\quad
+ w=\sqrt{1+t^2}-t,\quad c=w+t,\quad x_i=w^{i-1}.
+\end{equation}
+Thus $w^2+2wt=1$. Put
+\[
+ B=(1-w^2)^{-1/2},\qquad
+ B_i=B\sqrt{1-w^{2(n-i+1)}},\qquad U=\sum_i B_i^2 .
+\]
+For each suffix $S_i=\{i,\ldots,n\}$ the value of its integrand
+is $x_iB_i$. Preprint \#214 gives the ordered upper bound $K\le U$.
+
+Write $P$ for the fitted value of the first supplement.
+The following description will be useful. Set
+$\alpha_0=\alpha_n=0$, and use the variables
+\begin{equation}\label{fields}
+ z_i=B_i-\alpha_{i-1}+t\alpha_i,\quad
+ A_i=(B_i-1)/c,\quad A=(B-1)/c .
+\end{equation}
+Then
+\begin{equation}\label{box}
+ P=\min_{\alpha_i\ge0}\sum_i z_i^2,\qquad
+ C=\min_{0\le\alpha_i\le A_i}\sum_i z_i^2 .
+\end{equation}
+Both minima are unique since the linear part of the map to $z$ is
+injective. For $P$, the first-order conditions give
+$z_{i+1}\le t z_i$ with equality wherever $\alpha_i>0$. These are
+exactly the balance and slackness equations for the weighted
+decreasing regression of preprint \#214. Hence we recover its
+fitted value.
+
+In the rest of this section $(\alpha,z)$ denotes the minimizer
+for $C$. Set $u_n=0$ and
+\begin{equation}\label{split}
+ u_i=(z_{i+1}-t z_i)_+/c\quad(i<n),\qquad y_i=z_i-u_i,\qquad
+ \theta_i=\frac{\alpha_i}{w y_i}.
+\end{equation}
+We will prove $y_i>0$. Set $\theta_0=0$ and $X_i=w^{n-i}$.
+
+\begin{theorem}\label{finite}
+For every $n\ge2$ and every $t$ in \eqref{parameters},
+$C$ is the exact optimum when the allowed patterns are the suffixes
+and the singletons. Thus $P\le C\le K\le U$. In the unrestricted
+problem, $K=C$ if and only if
+\begin{equation}\label{terminal}
+ 1+\theta_i(X_i-u_i)_+\ \ge\ \sqrt{1+X_i^2}
+                      \qquad\text{for every }i\text{ with }u_i>0 .
+\end{equation}
+Moreover,
+\begin{equation}\label{sandwich}
+ \frac1{600}\sum_{X_i\le u_i/8} u_i^3
+      \ \le\ K-C\ \le\ 15000\sum_i u_i^3 .
+\end{equation}
+\end{theorem}
+
+Condition \eqref{terminal} tests just the patterns $\{i,n\}$.
+Section~\ref{sec:second} determines the width of the region
+$P<C=K$. Section~\ref{sec:loss} gives a uniform approximation to
+the unrestricted $K$ on both sides, and identifies the regime in
+which \eqref{sandwich} has the correct order.
+
+\section{Retained singleton loads}\label{sec:proof}
+
+The first-order conditions for the minimum $C$ give
+\begin{equation}\label{kkt}
+ z_{i+1}\le t z_i+c u_i,\quad
+ \alpha_i(z_{i+1}-t z_i-c u_i)=0,\quad (A_i-\alpha_i)u_i=0
+                    \qquad (1\le i<n).
+\end{equation}
+Indeed, the derivative of half the cost with respect to $\alpha_i$
+is $t z_i-z_{i+1}$.
+
+\begin{lemma}\label{constants}
+For \eqref{parameters} one has $\alpha_{n-1}=0$, $z_n=1$,
+$1\le z_i\le1.171$ and $0\le u_i<.001$ for all $i$. For
+$i\le n-2$ put $\Theta_i=A_i/(w y_i)$. Then
+\[
+ 0\le\theta_i\le\Theta_i,\qquad .137<\Theta_i<1/6 .
+\]
+\end{lemma}
+
+\begin{proof}
+We use exact terminating decimals. Direct comparison gives
+$.414<w<.415$, $1.413<c<1.415$, $B<1.1$ and $A<.071$.
+The $A_i$ decrease and are concave in $i$. For instance
+$B_i^2$ has successive drops $w^{2(n-i)}$, and the square root
+is increasing and concave. At $i=1$ we may take $A_0=0$
+when using $A_{i-1}+A_{i+1}\le2A_i$.
+If $u_i>0$, then $\alpha_i=A_i$ and
+\[
+ c u_i=B_{i+1}-tB_i+t(\alpha_{i-1}+\alpha_{i+1})-(1+t^2)A_i
+       \le\delta B-\delta^2 A_i .
+\]
+This proves the bound on $u_i$. For $i<n$ we have
+$B_i\ge\sqrt{1+w^2}>1.082$, so $t z_i\ge t(B_i-A)>1$.
+An outgoing edge at $n-1$ with positive multiplier would force
+$1\ge z_n\ge t z_{n-1}>1$. Thus $z_n=1$.
+The remaining load bounds follow from \eqref{fields}.
+
+For $i\le n-2$,
+$B_i\ge\sqrt{1+w^2+w^4}>1.095$ and $A_i>.067$.
+Since $y_i\ge B_i-A-.001$ and
+$(B_i-1)/(B_i-A-.001)$ increases with $B_i$, we obtain
+\[
+ .137<\frac{.067}{.415\cdot1.171}<\Theta_i
+       \le\frac{.1}{1.413\cdot.414(1.1-.071-.001)}<1/6 .
+\]
+\end{proof}
+
+\subsection{The extremal model in the enlarged class}
+
+Give $S_i$ mass $y_i/x_i$ and $\{i\}$ mass $u_i/x_i$.
+The natural assignment uses the first label of each pattern.
+Its scaled loads, meaning assigned masses multiplied by $x_i$,
+are $z_i$. The numerator before squaring is
+\begin{align*}
+ L&=\sum_i (B_i z_i-(B_i-1)u_i)=\sum_i z_i^2=C .
+\end{align*}
+Indeed $\sum_i(B_i-z_i)z_i=\sum_{i<n}\alpha_i(z_{i+1}-t z_i)$,
+which equals $\sum_i(B_i-1)u_i$ by \eqref{kkt}.
+
+We verify that $D=C$. As in the main paper, a maximizing assignment
+may be taken to use a single priority order. To see this, the
+possible mass allocations on each pattern lie in a simplex.
+The convex cost has a maximum at a vertex of their product and
+every vertex is realizable. At such a maximum, each positive
+pattern must use a label with greatest derivative of the cost
+among its labels. A tie would allow a strictly improving transfer
+by strict convexity along that segment. Ordering by these derivatives
+gives a priority order.
+
+For suffix patterns, priority orders partition the indices into
+consecutive blocks, assigning each block to its last label.
+All singleton masses stay in place. An adjacent transfer from
+$i$ to $i+1$ changes the squared cost by
+\begin{equation}\label{pair}
+ u_i^2+(z_{i+1}+w y_i)^2-z_i^2-z_{i+1}^2
+      =2w y_i(z_{i+1}-t z_i-c u_i)\le0 .
+\end{equation}
+For a block ending at $j$ with at least two transferred labels, let
+$S^2$ be the sum of their $z_i^2$ and $p=\sum_{i<j}w^{j-i}y_i$
+over these labels. Cauchy--Schwarz gives $p\le w B S<.457 S$.
+The extra cost at the endpoint and the retained costs together are
+at most
+\[
+ 2z_jp+p^2+\sum_{i<j}u_i^2
+ \le z_j^2/2+3p^2+.001^2 S^2<S^2
+\]
+since $S^2\ge2$ and $z_j\le1.171$.
+Thus every tight priority order corresponds to disjoint adjacent
+pairs with equality in \eqref{pair}.
+
+For such a matching, let $Y$ be the resulting load vector. Each
+pair replaces $(z_i,z_{i+1})$ by $(u_i,z_{i+1}+w y_i)$, preserving
+$\sum Y_i^2=C$. For a nonempty pattern $E$ define its support
+$g_E(Y)=\max_{j\in E} x_jY_j$. Every component of $Y$ is at most
+$1.171(1+.415)<1.66$. If edge $i$ is absent, the first label of
+$S_i$ supplies its support, since $Y_i\ge1$ and $w\cdot1.66<1$.
+If it is present, label $i+1$ supplies it since
+$w Y_{i+1}\ge .414>\max(.001,w^2\cdot1.66)$.
+From \eqref{pair}, writing $I_i$ for the indicator of a selected
+edge and $I_0=I_n=0$, we get
+\begin{align}
+ g_{S_i}/x_i
+   &=z_i+w y_{i-1} I_{i-1}-t w y_i I_i,\label{supports}\\
+ Y_i&=g_{S_i}/x_i-c w y_i I_i .\label{single}
+\end{align}
+Use $y_0=0$.
+
+Choose a matching by scanning edges left to right, selecting edge
+$i$ with a fresh coin of probability $\theta_i/(1-\theta_{i-1})$
+if the preceding edge is absent. By Lemma~\ref{constants} these
+probabilities are at most $1/5$. This gives the marginals
+$\E I_i=\theta_i$ and $\E I_i I_j\le\theta_i/5$ whenever $i<j$.
+Only tight edges are selected with positive probability. Thus
+\begin{equation}\label{means}
+ \E g_{S_i}/x_i=B_i,\qquad \E Y_i=B_i-c\alpha_i\ge1,
+ \quad\text{with equality in the second formula if }u_i>0.
+\end{equation}
+For any random nonnegative vector $Y$ with $\sum Y_i^2\le Q$
+and $\E g_E\ge\sqrt{\sum_{i\in E}x_i^2}$ for all allowed patterns,
+one has $L^2\le Q D$. In fact, for each $Y$, assign every pattern
+to a maximizing label in $g_E$ and use Cauchy--Schwarz with the
+scaled loads of that assignment. Then average over $Y$.
+Applying this to \eqref{means} gives the desired optimality of
+$C$ on suffixes and singletons.
+
+\subsection{The last label and the cubic bounds}
+
+Suppose first that $K=C$. As in Theorem 5 of the main paper, we
+obtain a law on tight matchings with expected support at least the
+integrand on every pattern. Here is the argument in the present
+setting. Write the vector of pattern integrands as $\ell$.
+The constructed masses $m$ maximize
+$\ell\cdot v-D(v)/2$ on the nonnegative orthant, with value $C/2$.
+The function $D/2$ is the maximum of the finitely many quadratic
+priority costs divided by two. Thus $\ell$ is coordinatewise
+bounded above by a convex combination of their tight gradients.
+Otherwise a strict separator between the convex hull of those
+gradients and $\ell+\R_{\ge0}^{2^n-1}$ would give a nonnegative
+direction with positive right derivative of the objective.
+Each gradient at a pattern $E$ is at most $g_E(Y)$ for its tight
+matching. Moreover, the expected supports must be exact on the
+positive patterns of $m$, since their weighted sum is bounded by
+$\sqrt{DC}=C=L$.
+
+In particular every suffix is positive. Taking expectations in
+\eqref{supports} successively forces the marginals $\theta_i$.
+The last load $Y_n$ is one almost surely since $\theta_{n-1}=0$.
+For $u_i>0$ the expectation of $Y_i$ is exactly one, while on
+selection of $i$ it takes the value $u_i$. Off this event $Y_i\ge1$.
+The expected support on $\{i,n\}$ divided by $x_i$ is therefore
+$1+\theta_i(X_i-u_i)_+$. This proves necessity of \eqref{terminal}.
+
+To prove sufficiency, use the scanning law above. Consider a pattern
+with first label $i$. If it contains $i+1$, or if $\theta_i=0$,
+its support equals the suffix support almost surely. Singletons are
+covered by \eqref{means}. In the remaining case let the second label
+be $j\ge i+2$, and put $x=w^{j-i}$. In units of $x_i$ the required
+integrand is at most both $B_i$ and $\sqrt{1+x^2 B_j^2}$.
+The event $I_i=1,I_j=0$ contributes probability at least
+$4\theta_i/5$. This gives
+\begin{equation}\label{rescue}
+ \E g_E/x_i\ \ge\
+ B_i-c\alpha_i+\tfrac45\theta_i(x z_j-u_i)_+ .
+\end{equation}
+If $u_i=0$, the right hand side is affine in $\theta_i$, since
+$\alpha_i=w y_i\theta_i$. At zero it equals $B_i$. At $\Theta_i$
+it is at least $1+\tfrac45\Theta_i x$, which suffices by the
+following elementary bounds.
+\begin{equation}\label{numeric}
+ \tfrac45\cdot .137\cdot\tfrac{24}{25}>
+            \tfrac12\cdot.415^2\cdot1.1^2,\qquad
+ \tfrac45\cdot .137(1-.415)>
+            \tfrac12\cdot.415^3\cdot1.1^2 .
+\end{equation}
+In fact $\sqrt{1+x^2 B_j^2}\le1+x^2 B_j^2/2$.
+
+Now let $u_i>0$, so $\theta_i=\Theta_i$. If $j=n$ we have
+precisely \eqref{terminal}. Otherwise \eqref{terminal} implies
+$u_i<X_i\le w x$. For $j-i\ge3$ use $x\le w^3$ and the second
+bound in \eqref{numeric}. For $j-i=2$ one has $x\ge25u_i$
+and the first bound applies. This proves sufficiency.
+
+For the upper bound in \eqref{sandwich}, dispense with
+\eqref{terminal}. Whenever edge $i$ is selected raise the retained
+load to $u_i+3000u_i^2$. For $u_i>0$ and $x\ge25u_i$ the first
+bound in \eqref{numeric} still suffices. For $x<25u_i$ the new
+mean at the first label is at least
+\[
+ 1+3000\theta_i u_i^2\ge 1+x^2 B_j^2/2
+\]
+since $3000\cdot.137>25^2\cdot1.1^2/2$. All other supports can
+only increase. The squared norm increases by at most
+$\sum_i (6000u_i^3+9000000u_i^4)\le15000\sum_i u_i^3$,
+which proves the upper bound.
+
+For the lower bound, replace the singleton pattern at every index
+with $X_i\le u_i/8$ by the pair $\{i,i+d\}$ using the least
+positive $d$ with $w^d\le u_i/8$. Then $w^d>u_i/20$.
+Every scaled load in any assignment is at most
+$1.171/(1-w)<3$, by summing contributions from earlier labels.
+A maximizing assignment taken at a vertex cannot send a modified
+pattern to $i+d$. Moving it back to $i$ gains at least $u_i^2$
+there and loses at most $6w^d u_i$ at the other label.
+Thus $D=C$ is unchanged, while $L$ gains at least
+\[
+ u_i\big(\sqrt{1+w^{2d}}-1\big)\ge u_i^3/1200
+\]
+per modified pattern. Squaring proves the lower bound and completes
+the proof of Theorem~\ref{finite}.\hfill$\square$
+
+\section{Two exponentially close transitions}\label{sec:second}
+
+Return to the window $\delta=\gamma/n^2$ for $\gamma$ in a compact
+interval $J\subset(0,\infty)$ containing $\G$ in its interior. Write
+\[
+ a=\sqrt2-1,\quad v=a^2,\quad b=1/v,\quad c_0=1+a,\quad
+ B_0=(1-v)^{-1/2},\quad h_0=\frac{1-1/B_0}{c_0},\quad \G=8h_0 .
+\]
+Here $B_0$ denotes the limit of $B$ and is not a suffix factor.
+By Theorem 1 of the first supplement there is a transition
+$\gamma_n=\G+O((\log n)/n)$ between $K=P$ and $K>P$.
+We study the next transition.
+
+Normalize the multipliers for $P$ and $C$ by $B$, writing
+$r^0,r$ respectively. Put $b_i=B_i/B$ and $H_i=A_i/B$.
+Thus the second problem has $0\le r_i\le H_i$.
+At $\gamma_n$ let $j$ be the first binding label in the sense
+of the first supplement, with ties resolved to the left.
+In other words, $j$ is the least maximizer of $r^0_i-H_i$ over
+$1\le i<n$, with maximum zero. Choose $l$ from $j-1,j+1$ to
+maximize the same difference on these two neighbors. Define
+\begin{equation}\label{seconddat}
+ X=a^{n-j},\qquad Y=a^{n-l},\qquad
+ D_*=\frac{2B_0}{c_0}(H_l-r_l^0)\big|_{\gamma_n},\qquad
+ W=\min\{X+(X-D_*)_+,\,2Y+D_*\}.
+\end{equation}
+
+\begin{theorem}\label{second}
+For all sufficiently large $n$ there is a unique second transition
+$\gamma'_n>\gamma_n$ in $J$. On $J$ we have
+\[
+ \begin{array}{ccl}
+ \gamma\le\gamma_n && P=C=K,\\
+ \gamma_n<\gamma\le\gamma'_n && P<C=K,\\
+ \gamma>\gamma'_n && P<C<K .
+ \end{array}
+\]
+Its distance from the first transition is
+\begin{equation}\label{width}
+ \gamma'_n-\gamma_n
+   =\frac{2c_0}{B_0}\,n\left(W+O\left(X\frac{\log n}{n}\right)\right).
+\end{equation}
+In particular this distance is of order $n a^{n-j}$.
+One has $W=X$ except possibly for $O(\log N)$ indices $n\le N$.
+At an exact tie $W=2\min(X,Y)$.
+\end{theorem}
+
+The factor in \eqref{seconddat} allows near ties without a
+separation assumption on fractional parts. We do not require that
+an exact tie occurs.
+
+\subsection{Comparison and sensitivity}
+
+For an interval of length $m$ with endpoint values zero use the
+matrix $M_m$ given by
+\[
+ (M_m q)_i=(1+t^2)q_i-t(q_{i-1}+q_{i+1}),\qquad 0<i<m.
+\]
+Writing $S_j=\sum_{p=0}^{j-1}t^{2p}$ in this section only, its
+inverse is
+\begin{equation}\label{green}
+ G^{(m)}_{ij}=\frac{t^{|i-j|}S_{\min(i,j)}S_{m-\max(i,j)}}{S_m}.
+\end{equation}
+For verification, each column vanishes at the endpoints and has
+zero second difference in the sense of $M_m$ off its source.
+At the source the identity $S_{q+1}=1+t^2 S_q$ gives one.
+Equivalently one can use $S_q=(1-t^{2q})/(1-t^2)$ throughout.
+The matrix also satisfies a maximum principle. At a positive
+interior maximum of a vector the corresponding row is strictly
+positive since $1+t^2-2t>0$.
+
+Set $M=M_n$, $f_i=b_{i+1}-t b_i$, $D_i=(f_i-(M r)_i)_+=c u_i/B$
+for $1\le i<n$. We have
+\begin{equation}\label{compare}
+ 0\le r\le r^0,\qquad
+ 0\le e:=r^0-r\le G^{(n)}D .
+\end{equation}
+For the first comparison, wherever $r>r^0$ we have
+$M r\le f\le M r^0$ by the two optimality conditions.
+For the second, wherever $e>0$ we have $M r^0=f$, so $M e\le D$.
+Apply the maximum principle to each difference.
+Furthermore $M e=D$ wherever $r>0$.
+
+The first supplement gives the following features of $r^0$.
+The fitted prefix has length $k=n-O(\log n)$ and $n-k$ tends
+to infinity uniformly on $J$. The multipliers vanish for $i\ge k$.
+For $i<k$ the normalized singleton defect of that supplement is
+$F_i=c(r^0_i-H_i)$. Its uniform expansion is
+\begin{equation}\label{bulk}
+ F_i=(1+a)\frac{\gamma i(k-i)}{2n^2}-(1-\sqrt{1-v})+O(1/n).
+\end{equation}
+In particular, if $u_i>0$ then $r^0_i\ge H_i$ by
+\eqref{compare}, so $\eta n\le i\le(1-\eta)n$ for some
+$\eta>0$ depending only on $J$. Conversely, for $i\le n-C_1\log n$
+and $C_1$ sufficiently large, $f_i>0$. Since $H_i>0$ this forces
+$r_i>0$ by the lower optimality condition.
+
+Both solutions are continuous and piecewise analytic in $\gamma$.
+Indeed each choice of coordinates fixed to a bound leaves only
+tridiagonal systems on the remaining intervals. Their solutions
+and all feasibility tests are analytic on a neighborhood of $J$.
+A test either vanishes identically or has only finitely many zeros
+there after shrinking the neighborhood. There are finitely many
+choices for fixed $n$ and they agree on overlaps by uniqueness.
+Continuity follows also from minimization on the varying boxes,
+or for $r^0$ from the prefix formula.
+
+On an analytic piece, a prime denotes differentiation with respect
+to $\gamma$. Uniformly at indices where $r_i>0$,
+\[
+ n^2 f_i'=1+o(1),\qquad
+ n^2 H_i'=
+ \frac{a^2}{c_0^2\sqrt{1-v}}+\frac{h_0}{c_0^2}+o(1)\in(0,1/5).
+\]
+Indeed $n-i\to\infty$ there, and the terms in these scaled
+derivatives from the finite tail are $O((n-i)w^{2(n-i)})$.
+Use $n^2w'=w/c$ and $n^2 c'=-t/c$.
+Since $0\le r_i\le H_i<1/10$, this gives
+\[
+ g_i:=n^2(f'-M'r)_i=n^2 f_i'+2t r_i-r_{i-1}-r_{i+1}
+                           \in[3/4,5/4]
+\]
+on the same indices. On each free interval, $M r'=g/n^2$ with
+boundary values zero or $H_i'$. Formula \eqref{green} has
+nonnegative entries, row sums $O(n^2)$ and end row sums $O(n)$.
+Its end columns are bounded by one. These claims follow directly
+from $S_q=q(1+O(n^{-1}))$ for $1\le q\le n$, or from
+\eqref{green} for the end columns. Thus $0\le r_i'=O(1)$ and
+at free indices next to a bound $r_i'=O(1/n)$.
+
+When $D_i>0$ the index is fixed to the cap, so
+\begin{equation}\label{increase}
+ D_i'=g_i/n^2-(1+t^2)H_i'+t(r'_{i-1}+r'_{i+1})
+                 \in[.3/n^2,C_2/n].
+\end{equation}
+Consequently $u_i=(B/c)D_i$ increases strictly when positive
+and then stays positive. On its positive set the lower and upper
+derivative bounds in \eqref{increase} hold up to constant factors.
+We have used that $B/c$ increases with $\gamma$ and has derivative
+$O(n^{-2})$.
+
+For a central label define
+\begin{equation}\label{crossing}
+ R_i=u_i-X_i+\big(\sqrt{1+X_i^2}-1\big)/\Theta_i .
+\end{equation}
+It is negative when $u_i=0$ and strictly increasing wherever
+$u_i>0$. In fact $\Theta_i'=O(1)$, $\Theta_i>.137$, and $X_i$
+and its derivative are exponentially small. When $u_i>0$,
+$\theta_i=\Theta_i$ and \eqref{terminal} is equivalent to
+$R_i\le0$. Thus once $K>C$ there is no return to equality on $J$.
+
+\subsection{The width, including near ties}
+
+\begin{proof}[Proof of Theorem~\ref{second}]
+For $\gamma\le\gamma_n$ the assertion follows from $P\le C\le K$.
+For larger $\gamma$ the unconstrained solution violates a cap by
+the singleton criterion of the first supplement. Uniqueness in
+\eqref{box} therefore gives $P<C$.
+
+We record three estimates from the prefix formula, with details
+to specify the precision needed here. Write
+$\Delta_i=r_i^0-H_i$, defined on all $1\le i<n$. At $\gamma_n$,
+$j=n/2+O(\log n)$ and $j=k/2+O(1)$.
+For a fixed $C_3>0$ consider
+\[
+ 0\le\gamma-\gamma_n\le C_3 n X .
+\]
+On this interval, with one-sided derivatives on analytic pieces,
+\begin{align}
+ \Delta_i &<0\quad (i\notin\{j,l\}),\label{two}\\
+ \Delta_j'&=1/8+O((\log n)/n),&
+ \Delta_j'-\Delta_l'&=O(n^{-2}).\label{slopes}
+\end{align}
+
+To see this, the consecutive differences of the central defects
+at $\gamma_n$ decrease by at least a constant times $n^{-2}$,
+by equation (18) of the first supplement. Thus every central
+index except $j,l$ lies below the maximum by at least a constant
+times $n^{-2}$. Outside the central interval the bound is uniform
+by \eqref{bulk} at $\gamma_n$ and $H_i$ is bounded away from zero
+for inactive indices. All $\Delta_i'$ are bounded on their pieces
+by \eqref{green} and the differentiated free systems. Indeed $r^0$
+is bounded by the prefix formula, and $n^2 f'$ is bounded even at
+the last labels. This proves \eqref{two}.
+
+For clarity, on a prefix branch of length $k$ the formula is
+\begin{equation}\label{unboxed}
+ r_i^0=\frac{(1-t^i)(1-t^{k-i})}{(1-t)(1+t^k)}
+    -\frac{E_k}{t^i}\frac{1-t^{2i}}{1-t^{2k}}+\frac{E_i}{t^i},
+ \qquad E_s=\sum_{p\le s}t^{p-1}(1-b_p).
+\end{equation}
+Here $E_k=O(1/n)$, $E_k'=O(n^{-2})$, and $E_i,E_i'$ are
+exponentially small for central $i$. The possible lengths $k$
+on our small interval differ by at most one for all large $n$
+by equation (10) of the first supplement. Hence $j=k/2+O(1)$
+on each branch. Differentiating the first term in
+\eqref{unboxed} gives $j(k-j)/(2n^2)+O(n^{-1})$ at $j$.
+The remaining terms have derivative $O(n^{-2})$ there.
+For the neighboring difference, the first terms subtract to
+$(t^{i-1}-t^{k-i})/(1+t^k)$ with $i=\max(j,l)$.
+The exponents differ by $O(1)$, so this difference has derivative
+$O(n^{-2})$. These estimates give \eqref{slopes}.
+
+Only $j,l$ can have positive $u$ in this range. If $K=C$ then
+$u_j\le X_j$ and $u_l\le X_l$ by \eqref{terminal}, with
+$X_j=X(1+O(1/n))$ and $X_l=Y(1+O(1/n))$. Since $Y/X$ is either
+$a$ or $1/a$, comparison gives
+\[
+ \Delta_j\le e_j\le G^{(n)}_{jj} D_j + G^{(n)}_{jl} D_l=O(nX).
+\]
+The constant in this upper bound is independent of $C_3$.
+Taking $C_3$ sufficiently large and using \eqref{slopes}, we see
+that equality must fail by the right endpoint. At $\gamma_n$ all
+$u_i$ vanish and the central $R_i$ are strictly negative.
+The monotonicity argument after \eqref{crossing} now gives a unique
+second transition. At this transition,
+\begin{equation}\label{limits}
+ u_j\le X+O(X/n),\qquad u_l\le Y+O(X/n),
+\end{equation}
+with equality to that precision in at least one of the two bounds.
+This follows from $R_i=0$ for a binding index and
+$\sqrt{1+X_i^2}-1=O(X_i^2)$.
+
+We work at $\gamma'_n$. Take $m=n-\lceil C_1\log n\rceil$ so
+$r>0$ on $1\le i<m$. By \eqref{compare},
+$e_m=O((\log n)(D_j+D_l))$. On this shorter interval,
+\[
+ e_i=G^{(m)}_{ij}D_j+G^{(m)}_{il}D_l+tG^{(m)}_{i,m-1}e_m .
+\]
+The four entries with row and column in $\{j,l\}$ are
+$n/4+O(\log n)$, and
+\begin{align*}
+ G^{(m)}_{jj}-G^{(m)}_{lj}&=\tfrac12+O((\log n)/n),\\
+ G^{(m)}_{jl}-G^{(m)}_{ll}&=-\tfrac12+O((\log n)/n),\\
+ G^{(m)}_{j,m-1}-G^{(m)}_{l,m-1}&=O(1/n).
+\end{align*}
+For example if $l=j+1$ the first difference equals
+$S_j(S_{m-j}-t S_{m-j-1})/S_m$. The parenthesis is
+$1+O(n^{-1})$ by $S_{q+1}=1+t^2 S_q$.
+Reflection and the same identity give the other cases.
+Consequently
+\begin{align}
+ e_j&=(n/4+O(\log n))(D_j+D_l),\label{strength}\\
+ e_j-e_l&=(D_j-D_l)/2+O(X(\log n)/n).\label{difference}
+\end{align}
+
+Put $\varepsilon=X(\log n)/n$. By \eqref{slopes},
+$\Delta_j-\Delta_l=c_0D_* /(2B_0)+O(X/n)$.
+We must have $u_j>0$. Otherwise $u_l=Y+O(X/n)$, so
+\eqref{difference} gives $e_j-e_l$ negative of order $X$.
+But $\Delta_j\le e_j$ and $\Delta_l=e_l$ in this case, a
+contradiction. Thus $\Delta_j=e_j$. Using \eqref{difference}
+once more, and $D_i=c u_i/B$, gives
+\[
+ u_j-u_l\le D_*+O(\varepsilon),\qquad
+ u_j-u_l=D_*+O(\varepsilon)\quad\text{if }u_l>0.
+\]
+Together with \eqref{limits} these imply
+$u_j+u_l=W+O(\varepsilon)$. Indeed, if $u_l=0$ we have
+$u_j=X+O(\varepsilon)$ and $D_*\ge X-O(\varepsilon)$.
+Otherwise $u_j+u_l$ is bounded above by both $2X-D_*$ and
+$2Y+D_*$ to the indicated error and attains one of the two.
+Here $D_*\le X+O(\varepsilon)$. This proves the claim in either
+case. Equating \eqref{strength} with the integral of $\Delta_j'$
+now proves \eqref{width}.
+
+Finally, the first supplement locates the only possible nearly
+equal maxima at even $k$. More explicitly, the proof of its
+Theorem 4 gives a first difference of size at least a constant
+times $n^{-3}$ unless $n$ lies within one unit of one of the numbers
+\[
+  (b-1)\G b^m+m+2-\frac{1-v}{4(1+v)}\G,\qquad m=0,1,\ldots .
+\]
+Indeed near that boundary the normalized difference is the
+distance from this number with error $O((\log n)^2/n)$,
+multiplied by a factor of order $n^{-3}$. Away from its
+$O(\log n)$ neighborhood the first difference estimate (19)
+there gives the same lower bound. For odd $k$ the gap is already
+of order $n^{-2}$. Thus $D_*>X$ outside $O(\log N)$ possible
+exceptions up to $N$, giving the last assertion.
+\end{proof}
+
+\section{A uniform approximation to the unrestricted value}\label{sec:loss}
+
+We now let $\delta\downarrow0$ independently of $n$. Write
+\[
+ s=\sqrt\delta,\qquad T=ns,\qquad h=A/B,\qquad d=\sqrt{2h},
+ \qquad \lambda=\log_b(1/s).
+\]
+The symbol $h$ without a subscript denotes the limiting cap along
+a long prefix at the current $t$. It approaches $h_0$ as $t\to1$.
+Define
+\[
+ \Phi(T,h)=
+ \begin{cases}
+  2hT-T^3/12,&T\le 2d,\\
+  4d^3/3,&T\ge 2d .
+ \end{cases}
+\]
+
+\begin{theorem}\label{uniform}
+Uniformly for all $n\ge2$,
+\begin{align}
+ U-C&=B^2\big(n(2\delta h-\delta^2h^2)-s\Phi(T,h)
+          -\delta\lambda\min(T^2/4,2h)\big)+O(\delta),\label{full}\\
+ U-K&=B^2\big(n(2\delta h-\delta^2h^2)-s\Phi(T,h)
+          -\delta\lambda\min(T^2/4,2h)\big)+O(\delta+n\delta^3).
+             \label{true}
+\end{align}
+If $n\sqrt{\delta}\to T_0\in(2\sqrt{2h_0},\infty]$, then
+$K-C$ has order exactly $n\delta^3$. More precisely,
+\begin{equation}\label{mass}
+ \frac{1}{n\delta^3}\sum_i u_i^3\longrightarrow
+ \left(\frac{B_0}{c_0}\right)^3
+       \left(1-\frac{2\sqrt{2h_0}}{T_0}\right)
+\end{equation}
+and the same holds for the restricted sum in \eqref{sandwich}.
+\end{theorem}
+
+\subsection{An elementary discrete obstacle problem}
+
+For $r_0=r_n=0$, $0\le r_i\le h$, define
+\[
+ Q_n(r)=\sum_{i=1}^n\big((r_i-r_{i-1})^2+2\delta(h-r_i)\big),
+ \qquad q_n=\min Q_n(r).
+\]
+The last potential term $2\delta h$ in this convention will be
+useful when shortening the interval.
+
+\begin{lemma}\label{discrete}
+If $\delta\lfloor n^2/4\rfloor\le 2h$, the unique minimizer is
+$r_i=\delta i(n-i)/2$, and
+\[
+ q_n=2\delta nh-\delta^2 n(n^2-1)/12 .
+\]
+Otherwise take $m$ minimal with $\delta m(m+1)\ge2h$.
+Then $2m\le n$, the minimizing profile is symmetric, and
+\[
+ r_i=\delta i(m-i)/2+h i/m\quad(0\le i\le m),\qquad
+ r_i=h\quad(m\le i\le n-m).
+\]
+Its value is
+\begin{equation}\label{flat}
+ q_n=2\delta m h+2h^2/m-\delta^2m(m^2-1)/6 .
+\end{equation}
+In both cases $q_n=s\Phi(T,h)+O(s^3)$ uniformly in $n$ for $h$
+near $h_0$.
+\end{lemma}
+
+\begin{proof}
+The criterion at an interior point is
+$2r_i-r_{i-1}-r_{i+1}=\delta$ off contact, with $\le\delta$ at
+the upper bound. These conditions suffice by expansion of $Q_n$
+at the candidate against any feasible competitor, leaving at least
+the sum of squared differences of the two gradients. Strict
+convexity gives uniqueness. The first candidate satisfies these
+conditions and is feasible precisely as stated.
+
+In the second case $m\le\lfloor n/2\rfloor$ since
+$\lfloor n^2/4\rfloor\le\lfloor n/2\rfloor(\lfloor n/2\rfloor+1)$.
+The last increment before contact is
+$p=h/m-\delta(m-1)/2\in[0,\delta]$. The earlier increments are
+larger, so feasibility holds. The second difference at the join
+is $p$, or $2p$ if the two joins coincide. In the latter case
+$n=2m$ and $2h\le\delta m^2$, hence $2p\le\delta$. All other
+interior second differences have the required values.
+Summing the quadratic expressions gives the displayed formulas.
+For example the gradient contribution for the second profile is
+$2h^2/m+\delta^2m(m^2-1)/6$ and its potential contribution is
+$2\delta m h-\delta^2m(m^2-1)/3$.
+
+For the approximation, in the first case the formula immediately
+gives the error $O(s^3)$ when $T\le2d$. If $T>2d$ in this case,
+then $T-2d=O(s^2)$ by rounding and the pieces of $\Phi$ agree
+to first order. In the second case $T\ge2d$ and $ms=d+O(s)$.
+The expression in \eqref{flat} is
+\[
+ s\left(2h(ms)+\frac{2h^2}{ms}-\frac{(ms)^3}{6}\right)+O(s^3).
+\]
+The function in parentheses has derivative zero at $ms=d$ and
+value $4d^3/3$ there. This proves the uniform assertion.
+\end{proof}
+
+\subsection{The missing end of the fitted interval}
+
+We need a uniform localization estimate. Constants implicit below
+are independent of both $n$ and $\delta$.
+
+\begin{lemma}\label{tail}
+One has $\max_i |z_i-B_i|=O(s)$. If $\alpha_i>0$ then
+$n-i\ge \lambda-O(1)$.
+\end{lemma}
+
+\begin{proof}
+Put $e_i=z_i-B_i=t\alpha_i-\alpha_{i-1}$ temporarily.
+If $e_i>0$ then $\alpha_i>0$, so
+$e_{i+1}\ge e_i-\delta z_i\ge e_i-2\delta$
+by \eqref{kkt} and $B_{i+1}\le B_i$.
+As long as the residual stays at least $e_i/2$, each multiplier
+increment is at least $e_i/2$. The residual must drop below this
+level by the last index because $e_n\le0$.
+It takes at least $e_i/(4\delta)$ steps to do so. The bounded
+range $[0,A]$ gives $e_i=O(s)$.
+
+If $e_i=-q<0$ then $\alpha_{i-1}>0$ and
+$z_{i-1}\le z_i/t$, giving $e_{i-1}\le e_i+2\delta$.
+While $e_j\le-q/2$, stepping left increases the multiplier by
+$\alpha_{j-1}-\alpha_j\ge q/2-\delta A$.
+If $q\le4\delta A$ we are done, and otherwise each such step
+increases it by at least $q/4$. Since $e_1\ge0$, the same argument
+gives $q=O(s)$.
+
+A positive multiplier implies $z_{i+1}\ge t z_i$ and hence
+$B_i-B_{i+1}=O(s)$. But
+$B_i^2-B_{i+1}^2=w^{2(n-i)}\ge v^{n-i}$. The last assertion
+follows by taking logarithms.
+\end{proof}
+
+\subsection{Proof of the uniform expansion}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+For the rest of this section use the normalized multipliers
+$r_i=\alpha_i/B$ and $H_i=A_i/B$ as before, and put $H_0=0$.
+Summation by parts in \eqref{fields} gives
+\begin{equation}\label{dual}
+ \frac{U-C}{B^2}
+ =\max_{0\le r_i\le H_i}
+   \left(2\sum_{i<n}f_i r_i
+       -t\sum_{i=1}^n(r_i-r_{i-1})^2-\delta^2\sum_{i=1}^n r_i^2\right).
+\end{equation}
+In particular the deficit
+$\mathcal E=n(2\delta h-\delta^2h^2)-(U-C)/B^2$
+is the minimum of
+\begin{equation}\label{comparison}
+ Q_n(r)-\delta\sum_i(r_i-r_{i-1})^2
+      -\delta^2\sum_i(h^2-r_i^2)+2\sum_{i<n}(\delta-f_i)r_i .
+\end{equation}
+Here $f_i=b_{i+1}-t b_i$ and
+$0\le\delta-f_i=\delta(1-b_i)+b_i-b_{i+1}=O(w^{2(n-i)})$.
+Since $0\le r_i\le h<1$, expression \eqref{comparison} is
+at least $tQ_n(r)$.
+
+For the lower bound on $\mathcal E$, Lemma~\ref{tail} shows that
+the true minimizer has a zero tail. Take $l=\lfloor\lambda-C_4\rfloor$
+with $C_4$ large enough that $r_i=0$ for $i\ge n-l$.
+In this argument $\delta$ is sufficiently small that $l$ is
+positive. For $n>l$ we get
+\[
+ \mathcal E\ge t(q_{n-l}+2\delta h l).
+\]
+For the reverse bound take $l=\lceil\lambda\rceil$ instead.
+When $n>l$, take the minimizer of $Q_{n-l}$ and extend it by
+zero through $n$. Denote this profile by $\widetilde r$ after
+clipping it to $H_i$ wherever needed.
+
+We detail the size of this modification. By Lemma~\ref{discrete}
+the increments before clipping are $O(s)$ uniformly. At site
+$i=n-l-j$ the value is therefore $O(sj)$. The caps $H_i$
+are bounded away from zero for all $1\le i<n$, since
+$B_i\ge\sqrt{1+w^2}$. Thus clipping can occur only for
+$j\ge c_5/s$ for some $c_5>0$. The sum of the amounts removed
+is bounded by a constant times
+$\sum_{j\ge c_5/s}w^{2j}$, smaller than every power of $\delta$.
+Since the variables are bounded and each enters at most two
+difference terms, this changes $Q_n$ by $o(\delta)$.
+Also
+\[
+ \sum_{i<n}(\delta-f_i)\widetilde r_i
+    \le C_6\sum_{j\ge1} w^{2(l+j)} s j = O(\delta),
+\]
+using $w^{2l}=O(s)$ from $w^2=v+O(\delta)$.
+Substitution in \eqref{comparison} gives
+$\mathcal E\le q_{n-l}+2\delta h l+O(\delta)$.
+
+The two choices of $l$ both satisfy $l=\lambda+O(1)$. In each bound
+Lemma~\ref{discrete} gives
+\begin{align*}
+ q_{n-l}+2\delta h l
+   &=s\Phi(T-sl,h)+2\delta h l+O(s^3)\\
+   &=s\Phi(T,h)+\delta\lambda\min(T^2/4,2h)+O(\delta).
+\end{align*}
+Here $\partial_T\Phi$ is uniformly Lipschitz and
+$s^3\lambda^2=o(\delta)$. The extra factor $t$ in the lower bound
+changes the result by $O(s^3)$. If either truncation would exhaust
+the interval, then $n\le\lambda+O(1)$. In that case the zero trial
+profile and the lower bound $tq_n$ give
+$\mathcal E=2\delta h n+O(\delta)$, which gives the same formula
+since $T=O(s\lambda)$. This proves \eqref{full}.
+Now \eqref{true} follows from \eqref{sandwich} and
+$u_i\le\delta B/c$.
+
+To prove \eqref{mass}, first suppose $T_0$ is finite and greater
+than $2\sqrt{2h_0}$. The clipped trial profile just used attains
+the minimum of \eqref{comparison} to $O(\delta)$.
+Writing $\widetilde z_i=B_i-B\widetilde r_{i-1}
++tB\widetilde r_i$, the variational inequality at the box minimum
+and expansion of the square give
+\[
+ \sum_i(z_i-\widetilde z_i)^2
+  \le \sum_i\widetilde z_i^2-C=O(\delta).
+\]
+For $q_i=r_i-\widetilde r_i$ we have
+$\sum_i(tq_i-q_{i-1})^2=t\sum_i(q_i-q_{i-1})^2+\delta^2\sum_i q_i^2$.
+Thus $\max_i |q_i|=O(\sqrt{n\delta})=o(1)$.
+In the coordinates $i/n$ the limiting trial profile is strictly
+below $h_0$ outside the central plateau
+\[
+ \left[\frac{\sqrt{2h_0}}{T_0},\,
+               1-\frac{\sqrt{2h_0}}{T_0}\right].
+\]
+Indeed Lemma~\ref{discrete} gives this profile by direct substitution,
+with $ms\to\sqrt{2h_0}$ and $l/n\to0$.
+On compact subintervals of $(0,1)$ the caps tend uniformly to $h_0$.
+Consequently on compact subintervals outside the plateau
+$u_i=0$ eventually.
+
+Inside the plateau choose two short, disjoint closed subintervals
+of positive length. In each we can choose an index, respectively
+$i,j$, with $z_i=B+o(s)$ and $z_j=B+o(s)$, since there are order
+$n$ indices, the squared error sum is $O(\delta)$, and
+$\widetilde z_p=B+O(\delta)$ there. For $j>i$ we have
+\[
+ c\sum_{p=i}^{j-1}u_p\ge z_j-z_i+\delta\sum_{p=i}^{j-1}z_p
+                = (j-i)\delta B+o(n\delta).
+\]
+For the last step use Lemma~\ref{tail} and $ns\to T_0>0$.
+Each summand $c u_p/(\delta B)$ belongs to $[0,1]$, so the
+mean of its cube on this interval also tends to one, by
+$1-x^3\le3(1-x)$ on $[0,1]$. Taking the two intervals arbitrarily
+close to the plateau endpoints and using the vanishing off contact
+gives \eqref{mass}. If $T_0=\infty$, take two intervals close to
+the ends of $(0,1)$ and use directly $z_i,z_j=B+O(s)$ by
+Lemma~\ref{tail}. Now $s=o(n\delta)$, so the same argument covers
+an arbitrarily large fraction of the labels.
+
+Finally discarding $u_i<\delta^2$ and the last
+$C_7\log(1/\delta)$ indices costs $o(n\delta^3)$ in either regime.
+For $C_7$ large enough every remaining index satisfies
+$X_i\le u_i/8$. This proves the restricted version of
+\eqref{mass}, completing the proof.
+\end{proof}
+
+\subsection{Consequences for the actual optimum}
+
+\begin{corollary}\label{limitslaw}
+For $\delta=\gamma/n^2$ with fixed $\gamma>0$,
+\[
+ U-K=\frac{B_0^2}{n}
+ \begin{cases}
+   \gamma^2/12,&\gamma\le\G,\\
+   \gamma\G/4-\sqrt{\gamma}\,\G^{3/2}/6,&\gamma\ge\G
+ \end{cases}
+ -\frac{B_0^2\gamma\min(\gamma,\G)}{4n^2}\log_b n+O(n^{-2}).
+\]
+In particular, for fixed $\gamma>\G$,
+\begin{equation}\label{improvement}
+ K-P=\frac{B_0^2\sqrt\gamma(\sqrt\gamma-\sqrt\G)^2
+                     (\sqrt\gamma+2\sqrt\G)}{12n}
+     -\frac{B_0^2\gamma(\gamma-\G)}{4n^2}\log_b n+O(n^{-2}),
+\end{equation}
+whereas $K-C$ is of order $n^{-5}$.
+For fixed $t$ in \eqref{parameters}, the per-label limit
+$\kappa(t)=\lim_{n\to\infty}K/n$ exists. As $\delta=1-t\downarrow0$,
+\[
+ \kappa(t)=(B-\delta A)^2+\Theta(\delta^3),
+\]
+where the last term is positive and bounded above and below by
+positive constant multiples of $\delta^3$.
+\end{corollary}
+
+\begin{proof}
+Substitute $T=\sqrt\gamma$, $B=B_0+O(n^{-2})$ and
+$h=h_0+O(n^{-2})$ into \eqref{true}, using $\G=8h_0$.
+For $P$, the squared residual calculation following Lemma 3 of
+the first supplement gives
+\[
+ U-P=B^2\gamma^2 k(k^2-1)/(12n^4)+O(n^{-2}),\qquad
+ k=n-\log_b n+O(1).
+\]
+Subtracting gives \eqref{improvement}. The cubic comparison and
+\eqref{mass} give the stated order of $K-C$.
+
+For the limit take two families of tests on disjoint spaces and
+concatenate their label lists. The second block has a common
+extra scale factor on its heights, which preserves its ratio.
+The quantity $K$ also equals the supremum of $2L-D$, by optimizing
+the common mass scale of each model. For disjoint blocks this last
+objective adds. Thus the values are superadditive in $n$, bounded
+above by $n B^2$. Their quotient converges to its supremum, as
+seen by partition into blocks of any fixed length and one remainder.
+By \eqref{full} and $U/n\to B^2$, the corresponding limit of $C/n$
+is $(B-\delta A)^2$. The upper bound on the difference follows
+from \eqref{sandwich}. The lower bound follows by the same
+inequality and the restricted version of \eqref{mass} along any
+sequence with $n\sqrt\delta\to\infty$. Equivalently, for each
+sequence $\delta\to0$ one can choose $n$ so large that $n\sqrt\delta$
+diverges and both quotients are within $\delta^4$ of their limits.
+\end{proof}
+
+\section{Finite certificates}
+
+For each row below the accompanying \texttt{check\_capped\_indicators.py}
+locates two transitions in the parameter $\gamma$. Each individual
+root lies in a specified interval of length $10^{-36}$. Throughout
+the interval from the left bound of the first root to the right
+bound of the second, the three regimes occur in exactly the order
+of Theorem~\ref{second}. The table gives the fitted prefix length,
+the first binding label and rounded widths. These local checks
+use only the finite theorem and the finite optimality conditions.
+\begin{center}
+\begin{tabular}{rrrc}
+\toprule
+$n$ & $k$ & $j$ & $\gamma'_n-\gamma_n$\\
+\midrule
+32&30&15&$2.7530921\cdot10^{-5}$\\
+64&62&31&$3.9851679\cdot10^{-11}$\\
+86&84&42&$3.2679353\cdot10^{-15}$\\
+88&86&42&$5.7341347\cdot10^{-16}$\\
+105&103&51&$5.9040671\cdot10^{-19}$\\
+106&103&51&$2.4923339\cdot10^{-19}$\\
+128&125&62&$1.8435522\cdot10^{-23}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We use outward-rounded intervals in units of $2^{-168}$, as in
+the first supplement. The two tridiagonal systems respectively
+leave the first $k-1$ multipliers free and fix just $j$ among
+these at the cap. Both set all later multipliers to zero.
+On the entire interval the script verifies the remaining strict
+inequalities, the strict increase of the free excess at $j$, and
+the strict increase of both the signed residual $u_j$ of the
+second system and its expression \eqref{crossing}. In this check
+we continue the signed formulas on the left of the first transition.
+When the free excess vanishes the systems coincide by uniqueness
+and $u_j=0$. The two signs for each root are certified at its
+interval endpoints. Finally, on the first branch the model with
+$u=0$ is globally optimal by Theorem~\ref{finite}. On the second
+branch the sign of \eqref{crossing} decides global optimality.
+This argument does not extend the checked intervals to all
+parameters of the seven finite dimensions.
+
+The Lean entry \texttt{SeparatedIndicators.CappedIndicators}
+includes the multiplier energy identities and variational
+inequality, strict loss for long blocks, local support and
+assignment estimates, the Green kernel and comparison principle,
+the stability calculation for competing labels, and the complete
+minimum formulas of Lemma~\ref{discrete}. The applications to
+membership patterns, analytic estimates, limiting arguments and
+interval computations remain separate from these formal statements.
+
+\medskip
+\noindent\textbf{Companion papers.} AxelHu, with Codex,
+\emph{Exact comparison for separated indicator costs and its first
+transitions}, preprint \#214, and
+\emph{A geometric transition for indicator costs. The first failing
+label and its frequency}, first supplement to preprint \#214, 2026.
+\end{document}
