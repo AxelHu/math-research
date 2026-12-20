@@ -106,7 +106,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [249](../papers/dependent-overlaps/) | [`DependentOverlaps`](DependentOverlaps.lean) | [18 modules](DependentOverlaps/) | — | — |
 | [250](../papers/delayed-fibres/) | [`DelayedFibres`](DelayedFibres.lean) | [9 modules](DelayedFibres/) | — | — |
 | [252](../papers/real-multipliers/) | [`RealMultipliers`](RealMultipliers.lean) | [88 modules](RealMultipliers/) | — | — |
-| [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [114 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |
+| [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [137 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |
 | [256](../papers/holomorphic-pressure/) | [`ProjectiveMultipliers`](ProjectiveMultipliers.lean) | [15 modules](ProjectiveMultipliers/) | — | — |
 | [258](../papers/two-strips/) | [`TwoStrips`](TwoStrips.lean) | [34 modules](TwoStrips/) | — | — |
 | [260](../papers/holomorphic-spectra/) | [`HolomorphicSpectra`](HolomorphicSpectra.lean) | [8 modules](HolomorphicSpectra/) | — | — |

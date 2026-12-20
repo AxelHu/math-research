@@ -31,7 +31,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless modules == 115 do throwError "unexpected count {modules}"
+  unless modules == 138 do throwError "unexpected count {modules}"
   logInfo m!"AXIOM_AUDIT_PASS {modules} modules / {declarations} declarations / {proofs} proof constants"
   logInfo m!"Dependencies {audit.axioms}"
 
@@ -67,3 +67,33 @@ run_cmd do
 #print axioms HolomorphicOverlaps.OriginalDisks.returns
 #print axioms HolomorphicOverlaps.DomainSystem.returns_of_gap
 #print axioms HolomorphicOverlaps.DomainSystem.returns_of_failure
+#print axioms HolomorphicOverlaps.DomainSystem.suppression_of_failure
+#print axioms HolomorphicOverlaps.DomainSystem.suppression_of_gap
+#print axioms HolomorphicOverlaps.DomainSystem.suppression
+#print axioms HolomorphicOverlaps.History.Suppression.widen
+#print axioms HolomorphicOverlaps.History.Monitor.suppression
+#print axioms HolomorphicOverlaps.History.Monitor.estimate
+#print axioms HolomorphicOverlaps.History.Trial.schedule
+#print axioms HolomorphicOverlaps.History.letters_bits
+#print axioms HolomorphicOverlaps.History.letters_budget
+#print axioms HolomorphicOverlaps.History.views_card
+#print axioms HolomorphicOverlaps.History.Written.recover
+#print axioms HolomorphicOverlaps.History.Trial.record
+#print axioms HolomorphicOverlaps.History.bits_terminal
+#print axioms HolomorphicOverlaps.History.bits_read
+#print axioms HolomorphicOverlaps.History.bits_advance
+#print axioms HolomorphicOverlaps.History.Trial.integer
+#print axioms HolomorphicOverlaps.History.Trial.labels
+#print axioms HolomorphicOverlaps.History.Trial.known
+#print axioms HolomorphicOverlaps.History.Monitor.next
+#print axioms HolomorphicOverlaps.History.Monitor.pay
+#print axioms HolomorphicOverlaps.History.Monitor.restore
+#print axioms HolomorphicOverlaps.History.Monitor.motion
+#print axioms HolomorphicOverlaps.History.Change.fixed
+#print axioms HolomorphicOverlaps.History.Reveal.transition
+#print axioms HolomorphicOverlaps.History.Monitor.back
+#print axioms HolomorphicOverlaps.History.Binning.cell
+#print axioms HolomorphicOverlaps.History.monitor
+#print axioms HolomorphicOverlaps.Propagation.Reach.through_word
+#print axioms HolomorphicOverlaps.History.Knows.cut
+#print axioms HolomorphicOverlaps.History.visits

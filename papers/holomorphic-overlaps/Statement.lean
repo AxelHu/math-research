@@ -3,17 +3,15 @@ import HolomorphicOverlaps
 /-!
 # Plane motions and probabilities of finite return histories for Preprint 254
 
-The last two statements construct the linearization and comparison
-words, and bound the probability of a finite return. The original
-system is assumed to have a nonreal multiplier, no simultaneous
-affine coordinate and arbitrarily close products.
+The final estimates use the original holomorphic maps, a nonreal
+multiplier and the absence of a simultaneous affine coordinate. They
+bound the success probability from a trial with a common initial
+state, physical comparison identities, displacement tests and the
+independence and readability of the marked letter choices.
+The lower threshold for the initial precision is constant.
 
-The bound takes the finite transitions and their independence and
-recovery rules as input. At marked steps it requires the identities
-for the original maps and quantitative bounds on displacement and
-on diameters within a label. The analytic and graph arguments now
-exclude the obstruction internally. Passage to the required family
-of histories and the dimension formula are proved in the paper.
+The estimates do not construct the finite trial from an infinite
+coding, or deduce the entropy and dimension formulas of the paper.
 -/
 
 #check HolomorphicOverlaps.Chart.bend
@@ -48,3 +46,33 @@ of histories and the dimension formula are proved in the paper.
 #check HolomorphicOverlaps.OriginalDisks.returns
 #check HolomorphicOverlaps.DomainSystem.returns_of_gap
 #check HolomorphicOverlaps.DomainSystem.returns_of_failure
+#check HolomorphicOverlaps.DomainSystem.suppression_of_failure
+#check HolomorphicOverlaps.DomainSystem.suppression_of_gap
+#check HolomorphicOverlaps.DomainSystem.suppression
+#check HolomorphicOverlaps.History.Suppression.widen
+#check HolomorphicOverlaps.History.Monitor.suppression
+#check HolomorphicOverlaps.History.Monitor.estimate
+#check HolomorphicOverlaps.History.Trial.schedule
+#check HolomorphicOverlaps.History.letters_bits
+#check HolomorphicOverlaps.History.letters_budget
+#check HolomorphicOverlaps.History.views_card
+#check HolomorphicOverlaps.History.Written.recover
+#check HolomorphicOverlaps.History.Trial.record
+#check HolomorphicOverlaps.History.bits_terminal
+#check HolomorphicOverlaps.History.bits_read
+#check HolomorphicOverlaps.History.bits_advance
+#check HolomorphicOverlaps.History.Trial.integer
+#check HolomorphicOverlaps.History.Trial.labels
+#check HolomorphicOverlaps.History.Trial.known
+#check HolomorphicOverlaps.History.Monitor.next
+#check HolomorphicOverlaps.History.Monitor.pay
+#check HolomorphicOverlaps.History.Monitor.restore
+#check HolomorphicOverlaps.History.Monitor.motion
+#check HolomorphicOverlaps.History.Change.fixed
+#check HolomorphicOverlaps.History.Reveal.transition
+#check HolomorphicOverlaps.History.Monitor.back
+#check HolomorphicOverlaps.History.Binning.cell
+#check HolomorphicOverlaps.History.monitor
+#check HolomorphicOverlaps.Propagation.Reach.through_word
+#check HolomorphicOverlaps.History.Knows.cut
+#check HolomorphicOverlaps.History.visits
