@@ -246,6 +246,7 @@ import ConditionalPowers.OriginalGraphSingleSource
 import ConditionalPowers.OriginalFamilyGraphSet
 import ConditionalPowers.OriginalFamilyStarPieces
 import ConditionalPowers.OriginalAnalyticImages
+import ConditionalPowers.OriginalDustPaper
 import ConditionalPowers.MovingStrictDirections
 import ConditionalPowers.OriginalStoppedAverage
 import ConditionalPowers.StrictNeighborhood

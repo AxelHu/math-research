@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 689 do throwError "unexpected count: {m}"
+  unless m == 710 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -608,3 +608,32 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalFamilyStarPieces.pieces
 #print axioms ConditionalPowers.OriginalAnalyticImages.measure
 #print axioms ConditionalPowers.OriginalAnalyticImages.sets
+
+#print axioms ConditionalPowers.OriginalDustWords.good
+#print axioms ConditionalPowers.OriginalDustWords.dense
+#print axioms ConditionalPowers.OriginalDustAlignment.dense_bad
+#print axioms ConditionalPowers.OriginalDustNull.zero
+#print axioms ConditionalPowers.OriginalDustNull.opened
+#print axioms ConditionalPowers.OriginalDustBaire.residualDense
+#print axioms ConditionalPowers.OriginalDustBaire.choose
+#print axioms ConditionalPowers.OriginalDustBlocks.individual
+#print axioms ConditionalPowers.OriginalDustBlocks.original
+#print axioms ConditionalPowers.OriginalDustIFS.system
+#print axioms ConditionalPowers.OriginalDustSmallBall.iterate
+#print axioms ConditionalPowers.OriginalDustLower.lower
+#print axioms ConditionalPowers.OriginalDustSubcritical.cap
+#print axioms ConditionalPowers.OriginalDustDimension.residual
+#print axioms ConditionalPowers.OriginalDustDimension.exists_scalar
+#print axioms ConditionalPowers.OriginalDustSharp.integer
+#print axioms ConditionalPowers.OriginalDustSharp.projection
+#print axioms ConditionalPowers.OriginalDustSharp.star
+#print axioms ConditionalPowers.OriginalDustPlanar.separate
+#print axioms ConditionalPowers.OriginalDustPlanar.project
+#print axioms ConditionalPowers.OriginalDustPlanarLaw.original
+#print axioms ConditionalPowers.OriginalDustPlanarLaw.similarity
+#print axioms ConditionalPowers.OriginalDustPresentation.fourCorners
+#print axioms ConditionalPowers.OriginalDustEuclidean.sim
+#print axioms ConditionalPowers.OriginalDustEuclidean.separated
+#print axioms ConditionalPowers.OriginalDustEuclidean.weights
+#print axioms ConditionalPowers.OriginalDustEuclidean.linearImage
+#print axioms ConditionalPowers.OriginalDustPaper.euclidean
