@@ -99,4 +99,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [238](../papers/spectral-thresholds/) | [`SpectralThresholds`](SpectralThresholds.lean) | [34 modules](SpectralThresholds/) | — | — |
 | [240](../papers/optimal-grids/) | [`OptimalGrids`](OptimalGrids.lean) | [9 modules](OptimalGrids/) | [BoundedRemainder](BoundedRemainder.lean) | — |
 | [242](../papers/atomic-profiles/) | [`AtomicProfiles`](AtomicProfiles.lean) | [49 modules](AtomicProfiles/) | [SpectralThresholds](SpectralThresholds.lean) | — |
+| [244](../papers/variation-tests/) | [`VariationTests`](VariationTests.lean) | [15 modules](VariationTests/) | — | — |
 | [248](../papers/early-saturation/) | [`EarlySaturation`](EarlySaturation.lean) | [5 modules](EarlySaturation/) | — | — |
