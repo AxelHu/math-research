@@ -1,0 +1,776 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Two local transitions for equally weighted indicator tests},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dx}{\mathrm d}
+\title{\vspace{-8mm}Two local transitions for equally weighted indicator tests}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+writing and exact-arithmetic checks.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#206}}
+\begin{document}
+\maketitle\vspace{-7mm}
+\begin{abstract}
+At order two, fix equal mixture weights and allow the test costs
+to vary near equality. For two through seven labels the sharp ratio
+decreases quadratically under a change of relative costs. At eight
+labels the loss becomes linear, with leading term proportional to
+the sum of the three largest centered inverse costs. At nine labels
+a further change concerns the disjoint assignment itself. When the
+third and fourth largest inverse costs differ, the maximizing
+membership masses make precisely the orders that leave the three
+highest inverse costs for last strictly suboptimal. We determine the new
+first-order term and give an exact finite linear system for each
+local optimum. The proof constructs positive distributions on
+chains of subsets from certified rational bounds.
+\end{abstract}
+
+\section{The optimization problem}
+
+Let $T_1,\ldots,T_n$ be measurable tests on a probability space and
+$h_i>0$ their heights, the reciprocals of the test costs. At order
+$q=2$ and with weights $1/n$ define
+\begin{align}
+ N_h&=\frac1n\left(\int\sqrt{\textstyle\sum_i h_i\ind_{T_i}}\,
+                 \dx\mu\right)^2,\notag\\
+ D_h&=\sup\left\{\sum_i h_i\mu(E_i)^2:
+  E_i\subseteq T_i\text{ measurable and pairwise disjoint}\right\},
+ \qquad K_n(h)=\sup_{D_h>0}\frac{N_h}{D_h}.             \label{cost}
+\end{align}
+The outer supremum runs over all spaces and tests for the
+\emph{fixed} height vector $h$. Our results optimize over all
+these tests whenever the relative heights are sufficiently close to
+equality. All comparisons across height vectors in this paper are
+local to a neighborhood of equal heights.
+
+For a nonempty $S\subseteq[n]=\{1,\ldots,n\}$ let $x_S$ be the
+mass of points belonging to exactly the labels in $S$.
+An uncovered part may be discarded. Multiplying all nonempty masses
+by the same constant preserves the ratio, so any nonzero vector
+$x\ge0$ is available after normalization. Write
+\[
+ h(S)=\sum_{i\in S}h_i,\quad d_h(S)=\sqrt{h(S)},\quad
+ f_x(T)=\sum_{\varnothing\ne S\subseteq T}x_S.
+\]
+For a permutation $\pi$ of the labels, assign each point to its
+first available label. The successive remaining sets
+$T_j=\{\pi_j,\ldots,\pi_n\}$, with $T_{n+1}=\varnothing$, give
+\begin{equation}\label{priority}
+ b_{\pi,j}(x)=f_x(T_j)-f_x(T_{j+1}),\qquad
+ D_\pi(h,x)=\sum_{j=1}^n h_{\pi_j} b_{\pi,j}(x)^2.
+\end{equation}
+We have $D_h(x)=\max_\pi D_\pi(h,x)$. Indeed, dualize the
+Euclidean norm of $(\sqrt{h_i}\mu(E_i))_i$ by a nonnegative unit
+vector $z$. For fixed $z$ the maximum of the linear form is attained
+by ordering the labels by decreasing $z_i\sqrt{h_i}$. This also
+works for atomic spaces. We extend $D_h(x)$ to signed vectors by
+the same maximum of quadratic forms. Consequently
+\begin{equation}\label{concave}
+ nK_n(h)=\max_{x\ge0}\left(2\ip{d_h}{x}-D_h(x)\right).
+\end{equation}
+Maximization along a ray proves the identity. Existence follows
+from $D_h(x)\ge(\min_i h_i)(\sum_S x_S)^2/n$ on this cone.
+
+Scale and sort the heights so that
+\[
+ h=\one+s,\qquad \sum_i s_i=0,\qquad s_1\ge\cdots\ge s_n.
+\]
+Write $s(T)=\sum_{i\in T}s_i$, $I=\{1,2,3\}$,
+$I'=\{1,2,4\}$ and $J=\{1,\ldots,6\}$ whenever these sets exist.
+Here and below the norm of $s$ is Euclidean.
+
+\begin{theorem}\label{main}
+For $2\le n\le9$ there is an $\epsilon_n>0$ such that for
+$\norm{s}<\epsilon_n$ the following statements hold.
+\begin{enumerate}
+\item The maximizing nonempty membership masses are unique up to
+common scaling. In the normalization of \eqref{concave} they are
+real analytic on each fixed ordering of the heights, with an
+analytic extension to a neighborhood of $\one$. They are given by
+the linear system in Proposition~\ref{system}.
+\item At those masses all priority orders attain $D_h$ for
+$n\le8$. For $n=9$ and $s_3>s_4$ the strictly suboptimal orders
+are exactly those with $T_7=I$. For $n=9$ and $s_3=s_4$ all orders
+attain $D_h$.
+\item The loss $K_n(\one)-K_n(\one+s)$ has the following
+expansions, uniform over the sorted directions.
+\begin{equation}\label{exp}
+\begin{cases}
+ C_n\norm{s}^2+O(\norm{s}^3), & 2\le n\le7,\\
+ L_8\,s(I)+O(\norm{s}^2), & n=8,\\
+ L_9\,s(I)+L'_9\,s(I')+M_9\,s(J)+O(\norm{s}^2), & n=9.
+\end{cases}
+\end{equation}
+All displayed coefficients are positive and $L_9>L'_9$.
+Exact formulas are given in Section~\ref{loss}.
+\end{enumerate}
+Thus equality of the heights is a strict local maximum up to
+common scaling.
+\end{theorem}
+
+For the last assertion, every proper nonempty initial segment
+has positive centered sum for nonzero sorted $s$, and
+$s(I)+s(I')=s([2])+s([4])$. Compactness of the unit sphere in
+the sorted zero-sum cone gives the required uniform positivity.
+In the nine-label case the number of excluded orders when $s_3>s_4$
+is $6!\,3!$ out of $9!$.
+
+The starting point is the equal-cost ranking calculation for eight
+labels in the study of indicator mixtures in preprint \#190. We
+derive the finite formulas below, including its strict correction.
+For two labels the exact answer at every real order and unrestricted
+costs is given in preprint \#202. The present analysis uses the
+quadratic form in \eqref{priority}.
+
+\section{The center and its missing masses}\label{center}
+
+Let $A$ be the matrix with entries
+\[
+ A_{jk}=\frac{\binom{n-j}{k-1}}{\binom nk},\qquad
+ d_k=\sqrt{k}\qquad(1\le j,k\le n).
+\]
+An exchangeable vector with total mass $p_k$ on the $k$-sets
+has $b_{\pi,j}=(Ap)_j$ for every order. For $h=\one$, averaging
+all relabelings leaves the linear term of \eqref{concave} unchanged
+and decreases the convex function $D_h$ weakly. The center problem
+therefore reduces to maximizing $2d^\top p-\norm{Ap}^2$ over $p\ge0$.
+
+Write $g=A^{-\top}d$. Define $u_k$ by
+\[
+ (u_k)_{n-i}=(-1)^{k-1-i}\binom{k-1}i\quad(0\le i<k),
+ \qquad (u_k)_j=0\quad(j\le n-k).
+\]
+Binomial inversion gives $A^\top u_k=e_k/\binom nk$. In particular
+$g=\sum_k\binom nk\sqrt{k}\,u_k$. For the following index sets
+choose $m_k$ so that
+\begin{equation}\label{center-eq}
+ \mathcal M=\begin{cases}
+ \varnothing & n\le7,\\
+ \{3\} & n=8,\\
+ \{3,6\} & n=9,
+ \end{cases}
+ \qquad
+ B=g+\sum_{k\in\mathcal M}m_k u_k,\qquad
+ u_k^\top B=0\quad(k\in\mathcal M).
+\end{equation}
+Put $a_k=u_k^\top B$ and $a_{n+1}=0$. The central mass vector
+is $x^0_S=a_{|S|}$, so $a_k$ is the mass \emph{per subset}.
+Use $\Delta_j=B_j-B_{j+1}$ for $1\le j<n$.
+
+\begin{lemma}\label{central}
+For $2\le n\le9$ the numbers $B_j$ are strictly decreasing
+and positive. All $m_k$ in \eqref{center-eq} are positive, and
+$a_k>0$ for $k\notin\mathcal M$, $1\le k\le n$. The vector $x^0$
+solves \eqref{concave} at $\one$, with
+\begin{equation}\label{value}
+ K_n(\one)=\frac{\norm{B}^2}{n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $\rho_k=u_k^\top g$, the equations for $n=8$ give
+$m_3=-\rho_3/6$. For $n=9$ the Gram matrix on indices $3,6$ is
+$\left(\begin{smallmatrix}6&-21\\-21&252\end{smallmatrix}\right)$,
+so
+\[
+ m_3=-\frac{252\rho_3+21\rho_6}{1071},\qquad
+ m_6=-\frac{21\rho_3+6\rho_6}{1071}.
+\]
+The sign checks involve just the square roots of the integers
+through nine. Section~\ref{certificate} gives a reproducible
+rational certificate. In particular $a_k>10^{-3}$ for each
+nonmissing size. Table~\ref{tab:center} records enclosing intervals.
+
+Taking $p_k=\binom nk a_k$ yields $Ap=B$, and
+$A^\top B=d+\sum_{k\in\mathcal M}m_k e_k/\binom nk$.
+This gives complementary slackness, or directly
+\[
+ 2d^\top v-\norm{Av}^2
+ \le 2 B^\top Av-\norm{Av}^2
+ =\norm{B}^2-\norm{Av-B}^2
+ \quad (v\ge0),
+\]
+with equality at $v=p$. This proves \eqref{value}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$n$ & $10^9 K_n(\one)$ & $10^9 m_3$ & $10^9 m_6$\\
+\midrule
+7 & $[1527167767,1527167768]$ & &\\
+8 & $[1567094954,1567094955]$ & $[469727,469728]$ &\\
+9 & $[1602526512,1602526513]$ & $[1226110,1226111]$ & $[66822,66823]$\\
+\bottomrule
+\end{tabular}
+\caption{Rational bounds at the last three centers.}\label{tab:center}
+\end{table}
+
+At $n=8$ this recovers the obstruction in preprint \#190.
+The unconstrained candidate has $u_3^\top g=\rho_3<0$, so it
+would give negative mass to the triples. Projecting as in
+\eqref{center-eq} gives precisely
+$K_8(\one)=\norm{g}^2/8-\rho_3^2/48$. The negative probability
+appearing below for nine labels arises in a different object,
+a distribution of priority orders.
+
+\section{A linear space of equal priority costs}
+
+For $i,j\notin A$ distinct, abbreviate $A\cup\{i\}$ to $Ai$ and
+$A\cup\{i,j\}$ to $Aij$. Allow signed vectors temporarily.
+Let $\calE(h)$ be the solution space of
+\begin{equation}\label{balance}
+ h_i(2x_{Ai}+x_{Aij})=h_j(2x_{Aj}+x_{Aij})
+ \qquad(A\subseteq[n]\setminus\{i,j\}).
+\end{equation}
+
+\begin{lemma}\label{space}
+For all positive $h$, the space $\calE(h)$ has dimension $n$.
+Every $x\in\calE(h)$ has equal values of $D_\pi(h,x)$ for all
+orders. The vectors
+\begin{equation}\label{basis}
+ w_S(z)=\prod_{i\in S}\frac{-2z}{h_i+z},
+ \qquad z=1,\ldots,n,
+\end{equation}
+form a basis. At $h=\one$ the space consists exactly of
+exchangeable vectors.
+\end{lemma}
+
+\begin{proof}
+Consider swapping adjacent $i,j$ followed by the remaining set $R$.
+Let $X=\sum_{A\subseteq R}x_{Ai}$, $Y=\sum_{A\subseteq R}x_{Aj}$
+and $Z=\sum_{A\subseteq R}x_{Aij}$. The difference of the costs,
+in the order $i,j$ minus $j,i$, is
+$Z\{h_i(2X+Z)-h_j(2Y+Z)\}$. Summing \eqref{balance} over $A$
+makes it vanish. Since adjacent transpositions generate all orders,
+the claim follows.
+
+Descending through subset sizes in \eqref{balance}, values on
+$(k+1)$-sets and one value on a $k$-set determine all values on
+$k$-sets. Indeed one can pass between any two such sets by single
+exchanges. This gives dimension at most $n$. Substitution verifies
+\eqref{basis}. On the nested sets $[k]$, multiply each evaluation
+column by $\prod_i(h_i+z)$. The rows then evaluate the polynomials
+$(-2z)^k\prod_{i>k}(h_i+z)$, a basis of the polynomials of degree
+at most $n$ vanishing at zero, by the lowest powers. Evaluation at
+the $n$ distinct positive points is invertible. Finally
+\eqref{balance} at $\one$ is invariance under single exchanges.
+\end{proof}
+
+We specify a set $\calG$ of orders, a space $\calW(h)$ on which
+they have equal cost, and a list $\calZ$ of subsets where the
+optimizer is required to vanish. Define the signed vector $v$ by
+\begin{equation}\label{vertex}
+ v_S=(-1)^{|S|-3}\ind_{\{I\subseteq S\}},\qquad
+ f_v(T)=\ind_{\{T=I\}} .
+\end{equation}
+Here the first expression is zero unless $I\subseteq S$.
+Our choices are
+\begin{equation}\label{cases}
+\begin{array}{c|c|c|c}
+ n &\calG&\calW(h)&\calZ\\ \hline
+ 2,\ldots,7&\text{all}&\calE(h)&\varnothing\\
+ 8&\text{all}&\calE(h)&\{I\}\\
+ 9&\{\pi:T_7\ne I\}&\calE(h)+\R v&\{I,I',J\}.
+\end{array}
+\end{equation}
+For $n=9$, the orders in $\calG$ never see the new coordinate
+$f_v(I)$, which explains the equal-cost property. Set
+\[
+ \calF(h)=\{x\in\calW(h):x_S=0\ \text{for all }S\in\calZ\}.
+\]
+At $\one$ the constraints indexed by $\calZ$ are independent on
+$\calW(\one)$. For $n=9$ they successively set the common
+triple mass to zero at $I'$, the coefficient of $v$ to zero
+at $I$, and the common six-set mass to zero at $J$. Independence
+persists near $\one$. The dimension of $\calF(h)$ is $n$ for
+$n\le7$ and seven for $n=8,9$.
+
+\begin{proposition}\label{system}
+Choose any $\pi^0\in\calG$. For heights close enough to $\one$
+there is a unique solution $x=x(h)\in\calF(h)$ of
+\begin{equation}\label{system-eq}
+ \sum_{j=1}^n h_{\pi^0_j} b_{\pi^0,j}(x)b_{\pi^0,j}(y)
+       =\ip{d_h}{y}\qquad(y\in\calF(h)).
+\end{equation}
+It is analytic in $h$ and $x(\one)=x^0$. For sorted heights it
+is nonnegative, and the set of orders attaining $D_h(x)$ is
+as stated in Theorem~\ref{main}. The proof that $x(h)$ globally
+maximizes \eqref{concave} at each such height is given in
+Section~\ref{optimality}.
+\end{proposition}
+
+\begin{proof}
+The linear constraints on the basis \eqref{basis} and, for $n=9$,
+the additional vector $v$, have constant rank near $\one$.
+Eliminating a nonsingular minor gives an analytic basis of
+$\calF(h)$. At $\one$, this space consists of exchangeable
+vectors vanishing on the missing sizes. The form on the left
+in \eqref{system-eq} is then positive definite since $A$ is
+invertible. This persists locally, so the solution is analytic
+and agrees with Lemma~\ref{central} at $\one$. Polarization shows
+that the choice of $\pi^0$ has no effect.
+
+All nonmissing sizes remain strictly positive. To check the
+others we use the consequence of \eqref{balance} for $h_i\ge h_j$
+\begin{equation}\label{exchange}
+ y_{Aj}-y_{Ai}=\frac{h_i-h_j}{h_j}
+                 \left(y_{Ai}+\frac12 y_{Aij}\right)
+                      \qquad(y\in\calE(h)).
+\end{equation}
+For triples and, at $n=9$, for six-sets, the parenthesis is
+positive near the center when $y$ is near $x^0$, by positivity
+at the next size. Thus replacing a larger height by a smaller
+one weakly increases the mass. For $n=8$ the minimum triple
+mass is $x_I=0$.
+
+For $n=9$ write $x=y+\delta v$, $y\in\calE(h)$. The three zero
+constraints read
+\[
+ y_{I'}=0,\qquad y_I=-\delta,\qquad y_J=\delta.
+\]
+The coefficient $\delta$ is nonnegative and is positive exactly
+when $h_3>h_4$, by \eqref{exchange}. Among the triples other
+than $I$, the minimum is attained at $I'$. Every six-set has
+$y$-mass at least $\delta$, and passing to $x$ subtracts at most
+$\delta$. This proves nonnegativity.
+
+Finally all orders have equal cost at $y$. For an order ending in
+$I$, the cost changes on passing from $y$ to $x$ by
+\[
+ 2\delta\{h_{\pi_7} b_{\pi,7}(y)-h_{\pi_6} b_{\pi,6}(y)\}
+   +\delta^2(h_{\pi_6}+h_{\pi_7}).
+\]
+The expression in braces is $-\Delta_6<0$ at the center.
+There are finitely many orders, so for sufficiently small
+perturbations the change is strictly negative if $\delta>0$.
+For every order in $\calG$ the change is zero.
+\end{proof}
+
+\section{The distribution of priority orders}\label{marginals}
+
+Define $G_\pi(h,x)$ by
+\[
+ \ip{G_\pi(h,x)}{y}
+ =\sum_j h_{\pi_j} b_{\pi,j}(x)b_{\pi,j}(y).
+\]
+This is half the gradient of $D_\pi$. We seek a probability
+distribution $P$ positive on every order in $\calG$, supported
+there, and positive numbers $w_S$ for $S\in\calZ$, satisfying
+\begin{equation}\label{dual}
+ \sum_{\pi\in\calG} P_\pi G_\pi(h,x(h))
+          =d_h+\sum_{S\in\calZ} w_S e_S .
+\end{equation}
+First construct such a certificate at the center. For $n\le7$
+the uniform distribution works by Lemma~\ref{central}. At the two
+larger centers we need to move the slack at each missing size onto
+specific subsets.
+
+Let $p_r(T)$ be the probability that the last $r$ labels form the
+set $T$. Since the coefficient of $x_S$ in the central gradient
+is $B_j$ at the first position $j$ meeting $S$, it equals
+\[
+ B_1-\sum_{r=1}^{n-1}\Delta_{n-r}
+      \ind_{\{S\subseteq T_{n-r+1}\}} .
+\]
+For the uniform distribution its expectation is
+$\sqrt{|S|}+\sigma_{|S|}$, where
+$\sigma_k=m_k/\binom nk$ at a missing size and zero elsewhere.
+Extend the weight $w_S$ by zero to the other subsets. Subtracting
+the uniform equations in \eqref{dual} and applying upper-set
+M\"obius inversion gives, for $|T|=r$, $1\le r<n$,
+\begin{equation}\label{marg}
+ p_r(T)=\frac1{\binom nr}
+       -\frac1{\Delta_{n-r}}\sum_{S\supseteq T}
+               (-1)^{|S|-r}\big(w_S-\sigma_{|S|}\big).
+\end{equation}
+We use weights with $\sum_{|S|=k}w_S=\binom nk\sigma_k$.
+Summing \eqref{marg} over $T$ of size $r$ gives one. The endpoint
+marginals on $\varnothing$ and $[n]$ are one. A distribution with
+these marginals satisfies \eqref{dual} by the inverse identity.
+
+For $n=8$ take $w_I=m_3$. For $n=9$ first try $w_I=m_3$,
+$w_J=m_6$. Equation \eqref{marg} forces
+\begin{equation}\label{negative}
+ p_3(I)=-\frac{\eta}{\Delta_6},\qquad
+ \eta=\frac{83m_3-64m_6-\Delta_6}{84}.
+\end{equation}
+Indeed exactly $\binom63=20$ six-sets contain $I$. The forced probability
+lies between $-0.0017$ and $-0.0016$, ruling out this concentration
+of slack. Moving mass $\eta$ to the second triple gives the weights
+\begin{equation}\label{weights}
+ w_I=m_3-\eta,\qquad w_{I'}=\eta,\qquad w_J=m_6 .
+\end{equation}
+Now $p_3(I)=0$ identically. We have
+$0<2\eta<m_3$, with $10^9\eta\in[141819,141820]$.
+All remaining marginals have to come from a single nested chain.
+The following step checks this compatibility.
+
+\begin{lemma}\label{chain}
+For the choices just made at $n=8,9$, the numbers in
+\eqref{marg} are the marginals of a probability distribution
+positive on every order in $\calG$ and zero off $\calG$.
+Moreover all sufficiently small independent perturbations of
+the retained marginals preserving each level total can be realized
+by such distributions.
+\end{lemma}
+
+\begin{proof}
+Keep all subsets, deleting $I$ at level three only when $n=9$.
+Between consecutive levels join $T$ to $T'$ whenever $T\subset T'$.
+We need positive edge masses with the given sums at the two
+ends. The finite certificate in Section~\ref{certificate} verifies
+that each consecutive graph is connected and supplies integer
+edge masses of at least $10^5$ with sums at each level approximating
+$10^{12}p_r$. The total absolute error is less than $300$ per level.
+
+To correct the two sets of marginal sums, choose a spanning tree,
+orient the edges from lower to upper level and view the errors with
+opposite signs on the two levels. Their sum is zero. Eliminate
+leaves successively by sending the required signed mass along the
+incident edge. Each correction is the signed sum on one side of the
+corresponding cut, of magnitude less than $600$. After division by
+$10^{12}$ every edge remains positive. The same argument handles
+all small perturbations preserving the level totals.
+
+Starting at $\varnothing$, use the upward edge masses divided by
+their lower vertex mass as transition probabilities. The resulting
+chain has the specified marginals. A permutation is recovered by
+listing the added labels in reverse. Every allowed chain receives
+positive probability.
+\end{proof}
+
+\section{Optimality for nearby heights}\label{optimality}
+
+\begin{lemma}\label{rank}
+At the center the differences
+\[
+ G_\pi(\one,x^0)-G_{\pi^0}(\one,x^0),\qquad \pi\in\calG ,
+\]
+span $\calW(\one)^\perp$.
+\end{lemma}
+
+\begin{proof}
+For all heights, equality of the quadratic costs on $\calW(h)$
+implies equality of their polarized forms there. Thus these
+differences annihilate $\calW(\one)$. For the reverse dimension
+count use the invertible coordinates $f_y(T)$ on nonempty subsets.
+In these coordinates
+\begin{equation}\label{grad}
+ \ip{G_\pi(\one,x^0)}{y}=
+ B_1 f_y([n])-\sum_{r=1}^{n-1}\Delta_{n-r}
+                         f_y(T_{n-r+1}).
+\end{equation}
+Every $\Delta_{n-r}$ is positive. By Lemma~\ref{chain} all
+level marginals vary independently near the specified values,
+subject only to their sums and the deleted vertex. The same
+holds for $n\le7$ by uniform edge masses and the spanning tree
+argument. Indeed between any two consecutive full levels the
+graph is connected, since a single exchange of a set can be
+made through the union of the two sets.
+Writing $N=2^n-1$ and $e=\ind_{\{n=9\}}$, the affine dimension
+in \eqref{grad} is therefore
+\[
+ \sum_{r=1}^{n-1}\left(\binom nr-1\right)-e=N-n-e.
+\]
+This is precisely the codimension of $\calW(\one)$.
+\end{proof}
+
+\begin{proof}[Proof of the optimality and uniqueness assertions in Theorem~\ref{main}]
+At every nearby $h$ the following vectors lie in $\calF(h)^\perp$,
+where the gradients are evaluated at $(h,x(h))$.
+\[
+ G_\pi-G_{\pi^0}\quad(\pi\in\calG\setminus\{\pi^0\}),
+              \qquad -e_S\quad(S\in\calZ).
+\]
+At $\one$ they span the full annihilator by Lemma~\ref{rank} and
+the independence of the coordinate constraints on $\calW(\one)$.
+A fixed basis selected from them stays a basis locally. The target
+$d_h-G_{\pi^0}$ lies in $\calF(h)^\perp$ by \eqref{system-eq}.
+In the central representation furnished by \eqref{dual}, keep
+all coefficients outside the chosen basis fixed and solve for
+the basis coefficients. They vary continuously. Reconstruct
+$P_{\pi^0}=1-\sum_{\pi\ne\pi^0}P_\pi$. All probabilities on
+$\calG$ and all $w_S$, $S\in\calZ$, were strictly positive, so
+the same holds locally. This proves \eqref{dual}.
+
+For any $z\ge0$, put $x=x(h)$. By Proposition~\ref{system} and
+\eqref{dual},
+\begin{align}
+ 2\ip{d_h}{z}-D_h(z)
+ &\le 2\ip{d_h}{x}-D_h(x)
+     -2\sum_{S\in\calZ}w_S z_S
+     -\sum_{\pi\in\calG}P_\pi D_\pi(h,z-x).            \label{gap}
+\end{align}
+This proves global optimality at the prescribed height.
+Equality forces $z_S=0$ on $\calZ$ and all increments of $z-x$
+along every retained chain to vanish. Consequently $f_{z-x}$
+vanishes on every retained vertex. For $n=9$ the only possible
+remaining vector is a multiple of $v$, whose coordinate at $I$
+is one. The zero constraint there eliminates this multiple.
+Hence $z=x$ in every case.
+\end{proof}
+
+\section{First and second variations}\label{loss}
+
+Fix a centered sorted direction $s$ and let $h=\one+t s$ with
+$t\ge0$ small. We will use
+\[
+ \alpha_k=a_k+\tfrac12 a_{k+1},\qquad
+ y_S=-\alpha_{|S|}s(S).
+\]
+For two adjacent labels the linearization of \eqref{balance} at
+$(\one,x^0)$ reads
+\[
+ y_{Ai}-y_{Aj}=-(s_i-s_j)\alpha_{|A|+1},
+\]
+which this $y$ satisfies. Thus the directional derivatives of all
+$D_\pi(\one+ts,x^0+ty)$ at zero agree, by the swap identity in
+Lemma~\ref{space}. Their uniform average is zero. Indeed the
+height term has zero mean at every rank, and the mean mass term is
+zero since $\sum_{|S|=k}y_S=0$ for every $k$. It follows that
+\begin{equation}\label{aux}
+ \sum_j s_{\pi_j} B_j^2=-2\ip{G_\pi(\one,x^0)}{y}
+                 \qquad\text{for every }\pi .
+\end{equation}
+
+\subsection{Eight and nine labels}
+
+Differentiate \eqref{concave} on the given ordering using the
+central probabilities from \eqref{dual}. For $t\ge0$ sufficiently
+small, each order in $\calG$ has the same cost at $x(\one+ts)$,
+so these fixed probabilities suffice. The height derivative of
+$2\ip{d_h}{x^0}$ vanishes by symmetry. The terms containing the
+derivative of $x$ cancel by \eqref{dual}, since the coordinates
+in $\calZ$ remain zero. Consequently \eqref{aux} gives
+\begin{align*}
+ n\left.\frac{\dx}{\dx t}\right|_{0+} K_n(\one+ts)
+ &=-\sum_\pi P_\pi\sum_j s_{\pi_j} B_j^2\\
+ &=2\ip{d_{\one}}{y}+2\sum_{S\in\calZ}w_S y_S
+ =-\sum_{S\in\calZ} w_S a_{|S|+1}s(S).
+\end{align*}
+Here $a_{|S|}=0$ on $\calZ$. This gives the exact coefficients
+in \eqref{exp},
+\begin{equation}\label{linear}
+ L_8=\frac{m_3a_4}{8}\quad(n=8),\qquad
+ (L_9,L'_9,M_9)=\frac19\big((m_3-\eta)a_4,\eta a_4,m_6a_7\big)
+                     \quad(n=9).
+\end{equation}
+In particular the correction to the nine-label loss compared with
+putting all triple slack on $I$ is
+$-\eta a_4(s_3-s_4)/9$. The distinction persists to first order
+in every direction with $s_3>s_4$.
+
+\subsection{Two through seven labels}
+
+Now $x(h)$ is analytic on a full neighborhood, is
+permutation-equivariant by uniqueness, and lies in $\calE(h)$.
+Its derivative at $\one$ in direction $s$ is precisely $y$.
+Indeed the linearized equations above determine this derivative
+up to an exchangeable vector. Its average on each size is a
+permutation-invariant linear functional of $s$, hence zero when
+$s$ is centered.
+
+Let $H=\sum_j B_j^2$ and put
+$\gamma_j=\Delta_j/2$ for $1\le j<n$, with
+$\gamma_0=\gamma_n=0$. The quadratic coefficient is
+\begin{equation}\label{quadratic}
+\begin{aligned}
+ n^2(n-1) C_n
+   ={}&2\sum_{j=1}^{n-1}j(n-j)\gamma_j^2
+       +2\sum_{j=2}^{n-1}(j-1)(n-j)\gamma_{j-1}\gamma_j
+       -(n-1)H\\
+    &+\sum_{k=1}^{n-1}\binom nk
+       \frac{k(n-k)}{\sqrt{k}}
+       \left(\alpha_k+\frac{a_k}{4k}\right).
+\end{aligned}
+\end{equation}
+
+To see this, use a uniform random order. At $x(h)$ every order
+has the same value. The linear coefficient of any second-order
+mass correction to $x^0+ty$ cancels by \eqref{dual}, whose slack
+is zero. Put $c_j=b_{\pi,j}(y)$. Expanding the square roots and
+the priority costs, the coefficient of $t^2$ in
+$n(K_n(\one)-K_n(\one+ts))$ is
+\begin{equation}\label{second}
+ \E\sum_j(c_j^2+2s_{\pi_j}B_j c_j)
+ +\sum_{S\ne\varnothing}
+     \frac{s(S)^2}{\sqrt{|S|}}\left(\alpha_{|S|}
+                      +\frac{a_{|S|}}{4|S|}\right).
+\end{equation}
+For $1\le r<n$, $|T|=r$, summing $y$ over subsets gives
+\[
+ f_y(T)=-s(T)\sum_{k=1}^r \binom{r-1}{k-1}\alpha_k
+       =-\tfrac12(B_{n-r}+B_{n-r+1})s(T).
+\]
+The last equality follows from Pascal's identity. At the two
+endpoints $f_y$ is zero. Taking adjacent differences gives
+\[
+ c_j+B_js_{\pi_j}
+    =-\gamma_{j-1}s(T_j)-\gamma_j s(T_{j+1}).
+\]
+For a uniform $r$-set $T$ and the $(r-1)$-set $T'$ obtained
+by deleting a uniform element,
+\[
+ \E s(T)^2=\frac{r(n-r)}{n(n-1)}\norm{s}^2,\qquad
+ \E s(T)s(T')=\frac{(r-1)(n-r)}{n(n-1)}\norm{s}^2.
+\]
+These follow by expanding the square and conditioning on $T$.
+Completing the square in \eqref{second} and substituting these
+identities yields \eqref{quadratic}.
+
+The coefficient is positive by the rational bounds in
+Table~\ref{tab:loss}. The analytic extensions in
+Proposition~\ref{system} give the uniform remainders in
+\eqref{exp} by Taylor's theorem. This finishes the proof of
+Theorem~\ref{main}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$10^5C_2$ & $10^5C_3$ & $10^5C_4$ & $10^5C_5$ & $10^5C_6$ & $10^5C_7$\\
+\midrule
+$[7322,7323]$ & $[4259,4260]$ & $[2868,2869]$ &
+$[2116,2117]$ & $[1656,1657]$ & $[1349,1350]$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$10^{10}L_8$ & $10^{10}L_9$ & $10^{10}L'_9$ & $10^{10}M_9$\\
+\midrule
+$[6942,6943]$ & $[5849,5850]$ & $[765,766]$ & $[667,668]$\\
+\bottomrule
+\end{tabular}
+\caption{Enclosures for the leading coefficients of the loss.}\label{tab:loss}
+\end{table}
+
+
+\section{Stability of the maximizing masses}\label{stability}
+
+The certificate also separates the directions in mass space
+with a quadratic loss from those with a linear loss. Fix the
+ordering used in \eqref{cases}, including any choice of order
+within tied heights.
+
+\begin{proposition}\label{stability-prop}
+For $2\le n\le9$ and all sorted heights sufficiently close to
+$\one$, uniformly for $z\ge0$,
+\begin{equation}\label{rigid}
+ \mathcal L_h(z):=nK_n(h)-2\ip{d_h}{z}+D_h(z)
+ \asymp_n
+ \norm{z-x(h)}^2+\operatorname{dist}(z,\calF(h)).
+\end{equation}
+The two implicit constants can be chosen positive and independent
+of gaps between the heights.
+\end{proposition}
+
+\begin{proof}
+Work first near $x=x(h)$ and put $u=z-x$. With the continuous
+choice of probabilities in \eqref{dual} we have the exact identity
+\begin{equation}\label{rigid-id}
+ \mathcal L_h(z)=
+  2\sum_{S\in\calZ}w_S z_S+
+  \sum_{\pi\in\calG}P_\pi D_\pi(h,u)
+  +D_h(z)-\sum_{\pi\in\calG}P_\pi D_\pi(h,z).
+\end{equation}
+The first two nonnegative terms control $\norm{u}^2$ locally.
+Indeed the quadratic form
+$\sum_{\pi\in\calG}P_\pi D_\pi(h,u)+\sum_{S\in\calZ}u_S^2$
+is positive definite by the uniqueness argument after \eqref{gap}.
+Its smallest eigenvalue stays positive, and $u_S^2=z_S^2\le z_S$
+on $\calZ$ in a sufficiently small neighborhood. The last
+difference in \eqref{rigid-id} controls all pairwise differences
+of costs on $\calG$ in absolute value because the probabilities
+there are bounded below. Expanding at $x$ shows that
+\[
+ \left|\ip{G_\pi(h,x)-G_{\pi^0}(h,x)}{u}\right|
+       \le C\big(\mathcal L_h(z)+\norm{u}^2\big)
+       \qquad(\pi\in\calG).
+\]
+Together with the coordinate constraints this controls
+$\operatorname{dist}(z,\calF(h))$, using the same continuous
+basis of the annihilator as in the proof of optimality.
+
+For the reverse bound let $z'$ be the orthogonal projection of
+$z$ onto $\calF(h)$. For all $z'$ sufficiently close to $x$ we
+have $D_h(z')=D_{\pi^0}(h,z')$. In fact the proof of
+Proposition~\ref{system} used only the constraints on $\calF(h)$
+and proximity to $x^0$ in establishing this equality. In particular
+for nine labels the sign of the coefficient of $v$ is still
+determined by $h_3-h_4$. Thus \eqref{system-eq} gives
+$\mathcal L_h(z')=D_{\pi^0}(h,z'-x)\le C\norm{u}^2$.
+Uniform local Lipschitz continuity of the maximum of the finitely
+many quadratics gives the bound at $z$.
+
+Finally the lower quadratic bound on $D_h(z)$ following
+\eqref{concave} and its immediate quadratic upper bound give both
+estimates for large $\norm{z}$. The remaining compact region is
+handled by uniqueness and continuity, taking the closed height
+neighborhood small enough for all preceding arguments.
+\end{proof}
+\section{Finite certificate}\label{certificate}
+
+The accompanying script \texttt{tools/check\_priority\_costs.py}
+uses only standard Python integer and rational arithmetic. We
+describe its finite checks so that the size and scope of the
+calculation are explicit.
+
+Set $Q=10^{30}$ and for $k=1,\ldots,9$ compute
+$u=\lfloor\sqrt{kQ^2}\rfloor$ by integer square root. The integer
+inequalities $u^2\le kQ^2<(u+1)^2$ certify the interval
+$[u/Q,(u+1)/Q]$. Evaluate \eqref{center-eq}, \eqref{negative},
+\eqref{linear} and \eqref{quadratic} with rational interval
+operations. The missing masses are exactly zero by the Gram
+equations. The checks give the signs in Lemma~\ref{central},
+the bounds in both tables and the inequalities following
+\eqref{negative}.
+
+For each nontrivial retained subset in Lemma~\ref{chain},
+the interval obtained from \eqref{marg} has lower endpoint larger
+than $1/200$. At $n=9$ the omitted vertex has zero probability by
+\eqref{negative} and \eqref{weights}. To give an integer certificate
+for the edge sums, multiply each interval by $10^{12}$ and take the
+floor of the lower endpoint. Add the level deficit to the first
+retained subset in lexicographic order. The sum of the largest
+possible absolute errors on each level is checked to be less than
+$300$.
+
+On each consecutive graph reserve $10^5$ units for every edge and
+subtract these amounts from its two vertex demands. The script
+finds an integer transport for the remaining demands by augmenting
+paths. It restores the reserves and explicitly verifies every
+vertex sum, every edge lower bound and connectivity of the graph.
+The corresponding edge counts from level zero upwards are
+\begin{align*}
+ n=8:\quad& 8,\ 56,\ 168,\ 280,\ 280,\ 168,\ 56,\ 8,\\
+ n=9:\quad& 9,\ 72,\ 249,\ 498,\ 630,\ 504,\ 252,\ 72,\ 9.
+\end{align*}
+The tree correction in Lemma~\ref{chain} consequently leaves
+each edge with exact probability greater than $99400/10^{12}$.
+No Taylor remainder or range of heights is inferred from
+these finite checks. The neighborhood in Theorem~\ref{main}
+comes from continuity of finitely many strict inequalities and
+nonvanishing minors.
+
+\end{document}

@@ -11,6 +11,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | No. | Paper and verification notes | Files |
 | ---: | --- | --- |
 | 202 | [Optimal costs for two indicator tests](two-indicators/) | [PDF](two-indicators/paper.pdf) · [TeX](two-indicators/paper.tex) · [Lean](../formal/TwoIndicators.lean) |
+| 206 | [Two local transitions for equally weighted indicator tests](priority-costs/) | [PDF](priority-costs/paper.pdf) · [TeX](priority-costs/paper.tex) · [Lean](../formal/PriorityCosts.lean) |
 
 ## Additive combinatorics and number theory
 
