@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A uniform bound below one quarter for the Assouad dimension of Gaussian slices},
+ pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\arc}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sd}{s_{\rm c}}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\rad}{\overline B}
+\title{\vspace{-8mm}A uniform bound below one quarter for the\\[2pt]
+Assouad dimension of Gaussian slices}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation, writing,
+rational certificate and Lean verification.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#218}}
+\begin{document}
+\maketitle\vspace{-8mm}
+
+\begin{abstract}
+For a rotating Gaussian grid with $169$ digits and contraction $1/125$,
+we prove that every line slice has Assouad dimension less than $0.249809$.
+The estimate holds uniformly in the direction, offset and two covering
+scales. We bound one generation by the number of row residues in a short
+arc. The average logarithm of this bound along the actual rotation
+controls every sufficiently long stretch of generations. A certificate
+with $232$ open intervals gives the numerical bound using integer
+inequalities. Its finitely many cut directions are handled separately.
+\end{abstract}
+
+\section{Uniform slice bounds}
+
+Put $b=-117+44i$ and
+\[
+ \Dg=\{-6,\ldots,6\}+i\{-6,\ldots,6\},\qquad
+ K=\left\{\sum_{j\ge0} b^{-j}d_j:d_j\in\Dg\right\}.
+\]
+For $|v|=1$ and $y\in\R$ let $P_vz=\Re(vz)$ and
+$S_{v,y}=K\cap P_v^{-1}\{y\}$. A word $w$ of length $n$ specifies
+the first $n$ digits and a cell $K_w$. For arbitrary $U\subseteq\C$ write
+\[
+ A_n(U)=\#\{w\in\Dg^n:K_w\cap S_{v,y}\cap U\ne\varnothing\}.
+\]
+We count addresses, including at projected overlaps. Define
+\[
+ \sd=\frac{3923980509433698789}{15707963042000000000}
+     <\frac{249809}{10^6}<\frac14.
+\]
+
+\begin{theorem}\label{t:main}
+For every $\sigma>\sd$ there are $k_\sigma\in\mathbb N$ and
+$C_\sigma\ge1$ such that for all $v,y,U$ and all integers $n,k\ge0$,
+\begin{equation}\label{e:branch}
+ A_n(U)\le A_{n+k}(U)\le C_\sigma\,125^{\sigma k}A_n(U).
+\end{equation}
+For $k\ge k_\sigma$ the upper bound holds with prefactor one.
+For $z\in\C$ and $0<\delta\le R$ the part of $S_{v,y}$ in $\rad(z,R)$
+is covered by at most
+\begin{equation}\label{e:cover}
+ C_\sigma\,125^{2\sigma}(R/\delta)^\sigma
+\end{equation}
+closed $\delta$-balls centred in that part. In particular,
+$\dim_{\rm A} S_{v,y}\le\sd$ and $\HH^\sigma(S_{v,y})=0$.
+\end{theorem}
+
+For this grid of \cite{SO}, the signed chart of \cite{FC} gives the explicit
+all-scale bound $11((15/4)(1-10^{-6}))^k$ on the growth factor,
+with exponent $0.273750819\ldots$. The present improvement uses
+the angular frequencies of the rotation. The cost is that we give
+no numerical threshold $k_\sigma$. The one- and two-generation
+bounds $13$ and $52$ of \cite{NS} still apply.
+
+\section{Two omitted digits}
+
+The direction at a child is $Tv=125v/b$. Let
+$\alpha=\arg(125/b)$ and $L=\pi/2$. The digit set and the entire
+attractor are invariant under a quarter turn. Reduce the direction
+angle modulo $L$, using $-\pi/4<\theta<\pi/4$ in the interior
+of the chart. Set $t=\tan\theta$. We use both signs of $t$.
+At the identified ends either representative can be used.
+Dividing projected coordinates by $\cos\theta$ gives the form
+$(x,r)\mapsto x-tr$ on a digit. A quarter turn, when needed,
+just permutes the digits and their tails.
+
+For $D=125^2=15625$ put
+\[
+ J_{u,w}(t)=|u-wt|+|w+ut|,\qquad
+ W(t)=\frac{12 J_{117,44}(t)}D+
+      \frac{12 J_{11753,10296}(t)}{D^2}+\frac{1}{5D}.
+\]
+\begin{lemma}\label{l:width}
+All first digits of cells hit by the same line have values $x-tr$
+in a single closed interval of length $W(t)$. On $[-1,1]$ the
+function $W$ takes values in $(0,1)$ and has Lipschitz constant
+strictly less than one.
+\end{lemma}
+\begin{proof}
+The first omitted digit is multiplied by
+$b^{-1}=-(117+44i)/D$. Its normalized projected width is
+$12J_{117,44}(t)/D$. The next multiplier is
+$b^{-2}=(11753+10296i)/D^2$, giving the second term. For the digits
+starting at index three use $|d|\le17/2$ and
+$\sqrt{1+t^2}\le\sqrt2$. Their total normalized width is at most
+\[
+ 17\sqrt2\sum_{j=3}^\infty125^{-j}
+   =\frac{17\sqrt2}{124D}<\frac{1}{5D}.
+\]
+For any two hits, the difference of their projected centres is
+the negative of the difference of the corresponding projected
+tails. The bound follows. The two functions $J$ have Lipschitz
+constants at most $161$ and $22049$ respectively. Thus $W$ has
+Lipschitz constant at most $12(161D+22049)/D^2<1$. The bound
+$J_{u,w}(t)\le2(u+w)$ for these positive coefficients gives $W<1$.
+\end{proof}
+
+\section{From a common short arc to a row bound}
+
+Translate the row labels $r$ to $0,\ldots,12$. At most one hit
+lies on each row because two distinct columns on a row differ by
+at least one. Modulo one, the thirteen residues $-rt$ form a
+multiset. Coincident residues keep their multiplicities. Every
+hit residue lies in a common closed arc of length $W(t)$.
+
+Choose an occupied row $j$ with the smallest normalized projected
+centre. For any other occupied row $i$, let $q=i-j$ and let $p$
+be the difference of the two integer column labels. Then
+\begin{equation}\label{e:oriented}
+        qt\le p\le qt+W(t).
+\end{equation}
+In particular the same reference row must work for all other hits.
+If the line misses, every upper bound below holds automatically.
+
+\begin{lemma}\label{l:cap}
+Let $-1\le a<b'\le1$. For $q\ne0$ let $(a_q,b_q)=(a,b')$
+when $q>0$ and $(a_q,b_q)=(b',a)$ when $q<0$. Define
+\[
+ I_0=1,\qquad
+ I_q=\mathbf1\{\lfloor q a_q\rfloor+1<q b_q+W(b_q)\}
+       \quad(q\ne0).
+\]
+For all $a<t<b'$ the first-level count is at most
+\begin{equation}\label{e:cap}
+       M(a,b')=\max_{0\le j\le12}\sum_{i=0}^{12} I_{i-j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $q\ne0$ both $qt$ and $qt+W(t)$ are strictly increasing if
+$q>0$, strictly decreasing if $q<0$. This uses the strict
+Lipschitz bound in Lemma~\ref{l:width}. Hence
+\eqref{e:oriented} implies
+\[
+ q a_q<p<q b_q+W(b_q).
+\]
+An integer in this open interval forces $I_q=1$. The reference
+row itself has $I_0=1$. Summing over rows proves the claim.
+\end{proof}
+
+Both inequalities in \eqref{e:oriented} allow equality. The strict
+comparisons in the lemma arise solely from the open slope interval.
+Even an interior slope exactly at an event is covered by this
+argument. At every final partition cut we instead use the universal
+cap $13$. This includes the identified chart ends.
+
+\section{An integer certificate for the angular average}
+
+A list of $232$ consecutive open intervals has rational cuts from
+$-1$ to $1$. On each interval $(a,b')$ use an integer $m$ satisfying
+$M(a,b')\le m\le13$. Write $m(\theta)$ for the resulting $L$-periodic
+function of the angle, including the value $13$ at cuts. In this
+section $\log_{125} m=\log m/\log 125$.
+
+\begin{proposition}\label{p:mean}
+The list in \texttt{QuarterSlices.Data} gives
+\begin{equation}\label{e:mean}
+ \frac1L\int_{-\pi/4}^{\pi/4}\log_{125}m(\theta)\,d\theta\le\sd.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give the integer checks and their interpretation. For a band
+$(a,b')$, require $a<b'$ and $1+ab'>0$. Set
+\[
+ z=\frac{b'-a}{1+ab'},\qquad
+ \arc=\arctan b'-\arctan a=\arctan z.
+\]
+Indeed the difference is in $(0,\pi/2)$ under these conditions.
+For $z\ge0$,
+\[
+ z-\frac{z^3}{3}\le\arctan z
+ \le z-\frac{z^3}{3}+\frac{z^5}{5}.
+\]
+The two differences vanish at zero and have derivatives
+$z^4/(1+z^2)$ and $z^6/(1+z^2)$ in the respective nonnegative
+orientations. Take integers
+\begin{align*}
+ u&=\left\lfloor10^{10}\left(z-z^3/3\right)\right\rfloor,\\
+ v'&=\left\lceil10^{10}\left(z-z^3/3+z^5/5\right)\right\rceil.
+\end{align*}
+Thus $0<u\le10^{10}\arc\le v'$ on every certified band. The signs
+and the two inequalities can be checked by clearing positive
+denominators.
+
+For the logarithm use the following integer witnesses. In each row
+check $m^q\le125^p$ and set $\wt_m=\lceil10^9p/q\rceil$.
+Consequently $\log_{125} m\le10^{-9}\wt_m$.
+\begin{center}
+\begin{tabular}{r|rrr@{\hspace{12mm}}r|rrr}
+ $m$ & $p$ & $q$ & Bands & $m$ & $p$ & $q$ & Bands\\\hline
+ 2&263&1832&36& 8&1432&3325&4\\
+ 3&433&1903&91& 9&866&1903&4\\
+ 4&263&916&55 & 10&1909&4003&4\\
+ 5&1&3&13 & 11&1917&3860&4\\
+ 6&1461&3937&8 & 12&1721&3344&4\\
+ 7&507&1258&6 & 13&876&1649&3
+\end{tabular}
+\end{center}
+The row tests in Lemma~\ref{l:cap} are rational. For example at
+an endpoint $t=r/d$, $d>0$, the numerator of $W(t)$ with denominator
+$5D^2d$ is
+\[
+ 60D\big(|117d-44r|+|44d+117r|\big)
+ +60\big(|11753d-10296r|+|10296d+11753r|\big)+Dd .
+\]
+The quotient in the lower endpoint test uses floor division also
+for negative numerators. The complete list gives
+\[
+ \sum u=15707963042,\qquad
+ \sum v'\wt_m=3923980509433698789 .
+\]
+The cuts have measure zero and the angular lengths sum to $L$.
+Therefore the left side of \eqref{e:mean} is at most
+\[
+ \frac{\sum v'\wt_m}{10^9\sum u}=\sd .
+\]
+\end{proof}
+
+\paragraph{Reconstructing the list.}
+The script \texttt{tools/check\_quarter\_slices.py} uses only integer
+and rational arithmetic. First split at $-1,-10296/11753,-44/117,1$.
+On each resulting piece $W$ is affine. Add every interior solution
+of $qt=p$ or $qt+W(t)=p$ for $1\le|q|\le12$ and integers
+$-12\le p\le12$. This range suffices since $0<W<1$.
+There are $406$ elementary open intervals. On each, count at its
+midpoint the largest number of the thirteen labelled residues
+in a closed arc of length $W(t)$ by starting an arc at each
+residue. Check that this count equals \eqref{e:cap}. In order from
+left to right, merge the current interval into the previous one
+whenever their caps agree and the entire proposed open interval
+passes \eqref{e:cap} with that cap. This leaves $232$ bands.
+All final row tests and sums are verified again using only the
+final endpoints. This last verification makes the bound independent
+of how the cuts were found or which midpoints were sampled.
+
+\section{Uniform products and all covering scales}
+
+\begin{lemma}\label{l:rotation}
+For each $\sigma>\sd$ and all sufficiently large $k$,
+\[
+ \prod_{j=0}^{k-1}m(\theta+j\alpha)\le125^{\sigma k}
+ \quad\text{for every }\theta .
+\]
+\end{lemma}
+\begin{proof}
+The ratio $\alpha/L$ is irrational. Otherwise $125/b$ would be
+a root of unity and its sum with its inverse would be a rational
+algebraic integer. That sum is $-234/125$, which is not an integer.
+
+For any nonzero integer $h$, write $\zeta=\exp(2\pi i h\alpha/L)$.
+The average of $\exp(2\pi i h(\theta+j\alpha)/L)$ over $0\le j<k$
+has modulus at most $2/(k|1-\zeta|)$, independent of $\theta$.
+It follows first for trigonometric polynomials, then by uniform
+approximation for continuous $L$-periodic functions, that the
+orbit averages tend uniformly to their angular means.
+
+The bounded function $\log_{125}m$ has only finitely many jumps.
+It admits continuous periodic majorants with means arbitrarily
+close to its own. For instance, in disjoint small arcs about the
+cuts use the value $\log_{125}13$ at each cut and interpolate
+linearly down to the neighbouring values at the edges of the arc.
+The identified chart ends use a single such arc. Choose a majorant
+with mean below $\sigma$ by Proposition~\ref{p:mean}. Its uniform
+convergence proves the stated bound, including starting angles
+that hit a cut.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Every occupied prefix has an occupied descendant at every later
+level, by following any witnessing point in $U$. Pulling the
+line back by a prefix of length $n$ gives direction $T^nv$ and
+a real offset. Forgetting the extra restriction from $U$ only
+increases the number of candidate children. Therefore
+\[
+ A_{n+k}(U)\le A_n(U)
+       \prod_{j=0}^{k-1}m(\arg v+(n+j)\alpha).
+\]
+This also covers $A_n(U)=0$ and the empty product for $k=0$.
+Lemma~\ref{l:rotation} gives the large-$k$ assertion uniformly in
+$n$. For the remaining $k$ one may take $C_\sigma=13^{k_\sigma}$.
+
+Let $r_n=25\cdot125^{-n}$. Since $\operatorname{diam}K\le
+17\cdot125/124<25$, each cell of level $n$ has diameter at most
+$r_n$. At the first place where two addresses differ the digits
+are separated by at least one and the tails can cancel at most
+$17/124$. Distinct cells of level $n\ge1$ thus have separation at
+least $(1-17/124)125^{1-n}>2r_n$.
+
+Take the smallest $n\ge0$ with $r_n\le125R$. If $n>0$ then
+$r_n>R$, so $\rad(z,R)$ meets at most one level-$n$ cell. The
+same conclusion holds for $n=0$ since there is only one such cell.
+With $U=\rad(z,R)$ choose the least $k\ge0$ with $r_{n+k}\le\delta$.
+If $k>0$ then
+\[
+ 125^{k-1}<r_n/\delta\le125R/\delta .
+\]
+The estimate \eqref{e:branch} now gives \eqref{e:cover}. If $k=0$
+one ball suffices. Choose each centre in the corresponding nonempty
+intersection, and use no balls for the empty set. The Assouad
+dimension bound follows by letting $\sigma$ decrease to $\sd$.
+
+Finally take $\sd<\tau<\sigma$. The level-$k$ cover of the entire
+slice has total $\sigma$-cost at most
+$C_\tau\,25^\sigma125^{-k(\sigma-\tau)}$, tending to zero.
+This proves the Hausdorff measure assertion.
+\end{proof}
+
+The argument gives no lower bound of the same size. A short arc
+is a necessary condition on a family of hitting digits. Their
+tails must also solve the individual offset equations.
+
+\section*{Appendix. The rate of the earlier transition graph}
+
+For comparison there is an exact optimization that keeps the $310$
+intervals and image enclosures of \cite{FC}. It also gives a bound with an explicit
+prefactor at every depth. This calculation is independent of the
+angular certificate.
+
+Number the closed intervals $0,\ldots,309$ from left to right, and
+write $c_i$ for their caps. Draw an edge $i\to j$ when the image
+enclosure of $i$ and interval $j$ intersect in positive length.
+The closed intersections on the resulting $619$ edges cover every
+source enclosure, including both ends. Thus the signed chart
+can always follow an edge. At a cut use an incident interval
+whose intersection has positive length. Set
+\[
+ P=431024522450040081719786159237660997058560000000,
+ \qquad \lambda=P^{1/83}=3.7489501222\ldots .
+\]
+On this graph the maximum product of caps on a path of $k$ steps
+is at most $11\lambda^k$, and the exponential rate $\lambda$ is
+optimal for graph paths. Consequently
+$A_{n+k}(U)\le11\lambda^k A_n(U)$ for all $n,k$. This improves the
+explicit rate of \cite{FC} even before angular averaging.
+
+Here are the certificate and its verification. The file
+\texttt{tools/check\_quarter\_graph.py} reads the signed chart of
+\cite{FC} and gives a cycle of length $83$ whose cap product is $P$.
+For the upper bound start all $U_i^{(0)}=1$. For $1\le h\le309$
+compute
+\[
+ U_j^{(h)}=\max\big(\{P^h\}\cup
+   \{c_i^{83}U_i^{(h-1)}:i\to j\}\big).
+\]
+With $U_j=U_j^{(309)}$ the integer checks are
+\[
+ 0<\min U,\qquad \max U\le11^{83}\min U,\qquad
+ c_i^{83}U_i\le P U_j\quad(i\to j).
+\]
+Multiplying the edge inequalities proves the upper bound. On the cyclic path the first $k$ steps have product at least
+$P^{\lfloor k/83\rfloor}$, proving sharpness for the graph. The interval graph allows
+paths that may have no corresponding angle orbit. In particular
+this optimality makes no assertion about realization by a slice.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{SO} AxelHu, with Codex.
+\emph{Oscillation of cylinder counts on rotating planar slices}.
+Preprint 194 (2026).
+\bibitem{NS} AxelHu, with Codex.
+\emph{Narrow strips and uniform covering estimates for Gaussian slices}.
+Supplement to Preprint 194 (2026).
+\bibitem{FC} AxelHu, with Codex.
+\emph{A finite slope certificate for all Gaussian slices}.
+Supplement to Preprint 194 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

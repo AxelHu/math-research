@@ -92,6 +92,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 175 | [Critical tube estimates and the cost of combining scales](critical-tubes/) | [PDF](critical-tubes/paper.pdf) · [TeX](critical-tubes/paper.tex) · [Lean](../formal/CriticalTubes.lean) |
 | 177 | [Smooth images of self-similar measures from their differentials](smooth-images/) | [PDF](smooth-images/paper.pdf) · [TeX](smooth-images/paper.tex) · [Lean](../formal/SmoothImages.lean) |
 | 194 | [Oscillation of cylinder counts on rotating planar slices](slice-oscillations/) | [PDF](slice-oscillations/paper.pdf) · [TeX](slice-oscillations/paper.tex) · [Lean](../formal/SliceOscillations.lean) |
+| 218 | [A uniform bound below one quarter for the Assouad dimension of Gaussian slices](quarter-slices/) | [PDF](quarter-slices/paper.pdf) · [TeX](quarter-slices/paper.tex) · [Lean](../formal/QuarterSlices.lean) |
 
 ## Probability and dynamics
 
