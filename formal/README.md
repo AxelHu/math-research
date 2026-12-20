@@ -80,6 +80,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [214](../papers/separated-indicators/) | [`SeparatedIndicators`](SeparatedIndicators.lean) | [42 modules](SeparatedIndicators/) | [ThreeIndicators](ThreeIndicators.lean) | — |
 | [218](../papers/quarter-slices/) | [`QuarterSlices`](QuarterSlices.lean) | [15 modules](QuarterSlices/) | [SliceOscillations](SliceOscillations.lean) | — |
 | [220](../papers/finite-height-deficit/) | [`FiniteHeightDeficit`](FiniteHeightDeficit.lean) | [21 modules](FiniteHeightDeficit/) | [TwoIndicators](TwoIndicators.lean) | — |
+| [224](../papers/return-entropy/) | [`ReturnEntropy`](ReturnEntropy.lean) | [14 modules](ReturnEntropy/) | — | — |
 | [226](../papers/finite-height-grids/) | [`FiniteHeightGrids`](FiniteHeightGrids.lean) | [24 modules](FiniteHeightGrids/) | — | — |
 | [230](../papers/rare-levels/) | [`RareLevels`](RareLevels.lean) | [35 modules](RareLevels/) | [TwoIndicators](TwoIndicators.lean) | — |
 | [234](../papers/no-single-window/) | [`NoSingleWindow`](NoSingleWindow.lean) | [9 modules](NoSingleWindow/) | — | — |
