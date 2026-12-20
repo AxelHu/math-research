@@ -2417,7 +2417,7 @@ span-two interval carrying uniform mass one on $W$ points
 and each plane vertex, when present, carrying mass $5/189$.
 Masses at the separators, including the endpoints, are arbitrary.
 \item For $a_0\ge1$, the value and equality description of
-Theorem~\ref{t:finite-support-optimum} hold whenever $q\ge20000$,
+Theorem~\ref{t:finite-support-optimum} hold whenever $q\ge19221$,
 without a condition on $D_n$.
 \end{enumerate}
 \end{thm}
@@ -2704,7 +2704,9 @@ For span two with $N_l>0$ this follows from
 \]
 and for $N_l=0$ it is strict. For span three use
 $42v<10^{-6}$ and the preceding support test. For $l\ge4$
-we have $a_l\ge1$ and $u+42v<1/9600$, so
+we have $a_l\ge1$ and $u+42v<1/9600$ since
+$q(q+1)-9600(2q+43)$ is positive at $19221$ and increasing
+thereafter, so
 \eqref{eq:absolute-gap} gives strict inequality.
 Summing, using $\sum N_l\le n$ and $n-42b_0=a_0q+r$, yields
 \[
@@ -2718,7 +2720,7 @@ are exactly those in Theorem~\ref{t:finite-support-optimum}.
 This proves Theorem~\ref{t:absolute-width}.
 
 When both constraints apply and $a_0\ge1$, $W\ge9600$,
-$q\ge20000$, the exact maximum is
+$q\ge19221$, the exact maximum is
 $A_d-\max\{D_n,a_0/W\}$. Indeed, if $W\le q$ the width
 construction fits the total budget, and if $W\ge q+1$ the
 balanced support construction respects the width bound.
@@ -2800,7 +2802,27 @@ the ordered construction. The strict inequalities above
 also force every equality measure, after normalization, to
 have the uniform layers and planes of a maximizing tiling,
 with separator masses allowed only within the remaining budget.
-\section{The formal proof of the sharp upper bound}\label{s:formal}
+
+More generally one can use any integers $9600\le k\le q$ with
+\[
+            \frac1k+\frac{k+42}{q(q+1)}\le\frac1{9600},
+       \qquad W_i\ge k,\qquad n\ge q a_0+42b_0 .
+\]
+Use $v=1/(q(q+1))$. In the replacement on intervals of span
+two, raising the count to $k$ saves at least $v$ per added
+point, since the last increment costs $1/((k-1)k)$ in the
+reciprocal deficit. For a missing layer the gain is $1-1/k$,
+again sufficient. In a long interval the new hypothesis
+pays for all $ka_l+42b_l$ points with strict slack by
+\eqref{eq:absolute-gap}. The plane test still applies, since
+$42v<10^{-6}$. During budget repair remove points only from
+counts greater than $q$. The count after capping at $q$ is at
+most $q a_0+42b_0$ by the same parity calculation, and each
+removed point costs at most $v$. Thus the exact maximum
+formula holds also in this range. Examples include
+$k=q=19221$ and $(k,q)=(10000,50000)$.
+
+\section{The formal proofs of the sharp constants}\label{s:formal}
 
 The accompanying Lean library proves the upper bound of
 Theorem~\ref{t:main} for arbitrary finite measures on a bounded
@@ -2850,9 +2872,28 @@ measure being immediate.
 
 In the namespace \texttt{SharpChain}, the declarations
 \texttt{sharp\_chain} and \texttt{sharp\_measure} cover
-finite support and general measures, respectively. The examples proving optimality, the error tolerance in
-Theorem~\ref{t:alter}, and the refinements concerning equality,
-stability and capacity are proved in the paper.
+finite support and general measures, respectively.
+The library also proves the optimality of the universal
+constant. In \texttt{SharpChain.Profile},
+\texttt{measure\_sharp\_least} allows any restriction on
+total mass that admits probability measures. The finite
+examples are constructed as actual lattices. The plane
+uses the difference set $\{0,1,4,14,16\}$ modulo $21$,
+and successive pieces are joined at a common endpoint.
+With $P>0$, a finite support example attains $A_d$ exactly
+in rank three.
+
+For finite supports the library proves the exact values with
+rank capacities, with a total budget and with both constraints.
+The same formulas allow a bound $N$ on the width of the
+whole lattice by replacing $W_i$ by $\min(W_i,N)$ whenever
+these effective capacities satisfy the required thresholds.
+Indeed each internal rank is an antichain, and the realizing
+examples are ordered sums of pieces of width at most $N$.
+The Lean proofs include normalization of these constructions
+to probability laws and an attaining chain. The descriptions
+of all equality measures, stability, the first gap and the
+error tolerance in Theorem~\ref{t:alter} remain paper proofs.
 
 \begin{thebibliography}{9}
 \bibitem{dyn} AxelHu, with Codex,

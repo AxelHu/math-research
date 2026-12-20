@@ -22,7 +22,11 @@ The Lean development proves the upper bound from the order, rank and measure hyp
 - [Meshes](../../formal/SharpChain/Mesh.lean), [profiles](../../formal/SharpChain/Profiles.lean) and [payments](../../formal/SharpChain/Payments.lean) integrate the inequalities by exact finite sums. [The path argument](../../formal/SharpChain/PathForm.lean) gives the parity constant. [The finite theorem](../../formal/SharpChain/Sharp.lean) includes attainment of the minimum over chains.
 - [Empirical counts](../../formal/SharpChain/Sample.lean), [quadratic error](../../formal/SharpChain/Penalty.lean), [product integrals](../../formal/SharpChain/Product.lean) and [the measure theorem](../../formal/SharpChain/Law.lean) prove the bound with $M$ defined by an infimum and $P$ by product measure. The arbitrary-measure proof avoids measurable selection and includes the zero measure.
 
-The lower examples, equality, stability, the first gap, tolerance of rank violations and finite capacity refinements are manuscript arguments.
+- [Plane](../../formal/SharpChain/Plane.lean), [realizations](../../formal/SharpChain/Realize.lean) and [probability witnesses](../../formal/SharpChain/ProbabilityWitness.lean) construct finite lattices, normalized laws and attaining chains. The point set for the plane is cyclic of order 21.
+- The [capacity theorem](../../formal/SharpChain/LawProfile.lean) includes joint constraints on layer sizes and total support. Put $b=d\bmod2$ and $a=(d-3b)/2$. A sufficient range is $W_i\ge k$, $n\ge qa+42b$, with $9600\le k\le q$ and $1/k+(k+42)/(q(q+1))\le1/9600$. This includes $k=q=19221$ and $(k,q)=(10000,50000)$. A [width restriction](../../formal/SharpChain/WholeWidth.lean) on the entire lattice caps the layer capacities by that width.
+- [Universal sharpness](../../formal/SharpChain/LawUnrestricted.lean) proves leastness for any restriction on total mass admitting 1. A finite support law with $P>0$ attains the unrestricted constant exactly when $d=3$.
+
+The classification of all equality laws, stability, the first gap and tolerance of rank violations are manuscript arguments.
 
 ~~~sh
 lake build SharpChain

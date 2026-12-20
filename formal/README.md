@@ -61,7 +61,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [182](../papers/trace-reflection/) | [`TraceReflection`](TraceReflection.lean) | [3 modules](TraceReflection/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/) |
 | [183](../papers/entropy-incidence/) | [`EntropyIncidence`](EntropyIncidence.lean) | [24 modules](EntropyIncidence/) | — | [177](../papers/smooth-images/) |
 | [184](../papers/secant-completions/) | [`SecantCompletions`](SecantCompletions.lean) | [2 modules](SecantCompletions/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/) |
-| [185](../papers/sharp-chain/) | [`SharpChain`](SharpChain.lean) | [36 modules](SharpChain/) | — | — |
+| [185](../papers/sharp-chain/) | [`SharpChain`](SharpChain.lean) | [104 modules](SharpChain/) | — | — |
 | [186](../papers/table-frequencies/) | [`TableFrequencies`](TableFrequencies.lean) | [16 modules](TableFrequencies/) | — | — |
 | [187](../papers/linear-rate/) | [`LinearRate`](LinearRate.lean) | [38 modules](LinearRate/) | [ChainDynamics](ChainDynamics.lean) | — |
 | [188](../papers/binary-transverse/) | [`BinaryTransverse`](BinaryTransverse.lean) | [5 modules](BinaryTransverse/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/), [184](../papers/secant-completions/) |

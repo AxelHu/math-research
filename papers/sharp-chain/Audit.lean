@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 37 do throwError "unexpected count: {m}"
+  unless m == 105 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -48,3 +48,31 @@ run_cmd do
 #print axioms SharpChain.Sample.sampled_bound
 #print axioms SharpChain.measure_bound
 #print axioms SharpChain.sharp_measure
+#print axioms SharpChain.Separation.uniform_gap
+#print axioms SharpChain.Profile.profile_exact
+#print axioms SharpChain.Profile.uniform_exact
+#print axioms SharpChain.Profile.joint_exact
+#print axioms SharpChain.Profile.total_exact
+#print axioms SharpChain.Profile.uniform_total_exact
+#print axioms SharpChain.Profile.finite_deficit
+#print axioms SharpChain.Profile.finite_strict
+#print axioms SharpChain.Profile.approach_sharp
+#print axioms SharpChain.Profile.unrestricted_exact
+#print axioms SharpChain.Profile.rank_three_attained
+#print axioms SharpChain.Profile.ambient_profile_exact
+#print axioms SharpChain.Profile.ambient_joint_exact
+#print axioms SharpChain.Profile.whole_width_exact
+#print axioms SharpChain.Profile.whole_width_total
+#print axioms SharpChain.Profile.Witness.probability
+#print axioms SharpChain.Profile.law_profile_exact
+#print axioms SharpChain.Profile.law_joint_exact
+#print axioms SharpChain.Profile.law_uniform_total_exact
+#print axioms SharpChain.Profile.law_total_exact
+#print axioms SharpChain.Profile.law_ambient_joint
+#print axioms SharpChain.Profile.law_width_total
+#print axioms SharpChain.Profile.measure_width
+#print axioms SharpChain.Profile.measure_sharp_least
+#print axioms SharpChain.Profile.measure_sharp_finite
+#print axioms SharpChain.Profile.Carried.deficit
+#print axioms SharpChain.Profile.Carried.strict
+#print axioms SharpChain.Profile.finite_attainment_iff
