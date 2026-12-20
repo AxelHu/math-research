@@ -93,6 +93,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 177 | [Smooth images of self-similar measures from their differentials](smooth-images/) | [PDF](smooth-images/paper.pdf) · [TeX](smooth-images/paper.tex) · [Lean](../formal/SmoothImages.lean) |
 | 194 | [Oscillation of cylinder counts on rotating planar slices](slice-oscillations/) | [PDF](slice-oscillations/paper.pdf) · [TeX](slice-oscillations/paper.tex) · [Lean](../formal/SliceOscillations.lean) |
 | 218 | [A uniform bound below one quarter for the Assouad dimension of Gaussian slices](quarter-slices/) | [PDF](quarter-slices/paper.pdf) · [TeX](quarter-slices/paper.tex) · [Lean](../formal/QuarterSlices.lean) |
+| 223 | [Exact overlaps for real analytic contractions on the line](analytic-overlaps/) | [PDF](analytic-overlaps/paper.pdf) · [TeX](analytic-overlaps/paper.tex) · [Lean](../formal/AnalyticOverlaps.lean) |
 | 234 | [No single dimension rate window for a three-map self-similar set](no-single-window/) | [PDF](no-single-window/paper.pdf) · [TeX](no-single-window/paper.tex) · [Lean](../formal/NoSingleWindow.lean) |
 
 ## Probability and dynamics
