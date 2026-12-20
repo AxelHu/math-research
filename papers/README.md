@@ -98,6 +98,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 246 | [Distinct products and the dimension of real analytic attractors](distinct-pressure/) | [PDF](distinct-pressure/paper.pdf) · [TeX](distinct-pressure/paper.tex) · [Lean](../formal/DistinctPressure.lean) |
 | 247 | [Low-order dimensions, stationary laws and exact overlaps](weighted-spectrum/) | [PDF](weighted-spectrum/paper.pdf) · [TeX](weighted-spectrum/paper.tex) · [Lean](../formal/WeightedSpectrum.lean) |
 | 248 | [Early saturation in a three-map self-similar set](early-saturation/) | [PDF](early-saturation/paper.pdf) · [TeX](early-saturation/paper.tex) · [Lean](../formal/EarlySaturation.lean) |
+| 249 | [Exact overlaps for quasi-Bernoulli sources](dependent-overlaps/) | [PDF](dependent-overlaps/paper.pdf) · [TeX](dependent-overlaps/paper.tex) · [Lean](../formal/DependentOverlaps.lean) |
 | 250 | [A power saving for the entropy of delayed binary fibres](delayed-fibres/) | [PDF](delayed-fibres/paper.pdf) · [TeX](delayed-fibres/paper.tex) · [Lean](../formal/DelayedFibres.lean) |
 | 252 | [Real multipliers and changes of word order in holomorphic iterated function systems](real-multipliers/) | [PDF](real-multipliers/paper.pdf) · [TeX](real-multipliers/paper.tex) · [Lean](../formal/RealMultipliers.lean) |
 | 254 | [Exact overlaps for holomorphic iterated function systems](holomorphic-overlaps/) | [PDF](holomorphic-overlaps/paper.pdf) · [TeX](holomorphic-overlaps/paper.tex) · [Lean](../formal/HolomorphicOverlaps.lean) |

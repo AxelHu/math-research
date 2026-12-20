@@ -103,6 +103,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [246](../papers/distinct-pressure/) | [`DistinctPressure`](DistinctPressure.lean) | [87 modules](DistinctPressure/) | — | — |
 | [247](../papers/weighted-spectrum/) | [`WeightedSpectrum`](WeightedSpectrum.lean) | [46 modules](WeightedSpectrum/) | — | — |
 | [248](../papers/early-saturation/) | [`EarlySaturation`](EarlySaturation.lean) | [5 modules](EarlySaturation/) | — | — |
+| [249](../papers/dependent-overlaps/) | [`DependentOverlaps`](DependentOverlaps.lean) | [18 modules](DependentOverlaps/) | — | — |
 | [250](../papers/delayed-fibres/) | [`DelayedFibres`](DelayedFibres.lean) | [9 modules](DelayedFibres/) | — | — |
 | [252](../papers/real-multipliers/) | [`RealMultipliers`](RealMultipliers.lean) | [88 modules](RealMultipliers/) | — | — |
 | [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [114 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |
