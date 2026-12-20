@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 696 do throwError "unexpected count: {m}"
+  unless m == 740 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -599,3 +599,30 @@ run_cmd do
 #print axioms ConditionalPowers.AnalyticFrostman.iff_compact
 #print axioms ConditionalPowers.AnalyticFrostman.null_iff
 #print axioms ConditionalPowers.AnalyticFrostman.null_of_point
+
+#print axioms ConditionalPowers.OriginalAddressSpan.rows
+#print axioms ConditionalPowers.OriginalCanonicalCodes.system
+#print axioms ConditionalPowers.OriginalRegularCones.compact
+#print axioms ConditionalPowers.OriginalPulledCone.cylinder
+#print axioms ConditionalPowers.OriginalTangentNull.compact
+#print axioms ConditionalPowers.OriginalStoppedTangents.fine
+#print axioms ConditionalPowers.OriginalAnalyticStrata.cover
+#print axioms ConditionalPowers.OriginalAnalyticNull.ae
+#print axioms ConditionalPowers.OriginalSourceNull.ae
+#print axioms ConditionalPowers.OriginalNullReadout.grouped
+#print axioms ConditionalPowers.OriginalSourceNull.fromSpans
+#print axioms ConditionalPowers.OriginalSimilarityLaw.full
+#print axioms ConditionalPowers.OriginalGrassmannMeasure.measure_fromProduct
+#print axioms ConditionalPowers.OriginalProjectedApproximant.source_fromProduct
+#print axioms ConditionalPowers.OriginalGeometricGraph.Source.product
+
+#print axioms ConditionalPowers.ProductProjection.measure_and_approximant
+#print axioms ConditionalPowers.ProductProjection.set_of_products
+#print axioms ConditionalPowers.GPExceptionalDirections.zero_length
+#print axioms ConditionalPowers.GPExceptionalDirections.singular_law
+#print axioms ConditionalPowers.GPExceptionalDirections.angular
+#print axioms ConditionalPowers.GPLocalSlices.almost_everywhere
+#print axioms ConditionalPowers.GPMultiplicity.all_directions
+#print axioms ConditionalPowers.GPMultiplicity.singular
+#print axioms ConditionalPowers.GPCountWeak.on_sets
+#print axioms ConditionalPowers.GPMultiplicity.typical

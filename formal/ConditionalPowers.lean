@@ -259,5 +259,13 @@ import ConditionalPowers.OriginalGrassmannSourceLaw
 import ConditionalPowers.OriginalAffineSourceLaw
 import ConditionalPowers.OriginalApproximantSourceLaw
 import ConditionalPowers.FrostmanTests
+import ConditionalPowers.OriginalSimilarityLaw
+import ConditionalPowers.OriginalGrassmannProductLaw
+import ConditionalPowers.OriginalApproximantProductLaw
+import ConditionalPowers.OriginalGraphProductSource
+import ConditionalPowers.ProductProjectionSets
+import ConditionalPowers.GPExceptionalDirections
+import ConditionalPowers.GPLocalSlices
+import ConditionalPowers.GPMultiplicity
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/
