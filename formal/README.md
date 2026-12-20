@@ -112,4 +112,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [260](../papers/holomorphic-spectra/) | [`HolomorphicSpectra`](HolomorphicSpectra.lean) | [8 modules](HolomorphicSpectra/) | — | — |
 | [262](../papers/mobius-overlaps/) | [`MobiusOverlaps`](MobiusOverlaps.lean) | [76 modules](MobiusOverlaps/) | — | — |
 | [264](../papers/fibre-entropy/) | [`FibreEntropy`](FibreEntropy.lean) | [24 modules](FibreEntropy/) | [TwoStrips](TwoStrips.lean) | — |
+| [266](../papers/rotating-products/) | [`RotatingProducts`](RotatingProducts.lean) | [38 modules](RotatingProducts/) | — | — |
 | [268](../papers/sparse-returns/) | [`SparseReturns`](SparseReturns.lean) | [34 modules](SparseReturns/) | [FibreEntropy](FibreEntropy.lean), [ReturnEntropy](ReturnEntropy.lean) | — |
