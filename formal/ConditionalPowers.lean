@@ -269,5 +269,7 @@ import ConditionalPowers.GPLocalSlices
 import ConditionalPowers.GPMultiplicity
 import ConditionalPowers.OriginalGraphSingleSource
 import ConditionalPowers.OriginalFamilyGraphSet
+import ConditionalPowers.OriginalFamilyStarPieces
+import ConditionalPowers.OriginalAnalyticImages
 
 /-! Selected arguments for Conditional convolution, projection exceptions and pinned graphs. See the paper for the complete mathematical proofs. -/
