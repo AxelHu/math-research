@@ -119,3 +119,4 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | No. | Paper and verification notes | Files |
 | ---: | --- | --- |
 | 185 | [The sharp distance from a weighted order to a chain](sharp-chain/) | [PDF](sharp-chain/paper.pdf) · [TeX](sharp-chain/paper.tex) · [Lean](../formal/SharpChain.lean) |
+| 197 | [Finite determination of optimal chains for families of measures](chain-optima/) | [PDF](chain-optima/paper.pdf) · [TeX](chain-optima/paper.tex) · [Lean](../formal/ChainOptima.lean) |
