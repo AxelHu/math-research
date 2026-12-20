@@ -122,6 +122,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 240 | [Entropy deficits for related circle multipliers and optimal grids](optimal-grids/) | [PDF](optimal-grids/paper.pdf) · [TeX](optimal-grids/paper.tex) · [Lean](../formal/OptimalGrids.lean) |
 | 242 | [Finite concentration and information costs under spectral approximation](atomic-profiles/) | [PDF](atomic-profiles/paper.pdf) · [TeX](atomic-profiles/paper.tex) · [Lean](../formal/AtomicProfiles.lean) |
 | 244 | [Sharp transport and entropy bounds for two circle multipliers](variation-tests/) | [PDF](variation-tests/paper.pdf) · [TeX](variation-tests/paper.tex) · [Lean](../formal/VariationTests.lean) |
+| 258 | [Two thin strips and sharp denominator bounds for circle multipliers](two-strips/) | [PDF](two-strips/paper.pdf) · [TeX](two-strips/paper.tex) · [Lean](../formal/TwoStrips.lean) |
 
 ## Combinatorics and discrete geometry
 

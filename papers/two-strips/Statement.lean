@@ -1,0 +1,51 @@
+import TwoStrips
+
+/-! Public theorem signatures for Preprint 258. -/
+
+open TwoStrips MeasureTheory Polynomial Real
+open scoped Polynomial ENNReal
+
+example {P a d : ℕ} {Ω : Type} [Fintype Ω] (μ : OrbitLaw P (a*P+1) d Ω)
+    (ha : 3 ≤ a) (hd : 2 ≤ d) :
+    min 1 (log (a : ℝ) / log (2*(d : ℝ))) / (1000000000000*(a : ℝ)^2) ≤ μ.energy :=
+  μ.contracting_energy ha hd
+
+example {P e b : ℕ} {Ω : Type} [Fintype Ω] (μ : OrbitLaw P (2*P+1) (e*b) Ω)
+    (hd : 0 < e*b) (he : Supported e (P+1)) (hb : b.Coprime (P+1))
+    (hnot : ¬ e*b ∣ P+1) :
+    1 / (4000000000000*log (2*(b : ℝ))) ≤ μ.energy :=
+  μ.critical_energy hd he hb hnot
+
+example {e b : ℕ} {Ω : Type} [Fintype Ω] (μ : OrbitLaw 2 3 (e*b) Ω)
+    (hd : 2 ≤ e*b) (he : Supported e 5) (hb : b.Coprime 5) :
+    1 / (4000000000000*log (2*(b : ℝ))) ≤ μ.energy :=
+  μ.two_three_energy hd he hb
+
+example {D P a : ℕ} {μ : Measure ℝ} {ε ρ : ℝ} (ha : 2 ≤ a) {I : Finset ℕ}
+    (hd : ∀ d ∈ I, Admissible P a d ∧ d ≤ D)
+    (hP : PreservesArcs μ P) (hQ : PreservesArcs μ (a*P+1))
+    (hρ : ((a*P+1 : ℕ) : ℝ)^budget a D * ε ≤ ρ)
+    (hsmall : ρ ≤ 1/((a : ℝ)+2)/2) (hsep : 2*ρ*(D : ℝ)^2 ≤ 1) :
+    μ (⋃ d ∈ I, rationalArcs d 0 ε) ≤
+      budget a D * (ENNReal.ofReal (4*((a : ℝ)+2)^2) *
+        ∫⁻ x, ENNReal.ofReal (sqDist x) ∂μ) :=
+  neighborhood_energy ha hd hP hQ hρ hsmall hsep
+
+example {r k D : ℕ} {x : ℕ → ℝ} {m : ℤ} {p : ℤ[X]}
+    (hr : 0 < r) (hD : 0 < D)
+    (hx : GeometricModOne (r+r+k-1) x m)
+    (hd : ∃ n : ℤ, (D : ℝ) * x 0 = n)
+    (hb : ∀ i < r+r+k-1, |x i| ≤ 1)
+    (hp : p.IsPrimitive) (hdeg : p.natDegree ≤ r)
+    (hrec : Recurs r k x p.coeff)
+    (hhead : (headBlock r x).det ≠ 0) :
+    (k : ℝ) * Real.log (complexPoly p).mahlerMeasure ≤
+      Real.log D + (r : ℝ) / 2 * Real.log (r+k : ℕ) :=
+  finite_log_bound hr hD hx hd hb hp hdeg hrec hhead
+
+#print axioms TwoStrips.OrbitLaw.critical_energy
+#print axioms TwoStrips.OrbitLaw.contracting_energy
+#print axioms TwoStrips.OrbitLaw.two_three_energy
+#print axioms TwoStrips.neighborhood_measure
+#print axioms TwoStrips.neighborhood_energy
+#print axioms TwoStrips.finite_log_bound
