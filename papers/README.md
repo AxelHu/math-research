@@ -110,6 +110,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 272 | [Stationary optimization for similarity systems with virtually cyclic linear parts](lattice-stationarity/) | [PDF](lattice-stationarity/paper.pdf) · [TeX](lattice-stationarity/paper.tex) · [Lean](../formal/LatticeStationarity.lean) |
 | 278 | [The optimal quarter bound for low-order dimensions on the line](quarter-gap/) | [PDF](quarter-gap/paper.pdf) · [TeX](quarter-gap/paper.tex) · [Lean](../formal/QuarterGap.lean) |
 | 282 | [The optimal half bound in the plane and nonlinear projections of products](plane-gap/) | [PDF](plane-gap/paper.pdf) · [TeX](plane-gap/paper.tex) · [Lean](../formal/PlaneGap.lean) |
+| 284 | [Attaining the stationary error in low-order dimensions with mixing sources](attained-profiles/) | [PDF](attained-profiles/paper.pdf) · [TeX](attained-profiles/paper.tex) · [Lean](../formal/ExactProfiles.lean) |
 | 290 | [Parallel pieces of planar self-conformal sets](two-lines/) | [PDF](two-lines/paper.pdf) · [TeX](two-lines/paper.tex) · [Lean](../formal/TwoLines.lean) |
 
 ## Probability and dynamics
