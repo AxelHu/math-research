@@ -15,6 +15,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL, PAPERS = ROOT/'formal', ROOT/'papers'
 TOPICS = {
+    'analysis': 'Analysis and inequalities',
     'additive': 'Additive combinatorics and number theory',
     'algebra': 'Algebra, tensors and finite fields',
     'geometry': 'Geometry and fractals',

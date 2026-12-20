@@ -6,6 +6,12 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 
 [Earlier catalogue](https://github.com/AxelHu/entropy-and-tensors/tree/main/papers)
 
+## Analysis and inequalities
+
+| No. | Paper and verification notes | Files |
+| ---: | --- | --- |
+| 202 | [Optimal costs for two indicator tests](two-indicators/) | [PDF](two-indicators/paper.pdf) · [TeX](two-indicators/paper.tex) · [Lean](../formal/TwoIndicators.lean) |
+
 ## Additive combinatorics and number theory
 
 | No. | Paper and verification notes | Files |
