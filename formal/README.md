@@ -115,3 +115,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [266](../papers/rotating-products/) | [`RotatingProducts`](RotatingProducts.lean) | [38 modules](RotatingProducts/) | — | — |
 | [268](../papers/sparse-returns/) | [`SparseReturns`](SparseReturns.lean) | [34 modules](SparseReturns/) | [FibreEntropy](FibreEntropy.lean), [ReturnEntropy](ReturnEntropy.lean) | — |
 | [272](../papers/lattice-stationarity/) | [`LatticeStationarity`](LatticeStationarity.lean) | [13 modules](LatticeStationarity/) | — | — |
+| [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
