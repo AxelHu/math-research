@@ -60,6 +60,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 196 | [The last transverse layer for plane curves via line arrangements](line-arrangement-cutoff/) | [PDF](line-arrangement-cutoff/paper.pdf) · [TeX](line-arrangement-cutoff/paper.tex) · [Lean](../formal/LineArrangementCutoff.lean) |
 | 198 | [Stabilization of double diagonal sections on plane curves](plane-diagonals/) | [PDF](plane-diagonals/paper.pdf) · [TeX](plane-diagonals/paper.tex) · [Lean](../formal/PlaneDiagonals.lean) |
 | 200 | [Exterior lifting and the last transverse degree of ternary Jacobian components](exterior-lifting/) | [PDF](exterior-lifting/paper.pdf) · [TeX](exterior-lifting/paper.tex) · [Lean](../formal/ExteriorLifting.lean) |
+| 204 | [Symmetric matrices and the top double diagonal space on plane curves](even-cotangent-top/) | [PDF](even-cotangent-top/paper.pdf) · [TeX](even-cotangent-top/paper.tex) · [Lean](../formal/EvenCotangentTop.lean) |
 
 ## Geometry and fractals
 
