@@ -134,6 +134,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 258 | [Two thin strips and sharp denominator bounds for circle multipliers](two-strips/) | [PDF](two-strips/paper.pdf) · [TeX](two-strips/paper.tex) · [Lean](../formal/TwoStrips.lean) |
 | 264 | [One carry record for a whole fibre of circle multiplication](fibre-entropy/) | [PDF](fibre-entropy/paper.pdf) · [TeX](fibre-entropy/paper.tex) · [Lean](../formal/FibreEntropy.lean) |
 | 268 | [Sparse Fourier returns and block entropy for two and three](sparse-returns/) | [PDF](sparse-returns/paper.pdf) · [TeX](sparse-returns/paper.tex) · [Lean](../formal/SparseReturns.lean) |
+| 276 | [Sharp block entropy bounds from eigenfunction approximation](spectral-sampling/) | [PDF](spectral-sampling/paper.pdf) · [TeX](spectral-sampling/paper.tex) · [Lean](../formal/SpectralSampling.lean) |
 
 ## Combinatorics and discrete geometry
 

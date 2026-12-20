@@ -1,0 +1,760 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp block entropy bounds from eigenfunction approximation},
+ pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\wh}{\widehat}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Zp}{\Z_{\ge 0}}
+\newcommand{\ph}{\varphi}
+\newcommand{\ci}{\mathrm i}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Av}{\operatorname{Av}}
+\title{\vspace{-8mm}Sharp block entropy bounds\\from eigenfunction approximation}
+\author{AxelHu, with Codex\thanks{Codex contributed to the arguments,
+writing, finite checks and Lean verification.}}
+\date{21 December 2026\qquad \textnormal{Preprint \#276}}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+Let $\mu$ be a doubling-invariant probability on the circle, and
+let $E_m$ be the best $L^2(\mu)$ error in approximating the coordinate
+function $\exp(2\pi\ci x)$ by a sum of $m$ eigenfunctions.
+We bound the entropy of the first $n$ binary digits by a constant
+times $1+\sum_{m\le n} E_m^2\log(\ee/E_m^2)$.
+For $E_m=O(m^{-a})$ the resulting bounds are sharp for every
+$0<a\le1/2$, including order $\log^2 n$ at the endpoint even
+under ergodicity. Summability of $E_m^2$ forces pure atomicity.
+Under ergodicity already $E_m=o(m^{-1/2})$ forces finite support.
+The proof updates estimates of many eigencomponents at once by
+sampling prediction errors at random times. When tripling also
+preserves the law, joint eigenfunctions give a further logarithmic
+saving below the endpoint.
+\end{abstract}
+
+\section{Results}
+
+Write $T_b x=bx$ on $\T=\R/\Z$, $e(x)=\exp(2\pi\ci x)$ and
+$[x]_r=\fl{r\{x\}}$, using the representative $\{x\}\in[0,1)$.
+Let $X$ have a Borel probability law $\mu$ preserved by $T_2$.
+Put $f(x)=e(x)$ and
+\[
+ H(n)=H([X]_{2^n}),\qquad
+ E_m=\inf\big\{\norm{f-F}_{L^2(\mu)}:
+ F\text{ is a sum of at most }m\text{ eigenfunctions of }U_2\big\},
+\]
+where $U_b$ denotes composition with $T_b$ and $H$ is Shannon
+entropy in nats. Complex coefficients can be absorbed in the
+eigenfunctions. All eigenvalues have modulus one since $U_2$ is
+an isometry. Throughout, $\ph(v)=v\log(\ee/v)$ for $0<v\le1$
+and $\ph(0)=0$.
+
+\begin{theorem}\label{th:main}
+For every $T_2$-invariant probability and every $n\ge1$,
+\begin{equation}\label{eq:main}
+ H(n)\ll 1+\sum_{m=1}^n \ph(E_m^2).
+\end{equation}
+The constant is absolute. In particular, if $E_m\le A m^{-a}$
+for every $m\ge1$, then
+\begin{equation}\label{eq:rate}
+ H(n)\ll_{a,A}
+ \begin{cases}
+ n^{1-2a}\log(2n),&0<a<1/2,\\
+ \log^2(2n),&a=1/2.
+ \end{cases}
+\end{equation}
+For every such $a$ a single nonatomic example realizes the
+corresponding order for all sufficiently large $n$.
+At $a=1/2$ the example can be taken ergodic.
+\end{theorem}
+
+\begin{theorem}\label{th:critical}
+If $\sum_{m\ge1} E_m^2<\infty$, then $\mu$ is purely atomic.
+If $\sum_{m\ge1}\log(2m) E_m^2<\infty$, then its discrete entropy
+is finite. The respective bounds
+\[
+ E_m^2\ll\frac1{m\log(2m)},\qquad
+ E_m^2\ll\frac1{m\log^2(2m)}
+\]
+allow a nonatomic example in the first case and a purely atomic
+example of infinite entropy in the second.
+
+If $\mu$ is ergodic for $T_2$, then
+either of the conditions
+\[
+ \limsup_{j\to\infty}2^j E_{2^j}^2<\frac1{18\kappa^2},
+ \qquad
+ \limsup_{m\to\infty}m E_m^2<\frac1{16\kappa^2}
+\]
+implies that $\mu$ is supported on one finite periodic orbit.
+Here $\kappa=0.73087065\ldots$ is the optimal moment ratio
+in Proposition~\ref{pr:chord}. Both implications hold with the
+simpler choice $\kappa=1$. We do not claim either atomicity
+threshold is optimal.
+\end{theorem}
+
+The entropy in \eqref{eq:main} uses $2^n$ arcs. Thus the second
+line of \eqref{eq:rate} gives order at most $(\log\log r)^2$
+on $r$ equal arcs for large $r$, by taking $n=\ce{\log_2 r}$
+and paying at most $\log2$ for a final choice.
+
+\begin{theorem}\label{th:joint}
+Assume that both $T_2$ and $T_3$ preserve $\mu$. Define $E_m^{\rm J}$
+using joint eigenfunctions of $U_2,U_3$. If
+$E_m^{\rm J}\le A m^{-a}$ for all $m$ with $0<a<1/2$, then
+\begin{equation}\label{eq:joint}
+ H(n)\ll_{a,A} n^{1-2a}(\log(2n))^{2a}.
+\end{equation}
+For a jointly ergodic law, either small-limsup criterion of
+Theorem~\ref{th:critical} with $E_m^{\rm J}$ implies finite support.
+When $T_2$ is ergodic, $E_m^{\rm J}=E_m$.
+\end{theorem}
+
+\subsection*{Relation to earlier bounds}
+Burton and Juschenko \cite[Theorem~0.2]{BJ} study polynomial
+and exponential approximation of the coordinate function by
+doubling eigenfunctions under the two invariances.
+The infimum of their squared projection residual
+$\operatorname{Eir}$ over lists of length $m$ is $E_m^2$.
+Theorems~\ref{th:main} and~\ref{th:critical} apply with just
+doubling invariance. The distinction between one-axis and joint
+eigenfunctions in Theorem~\ref{th:joint} matters when doubling is
+nonergodic.
+
+The finite-dimensional estimate in \cite[\S6]{return} gives
+$H(n)\ll 1+m+n\ph(E_m^2)$ and hence order at most
+$(n\log(2n))^{1/(1+2a)}$ under polynomial approximation.
+The uniform recovery argument there proves atomicity under
+$\sum_j 2^{j/2}E_{2^j}<\infty$. Here we use a succession of
+random samples and a separate argument with conditional
+expectations over the invariant sets. The latter replaces
+summability of $2^{j/2}E_{2^j}$ by square summability.
+The examples below concern the one-multiplier problem. They
+make no assertion about sharpness under both invariances.
+
+\section{Loss after a finite observation}
+
+We work with either one or both multipliers, with $d=1$ or $2$
+respectively. In the second case the eigenvalues are joint.
+For $t\in\Zp^d$ put $s_t=2^{t_1}$ or
+$s_t=2^{t_1}3^{t_2}$ respectively, and $f_t(x)=e(s_tx)$.
+Write $\lambda^t=\prod_{b=1}^d\lambda_b^{t_b}$ and let $\Av_T$
+denote the uniform average over $0\le t_b<T$ for all coordinates.
+Use $e_m$ for the relevant approximation error $E_m$ or $E_m^{\rm J}$.
+
+Let $c_i$ be the nonzero projections of $f$ onto the distinct
+eigenspaces, with eigenvalues $\lambda_i$, ordered by decreasing
+$L^2$ norm. Finite lists are truncated whenever necessary.
+Different eigenspaces are orthogonal, even for commuting
+isometries, and a repeated eigenvalue in a sum can be grouped
+into one term. Hence
+\begin{equation}\label{eq:tail}
+ e_m^2=1-\sum_{i\le m}\norm{c_i}_2^2 .
+\end{equation}
+This identity allows a component orthogonal to all eigenfunctions.
+
+For any finite-valued record $C$ jointly distributed with $X$ put
+\[
+ D(C)=1-\sum_i \E|\E(c_i(X)\mid C)|^2\in[0,1].
+\]
+Randomized records are allowed. We will charge a record by its
+mutual information $I(X;C)=H(C)-H(C\mid X)$.
+
+\begin{lemma}\label{lem:average}
+Let $g_t=f_t(X)-\E(f_t(X)\mid C)$, and draw $Z$ independently of
+$X$ given $C$, with the same conditional law. Then
+\begin{align}
+ \limsup_{T\to\infty}\Av_T \E|g_t|^2&\le D(C),\label{eq:mean}\\
+ \limsup_{T\to\infty}\Av_T \E|f_t(X)-f_t(Z)|^2&\le2D(C),
+       \label{eq:copy}\\
+ \limsup_{T\to\infty}\Av_T \E|g_t|&\le2D(C).\label{eq:first}
+\end{align}
+\end{lemma}
+\begin{proof}
+For each $i$, $\Av_T\overline{\lambda_i^t} f_t$ tends in $L^2$
+to $c_i$. Indeed for a single isometry $V$ the Ces\`aro averages
+converge to the projection onto its fixed space. This follows
+by telescoping on $(1-V)L^2$ and taking the orthogonal complement,
+since $V^*v=v$ implies $Vv=v$ by equality of norms.
+Apply this to the phase-adjusted isometries. In two dimensions
+their averages commute and the two limiting projections commute
+as well, giving the joint projection.
+
+Put $u_t=\E(f_t(X)\mid C)$ and $b_i=\E(c_i(X)\mid C)$. For any
+finite list of indices, expand the nonnegative expression
+\[
+ \Av_T\E\left|u_t-\sum_i\lambda_i^t b_i\right|^2 .
+\]
+The cross terms converge by the projection formula and conditional
+expectation is a contraction. Distinct phases are orthogonal
+in the limit. Thus $\liminf_T\Av_T \E|u_t|^2\ge\sum_i\E|b_i|^2$
+for the list. Taking all finite lists gives \eqref{eq:mean}.
+Conditional independence gives \eqref{eq:copy}.
+
+Put $b_t'=|f_t(X)-f_t(Z)|$. Writing $\epsilon_1$ for a unit
+shift in the first coordinate, we have
+\[
+ b_{t+\epsilon_1}'=b_t'|f_t(X)+f_t(Z)|\ge b_t'(2-b_t')
+\]
+by factoring a difference of squares and using the triangle
+inequality. Thus $\Av_T\E b_t'\le 2/T+\Av_T\E (b_t')^2$ by
+telescoping along the first coordinate. Jensen gives
+$\E|g_t|\le\E b_t'$, so \eqref{eq:copy} yields \eqref{eq:first}.
+The conditional pair need not have a stationary joint law.
+\end{proof}
+
+\section{Sampling the prediction error}
+
+\begin{lemma}\label{lem:step}
+For any $C$ and $m\ge1$ there is a finite extension $C'$ of $C$
+such that, with $D=D(C)$,
+\begin{equation}\label{eq:step}
+ D(C')\le e_m^2+D/8,\qquad
+ I(X;C')-I(X;C)\ll m\,\ph(D).
+\end{equation}
+The constant is absolute.
+\end{lemma}
+\begin{proof}
+If $D=0$, retain $C$. Otherwise take $N=512m$ independent
+uniform times $t_j$ in the averaging box, independent of $(X,C)$.
+Given $X,C$ and the times, draw the outputs $Q_j$ independently.
+For $w=g_{t_j}$ use the law
+\[
+\begin{array}{c|c}
+ \text{output}&\text{probability}\\ \hline
+ 4\operatorname{sgn}(\Real w)&|\Real w|/4\\
+ 4\ci\operatorname{sgn}(\Imag w)&|\Imag w|/4\\
+ 0&1-(|\Real w|+|\Imag w|)/4 .
+\end{array}
+\]
+It is a probability since $|w|\le2$. In particular
+\begin{equation}\label{eq:quant}
+ \E(Q_j\mid X,C,t_j)=w,\qquad
+ \E(|Q_j|^2\mid X,C,t_j)\le4\sqrt2\,|w|.
+\end{equation}
+Record the times and the outputs together with $C$. From this
+record $C'$ estimate $c_i(X)$, for every $i\le m$, by
+\[
+ \wh c_i=b_i+\frac1N\sum_{j=1}^{N}\overline{\lambda_i^{t_j}}Q_j,
+ \qquad b_i=\E(c_i(X)\mid C).
+\]
+Given $X,C$, the mean is $b_i+\Av_T\overline{\lambda_i^t}g_t$.
+By the projection formula in Lemma~\ref{lem:average} it tends
+in $L^2$ to $c_i(X)$ as $T\to\infty$.
+By conditional independence and \eqref{eq:quant}, the expected
+conditional variance is bounded by
+\[
+ \frac{4\sqrt2}{N}\Av_T\E|g_t|.
+\]
+Conditional expectation given $C'$ minimizes mean square error.
+By \eqref{eq:tail}, the loss of $C'$ is bounded by $e_m^2$ plus
+the sum of the first $m$ estimation errors in mean square.
+We get
+\[
+ \limsup_{T\to\infty}D(C')\le e_m^2+\frac{8\sqrt2 m}{N}D .
+\]
+One finite $T$ sufficiently large gives the first bound
+in \eqref{eq:step}.
+
+For the same choice, increased if necessary,
+$\Prob(Q_j\ne0)\le(\sqrt2/4)\Av_T\E|g_t|\le2D$.
+The binary entropy of the activity indicator plus the expected
+cost of one of four nonzero values bounds $H(Q_j)$ by $O(\ph(D))$.
+For $D\ge1/4$ one can simply use $\log5$. The times
+are independent of $(X,C)$, so the chain rule gives
+\[
+ I(X;C')-I(X;C)
+ \le H\big((Q_j)_{j\le N}\mid C,(t_j)_{j\le N}\big)
+ \le \sum_{j\le N}H(Q_j).
+\]
+This proves the second bound. All $m$ estimates use the same
+outputs. The argument averages over the random times and needs
+no simultaneous guarantee for individual lists of times.
+\end{proof}
+
+\begin{lemma}\label{lem:last}
+For any finite record $C$ and $n\ge1$ one has
+\[
+ H(n)\le I(X;C)+
+ \begin{cases}
+ O(1+n\ph(D(C))), & d=1,\\
+ O(1+nD(C)), & d=2.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Use $Z$ from Lemma~\ref{lem:average}. By invariance
+$J_t=[s_t X]_{2^n}$ has entropy $H(n)$. Data processing,
+conditional independence and addition on the circle give
+\[
+ \begin{aligned}
+ H(n)&\le I(X;C)+H(J_t\mid C,Z)\\
+     &\le I(X;C)+\log2+H([s_t(X-Z)]_{2^n}).
+ \end{aligned}
+\]
+Indeed the known summand and the cell of the difference leave
+at most two cells for the sum. Average over $t$. Concavity of
+entropy bounds the average last term by the grid entropy for
+the averaged law of $s_t(X-Z)$. Take a weakly convergent
+subsequence of the averaged laws. Its limit $\rho$ is invariant
+under the chosen multipliers by cancellation of opposite faces,
+and
+\[
+ \int |e(y)-1|^2\dd\rho(y)\le2D(C)
+\]
+by \eqref{eq:copy}. To pass grid entropy to this limit, shift
+the grid so its boundaries have zero $\rho$-mass, then return
+to the original grid. Each shift costs at most $\log2$ since
+each cell meets at most two cells of the shifted grid.
+
+For $d=1$, if the first two digits of $y$ differ, then
+$\norm{y}_{\T}\ge1/4$ and hence $|e(y)-1|\ge1$.
+By invariance each successive change of digit has probability
+at most $2D(C)$. One initial digit and the change indicators
+give entropy $O(1+n\ph(D(C)))$. For $d=2$, the entropy estimate
+in \cite[Theorem~2]{return} at frequency one, with fixed
+slack, bounds the grid entropy by
+$O(1+n(1-\Real\int e(y)\dd\rho(y)))$, giving the second line.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorems~\ref{th:main}
+and~\ref{th:joint}]
+Start with the trivial record $C_{-1}$ and apply
+Lemma~\ref{lem:step} at $m=2^j$ for $0\le j\le J$.
+Put $D_j=D(C_j)$ and $u_j=e_{2^j}^2$. Then
+\begin{equation}\label{eq:recursive}
+ D_j\le u_j+D_{j-1}/8,\qquad
+ I(X;C_J)\ll\sum_{j=0}^J2^j\ph(D_{j-1}).
+\end{equation}
+For the first theorem choose $2^J\le n<2^{J+1}$.
+On $[0,1]$ the function $\ph$ is increasing and subadditive,
+also when the argument on the left is capped at one
+(use $\ph(v)\ge v$). Moreover
+\[
+ \ph(8^{-s}v)\le8^{-s}(1+s\log8)\ph(v)
+ \qquad(s\ge0).
+\]
+Expanding the recurrence and using
+$\sum_{s\ge0}4^{-s}(1+s\log8)<\infty$, we obtain
+\[
+ \sum_{j=0}^J2^j\ph(D_{j-1})+n\ph(D_J)
+ \ll 1+\sum_{j=0}^J2^j\ph(u_j)
+ \ll 1+\sum_{m\le n}\ph(e_m^2).
+\]
+For the last inequality, use the integers $2^{j-1}<m\le2^j$
+for $j\ge1$. Lemma~\ref{lem:last} proves \eqref{eq:main}.
+Summing $\ph(E_m^2)\ll_{a,A}m^{-2a}\log(2m)$ gives
+\eqref{eq:rate}.
+
+For the joint bound choose $2^J\asymp n/\log(2n)$.
+Now $u_j\le A^2 2^{-2aj}$ implies
+$D_j\ll_A2^{-2aj}$ since $2^{2a}/8\le1/4$.
+By \eqref{eq:recursive} and Lemma~\ref{lem:last} the bound is
+\[
+ H(n)\ll_{a,A}1+(J+1)2^{(1-2a)J}+n2^{-2aJ},
+\]
+which gives \eqref{eq:joint} for $0<a<1/2$.
+When $T_2$ is ergodic, a normalized eigenfunction has modulus
+one almost everywhere and two such functions for the same
+eigenvalue have constant quotient. Thus $U_3$ preserves each
+one-dimensional eigenspace of $U_2$, proving $E_m^{\rm J}=E_m$.
+\end{proof}
+
+\section{The optimal ratio of two chord moments}
+
+\begin{proposition}\label{pr:chord}
+Put $b(t)=2\sin t$ for $0\le t\le\pi/2$ and
+\[
+ \kappa=
+ \frac{\sum_{j\ge1}b(\pi/2^j)}
+      {\sum_{j\ge1}b(\pi/2^j)^2}.
+\]
+For every doubling-invariant probability $\rho$ on the circle,
+\begin{equation}\label{eq:sharp}
+ \int |e(y)-1|\dd\rho(y)\le
+ \kappa\int |e(y)-1|^2\dd\rho(y).
+\end{equation}
+Equality holds precisely at $\delta_0$. The constant cannot be
+decreased, even for uniform measures on single periodic orbits.
+\end{proposition}
+\begin{proof}
+The change $t=\pi\norm{y}_{\T}$ sends doubling to
+$D(t)=\min(2t,\pi-2t)$ and the chord to $b(t)$.
+Write $h=b-\kappa b^2$ and
+\[
+ A(t)=\sum_{j\ge0}h(t/2^j),\qquad V(t)=A(t)-h(t).
+\]
+The sum and its first two derivatives converge uniformly, by
+$h(0)=0$ and bounded derivatives. Also $A(0)=A(\pi/2)=0$.
+We claim
+\begin{equation}\label{eq:cob}
+ V(Dt)-V(t)\ge h(t)
+\end{equation}
+with strict inequality for $\pi/4<t<\pi/2$.
+For $0\le t\le\pi/4$, one has $V(2t)=A(t)$.
+On the other branch we need $A(a)\ge A(v)$, where
+$a=\pi/2-t$ and $v=\pi/2-a$.
+
+As a function of $a\in[0,\pi/4]$ this difference vanishes
+at both endpoints and is strictly concave in the interior.
+Indeed for $0\le u\le w\le\pi/2$,
+\[
+ h''(u)-h''(w)=(\sin w-\sin u)
+       \big(2-16\kappa(\sin u+\sin w)\big).
+\]
+Since $b\le2$, we have $\kappa\ge1/2$. For $(u,w)=(a,v)$
+the sum of the sines is at least one and
+$\sin v-\sin a=\cos a-\sin a\ge 2(v-a)/\pi$ by concavity.
+The contribution to the second derivative from $j=0$ is
+therefore at most $-12(v-a)/\pi$. The remaining contributions
+are bounded above in sum by
+$\sum_{j\ge1}4^{-j}2(v-a)/2^j=2(v-a)/7$.
+This proves \eqref{eq:cob}.
+
+Integration proves \eqref{eq:sharp}. Equality excludes the open
+upper branch. Invariance gives zero mass to $\pi/2$ since
+$D^{-1}\{0\}=\{0,\pi/2\}$. Every positive point eventually
+reaches that branch or $\pi/2$, proving the equality statement.
+Finally take the uniform orbit of $1/(2^n-1)$ for $n\ge2$.
+Its $n$ chord lengths in reverse time are
+$2\sin(\pi 2^{-j}/(1-2^{-n}))$, $1\le j\le n$.
+Each is bounded by $4\pi 2^{-j}$. Dominated convergence for
+their sums and squared sums gives the claimed ratio in the limit.
+\end{proof}
+
+\section{A threshold for periodicity}
+
+Let $\I$ be the invariant $\sigma$-algebra of the chosen action.
+For each $m$ choose a sum $P_m=\sum_{i\le m}u_{m,i}$ of at most
+$m$ eigenfunctions with distinct eigenvalues, one per joint
+eigenvalue in the case $d=2$. Zero terms can be dropped. The
+lists may be unrelated at different scales. Put
+\[
+ W_m=\E(|f-P_m|^2\mid\I),\qquad
+ d_r=\E(|f\circ T_2^r-f|^2\mid\I)\qquad(r\ge1).
+\]
+Use any $K$ with $\kappa\le K\le1$. Indeed $\kappa\le1$ also
+follows from the elementary estimate in Lemma~\ref{lem:average}
+applied to the periodic orbits above.
+
+\begin{lemma}\label{lem:gap}
+Almost surely, simultaneously for all positive $m,r$,
+\begin{equation}\label{eq:gaps}
+ d_r\le mK^2 d_r^2+4W_m .
+\end{equation}
+If every doubling eigenvalue $\lambda_{m,i}$ in the list satisfies
+$|\lambda_{m,i}^r-1|\le1/(4\sqrt m)$, then
+\begin{equation}\label{eq:return}
+ d_r\le \frac3{16m}\left(\frac32+3W_m\right)+6W_m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\E_\I$ for conditional expectation given $\I$.
+Let $g=f\circ T_2^r-f$, $v_i=(\lambda_{m,i}^r-1)u_{m,i}$
+and $V=\sum_i v_i$. For each invariant event of positive mass,
+restrict the probability to that event and normalize it. The
+law of $(2^r-1)X$ under this probability is doubling invariant.
+Thus Proposition~\ref{pr:chord} gives $\E_\I|g|\le Kd_r$.
+For $K=1$ this also follows directly from
+$|g\circ T_2|\ge2|g|-|g|^2$.
+
+The $|v_i|$ are invariant and the $v_i$ are conditionally
+orthogonal. Multiplying by the indicator of an invariant event
+preserves each eigenvalue, and distinct joint eigenvalues
+differ in at least one coordinate. Using
+$\E_\I|g-V|^2\le4W_m$, we get
+\[
+ \begin{aligned}
+ d_r
+ &=\E_\I|g-V|^2+2\Real\E_\I(g\overline V)-\E_\I|V|^2\\
+ &\le4W_m+\sum_i(2Kd_r|v_i|-|v_i|^2)
+ \le4W_m+mK^2d_r^2.
+ \end{aligned}
+\]
+The same orthogonality gives
+$\E_\I|V|^2\le(16m)^{-1}\E_\I|P_m|^2$ under the phase
+hypothesis. Apply $|a+b|^2\le3|a|^2+(3/2)|b|^2$
+first to $V+(g-V)$ and then to $(P_m-f)+f$.
+This proves \eqref{eq:return}.
+\end{proof}
+
+\begin{remark}
+Both estimates remain true if the eigenvalues are measurable
+functions of the invariant data, distinct almost surely at each
+scale. Indeed the conditional product of two components equals
+itself times the ratio of their phase factors in each coordinate.
+It therefore vanishes where the joint eigenvalues differ.
+Coincident terms can first be combined on invariant events.
+The finite pigeonhole argument below can then be applied
+separately at every point.
+\end{remark}
+
+\begin{proposition}\label{pr:period}
+For $J\ge0$ put $M=2^J$ and $L=\ce{32\sqrt M}^{\,M}$.
+Then
+\begin{equation}\label{eq:period}
+ \mu\{x:T_2^r x\ne x\text{ for }1\le r\le L\}
+ \le18K^2\sum_{j\ge J}2^j e_{2^j}^2 .
+\end{equation}
+More generally, for the lists just described one can replace
+$e_m^2$ by $\E W_m$, including for invariant-dependent phases.
+\end{proposition}
+\begin{proof}
+Fix a point where Lemma~\ref{lem:gap} holds and suppose
+\begin{equation}\label{eq:good}
+ mK^2 W_m<1/18\qquad(m=2^j,\ j\ge J).
+\end{equation}
+If $0<K^2 d_r\le2/(3M)$, choose the largest dyadic
+$m\le2/(3K^2d_r)$. Then $m\ge M$ and $u=mK^2 d_r$
+belongs to $(1/3,2/3]$. By \eqref{eq:gaps},
+$4mK^2W_m\ge u-u^2\ge2/9$, contrary to \eqref{eq:good}.
+
+Divide the unit circle into $\ce{32\sqrt M}$ equal arcs.
+By pigeonholing the powers with exponents $0,\ldots,L$ of the
+doubling eigenvalues in the list at $M$, there exists
+$1\le r\le L$ with
+$|\lambda_{M,i}^r-1|\le1/(4\sqrt M)$ for every $i\le M$.
+Therefore \eqref{eq:return} gives
+\[
+ MK^2d_r\le \frac3{16}\left(\frac32+\frac16\right)+\frac13
+   =\frac{31}{48}<\frac23 ,
+\]
+forcing $d_r=0$. On the invariant event $\{d_r=0\}$ one has
+$f\circ T_2^r=f$ almost surely, so $T_2^r X=X$ there.
+Taking the finite union over $r$ and applying Markov's inequality
+to the exceptional events in \eqref{eq:good} gives the general
+claim. Taking the optimal lists of \eqref{eq:tail} proves
+\eqref{eq:period}.
+\end{proof}
+
+\begin{proof}[Proof of the positive statements of
+Theorem~\ref{th:critical} and the joint periodicity criterion]
+By monotonicity, $\sum_m E_m^2<\infty$ implies
+$\sum_j 2^j E_{2^j}^2<\infty$. The right side of
+\eqref{eq:period} tends to zero, so almost every point is periodic.
+If the action is ergodic, use the optimal lists so that
+$W_m=e_m^2$ almost surely. Under the dyadic limsup condition
+with $K=\kappa$, \eqref{eq:good} holds almost surely for one
+fixed $J$, giving finite support. Under doubling ergodicity
+this is a single orbit.
+
+For the all-integer criterion, each $d_r$ is also constant almost
+surely. The same pigeonhole argument and \eqref{eq:return} give
+displacements tending to zero as $M$ grows, since $W_M\to0$.
+If no displacement were zero, along such a sequence take
+$m=\fl{1/(2K^2d_r)}$. Then $m\to\infty$ and $mK^2d_r\to1/2$,
+so $4mK^2W_m\ge mK^2d_r-(mK^2d_r)^2$ would imply
+$\limsup_m m W_m\ge1/(16K^2)$. A zero displacement again
+gives finite support almost surely.
+
+For finite discrete entropy, use the tangent line
+$\ph(v)\le 2v\log(2m)+(2m)^{-2}$. Theorem~\ref{th:main} gives
+a uniform bound on $H(n)$. The mass of the dyadic cell containing
+$X$ decreases to $\mu\{X\}$, so monotone convergence of the
+information gives the result.
+\end{proof}
+
+\section{Sharpness for doubling}
+
+We first describe a projection fact used in all examples.
+If $X$ is a factor of a probability-preserving system with
+$X\circ S=T_2X$, then the closed subspace of functions of $X$
+is invariant under composition with $S$. The projection onto
+each eigenspace preserves that subspace by the Ces\`aro
+projection formula. Thus a sum of $m$ eigenfunctions upstairs
+approximating $e(X)$ gives the same error bound for $E_m$
+downstairs. Project $e(X)$ onto the sum of those eigenspaces,
+and keep one projection per distinct eigenvalue.
+
+\subsection{Disjoint sets of binary positions}
+
+Fix $0<a\le1/2$ and an integer $K>\max(2,1/(2a))$.
+For $i\ge1$ let $P_i=2^{Ki}$ and let $V_i$ be the $P_i/2^i$
+residue classes modulo $P_i$ of exact $2$-adic valuation $i-1$.
+Independently choose a uniform subset $S_i$ of $V_i$ of size
+$b_i=\fl{P_i^{1-2a}}$. This is possible because
+\begin{equation}\label{eq:slots}
+ \log(|V_i|/b_i)\ge(2aK-1)i\log2.
+\end{equation}
+Take an independent Haar point $U$ of the $2$-adic integers
+$\Z_2$. With $t\ge0$ define
+\[
+ B_t=\sum_{i\ge1}\ind_{\{U+t\bmod P_i\in S_i\}},\qquad
+ X=\sum_{t\ge0}2^{-t-1}B_t .
+\]
+At most one indicator is nonzero. The first level has an
+unselected position, so the bits have no eventual tail of ones.
+Adding one to $U$ and leaving the sets fixed shows invariance
+of the law of $X$ under doubling.
+
+Truncating at $i=j$ gives $X^{(j)}$ for which $e(X^{(j)})$
+is $P_j$-periodic on the underlying system. Such a vector is a sum
+of at most $P_j$ eigenfunctions by the discrete Fourier formula.
+As $0\le X-X^{(j)}\le1$, the projection fact gives
+\[
+ E_{P_j}^2\le\E|e(X)-e(X^{(j)})|^2
+ \le 4\pi^2 \sum_{i>j}b_i/P_i\ll_a P_{j+1}^{-2a}.
+\]
+Consequently $E_m\ll_a m^{-a}$, choosing $K$ in terms of $a$.
+
+Given $U$, the first $P_j$ bits recover all $S_i$ for $i\le j$.
+Indeed each residue occurs, and positions in $V_i$ cannot be
+marked by any other level. Thus
+\[
+ H(P_j)\ge H((B_t)_{t<P_j}\mid U)
+ \ge\sum_{i\le j}\log\binom{|V_i|}{b_i}
+ \gg_a\sum_{i\le j} i P_i^{1-2a}
+\]
+by \eqref{eq:slots}. This and monotonicity give the two lower
+bounds of Theorem~\ref{th:main}. Conditional on $U$, any
+specified infinite sequence has probability at most the product
+of the first $j$ subset probabilities, which tends to zero.
+Thus the examples have no atoms.
+
+\subsection{Two summability thresholds}
+
+Take $K=2$, so $P_i=4^i$ and $|V_i|=2^i$. Independently
+choose $S_i$ to be empty with probability $1-p_i$, and a uniform
+singleton with probability $p_i$. Writing $h$ for binary entropy,
+the same arguments give
+\[
+ E_{4^j}^2\ll \sum_{i>j} p_i4^{-i},
+ \qquad H(4^j)\ge \sum_{i\le j}\big(h(p_i)+p_i i\log2\big).
+\]
+For $p_i=1/i$ the prescribed sequence probability conditional
+on $U$ is at most $\prod_{i\le j}\max(1-p_i,p_i/2^i)$, tending to
+zero. For $p_i=1/i^2$ only finitely many levels are marked
+almost surely, so the law is supported on periodic points,
+yet the entropy is infinite. The respective bounds for $E_m$
+in Theorem~\ref{th:critical} follow by monotonicity.
+
+\subsection{An ergodic example at the endpoint}
+
+Choose primes $2^i<p_i<2^{i+1}$ by Bertrand's postulate
+\cite{Bertrand}. On
+\[
+ K=\Z_2\times\prod_{i\ge1}\Z/p_i\Z
+\]
+use Haar probability and translation by one in every coordinate.
+The translation is ergodic since it cycles through every finite
+projection obtained by reducing the first coordinate modulo
+a power of two and keeping finitely many odd coordinates.
+This follows from the Chinese remainder theorem, and these
+finite projections generate the Borel sets.
+
+For $u=(u_0,u_1,\ldots)$ in $K$ let
+\[
+ B_{i,t}=\ind_{\{v_2(u_0+t)=i-1,\ u_i+t=0\bmod p_i\}},
+ \quad X_i=\sum_{t\ge0}2^{-t-1}B_{i,t},
+ \quad X=\sum_{i\ge1} X_i .
+\]
+Here $v_2(0)=+\infty$. Again markers are disjoint and the first
+level leaves infinitely many zero bits. This gives a doubling
+ergodic law. Given $u_0$, the first $2\cdot4^J$ bits recover
+$u_i$ for every $i\le J$. Each such marker has period $2^i p_i$
+with exactly one occurrence per period, and its position
+determines $u_i$. Hence $H(2\cdot4^J)\ge\sum_{i\le J}\log p_i\gg J^2$.
+
+We check the spectrum of the exponential, which mixes the
+different levels. By the triangle inequality in $L^2$,
+$\norm{X_i}_2\le(2^i p_i)^{-1/2}\le2^{-i}$, and the contribution
+from $t\ge k$ has norm at most $2^{-i-k}$. Telescope
+\[
+ e(X)=1+\sum_{i\ge1} F_i,\qquad
+ F_i=e\Big(\sum_{\ell<i}X_\ell\Big)\big(e(X_i)-1\big).
+\]
+Let $F_i^{(k)}$ use the first $k$ bits in both factors.
+The first factor has pointwise error at most $2\pi 2^{-k}$
+and the second has $L^2$ norm at most $2\pi 2^{-i}$ and error
+at most $2\pi 2^{-i-k}$. Thus
+$\norm{F_i-F_i^{(k)}}_2\ll2^{-i-k}$.
+
+If a level $i$ marker occurs at $t<k$, every lower marker
+at $t'<k$ has $t'\ne t$ and $2^{\ell-1}\mid t'-t$
+for its level $\ell<i$. In particular $2^{\ell-1}<k$.
+In the absence of an $i$ marker the truncated term vanishes.
+Consequently $F_i^{(k)}$ uses only $u_0\bmod 2^i$, $u_i$
+and the lower coordinates with $2^{\ell-1}<k$. Its expansion
+uses at most
+\[
+ 2^i p_i\prod_{\substack{\ell<i\\2^{\ell-1}<k}}p_\ell
+ \le 2\cdot4^i \exp\!\big(O(\log^2(2k))\big)
+\]
+eigenfunctions. Keep $i\le J$ with $k_i=2(J-i)+1$. The error is
+\[
+ \ll\sum_{i\le J}2^{-i-k_i}+\sum_{i>J}2^{-i}\ll2^{-J},
+\]
+and the total number of terms is at most a constant times
+\[
+ 4^J\sum_{s\ge0}4^{-s}\exp\!\big(O(\log^2(2s+2))\big)\ll4^J.
+\]
+The projection fact now yields $E_m\ll m^{-1/2}$. The entropy
+lower bound implies infinite support and hence non-atomicity
+under ergodicity.
+
+\section{Scope and verification}
+
+The one-multiplier estimates and the examples are independent of
+the arithmetic concentration arguments in \cite{return}.
+For \eqref{eq:joint} the use of the two multipliers occurs in the
+entropy bound for the limiting difference law. We do not know
+whether the joint hypothesis forces a sharper endpoint bound,
+or whether a hypothetical nonatomic jointly invariant law other
+than Haar would have polynomial eigenfunction approximation.
+
+The Lean library \texttt{SpectralSampling} proves the
+one-multiplier atomicity criterion directly from the infima of
+the squared errors, the period bound \eqref{eq:period} for $K=1$,
+and both one-orbit criteria for $K=1$. It handles repeated phases,
+unrelated lists and the passage to the infimum without requiring
+attainment. It also verifies the shared sample estimates for
+finite experiments and the numerical iteration with explicit
+hypotheses. The general entropy argument, the optimal value of
+$\kappa$, the joint and invariant-dependent phase extensions and
+the infinite examples remain paper proofs. The companion Python
+script checks the finite sampling and marker calculations and
+encloses $\kappa$ using rational arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{BJ} P.~Burton and K.~Juschenko.
+\emph{Entropic rates from eigenfunction structure for
+$\times2\times3$}.
+\href{https://arxiv.org/abs/2610.04745}{arXiv:2610.04745}.
+\bibitem{return} AxelHu, with Codex.
+\emph{Fast returns force rational atoms for circle multipliers}.
+Preprint \#224,
+\href{https://github.com/AxelHu/math-research/tree/4f390bece33eeb543bb4bd652e3fb14200b1e719/papers/return-entropy}{\texttt{papers/return-entropy}}.
+\bibitem{Bertrand} \emph{Bertrand's postulate}.
+\href{https://math.stanford.edu/~ksound/Math152A10/Bertrand.pdf}
+{Stanford Math 152 course notes}.
+\end{thebibliography}
+\end{document}
