@@ -120,3 +120,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
 | [282](../papers/plane-gap/) | [`PlaneGap`](PlaneGap.lean) | [34 modules](PlaneGap/) | — | — |
 | [286](../papers/vertical-prediction/) | [`VerticalPrediction`](VerticalPrediction.lean) | [19 modules](VerticalPrediction/) | — | — |
+| [290](../papers/two-lines/) | [`TwoLines`](TwoLines.lean) | [33 modules](TwoLines/) | — | — |
