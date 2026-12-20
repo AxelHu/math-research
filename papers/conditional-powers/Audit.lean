@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 676 do throwError "unexpected count: {m}"
+  unless m == 689 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -588,3 +588,23 @@ run_cmd do
 #print axioms ConditionalPowers.OriginalSourceFamilies.Member.star
 #print axioms ConditionalPowers.OriginalFamilyGraphSet.sets
 #print axioms ConditionalPowers.OriginalFamilyGraphSet.fromLimit
+
+#print axioms ConditionalPowers.OriginalExceptionalBudget.total
+#print axioms ConditionalPowers.OriginalGenericRank.data
+#print axioms ConditionalPowers.OriginalGenericRank.range_change
+#print axioms ConditionalPowers.OriginalGenericRank.unchanged
+#print axioms ConditionalPowers.OriginalSourceCoordinateRank.differential
+#print axioms ConditionalPowers.OriginalFamilyPlanes.member
+#print axioms ConditionalPowers.OriginalReturnCarrier.actual
+#print axioms ConditionalPowers.OriginalReturnDimensions.powers
+#print axioms ConditionalPowers.OriginalReturnDimensions.original
+#print axioms ConditionalPowers.OriginalFamilyApplications.both
+#print axioms ConditionalPowers.OriginalReturnApplications.original
+#print axioms ConditionalPowers.OriginalBareSource.Bare.raw
+#print axioms ConditionalPowers.OriginalBareApplications.measure
+#print axioms ConditionalPowers.OriginalBareApplications.sets
+#print axioms ConditionalPowers.OriginalDomainExtension.measurable
+#print axioms ConditionalPowers.OriginalDomainExtension.rank
+#print axioms ConditionalPowers.OriginalFamilyStarPieces.pieces
+#print axioms ConditionalPowers.OriginalAnalyticImages.measure
+#print axioms ConditionalPowers.OriginalAnalyticImages.sets
