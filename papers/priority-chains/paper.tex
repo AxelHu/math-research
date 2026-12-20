@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Priority chains and sharp stability for indicator tests},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\dx}{\mathrm d}
+\newcommand{\all}{[n]}
+\newcommand{\base}{\mathcal C}
+\newcommand{\mass}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\coeff}{\kappa_n}
+\newcommand{\basic}{f_*}
+\title{\vspace{-8mm}Priority chains and sharp stability\\for indicator tests}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+formal proofs, writing and exact-arithmetic checks.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#212}}
+\begin{document}
+\maketitle\vspace{-7mm}
+
+\begin{abstract}
+For two through five equally weighted indicators at order two,
+we maximize the mixture-to-assignment ratio over all positive costs
+and all measurable tests. The maximum requires equal costs. We find
+the extremizing membership masses and a sharp loss coefficient for
+a sum of successive ratio penalties. A recursive bound with arbitrary
+positive rates and an exact criterion for its attainment hold in every
+finite dimension. At rates equal to the three-quarter powers of the
+heights, signed divided differences give a positive formula on a
+closed cube. We prove the remaining inequalities there by integer
+interval arithmetic, handling both equality corners analytically.
+\end{abstract}
+
+\section{Statement and scope}
+
+Let $T_1,\ldots,T_n$ be measurable subsets of a probability space
+$(\Omega,\mu)$ and $h_i>0$ the reciprocals of the costs. Write $[n]=
+\{1,\ldots,n\}$, $A(\omega)=\{i:\omega\in T_i\}$ and $H_S=\sum_{i\in S}h_i$.
+The two quantities being compared are
+\begin{equation}\label{ratio}
+ N=\frac1n\left(\int_\Omega\sqrt{H_{A(\omega)}}\,\dx\mu\right)^2,
+ \qquad D=\sup_{E_i}\sum_{i=1}^n h_i\mu(E_i)^2,
+\end{equation}
+where the $E_i\subseteq T_i$ are measurable and pairwise disjoint.
+Let $K_n(h)$ be the supremum of $N/D$ for fixed $h$ over all spaces
+and tests with $D>0$. Replacing a finite positive measure by its
+normalization leaves this ratio unchanged.
+
+Reorder the labels so that $z_i=h_i^{1/4}$ are nonincreasing. Put
+\begin{equation}\label{loss}
+ t_i=\frac{z_{i+1}}{z_i},\qquad
+ Q(t)=\sum_{i=1}^{n-1}(1-t_i)^2,\qquad
+ R(t)=\sum_{i=1}^{n-1}\frac{(1-t_i)^2}{1+t_i}.
+\end{equation}
+The constants and the masses in the answer are
+\begin{align}
+ g_k&=k\binom nk\sum_{j=0}^{n-k}\frac{(-1)^j\binom{n-k}j}{\sqrt{k+j}},
+ &G_n&=\sum_{k=1}^n g_k^2,\label{loads}\\
+ m_s&=\sum_{j=1}^s(-1)^{s-j}\binom{s-1}{j-1}g_j,
+ &\coeff&=\frac{G_n-n}{n-1}.\label{masses}
+\end{align}
+Here $k$ counts labels \emph{remaining} before a choice. In
+particular $g_n=\sqrt n$ corresponds to the first choice.
+
+\begin{theorem}\label{main}
+For $2\le n\le5$ and all positive heights,
+\begin{equation}\label{claim}
+ nK_n(h)\le G_n-\max\{a_n Q(t),\coeff R(t)\},
+ \qquad (a_2,a_3,a_4,a_5)=\tfrac1{32}(10,12,15,15).
+\end{equation}
+The inequality is strict unless all heights coincide. At equal heights,
+$K_n(h)=G_n/n$, and a model with $D>0$ is extremal if and only if there
+is a single $\lambda>0$ such that
+\begin{equation}\label{pattern}
+ \mu\{A=S\}=\lambda m_{|S|}\qquad(\varnothing\ne S\subseteq[n]).
+\end{equation}
+The coefficient $\coeff$ is the largest possible even in the
+inequality with only $R(t)$. We make no optimality claim for $a_n$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $G_n/n$ & $\coeff$ & $a_n$ & $\min_s m_s$\\
+\midrule
+2&1.171572875254&0.343145750508&$10/32$&0.58578644\\
+3&1.281881784200&0.422822676300&$12/32$&0.28912895\\
+4&1.363306166079&0.484408221438&$15/32$&0.11337526\\
+5&1.427889396185&0.534861745231&$15/32$&0.03766125\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Near equal heights the $Q$ term is stronger, since $2a_n>\coeff$
+and $R/Q\to1/2$. The $R$ term detects an opposite regime. Indeed
+choose disjoint singleton tests with masses proportional to
+$1/\sqrt{h_i}$. They give $N=D$ for every $h$, so $K_n(h)\ge1$.
+Setting all $t_i=u$ and sending $u$ to zero shows
+$n+c(n-1)\le G_n$ for every admissible coefficient $c$ of $R$.
+This proves the sharpness assertion once \eqref{claim} is established.
+For a quantitative consequence, $nK_n(h)\ge G_n-\varepsilon$ and
+$0\le\varepsilon<a_n$ imply
+\[
+ \frac{\min_i h_i}{\max_i h_i}
+ \ge (1-\sqrt{\varepsilon/a_n})^{4(n-1)} .
+\]
+
+\paragraph{Relation to earlier comparisons.}
+The equal-cost optimization and local questions were studied in
+preprint \#206. Preprint \#210 gave the global three-label comparison
+with a different penalty in the ratios of the \emph{square roots}
+of heights. Sharpness here is for $R$ in \eqref{loss} on the actual
+ratio, and leaves the sharp coefficient for that other penalty open.
+
+There is an obstruction to carrying one particular bound in \#210
+directly to four labels. For $x_i=\sqrt{h_i}$ and $X_S=\sum_{i\in S}x_i$,
+the bound for $nK_n$ in Proposition~6 of that paper, using independent
+exponential priorities of rates $x_i$, is
+\begin{equation}\label{older}
+ \sum_{\varnothing\ne S\subseteq[n]} X_S
+ \frac{\big(\sum_{U\supseteq S}(-1)^{|U|-|S|}/\sqrt{H_U}\big)^2}
+      {\sum_{U\supseteq S}(-1)^{|U|-|S|}/X_U}.
+\end{equation}
+Indeed, the probability that label $i\in S$ is next with exactly $S$
+remaining is the integral of
+$x_i e^{-X_S v}\prod_{j\notin S}(1-e^{-x_j v})$ over $v>0$.
+For $x=(2,1,1,1)$, \eqref{older} is $5.454862022870$ to twelve
+places, exceeding $G_4$ by $0.001637358556$ to the same precision.
+This obstruction concerns the proposed upper bound alone.
+The recursion below retains the individual paths leading to a
+remaining set and changes the rates.
+
+\section{A recursive bound and its equality criterion}
+
+All statements in this section apply to arbitrary finite $n\ge1$.
+Choose rates $w_i>0$ and write $W_S=\sum_{i\in S}w_i$ and
+$p_{i,S}=w_i/W_S$ for $i\in S$. Define
+\[
+ B_{i,S}=\{\omega:i\in A(\omega)\subseteq S\},\quad
+ b_{i,S}=\mu(B_{i,S}),\qquad
+ \mass(S,f)=\int_{\{A\subseteq S\}}H_A f(H_A)\,\dx\mu .
+\]
+The values of $f$ are needed on a finite set. We assign any finite
+value at zero. Given $b>0$, put
+$\nabla_b f(a)=(f(a)-f(b))/(b-a)$ for $a\ne b$ and set the value at
+$b$ to zero. For brevity write $S-i=S\setminus\{i\}$, $p_i=p_{i,S}$,
+$b_i=b_{i,S}$ and $f'=\nabla_{H_S}f$ at a node $S$. Define
+\begin{equation}\label{bound}
+ \base(\varnothing,f)=0,\qquad
+ \base(S,f)=\sum_{i\in S}
+       \frac{h_i f(H_S)^2+h_i^2\base(S-i,f')}{p_i}.
+\end{equation}
+With $\basic(x)=1/\sqrt x$ for $x>0$, let $C(h,w)=\base([n],\basic)$.
+
+\begin{proposition}\label{general}
+For $D>0$, one has $nN/D\le C(h,w)$. Equality holds exactly when
+there exist numbers $s\ne0$ and $d$ at the root such that the
+following rules hold along every possible sequence of choices.
+At a nonempty node $(S,f,s,d)$, each $i\in S$ must satisfy
+\begin{equation}\label{local}
+ f(H_S)=s p_i b_i .
+\end{equation}
+Pass to the child
+$(S-i,f',s p_i/h_i,d-h_i b_i^2)$. At every empty node the remaining
+$d$ must be zero. In that case the root $d$ is $D$.
+\end{proposition}
+
+\begin{proof}
+Call $d$ a budget on $S$ if it bounds $\sum_{i\in S}h_i\mu(E_i)^2$
+for all pairwise disjoint $E_i\subseteq B_{i,S}$. A budget yields
+the stated child budgets, by adjoining $B_{i,S}$ to a child
+assignment. Conversely, for nonempty $S$, if all the child budgets
+are valid, then $d$ is valid. To see this, fix an assignment with
+$y_i=\mu(E_i)$ and choose $i$ maximizing $M=h_i y_i$. Give $i$ all
+of $B_{i,S}$ and delete $B_{i,S}$ from each other $E_j$. These
+remaining sets form a child assignment. The cost lost is at most
+\[
+ 2M\sum_{j\ne i}\mu(E_j\cap B_{i,S})
+ \le 2M(b_i-y_i)\le h_i(b_i^2-y_i^2),
+\]
+so the replacement cannot lower the cost.
+
+The linear identity supplying the recursion is
+\begin{equation}\label{linear}
+ \mass(S,f)=\sum_{i\in S} h_i\big(f(H_S)b_i+\mass(S-i,f')\big).
+\end{equation}
+At a point with $A\subseteq S$, the terms from deleted labels outside
+$A$ contribute $(H_S-H_A)H_A f'(H_A)$, which gives the identity
+after adding $H_A f(H_S)$. Other points contribute zero.
+
+For a real $s$, define the gap
+$\Delta(S,f,s,d)=\base(S,f)+s^2 d-2s\mass(S,f)$.
+Equations \eqref{bound} and \eqref{linear} give
+\begin{equation}\label{slack}
+ \Delta(S,f,s,d)=\sum_{i\in S}
+ \frac{h_i(f(H_S)-s p_i b_i)^2+
+        h_i^2\Delta(S-i,f',s p_i/h_i,d-h_i b_i^2)}{p_i}
+\end{equation}
+for nonempty $S$. At an empty node the gap is $s^2 d$.
+Thus every budget gives nonnegative gap. At the root take $d=D$
+and $s=\mass([n],\basic)/D$. This gives $nN/D\le C(h,w)$.
+Since $D>0$, some $T_i$ has positive measure and this $s$ is positive.
+Equality forces every square in \eqref{slack} and every terminal
+budget to vanish.
+
+Conversely, the terminal condition makes all budgets valid by the
+replacement argument, hence $d\ge D$. The local conditions give
+zero root gap. Writing $L=\mass([n],\basic)$, we have
+\[
+ 0=C(h,w)-L^2/D+D(s-L/D)^2+s^2(d-D).
+\]
+All terms on the right are nonnegative, proving the converse.
+\end{proof}
+
+\section{Equal heights}
+
+Scale the common height to one and set all rates to one. At a node
+of size $k$, the function $f_k$ is obtained by starting with $\basic$
+and applying $\nabla_n,\nabla_{n-1},\ldots,\nabla_{k+1}$ in that order.
+The signed divided difference at consecutive integer nodes gives
+\[
+ f_k(k)=\frac1{(n-k)!}\sum_{j=0}^{n-k}
+       (-1)^j\binom{n-k}j\basic(k+j).
+\]
+For completeness, iterating $\nabla$ at distinct nodes $a_0,\ldots,a_r$
+gives $\sum_{j=0}^r f(a_j)/\prod_{\ell\ne j}(a_\ell-a_j)$.
+Subtract the two formulas omitting $a_1$ and $a_0$, respectively,
+and divide by $a_1-a_0$ to verify the induction. Specializing
+$a_j=k+j$ gives the display.
+
+\begin{proposition}\label{uniform}
+For all $n$, $C(\mathbf1,\mathbf1)=G_n$. Equality in the
+recursive bound at unit heights and rates occurs exactly for the
+mass pattern \eqref{pattern} with $\lambda>0$. For $2\le n\le5$
+such probability models exist.
+\end{proposition}
+
+\begin{proof}
+At size $k$, \eqref{bound} becomes
+$C_k=k^2(f_k(k)^2+C_{k-1})$ with $C_0=0$. Thus
+\[
+ C_n=\sum_{k=1}^n\left(\frac{n!}{k!}\,k f_k(k)\right)^2=G_n .
+\]
+In Proposition~\ref{general} the parameter reaching a size-$k$
+node is $s\,k!/n!$, where $s$ is the root parameter. Condition
+\eqref{local} reads $b_{i,S}=g_k/s$ for every $i\in S$ and $|S|=k$.
+All such nodes occur. In particular $g_n=\sqrt n$ implies $s>0$.
+For fixed $i$ write
+\[
+ b_{i,S}=\sum_{i\in U\subseteq S}\mu\{A=U\}.
+\]
+Inverting this Boolean-lattice sum gives \eqref{pattern} with
+$\lambda=1/s$. Conversely these masses give exactly the required
+$b_{i,S}$. Taking $d=\lambda^2G_n$ makes every final budget zero
+since every order uses each size once. Proposition~\ref{general}
+therefore applies in both directions.
+
+For $2\le n\le5$, positivity of every $m_s$ is certified by the
+minimum values in the table following Theorem~\ref{main}. These
+rounded entries follow by evaluating \eqref{loads}--\eqref{masses}
+with rational intervals. For a positive integer $v$ enclose
+$1/\sqrt v$ between $b/2^{256}$ and $(b+1)/2^{256}$, where
+$b=\lfloor\sqrt{\lfloor2^{512}/v\rfloor}\rfloor$. The accompanying
+Python code checks both endpoints by squaring and verifies each
+displayed rounding. Take one point of mass $\lambda m_{|S|}$ per
+nonempty $S$, choosing $\lambda>0$ so their sum is at most one.
+Put $T_i$ equal to the points whose sets contain $i$. Any unused
+mass is placed outside the union.
+\end{proof}
+
+\section{A positive formula on the ratio cube}
+
+We now specialize to $h_i=z_i^4$ and $w_i=z_i^3$.
+Write $C_n(t)=C(h,w)$, which depends only on the ratios in
+\eqref{loss}. To see this and to evaluate it without cancellation,
+consider chains
+\[
+ \varnothing\ne S_0\subset S_1\subset\cdots\subset S_m=[n],
+ \qquad S_j=S_{j-1}\cup\{i_j\},\quad i_j\notin S_{j-1}.
+\]
+The chain of length zero is allowed. Write $x_j=H_{S_j}$ and
+$r_j=\sqrt{x_j}$. For $i\le j$ let
+\[
+ [f]_{ij}=\sum_{\ell=i}^j
+       \frac{f(x_\ell)}
+       {\prod_{k=i,\ k\ne \ell}^{j}(x_k-x_\ell)},
+ \qquad D_{ij}=[\basic]_{ij},\qquad
+ U_{ij}=-[\sqrt{\cdot}]_{ij}\quad (i<j).
+\]
+Unrolling \eqref{bound} backwards from the first node where the
+term $h_i f(H_S)^2/p_i$ is taken yields
+\begin{equation}\label{raw}
+ C_n(t)=\sum_{\text{chains}} D_{0m}^2
+  \left(\sum_{i\in S_0}z_i\right)
+  \left(\prod_{j=0}^m W_{S_j}\right)
+  \left(\prod_{j=1}^m z_{i_j}^5\right).
+\end{equation}
+Indeed the initial sum uses $h_i/w_i=z_i$ and each deleted label
+uses $h_i^2/w_i=z_i^5$.
+
+\begin{lemma}\label{divided}
+Define
+\[
+ Y_{ij}=\frac{r_i}{r_j},\qquad
+ B_{ij}=U_{ij}r_j\prod_{i<k<j}r_k^2\quad (i<j),\qquad
+ F_{ij}=D_{ij}r_i\prod_{i<k\le j}r_k^2 .
+\]
+Then $F_{ii}=1$ and for $i<j$,
+\begin{align}
+ B_{ij}&=\frac{\ind_{\{j=i+1\}}+
+      \sum_{i<k<j} Y_{kj} B_{ik}B_{kj}}{1+Y_{ij}},\label{brec}\\
+ F_{ij}&=\sum_{i\le k<j}F_{ik}B_{kj}.\label{frec}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The product rule is
+$[fg]_{ij}=\sum_{i\le k\le j}[f]_{ik}[g]_{kj}$.
+For the induction step use
+\[
+ \nabla_b(fg)(a)= f(a)\nabla_b g(a)+(\nabla_b f)(a)g(b).
+\]
+More explicitly, subtract the expansions on the two lists obtained by
+omitting $x_{i+1}$ and $x_i$, then divide by $x_{i+1}-x_i$.
+The first terms combine by this identity. Every later cut has the
+same right factor in both expansions and gives the difference of
+its two left factors. This yields all cuts once.
+Applying the rule to $(\sqrt x)^2=x$ and $\basic(x)\sqrt x=1$ gives
+\[
+ (r_i+r_j)U_{ij}=\ind_{\{j=i+1\}}+
+         \sum_{i<k<j}U_{ik}U_{kj},\qquad
+ r_jD_{ij}=\sum_{i\le k<j}D_{ik}U_{kj}.
+\]
+Here $[x]_{i,i+1}=-1$, and higher differences of $x$ vanish.
+Substituting the normalizations gives \eqref{brec}--\eqref{frec}.
+\end{proof}
+
+For nonempty $S$ put $e(S)=\min S$ and
+\[
+ v_{i,S}=\prod_{\ell=e(S)}^{i-1}t_\ell,\qquad
+ P_S=\sum_{i\in S}v_{i,S},\quad V_S=\sum_{i\in S}v_{i,S}^3,\quad
+ J_S=\sum_{i\in S}v_{i,S}^4 .
+\]
+Thus $z_i=z_{e(S)}v_{i,S}$ for $i\in S$. Use
+\begin{equation}\label{ratios}
+ Y_{ij}=v_{e(S_i),S_j}^2\sqrt{J_{S_i}/J_{S_j}}
+\end{equation}
+in \eqref{brec}. The individual chain contribution in \eqref{raw}
+simplifies to
+\begin{equation}\label{final}
+ F_{0m}^2\,\frac{P_{S_0}V_{S_0}}{J_{S_0}}\,
+ \prod_{j=1}^m\frac{v_{i_j,S_j}^5 V_{S_j}}{J_{S_j}^2}.
+\end{equation}
+Every denominator stays positive on $[0,1]^{n-1}$, since
+$J_S\ge1$ and $Y_{ij}\ge0$. This proves homogeneity and supplies a
+smooth continuation to a neighborhood of the closed cube.
+
+\begin{lemma}\label{corners}
+At the all-one point, $C_n(\mathbf1)=G_n$ and every first derivative
+in $t$ vanishes. At the all-zero point, $C_n(\mathbf0)=n$.
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{uniform} gives the value at equal heights.
+As a function of positive $z$, the expression before sorting is
+symmetric and homogeneous of degree zero. Its partial derivatives
+at $\mathbf1$ agree by symmetry and sum to zero by homogeneity.
+The change $z_1=1$, $z_j=\prod_{\ell<j}t_\ell$ preserves the zero
+differential. At the origin a chain can contribute only if each
+added label is the new minimum. Hence its initial set is a suffix
+of $[n]$, and the other labels enter in descending order. For each
+of the $n$ suffixes all the $Y_{ij}$ with $i<j$ are zero, so
+$B_{ij}=\ind_{\{j=i+1\}}$ and $F_{ij}=1$. Each surviving chain
+contributes one.
+\end{proof}
+
+\section{A closed-cube certificate}
+
+\begin{lemma}\label{cube}
+For $2\le n\le5$ and $t\in[0,1]^{n-1}$ one has
+\[
+ C_n(t)+a_nQ(t)\le G_n,\qquad C_n(t)+\coeff R(t)\le G_n .
+\]
+The first is strict off $\mathbf1$. The second is strict off
+$\{\mathbf0,\mathbf1\}$.
+\end{lemma}
+
+\begin{proof}
+We give the finite calculation in detail. The file
+\path{tools/check_priority_chains.cpp} implements the following
+interval proof in C++20, independently for each $n$. No floating-point
+numbers are used. We denote the two functions on the left by
+$U$ and $V$.
+
+\paragraph{Polynomial enclosures.}
+On an ordinary box set $t_i=c_i+\delta \xi_i$ with $c$ its center
+and $\delta$ its half-width. Write $\rho=\|\xi\|_\infty\le1$.
+Each intermediate function is represented by a polynomial
+$P=P_0+P_1+P_2$ of degree at most two and a nonnegative remainder
+bound $e$ with
+\begin{equation}\label{jet}
+ |f(\xi)-P(\xi)|\le e\rho^3 .
+\end{equation}
+Here $P_j$ is homogeneous of degree $j$. We keep interval
+enclosures of all its coefficients, listing each mixed monomial
+once. Let $a,b,c$ be the sums of upper bounds on the absolute
+coefficients of $P_0,P_1,P_2$. With $[l,u]$ the constant interval,
+$f$ lies in $[l-b-c-e,u+b+c+e]$.
+
+Affine inputs have zero remainder. For sums and differences add
+remainder bounds. For a product use the polynomial product through
+degree two. If the two sets of bounds are $(a,b,c,e)$ and
+$(A,B,C,E)$, a remainder bound is
+\begin{equation}\label{mulerr}
+ e(A+B+C+E)+E(a+b+c)+c(B+C)+bC .
+\end{equation}
+The first two terms contain all earlier remainders. The last
+two bound the polynomial terms of degrees three and four, using
+$\rho^4\le\rho^3$.
+
+For $1/f$ solve $P T=1$ through degree two, starting with
+$T_0=1/P_0$. Use \eqref{mulerr} for the error of $fT$ with zero
+starting error for $T$, and divide by a positive lower bound for
+$f$. For $\sqrt f$ solve $T^2=P$ through degree two, starting
+with $T_0=\sqrt{P_0}$. Add $e$ to the bound from \eqref{mulerr}
+for $T^2$ with zero starting errors, then divide by a positive
+lower bound for $\sqrt f+T$. These are residual identities for the
+true polynomials whose coefficients we enclose. In particular,
+rounding the coefficients outwards introduces no residual of lower
+degree. A failed positivity or size check causes subdivision.
+
+\paragraph{Evaluation and strict tests.}
+First enclose $G_n$ using \eqref{final} at $t=\mathbf1$, and
+obtain an interval for $\coeff$ by \eqref{masses}. For every box
+compute the normalized quantities for all nonempty masks.
+For each initial mask, append each missing label in turn, using
+\eqref{ratios} and computing the new column of $B$ in descending
+row order by \eqref{brec}. Accumulate $F_{0j}$ from that column
+by \eqref{frec}. At a full chain add its contribution
+\eqref{final}. Apply the two penalties. An ordinary box passes if
+both upper bounds are strictly less than the lower bound for $G_n$.
+
+Two special tests handle the known equalities of
+Lemma~\ref{corners}. They use full width $w$ and $0\le\xi_i\le1$.
+\begin{itemize}
+\item At $t=\mathbf1-w\xi$ both exact constant terms equal $G_n$
+and the linear terms vanish. The code also checks that each linear
+interval contains zero. Require all mixed quadratic coefficients to
+have nonpositive upper bounds. For each polynomial let $M$ be the
+largest upper endpoint among the diagonal quadratic coefficients.
+Require $M+e<0$. Since $\sum_i\xi_i^2\ge\rho^2$ and $M<0$,
+the excess above $G_n$ is at most $(M+e)\rho^2$.
+\item At $t=w\xi$ require the ordinary strict bound for $U$.
+For $V$ the exact constant is $n+(n-1)\coeff=G_n$. Let $M$ be
+the largest linear upper endpoint. Require $M+c+e<0$. The excess
+is at most $(M+c+e)\rho$ since $\sum_i\xi_i\ge\rho$.
+\end{itemize}
+
+Each unresolved box splits in every coordinate into equal halves.
+All children are checked, with common faces included. The program
+fails on any unresolved box at depth $24$ and requires both special
+tests to have passed. The complete runs give the following counts.
+The last two columns give the widths at which the special boxes
+were certified.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Boxes visited & Terminal boxes & Maximum depth &
+ $w$ at $\mathbf0$ & $w$ at $\mathbf1$\\
+\midrule
+2&47&24&10&$2^{-5}$&$2^{-10}$\\
+3&453&340&14&$2^{-4}$&$2^{-13}$\\
+4&8\,833&7\,729&18&$2^{-4}$&$2^{-16}$\\
+5&194\,577&182\,416&21&$2^{-4}$&$2^{-18}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the four-label corner at $\mathbf1$ has
+$M=-505178$ and $e=422917$ for $U$, in the integer units below.
+The sign test uses their sum, without any rounding tolerance.
+
+\paragraph{Integer bounds.}
+Use units of $2^{-54}$ for interval endpoints, widths and errors.
+Products use signed 128-bit integers, rounding the lower endpoint
+down by a shift and the upper endpoint up by negating a downward
+rounding. Positive division uses floor and ceiling on integers.
+For a nonnegative endpoint $x$ in integer units, binary search
+returns the largest integer $b$ with $b^2\le x\,2^{54}$.
+The checked bound $|x|\le2^{60}$ puts $b\le2^{57}$, below the
+exclusive search endpoint $2^{58}$. An inexact upper root is
+incremented by one.
+
+The interval operations reject endpoints of magnitude above
+$2^{60}$. A temporary sum of at most four such magnitudes fits
+in signed 64 bits. Longer quadratic sums check after each addition.
+The unscaled numerator in \eqref{mulerr} is at most
+$10\cdot 2^{120}<2^{124}$, and all other wide products and
+division numerators fit within the same bound. Consequently
+subdivision on a failed size check is performed before any signed
+overflow. The source and the operation counts above specify the
+finite verification of the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Proposition~\ref{general} with $w_i=h_i^{3/4}$ gives
+$nK_n(h)\le C_n(t)$. Apply Lemma~\ref{cube}. Positive heights
+exclude $\mathbf0$. At $\mathbf1$ use
+Proposition~\ref{uniform} and the invariance under a common change
+of scale. The disjoint examples after the theorem give optimality
+of $\coeff$.
+\end{proof}
+
+\paragraph{Scope of the checks.}
+The Lean files formalize the measurable bound and its two-sided
+equality criterion, the equal-height specialization by size,
+the recursion for the unscaled chain sum, the signed product and
+square-root identities, and the obstruction to larger coefficients
+from actual probability models. The normalization, the binomial
+inversion into \eqref{pattern}, and the interval verification in
+Lemma~\ref{cube} are separate arguments. The Python companion
+evaluates the original branch recursion and an independent
+Lagrange formula for the chain sum at twenty dyadic points. It
+compares them with the C++ point enclosures, checks
+\eqref{older} and verifies the equal-height arithmetic. These point
+checks supplement the closed-cube proof.
+
+\end{document}
