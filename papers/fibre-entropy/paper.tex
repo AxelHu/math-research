@@ -1,0 +1,692 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={One carry record for a whole fibre of circle multiplication},
+ pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\en}{\mathcal E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tg}{\mathcal G}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\mult}{\operatorname{mult}}
+\title{\vspace{-8mm}One carry record for a whole fibre\\of circle multiplication}
+\author{AxelHu, with Codex\thanks{Codex contributed to the arguments,
+writing, finite checks and Lean verification.}}
+\date{20 December 2026\qquad \textnormal{Preprint \#264}}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+A point on the circle has $d$ possible lifts under multiplication
+by $d$. For two related multipliers, we find a single set of
+$O(\log d)$ integer carries that distinguishes all lifts in every fibre.
+We project a short polynomial relation onto one irreducible factor
+at a time. Ordering the factors by the denominator lost per unit
+of polynomial cost makes the required strips fit together without
+an extra logarithm.
+For every Borel probability invariant under $P$ and $aP+1$,
+the conditional entropy of a lift over an admissible denominator
+is at most $C(1+\log d/\log a)f(a^2 E)$, independently of $P$.
+Here $E$ is the mean squared distance from zero and
+$f(v)=v\log(e/v)$ near zero. The bound holds at finite precision
+with no additive error.
+We also obtain an order bound for rational orbits, including the
+primes of the exceptional grid. An example shows that the logarithm
+of the inverse energy is needed when the multipliers vary.
+\end{abstract}
+
+\section{A fibre inequality}
+
+Write $\T=\R/\Z$, let $\langle x\rangle$ be the representative in
+$[-1/2,1/2)$, and put $\|x\|=|\langle x\rangle|$. All logarithms
+and entropies use natural units. For an integer $M\ge1$, put
+\[
+ [x]_M=\lfloor M\{x\}\rfloor,\qquad H_M(X)=H([X]_M),\qquad
+ E=\E\|X\|^2,\qquad H_d^{\rm tor}=\{x\in\T:dx=0\}.
+\]
+Here $\{x\}\in[0,1)$ is the ordinary fractional part. Write
+\[
+ f(0)=0,\quad f(v)=v\log(e/v)\quad(0<v\le1),\qquad
+ f(v)=1+\log v\quad(v>1).
+\]
+The conditional entropy $H(X\mid dX)$ is the mean discrete entropy
+in the finite fibres. Equivalently it is $H([X]_d\mid dX)$.
+
+For any fixed multiplier $p$, the first few centred base-$p$ carries
+already distinguish the lifts of $dX$. Their cost depends on $p$,
+as we explain in the final section. This dependence is essential
+with one multiplier. Take $p=d+1$ and the uniform law on
+$\{\pm1/d\}$ for $d\ge3$. Then $pX=X$, $E=d^{-2}$ and
+$H(X\mid dX)=\log 2$. Our aim is an estimate uniform even as
+the two multipliers grow.
+
+We work with integers
+\[
+      P,a\ge2,\quad Q=aP+1,\quad U=-P,\quad V=-Q,\quad aU=1+V,
+      \qquad
+      A=\begin{cases}1&a=2,\\ \log a&a\ge3.\end{cases}
+\]
+Call $d\ge2$ admissible when $\gcd(d,P)=1$ and, if $a=2$, also
+$\gcd(d,P+1)=1$. In particular $d$ may have common prime factors
+with $Q$. The array and the integer carry at a site are
+\begin{equation}\label{eq:carry}
+ X_{ij}(x)=\langle U^iV^jx\rangle,\qquad
+ e_{ij}(x)=aX_{i+1,j}(x)-X_{ij}(x)-X_{i,j+1}(x),
+ \qquad i,j\ge0.
+\end{equation}
+For a nonempty finite set of sites $\mathcal B$, put
+$e_{\mathcal B}=(e_{ij})_{(i,j)\in\mathcal B}$ and
+$N=\max_{(i,j)\in\mathcal B}(i+j)$.
+
+\begin{theorem}\label{thm:record}
+For every admissible $d$ there is a set $\mathcal B$ with
+\begin{equation}\label{eq:size}
+             |\mathcal B|+N\ll 1+\frac{\log d}A
+\end{equation}
+such that for arbitrary $x,y\in\T$,
+\[
+ dx=dy,\qquad e_{\mathcal B}(x)=e_{\mathcal B}(y)
+                       \quad\Longrightarrow\quad x=y.
+\]
+More precisely, if $e_{\mathcal B}(x)=e_{\mathcal B}(y)$ and
+$x-y-\theta\in H_d^{\rm tor}$ for some $|\theta|\le Q^{-N}$,
+then $x-y=\theta$ in $\T$.
+Consequently, for every integer $M\ge1$ with $dM\ge Q^N$ the pair
+$([dx]_M,e_{\mathcal B}(x))$ determines $[x]_{dM}$.
+The constant in \eqref{eq:size} is absolute.
+\end{theorem}
+
+In particular, a single record works for all pairs of numerators,
+including pairs whose difference has smaller order than $d$.
+The two-strip argument of \cite{strips} treats escape of points
+of a given reduced denominator. Using a separate pair of strips
+for each possible difference would lose uniformity.
+The ordering in Section~\ref{sec:order} is what allows the same
+record to handle them all.
+
+\begin{corollary}\label{cor:entropy}
+If $X$ has a law invariant under $P,Q$ and $d$ is admissible, then
+\[
+ \max\big\{H(X\mid dX),\ H_{dM}(X)-H_M(dX)\big\}
+          \ll \left(1+\frac{\log d}{A}\right) f(a^2E)
+                        \qquad(dM\ge Q^N).
+\]
+\end{corollary}
+\begin{proof}
+If $Z$ is integer valued with $\E Z^2\le v$, $v>0$, then
+$\E |Z|\le v$. For $u>0$ compare its law to the probability
+with weights
+\[
+     \pi_u(k)=\frac1{1+2u}\left(\frac{u}{1+u}\right)^{|k|}
+      \quad (k\in\Z).
+\]
+Nonnegativity of relative entropy with $u=v$ gives
+\[
+ H(Z)\le\log(1+2v)+v\log((1+v)/v)\ll f(v).
+\]
+At zero the claim is immediate. Invariance and the triangle
+inequality in $L^2$ give $\E e_{ij}^2\le(a+2)^2 E$ at every site.
+Apply subadditivity and $f(Cv)\ll_C f(v)$ to the single record of
+Theorem~\ref{thm:record}. For exact fibres, $[X]_d$ is a function
+of $dX$ and this record. For finite precision the exact identity
+\[
+             [x]_{dM}=M[x]_d+[dx]_M
+\]
+makes the difference of entropies the conditional entropy
+$H([X]_d\mid[dX]_M)$, bounded by the same record entropy.
+
+For a formulation avoiding any conditional probability kernels,
+$H([X]_d\mid dX)$ is the infimum of $H([X]_d\mid J(dX))$ over
+finite measurable observations $J$. A single sufficiently fine grid
+already gives the stated upper bound.
+\end{proof}
+
+\section{The recurrence estimates}\label{sec:rec}
+
+We recall two algebraic facts from \cite[Sections 2 and 4]{strips}.
+Here $M(F)$ denotes the Mahler measure of a nonzero polynomial $F$,
+the absolute value of its leading coefficient times the product
+of $\max(1,|u|)$ over roots $u$ with multiplicities. Put
+\[
+                  w(F)=A\deg F+\log M(F).
+\]
+This cost is additive under products. For integral $F$ of degree $r$,
+\begin{equation}\label{eq:heights}
+ \|F\|_1\le 2^r M(F)\le e^{w(F)},\qquad
+ \|a^r F((1+z)/a)\|_1\le a^r\|F\|_1\le e^{2w(F)}.
+\end{equation}
+The first estimate follows by expanding into roots. We also use
+$M(F)\le\|F\|_2$, by the circle mean formula and Jensen's inequality.
+
+\begin{lemma}\label{lem:inputs}
+Suppose $F$ is a nonconstant primitive integral polynomial of
+degree $r$, $F(0)\ne0$, and also $F(1)\ne0$ if $a=2$.
+Write $F^\natural$ for the primitive part of $a^r F((1+z)/a)$.
+Then
+\begin{equation}\label{eq:growth}
+         w(F)\le26\max\{\log M(F),\log M(F^\natural)\}.
+\end{equation}
+If a rational sequence $z_0,\ldots,z_{L-1}$ in $[-1,1]$ has
+a primitive integral recurrence $G$ of degree $r$, $L\ge2r$,
+its initial $r$ by $r$ Hankel matrix is nonsingular, and
+\[
+ z_i\equiv m^i z_0\pmod1,\qquad Dz_0\in\Z,\qquad m\in\Z,\quad D\in\N_{>0},
+\]
+then
+\begin{equation}\label{eq:gram}
+             (L-2r+1)\log M(G)
+                    \le\log D+(r/2)\log(L-r+1).
+\end{equation}
+In particular there is no coprimality condition on $m,D$.
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:growth}, with $u$ running over roots of $F$,
+put $v=au-1$. If $a\ge3$, use
+$1\le |F(0)|\le(2/a)^r M(F)M(F^\natural)$.
+If $a=2$, on the unit circle
+$|1-v||1+v|^2/4\le4/(3\sqrt3)<4/5$.
+Inversion and the maximum modulus principle extend this bound
+with a factor $\max(1,|v|)^3$ to all $v$. Thus
+\[
+       1\le |F^\natural(1)|\,|F(0)|^2
+              \le (4/5)^r M(F^\natural)^3 M(F)^2.
+\]
+These give \eqref{eq:growth}.
+
+For \eqref{eq:gram} set $N'=L-r+1$, let $H$ have rows
+$(z_i,\ldots,z_{i+N'-1})$, $0\le i<r$, and let $T$ have the
+coefficient vectors of $z^jG(z)$ for $0\le j<N'-r$, padded
+to length $N'$. The row spaces are orthogonal complements.
+Their signed maximal minors, indexed by complementary column sets,
+are proportional. All maximal minors of $H$ lie in $D^{-1}\Z$,
+by subtracting $m^i$ times the first row from row $i>0$.
+The minors of $T$ have gcd one, since its shifts stay independent
+modulo every prime. Thus the absolute value of the proportionality
+factor from the minors of $T$ to those of $H$ is at least $1/D$.
+Cauchy--Binet and Hadamard give
+\[
+ \sqrt{\det(TT^\top)}\le D\sqrt{\det(HH^\top)}\le D(N')^{r/2}.
+\]
+In Gram--Schmidt order each successive residual for $T$ is $G$
+times a monic polynomial, and has norm at least $M(G)$.
+This proves the assertion.
+\end{proof}
+
+\section{How to order the factors}\label{sec:order}
+
+Set $t=\max\{A,\log(2d)\}$.
+Let $s=\sqrt{tA}$ and $R=\lceil s/A\rceil$. Two of the
+polynomials of degree less than $R$ with coefficients in
+$\{0,\ldots,\lceil e^s\rceil\}$ have equal evaluations at $U$
+modulo $d$, since their number exceeds $e^{sR}\ge e^t\ge2d$.
+Take their nonzero difference. By admissibility we may remove all
+factors $z$ and, if $a=2$, all factors $z-1$. Write $C$ for the
+result. Then
+\begin{equation}\label{eq:short}
+         d\mid C(U),\qquad W=w(C)\le 8s.
+\end{equation}
+Indeed $RA\le2s$ and the original coefficient norm is at most
+$2R e^s$. Removing integral factors cannot increase the cost.
+Factor $C$ over $\Z$, including constant prime factors, counting
+multiplicities and ignoring the overall sign. Every factor has
+positive cost.
+
+Start with $C_1=C$ and $d_1=d$. At stage $j$, for every remaining
+factor $F$ form
+\[
+       D_j(F)=\frac{d_j}{\gcd(d_j,(C_j/F)(U))}.
+\]
+This is the order left after multiplying a point of order $d_j$
+by the product of the other factors evaluated at $U$.
+Choose $F_j$ minimizing $\log D_j(F)/w(F)$ and put
+\[
+ \begin{gathered}
+ D_j=D_j(F_j),\quad w_j=w(F_j),\quad R_j=\frac{\log D_j}{w_j},
+ \quad W_j=w(C_j),\\
+ C_{j+1}=C_j/F_j,\qquad d_{j+1}=d_j/D_j.
+ \end{gathered}
+\]
+
+\begin{lemma}\label{lem:order}
+If there are $k$ stages, then
+\[
+ d_j\mid C_j(U),\qquad D_j\mid F_j(U),\qquad
+ R_1\le\cdots\le R_k,\qquad d_{k+1}=1.
+\]
+In particular, with $R_0=0$,
+\begin{equation}\label{eq:budget}
+             \sum_{j=1}^k W_j(R_j-R_{j-1})
+               =\sum_{j=1}^k w_j R_j=\log d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first divisibility propagates by the definition of $d_{j+1}$,
+and implies the second one by cancellation of a gcd.
+For any factor $F$ remaining after stage $j$, we have
+\[
+ d_{j+1}\mid D_{j+1}(F)(C_{j+1}/F)(U).
+\]
+Multiplying by $D_j$ and using $D_j\mid F_j(U)$ gives
+$d_j\mid D_{j+1}(F)(C_j/F)(U)$. Hence $D_j(F)\mid D_{j+1}(F)$.
+No candidate ratio can decrease. This argument covers repeated
+factors and zero evaluations. Finally $C_{k+1}=\pm1$.
+Summation by parts and $d_j=D_j d_{j+1}$ give \eqref{eq:budget}.
+\end{proof}
+
+\section{Reading one projection at a time}\label{sec:read}
+
+Write $S,T$ for the first and second forward shifts.
+We first prove the following implication for a real array $Y$.
+Assume $|Y_{i,l}|\le2$ on the required sites, and
+\[
+             Y_{i,l}\equiv U^i V^l z\pmod1,\qquad dz=0 .
+\]
+The bound on $Y$ is needed only at recorded sites.
+The carries there will impose
+\begin{equation}\label{eq:heat}
+                       a S Y=(1+T)Y
+\end{equation}
+as an equality of real numbers. We show that this forces $z=0$.
+
+For each stage define
+\[
+ m_j=\lceil100 W_j/A\rceil,\qquad
+ c_j=5m_j+5,\qquad L_j=\lceil10^7(s/A+R_j)\rceil .
+\]
+Take the union over all stages of the sets of integer points in
+\begin{equation}\label{eq:strip}
+ \mathcal B_j=([0,L_j+c_j]\times[0,c_j])
+          \ \cup\ ([0,c_j]\times[0,L_j+c_j]).
+\end{equation}
+
+Suppose inductively $d_j z=0$. If $D_j=1$, there is nothing to do.
+Otherwise set
+\[
+ Z=\begin{cases}
+       (S-S^2)^{m_j}Y,&a=2,\\ S^{m_j}Y,&a\ge3,
+    \end{cases}
+ \qquad Z'=(C_j/F_j)(S)Z.
+\]
+On the two axes through index $L_j-1$, \eqref{eq:heat} gives
+\[
+ Z=\begin{cases}
+    4^{-m_j}(1-T^2)^{m_j}Y,&a=2,\\
+    a^{-m_j}(1+T)^{m_j}Y,&a\ge3.
+    \end{cases}
+\]
+The first equality uses $S-S^2=(1-T^2)/4$ on solutions of
+\eqref{eq:heat}. Each use requires only the translated triangle
+of the total shift order. Including the projection,
+$2m_j+\deg C_j+1\le c_j$ is sufficient.
+By \eqref{eq:heights}, $\log(a/2)\ge A/3$ for $a\ge3$,
+and $W_j\ge\log2$, we have $|Z'|<e^{-10 W_j}$ there.
+
+Put $\kappa=(Uh)^{m_j}$ with $h=P+1$ if $a=2$,
+and $\kappa=U^{m_j}$ otherwise.
+Modulo one the array $Z'$ is the orbit with initial point
+\[
+                 \xi=\kappa(C_j/F_j)(U)z,\qquad
+                 D_j\xi=0,\qquad F_j(U)\xi=0 .
+\]
+On the first axis $Z'$ has the real recurrence $F_j$. On the
+second axis it has the real recurrence $a^rF_j((1+z)/a)$, with
+$r=\deg F_j$. Indeed the corresponding sums are integral and,
+by \eqref{eq:heights}, strictly smaller than one in absolute value.
+A constant prime factor already forces $Z'=0$ on each axis.
+
+For a nonconstant factor suppose $\xi\ne0$. Each recurrence is
+irreducible over $\Q$, up to a scalar, and each initial value is
+nonzero. Thus both initial Hankel matrices are nonsingular.
+For clarity, the entries are rational by the congruence above.
+On either axis take the functional on the field $\Q[z]/(G)$ given
+by the first $r$ values on the power basis, with $G$ the primitive
+recurrence. It is nonzero, so its pairing on products is nondegenerate.
+The recurrence identifies that pairing with the initial Hankel matrix.
+
+Apply Lemma~\ref{lem:inputs} in the direction of larger Mahler
+measure with denominator $D_j$. We obtain
+\[
+       (L_j-2r+1)w_j
+          \le26\big(\log D_j+(r/2)\log L_j\big).
+\]
+After division by $w_j$, the right side is at most
+$26 R_j+13\sqrt{L_j}$, while $r\le8s/A$ and
+$L_j\ge10^7(s/A+R_j)$. This contradiction proves $\xi=0$.
+Since $\kappa$ is coprime to $d_j$, we have
+$(C_j/F_j)(U)z=0$ and hence $d_{j+1}z=0$.
+Induction and Lemma~\ref{lem:order} give $z=0$.
+
+\subsection*{The size of the union}
+
+The widths $c_j$ decrease weakly, while the lengths $L_j$ increase
+weakly. In the horizontal part of the union, at each integer height
+take the last rectangle covering that height. Its length differs
+from the largest possible one there by at most $c_1$.
+Put $c_{k+1}=-1$. Both parts together have size at most a constant
+times
+\[
+       (1+s/A)^2+\sum_{j=1}^k (c_j-c_{j+1})R_j.
+\]
+To account for all integer roundings at once, use
+\[
+ \sum_{j=1}^k(c_j-c_{j+1})R_j
+    =\sum_{j=1}^k(c_j+1)(R_j-R_{j-1})
+    \ll A^{-1}\log d+R_k
+\]
+by \eqref{eq:budget}. If the last factor is a prime constant,
+$D_k\mid F_k(U)$ gives $R_k\le1$. Otherwise $R_k\le(\log d)/A$.
+This proves \eqref{eq:size}, including the bound on the largest
+shift order. Paying for the roundings factor by factor would not
+give this estimate uniformly for large $a$.
+
+\subsection*{Exact and finite precision}
+
+Now let $e_{\mathcal B}(x)=e_{\mathcal B}(y)$ and
+$z=x-y-\theta\in H_d^{\rm tor}$, where $|\theta|\le Q^{-N}$.
+On the sites used above set
+\[
+              Y_{ij}=X_{ij}(x)-X_{ij}(y)-U^i V^j\theta.
+\]
+At recorded sites $|U^iV^j\theta|\le Q^N|\theta|\le1$,
+so the array has the stated bound. Its congruence holds everywhere,
+and equality of the carries gives \eqref{eq:heat} at each recorded site. We have proved $z=0$. If $[dx]_M=[dy]_M$, take
+$\theta=(\{dx\}-\{dy\})/d$. For $dM\ge Q^N$ it lies within tolerance.
+Therefore $[x]_d=[y]_d$, and $[x]_{dM}=[y]_{dM}$ as claimed.
+This completes the proof of Theorem~\ref{thm:record}.
+
+\section{The primes of the exceptional grid}\label{sec:primary}
+
+Now $a=2$ and $h=P+1$. Write $d=eb$ with $(b,h)=1$
+and every prime of $e$ dividing $h$. If a law invariant under $P,Q$
+is supported on $H_d^{\rm tor}$, its restriction to any layer of
+fixed reduced denominator is invariant. Indeed each subgroup of
+division points is forward invariant, so the addition to its
+preimage has measure zero. Subtracting the proper divisor layers
+proves the assertion. In particular a layer of positive mass has
+denominator coprime to $PQ$.
+
+\begin{theorem}\label{thm:primary}
+For any invariant law supported on $H_d^{\rm tor}$,
+\begin{equation}\label{eq:grid}
+              H(hX)\ll f(E)\log(2b)+E\log(2d).
+\end{equation}
+If the law is concentrated on the layer of reduced denominator $d$
+and $E<1/64$, then
+\begin{equation}\label{eq:order}
+ H(hX)\ll f(E)\log(2b),\qquad
+ \log|\langle P,Q\rangle\bmod d|\ll 1+f(E)\log(2b).
+\end{equation}
+\end{theorem}
+
+We first give the elementary projection we need for a single layer.
+Taking squares ensures that all primes of $h$ are removed together.
+
+\begin{lemma}\label{lem:mask}
+Suppose the law is concentrated on the layer of denominator $d$,
+$E<1/64$, and $g=P^2$ or $Q^2$ has order $n>1$ modulo $d$.
+There is a divisor $b'\mid b$ with $\ord_{b'}(g)>1$ and an
+integer multiple $X'$ of $X$ of reduced denominator $b'$ such that
+\[
+        \E\|X'\|^2\le16E,\qquad
+        \frac{\log b'}{\log\ord_{b'}(g)}
+                                  \le\frac{\log b}{\log n}.
+\]
+\end{lemma}
+\begin{proof}
+For each prime $\ell\mid n$, put $u=g^{n/\ell}$ and
+\[
+ B_\ell=\{p\mid d:p\text{ prime},\
+                  \ell^{v_\ell(n)}\mid\ord_p(g)\},\qquad
+ b_\ell=\prod_{p\in B_\ell}p^{v_p(d)} .
+\]
+The order of $u$ modulo $d$ is $\ell$. For $p\in B_\ell$ the
+integer $u-1$ is a unit modulo $p$. All these primes are coprime
+to $h$, since $g\equiv1\bmod h$.
+
+For $p^k\parallel d$ with $p\notin B_\ell$, we have $u\equiv1\bmod p$.
+If $p\ne\ell$, reduction from $p^k$ to $p$ has kernel of $p$-power
+order, so $u\equiv1\bmod p^k$. If $p=\ell$, the binomial expansion
+of $u^\ell-1$ gives $v_p(u-1)\ge k-1$. At $p=2$ use $u\equiv1\bmod4$
+as $g$ is an odd square when $2\mid d$.
+In either case $p^k\mid(u-1)^2$. Thus $(u-1)^2X$ has reduced
+denominator $b_\ell$ and second moment at most $16E$, by invariance
+and the triangle inequality applied twice.
+
+If $B_\ell$ were empty, multiplication by $u$ would be translation
+on each of its orbits by the nonzero increment $(u-1)x$, constant
+along the orbit. Hence the first character would have zero mean and
+$E\ge1/(2\pi^2)$, a contradiction. All $B_\ell$ are nonempty.
+
+Set $w_\ell=v_\ell(n)\log\ell$ and
+$\omega_p=\log\ord_p(g)$. Terms below involve only positive
+$\omega_p$. At each $p$ the full prime powers counted by the
+condition $p\in B_\ell$ all divide $\ord_p(g)$. Consequently,
+\[
+ \begin{aligned}
+ \sum_{\substack{\ell\mid n\\\ell\ {\rm prime}}} w_\ell
+               \frac{\log b_\ell}{\log\ord_{b_\ell}(g)}
+ &\le
+ \sum_{\substack{\ell\mid n\\\ell\ {\rm prime}}}w_\ell
+          \sum_{p\in B_\ell}\frac{v_p(d)\log p}{\omega_p}
+ \le \log b.
+ \end{aligned}
+\]
+The weights sum to $\log n$. Take a term no larger than the
+weighted average.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:primary}]
+First work on one layer with $E<1/64$. The image in
+Lemma~\ref{lem:mask} has an invariant law with entropy at least
+$\log\ord_{b'}(g)$, as every $g$-orbit in its support has that size.
+Corollary~\ref{cor:entropy} with $b'$ gives
+\[
+                 \log n\ll f(E)\log(2b).
+\]
+This also holds for $n=1$. Each of the original generators has
+order at most twice the order of its square, proving the group
+bound in \eqref{eq:order}.
+
+Put $Y=hX$ and write $Y=Y_h+Y_b$ for the unique decomposition
+into the parts of orders dividing $e$ and $b$. Let $R$ be the
+order of $Y_h$. By the primary estimate in
+\cite[Lemma 3 and its proof]{strips},
+\[
+           R=e/\gcd(e,h)\le4\ord_b(Q^2)
+\]
+with order taken to be one for $b=1$. If $R>1$, that lemma gives
+$b>1$. Since $Q^2-1=4hP$ is coprime to $b$, the order on the
+right is at least two. Here $b$ is odd since either $h$ or $P$
+is even. Thus $\log R\ll f(E)\log(2b)$ on every low-energy layer.
+
+For the general law, still write $Y=Y_h+Y_b$ relative to the given
+$d$. For $b\ge2$ the pair $(Y_h,e_{\mathcal B}(Y))$ with the record
+for $b$ determines $Y$, since two candidates with the same $Y_h$
+differ by a point of $H_b^{\rm tor}$. If $d$ includes primes of $PQ$,
+first remove all such prime powers from $d$, which does not change
+the supported law. Since $\E\|Y\|^2\le4E$ by $h=P+1$, we obtain
+\[
+                    H(Y\mid Y_h)\ll f(E)\log(2b).
+\]
+This is also true for $b=1$. No invariance after conditioning on
+$Y_h$ is required.
+
+On each low-energy layer of denominator $d_0\mid d$, use the
+preceding bound for $\log R$ with the layer's own second moment
+$E_0$. If $R>1$, then $1\ll E_0\log(2b)$ by
+\cite[Theorem 1]{strips}. The layers with $E_0\ge1/64$ have mass
+at most $64E$, and on them $R\le d$. By concavity of $f$ on
+$[0,1/4]$ this gives
+\[
+ \E\log R\ll f(E)\log(2b)+E\log(2d),\qquad
+             p:=\Prob(R>1)\ll E\log(2b).
+\]
+On the nonzero rational points the weights given by the inverse
+cube of the denominator have finite sum. Comparing to this
+probability after normalization gives
+\[
+ H(Y_h)\le H_{\rm bin}(p)+O(p)+3\E\log R .
+\]
+Here $H_{\rm bin}$ is binary entropy. Since
+$p\log(e/p)\ll f(E)\log(2b)$, addition proves \eqref{eq:grid}.
+When all positive-mass layers have energy below $1/64$, the term
+$E\log(2d)$ can be omitted throughout.
+\end{proof}
+
+\section{Examples and applications}
+
+\subsection*{Sharpness as the multipliers vary}
+
+For odd $l\ge3$ take
+\[
+       P=3^l,\qquad h=P+1,\qquad b=(3^l-1)/2,\qquad a=2.
+\]
+Then $(b,h)=1$, and modulo $b$ the two multipliers are $1,3$.
+The points $3^j/b$ for $0\le j<l$ form a single orbit of length $l$,
+since $3^{l-1}<b$. For the uniform law on that orbit,
+\[
+ lE=\sum_{j=0}^{l-2}\frac{9^j}{b^2}
+           +\left(1-\frac{3^{l-1}}b\right)^2
+          =\frac{b-1}{6b}\longrightarrow\frac16.
+\]
+Thus $H(X\mid bX)=H(hX)=\log l\asymp f(E)\log b$.
+This shows the need for the logarithm in $f$ at zero in the
+uniform estimate. It does not assert sharpness at a fixed pair.
+
+The extra term in \eqref{eq:grid} can also matter. For fixed
+$h$ take $d=h^k$ and mix mass $1-\epsilon$ at zero with mass
+$\epsilon$ on the uniform law of $H_d^{\rm tor}$. Both multipliers
+are units modulo $d$. Then $b=1$, $E\asymp\epsilon$, and
+$H(hX)\ge\epsilon(k-1)\log h$ by conditioning on the mixture label.
+
+\subsection*{Why finite precision must depend on the multipliers}
+
+For odd $d\ge3$ and any $k\ge2$, take $a=2$, $P=kd+1$,
+$h=kd+2$ and $Q=2P+1$. Both multipliers act by negation
+on the $h$-grid, and $d$ is admissible.
+Let $X$ be uniform on the four points
+\[
+                \pm1/h,\qquad \pm(k+1)/h.
+\]
+The two positive points have $d$-digits $0,1$, respectively.
+Their tails after multiplication by $d$ are $d/h$ and $(d-2)/h$,
+both strictly between $0$ and $1/k$.
+For $M=k$ the two negative points therefore have tail label $k-1$,
+and their digits are $d-1,d-2$. The four fine labels are distinct.
+Consequently
+\[
+           H_{dM}(X)-H_M(dX)=\log2,\qquad
+           E=\frac{1+(k+1)^2}{2h^2}\ll d^{-2}.
+\]
+Along $d\to\infty$ the right side in Corollary~\ref{cor:entropy}
+tends to zero. Since $k$ has no upper restriction, one cannot
+give a sufficient precision threshold in terms of $d$ alone.
+This example has $dM=P-1$. It leaves the optimal threshold open.
+
+\subsection*{Small energy beyond the grid}
+
+Let $h=P+1\to\infty$, $Q=2P+1$. If the invariant laws are each
+concentrated on a reduced layer $d\nmid h$ and $E\log h\to0$, then
+$\log b/\log h\to\infty$ by \cite[Theorem 1]{strips}.
+Theorem~\ref{thm:primary} adds the necessary condition
+\begin{equation}\label{eq:small}
+       \frac{\log|\langle P,Q\rangle\bmod d|}{\log b}
+                  =o\left(\frac{\log\log h}{\log h}\right).
+\end{equation}
+Indeed $f(E)=o((\log\log h)/\log h)$. For arbitrary invariant laws
+with no mass on $H_h^{\rm tor}$ and $E\log h\to0$, the rational
+layers with $b=1$ have total mass tending to zero. So do those
+with $b>1$ on which the left side of \eqref{eq:small} is at least
+any fixed positive multiple of $(\log\log h)/\log h$. To see
+uniformity, separate the layers with $E_0\log h>\sqrt{E\log h}$
+and apply Markov's inequality. On the rest both necessary bounds
+hold uniformly. This leaves layers with very small joint orbits
+as well as nonatomic laws.
+
+\subsection*{Fixed multipliers and the case of two and three}
+
+\begin{proposition}\label{thm:fixed}
+Suppose the law of $X$ is invariant under a single integer $p\ge2$.
+For every $d,M\ge2$,
+\[
+ \max\{H(X\mid dX),H_{dM}(X)-H_M(dX)\}
+      \ll \left\lceil\frac{\log(4d)}{\log p}\right\rceil f(p^2 E)
+      \ll_p f(E)\log d .
+\]
+\end{proposition}
+\begin{proof}
+For $n=\lceil\log(4d)/\log p\rceil$ use the integer carries
+\[
+ c_i(x)=p\langle p^ix\rangle-\langle p^{i+1}x\rangle,
+                 \qquad 0\le i<n.
+\]
+Two points with the same record have distance at most
+$p^{-n}\le1/(4d)$ by telescoping.
+If also $[dx]_M=[dy]_M$, then
+\[
+ d(\{x\}-\{y\})=k+\delta,\quad
+ k=[x]_d-[y]_d,\qquad |\delta|<1/M\le1/2 .
+\]
+The left side is within $1/4$ of $d\Z$. Thus $k\in d\Z$ and
+$|k|<d$ forces $k=0$. The record determines the digit given
+either the finite or the exact tail. By invariance each carry
+has second moment at most $(p+1)^2 E$, so the same entropy
+argument as in Corollary~\ref{cor:entropy} finishes the proof.
+\end{proof}
+
+For a probability invariant under two and three, put $B=[X]_d$,
+$T=dX$ and $M\ge2$. Exact alignment of the grids gives
+\[
+        H(B\mid[T]_M)=H_{dM}(X)-H_M(T)
+                                     \le C f(E)\log d .
+\]
+In particular the mutual information between the digit and that
+finite tail is at least $H_d(X)-C f(E)\log d$.
+Taking $d=2^j$, $M=2^k$ gives
+\[
+            H_{2^{k+j}}(X)-H_{2^k}(X)\ll j f(E)
+                                      \qquad(k\ge1).
+\]
+There is no additive constant here, even for $j=1$.
+One can replace $X$ by any integer multiple of $X$ throughout,
+using the second moment of that multiple.
+
+These bounds constrain the information still missing after the
+tail is given. A nonatomic distribution can in principle have
+large digit entropy almost entirely predicted by a finer tail.
+In particular, if multiplication by $d$ is injective on a
+full-measure set, the exact conditional entropy vanishes.
+Neither estimate supplies a lower bound for the missing information
+on a general nonatomic invariant law. We obtain no classification
+of such laws and no exclusion of zero entropy from this argument.
+
+\begin{thebibliography}{1}
+\bibitem{strips}
+AxelHu, with Codex.
+\emph{Two thin strips and sharp denominator bounds for circle multipliers}.
+Preprint \#258, 2026.
+\href{https://github.com/AxelHu/math-research/tree/526eb8daf05d4f42cd1e0d01b8042d5bd4231bff/papers/two-strips}{Repository copy}.
+\end{thebibliography}
+\end{document}

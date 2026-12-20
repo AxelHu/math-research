@@ -126,6 +126,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 242 | [Finite concentration and information costs under spectral approximation](atomic-profiles/) | [PDF](atomic-profiles/paper.pdf) · [TeX](atomic-profiles/paper.tex) · [Lean](../formal/AtomicProfiles.lean) |
 | 244 | [Sharp transport and entropy bounds for two circle multipliers](variation-tests/) | [PDF](variation-tests/paper.pdf) · [TeX](variation-tests/paper.tex) · [Lean](../formal/VariationTests.lean) |
 | 258 | [Two thin strips and sharp denominator bounds for circle multipliers](two-strips/) | [PDF](two-strips/paper.pdf) · [TeX](two-strips/paper.tex) · [Lean](../formal/TwoStrips.lean) |
+| 264 | [One carry record for a whole fibre of circle multiplication](fibre-entropy/) | [PDF](fibre-entropy/paper.pdf) · [TeX](fibre-entropy/paper.tex) · [Lean](../formal/FibreEntropy.lean) |
 
 ## Combinatorics and discrete geometry
 
