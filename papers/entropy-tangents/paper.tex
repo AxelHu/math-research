@@ -1,0 +1,844 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Entropy tangents and rare orbit segments near Haar measure},
+  pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\I}{\mathcal I}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\kl}{\mathrm{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\emod}[1]{e_{#1}}
+\newcommand{\mass}[1]{\lVert #1\rVert}
+\newcommand{\law}{\mathcal L}
+\newcommand{\defi}[2]{D_{#1}(#2)}
+\newcommand{\push}[1]{(T_{#1})_*}
+\title{\vspace{-8mm}Entropy tangents and rare orbit segments\\near Haar measure}
+\author{AxelHu, with Codex\thanks{Codex contributed to the derivation, writing,
+finite checks and Lean verification.}}
+\date{20 December 2026\qquad\textnormal{Preprint \#232}}
+\begin{document}
+\maketitle\vspace{-8mm}
+
+\begin{abstract}
+Let two multiplicatively independent integers act on the circle.
+We classify first-order deviations of jointly invariant probabilities
+from Haar measure when their entropy deficit at resolution $r$ is
+unbounded but $o(\log r)$. After division by the normalized deficit,
+every subsequential limit on smooth tests is a positive singular
+invariant measure of mass at most one, minus the same mass of Haar.
+Every such limit occurs. In the extremal case for the first Fourier
+coefficient, the rare empirical measures of long orbit segments
+concentrate at a point mass on a common fixed point. The rigidity
+statement allows common prime factors. The key estimate bounds
+cancellation over inverse branches by conditional relative entropy
+and a second moment over residue classes.
+\end{abstract}
+
+\section{Results}
+
+Write $\T=\R/\Z$, let $\lambda$ be Haar probability, put $T_mx=mx$
+and $e_h(x)=\exp(2\pi i h x)$. For a finite measure $\nu$ write
+$\nu(f)=\int f\dd\nu$. We use natural logarithms. For integers $r\ge2$ let
+$H_r(\mu)$ be the entropy of the $r$ half-open intervals of length
+$1/r$ starting at zero. Its deficit is
+\[
+ D_r(\mu)=\log r-H_r(\mu).
+\]
+Throughout, $p,b\ge2$ are integers with $\log p/\log b$ irrational.
+Write $\I$ for the probabilities invariant under both maps.
+The test space $\W$ consists of the functions
+\[
+ f=\sum_{h\in\Z} c_h e_h,\qquad
+ \|f\|_{\W}=\sum_{h\in\Z}(1+\log(1+|h|))|c_h|<\infty.
+\]
+In particular $\W$ contains every H\"older function of exponent
+greater than $1/2$. Indeed, on $2^n\le |h|<2^{n+1}$ the squared
+Fourier mass of a function of exponent $\beta$ is $O(2^{-2\beta n})$,
+by Parseval applied to its difference at displacement $2^{-n-2}$.
+Cauchy--Schwarz on each band proves the assertion.
+
+\begin{theorem}[Entropy tangents]\label{thm:tangents}
+Let $\mu_j\in\I$, $r_j\to\infty$, $t_j>0$, with
+\begin{equation}\label{eq:scales}
+ t_j\to0,\qquad t_j\log r_j\to\infty,\qquad
+ \frac{D_{r_j}(\mu_j)}{t_j\log r_j}\longrightarrow L<\infty .
+\end{equation}
+There is a subsequence and a finite positive measure $\rho$, singular
+to $\lambda$ and invariant under both maps, such that
+\begin{equation}\label{eq:tangent}
+ \mass\rho:=\rho(\T)\le L,\qquad
+ \frac{\mu_j(f)-\lambda(f)}{t_j}
+ \longrightarrow \rho(f)-\mass\rho\,\lambda(f)
+ \quad(f\in\W).
+\end{equation}
+Convergence is uniform on each compact subset of $\W$. Conversely,
+every such $\rho$ occurs for any prescribed $r_j,t_j$ with the first
+two properties in \eqref{eq:scales}, and with the prescribed limit $L$.
+\end{theorem}
+
+In particular one can take $t_j=D_{r_j}(\mu_j)/\log r_j$ when that
+ratio tends to zero and the unnormalized deficit tends to infinity.
+The limit is stated on a test space. It does not require bounded total
+variation of the rescaled signed measures. The theorem leaves open
+which singular invariant measures exist.
+
+For the orbit statement choose a multiplier $q$ as follows. If some
+prime dividing $p$ does not divide $b$, use $q=b$. In general choose
+coprime $m\ge1,n\ge0$ with
+\begin{equation}\label{eq:adjust}
+ \frac nm=\min_{\ell\mid p,\ \ell\ {\rm prime}}
+ \frac{\operatorname{ord}_\ell b}{\operatorname{ord}_\ell p},
+ \qquad q=b^m/p^n .
+\end{equation}
+This gives an integer $q\ge2$ multiplicatively independent of $p$.
+At least one prime dividing $p$ is missing from $q$.
+Every $\mu\in\I$ is $T_q$-invariant since $T_qT_{p^n}=T_{b^m}$.
+No invariance under a separate prime divisor is assumed.
+
+\begin{theorem}[Rare orbit segments]\label{thm:rare}
+Let $\mu_j\in\I$, $r_j\to\infty$, and let $a_j=|\mu_j(e_1)|\to0$ with $a_j\log r_j\to\infty$. Then
+\begin{equation}\label{eq:lower}
+ \liminf_j\frac{D_{r_j}(\mu_j)}{a_j\log r_j}\ge1 .
+\end{equation}
+If the ratio tends to $1$ and $\mu_j(e_1)/a_j\to e_1(z)$, then
+$pz=bz=qz=z$. For each fixed $0<\tau<1$, put
+\[
+ J=\lfloor \tau\log_q r_j\rfloor,\qquad
+ \nu_x=J^{-1}\sum_{0\le s<J}\delta_{q^s x}.
+\]
+With $x$ distributed according to $\mu_j$,
+\begin{equation}\label{eq:rare}
+ a_j^{-1}\law_{\mu_j}(\nu_x)
+ \ \longrightarrow\ \delta_{\delta_z}
+ \quad\text{vaguely on }\mP(\T)\setminus\{\lambda\}.
+\end{equation}
+Here $\mP(\T)$ carries the weak topology. In particular the probability
+of any fixed neighborhood of $\delta_z$ whose closure misses Haar is
+$a_j+o(a_j)$.
+\end{theorem}
+
+The examples $(1-a_j)\lambda+a_j\delta_z$ with $pz=bz=z$ attain the
+bound, since the entropy of the choice of component is at most $\log2$.
+For $p=2$ only $z=0$ is possible. Equation \eqref{eq:rare} concerns
+the adjusted multiplier in \eqref{eq:adjust} if an adjustment is needed.
+
+\begin{corollary}[Two slopes]\label{cor:rates}
+For $\mu\in\I$, $\gamma>0$ and integers $k\ge1$, $r\ge2$,
+putting $a=|\mu(e_k)|$ gives
+\begin{align}
+ H_r(\mu)&\le \log k+(1-a+\gamma a)\log r+C_\gamma ,
+       \label{eq:one}\\
+ H_r(\mu)&\le \log k+
+   (1-a+\gamma\min\{a,1-a\})\log r+C'_\gamma .
+       \label{eq:two}
+\end{align}
+Constants may depend on $p,b$. Only \eqref{eq:two} uses the result
+near $a=1$ from Preprint~\#224 \cite{returns}.
+\end{corollary}
+
+A useful consequence with a bounded remainder is available away from
+the extremal phases. For a real $f\in\W$ set
+\[
+ B(f)=\max_{\omega\in\I}\bigl(\omega(f)-\lambda(f)\bigr)\ge0.
+\]
+\begin{theorem}[Smooth tests]\label{thm:tests}
+For any compact family of real $f\in\W$ and each $\gamma>0$,
+uniformly over the family, $\mu\in\I$ and integers $r\ge2$,
+\begin{equation}\label{eq:smooth}
+ (\mu(f)-\lambda(f))\log r
+ \le (B(f)+\gamma)D_r(\mu)+C_\gamma .
+\end{equation}
+If the family has $\sup B(f)<1$, the coefficient on the right may
+be taken to be $1$ with a fixed additive constant. In particular
+$H_r(\mu)\le(1-|\mu(e_1)|)\log r+O(1)$ when the phase of $\mu(e_1)$
+ranges over a closed subset of the unit circle disjoint from
+$\{e_1(z):pz=bz=z\}$.
+\end{theorem}
+We do not obtain this last bounded error uniformly as the phase
+approaches a common fixed point.
+
+\paragraph{Context.}
+The main rigidity input is the positive entropy theorem of
+Rudolph and Johnson \cite{rudolph,johnson}, in the nonergodic form
+of \cite[Theorem 1.3]{blmv}. Bourgain, Lindenstrauss, Michel and
+Venkatesh also give finite-resolution estimates for images of
+arbitrary measures \cite[Theorem 1.4]{blmv}. Burton and Juschenko
+study Fourier bounds from entropy in \cite{bj,bjreturn}, including
+the invariant setting and large low-frequency coefficients. The
+regime here has a vanishing normalized deficit and a varying measure.
+We identify a single limiting signed measure for all the tests in
+\eqref{eq:tangent} and determine the empirical law in the extremal
+case. Our compactness argument gives no numerical value for
+$C_\gamma$.
+
+\section{The cost of rare empirical measures}\label{sec:rare}
+
+Let $N=\lceil\log_p r_j\rceil$, suppress the sequence index and write
+$t=t_j$, $\mu=\mu_j$ and $\kappa_m=D_{p^m}(\mu)$. Two grids of
+comparable mesh have entropies differing by $O_p(1)$, by counting
+the cells of either grid meeting a cell of the other. Hence
+\[
+ Nt\to\infty,\qquad \kappa_N/(Nt\log p)\to L.
+\]
+The increments of $\kappa_m$ are nondecreasing. Indeed the entropy
+increments are those of a stationary $p$-digit process conditional
+on a longer and longer suffix. In particular $\kappa_m/m$ is
+nondecreasing in positive $m$.
+
+Fix $0<\tau<1$ as in Theorem~\ref{thm:rare}, and let
+\[
+ \Pi_N=t^{-1}\law_\mu(\nu_x),\qquad
+ I(\nu)=
+ \begin{cases}
+  1-h_q(\nu)/\log q,& \push q\nu=\nu,\\
+  +\infty,&\text{otherwise},
+ \end{cases}
+\]
+where $h_q$ denotes entropy for $T_q$. We work off the point $\lambda$
+in the compact metric space $\mP(\T)$, using the bounded Lipschitz
+metric there.
+
+\begin{lemma}\label{lem:ld}
+The measures $\Pi_N$ have uniformly bounded mass on every compact set
+missing Haar. Every vague subsequential limit $\Pi$ satisfies
+\begin{equation}\label{eq:rate}
+ \int I\dd\Pi\le L .
+\end{equation}
+It is supported on $T_q$-invariant probabilities and is invariant under
+$\nu\mapsto\push p\nu$ and $\nu\mapsto\push b\nu$. Each map preserves
+$I$ on that support.
+\end{lemma}
+
+\begin{proof}
+We give the elementary entropy bound for orbit segments under Haar.
+For a closed $K\subset\mP(\T)$,
+\begin{equation}\label{eq:ld}
+ \limsup_{J\to\infty}\frac1{J\log q}
+ \log\lambda\{x:\nu_x\in K\}\le-\inf_K I .
+\end{equation}
+Use the one-sided uniform Bernoulli $q$-shift and its continuous
+projection onto $\T$. Every invariant circle probability has an
+invariant lift by the standard expansion with trailing zeros at
+ambiguous points. Every invariant symbolic lift has the same entropy
+as its projection. In fact a length-$m$ block and a standard
+$q^m$-cell determine each other up to two choices. The symbolic
+entropy rate is the infimum of continuous normalized block entropies.
+By compactness of lifts the circle entropy rate is upper semicontinuous
+on invariant measures. Equality to $\log q$ forces uniform blocks of
+each length. Thus $I$ is lower semicontinuous and vanishes only at Haar.
+
+In the symbolic space, condition on the event in \eqref{eq:ld}.
+Cover the space of symbolic probabilities by $o(J)$ balls of radius
+$o(1)$ in a bounded Lipschitz metric, letting the radius decrease
+sufficiently slowly. Restrict to a ball of largest event mass for the
+symbolic empirical measures. Write $s_J$ for the original Bernoulli
+mass of this piece, $\xi_J$ for the probability conditioned on it,
+and $\bar\xi_J$ for the average of the first $J$ shifted laws of
+$\xi_J$. Empty events may be omitted. Each length-$J$ cylinder has
+conditional mass at most $q^{-J}/s_J$, so
+\[
+ J\log q+\log s_J\le H_J^{\rm sym}(\xi_J)
+ \le 2m\log q+\frac Jm H_m^{\rm sym}(\bar\xi_J).
+\]
+The upper bound follows by splitting into $m$-blocks at each of the
+$m$ offsets, summing and using concavity. Any weak limit of the
+averaged laws is invariant. Its projection belongs to $K$ since the
+conditioned empirical measures all project into $K$ and lie in a
+single shrinking convex ball. Let $J\to\infty$ along a subsequence
+attaining the upper limit and then $m\to\infty$. The cost of the ball
+selection is $o(J)$, proving \eqref{eq:ld}.
+
+Set $n_0=\lceil J\log q/\log p\rceil+\lceil\sqrt N\rceil$.
+Spread $\mu$ uniformly in each $p^{n_0}$-cell to obtain
+$\widetilde\mu$. Relative entropy and convexity give
+\[
+ \frac{\kl(\widetilde\mu\Vert\lambda)}{tJ\log q}
+ =\frac{\kappa_{n_0}}{tJ\log q}\le L+o(1).
+\]
+The empirical measures at two points in one cell have distance
+$O(p^{-\sqrt N})$. For any finite collection of disjoint open
+$O_i$ with closures missing Haar, apply the entropy bound to the
+events $\nu_x\in O_i$ and their complement. Writing
+$A_i=\{x:\nu_x\in O_i\}$, we have
+\[
+ \sum_i\widetilde\mu(A_i)\log(1/\lambda(A_i))
+ \le\kl(\widetilde\mu\Vert\lambda)+\log(1+\#\{i\}).
+\]
+A zero-probability event contributes zero. Taking one open neighborhood
+of a compact set missing Haar, with closure still missing Haar, proves
+local boundedness for $\Pi_N$ by \eqref{eq:ld}. The change from
+$\widetilde\mu$ to $\mu$ costs $o(1)$ after division by $t$ on
+Lipschitz tests, since $Nt\to\infty$. This suffices for the open-set
+lower bounds by taking Lipschitz minorants with compact support.
+Extract a vaguely convergent subsequence. The same argument gives
+\[
+ \sum_i\Pi(O_i)\inf_{\overline O_i} I\le L
+\]
+with the usual interpretation by truncation. Lower semicontinuity and
+inner regularity imply \eqref{eq:rate}, by approximating positive
+steps of a simple minorant by disjoint compact sets and then taking
+small disjoint open neighborhoods. This also shows that almost every
+$\nu$ is $T_q$-invariant.
+
+For $c=p,b$ we have $\nu_{cx}=\push c\nu_x$, and $\push c\lambda=\lambda$.
+A continuous test supported away from Haar retains this property on
+pullback. If $\nu$ is $T_q$-invariant and $\push c\nu=\lambda$, then
+$\nu\ll\lambda$, since $T_c$ maps null sets to null sets. By
+$T_q$-invariance and the Riemann--Lebesgue lemma, $\nu=\lambda$.
+Thus there is no loss through a nontrivial preimage of the excluded
+point. Finally $h_q(\push c\nu)=h_q(\nu)$ by comparing the $q^m$-grids
+before and after the finite-to-one map. Their entropy difference is
+$O_c(1)$ independently of $m$.
+\end{proof}
+
+\begin{lemma}\label{lem:bary}
+There is a positive singular measure $\rho$ invariant under $p,b$,
+of mass at most $L$, such that for each $h\ne0$
+\begin{equation}\label{eq:integrable}
+ \int|\nu(e_h)|\dd\Pi\le\mass\rho,\qquad
+ \int\nu(e_h)\dd\Pi=\rho(e_h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split $\Pi$ into the layers $2^{-s-1}<I\le2^{-s}$ for $s\ge0$.
+They have finite mass and are invariant under both induced maps.
+For one layer of positive mass $m$, let $Q$ be the probability
+obtained by normalization, and $\omega=\int\nu\dd Q$ its barycenter.
+Then $\omega$ is invariant under $p,b,q$. The Rudolph--Johnson theorem
+gives $\omega\ge w\lambda$ for $w=h_q(\omega)/\log q$, using the
+independent pair $p,q$. Its absolutely continuous part is a constant
+multiple of Haar. Indeed both parts of the Lebesgue decomposition
+are separately invariant, by the finite Lipschitz branches and their
+inverses, and one applies the Riemann--Lebesgue lemma. The coefficient
+cannot exceed $w$, by entropy concavity. Consequently
+$\omega=w\lambda+\omega_s$ with $\omega_s$ positive singular.
+By concavity on each finite $q$-block,
+\[
+ 1-w\le\int I\dd Q.
+\]
+For $h\ne0$ and $k\ge1$ the invariance of each $\nu$ gives
+\[
+ \int|\nu(e_h)|\dd Q
+ \le \int\left|k^{-1}\sum_{j<k}e_{h q^j}\right|\dd\omega
+ \le w/\sqrt{k}+1-w .
+\]
+The last bound uses orthogonality under Haar. Let $k\to\infty$, then
+sum the singular measures $m\omega_s$ over the layers. Their sum
+$\rho$ satisfies \eqref{eq:integrable} and
+$\mass\rho\le\int I\dd\Pi\le L$.
+\end{proof}
+
+The lemma computes the part of a Fourier coefficient that persists
+away from Haar. Vague convergence alone gives no estimate on the
+contribution of arbitrarily small neighborhoods of Haar. We turn to
+that contribution next.
+
+\section{A second moment over inverse branches}\label{sec:second}
+
+Fix a positive frequency $h$. Choose a prime $\ell\mid p$ with
+$\ell\nmid q$. For an integer $d$ with $2^d>h$ set
+\[
+ D=(q+2)d,\qquad P=p^D,\qquad
+ F_d(x)=\frac1{dJ}\sum_{i<d}\sum_{j<J} e_{hp^i q^j}(x),
+ \qquad
+ V_d(y)=\frac1P\sum_{r<P}\left|F_d\left(\frac{y+r}{P}\right)\right|^2 .
+\]
+Here and below sums with only an upper bound start at zero. Branches
+are labeled using $0\le y<1$.
+
+\begin{lemma}[Separation]\label{lem:separation}
+None of the frequencies in $F_d$ is zero modulo $P$. If two
+frequencies agree modulo $P$, their row indices $i$ agree, and either
+their column indices agree or the indices differ by at least $d$.
+\end{lemma}
+
+\begin{proof}
+Suppose $i\le i'<d$ and $hp^i q^j\equiv hp^{i'}q^{j'}\pmod P$.
+Remove $p^i$. At $\ell$, removing $h$ loses fewer than $d$ powers,
+so
+\[
+ q^j\equiv p^{i'-i}q^{j'}\pmod{\ell^{qd}} .
+\]
+Reduction modulo $\ell$ gives $i=i'$. The same reasoning excludes a
+zero residue. If $0<|j-j'|<d$, cancellation of the smaller power of
+$q$ gives $q^{|j-j'|}\equiv1\pmod{\ell^{qd}}$, impossible since
+$1<q^{|j-j'|}<\ell^{qd}$. Thus a class in a row has at most
+$1+\lfloor J/d\rfloor$ terms.
+\end{proof}
+
+\begin{lemma}[Digit estimate]\label{lem:digit}
+Let $X$ have an arbitrary circle probability law $\xi$, and partition
+$0,\ldots,J-1$ into classes $C$ of size at most $A$. Then
+\begin{equation}\label{eq:digit}
+ \E\sum_C\left|\sum_{j\in C} e_{q^j}(X)\right|^2
+ \ \le\ 4J+16A D_{q^J}(\xi)+O_q(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $X'=q^{-J}\lfloor q^J X\rfloor$, with digits $a_0,\ldots,a_{J-1}$,
+and $Z_j=e_{q^j}(X')$. Given $a_{j+1},\ldots,a_{J-1}$, the values
+of $Z_j$ as $a_j$ varies are the $q$ roots of unity up to a common
+rotation. Write $m_j$ for its conditional mean and $\pi_j$ for the
+conditional digit law. With $u$ uniform on $q$ choices,
+\[
+ |m_j|^2\le\left(\sum_r|\pi_j(r)-u(r)|\right)^2
+ \le4\kl(\pi_j\Vert u).
+\]
+For the second bound use Cauchy--Schwarz after factoring the
+difference of squares of the square roots. The sum of squared
+differences of the roots is bounded by relative entropy since
+\begin{equation}\label{eq:hellinger}
+ (\sqrt w-1)^2\le\psi(w):=w\log w-w+1\qquad(w\ge0),
+\end{equation}
+by $\log u\le u-1$ at $u=1/\sqrt w$ and continuity at zero.
+The chain rule therefore gives $\sum_j\E|m_j|^2\le4D_{q^J}(\xi)$.
+
+The differences $Z_j-m_j$ are orthogonal in $L^2$ because all later
+ones are determined by the suffix and the current difference has
+conditional mean zero. Their individual squared norms are at most one.
+Separate the two parts in each class and apply Cauchy--Schwarz to the
+sum of the means. This gives
+\[
+ \E\sum_C\left|\sum_{j\in C} Z_j\right|^2
+ \le 2J+8A D_{q^J}(\xi).
+\]
+Finally $\sum_{j<J}|e_{q^j}(X)-Z_j|\le 2\pi/(q-1)$. Splitting off the
+errors proves \eqref{eq:digit}. The bound is independent of the
+number of classes.
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+Uniformly for fixed $d$ and sufficiently large $N$,
+\begin{equation}\label{eq:moment}
+ \int V_d\dd\mu\le C\left(\frac1{dJ}+\frac t{d^2}\right)
+\end{equation}
+where $C$ does not depend on $d$.
+\end{lemma}
+
+\begin{proof}
+For $y=Px$ the uniform average on the fiber is the average at
+$x+r/P$. By finite Fourier orthogonality and
+Lemma~\ref{lem:separation},
+\[
+ \int V_d\dd\mu
+ =\frac1{d^2J^2}\sum_{i<d}
+ \int\sum_{C\in\mathcal C_i}
+ \left|\sum_{j\in C}e_{hp^iq^j}(x)\right|^2\dd\mu(x),
+\]
+where $\mathcal C_i$ groups the columns of row $i$ by residue
+modulo $P$. Here $\push P\mu=\mu$. In each row $hp^i x$ has law
+$\push h\mu$. To compare the grid deficits, given the $q^J$-cell of
+$hx$ there are at most $p^N/q^J+2h$ possible $p^N$-cells of $x$.
+Thus
+\[
+ D_{q^J}(\push h\mu)\le\kappa_N+\log(1+2h q^J/p^N).
+\]
+Use Lemma~\ref{lem:digit} with $A=1+\lfloor J/d\rfloor\le2J/d$
+for $J\ge d$. Since $\kappa_N=O(tJ)$ and $tJ\to\infty$,
+this gives \eqref{eq:moment}.
+\end{proof}
+
+\section{Discarding the fluctuations near Haar}\label{sec:weak}
+
+We continue along a subsequence in Lemma~\ref{lem:ld}. We first
+prove \eqref{eq:tangent} for each nonzero character. Complex
+conjugation reduces this to $h>0$. Choose $\tau<\tau'<1$, and
+$n=\lfloor\tau' N\rfloor$. For $y=Px$ use the grid index
+$B=\lfloor p^n y\rfloor$ and the branch label $R=\lfloor Px\rfloor$.
+Write $\pi_B$ for the conditional distribution of $R$ given $B$.
+The entropy chain rule gives
+\begin{equation}\label{eq:cost}
+ \E\kl(\pi_B\Vert u_P)=\kappa_{n+D}-\kappa_n
+ \le D\frac{\kappa_N-\kappa_n}{N-n}\le Cdt ,
+\end{equation}
+where $u_P$ is uniform on the $P$ branches. Indeed, $(R,B)$ is
+precisely a length-$(n+D)$ word and $y$ has law $\mu$. The first
+inequality is convexity, valid for $n+D\le N$.
+
+Let $\chi_\delta:\mP(\T)\to[0,1]$ be Lipschitz, equal to one on
+the $\delta$-ball about $\lambda$ and zero outside the $2\delta$-ball.
+We claim
+\begin{equation}\label{eq:small}
+ \limsup_{\delta\downarrow0}\limsup_{N\to\infty}
+ \frac{|\E_\mu[\chi_\delta(\nu_{Px})F_d(x)]|}{t}
+ \le C/\sqrt d .
+\end{equation}
+Replace $y$ by $y_B=B p^{-n}$, always retaining the branch label.
+Write $G_r=F_d((y_B+r)/P)$ and $w_r=P\pi_B(r)$. For fixed $d,\delta$
+the error in the expectation and in the fiber second moment is
+$O_{d,\delta,h}(q^Jp^{-n})=o(t)$, by direct comparison of the orbit
+points. By the absence of zero frequencies in
+Lemma~\ref{lem:separation}, $\sum_{r<P}G_r=0$. Up to $o(t)$ the
+expectation is therefore
+\[
+ \E_B\frac{\chi_\delta(\nu_{y_B})}{P}\sum_{r<P}(w_r-1)G_r .
+\]
+The identity $w-1=2(\sqrt w-1)+(\sqrt w-1)^2$ and
+\eqref{eq:hellinger} give
+\[
+ |w-1|\le 2\sqrt{\psi(w)}+\psi(w).
+\]
+Using Cauchy--Schwarz in $(B,r)$, the first term contributes at most
+\[
+ 2\sqrt{\E\kl(\pi_B\Vert u_P)}\,\sqrt{\E_B V_d(y_B)}
+ \le C\left(\sqrt{t/J}+t/\sqrt d\right)+o(t),
+\]
+by \eqref{eq:cost} and \eqref{eq:moment}. The other term contributes
+at most $Cdt$ times the supremum of $|G_r|$ on the selected fibers.
+For fixed $d$, this supremum tends to zero as first $N\to\infty$
+in upper limit and then $\delta\downarrow0$. Otherwise some sequence
+of branch points would have a $T_q$-invariant empirical limit $\nu$
+satisfying $\push P\nu=\lambda$ with a nonzero value of
+$d^{-1}\sum_{i<d}\nu(e_{hp^i})$. As in Lemma~\ref{lem:ld},
+$\push P\nu=\lambda$ implies $\nu=\lambda$. This contradiction proves
+\eqref{eq:small}.
+
+For the complementary cutoff the function
+\[
+ \nu\longmapsto
+ \left(1-\chi_\delta(\push P\nu)\right)\frac1d\sum_{i<d}\nu(e_{hp^i})
+\]
+is continuous with compact support off Haar. Its $\Pi_N$ integral
+tends to its $\Pi$ integral, which tends to $\rho(e_h)$ as
+$\delta\downarrow0$, by Lemma~\ref{lem:bary}, invariance and
+dominated convergence. Since $\mu(F_d)=\mu(e_h)$, \eqref{eq:small}
+and then $d\to\infty$ give
+\begin{equation}\label{eq:character}
+ \frac{\mu(e_h)}t\longrightarrow\rho(e_h)\qquad (h\ne0).
+\end{equation}
+The subsequence was chosen by the empirical measures alone. The
+same $\rho$ works for every fixed frequency.
+
+\section{Tangent classification and finite-resolution consequences}
+
+We first record the compactness fact needed when normalized deficits
+are bounded away from zero. Suppose $r_j\to\infty$ and
+$\mu_j\to\omega$ weakly in $\I$. Then
+\begin{equation}\label{eq:ordinary}
+ \limsup_j\frac{H_{r_j}(\mu_j)}{\log r_j}
+ \le h_p(\omega)/\log p=:w,\qquad \omega\ge w\lambda .
+\end{equation}
+Indeed replace $r_j$ by a comparable power of $p$, then split into
+blocks of fixed length $m$. An endpoint of a $p^m$-grid is allowed
+either neighboring label under a weak limit. More precisely, in a
+subsequential joint limit of the point and its label, that label is
+one of at most two determined by the cell of the point. Thus the
+limiting block entropy is at most $H_{p^m}(\omega)+\log2$. Divide by
+$m\log p$ and let $m\to\infty$. The second assertion is the
+Rudolph--Johnson theorem.
+
+\begin{proof}[Proof of \eqref{eq:lower} and Corollary~\ref{cor:rates}]
+Apply the character conclusion \eqref{eq:character} with $t_j=a_j$
+along any subsequence with a finite limiting ratio in
+\eqref{eq:lower}. A further subsequence has a limiting phase and a
+measure $\rho$ of mass at most that ratio. Its first coefficient has
+modulus $1$, so the ratio is at least $1$.
+
+If \eqref{eq:one} fails for $k=1$ and $0<\gamma<1$, take a sequence
+with unbounded excess. Thus $a_j\log r_j\to\infty$ after passage to
+a subsequence. If $a_j\to0$ we contradict \eqref{eq:lower}.
+If $a_j\to a_*>0$ we contradict \eqref{eq:ordinary}, since
+$a_*=|\omega(e_1)|\le1-w$. For general $k$ use
+\begin{equation}\label{eq:finite-cover}
+ H_r(\mu)\le H_r(\push k\mu)+\log k+\log 2
+\end{equation}
+by specifying the branch and then one of at most two original grid
+cells. For \eqref{eq:two} take the better of \eqref{eq:one} and the
+bound with coefficient $(1+\gamma)(1-a)$ in \cite{returns}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:tangents}]
+Taking $\gamma=1/2$ in \eqref{eq:one} gives under \eqref{eq:scales}
+\[
+ \frac{|\mu_j(e_h)|}{t_j}
+ \le \frac{2(D_{r_j}(\mu_j)+\log|h|+C_{1/2})}{t_j\log r_j}
+ \le C(1+\log(1+|h|))\qquad(h\ne0).
+\]
+Thus \eqref{eq:character} extends to $\W$ by absolute summation and
+uniformly to its compact subsets by a finite net. This proves the
+direct assertion.
+
+For the converse let $m=\mass\rho$. For a sequence of integers
+$u_j\to\infty$ coprime to $pb$ with $\log u_j=o(\log r_j)$, let
+$\eta_j$ be the uniform law on the $u_j$-division points. Such
+integers may be taken congruent to $1$ modulo $pb$. For all
+sufficiently large $j$ put
+\[
+ \mu_j=(1-Lt_j)\lambda+t_j\rho+t_j(L-m)\eta_j .
+\]
+These laws belong to $\I$ and give \eqref{eq:tangent} even on
+continuous tests, since $\eta_j\to\lambda$. If $m>0$ then
+$H_{r_j}(\rho/m)=o(\log r_j)$ by the Rudolph--Johnson theorem
+and grid comparison. Also $H_{r_j}(\eta_j)\le\log u_j$.
+The entropy of the mixture is between the weighted sum of the
+component entropies and that sum plus $\log 3$. Since
+$t_j\log r_j\to\infty$, this proves \eqref{eq:scales}. Zero-weight
+components may simply be omitted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tests}]
+Suppose \eqref{eq:smooth} fails and take a sequence with excess
+tending to infinity. Pass to a subsequence with $f_j\to f$ in $\W$
+and $\mu_j\to\omega$ weakly. Write $t_j=\mu_j(f_j)-\lambda(f_j)$.
+Then eventually $t_j>0$ and $t_j\log r_j\to\infty$.
+If the normalized deficits have a positive limit, then
+\eqref{eq:ordinary} gives
+\[
+ \omega(f)-\lambda(f)\le(1-w)B(f)
+ \le B(f)\lim_j D_{r_j}(\mu_j)/\log r_j ,
+\]
+a contradiction since $B$ is continuous. In the remaining case
+of normalized deficits tending to zero, \eqref{eq:ordinary} gives
+$\omega=\lambda$ and $t_j\to0$. We may assume the ratio in
+\eqref{eq:scales} tends to $L\le1/(B(f)+\gamma)$.
+Theorem~\ref{thm:tangents} implies
+\[
+ 1=\rho(f)-\mass\rho\,\lambda(f)\le L B(f)<1 ,
+\]
+again a contradiction. For $f(x)=\Re(\overline{\zeta}e_1(x))$ with
+$|\zeta|=1$, equality $B(f)=1$ requires an invariant point mass
+where $e_1(x)=\zeta$. On the stated closed set of phases, compactness
+therefore gives $\sup B(f)<1$.
+\end{proof}
+
+\section{Rigidity at equality}\label{sec:equality}
+
+We prove \eqref{eq:rare}. In the setting of equality in
+Theorem~\ref{thm:rare}, take $t=a=|\mu(e_1)|$, so $L=1$.
+Pass to any subsequence on which the rare laws have a vague limit.
+By \eqref{eq:character}, $\rho(e_1)=e_1(z)$ and $\mass\rho\le1$.
+Hence $\rho=\delta_z$, so $pz=bz=z$ and, by \eqref{eq:adjust},
+$qz=z$ as well.
+
+Return to a layer of $\Pi$ with positive mass, with $Q,\omega,w$
+as in Lemma~\ref{lem:bary}. Each positive singular contribution is
+supported at $z$, so $\omega=w\lambda+(1-w)\delta_z$. It follows that
+$\Pi$ is concentrated on
+\[
+ \nu_u=(1-u)\lambda+u\delta_z,\qquad 0<u\le1.
+\]
+Indeed for a continuous $f$ the $T_q$ averages converge in
+$L^1(\omega)$ to $\lambda(f)+\one_{\{z\}}(f(z)-\lambda(f))$,
+by ergodicity on Haar and the fixed point identity. Integrate the
+absolute error first against $\nu$, then against $Q$. The
+$T_q$-invariance of $\nu$ gives
+$\nu(f)=(1-\nu\{z\})\lambda(f)+\nu\{z\}f(z)$ almost surely. Take a
+countable dense set of $f$. Since $I(\nu_u)=u$, we obtain
+\begin{equation}\label{eq:mixed}
+ \int u\dd\Pi=1.
+\end{equation}
+We identify $\Pi$ with its law on $(0,1]$ when using the parameter
+$u$. To rule out $0<u<1$ it remains to prove $\Pi((0,1])\le1$.
+
+\subsection{The cost of one label}
+
+Use the same $n=\lfloor\tau'N\rfloor$ as before, now with a single
+$p$-digit. Write $y=px$, $B=\lfloor p^n y\rfloor$, $y_B=B p^{-n}$,
+$R=\lfloor px\rfloor$ and $\pi_B=\law(R\mid B)$. At this smaller
+resolution \eqref{eq:lower} and convexity give
+$\kappa_n=(1+o(1))an\log p$, since $an\to\infty$. Consequently
+\begin{equation}\label{eq:price}
+ \E\kl(\pi_B\Vert u_p)=\kappa_{n+1}-\kappa_n
+ \le\frac{\kappa_N-\kappa_n}{N-n}\le(1+o(1))a\log p .
+\end{equation}
+
+Factor $p=p_0p_1$, where $p_0>1$ is the largest divisor coprime
+to $q$. Fix $0<\eta<1/4$. Choose a Lipschitz function $f$ with
+$0\le f\le1$, equal to one in a neighborhood of $z$ and with
+$\lambda(f)<\eta/8$. Set
+\[
+ E=\{\nu_{y_B}(f)>\eta\}.
+\]
+The error in replacing $y_B$ by $y$ is $o(1)$ in this test.
+Since $y$ has law $\mu$, vague convergence gives
+\begin{equation}\label{eq:Emass}
+ \Prob(E)=O_\eta(a),\qquad
+ \liminf \Prob(E)/a\ge\Pi\{u>\eta\}.
+\end{equation}
+For every open neighborhood $V$ of the compact segment
+$\{\nu_u:\eta/2\le u\le1\}$ we have
+\begin{equation}\label{eq:good}
+ \Prob(E,\ \nu_x\notin V)=o(a).
+\end{equation}
+In fact the closed condition $\nu(f\circ T_p)\ge3\eta/4$ is away
+from Haar. On the support of $\Pi$ it implies $u>\eta/2$.
+Intersect with the complement of $V$ and apply the compact-set
+upper bound for vague convergence.
+
+We claim that, given $B$, at most $p_1$ labels are possible with
+$\nu_x$ in a suitable $V$. Choose a small open arc $U_0$ of radius
+$r_0$ about $z$ and let $U_1$ be the union of the closed arcs of
+radius $2r_0$ about $z+j/p$ for $1\le j<p$. Take $r_0$ so small
+that $z\notin U_1$ and $\lambda(U_1)<\eta/8$. We can use
+\[
+ V=\{\nu:\nu(U_0)>\eta/3,\ \nu(U_1)<\eta/4\}.
+\]
+For a common value of $B$, two branch points $x,x'$ differ by
+$(R-R')/p+O(p^{-n})$. If $R\not\equiv R'\pmod{p_0}$, then
+$q^j(R-R')/p$ is a nonzero $p$-division point at every $j$.
+The error $O(q^J p^{-n})$ is negligible. Every visit to $U_0$
+by the first orbit forces a visit to $U_1$ by the second.
+The two empirical measures cannot both belong to $V$.
+Thus the admissible labels lie in one residue class modulo $p_0$,
+which proves the claim. By \eqref{eq:good} this list has error
+probability $o(a)$ on $E$, without conditioning the probability
+on $E$.
+
+If $p_1=1$, this is already a single label. The next step recovers
+the additional price $\log p_1$ in the presence of common factors.
+
+\subsection{Visits close to the fixed point}
+
+Write $U_\delta$ for the open arc of radius $\delta$ about $z$.
+Shrink $\delta$ so that $f(px)=1$ on $U_\delta$,
+$\lambda(U_\delta)<\eta$, and $4\delta<1/(2p)$.
+Consider the $B$-measurable subevent
+\[
+ A=\{E,\ \|y_B-z\|<2p\delta\},
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer.
+For fixed sufficiently small $\delta$,
+\begin{equation}\label{eq:active}
+ \liminf\Prob(A)/a\ge\int (u-2\eta)_+\dd\Pi.
+\end{equation}
+To see this, mark the visits to $U_\delta$ in the first $J$ iterates
+of $x$ under $T_q$. Except for the last $\lfloor2\eta J\rfloor$
+visits, every marked time $s$ has more than $2\eta J$ marked times
+remaining in the old window, including itself. The new window of
+length $J$ starting at $q^s x$ contains all these times. Hence its
+$p$-image has empirical $f$-average exceeding $2\eta$, and after
+the grid replacement it still exceeds $\eta$. The present point
+at that time ensures the other condition in $A$. Averaging by
+stationarity yields
+\[
+ \Prob(A)\ge\E_\mu(\nu_x(U_\delta)-2\eta)_+ .
+\]
+The integrand as a function of $\nu_x$ is lower semicontinuous and
+vanishes near Haar, by the closed arc bound. Vague convergence
+gives \eqref{eq:active}.
+
+On $A$ choose the label whose branch over $y_B$ is closest to $z$.
+It is unique for small $\delta$. An error places $x$ in the union
+$W_\delta$ of closed arcs of radius $4\delta$ about $z+j/p$,
+$1\le j<p$. We need the estimate
+\begin{equation}\label{eq:wrong}
+ \limsup_N\Prob(E,\ x\in W_\delta)/a\le C_\eta\delta .
+\end{equation}
+For $0\le s<\eta J/4$, the condition $E$ at $q^s x$ implies
+$\nu_x(f\circ T_p)\ge\eta/2$, by overlap of the windows and the
+vanishing grid error. Average over these shifts by stationarity.
+After division by $a$ the result is bounded by
+\[
+ \frac{5}{\eta}\int
+ \one_{\{\nu(f\circ T_p)\ge\eta/2\}}\,\nu(W_\delta)\dd\Pi_N
+\]
+for large $N$. The integrand is upper semicontinuous and supported
+on a compact set missing Haar. There $\Pi$ has finite mass, and
+$\nu_u(W_\delta)=(1-u)\lambda(W_\delta)\le8p\delta$. This proves
+\eqref{eq:wrong}. The averaging step avoids making any assumption
+about the location of visits inside a segment with a given empirical
+measure.
+
+\subsection{Paying for the two kinds of labels}
+
+For a list of size at most $m$ among $p$ labels, let $e$ be its
+error probability under a distribution $\pi$. For any $0<s<1$,
+\begin{equation}\label{eq:list}
+ \kl(\pi\Vert u_p)\ge
+ \log(p/m)-s-e\log(p/(ms)).
+\end{equation}
+Give each listed label weight $1/m$ and each other label weight
+$s/p$. The sum of the weights is at most $1+s$. For weights $v>0$
+use $x\log x\ge x\log v+x-v$ and sum. This proves \eqref{eq:list}
+even for an empty list.
+
+Use $m=p_1$ on $E\setminus A$ and $m=1$ on $A$. From
+\eqref{eq:price}--\eqref{eq:wrong}, first take $N\to\infty$ and
+then $\delta\downarrow0$ while $s,\eta$ are fixed. The total
+contribution of the error term divided by $a$ vanishes.
+The loss involving $s$ is $O_\eta(s)$. Letting $s\downarrow0$
+gives
+\[
+ \log p\ge (\log p_0)\Pi\{u>\eta\}
+          +(\log p_1)\int (u-2\eta)_+\dd\Pi .
+\]
+Let $\eta\downarrow0$. By \eqref{eq:mixed}, the last integral tends
+to one. Since $\log p_0>0$, the total mass of $\Pi$ is at most one.
+Thus $\Pi=\delta_{\delta_z}$ on the original space. All subsequential
+vague limits agree, which proves Theorem~\ref{thm:rare}.
+
+\section{Verification scope}
+
+The arguments above are independent of numerical experiments.
+The accompanying Lean files under \texttt{formal/EntropyTangents}
+verify finite ingredients, including arithmetic separation, complex
+orthogonality, the entropy estimates for a digit and an inverse
+fiber, the sum of squared norms in residue classes, and the counting
+and label bounds used at equality. They also verify the deduction of a
+unit point mass from the truncated price inequality and first moment.
+The compactness argument,
+Rudolph--Johnson input, empirical limits and identification of the
+singular part are on paper. The reader file
+\texttt{Statement.lean} lists the formal interfaces. The independent
+finite tests in \texttt{tools/check\_entropy\_tangents.py} include
+bases with common prime factors.
+
+\begin{thebibliography}{99}
+
+\bibitem{returns}
+AxelHu, with Codex.
+\emph{Fast returns force rational atoms for circle multipliers}.
+Preprint \#224, 2026.
+\href{../return-entropy/paper.pdf}{Repository copy}.
+
+\bibitem{blmv}
+J.~Bourgain, E.~Lindenstrauss, P.~Michel and A.~Venkatesh.
+\href{https://math.huji.ac.il/~elon/Publications/Effective_Furst.pdf}
+{Some effective results for $\times a\times b$}.
+\emph{Ergodic Theory Dynam. Systems} \textbf{29} (2009), 1705--1722.
+
+\bibitem{bj}
+P.~Burton and K.~Juschenko.
+\emph{Rudolph-Johnson without dynamics: endomorphic rigidity on the circle}.
+\href{https://arxiv.org/abs/2610.07317v1}{arXiv:2610.07317v1}, 2026.
+
+\bibitem{bjreturn}
+P.~Burton and K.~Juschenko.
+\emph{Entropic rates from eigenfunction structure for $\times2\times3$}.
+\href{https://arxiv.org/abs/2610.04745v1}{arXiv:2610.04745v1}, 2026.
+
+\bibitem{johnson}
+A.~S.~A.~Johnson.
+Measures on the circle invariant under multiplication by a nonlacunary
+subsemigroup of the integers.
+\emph{Israel J. Math.} \textbf{77} (1992), 211--240.
+
+\bibitem{rudolph}
+D.~J.~Rudolph.
+\href{https://doi.org/10.1017/S0143385700005629}
+{$\times2$ and $\times3$ invariant measures and entropy}.
+\emph{Ergodic Theory Dynam. Systems} \textbf{10} (1990), 395--406.
+\end{thebibliography}
+
+\end{document}
