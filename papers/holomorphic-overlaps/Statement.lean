@@ -1,15 +1,19 @@
 import HolomorphicOverlaps
 
 /-!
-# Plane motions for Preprint 254, Section 5
+# Plane motions and probabilities of finite return histories for Preprint 254
 
-The chart and two asymptotic profiles are input. Read `Chart.stage`
-for the passage to quadratic fields. Given compact trajectories
-for such a field, `Stage.read_flow` realizes its time map up to any
-positive tolerance with actual comparison words, including legality
-of both readings. The proofs of the profile estimates from arbitrarily
-close words, the geometric disk construction, entropy estimates and
-dimension theorems are outside this formalization.
+The last two statements construct the linearization and comparison
+words, and bound the probability of a finite return. The original
+system is assumed to have a nonreal multiplier, no simultaneous
+affine coordinate and arbitrarily close products.
+
+The bound takes the finite transitions and their independence and
+recovery rules as input. At marked steps it requires the identities
+for the original maps and quantitative bounds on displacement and
+on diameters within a label. The analytic and graph arguments now
+exclude the obstruction internally. Passage to the required family
+of histories and the dimension formula are proved in the paper.
 -/
 
 #check HolomorphicOverlaps.Chart.bend
@@ -26,3 +30,21 @@ dimension theorems are outside this formalization.
 #check HolomorphicOverlaps.Reach.comp
 #check HolomorphicOverlaps.Stage.flow
 #check HolomorphicOverlaps.Stage.read_flow
+#check HolomorphicOverlaps.Chart.of_gap
+#check HolomorphicOverlaps.Chart.of_failure
+#check HolomorphicOverlaps.Regular.linearize
+#check HolomorphicOverlaps.DomainSystem.from_gap
+#check HolomorphicOverlaps.DomainSystem.from_failure
+#check HolomorphicOverlaps.DomainSystem.prescribed
+#check HolomorphicOverlaps.Packet.DiskAction.constants
+#check HolomorphicOverlaps.Packet.Control.obstructed
+#check HolomorphicOverlaps.Packet.Constants.return_bound
+#check HolomorphicOverlaps.OriginalDisks.calibrated
+#check HolomorphicOverlaps.Packet.Calibration.history_bound
+#check HolomorphicOverlaps.Buffered.interpolate
+#check HolomorphicOverlaps.Propagation.compact_reach
+#check HolomorphicOverlaps.Power.obstruction
+#check HolomorphicOverlaps.Packet.Calibration.rate
+#check HolomorphicOverlaps.OriginalDisks.returns
+#check HolomorphicOverlaps.DomainSystem.returns_of_gap
+#check HolomorphicOverlaps.DomainSystem.returns_of_failure

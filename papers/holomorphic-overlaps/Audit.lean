@@ -31,7 +31,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless modules == 19 do throwError "unexpected count {modules}"
+  unless modules == 115 do throwError "unexpected count {modules}"
   logInfo m!"AXIOM_AUDIT_PASS {modules} modules / {declarations} declarations / {proofs} proof constants"
   logInfo m!"Dependencies {audit.axioms}"
 
@@ -49,3 +49,21 @@ run_cmd do
 #print axioms HolomorphicOverlaps.Reach.comp
 #print axioms HolomorphicOverlaps.Stage.flow
 #print axioms HolomorphicOverlaps.Stage.read_flow
+#print axioms HolomorphicOverlaps.Chart.of_gap
+#print axioms HolomorphicOverlaps.Chart.of_failure
+#print axioms HolomorphicOverlaps.Regular.linearize
+#print axioms HolomorphicOverlaps.DomainSystem.from_gap
+#print axioms HolomorphicOverlaps.DomainSystem.from_failure
+#print axioms HolomorphicOverlaps.DomainSystem.prescribed
+#print axioms HolomorphicOverlaps.Packet.DiskAction.constants
+#print axioms HolomorphicOverlaps.Packet.Control.obstructed
+#print axioms HolomorphicOverlaps.Packet.Constants.return_bound
+#print axioms HolomorphicOverlaps.OriginalDisks.calibrated
+#print axioms HolomorphicOverlaps.Packet.Calibration.history_bound
+#print axioms HolomorphicOverlaps.Buffered.interpolate
+#print axioms HolomorphicOverlaps.Propagation.compact_reach
+#print axioms HolomorphicOverlaps.Power.obstruction
+#print axioms HolomorphicOverlaps.Packet.Calibration.rate
+#print axioms HolomorphicOverlaps.OriginalDisks.returns
+#print axioms HolomorphicOverlaps.DomainSystem.returns_of_gap
+#print axioms HolomorphicOverlaps.DomainSystem.returns_of_failure

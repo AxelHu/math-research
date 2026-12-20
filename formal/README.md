@@ -105,6 +105,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [248](../papers/early-saturation/) | [`EarlySaturation`](EarlySaturation.lean) | [5 modules](EarlySaturation/) | — | — |
 | [250](../papers/delayed-fibres/) | [`DelayedFibres`](DelayedFibres.lean) | [9 modules](DelayedFibres/) | — | — |
 | [252](../papers/real-multipliers/) | [`RealMultipliers`](RealMultipliers.lean) | [88 modules](RealMultipliers/) | — | — |
-| [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [18 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean) | [252](../papers/real-multipliers/) |
+| [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [114 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |
 | [256](../papers/holomorphic-pressure/) | [`ProjectiveMultipliers`](ProjectiveMultipliers.lean) | [15 modules](ProjectiveMultipliers/) | — | — |
 | [258](../papers/two-strips/) | [`TwoStrips`](TwoStrips.lean) | [34 modules](TwoStrips/) | — | — |

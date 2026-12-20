@@ -32,7 +32,7 @@
 \newcommand{\dd}{\,\mathrm d}
 \title{\vspace{-9mm}Exact overlaps for holomorphic iterated function systems}
 \author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
-\date{December 2026 \qquad\textnormal{Preprint \#254}}
+\date{December 2026 \qquad\textnormal{Preprint \#254, revision 2}}
 \begin{document}
 \maketitle\vspace{-6mm}
 \begin{abstract}
@@ -127,8 +127,10 @@ estimate in a tree of tests. Second, very close products in one
 nonreal linearizing coordinate supply all complex quadratic vector
 fields by real linear combinations and limits. Their flows suffice
 to move four disks, including for nonlinear fractional linear systems.
-For the subsequent estimate we use the two-loop lemma and finite graph
-argument of \cite{Line}. A random translation of the observation grids
+For the subsequent estimate we use a dense subgraph and holomorphic
+interpolation. This argument, developed during formalization, gives
+a bound independent of the number of states. It replaces a short-loop
+argument based on \cite{Line}. A random translation of the observation grids
 avoids any assumption on masses near their boundary lines.
 
 \subsection*{Reduction and distortion}
@@ -1400,43 +1402,100 @@ domain $O$ on which the generators and $h$ are univalent with room
 to enlarge, and the generators map $\overline O$ into $\Omega$.
 Use $h$ for the disk estimates.
 
-We recall the two graph facts from \cite[Theorem~7.1 and Lemma~8.1]{Line}.
-Consider partial injections for the labels $a,b$ on a finite vertex set,
-including the inverse edges with inverse labels. In counting edges
-use one unoriented edge per inverse pair, retaining loops and
-parallel edges.
-\begin{itemize}
-\item For a probability law $\nu$ on $N$ vertices, suppose that for
-each partial injection $F$ the matched mass
+\begin{lem}\label{l:dense-comparisons}
+Let the two partial injections labelled $a,b$ on a finite vertex set
+be accompanied by their inverse arrows with inverse labels.
+Suppose a probability law $\nu$ gives each positive label $F$
+matched mass
 \[
-                  \sum_{x\in\operatorname{dom}F}
-                          \min(\nu(x),\nu(Fx))
+            \sum_{x\in\operatorname{dom}F}\min\{\nu(x),\nu(Fx)\}
+                         \ge 9/10 .
 \]
-is at least $9/10$. There is a connected subgraph of rank at least
-two with $O(\log(2N))$ edges. Indeed integrating the induced graphs
-on the superlevel sets of $\nu$ gives one with more than $3/2$ edges
-per vertex. A ball of radius $O(\log(2N))$ has more edges than vertices:
-otherwise take a ball whose next enlargement grows by a factor at most
-$3/2$, delete the smaller ball and all incident edges and repeat.
-The strict density inequality persists, an impossibility. In the
-resulting ball take two edges outside a breadth-first tree and
-the paths in that tree from their endpoints to the center.
-\item At each vertex let $R_x$ be holomorphic on a fixed connected
-domain containing the disks, uniformly sufficiently close to the
-identity there. Suppose every arrow $x\xrightarrow{u} y$ satisfies
+Use the disks and maps $g_s$ of Theorem~\ref{t:cmp-disks}.
+At each incident vertex $x$ let $R_x$ be holomorphic on a fixed
+connected open set containing the enlarged disks, with displacement
+uniformly smaller than their enlargement margin and at most one
+on that open set.
+For every arrow $x\xrightarrow{s}y$, including the reverse arrows,
+suppose
 \begin{equation}\label{eq:edge}
-       R_y g_u=g_u R_x+O(\eps)
+        \|R_y\circ g_s-g_s\circ R_x\|\le\eps
 \end{equation}
-on the three allowed disks, including the corresponding requirement
-for the reverse. On a connected subgraph of rank at least two with
-$L$ edges, each $R_x$ is within $C2^{C L}\eps^\kappa$ of the identity
-on any fixed compact subset of the domain. Indeed a spanning tree
-and two further edges give noncommuting reduced loops of length
-$O(L)$ at the vertex, by local injectivity of the labeling. This is
-the complex disk estimate of \cite[Theorem~7.1]{Line}, which explicitly
-allows any fixed target compactum. We use it on $h(O)$ with target
-$h(I)$.
-\end{itemize}
+on the three allowed disks. Then for each fixed compact target $J$
+in the domain there is an incident vertex $x$ with
+\[
+                       \|R_x-\mathrm{id}\|_J\le C\eps^\kappa .
+\]
+Here $C,\kappa>0$ depend only on the fixed geometry and $J$.
+In particular there is no loss depending on the size of the graph.
+\end{lem}
+
+\begin{proof}
+Count one edge per inverse pair, retaining loops and parallel edges.
+Integrating the induced edge and vertex counts on
+$\{x:\nu(x)\ge t\}$ over $t>0$ gives respectively at least $9/5$
+and exactly one. Take a smallest vertex set whose induced graph
+has more than $3/2$ edges per vertex. Its minimum degree is at
+least two, counting a loop twice. Every edge has an endpoint of
+degree at least three. Indeed, deleting two distinct adjacent
+vertices of degree two loses at most three edges, and deleting
+a degree-two vertex carrying a loop loses only one.
+
+Use oriented edges as arrival states. A predecessor must end at the
+current origin and may not be the reverse edge. Each state has a
+predecessor and a successor, and either it or an immediate predecessor
+has two predecessors with distinct labels. For the last assertion,
+use the degree property and uniqueness of each incoming label.
+Write $D_i$ for the original disk of the arrival label of $i$ and
+$f_i=R_{\mathrm{end}(i)}-\mathrm{id}$. Fix $0<\lambda<\rho<1$
+with $\lambda\le1/2$, where $\rho$ is a Lipschitz upper bound
+within each enlarged allowed disk and $\lambda$ a lower bound
+on their union. If $i$ precedes $j$ and $G$ denotes the map of $j$,
+then $G(D_i)\subset D_j$ and for $z\in D_i$
+\[
+  \lambda |f_i(z)|-\eps \le |f_j(Gz)|\le \rho|f_i(z)|+\eps .
+\]
+
+Suppose first $\eps>0$. In every $D_i$ there is a point with
+$|f_i|\le b=2\eps/(1-\rho)$, by following a sufficiently long
+backward chain and pushing any initial point forward.
+This property of a point persists under forward steps.
+Let $\gamma>0$ be a lower bound on distances between distinct disks.
+For each $q\ge1$ every state has $q$ such points separated by
+$\gamma\lambda^{2(q-1)}$. Indeed, to pass from $q$ to $q+1$ at a
+branch, take $q$ points from one predecessor and one point from
+a different predecessor. Their disks are distinct, so the joint
+lower bound applies on pushing them into the arrival disk.
+If necessary perform this construction one step earlier.
+
+Fix $q$ so that $\rho^q\le\lambda/2$. Starting in any arrival disk,
+push these $q$ points and any further point $z$ forward along the
+same $k$ successors. In the last disk the nodes $z_i$ are separated
+by $s=\gamma\lambda^{2(q-1)+k}$, their distances from the image
+$z'$ of $z$ are at most $d=A\rho^k$ for a fixed $A$, and the last
+displacement $f$ is bounded by $b$ at all the nodes.
+Write $F_0=f$ and
+\[
+       F_j(w)=\frac{F_{j-1}(w)-F_{j-1}(z_j)}{w-z_j}
+\]
+with the removable values filled in. If the radial margin is $r>0$,
+the maximum principle on the enlarged disk gives
+$\|F_j\|\le(2/r)^j$. The remaining node values are bounded by
+$(2/s)^j b$. Expanding back at $z'$ yields
+\[
+ |f(z')| \le q(1+2d/s)^q b+(2d/r)^q
+            \le C\bigl(\lambda^{-qk}\eps+\rho^{qk}\bigr).
+\]
+The lower estimate along the same path gives
+$\lambda^k|f_i(z)|\le |f(z')|+2\eps$.
+Thus if $\eps\le(\lambda^{q+1}/2)^k$, the entire original arrival
+disk has displacement at most $C2^{-k}$. Choosing the largest such
+$k$ for $0<\eps\le1$ gives a fixed power of $\eps$.
+Propagation by finitely many three-circle estimates on the connected
+domain gives the asserted bound on $J$, uniformly over the four
+possible disks. Larger errors follow from boundedness, and zero
+error follows by letting $k$ tend to infinity.
+\end{proof}
 
 Read two strings from the outermost end in steps, using at each step
 either a prescribed pair $A,A'$ of equal positive length, or a common
@@ -1546,9 +1605,12 @@ the reverse arrows. Composition along the fixed lists yields
 \eqref{eq:edge} in both directions with
 $\eps=2^{-c_3 D_{s_{j-1}}}$.
 
-The two graph facts give a representative of displacement on $h(I)$
-at most $C 2^{C(m+1)}2^{-c_3\kappa D_{s_{j-1}}}$, since the graph has
-at most $M_0^m$ vertices. This contradicts \eqref{eq:return-lower}
+Apply Lemma~\ref{l:dense-comparisons} on $h(O)$ with target $h(I)$.
+Conjugation by $h$ changes displacements by bounded factors because
+$h$ is univalent on a neighborhood of $\overline O$ and the states
+are uniformly near the identity on $O$. Some representative
+therefore has displacement at most $C2^{-c_3\kappa D_{s_{j-1}}}$
+on $I$. This contradicts \eqref{eq:return-lower}
 for sufficiently small $\eta$ and sufficiently large $E/(m+1)$.
 All geometric choices precede these two constants and $B$.
 Thus \eqref{eq:step} costs a fixed positive amount at each specified
@@ -2001,11 +2063,11 @@ where $K$ lies on the line. This proves Theorem~\ref{t:curve}.
 \raggedright
 \bibitem{Line}
 AxelHu, with Codex.
-\href{https://github.com/AxelHu/math-research/tree/1f558fbbb53fe3ef6f3bcfa1962f60a20028d862/papers/analytic-overlaps}{\emph{Exact overlaps for real analytic contractions on the line}}.
+\href{https://github.com/AxelHu/math-research/tree/8f386c3c4323cec3d667324c1d6bca0a91d73084/papers/analytic-overlaps}{\emph{Exact overlaps for real analytic contractions on the line}}.
 Preprint \#223, December 2026.
 \bibitem{RM}
 AxelHu, with Codex.
-\href{https://github.com/AxelHu/math-research/tree/main/papers/real-multipliers}{\emph{Real multipliers and changes of word order in holomorphic iterated function systems}}.
+\href{https://github.com/AxelHu/math-research/tree/8aec6ea4e549683a7d3eaa16a05e1ac1a4b2db99/papers/real-multipliers}{\emph{Real multipliers and changes of word order in holomorphic iterated function systems}}.
 Preprint \#252, December 2026.
 \bibitem{DP}
 AxelHu, with Codex.

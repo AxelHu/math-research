@@ -11,15 +11,19 @@ Consider finitely many univalent holomorphic maps taking a plane domain compactl
 
 The measure formulas allow arbitrary exact relations. For the classification of the remaining systems see [Real multipliers and changes of word order](../real-multipliers/). Simultaneous homotheties whose attractor spans the plane can require projection terms. The proof uses [the real analytic comparison method](../analytic-overlaps/) and the information estimates of [Distinct products on the line](../distinct-pressure/). The test in Section 2 uses finitely many prefixes and two neighboring powers of a linearized word.
 
+## Comparison words and finite returns
+
+Revision 2 replaces the two short loops in Section 6 by interpolation at separated points. A smallest sufficiently dense induced subgraph has no adjacent vertices of degree two. Consequently every arrival has a choice of two predecessor labels within at most two backward steps. The resulting displacement estimate has constants independent of the size of the graph.
+
+The [Lean library](../../formal/HolomorphicOverlaps.lean) now starts with the original system on a bounded domain, a univalent extension to a neighborhood of its closure and the stated nonreal, nonaffine and close-product hypotheses. It uses [AnalyticOverlaps](../../formal/AnalyticOverlaps.lean) and the graph arguments of [DistinctPressure](../../formal/DistinctPressure.lean).
+
+- [PlaneExtension](../../formal/HolomorphicOverlaps/PlaneExtension.lean) defines the domain assumptions. The proof constructs the linearizing coordinate, normalized profiles and the four disks needed for comparisons. [PlaneMotion](../../formal/HolomorphicOverlaps/PlaneMotion.lean) constructs the quadratic velocities. [PlaneFlow](../../formal/HolomorphicOverlaps/PlaneFlow.lean) checks the intermediate steps of the comparisons and their reverses.
+- [PlaneDense](../../formal/HolomorphicOverlaps/PlaneDense.lean), [PlaneInterpolate](../../formal/HolomorphicOverlaps/PlaneInterpolate.lean) and [PlaneReach](../../formal/HolomorphicOverlaps/PlaneReach.lean) treat branching, interpolation and continuation. The obstruction applies to a finite family of actual states.
+- [PlaneSystemLaw](../../formal/HolomorphicOverlaps/PlaneSystemLaw.lean) gives `DomainSystem.returns_of_failure` and `DomainSystem.returns_of_gap`. Their conclusion [ReturnFamily](../../formal/HolomorphicOverlaps/PlaneFamilies.lean) bounds the probability of success by an exponential in minus the number of marked steps. The constants work over all finite histories for a given sufficiently long coding and a positive lower bound on symbol probabilities.
+
+The return estimate requires the cuts, finite transitions with the specified independence and recovery properties, endpoint labels and the state identities. At a marked step it requires the within-class bounds on the domain, near-identity control and a displacement witness on the compact test set. The paper constructs these histories from the random words. The entropy argument across scales and the dimension theorems are paper proofs.
+
 ## Verification
-
-The dimension theorems are proved in the paper. Lean verifies part of the comparison construction in Section 5, using [AnalyticOverlaps](../../formal/AnalyticOverlaps.lean).
-
-- `Chart` specifies the univalent maps in a linearizing coordinate, a word with a nonreal multiplier, a letter moving zero and a nonaffine letter. `Profiles` records the normalized slopes and differences on an open neighborhood. These are inputs.
-- [PlaneProfiles](../../formal/HolomorphicOverlaps/PlaneProfiles.lean) and [PlaneMotion](../../formal/HolomorphicOverlaps/PlaneMotion.lean) handle the passage to motions. `Chart.quadratics` obtains arbitrary complex quadratic fields by real linear combinations and limits.
-- [PlaneFlow](../../formal/HolomorphicOverlaps/PlaneFlow.lean) gives the flow realization. For a supplied compact family of trajectories, `Stage.read_flow` produces arbitrarily accurate comparison words for all sufficiently large common lengths. It checks every intermediate step of both the forward and reverse readings.
-
-The profile hypotheses from close products, the choice of trajectories, the four-disk geometry, and the entropy and dimension arguments remain paper proofs.
 
 ~~~sh
 lake build HolomorphicOverlaps
