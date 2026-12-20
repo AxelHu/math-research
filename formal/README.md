@@ -102,3 +102,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [244](../papers/variation-tests/) | [`VariationTests`](VariationTests.lean) | [15 modules](VariationTests/) | — | — |
 | [246](../papers/distinct-pressure/) | [`DistinctPressure`](DistinctPressure.lean) | [87 modules](DistinctPressure/) | — | — |
 | [248](../papers/early-saturation/) | [`EarlySaturation`](EarlySaturation.lean) | [5 modules](EarlySaturation/) | — | — |
+| [250](../papers/delayed-fibres/) | [`DelayedFibres`](DelayedFibres.lean) | [9 modules](DelayedFibres/) | — | — |

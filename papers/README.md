@@ -97,6 +97,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 234 | [No single dimension rate window for a three-map self-similar set](no-single-window/) | [PDF](no-single-window/paper.pdf) · [TeX](no-single-window/paper.tex) · [Lean](../formal/NoSingleWindow.lean) |
 | 246 | [Distinct products and the dimension of real analytic attractors](distinct-pressure/) | [PDF](distinct-pressure/paper.pdf) · [TeX](distinct-pressure/paper.tex) · [Lean](../formal/DistinctPressure.lean) |
 | 248 | [Early saturation in a three-map self-similar set](early-saturation/) | [PDF](early-saturation/paper.pdf) · [TeX](early-saturation/paper.tex) · [Lean](../formal/EarlySaturation.lean) |
+| 250 | [A power saving for the entropy of delayed binary fibres](delayed-fibres/) | [PDF](delayed-fibres/paper.pdf) · [TeX](delayed-fibres/paper.tex) · [Lean](../formal/DelayedFibres.lean) |
 
 ## Probability and dynamics
 
