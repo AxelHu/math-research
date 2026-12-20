@@ -1,0 +1,868 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sparse Fourier returns and block entropy for two and three},
+ pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\en}{\mathcal E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tg}{\mathcal G}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\wh}{\widehat}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\event}{\mathcal E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Zp}{\Z_{\ge 0}}
+\title{\vspace{-8mm}Sparse Fourier returns and block entropy\\for two and three}
+\author{AxelHu, with Codex\thanks{Codex contributed to the arguments,
+writing, finite checks and Lean verification.}}
+\date{20 December 2026\qquad \textnormal{Preprint \#268}}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+Let $\mu$ be a circle probability invariant under multiplication by
+$2$ and $3$, with a nonzero nonatomic part. Write $H(n)$ for the
+entropy of its first $n$ binary digits. Along integers $k$ supported
+on any fixed finite set of primes greater than $3$, we prove
+\[
+ t=-\log(1-|\wh\mu(k)|)\longrightarrow\infty
+ \quad\Longrightarrow\quad
+ t=o\big(H(\ce{\log_2(4k)})\big).
+\]
+There is no restriction on the gaps. For general $k$ coprime to $6$,
+if this bound fails, then along a subsequence the nearest grid
+points approximate the ergodic components by complete finite
+orbits of subpower size. The proof
+uses two resolutions on a common square of observations, together
+with a concentration estimate from Preprint~\#224. We give separate
+pointwise and finite versions allowing the sample to choose its own
+denominator. A higher difference also gives a bound when only short
+blocks are available.
+\end{abstract}
+
+\section{Sparse returns}
+
+Write $\T=\R/\Z$, $\chi(x)=\exp(2\pi\mathrm i x)$ and
+$\norm{x}=\min_{m\in\Z}|x-m|$. Throughout, $X$ has Borel law $\mu$
+on $\T$, invariant under both $x\mapsto2x$ and $x\mapsto3x$.
+Use natural logarithms, apart from $\log_2$, and put
+\[
+ [x]_L=\fl{L\{x\}},\quad
+ H_L=H([X]_L),\quad H(n)=H_{2^n},\quad
+ \wh\mu(k)=\E\,\chi(kX),\quad D(k)=1-|\wh\mu(k)|.
+\]
+Here $\{x\}\in[0,1)$ and $H$ on a finite random variable denotes
+Shannon entropy. For integers $d\ge1$ coprime to $6$ set
+$G_d=\langle 2,3\rangle\subset(\Z/d\Z)^\times$, with a trivial
+group for $d=1$. For an irrational point the order on $\T$ is
+infinite. For a reduced rational point $a/d$ it is $d$, and its
+orbit has $|G_d|$ points when $(d,6)=1$.
+
+\begin{theorem}[Fourier returns]\label{thm:fourier}
+Assume $\mu(\T\setminus(\Q/\Z))>0$. Consider any sequence of
+positive integers $k$ coprime to $6$ along which
+$t=-\log D(k)\to\infty$. Suppose there are $\eta>0$ and $d_0$
+such that
+\begin{equation}\label{eq:growth}
+ d\mid k,\quad d\ge d_0\qquad\Longrightarrow\qquad |G_d|\ge d^\eta .
+\end{equation}
+For any integer resolutions $L=L_k\ge4k$,
+\begin{equation}\label{eq:endpoint}
+ H_L/t\longrightarrow\infty .
+\end{equation}
+In particular the conclusion holds on any fixed finite prime
+support above $3$.
+\end{theorem}
+
+A positive nonatomic part is equivalent here to positive mass
+on the irrationals. Indeed every atom maps under doubling to atoms
+of at least the same mass, so has finite forward orbit. Choosing
+$L=2^{\ce{\log_2(4k)}}$ gives the estimate in the abstract.
+For $H(n)\ll n^\alpha$ with $0\le\alpha<1$ it gives
+$t=o((\log k)^\alpha)$. For $H(n)\ll\log(2n)$ it gives
+$t=o(\log\log k)$. Even the trivial bound $H(n)\le n\log2$
+shows that $D(k)\le k^{-a}$ for fixed $a>0$ along an unbounded
+sequence satisfying \eqref{eq:growth} forces pure atomicity.
+Factors of $2$ and $3$ can first be removed as $D(2k)=D(3k)=D(k)$.
+
+Condition \eqref{eq:growth} is imposed on the divisors because
+the nearest $k$-grid point can have smaller order than $k$.
+In Section~\ref{sec:structure} we give a necessary condition
+on a subsequence witnessing failure of \eqref{eq:endpoint}, without assuming
+\eqref{eq:growth}. The main finite estimate compares two word
+lengths. It counts all available approximants together and will also
+give a pointwise conclusion.
+
+\section{Rational approximants at two resolutions}\label{sec:finite}
+
+For $T\ge100$ put $M=\fl{\ee^T}$.
+For an integer $L\ge1$, consider reduced fractions $y=a/d$ with
+\begin{equation}\label{eq:grid}
+ (d,6)=1,\qquad 4d\le L,\qquad d\norm{x-y}\le \exp(-5\ee^T).
+\end{equation}
+Two events will be used. In each, it suffices that one such
+fraction exists for the point $x$.
+\begin{align*}
+ E(T,L)&:\quad |G_d|\ge\ee^T,\\
+ E_\eta(T,L,b)&:\quad d\ge 2^b,\qquad |G_d|\ge d^\eta .
+\end{align*}
+The witnesses in these two events can be different.
+Both events are measurable as countable unions.
+
+\begin{theorem}[Adaptive approximation]\label{thm:two}
+For $T\ge100$ and $L\ge1$ one has
+\begin{equation}\label{eq:full}
+ \mu(E(T,L))\le \frac{H_L}{T-\log8}.
+\end{equation}
+If $\eta>0$, $b\ge1$ is an integer, $b\eta\ge16$ and
+$8T<\eta M$, then
+\begin{equation}\label{eq:two}
+ \mu(E_\eta(T,L,b))\le
+ \frac{H_L}{T-\log8}+\frac{64 H(b)}{\eta b}.
+\end{equation}
+\end{theorem}
+
+Write $s_a=2^u3^v$ for $a=(u,v)\in\Zp^2$, and put
+$U=\{0,\ldots,M-1\}^2$, $W=\{0,\ldots,2M-1\}^2$.
+
+\begin{lemma}[Translating a fibre]\label{lem:translate}
+For fixed $y$ of order $d$ coprime to $6$, the number $B$ of
+distinct $s_a y$, $a\in U$, is at least $\min(M,|G_d|)$.
+If a word $C(a)$ determines $s_a y$ on $U$, and $V\subset U$
+contains one representative per distinct point, the map
+\[
+ (a,v)\longmapsto (a+v,C(a)),\qquad a\in U,\quad v\in V
+\]
+is injective. In particular for any word probability $w$ positive
+on the words used,
+\begin{equation}\label{eq:charge}
+ |U|\log(B/4)\le\sum_{a\in U}-\log w(C(a)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+When the side increases by one, the orbit set grows strictly
+unless already closed under both generators. A nonempty closed set
+obtained this way contains the entire orbit, since it contains $y$.
+This proves the claim on $B$ starting with side one.
+If $a+v=a'+v'$ and $C(a)=C(a')$, then $s_a y=s_{a'} y$ and
+$s_a s_v y=s_{a'}s_{v'} y$. Since $s_{a'}$ is a unit modulo $d$,
+we get $s_vy=s_{v'}y$, hence $v=v'$ and $a=a'$.
+Summing weights through the injection gives
+$B\sum_a w(C(a))\le |W|=4|U|$. Convexity of $-\log$ proves
+\eqref{eq:charge}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+For any resolution $D$ let $w_D$ denote the law of $[X]_D$.
+Write $J_D(c)=-\log w_D(c)$ on its support and $0$ elsewhere.
+Every position $[s_a X]_D$ has law $w_D$ by invariance. Outside
+one null set all observed letters have positive weight.
+For $x$ and $y$ as in \eqref{eq:grid}, any $a\in W$ satisfies
+\begin{equation}\label{eq:orbiterr}
+ d\norm{s_a x-s_a y}\le6^{2M}\exp(-5\ee^T)\le\exp(-T/2).
+\end{equation}
+Consequently for any $D\ge4d$ the label $[s_a x]_D$
+determines $s_a y$ on $U$. Two equal labels give grid points
+whose distance, multiplied by $d$, is at most
+$2\exp(-T/2)+d/D<1$.
+
+For a witness to $E(T,L)$ use $C(a)=[s_a x]_L$ and
+$w=w_L$. Since $B\ge M\ge\ee^T/2$, \eqref{eq:charge} gives
+\[
+ |U|(T-\log8)\le\sum_{a\in U}J_L([s_a x]_L).
+\]
+The right side has expectation $|U|H_L$ and is independent of the
+chosen witness. This proves \eqref{eq:full}.
+
+It remains to treat $E_\eta(T,L,b)\setminus E(T,L)$.
+Each of its witnesses has $\eta\log d<T$. Put
+\[
+ n=\ce{\frac{\log(4d)}{b\log2}},\qquad D=(2^b)^n.
+\]
+Then $D\ge4d$ and $nb\le8\log d\le8T/\eta<M$,
+using $2^b\le d$ and $\log2>1/2$. Use the word
+\[
+ C(a)=\big([s_{a+(\ell b,0)}x]_{2^b}\big)_{0\le\ell<n}.
+\]
+Concatenation gives $[s_a x]_D$ exactly, including at the endpoints
+of the half-open cells. The word therefore determines $s_a y$.
+Now $B\ge d^\eta/2$ and $\eta\log d\ge b\eta\log2\ge8$, so
+\[
+ \log(B/4)\ge\eta\log d-\log8\ge \tfrac12\eta\log d
+       \ge nb\eta/16.
+\]
+Use $w=w_{2^b}^{\otimes n}$ in \eqref{eq:charge}. For each fixed
+block position the map $a\mapsto a+(\ell b,0)$ injects $U$ into $W$.
+Hence
+\[
+ |U|nb\eta/16\le n\sum_{a\in W}J_{2^b}([s_a x]_{2^b}).
+\]
+The product law serves only as a reference for costs. No independence
+is required. Cancel the sample-dependent $n$ before integrating.
+The sum has expectation $4|U|H(b)$, giving \eqref{eq:two}.
+\end{proof}
+
+\begin{corollary}[Pointwise bounds below a power of the logarithm]
+\label{cor:beta}
+Suppose $H(n)\ll n^\alpha$ for $0\le\alpha<1$.
+For $\mu$-almost every $x$, for every $\beta>\alpha$ and every
+fixed $\eta>0$, there are only finitely many reduced denominators
+$d$ coprime to $6$ with $|G_d|\ge d^\eta$ such that
+\begin{equation}\label{eq:beta}
+ \norm{x-a/d}\le\exp\big(-\exp((\log d)^\beta)\big).
+\end{equation}
+The same assertion holds with the orbit-size condition replaced
+by $\log |G_d|\ge(\log d)^\gamma$ for any fixed $\gamma>\alpha$.
+\end{corollary}
+\begin{proof}
+Choose a rational $\rho$ with $\alpha<\rho<\min(1,\beta,\gamma)$,
+omitting $\gamma$ in the first assertion. For
+$2^j\le\log d<2^{j+1}$ let $L$ be the least power of two at
+least $4\exp(2^{j+1})$ and take $T=2^{j\rho}$. For large $j$
+each qualifying approximant lies in $E(T,L)$, including the factor
+$d$ in \eqref{eq:grid}, since $\rho<\beta$. By \eqref{eq:full}
+the probability for the whole range is $O(2^{j(\alpha-\rho)})$.
+Use Borel--Cantelli simultaneously over rational $\rho$.
+\end{proof}
+
+\section{Proof of the Fourier bound}
+
+We record the elementary arithmetic used for fixed prime support
+and for the symmetry conclusion below. Write $R_d=\rad(d)$ and
+$f_d=d|G_{R_d}|/|G_d|$. Call $f$ admissible for $d$ if
+\begin{equation}\label{eq:reachable}
+ R_d\mid f,\quad f\mid d,\quad f>0,\qquad
+ 2^i3^j\equiv 1+f\pmod d\quad\text{for some }i,j\in\Zp .
+\end{equation}
+\begin{lemma}\label{lem:kernel}
+For $d$ coprime to $6$,
+\begin{equation}\label{eq:kernel}
+ \ker(G_d\longrightarrow G_{R_d})
+    =1+f_d\Z/d\Z,\qquad R_d\mid f_d\mid d.
+\end{equation}
+The admissible $f$ are exactly the divisors of $d$ divisible by
+$f_d$. If $v\mid d$, then $f_v\mid f_d$. In particular, for every
+fixed finite prime support $S$ above $3$ there is an integer $C_S$
+with $f_d\mid C_S$ for all $d$ supported on $S$.
+\end{lemma}
+\begin{proof}
+For an odd prime $p$ and $u\equiv 1\pmod p$, $u>1$, one has
+\begin{equation}\label{eq:lift}
+ v_p(u^r-1)=v_p(u-1)+v_p(r)\qquad(r\ge1).
+\end{equation}
+Indeed, an exponent prime to $p$ preserves the valuation by the
+geometric sum. Raising to $p$ increases it by one by the binomial
+expansion. Thus for $p^e\parallel d$ the group of residues equal
+to $1$ modulo $p$ has generator $1+p$ and order $p^{e-1}$.
+By the Chinese remainder theorem the full kernel of reduction
+of units modulo $R_d$ is cyclic, of order $d/R_d$. Its subgroup
+in \eqref{eq:kernel} has order $|G_d|/|G_{R_d}|=d/f_d$ by
+surjectivity. Hence $R_d\mid f_d\mid d$. The residues equal to $1$
+modulo $f_d$ form a subgroup of this same order and so give the kernel.
+This proves the assertion on admissibility, since positive words
+including the empty word exhaust $G_d$. Reducing $1+f_d$ modulo
+$v$ proves $f_v\mid f_d$. Finally, set $B=\prod_{p\in S}(p-1)$.
+Since $2^B$ is in the kernel for every $d$ supported on $S$, take
+$C_S=2^B-1$.
+\end{proof}
+
+
+It follows that $|G_d|\ge d/C_S$ on a fixed prime support $S$,
+which gives \eqref{eq:growth} with $\eta=1/2$ once $d\ge C_S^2$.
+There is also a direct proof. If $p\mid 2^B-1$ for every $p\mid d$,
+then $2^{Br}\equiv1\pmod d$ forces $d\mid(2^B-1)r$ by
+\eqref{eq:lift}. Thus $|G_d|\ge d/(2^B-1)$.
+
+Write $\KK_k=\{x\in\T:kx=0\}$ and choose a nearest grid point
+$Y_k\in\KK_k$ to $X$ with a fixed measurable tie rule.
+By \cite[Theorem~3]{returns} applied to the law of $kX$,
+for $0<\sigma<1$ and real $n\ge1$ one has
+\begin{equation}\label{eq:return}
+ \Prob\{\norm{kX}\ge\ee^{-n}\}\le C_\sigma n^\sigma D(k).
+\end{equation}
+Indeed the squared-distance factor in that theorem is bounded via
+\begin{equation}\label{eq:chord}
+ 16\E\norm{kX}^2\le\E|\chi(kX)-1|^2
+ =\E|\chi(2kX)-\chi(kX)|^2
+ \le4(1-|\wh\mu(k)|^2)\le8D(k).
+\end{equation}
+For the penultimate step subtract the common mean.
+In particular $D(k)>0$ if $\mu$ has a nonzero nonatomic part.
+For every fixed $A>0$ and $T=At$, letting $n=5\ee^T$ and choosing
+$0<\sigma<\min(1,1/A)$ gives
+\begin{equation}\label{eq:close}
+ \Prob\{k\norm{X-Y_k}\le\exp(-5\ee^T)\}=1-o(1).
+\end{equation}
+
+\begin{lemma}\label{lem:small}
+If $D(k)\to0$ along any sequence, then $H(n)/n\to0$.
+\end{lemma}
+\begin{proof}
+Fix an integer $r\ge1$. By \eqref{eq:chord}, $\norm{kX}\to0$
+in probability, so the distribution of $[kX]_{2^r}$ gives mass
+tending to one to its first and last cells together. Choose one
+$k$ with $H([kX]_{2^r})\le3$. For every $m\ge1$,
+\[
+ H(rm)\le H_{k2^{rm}}\le H_k+m H([kX]_{2^r}).
+\]
+Indeed one can record $[X]_k$ followed by $m$ binary blocks of
+length $r$ in the tail $\{kX\}$. Each block has the same law by
+doubling invariance. Divide by $rm$, let $m\to\infty$ and then
+$r\to\infty$, using monotonicity between successive multiples.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourier}]
+Let $p=\Prob\{X\notin\Q/\Z\}>0$. Fix a sufficiently large integer
+$b$ so that $2^b\ge d_0$, $b\eta\ge16$ and
+$64H(b)/(\eta b)<p/4$, by Lemma~\ref{lem:small}.
+Fix $A>0$ and use $T=At$. Then $8T<\eta M$ eventually.
+On the event in \eqref{eq:close}, the order $d$ of $Y_k$ divides
+$k$ and satisfies \eqref{eq:grid}. The probability of the same
+event with $X$ irrational and $d<2^b$ tends to zero, since the
+finitely many grid points of these orders have a strictly positive
+distance from each irrational $x$. Thus
+$\mu(E_\eta(T,L,b))\ge p-o(1)$. By \eqref{eq:two},
+\[
+ H_L\ge(p/2)(At-\log8)
+\]
+eventually. The arbitrary choice of $A$ proves \eqref{eq:endpoint}.
+\end{proof}
+
+For comparison, the same theorem implies the bound
+$t^2=o((\log k)H(\ce t))$. Indeed $t=o(\log k)$ by taking a
+suitable power of two for $L$, and subadditivity gives
+$H(\ce{\log_2(4k)})\le \ce{\ce{\log_2(4k)}/\ce t}H(\ce t)$.
+The proof of \eqref{eq:endpoint} did not use an ergodic decomposition
+or a qualitative measure rigidity theorem.
+
+\section{What failure of the bound would require}\label{sec:structure}
+
+Drop the orbit-growth assumption \eqref{eq:growth} completely.
+Write $d_k=\ord(Y_k)$, and let $\nu_k$ be the random uniform law
+on the finite $G_{d_k}$ orbit of $Y_k$. Write $\mu_X$ for the
+joint ergodic component of $\mu$ at $X$ and $[b]_*\mu$ for the
+law of $bX$.
+
+\begin{theorem}[Periodic approximation]\label{thm:periodic}
+Suppose $k$ is coprime to $6$, $t=-\log D(k)$ is finite and tends to infinity
+and $H_{L_k}=O(t)$ for some $L_k\ge4k$.
+Then the following conclusions hold.
+\begin{enumerate}
+\item The random laws $\nu_k$ converge in probability, in the weak
+topology, to $\mu_X$. In addition,
+\begin{equation}\label{eq:tv}
+ \|\operatorname{Law}(Y_k)-\E\nu_k\|_{\mathrm{TV}}\longrightarrow0.
+\end{equation}
+\item On the irrational part, $d_k\to\infty$ in probability and
+$\log |G_{d_k}|/\log d_k\to0$ in probability. The ratio is set
+to zero at $d_k=1$.
+\item Almost surely $\mu_X$ is non-Haar. Let $b_X$ be the order of
+its group of translation symmetries. Then
+\[
+ \Prob\{d_k/f_{d_k}\mid b_X\}\to1.
+\]
+For each fixed integer $l\ge1$,
+\begin{equation}\label{eq:transfer}
+ \limsup_k\Prob\{l f_k Y_k\ne0\}
+ \le\Prob\{\wh{\mu_X}(l)=0\}\le D(l).
+\end{equation}
+Every weak subsequential limit of $[f_k]_*\mu$ gives full mass to
+the rationals. If the sequence is pairwise coprime, then
+$\Prob\{f_kY_k=0\}\to1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $H_{L_k}\le C t$ eventually, and fix $A>0$. By
+\eqref{eq:close} and \eqref{eq:full},
+\begin{equation}\label{eq:tight}
+ \limsup_k\Prob\{|G_{d_k}|\ge\ee^{At}\}\le C/A .
+\end{equation}
+Use a longer square of side $N=\fl{\ee^{(A+1)t}}$.
+On the event in \eqref{eq:close} with $T=(A+1)t$, every
+$s_aX$ for $a\in\{0,\ldots,N-1\}^2$ has $s_aY_k$ as its unique
+nearest $k$-grid point, with error tending uniformly to zero.
+
+For a fixed $Y_k$ with $|G_{d_k}|<\ee^{At}$, the empirical law
+of $s_aY_k$ over this square differs from $\nu_k$ in total
+variation by $O(\ee^{-t})$. Indeed each coordinate can be truncated
+to full periods of length at most $|G_{d_k}|$, and independent
+uniform elements of the two cyclic subgroups multiply to a
+uniform element of the generated group. The empirical law of
+$s_aX$ converges almost surely to $\mu_X$ by the square ergodic
+theorem, for which a proof is recalled in Section~\ref{sec:typical}.
+Test against a continuous function, use \eqref{eq:tight}, then
+let $A\to\infty$. This proves weak convergence in probability,
+by a countable dense family of tests. For \eqref{eq:tv}, the
+expected empirical law of the nearest grid points of $s_a X$
+is exactly $\operatorname{Law}(Y_k)$ by invariance. The same
+argument with the simultaneous equality of grid labels gives
+the asserted total variation limit.
+
+The order $d_k$ tends to infinity in probability on the irrational
+part as in the proof of Theorem~\ref{thm:fourier}. For a fixed
+$\eta>0$ and fixed $b$ with $b\eta\ge16$, \eqref{eq:close}
+and \eqref{eq:two} give
+\[
+ \limsup_k\Prob\{X\notin\Q/\Z,\ |G_{d_k}|\ge d_k^\eta\}
+ \le C/A+64H(b)/(\eta b).
+\]
+Send $A$ and then $b$ to infinity, using Lemma~\ref{lem:small}.
+
+No Haar component can have positive mass, since its contribution
+to every nonzero Fourier coefficient is zero and $D(k)\to0$.
+For any non-Haar law the translation symmetry group has finite order
+equal to the gcd of its nonzero frequencies with nonvanishing Fourier
+coefficient. This follows from uniqueness of Fourier coefficients,
+and finitely many frequencies realize the gcd.
+By \eqref{eq:kernel}, on every coset of the kernel the uniform law
+of the images of $Y_k$ is uniform on a translate of the subgroup
+of order $d_k/f_{d_k}$. Thus $\wh{\nu_k}(l)\ne0$ forces
+$d_k/f_{d_k}\mid l$. From each subsequence extract a further
+subsequence with $\nu_k\to\mu_X$ almost surely. For each outcome
+the finitely many frequencies realizing its gcd then still have
+nonvanishing coefficients eventually. This proves divisibility
+of $b_X$ with probability tending to one.
+
+Since $f_{d_k}\mid f_k$, the event $l f_kY_k\ne0$ implies
+$\wh{\nu_k}(l)=0$. Convergence in probability gives the first
+inequality of \eqref{eq:transfer}. For the second use
+$|\wh\mu(l)|=|\E\wh{\mu_X}(l)|\le\Prob\{\wh{\mu_X}(l)\ne0\}$.
+By \eqref{eq:close}, $f_kX$ and $f_kY_k$ approach each other in
+probability. Hence every weak limit $\nu$ of $[f_k]_*\mu$
+satisfies $\nu(\KK_l)\ge1-D(l)$ by closedness. Let $l$ range
+over the original sequence. The union of these finite sets has
+full mass. Finally, for pairwise coprime $k$, fix one term $l$.
+Then $\KK_{l f_k}\cap\KK_k=\KK_{f_k}$ for all subsequent $k$.
+Use \eqref{eq:transfer}, then let $l$ tend to infinity.
+\end{proof}
+\begin{corollary}[A plateau for unrestricted frequencies]\label{cor:plateau}
+If $k\to\infty$ and $t=-\log D(k)\to\infty$ is finite, then for
+each fixed $0<c<1$ and $n=\fl{\exp(ct)}$,
+\begin{equation}\label{eq:plateau}
+ H(n)\le H(\ce{\log_2 k})+3\log2+o(1).
+\end{equation}
+In particular, if $\mu$ has positive nonatomic mass and
+$D(k)\le k^{-a}$ for some fixed $a>0$ on an unbounded sequence,
+then $\liminf_{n\to\infty}H(n)/\log n=0$.
+This assertion requires no assumption on the divisors of $k$.
+\end{corollary}
+\begin{proof}
+Given $[X]_{2^{\ce{\log_2 k}}}$ there are at most two possible
+values of $Y_k$ when ties are rounded consistently upwards. Use
+this tie rule here. Record $Y_k$ and the indicator of
+$\norm{kX}\ge\ee^{-n}$. On the complementary event $X$ lies
+on an arc of length at most $2\ee^{-n}/k\le2^{-n}$ for large
+$k$, meeting at most two $n$-digit cells. On the exceptional event
+we can pay $n\log2$. By \eqref{eq:return} its contribution is
+$O_\sigma(n^{1+\sigma}\exp(-t))=o(1)$ when
+$c(1+\sigma)<1$. This proves \eqref{eq:plateau}. For power returns
+$\log n\ge ca\log k+o(1)$, while
+$H(\ce{\log_2 k})=o(\log k)$ by Lemma~\ref{lem:small}.
+\end{proof}
+
+\section{Unrestricted denominators at a typical point}\label{sec:typical}
+
+We give a complementary statement using zero entropy without a
+rate. It permits factors of $2$ and $3$ in the denominator and
+requires no prime-support hypothesis. Its content concerns the
+length for which the orbit of a rational point can follow the
+observed point. Write $\mu_x$ for the joint ergodic component
+at $x$.
+
+\begin{theorem}\label{thm:pointwise}
+For $\mu$-almost every irrational $x$, the following holds for every
+$\varepsilon>0$ and every sequence of reduced fractions $y=a/d\to x$
+with
+\[
+ d=2^u3^v q,\qquad (q,6)=1,\qquad
+ P=\log\frac{1}{d\norm{x-y}}\ge\varepsilon\log d .
+\]
+Then
+\begin{equation}\label{eq:sparse}
+ q\longrightarrow\infty,\qquad
+ \frac{\log\min(P,|G_q|)}{\log q}\longrightarrow0 .
+\end{equation}
+If also $P\ge q^\eta$ for some fixed $\eta>0$, then
+$|G_q|=q^{o(1)}$, and
+\begin{equation}\label{eq:orbit}
+ \frac1{|G_q|}\sum_{b\in G_q}\delta_{ba/q}
+      \longrightarrow\mu_x\qquad\text{weakly}.
+\end{equation}
+In this case $\mu_x$ is non-Haar, and $q/f_q$ eventually divides
+the order of its group of translation symmetries.
+\end{theorem}
+
+\begin{proof}
+It suffices to work with a jointly ergodic law. All typical sets
+below can be chosen by countably many tests, using positive
+rational $\varepsilon,\eta$ and an increasing sequence of integer
+bounds for the shifts. Joint ergodic decomposition therefore gives
+the stated version. An atomic ergodic law is supported on rational
+points. Indeed, a largest atom maps under each multiplier to
+another largest atom, and the finite set of largest atoms is
+invariant modulo null sets. Thus we may assume nonatomicity.
+
+If the doubling entropy is positive, Rudolph's theorem
+\cite{rudolph} gives Haar measure. For any $\varepsilon,\eta>0$
+the Haar probability for a given denominator $d$ of
+$P\ge\max(\varepsilon\log d,q^\eta)$ is at most
+$2\exp(-\max(\varepsilon\log d,q^\eta))$. These bounds are
+summable over $u,v,q$, by taking half the sum in place of the
+maximum. Borel--Cantelli gives $q\to\infty$ and
+$\log P/\log q\to0$, and excludes the additional hypothesis.
+
+Suppose from now on that the doubling entropy is zero, so
+$H(n)/n\to0$ by the generating binary partition.
+We use the following typicality property for every continuous test
+function $\phi$ and fixed $C<\infty$. The averages satisfy
+\begin{equation}\label{eq:boxes}
+ \sup_{0\le s,t\le CN}
+ \left|\frac1{N^2}\sum_{0\le i,j<N}
+    \phi(2^{i+s}3^{j+t}x)-\int\phi\,d\mu\right|
+ \longrightarrow0
+\end{equation}
+as $N\to\infty$, with integer shifts. To justify it, let
+$A_n^{(p)}$ denote the forward Ces\`aro average for multiplication by
+$p$ and $\Pi_p$ its invariant projection. For bounded $\phi$ the
+functions $\sup_{n\ge n_0}|A_n^{(3)}\phi-\Pi_3\phi|$ decrease
+to zero almost everywhere by Birkhoff. Apply the same theorem
+for $2$ to each of these bounds and to $\Pi_3\phi$, then let
+$n_0\to\infty$. This proves convergence of the averages on
+rectangles based at the origin as both sides tend to infinity.
+The projections commute as strong $L^2$ limits of commuting
+averages, and $\Pi_2\Pi_3$ is the projection on constants.
+For \eqref{eq:boxes} approximate all endpoints on a fixed fine
+rational mesh in units of $N$, take four corner differences and
+then let the mesh size go to zero. A countable dense family
+suffices for the continuous tests.
+
+Fix such an $x$ and set $N=\fl{P/10}$. The quantities $u,v,\log q$
+are $O_\varepsilon(N)$ since $d\to\infty$. Put
+$w=2^u3^v y=a/q$ on the circle. For $0\le i,j<N$ and
+$0\le h\le\ce{\log_2 q}$ we have
+\begin{equation}\label{eq:shadow}
+ \norm{2^{i+h}3^j w-2^{u+i+h}3^{v+j}x}
+ \le 2\exp(-P+N\log6)\longrightarrow0 .
+\end{equation}
+Thus the empirical law of $2^i3^j w$, using the uniform distribution
+on the square, tends weakly to $\mu$. Bounded $q$ on a subsequence
+would put that limit on a fixed finite set. Hence $q\to\infty$.
+
+Let $n=\ce{\log_2 q}$ and $H^*$ be the entropy of the first $n$
+binary digits of $2^i3^j w$ on this square. They distinguish
+all $q$ grid points. At least $\min(N,|G_q|)$ distinct residues
+$2^i3^j\bmod q$ occur. Indeed the set of words of length at most
+$r$ grows strictly at each step until it is the whole group,
+and the square includes all lengths at most $N-1$. Take a
+representative in the square of each distinct residue. Translate
+the set of positions giving a fixed output by each representative.
+The translated sets are disjoint in a square of side $2N$, since
+the output has denominator $q$. Thus the largest output mass
+is at most $4/\min(N,|G_q|)$, and
+\begin{equation}\label{eq:below}
+ H^*\ge\log\min(N,|G_q|)-\log4 .
+\end{equation}
+
+For fixed $b\ge1$ divide the $n$ digits into successive blocks
+of $b$ digits and a remainder. By \eqref{eq:boxes} and
+\eqref{eq:shadow} the law of every full block tends uniformly
+over the starting positions to the $b$-digit law of $\mu$.
+Indeed the shifts are bounded by a fixed multiple of $N$.
+The finitely many endpoints of the $b$-digit partition have
+zero $\mu$-mass, so continuous upper and lower approximations
+give the claim. By entropy continuity and subadditivity,
+\[
+ H^*\le\fl{n/b}\big(H(b)+o_b(1)\big)+b\log2 .
+\]
+First let $q\to\infty$, then $b\to\infty$, to obtain $H^*/n\to0$.
+Together with \eqref{eq:below} and $N\asymp P$, this proves
+\eqref{eq:sparse}.
+
+If $P\ge q^\eta$ then $|G_q|=q^{o(1)}=o(N)$. Averaging over
+full periods in both coordinates as in the proof of
+Theorem~\ref{thm:periodic} changes the empirical law by
+$O(|G_q|/N)$ in total variation. This gives \eqref{eq:orbit}.
+By \eqref{eq:kernel} every coset of the kernel gives a uniform
+translate of the subgroup of order $q/f_q$ on the circle. Hence
+a nonzero Fourier coefficient of the law on the left of
+\eqref{eq:orbit} must have frequency divisible by $q/f_q$.
+The translation symmetry group of the non-Haar limit has order
+equal to the gcd of its nonzero frequencies with nonvanishing
+Fourier coefficient, by uniqueness of Fourier coefficients.
+Finitely many frequencies realize that gcd. Each still has
+nonvanishing coefficient in the approximants eventually, giving
+the last assertion.
+\end{proof}
+
+
+\section{Using fewer digits than the denominator length}
+
+The full-resolution estimate \eqref{eq:full} uses enough digits
+to separate the entire $d$-grid. We now require only $\ce T$
+binary digits, even for $\log d$ much larger than $T$.
+A difference of order about $(\log d)/T$ reduces the denominator
+to a grid that these shorter labels can separate. The following
+theorem does not enter the proof of Theorem~\ref{thm:fourier}.
+
+\begin{theorem}[A prescribed short resolution]\label{thm:finite}
+Let $T\ge100$ and $R>0$. Let $\event(T,R)$ consist of the $x$
+admitting a reduced fraction $y=a/d$, with $d\ge1$, $(d,6)=1$,
+and some admissible $f$ such that
+\begin{equation}\label{eq:event}
+ \norm{x-y}\le \exp(-5\ee^T),\qquad
+ T/4\le Q:=\log d\le R,\qquad
+ F:=\log f\le \frac{T^2}{2000 Q}.
+\end{equation}
+Then
+\begin{equation}\label{eq:finite}
+ \mu(\event(T,R))\,T^2\le1536 R\,H(\ce T).
+\end{equation}
+\end{theorem}
+
+\begin{lemma}[Short step]\label{lem:short}
+If $f<d$ is admissible, there are $i,j\in\Zp$ with
+$\max(i,j)\le f^2$ for which $g=2^i3^j>1$ and
+\begin{equation}\label{eq:core}
+ \gcd(d,g-1)=f.
+\end{equation}
+For every $m\mid d$ and $u\ge1$, the congruence
+$g^u\equiv1\pmod m$ implies $m\mid fu$.
+\end{lemma}
+\begin{proof}
+Reduce the two exponents in \eqref{eq:reachable} modulo
+$\varphi(f^2)$. Euler's theorem preserves the original residue modulo
+$f^2$, so $g-1\equiv f\pmod{\gcd(d,f^2)}$. The gcd in
+\eqref{eq:core} is a multiple of $f$. If it were a multiple of $pf$
+for some prime $p$, then $p\mid d$ and $p\mid f$, hence
+$pf\mid\gcd(d,f^2)$. The congruence would give $pf\mid f$.
+This proves \eqref{eq:core} and excludes $g=1$.
+The last assertion follows prime by prime from \eqref{eq:lift}.
+\end{proof}
+
+\begin{lemma}[Choosing the denominator]\label{lem:boost}
+Assume \eqref{eq:event} with $T\ge100$, and let $g$ be given by
+Lemma~\ref{lem:short}. There exist integers $h,r\ge1$ such that,
+for $z=(g^r-1)^h y$ and its reduced denominator $m$,
+\begin{align}
+ (h+1)T&\le16Q,\quad hF\le T/100,\quad h\le T/50,
+       \quad \log r\le T/8,\label{eq:order}\\
+ m&\mid d,\qquad T/10\le\log m\le T/6.\label{eq:small}
+\end{align}
+\end{lemma}
+\begin{proof}
+The assumptions imply $F<Q$ and $F\ge\log2>1/2$. Take
+\[
+ h=\ce{8Q/T},\qquad \lambda=1-\frac{T}{8Q}.
+\]
+Then $8Q/T\le h\le12Q/T$, $0\le\lambda\le1$, and $hF\le T/100$.
+For each $p^e\parallel d$ write $c_p=v_p(f)\ge1$, and put
+\[
+ w_p=\max\{0,\fl{\lambda e/h}-c_p\},\qquad r=\prod_{p\mid d}p^{w_p}.
+\]
+We have $h\log r\le Q$, proving the rest of \eqref{eq:order}.
+The exact denominator is
+\[
+ m=\frac{d}{\gcd(d,(g^r-1)^h)}.
+\]
+By \eqref{eq:lift} and \eqref{eq:core},
+$\min(e,v_p(g^r-1))=\max(c_p,\fl{\lambda e/h})=:b_p$.
+This holds also for $c_p=e$. Since
+$|b_p-\lambda e/h|\le c_p$, the positive part satisfies
+\[
+ \left|(e-hb_p)_+-(1-\lambda)e\right|\le h c_p.
+\]
+Multiply by $\log p$ and sum. This gives
+$|\log m-T/8|\le hF\le T/100$, as required.
+\end{proof}
+
+\subsection*{The observation square}
+
+With the notation of Section~\ref{sec:finite}, fix $T\ge100$, $R>0$, and put
+\[
+ M=\fl{\ee^T},\quad U=\{0,\ldots,M-1\}^2,\quad
+ W=\{0,\ldots,2M-1\}^2,\quad L=2^{\ce T},\quad
+ b=\ce{4\ee^{T/24}}.
+\]
+All points are tested with this same square $W$ and the labels
+$B_a(x)=[s_a x]_L$, $a\in W$.
+
+\begin{lemma}[Packing]\label{lem:packing}
+Fix $x\in\event(T,R)$, choose any witness from \eqref{eq:event}
+and use $i,j,g,h,r,z,m$ from Lemmas~\ref{lem:short}
+and~\ref{lem:boost}. Let $v=(i,j)$ and
+\[
+ C(a)=\big(B_{a+\ell r v}(x)\big)_{\ell=0}^h\qquad(a\in U).
+\]
+All the indicated positions belong to $W$. The following map is
+well defined and injective.
+\begin{equation}\label{eq:injective}
+ (a,t)\longmapsto (a+tv,C(a)),\qquad
+ U\times\{0,\ldots,b-1\}\longrightarrow
+ W\times\{0,\ldots,L-1\}^{h+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:order} and \eqref{eq:small},
+\[
+ \max(i,j)\le f^2\le\ee^{T/50},\qquad
+ b\le\ee^{T/12},\qquad bf\le m .
+\]
+Both $hr\max(i,j)$ and $b\max(i,j)$ are less than
+$\ee^{T/2}<M$, using $h\le\ee^{T/4}$. Hence all shifts fit.
+
+Choose lifts with $|x-y|\le\exp(-5\ee^T)$.
+For all $w\in W$,
+\[
+ |s_w(x-y)|\le 6^{2M}|x-y|=:\delta\le\ee^{-T/2}.
+\]
+If $C(a)=C(a')$, each corresponding pair of lifted orbit points
+of $y$ differs modulo one by at most $2\delta+1/L$. Apply the
+coefficients $(-1)^{h-\ell}\binom h\ell$. Since the sum of their
+absolute values is $2^h$, the binomial formula gives
+\[
+ \norm{(s_a-s_{a'})z}\le 2^h(2\delta+1/L)<1/m .
+\]
+Indeed, $L\ge\ee^{T/2}$ and the right side before the strict
+inequality, multiplied by $m$, is at most
+$3\exp(T/6+T/50-T/2)<1$. Thus $s_a z=s_{a'}z$ on the circle.
+
+Suppose in addition $a+tv=a'+t'v$. Then
+$s_a g^t=s_{a'}g^{t'}$ as integers. Since $z$ has denominator $m$
+and $s_a$ is a unit modulo $m$, the two equalities give
+$g^t\equiv g^{t'}\pmod m$. If $t\ne t'$, Lemma~\ref{lem:short}
+implies $m\mid f|t-t'|$, contradicting $0<f|t-t'|<bf\le m$.
+Thus $t=t'$ and $a=a'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Use the reference law $w(c)=\mu\{x:[x]_L=c\}$.
+By invariance the law of each $B_a(X)$ equals $w$. Outside a
+null set all observed letters have positive weight. Define
+$J(c)=-\log w(c)$ on this support and $J(c)=0$ elsewhere.
+Fix a point of the event outside the null set. By
+Lemma~\ref{lem:packing} and the product probability $w^{\otimes(h+1)}$,
+\[
+ b\sum_{a\in U}\prod_{\ell=0}^h w\big(B_{a+\ell r v}(x)\big)
+ \le |W|.
+\]
+This uses the product law only as a choice of weights. The labels
+may be dependent. Apply $-\log$ to the average product and use
+convexity to get
+\begin{align*}
+ M^2 T/24
+ &\le |U|\log(b/4)
+ \le \sum_{a\in U}\sum_{\ell=0}^h J(B_{a+\ell r v}(x))\\
+ &\le (h+1)\sum_{a\in W}J(B_a(x)).
+\end{align*}
+The last step uses injectivity of each translation and $J\ge0$.
+By $(h+1)T\le16 R$ it follows that
+\begin{equation}\label{eq:point}
+ \sum_{a\in W}J(B_a(x))\ge \frac{M^2 T^2}{384 R}.
+\end{equation}
+The sum on the left is independent of the witness, even when the
+order of the difference varies from one point to another. Its
+integral is $4M^2H(\ce T)$. Integration of \eqref{eq:point}
+over the event proves \eqref{eq:finite}.
+\end{proof}
+
+
+\section{Scope and verification}
+
+Burton and Juschenko \cite{bj} relate coordinate returns and
+eigenfunction approximation to upper bounds on resolution entropy.
+Here sufficiently close returns require lower bounds on entropy
+under \eqref{eq:growth}. Theorem~\ref{thm:two} uses the same
+reference law for an entire event, including the case of an
+unknown number of short blocks. A related use of one finite record
+for many possibilities occurs for circle fibres in \cite{fibre}.
+
+For a comparison of scales, the Korobov estimate recorded in
+\cite[p.~30, Theorem~4]{bourgain}, for fixed $p>3$ and base $2$,
+bounds the normalized exponential sum over $N<d=p^a$ successive
+powers by $\exp(-c_p(\log N)^3/(\log d)^2)$ at unit frequencies.
+At $\log N\asymp(\log d)^\beta$ this expression tends to zero
+for $\beta>2/3$. When $\alpha<2/3$, Corollary~\ref{cor:beta}
+allows $\beta<2/3$. Its conclusion concerns typical points under
+a specified block entropy bound. It supplies no unconditional
+exponential sum estimate.
+
+Theorem~\ref{thm:periodic} leaves open the possibility of complete
+orbits of subpower size approximating a nonatomic component.
+Theorem~\ref{thm:pointwise} also leaves the range $P=q^{o(1)}$
+open. Zero entropy gives $H(n)=o(n)$, which alone supplies no
+exponent $\alpha<1$ as in Corollary~\ref{cor:beta}. Density of
+the other multiplier's orbit, as in Hochman's theorem
+\cite{hochman}, does not prescribe rates of visits. We do not know
+how to force a return violating these restrictions for a putative
+nonatomic, jointly ergodic, non-Haar measure.
+
+The Lean library proves Theorems~\ref{thm:two} and~\ref{thm:finite}
+directly. Its formulation uses the finite set of distinct orbit
+points and condition \eqref{eq:reachable}. All integer numerators
+are permitted, so the cut of the circle is included.
+For Theorem~\ref{thm:fourier} the library imports the analytic
+reduction of \cite{returns}. Its explicit hypothesis
+\texttt{SparseReturns.SectionEstimates} is the family of
+section estimates proved on paper there. From that input,
+\texttt{SparseReturns.fourier\_endpoint} proves \eqref{eq:endpoint}
+under the orbit-size hypothesis, and
+\texttt{SparseReturns.finite\_support\_fourier} treats arbitrary
+fixed finite prime support. The proof includes transport from
+real representatives to the circle, Fourier concentration,
+removal of bounded denominators, the low-cost blocks and the
+final limit. The kernel description, Corollaries~\ref{cor:beta}
+and~\ref{cor:plateau},
+Theorems~\ref{thm:periodic} and~\ref{thm:pointwise} are paper
+arguments. A separate script checks finite examples.
+
+\begin{thebibliography}{9}
+\bibitem{returns} AxelHu, with Codex.
+\emph{Fast returns force rational atoms for circle multipliers}.
+Preprint \#224, \href{https://github.com/AxelHu/math-research/tree/4f390bece33eeb543bb4bd652e3fb14200b1e719/papers/return-entropy}{\texttt{papers/return-entropy}}.
+\bibitem{fibre} AxelHu, with Codex.
+\emph{One carry record for a whole fibre of circle multiplication}.
+Preprint \#264, \href{https://github.com/AxelHu/math-research/tree/75d239f7a3fa4b0fda01e6374564460b9e8961ba/papers/fibre-entropy}{\texttt{papers/fibre-entropy}}.
+\bibitem{bourgain} J.~Bourgain.
+\emph{Sum-product theorems and applications}.
+\href{https://beckassets.blob.core.windows.net/product/readingsample/147474/9780387370293_excerpt_001.pdf\#page=22}{Section~9, p.~30}.
+\bibitem{bj} P.~Burton and K.~Juschenko.
+\emph{Entropic rates from eigenfunction structure for $\times 2\times 3$}.
+\href{https://arxiv.org/abs/2610.04745}{arXiv:2610.04745}.
+\bibitem{hochman} M.~Hochman.
+\emph{Dense times-$b$ orbits from times-$a$ invariant sets and measures,
+in zero entropy}. \href{https://arxiv.org/abs/2609.21481}{arXiv:2609.21481}.
+\bibitem{rudolph} D.~J.~Rudolph.
+\emph{$\times2$ and $\times3$ invariant measures and entropy}.
+\href{https://doi.org/10.1017/S0143385700005629}{Ergodic Theory Dynam.
+Systems \textbf{10} (1990), 395--406}.
+\end{thebibliography}
+\end{document}
