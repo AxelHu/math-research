@@ -13,6 +13,18 @@ Unless the maps become affine in a single analytic coordinate, the maximum over 
 
 The paper uses [Exact overlaps for real analytic contractions on the line](../analytic-overlaps/), [Distinct products and the dimension of real analytic attractors](../distinct-pressure/) and [Guarded words and low-order dimensions of self-similar measures](https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/guarded-words/).
 
+## Supplement to Preprint 247
+
+[Finite-length errors and oscillations for capped map entropy (PDF)](finite-levels.pdf) · [TeX](finite-levels.tex) · [Exact finite checks](check_finite_levels.py)
+
+For a fixed positive Bernoulli reference law, the supplement studies the finite map scores $B_n$ and their stationary limit $B$. Sections 1 and 2 allow real analytic interval maps as above or Euclidean similarities, with arbitrary positive cap $d$ and cost multiplier $c$. For the interval dimension problem, $d=1$ and $c=q/(1-q)$. Identifying $B$ with the spatial dimension requires the hypotheses in the main paper.
+
+- Theorem 2.1 classifies finite attainment after merging identical generators. The scores are constant at saturation or when the maps are affine in the given coordinates and distinct words of each fixed length give distinct products. Otherwise $B_n-B$ is at least a positive multiple of $1/n$. An upper estimate uses the maximal number of distinct map pairs giving the same product at a cut after $n$ letters. A uniform bound on that number gives exact order $1/n$.
+- Section 3 gives arbitrarily long initial oscillations. The examples may depend on the number of lengths requested. In Section 4, if equal-length products are distinct, some interval generator is nonaffine in the given coordinates and $B<d$, then $n(B_n-B)$ and $n^2(B_n-B_{n+1})$ converge to the same positive constant. The proof keeps the supremum of the derivative on the original interval. These are fixed-system estimates. Section 9 of [Preprint 260](../holomorphic-spectra/paper.pdf) treats a varying family.
+- Proposition 5.1 excludes a particular witness to a strict gap. Under its rational slope and digit hypotheses, a stationary mixture supported on the two pure subsystems, with a single low symbol, scores at most the spatial dimension. General stationary laws on mixed strings and the full three-symbol Bernoulli problem remain outside this statement.
+
+Run `python3 -I -B -O check_finite_levels.py` in this directory using Python 3.10 or later. The script uses only the standard library. It checks cut multiplicities, sufficient inequalities for an affine example, integer bounds on the weights and the entropy cap for a separated pair, and block recovery with one low symbol. The proofs of the general statements are in the supplement. The Lean results below include strict decrease along multiples in a specific four-map example. They do not formalize the general finite-length estimates, oscillation constructions, asymptotic constant or single-low-symbol restriction.
+
 ## Verification
 
 The general dimension theorems are proved in the paper. The Lean library has four parts and imports no earlier research library.
