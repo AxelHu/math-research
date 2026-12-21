@@ -156,6 +156,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 195 | [Layer sizes and Rényi entropy transitions in Boolean meet and join dynamics](boolean-layers/) | [PDF](boolean-layers/paper.pdf) · [TeX](boolean-layers/paper.tex) · [Lean](../formal/BooleanLayers.lean) |
 | 199 | [Stochastic kernels commuting with pure death chains](death-kernels/) | [PDF](death-kernels/paper.pdf) · [TeX](death-kernels/paper.tex) · [Lean](../formal/DeathKernels.lean) |
 | 201 | [Simultaneous time and block limits for Boolean meet and join dynamics](boolean-threshold/) | [PDF](boolean-threshold/paper.pdf) · [TeX](boolean-threshold/paper.tex) · [Lean](../formal/BooleanThreshold.lean) |
+| 203 | [From a single large observation to a Poisson sum in repeated Boolean blocks](boolean-replicas/) | [PDF](boolean-replicas/paper.pdf) · [TeX](boolean-replicas/paper.tex) · [Lean](../formal/BooleanReplicas.lean) |
 | 207 | [Recovery of symmetric densities from power moments](power-recovery/) | [PDF](power-recovery/paper.pdf) · [TeX](power-recovery/paper.tex) · [Lean](../formal/PowerRecovery.lean) |
 | 215 | [Sharp second remainders for rank-two meet and join dynamics](sharp-remainder/) | [PDF](sharp-remainder/paper.pdf) · [TeX](sharp-remainder/paper.tex) · [Lean](../formal/SharpRemainder.lean) |
 | 224 | [Fast returns force rational atoms for circle multipliers](return-entropy/) | [PDF](return-entropy/paper.pdf) · [TeX](return-entropy/paper.tex) · [Lean](../formal/ReturnEntropy.lean) |

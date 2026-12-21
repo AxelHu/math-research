@@ -78,6 +78,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [200](../papers/exterior-lifting/) | [`ExteriorLifting`](ExteriorLifting.lean) | [10 modules](ExteriorLifting/) | — | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [180](../papers/ninth-degree-traces/), [182](../papers/trace-reflection/), [196](../papers/line-arrangement-cutoff/), [198](../papers/plane-diagonals/) |
 | [201](../papers/boolean-threshold/) | [`BooleanThreshold`](BooleanThreshold.lean) | [14 modules](BooleanThreshold/) | — | — |
 | [202](../papers/two-indicators/) | [`TwoIndicators`](TwoIndicators.lean) | [23 modules](TwoIndicators/) | — | [175](../papers/critical-tubes/) |
+| [203](../papers/boolean-replicas/) | [`BooleanReplicas`](BooleanReplicas.lean) | [single file](BooleanReplicas.lean) | — | — |
 | [204](../papers/even-cotangent-top/) | [`EvenCotangentTop`](EvenCotangentTop.lean) | [19 modules](EvenCotangentTop/) | [PlaneDiagonals](PlaneDiagonals.lean) | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [196](../papers/line-arrangement-cutoff/), [198](../papers/plane-diagonals/), [200](../papers/exterior-lifting/) |
 | [206](../papers/priority-costs/) | [`PriorityCosts`](PriorityCosts.lean) | [8 modules](PriorityCosts/) | — | — |
 | [207](../papers/power-recovery/) | [`PowerRecovery`](PowerRecovery.lean) | [24 modules](PowerRecovery/) | — | — |
