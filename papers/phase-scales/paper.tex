@@ -1,0 +1,1615 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Three scales for permutation moments of quadratic phase states},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Nrm}{\operatorname{N}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\Dc}{D_{\C}}
+\newcommand{\Da}{D_{\mathrm{abs}}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\old}[1]{\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/#1}{\texttt{#1}}}
+\title{\vspace{-10mm}\textcolor{ink}{Three scales for permutation moments\\of quadratic phase states}}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#305}}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}
+How many copies of a state does it take to detect a phase, to distinguish
+two phases, or to distinguish them using only absolute values?
+We give seven fixed integer readouts on fourteen labelled parties for
+which the three orders can be separated simultaneously. The local dimension is a
+prime $p\equiv1\pmod8$. Every nonlocal quadratic phase is detected in
+three copies. For a pair of conjugate phases, comparison by complex
+permutation moments takes order $\log q_p$, where $q_p$ is the least
+prime congruent to $\pm1$ modulo eight that is a quadratic nonresidue
+modulo $p$. Comparison by absolute values takes order $\log p$.
+The lower bounds use a principal minor over $\Z[\sqrt2]$. The upper
+bounds join four signed three-copy tests. We determine the complete criteria at orders three and four. Among the allowed primes, three copies
+suffice for complex comparison with relative density $2047/2048$,
+and for absolute comparison precisely at $17,41,73$.
+The four-copy sign conditions have rank $844847$ over $\mathbb F_2$.
+We give the limiting distribution of the complex order and prove
+convergence of all positive moments. A rational expansion accelerates
+the construction and has optimal leading cost in a restricted family.
+\end{abstract}
+
+\section{One configuration and three questions}\label{sec:intro}
+
+A permutation moment is a polynomial invariant of a multipartite state.
+Each party permutes its own copies, and one takes the overlap with the
+original tensor power. A comparison with the unphased state can succeed
+long before a comparison of two nonlocal phases. Even if the two
+moments are real and nonzero, discarding their signs can increase the
+number of copies needed by an unbounded factor.
+
+We will use the same seven linear forms throughout. Only the field and
+the phases vary. In particular the number of parties stays fixed.
+The costs below count copies in one exact invariant. Statistical precision
+and the cost of finding a suitable invariant are separate questions.
+
+\subsection{States and orders}
+Take a prime $p\equiv1\pmod8$, put $\psi(t)=\exp(2\pi i t/p)$, and
+write $\chi_p$ for the quadratic character with $\chi_p(0)=0$.
+Identify $V=\F^4$ with binary cubics
+\[
+ F_x(S,T)=\sum_{i=0}^3 x_i S^{3-i}T^i.
+\]
+For $0\le j\le6$, let $L_jx=F_x(P_j)$ in the following order,
+using the displayed representatives.
+\begin{equation}\label{eq:sites}
+ P_0,\ldots,P_6=(1,0),\ (0,1),\ (1,1),\ (1,2),\
+                  (2,1),\ (1,-2),\ (-2,1).
+\end{equation}
+All seven projective points are distinct for every allowed prime.
+Any four readouts determine the cubic.
+
+For a homogeneous quadratic form $Q$ on $V$, set
+\begin{equation}\label{eq:state}
+ \Psi_Q=p^{-2}\sum_{x\in V}\psi(Q(x))
+       \bigotimes_{j=0}^6\big(\ket{L_jx}\otimes\ket{L_jx}\big).
+\end{equation}
+The two factors at each readout belong to distinct labelled parties.
+In a grouped power each party collects all its own factors.
+We call $Q$ local if $\psi(Q(x))=\prod_j h_j(L_jx)$ for
+circle-valued functions $h_j$ on $\F$. Write $\calN$ for this space of
+quadratic forms. Any such phase can be removed by diagonal local
+unitaries. We allow arbitrary circle values.
+
+A test of order $k$ consists of a pair $\pi_j,\tau_j\in S_k$ at
+each readout. Each permutation specifies the input row used at each
+output row. The corresponding moment $M_Q$ is the inner product of
+$\Psi_Q^{\otimes k}$ with its image under this permutation operator.
+These observations are unchanged by local unitaries. Comparisons
+always use identical permutations on the two states.
+
+Let $k(Q)$ be the first order at which some $M_Q$ differs from $M_0$.
+Let $K$ be the maximum of $k(Q)$ over nonlocal forms. Fix
+$\theta\in\F$ with $\theta^2=2$ and take
+\begin{equation}\label{eq:phases}
+ Q_z=x_1^2+z x_2^2,\qquad Q_+=Q_\theta,\qquad Q_-=Q_{-\theta}.
+\end{equation}
+Write $\Dc$ and $\Da$ for the first orders at which some test
+distinguishes $Q_+$ from $Q_-$ by the moment itself and by its
+absolute value, respectively. An empty minimum is infinity. The
+choice of square root only interchanges the states.
+
+\subsection{Results}
+Define
+\begin{align}
+ H_p&=\min\{\max(|a|,|b|):a,b\in\Z,\ \chi_p(a^2-2b^2)=-1\},\label{eq:height}\\
+ \calS&=\{q\text{ prime}:q\equiv 1\text{ or }-1\pmod8\},\qquad
+ q_p=\min\{q\in\calS:\chi_p(q)=-1\}.\label{eq:split}
+\end{align}
+We call the members of $\calS$ split primes, referring to
+$\Q(\sqrt2)$. We will prove the minima exist.
+
+\begin{thm}[Three scales]\label{thm:scales}
+For \eqref{eq:sites}, $\calN=\Span\{L_j^2\}$ has codimension three.
+Every nonlocal quadratic form has $k(Q)=3$. For the pair
+\eqref{eq:phases}, with absolute implied constants,
+\[
+ K=3,\qquad
+ \Dc\asymp 1+\log H_p\asymp\log q_p,\qquad
+ \Da\asymp\log p .
+\]
+There is a sequence of primes for which $\Dc\to\infty$ and
+$\Dc/\Da\to0$. For every $r\ge1$, the grouped $r$th powers of the two states
+are locally unitarily inequivalent.
+\end{thm}
+
+\begin{thm}[Exact three-copy test, computer-assisted]\label{thm:three}
+Let
+\[
+ \calL=\{7,17,23,31,41,47,71,73,79,103,127\}.
+\]
+For every allowed prime we have
+\[
+ \Da=3\quad\Longleftrightarrow\quad p\in\{17,41,73\},\qquad
+ \Dc=3\quad\Longleftrightarrow\quad
+        \chi_p(q)\ne1\ \text{for some }q\in\calL .
+\]
+At $p=89,97,113$ one has $(\Dc,\Da)=(3,4)$. There are infinitely
+many primes with $(H_p,\Dc)=(7,3)$ and infinitely many with $(7,4)$.
+\end{thm}
+
+\begin{thm}[Distribution]\label{thm:dist}
+Sample uniformly from the allowed primes at most $X$.
+For each fixed $k\ge0$ there is a computable nonnegative integer
+$s_k$ such that
+\[
+ \lim_{X\to\infty}\Pr_X(\Dc>k)=2^{-s_k},\qquad
+ s_k=\exp(\Theta(k))\quad(k\to\infty).
+\]
+In particular $s_3=11$ and $s_4=844847$. For every fixed real $a>0$,
+\[
+ \lim_{X\to\infty}\mathbb E_X\Dc^a
+ =\sum_{k\ge0}\big((k+1)^a-k^a\big)2^{-s_k}<\infty,\qquad
+ \mathbb E_X\Da^a\asymp_a(\log X)^a.
+\]
+\end{thm}
+
+\begin{thm}[Four copies, computer-assisted]\label{thm:four}
+There is an explicit finite set $E$ of $432301$ allowed primes for
+which $\Da\le4$. Every other allowed prime has $\Da>4$.
+The least omitted prime is $1163257$, at which $(\Dc,\Da)=(3,5)$.
+
+For complex comparison there are $844656$ single primes $q$ and
+$191$ disjoint pairs $\{q,r\}$ of further primes, all in $\calS$.
+One has $\Dc>4$ exactly when
+\[
+ \chi_p(q)=1\ \text{for all singles},\qquad
+ \chi_p(q)=\chi_p(r)\ \text{for all pairs}.
+\]
+These conditions already imply $p\notin E$.
+Section~\ref{sec:four} constructs the sets and proves this implication.
+In particular $s_4=844847$.
+\end{thm}
+
+The growth statements and Theorem~\ref{thm:scales} are independent of
+the finite enumeration. The exact values at orders three and four use it.
+Thus the relative densities of $\Dc=3$ and $\Dc=4$ are
+$1-2^{-11}$ and $2^{-11}-2^{-844847}$, respectively.
+Section~\ref{sec:rate} strengthens both exponential lower bounds
+by using the rational multipliers $64/25$ and $4546/225$.
+
+\subsection{Relation to previous work}
+Permutation contractions are standard local-unitary invariants
+\cite{Rains,Vrana}. For stabilizer states, finite-field Gauss sums
+also enter the multi-entropy calculations of Czech et al.~\cite{Czech}.
+Earlier work on wire moments \cite[\S6]{Wire} used integral minors
+to prove logarithmic lower bounds for pentagon examples. Here we
+compare the \emph{two reductions of a single minor} over a quadratic
+ring. Its norm controls both the primes that can change rank and
+the quadratic characters that can distinguish signs.
+
+The doubled readout model and the disjoint-support criterion come from
+\cite{SR}. The companion paper \cite{PD} studies detection, comparison
+and the construction of tests by equality constraints. It uses
+$K_*=\max(K,3)$ in the comparison bounds for all
+quadratic forms on a connected configuration. For $2d-1$ readouts
+in general linear position, $d\ge3$, the local space is spanned by the
+readout squares and every nonlocal phase is detected in three copies.
+Our seven readouts are an instance with $d=4$ and $K_*=K=3$.
+We give a direct proof to identify the coordinates, signs and common
+normalization needed for the upper bounds. The logarithmic dependence
+on $p$ in the general comparison bounds is at issue even for this fixed
+configuration.
+
+In the arithmetic part, restricted least prime nonresidues have a
+literature of their own, for example Pollack \cite{Pollack4} for a
+prescribed class modulo four. For averages of least nonresidues see
+\cite{PollackAvg} and the references there. Our exact limiting law uses
+a different integer $s_k$ at each order, the dimension of a space of
+square classes generated by the tests.
+
+\section{Matching tables and the detection order}\label{sec:matching}
+
+\subsection{The full matching system}
+Write $X_i,Y_i\in V$ for the input and output rows, $0\le i<k$.
+Let $W$ be the space of solutions to
+\begin{equation}\label{eq:match}
+ L_jY_i=L_jX_{\pi_j(i)}=L_jX_{\tau_j(i)}
+      \qquad(0\le j\le6,\ 0\le i<k).
+\end{equation}
+Define the defect $d_W(Q)=\sum_i(Q(X_i)-Q(Y_i))$ on $W$.
+All solutions have $\sum_i X_i=\sum_i Y_i$, by summing each column.
+Consequently the four-dimensional space of common translations lies
+in the radical of every defect. A local phase has identically zero
+defect, by columnwise cancellation.
+
+\begin{lem}\label{lem:moment}
+Let $w=\dim W$ and let $r$ be the rank of the symmetric matrix of
+$d_W(Q)$, written in the convention $v^\top Rv$. Write $\delta_R$
+for the determinant on its nondegenerate quotient, modulo squares,
+with the empty determinant equal to $1$. Then
+\begin{equation}\label{eq:gauss}
+ M_Q=p^{-4k}\sum_{v\in W}\psi(d_W(Q)(v))
+     =p^{w-4k-r/2}\chi_p(\delta_R).
+\end{equation}
+\end{lem}
+\begin{proof}
+In the expansion of the overlap, equality of basis labels is exactly
+\eqref{eq:match}. Each contributing term carries the two normalization
+factors $p^{-2k}$. Diagonalize the restricted quadratic form and use
+the classical evaluation $\sum_{x\in\F}\psi(ax^2)=\chi_p(a)\sqrt p$
+for $a\ne0$ and $p\equiv1\pmod4$.
+\end{proof}
+
+In particular all the moments here are real and nonzero. A test detects
+$Q$ precisely when the defect has positive rank. Absolute comparison
+requires different ranks, since $w$ is common to both states. At equal
+ranks complex comparison requires opposite determinant characters.
+
+\subsection{A six-point calculation}
+Take six distinct projective points of the parameter line in two
+ordered triples $A_0,A_1,A_2$ and $B_0,B_1,B_2$. Let $U_i,V_i$ be
+linear forms with roots $A_i,B_i$, scaled so each triple sums to zero.
+Such scalings exist since any two in a triple are independent.
+Use subscripts modulo three. Form two triples of binary quadratics
+\[
+ F_i=U_iV_i,\qquad G_j=U_0V_0-U_{-j}V_j.
+\]
+Substitution of $U_2=-U_0-U_1$ and $V_2=-V_0-V_1$ gives
+\begin{equation}\label{eq:latin}
+ F_i-G_j=U_{i-j}V_{i+j}.
+\end{equation}
+Thus at $A_h$ the output row $j$ takes input $j+h$, and at $B_h$
+it takes input $h-j$. Both participants use that permutation.
+
+\begin{lem}\label{lem:six}
+All quadratic tables with these matchings are common translates of
+$(tF_i,tG_j)$ for one scalar $t$. Writing $b(F)$ for the $ST$
+coefficient, one has
+\begin{equation}\label{eq:delta}
+ \Delta=\sum_i b(F_i)^2-\sum_j b(G_j)^2
+ =2\det(U_0,U_1)\det(V_0,V_1)\ne0 ,
+\end{equation}
+with determinants of coefficient rows in the order $S,T$.
+\end{lem}
+\begin{proof}
+Every difference of input $i$ and output $j$ vanishes at two prescribed
+points. It is $c_{ij}U_{i-j}V_{i+j}$. The alternating sum of four
+differences on rows $i,i+1$ and columns $j,j+1$ vanishes.
+Evaluate first at $B_{i+j+1}$, then at $A_{i-j}$. The two zero-sum
+relations give $c_{ij}=c_{i+1,j+1}$ and
+$c_{i,j+1}=c_{i+1,j}$ respectively. The two directions generate the
+whole grid modulo three, so \eqref{eq:latin} determines all differences
+up to a common scalar. For \eqref{eq:delta}, let $b_{ij}=b(U_iV_j)$.
+Eliminating the last form in each triple reduces the left side to
+$2(b_{01}b_{10}-b_{00}b_{11})$. The bilinear pairing
+$b(UV)$ has matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
+whose determinant is $-1$.
+\end{proof}
+
+\subsection{Lifting to cubics}
+Choose one of the seven sites, and a nonzero $H=uS+vT$ vanishing
+there. Use the preceding six permutations at the other sites, now
+on cubic tables. At the selected site use the identity and a three-cycle.
+This makes all six entries equal there. Subtract a common cubic with
+that value. Each remaining row divides by $H$, and the six active
+sites retain their matchings. Lemma~\ref{lem:six} now describes the
+whole space. There are four dimensions of translation and one scalar
+parameter. A nontranslation solution is obtained by multiplying each
+row of \eqref{eq:latin} by $H$.
+
+For a quadratic $aS^2+bST+cT^2$, matching implies equality of the
+two sums of squared polynomials at the six sites. These are quartics,
+so they agree identically. Thus the defects of $a^2,ab,bc,c^2$
+vanish, and that of $2ac$ is the negative of the defect of $b^2$.
+The middle coefficients after multiplication by $H$ are $ub+va$
+and $uc+vb$. Hence the three defects are
+\begin{equation}\label{eq:direction}
+ \bigl(d_W(x_1^2),d_W(2x_1x_2),d_W(x_2^2)\bigr)
+    =\Delta t^2(u^2,uv,v^2).
+\end{equation}
+
+\begin{prop}\label{prop:detect}
+The local space is $\Span\{L_j^2\}$, with quotient basis
+$x_1^2,2x_1x_2,x_2^2$. Every nonlocal quadratic form has detection
+order three. These conclusions hold at any seven distinct cubic
+evaluation sites over an odd prime field.
+\end{prop}
+\begin{proof}
+The seven readout squares are independent. Their coefficient rows
+contain, up to nonzero column multipliers, the degree-six Veronese
+evaluation matrix, which is invertible by interpolation. The space of
+quadratic forms has dimension ten. Any three distinct choices of the
+root of $H$ give three independent vectors $(u^2,uv,v^2)$. Thus no
+nonzero combination of the proposed quotient basis can be local, even
+with arbitrary circle-valued factors. Each such combination has a
+three-copy test with nonzero defect, hence with magnitude smaller
+than the unphased moment by a factor $p^{-1/2}$. This magnitude
+calculation holds at all odd primes.
+
+One copy gives no defect. With two copies, at each site one of
+$X_0-Y_0$ and $X_1-Y_0$ vanishes. Two nonzero cubics together have at
+most six distinct roots, so one difference is zero. Equality of row
+sums forces the other rows to agree as well.
+\end{proof}
+
+The same root count shows that any two nonzero codewords have
+intersecting supports. Thus every quadratic form is hidden in the
+disjoint-support sense of \cite{SR}. In particular all three directions
+of \eqref{eq:direction} survive that condition.
+
+\section{Four tests with a common parameter}\label{sec:upper}
+
+We next build a test that measures the sign of a prescribed linear
+combination of the two coefficients in \eqref{eq:phases}.
+The small coefficients in the construction will matter for the
+dependence on $p$.
+
+\subsection{Fixing the scale}
+Use $H=S$ with the triples of site indices
+\[
+ (2,0,3),\qquad(4,5,6).
+\]
+Here we can take
+\[
+ (U_0,U_1,U_2)=(-2S+2T,-T,2S-T),\qquad
+ (V_0,V_1,V_2)=(3S-6T,-8S-4T,5S+10T).
+\]
+Equation~\eqref{eq:delta} gives $\Delta=-240$. At site $2$, the point
+$(1,1)$, input row $1$ minus input row $0$ has value $12$ in this
+solution. Use the actual difference at that site as parameter $t$
+in place of the scalar of Lemma~\ref{lem:six}. Then the defect of
+$Q_z$ is $ct^2$, where
+\begin{equation}\label{eq:scale}
+ c=-240/12^2=-5/3.
+\end{equation}
+This site has identity matching. Interchanging $S,T$ gives a test
+with $H=T$, triples $(2,1,4),(3,6,5)$ and defect $czt^2$ in the
+same normalization. Indeed the swap fixes $(1,1)$ and interchanges
+$x_1,x_2$. Reversing any one test, by inverting its permutations,
+exchanges its two tables. This negates the defect and preserves the
+readout used as parameter.
+
+\subsection{How to impose equalities}
+At each site choose a first permutation $\pi$. The second one can
+impose any prescribed equivalence relation on the \emph{input}
+entries at this site. Choose a permutation $\sigma$ having precisely
+the desired classes as its cycles and put $\tau=\sigma\circ\pi$.
+The two matchings impose equality exactly within the cycles, since
+$\pi$ is onto. When constraints are combined take their equivalence
+closure before choosing the cycles. Thus the three-cycle used in the
+cubic test and all additional equalities use just two parties per site.
+
+Each auxiliary row has identity first permutation at all sites, hence
+the input and output rows agree and contribute no defect. Start with
+two such unrestricted rows $O,E$ and put $t=L_2(E)-L_2(O)$.
+A row $R$ represents the difference $L_2(R)-L_2(O)$.
+
+To add the values of two existing rows $R_1,R_2$, create auxiliary
+rows $U,V,W$. Impose the following equalities of entries at the
+specified sites.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Sites & Equalities at each site\\
+\midrule
+$0,1$ & $V=O,\quad W=U$\\
+$3,4$ & $U=O,\quad W=V$\\
+$2$   & $U=R_1,\quad V=R_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The five readouts have a unique relation up to scalar, with all
+coefficients nonzero. Apply it to $W-U-V+O$, which vanishes at sites
+$0,1,3,4$. This gives
+\[
+ L_2(W)-L_2(O)=L_2(R_1)+L_2(R_2)-2L_2(O).
+\]
+For any earlier values, $U,V$ each satisfy three independent
+conditions and $W$ is determined by four readouts. Every addition
+therefore contributes exactly two free coordinates.
+Binary doubling and addition of the unit use at most
+$6\lfloor\log_2 n\rfloor$ auxiliary rows for $nt$, $n\ge1$.
+Use $O$ itself for zero.
+
+\begin{prop}[Signed construction]\label{prop:four}
+For any integers $a,b$ with $h=\max(|a|,|b|)$, there is a test
+specified independently of $p$, of order at most
+\begin{equation}\label{eq:cost}
+ 14+24\lfloor\log_2(h+1)\rfloor,
+\end{equation}
+whose full solution space has a surjective linear parameter $t$ and
+satisfies
+\begin{equation}\label{eq:signed}
+ d_W(Q_z)=4c(a+zb)t^2.
+\end{equation}
+The description also holds in characteristic zero.
+\end{prop}
+\begin{proof}
+Take the $S$ test, its reverse, the $T$ test and its reverse.
+Join their first permutations by disjoint union, including the
+auxiliary rows. Make the four parameters
+\[
+ |a+1|t,\quad |a-1|t,\quad |b+1|t,\quad |b-1|t
+\]
+by equating at site $2$ the first input of each block with $O$ and
+the second with the row for the indicated multiple. The signs inside
+the absolute values have no effect on the squares. These constraints
+are exact by the cycle construction.
+
+Each block has five free coordinates before attaching it. Its first
+value can be set by translation, and the difference can be set
+independently by the normalized parameter. Thus the two conditions
+leave three coordinates for every earlier assignment. If there are
+$u$ additions, we have
+\begin{equation}\label{eq:dimension}
+ k=14+3u,\qquad w=8+2u+4\cdot3=20+2u.
+\end{equation}
+In particular no constraint has restricted the initial $O,E$.
+Subtracting the two squares for each direction gives
+\eqref{eq:signed}. The cost follows by forming the four multiples
+independently, with possible savings from sharing intermediate rows.
+\end{proof}
+
+\begin{rem}
+For $p=17,\theta=6$, two additions suffice in each of the following
+examples. The columns give the actual normalized moments, from
+\eqref{eq:gauss} and \eqref{eq:dimension}.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$(a,b)$ & $k$ & $w$ & $M_{Q_+}$ & $M_{Q_-}$\\
+\midrule
+$(1,2)$  & 20 & 24 & $17^{-113/2}$ & $-17^{-113/2}$\\
+$(-1,3)$ & 20 & 24 & $17^{-56}$    & $17^{-113/2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row form $2t,3t$, and for the second $2t,4t$.
+Theorem~\ref{thm:three} will give the much smaller optimal order
+three for each comparison at this prime.
+\end{rem}
+
+\section{Norms and the three scales}\label{sec:lower}
+
+\subsection{A bounded principal minor}
+We need an obstruction uniform over all permutations of a given
+order. Keeping the constraints in the matrix avoids denominators
+in a parametrization of the solutions.
+
+Let $M$ be the integral $14k$ by $8k$ matrix of \eqref{eq:match},
+using both equations against each output. Let $D(z)$ be the matrix
+of the defect on the entire table space, before the matching
+restriction. Its diagonal blocks are $\diag(0,1,z,0)$ on inputs
+and their negatives on outputs. Set
+\begin{equation}\label{eq:border}
+ S(z)=\begin{pmatrix}D(z)&M^\top\\ M&0\end{pmatrix}.
+\end{equation}
+
+\begin{lem}\label{lem:border}
+Over any field of characteristic different from two, let $m=\rank M$
+and let $R$ be $D(z)$ restricted to $\ker M$. Then
+\[
+ \rank S(z)=2m+\rank R,\qquad
+ [\det_{\rm nd} S(z)]=[(-1)^m\det_{\rm nd}R]
+\]
+as determinant square classes on the nondegenerate quotients.
+For any symmetric matrix of rank $r$, every set of $r$ independent
+columns indexes a nonsingular principal minor representing this class.
+\end{lem}
+\begin{proof}
+Use a basis of the kernel followed by a complement, and change the
+constraint basis dually to the image on the complement. Apart from
+redundant zero coordinates the quadratic expression becomes
+\[
+ x^\top R x+2x^\top C u+u^\top E u+2u^\top v .
+\]
+Use $v+C^\top x+Eu/2$ as the last coordinate. This leaves $R$ and
+$m$ hyperbolic planes. For the last assertion, the coordinate vectors
+corresponding to independent columns span a complement to the radical.
+Projection identifies their form with the nondegenerate quotient.
+\end{proof}
+
+\begin{prop}\label{prop:height}
+Fix a test of order $k$. Over $\Q(\sqrt2)$ choose a nonzero principal
+minor $\delta=A+B\sqrt2$ of size $\rank S(\sqrt2)$.
+Then $A,B\in\Z$ and
+\begin{equation}\label{eq:minor}
+ \max(|A|,|B|)\le40^{16k},\qquad
+ 0<|\Nrm\delta|=|A^2-2B^2|\le40^{32k}.
+\end{equation}
+For $p\nmid\Nrm\delta$ the two moments have equal magnitude and the
+product of their signs is $\chi_p(\Nrm\delta)$.
+\end{prop}
+\begin{proof}
+Use the subadditive, submultiplicative integer weight
+$\omega(a+b\sqrt2)=|a|+2|b|$. In the constraint part of a variable
+column, each party permutation uses the variable once. The column
+weight sum there is twice the sum of the seven absolute coefficients
+of the given variable. This is $40$ for $x_0,x_3$ and $26$ for
+$x_1,x_2$. The diagonal adds at most two to the latter. A constraint
+column has sum at most $30$, by the two copies of a single readout.
+Every submatrix therefore has column weight sums at most $40$.
+Expanding a determinant bounds its weight by the product of these
+sums. Also $|\Nrm\delta|\le \omega(\delta)^2$.
+
+In the notation of Lemma~\ref{lem:border}, $\rank R\le8k-m$, so
+$\rank S\le8k+m\le16k$. This proves \eqref{eq:minor}.
+
+All larger minors vanish in $\Z[\sqrt2]$. Under the two reductions
+$\sqrt2\mapsto\pm\theta$ the chosen minor stays nonzero when its norm
+is prime to $p$. Hence the two reduced matrices have the same rank.
+Lemma~\ref{lem:border} applies with the same $m$ in both reductions,
+so the restricted ranks agree and the two factors $(-1)^m$ cancel
+in their determinant product. Apply Lemma~\ref{lem:moment}.
+\end{proof}
+
+\begin{rem}[Choosing the minor after reduction]\label{rem:integer}
+For the uniform lower bounds we can instead choose a full-rank
+principal minor on the side of larger rank after reduction. Its lift
+to $\Z[\sqrt2]$ is nonzero. The same column estimate bounds the
+absolute norm by $40^{32k}$, since the rank estimate holds over either
+field. For $p>40^{32k}$ this minor survives on the other side,
+proving equality of ranks. If also $H_p>40^{16k}$, the two nonzero
+minor values have the same character. This is the version suited
+to checking a single prime. The characteristic-zero choice in
+Proposition~\ref{prop:height} will give one fixed norm for use across
+many primes.
+\end{rem}
+
+\subsection{Short norms}
+The two linear factors $a+\theta b,a-\theta b$ are independent
+coordinates modulo $p$. Their product takes nonresidue values, so
+$H_p$ exists.
+
+\begin{lem}\label{lem:short}
+For any prime $q$ and $\alpha\in\mathbb F_q^\times$ there are integers
+$a,b$ with $0<|a|,|b|\le\lfloor\sqrt q\rfloor$ and
+$a\equiv\alpha b\pmod q$. Consequently
+\begin{enumerate}
+\item $H_p\le\lfloor\sqrt p\rfloor$,
+\item every $q\in\calS$ has a representation
+$|a^2-2b^2|=q$ with $\max(|a|,|b|)\le\lfloor\sqrt q\rfloor$,
+\item $q_p$ exists and $\sqrt{q_p/2}\le H_p\le\sqrt{q_p}$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Put $n=\lfloor\sqrt q\rfloor$. In the cyclic order of
+$0,\alpha,\ldots,n\alpha$ modulo $q$, some positive gap has size
+at most $\lfloor q/(n+1)\rfloor\le n$. Use that gap for $a$ and
+the corresponding signed difference of indices for $b$.
+
+Both entries of a nonresidue pair in \eqref{eq:height} are nonzero
+modulo $p$ since $-2$ is a square. A short pair with the same ratio
+scales its norm by a nonzero square mod~$p$. For $q\in\calS$ use $\alpha^2=2\bmod q$. The resulting
+integer norm is nonzero by irrationality of $\sqrt2$, divisible by
+$q$, and of absolute value at most $2n^2<2q$.
+
+An odd prime outside $\calS$ dividing an integer norm divides both
+entries. Removing their common prime factors shows that such primes
+have even valuation in every nonzero norm. Thus a norm of character
+$-1$ must have a split prime divisor of character $-1$. Applying
+this to a minimizing pair gives $q_p\le 2H_p^2$. The short
+representation of $q_p$ gives the other inequality.
+\end{proof}
+
+In fact $H_p$ equals the least height of a representation
+$|a^2-2b^2|=q$ over all split primes $q$ with $\chi_p(q)=-1$.
+If a minimizing pair has composite absolute norm, such a prime
+divisor is at most half that norm, hence at most $H_p^2$. Apply
+Lemma~\ref{lem:short} to it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:scales}]
+Proposition~\ref{prop:detect} gives the detection statement.
+If $p>40^{32k}$, Proposition~\ref{prop:height} precludes absolute
+separation through order $k$. If $H_p>40^{16k}$, the same condition
+on $p$ follows by Lemma~\ref{lem:short}. Now every selected norm
+is also a quadratic residue modulo $p$ by the defining minimum for
+$H_p$. Thus the complex moments agree through order $k$. Both bounds
+are uniform over all permutations.
+
+For complex separation use a minimizing pair for $H_p$ in
+Proposition~\ref{prop:four}. Both coefficients in \eqref{eq:signed}
+are nonzero, and their product has character $-1$. This costs
+$O(1+\log H_p)$ copies. For absolute separation use the short
+representation of $p$ itself. Exactly one coefficient vanishes
+modulo $p$, so the restricted ranks are zero and one. This costs
+$O(\log p)$ copies. The lower bounds and Lemma~\ref{lem:short}
+give the asserted orders. On grouped powers of exponent $r\ge1$,
+a test on $k$ copies of the grouped state gives the $r$th power of
+its original moment. The absolute separation persists for every $r$.
+In fact the comparison order using these powered moments is $\Dc$
+for odd $r$ and $\Da$ for even $r$, since the moments are real.
+
+To separate all three scales, let $B\to\infty$ through positive
+integers. Pick $q\in\calS$ above $2B^2$. Impose $p\equiv1\bmod8$
+and $p\equiv1\bmod l$ for every split prime $l\le2B^2$, and prescribe
+a fixed quadratic nonresidue class for $p\bmod q$. By the Chinese
+remainder theorem, quadratic reciprocity and Dirichlet's theorem
+\cite{Ked}, arbitrarily large such primes exist, with
+$B<H_p\le\sqrt q$. Take $\log p>B(1+\log q)$. This yields the required
+sequence.
+\end{proof}
+
+\begin{rem}[Two overlapping quadratic blocks]\label{rem:two}
+Another way to realize the three scales uses
+$(x,b,c,d,e)\in\F^5$ and the quadratics
+$xT^2+bT+c,\ xT^2+dT+e$. Read each at $0,1,2,3,4,\infty$,
+sharing the leading coefficient at infinity. Use $b^2\pm\theta d^2$.
+Here one measures the worst detection order among hidden forms, those
+whose polarization vanishes on disjoint readout supports. With $x=0$
+the two exclusive subspaces have disjoint support. Hidden forms
+therefore have no cross terms between $(b,c)$ and $(d,e)$. Conversely,
+in each quadratic block two nonzero words have intersecting support,
+so a sum of block forms is hidden. On six sites the squared readouts
+of one block span a five-dimensional space, by quartic interpolation.
+Lemma~\ref{lem:six} detects the remaining middle-coefficient square.
+
+Put the shared site first in the first triple, with identity matching.
+Use that same permutation at all exclusive sites of the inactive block.
+This forces its full rows to match and leaves its extra input
+coefficients free. Thus it contributes no defect. The active block
+has the same normalized coefficient in either direction since the
+six sites and their order are identical. The shared difference is
+nonzero on the solution of \eqref{eq:latin} since the other two
+input values are nonzero there. The construction of
+Proposition~\ref{prop:four} works with a four-site circuit in either
+block, splitting the three other sites into nonempty parts of sizes
+one and two. Auxiliary extensions exist by independence of any three
+readouts in that block. For a two-row matching each block is a row
+permutation by the root count, so every hidden defect vanishes.
+The bordered matrix has size $32k$ with uniformly bounded row norms
+in both real embeddings. The same proof gives the three asymptotic
+scales for this variant. All subsequent exact calculations concern
+only the seven cubic readouts.
+\end{rem}
+
+\section{Exactly when three copies suffice}\label{sec:exact}
+
+We give the proof of Theorem~\ref{thm:three}. Eleven explicit tests
+realize all the desired square classes. To exclude every other
+possibility we enumerate small systems over $\Q$ and record all
+primes where the calculation could fail after reduction. This gives
+a finite check for a statement about every prime $p\equiv1\bmod8$.
+
+\subsection{The first permutations}
+Number the permutations of three rows in lexical order.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Index & 0 & 1 & 2 & 3 & 4 & 5\\
+Images & 012 & 021 & 102 & 120 & 201 & 210\\
+\bottomrule
+\end{tabular}
+\end{center}
+A string of seven indices below gives the first permutations $\pi_j$
+in the order of \eqref{eq:sites}. Independently relabel the input and
+output rows so that $\pi_0$ is the identity. The remaining relabelling
+acts by simultaneous conjugation. The number of orbits is
+\begin{equation}\label{eq:orbits}
+ \frac{6^6+3\cdot2^6+2\cdot3^6}{6}=8051
+\end{equation}
+by the centralizer sizes in $S_3$. No sites are permuted.
+
+Here is a reduction of the first matching equations, also used below
+at $k=4$. Fix the common translation by $X_{k-1}=0$. Eliminate
+$Y_{k-1}$ using equality of the two row sums. For site $j$ include
+the equations
+\begin{equation}\label{eq:reduced}
+ L_j X_{\pi_j(i)}-L_jY_i=0,\qquad 0\le i<k-1 .
+\end{equation}
+The omitted equation follows by summing. At $k=3$ this gives a
+$14$ by $16$ integer matrix. The variables, in order, are the
+coefficients of $X_0,X_1,Y_0,Y_1$, in increasing index within
+each row. Expand the kernel basis back to full tables before
+evaluating defects.
+
+\paragraph{Integer basis convention.}
+Process rows in increasing $(j,i)$ order, eliminating at the
+leftmost nonzero entry when a previous pivot is available there.
+Otherwise use that entry as a new pivot and normalize the row.
+Record the absolute product $m_0$ of the pivots before normalization.
+This is the absolute determinant on the accepted original rows and
+their pivot columns. Indeed the row operations subtract combinations
+of previously accepted rows, then scale. The final normalized rows
+become unit triangular on the pivot columns after sorting by pivot
+index.
+
+Set one free variable to $1$ and all others to $0$, in increasing
+order of free column. Back substitute and multiply each resulting
+vector by its own least common denominator. Each multiplier divides
+$m_0$ by Cramer's rule. At every prime not dividing $m_0$ the rank
+is preserved, since all larger minors vanish over the integers.
+The integral vectors remain a basis since their free coordinates
+are independent units. No condition on intermediate denominators
+is needed.
+
+\subsection{Eleven explicit tests}\label{sec:eleven}
+In each row of Table~\ref{tab:lines}, use $\tau_j=\pi_j$ except
+at site $0$, where the second permutation is $102$ in image
+notation. Since $\pi_0$ is the identity, this adds the single
+equation $L_0(X_0-X_1)=0$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+$q$ & First indices & $(a,b)$ & $m_0$ & $g$ & $c_0$\\
+\midrule
+7   & \texttt{0031453} & $(1,2)$  & 388800  & 2  & 16\\
+17  & \texttt{0334154} & $(5,2)$  & 345600  & 2  & $-40$\\
+23  & \texttt{0341354} & $(3,4)$  & 388800  & 2  & $-8$\\
+31  & \texttt{0013454} & $(1,4)$  & 368640  & 2  & 360\\
+41  & \texttt{0130445} & $(4,7)$  & 720000  & 2  & 12\\
+47  & \texttt{0103544} & $(-2,7)$ & 138240  & 2  & 40\\
+71  & \texttt{0134255} & $(-1,6)$ & 1555200 & 2  & $-200$\\
+73  & \texttt{0130544} & $(-4,9)$ & 190080  & 2  & $-36$\\
+79  & \texttt{0134453} & $(7,8)$  & 933120  & 2  & 8\\
+103 & \texttt{0135443} & $(5,8)$  & 864000  & 2  & $-8$\\
+127 & \texttt{0134350} & $(-1,8)$ & 403200  & 10 & $-120$\\
+\bottomrule
+\end{tabular}
+\caption{One extra equality at site zero in every test.
+The defect on the resulting line is $c_0(a+zb)t^2$.}
+\label{tab:lines}
+\end{table}
+
+Here are instructions to check any row of the table.
+The matrix \eqref{eq:reduced} has rank $14$. Write $v,w$ for its two
+integral kernel vectors. If $h,i$ are the values of $L_0(X_0-X_1)$
+on these vectors, set $g=\gcd(h,i)$ and $u=(iv-hw)/g$. Compute
+$d(x_1^2),d(x_2^2)$ on $u$ by summing the three input squares and
+subtracting the three output squares. They give $c_0(a,b)$.
+For example the first row gives, up to overall sign,
+\[
+\begin{array}{c|rrrr|rrrr}
+ &\multicolumn{4}{c|}{X}&\multicolumn{4}{c}{Y}\\
+ 0&2&3&-7&-2&2&-1&-5&-2\\
+ 1&2&-3&-7&2&2&1&-5&2\\
+ 2&0&0&0&0&0&0&-4&0
+\end{array}
+\]
+with defects $(16,32)$. None of $m_0,g,c_0$ in the table has a
+prime divisor congruent to one modulo eight. The extra equation
+therefore leaves exactly one dimension after translation in every
+allowed characteristic.
+
+In each row $|a^2-2b^2|$ is $q$ or $2q$. If $\chi_p(q)=-1$, the
+two coefficients have opposite characters. If $p=q$, exactly one
+coefficient vanishes. The latter case is possible precisely for
+$q=17,41,73$ among these rows. This proves both sufficient conditions
+and takes care of every exceptional prime in the enumeration below.
+
+\subsection{Exhausting the second permutations}
+In a basis of the kernel of \eqref{eq:reduced}, write $A,C$ for the
+two symmetric matrices of $d(x_1^2),d(x_2^2)$. If either is zero,
+the two defects on any further restriction agree up to a factor
+$1$ or $-1$. Since $-1$ is a square, this case can be discarded.
+Of the $8051$ representatives, $6827$ are discarded, $1220$ have
+remaining dimension $d=2$ and four have $d=3$.
+
+The possible second permutations impose precisely the systems of
+equalities generated by the following $21$ equations,
+\begin{equation}\label{eq:extra}
+ L_j(X_i-X_{i'})=0,\qquad 0\le j\le6,\quad 0\le i<i'\le2.
+\end{equation}
+This follows from the cycle construction in Section~\ref{sec:upper}.
+In dimension $d$ it suffices to take independent subsets of size at
+most $d-1$. A full-rank system leaves only translations, and every
+other system has such a basis of equations. The statement holds
+over the field of interest, including after reduction.
+
+On each resulting subspace, take the restricted matrix
+$R=A+\sqrt2 C$. Find the first nonsingular principal submatrix in
+decreasing order of size, with index sets in lexical order at a
+given size. Its determinant is $\delta$, with $\delta=1$ at rank zero.
+For each $|\Nrm\delta|$ record its odd squarefree part, the product of
+the odd primes of odd valuation. The results are in
+Table~\ref{tab:norms}. Counts include the empty restriction and
+count subsets separately even if they define the same subspace.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+Part & Count & Part & Count & Part & Count\\
+\midrule
+1 & 22034 & 23 & 240 & 73 & 120\\
+7 & 2432 & 31 & 1442 & 79 & 60\\
+17 & 540 & 41 & 300 & 103 & 60\\
+$17\cdot23$ & 60 & 47 & 180 & 127 & 60\\
+ & & 71 & 120 & &\\
+\bottomrule
+\end{tabular}
+\caption{Odd squarefree parts for $27648$ restrictions.}
+\label{tab:norms}
+\end{table}
+
+\paragraph{Exceptional primes.}
+For an additional nonzero equation $(a,b)$ in dimension two we use
+the vector $(b,-a)/g$ with $g=\gcd(a,b)$. Record all prime divisors
+of $g$. In dimension three use the preceding integral kernel
+convention for the extra equations, in increasing $(j,i,i')$ order.
+Record their pivot products even for dependent subsets, then omit
+dependent subsets from the count. Finally record \emph{every} prime
+divisor of each nonzero absolute norm, including those of even
+valuation. These three lists are
+\begin{align*}
+ \text{First equations}\quad&
+ 2,3,5,7,11,13,17,19,23,29,31,41,47,59,103,\\
+ \text{Extra equations}\quad&
+ 2,3,5,7,11,13,17,19,\\
+ \text{Principal norms}\quad&
+ 2,3,5,7,11,17,23,31,41,47,71,73,79,103,127 .
+\end{align*}
+
+For reproducibility the full enumeration algorithm is below.
+All defect matrices are formed on integral vectors, and determinants
+in the last step have order at most three.
+\begin{quote}
+\small
+\begin{enumerate}
+\item Enumerate $(0,i_1,\ldots,i_6)$ with each $i_j\in\{0,\ldots,5\}$.
+Keep the tuple if none of its six simultaneous conjugates is smaller.
+\item Compute the integral basis of \eqref{eq:reduced} and record primes
+of $m_0$. Expand to six rows. If either defect matrix is zero, continue
+to the next tuple.
+\item Evaluate the $21$ functionals \eqref{eq:extra} in the basis,
+dropping zero functionals. For each subset of size $0,\ldots,d-1$,
+compute its kernel as above, record the extra primes and skip it if
+its rank is smaller than its size.
+\item Compose the two basis maps, recompute the two defect matrices
+and calculate $\delta$ by principal minors. For $\delta=s+t\sqrt2$,
+factor $|s^2-2t^2|$ by trial division. Update the norm list and the
+count for its odd squarefree part.
+\end{enumerate}
+\end{quote}
+The accompanying program \texttt{tools/check\_phase\_scales.py}
+implements these steps with rational and integer arithmetic.
+
+Outside the lists, the kernel bases retain their ranks on reduction.
+In particular every independent subset selected over $\F$ is
+independent over $\Q$ in these coordinates and occurs in the
+enumeration. Larger minors of $R$ vanish identically, while
+$\delta$ stays nonzero at both reductions. Thus every pair has
+equal ranks, and the determinant characters have product
+$\chi_p(\Nrm\delta)$. If all primes in $\calL$ have character $+1$,
+all these products equal $+1$ by Table~\ref{tab:norms}. The only
+allowed primes in any of the three exceptional lists are $17,41,73$,
+already treated in Table~\ref{tab:lines}. This proves the necessary
+conditions as well.
+
+\subsection{Four copies and the same height}
+Consider the following three tests. Both participants use the same
+permutation, here given directly by its four images. Use
+\eqref{eq:reduced} and the integral basis convention above.
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$q$ & Seven permutations & $|\Nrm\det R|$\\
+\midrule
+89 & \texttt{0123 0231 3201 1320 1032 3210 2301} &
+ $2^{29}3^6 5^2\cdot79\cdot89$\\
+97 & \texttt{0123 1230 1302 3120 3012 0312 2130} &
+ $2^{31}3^2\cdot7\cdot97$\\
+113 & \texttt{0123 2310 3102 0231 1203 2031 0321} &
+ $2^{15}3^2 5^{16}\cdot7\cdot113\cdot127$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case the kernel after translation has dimension three.
+The pivot products are respectively $1492992000$, $207360000$ and
+$103680000$, supported on $2,3,5$. At $p=q$ the norm is divisible
+by $p$ exactly once. If both reduced determinants vanished, both
+integer coefficients of the determinant would be divisible by $p$,
+which would give valuation at least two. Hence one form is
+nonsingular and the other singular. This proves $\Da=4$ for these
+three primes. The character of $7$ for the first two and of $17$
+for the third is $-1$, so $\Dc=3$ in all three cases.
+
+Suppose now that $\chi_p(q)=1$ for $q=7,17,23,31,41,47,71$.
+These are all the split primes up to $72$, so $H_p\ge7$.
+If we also require $\chi_p(73)=-1$, then $5^2-2\cdot7^2=-73$
+gives $H_p=7$ and Table~\ref{tab:lines} gives $\Dc=3$.
+Alternatively require $\chi_p(q)=1$ for all $q\in\calL$ and
+$\chi_p(97)=-1$. Now $1^2-2\cdot7^2=-97$ gives $H_p=7$.
+All three-copy tests agree, and the second four-copy test above has
+opposite signs at equal ranks, proving $\Dc=4$. Both specifications
+occur infinitely often by reciprocity and Dirichlet's theorem.
+Examples in the two cases are $p=12497$ and $p=327881$.
+This completes the proof of Theorem~\ref{thm:three}.
+\qed
+
+\section{How often does comparison require more copies?}\label{sec:distribution}
+
+For each fixed order, the signs of all the tests are governed by a
+finite-dimensional vector space. A large dimension makes agreement
+of the two states rare. We describe the space and estimate its size.
+
+\subsection{The norm classes}
+To a test assign the vector
+\[
+ v(\delta)=\big(\operatorname{ord}_q|\Nrm\delta|\bmod2\big)_{q\in\calS}
+ \in\bigoplus_{q\in\calS}\mathbb F_2
+\]
+using Proposition~\ref{prop:height}. The choice of a full-rank
+principal minor has no effect, since changing a basis multiplies
+its determinant by a square in $\Q(\sqrt2)$, whose norm is a rational
+square. By Lemma~\ref{lem:short}, no nonsplit odd prime occurs to
+odd valuation. We may ignore the sign and powers of two in
+quadratic character computations at our primes. Equivalently we can
+take the same vector from the restricted form over $\Q(\sqrt2)$,
+by Lemma~\ref{lem:border}.
+
+Let $V_k$ be the span of these vectors for all tests of order at most
+$k$, and set $s_k=\dim V_k$, with $s_0=0$. These are computable
+integers, since there are finitely many tests and all matrices
+and norms admit exact arithmetic. For fixed $k$ exclude the finite
+set of primes dividing any of the selected norms. All remaining
+allowed primes satisfy
+\begin{equation}\label{eq:orth}
+ \Dc>k\ \Longleftrightarrow\
+ \prod_{q\in\calS}\chi_p(q)^{v_q}=1\quad\text{for every }v\in V_k .
+\end{equation}
+The products use only finitely many coordinates. For these primes
+$\chi_p(q)=\chi_q(p)$ by reciprocity. For residues of $p$ modulo eight
+times the product of the relevant primes, subject to $p\equiv1\bmod8$
+and coprimality, every sign pattern occurs equally often by the Chinese
+remainder theorem. The $s_k$ independent linear conditions on the
+signs in \eqref{eq:orth} have proportion $2^{-s_k}$. Applying the
+prime number theorem in arithmetic progressions
+\cite[Theorem~4.12]{Ked} with this fixed modulus proves the limiting
+probability in Theorem~\ref{thm:dist}.
+
+At orders one and two the restricted defects are zero even over
+$\Q(\sqrt2)$. At order three the skipped systems with one zero
+matrix contribute the zero vector, since the determinant is rational
+or a rational multiple of a power of $\sqrt2$. The same holds for
+every restriction of a skipped system. Table~\ref{tab:norms} thus
+gives the upper bound $s_3\le11$. The lines of Table~\ref{tab:lines}
+give all eleven unit vectors, proving equality. The last three tests
+in Section~\ref{sec:exact} yield three more independent vectors
+modulo $V_3$, since they have distinct new coordinates $89,97,113$.
+This gives $s_4\ge14$ even before the full four-copy enumeration.
+
+\subsection{Growth in order}
+For each $q\in\calS$, take the short representation of $q$ from
+Lemma~\ref{lem:short}. Proposition~\ref{prop:four} realizes its unit
+vector over $\Q(\sqrt2)$, since its nondegenerate form has sole
+coefficient $4c(a+b\sqrt2)$ in the parameter $t$. It uses at most
+\begin{equation}\label{eq:qcost}
+ L(q)=14+24\lfloor\log_2(\lfloor\sqrt q\rfloor+1)\rfloor
+       \le 38+12\log_2 q
+\end{equation}
+copies. This test also has a useful property at \emph{every} allowed
+prime, without excluding prime divisors of any chosen minor.
+If $p\ne q$, the two ranks are one and the product of signs is
+$\chi_p(q)$. If $p=q$, the ranks differ.
+
+Writing $\pi_{\calS}(x)$ for the number of split primes at most $x$,
+we obtain for $k\ge38$
+\[
+ \pi_{\calS}(2^{(k-38)/12})\le s_k\le
+ \pi_{\calS}(40^{32k}).
+\]
+The upper bound follows from \eqref{eq:minor}. The prime number
+theorem in the two fixed residue classes modulo eight gives
+$s_k=\exp(\Theta(k))$. Thus the tail of the limiting distribution
+decays doubly exponentially. In the absolute comparison problem,
+only finitely many primes have $\Da\le k$ for each fixed $k$.
+Their number is also $\exp(\Theta(k))$ as $k\to\infty$, using the
+same bounds with just the class $1\bmod8$.
+
+\subsection{Uniform control of the tail}
+For convergence of moments we must justify summing the tail limits.
+Choose $c_1>0$ small enough that for every sufficiently large $k$
+the first $m_k=\lfloor\exp(c_1k)\rfloor$ split primes all satisfy
+$L(q)\le k$, using \eqref{eq:qcost} and the prime number theorem.
+All are at most $\exp(O(k))$. If $\Dc>k$, the corresponding characters
+must all be $+1$, including the requirement that none of these
+primes equal $p$. This uses the all-primes property just proved.
+
+Put $k_X=\lfloor(\log\log X)/(2c_1)\rfloor$.
+For $k$ between a fixed sufficiently large constant and $k_X$,
+let $M$ be eight times the product of the first $m_k$ split primes.
+Then
+\[
+ \log M=O(k\exp(c_1 k))=O((\log\log X)\sqrt{\log X}),
+\]
+so $M\le\sqrt X$ for large $X$. Exactly
+$\varphi(M)/(4\cdot2^{m_k})$ reduced residue classes satisfy the
+specified signs and $p\equiv1\bmod8$. The Brun--Titchmarsh inequality
+\cite[Theorem~2]{MV} bounds the number of primes in each such class
+by $2X/(\varphi(M)\log(X/M))$. Dividing the resulting total by
+the number of allowed primes up to $X$ gives uniformly
+\[
+ \Pr_X(\Dc>k)\ll 2^{-m_k}.
+\]
+This is summable even after weighting by $(k+1)^a-k^a$.
+For $k>k_X$, the entire contribution to the weighted tail is
+$O_a((\log X)^a 2^{-m_{k_X}})=o(1)$, since $\Dc\le\Da\ll\log X$
+and $m_{k_X}\gg\sqrt{\log X}$. The tail-sum identity for a
+nonnegative integer variable now gives the asserted moment limit.
+Finally $\Da\asymp\log p$ and asymptotically half the sampled primes
+are in $[X/2,X]$. This proves the remaining estimate in
+Theorem~\ref{thm:dist}.
+\qed
+
+\section{Four copies and coordinate sections}\label{sec:four}
+
+The main issue at order four is reduction modulo a prime. A rational
+calculation of the signs alone would leave a set of possible exceptions.
+Even an exponent of two in a norm can matter for absolute comparison.
+We will keep a rational determinant ratio, then check its integer
+multiplier on a much smaller set of witnesses.
+
+\subsection{Taking a section without using more rows}
+
+Use four independent readouts as coordinates on the inputs, and
+fix the last input to zero by translation. For given first permutations
+the outputs are determined by the four chosen readouts. Write $C_0$
+for the matching equations at the other sites in these coordinates.
+Besides $C_0$ we may impose any subset of same-site input equalities.
+In particular we can set any input coordinate to zero by equating it
+with the corresponding entry of the last row.
+
+\begin{lem}[Coordinate sections]\label{lem:section}
+Over either $\F$ or $\Q(\sqrt2)$, a restricted form of positive
+rank can be made nonsingular on a section of dimension equal to that
+rank by imposing additional same-site equalities. Its determinant
+class on the nondegenerate quotient is preserved.
+
+In particular, if the ranks of two restricted forms differ, there
+is such a section where one is nonsingular and the other singular.
+If two moments differ only in sign, a section keeps the sign
+difference or produces a rank difference.
+\end{lem}
+\begin{proof}
+Use a set of free input coordinates as parameters on the solution
+space. A nonsingular principal minor of maximal size selects a
+subset of the parameters. Set the others to zero. The resulting
+subspace projects isomorphically onto the nondegenerate quotient.
+In the unequal-rank case use the larger rank. In the equal-rank
+case the same subspace represents the second quotient if the second
+form stays nonsingular. The dimension factor in \eqref{eq:gauss} is
+common to the two states.
+\end{proof}
+
+This observation works for every number of copies. At four copies
+use sites $3,4,5,6$ as coordinates. In this coordinate system
+the rows of $30L_0,30L_1,20L_2,60x_1,60x_2$, respectively, are
+\[
+ \begin{pmatrix}
+ -1& 2&-1&-2\\
+  2&-1&-2&-1\\
+  3& 3& 1& 1\\
+ -1& 8& 1& 8\\
+  8&-1& 8& 1
+ \end{pmatrix}.
+\]
+The coordinate change is invertible for every allowed prime.
+We use the squares of the last two rows in the defects, a common
+square rescaling. The first three rows give three equations each,
+omitting the final output as in \eqref{eq:reduced}.
+Thus $C_0$ has size $9$ by $12$.
+
+\begin{lem}\label{lem:first-stable}
+The rank of $C_0$ over $\F$ equals its rational rank whenever
+$p\ge923240$.
+\end{lem}
+\begin{proof}
+In the three groups of equations the squared lengths $w$ of the
+corresponding readout rows are $10,10,20$. Each matching row has
+squared length at most $2w$. For rank at most eight, Hadamard's
+bound gives a maximal minor of absolute value between $1$ and
+$20^{5/2}40^{3/2}<452549$.
+
+At rank nine restore the omitted fourth row in each group. The four
+rows sum to zero. The three positive eigenvalues of their Gram
+matrix have sum at most $8w$. Their product is the sum of the
+four principal minors of order three. These minors are equal since
+any triple of rows is obtained from any other by a unimodular
+change of basis. Thus the volume of a triple is at most
+$\sqrt{128/27}\,w^{3/2}$. The volume of the nine rows is at most the
+product of the three volumes by orthogonal projection. Every minor
+of order nine therefore has absolute value at most
+\[
+ (128/27)^{3/2}(10\cdot10\cdot20)^{3/2}<923240 .
+\]
+A nonzero maximal minor survives in each case.
+\end{proof}
+
+
+\subsection{Which primes and signs to test}
+
+For each rational matching space cut out by the first permutations
+and any additional equalities, restrict the defect $A+\sqrt2 B$ of
+$Q_{\sqrt2}$ to that space. Here $A$ and $B$ act on the twelve input
+coordinates. When the restriction is nonsingular, take its determinant
+in a rational basis and write it as a nonzero rational multiple
+of $a+b\sqrt2$ with coprime integers $a,b$. Ignore the two axes $ab=0$,
+and otherwise choose $a>0$. Let $\mathcal R$ be the set of resulting
+pairs. The primitive ratio does not depend on the rational basis.
+Tests of smaller order can be padded by common identity rows,
+which give a zero summand of the defect. By Lemma~\ref{lem:section},
+the vectors of $|a^2-2b^2|$ for $(a,b)\in\mathcal R$ span $V_4$.
+
+Define $E$ to be the set of allowed prime divisors of all the
+$|a^2-2b^2|$, including those of even valuation. For later verification
+choose a maximal independent subset $C$ of the integral matching
+rows of a test contributing $(a,b)$. By Lemma~\ref{lem:border},
+\begin{equation}\label{eq:content}
+ \det\begin{pmatrix} A+\sqrt2 B & C^\top\\ C&0\end{pmatrix}
+ =g(a+b\sqrt2),\qquad g\in\Z\setminus\{0\}.
+\end{equation}
+Indeed the elimination yielding the restricted matrix uses a
+\emph{rational} change of basis on the input and constraint variables,
+and the remaining shear has determinant one. The multiplier after
+taking the primitive ratio is integral since both determinant
+coefficients are integers.
+
+\begin{prop}\label{prop:checklist}
+Suppose the following checks hold.
+\begin{enumerate}
+\item All allowed primes below $923240$ belong to $E$.
+\item For every $p\in E$ there is a witness \eqref{eq:content} with
+$p\mid a^2-2b^2$ and $p\nmid g$.
+\item There is a generating set for $V_4$ with witnesses
+\eqref{eq:content} for which every allowed prime divisor of every
+$g$ belongs to $E$.
+\end{enumerate}
+Then $\Da\le4$ precisely on $E$. Outside $E$, equivalence
+\eqref{eq:orth} holds at order four without any exceptions.
+\end{prop}
+\begin{proof}
+When $p\in E$, exactly one reduction of the determinant in the
+second check vanishes. The other forces the selected constraints
+to retain full row rank. Since the rank of all constraints cannot
+increase, they define the same kernel as the selected ones.
+The restricted ranks thus differ. Outside $E$, both reductions
+in the third check are nonzero. A character pattern nontrivial on
+$V_4$ gives opposite signs on one of these tests.
+
+Conversely let $p\notin E$ and suppose some test distinguishes
+the phases. By Lemma~\ref{lem:section} arrange that one restriction
+is nonsingular. Select a basis of the rows of $C_0$ over $\F$,
+then extend it using a subset of the extra equality rows.
+Keep just those extra equalities in the test. This has no effect
+over $\F$. By the first check and Lemma~\ref{lem:first-stable},
+the selected first rows also span $C_0$ over $\Q$. The entire
+selected set is independent over $\Q$ by reduction. Thus this
+possibly enlarged rational matching space has a constraint basis
+$C$ valid in both characteristics.
+
+The bordered determinant on these rows is nonzero at one reduction.
+It is therefore nonzero over $\Q(\sqrt2)$. A determinant on an
+axis has the same rank and character at both reductions, since
+$\chi_p(-1)=1$. Otherwise we have \eqref{eq:content} with
+$(a,b)\in\mathcal R$ and $p\nmid g$. Since $p\notin E$,
+the second reduction is nonzero as well. This precludes a difference
+of ranks. A sign difference now implies
+$\chi_p(a^2-2b^2)=-1$, as required.
+\end{proof}
+
+
+\subsection{Enumeration and certificate}
+
+To reproduce Theorem~\ref{thm:four}, run the two programs in
+\texttt{tools}. The first, \texttt{phase\_scales\_four.cpp}, enumerates
+the ratios. The second, \texttt{phase\_scales\_verify.py}, computes
+the parity basis and checks the multipliers in \eqref{eq:content}.
+
+\paragraph{First permutations.}
+Fix the first permutation at site zero to be the identity. Besides
+simultaneous conjugation use simultaneous inversion of all seven
+permutations. This exchanges inputs and outputs. Each extra input
+equality becomes an equality between two new inputs after reindexing
+at its site. Translation can be fixed again. The defect changes sign,
+leaving the primitive ratio unchanged.
+
+Generate representatives by extending a prefix with the smallest
+image of each possible next permutation under the symmetries fixing
+that prefix. The representative count by Burnside's lemma is
+\[
+ \frac{24^6+12\cdot4^6+3\cdot8^6+8\cdot3^6+
+             10\cdot10^6+8+6\cdot2^6}{48}=4207183 .
+\]
+The first four terms use centralizer sizes. For inversion followed by
+conjugation by $g$ the fixed elements $x$ satisfy $(xg)^2=g^2$.
+There are $10,1,2$ choices according as $g^2$ is the identity, a
+three-cycle or a double transposition.
+
+Compute an integral basis of the rational kernel of $C_0$. Discard
+cases in which either component of the restricted form vanishes,
+since it also vanishes on all sections. The remaining counts are
+\[
+\begin{array}{c|rrrrr}
+ \dim\ker C_0&3&4&5&6&7\\ \hline
+ \text{representatives}&1693129&128074&13908&670&4.
+\end{array}
+\]
+There are no remaining cases of higher dimension.
+
+\paragraph{Sections.}
+Use the $42$ input equalities in increasing order of $(j,i,i')$.
+At each node take the full determinant of the current restriction and
+record its primitive pair when both coefficients are nonzero.
+For \emph{each} remaining nonzero functional, recurse on its kernel
+using the subsequent functionals restricted to that kernel.
+Stop at dimension one. It is enough to retain the first of any set
+of proportional nonzero functionals at a node. Any intersecting
+family using a later one may use the earlier one with the same
+subsequent choices. A zero determinant does not stop the recursion.
+
+For a row $h$ with pivot $h_i\ne0$ one may use
+$(h_i e_j-h_j e_i)/\gcd(h_i,h_j)$, $j\ne i$, as the section basis.
+Common integer factors can be removed from the pair of matrices
+before the next step. This gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Primitive pairs $\mathcal R$ & $3614307$\\
+Distinct absolute norms & $2491628$\\
+Odd prime divisors & $845178$\\
+Odd primes occurring with odd valuation & $845038$\\
+Allowed prime divisors $E$ & $432301$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest absolute norm is $1994061760738435441$.
+The least allowed prime outside $E$ is $1163257$.
+The largest member of $E$ is $976689463675326241$.
+
+\paragraph{Reduction of the parity vectors.}
+Sort $(a,b)$ lexicographically, taking one representative for each
+absolute norm. Factor the norm, then eliminate the vectors over
+$\mathbb F_2$, using the largest prime as pivot. Eliminate earlier
+pivots from the tails in increasing order of pivot prime. There are
+$844656$ rows with empty tail and $191$ rows with one extra coordinate.
+The latter use distinct nonpivot primes, giving disjoint pairs.
+For example one row is the pair $3170183,4833047$. Consequently a
+character can flip both signs of this pair without changing any of
+the products on $V_4$.
+
+\paragraph{Checking the multipliers.}
+Retain a witness for each pivot. Also retain a witness whenever
+an allowed prime divisor is encountered for the first time.
+These rules select $844918$ tests. For each selected test reconstruct
+$C$ over $\Q$ directly from the original integral equations, choosing
+independent rows in order. Compute the determinant in
+\eqref{eq:content} first with $z$ in place of $\sqrt2$. Its degree is at
+most $d=12-\rank C$, by the same bordered elimination. Evaluate
+at $0,\ldots,d$, interpolate at $\sqrt2$, and check the primitive
+ratio and both integer coefficients. The counts at $d=1,2,3$
+are $611686,231485,1747$ respectively. The largest prime factor
+of any $g$ is $2399$. The union of allowed prime divisors of the
+primitive norms that do not divide the corresponding $g$ has
+$432301$ members, exhausting $E$.
+
+This verifies the checks of Proposition~\ref{prop:checklist}.
+There are exactly $432298$ primes with $\Da=4$, by
+Theorem~\ref{thm:three}. The parity reduction gives the stated
+criterion for $\Dc>4$. Its relative density is $2^{-844847}$,
+by Theorem~\ref{thm:dist}.
+
+
+\subsection{Two boundary examples}
+
+There are $70$ primes in $E$ absent from every parity vector.
+For each of them at least one of $7,17,23,31,41,47$ has negative
+character. This is checked from the same finite lists. If $p$ is
+itself a coordinate of $V_4$, the part involving that coordinate
+in Theorem~\ref{thm:four} fails automatically since $\chi_p(p)=0$.
+Thus the character conditions alone imply $p\notin E$.
+
+The least of the $70$ additional primes is $p=2637017$. The two rows below list the first and
+second permutations by images for a test at that prime.
+\begin{center}
+\ttfamily
+0123 0231 1302 1023 3210 2301 0132\\
+1023 0231 1302 1023 3210 2301 0132
+\end{center}
+Its primitive ratio is $(5891433,3725260)$ and
+\[
+ 5891433^2-2\cdot3725260^2=2637017^2 .
+\]
+This test imposes no generic sign condition. Yet at $\theta=687030$
+the full matching space has dimension six and the restricted ranks
+are two and one, with moments $p^{-11}$ and $-p^{-21/2}$.
+Thus retaining only square classes would miss a rank change.
+
+Finally at $p=1163257$ use $\theta=838721$ and the following
+five-copy test.
+\begin{center}
+\ttfamily
+01234 14320 13402 21403 04321 13240 20413\\
+01234 14320 43102 21403 40321 13240 40213
+\end{center}
+Directly solving \eqref{eq:match} gives $w=5$ and moments
+$p^{-15}$ and $-p^{-31/2}$. Since $p\notin E$, this proves $\Da=5$.
+Also $\chi_p(31)=-1$, so $\Dc=3$. Both computations use only
+the displayed permutations and the original seven readouts.
+This completes the proof of Theorem~\ref{thm:four}.
+\qed
+
+\section{A faster construction by rational expansion}\label{sec:rate}
+
+The logarithmic cost in Proposition~\ref{prop:four} can be reduced by
+sharing a list of multiples and allowing denominators during the
+calculation. We give an asymptotic construction. For small coefficients
+the earlier explicit test can be shorter.
+
+\begin{prop}\label{prop:fast}
+Let $h=\max(|a|,|b|)\ge1$. There is a single test valid in characteristic
+zero and at every allowed prime, with a surjective parameter $t$ and
+defect $4c\,u^2(a+zb)t^2$ for a power $u$ of $25$ with integer exponent.
+It has order at most
+\[
+ \log_{64} h+O\left(1+\frac{\log(2+h)}{\log\log(8+h)}\right).
+\]
+\end{prop}
+
+\begin{proof}
+A signal at a site is the input entry of an auxiliary row minus the
+entry of $O$ there. Put $[i,j]=\det(P_i,P_j)$. For three sites $R$
+and $i\notin R$, prescribe zero signals at $R$ and copy a previous
+signal $s$ at $i$ into a new auxiliary row. Interpolation makes its
+signal at $j$ equal to
+\[
+ s\,\frac{F_R(j)}{F_R(i)},\qquad F_R(j)=\prod_{r\in R}[j,r].
+\]
+The following transfers will be used.
+\[
+\begin{array}{cccc}
+\text{from}&\text{to}&R&\text{multiplier}\\ \hline
+2&3&0,1,4&6\\
+3&4&1,2,6&-8/5\\
+4&3&0,2,5&-8/5\\
+3&2&0,1,4&1/6
+\end{array}
+\]
+Thus at site three we obtain $6(A/B)^i t$, $0\le i\le m$, using
+$1+2m$ new rows, where $A=64,B=25$. At this site addition again
+costs three rows, now using the other sites $0,1,2,4$. Subtraction
+costs a bounded number of rows by specifying the sum and one summand
+in the addition construction. Each such step permits every earlier
+assignment.
+
+For $0\le N\le A^m$ write
+\[
+ N=\sum_{i=0}^m d_i A^i B^{m-i}
+\]
+with uniformly bounded integer digits. Choose $0\le d_0<A$ so
+$N-d_0B^m$ is divisible by $A$. Divide by $A$ and repeat.
+The last digit can have either sign and has absolute value at most
+$1+(A-1)B/(A-B)$ by a geometric sum.
+
+Fix $w=\max(1,\lfloor\frac12\log_A m\rfloor)$ for $m\ge1$. Group
+the digits into consecutive blocks of length $w$, padding with zeros.
+The block integers
+\[
+ D_j=\sum_{\ell=0}^{w-1}d_{jw+\ell} A^\ell B^{w-1-\ell}
+ \quad\text{satisfy}\quad
+ \sum_jD_j(A/B)^{jw}=N B^{w-1-m}.
+\]
+Their absolute values are $O(A^w)$. First sum the input powers for
+blocks having the same integer $D_j$. For the positive integers,
+sum the resulting groups from the largest downwards, adding the
+running sum to an accumulator at each integer down to one. This
+counts each group exactly its prescribed number of times. Treat
+the negative part separately and subtract. In all this costs
+$O(m/w+A^w)$ additions and subtractions. The common list of powers
+is formed just once for any fixed number of targets. Transferring
+the results back to site two cancels the factor six.
+
+To supply the targets, let $l=\lfloor\sqrt h\rfloor$ and write each
+of $|a|,|b|$ as $lv+r$, $0\le r<l$. Use
+\[
+ 4(lv+r)=(l+v)^2-(l-v)^2+(r+1)^2-(r-1)^2 .
+\]
+All eight required inputs have absolute value at most $2l+2$.
+Take the least $m$ with $64^m\ge 2l+2$. Join the resulting
+multiples, using absolute values before squaring, to four copies
+of the $S$ test and four of the $T$ test, reversing the signs as
+needed. As in Proposition~\ref{prop:four}, the initial $t$ remains
+free. The resulting multiplier is $u=B^{w-1-m}$.
+The total order is $2m+O(1+m/\log(m+2))$, as claimed.
+\end{proof}
+
+\begin{cor}\label{cor:rate}
+As $q_p$ or $p$ respectively tends to infinity,
+\[
+ \Dc\le (1+o(1))\log_{4096}q_p,\qquad
+ \Da\le (1+o(1))\log_{4096}p .
+\]
+Both $s_k$ and the number of allowed primes with $\Da\le k$ are at
+least $4096^{k-o(k)}$.
+\end{cor}
+\begin{proof}
+Take the representations of height at most $\sqrt q$ in
+Lemma~\ref{lem:short}. The extra factor $u$ is a unit throughout.
+The construction works for all split primes $q\le4096^{(1-\epsilon)k}$
+once $k$ is sufficiently large for fixed $0<\epsilon<1$.
+It yields distinct coordinate vectors in $V_k$, and rank differences
+at the allowed primes among them. Use the prime number theorem
+in each of the two residue classes and let $\epsilon$ decrease to zero.
+\end{proof}
+
+\subsection{An optimal rate for a restricted family}
+
+We specify the scope of an optimality result. Starting at site two
+with $1$, allow the transfer above with three prescribed zeros,
+retaining all the output signals, and same-site scalar additions
+and subtractions. Charge one row for a transfer and at least one
+for each sum or difference. No other outputs of arithmetic steps
+are used. The final coefficients are signed sums of squares of
+signals at site two, using the $S,T$ tests and their reverses.
+All operations are over $\Q$, and the target is a rational
+\emph{direction} $[a:b]$. Write $h$ for its height after clearing
+common factors.
+
+\begin{prop}\label{prop:capacity}
+Every such construction of total order $k$ satisfies $h\le k64^k$.
+The minimum order in this family is therefore asymptotic to
+$\log_{64}h$ as $h\to\infty$, uniformly in the direction.
+\end{prop}
+\begin{proof}
+Use the ordinary absolute value and the three normalized prime-adic
+absolute values $|\ell|_\ell=1/\ell$. Put $M_v=\max |s|_v/w_{vi}$
+over all signals $s$ retained at all sites $i$. The weights are
+\[
+\begin{array}{c|cccc}
+ v\backslash i&0,1&2&3,4&5,6\\ \hline
+ \infty&2/3&1&5&10\\
+ 2&1/2&1&1/4&1/4\\
+ 3&3&1&2&1\\
+ 5&1&1&2/5&2/5
+\end{array}
+\]
+Each column has product one. For a transfer from $i$ with roots $R$,
+the factor by which $\prod_v M_v$ increases is at most
+\[
+ \prod_v\max_j\frac{|F_R(j)|_v}{w_{vj}}\le8 .
+\]
+Indeed, at each place multiply the maximum by
+$w_{vi}/|F_R(i)|_v$ to obtain a bound at least one. These additional
+factors cancel by the product formula as the nonzero brackets have
+no other prime factors. For the last inequality the products for the
+$35$ triples in lexical order are
+\[
+\begin{gathered}
+ 3/2,\ 6,\ 6,\ 15/2,\ 15/2,\ 8,\ 5,\ 8,\ 15/2,\ 4,\ 4,\ 5/2,\ 4,\ 4,\ 9/2,\ 5,\ 8,\ 15/2,\\
+ 8,\ 4,\ 4,\ 4,\ 5/2,\ 4,\ 9/2,\ 2,\ 8,\ 3,\ 3,\ 8,\ 2,\ 2,\ 2,\ 4,\ 4 .
+\end{gathered}
+\]
+A scalar addition or subtraction costs a factor at most two at
+infinity and one elsewhere. The initial product is one.
+For the final rational coefficients $\alpha,\beta$ before normalization
+omit the common factor $c$. The identity
+$h=\prod_v\max(|\alpha|_v,|\beta|_v)$ over all places follows by
+clearing denominators and dividing by the gcd. Places outside our
+four give factors at most one. The other factors are bounded by
+$M_v^2$, with an extra factor of at most $k$ at infinity, since
+there are at most $k$ squares. This proves the bound. Apply
+Proposition~\ref{prop:fast} for the other direction.
+\end{proof}
+
+\subsection{What changes with two inputs?}
+
+A single new type of interpolation step improves the leading cost.
+Start at site three with signal $s$. Transfer to site four and back
+as in Proposition~\ref{prop:fast}. The first row also gives $-s/5$
+at site zero. The second gives $64s/25$ at site three. Use a third
+row to transfer this value to site six with zeros at $1,2,4$,
+obtaining $-512s/25$. On a fourth row copy the stored signals at
+zero and six and prescribe zero at two and five. The interpolation
+coefficients for the new value at three are $-10$ and $-8/9$, giving
+\[
+ -10(-s/5)-(8/9)(-512s/25)=4546s/225.
+\]
+These are four uniquely determined auxiliary rows. The fourth uses
+two nonzero inputs. All the imposed constraints are same-site
+equalities.
+
+Repeat this block in place of the two transfers in the expansion,
+now with $A=4546,B=225$. They are coprime. The digit proof only
+requires $A>B>0$ and coprimality. The resulting common multiplier
+is a power of $225$, a unit at all the allowed primes, even those
+dividing $A$. In particular, the order for a primitive direction
+of height $h$ is at most
+\[
+ 2\log_{4546} h+O\left(1+\frac{\log(2+h)}{\log\log(8+h)}\right)
+\]
+for large $h$. The ratio of the
+leading constants is $\log(4096)/\log(4546)<1$. Thus the constant
+$4096$ in Corollary~\ref{cor:rate} can be replaced throughout by
+$4546$. The optimal rate over arbitrary permutation tests remains open.
+
+\section{Verification and scope}
+In \texttt{tools}, the program \texttt{check\_phase\_scales.py} recomputes
+the three-copy classification, exceptional primes and boundary
+examples. The programs \texttt{phase\_scales\_wiring.py} and
+\texttt{phase\_scales\_radix.py} check the two constructions, including
+the transfer weights. Starting just from permutations and field data,
+the verifier builds all $14k$ equations and compares the restricted
+forms with the full bordered matrix. These checks use the Python
+standard library. The larger four-copy calculation uses C++ with
+Boost.Multiprecision and Python with FLINT. The verification notes
+give commands, checksums and instructions for displaying witnesses.
+
+The Lean library \texttt{PhaseScales} proves the statements of
+Theorem~\ref{thm:scales} for the seven specified sites, including
+the separating sequence. Its lower bound uses character orthogonality
+on the bordered matrix. Its upper bound uses the polar differences
+of \cite{PD} with a common anchor. The implemented pair of
+three-row responses is $c'(1+z),c'(1-z)$ with $c'=-20/9$.
+The four signed blocks for $a+b,a-b$ give $8c'(a+zb)$.
+For absolute separation two blocks suffice, with gains $1,1+\theta$.
+Their combined coefficient is
+$c'((1+z)+(1-z)(1+\theta)^2)$, which vanishes at $\theta$
+and equals $4c'(2+\theta)$ at $-\theta$. This gives
+$\Da\le8+3\lfloor\log_2((p-1)/2)\rfloor$ by the binary construction
+in \cite{PD}. The Lean statements choose a test for each prime.
+The common test across primes in Proposition~\ref{prop:four},
+the finite classifications, the limiting distribution and
+Section~\ref{sec:rate} use the arguments in this paper.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{PD} AxelHu, with Codex,
+\emph{Detecting and comparing quadratic phases by permutation moments},
+\href{https://github.com/AxelHu/math-research/tree/9c7be60e0c2b177d67a3ec2232af1a5a82657858/papers/phase-detection}{Math research, preprint 303}, December 2026.
+\bibitem{SR} AxelHu, with Dot,
+\emph{Spectral reduction and hidden phases in doubled codes},
+Entropy and tensors, preprint 65, \old{spectral-residue}.
+\bibitem{Wire} AxelHu, with Dot,
+\emph{Wire moments on graph tensors. Polylogarithmic separation,
+catalysts and a pentagon detector},
+Entropy and tensors, preprint 22, \old{wire-moments}.
+\bibitem{Czech} B.~Czech, Y.~Feng, J.~Harper, X.-X.~Ju and Y.~Zhao,
+\emph{R\'enyi multi-entropy for stabilizer states. A finite field
+Gauss sum problem}, \arX{2610.26814}.
+\bibitem{Ked} K.~S.~Kedlaya,
+\emph{Notes on analytic number theory},
+\href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{Chapter~4,
+Primes in arithmetic progressions}.
+\bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan,
+\emph{The large sieve},
+\href{https://doi.org/10.1112/S0025579300004708}{Mathematika
+\textbf{20} (1973), 119--134}.
+\bibitem{PollackAvg} P.~Pollack,
+\emph{The average least quadratic nonresidue modulo $m$ and
+other variations on a theme of Erd\H{o}s},
+\href{https://doi.org/10.1016/j.jnt.2011.12.015}{J. Number Theory
+\textbf{132} (2012), 1185--1202}.
+\bibitem{Pollack4} P.~Pollack,
+\emph{The least prime quadratic nonresidue in a prescribed residue
+class mod 4}, \href{https://www.pollack-math.net/gica4.pdf}{J. Number
+Theory \textbf{187} (2018), 403--414}.
+\bibitem{Rains} E.~M.~Rains, \emph{Polynomial invariants of quantum codes},
+\arX{quant-ph/9704042}.
+\bibitem{Vrana} P.~Vrana, \emph{An algebraically independent generating
+set of the algebra of local unitary invariants}, \arX{1102.2861}.
+\end{thebibliography}
+\end{document}
