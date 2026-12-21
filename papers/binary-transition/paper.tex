@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=28mm,vmargin=24mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sections of the Boolean cube under bounded conditional bias},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hh}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Un}{U}
+\newcommand{\Sect}{\Gamma}
+\newcommand{\Cst}{\kappa}
+\title{\vspace{-8mm}Sections of the Boolean cube under bounded conditional bias}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#336}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+Suppose an event in a Boolean cube occupies at most a
+$2^{-\gamma m}$ fraction of every coordinate face of dimension $m$.
+Under a law with each conditional bit bias bounded by $r<1$,
+its probability decays exponentially with the dimension.
+We study the largest universal exponent. Its deficit from the
+uniform exponent $\gamma$ is comparable to
+$\min\{\gamma,r\sqrt\gamma\}$ with absolute constants.
+As $\gamma$ tends to zero the exponent remains comparable to
+$\gamma$ precisely when $r/\sqrt\gamma$ stays bounded. In the
+opposite regime a test on connected sets in a binary tree gives
+a stretched exponential upper bound for the ratio to $\gamma$.
+\end{abstract}
+
+\section{The extremal exponent}
+
+Let $U$ denote the uniform law on $\{-1,1\}^n$, $n\ge1$.
+Use logarithms to base two, with $\ln$ denoting the natural
+logarithm. For $0\le\gamma\le1$ call a set $E$ admissible if
+\begin{equation}\label{eq:face}
+             |E\cap F|\le 2^{(1-\gamma)m}
+\end{equation}
+for every coordinate face $F$ of dimension $m$, obtained by
+fixing arbitrary values outside an arbitrary set of $m$ positions.
+A law $P$ has bias bound $0\le r<1$ if every bit, given all the
+others, has conditional mean in $[-r,r]$ whenever the conditioning
+has positive probability. Equivalently the law has full support
+and the ratio on each oriented edge is at least $(1-r)/(1+r)$.
+The conditional probability of either value is at least
+$(1-r)/2$ even when only some of the other bits are given.
+
+Write
+\[
+ \Cst(\gamma,r)=
+ \inf_{n,P,E}\frac{-\log P(E)}{n}
+\]
+with $P$ of bias bound $r$ and $E$ nonempty and admissible.
+Products preserve both hypotheses. Repeating a fixed block shows
+that the same exponent is optimal if the probability estimate
+allows a subexponential prefactor for each fixed $\gamma,r$.
+
+\begin{thm}\label{thm:main}
+For every fixed $r$, $\Cst(\cdot,r)$ is nondecreasing and
+$1$-Lipschitz on $[0,1]$, with endpoints $0$ and $1-\log(1+r)$.
+For absolute constants $c,C>0$ and $0<\gamma\le1$,
+\begin{equation}\label{eq:deficit}
+ c\min\{\gamma,r\sqrt\gamma\}
+ \le \gamma-\Cst(\gamma,r)\le C\min\{\gamma,r\sqrt\gamma\}.
+\end{equation}
+Put $x=r/\sqrt\gamma$. For $r\le1/2$ we have
+\begin{equation}\label{eq:lower}
+       \Cst(\gamma,r)/\gamma\ge c\exp(-C x^2).
+\end{equation}
+For all $r<1$ and sufficiently large $x$ we have
+\begin{equation}\label{eq:upper}
+       \Cst(\gamma,r)/\gamma\le C\exp\!\big(-c(x^2\ln x)^{1/3}\big).
+\end{equation}
+\end{thm}
+
+In particular as $\gamma\downarrow0$, allowing $r$ to vary,
+the ratio to $\gamma$ tends to one if and only if $x\to0$.
+It stays bounded below by a positive constant if and only if
+$x$ stays bounded. It tends to zero if and only if $x\to\infty$.
+For the last two assertions note that $r\to0$ along any
+subsequence on which $x$ is bounded. Determining the decay
+rate of the ratio in the last regime remains open.
+
+\paragraph{A small example.}
+For $\gamma=1/k$, an even-parity condition on each block of $k$
+bits is admissible. On each block give every even string weight
+$1+r$ and every odd string weight $1-r$ relative to $U$.
+This gives exponent $\gamma(1-\log(1+r))$. It need not be
+optimal to use the corresponding linear expression in $\gamma$.
+For three bits take the event that exactly one bit is positive,
+and give a string with $j$ positive bits weight proportional
+to $3^{-|j-1|}$. This has $r=1/2$ and qualifies for
+$\gamma=7/15$ since the sections have sizes at most $1,2,3$
+for $m=1,2,3$, respectively, and $3^5<2^8$. Its probability
+is $27/40>(3/4)^{7/5}$.
+
+\section{Changing the section exponent}
+
+\begin{lem}\label{lem:thinning}
+For $0\le\gamma\le\gamma'\le1$,
+\[
+    0\le\Cst(\gamma',r)-\Cst(\gamma,r)\le\gamma'-\gamma.
+\]
+\end{lem}
+\begin{proof}
+The left inequality follows by inclusion. If $\gamma'=1$ the
+event must be a singleton, whose mass is at most
+$((1+r)/2)^n$ by successive conditioning. A product of biased
+bits attains this bound. Counting at most $2^{(1-\gamma)n}$
+such points gives $\Cst(\gamma,r)\ge\gamma-\log(1+r)$,
+which also proves the desired upper difference for $\gamma'=1$.
+
+Suppose $\gamma'<1$. Fix a qualifying pair $(P,E)$ for $\gamma$
+in dimension $n$, and take $k$ copies with total dimension $N=nk$.
+Independently retain each point of $E^k$ with probability
+$p=2^{-(\gamma'-\gamma+\eps)N}$, where $\eps>0$ is fixed.
+Choose a fixed integer $m_0$ sufficiently large in terms of
+$\eps$ and $\gamma'$. Conditional on retaining any specified
+point, the probability of retaining another within Hamming
+distance $m_0$ is at most $p\sum_{i=1}^{m_0}\binom Ni=o(1)$.
+
+For any face of dimension $m\ge m_0$, put
+$j=\lfloor 2^{(1-\gamma')m}\rfloor$. A violation requires
+at least $j$ retained points other than the specified one.
+There are at most $2^{(1-\gamma)m}$ candidates, so the probability,
+still conditional on the specified retention, is at most
+\[
+ \left(\frac{\mathrm e p\,2^{(1-\gamma)m}}{j}\right)^j
+        \le (2\mathrm e\,2^{-\eps N})^j .
+\]
+Take $m_0$ so that $\eps\lfloor 2^{(1-\gamma')m_0}\rfloor>
+\log 3$. Summation over at most $3^N$ faces gives $o(1)$
+uniformly in the specified point.
+
+Discard the sample on any such large-face violation. Otherwise
+remove every retained point having another retained point
+within distance $m_0$. Each remaining small face has at most
+one point. Linearity of expectation gives an admissible set
+for $\gamma'$ of $P^{\otimes k}$-mass at least
+$(1-o(1))pP(E)^k$. Let $k\to\infty$, then $\eps\downarrow0$,
+and take the infimum over $(P,E)$.
+\end{proof}
+
+Since $\Cst(0,r)=0$, in particular $\Cst(\gamma,r)\le\gamma$,
+with equality for $r=0$ by the whole-cube section bound.
+
+\section{Entropy lower bounds}
+
+We first give a direct estimate near the uniform law.
+For $t>1$, condition on successive prefixes. Each factor in
+the likelihood ratio $P/U$, as a function of the next fair
+bit, takes values $1\pm b$ with $|b|\le r$. Thus
+\[
+ \mathbb E_U[(P/U)^t]\le\cosh(tr)^n
+               \le\exp(nt^2r^2/2).
+\]
+The first inequality uses $(1\pm b)^t\le e^{\pm tb}$.
+By H\"older and \eqref{eq:face},
+\[
+ \Cst(\gamma,r)\ge(1-1/t)\gamma-\frac{tr^2}{2\ln2}.
+\]
+Take $t=\sqrt{2\gamma\ln2}/r$ when this exceeds one and
+$r>0$, and use nonnegativity in the remaining case $r>0$.
+This gives the upper bound for the deficit in \eqref{eq:deficit}.
+
+We now refine the entropy argument for random coordinate
+revelation from \cite[Section~3]{Reveal}. We include the
+finite computation to specify the dependence on both parameters.
+Put
+\[
+       a=-\log\bigl(r+(1-r)2^{-\gamma}\bigr)>0,\qquad
+       b=\log(1+r^2).
+\]
+\begin{prop}\label{prop:kl}
+For $0<\gamma\le1$ and $0\le r<1$ put $B=1-\gamma$,
+$\theta=1-b-a$ and $v_*=\max\{\theta,B\}$. Then
+\[
+  \Cst(\gamma,r)\ \ge\
+  \max\left\{a\exp(-B/a),\,
+     \frac{a+v_*-B}{2}\exp\big(-(v_*-\theta)/a\big)\right\}.
+\]
+The second term is $\tfrac{a}{2\mathrm e}\exp((\gamma-b)/a)$
+if $\gamma\le a+b$ and $(\gamma-b)/2$ otherwise.
+\end{prop}
+\begin{proof}
+For a nonempty admissible event let $Q=P(\cdot\mid E)$ and
+write $X$ for the coordinate vector. For each $j$ let $T$
+be uniform among the $j$-element sets and put $S=T^c$.
+Define the averages
+\[
+ f_j=\E_T\Hh_Q(X_T\mid X_S),\qquad
+ k_j=\E_T\KL(Q_S\Vert P_S),\qquad
+ u_j=f_j/j\quad(j\ge1),\quad u_0=0 ,
+\]
+where $\KL$ denotes relative entropy in bits. We have
+$f_0=k_n=0$ and $k_0=-\log P(E)$. Also $0\le u_j\le B$,
+since the support of the conditional law on each face has
+size at most $2^{Bj}$ by \eqref{eq:face}.
+Let $d_i=k_i-k_{i+1}$ for $0\le i<n$. For $j=i+1$
+choose a uniform coordinate $l\in T$ and then sample $X_S$
+according to $Q_S$. Denote the two conditional laws of the bit
+at $l$ by $Q_l^*,P_l^*$. The entropy chain rules give
+\begin{equation}\label{eq:increments}
+   f_j-f_{j-1}=\E\Hh(Q_l^*),\qquad
+   d_{j-1}=\E\KL(Q_l^*\Vert P_l^*)\ge0 ,
+\end{equation}
+since $T\setminus\{l\}$ is uniform.
+
+For fixed $T,X_S$ compare the conditional $Q$-law on $T$ with
+the product of the conditional one-bit $P$-laws given this
+same $X_S$. Each factor contains weight $1-r$ of a uniform
+bit. Expand the product independently and fix all residual
+values. By \eqref{eq:face} the section has product mass at most
+$(r+(1-r)2^{-\gamma})^j$. The conditional $Q$-law is supported
+there, so its relative entropy against the product is at least
+$aj$. Expand the logarithm, average and use \eqref{eq:increments}
+to obtain
+\[
+ aj\le j(f_j-f_{j-1})-f_j+j d_{j-1},
+ \qquad a\le i(u_{i+1}-u_i)+d_i .
+\]
+For $W_i=ai\exp(-u_i/a)$ the inequality $\exp z\ge1+z$
+gives
+\[
+ W_{i+1}-W_i
+ \le\exp(-u_{i+1}/a)\bigl[a-i(u_{i+1}-u_i)\bigr]\le d_i .
+\]
+Summing gives $na\exp(-B/a)\le W_n\le k_0$, the first bound.
+
+For the second, the conditional bias bound gives
+\[
+  1-\Hh(Q_l^*)\le 2\KL(Q_l^*\Vert P_l^*)+b.
+\]
+Indeed, subtracting twice the divergence leaves the $Q_l^*$
+expectation of $\log(2(P_l^*)^2/Q_l^*)$, at most
+$\log(2\sum_z P_l^*(z)^2)\le b$ by Jensen, where only atoms
+of positive $Q_l^*$-mass enter the expectation.
+Put $K_i=2(k_0-k_i)$. Summing the inequality
+via \eqref{eq:increments} gives $K_i\ge i(1-b-u_i)$. For every
+$0\le i\le n$ and every $v\ge\theta$ we claim
+\begin{equation}\label{eq:tangent}
+           i(a+v-u_i)\le K_i\exp((v-\theta)/a).
+\end{equation}
+At zero this is equality. Assume it at $i<n$ and write $w=u_{i+1}$.
+If $w\le\theta$, then $1-b-w\ge a$ and
+\[
+ a+v-w=(1-b-w)+(v-\theta)\le (1-b-w)\exp((v-\theta)/a).
+\]
+Multiply by $i+1$ and use the bound for $K_{i+1}$.
+Otherwise take $v=w$ in the induction hypothesis and use
+$a\le i(w-u_i)+d_i$ to get
+\[
+ (i+1)a\le i(a+w-u_i)+d_i
+  \le K_i\exp((w-\theta)/a)+d_i
+  \le K_{i+1}\exp((w-\theta)/a),
+\]
+since $K_{i+1}-K_i=2d_i\ge0$. Multiply by $\exp((v-w)/a)$
+and use $a+v-w\le a\exp((v-w)/a)$ to finish the induction.
+Taking $i=n$ and $v=v_*$ in \eqref{eq:tangent} gives
+$n(a+v_*-B)\le2k_0\exp((v_*-\theta)/a)$, as required.
+\end{proof}
+
+Taking $v=1$ instead gives the simpler estimate
+$\Cst(\gamma,r)\ge \tfrac{a}{2\mathrm e}\exp(-b/a)$.
+For $r\le1/2$, $a\ge(1-r)(1-2^{-\gamma})/\ln2\ge\gamma/4$
+and $b\le r^2/\ln2$. This proves \eqref{eq:lower}.
+
+\section{A matching order for the deficit}
+
+We need an event whose uniform exponent is attained on the
+whole cube, so that Lemma~\ref{lem:thinning} can adjust it
+without losing any of the gain under a tilted law.
+
+\begin{lem}\label{lem:layers}
+In even dimension $n$, fix an integer $L\ge1$ and take the
+Hamming weight levels $n/2-L+1,n/2-L+3,\ldots,n/2+L-1$,
+truncating outside $[0,n]$. Let $E$ be their union. Then $E$ is
+admissible with $\gamma_0=-n^{-1}\log U(E)$.
+\end{lem}
+\begin{proof}
+Write $V_m$ for the largest uniform mass of $L$ levels spaced
+by two in dimension $m$, allowing levels outside the range
+with mass zero. A section of dimension $m$ has density at most
+$V_m$. For odd $m$, the two progressions whose midpoints are
+closest to $m/2$ are reflected copies and maximize the mass.
+Indeed, for each parity, moving the midpoint towards $m/2$
+in steps of two exchanges a farther level for a nearer one.
+The mass cannot decrease by unimodality of the binomial coefficients. Conditioning the centred progression
+in dimension $2j$ on the first bit yields just these two
+maximizers in dimension $2j-1$. Conversely any progression
+in dimension $2j$ restricts to two such progressions, each
+of mass at most $V_{2j-1}$. Thus $V_{2j}=V_{2j-1}$, attained
+by the centred choice in the even dimension.
+
+For every offset $h$ with $|h|\le j$,
+\[
+ \frac{2^{-2j-2}\binom{2j+2}{j+1+h}}
+      {2^{-2j}\binom{2j}{j+h}}
+    =\frac{(2j+2)(2j+1)}{4((j+1)^2-h^2)}
+    \ge\frac{2j+1}{2j+2}.
+\]
+It follows that $V_{2j+2}\ge V_{2j}^{1+1/j}$ for $j\ge1$,
+since $V_{2j}\le1/2$ and $((2j+1)/(2j+2))^j\ge1/2$ by
+Bernoulli's inequality. The even roots $V_{2j}^{1/(2j)}$
+increase, and every odd root is at most the next even one.
+Hence $V_m\le V_n^{m/n}$ for $1\le m\le n$.
+\end{proof}
+
+Take $n=2\lceil4/\gamma\rceil$, so $8/\gamma\le n\le10/\gamma$.
+Write $S=\sum_i X_i$ and let
+\[
+                E=\{|S|\le\sqrt n/4,\ S\equiv0\pmod4\}.
+\]
+Under $U$ we have $U(E)\ge1/96$. Indeed $|S|\le2\sqrt n$
+has probability at least $3/4$. Among the integer offsets
+$S/2$, the inner interval $|S|\le\sqrt n/4$ contains at least
+$\sqrt n/8$ positions and the outer one at most $3\sqrt n$.
+Unimodality gives the corresponding mass ratio. Restricting to
+even offsets retains at least one third of the inner mass, by
+pairing each odd offset with the preceding even one towards zero.
+Consequently $\gamma_0=-n^{-1}\log U(E)\le7/n\le\gamma$.
+
+Take $\theta=\min\{r,1/(4\sqrt n)\}$ and $P(x)$ proportional
+to $\exp(-\theta|S(x)|)$. Changing a bit changes the logarithm
+of the weight in natural units by at most $2\theta\le
+\ln((1+r)/(1-r))$. Hence $P$ has the required bias bound.
+Under $U$, $\E S^2=n$ and $\E S^4\le3n^2$, giving
+$\E|S|\ge\sqrt{n/3}$ by H\"older. With $z=\theta\sqrt n\le1/4$
+we obtain
+\[
+ \frac{P(E)}{U(E)}
+ \ge\frac{1-z/4}{1-z/\sqrt3+z^2/2}\ge1+z/6
+\]
+by the linear lower and quadratic upper bounds on
+$\exp(-t)$ for $t\ge0$. By Lemmas~\ref{lem:layers}
+and~\ref{lem:thinning},
+\[
+  \gamma-\Cst(\gamma,r)
+  \ge\gamma_0-\Cst(\gamma_0,r)
+  \ge\frac1n\log\frac{P(E)}{U(E)}
+  \ge c\min\{r\sqrt\gamma,\gamma\}.
+\]
+This finishes \eqref{eq:deficit}.
+
+\section{Testing connected sets of nodes}\label{sec:connected}
+
+We prove \eqref{eq:upper}. The construction allows a fraction of
+the sums in each connected set to miss their prescribed intervals.
+This is enough to test a face even when its free signs are scattered
+among distant leaves.
+
+\subsection*{Connected sets}
+
+Let $d$ be a sufficiently large integer, $0<r<1$, and put
+\[
+ \tau=\frac r{d+1},\qquad
+ w=2\left\lceil\frac{256}{\tau}\right\rceil,\qquad
+ L=64(w+1)^2.
+\]
+Take a complete binary tree of height $d$, each of whose $2^d$
+leaves carries a block of $L$ signs. For a node $I$ write $S_I$
+for the sum of the signs below it. On $n=L2^d$ signs use the law
+\[
+                   P(y)\ \propto\ \exp\left(-\tau\sum_I|S_I|\right).
+\]
+Changing one sign changes the logarithm of the weight in natural
+units by at most $2r$, so both oriented edge ratios are at least
+$(1-r)/(1+r)$.
+
+A node is good if $|S_I|\le w$. Let $E_0$ require that in every
+connected set of $b$ nodes with $d\le b\le2d$, at most $b/16$
+nodes fail to be good. Then $P(E_0)\ge3/4$ for large $d$.
+Here are details which avoid any assumption of independence
+among node sums.
+
+Allow arbitrary positive rates $\tau_I$ in the exponent. The
+marginal mass of $S_I=s$ on $2\mathbb Z$ is proportional to
+$e^{-\tau_I|s|}A_I(s)$ with $A_I$ symmetric and nonincreasing
+in $|s|$. Indeed the two child laws for their separate subtrees
+are convolved before inserting the current factor, starting
+from symmetric binomial masses at the leaves. Exterior weights
+are obtained from the constant weight at the root by multiplying
+by the parent factor and convolving with the sibling sum law.
+Both operations preserve symmetry and unimodality, as follows
+for convolution by writing the factors as nonnegative combinations
+of indicators of centred intervals. We can truncate to feasible
+sum ranges. Shifting the positive and negative tails by $2j$
+therefore gives
+\[
+ P(|S_I|\ge2j)\le2e^{-2j\tau_I},\qquad
+ \E|S_I|\le\frac4{e^{2\tau_I}-1}\le\frac2{\tau_I}.
+\]
+For any fixed set $A$ of $b$ nodes, reduce their common rate
+from $\tau$ to $\tau/2$. Integrating the logarithmic derivative
+of the partition function gives
+\[
+             \E_P\exp\left(\frac{\tau}{2}\sum_{I\in A}|S_I|\right)
+             \le \exp\left(\int_{\tau/2}^{\tau}\frac{2b}t\,dt\right)
+             =4^b .
+\]
+The probability of more than $b/16$ bad nodes there is at most
+$4^b e^{-\tau w b/32}$. There are at most $2^{d+1}4^b$
+connected sets of size $b$, by specifying the top node and
+recording the presence of the two children at each visited
+node in a fixed traversal. Since $\tau w\ge512$, a union bound
+proves the claim.
+
+Take $R=\lceil d^{1/6}\rceil$ and intersect $E_0$ with the
+most probable residue of the total number of plus signs modulo
+$R$ on $E_0$. Call the resulting event $E$. Thus $P(E)\ge3/(4R)$.
+
+\subsection*{Testing a restriction}
+
+Fix an arbitrary face of dimension $m$, making its free signs
+independent and uniform. At each stage call the still unexposed
+free positions fresh. A node is active if at least $L$ fresh
+positions lie below it. At a node with $s$ fresh positions
+the conditional probability of being good given the past is at most
+\begin{equation}\label{eq:active}
+               (w+1)/\sqrt{s+1}.
+\end{equation}
+Indeed the interval in question includes at most $w+1$
+possible sums, and the largest mass of a fair binomial law
+on $s$ trials is at most $1/\sqrt{s+1}$ by induction on even
+$s$ and equality of the odd maximum with the next even one.
+In particular the bound is at most $1/8$ for active nodes.
+
+Whenever there are at least $d$ active nodes, choose a deepest
+node whose full descendant subtree (including itself) contains
+at least $d$ of them, breaking ties deterministically.
+Within this subtree the active nodes form a
+connected set $A$ of size $b$ with $d\le b\le2d-1$. Indeed the
+active nodes are closed under passage towards the root, and
+each child subtree has fewer than $d$ active nodes. A rooted
+subtree with $b$ active nodes contains at most $(b+1)L$ fresh
+positions, by induction using the same assertion for its two
+children and the bound $L$ at leaves.
+
+We describe a necessary test for $E_0$ at this stage, revealing
+$k>0$ fresh positions. In all cases the conditional probability
+of passing the test is at most
+\begin{equation}\label{eq:stage}
+                   2^{-c k(\log d)/(dL)}
+\end{equation}
+for an absolute $c>0$ and large $d$. The test is determined by
+the positions we reveal and the earlier data. In particular we
+never condition on the good nodes to decide which signs to read.
+
+\paragraph{Many nodes with large counts.}
+Call an active node large if it contains at least $d^{1/3}L$
+fresh signs. If at least $b/4$ nodes of $A$ are large, at least
+$3b/16$ large nodes must be good. The conditional expected
+number of good large nodes is at most $b d^{-1/6}/8$ by
+\eqref{eq:active}. Markov's inequality gives probability at
+most $(2/3)d^{-1/6}$. Reveal all fresh signs in the chosen
+subtree, at most $2dL$.
+
+\paragraph{Long components of the other nodes.}
+Otherwise delete the large nodes from $A$. Each remaining
+component consists of all active descendants of its top node,
+including the node itself. Its top subtree contains fewer than
+$d^{1/3}L$ fresh signs. Call the component long if it has at
+least $d^{2/3}$ nodes. If the long components together contain
+at least $b/4$ nodes, at least three quarters of these nodes
+must be good, an event of conditional probability at most $1/6$
+by \eqref{eq:active} and Markov's inequality. In this case
+reveal only the fresh signs in the top subtrees of the long
+components. These subtrees are disjoint and
+$k\le b d^{-2/3}d^{1/3} L\le 2d^{2/3}L$, proving
+\eqref{eq:stage} also here. The other fresh signs remain
+available at later stages.
+
+\paragraph{Short components.}
+In the remaining case the short components together contain
+more than $b/2$ nodes. For each such component $C$ let $Z_C$
+count its good nodes. These variables are conditionally independent
+because the corresponding top subtrees are disjoint. Their sum
+has conditional mean at most $b/8$ and conditional variance
+at most $\sum_C |C|^2\le b d^{2/3}$. At least $7b/16$ good
+nodes in these components are required, so Chebyshev's
+inequality gives conditional probability at most
+$256 d^{-1/3}/25$. Reveal all fresh signs in the chosen subtree.
+This proves \eqref{eq:stage}.
+
+Repeat with the remaining positions. The sets of fresh positions
+and active nodes at each stage are deterministic given the
+original positions. Thus we can multiply the successive bounds.
+On termination there are at most $dL$ positions left, so the
+density of $E_0$ is at most
+\[
+                       2^{-c(m-dL)_+(\log d)/(dL)} .
+\]
+For $m\ge2dL$ this suffices. For $0<m<2dL$ use the residue
+condition alone. Its probability is at most $1/2$ by varying
+one sign, and also at most $1/R+2/\sqrt{m+1}$. To see the
+second estimate, group the binomial masses into consecutive
+intervals of length $R$, extending by zeros. In each interval
+the selected mass is at most the average plus the sum of
+successive absolute differences there. The total variation
+of the sequence is twice the maximum by unimodality.
+For $m\ge d^{1/3}$ this gives at most $3d^{-1/6}$, and
+for smaller $m$ the first estimate suffices. Hence for all $m$
+the section density of $E$ is bounded by
+$2^{-c' m(\log d)/(dL)}$ for an absolute $c'>0$.
+
+\subsection*{Choice of parameters}
+
+Take $d=\lfloor c_1(x^2\ln x)^{1/3}\rfloor$ for sufficiently
+small absolute $c_1>0$. Since $L\asymp d^2/r^2$ and
+$\log d\asymp\ln x$, the section exponent $c'(\log d)/(dL)$
+is at least $\gamma=r^2/x^2$ for all sufficiently large $x$.
+The event has mass at least $3/(4R)$, so
+\[
+      \Cst(\gamma,r)\le\frac{\log(4R/3)}{L2^d}
+                  \le C\gamma d\,2^{-d}.
+\]
+Indeed $\log(4R/3)=O(\ln x)$ and $d^3\asymp x^2\ln x$.
+Absorbing the factor $d$ into the exponential proves
+\eqref{eq:upper} and completes Theorem~\ref{thm:main}.
+
+
+\begin{thebibliography}{9}
+\bibitem{Reveal}
+AxelHu, with Codex.
+\emph{Exact overlaps for quasi-Bernoulli sources}.
+Preprint \#249, revision 2, December 2026.
+\end{thebibliography}
+\end{document}

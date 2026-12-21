@@ -179,5 +179,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [333](../papers/lattice-defects/) | [`LatticeDefects`](LatticeDefects.lean) | [8 modules](LatticeDefects/) | [ReturnEntropy](ReturnEntropy.lean) | — |
 | [334](../papers/transcendental-slopes/) | [`TranscendentalSlopes`](TranscendentalSlopes.lean) | [single file](TranscendentalSlopes.lean) | — | — |
 | [335](../papers/section-programs/) | [`SectionPrograms`](SectionPrograms.lean) | [single file](SectionPrograms.lean) | — | — |
+| [336](../papers/binary-transition/) | [`BinaryTransition`](BinaryTransition.lean) | [single file](BinaryTransition.lean) | [DependentOverlaps](DependentOverlaps.lean) | — |
 | [337](../papers/bounded-incidence/) | [`BoundedIncidence`](BoundedIncidence.lean) | [single file](BoundedIncidence.lean) | — | — |
 | [338](../papers/reverse-laws/) | [`ReverseLaws`](ReverseLaws.lean) | [single file](ReverseLaws.lean) | — | — |
