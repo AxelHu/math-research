@@ -123,6 +123,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 292 | [Derivatives and Fourier decay for nonlinear conformal systems with overlaps](derivative-decay/) | [PDF](derivative-decay/paper.pdf) · [TeX](derivative-decay/paper.tex) · [Lean](../formal/DerivativeDecay.lean) |
 | 294 | [Smooth images and dissonance for nonlinear conformal measures](smooth-dissonance/) | [PDF](smooth-dissonance/paper.pdf) · [TeX](smooth-dissonance/paper.tex) · [Lean](../formal/SmoothDissonance.lean) |
 | 296 | [A sharp bias transition on a common support at the critical dimension](critical-partners/) | [PDF](critical-partners/paper.pdf) · [TeX](critical-partners/paper.tex) · [Lean](../formal/CriticalPartners.lean) |
+| 300 | [Conditional supports and critical slices of nonlinear conformal measures](conformal-fibres/) | [PDF](conformal-fibres/paper.pdf) · [TeX](conformal-fibres/paper.tex) · [Lean](../formal/ConformalFibres.lean) |
 
 ## Probability and dynamics
 

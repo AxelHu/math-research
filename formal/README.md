@@ -129,6 +129,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [292](../papers/derivative-decay/) | [`DerivativeDecay`](DerivativeDecay.lean) | [29 modules](DerivativeDecay/) | — | — |
 | [294](../papers/smooth-dissonance/) | [`SmoothDissonance`](SmoothDissonance.lean) | [18 modules](SmoothDissonance/) | — | — |
 | [296](../papers/critical-partners/) | [`CriticalPartners`](CriticalPartners.lean) | [30 modules](CriticalPartners/) | — | — |
+| [300](../papers/conformal-fibres/) | [`ConformalFibres`](ConformalFibres.lean) | [22 modules](ConformalFibres/) | — | — |
 | [302](../papers/semigroup-limits/) | [`SemigroupLimits`](SemigroupLimits.lean) | [26 modules](SemigroupLimits/) | — | [292](../papers/derivative-decay/) |
 | [303](../papers/phase-detection/) | [`PhaseDetection`](PhaseDetection.lean) | [63 modules](PhaseDetection/) | — | — |
 | [304](../papers/fourier-envelopes/) | [`FourierEnvelopes`](FourierEnvelopes.lean) | [27 modules](FourierEnvelopes/) | [SemigroupLimits](SemigroupLimits.lean) | [302](../papers/semigroup-limits/) |
