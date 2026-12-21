@@ -171,6 +171,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [317](../papers/profile-rigidity/) | [`ProfileRigidity`](ProfileRigidity.lean) | [5 modules](ProfileRigidity/) | — | — |
 | [318](../papers/small-characteristic/) | [`SmallCharacteristic`](SmallCharacteristic.lean) | [19 modules](SmallCharacteristic/) | — | [309](../papers/high-degree/) |
 | [319](../papers/klein-correlations/) | [`KleinCorrelations`](KleinCorrelations.lean) | [22 modules](KleinCorrelations/) | — | [313](../papers/klein-game/) |
+| [320](../papers/finite-contacts/) | [`FiniteContacts`](FiniteContacts.lean) | [5 modules](FiniteContacts/) | — | — |
 | [321](../papers/cayley-game/) | [`CayleyGame`](CayleyGame.lean) | [43 modules](CayleyGame/) | — | [313](../papers/klein-game/), [319](../papers/klein-correlations/) |
 | [323](../papers/local-pollard/) | [`LocalPollard`](LocalPollard.lean) | [79 modules](LocalPollard/) | [TerminalDensity](TerminalDensity.lean) | — |
 | [324](../papers/pinned-fourier/) | [`PinnedFourier`](PinnedFourier.lean) | [21 modules](PinnedFourier/) | — | — |
