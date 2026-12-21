@@ -11,6 +11,22 @@ Revision 4, December 2026. For a stationary finite-alphabet source, suppose the 
 
 See also [the preceding result for quasi-Bernoulli sources](../dependent-overlaps/).
 
+## Supplement on equal-count words
+
+[Commutators and equal-count words in compact matrix groups](supplement.pdf) · [Single-file source](supplement.tex)
+
+One approximate commutator at each correction step yields a net with cost $O((\log(1/\varepsilon))^{\log 5/\log(3/2)})$ in pairs of words. Two commutators with fixed first entries lift paths and rooted trees. The supplement also gives an analytic change of variables for exact pointwise factorization by one commutator. At each sufficiently small scale, analytic sections for two commutators can use ratios of three cyclic shifts in every count class above a scale-dependent threshold in **each** coordinate. The final sections compute sharp uniform errors for continuous choices of a single commutator on $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$.
+
+The following entry points for the supplement are relative to `DependentRotations.Mixing` in the existing Lean library. The matrix group hypotheses here specialize the compact group setting with a faithful continuous finite-dimensional real orthogonal representation.
+
+| Supplement | Lean entry points | What they give |
+|---|---|---|
+| Section 1 | `Single.derived_width`, `Single.derived_local_one`, `Single.derived_correction`, `Two.algebraic_precision` | A single tangent bracket, an approximate group commutator, and strict nets for every sufficiently large common length. |
+| Section 2 | `Two.regular_pair`, `Two.algebraic_pair`, `Two.algebraic_properties` | A local lifting estimate, the exact double commutator on the ball of radius $s^2$, and closedness, connectedness and perfectness of the algebraic derived group. |
+| Section 3 | `Two.algebraic_tree`, `Two.algebraic_path`, `Two.necessary_cost` | First entries fixed before the data, estimates on comparable pairs, the path estimate and a cost obstruction at any nonidentity target. |
+
+Sections 4–9 are paper proofs. These include the analytic change of variables, exact small factors for one commutator, analytic sections with dense generators, the prescribed cyclic shifts and their count threshold, and the continuous selection and approximation results. This supplement adds no Lean modules. It makes no change to the verification scope of the dimension or probabilistic statements in the main paper.
+
 ## Verification
 
 The [Lean sources](../../formal/DependentRotations/) prove the weak fourth variation estimate for nested projections, its use with the stationary word identities and the quasi-Bernoulli bounds, and the resulting power estimate for the random cut. The comparison theorem in `StationaryMatrix.lean` keeps the exact letter counts. For each requested accuracy and polynomial Lipschitz bound the same change of word law works for all the allowed tests. The companion theorem transfers a rare-event estimate back to the original source.

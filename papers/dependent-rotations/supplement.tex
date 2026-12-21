@@ -1,0 +1,1464 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Commutators and equal-count words in compact matrix groups},
+ pdfsubject={Supplement to Exact overlaps with dependent rotations, Preprint 251},
+ pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\Imq}{\operatorname{Im}}
+\title{\vspace{-8mm}Commutators and equal-count words\\in compact matrix groups}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Supplement to Preprint \#251}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+We study the word ratios used in \emph{Exact overlaps with dependent
+rotations}. On the derived group of the identity component, one
+commutator per correction gives nets of cost
+\(O((\log(1/\varepsilon))^{\log 5/\log(3/2)})\) in equal-count
+ratios. Two commutators with fixed first entries lift paths and
+rooted trees. An analytic change of variables gives exact pointwise
+factorization by one commutator. For two commutators we construct
+analytic sections. At each sufficiently small scale, for every count
+vector above a scale-dependent coordinatewise threshold, the two
+fixed entries can be chosen as ratios of three cyclic shifts.
+Finally, on
+\(\SU\) and \(\SO\) we compute the sharp uniform error for continuous
+choices of a single commutator under bounds on the factors.
+\end{abstract}
+
+\paragraph{Conventions.}
+Let \(K\) be a compact subgroup of \(\mathrm O(E)\), where \(E\)
+is a finite-dimensional real Euclidean space. Write
+\[
+ D_0=[K^\circ,K^\circ],\qquad H=\overline{D_0},\qquad
+ Dg=g-I,\qquad d(g,h)=\|g-h\|.
+\]
+The subgroup \(D_0\) is generated algebraically by commutators.
+Both groups are normal in \(K\) and contained in \(K^\circ\).
+We prove \(D_0=H\) in Section~\ref{sec:regular}.
+We use the operator norm, natural logarithms and Haar probability.
+Our conventions for matrix brackets and group commutators are
+\[
+ [X,Y]=XY-YX,\qquad \{a,b\}=aba^{-1}b^{-1}.
+\]
+In Section~\ref{sec:shape} we also use the quaternion norm and
+in Section~\ref{sec:uniform} explicit angular metrics.
+
+For the word results take a nonempty finite alphabet \(\Lambda\)
+with \(U_i\in K\) generating a dense subgroup. A positive word
+uses only these letters, with \(U_{uv}=U_uU_v\).
+Its count vector \(N_w\) has coordinates
+\(N_w(i)=\#\{j:w_j=i\}\). The label \(\xi_w=(N_w,U_wH)\)
+is the one in Sections 3 and 12 of the
+\href{https://github.com/AxelHu/math-research/blob/5b0a8b2773024ac194e825673f716d983d4eff82/papers/dependent-rotations/paper.pdf}{main paper}
+(revision 4). Its Section 12 uses the equivalent Frobenius norm.
+The pair \((u,v)\) gives an admissible ratio \(U_u^{-1}U_v\)
+when \(\xi_u=\xi_v\). Its cost is one pair of words.
+A common prefix leaves this ratio unchanged.
+
+\paragraph{Scope of the proofs.}
+The Lean library \texttt{DependentRotations} covers the net,
+the exact double commutator, the derived group properties and the
+metric lifting bounds of Sections~\ref{sec:net}--\ref{sec:tree}.
+In particular the single commutator used for the net is approximate.
+Sections~\ref{sec:analytic}--\ref{sec:uniform} give paper proofs.
+The analytic factorizations, cyclic prescriptions and continuous
+selection bounds there go beyond those Lean statements.
+
+\section{One commutator at each correction step}\label{sec:net}
+
+\begin{proposition}\label{prop:single-net}
+There are an integer \(b_0\ge1\) and \(C>0\) such that for every
+integer \(b\ge b_0\) and
+\(0<\varepsilon\le e^{-1}\), every element of \(H\) is within
+strict distance \(\varepsilon\) of a product of at most
+\[
+ C(\log(1/\varepsilon))^{\log 5/\log(3/2)}
+\]
+factors \(U_u^{-1}U_v\) satisfying
+\[
+ |u|=|v|=b,\qquad N_u=N_v,\qquad U_u^{-1}U_v\in H.
+\]
+The exponent is independent of the group and generators.
+The constants \(b_0,C\) can depend on both. The count vector may
+vary from pair to pair.
+\end{proposition}
+
+For a fixed \(B>0\), taking \(\varepsilon=m^{-B}\) recovers the
+net needed in Section 3 of the main paper for large \(m\).
+Section 12 there uses the Frobenius distance. On \(E\) one has
+\(\|X\|\le\|X\|_{\rm F}\le\sqrt{\dim E}\,\|X\|\), so this
+change of norm preserves the exponent.
+
+\paragraph{Directions and quantitative realization.}
+Let \(T\) be the real span of limits of
+\(Dg/\|Dg\|\) for \(g\in H\setminus\{I\}\) tending to \(I\).
+It consists of skew matrices by \(g^*g=I\) and is invariant under
+\(\operatorname{Ad}_k X=kXk^{-1}\) for \(k\in K\).
+Every small \(X\in T\) admits \(g\in H\) such that
+\begin{equation}\label{eq:single-lift}
+                     Dg=X+O(\|X\|^2).
+\end{equation}
+Indeed, take a basis of \(T\) from the defining limits. For a basis
+direction \(V\) and small \(s>0\), take \(a\in H\) with
+\(0<r=\|Da\|\le s^2\) and \(\|Da/r-V\|\le s\).
+For \(k=\lfloor s/r\rfloor\), telescoping gives
+\(\|D(a^k)-kDa\|\le k(k-1)r^2/2\).
+Thus \(D(a^k)=sV+O(s^2)\). Invert for negative coefficients and
+multiply over the fixed basis. This proves \eqref{eq:single-lift}
+with a uniform constant, including \(X=0\).
+Applying the same formula to \(tX\), one obtains
+\((\operatorname{Ad}_g Y-Y)/t\to[X,Y]\) for \(Y\in T\) as
+\(t\downarrow0\). Thus \(T\) is closed under brackets.
+
+\paragraph{The centre vanishes.}
+Use the invariant inner product
+\(\langle X,Y\rangle=-\operatorname{tr}(XY)\) on skew
+matrices, with norm denoted by \(|X|\). Suppose \(X\in T\)
+commutes with \(T\). For \(a\in K\), put \(Z=aXa^{-1}-X\in T\).
+Since \([X,Z]=0\),
+\[
+ -\operatorname{tr}(Z^2a)=-\operatorname{tr}(Z(aX-Xa))=0.
+\]
+For \(\|a-I\|<1\) the left hand side is at least
+\((1-\|a-I\|)|Z|^2\), by summing
+\(\langle Ze_i,aZe_i\rangle\) over an orthonormal basis.
+Hence the centralizer of \(X\) in \(K\) is open and contains
+\(K^\circ\). If \(X\ne0\), choose a nonzero complex eigenvalue
+\(\lambda\) of \(X\), with eigenspace \(W\) of dimension \(m>0\).
+The character \(a\mapsto\det(a|_W)\) on \(K^\circ\) is trivial on
+\(H\). Yet \eqref{eq:single-lift} for \(tX\) gives elements of \(H\)
+with determinant \(1+tm\lambda+O(t^2)\) on \(W\), a contradiction.
+
+\paragraph{A fixed bracket up to conjugation.}
+Choose \(A\in T\) maximizing the rank of
+\(\operatorname{ad}_A=[A,\cdot]\) on \(T\). Write
+\(\mathfrak d=\ker\operatorname{ad}_A\) and let \(P\) be the
+orthogonal projection onto \(\mathfrak d\) in \(T\).
+For every \(B\in T\),
+\(\operatorname{im}\operatorname{ad}_B=(\ker\operatorname{ad}_B)^\perp\),
+by skew symmetry. The space \(\mathfrak d\) is abelian. Indeed, if
+\(U,V\in\mathfrak d\) had \([U,V]\ne0\), then \([U,V]\in\mathfrak d\)
+would be independent of a basis \([A,Y_i]\) of
+\(\operatorname{im}\operatorname{ad}_A\).
+Replacing \(A\) by \(A+tU\) preserves this independence for small
+\(t\), while \([A+tU,V]=t[U,V]\), contradicting maximality.
+
+For \(X\in T\), choose \(Z=\operatorname{Ad}_h X\), \(h\in H\),
+minimizing \(|PZ|^2\), and write \(B=PZ\). Set
+\(\Delta_g=\operatorname{Ad}_g-I\). Minimality gives
+\[
+ 2\langle B,\Delta_g Z\rangle+|P\Delta_g Z|^2\ge0
+ \quad (g\in H).
+\]
+Taking \(Dg=tY+O(t^2)\) for both signs of \(t\) gives
+\(\langle B,[Y,Z]\rangle=0\) for every \(Y\in T\), so \([B,Z]=0\).
+Adding the inequalities for \(g,g^{-1}\), using invariance, gives
+\[
+  2\langle\Delta_g B,\Delta_g Z\rangle
+   \le |P\Delta_g Z|^2+|P\Delta_{g^{-1}}Z|^2 .
+\]
+Divide by \(2t^2\) and let \(t\to0\). With
+\(G_Y(V)=\langle[Y,B],[Y,V]\rangle\), we have
+\begin{equation}\label{eq:single-second}
+ G_Y(Z)\le |P[Y,Z]|^2.
+\end{equation}
+On \(S=\operatorname{im}\operatorname{ad}_B\), the right hand side
+vanishes. In fact \([S,Z]\subset S\) since \([B,Z]=0\), and
+\(S\perp\mathfrak d\) since \(\mathfrak d\) is abelian.
+
+Suppose \(B\ne0\). Then \(S\ne0\) by the vanishing of the centre.
+Write \(Z=B+[A,U]\), and maximize \(G_Y(U)/|Y|^2\) over nonzero
+\(Y\in S\), using compactness of the unit sphere. The variation
+\(Y+t[A,Y]\) stays in \(S\) since \([A,B]=0\).
+The derivative of its squared norm at zero is zero. The derivative
+of the numerator is
+\[
+ \langle[A,[Y,B]],[Y,U]\rangle
+ +\langle[Y,B],[A,[Y,U]]-[Y,[A,U]]\rangle
+ =-G_Y([A,U]).
+\]
+It must vanish. Consequently
+\(G_Y(Z)=G_Y(B)=|[Y,B]|^2>0\), since a nonzero \(Y\in S\)
+cannot commute with \(B\). This contradicts
+\eqref{eq:single-second}, proving \(B=0\).
+
+Thus \(Z=[A,U]\) with \(\|U\|\le C_0\|X\|\) by a fixed linear right
+inverse on \(\operatorname{im}\operatorname{ad}_A\). Conjugating back
+and rescaling the factors gives
+\begin{equation}\label{eq:single-width}
+ X=[Y_1,Y_2],\qquad \|Y_i\|\le C_1\sqrt{\|X\|}\quad(X\in T).
+\end{equation}
+For \(X=0\) use \(Y_1=Y_2=0\).
+
+\paragraph{From matrices to a group correction.}
+We claim that for every sufficiently small \(0<\delta<1\)
+and every \(x\in H\) with \(\|Dx\|\le\delta\), there are
+\(a,b\in H\) satisfying
+\begin{equation}\label{eq:single-correction}
+ \|Da\|+\|Db\|\ll\sqrt{\delta},
+ \qquad \|x-\{a,b\}\|\ll\delta^{3/2}.
+\end{equation}
+Let \(L\) be a linear projection from all matrices onto \(T\), and
+put \(Q=I-L\). By compactness of normalized displacements and the
+definition of \(T\),
+\(\|Q(Dv)\|\le\frac14\|Dv\|\) for every \(v\in H\) sufficiently
+close to the identity.
+Take \(X=L(Dx)\) in \eqref{eq:single-width}, then use
+\eqref{eq:single-lift} to choose \(Da=Y_1+O(\delta)\),
+\(Db=Y_2+O(\delta)\). If \(z=\{a,b\}\), the identity
+\(Dz=[Da,Db](ba)^{-1}\) yields \(Dz=X+O(\delta^{3/2})\).
+Write \(R=D(xz^{-1})\), \(W=Dz\). Then \(Dx=R+W+RW\)
+and \(\|R\|=\|Dx-W\|\). Since \(W=O(\delta)\) and \(QX=0\),
+\[
+ \|R\|\le \|X-W\|+\|Q(Dx)\|
+ \le (1+\|Q\|)\|X-W\|+
+       \big(\tfrac14+\|Q\|\|W\|\big)\|R\|.
+\]
+Absorption proves \eqref{eq:single-correction}. This argument uses
+only first-order information about the transverse displacement.
+
+\paragraph{An initial net.}
+For completeness, the identity component \(K^\circ\) is open by
+the following argument. Let \(J_n\) be generated by the elements
+at distance \(<1/n\) from \(I\), \(n\ge1\). These open subgroups
+are closed and nested. Their intersection is connected. Otherwise
+two separated compact pieces of the intersection would have
+neighbourhoods with positive separation covering \(J_n\) for all
+large \(n\), impossible since every point of \(J_n\) is reached from
+\(I\) by steps of length \(<1/n\) inside \(J_n\).
+The intersection therefore equals \(K^\circ\).
+If it were not open, there would be points outside it arbitrarily
+close to \(I\). For each such point choose \(J_n\) excluding it
+and minimize the distance to \(I\) on \(K\setminus J_n\).
+This produces minimizers \(x\) with \(\delta=\|Dx\|\to0\).
+All elements strictly closer to \(I\) belong to the corresponding
+\(J_n\), so every power of each is at distance at least \(\delta\)
+from \(x\). Yet by compactness we can take two such minimizers
+\(x,y\) with \(\delta\) small, \(0<s=\|Dy\|<\delta/4\), and
+\(\|Dx/\delta-Dy/s\|<1/4\). For \(k=\lfloor\delta/s\rfloor\)
+the telescoping estimate above yields
+\(\|x-y^k\|\le\delta/4+s+\delta^2/2<\delta\), a contradiction.
+
+Positive products are dense in \(K\), since recurrence of powers
+puts each generator's inverse in their closure. Those belonging
+to \(K^\circ\) are dense in that component by openness. For two
+such products \(U,V\), the ratio \((UV)^{-1}(VU)\) is a commutator
+in \(K^\circ\) with equal letter counts on both sides, and these
+ratios generate a dense subgroup of \(H\). Inverses just swap the
+pair. Compactness gives a finite initial net of any prescribed
+positive tolerance made of finite products of such ratios.
+A common prefix pads each pair to any larger length without changing
+the ratio. Empty pairs can be omitted.
+
+\paragraph{Iteration.}
+Suppose a strict \(\delta\)-net costs \(M\) factors per point. Apply
+\eqref{eq:single-correction} to the residual after using the net
+once. Replacing \(a,b\) by net elements preserves the stated order of
+the commutator error. Indeed changing each displacement by at
+most \(\delta\) changes \([Da,Db]\) by \(O(\delta^{3/2})\)
+and \((ba)^{-1}\) by \(O(\delta)\). Inverses of net words cost
+the same by reversing the order and swapping each pair.
+Including the initial approximation, we get a strict
+\(C_2\delta^{3/2}\)-net of cost at most \(5M\) for fixed \(C_2\ge1\).
+Increase \(C_2\) so that \(\delta_0=C_2^{-2}e^{-1}\) is within the
+range of the estimate. Take the initial net at that tolerance.
+At stage \(j\) the tolerance is \(C_2^{-2}\exp(-(3/2)^j)\)
+and the cost is at most \(5^jM_0\). Taking the least \(j\ge0\)
+with \((3/2)^j\ge\log(1/\varepsilon)\) gives
+\(5^j\le5(\log(1/\varepsilon))^{\log5/\log(3/2)}\).
+The initial cost \(M_0\) works for every \(b\ge b_0\) by
+padding. This proves Proposition~\ref{prop:single-net}.\hfill\(\square\)
+
+\section{Two fixed first entries and the derived group}\label{sec:regular}
+
+For \(a,b\in H\) and pairs \(p=(u,v), p'=(u',v')\in H^2\) put
+\[
+   F_{a,b}(p)=\{a,u\}\{b,v\},\qquad
+   d_2(p,p')=d(u,u')+d(v,v').
+\]
+We denote the identity pair by \(\mathbf1\).
+
+\paragraph{Two fixed first entries in the tangent space.}
+Take \(A\) and \(\mathfrak d\) as in Section~\ref{sec:net}. Choose
+\(B\in T\) maximizing the rank of \(\operatorname{ad}_B\) restricted
+to \(\mathfrak d\). If \(X\in\mathfrak d\) and \([B,X]=0\), then for
+every \(Y\in T\) we have \([Y,X]\in [B,\mathfrak d]\). Indeed an
+independent extra vector would increase the rank at \(B+tY\) for
+small \(t\ne0\), by the same pencil argument as before. But \(X\)
+commutes with \([B,\mathfrak d]\), by the Jacobi identity and the
+commutativity of \(\mathfrak d\). Thus
+\([Y,X]\in\ker\operatorname{ad}_X\cap
+\operatorname{im}\operatorname{ad}_X=\{0\}\), and \(X=0\).
+Taking orthogonal complements gives
+\begin{equation}\label{eq:two-span}
+             T=[A,T]+[B,T].
+\end{equation}
+
+\begin{proposition}\label{prop:tree-regular}
+Let \(A,B\in T\) satisfy \([A,T]+[B,T]=T\).
+There exist \(C,\eta>0\) with the following property. Suppose
+\(0<s\le\eta\) and \(a,b\in H\) satisfy
+\[
+ \|(a-I)/s-A\|\le\eta,\qquad \|(b-I)/s-B\|\le\eta.
+\]
+For \(F=F_{a,b}\), if \(d_2(p,\mathbf1)\le\eta\) and
+\(d(F(p),x)\le\eta s\) with \(x\in H\), there exists \(q\in H^2\)
+such that
+\[
+              F(q)=x,\qquad d_2(q,p)\le (C/s)d(F(p),x).
+\]
+\end{proposition}
+
+\begin{proof}
+There is a constant \(\lambda>0\) such that for \(0<s\le\lambda\)
+and first entries obeying the two displayed bounds with
+\(\lambda\) in place of \(\eta\), no \(q\in H^2,\ x\in H\) can satisfy all of
+\[
+ d_2(q,\mathbf1)\le\lambda,\quad
+ 0<r=d(F(q),x)\le\lambda s,\quad
+ r\le d(F(qp'),x)+\lambda s\,d_2(p',\mathbf1)\quad(p'\in H^2).
+\]
+Otherwise take a sequence \(\lambda\downarrow0\) of such failures.
+The residual scale \(r\) is at most \(\lambda^2\), and the
+correction scale \(t=r/s\) is at most \(\lambda\).
+Both go to zero. Pass to a subsequence for which
+\(D(xF(q)^{-1})/r\) converges to a unit direction \(X\in T\).
+Write \(X=[A,U]+[B,V]\) and take \(p'=(p_1,p_2)\in H^2\)
+with \(Dp_1=tU+O(t^2)\), \(Dp_2=tV+O(t^2)\) by
+\eqref{eq:single-lift}. Since \(st=r\), the displacement
+identity of Section~\ref{sec:net} gives
+\[
+  r^{-1}D\{a,p_1\}\longrightarrow[A,U],\qquad
+  r^{-1}D\{b,p_2\}\longrightarrow[B,V].
+\]
+For \(q=(u,v)\) the exact product identity is
+\begin{equation}\label{eq:increment}
+ F(qp')F(q)^{-1}=
+  \operatorname{Ad}_{\{a,u\}u}\{a,p_1\}\,
+  \operatorname{Ad}_{F(q)v}\{b,p_2\}.
+\end{equation}
+Both conjugating elements tend to \(I\). Thus
+\(r^{-1}D(F(qp')F(q)^{-1})\to X\), giving \(d(F(qp'),x)=o(r)\).
+The price \(\lambda s\,d_2(p',\mathbf1)=O(\lambda st)\)
+is also \(o(r)\), a contradiction.
+
+Now take \(\eta=\min(\lambda/2,\lambda^2/2)\), \(C=1/\lambda\).
+Minimize \(d(F(q),x)+\lambda s\,d_2(q,p)\).
+Comparison with \(p\) gives \(d_2(q,p)\le\eta/\lambda\le\lambda/2\)
+and \(r\le\eta s\), while comparison with \(qp'\) gives the
+last of the three inequalities by bi-invariance and the triangle
+inequality. Since \(d_2(q,\mathbf1)\le\eta+\lambda/2\le\lambda\),
+we must have \(r=0\), and the minimum value gives the
+claimed bound.
+\end{proof}
+
+\begin{proposition}\label{prop:two-exact}
+There exist \(C,\eta>0\) such that for every \(0<s\le\eta\) there are
+\(a,b\in H\) satisfying \(\|Da\|+\|Db\|\le Cs\) with the following
+property. For every \(x\in H\) with \(\|Dx\|\le s^2\), one can find
+\(u,v\in H\) such that
+\[
+       x=\{a,u\}\{b,v\},\qquad \|Du\|+\|Dv\|\le Cs .
+\]
+In particular \(D_0=H=[H,H]\), and these groups are connected and closed.
+\end{proposition}
+
+\begin{proof}
+Choose \(A,B\) by \eqref{eq:two-span}. By \eqref{eq:single-lift}
+choose \(a,b\in H\) with \(Da=sA+O(s^2)\), \(Db=sB+O(s^2)\).
+For sufficiently small \(s>0\), Proposition~\ref{prop:tree-regular}
+applies. At \(p=\mathbf1\) every target with
+\(d(x,I)\le s^2\le\eta s\) has a lift within distance \(Cs\)
+of \(\mathbf1\). Enlarging \(C\) also bounds both first entries
+as asserted.
+
+The commutators of \(K^\circ\) form a connected set containing
+\(I\). The subgroup they generate and its closure \(H\) are
+connected, and \(H\subseteq K^\circ\). The inclusion just proved
+puts a neighbourhood of \(I\) in \(H\) inside \([H,H]\).
+An open subgroup of a connected group is the whole group. Thus
+\(H=[H,H]\subseteq D_0\subseteq H\), as claimed.
+\end{proof}
+
+\section{Lifting paths and rooted trees}\label{sec:tree}
+
+\begin{proposition}\label{prop:tree-global}
+There exist \(M\ge0\) and \(C,\eta'>0\) such that for each \(0<s\le\eta'\)
+there are fixed \(a,b\in H\) with
+\(d(a,I)+d(b,I)\le Ms\) satisfying the following assertion
+simultaneously for all rooted trees.
+Here a rooted tree is a partially ordered set \(J\) with a
+least element \(o\) such that the predecessors of each point form
+a chain. Suppose \(x:J\to H\), \(\tau:J\to\mathbb R\) satisfy
+\[
+ x_o=I,\quad \tau_o=0,\quad \tau_j\le\eta' s,\qquad
+ d(x_i,x_j)\le\tau_j-\tau_i\quad(i\le j).
+\]
+Then there are \(p_j\in H^2\) for all \(j\in J\) such that
+\[
+ p_o=\mathbf1,\quad F_{a,b}(p_j)=x_j,\qquad
+ d_2(p_j,p_i)\le(C/s)(\tau_j-\tau_i)\quad(i\le j).
+\]
+No countability or local finiteness of \(J\) is required.
+\end{proposition}
+
+\begin{proof}
+Choose \(A,B\) by \eqref{eq:two-span} and realize \(a,b\)
+by \eqref{eq:single-lift}, taking \(s\) small enough for
+Proposition~\ref{prop:tree-regular}. Decrease \(\eta'\) also
+to ensure \(\eta'\le\eta\) and \(C\eta'\le\eta\).
+On any finite subset containing \(o\), handle the singleton
+directly. Otherwise remove a maximal element \(j\ne o\)
+and solve on the remaining subset by induction.
+The remaining predecessors of \(j\) form a nonempty finite chain
+with last element \(r\). The condition from \(o\) to \(r\)
+gives \(d_2(p_r,\mathbf1)\le C\eta'\). The target step is at
+most \(\tau_j-\tau_r\le\eta's\), so
+Proposition~\ref{prop:tree-regular} gives \(p_j\) with the desired
+bound from \(r\). Adding the estimates gives the bound from every
+earlier predecessor. Finally the conditions are closed in the
+compact product \((H^2)^J\), and every finite collection is
+satisfied by the finite argument. The finite intersection property
+gives a simultaneous solution.
+\end{proof}
+
+A path on \([0,1]\) starting at \(I\) with Lipschitz constant
+\(L\le\eta's\) lifts by taking \(\tau_t=Lt\). Its lift starts
+at \(\mathbf1\) with Lipschitz constant at most \(CL/s\).
+
+\paragraph{Order of the lifting cost.}
+For a nontrivial \(H\) the factor \(1/s\) cannot be improved in
+order. Indeed, if \(F_{a,b}(p)=x\ne I\) and \(d_2(p,\mathbf1)\le R d(x,I)\),
+the quadratic commutator bound gives
+\[
+ d(x,I)\le 2(d(a,I)+d(b,I))d_2(p,\mathbf1)
+          \le 2MsR\,d(x,I),
+\]
+so \(1\le 2MsR\). The tree assertion selects compatible lifts on
+all branches. It makes no claim that repeated targets on different
+branches have identical lifts.
+
+\section{Analytic coordinates and one exact commutator}\label{sec:analytic}
+
+We first give a local calculation in any finite-dimensional real matrix
+Lie algebra \(\mathfrak g\). All functions are used near zero or, for
+a group logarithm, near the identity. Put
+\[
+   E(z)=\frac{e^z-1}{z},\qquad
+   L(z)=\frac{\log(1+z)}{z},\qquad E(0)=L(0)=1 .
+\]
+The identity below concerns a local analytic coordinate change.
+No regularity of a selection of factors for a given bracket is required.
+
+\begin{proposition}\label{prop:analytic-normal}
+For \(\mathcal F(X,Y)=\log\{\exp X,\exp Y\}\), there is a real
+analytic local diffeomorphism \(\Psi\) of \(\mathfrak g^2\) fixing zero
+with derivative the identity such that
+\[
+                  \mathcal F(\Psi(X,Y))=[X,Y].
+\]
+It can be chosen equivariantly under simultaneous conjugation
+preserving \(\mathfrak g\), as a germ.
+\end{proposition}
+
+\paragraph{Differentials.}
+Write \(a=e^X,\ b=e^Y,\ F=\{a,b\}\), and \(G=\{a^{-1},b^{-1}\}\),
+so \(G=(ab)^{-1}F(ab)\).
+Use \(\operatorname{ad}_X U=[X,U]\) and
+\(\operatorname{Ad}_a U=aUa^{-1}\).
+For a moving pair \(a,b\), put \(\xi=a^{-1}a'\) and
+\(\zeta=b^{-1}b'\). Differentiating its four factors gives the exact
+identity
+\begin{equation}\label{eq:norm-comm}
+ \operatorname{Ad}_{(ab)^{-1}}(F'F^{-1})=
+     (\operatorname{Ad}_{b^{-1}}-I)\xi+
+     (I-\operatorname{Ad}_{a^{-1}})\zeta.
+\end{equation}
+For \(a=e^X\), direct differentiation of the exponential series gives
+\(a^{-1}a'=E(-\operatorname{ad}_X)X'\) and
+\(a'a^{-1}=E(\operatorname{ad}_X)X'\).
+Equivalently, if \(M\) is near \(I\),
+\[
+   (\log M)'=L(\operatorname{Ad}_M-I)(M'M^{-1})
+\]
+because \(L(e^z-1)E(z)=1\).
+These identities hold on the full matrix algebra, so at this point
+we need no assertion about logarithms of group elements lying
+in \(\mathfrak g\).
+
+\paragraph{Splitting one logarithm.}
+We claim there are analytic \(\mathfrak g\)-valued functions
+\(P=X+O_2,\ Q=Y+O_2\) such that
+\begin{equation}\label{eq:norm-split}
+              2\log G=[P,Y]+[X,Q].
+\end{equation}
+Here \(O_2\) denotes terms of joint order at least two.
+For this paragraph scale \(a_r=e^{rX}, b_r=e^{rY}\), and set
+\(G_r=\{a_r^{-1},b_r^{-1}\}\), \(0\le r\le1\).
+Let \(\Delta_c=\operatorname{Ad}_c-I\).
+For any fixed product \(c\) of these exponentials and their inverses,
+\begin{equation}\label{eq:norm-telescope}
+ \Delta_c U=r\big([P_c U,Y]+[X,Q_c U]\big)
+\end{equation}
+with \(P_c,Q_c\) analytic endomorphisms of \(\mathfrak g\) depending
+on \((r,X,Y)\). Indeed
+\(\Delta_{cd}=\Delta_c\operatorname{Ad}_d+\Delta_d\), and for a
+single factor use \(e^z-I=zE(z)\) on endomorphisms. This argument
+does not divide by either matrix.
+
+Applying \eqref{eq:norm-comm} to the pair
+\(a_r^{-1},b_r^{-1}\), we obtain
+\[
+ \begin{split}
+ W_r&=(I-\operatorname{Ad}_{b_r})X+
+           (\operatorname{Ad}_{a_r}-I)Y\\
+    &=r\big([E(r\operatorname{ad}_Y)X,Y]+
+                   [X,E(r\operatorname{ad}_X)Y]\big),\\
+ V_r&=G_r'G_r^{-1}
+     =W_r+\Delta_{a_r^{-1}b_r^{-1}} W_r .
+ \end{split}
+\]
+Both \(W_r,V_r\) have joint order at least two in \(X,Y\).
+Write \(L(z)=1+zL_1(z)\). Then
+\[
+ (\log G_r)'= W_r+
+    \Delta_{a_r^{-1}b_r^{-1}} W_r+
+    \Delta_{G_r} L_1(\Delta_{G_r})V_r .
+\]
+By \eqref{eq:norm-telescope}, the last two summands are
+\(r([O_2,Y]+[X,O_2])\), with all coefficients in
+\(\mathfrak g\). Twice the integral from zero to one gives
+\eqref{eq:norm-split}, since \(2\int_0^1r\,dr=1\).
+All power series converge on a common neighbourhood for
+\(0\le r\le1\). Termwise integration proves analyticity.
+
+\paragraph{An analytic vector field.}
+Put \(J_X=E(-\operatorname{ad}_X)\) and similarly for \(J_Y\).
+These endomorphisms are invertible near zero. Define
+\[
+   \mathcal W(X,Y)=\big(J_X^{-1}J_Y^{-1}P,\,
+                         J_Y^{-1}J_X^{-1}Q\big).
+\]
+The order of the two inverses matters.
+Differentiating along this field gives \(\xi=J_Y^{-1}P\) and
+\(\zeta=J_X^{-1}Q\).
+Equation~\eqref{eq:norm-comm} now reads
+\[
+ \operatorname{Ad}_{(ab)^{-1}}(F'F^{-1})
+       =-[Y,P]+[X,Q]=2\log G.
+\]
+Hence \(F'F^{-1}=2\log F\). Since
+\(\Delta_F(\log F)=0\), the logarithmic differential gives
+\begin{equation}\label{eq:norm-euler}
+          \mathrm d\mathcal F\,\mathcal W=2\mathcal F .
+\end{equation}
+
+Write \(Z\) for a pair of matrices. The right hand side of
+\[
+   Z'(t)=\frac{\mathcal W(tZ(t))-tZ(t)}{t^2},\qquad Z(0)=Z_0
+\]
+extends analytically across \(t=0\), because
+\(\mathcal W(Z)=Z+O_2\). Local existence and analytic dependence for
+analytic ordinary differential equations give a solution on a common
+short interval for small \(Z_0\). Its derivative with respect to the
+initial pair at \(Z_0=0\) is the identity, since the extended field
+has order at least two in \(Z\).
+Now \(t(tZ(t))'=\mathcal W(tZ(t))\). By \eqref{eq:norm-euler},
+\(t^{-2}\mathcal F(tZ(t))\) is constant for \(t>0\).
+If \(Z_0=(X_0,Y_0)\), its limit at zero is \([X_0,Y_0]\) by the
+quadratic expansion of the commutator.
+Fix a positive time \(\tau\) in this interval and put
+\(\Psi(Z)=\tau Z(\tau;Z/\tau)\), where the second argument denotes
+the initial condition. This proves the stated identity. The inverse
+function theorem applies since \(\mathrm d\Psi(0)=I\). All operations in the
+construction, including the ordered telescoping and the unique
+solution of the differential equation, commute with simultaneous
+conjugation wherever defined. This proves the equivariance of germs.
+\hfill\(\square\)
+
+\paragraph{Exponential coordinates for the groups above.}
+For a closed subgroup \(L\) of the ambient orthogonal group, let
+\(S\) be the span of its limit directions as in Section~\ref{sec:net}.
+The proof of \eqref{eq:single-lift} applies verbatim.
+For \(X\in S\) it gives
+\(g_n\in L\) with \(g_n=e^{X/n}+O_X(n^{-2})\).
+Since both matrices are orthogonal, telescoping yields
+\(g_n^n\to e^X\in L\).
+
+Conversely, let \(P\) be a linear projection onto \(S\).
+If \(g\in L\) is near \(I\), write \(Z=\log g\), \(R=Z-PZ\).
+Then
+\[
+ D(ge^{-PZ})=(e^Z-e^{PZ})e^{-PZ}=R+O(\|Z\|\|R\|).
+\]
+This follows by subtracting the two exponential series termwise,
+using the telescoping formula for each difference of powers.
+If arbitrarily small \(Z\) of this form had \(R\ne0\), we could
+normalize the last display and take a subsequential limit as
+\(Z\to0\). The limit would be a unit vector in \(S\cap\ker P\),
+a contradiction. Thus \(\log g\in S\) locally. In particular
+exponential coordinates on \(S\) give a chart of \(L\) at \(I\).
+
+\begin{proposition}\label{prop:single-exact}
+For every \(x\in H\) sufficiently close to \(I\), there are
+\(a,b\in H\) with
+\[
+      x=\{a,b\},\qquad \|Da\|+\|Db\|\le C\sqrt{\|Dx\|}.
+\]
+If \(H\) is nontrivial, the exponent \(1/2\) cannot be increased.
+\end{proposition}
+\begin{proof}
+Write \(Z=\log x\in T\). By \eqref{eq:single-width} choose
+\(Z=[U,V]\) with \(\|U\|+\|V\|\le C_1'\sqrt{\|Z\|}\).
+Use Proposition~\ref{prop:analytic-normal} on \(T\), setting
+\((X,Y)=\Psi(U,V)\). Then \(a=e^X\) and \(b=e^Y\) belong to \(H\)
+and have the required commutator. The bound follows from local
+Lipschitz continuity of the coordinate maps. Conversely,
+\(\|D\{a,b\}\|=\|[Da,Db]\|\le 2\|Da\|\|Db\|\).
+A nontrivial connected \(H\) has nonidentity points arbitrarily
+close to \(I\), proving sharpness.
+\end{proof}
+
+The map \(\Psi\) is analytic in a pair \((U,V)\). Choosing that pair
+from its bracket in \eqref{eq:single-width} is a separate problem.
+Section~\ref{sec:shape} gives an obstruction to continuity. First
+we construct an analytic section using two commutators.
+
+\section{Two fixed generators and an analytic section}\label{sec:fixed}
+
+We now choose the first entries on two fixed one-parameter
+subgroups. The same pair works for every target at the given scale.
+Dense generation means generation of a dense subgroup,
+without any assertion about abstract generation of the whole
+compact group.
+
+\begin{proposition}\label{prop:fixed-generators}
+There are \(A,B\in T\) and \(s_0,C>0\) such that for
+\(0<s\le s_0\) the pair \(a_s=e^{sA}, b_s=e^{sB}\) generates
+\(H\) densely. For \(\|Dx\|\le s^2,\ x\in H\), there are
+\(u_s(x),v_s(x)\in H\) with
+\[
+   x=\{a_s,u_s(x)\}\{b_s,v_s(x)\},\qquad
+   \|u_s(x)-I\|+\|v_s(x)-I\|\le C\|Dx\|/s.
+\]
+The two maps extend analytically to a neighbourhood of this ball
+in \(H\), have Lipschitz constants at most \(C/s\) on it,
+and send \(I\) to \(I\). The conclusions hold uniformly for
+pairs in a sufficiently small neighbourhood of \((A,B)\) in \(T^2\),
+using each pair in the exponential formula in place of \(A,B\).
+\end{proposition}
+
+For \(H=\{I\}\), take \(A=B=0\). Otherwise \(T\ne0\), by
+connectedness and the exponential chart. We give the proof in three
+steps, including the generation argument to distinguish it from the
+linear spanning condition in \eqref{eq:two-span}.
+
+\paragraph{Two Lie algebra generators.}
+Take the abelian algebra \(\mathfrak d\) defined before
+\eqref{eq:single-second}. Its centralizer in \(T\) equals
+\(\mathfrak d\), since it contains the element whose centralizer
+defined \(\mathfrak d\). The commuting skew adjoint operators
+\(\operatorname{ad}_J\), \(J\in\mathfrak d\), admit simultaneous
+diagonalization on the complexification, giving
+\[
+ T_{\mathbb C}=\mathfrak d_{\mathbb C}\oplus
+                  \bigoplus_{\alpha\ne0} T_\alpha,\qquad
+ [J,X]=i\alpha(J)X\quad(X\in T_\alpha).
+\]
+The sum is over a finite set of nonzero real linear forms.
+Use the complex bilinear extension \(\beta\) of the trace inner
+product and the Hermitian form \((X,Y)=\beta(X,\overline Y)\).
+Invariance gives
+\(\operatorname{ad}_X^*=-\operatorname{ad}_{\overline X}\).
+If \(X,Y\in T_\alpha\), then
+\([\overline X,Y]\in\mathfrak d_{\mathbb C}\) by Jacobi and
+\[
+ \beta([\overline X,Y],J)
+       =-i\alpha(J)\beta(\overline X,Y).
+\]
+Let \(J_\alpha\) be the metric dual of \(\alpha\) in \(\mathfrak d\).
+If \(X,Y\) are orthogonal and nonzero, we have
+\([\overline X,Y]=0\) and
+\([\overline X,X]=-i(X,X)J_\alpha\).
+Consequently
+\[
+ \operatorname{ad}_X^*\operatorname{ad}_X Y
+     =-[[\overline X,X],Y]
+     =-(X,X)\,|J_\alpha|^2Y,
+\]
+contradicting positivity. Thus each \(T_\alpha\) is a complex line.
+
+Choose \(A\in\mathfrak d\) so that the numbers \(\alpha(A)\)
+are all nonzero and distinct. Choose real \(B\in T\) having
+a nonzero component in each of the lines. Each choice avoids only
+finitely many proper real subspaces. Applying polynomials in
+\(\operatorname{ad}_A\) to \(B\) isolates each component by
+interpolation. The complex Lie algebra generated by \(A,B\)
+therefore contains all the lines, including their conjugates, and
+thus every \(J_\alpha\). The forms \(\alpha\) span
+\(\mathfrak d^*\), since their common kernel in \(\mathfrak d\)
+is central in \(T\). This proves complex generation and hence
+real generation by complexification. A finite list of iterated
+brackets in \(A,B\), including brackets of length one, spans \(T\).
+This spanning property persists for nearby pairs.
+
+\paragraph{From generation in \(T\) to density in \(H\).}
+First, a finite unitary group generated by matrices \(w_j\) with
+\(\|w_j-I\|<1/4\) must be abelian. Otherwise a noncentral element
+\(c\) minimizing \(\|c-I\|\) among such elements satisfies
+\(\|c-I\|<1/4\), since some generator is noncentral.
+For each \(w=w_j\), the commutator \(z=\{w,c\}\) is central
+because
+\(\|z-I\|\le2\|w-I\|\|c-I\|<\|c-I\|\).
+On any nonzero eigenspace of \(z\), both \(w,c\) act and
+\(wc=\lambda cw\), where \(\lambda\) is the eigenvalue.
+There \(\operatorname{tr}(wc)\ne0\), since \(\|wc-I\|<1/2\).
+Cyclicity of trace gives \(\lambda=1\). Thus \(c\) commutes with
+every generator, a contradiction.
+
+Let \(L=\overline{\langle a_s,b_s\rangle}\) and write \(S\) for
+its tangent space. Then \(S\subseteq T\) is invariant under the
+adjoint action of \(L\), by its definition. For sufficiently small
+\(s>0\) we have
+\[
+ \|\operatorname{Ad}_{a_s}-I\|,\ \|\operatorname{Ad}_{b_s}-I\|<1/4,
+ \qquad \log\operatorname{Ad}_{a_s}=s\operatorname{ad}_A,\quad
+        \log\operatorname{Ad}_{b_s}=s\operatorname{ad}_B,
+\]
+where these operator norms use the invariant trace inner product
+on \(T\). The logarithm series shows that \(S\) is invariant under
+\(\operatorname{ad}_A,\operatorname{ad}_B\), so \(S\) is an ideal
+of \(T\). Its orthogonal complement \(U\) in \(T\) is another ideal,
+commutes with \(S\), and is invariant under \(\operatorname{Ad}_L\).
+The action of \(L\) on \(U\) has open kernel since every element of
+\(L\) sufficiently close to \(I\) is the exponential of an element
+of \(S\). Its image is therefore finite by compactness.
+The two images of \(a_s,b_s\) generate this finite group,
+which is abelian by the preceding argument applied on
+\(U_{\mathbb C}\).
+
+Taking logarithms on \(U\) shows that
+\(\operatorname{ad}_A|_U,\operatorname{ad}_B|_U\) commute.
+The representation of \(T\) on \(U\) therefore has abelian image.
+Since \([T,T]=T\) by \eqref{eq:single-width}, this representation
+vanishes. Thus \(U\) is central and must be zero. Now \(S=T\), so
+\(L\) contains an identity neighbourhood of \(H\) and equals \(H\)
+by connectedness. The required smallness of \(s\) depends only on
+bounds for the two fixed adjoint operators, uniformly on bounded
+sets of generating pairs.
+
+\paragraph{A section with a uniform estimate.}
+The common centralizer of \(A,B\) in \(T\) vanishes because they
+generate \(T\). By skew symmetry this gives \eqref{eq:two-span}
+for this pair. The map
+\[
+ \mathcal M(s,U,V)=
+  s^{-2}\log\left(\{e^{sA},e^{sU}\}\{e^{sB},e^{sV}\}\right)
+\]
+extends analytically through \(s=0\), with
+\(\mathcal M(0,U,V)=[A,U]+[B,V]\), by expanding the exponentials.
+It is \(T\)-valued by the exponential chart. Restrict \((U,V)\)
+to a fixed linear complement of the kernel of this last linear
+map. Its restriction is an isomorphism onto \(T\).
+The implicit function theorem gives analytic solutions
+\(U(s,Z),V(s,Z)\) to \(\mathcal M(s,U,V)=Z\) near \((s,Z)=(0,0)\).
+These vanish at \(Z=0\) by local uniqueness. The construction
+allows \(A,B\) as additional parameters, using the same complement.
+
+Shrink the parameter neighbourhood and fix \(c>0\) so that
+\(\|Dx\|\le cs^2\) puts \(Z=s^{-2}\log x\) in a common smaller
+ball on which the derivatives in \(Z\) are uniformly bounded.
+Take \(u_s(x)=e^{sU(s,Z)}\), \(v_s(x)=e^{sV(s,Z)}\).
+Local Lipschitz bounds for the matrix logarithm and exponential
+then give a Lipschitz bound \(C/s\) for each map, and the size
+bound follows by comparison with \(I\). Replacing the scale \(s\)
+by \(ks\) throughout, with a fixed \(k>0\) satisfying \(ck^2>1\),
+and renaming \(kA,kB\) as \(A,B\) proves the proposition.
+In particular, for every Lie-generating pair \(A_0,B_0\) in \(T\)
+these conclusions hold uniformly on a neighbourhood of
+\((kA_0,kB_0)\) for some common dilation \(k>0\) depending on the pair.
+\hfill\(\square\)
+
+For fixed \(s\), both first entries stay unchanged throughout the
+target ball. The cost estimate in Section~\ref{sec:tree} applies
+to these sections. In fact,
+\[
+  \|Dx\|\le 2\|Da_s\|\|u_s(x)-I\|+2\|Db_s\|\|v_s(x)-I\|.
+\]
+Hence, for \(H\ne\{I\}\), the sum of the Lipschitz constants
+of sections based at \(I\) is bounded below by a constant times
+\(1/s\).
+
+\section{Cyclic shifts with prescribed counts}\label{sec:cyclic}
+
+For three nonempty positive words \(p,q,r\), put
+\begin{equation}\label{eq:ratios}
+   a=U_{pqr}^{-1}U_{qrp},\qquad
+   b=U_{pqr}^{-1}U_{rpq}.
+\end{equation}
+We ask first for cyclic shifts at one count vector, and then for
+cyclic shifts at every sufficiently large vector. In the word
+constructions the directions \(s^{-1}\log a,s^{-1}\log b\) may
+vary with the scale. We use the open set of generating pairs in
+Proposition~\ref{prop:fixed-generators}. A nonconstant exponential
+curve cannot be realized pointwise on a whole interval by a
+countable set of word ratios.
+
+\begin{proposition}\label{prop:two-ratios}
+At each sufficiently small \(s>0\) there are nonempty positive
+words \(p,q,r\) with products in \(K^\circ\) such that the
+ratios in \eqref{eq:ratios} belong to \(H\), generate it densely
+and satisfy \(d(a,I)+d(b,I)\le Cs\). They admit the analytic
+sections of Proposition~\ref{prop:fixed-generators} on
+\(d(x,I)\le s^2\) with uniform constants.
+For \(n=N_{pqr}\) the same two ratios are available in every
+count class \(m\ge n\) coordinatewise, by adding a common
+prefix to the three words \(pqr,qrp,rpq\).
+\end{proposition}
+
+\begin{proof}
+For \(H=\{I\}\) take \(p=q=r\) to be a positive power of one
+letter with product in \(K^\circ\). Such a power exists by the
+finite component group. Otherwise choose
+\(C\in T\) with maximal adjoint rank, and put
+\(\mathfrak d=\ker\operatorname{ad}_C\).
+We can choose Lie algebra generators \(A,B\) in
+\([C,T]=\mathfrak d^\perp\). Indeed, start with the generic first
+generator from the proof of Proposition~\ref{prop:fixed-generators}
+and conjugate it into \(\mathfrak d^\perp\) by the argument giving
+\eqref{eq:single-width}. Call the result \(A\).
+For the conjugated weight decomposition, no nonzero weight
+line lies in \(\mathfrak d_{\mathbb C}\). Indeed a nonzero vector
+\(X\) on such a line satisfies \([\overline X,X]\ne0\), whereas
+\(\mathfrak d_{\mathbb C}\) is abelian and stable under conjugation.
+If the orthogonal projection of \(\mathfrak d^\perp\) onto such
+a line were zero, its complexification would be orthogonal to
+that line and the line would lie in \(\mathfrak d_{\mathbb C}\).
+Thus each projection is nonzero as a real linear map. We can choose
+\(B\in\mathfrak d^\perp\) with every such component nonzero.
+The same interpolation proves generation. The final common
+rescaling of \(A,B\) in Proposition~\ref{prop:fixed-generators}
+preserves this subspace.
+
+Choose \(X,Y,Z\in T\) with
+\(X+Y+Z=C,\ [C,X]=A,\ [C,X+Y]=B\).
+For \(t=\sqrt s\), put
+\(P=e^{tX}, Q=e^{tY}, R=e^{tZ}\), and \(W=PQR\).
+Then \(\log W=tC+O(t^2)\) and
+\[
+ \begin{split}
+ s^{-1}\log(W^{-1} QRP)
+  &=t^{-2}\log\{W^{-1},P^{-1}\}=A+O(t),\\
+ s^{-1}\log(W^{-1} RPQ)
+  &=t^{-2}\log\{W^{-1},(PQ)^{-1}\}=B+O(t).
+ \end{split}
+\]
+At each sufficiently small fixed \(s\), approximate \(P,Q,R\)
+by positive word products in \(K^\circ\) so closely that the two
+rescaled logarithms remain in the uniform parameter neighbourhood.
+The new ratios are still commutators in \(K^\circ\), hence in \(H\).
+This proves the assertion, since a common prefix of counts \(m-n\)
+leaves both ratios unchanged.
+\end{proof}
+
+Fix one sufficiently small \(s\). For every \(m\ge n\), the two
+ratios and their inverses now give a strict \(\varepsilon\)-net
+of \(H\) at cost \(O_s((\log(1/\varepsilon))^{\log5/\log(3/2)})\)
+for \(0<\varepsilon\le e^{-1}\). Each factor uses two words of
+counts \(m\), each of length \(\|m\|_1\). Indeed, density
+and compactness give the finite initial net from these four moves,
+and the iteration uses only products and inverses. The count
+threshold can depend on the original generating set and on the
+fixed scale. No rate of approximation by individual positive word
+products has been assumed.
+
+Three is the minimum number of words for this conclusion when
+\(H\ne\{I\}\). Ratios among at most two words generate a cyclic
+subgroup with abelian closure, whereas \(H=[H,H]\) is then
+nonabelian. Even allowing the two words to vary with the precision
+cannot suffice. Fix \(x,y\in H\) with \(d(xy,yx)=\delta>0\).
+Approximating both within strict distance \(\varepsilon\) by elements
+of a common abelian subgroup gives \(\delta<4\varepsilon\)
+by bi-invariance.
+
+\subsection*{Retaining the cyclic order}
+
+A common prefix preserves a ratio but in general destroys the
+cyclic shift relation. To keep that relation in a prescribed count
+class we must handle the component group. We give a construction
+which works even if \(K\) is disconnected.
+
+\begin{proposition}\label{prop:all-counts}
+For every sufficiently small fixed \(s>0\) there is a threshold
+vector \(n_s\) such that for every count vector \(m\ge n_s\)
+coordinatewise there exist nonempty words \(p,q,r\) with
+\(N_{pqr}=m\) for which the two ratios \(a,b\) in
+\eqref{eq:ratios} belong to \(H\) and generate it densely. These generators have
+size \(O(s)\) and admit the analytic sections and bounds of
+Proposition~\ref{prop:fixed-generators}, uniformly in \(s,m\).
+The words and the two generators may depend on both \(s\) and \(m\).
+For fixed \(s\) and \(0<\varepsilon\le e^{-1}\), products of at
+most \(C_s(\log(1/\varepsilon))^{\log 5/\log(3/2)}\) elements
+of \(\{a,b,a^{-1},b^{-1}\}\) form a strict \(\varepsilon\)-net
+of \(H\), with \(C_s\) independent of \(m\).
+\end{proposition}
+
+For \(H=\{I\}\), the two ratios in \eqref{eq:ratios} need to be
+the identity even if \(K\) is disconnected. Take \(p=q\) to be
+a fixed word whose product is central in \(K\), and let \(r\)
+carry the remaining counts. We verify the needed centrality
+below. For \(H\ne\{I\}\), we first construct a block with central
+image in \(K/H\).
+Write \(\Gamma=K/K^\circ\), a finite group by compactness and
+openness of \(K^\circ\). In \(K/H\) the normal subgroup \(K^\circ/H\)
+is abelian.
+
+\paragraph{One block with central image.}
+At one sufficiently small auxiliary scale choose \(p_0,q_0,r_0\)
+by Proposition~\ref{prop:two-ratios}. Set
+\[
+       w_0=p_0q_0r_0,\qquad
+       w_1=q_0r_0p_0,\qquad
+       w_2=r_0p_0q_0 .
+\]
+These three words have the same counts and their products belong
+to \(K^\circ\). We fix them before choosing \(s\) or the prescribed
+count vector \(m\). Use the original letters and
+one additional symbol representing \(w_0\) as labels. Form the
+directed graph on \(\Gamma\) with one edge from \(\gamma\)
+to \(\gamma\pi(i)\) for every label \(i\), where \(\pi(i)\)
+is its component. The graph is strongly connected since positive
+products are dense, and all in-degrees and out-degrees agree.
+Take an Euler circuit starting at the identity, with the extra
+loop there as its last edge. This is possible by cyclically shifting
+the circuit to begin immediately after this loop. Expand all labels as original words, obtaining
+\(W_0=z w_0\). Set \(W_j=z w_j,\ j=1,2\).
+
+The three products have one image in \(K/H\), and it is central
+there. Indeed, let \(t_\gamma\) be a lift of \(\gamma\) to \(K/H\),
+with \(t_1=1\). For each edge use its value
+\[
+     t_\gamma \overline U_i t_{\gamma\pi(i)}^{-1}
+                 \ \in\ K^\circ/H ,
+\]
+where \(\overline U_i\) is the label product modulo \(H\).
+These values commute. Their product along the circuit telescopes
+to the image of \(U_{W_0}\). Starting at any \(\eta\in\Gamma\) and reading
+the same labels left-translates the circuit, so uses the same
+edges and now telescopes to the conjugate by \(t_\eta\).
+This proves centrality, since the image already lies in
+\(K^\circ/H\). The common prefix does not change the two ratios
+and the three expanded words have equal counts.
+
+If \(H=\{I\}\), this gives the central word \(W_0\) promised
+above. We can take \(n_s=3N_{W_0}\), \(p=q=W_0\) and any
+\(r\) of counts \(m-2N_{W_0}\). For the rest of the proof
+assume \(H\ne\{I\}\).
+
+\paragraph{A supply of approximants with one central image.}
+Write \(g=U_{W_0}\), \(a_j=g^{-1}U_{W_j}\), so \(a_0=I\).
+For any \(\delta>0\) there is an integer \(N>0\) such that the
+products of \(N\) blocks, each chosen among \(W_0,W_1,W_2\),
+approximate every element of \(H\) within \(\delta\). All have
+the same counts \(n\) and the same central image in \(K/H\).
+To see this, the positive products of \(a_1,a_2\) are dense in
+\(H\) by recurrence and generation. Take a finite
+\(\delta/3\)-net of such products, padded by \(a_0\) to length
+\(l\ge1\). The product of \(N\) blocks is
+\[
+ g^N\prod_{k=N-1,\ldots,0} g^{-k} a_{j_k}g^k
+\]
+in the indicated decreasing order. Choose \(l\) distinct
+nonnegative integers \(k\) with \(\|g^k-I\|<\delta/(6l)\)
+and then a larger \(N\) with \(\|g^N-I\|<\delta/3\).
+These choices exist by recurrence, also for \(g\) of finite order.
+Insert the desired product at those positions and use \(a_0\)
+elsewhere. Telescoping bounds the error from the conjugations by
+\(\delta/3\), proving the assertion.
+
+\paragraph{A regular representative in each coset.}
+Fix \(y\in K\). In \(Hy\) choose \(k\) maximizing the rank on \(T\)
+of \(I-\operatorname{Ad}_{k^{-1}}\). Its kernel \(\mathfrak c\)
+is abelian. Indeed, for \(X,Y\in\mathfrak c\),
+\[
+   (I-\operatorname{Ad}_{(e^{tX}k)^{-1}})Y=t[X,Y]+O(t^2).
+\]
+The bracket belongs to \(\mathfrak c\), orthogonal to the original
+image. If nonzero, this would increase the rank for small
+\(t\ne0\), by adjoining the divided column to a basis of the
+original image and using continuity.
+
+Extend \(\mathfrak c\) to a maximal abelian subalgebra
+\(\mathfrak d'\) of \(T\). Its centralizer equals \(\mathfrak d'\)
+by maximality. Simultaneous diagonalization for
+\(\operatorname{ad}_{\mathfrak d'}\) gives
+\(\ker\operatorname{ad}_{C'}=\mathfrak d'\) for a generic
+\(C'\in\mathfrak d'\), avoiding the finitely many nonzero
+weight kernels. The orbit proof of \eqref{eq:single-width} after
+the rank argument uses only that this kernel is abelian. Thus the
+choice of generators in Proposition~\ref{prop:two-ratios} applies
+with \(C'\) in place of \(C\). It gives a generating pair in
+\((\mathfrak d')^\perp\subseteq\mathfrak c^\perp\), rescaled as
+in Proposition~\ref{prop:fixed-generators}. In particular we have
+\[
+       A=(I-\operatorname{Ad}_{k^{-1}})X,\qquad
+       B=(I-\operatorname{Ad}_{k^{-1}})Y,\qquad X,Y\in T .
+\]
+
+\paragraph{Uniform choice and realization.}
+Put \(k=h y\), \(h\in H\). For \(y'\) near \(y\) set
+\(k'=h y'\) and consider the triple
+\[
+         P=e^{sX},\qquad Q=P^{-1}e^{sY},\qquad
+         R=e^{-sY}k'.
+\]
+Here \(P,Q\in H,\ R\in Hy'\). The first cyclic ratio is
+\(k'^{-1}P^{-1}k'P\) and the second is
+\(k'^{-1}(PQ)^{-1}k'(PQ)\), both in \(H\).
+Their logarithms divided by \(s\) extend continuously to \(s=0\),
+with limiting values \((I-\operatorname{Ad}_{k'^{-1}})X\) and
+\((I-\operatorname{Ad}_{k'^{-1}})Y\).
+At \(y'=y\) these are \(A,B\). Shrink the neighbourhood and the
+upper scale bound so that these pairs lie in a closed ball strictly
+inside a parameter neighbourhood from
+Proposition~\ref{prop:fixed-generators}. A finite subcover of \(K\)
+gives a common upper scale bound and common estimate constants.
+There is a fixed \(c>0\) so that perturbing each of \(P,Q,R\)
+by less than \(cs\) preserves membership of the rescaled pair
+in a slightly larger compact subset of the same parameter
+neighbourhood, provided the two new ratios belong to \(H\).
+Indeed products and inverses here are uniformly Lipschitz, as is
+the logarithm near \(I\), before division by \(s\).
+
+Apply the block construction with \(\delta=cs\) and take
+\(n_s=3n\). For a prescribed \(m\ge n_s\), let \(y'\) be the
+product of any filler word with counts \(m-3n\), possibly empty.
+Use the triple just constructed for \(y'\).
+Choose words \(p,q\) with counts \(n\) approximating \(P,Q\),
+and a word of counts \(n\) approximating \(R\,{y'}^{-1}\in H\),
+all from the block construction. Append the filler to the last
+word, obtaining \(r\). The three products have the required
+accuracy, and the first two have central images in \(K/H\).
+Hence the three cyclic shifts have identical images there.
+Both new ratios belong to \(H\), as required.
+
+For fixed \(s\), all resulting pairs lie in a compact set of
+densely generating pairs, by the finite collection of compact
+parameter balls. The initial net for each pair can be chosen
+with strict tolerance and finite length. Its validity persists
+on a neighbourhood by compactness of \(H\) and continuity of the
+finitely many words used. A finite subcover bounds the length
+uniformly. The same correction iteration as before now proves
+the claimed short net estimate.\hfill\(\square\)
+
+\section{A polylogarithmic count threshold}\label{sec:threshold}
+
+\begin{proposition}\label{prop:threshold}
+Set \(\alpha=\log 5/\log(3/2)\). In
+Proposition~\ref{prop:all-counts} one may take
+\[
+             \|n_s\|_1=O\big((\log(1/s))^{\,2\alpha+1}\big).
+\]
+The implied constant can depend on \(K\) and its letter products.
+\end{proposition}
+
+When \(H=\{I\}\) the preceding proof gives a constant threshold.
+Assume \(H\ne\{I\}\). We replace the recurrence argument in
+Section~\ref{sec:cyclic} by a count of concatenations. We keep the
+three blocks \(W_0,W_1,W_2\), their initial product \(g=U_{W_0}\)
+and the ratios \(a_j=g^{-1}U_{W_j}\) fixed throughout.
+In particular the auxiliary scale used to choose the blocks stays
+fixed as \(s\) decreases. The number \(N\) of blocks will depend
+on \(s\). The filler is chosen once \(m\) is prescribed.
+
+\paragraph{A central lift after a fixed power.}
+Let \(\mathfrak k\) be the space of directions for \(K^\circ\).
+The proof of the exponential chart above applies to any closed
+subgroup of the ambient orthogonal group, in particular to
+\(K^\circ\). For \(X,Y\in\mathfrak k\),
+\(\{e^{tX},e^{tY}\}\in H\) has displacement \(t^2[X,Y]+O(t^3)\),
+so \([\mathfrak k,\mathfrak k]\subseteq T\).
+By the invariant inner product the orthogonal complement of \(T\)
+in \(\mathfrak k\) is central in \(\mathfrak k\). Its exponentials
+commute with \(K^\circ\), since a connected group is generated by
+any identity neighbourhood. Splitting \(X\in\mathfrak k\) into
+commuting parts gives \(K^\circ=H Z(K^\circ)\).
+
+Write the block product \(g=h z\) with \(h\in H\),
+\(z\in Z(K^\circ)\). By centrality modulo \(H\),
+\(kzk^{-1}z^{-1}\in H\cap Z(K^\circ)\) for all \(k\in K\).
+This intersection is finite. It is a closed subgroup of
+\(Z(H)\), which has no nonzero tangent vector because the centre of
+\(T\) vanishes. Indeed any limit of normalized central displacements commutes
+with each \(e^{tX}\), \(X\in T\), and hence with \(T\).
+Compactness now gives finiteness. Take \(M\) equal to the order of
+the intersection. Since \(kzk^{-1},z\) both belong to \(Z(K^\circ)\),
+we have \(z^M\in Z(K)\). For every multiple \(N\) of \(M\),
+\(g^NH=z^NH\) therefore has a central representative.
+
+\paragraph{Uniform averaging of the three choices.}
+Write \(\nu\) for Haar probability on \(H\), and use \(L^2(\nu)\).
+There are \(D_*,c_0>0\) with
+\(\nu(B(I,r))\ge c_0 r^{D_*}\) for \(0<r\le1\). Indeed a bounded
+subset of the ambient matrix space admits an \(r\)-net of
+\(O(r^{-D_*})\) points of that subset, and ball measures are translation
+invariant.
+For \(k\ge0\) set \(a_{j,k}=g^{-k}a_jg^k\) and
+\[
+        P_k f(x)=\tfrac13\sum_{j=0}^2 f(x a_{j,k}).
+\]
+These operators preserve the mean and do not increase either the
+Lipschitz constant or the \(L^2\) norm.
+
+For a real mean-zero \(f\) with Lipschitz constant at most \(L\)
+and \(0<\varepsilon\le e^{-1}\), the short net estimate after
+Proposition~\ref{prop:two-ratios} gives, uniformly in \(k\),
+\[
+ \|f\|_2\le
+   \ell\max_{j=1,2}\|f(\,\cdot\,a_{j,k})-f\|_2+L\varepsilon,
+ \qquad 1\le\ell\ll(\log(1/\varepsilon))^\alpha .
+\]
+Indeed, conjugation by \(g^k\) is an isometry of \(H\). Approximate
+each right multiplier in \(H\) by a word of length at most \(\ell\)
+in \(a_{1,k},a_{2,k}\) and their inverses. Telescoping costs
+at most the displayed sum, since inverse displacements have the
+same \(L^2\) norm by invariance. The resulting bound on the
+displacement norm holds for each multiplier, so averaging it
+over Haar measure needs no measurable choice of words.
+The zero mean and the triangle inequality for the integral
+give the estimate. With \(f_j=f(\,\cdot\,a_{j,k})\), we have
+\[
+ \|f\|_2^2-\|P_k f\|_2^2
+   =\tfrac19\sum_{0\le i<j\le 2}\|f_i-f_j\|_2^2.
+\]
+Since \(f_0=f\), it follows that
+\[
+   \|P_k f\|_2^2\le
+       \left(1-\frac{1}{36\ell^2}\right)\|f\|_2^2
+   \qquad\text{if }\ \|f\|_2\ge2L\varepsilon.
+\]
+
+Fix \(0<r<1/4\), a target \(y\in H\), and the function
+\(f_y(x)=(1-\|x-y\|/r)_+\). Its mean \(b\) is at least
+\(c_1 r^{D_*}\) for a fixed \(c_1>0\), and \(L=1/r\) suffices.
+Apply the estimate to \(f_y-b\) and its successive averages,
+choosing \(\varepsilon=c_2 r^{1+3D_*/2}\) with \(c_2>0\) small
+enough that \(2L\varepsilon\le b\sqrt{\nu(B(I,r))}/2\).
+After \(N\) steps, where \(N\) can be any integer at least
+\(C\ell^2\log(1/r)\), we have
+\[
+ \|P_{N-1}\cdots P_0 f_y-b\|_2
+                 \le b\sqrt{\nu(B(I,r))}/2.
+\]
+Indeed, until the threshold is reached, the squared norm, initially
+at most one, decays by the indicated factor at each step. It cannot
+increase after crossing the threshold.
+At some \(x\in B(I,r)\) the averaged function is at least \(b/2\).
+Thus a fraction at least \(b/2\) of the \(3^N\) choices of blocks
+have the corresponding product of the \(a_{j,k}\), in decreasing
+order of \(k\), within \(2r\) of \(y\). This follows from
+\(0\le f_y\le1\) and the isometry of translations.
+
+Choose \(r=cs/3\) with \(c\) as in the uniform realization above.
+Take the least multiple \(N\) of \(M\) above the required bound.
+Since \(\log(1/\varepsilon)=O(\log(1/s))\), we obtain
+\(N=O((\log(1/s))^{2\alpha+1})\).
+For each \(h\in H\), apply the preceding estimate to
+\(y=g^{-N}z^Nh\in H\). Multiplying on the left by \(g^N\)
+gives a product of the original blocks within \(2r<cs\)
+of \(z^Nh\).
+In the proof of Proposition~\ref{prop:all-counts}, approximate
+\(z^N P,z^N Q,z^N R\,{y'}^{-1}\) instead of
+\(P,Q,R\,{y'}^{-1}\). Appending the filler to the last word gives
+the same accuracy for \(z^N R\). In the error estimate multiply
+each realized product on the left by \(z^{-N}\). Centrality in
+\(K\) preserves both cyclic ratios, and the resulting triple is
+within \(cs\) of \(P,Q,R\), respectively. This leaves the words
+and their counts unchanged. With \(n=N N_{W_0}\)
+and \(n_s=3n\) this proves the threshold estimate.
+For any chosen filler word, at least a constant times \(s^{3D_*}\)
+of the \(3^{3N}\) triples of block choices succeed. This fraction
+concerns this block construction only, without any assertion about
+the proportion among all permutations in the count class.
+\hfill\(\square\)
+
+\section{Continuous choices on a conjugacy sphere}\label{sec:shape}
+
+We identify \(\SU\) with the unit quaternions and the imaginary
+quaternions with oriented \(\mathbb R^3\). In this section and the
+next, the letters \(s,T,D\) are local quaternion coordinates.
+Here \(K=\SU\) is connected and \(H=K\). Indeed for perpendicular
+imaginary units \(v,w\), we have \(e^{tv}=\{e^{tv/2},w\}\).
+Thus Proposition~\ref{prop:single-exact} gives small factors
+pointwise for small targets. We show that a continuous choice on
+even one noncentral
+conjugacy sphere must realize every possible pair of factors up
+to simultaneous conjugation. We give the exact oscillation and
+compute the sharp uniform approximation error, including the
+finite central quotient.
+
+\begin{proposition}\label{prop:frame}
+Write \(a=A+u,\ b=B+w\) with \(u,w\) imaginary. Off the commuting
+locus, let \(Q(a,b)\in\SO\) be the frame obtained by orthonormalizing
+\(u,w\), followed by their normalized cross product. The map
+\[
+ (a,b)\longmapsto\big(\{a,b\},Q(a,b)\big)
+\]
+is a real analytic diffeomorphism from the noncommuting pairs of
+unit quaternions onto \((\SU\setminus\{1\})\times\SO\).
+\end{proposition}
+
+\begin{proof}
+Fix \(x=x_0+\Imq x\in\SU\setminus\{1\}\), and put
+\[
+ s=\sqrt{(1-x_0)/2}>0,\quad T=\frac{\Imq x}{2s},\quad
+               x=1-2s^2+2sT,\quad |T|^2=1-s^2.
+\]
+First require the frame to be the standard frame \(i,j,k\).
+Then \(a=A+r i\), \(b=B+p i+q j\) for \(r,q>0\), and
+\[
+           2rq k=ab-ba=(x-1)ba .
+\]
+Taking norms gives \(rq=s\). Thus \(ba\) and \(ab\) satisfy
+\[
+          ba=(-s-T)k,\qquad
+          ab=(s-T)k=T_3-T_2 i+T_1 j+s k=:M.
+\]
+Indeed \((x-1)(-s-T)=2s\).
+Conversely take
+\[
+ D=\sqrt{s^2+T_1^2},\qquad a=(T_1+s i)/D,\qquad b=\overline a M .
+\]
+These are unit quaternions. The \(k\)-component of \(b\) is zero,
+the \(j\)-component is \(D\), and \(rq=s\). Therefore the frame
+is standard and \(ba=M-2s k\), giving \(\{a,b\}=x\).
+Uniqueness follows since the vanishing \(k\)-component requires
+\(As=rT_1\), and \(r>0\). The formulas are analytic even at
+\(x=-1\), where they give \(a=i,b=j\).
+
+For a prescribed frame \(Q\), first apply the formulas at
+\(x_0+Q^{-1}\Imq x\), then rotate the two imaginary parts by
+\(Q\). Rotation preserves quaternion multiplication since it
+preserves dot and cross products. This is the analytic inverse.
+\end{proof}
+
+\begin{proposition}\label{prop:shape}
+Fix \(0<t<\pi\). Let \(a(v),b(v)\) be any continuous choice with
+\[
+     \{a(v),b(v)\}=\cos t+v\sin t,\qquad v\in S^2 .
+\]
+Every pair with commutator on that sphere is a simultaneous
+conjugate of a pair in the choice. In particular, for
+\(s=\sin(t/2),\ c=\cos(t/2)\), the range of
+\((\operatorname{Re}a,\operatorname{Re}b)\) is exactly
+\[
+ \left\{(A,B)\in[-1,1]^2:(1-A^2)(1-B^2)\ge s^2\right\}.
+\]
+\end{proposition}
+
+\begin{proof}
+The standard-frame axis of each chosen pair is
+\(f(v)=Q(a(v),b(v))^{-1}v\).
+If \(f\) missed one point of \(S^2\), it would be homotopic to a
+constant \(e\) by contraction in the punctured sphere.
+Applying \(Q(a(v),b(v))\) to that homotopy gives
+\(\operatorname{id}_{S^2}\simeq v\mapsto Q(a(v),b(v))e\).
+The latter map is homotopic to its antipode by carrying \(e\)
+along any fixed semicircle to \(-e\). Thus the identity would
+be homotopic to the antipodal map, contrary to their degrees
+\(1,-1\). Hence \(f\) is onto. By Proposition~\ref{prop:frame}
+the standard-frame representatives of the choice exhaust all
+standard-frame pairs with commutator in the sphere. Every rotation
+of imaginary quaternions is simultaneous conjugation, proving the
+first assertion.
+
+For an arbitrary pair, the commutator lies on this sphere exactly
+when \(|u\times w|=s\), by the norm of \(ab-ba\).
+Vectors of lengths \(\sqrt{1-A^2}\) and \(\sqrt{1-B^2}\)
+have such a cross product for some angle precisely under the
+displayed condition. This proves the range.
+\end{proof}
+
+\paragraph{Exact cost of continuity.}
+In the usual unitary representation the operator distance to \(1\)
+is \(|a-1|=\sqrt{2-2A}\), since multiplication by a quaternion
+scales lengths by its modulus. Every continuous choice satisfies
+\[
+\begin{split}
+ \max_v |a(v)-1|=\max_v |b(v)-1|&=\sqrt{2+2c}=2\cos(t/4),\\
+ \max_v\big(|a(v)-1|+|b(v)-1|\big)
+      &= 2\sqrt{2+2\sqrt{1-s}} .
+\end{split}
+\]
+Indeed each real part ranges over \([-c,c]\). The maximum
+spherical distance of each factor from \(1\) is therefore
+\(\arccos(-c)=\pi-t/2\). Also
+\((A^2+B^2)/2\le 1-s\) by the arithmetic-geometric mean
+inequality. Concavity of the square root bounds the sum by the
+right hand side, with equality at \(A=B=-\sqrt{1-s}\).
+The minimum sum over all representations of
+any one prescribed target is achieved at
+\(A=B=\sqrt{1-s}\). To see this, replace both real parts by their
+absolute values and write \(y=-\log(1-A^2)\). The function
+\[
+    g(y)=\sqrt{2-2\sqrt{1-e^{-y}}}
+\]
+is convex and decreasing on \(y\ge0\). Indeed, with
+\(a=\sqrt{1-e^{-y}}\in(0,1)\),
+\(-g'(y)=(1+a)\sqrt{1-a}/(2\sqrt2\,a)\) is decreasing.
+The two \(y\)-parameters sum to at most \(-2\log s\), giving
+the assertion by convexity and simultaneous rotation.
+Consequently the exact pointwise minimum is
+\(2\sqrt{2-2\sqrt{1-s}}\), tending to zero with the square-root
+scale. For continuous choices the maximum tends to four.
+In fact no exact continuous section on a punctured identity
+neighbourhood in \(\SU\) extends continuously to \(x=1\),
+even with unrestricted limiting factors, because the oscillation
+of each real part tends to two.
+
+\paragraph{The central quotient.}
+In \(\SO=\SU/\{\pm1\}\), fix a sphere of rotations through angle
+\(0<\theta<\pi\) about oriented axes \(v\in S^2\). Every continuous
+choice of two factors lifts to two continuous quaternion factors
+on \(S^2\), since the sphere is simply connected. Their commutator
+is either \(\cos(\theta/2)+v\sin(\theta/2)\) or its negative,
+with one sign on the whole sphere. The negative case uses
+\(t=\pi-\theta/2\) and axis \(-v\). In either case
+Proposition~\ref{prop:shape} forces the two real parts to vanish
+simultaneously somewhere. Both factors there are half-turns, each
+at operator distance two from the identity in the real defining
+representation.
+
+A continuous, even real analytic, choice on an
+identity neighbourhood of \(\SO\) exists if the factors need not
+be small. Choose the local lift of the target near \(-1\) and take
+the standard-frame factors of Proposition~\ref{prop:frame}, then
+project them back to \(\SO\). At the identity the two projected
+half-turns commute. This distinguishes the extension problem
+from the smallness obstruction and explains why the former can
+change under a finite central quotient.
+
+\section{The exact uniform approximation error}\label{sec:uniform}
+
+Write \(d\) for spherical distance on the unit quaternions, so
+\(|a-b|=2\sin(d(a,b)/2)\). Let \(x_t(v)=\cos t+v\sin t\).
+For \(0\le R\le\pi,\ 0<t<\pi\) define \(e(R,t)\) as the infimum of
+\[
+       \max_{v\in S^2} d(\{a(v),b(v)\},x_t(v))
+\]
+over continuous pairs satisfying \(d(a(v),1),d(b(v),1)\le R\)
+for all \(v\).
+
+\begin{proposition}\label{prop:uniform}
+The infimum is attained and satisfies
+\[
+ e(R,t)=\min\{t,\ (T(R)-t)_+\},\qquad
+ T(R)=\begin{cases}
+   2\pi-2\arcsin(\sin^2 R), & 0\le R\le\pi/2,\\
+   2\pi-2R, & \pi/2\le R\le\pi .
+ \end{cases}
+\]
+In particular, for \(0<t\le\pi/2\) a uniform improvement over the
+identity is possible exactly when \(R>\pi-t\).
+\end{proposition}
+
+\begin{proof}
+Constant identity factors give error \(t\). First take \(R\le\pi/2\).
+The commutator of the constants \(e^{Ri},e^{Rj}\) has angle
+\(\ell=2\arcsin(\sin^2 R)\), by the cross product formula.
+The greatest distance from that commutator to the target sphere
+is \(\arccos(\cos(t+\ell))\le 2\pi-t-\ell\).
+This proves the first upper bound.
+For \(R\ge\pi/2\), take the continuous standard-frame choice
+on the sphere of angle \(t'=\max(t,2\pi-2R)\), using the same
+axis \(v\). Its factors have angles at most
+\(\pi-t'/2\le R\), also at \(t'=\pi\). Its error is \(t'-t\).
+
+Conversely, suppose a continuous pair has worst error
+\(\epsilon<\min(t,(T(R)-t)_+)\).
+Write \(y(v)=\{a(v),b(v)\}\) and \(t'=d(1,y(v))\), so that
+\(0<t'\le t+\epsilon<T(R)\). If \(R\le\pi/2\), then
+\(t'\le\ell\), by \(|\Imq a|,|\Imq b|\le\sin R\) and the cross
+product formula. In particular \(t+\epsilon+t'<2\pi\) and \(t'<\pi\)
+(the latter follows from \(t+\epsilon<\pi\) at \(R=\pi/2\)).
+If \(R\ge\pi/2\), both conclusions follow from
+\(t'\le t+\epsilon<T(R)\le\pi\).
+
+We may therefore write \(y(v)=\cos t'+w(v)\sin t'\) with continuous
+unit axis \(w\). The case \(w(v)=-v\) would give distance
+\(\min(t+t',2\pi-t-t')>\epsilon\). Thus \(w\) is homotopic to the
+identity by normalized linear interpolation. For
+\(Q_v=Q(a(v),b(v))\) the standard-frame axis
+\(v\mapsto Q_v^{-1}w(v)\) is onto by the degree argument of
+Proposition~\ref{prop:shape}, which applies to any axis map of
+nonzero degree. At a point where this axis is \(-i\), the inverse
+formula in Proposition~\ref{prop:frame} gives
+\(T_1=-\cos(t'/2),\ D=1\), hence \(d(a,1)=\pi-t'/2\). This exceeds
+\(R\) since \(t'<\pi\) for \(R\le\pi/2\), and \(t'<2\pi-2R\)
+for \(R\ge\pi/2\). This contradiction proves the lower bound.
+\end{proof}
+
+\subsection*{Sharp error in the quotient}
+
+Give \(\SO\) the distance for which \(d_{\rm rot}(g,h)\) is the
+rotation angle of \(g^{-1}h\). Let \(\mathcal C_\theta\) consist of
+the rotations of angle \(\theta\). Define \(e_{\rm rot}(R,\theta)\)
+as the least possible uniform error in representing
+\(x\in\mathcal C_\theta\) by \(\{a(x),b(x)\}\), with continuous
+\(a,b:\mathcal C_\theta\to\SO\) of rotation angle at most \(R\).
+
+\begin{proposition}\label{prop:quotient}
+For \(0\le R\le\pi\) and \(0<\theta\le\pi\) the minimum exists and is
+\[
+ e_{\rm rot}(R,\theta)=
+ \begin{cases}
+ \theta,&R<\pi,\\
+ 0,&R=\pi,\quad 0<\theta<\pi,\\
+ \pi,&R=\theta=\pi.
+ \end{cases}
+\]
+For \(0<\theta<\pi\), any uniform error strictly below \(\theta\)
+forces both factors to be half-turns simultaneously somewhere.
+\end{proposition}
+
+\begin{proof}
+Take \(0<\theta<\pi\), so that \(\mathcal C_\theta\) is parametrized
+by the oriented axis \(v\in S^2\). Suppose the error is strictly
+below \(\theta\). Lift both factors and denote their commutator by \(y\).
+Put \(t=\theta/2\). Since quotient distance is twice the smaller of
+the spherical distances between lifts, exactly one of \(y,-y\)
+is within distance \(<t<\pi/2\) of \(x_t(v)\). The sign is constant.
+Write the chosen lift as \(a_0+u\) with \(u\) imaginary. Taking
+its inner product with \(x_t(v)\) gives
+\(\langle u,v\rangle>(1-a_0)\cot t\ge0\). Its axis lies in the
+open hemisphere about \(v\) and therefore has degree one.
+The axis of the original commutator \(y\) has degree \(1\) or \(-1\).
+At a point with standard-frame axis \(k\), the inverse formula has
+\(T_1=T_2=0\), giving \(a=i,\ b=-T_3 i+s j\) in that frame.
+This proves the assertion. With any common angular cap below
+\(\pi\), the optimal error is therefore \(\theta\), attained by
+identity factors. With cap \(\pi\), the standard-frame section
+at \(x_t(v)\) from Proposition~\ref{prop:frame} projects to a
+continuous exact choice.
+
+At \(\theta=\pi\) the target is the space of unoriented axes
+\(\mathbb{RP}^2\). Even unrestricted continuous factors on this
+space have optimal error \(\pi\). Pull them back to \(S^2\) and
+lift them. Replacing \(v\) by \(-v\) only changes the lifts by
+central signs, so \(y(-v)=y(v)\). Strict improvement would require
+the Euclidean inner product \(\langle y(v),v\rangle\) in
+\(\mathbb R^4\) to be everywhere nonzero. This is impossible
+since it is a continuous odd function on \(S^2\). Identity factors
+again attain the asserted error.
+\end{proof}
+
+\end{document}
