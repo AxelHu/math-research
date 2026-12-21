@@ -1,0 +1,1970 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Rare gates and entropy transitions on very large Boolean blocks},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ltp}{\log_+}
+\title{\vspace{-9mm}Rare gates and entropy transitions\\on very large Boolean blocks}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#205}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+Start with independent bits of common bias $p$ and at each
+step take the meet or the join of two independent samples,
+with a fair choice shared by all coordinates. We study the
+R\'enyi entropies of a block conditioned to be nonconstant,
+uniformly over orders bounded away from one on the high side,
+including infinity. At time $n$ the all-meet tree has parameter
+$p^{2^n}$. For block sizes near its reciprocal, an explicit
+two-index sum gives the entropies to additive $o(1)$.
+Only two types of local changes to the tree contribute.
+We find the first scale at which the second type matters,
+a critical scale with a discrete variational loss, and a range
+in which the correction is governed by a periodic Gamma
+density averaged at a Poisson number of rotations. The
+extreme values of that correction are determined by the
+exponential accuracy of rational approximations to the
+rotation. A finite subtree calculation extends the answer
+to every fixed power below one in the logarithm of the
+block-size correction. We locate the first effect of each
+new type once the preceding ones have growing counts. For
+rational starting biases the normalized periodic correction
+converges uniformly to one above the first Poisson threshold.
+An algebraic separation bound forces uniform smoothing for
+every bias once the third type has a growing count.
+\end{abstract}
+
+\section{The question and the two scales of the tree}
+
+Let the starting law on $k$ coordinates be a product of
+Bernoulli variables of parameter $p\in(0,1)$. At each step
+take two independent samples of the current law and keep
+their coordinatewise intersection or their coordinatewise
+union, with equal probabilities. By complementing all bits
+we can and do assume $0<p\le1/2$. Fix this $p$ throughout.
+Write $\CC$ for the probability of a nonconstant word after
+$n$ steps and $\rho$ for the law conditional on that event.
+We take $k\ge2$ and let $n\to\infty$, allowing $k$ to
+depend on $n$. All logarithms are natural. For $1<q<\infty$
+and for $q=\infty$, respectively, put
+\[
+ H_q(\rho)=-\frac{q}{q-1}\log\|\rho\|_q,\qquad
+ H_\infty(\rho)=-\log\|\rho\|_\infty .
+\]
+In formulas involving $q$ we use the continuous conventions
+$1/q=1/(q-1)=0$ and $q/(q-1)=1$ at infinity.
+
+The finite block limit and the regime in which time is
+taken to infinity first are studied in
+\cite{linear,layers}. The simultaneous growth of time and
+block size leads to a threshold law and, near order one, an
+entropy transition \cite{joint}. In particular the loss
+$1-\sum_w\rho(w)^q$ can approach one. In that case its
+leading equivalent leaves the entropy undetermined.
+Here we compute the entropy with additive error tending to
+zero for very large blocks. Our proofs use only the finite
+tree representation and elementary estimates on its weights.
+
+Write
+\[
+ N=2^n,\quad m=N/2,\quad \omega=2^{1-N},\quad
+ \delta=p^N,\quad a=k\delta,\qquad M=1+\ind_{\{p=1/2\}}.
+\]
+The $N-1$ internal vertices of the complete ordered binary
+tree with $N$ leaves choose independent fair gates. Each
+labelling has probability $\omega$. Assign the value $p$ to
+each leaf and propagate the parameters by
+\[
+            x\wedge y=xy,\qquad x\vee y=x+y-xy .
+\]
+Conditional on the gates, the output coordinates are
+independent bits with the resulting parameter. This follows
+up the tree by independence of the two subtrees. The
+smallest parameter is $\delta$. For $x\in[0,1]$ write
+$b_x$ for the vector on nonconstant words $w$ given by
+$b_x(w)=x^{|w|}(1-x)^{k-|w|}$. If the tree $T$ gives $x_T$,
+then
+\begin{equation}\label{eq:tree}
+           \CC\rho=\omega\sum_T b_{x_T}.
+\end{equation}
+
+Let $u$ be the indicator vector of the $k$ singleton words,
+including also their complements when $p=1/2$. For $k>2$
+its support has size $Mk$. An OR on one bottom pair of
+leaves multiplies the all-meet parameter by $r$. An OR on
+two unaltered pairs multiplies it by $rd$, where
+\begin{equation}\label{eq:r}
+        r=2/p-1,\qquad d=(2/p^2-1)/r,\qquad
+        \theta=\frac{d-1}{r-1}=\frac1{2-p},\qquad
+        \tau=\frac{\log d}{\log r}.
+\end{equation}
+Here $1<d<r$ and $\theta<\tau<1$ by strict concavity of
+the logarithm. Define
+\begin{align}
+ T_{j,b}&=\binom{m/2}{b}\binom{m-2b}{j-b}
+               r^j d^b\exp(-a r^j d^b),\label{eq:term}\\
+ S&=\sum_{\substack{j\ge b\ge0\\j+b\le m}}T_{j,b}.
+                                                        \label{eq:sum}
+\end{align}
+For these formulas take $n\ge2$. The integer $b$ counts
+the four-leaf changes and $j-b$ counts the two-leaf changes
+outside those subtrees.
+
+\begin{thm}\label{t:main}
+Fix $\epsilon>0$. Uniformly for $1+\epsilon\le q\le\infty$,
+the following hold.
+\begin{enumerate}
+\item If $a\le(\log m)^2$ and $\ltp(1/a)=o(\sqrt m)$,
+where $\ltp x=\max(0,\log x)$, then $\CC\to1$ and
+\begin{equation}\label{eq:norm}
+     \frac{\|\rho-\omega\delta S u\|_q}
+          {\omega\delta S (Mk)^{1/q}}\longrightarrow0 .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:entropy}
+ H_q(\rho)=\frac{q}{q-1}\log\frac1{\omega\delta S}
+                 -\frac{\log(Mk)}{q-1}+o(1).
+\end{equation}
+\item If $a/\log m\to\infty$, with no upper bound on $k$,
+then $\CC\to1$ and
+\begin{equation}\label{eq:huge}
+ H_q(\rho)=\frac{q}{q-1}\log\frac1{\omega\|b_\delta\|_q}
+                    -\frac{\log M}{q-1}+o(1).
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+The two regimes overlap. In the second formula the norm is
+explicit, with
+\[
+ \|b_\delta\|_q^q=(\delta^q+(1-\delta)^q)^k
+                  -\delta^{qk}-(1-\delta)^{qk},
+ \qquad \|b_\delta\|_\infty=\delta(1-\delta)^{k-1}.
+\]
+Part 2 includes blocks so large that a reduction to singletons
+alone would fail. We describe the corresponding power-biased
+distributions below.
+
+We first evaluate $S$. Write
+\begin{equation}\label{eq:exponents}
+       \gamma=\frac{\theta}{1+\theta}=\frac1{3-p},
+       \qquad \beta_*=\frac{\tau}{1+\tau}.
+\end{equation}
+Thus $0<\gamma<\beta_*<1/2$. For $\ltp(1/a)=o(m^\gamma)$
+only $b=0$ is needed. At order $m^\gamma$ the terms with
+$b=1$ can change the answer by a constant factor.
+When $\log(1/a)\sim c_0m^\beta$ for $c_0>0$ and
+$0<\beta<1/2$, a Poisson representation has a bounded
+nonzero limiting mean precisely at $\beta_*$. Above this
+exponent, the entropy correction depends on rational
+approximations to $\tau$. We give its exact upper and lower
+envelopes, including the case of unbounded oscillation.
+
+Sections~\ref{s:cells}--\ref{s:universal} treat every fixed
+$0<\beta<1$ when $\log(1/a)\sim c_0m^\beta$ with $c_0>0$.
+The choice $j=\lfloor\log_r((\log m)/a)\rfloor$ then
+satisfies \eqref{eq:window} below. Only finitely many types
+of subtrees are needed at each power. If a new type
+multiplies the minimum parameter by
+$r^e$, its natural threshold is $1-1/e$. We show how a
+discrete group generated by the preceding log ratios can
+advance that threshold. For fair bits the third ratio is
+$13$, and the two-type formula stays valid up to the
+exponent $1-\log 3/\log13$, strictly beyond $1/2$.
+The arithmetic dependence
+disappears at every bias above the corresponding third-type
+threshold. Section~\ref{s:expansion} then gives a finite
+expansion to additive $o(1)$, with a change in the order
+of the first interaction and the fourth type at
+$p=1-1/\sqrt3$.
+\section{The two extreme trees}
+
+Throughout the proof constants may depend on $p$ and on
+the fixed order gap $\epsilon$. Write
+$\xi_q(x)=\|(x,1-x)\|_q$. For $0<x\le1/2$ we have
+\begin{equation}\label{eq:vector}
+ k^{1/q}x(1-x)^{k-1}\le\|b_x\|_q
+                    \le k^{1/q}x\xi_q(x)^{k-1}.
+\end{equation}
+The lower bound retains the singletons. The upper bound
+counts a specified one, possibly counting a word several
+times. The same argument counts a pair of ones for the part
+of the vector with at least two. In particular its norm is
+at most $k^{2/q}x^2\xi_q(x)^{k-2}$. For $q=\infty$ the
+bounds follow by taking the largest coordinate. Uniformly
+in $q$,
+\begin{equation}\label{eq:xi}
+  1-x\le\xi_q(x)\le\xi_{1+\epsilon}(x)
+       \le 1-x+O_\epsilon(x^{1+\epsilon}),\qquad
+  \xi_q(x)\le\exp(-c x)\quad(0\le x\le1/2)
+\end{equation}
+for some $c>0$. The last bound uses strict inequality with
+one off zero. For all large $n$ it also follows that
+\begin{equation}\label{eq:ratio}
+    \frac{\|b_x\|_q}{\|b_\delta\|_q}
+          \le (x/\delta)\exp(-c' kx)
+                     \qquad(2\delta\le x\le1/2).
+\end{equation}
+Indeed $\log\xi_q(x)\le-3x/4$ for small $x$, whereas
+$-\log(1-\delta)\le5\delta/4$. On compact intervals away
+from zero use the last bound in \eqref{eq:xi}.
+
+If there are $\ell$ OR gates then
+\begin{equation}\label{eq:ell}
+       x_T\ge p^{N-\ell},\qquad 1-x_T\ge(1-p)^{1+\ell}.
+\end{equation}
+At an AND the lower bounds for the child parameters multiply.
+At an OR either child gives a lower bound, and each child
+has at least one more leaf than its number of OR gates.
+This proves the first inequality by induction, and the other
+follows by complementation. Under $\ltp(1/a)=o(N)$ the event
+$N/3\le\ell\le2N/3$ has probability tending to one and on
+that event $k\min(x_T,1-x_T)$ grows exponentially in $N$.
+It follows that $\CC\to1$ in both regimes of
+Theorem~\ref{t:main}.
+
+For $p<1/2$, any tree with $x_T>1/2$ has
+$k(1-x_T)\ge a((1-p)/p)^N$. Even after summing over the
+$2^{N-1}$ trees its contribution to the unweighted sum in
+\eqref{eq:tree}, divided by $\|b_\delta\|_q$, is at most
+\[
+        2^{N-1}\delta^{-1}
+           \exp\big(-c'a((1-p)/p)^N\big)
+\]
+by \eqref{eq:ratio} applied to the complement. When $p=1/2$
+reflect the lower-half analysis. A tree with $x_T=1/2$ is
+negligible by the same ratio estimate with $x=1/2$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, part 2]
+Consider the lower half. If $\ell\ge1$ then
+$R=x_T/\delta\ge p^{-\ell}\ge2$. By \eqref{eq:ratio}
+the norm ratio summed over these trees is at most
+\[
+  \sum_{\ell\ge1}(2m)^\ell\exp(-c'a p^{-\ell}/2)
+                                      =O(\exp(-c''a))
+\]
+for some $c''>0$, since $a/\log m\to\infty$. Here the factor
+$R$ was absorbed in the exponential. The remaining tree has
+all gates AND. For $p=1/2$ keep also its reflection.
+Truncating $b_\delta$ to $|w|<k/2$ makes a relative error at
+most
+\[
+        \frac{2^{k/q}\delta^{k/2}}
+                   {k^{1/q}\delta(1-\delta)^{k-1}}
+                                      =O(\exp(-c''a)).
+\]
+The two truncated vectors in the fair case have disjoint
+supports of equal norm. Consequently the norm of the
+unweighted sum in \eqref{eq:tree} is
+$M^{1/q}\|b_\delta\|_q(1+O(\exp(-c''a)))$.
+This and $\CC\to1$ give \eqref{eq:huge}.
+\end{proof}
+
+For a nonzero nonnegative vector $v$ on a finite set let
+$\mathcal E_q(v)$ give mass $v(w)^q/\|v\|_q^q$ to $w$,
+and let $\mathcal E_\infty(v)$ be uniform on the maximizers.
+The choice of the convention at infinity matters when there
+are ties.
+
+\begin{prop}\label{p:tilt}
+Under part 2 of Theorem~\ref{t:main} the total variation
+distance between $\mathcal E_q(\rho)$ and
+$\mathcal E_q(b_\delta)$ tends to zero uniformly in $q$,
+with the latter law averaged with its reflection if $p=1/2$.
+For finite $q$ the reference law is a product conditioned to
+be nonconstant with parameter
+\[
+               \frac{\delta^q}{(1-\delta)^q+\delta^q}.
+\]
+Under part 1 the corresponding approximation is uniform on
+the support of $u$ for every $q$.
+\end{prop}
+
+\begin{proof}
+For finite $q>1$ the distance for two input vectors $v,w$
+is bounded by $2q\|v-w\|_q/\|w\|_q$. Indeed normalize both
+vectors to norm one and apply the mean value inequality and
+H\"older's inequality to their $q$-th powers. The normalized
+vectors differ in norm by at most $2\|v-w\|_q/\|w\|_q$.
+In part 2 use the truncated vectors in the preceding proof.
+The bound tends to zero uniformly for $q\le\log k$, since
+$\log k=\log a+N\log(1/p)$ and $a/\log m\to\infty$.
+For the average of the two reference laws apply the same
+bound separately to each truncation.
+
+At $q_0=\log k$ the reference laws give mass $1-o(1)$ to
+the specified singleton layers, since
+$k(\delta/(1-\delta))^{q_0}\to0$. All words in the selected
+layers have the same probability under the actual law by
+exchangeability and, when applicable, complementation.
+Any other layer contains at least $k$ words. Thus none can
+have a per-word probability as large as the selected layers
+once their combined mass under $\mathcal E_{q_0}$ tends to
+one. Increasing the order only decreases the relative weight
+of all other layers. This proves the assertion for
+$q\ge q_0$, including infinity. The stated parameter follows
+by taking powers before normalization. In part 1,
+\eqref{eq:norm} makes the ratio of the norm off the selected
+layers to the norm on them uniformly $o(1)$. The same
+symmetry and layer count prove the assertion directly.
+\end{proof}
+\section{Reduction to two types of disjoint subtrees}
+
+Work under the assumptions of part 1 of Theorem~\ref{t:main}.
+An OR is called maximal if it has no OR ancestor. The
+subtrees below the maximal OR gates are disjoint, and all
+gates outside them are AND. For such a subtree with $2s$
+leaves let $R_s$ be its output divided by $p^{2s}$.
+Its two children each have output at least $p^s$, so
+\begin{equation}\label{eq:root}
+       p^{-s}\le 2p^{-s}-1\le R_s\le p^{-2s}.
+\end{equation}
+Write $H$ for the sum of the $s$ over the maximal OR gates.
+It counts the occupied bottom pairs. The overall ratio
+$R=x_T/\delta$ is the product of their $R_s$, so
+$p^{-H}\le R\le p^{-2H}$.
+
+Put
+\begin{equation}\label{eq:J}
+ J=\left\lceil\frac{4\log m+\ltp(1/a)}{\log(1/p)}
+                                         \right\rceil=o(\sqrt m).
+\end{equation}
+If $H>J$ then $kx_T\ge m^4$. Among trees in the lower half
+$x_T\le1/2$ the sum of the corresponding norms is
+$o(k^{1/q}\delta\e^{-a})$ by \eqref{eq:vector}--\eqref{eq:xi}.
+Indeed there are at most $2^{2m}$ trees, $\delta^{-1}=\e^{O(m)}$
+and $a\le(\log m)^2$. The upper half is handled as in
+Section 2. For $H\le J$ we have $R\le\exp(o(\sqrt m))$,
+so all trees in this range are in the lower half for large $n$.
+Here $kx_T^2$, $kx_T^{1+\epsilon}$ and $k^{1/q}x_T$ are
+exponentially small in $m$. Uniformly in this range,
+\begin{equation}\label{eq:single}
+     x_T(1-x_T)^{k-1}=(1+o(1))\delta R\e^{-aR}.
+\end{equation}
+The bound after \eqref{eq:vector} on words with at least two
+ones, divided by the singleton norm, is at most
+\[
+     \frac{k^{1/q}x_T}{1-x_T}
+        \left(\frac{\xi_q(x_T)}{1-x_T}\right)^{k-2}=o(1).
+\]
+Thus the triangular inequality reduces the problem to
+summing $R\e^{-aR}$ over $H\le J$. The tree with $H=0$
+already contributes $\e^{-a}$.
+
+Two types of maximal OR will be retained. For $s=1$ the
+ratio is $r$. For $s=2$ with two AND children it is $rd$.
+The number of arrangements with $b$ occurrences of the
+second type and $j-b$ of the first is exactly the coefficient
+in \eqref{eq:term}, since the bottom pairs below the $b$
+chosen vertices have to stay unaltered. All other maximal
+OR gates will be called discarded vertices.
+
+\begin{lem}\label{l:discard}
+The sum of $R\e^{-aR}$ for $H\le J$ and at least one
+discarded vertex is $O(J^2/m)S$.
+\end{lem}
+
+\begin{proof}
+Assign an integer $l$ to each discarded vertex. If $s=2$,
+at least one child is OR. Its ratio is at least
+\[
+                 2p^{-3}-2p^{-1}+1>r^2,
+\]
+obtained with one AND and one OR child. Set $l=2$.
+Otherwise $s\ge4$, a power of two, and set $l=s/2$.
+Then \eqref{eq:root} gives $R_s\ge r^l$ since $p^{-2}\ge r$.
+In all cases $l\ge2$ and $l\le s\le2l$.
+
+Suppose there are $b$ retained four-leaf vertices, $c$
+retained bottom vertices, and the assigned integers sum to
+$L$. Compare the weight with that of $b$ four-leaf
+vertices and $c+L$ bottom vertices. The new ratio $R'$ is
+no larger than $R$, and $R/R'\le p^{-4L}$ by
+\eqref{eq:root}. Hence
+$R\e^{-aR}\le p^{-4L}R'\e^{-aR'}$.
+
+For fixed positions of the $b$ vertices, the discarded
+subtrees can be specified in at most $C^L m^{L/2}$ ways.
+Indeed an ordered composition of $L$ and the choice of a
+size for each part cost at most $4^L$. Each subtree root
+has at most $m$ positions of its size. The total number of
+internal gates of those subtrees is at most $4L$. Ignoring
+intersections only increases this count. For the bottom
+vertices the ratio of the available counts is at most
+\[
+       \frac{\binom{m-2b}{c}}{\binom{m-2b}{c+L}}
+                      \le\left(\frac{J}{m-J}\right)^L
+\]
+because $2b+c+L\le H\le J$. For each $L$, the map
+$(b,c)\mapsto(b,c+L)$ is injective. Thus the total
+contribution divided by $S$ is bounded by
+$\sum_{L\ge2}(C'J/\sqrt m)^L=O(J^2/m)$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:main}, part 1]
+In the sum for $S$, the omitted terms $j+b>J$ have
+$a r^j d^b\ge m^4$ and total weight $o(\e^{-a})$ by the
+same counting estimate as above. Lemma~\ref{l:discard}
+and \eqref{eq:single} therefore give singleton coefficient
+$(1+o(1))\omega\delta S$ at the lower end and negligible
+relative norm off this layer for the lower-half trees.
+For $p<1/2$ the upper-half estimate of Section 2 is
+negligible at this scale. For $p=1/2$ add the reflected layer.
+Now $\CC\to1$ gives \eqref{eq:norm}, and $q/(q-1)$ is
+bounded on the specified range, giving \eqref{eq:entropy}.
+\end{proof}
+\section{The first changes of the leading term}
+
+Write $A_j=T_{j,0}$ and $A=\sum_{j=0}^m A_j$.
+
+\begin{thm}\label{t:first}
+In the range of part 1 of Theorem~\ref{t:main}, let $J$ be
+as in \eqref{eq:J}.
+\begin{enumerate}
+\item If $J=o(m^\gamma)$ then $S\sim A$. In particular, if
+$a/\log m\to c_0\in(0,\infty)$, it suffices to sum $A_j$
+over the maximizers on $\Z_{\ge0}$ of $j-c_0r^j$. The
+exceptional values with two maximizers $j,j+1$ are
+$c_0=1/(r^j(r-1))$.
+\item If $J=O(m^\gamma)$ then
+$S\sim A+\sum_j T_{j,1}$. Suppose an integer $j$ satisfies
+$j\sim C m^\gamma$ with $0<C<\infty$ and
+\begin{equation}\label{eq:first-window}
+      a(r-1)r^j-\log\frac{r(m-j)}{j+1}\longrightarrow z\in\R .
+\end{equation}
+Then
+\begin{equation}\label{eq:first-law}
+       \frac{S}{A_j}\longrightarrow
+          1+\e^{-z}+\frac{d C^{1+\theta}}{2r^\theta}
+                                      \e^{-\theta z}.
+\end{equation}
+Thus the power $\gamma$ for the first four-leaf correction
+is sharp.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We may restrict to $j+b\le J$. Write $(t)_h$ for the falling
+factorial of length $h$. The count in $T_{j,b}$ divided by
+$\binom mj$ is
+\begin{equation}\label{eq:ratio-count}
+  \frac{(m/2)_b(j)_b(m-j)_b}{b!(m)_{2b}}
+                                    \le \frac{(C_1 j)^b}{b!}.
+\end{equation}
+Let $U\sim\Bin(b,\theta)$. Then $\E r^U=d^b$. Consequently
+the exponential factor $\exp(-a r^j d^b)$ is exactly the
+geometric mean of the corresponding factors of $A_{j+U}$.
+Since $\binom mj/\binom m{j+l}\le (2J/m)^l$ for
+$0\le l\le b$, we get
+\begin{equation}\label{eq:geometric}
+  T_{j,b}\le\frac{1}{b!}
+   \left(\frac{C_2 J^{1+\theta}}{m^\theta}\right)^b
+            \prod_{l=0}^b A_{j+l}^{\Pr(U=l)} .
+\end{equation}
+The sum in $j$ of the last product is at most $A$, by the
+weighted arithmetic-geometric mean inequality. This proves
+part 1's first assertion and gives a summable bound in $b$
+when $J=O(m^\gamma)$. For $a/\log m\to c_0$ the successive
+ratios
+\begin{equation}\label{eq:adjacent}
+          R_j=\frac{A_{j+1}}{A_j}
+             =\frac{r(m-j)}{j+1}\exp(-a(r-1)r^j)
+\end{equation}
+decrease in $j$ and tend to zero past a fixed index.
+Comparison of the finitely many powers of $m$ proves the
+remaining assertions of part 1, retaining both actual terms
+at each tie.
+
+We record why $A_j/A$ concentrates on at most two adjacent
+indices for $J=O(m^\gamma)$. Let $h$ be the first index with
+$R_h\le1$. We have $h\le J$ for large $m$ by
+\eqref{eq:J} and $r>1/p$. Then
+$a(r-1)r^h\ge\log(r(m-h)/(h+1))\gg\log m$.
+It follows that $R_{h+1}=o(1)$ and, for $h\ge1$,
+$R_h/R_{h-1}=o(1)$. If $h\ge2$, the inequality $R_{h-1}>1$
+gives
+$R_{h-2}\ge (r(m-h+1)/h)^{1-1/r}\to\infty$.
+Thus all but $o(A)$ is on $h$ and its larger neighbor,
+using the sole neighbor for $h=0$.
+
+For fixed $b\ge2$, every window $j,\ldots,j+b$ meets the
+complement of these two indices, and every exponent in
+\eqref{eq:geometric} is positive. Splitting according to a
+position $l$ in that complement, H\"older's inequality
+bounds the sum of the products for that position by
+$o(A)^{\Pr(U=l)} A^{1-\Pr(U=l)}=o(A)$. The factorial bound
+handles all remaining $b$.
+
+Under \eqref{eq:first-window} we have $J=O(m^\gamma)$ and
+$R_j\to\e^{-z}$, with the other neighboring ratios tending
+to zero or infinity in their respective directions.
+The same argument for $b=1$ leaves only $T_{j,1}$.
+By \eqref{eq:ratio-count},
+\[
+     \frac{T_{j,1}}{A_j}
+      =\frac{d j(m-j)}{2(m-1)}
+                       \exp(-\theta a(r-1)r^j).
+\]
+Substitution gives \eqref{eq:first-law}.
+The window can always be realized by taking the nearest
+integer to the desired $a/\delta$, since
+$\delta r^j=\exp(-\Omega(m))$ in this range.
+\end{proof}
+\section{A Poisson formula and a critical variational loss}
+\label{s:poisson}
+
+From now on choose an integer $j$ and a scale $V$ so that
+\begin{equation}\label{eq:window}
+      j\sim C m^\beta,\qquad V=a r^j\asymp\log m,
+                 \qquad 0<C<\infty .
+\end{equation}
+First consider the two-type sum $S$ on its own. We allow
+$0<\beta\le 2\tau/(1+2\tau)$. The identification of $S$
+with the leading term of the full tree sum above $\beta=1/2$
+is addressed in Section~\ref{s:entry}. All estimates for comparable
+$V$ are uniform when $V/\log m$ lies in a fixed compact
+subinterval of $(0,\infty)$. Write
+\[
+ z_0=\frac{j}{m-j},\quad L_0=\log(r/z_0),\quad
+ D=\frac{d j}{2\e^{\tau L_0}}
+     =\frac{j^{1+\tau}}{2(m-j)^\tau},\quad
+ P=\binom mj r^j .
+\]
+For any $L,V>0$ define
+\begin{equation}\label{eq:kernel}
+ g_{L,V}(x)=\exp(Lx-V r^x),\qquad
+ \mathcal K_{L,V}(y)=\sum_{i\in\Z}g_{L,V}(i+y).
+\end{equation}
+For $L,V\asymp\log m$ the sum lies between $m^{-c_1}$ and
+$m^{c_1}$ uniformly in $y$, for a fixed $c_1$. To see the
+lower bound use a point in $[0,1]$. For any fixed $A>0$
+the sum over $|i+y|>c_2(A)$ is $O(m^{-A})$, by geometric
+decay at either end, proving also the upper bound.
+
+We will use the following elementary estimate. If
+$B\sim\Bin(u,w)$, $w\to0$ and $\mu=uw\to\infty$, then
+\begin{equation}\label{eq:binlocal}
+ \Pr(B=l)\sim(2\pi\mu)^{-1/2}\exp(-y^2/2)\qquad
+                         ((l-\mu)/\sqrt\mu\to y\in\R).
+\end{equation}
+Indeed in the Fourier integral on $[-\pi,\pi]$ for this mass
+the modulus of $(1-w+w\e^{\ii v})^u$ is bounded by
+$\exp(-c\mu v^2)$. Putting $v=t/\sqrt\mu$ gives integrand
+$\exp(-t^2/2-\ii ty+o(1))$ after multiplication by $\e^{-\ii lv}$,
+by expansion at zero. Dominated convergence proves the claim.
+
+\begin{thm}\label{t:poisson}
+Under \eqref{eq:window} with $0<\beta<2\tau/(1+2\tau)$ we have
+\begin{equation}\label{eq:poisson}
+           S\sim P\e^D\,\E\mathcal K_{L_0,V}(\tau B),
+                       \qquad B\sim\Poi(D).
+\end{equation}
+At $\beta=2\tau/(1+2\tau)$ the right side is to be
+multiplied by $\exp(-(1+\tau)^2 C^{1+2\tau}/8)$.
+\end{thm}
+
+\begin{proof}
+For fixed $b$ put $X_b\sim\Bin(m-2b,j/m)$ and
+$w=z_0^{1+\tau}/(1+z_0)^2$. Expanding the binomial
+probability gives exactly
+\[
+ \frac SP=\sum_{b=0}^{m/2}\binom{m/2}b w^b
+     \sum_{i\in\Z}g_{L_0,V}(i+\tau b)
+                      \frac{\Pr(X_b=j+i-b)}{\Pr(X_0=j)} .
+\]
+Out-of-range probabilities are zero. The last ratio is
+$O(\sqrt j)$ and $\binom{m/2}b w^b\le D^b/b!$ since
+$mw/2=D(1-j/m)$. Truncate at $b\le 4D+\log^2m$ and
+$|i+\tau b|\le c_2(A)$ for $A$ sufficiently large. The
+discarded part in each formula is $o(\e^D m^{-c_1})$, by
+\eqref{eq:kernel} and
+$\Pr(B>4D+\log^2m)\le\exp((\e-1)D-4D-\log^2m)$.
+
+On the retained range $b=O(\sqrt j)$ because
+$\beta-2\tau(1-\beta)\le0$. In particular
+$b^2/m+bj/m=o(1)$ since $\beta<2/3$. The coefficient is
+therefore $(1+o(1))D^b/b!$. For strict inequality we have
+$b=o(\sqrt j)$ and $j+i-b$ differs from the mean of $X_b$
+by $o(\sqrt j)$. Apply \eqref{eq:binlocal} with $y=0$ to
+obtain a relative $1+o(1)$ for the last ratio.
+
+At equality we may further restrict to
+$|b-D|\le\sqrt D\log^2m$ with negligible relative loss,
+by applying the exponential moment bound for a Poisson
+variable at $\pm\log^2m/\sqrt D$. Now
+$b/\sqrt j\to C^{1/2+\tau}/2$. Since
+$i=-\tau b+O(1)$, \eqref{eq:binlocal} gives the stated
+factor with $y=-(1+\tau)C^{1/2+\tau}/2$. The lower
+estimate on the periodic sum justifies the truncations.
+\end{proof}
+
+Here $D$ has order $m^{\beta-(1-\beta)\tau}$. Below the
+critical exponent $\beta_*$ the following finite calculation
+therefore suffices.
+
+\begin{cor}\label{c:discrete}
+If $0<\beta<\beta_*$ and $V/\log m\to v>0$, then $S$ is
+asymptotic to the sum of the terms $T_{j+i,b}$ over the
+maximizers of
+\[
+          (1-\beta)i+\beta b-v r^i d^b,
+                        \quad i\in\Z,\quad b\in\Z_{\ge0}.
+\]
+\end{cor}
+
+\begin{proof}
+Since $D$ decays as a negative power of $m$, the preceding
+truncation works with a sufficiently large fixed bound on
+$b$. For bounded $i,b$ the logarithm of $T_{j+i,b}/P$,
+divided by $\log m$, tends to the displayed expression.
+With $x=i+\tau b$ it is
+$(1-\beta)x-vr^x+(\beta-(1-\beta)\tau)b$,
+which tends to $-\infty$ outside finite subsets. This proves
+the assertion even at ties.
+\end{proof}
+
+At $\beta=\beta_*$ write $D_0=C^{1+\tau}/2$,
+$f(x)=(1-\beta)x-vr^x$ and let
+\[
+ \mathcal L=\overline{\Z+\tau\Z_{\ge0}},\qquad
+                   F=\max_{x\in\mathcal L} f(x).
+\]
+The set $\mathcal L$ is $\R$ for irrational $\tau$ and
+$Q^{-1}\Z$ for $\tau$ rational of denominator $Q$.
+For the irrational assertion, arbitrarily small nonzero
+rotations in either direction are obtained by the
+pigeonhole principle and iterated to form arbitrarily fine
+nets.
+
+\begin{thm}\label{t:critical}
+Suppose $\beta=\beta_*$ and $V/\log m\to v>0$.
+Then $\log(S/P)/\log m\to F$. If moreover
+$V=v\log m+\rho_0+o(1)$, then
+\begin{equation}\label{eq:critical}
+ \frac{S}{Pm^F}\longrightarrow
+    \sum_{\substack{i\in\Z,\ b\ge0\\ f(i+\tau b)=F}}
+          \frac{D_0^b}{b!}(r/C)^{i+\tau b}
+                              \exp(-\rho_0 r^{i+\tau b}).
+\end{equation}
+An empty sum is zero. For the remainder of this theorem retain
+the refined hypothesis $V=v\log m+\rho_0+o(1)$ and suppose that
+the sum is empty. Then $\tau$ is irrational and the unique real
+maximizer $x_*$ has no representation $i+\tau b$.
+With $\|x\|_{\Z}=\dist(x,\Z)$ put
+\[
+ E_m=\min_{b\in\Z_{\ge0}}
+       \left\{\log(b!)-b\log D_0+
+         \frac{(1-\beta)\log r}{2}\log m\,
+                      \|x_*-\tau b\|_{\Z}^2\right\}.
+\]
+Then $E_m\to\infty$, $E_m=o(\log m)$ and
+\begin{equation}\label{eq:deficit}
+                  \log\frac{Pm^F}{S}\sim E_m .
+\end{equation}
+\end{thm}
+
+\begin{proof}
+In \eqref{eq:poisson} we have $D\to D_0$ and
+$L_0=(1-\beta)\log m+\log(r/C)+o(1)$. Each fixed pair
+gives a lower bound at logarithmic rate $f(i+\tau b)$,
+whose supremum is $F$. On $|i+\tau b|\le c_2(A)$ the
+kernel is at most $m^{F+o(1)}$, and the other terms are
+negligible for $A>|F|+2$. This proves the logarithmic
+limit. With the refined hypothesis on $V$, the bound is
+$O(m^F)$ on this compact set. There are boundedly many
+$i$ for each $b$, so the factorial tail gives dominated
+convergence and \eqref{eq:critical}.
+
+For the empty sum, every fixed $b$ has positive distance
+to the optimum, and $\log(b!)-b\log D_0$ tends to infinity.
+This proves $E_m\to\infty$. Density of the rotations gives
+$E_m=o(\log m)$ by fixing successively better approximants.
+At a minimizing $b$, we have $b=O(E_m)$ and the distance
+tends to zero. Choose the nearest translate $x=i+\tau b$.
+Since
+\[
+ F-f(x)=\left(\frac{(1-\beta)\log r}{2}+o(1)\right)
+                                      (x-x_*)^2 ,
+\]
+this term alone gives a lower bound
+$\exp(-(1+o(1))E_m)$ for $S/(Pm^F)$. Here
+$b\log(D/D_0)=o(E_m)$.
+
+For the converse bound the contribution with $b>E_m$ is
+$o(\exp(-2E_m))$ after division by $m^F$, by the factorial
+tail and the uniform kernel bound. Outside any fixed small
+neighborhood of $x_*$ the loss on a compact set is at
+least a fixed positive multiple of $\log m$, and the remote
+tails are negligible as above. Inside the neighborhood use
+the quadratic lower bound with coefficient reduced by a
+factor $1-\eta$, for any given $\eta>0$ and a sufficiently
+small neighborhood. The factorial cost is bounded below
+independently of $b$. Each remaining term is therefore at
+most $\exp(-(1-\eta)E_m+o(E_m))$. There are $O(1+E_m)$
+of them. Letting $\eta\downarrow0$ proves \eqref{eq:deficit}.
+\end{proof}
+\section{A finite calculation for every fixed power below one}
+\label{s:cells}
+
+We now allow $0<\beta<1$ in \eqref{eq:window}. A change
+larger than a four-leaf subtree can contribute at these
+scales. For an arbitrary labelled tree put
+\[
+ E(T)=\log_r(x_T/\delta),\qquad
+ \mathcal S_m=\sum_T r^{E(T)}\exp(-a r^{E(T)}).
+\]
+The same estimates as in Section 3 give
+\begin{equation}\label{eq:all}
+            H_q(\rho)=\frac{q}{q-1}\log
+             \frac1{\omega\delta\mathcal S_m}
+                        -\frac{\log(Mk)}{q-1}+o(1).
+\end{equation}
+In fact the argument up to \eqref{eq:single} needs only
+$J=o(m)$, replacing $o(\sqrt m)$ in the bound on $\log R$
+by $o(m)$. The terms $H>J$ of $\mathcal S_m$ are negligible
+compared with $\exp(-a)$ even if they come from upper-half
+trees, since $aR\ge m^4$ and $R\le\delta^{-1}$. This proves
+\eqref{eq:all} directly, including its uniformity in $q$.
+For $\beta<1/2$ we have already proved $\mathcal S_m\sim S$.
+
+A \emph{type} specifies the complete labelling of a subtree
+rooted at a maximal OR, with $u$ bottom pairs, $u$ a power of
+two. Its cost is $e=\log_r R_u$ as in \eqref{eq:root}.
+The costs of disjoint maximal OR subtrees add to $E(T)$ and
+\begin{equation}\label{eq:kappa}
+       \kappa u\le e\le2\kappa u,\qquad
+                     \kappa=\log_r(1/p)>0.
+\end{equation}
+Thus the set of costs is locally finite. Count distinct
+labellings separately, and for a cost $e$ let
+$c_e$ be the sum of $1/u$ over the types of that cost.
+The first three costs and their coefficients are
+\begin{equation}\label{eq:first-three}
+   (1,1),\qquad (1+\tau,1/2),\qquad
+   (e_2,1),\qquad e_2=\log_r(2p^{-3}-2p^{-1}+1)>2 .
+\end{equation}
+For the last one either child can be OR. Two OR children
+give a larger cost. For $u\ge4$, $2p^{-u}-1$ exceeds the
+third ratio. These observations also verify that the
+listed multiplicities are exact.
+
+Take a power of two $t$ independent of $m$. Temporarily
+allow only types with $u\le t$. This forces every gate above
+the $m/t$ disjoint cells of $t$ bottom pairs to be AND.
+For one cell let
+\[
+       P_t(z)=\sum_{\sigma} z^{e_\sigma},
+\]
+where $\sigma$ runs over all its gate labellings and
+$e_\sigma$ is the sum of its type costs. In particular
+$P_t(z)=1+t z+O_t(z^{1+\tau})$ as $z\downarrow0$.
+The all-AND labelling has cost zero. The same notation can
+be used for a restricted family obtained by forbidding
+specified types, always retaining the bottom type.
+For a restricted family all coefficients $c_e$ are recomputed
+by summing $1/u$ over the allowed labellings only. In particular
+one may retain only one orientation of a type with distinct
+left and right children.
+Let $z>0$ solve
+\begin{equation}\label{eq:saddle}
+    \frac mt\frac{z P_t'(z)}{P_t(z)}=j,\qquad
+              L=\log(r/z),\qquad s=L/\log r.
+\end{equation}
+There is a unique solution for large $m$, and
+$z\sim j/m$. Indeed the derivative of the left side with
+respect to $\log z$ is $m/t$ times the variance of the
+cell cost under weights proportional to $z^{e_\sigma}$,
+and the left side is asymptotic to $mz$ near zero.
+Draw $m/t$ independent cells with probabilities
+$z^{e_\sigma}/P_t(z)$. Write $Y$ for their total cost
+modulo one. Define
+\begin{equation}\label{eq:prefactor}
+       \mathcal P_t=\frac{P_t(z)^{m/t}(r/z)^j}{\sqrt{2\pi j}}.
+\end{equation}
+
+\begin{thm}\label{t:cell}
+For any fixed $0<\beta<1$, $C>0$ and prescribed compact
+range for $V/\log m$ in $(0,\infty)$, one can choose a
+fixed power of two $t$ such that
+\begin{equation}\label{eq:cell}
+          \mathcal S_m\sim
+              \mathcal P_t\,\E\mathcal K_{L,V}(Y).
+\end{equation}
+The same holds for sums restricted to any fixed selection of
+allowed types containing the bottom type, with that selection
+used in $P_t$. Only a finite list of cell costs is needed for
+each such calculation.
+\end{thm}
+
+\begin{proof}
+First restrict to cells. If $E$ denotes the total cost in
+the tilted experiment, the restricted sum equals exactly
+\begin{equation}\label{eq:tilt}
+         P_t(z)^{m/t}(r/z)^j\,\E g_{L,V}(E-j).
+\end{equation}
+Here $L=(1-\beta)\log m+O(1)$. We claim that
+\begin{equation}\label{eq:local}
+ \E g_{L,V}(E-j)\sim(2\pi j)^{-1/2}\E\mathcal K_{L,V}(Y).
+\end{equation}
+A cell is exceptional if it contains a maximal OR above
+the bottom level. Its probability is $O_t(z^{1+\tau})$.
+Reveal the locations and labellings of all exceptional cells.
+If there are $B$ of them of total cost $W$, the remaining
+cost is $\Bin(m-tB,z/(1+z))$ conditionally, and
+$Y=W\bmod1$.
+
+Except on an event of probability $O_A(m^{-A})$ for every
+fixed $A$, both $B$ and $W$ differ from their means by at
+most
+\[
+              \log^2m\,(1+\sqrt{mz^{1+\tau}})=o(\sqrt j).
+\]
+Indeed each is a sum of independent bounded variables, with
+total variance $O_t(mz^{1+\tau})$. For a centered summand $X$
+of bounded absolute value, expansion of the exponential
+gives $\E\e^{\lambda X}\le\exp(C_t\lambda^2\E X^2)$ for
+$|\lambda|\le1$. Applying this to the sum and choosing
+$\lambda$ of either sign with magnitude the smaller of one
+and the desired deviation divided by twice the variance
+bound times $C_t$ proves the claim.
+
+On this event $B=o(j)$ and the conditional mean of $E$
+differs from $j$ by $o(\sqrt j)$ by \eqref{eq:saddle}.
+The remaining binomial mean is asymptotic to $j$. Thus by
+\eqref{eq:binlocal} its probabilities for bounded values of
+$E-j$ are uniformly $(1+o(1))/\sqrt{2\pi j}$ on the
+appropriate translate of $\Z$. The kernel bounds after
+\eqref{eq:kernel} allow the omission of the exceptional event
+and the part $|E-j|>c_2(A)$ by taking $A$ sufficiently
+large. This proves \eqref{eq:local}. The argument also holds
+if up to $\log^2m$ specified cells are fixed at arbitrary
+allowed or additional labellings, replacing $Y$ on the right
+by their total cost plus the independent remaining costs.
+Their effect on the mean is $O_t(\log^2m)=o(\sqrt j)$.
+
+To remove the restriction, use the same $z$. Each maximal
+OR subtree with $u>t$ covers whole cells, eliminating their
+positive partition factor $P_t(z)^{u/t}\ge1$. There are at
+most $m/u$ positions and $2^{2u}$ possible labellings.
+Summing over arbitrary choices, even allowing overlapping
+positions for an upper bound, the ratio of the additional
+partition weight to $P_t(z)^{m/t}$ is at most
+\begin{equation}\label{eq:tail-partition}
+        \exp\left(\sum_{u>t} m 4^u z^{\kappa u}\right)-1 .
+\end{equation}
+The sum may run over all integers. By increasing the fixed
+$t$ this bound is $O(m^{-A})$ for any required fixed $A$.
+The constants for the kernel bounds can be fixed first since
+$L/\log m\to1-\beta$ for each fixed $t$. Thus
+\eqref{eq:tail-partition}, multiplied by the largest kernel
+value, is negligible compared with \eqref{eq:local}.
+This proves \eqref{eq:cell}.
+\end{proof}
+
+As one direct way to implement the formula, the Fourier
+coefficient of the law of $Y$ with positive sign in the
+exponent is
+\begin{equation}\label{eq:char}
+    \E\e^{2\pi\ii hY}=
+       \left(\frac{\sum_\sigma z^{e_\sigma}
+                          \e^{2\pi\ii h e_\sigma}}{P_t(z)}
+       \right)^{m/t}\qquad (h\in\Z).
+\end{equation}
+Only a one-cell calculation and raising to a power are needed.
+Section~\ref{s:gamma} gives the decay controlling the
+Fourier sum.
+\section{When a further gate type changes the answer}
+\label{s:entry}
+
+Fix a type cost $e>1$ and let $e_-$ be the preceding
+distinct cost. Put $\beta_d=1-1/d$ for any cost $d$.
+In this section suppose $\beta>\beta_{e_-}$, so that the
+previous type costs all occur with growing tilted counts.
+Write $\mathcal S_{<e}$ for the sum restricted to types
+of cost strictly below $e$. It equals $A$ for $e=1+\tau$
+and $S$ for $e=e_2$.
+
+The closed additive group generated by the preceding costs
+contains $\Z$. It is either $\R$ or $Q^{-1}\Z$ for an
+integer $Q\ge1$. In the former case write $Q=\infty$ and
+$\lambda_\infty(x)=x$. In the latter put
+\begin{equation}\label{eq:chord}
+ u=\frac{\lfloor Qx\rfloor}{Q},\qquad
+ v_Q(x)=\frac{r^{x-u}-1}{r^{1/Q}-1},\qquad
+ \lambda_Q(x)=u+v_Q(x)/Q.
+\end{equation}
+The function $\lambda_Q$ is strictly increasing and at
+most the identity, with equality on $Q^{-1}\Z$. In
+particular
+\[
+   \beta_{e_-}<\widetilde\beta_e:=1-1/\lambda_Q(e)
+                                             \le\beta_e .
+\]
+
+\begin{thm}\label{t:entry}
+Use \eqref{eq:window} with $\beta_{e_-}<\beta<1$.
+Then $\mathcal S_m/\mathcal S_{<e}\to1$ uniformly for
+$V\asymp\log m$ if $\beta<\widetilde\beta_e$. This first
+threshold is sharp in the following sense.
+\begin{enumerate}
+\item Suppose $Q<\infty$ and $Qe\notin\Z$. Take $L$ in
+\eqref{eq:saddle} for the restricted model and choose
+\begin{equation}\label{eq:chord-tie}
+            V(r^{1/Q}-1)-L/Q\longrightarrow y\in\R .
+\end{equation}
+At $\beta=\widetilde\beta_e$ the ratio tends to
+\begin{equation}\label{eq:entry}
+   1+c_e r^{e-\lambda_Q(e)} C^{\lambda_Q(e)}
+                       \frac{\exp(-v_Q(e)y)}{1+\exp(-y)}.
+\end{equation}
+For $\widetilde\beta_e<\beta\le\beta_e$ the ratio diverges
+in this window.
+\item If $Q<\infty$ and $Qe\in\Z$, the ratio tends to
+$\exp(c_e C^e)$ at $\beta=\beta_e$, uniformly in $V$.
+For $Q=\infty$ the maximum ratio over any full phase
+$V_0\le V\le r V_0$ with $V_0\asymp\log m$ is at least
+$\exp(c_e C^e)-o(1)$ there. The ratio tends uniformly to
+$\exp(c_e C^e)$ if the previous costs give the uniform
+smoothing of Section~\ref{s:gamma}.
+\item For $\beta>\beta_e$,
+\begin{equation}\label{eq:above-entry}
+  \log\frac{\mathcal S_m}{\mathcal S_{<e}}
+                         \sim c_e C^e m^{1-(1-\beta)e}
+\end{equation}
+uniformly in $V$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Fix a sufficiently large $t$ as in Theorem~\ref{t:cell},
+large enough to include all types of cost at most $e$.
+Use $P_t,z,L,Y$ for the restricted model and put
+$\mathcal J(y)=\E\mathcal K_{L,V}(Y+y)$. For a fixed
+nonzero integer $h$ the absolute value in \eqref{eq:char}
+tends to zero if some preceding cost $e'$ has $he'\notin\Z$.
+Indeed one cell can realize that type alone with weight
+$z^{e'}$, and has probability tending to one of cost zero.
+Squaring the modulus in the one-cell expression bounds the
+full modulus by $\exp(-c_h m z^{e'})\to0$.
+Thus when $Q<\infty$ the distribution converges uniformly
+on its finite group to the uniform law by finite Fourier
+inversion. In particular, in relative error uniformly in $y$,
+\begin{equation}\label{eq:lattice}
+   \mathcal J(y)\sim H_Q(y):=
+                 \frac1Q\sum_{x\in Q^{-1}\Z}g_{L,V}(x+y).
+\end{equation}
+For $Q=\infty$ the distribution converges weakly to the
+uniform law on the circle, by approximation by trigonometric
+polynomials. Every arc of fixed positive length eventually
+has mass bounded below uniformly in its location, by a
+finite cover. Consequently
+\begin{equation}\label{eq:dense-ratio}
+          \sup_y \mathcal J(y)/\inf_y\mathcal J(y)=m^{o(1)}.
+\end{equation}
+In fact the maximum of $Lx-Vr^x$ is in a fixed compact set
+and its oscillation within distance $\eta$ of that maximum
+is $O(\eta^2\log m)$. For a lower bound use the arc of
+radius $\eta$ there, and for the upper bound use the
+maximum and the tail estimate following \eqref{eq:kernel}.
+Now take $\eta$ arbitrarily small.
+
+Suppose first that $\beta\le\beta_e$. Let $\mathcal D$
+be the additional one-cell labellings admitted in the
+unrestricted calculation. For each $\sigma\in\mathcal D$
+write
+\[
+               \mu_\sigma=\frac{m z^{e_\sigma}}{tP_t(z)}.
+\]
+Every $e_\sigma\ge e$, and the sum of these means is bounded.
+The following comparison will also cover very small values
+of $\mathcal J(0)$. We claim that
+\begin{equation}\label{eq:extra}
+ \frac{\mathcal S_m}{\mathcal S_{<e}}\sim
+    \sum_{(b_\sigma)\ge0}
+     \left(\prod_{\sigma\in\mathcal D}
+                      \frac{\mu_\sigma^{b_\sigma}}{b_\sigma!}\right)
+     \frac{\mathcal J(\sum_\sigma b_\sigma e_\sigma)}
+          {\mathcal J(0)} .
+\end{equation}
+To prove it, prescribe the counts of the additional labels
+and use \eqref{eq:tilt} with the restricted weights on the
+remaining cells. The counts give exactly the displayed
+product multiplied by $(m/t)_b/(m/t)^b$, where
+$b=\sum b_\sigma$. Both sums can be truncated at
+$b\le\log^2m$ with negligible relative error by the
+factorial tail and the polynomial kernel bounds. This also
+allows the use of \eqref{eq:tail-partition} for the full
+sum at the restricted $z$. The extra falling factorial
+ratio is uniformly $1+o(1)$. Apply \eqref{eq:local} with
+the specified cells fixed. Removing $b$ restricted cells
+from the periodic expectation has relative effect $o(1)$.
+For the finite group this follows by the same finite Fourier
+argument. For the dense group couple the missing cells to
+zero except on an event of probability $O_t(bz)$, and use
+the bound $m^{o(1)}$ for the ratio of the maximum periodic
+kernel to the minimum $\mathcal J$ from the proof of
+\eqref{eq:dense-ratio}. This proves \eqref{eq:extra}.
+
+For $Q=\infty$ and $\beta<\beta_e$ all the means decay as
+fixed powers, so \eqref{eq:dense-ratio} gives the claimed
+equivalence. At equality the labellings of cost $e$ have
+combined mean
+\begin{equation}\label{eq:mu-e}
+         \mu=\frac{c_e m z^e}{P_t(z)}\longrightarrow c_e C^e .
+\end{equation}
+There are exactly $tc_e$ of these labellings, since the
+single new type may occur in any of its positions with all
+gates outside it AND. All larger costs are negligible by
+\eqref{eq:dense-ratio}. Hence the comparison reduces to
+$\sum_{b\ge0}(\mu^b/b!)\mathcal J(be)/\mathcal J(0)$.
+Replacing $V_0$ by $V_0 r^\phi$ multiplies all periodic
+kernels by $\exp(-L\phi)$ and translates their arguments by
+$\phi$. Integrate the translated numerator and denominator
+separately for $0\le\phi\le1$, after canceling this common
+factor. The ratio of integrals is $\exp(\mu)$, proving the
+assertion about the maximum. Under uniform smoothing each
+ratio tends uniformly to one.
+
+For $Q<\infty$ a single shift $x$ satisfies
+\begin{equation}\label{eq:shift}
+      H_Q(y+x)\le\exp(L(x-\lambda_Q(x))) H_Q(y).
+\end{equation}
+Indeed for $u,v=v_Q(x)$ as in \eqref{eq:chord}, each
+summand $g_{L,V}(w+x)$ equals
+\[
+       \e^{L(x-\lambda_Q(x))}
+               g_{L,V}(w+u)^{1-v}g_{L,V}(w+u+1/Q)^v .
+\]
+Apply H\"older's inequality to the sum. Iterating
+\eqref{eq:shift} in \eqref{eq:extra} replaces each mean
+for an upper bound by
+\[
+ \mu_\sigma\e^{L(e_\sigma-\lambda_Q(e_\sigma))}
+      =\frac{m r^{e_\sigma-\lambda_Q(e_\sigma)}
+                            z^{\lambda_Q(e_\sigma)}}{tP_t(z)} .
+\]
+All tend to zero below $\widetilde\beta_e$. At equality
+only cost $e$ remains relevant. If $Qe\in\Z$ its shifts
+preserve $H_Q$, proving part 2 in this case.
+
+For $Qe\notin\Z$ impose \eqref{eq:chord-tie}. The lattice
+mass of $H_Q(0)$ is concentrated on $0,1/Q$ with ratio
+$\exp(-y)+o(1)$ of the second term to the first. This
+follows by strict concavity of $Lx-Vr^x$ and a fixed gap
+on the logarithmic scale to the other points. The single
+shift contributes, after its exponential factor is removed,
+$\exp(-v_Q(e)y)/(1+\exp(-y))+o(1)$ times the original
+mass. For each fixed $b\ge2$, iterating the geometric mean
+identity uses all $b+1$ consecutive translates with the
+positive weights of $\Bin(b,v_Q(e))$. H\"older's inequality,
+as in the proof of Theorem~\ref{t:first}, gives $o(1)$
+after removal of the exponential factor and division by
+$H_Q(0)$. The adjusted means are bounded at equality, so
+the factorial tail proves \eqref{eq:entry}. Above this
+threshold the single shift alone makes the ratio diverge
+as long as $\beta\le\beta_e$.
+
+It remains to prove part 3. For the enlarged cell polynomial
+$P_t^+$ we have
+\[
+       \frac mt\log\frac{P_t^+(w)}{P_t(w)}
+                           \sim c_e m w^e \qquad(w\downarrow0).
+\]
+The two saddle points both satisfy $w\sim j/m$. Each
+minimizes the logarithm of its own prefactor in
+\eqref{eq:prefactor}, by convexity in $\log w$. Their
+minimum values therefore differ by an amount between the
+displayed log ratios at those two points. The remaining
+logarithms in \eqref{eq:cell} are $O(\log m)$, negligible
+compared with $m(j/m)^e$. This proves \eqref{eq:above-entry}.
+
+Finally all choices of continuous phases can be obtained
+to negligible error with integer $k$. The mesh of $V$ is
+$\delta r^j=\exp(-\Omega(m))$. Differentiating the kernel in
+$V$ inserts the factor $-r^x$, which preserves the polynomial
+bounds by the same tail argument. All denominators above
+are bounded below by inverse powers after removal of the
+prefactors, so rounding has vanishing relative effect.
+\end{proof}
+
+For the first threshold, $e=1+\tau$ gives $Q=1$ and
+$\lambda_1(e)=1+\theta$, recovering the exponent in
+\eqref{eq:exponents}. For the next threshold the rational
+case uses the denominator of $\tau$. If $\tau$ is
+irrational, then
+\[
+   \mathcal S_m\sim S\quad(0<\beta<1-1/e_2),
+\]
+by Theorems~\ref{t:main} and \ref{t:entry}. This extends
+the two-type formula beyond the exponent $1/2$.
+In particular, for fair bits,
+\begin{equation}\label{eq:fair-third}
+        e_2=\log_3 13,\qquad
+        \frac{\mathcal S_m}{S}\longrightarrow
+          \exp(C^{\log_3 13})\quad
+                     \text{at }\beta=1-\frac{\log3}{\log13}.
+\end{equation}
+The uniform smoothing needed here is verified below.
+This is a change in the entropy of
+$-q C^{\log_3 13}/(q-1)+o(1)$ relative to using only $S$.
+\section{Gamma smoothing and its arithmetic criterion}
+\label{s:gamma}
+
+Use the cell representation of Section~\ref{s:cells},
+either unrestricted or with a fixed selection of types.
+The multiplicity $c_e$ throughout this section counts only
+allowed labellings with their weights $1/u$.
+Keep $t$ sufficiently large, in particular large enough to
+represent all allowed types with cost at most $1/(1-\beta)$.
+Choose a base value $V\asymp\log m$. Define
+\begin{equation}\label{eq:normalized}
+ G=\frac{\Gamma(s)}{\log r\, V^s},\qquad
+ \mathcal Q_m(\phi)=
+    \frac{\E\mathcal K_{L,V}(Y+\phi)}{G},\quad 0\le\phi\le1 .
+\end{equation}
+The choice $V r^\phi$ gives exactly this normalized correction
+because $g_{L,Vr^\phi}(x)=\e^{-L\phi}g_{L,V}(x+\phi)$
+and the corresponding $G$ is $\e^{-L\phi}G$.
+In particular $\mathcal Q_m$ has integral one, since
+$\int_\R g_{L,V}(x)\dd x=G$. In the full model
+the contribution to \eqref{eq:all} beyond using
+$\mathcal P_t G$ at the corresponding scale is
+$-q\log\mathcal Q_m(\phi)/(q-1)+o(1)$.
+
+For an allowed type cost $e>1$ put
+\[
+ \eta_e=1-(1-\beta)e,\qquad
+ \mathcal A=\{e>1:\eta_e>0\}.
+\]
+Only allowed costs are included. Assume $\mathcal A$ is
+nonempty. There can be one more distinct cost $e_*$ with
+$\eta_{e_*}=0$, called the critical cost, if it is allowed.
+For $h\ge1$ let
+\begin{equation}\label{eq:lambda}
+  R_h^*=\min_{e\in\mathcal A}
+           \frac{\log(1/\|he\|_\Z)}{\eta_e},\qquad
+        \Lambda=\limsup_{h\to\infty}\frac{R_h^*}{h^2}.
+\end{equation}
+We interpret $\log(1/0)=+\infty$. For $W>0$ write
+\[
+ \Theta_W(x)=\sum_{l\in\Z}\e^{-2\pi^2 Wl^2}\e^{2\pi\ii lx}
+       =\frac1{\sqrt{2\pi W}}\sum_{j\in\Z}
+                        \e^{-(x-j)^2/(2W)}.
+\]
+The equality follows by taking the Fourier coefficients of
+the periodized Gaussian. Put $\Theta_\infty=1$.
+
+\begin{thm}\label{t:gamma}
+Under \eqref{eq:window}, $\mathcal Q_m\to1$ uniformly in
+phase if and only if $\Lambda=0$. The functions $\mathcal Q_m$
+are bounded above and bounded away from zero uniformly for
+large $m$ if and only if $\Lambda<\infty$.
+If $\Lambda=\infty$ then
+\[
+       \limsup_m\max_\phi\mathcal Q_m(\phi)=\infty,\qquad
+       \liminf_m\min_\phi\mathcal Q_m(\phi)=0 .
+\]
+For $0<\Lambda<\infty$ and no critical cost, put
+\begin{equation}\label{eq:width}
+             W_*=\frac1{2\Lambda(1-\beta)\log r}.
+\end{equation}
+Then the respective limits are
+$\Theta_{W_*}(0)$ and $\Theta_{W_*}(1/2)$.
+The analogous formula with a critical cost is given in
+\eqref{eq:critical-envelope} below. All these envelopes
+are attained in the limit using integer block sizes.
+\end{thm}
+
+\subsection*{Fourier coefficients}
+
+With $u_h=2\pi h/\log r$, the coefficient of
+$\e^{2\pi\ii h\phi}$ in \eqref{eq:normalized} is
+\begin{equation}\label{eq:coeff}
+    \frac{\Gamma(s-\ii u_h)}{\Gamma(s)}
+                     V^{\ii u_h}\,\E\e^{2\pi\ii hY}.
+\end{equation}
+Indeed the change of variable $v=V r^x$ gives the Gamma
+integral. Uniformly for $s\ge1$ we have
+\begin{equation}\label{eq:gamma-tail}
+   \left|\frac{\Gamma(s-\ii u_h)}{\Gamma(s)}\right|
+                     \le\exp(-c\min(h^2/s,|h|)).
+\end{equation}
+To see this, the square of the modulus equals
+$\prod_{j\ge0}(1+u_h^2/(s+j)^2)^{-1}$ by the Gamma
+recurrence. For the limit of the recurrence, a random
+variable $X$ of Gamma density $x^{a-1}\e^{-x}/\Gamma(a)$
+has mean $a$ and variance $a$, so
+$\E (X/a)^{-\ii u}\to1$ for fixed $u$ as $a\to\infty$.
+Take the first $\lceil s\rceil$ factors when $|h|\le s$,
+and the first $|h|$ otherwise. This proves the bound and
+absolute convergence of the Fourier series.
+
+For $|h|=O(\sqrt s)$ we also have
+\begin{equation}\label{eq:gamma-central}
+  \frac{\Gamma(s-\ii u_h)}{\Gamma(s)}s^{\ii u_h}
+                  =\exp(-u_h^2/(2s))+o(1).
+\end{equation}
+For $X$ of the above density with $a=s$, replace
+$\log(X/s)$ by $X/s-1$ in its characteristic function.
+On $|X/s-1|\le1/2$ the expected error is bounded by
+$O(|u_h|/s)$ using the variance, and the complementary
+probability is $O(1/s)$. The resulting value is
+$\e^{\ii u_h}(1+\ii u_h/s)^{-s}$ by integration, which
+gives \eqref{eq:gamma-central}.
+
+On the cell side the cost-zero term and the single-type
+terms in the squared modulus of \eqref{eq:char} give
+\begin{equation}\label{eq:cell-tail}
+    |\E\e^{2\pi\ii hY}|\le
+          \exp\left(-c\sum_{e\in\mathcal A}
+                               m^{\eta_e}\|he\|_\Z^2\right).
+\end{equation}
+This uses $1-\cos(2\pi y)\gg\|y\|_\Z^2$ and
+$z\sim C m^{\beta-1}$. We have therefore reduced the
+oscillation to simultaneous near-integer relations.
+
+\subsection*{The resonant frequencies}
+
+Call $1\le h\le s$ resonant if
+$\|he\|_\Z\le m^{-\eta_e/3}$ for every $e\in\mathcal A$.
+All nonconstant frequencies except these and their negatives
+have total absolute coefficient $o(1)$ by
+\eqref{eq:gamma-tail} and \eqref{eq:cell-tail}. If there
+are resonances, let $b$ be the smallest one and let $a_e$
+be the nearest integer to $be$. Every resonant $h$ is
+a multiple of $b$ and its nearest integers are the same
+multiple of the $a_e$. In fact $ha_e-b\,\mathrm{round}(he)$
+is an integer of absolute value at most
+$2s m^{-\eta_e/3}<1$. Also $\gcd(b,(a_e)_{e\in\mathcal A})=1$
+by minimality. Write
+\begin{equation}\label{eq:res-width}
+ \Delta_e=be-a_e,\quad D_e=\frac{c_e m z^e}{P_t(z)},\qquad
+ W_m=\frac{b^2}{s\log^2 r}+
+                       \sum_{e\in\mathcal A}D_e\Delta_e^2 .
+\end{equation}
+For a resonant $h=l b$ the modulus of \eqref{eq:coeff} is
+at most $\exp(-c l^2 W_m)$. In particular $W_m\to\infty$
+implies uniform convergence to one. The same conclusion
+holds along a sequence without resonances.
+
+We record the precise form when $W_m$ stays bounded.
+Let $B_*$ be Poisson with mean $c_{e_*}C^{e_*}$ if a critical
+cost is present, and replace $B_* e_*$ by zero otherwise.
+For suitable real phases $\psi_m$ and each fixed $l\in\Z$,
+the coefficient at $h=lb$ equals
+\begin{equation}\label{eq:fine}
+  \exp(-2\pi^2 l^2 W_m+2\pi\ii l\psi_m)
+                         \E\e^{2\pi\ii l b e_* B_*}+o(1).
+\end{equation}
+For $0<\inf W_m\le\sup W_m<\infty$ it follows that,
+uniformly in phase,
+\begin{equation}\label{eq:theta}
+ \mathcal Q_m(\phi)=
+         \E\Theta_{W_m}(b\phi+\psi_m+b e_*B_*)+o(1).
+\end{equation}
+
+Here are details of \eqref{eq:fine}. Since $b=O(\sqrt s)$,
+\eqref{eq:gamma-central} applies. In a cell consisting of
+bottom types and types with costs in $\mathcal A$, write
+$n_{\sigma,e}$ for the number of occurrences of cost $e$ and
+$w_\sigma=\sum_{e\in\mathcal A}n_{\sigma,e}\Delta_e$.
+With $\pi_\sigma=z^{e_\sigma}/P_t(z)$, a choice of phase is
+\[
+       \psi_m=b\log_r(V/s)
+                      +\frac mt\sum_\sigma\pi_\sigma w_\sigma ,
+\]
+the sum here extending only over those cells.
+On these cells $\max |w_\sigma|\to0$ and
+\[
+ \frac mt\sum_\sigma\pi_\sigma w_\sigma^2
+                    =\sum_{e\in\mathcal A}D_e\Delta_e^2+o(1).
+\]
+Indeed a single type of cost $e$ alone gives the indicated
+term. Any additional type in the same cell contributes an
+extra positive power of $z$, and each $m z^e\Delta_e^2$
+is bounded. The cubic error after multiplication by $m/t$
+is therefore $o(1)$. Cells consisting of a critical type
+alone give the Poisson factor, since their total expected
+count tends to $c_{e_*}C^{e_*}$. Cells containing a higher
+cost or a critical type with any other type have total
+expected count $o(1)$.
+
+Finally the logarithm of the one-cell characteristic
+function can be expanded to first order about one. Its
+quadratic error times $m/t$ is $o(1)$ by Cauchy--Schwarz
+applied to the preceding second moment and the $o(1)$
+probability of a nonzero type in a cell. The cells of
+probability $O(1/m)$ also obey this bound. This gives
+\eqref{eq:fine}. Each fixed nonzero multiple $lb$ is
+resonant for large $m$ since $D_e\Delta_e^2=O(1)$, so the
+Gaussian majorant on the resonances proves \eqref{eq:theta}.
+
+
+\subsection*{A one-sided choice at the critical cost}
+
+For example, take $\tau=4/5$ by choosing $20<r<21$ with
+$(1+(r-r^{-1})/2)^5=r^4$. The difference changes sign
+between the endpoints. Then $e_2=2+\log_r B$ with
+$B=1+(r-r^{-1})(1-r^{-1})/4$ between $5$ and $6$.
+In particular $5/2<e_2<13/5$ since $6^5<20^3$.
+Keep only the bottom type, the type of cost $1+\tau$,
+and the orientation of cost $e_2$ in which the left child
+is OR. At $\beta=1-1/e_2$ the only active cost above
+one is $9/5$. Thus $b=5$ eventually and $W_m\to0$.
+There are $t/2$ possible positions for a lone copy of the
+chosen orientation in a cell. Its coefficient is $1/2$,
+so $B_*$ has mean $C^{e_2}/2$. In particular the limiting
+modulus of the coefficient at frequency five is
+\[
+       \exp\left(\tfrac12 C^{e_2}
+                 \big(\cos(10\pi e_2)-1\big)\right).
+\]
+For $C=1$ this is approximately $0.94023$. Allowing both
+orientations squares this modulus, giving about $0.88403$.
+The two values are distinct because $5e_2\notin\Z$.
+\subsection*{Proof of the envelopes}
+
+If $W_m$ is bounded then \eqref{eq:res-width} implies
+\begin{equation}\label{eq:res-rate}
+      R_b^*\ge\tfrac12\log m-O(1),\qquad
+      s\sim(1-\beta)\log m/\log r .
+\end{equation}
+For finite $\Lambda$ the denominators $b$ must tend to
+infinity along any such subsequence. Otherwise all the
+costs in $\mathcal A$ are rational, giving $\Lambda=\infty$.
+Thus $\Lambda=0$ precludes bounded widths, while for
+$0<\Lambda<\infty$ any limiting width is at least $W_*$
+by \eqref{eq:res-rate}. In the latter case
+\eqref{eq:theta} and strict positivity of the periodized
+Gaussian give uniform bounds above and away from zero.
+Indeed the maxima of $\Theta_W$ decrease with $W$ and the
+minima increase, by convolution with a positive density.
+The same holds after convolution with any fixed law.
+
+For completeness, $\Theta_W$ is nonincreasing on $[0,1/2]$.
+An even periodic density with that property retains it after
+convolution with the uniform law on $[-u,u]$ for
+$0<u<1/2$. The derivative of the moving average has the
+sign of the difference of the values at $x+u$ and $x-u$,
+and $\|x+u\|_\Z\ge\|x-u\|_\Z$ for $0\le x\le1/2$.
+This argument holds almost everywhere for an integrable
+density. Take $n$ convolutions with $u=\sqrt{3W/n}$.
+The Fourier coefficients tend to $\exp(-2\pi^2 Wl^2)$
+by expanding $\sin(2\pi lu)/(2\pi lu)$ at zero. Weak
+convergence to $\Theta_W$ follows. Apply the monotonicity
+to small equal arcs, pass to the limit, and then shrink
+the arcs. The extreme values are consequently those at
+$0$ and $1/2$.
+
+To see attainability, call $h$ primitive if $h$ and the
+nearest integers to $he$ for $e\in\mathcal A$ have greatest
+common divisor one. A sequence with $R_h^*/h^2$ tending
+to $0<\Lambda\le\infty$ can be taken primitive if at least
+one active cost is irrational. Reducing the common divisor
+only increases this quotient, and the reduced denominators
+still tend to infinity because the errors tend to zero.
+For such integers choose $m$ a power of two with
+\begin{equation}\label{eq:subsequence}
+          \log m=2 R_h^*-\sqrt{R_h^*}+O(1).
+\end{equation}
+Then $h\le s$, it is resonant, and the determinant argument
+makes it the least resonance. We have
+$D_e\|he\|_\Z^2\to0$ for all active costs. Hence the width
+tends to $W_*$ if $\Lambda$ is finite, and to zero otherwise.
+If all active costs are rational use their fixed least common
+denominator instead. It is eventually the least resonance
+and its width tends to zero.
+
+For $0<\Lambda<\infty$ with no critical cost, these
+observations and \eqref{eq:theta} prove the formulas of
+Theorem~\ref{t:gamma}. With a critical cost, let
+$\mathcal B$ be the set of limits $(\lambda,\xi)$ of
+\[
+       \left(R_h^*/h^2,\; h e_*\bmod1\right),
+       \qquad h\to\infty\ \text{primitive},
+                 \qquad 0<\lambda\le\Lambda .
+\]
+Put $W(\lambda)=1/(2\lambda(1-\beta)\log r)$.
+Then
+\begin{equation}\label{eq:critical-envelope}
+\begin{split}
+ \limsup_m\max_\phi\mathcal Q_m(\phi)
+    &=\sup_{(\lambda,\xi)\in\mathcal B}\max_x
+             \E\Theta_{W(\lambda)}(x+\xi B_*),\\
+ \liminf_m\min_\phi\mathcal Q_m(\phi)
+    &=\inf_{(\lambda,\xi)\in\mathcal B}\min_x
+             \E\Theta_{W(\lambda)}(x+\xi B_*).
+\end{split}
+\end{equation}
+Indeed any bounded-width sequence has a subsequence
+giving a pair in $\mathcal B$ by \eqref{eq:res-rate}, with
+limiting width at least $W(\lambda)$. Conversely
+\eqref{eq:subsequence} realizes that width for each pair.
+Use monotonicity under convolution and continuity in both
+parameters. The averaged density is nonconstant since its
+first Fourier coefficient has modulus
+$\exp(-2\pi^2 W(\lambda))|\E\e^{2\pi\ii \xi B_*}|>0$.
+This rules out uniform convergence to one.
+
+Finally when $W_m\to0$, pass to a subsequence on which
+$\psi_m$ and $b e_*$ converge modulo one, omitting the
+second coordinate in the absence of a critical cost.
+Push the probability densities $\mathcal Q_m$ forward
+by $\phi\mapsto b\phi\bmod1$. By \eqref{eq:fine} their
+Fourier coefficients converge to those of a translate
+of a reflected Poisson rotation, or of a point mass.
+The limiting probability is purely atomic. The density
+after this pushforward is an average over $b$ preimages.
+A bounded upper subsequence would give an absolutely
+continuous limit, and a positive uniform lower subsequence
+would give one dominating a positive multiple of length.
+Both are impossible. This proves the assertions for
+$\Lambda=\infty$. The phase derivative of $\mathcal Q_m$
+is $O(s)$ by \eqref{eq:gamma-tail}, so the exponentially
+fine integer mesh in $V$ preserves the extrema. This
+completes the proof of Theorem~\ref{t:gamma}.
+
+\section{Examples and exact consequences for the bias}
+
+For $\beta_*<\beta<1-1/e_2$ the only active cost above one
+is $1+\tau$, and there is no critical cost. Thus
+\begin{equation}\label{eq:one-rotation}
+        \Lambda=\frac{1}{\beta-(1-\beta)\tau}
+              \limsup_{h\to\infty}
+                  \frac{\log(1/\|h\tau\|_\Z)}{h^2}.
+\end{equation}
+For fair bits $\tau=\log_3(7/3)$. If $l$ is the nearest
+integer to $h\tau$, the distinct integers $7^h$ and
+$3^{h+l}$ differ by at least one. By taking logarithms
+this gives $\|h\tau\|_\Z\ge\exp(-C_0h)$ for a fixed $C_0$.
+This single bound forces $\Lambda=0$ whenever $1+\tau$
+is active, even with further active costs. It proves
+\eqref{eq:fair-third} and gives uniform Gamma smoothing for
+every fixed $\beta_*<\beta<1$ at this bias.
+
+In fact for $0<p\le1/2$ rational it suffices that $\tau$ be
+irrational. The same argument compares the two distinct
+rationals $d^h$ and $r^l$, whose numerators and denominators
+are at most exponential in $h$. We can dispense with this
+extra condition for rational $p$. Write $p=A/B$ in lowest
+terms. If $\tau$ were rational, there would be positive
+integers $u,v$ satisfying
+\[
+              (2B^2-A^2)^u A^v=(2B-A)^{u+v} A^u .
+\]
+Here $(rd)^u=r^{u+v}$, so this identity follows by clearing
+denominators. Any odd prime dividing $2B-A$ cannot divide
+$A$ and cannot divide $2B^2-A^2$, by reduction modulo that
+prime. Thus $2B-A$ is a power of two. If $A$ is odd this
+is impossible. Otherwise $B$ is odd and $2B^2-A^2$ is
+twice an odd integer greater than one. Its odd prime
+divisors cannot divide $A$, giving the final contradiction.
+Consequently the uniform smoothing holds at every rational
+starting bias once $1+\tau$ is active.
+
+There are also biases showing every behavior in
+Theorem~\ref{t:gamma}. The continuous function $\tau(p)$
+takes the value $\log_3(7/3)$ at $p=1/2$ and tends to one
+as $p\downarrow0$. Choose $\tau$ in the intervening open
+interval and then choose $\beta$ between $\beta_*$ and
+$1/2$, which is always below $1-1/e_2$. Rational choices
+of $\tau$ give $\Lambda=\infty$. Even among irrational
+choices, the limsup on the right of \eqref{eq:one-rotation}
+before multiplication by its prefactor can have any
+prescribed value $a_0\in(0,\infty]$. Indeed start with a
+terminating decimal in the interval and add
+$\sum_{j\ge1}10^{-l_j}$ with $l_1$ sufficiently large.
+Write $q_j=10^{l_j}$ and arrange that
+$\log q_{j+1}/q_j^2\to a_0$. The truncation with
+denominator $q_j$ is reduced, and
+$\|q_j\tau\|_\Z\sim q_j/q_{j+1}$. If $q_j\le h<q_{j+1}$,
+comparison with the next truncation gives
+$\|h\tau\|_\Z\ge1/(2q_{j+1})$ for large $j$.
+This proves the assertion.
+
+The comparison at the critical scale in
+Theorem~\ref{t:critical} has a different source of losses.
+For any irrational $\tau$, one can prescribe a real
+$x_*\notin\Z+\tau\Z_{\ge0}$ and set
+$v=(1-\beta_*)/(r^{x_*}\log r)$. Taking
+$V=v\log m+o(1)$ realizes the empty sum in
+\eqref{eq:critical}, with the diverging deficit described
+by \eqref{eq:deficit}.
+\section{The third type forces smoothing at every bias}
+\label{s:universal}
+
+The arithmetic alternative in Theorem~\ref{t:gamma} ends
+once the third type has a growing count. We give an
+elementary uniform-in-phase estimate. Write
+\[
+  A(z)=1+\frac{z-z^{-1}}2,\qquad
+  B(z)=1+\frac{(z-z^{-1})(1-z^{-1})}4 .
+\]
+For $r=2/p-1\ge3$ we have $A(r)=d=r^\tau$ and
+$B(r)=r^\sigma$ with $\sigma=e_2-2$.
+The exponential rate in our separation bound is absolute.
+The correction for very large $r$ can be identified exactly.
+
+\begin{thm}\label{t:separation}
+For every real $r\ge3$ and every integer $h\ge1$ we have
+\begin{equation}\label{eq:separation}
+ \Delta_h:=\max(\|h\tau\|_\Z,\|h\sigma\|_\Z)
+       \ \ge\ \min\{10^{-3h},h(1-\sigma)\}
+       \ \ge\ \frac{10^{-3h}}{\log r}.
+\end{equation}
+If $h(1-\sigma)\le1/2$ then $\Delta_h=h(1-\sigma)$.
+For fixed $h$ this is asymptotic to $h\log 4/\log r$
+as $r\to\infty$.
+Suppose the allowed types include costs $1+\tau$ and
+$e_2$ and put $\lambda=1-(1-\beta)e_2>0$. For each fixed
+bias, fixed $\beta$ and integer $d\ge0$ one has
+\[
+       \sup_\phi|\partial_\phi^d(\mathcal Q_m(\phi)-1)|
+              =O(m^{-\epsilon_0}),\qquad
+        \epsilon_0=\frac{\lambda^2}{1200\log r}.
+\]
+One orientation of cost $e_2$ suffices.
+\end{thm}
+
+\begin{lem}\label{l:unit}
+Suppose $3/4<a<1$ and $1/3<b<1$. There is no complex
+number $z$ of modulus $0<t<1$ with
+$|A(z)|=t^a$ and $|B(z)|=t^b$.
+\end{lem}
+
+\begin{proof}
+Convexity in the exponent gives
+\[
+    t^{2a}+t^{2b}\le t^2+t^{1/6}
+                             \le1+t^2-(1-t)/6 .
+\]
+Indeed $a+b>13/12$, and for a fixed sum the maximum
+on the interval with exponents at most one occurs at an
+endpoint. The last inequality is the tangent bound for the
+concave power. We verify the strict reverse inequality for
+$|A|^2+|B|^2$ if $|A|<1$. In that case
+$\Re(z-z^{-1})<0$, so $\cos(\arg z)>0$. Put
+$x=1/t-1>0$ and $u=1-\cos(\arg z)\in[0,1]$.
+Expansion gives
+\begin{align*}
+ &48t^{-2}\big(|A(z)|^2+|B(z)|^2-1-t^2+(1-t)/6\big)\\
+ &\hspace{12mm}=a_2u^2-a_1u+a_0
+               +24(1+x)^3u^2(1-u)+6x^5u ,
+\end{align*}
+where
+\begin{align*}
+   a_2&=36x^4+192x^3+300x^2+168x+24,\\
+   a_1&=42x^4+216x^3+216x^2+48x,\\
+   a_0&=3x^6+12x^5+48x^4+72x^3+8x^2+8x.
+\end{align*}
+The quadratic is strictly positive, since
+\begin{align*}
+   4a_2a_0-a_1^2
+     =12x\big(&36x^9+336x^8+1497x^7+3792x^6+4800x^5\\
+              &+2480x^4+112x^3+96x^2+320x+64\big).
+\end{align*}
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:separation}]
+Write $A=A(r)$ and $B=B(r)$ in the real estimates below.
+We first give explicit margins. We have $B<A<r$, $B/r<1/2$,
+and
+\[
+       A>1.001\,r^{3/4},\qquad B>1.001\,r^{1/3}.
+\]
+Indeed $A\ge r/2+5/6$ on $[3,4]$, and $A\ge r/2+7/8$
+on $[4,\infty)$. Dividing these lower bounds by $r^{3/4}$
+gives minima at $4$ and $21/4$ with fourth powers
+$83521/82944$ and $28/27$. Also
+\[
+       B-r/4-25/36=(r-3)(2r-3)/(36r^2).
+\]
+The ratio $(r/4+25/36)/r^{1/3}$ is increasing and its cube
+at $3$ is $2197/2187$.
+
+Two further margins will force a degree gap. We have
+\begin{align*}
+ A^2-rB&=\frac{(r-1)(r^2+4r-1)}{4r^2}\ge r/6,\\
+ r^2 B-A^3&=\frac{(r^2-1)(r^4-10r^2+6r-1)}{8r^3}
+                  \ge\frac{8r^3}{729}>A^3/100 .
+\end{align*}
+For the second line the quartic divided by $r^4$ is
+increasing on $[3,\infty)$ from $8/81$. Thus
+\[
+   \log(A^2/(rB))\ge 1/(6r),\qquad
+   \log(r^2 B/A^3)>\log(1.01).
+\]
+
+Suppose $\Delta=\Delta_h<10^{-3h}$ and take nearest
+integers $i,j$ to $h\tau,h\sigma$. If $i=h$ then
+$h(1-\sigma)<3h(1-\tau)\le3\Delta$, so also $j=h$.
+When $j=h$, $\Delta=h(1-\sigma)$ as claimed.
+Otherwise $i,j<h$. Since $A>r/2$,
+\[
+    (1-\Delta)\log r\le h\log(r/A)<h\log2,
+      \qquad \log r<0.8h,\quad r<3^h .
+\]
+The first two margins then imply $3/4<i/h<1$ and
+$1/3<j/h<1$, since $\log(1.001)>0.0008$.
+Moreover
+\[
+ \begin{split}
+ (2i-h-j)\log r&\ge h/(6r)-3\Delta\log r>0,\\
+ (2h+j-3i)\log r&\ge h\log(1.01)-4\Delta\log r>0 .
+ \end{split}
+\]
+Both integers are at least one, so $h-i\ge2$ and $h\ge9$.
+Consequently $(2-\Delta)\log r<h\log2$, whence $r^3<3^h$
+since $2-\Delta>1.95$ and $2^{20}<3^{13}$.
+
+Consider
+\begin{align*}
+     U(X)&=X^{2h}+2X^h-1-2X^{h+i},\\
+     V(X)&=X^{3h}+3X^{2h}-X^h+1-4X^{2h+j}.
+\end{align*}
+At a common root $y$ the number $z=y^h$ satisfies
+$A(z)=y^i$ and $B(z)=y^j$. Thus $|y|<1$ is impossible by
+the lemma. The monic greatest common divisor is integral
+with constant term of modulus one, since $U,V$ are monic
+integral polynomials with that property. Hence all its roots
+have modulus one. At $|z|=1$ the equality $|A(z)|=1$
+forces $z=\pm1$, and in either case $y^i=1$.
+Such a root is simple in $U$, since $yU'(y)$ equals
+$2(h-i)$ or $2(h+i)$ respectively. It follows that
+the greatest common divisor divides $X^{2h}-1$.
+
+Use the shorter polynomial
+\[
+ W(X)=\frac{V(X)-(X^h+1)U(X)}2
+     =1-X^h+X^{h+i}+X^{2h+i}-2X^{2h+j}.
+\]
+The pair $U,W$ has the same monic greatest common divisor
+over the rationals. There are polynomials $U_1,W_1$ of
+degrees less than $3h,2h$ respectively with
+\[
+                  U_1U+W_1W=X^{2h}-1 .
+\]
+For the degree bounds divide out the common divisor and
+reduce the first multiplier modulo the reduced second
+polynomial. The coefficient matrix has $3h$ shifts of $U$
+and $2h$ shifts of $W$ as columns, of norms $\sqrt{10}$
+and $\sqrt{8}$ respectively since $j<i$. Select independent
+columns spanning the image and then the same number of rows
+giving an invertible minor. Its determinant is a nonzero
+integer. In Cramer's rule the target column has norm at most
+$\sqrt2$, so the determinant bound by column lengths allows
+all multiplier coefficients to be chosen at most
+\[
+           D=(\sqrt{10})^{3h}(\sqrt8)^{2h}
+                           =(80\sqrt{10})^h
+\]
+in modulus.
+
+Evaluate at $X=r^{1/h}$. Put $E=\Delta\log r/h$.
+The mean value theorem gives
+\[
+ |U(X)|\le 2r^2E,\qquad |V(X)|\le4r^3E,\qquad
+ |W(X)|\le(10/3)r^3E .
+\]
+Here $U(X)=2r(A-r^{i/h})$ and $V(X)=4r^2(B-r^{j/h})$.
+Summing the geometric series and using $X-1\ge\log r/h$
+bounds the two multipliers by $D r^3 h/\log r$ and
+$D r^2 h/\log r$. Thus
+\[
+       \tfrac89 r^2\le r^2-1\le\tfrac{16}3D r^5\Delta,
+       \qquad
+       \Delta\ge\frac1{6D r^3}>
+                   \frac1{6\cdot760^h}>10^{-3h}.
+\]
+The last step uses $240\sqrt{10}<760$ and $6(0.76)^9<1$.
+This contradiction proves the first bound in
+\eqref{eq:separation}. The second follows from $B/r<1/2$
+and $\log r>1$. The exact small-distance case and the
+large-$r$ equivalent follow from $\sigma<\tau<1$ and
+$B/r\to1/4$.
+
+Finally take $H=\lambda\log m/30$. For $1\le h\le H$,
+\eqref{eq:cell-tail} and \eqref{eq:separation} bound the
+coefficients by $\exp(-c_r m^{\lambda/2})$, since each of
+the two active exponents is at least $\lambda$ and
+$6\log(10)/30<1/2$. Constants here may depend on the fixed
+model. For $h\ge H$ let $u=2\pi h/\log r$, $D=\max(s,u)$.
+In the logarithm of the Gamma product from
+\eqref{eq:gamma-tail}, the sum of $\log(1+u^2/(s+j)^2)$
+dominates the integral of the same decreasing function on
+$[0,D]$, hence is at least $D\log(1+u^2/(4D^2))\ge u^2/(5D)$.
+For large $m$ we have $s\le2\log m/\log r$, so
+\[
+     \left|\Gamma(s-\ii u)/\Gamma(s)\right|
+       \le \exp(-u^2/(10D))\le\exp(-\lambda h/(20\log r)).
+\]
+Reserve half the last exponent to sum against $h^d$.
+The other half gives $m^{-\lambda^2/(1200\log r)}$ on
+this range, proving the assertion.
+\end{proof}
+\section{A finite expansion and the first interaction term}
+\label{s:expansion}
+
+Above the third threshold one can remove the implicit saddle
+and the periodic expectation simultaneously. Put
+\[
+   e_1=1+\tau,\qquad e_3=\log_r\big(r(r^2+1)/2\big),
+   \qquad e_{\rm int}=2e_1-1.
+\]
+The value $e_3$ corresponds to a four-leaf OR whose two
+children are both OR. Use $P,z_0,L_0$ from Section 5 and put
+$s_0=L_0/\log r$, $G_0=\Gamma(s_0)/(\log r\,V^{s_0})$.
+Consider the locally finite set of exponents
+\[
+  \mathcal D=\left\{1+l+\sum_{e>1}n_e(e-1):
+     l,n_e\in\Z_{\ge0},\quad 1\le\sum_{e>1} n_e<\infty\right\},
+\]
+where the sum runs over the distinct type costs above one.
+
+\begin{thm}\label{t:expansion}
+There are coefficients $a_d$ depending only on $p$ such that
+for every fixed $1-1/e_2<\beta<1$ in \eqref{eq:window},
+\begin{equation}\label{eq:expansion}
+          \log\frac{\mathcal S_m}{P G_0}
+        = m\sum_{\substack{d\in\mathcal D\\d\le1/(1-\beta)}}
+                                    a_d z_0^d+o(1).
+\end{equation}
+Every coefficient is determined by a finite calculation.
+In particular for $1-1/e_2<\beta\le1-1/e_{\rm int}$,
+\begin{equation}\label{eq:interaction}
+ \log\frac{\mathcal S_m}{P G_0}
+     =m\left(\frac{z_0^{e_1}}2+z_0^{e_2}
+       +\frac{z_0^{e_3}}2-\frac{e_1^2}{8}z_0^{e_{\rm int}}\right)
+                                                        +o(1).
+\end{equation}
+The fourth type enters before the displayed negative
+interaction if $p>1-1/\sqrt3$, and after it if
+$p<1-1/\sqrt3$. At equality their combined coefficient
+is $(4-e_1^2)/8>0$.
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{t:separation}, we may replace the periodic
+expectation in \eqref{eq:cell} by $G$ in relative error
+$o(1)$. Also $G/G_0\to1$. Indeed $L-L_0=o(1)$ and both
+integrals can be restricted to a fixed compact interval
+with vanishing relative tail by the estimates following
+\eqref{eq:kernel} and the corresponding integral estimates.
+On that interval the ratio of the integrands tends uniformly
+to one. By \eqref{eq:binlocal},
+\[
+       P\sim(1+z_0)^m(r/z_0)^j/\sqrt{2\pi j}.
+\]
+Write $F_t(w)=t^{-1}\log P_t(w)$ and $u=j/m=z_0/(1+z_0)$.
+It remains to expand
+\begin{equation}\label{eq:rate}
+         F_t(z)-\log(1+z_0)-u\log(z/z_0)
+\end{equation}
+to error $o(1/m)$.
+
+Write $z=z_0\e^v$ and introduce independent variables
+$w_e$ in place of $z_0^{e-1}$ for the finitely many type
+costs $e>1$ appearing in a cell. A labelling with $b$
+maximal OR gates contributes
+\[
+           z_0^b\exp(v e_\sigma)
+                            \prod_{e>1}w_e^{n_{\sigma,e}}
+\]
+to $P_t$, with $n_{\sigma,e}$ as in Section 8, now counting
+all the indicated costs. Thus $F_t(z_0\e^v)/z_0$ extends
+analytically to zero in the new variables. With all of
+$z_0,w_e$ zero its value is $\e^v$. The equation determining
+$v$ is
+\[
+ \partial_v\big(F_t(z_0\e^v)/z_0\big)=1/(1+z_0).
+\]
+Its derivative in $v$ at the origin is one. The analytic
+implicit function theorem gives $v$ as a convergent series
+in the indicated variables near zero, determined recursively
+by coefficient comparison. Substitution in \eqref{eq:rate}
+gives $z_0$ times another such series. It vanishes when the
+$w_e$ all vanish, since then the cells contain only bottom
+gates and $v=0$. Hence only exponents in $\mathcal D$ occur.
+A sufficiently high ordinary Taylor order suffices because
+every variable tends to zero at least as fast as a fixed
+positive power of $z_0$. Terms with exponent above
+$1/(1-\beta)$ give $o(1)$ after multiplication by $m$.
+
+For a coefficient through order $d$, all types of cost
+greater than $d$ may be set to zero. Once the cells contain
+all types of cost at most $d$, increasing the cell size
+under this restriction simply raises the cell polynomial
+to the corresponding power, so $F_t$ stays unchanged.
+This proves both the finiteness and independence of the
+coefficients in \eqref{eq:expansion}.
+
+For the first terms write $J_t(w)=F_t(w)-\log(1+w)$.
+Counting the three four-leaf possibilities gives
+\begin{equation}\label{eq:single-cost}
+ J_t(w)=\tfrac12 w^{e_1}+w^{e_2}+\tfrac12 w^{e_3}
+                              +o(w^{e_{\rm int}}).
+\end{equation}
+Indeed the single four-leaf types have respective
+multiplicities $t/2,t,t/2$, and a further bottom gate adds
+one to the cost. Here $e_1+1>e_{\rm int}$ and a type on at
+least four bottom pairs has ratio at least $2p^{-4}-1$,
+strictly larger than $r^{e_{\rm int}}=(2p^{-2}-1)^2/r$.
+The same estimates hold for logarithmic derivatives, by
+the finite expansion. We have $e_2<e_{\rm int}$ since
+\[
+    (2p^{-2}-1)^2-r(2p^{-3}-2p^{-1}+1)
+                                    =2p^{-3}-4p^{-1}+2>0 .
+\]
+The saddle equation gives
+$v=-(e_1/2) z_0^{e_1-1}(1+o(1))$. In fact the derivative
+of the bottom mean $w/(1+w)$ in $\log w$ at $z_0$ is
+$z_0(1+o(1))$, and the first logarithmic derivative of
+$J_t$ is asymptotic to $(e_1/2)w^{e_1}$. The linear term
+from $\log(1+z_0\e^v)$ cancels $uv$. The quadratic term
+and the first variation of $J_t$ together contribute
+\[
+        \tfrac12 z_0 v^2+\tfrac12 e_1 z_0^{e_1}v
+                 +o(z_0^{e_{\rm int}})
+        =-\frac{e_1^2}{8}z_0^{e_{\rm int}}+o(z_0^{e_{\rm int}}).
+\]
+This proves \eqref{eq:interaction}. At
+$\beta=1-1/e_{\rm int}=2\tau/(1+2\tau)$ the negative
+term agrees with the logarithm of the additional factor in
+Theorem~\ref{t:poisson}, where only the first two types
+were available. Finally
+\[
+  4r\big(r^{e_{\rm int}}-r^{e_3}\big)
+                     =-(r^2-1)(r^2-4r+1).
+\]
+The positive transition in the range $r\ge3$ is at
+$r=2+\sqrt3$, or $p=1-1/\sqrt3$, proving the assertion.
+\end{proof}
+
+The expansion gives the entropy with additive error
+$o(1)$ by \eqref{eq:all} since $q/(q-1)$ is bounded.
+All uses of the periodic kernel and the finite expansion
+keep $\beta$ fixed. They impose no quantitative uniformity
+as $\beta$ tends to one.
+
+\begin{cor}\label{c:full-hierarchy}
+For every cost $e>e_2$ and every fixed $0<\beta<1$,
+\[
+ \frac{\mathcal S_m}{\mathcal S_{<e}}\longrightarrow
+       \begin{cases}
+          1 & \beta<1-1/e,\\
+          \exp(c_e C^e)& \beta=1-1/e,
+       \end{cases}
+\]
+with \eqref{eq:above-entry} above that exponent. Thus only
+the first two changes after the bottom gate can enter ahead
+of the natural exponent. When $\tau$ is rational, the third
+type always enters early in a suitable window.
+\end{cor}
+
+\begin{proof}
+For $\beta>1-1/e_2$ both the full and the restricted
+model contain the first three types. Apply
+Theorem~\ref{t:separation} to both and use $G\sim G_0$ as
+above. The prefactor comparison at the end of the proof of
+Theorem~\ref{t:entry} now gives
+\[
+   \log(\mathcal S_m/\mathcal S_{<e})
+                =(1+o(1))c_e m(j/m)^e+o(1),
+\]
+without any requirement on the type immediately preceding
+$e$. For $\beta<1/2$ the assertion follows by sandwiching
+between $S$ and $\mathcal S_m$.
+
+Consider $1/2\le\beta\le1-1/e_2$. If $\tau$ is irrational,
+the proof of \eqref{eq:extra} for cost $e_2$ already shows
+that only cells of new cost exactly $e_2$ need be retained,
+since all other new cell costs have polynomially small
+means and \eqref{eq:dense-ratio} applies. For rational
+$\tau$ with denominator $Q$, \eqref{eq:separation} implies
+$e_2$ is irrational, so $\lambda_Q(e_2)<e_2$. We claim
+that $\lambda_Q(e_3)>e_2$. Indeed
+$w=r^{1/Q}\le r^{1-\tau}=r/d<2$ and linear interpolation
+of $w^x$ on $[0,1]$ gives
+\[
+ Q(y-\lambda_Q(y))\le
+             \frac{w(\log w)^2}{8(w-1)}\le\frac{\log2}{4}<\frac15 .
+\]
+Also
+\[
+       r^{e_3-e_2}=\frac{2r(r^2+1)}{r^3+3r^2-r+1}
+                       \ge15/13>2^{1/5}>r^{1/(5Q)} .
+\]
+The first inequality reduces to
+$(r-3)(11r^2-12r+5)\ge0$. These two estimates prove the claim.
+
+Use \eqref{eq:extra} at cost $e_2$. Every additional cell
+other than a lone type of cost $e_2$ has cost at least
+$e_3$. Indeed the next larger subtree has ratio at least
+$2p^{-4}-1>p^{-4}>r^{e_3}$, and $e_2+1>e_3$.
+Apply \eqref{eq:shift} to those additional cells only,
+starting at the translate given by all cells of cost $e_2$.
+Their adjusted means are $o(1)$ since
+$\lambda_Q(e_3)>e_2$. Summing their factorial bounds
+therefore changes the result by a factor $1+o(1)$,
+uniformly in that translate. We have even obtained
+\[
+  \frac{\mathcal S_m}{S}\sim
+    \sum_{l\ge0}\frac{\mu^l}{l!}\,
+                    \frac{H_Q(le_2)}{H_Q(0)}
+\]
+with $\mu$ from \eqref{eq:mu-e} for the two-type base.
+The same expression is obtained if just the third type is
+adjoined. This proves the remaining cases by positivity.
+\end{proof}
+
+\subsection*{Finite verification}
+
+The accompanying script enumerates the $32768$ gate
+labellings at depth four for $p=1/2,1/4,2/5$. For each
+bias exactly $625$ labellings use only the first two types.
+It checks the subtree replacements by rational arithmetic,
+the binomial change of measure, and the polynomial
+certificate in Lemma~\ref{l:unit} by exact interpolation.
+It also compares finite sums at the first transition and
+evaluates the periodic average in both real and Fourier
+coordinates. These numerical comparisons illustrate the
+formulas and play no role in the limiting arguments.
+\begin{thebibliography}{9}
+\bibitem{linear} AxelHu, with Codex,
+\href{https://github.com/AxelHu/math-research/blob/cbfe11aa586d724a5c97fb2f3833c2ac99513b2b/papers/linear-rate/paper.pdf}{\emph{Linear rank bounds and exact
+Boolean rates for iteration by meets and joins}}, preprint 187,
+2026.
+\bibitem{layers} AxelHu, with Codex,
+\href{https://github.com/AxelHu/math-research/blob/267829978a30f93942a1ef55808e056b817a8a70/papers/boolean-layers/paper.pdf}{\emph{Layer sizes and R\'enyi
+entropy transitions in Boolean meet and join dynamics}},
+preprint 195, 2026.
+\bibitem{joint} AxelHu, with Codex,
+\href{https://github.com/AxelHu/math-research/blob/0921f52e512b006f9643989253c6642bb38f8208/papers/boolean-threshold/paper.pdf}{\emph{Simultaneous time
+and block limits for Boolean meet and join dynamics}},
+preprint 201, 2026.
+\end{thebibliography}
+\end{document}

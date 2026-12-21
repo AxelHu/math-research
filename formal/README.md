@@ -80,6 +80,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [202](../papers/two-indicators/) | [`TwoIndicators`](TwoIndicators.lean) | [23 modules](TwoIndicators/) | — | [175](../papers/critical-tubes/) |
 | [203](../papers/boolean-replicas/) | [`BooleanReplicas`](BooleanReplicas.lean) | [single file](BooleanReplicas.lean) | — | — |
 | [204](../papers/even-cotangent-top/) | [`EvenCotangentTop`](EvenCotangentTop.lean) | [19 modules](EvenCotangentTop/) | [PlaneDiagonals](PlaneDiagonals.lean) | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [196](../papers/line-arrangement-cutoff/), [198](../papers/plane-diagonals/), [200](../papers/exterior-lifting/) |
+| [205](../papers/rare-gates/) | [`RareGates`](RareGates.lean) | [single file](RareGates.lean) | — | — |
 | [206](../papers/priority-costs/) | [`PriorityCosts`](PriorityCosts.lean) | [8 modules](PriorityCosts/) | — | — |
 | [207](../papers/power-recovery/) | [`PowerRecovery`](PowerRecovery.lean) | [24 modules](PowerRecovery/) | — | — |
 | [208](../papers/penultimate-even/) | [`PenultimateEven`](PenultimateEven.lean) | [12 modules](PenultimateEven/) | [PlaneDiagonals](PlaneDiagonals.lean) | [174](../papers/pencil-components/), [178](../papers/plane-traces/), [196](../papers/line-arrangement-cutoff/), [198](../papers/plane-diagonals/), [200](../papers/exterior-lifting/), [204](../papers/even-cotangent-top/) |
