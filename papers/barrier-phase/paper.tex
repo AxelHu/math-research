@@ -1,0 +1,2353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=21.5mm,vmargin=20mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Survival below moving barriers and a random phase for branching random walk},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wt}{\widetilde}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-8mm}Survival below moving barriers and a random phase\\for branching random walk}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, writing and Lean verification.}}
+\date{December 2026 \qquad\textnormal{Preprint \#316}}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+For a branching random walk killed above a deterministic moving
+barrier we give a necessary and sufficient survival test by a
+scalar differential equation. The barrier can have unbounded
+upward spikes between observations at bounded gaps. The least
+global solution gives the cost of survival of one particle. On
+survival a different solution, selected by a random initial value,
+determines the minimum, total population and local logarithmic
+counts up to $O(\log n)$. Adjacent intervals of the same length
+have comparable phase probabilities on bounded ranges, including
+at the left endpoint. We characterize all deterministic scales
+that normalize the fluctuations to a random amplitude of full
+real support. The positive part has moments of all orders,
+whereas the negative part has both finite and infinite positive
+moments. At the critical cube-root barrier this scale is
+$n^{1/3}/(\log n)^2$. The results allow lattice steps, unbounded
+families and dependence between siblings. A separate consequence
+for a linear barrier gives the bounded logarithmic error suggested
+by B\'erard and Gou\'er\'e.
+\end{abstract}
+
+\section{Statements and examples}
+
+\subsection{The walk}
+
+Each particle has a finite family of displacements
+$\xi_i$, $1\le i\le N$. The families are independent with the
+same law. Start with one particle at zero. Write $V(v)$ for the
+position of vertex $v$ and $|v|$ for its generation. Assume
+$\EE N<\infty$ and suppose that
+\[
+ E_Q f(X,D)=\EE\sum_{i=1}^N e^{-\xi_i} f(\xi_i,N)
+\]
+defines a probability $Q$. Our normalization and moment assumptions are
+\begin{equation}\label{mom}
+ E_Q X=0,\qquad \sigma^2=E_Q X^2>0,\qquad
+                    E_Q(|X|+\log D)^3<\infty .
+\end{equation}
+The mark $D$ includes the chosen child. Put $C=\pi^2\sigma^2/2$.
+Strict convexity gives $\EE N=E_Q e^X>1$.
+
+The barrier $G(n)\ge0$ and the observation times below are deterministic. A vertex is alive if the
+positions along its path after time zero, including its own position,
+are at most $G$ at their respective generations. Survival is the
+event that there is an infinite alive path. By finite branching it
+is equivalent to having an alive vertex at every generation. We use
+the following hypothesis on a late half-line. There are a locally
+absolutely continuous $F$, constants $H,K_0\ge0$, and an unbounded
+increasing sequence of integer observation times $a_i$ such that
+\begin{equation}\label{class}
+ \begin{gathered}
+ |F'(t)|\le K_0 t^{-2/3}\quad\text{a.e.},\qquad
+                 1\le a_{i+1}-a_i\le d_0<\infty,\\
+               G(n)\ge F(n)-H,\qquad G(a_i)\le F(a_i)+H .
+ \end{gathered}
+\end{equation}
+Here and below $d_0$ is an integer. The condition includes any
+bounded perturbation of $F$. For example, one may require
+$G(2i)=F(2i)$ and allow arbitrary larger values at odd times.
+No monotonicity of $F$ is imposed.
+
+\subsection{Two roles for the width equation}
+
+A global solution means a positive locally absolutely continuous
+solution on some late half-line of
+\begin{equation}\label{ode}
+                          W'=F'-C/W^2 .
+\end{equation}
+The equation is understood almost everywhere.
+
+\begin{thm}[Survival]\label{iff}
+Under \eqref{mom} and \eqref{class} there is positive probability
+of survival if and only if \eqref{ode} has a global solution.
+In that case there is a least solution $W_0$, meaning that every
+global solution eventually dominates $W_0$. All global solutions
+are comparable to $t^{1/3}$ on a late half-line.
+\end{thm}
+
+For the precise wall $F$, write $s(k,y)$ for the probability
+of survival starting from one particle at generation $k$ at
+$y\le F(k)$, keeping the same absolute times. Put
+\[
+ \Phi(w,x)=(1+\min\{x_+,w-x\})e^{-x_+}\qquad(x\le w).
+\]
+A consequence proved below is that, whenever there is a global
+solution, uniformly for late $k$ and all these positions,
+\begin{equation}\label{cost}
+ s(k,y)\asymp\Phi(W_0(k),y-m_0(k)),\qquad m_0=F-W_0 .
+\end{equation}
+The notation $\asymp$ denotes comparison by fixed positive factors.
+For a rough wall there are corresponding one-sided estimates using
+$F-H$ and $F+H$ on their respective domains.
+
+Fix $t_0$ late enough for $W_0$ to be defined and write $W_z$,
+$z>0$, for the solution with $W_z(t_0)=W_0(t_0)+z$.
+Define $m_z=F-W_z$. Let $M_n$ be the minimum alive position
+and $Z_n(u)$ the number of alive particles of position at most
+$u$, with $u=+\infty$ allowed. Take $\min\varnothing=+\infty$.
+
+\begin{thm}[Random phase]\label{phase}
+Assume \eqref{mom}, \eqref{class} and the existence of a global
+solution. Almost surely on survival there is a unique
+$\Theta\in(0,\infty)$ such that
+\begin{equation}\label{profile}
+ \begin{aligned}
+ M_n&=m_\Theta(n)+O(\log n),\\
+ \log(1+Z_n(u))&=(\min\{u,F(n)\}-m_\Theta(n))_++O(\log n)
+ \end{aligned}
+\end{equation}
+as $n\to\infty$, uniformly in $u\in\R\cup\{+\infty\}$.
+Conditional on survival, the law of $\Theta$ has no atoms and
+gives positive mass to every nonempty open subinterval of
+$(0,\infty)$. With $\Theta=0$ on extinction it satisfies
+\[
+                      \log\PP(\Theta>z)\sim-z\quad(z\to\infty).
+\]
+\end{thm}
+
+The phase is an initial value at the chosen $t_0$. Distinct values
+give positions separated by at least a positive power of time.
+The cutoff at $F(n)$ in \eqref{profile} applies even at the top
+of an arbitrarily high spike in $G$. The logarithm of the total
+population is $W_\Theta(n)+O(\log n)$.
+
+We also obtain a deterministic normalization. Write $p>0$ for
+any fixed initial excess and put
+$L_p(t)=\exp(\int_{t_0}^t 2C/W_p^3)$.
+Then $(m_p(n)-M_n)/L_p(n)$ converges almost surely on survival
+to an atomless random amplitude of full support on $\R$.
+Section~\ref{sec:scales} gives an integral test for the possible
+scales, including oscillating ones, a convergent expansion in the
+amplitude, asymmetric tail estimates and a sufficient condition
+for absolute continuity of the phase.
+Section~\ref{sec:local} gives local counts in fixed windows with
+failure probabilities of any prescribed polynomial order. It
+also proves that the phase law on survival is locally doubling
+with two-sided relative power bounds, including at zero.
+Section~\ref{sec:periodic} identifies the two branches of a
+periodic family.
+
+\subsection{A random correction at the critical wall}
+
+Put $h=(6C)^{1/3}$ and $A=3h/2$. For $F(t)=a t^{1/3}$
+the equation for a width $b t^{1/3}$ is
+\[
+                         a=b+3C/b^2 .
+\]
+Its minimum is $A$ at $b=h$. If $a<A$ there is no global
+solution, since in time $\log t$ the derivative of $W/t^{1/3}$
+is at most $(a-A)/3$. At $a=A$ we obtain the following result,
+also allowing the perturbations in \eqref{class}.
+
+\begin{cor}\label{critical}
+For $F(t)=A t^{1/3}$ there is positive probability of survival.
+Almost surely on survival, with $x=\log n$,
+\begin{equation}\label{critform}
+ M_n=F(n)-h n^{1/3}\left(
+       1+\frac2x+\frac{\tfrac{16}3\log x+\Xi+o(1)}{x^2}
+                                      \right).
+\end{equation}
+The conditional law of $\Xi$ has no atoms, has support $\R$ and
+satisfies
+\begin{equation}\label{crittail}
+ \log\PP(\Xi>s\mid\text{survival})
+       \sim-h\,2^{7/9}3^{1/9}e^{s/6}\quad(s\to\infty).
+\end{equation}
+In \eqref{profile} one can use $M_n$ in place of $m_\Theta(n)$.
+\end{cor}
+
+\begin{proof}[Derivation from Theorems~\ref{iff} and \ref{phase}]
+Write $W=h t^{1/3}(1+y)$, $x=\log t$. Then
+\[
+                 2\,dy/dx=-y^2(3+2y)/(3(1+y)^2).
+\]
+Every negative initial value in $(-1,0)$ reaches $-1$ in finite
+time. Thus $W_0=h t^{1/3}$. For $z>0$ the solution satisfies
+\[
+ x=2/y-\tfrac83\log y-\tfrac13\log(3+2y)+d(z),\qquad
+ y(\log t_0)=z/(h t_0^{1/3}).
+\]
+The function $d$ is continuous, strictly increasing and onto
+$\R$. Substitution of $y\sim2/x$ in the logarithms and inversion
+give \eqref{critform} with
+$\Xi=2d(\Theta)-\frac{16}3\log 2-\frac23\log 3$.
+Since $d(z)=3\log(z/h)+\frac13\log 2+o(1)$ at infinity,
+the tail in Theorem~\ref{phase} gives \eqref{crittail}.
+The last assertion follows from the first line of \eqref{profile}.
+\end{proof}
+
+\subsection{Context}
+
+Jaffuel \cite[Theorem 1.2 and the paragraph following it]{J}
+identified the two strict sides of the threshold $A$ and
+asked about equality and a more general barrier test.
+Equation \eqref{ode} uses the same balance of width and path
+cost as the integral equations in that work. Theorem~\ref{iff}
+gives a criterion for the full class \eqref{class}, with
+\eqref{mom} as the additional integrability hypothesis.
+The two power moments in \cite[(1.1)]{J} imply \eqref{mom}
+by H\"older's inequality and exponential tail bounds.
+A bound on the offspring number alone need not give a third
+weighted displacement moment.
+
+In a different regime Gantert, Hu and Shi \cite{GHS} proved the
+leading asymptotic for survival near a critical linear barrier.
+B\'erard and Gou\'er\'e \cite[Theorem 2 and Remark 3]{BG}
+obtained a logarithmic error in the logarithm of the probability
+for bounded steps and binary branching. They indicated the
+bounded upper error and suggested a bounded error on both sides.
+Section~\ref{sec:criterion} gives the latter conclusion.
+For critical branching Brownian motion killed at a fixed boundary,
+Berestycki, Berestycki and Schweinsberg \cite[Theorem 1]{BBS}
+gave two-sided bounds with a sine factor for survival to a finite
+time, and Maillard and Schweinsberg \cite[Theorems 1.1 and 1.3]{MS}
+obtained finer limiting results.
+
+Our comparison is at the level of individual generations. We add
+a multiple of the squared sine to control the two endpoints,
+and use bounded concave functions to compensate for large jumps and
+for multiple successes within a single family. The phase can then
+be defined from the alive particles without selecting a path.
+A separate argument with a final time window will give
+\eqref{profile} at the random value itself.
+
+\section{One-step comparisons}\label{sec:one}
+
+\subsection{Notation and the two tests}
+
+The many-to-one formula used below follows by iterating the
+definition of $Q$. Over $d$ generations from $y$, on the tree
+before killing, it gives
+\begin{equation}\label{mto}
+ \EE\sum_{|v|=d}e^{y-V(v)}f(\text{marked path to }v)
+       =E_Q f((X_i,D_i)_{1\le i\le d}),
+\end{equation}
+where the marked path consists of successive displacements and
+family sizes, and the right side uses independent samples from
+$Q$. We use local generation numbers in this formula. In particular
+a null set of marked paths for the independent walk almost surely
+contains no vertex history.
+
+For this section use any locally absolutely continuous function
+$F$ and any positive solution of \eqref{ode} on the interval in
+question. Set $m=F-W$. Suppose
+\begin{equation}\label{slow}
+                 W\ge R,\qquad |F'|W^2\le K\quad\text{a.e.}
+\end{equation}
+where $R$ is to be chosen large depending on the law, $K$ and
+$d_0$. We can replace $F$ by $F$ plus a constant by translating $m$.
+For a family of probabilities $a_i\in[0,1]$ write
+$\mathcal B(a)=1-\prod_i(1-a_i)$, with value zero for no children.
+
+\begin{lem}\label{tests}
+There are constants $L>0$, $\eta>0$ and Borel functions
+$u_t,f_t$ of position, at the integer times, with the following
+properties. They vanish above $F(t)$.
+\begin{enumerate}
+\item The upper test $u_t$ equals one below $m(t)+L$ and
+$u_t(y)\asymp\Phi(W(t),y-m(t))$ for $y\le F(t)$.
+For $m(t)+L\le y\le F(t)$ and $1\le d\le d_0$,
+\begin{equation}\label{upper}
+      \EE_y\sum_{|v|=d} u_{t+d}(V(v))
+                   \le (1-\eta/W(t)^3)u_t(y)
+\end{equation}
+on the tree without intermediate killing.
+\item The lower test has $0\le f_t\le1$ and
+\begin{equation}\label{lower}
+               f_t(y)\le\EE\mathcal B((f_{t+1}(y+\xi_i))_i).
+\end{equation}
+It vanishes below $m(t)-L$ and satisfies
+\[
+ f_t(y)\le C_1 W(t)e^{m(t)-y}.
+\]
+For a fixed $a_0\in(0,1)$, which can be chosen arbitrarily small,
+\[
+ f_t(y)\gtrsim\Phi(W(t),y-m(t))
+                \quad(m(t)\le y\le F(t)-a_0).
+\]
+\end{enumerate}
+The comparisons hold when the times involved belong to the
+given interval. Constants may depend on $a_0$.
+\end{lem}
+
+\subsection{A sine and its square}
+
+Use sign $s=+1$ for the lower test and $s=-1$ for the upper.
+Put
+\[
+ w=W+sL,\qquad b=m-sL,\qquad x=y-b(t).
+\]
+For the lower test take $p_s=0$ and for the upper take $p_s=p$,
+a fixed positive padding to be specified. Write
+$\omega=w(t)+2p_s$, $v=x+p_s$ and
+\[
+ \Psi_\omega(v)=\omega S+sJ S^2,\qquad
+                         S=\sin(\pi v/\omega),
+\]
+where the sign in $\Psi$ is understood. For $1\le d\le d_0$
+let $X^{(d)}=\sum_{i=1}^d X_i$ and
+\[
+ e=w(t+d)-w(t),\quad \delta=b(t+d)-b(t),\quad
+                          \tau=x+X^{(d)}-\delta .
+\]
+In expressions without a time argument $W=W(t)$. Since
+$m'=C/W^2$ and $|(W^3)'|\le3(K+C)$, we have
+\begin{equation}\label{increments}
+ |e|+\delta=O(W^{-2}),\qquad
+                    \delta=dC/W^2+O(W^{-5}).
+\end{equation}
+
+Given any $B>0$, first choose $J$ sufficiently large, then $L$
+sufficiently large compared to $p+J$, and finally increase $R$.
+Then, for $0\le x\le w(t)$,
+\begin{equation}\label{sine}
+ s\left(e^\delta E_Q\Psi_{\omega+e}(v+X^{(d)}-\delta)
+                   -\Psi_\omega(v)\right)\ge B/W^2 .
+\end{equation}
+Indeed, for $\omega\ge2J$ the first derivative in the spatial
+variable is bounded, the third is $O(\omega^{-2})$, and the
+derivative in width is $O(1+|v|/\omega)$, with absolute constants.
+Taylor expansion and \eqref{mom} give for the difference in
+parentheses
+\[
+ (\delta-dC/\omega^2)\omega S+
+ s\left[\delta J S^2+
+        d\pi^2\sigma^2J\omega^{-2}(1-2S^2)\right]+O(\omega^{-2}).
+\]
+For clarity, the change in width and the translation by $-\delta$
+each cost $O(\omega^{-2})$. At fixed width the expectation of
+the linear term vanishes and the second derivative contributes
+$d\sigma^2\Psi_\omega''/2$. The third-order remainder is bounded
+by a constant times $E_Q|X^{(d)}|^3/\omega^2$. All error constants
+are independent of $J,p,L$ once $R$ is large.
+By \eqref{increments},
+\[
+ s(\delta-dC/\omega^2)\omega^3
+           =2dC(L+2s p_s)+o(1).
+\]
+Since $0\le S^2\le S$, this coefficient absorbs the term with
+negative sign in $J S^2$. The remaining constant multiple of $J$
+gives \eqref{sine} even at the endpoints.
+
+\subsection{A bounded concave correction}
+
+Let $r$ be a nonnegative nonincreasing function on $[0,\infty)$
+with $r(0)+\int_0^\infty(1+t)r(t)\,dt$ sufficiently small.
+For all the finitely many laws $Y=\pm X^{(d)}$ there exist common
+$0<a<A_0$ for which $\PP_Q(a\le Y\le A_0)$ is bounded below
+by a positive constant, by centering and positive variance.
+Define on the whole line
+\[
+ D_r(x)=J_0\int_0^\infty \min(x,t)r((t-2A_0)_+)\,dt.
+\]
+Here $J_0$ is a sufficiently large constant depending only on
+the preceding bounds. The function is increasing and concave,
+linear on $(-\infty,0]$. Its slope on the line and values on the
+positive half-line can be made as small as desired. Indeed its
+initial slope and its supremum on the positive half-line are
+\[
+ J_0\left(2A_0 r(0)+\int_0^\infty r(u)\,du\right),\qquad
+ J_0\left(2A_0^2 r(0)+\int_0^\infty(u+2A_0)r(u)\,du\right).
+\]
+
+For $x\ge0$ and $|u|\le K_1/W^2$ we have
+\begin{equation}\label{Jensen}
+ e^\delta E_QD_r(x+Y+u)-D_r(x)\le -2r(x)+K_2/W^2 .
+\end{equation}
+Indeed, on $a\le Y\le A_0$ the increment $Y+u$ is in
+$[a/2,2A_0]$ for large $R$. The gap below the tangent at $x$
+is at least $J_0 a^2r(x)/8$, by integrating the second derivative
+along the segment. The gap elsewhere is nonnegative.
+The linear term contributes just $uD_r'(x)$ in expectation.
+One can choose $K_2$ uniformly when the above slope and value
+bounds are at most one.
+
+\subsection{The upper test}
+
+Take $s=-1$ and on $[0,w(t)]$ set
+\[
+ U_t(x)=\Psi_\omega(x+p)+D_r(x)+D_r(w(t)-x).
+\]
+Set $U_t(x)=e^x$ on the left and zero on the right of this
+interval. Take $p$ large. On the interval,
+\[
+ 1\le U_t(x)\asymp 1+\min\{x,w(t)-x\}.
+\]
+First evaluate the formula with all three summands on the
+whole line at the next time. For points outside the interval by
+at most $p/2$ their sum is at least one. Indeed the padded sine
+term is at least $p/2$, using $J\le\omega/2$ and increasing
+$R$ if necessary. The only negative correction has slope at most
+$1/4$ in absolute value.
+
+For larger overshoots the increase due to imposing the outside
+values, in the expectation multiplied by $e^\delta$, is bounded
+by $r(x)+r(w(t)-x)$ for
+\[
+ r(q)=K_3\sum_{d=1}^{d_0}
+    E_Q[(1+|X^{(d)}|)\one_{\{|X^{(d)}|\ge(p+q)/4\}}].
+\]
+In fact the overshoot is at most $|X^{(d)}|+1$, and the
+unextended terms are uniformly Lipschitz, with nonnegative
+values at the nearest endpoint. This permits a fixed $K_3$.
+The third moment gives $r(0)+\int(1+q)r(q)\,dq\to0$ as $p\to\infty$.
+Apply \eqref{Jensen} at both ends, using respective shifts
+$-\delta$ and $e+\delta$, and then \eqref{sine} with sufficiently
+large $B$. We obtain
+\[
+ e^\delta E_Q U_{t+d}(\tau)\le U_t(x)-1/W^2 .
+\]
+Now $u_t(y)=e^{-x}U_t(x)$ satisfies \eqref{upper} by
+\eqref{mto}, since $U_t\le C_2 W$ in the interval. The shift
+of the left endpoint by $L$ only changes the comparison with
+$\Phi$ by fixed factors.
+
+\subsection{The lower test}
+
+Take $s=+1$ and define
+\[
+ V_t^*(x)=[\Psi_w(x)-D_r(x)]_+ \quad(0\le x\le w(t)),
+ \qquad f_t(y)=c e^{-x}V_t^*(x),
+\]
+where $V_t^*=0$ off the interval. We take $c$ small and use
+$d=1$. The bounds on $f_t$ in Lemma~\ref{tests} follow from
+$V_t^*(x)\le C_3(1+x)$ for $x\ge0$ and
+$\Psi_w(x)\ge 2\min\{x,w-x\}$ on the interval. Require
+$\sup_{x\ge0}D_r(x)\le a_0/2$ and $\sup D_r'\le1/4$.
+
+When the overshoot is at most $w(t+1)/2$, the next uncut
+expression $\Psi-D_r$ is nonpositive outside the interval.
+Indeed the sine is negative there, the magnitude of $\Psi$
+is at least the overshoot, and $D_r$ is linear on the negative
+axis. Elsewhere the possible loss in the expectation from
+setting the outside value to zero is
+\[
+ O(E_Q[(1+|X|)\one_{\{|X|>w(t)/3\}}])=o(W^{-2}).
+\]
+The positive part inside only increases the expectation.
+
+For any $N$ probabilities $a_i$ we have
+\begin{equation}\label{nonlin}
+ 0\le \sum_i a_i-\mathcal B(a)
+                 \le\sum_i a_i\min(1,N a_i).
+\end{equation}
+To see this, pay the entire contribution of the terms $N a_i>1$.
+Among the remaining terms, the loss is at most the sum of
+pair products, which is at most $N\sum_{Na_i\le1} a_i^2$.
+For $a_i=f_{t+1}(y+\xi_i)$, the expected upper bound divided
+by $c e^{-x}$ is
+\[
+ e^\delta E_Q[V^*_{t+1}(\tau)
+               \min(1,c D e^{-\tau}V^*_{t+1}(\tau))].
+\]
+Write $T=|X|+\log D$. If $T<x/8$ then $\tau\ge7x/8-1$ and
+$D\le e^{x/8}$. On $T\ge x/8$ we have
+$1+\tau\le C_4(1+T)$, and only $\tau\ge0$ contributes.
+Consequently a bound is
+\[
+ r(x)=K_4 c e^{-x/4}
+       +K_4 E_Q[(1+T)\min(1,K_4 cD)\one_{\{T\ge x/8\}}].
+\]
+This function is nonincreasing, and $r(0)+\int(1+x)r(x)\,dx\to0$
+as $c\downarrow0$ by \eqref{mom} and dominated convergence.
+Use it for $D_r$. Subtracting the correction in \eqref{Jensen}
+pays for \eqref{nonlin}. The positive margin in \eqref{sine}
+covers the remaining errors wherever $f_t>0$, proving
+\eqref{lower}. This finishes Lemma~\ref{tests}. In particular no
+unweighted second moment of $N$ was used.
+
+\section{The survival criterion}\label{sec:criterion}
+
+\subsection{A final width and two elementary consequences}
+
+On an integer time interval $[k,T]$ let the wall be $F$, checked
+either at every generation or at selected times of gaps at most
+$d_0$ including both endpoints. Write $s^T(k,y)$ for the
+probability of having a surviving particle at $T$, given one at
+$y\le F(k)$ at $k$.
+
+\begin{prop}\label{finite}
+Assume \eqref{slow} and prescribe $W(T)=R$ with $R$ fixed
+sufficiently large. Uniformly in $k,T,y$ and these observations,
+\[
+                    s^T(k,y)\asymp\Phi(W(k),y-m(k)).
+\]
+\end{prop}
+
+\begin{proof}
+For the upper bound use $u_t$ at observation times and stop
+each line the first time it is below $b=m+L$, retaining unit
+weight at that first crossing. Discard particles above $F$.
+The sum of retained and active weights is a nonnegative
+supermartingale by \eqref{upper}. Each final particle with
+no crossing has weight at least $e^{-R}$. If the starting
+point is below $b$, use the trivial bound one.
+
+For the lower bound impose the wall at every step. Monotonicity
+of $\mathcal B$ and \eqref{lower} give $s^T(k,y)\ge f_k(y)$ by
+backwards induction from the terminal probability one. Choose
+$a_0>0$ sufficiently small that a family has probability
+$\rho_0>0$ of a child in $[-A_1,-2a_0]$ for some finite $A_1$.
+The comparison with $\Phi$ follows immediately between $m(k)$
+and $F(k)-a_0$. Further left use monotonicity in the starting
+position. In the remaining strip on the right, first require one
+such negative child. The change in $F$ is at most $a_0$ for $R$
+large. Its distance to the right endpoint is then at least $a_0$,
+and $m$ has increased, so the lower comparison at the next time
+is sufficient. For $k=T$ use boundedness of the terminal width.
+\end{proof}
+
+For $F=0$ one has $W(k)^3=R^3+3C(T-k)$. Thus the probability
+of reaching $T$ from any fixed starting position $y\le0$ at
+zero is comparable to $\exp(-(3CT)^{1/3})$, including at $y=0$.
+
+\begin{cor}[Linear wall]\label{linear}
+Let $F(t)=\eps t$ and start at zero. As $\eps\downarrow0$,
+\[
+                 \log\PP(\text{survival})=-\sqrt{C/\eps}+O(1).
+\]
+\end{cor}
+
+\begin{proof}
+Use the constant solution $W=\sqrt{C/\eps}$ in
+Lemma~\ref{tests}, for which \eqref{slow} has $K=C$.
+The lower test and the single negative step in the proof of
+Proposition~\ref{finite} give a lower bound $c e^{-W}$ at all
+horizons. The upper test gives an upper bound $C_1 e^{-W}$
+on the probability of ever crossing below $m+L$.
+On paths without a crossing, the expected sum of the upper
+weights decays geometrically by \eqref{upper}, and each surviving
+particle has weight at least $e^{-W}$. This proves the result.
+\end{proof}
+
+In the notation of \cite{BG}, the binary displacements have log
+moment generating function $\Lambda$ and the barrier of slope
+$v<v^*=\Lambda'(t^*)$ is a lower barrier. Use displacements
+$t^*(v^*-\xi)$ in our normalization. Then
+\[
+ \eps=t^*(v^*-v),\qquad \sigma^2=(t^*)^2\Lambda''(t^*).
+\]
+The identity $\Lambda(t^*)-t^*\Lambda'(t^*)=-\log2$ gives the
+required normalization. Thus Corollary~\ref{linear} gives the
+bounded two-sided logarithmic error in \cite[Remark 3]{BG}.
+
+\subsection{Backward solutions}
+
+Return to \eqref{class} and choose $B$ with $|F(t)|\le Bt^{1/3}$
+on a late half-line. A global solution satisfies
+$W\le F+O(1)$ since $m=F-W$ is increasing. Also $W\ge b t^{1/3}$
+for a fixed small $b>0$ at all late times. Indeed below this
+threshold $W'\le-C/(2W^2)$, so the solution cannot cross back
+and would reach zero in finite time. All comparison statements
+for \eqref{ode} follow also by using $m'=C/(F-m)^2$ and local
+uniqueness away from $m=F$.
+
+Fix $M>B+2$, take $K=1+K_0M^2$ and choose $R$ as in
+Proposition~\ref{finite}. For every sufficiently large integer $T$
+let $W^T(T)=R$ and solve backwards. On a fixed late half-line
+where $F'\le C/(2R^2)$, this backwards solution stays at least
+$R$ up to its terminal time and exists throughout the interval.
+Its value at each fixed time increases with $T$ by comparison.
+If the values are bounded at any one time, the derivative bound
+$|(W^T)'|\le K_0t^{-2/3}+C/R^2$ bounds them on every compact
+time interval. Passing to the limit in the integral equation
+gives a global solution $W_0$. Every global solution eventually
+dominates the backward solutions as its width at late $T$
+exceeds $R$. In particular the limit is the least solution
+whenever a global solution exists.
+
+If such a solution exists, choose $k$ sufficiently large so
+that $W_0(t)\le M t^{1/3}$ for $t\ge k$. Then \eqref{slow}
+holds on every $[k,T]$ for $W^T$. Letting $T\to\infty$ in
+Proposition~\ref{finite} proves \eqref{cost}, also for bounded
+gaps between observations by taking terminal times among them.
+The same comparison for the wall $F-H$ gives a positive
+probability of survival under $G$ once a particle enters this
+lower region. From time zero one can require a finite line
+of steps at most a fixed negative number. It respects the
+nonnegative barrier and for large $k$ reaches this region.
+
+If there is no global solution, let $T\to\infty$ along observation
+times. For all large $T$ take the last time $u$ at which
+$W^T(u)=M u^{1/3}$. It exists and tends to infinity because
+$W^T$ diverges at each fixed time. From $u$ to $T$ condition
+\eqref{slow} holds. At the next observation $k\ge u$ we have
+$W^T(k)=M k^{1/3}+O(1)$ since the gap and derivative are bounded.
+Use Proposition~\ref{finite} for $F+H$, only at observations.
+The probability of surviving from zero to $T$ under $G$ is at most
+\[
+ C_1(1+W^T(k))\exp(F(k)+H-W^T(k))\,
+                   \EE\sum_{|v|=k} e^{-V(v)}.
+\]
+The expectation over the tree before killing is one by
+\eqref{mto}, so the bound tends to zero. This proves
+Theorem~\ref{iff}.
+
+\section{Selection of a solution}\label{sec:selection}
+
+Assume henceforth that a global solution exists. For $z>v\ge0$,
+uniqueness and subtraction in \eqref{ode} give
+\begin{equation}\label{sep}
+ (\log(W_z-W_v))'=C\frac{W_z+W_v}{W_z^2W_v^2}.
+\end{equation}
+Each $W_z$ exists on $[t_0,\infty)$, since it stays above $W_0$
+and has bounded derivative on compact subintervals.
+The bounds of the preceding section hold uniformly on compact
+sets of initial values. Thus $W_z-W_v$ grows at least like a
+positive power of time. Passing to the limit in the integrated
+form of \eqref{sep} gives
+\begin{equation}\label{sensitivity}
+       \partial_z W_z(t)
+           =\exp\left(\int_{t_0}^t 2C/W_z(u)^3\,du\right).
+\end{equation}
+This derivative is bounded above by a fixed power of $t$ on
+each such compact set.
+
+\subsection{The observable}
+
+Write $\mathcal A_n$ for the alive vertices at generation $n$ and
+let $B_n=\sum_{v\in\mathcal A_n} e^{-V(v)}$. Define
+\begin{equation}\label{observable}
+ \Theta=\sup\left\{z\in\mathbb Q_{>0}:
+       \limsup_{i\to\infty}e^{m_z(a_i)}B_{a_i}>0\right\},
+                  \qquad \sup\varnothing=0.
+\end{equation}
+The definition also applies to descendants of any particle at
+a finite initial time, keeping its position and absolute times.
+The value for a finite union of subtrees is their maximum, by
+nonnegativity and finiteness of the sum.
+
+For a single alive particle at time $k$ at $y$, denote the
+corresponding probability by $\PP_{k,y}$. All of the following
+estimates are uniform for late $k$ and $z$ in any compact
+subinterval of $(0,\infty)$. For $y\le F(k)+H$ we have
+\begin{equation}\label{upTheta}
+ \PP_{k,y}(\Theta\ge z)\le
+                  C_1\Phi(W_z(k),y-m_z(k)-H).
+\end{equation}
+For $y\le F(k)-H$ we have
+\begin{equation}\label{lowTheta}
+ \PP_{k,y}(\Theta>z)\ge
+                  c_1\Phi(W_z(k),y-m_z(k)+H).
+\end{equation}
+More generally one can use common constants whenever
+$b t^{1/3}\le W_z(t)\le M_1 t^{1/3}$ for $t\ge k$ with fixed
+positive bounds, enlarging $M_1$ by a fixed amount to allow
+nearby initial data. Indeed for any $W_v$ initially within one
+of $W_z$ at $k$, with $v\ge0$, the lower bound comes from $W_0$.
+For the upper bound use
+$W_v(t)\le W_v(k)+F(t)-F(k)$.
+
+To prove \eqref{upTheta}, fix $0<v<z$. On $\{\Theta\ge z\}$
+there must be infinitely many observations at which some alive
+position lies below $m_v+H+L$. Otherwise use the upper test for
+$F+H,W_v$ starting at a late observation after the last such
+position. Its stopped sum is a nonnegative supermartingale,
+bounded almost surely by convergence. One can take this event
+simultaneously for all possible integer starting observations.
+On no further crossing the sum dominates $e^{m_v+H+L}B$
+at every observation. This contradicts \eqref{observable}
+by \eqref{sep} and a rational parameter strictly above $v$.
+Therefore the initial upper weight, bounding the probability of
+a first crossing, suffices. We may include $k$ as an extra
+observation when $y\le F(k)+H$. Let $v\uparrow z$ to obtain
+\eqref{upTheta}. For arbitrary $y$ we shall also use
+\begin{equation}\label{roughup}
+      \PP_{k,y}(\Theta\ge z)\le C_2 k^{1/3} e^{m_z(k)-y}.
+\end{equation}
+Indeed at the next observation one can use \eqref{upTheta} on
+every alive particle, then \eqref{mto} for the bounded gap.
+
+For \eqref{lowTheta} take first $v>z$ and use the lower test
+for $F-H,W_v$ on descendants constrained to this smaller wall.
+The quantities $1-\prod_{u}(1-f_t(V(u)))$ over these descendants
+at time $t$ form a bounded submartingale by \eqref{lower} and
+independence of the families. On a set of probability at least
+the initial test value the limit is positive. Since this product
+expression is bounded above by
+$C_3 W_v(t)e^{m_v(t)}B_t$, on that set \eqref{sep} implies
+$\Theta\ge v$. Starting further left can only increase the
+observable under the common-tree coupling. The fixed negative
+step used in Proposition~\ref{finite} also applies at the right
+endpoint. Taking $v\downarrow z$ proves \eqref{lowTheta}.
+
+\subsection{A stopping line}
+
+We need to pass between the two domains of \eqref{upTheta}
+and \eqref{lowTheta}. Call a position at time $t$ deep if it is
+at most $F(t)-H$. From any late generation $k$ stop each alive
+line the first time it is deep at an observation at or after
+$k$. Branches that die are discarded.
+
+Under the independent walk $Q$, the chance of remaining above
+$F-H$ and respecting the upper bound $F+H$ at every observation
+of an interval of length $r$ is at most
+\begin{equation}\label{band}
+                            C_4 e^{-c_4r},
+\end{equation}
+uniformly in the initial position. Indeed a sufficiently long
+fixed number of consecutive steps bounded below by some positive
+constant forces exit from this band between two observations.
+The movement of $F$ over this fixed time is eventually less than
+one. Use independent groups of steps and the bound on the gaps.
+By \eqref{mto} the expected number of unstopped particles at a
+late observation is bounded by this decaying exponential times
+$e^{O(t^{1/3})}$ for each fixed $k$. Hence almost surely the
+unexplored subtrees at the stopping line have finitely many
+roots, and every infinite alive path reaches the line. Given
+the exposed tree, the subtrees are independent with their
+original laws at the indicated positions and times. This follows
+by conditioning on each finite shape of the explored tree.
+Survival is the union of their survivals, and \eqref{observable}
+is the maximum of their phases.
+
+At any deep vertex of time $l$, choose $z>0$ so that
+$0<W_z(l)-W_0(l)<1$. For instance one may make this choice
+deterministically for each $l$. By \eqref{lowTheta} and the
+uniformity noted there, the probability of a positive phase
+is at least a fixed positive multiple of its probability of
+survival. Indeed \eqref{cost} for the upper wall $F+H$ at
+observations bounds the latter, and changing both arguments in
+$\Phi$ by bounded amounts within its domain changes it by
+bounded factors. For any list of probabilities $(p_i)$ and
+$0<c\le1$ one has
+\[
+                    1-\prod_i(1-cp_i)\ge c(1-\prod_i(1-p_i))
+\]
+by concavity in $c$. Consequently, conditional on the stopped
+tree, the probability of $\Theta>0$ bounds a fixed positive
+multiple of the probability of survival. Condition back to the
+history $\FF_k$ through generation $k$, then let $k\to\infty$.
+The conditional probabilities converge almost surely to their
+indicators. Thus almost surely $\Theta>0$ on survival. On
+extinction $\Theta=0$ by definition.
+
+\subsection{No atoms, full support and the right tail}
+
+Fix $z>0$. At a deep vertex of time $l$ the probability of
+$\Theta>z$ is at least a fixed positive multiple of that of
+$\Theta\ge z$, by \eqref{upTheta} and \eqref{lowTheta}.
+The same argument on the stopping line gives
+$\PP(\Theta=z)=0$.
+
+For large $z$ fix a small $\eps>0$ and take the first observation
+$k\ge\eps z^3$. Since $W_z-W_0$ is increasing and $m_z'=C/W_z^2$,
+\[
+ m_z(t_0)=-z+O(1),\quad
+ m_z(k)\le-z+O(1)+C\eps z,\quad
+ W_z(k)\le z+O(1)+O(\eps^{1/3}z).
+\]
+The width comparisons for $t\ge k$ hold with constants depending
+on $\eps$ but independent of $z$. Apply \eqref{roughup} to
+the particles at $k$ and use $\EE B_k\le1$ to get
+\[
+                    \PP(\Theta\ge z)\le C_\eps k^{1/3} e^{m_z(k)} .
+\]
+Conversely, with probability bounded below there is a deep
+particle at $k$, by survival under the lower wall from a fixed
+late time as in the proof of Theorem~\ref{iff}. On this event,
+conditionally on $\FF_k$, select one such particle and use
+\eqref{lowTheta}. This gives a lower bound
+$c_\eps e^{-W_z(k)}$. First letting $z\to\infty$ and then
+$\eps\downarrow0$ proves the stated right tail and finiteness.
+
+To see full support, let $0<z_1<u<v<z_2$. At any sufficiently
+large fixed observation $k$, with positive probability one can
+place a chosen alive particle at $m_u(k)+O(1)$. Choose a negative
+and a positive point in the support of the weighted step. Use
+integer counts adding to $k$ that give the indicated sum up
+to bounded error, taking all negative steps first. This is
+possible since $m_u(k)=O(k^{1/3})$. Before the final
+$O(k^{1/3})$ steps the path is nonpositive, and on this final
+segment $F$ varies by $o(1)$ while $F(k)-m_u(k)\asymp k^{1/3}$.
+Using small enough neighborhoods of the two steps preserves these
+properties with bounded total error. Both kinds of child have
+positive probability of occurring.
+
+At the chosen position the probability of phase greater than $u$
+is bounded below by \eqref{lowTheta}, whereas the probability
+of phase at least $v$ tends to zero by \eqref{upTheta} and
+\eqref{sep}. All other particles at $k$ can have their descendants
+die, with positive conditional probability. If $\PP(N=0)=0$,
+there is positive probability of a family with all displacements
+greater than a fixed positive number. Otherwise the sum of
+$e^{-\xi_i}$ would be at least one almost surely and strictly
+larger with positive probability, since $\EE N>1$. One can also
+bound the family size on this event. Repeat it finitely often
+to exceed $F+H$ at some observation. This proves
+$\PP(z_1<\Theta<z_2)>0$.
+
+\section{An upper bound at a prescribed phase}\label{sec:high}
+
+Fix a compact interval $I\subset(0,\infty)$. Below all estimates
+are uniform for $z\in I$, and $m=m_z$, $W=W_z$. On
+$[n/4,n]$ we have $W\asymp n^{1/3}$ and
+$|F'|+|m'|=O(n^{-2/3})$. The quantity $J>0$ in the probability
+bounds can be specified as large as desired. We may increase
+the exponent in an intermediate estimate before taking a union
+over at most $n$ times.
+
+\subsection{A failed trial along a low path}
+
+Here is a useful consequence of independence between families.
+Assign to each alive particle a success event for its descendants
+such that one successful child implies success of the parent.
+Write $p_t(y)$ for its probability and $p_i$ for the success
+probabilities at the next step given the family, with zero for
+a killed child. Choose $A_2>1$ such that with positive probability
+there are two children with displacements of absolute value at
+most $A_2-1$. Suppose the numbers $b_t$ over a time interval
+change by at most one per step, all positions at most $b_t+A_2$
+are legal, and
+\[
+                   p_t(y)\ge c>0\quad(y\le b_t+A_2).
+\]
+Then for $y\le b_t$ there is a uniform $\eta_1>0$ with
+\begin{equation}\label{siblings}
+ \EE\sum_i p_i\prod_{h\ne i}(1-p_h)
+                  \le p_t(y)-\eta_1\le(1-\eta_1)p_t(y).
+\end{equation}
+Indeed the left side is the probability of exactly one successful
+child, while at least two successes have probability bounded
+below. From a particle at $y\le b_t$ it follows that
+\begin{equation}\label{lowline}
+ \PP_{t,y}\left(
+ \begin{array}{c}
+   \text{a line stays at or below the respective } b
+                       \text{ for }r\text{ steps}\\
+                 \text{and the starting particle fails}
+ \end{array}
+      \right)\le c^{-1}(1-\eta_1)^r .
+\end{equation}
+In fact the right side can be multiplied by $p_t(y)$. For zero
+steps this uses $1\le p_t(y)/c$. In the induction step sum over
+the possible continuing child and require failure of all its
+siblings. This gives \eqref{siblings}. No independence between
+nested success events on a path is used.
+
+\subsection{Upper estimate}
+
+Use success $\{\Theta>z\}$ for the particle's subtree.
+At deep positions \eqref{lowTheta} gives
+$p_t(y)\ge c\min(1,e^{m(t)-y})$. In particular the preceding
+argument applies with $b_t=m(t)$. In sums below $y$ runs over
+alive positions with multiplicities.
+
+\begin{prop}\label{propupper}
+For some $K_1,K_2,K_3$, except on an event of probability
+$O(n^{-J})$, if $\Theta\le z$ then
+\begin{align}
+ \sum_{y>F(t)-H} e^{m(t)-y}&\le n^{K_1}
+                             &&(n/2\le t\le n),\label{highmass}\\
+ M_n&\ge m(n)-K_2\log n, \notag\\
+ \log(1+Z_n(u))&\le(\min(u,F(n))-m(n))_++K_3\log n
+                             &&(\text{all }u).\notag
+\end{align}
+\end{prop}
+
+\begin{proof}
+Conditional on $\FF_t$, the probability that all the subtrees
+fail is at most $\exp(-\sum_y p_t(y))$. Thus, on $\{\Theta\le z\}$
+apart from the allowed exception, for all $n/4\le t\le n$,
+\begin{equation}\label{deepmass}
+ \#\{y<m(t)\}+
+       \sum_{m(t)\le y\le F(t)-H}e^{m(t)-y}\le K_4\log n .
+\end{equation}
+Call positions above $F-H$ high. For \eqref{highmass} split
+the paths ending high at $t$ by the last time $j\ge\lceil n/4\rceil$
+they were deep. If there was no such time, \eqref{band} and
+\eqref{mto} bound the expected sum in \eqref{highmass} by an
+exponentially small term even after multiplication by $e^{m(t)}$.
+
+For a given $j$ count the contribution only when the
+$\FF_j$-measurable bound in \eqref{deepmass} holds at $j$.
+From positions $m(j)\le y\le F(j)-H$ the initial weighted sum
+is already controlled. From $y<m(j)$, on the first step use
+\[
+ \EE\sum_{i:\ y+\xi_i>F(j+1)-H}e^{m(j)-y-\xi_i}
+       \le \EE N\,e^{m(j)-F(j+1)+H}=O(1).
+\]
+Thus by \eqref{band} the conditional expectation of the
+contribution is at most
+$C_5\log n\exp(m(t)-m(j)-c_4(t-j))$, allowing a fixed factor
+for the first step. Use $m(t)-m(j)\le C_6(t-j)n^{-2/3}$, sum
+and apply Markov's inequality. This proves \eqref{highmass}.
+
+Take $r=\lceil K_5\log n\rceil$ for sufficiently large $K_5$.
+By \eqref{deepmass} at $n-r$ and \eqref{lowline}, except
+with probability $O(n^{-J})$ on $\{\Theta\le z\}$ no alive
+line spent all of these last $r$ steps strictly below $m$.
+For any $n-r\le t\le n$, given the two mass bounds at $t$,
+the conditional expected number of descendants from $y\ge m(t)$
+ending below $m(n)-K_2\log n$ is at most
+\[
+                 C_7 n^{-K_2}(n^{K_1}+K_4\log n)
+\]
+by \eqref{mto}. This proves the minimum estimate by a union
+bound. The two mass bounds also give
+$\log(1+Z_n(u))\le(u-m(n))_++O(\log n)$ uniformly.
+At the most recent observation $l\le n$ they bound the total
+population by $n^{O(1)}e^{W(l)}$ since positions are at most
+$F(l)+H$. Given $\FF_l$, its expected growth factor to $n$ is at
+most $(\EE N)^{d_0}$. Another conditional Markov inequality
+gives the required cutoff, since $W(l)-W(n)=O(1)$.
+\end{proof}
+
+\section{A bridge with controlled marks}\label{sec:bridge}
+
+We need only polynomial costs in the final block of length
+comparable to $W(n)^2$. Control of the marks at each prefix will
+also be important.
+
+\begin{lem}\label{bridge}
+There are $h_0,B_0,C_0$ such that the following holds for all
+large $w$. Start the independent marked walk in $[0,w]$, at any
+point. In any prescribed integer time between $5w^2$ and $20w^2$
+it stays in the interval, ends in a prescribed subinterval of
+length $h_0$, and satisfies
+\[
+                        \log D_i\le C_0+Y_i
+\]
+at every step with probability at least $w^{-B_0}$.
+Here $Y_i$ is the position after step $i$.
+\end{lem}
+
+\begin{proof}
+First consider a transfer on scale $d$. Suppose both the starting
+and target positions are at distance at least $d$ from each end,
+and are at most $20d$ apart. Use a prescribed number of steps
+between $d^2/2$ and $10^4 d^2$. For all sufficiently large $d$
+there is a fixed positive probability of remaining within $d/8$
+of the linear interpolation and ending within $d/8$ of the target,
+with $\log D_i\le d/2$ throughout.
+
+Indeed split the interpolation into $M$ equal time segments, up
+to rounding. On each require the displacement to differ from
+the requested value by at most $d/(32M)$ and the maximal absolute
+displacement from the segment start to be at most $d/32$.
+For $M$ large fixed and then $d$ sufficiently large, the
+central limit theorem gives probability at least $c/\sqrt M$
+for the first requirement, uniformly over the indicated lengths
+and displacements. This follows since the standardized target
+is $O(M^{-1/2})$ and the standardized interval has length
+comparable to $M^{-1/2}$. Kolmogorov's maximal inequality bounds
+the loss for the second requirement by $O(1/M)$. Taking $M$
+large once, the segment events give the claimed positional
+bound with fixed positive probability by independence. The
+additional loss from marks is at most
+$10^4 d^2 Q(\log D>d/2)=o(1)$. This argument allows dependence
+between the mark and the displacement.
+
+Fix a sufficiently large base scale $d_*$. If necessary use
+boundedly many inward steps from fixed bounded intervals of
+positive probability to get at least $2d_*$ away from either
+end, requiring bounded marks at the same time. Both signs are
+available by centering and positive variance. Use scales
+$d_i=2^i d_*$ up to the largest one at most $w/8$.
+Project the resulting starting point and the desired midpoint
+separately onto $[2d_i,w-2d_i]$. Follow the starting projections
+in increasing order and the target projections in decreasing
+order. Between successive scales use the square of the smaller
+scale rounded up as the time, with that smaller scale in the
+transfer. The errors $d_i/8$ left by each transfer leave enough
+distance for the next one. The two largest-scale projections
+are at distance at most $w$, and that scale exceeds $w/16$.
+Use all remaining time for this middle transfer. The sum of
+the other lengths is less than $w^2$ for large $w$, so the
+prescribed range for a transfer applies. Take $h_0=4d_*$ so
+the target midpoint needs no projection at the last scale.
+All main transfers stay at height at least half their scale.
+The initial bounded steps only require a fixed $C_0$.
+The product over $O(\log w)$ transfers proves the claim.
+\end{proof}
+
+\subsection{From one bridge to many particles}
+
+Fix a large final time $n$ and integer $j$ with
+\begin{equation}\label{window}
+                        9W(n)^2\le n-j\le11W(n)^2 .
+\end{equation}
+Let $\ell=m(n)+O(\log n)$ and
+$U=\inf_{[j,n]}(F-H)=F(n)+O(1)$. Start a particle at
+$\ell\le y\le F(j)-H$. For every interval $[h,h+h_0]\subset
+[\ell,U]$ condition the independent walk to stay below $F-H$,
+end in that interval and have $D_i\le C_1e^{Y_i-\ell}$ at
+every step. We can and do require positions at least $\ell$.
+If $y>U$, first force boundedly many negative steps with bounded
+marks to enter $[\ell,U]$. The variation of $F$ in one step
+is $o(1)$, so these requirements are consistent. Then use
+Lemma~\ref{bridge} with width $U-\ell=W(n)+O(\log n)$.
+The same proof applies after changing the starting time by
+$O(\log n)$ steps. The event has probability at least $n^{-p}$
+for a fixed $p$ independent of the constants in the logarithmic
+shifts, for sufficiently large $n$.
+
+Write $g_i$ for the density of a prefix of this conditioned
+walk relative to the independent marked walk, from $j$ to $i$.
+It is bounded by $n^p$, since it is the conditional probability
+of the full event given the prefix, divided by the event
+probability. Take the version obtained by appending an independent
+tail to the given prefix and integrating the event indicator before
+division. These densities are jointly Borel in the starting data
+and the prefix. They vanish on any violation of a mark or position
+constraint so far. The conditional expectation identity for
+successive densities thus applies after fixing starting data
+measurable at the initial generation. On the actual tree put
+\[
+             A_i=\sum_{|v|=i}e^{\ell-V(v)}g_i(v),
+             \qquad j\le i\le n ,
+\]
+where $g_i(v)$ is evaluated on the marked history of the
+descendant after time $j$. This is a martingale with
+$A_j=e^{\ell-y}$ by \eqref{mto} and consistency of the
+densities. All particles contributing positive terms are alive
+under $G$. For any positive term at $i>j$ the whole family has
+size at most $C_1e^{V(v)-\ell}$. Thus each term is at most
+$C_1 n^p$ divided by its family's size. The family's total is
+at most $C_1 n^p$. These statements hold almost surely by
+the null-set observation following \eqref{mto}.
+
+For a collection of starting particles, possibly with different
+$\ell$, add the martingales for separate trees, using the same
+terminal interval. Given the starting history, with
+$A=\sum_y e^{\ell-y}$, we have
+\begin{equation}\label{bridgevar}
+                  \EE A_n=A,\qquad
+                  \operatorname{Var}(A_n)\le C_1 n^{p+1} A.
+\end{equation}
+Indeed the variance of a nonnegative family total is at most
+its cap times its expectation, different families are conditionally
+independent, and martingale differences are orthogonal. Each
+contributing terminal particle has weight at most
+$n^p e^{\ell-h}$.
+
+\section{Lower counts at a prescribed phase}\label{sec:lower}
+
+\subsection{Two ways to produce the terminal counts}
+
+For $B>0$ write $\LL$ for the event
+\begin{equation}\label{target}
+ \begin{aligned}
+ M_n&\le m(n)+B\log n,\\
+ \log(1+Z_n(u))&\ge(\min(u,F(n))-m(n))_+-B\log n
+                         \qquad(\text{all }u).
+ \end{aligned}
+\end{equation}
+These requirements are measurable by taking rational cutoffs
+and the total, since the count function is right-continuous.
+The same event can be required of one subtree. Fix $K>J+5$.
+For $j$ as in \eqref{window} set $b_j=m(j)+D_1\log n$.
+Call positions at most $b_j$ low, those in $(b_j,F(j)-H]$
+middle, and those above $F(j)-H$ high. We will take $D_1$
+sufficiently large, then $B$ sufficiently large.
+
+\begin{lem}\label{ends}
+For these choices the following estimates hold.
+\begin{enumerate}
+\item If the history at $j$ has
+$\sum_{\rm middle} e^{m(j)-y}\ge n^{-K}$, then
+$\PP(\LL^c\mid\FF_j)\le n^{-J-2}$.
+\item From each $y\le b_j+A_2$ the probability that the descendants
+alone give \eqref{target} is bounded below by a fixed $c>0$.
+Consequently $\PP(\LL^c\mid\FF_j)\le n^{-J-2}$ if there
+are at least $K_5\log n$ low particles, for a sufficiently
+large $K_5$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For the first assertion take the common lower endpoint
+$\ell=b_j-1$ and use all middle particles. Then
+$A\ge e^{-1}n^{D_1-K}$. Choose $D_1>K+p+J+6$.
+By \eqref{bridgevar}, Chebyshev's inequality and a union bound,
+with the required probability the mass at time $n$ is at least
+$A/2$ simultaneously for all integer $h$ with
+$[h,h+h_0]\subset [\ell,U]$. There are $O(n)$ such targets.
+Every interval is occupied and its count is at least
+$\tfrac12 n^{-K-p}e^{h-m(j)}$. Since $m(j)-m(n)=O(1)$,
+the first target controls the minimum. For the other bounds
+use the last target ending before the cutoff, or the highest
+available target for larger cutoffs. Below the first target
+the positive part in \eqref{target} is only $O(\log n)$.
+This proves the first assertion.
+
+For the second assertion it suffices by monotonicity to start
+at $b_j+A_2$. First run a restricted supercritical family tree
+for $\lceil C_2\log n\rceil$ generations, retaining at most a
+fixed number of children with displacements bounded in absolute
+value by a fixed constant. This is possible by $\EE N>1$ and
+monotone convergence. All these paths lie within $O(\log n)$
+of $m(j)$ and are legal. By taking $C_2$ sufficiently large
+there is probability bounded below of at least $n^{p+5}$
+particles. Indeed the population divided by its mean is a
+mean-one martingale of bounded second moment, by the elementary
+variance recursion for bounded offspring.
+
+For each resulting particle $y'$ choose its own lower endpoint
+$\ell=y'-1$. The bridge intervals have a common part extending
+from $m(n)+O(\log n)$ to $F(n)-O(1)$. For each common target
+and each particle we have $A=e^{-1}$ for its own bridge.
+By \eqref{bridgevar} and the second moment inequality,
+the terminal mass is at least $e^{-1}/2$ with probability at
+least $c_3 n^{-p-1}$. This gives an occupied target and
+at least $n^{-O(1)}e^{h-m(n)}$ terminal particles in it.
+For each target the trials from distinct starting particles
+are independent. Sum the failure probabilities over the common
+targets. The desired probability lower bound follows, increasing
+$B$ to absorb the logarithmic shifts. The last assertion now
+follows by independence from the low particles.
+\end{proof}
+
+\subsection{Connecting the window to the infinite tree}
+
+Take $j_0$ to be the first observation at or above
+$n-10W(n)^2$. With $r=\lceil K_6\log n\rceil$ take $j_1,j_2$
+the first observations at or above $j_0+r,j_0+2r$, respectively.
+All times from $j_0$ to $j_2$ satisfy \eqref{window}. The constant
+$K_6$ will be chosen last.
+
+\begin{prop}\label{proplower}
+For any fixed $K_7>0$,
+\[
+ \PP\left(\LL^c,\ \Theta\ge z,\quad
+   \sum_{y>F(j_0)-H}e^{m(j_0)-y}\le n^{K_7}\right)=O(n^{-J}).
+\]
+\end{prop}
+
+\begin{proof}
+On $\LL^c$, except with probability $O(n^{-J})$, we may
+assume throughout this window that the middle sum is less
+than $n^{-K}$ and there are fewer than $K_5\log n$ low particles.
+This follows by conditioning at each time separately and applying
+Lemma~\ref{ends}. If $\Theta\ge z$, at least one vertex at
+$j_2$ has subtree phase at least $z$, by the maximum property
+of \eqref{observable}. The same holds along its ancestry.
+We bound the possibilities for this line.
+
+\begin{enumerate}
+\item If it visits the middle, apply \eqref{roughup} at each
+possible time using the bound on the middle sum at that time.
+The cost is $O(n^{1/3-K}\log n)$.
+\item If it goes directly from low to high, there are at most
+$K_5\log n$ candidate parents at the corresponding time.
+The expected number of high children per parent is at most
+$\EE N$. For any such child, \eqref{roughup} bounds the conditional
+chance of phase at least $z$ by
+$C_3n^{1/3}\exp(-c_3 n^{1/3})$, even at a non-observation.
+The total bound is $O((\log n)^2 n^{1/3}\exp(-c_3 n^{1/3}))$.
+\item If it is high throughout $[j_0,j_1]$, use \eqref{band}
+and \eqref{mto} from $j_0$ to $j_1$, with the prescribed initial
+high sum, followed by \eqref{roughup} at $j_1$. This costs
+$O(n^{1/3+K_7}e^{-c_4(j_1-j_0)})$ since the change in $m$
+is bounded.
+\item Otherwise it is low throughout $[j_1,j_2]$. Use
+\eqref{lowline} with the event that a particle's descendants
+alone attain \eqref{target}. Lemma~\ref{ends} gives the uniform
+lower bound for this event on $y\le b_j+A_2$. The event must
+fail at every starting particle since $\LL$ fails. Given
+the low population bound at $j_1$, the probability is at most
+$C_5\log n(1-\eta_1)^{j_2-j_1}$.
+\end{enumerate}
+
+Choose $K_6$ large enough. In every conditional estimate only
+the mass or population bound at the time being conditioned on
+was imposed on the history. In particular no independence was
+assumed after conditioning on the future phase.
+\end{proof}
+
+\subsection{The actual phase}
+
+\begin{proof}[Completion of Theorem~\ref{phase}]
+Use a slightly larger compact interval than $I$ and take
+$a>0$ so that $\partial_z W_z(t)\le C_1 n^a$ there on
+$[n/4,n]$, by \eqref{sensitivity}. Form a grid of mesh
+$n^{-a-2}$ in that larger interval. Adjacent centers $m_z$
+differ by less than one on this time range. Take $J>a+5$
+and first use Proposition~\ref{propupper} to choose $K_1$.
+Then use $K_7=K_1+1$ in Proposition~\ref{proplower}.
+
+On $\Theta\in I$ choose adjacent grid points
+$z\le\Theta\le z'$. At $z'$ the upper estimate holds and
+\eqref{highmass} supplies the high mass bound at every time
+in $[n/2,n]$. In particular at $j_0$ for the lower grid point
+$z$ it gives the required bound $n^{K_7}$ after changing the
+center by at most one. Thus the lower estimate holds at $z$.
+The probabilities of all exceptions are summable after taking
+the union over grid points. Borel--Cantelli and the bounded
+difference of adjacent centers prove \eqref{profile} on
+$\Theta\in I$. Exhaust $(0,\infty)$ by countably many such
+intervals. Finally \eqref{sep} proves uniqueness.
+\end{proof}
+
+\section{Local counts and quantitative errors}\label{sec:local}
+
+Put $N_n[a,b]=\#\{v\in\mathcal A_n:a\le V(v)\le b\}$ and let $S$
+denote survival.
+
+\begin{thm}\label{th:local}
+Under the assumptions of Theorem~\ref{phase} there is a fixed
+$L_*<\infty$ with the following property. For every $A>0$ there
+are constants $B_A,C_A<\infty$ such that on $S$, outside an event
+of probability at most $C_A n^{-A}$, both errors in \eqref{profile}
+are at most $B_A\log n$ in absolute value and
+\[
+ \sup_{u\le F(n)}
+ \left|\log(1+N_n[u-L_*,u])-(u-m_\Theta(n))_+\right|
+ \le B_A\log n .
+\]
+In particular this local estimate holds almost surely on survival
+for all sufficiently large $n$ with a deterministic logarithmic
+error constant.
+\end{thm}
+
+The interval must be allowed to depend on the walk. For lattice
+steps, windows shorter than a lattice spacing can miss all
+particles.
+
+\subsection{A grid in the terminal width}
+Let $R_n=n^{1/3}$. For $0\le z\le R_n$ and $t\ge n/4$,
+\[
+ b t^{1/3}\le W_0(t)\le W_z(t)
+ \le W_0(t_0)+R_n+F(t)-F(t_0)\le M t^{1/3}
+\]
+with fixed constants. The uniformity explained after
+\eqref{lowTheta} includes bounded changes of the initial data
+at late times. In Sections~\ref{sec:high}--\ref{sec:lower} the
+width and derivative bounds and the one-particle estimates
+therefore give common constants throughout this range.
+For Proposition~\ref{proplower} at $z=0$ replace $\Theta\ge0$ by
+$\Theta>0$, including along the ancestral line. The bound on the
+probability of positive subtree phase follows by taking
+$z\downarrow0$ in \eqref{roughup}. This is the only adjustment
+to the lower estimate.
+
+Place a deterministic grid of mesh at most one in
+$[W_0(n),W_{R_n}(n)]$, including the endpoints, and pull it back by
+the continuous strictly increasing map $z\mapsto W_z(n)$.
+There are $O(n^{1/3})$ points. By \eqref{sep} the difference of
+adjacent widths at each earlier time is at most the difference at
+time $n$. Take $J>A+2$ in the fixed-centre estimates and choose
+$K_7=K_1+1$ as before. The union of the exceptional sets costs
+$O(n^{1/3-J})$. By the right tail of the phase, $\Theta>R_n$
+has probability at most $\exp(-R_n/2)$ for large $n$.
+Almost surely on $S$ the phase is positive. We may now bracket
+it by $z<\Theta\le z'$ off the stated exceptions.
+Proposition~\ref{propupper} at $z'$ gives the high mass bound for
+$j_0(z)$ up to a factor $e$. Proposition~\ref{proplower} applies
+at $z$. This proves the quantitative conclusion for \eqref{profile}.
+
+\subsection{An event inherited from a successful child}
+Keep the constants of the upper bound and set $R=K_2+1$.
+Fix $C_*>0$ with $F(t)-H\ge F(n)-C_*$ throughout all the windows
+\eqref{window}, including the starting times used for the bridges.
+It can be chosen independently of $A$ by the preceding bound on
+$W$ and the derivative bound on $F$.
+
+For each lower grid point $z$ put $m=m_z$ and let $\mathcal T$
+for a subtree be the union of the following two events.
+\begin{enumerate}
+\item A terminal position at time $n$ is strictly below
+$m(n)-R\log n$.
+\item For every integer $h$ with
+\[
+         h\ge m(n)+B\log n,\qquad h+h_0\le F(n)-C_*,
+\]
+the subtree has at least $n^{-B}e^{h-m(n)}$ particles in
+$[h,h+h_0]$ at time $n$.
+\end{enumerate}
+This event passes to a parent from any successful child.
+We check both assertions of Lemma~\ref{ends} with $\mathcal T$
+in place of $\LL$. The middle-mass argument in that lemma already
+gives alternative 2 with conditional failure probability at most
+$n^{-J-2}$ for large fixed $B$, since the prescribed intervals
+are among the targets used there and $m(j)-m(n)=O(1)$.
+
+For low starts a leftward shift can empty a particular interval.
+First apply the original second assertion at $y_0=b_j+A_2$,
+with original minimum constant $B_0'$. With probability bounded
+below it gives a terminal particle at or below
+$m(n)+B_0'\log n$. If $y\le y_0-(B_0'+R+1)\log n$, use the same
+tree from $y$. Every path legal from $y_0$ remains legal and its
+endpoint moves by $y-y_0$. This gives alternative 1.
+
+All remaining $y\le y_0$ differ from $m(n)$ by $O(\log n)$
+with fixed constants. Use the same bounded supercritical process
+as in Lemma~\ref{ends}, now starting at $y$. With probability
+bounded below this gives at least $n^{p+5}$ legal particles at
+positions $y'=m(n)+O(\log n)$. For each use $\ell=y'-1$. For
+large $B$ all the prescribed targets are common bridge targets.
+For each target the second moment bound gives probability at least
+$c n^{-p-1}$ that one such tree contributes terminal mass at least
+$e^{-1}/2$. Its count in the target on this event is at least
+\[
+            (2e)^{-1} n^{-p}e^{h-\ell}\ge n^{-B} e^{h-m(n)}.
+\]
+The choices of $p$, $B_0'$ and the amplification time precede this
+final choice of $B$. Independence between these trees and a union
+bound over integer targets give alternative 2 with probability
+bounded below. Thus all low starts have a uniform positive chance
+of success, and independence gives the large low-population
+estimate as well.
+
+The four cases of Proposition~\ref{proplower} now apply to
+$\mathcal T$, with sufficiently large constants for the low
+population and the time windows. Include these exceptional sets
+in the same grid bound. With $z<\Theta\le z'$ as above,
+\[
+ M_n\ge m_{z'}(n)-K_2\log n
+       \ge m_z(n)-1-K_2\log n\ge m_z(n)-R\log n .
+\]
+This excludes alternative 1. For $u\le F(n)$ take
+$h=\lfloor u-C_*-h_0\rfloor$ and $L_*=C_*+h_0+2$, so
+$[h,h+h_0]\subset[u-L_*,u]$. Whenever $h\ge m_z(n)+B\log n$,
+alternative 2 gives the required lower bound. Otherwise
+$(u-m_\Theta(n))_+=O(\log n)$. The cumulative upper estimate
+controls the local counts from above. Taking $A>1$ gives the
+almost sure assertion by Borel--Cantelli. This proves
+Theorem~\ref{th:local}.
+
+\subsection{Recovery along sparse generations}
+There is also a consequence of \eqref{profile} alone. Almost surely
+on survival, at all sufficiently large generations we have
+\begin{equation}\label{eq:massall}
+                        \log B_n=-m_\Theta(n)+O(\log n).
+\end{equation}
+For the lower bound use $e^{-M_n}$. For the upper bound split
+$[M_n,F(n)]$ into unit intervals and bound the count in each by
+the cumulative estimate at its right endpoint. Each interval
+contributes at most $n^{O(1)}e^{-m_\Theta(n)}$ and there are
+$O(n^{1/3}+\log n)$ intervals. The part above $F(n)$ contributes
+at most $e^{-F(n)}Z_n(+\infty)$, which obeys the same bound.
+Consequently the supremum in \eqref{observable} is unchanged
+along every unbounded subsequence of generations simultaneously,
+even a subsequence chosen from the realised tree.
+Indeed $e^{m_z(n)}B_n$ tends to infinity for every rational
+$0<z<\Theta$ and to zero for every rational $z>\Theta$ by
+\eqref{sep}. On extinction the assertion is immediate.
+
+\subsection{The regularity of the phase law}\label{sec:phaseprob}
+
+The conditional support assertion admits quantitative bounds all
+the way down to zero. Put $\nu(I)=\PP(\Theta\in I)$ for Borel
+$I\subset(0,\infty)$, omitting the atom from extinction.
+
+\begin{thm}\label{phaseprob}
+Under the assumptions of Theorem~\ref{phase}, for every $Z>0$
+the phase law satisfies the uniform comparison
+\[
+       \nu((z,z+d])\asymp_Z\nu((z+d,z+2d])
+             \quad(0\le z\le Z,\ 0<d\le1).
+\]
+In particular there exist $0<\alpha\le1\le\beta<\infty$ such that
+for nondegenerate half-open intervals $I'\subset I\subset(0,Z]$,
+\begin{equation}\label{relative316}
+       (|I'|/|I|)^\beta\lesssim_Z \nu(I')/\nu(I)
+                   \lesssim_Z (|I'|/|I|)^\alpha .
+\end{equation}
+The convention is $(a,b]$, allowing $a=0$.
+\end{thm}
+
+\paragraph{Intervals and a single successful branch.}
+Write $p_u(t,y)=\PP_{t,y}(\Theta>u)$ and
+$D_{u,d}=p_u-p_{u+d}$. The bounds \eqref{upTheta} and
+\eqref{lowTheta} hold for $p_u$ uniformly for $0\le u\le Z+1$,
+by the width bounds and right limits at zero. Together with
+\eqref{roughup} they imply at all late times and all positions
+\begin{equation}\label{allpos316}
+ p_u(t,y)\lesssim (1+(y-m_u(t))_+)e^{-(y-m_u(t))_+}.
+\end{equation}
+For $t<t'$ denote the positions of the descendants alive at $t'$
+by $y_i$ and set
+\[
+ K_u^{t,t'}f(y)=
+    \EE_{t,y}\sum_i f(y_i)\prod_{j\ne i}(1-p_u(t',y_j)).
+\]
+These positive operators compose, by independence after each
+cut and the maximum rule. In particular $K_u^{t,t'}p_u(t',\cdot)$
+gives the probability that exactly one such subtree has phase
+above $u$. Telescoping a difference of products gives
+\begin{equation}\label{intervalK}
+ K_u^{t,t'}D_{u,d}(t',\cdot)
+  \le D_{u,d}(t,\cdot)\le K_{u+d}^{t,t'}D_{u,d}(t',\cdot).
+\end{equation}
+
+Choose a sufficiently large fixed $B$. Let $n$ be the first late
+observation with $d L_z(n)\ge B$, where $L_z$ is given by
+\eqref{sensitivity}, also at $z=0$. Then $n$ lies between two
+fixed positive powers of $1/d$, up to constant factors, since
+$(\log L_z)'\asymp1/t$. On $[n,2n]$ we have
+$B\le d L_z(t)\le C_1B$ and
+\begin{equation}\label{clock316}
+ W_{z+id}(t)-W_z(t)=(i+o(1))d L_z(t)\qquad(i=1,2)
+\end{equation}
+uniformly. Indeed $0\le W_{z+2d}-W_z\le2dL_z$.
+The change of $\log L$ up to $2n$ is bounded by a constant times
+$\int_{t_0}^{2n}d L_z(u)u^{-4/3}\,du=o(1)$ by dominated
+convergence, uniformly even at $z=0$. Integrate the sensitivity
+in the initial value.
+
+For the rest of the proof set $a=z$, $b=z+2d$ and $c=z+d$.
+Write $p=p_b$, $q_v=1-p_v$. We compare the operator products
+at the two outer thresholds by charging the logarithms of sibling
+failure probabilities along a single selected line.
+
+\paragraph{An inner test for the lower bound.}
+We construct nonnegative tests $h_t$, supported on
+$[m_z(t)+L,F(t)-H]$ for a large fixed $L$, such that, writing
+$W=W_z(t)$,
+\begin{equation}\label{inner316}
+              K_z^{t,t+1}h_{t+1}\ge(1-K_2/W^3)h_t .
+\end{equation}
+Enlarge the marked law $Q$ to record the whole family with
+the chosen child $i$, retaining weight $e^{-\xi_i}$. Set
+$M=\max_j(-\xi_j)_+$, $T=|X|+\log D+M$. Then $E_Q T^3<\infty$.
+Indeed $\PP(M>v)\le e^{-v}$ under the unweighted law, taking
+$M=0$ on empty families. On $D\le e^{v/4}$, the total weight of
+children with $\xi_i\ge-v/2$ is at most $e^{3v/4}$. Thus
+\[
+      Q(M>v)\le Q(X<-v/2)+Q(\log D>v/4)+e^{-v/4}.
+\]
+
+Put $x=y-m_z(t)-L\ge0$ and let $P$ be the product of failure
+probabilities of the siblings at threshold $z$, using failure
+probability one for killed children. For any fixed $K_3$ we have
+\[
+ K_3 E_Q[(1-P)(1+x+|X|)]
+ \le r(x)=K_4\big(e^{-c_1(L+x)}
+        +E_Q[(1+T)\one_{\{T>(L+x)/8\}}]\big).
+\]
+In fact if $T\le(L+x)/8$, all children are to the right of
+$m_z(t+1)+7(L+x)/8-1$ and their number is at most $e^{(L+x)/8}$,
+so \eqref{allpos316} gives exponential decay. In the other case
+$1+x+|X|\lesssim 1+T$. Thus $r(0)+\int_0^\infty(1+x)r(x)\,dx\to0$
+as $L\to\infty$.
+
+Set $w=W-L-H$, $S_1=\sin(\pi x/w)$ and $\Psi_w=w S_1+J S_1^2$.
+On $[0,w]$ take $V_t=[\Psi_w-D_r]_+$ and put $V_t=0$
+outside. Use $h_t(y)=e^{-x}V_t(x)$. With $e,\delta,\tau$ as in
+\eqref{increments} for one step and left endpoint $m_z+L$, the
+Taylor calculation preceding \eqref{Jensen} gives
+\[
+ e^\delta E_Q\Psi_{w+e}(\tau)-\Psi_w(x)
+       \ge (2CJ-K_5)/W^2-K_{J,L}S_1/W^2 .
+\]
+Here $(\delta-C/w^2)w S_1=O_{L,H}(S_1/W^2)$ with either sign
+allowed, and $K_5$ is independent of the fixed $J,L$ for all late
+times. Use \eqref{Jensen} and the truncation argument for the
+lower test of Lemma~\ref{tests}. Truncation costs $o(W^{-2})$
+and multiplying by $P$ costs at most $r(x)$, since
+$e^\delta V_{t+1}(\tau)\le K_3(1+x+|X|)$ with fixed $K_3$ for
+$w+e\ge2J$. Take $L$ large so that the slope and positive values
+of $D_r$ are bounded by $1/4$, and $J$ large to leave a positive
+constant times $W^{-2}$ after \eqref{Jensen}. Where $V_t>0$,
+$w S_1\le V_t+1$. The negative term therefore costs at most
+$K_2 V_t/W^3+O_{J,L}(W^{-3})$. Using the marked law to restore
+the factor $e^{-x}$ gives \eqref{inner316}.
+
+At $n$ on the support of $h_n$, the two bounds on $p_z$ and
+\eqref{clock316} give $p_{z+d}\le p_z/2$ for $B$ large. Indeed
+the ratio is $O((1+B)e^{-B/2})$, since the upper endpoint
+distances change by at most $2H$. Also $p_z\gtrsim h_n$.
+By \eqref{intervalK}, \eqref{inner316} and $W^{-3}\lesssim1/t$,
+\[
+ D_{z,d}(k,y)\gtrsim K_a^{k,n}h_n(y)\gtrsim h_k(y)(k/n)^{K_6}
+\]
+for all late $k\le n$. Fix one such large $k$. Then
+$K_z^{0,k}h_k(0)$ is uniformly positive. Use the construction
+of a path in Section~\ref{sec:selection} with target
+$m_z(k)+L+A_0$ for a fixed $A_0$ exceeding the rounding error
+by at least three. Choose step neighbourhoods of radius at most
+$1/k$. At the endpoint $x$ lies in a fixed bounded interval in
+$[1,\infty)$ so $h_k$ is bounded below. Require the other live
+subtrees at $k$ to die, which has positive probability for each
+of the finitely many choices of the two step counts. This gives
+the required uniformity. Composing the kernels gives $K_a^{0,n}h_n(0)\gtrsim n^{-K_6}$. Also, using both
+gaps in \eqref{clock316} and the bounded change of the widths,
+\begin{equation}\label{bothhalves316}
+   D_{a,d}(n,\cdot),\ D_{c,d}(n,\cdot),\ p(n,\cdot)
+                                     \ \gtrsim_B h_n .
+\end{equation}
+
+\paragraph{A relative bound at arbitrary positions.}
+We need the following estimates, with constants allowed to
+depend on $B$, for all live positions and $0\le t\le2n$:
+\begin{equation}\label{rela316}
+       p_a\lesssim p,\qquad p_a-p\lesssim ((1+t)/n)^\lambda p
+\end{equation}
+for some $\lambda>0$. We prove them also near the wall, where
+both probabilities may vanish. The widths differ by $O_B(1)$
+up to $2n$ plus any fixed number of steps.
+
+First, conditioning on success at any threshold $v$ with positive
+success probability, there is a uniformly positive probability
+that some successful child has displacement $\le-\delta_0$, for
+a fixed $\delta_0>0$. In fact let $\pi_0>0$ be the probability
+of at least one such child before testing success. Put
+$r=p_v(t+1,y-\delta_0)$, extending $p_v$ by zero at killed
+positions. The function of position is nonincreasing by the
+common-tree coupling. The probability of a successful child in
+this class is at least $\pi_0 r$, and that of success outside it
+is at most $(\EE N)r$. Thus the conditional probability is at
+least $\pi_0/(\pi_0+\EE N)$, also when $r=0$.
+
+Given success above $a$, always select the leftmost successful
+child, breaking ties by index. Given the family and the individual
+success indicators, the selected subtree has its law conditional
+only on its own success. Reach the next observation and require
+a fixed number of consecutive selected negative steps as above,
+enough to enter $y\le F-H$ at late times. This has probability
+bounded below. In this deep region $p/p_a$ is bounded below by
+\eqref{upTheta} and \eqref{lowTheta}. The selected subtree can
+thus exceed $b$ with uniformly positive conditional probability.
+This proves the first comparison for all late starting times.
+
+For the second one take the upper test $u_t$ of Lemma~\ref{tests}
+for $F+H,W_b$, and let $g_t=p(t,\cdot)+\eps u_t$.
+For consecutive late observations $t,t'$,
+\begin{equation}\label{gtest316}
+       K_b^{t,t'}g_{t'}\le (1-c_2/W_b(t)^3)g_t
+\end{equation}
+for a small fixed $\eps>0$. Above the left endpoint $m_b+H+L_0$
+of that test use $K_b p\le p$, $p\lesssim u_t$ and \eqref{upper},
+dropping the intermediate checks and sibling factors for $u_{t'}$.
+Below the endpoint there is uniformly positive probability of
+at least two successful descendants at $t'$. Require two children
+with bounded displacements, bounded continuations for the remaining
+bounded time and then use \eqref{lowTheta}. This saves a fixed
+amount in $K_b p\le p$ while $K_b u_{t'}$ is bounded by the
+finite mean family size and the bounded gap. This proves
+\eqref{gtest316}.
+
+At $n$ we have $p_a-p\lesssim u_n$. Iterating \eqref{intervalK}
+and \eqref{gtest316} back to late observations $t\le n$ gives
+$p_a-p\lesssim(t/n)^\lambda g_t$. At deep positions $g_t\lesssim p$.
+For a deep position between observations use \eqref{intervalK}
+to the next observation. The bound $K_b u\lesssim p$ here follows
+by \eqref{upper} above the left endpoint and the bounded expected
+size of the next block below it, where $p$ is bounded below.
+
+To reach all positions, use the following substochastic transition
+$\widehat P$ at positive $p$. Sample the original family with
+a selected live child $i$ using joint weight
+\begin{equation}\label{choose316}
+              \frac{p_i}{p(t,y)}\prod_{j\ne i}q_{b,j},
+              \qquad p_i=p(t+1,y_i),\quad q_{b,j}=1-p_j .
+\end{equation}
+The remaining mass goes to a cemetery state. This is the law
+given success above $b$ when continuing only on a unique success.
+Thus the chance to go to the cemetery or take a step
+$\le-\delta_0$ is uniformly positive. The waiting time to reach
+a deep point or the cemetery has a uniform exponential tail,
+by repeating the preceding bounded-length trial. By
+\eqref{intervalK}, $(p_a-p)/p$ is bounded above by its expected
+next value, set to zero at the cemetery. Stop at the first deep
+point, the cemetery or $n$. Use the deep bound, the first comparison
+at $n$ and the exponential tail to get \eqref{rela316}. There is
+nothing to check where $p=0$ by the first comparison.
+For $n<t\le2n$ the first comparison suffices, and for earlier
+fixed times propagate the difference bound from a fixed late
+time by $K_b p\le p$.
+
+\paragraph{The cost of changing sibling probabilities.}
+Let $H_b(t,y)=-\log q_b(t,y)$, finite by the extinction argument
+of Section~\ref{sec:selection}. We claim that for some $\kappa>0$,
+whenever $0\le t\le n$ and $h=H_b(t,y)\le\kappa n$,
+\begin{equation}\label{logcost316}
+        0\le\log(q_b/q_a)(t,y)
+              \lesssim h\left(\frac{1+t+h}{n}\right)^\lambda .
+\end{equation}
+At late times $t\le2n$ and $y\ge m_b(t)-A$ for any fixed $A$,
+$q_a$ is uniformly positive. Use an empty family if possible.
+Otherwise force bounded families with all steps bounded below
+by a positive constant for a fixed number of generations until
+\eqref{allpos316} bounds each success probability by $1/2$.
+Thus \eqref{logcost316} in this region follows from
+\eqref{rela316} and $p\le h$, even up to $2n$.
+
+At lower positions expand the tree until each line dies or first
+reaches $y\ge m_b$. When starting early, first expand to a fixed
+late generation. Let $R$ be the number of steps until completion
+and $B_\partial$ the sum of $H_b$ over the stopped roots. Under
+the law conditional on failure at $b$ we have
+\[
+       \PP^0_b(R>v)\lesssim e^{h-c_3 v},\qquad
+       \EE^0_b e^{B_\partial}\le e^h .
+\]
+The first bound follows from \eqref{lowline} with threshold
+$m_b$ and success above $b$, using a bounded expected number
+of roots after the fixed early segment. Thus $R$ is finite
+under this conditioning. For the second bound, on each finite
+stopped tree the conditional failure probability given the
+exploration is $e^{-B_\partial}$. In particular every fixed
+positive moment of either variable is bounded by a constant
+times the same power of $1+h$.
+
+Retain trees with $R\le n$. Applying the high-position estimate
+at each stopped root gives
+\[
+ \frac{q_a(t,y)}{q_b(t,y)}\ge
+   \EE^0_b\left[\one_{\{R\le n\}}
+     \exp\{-K_7 B_\partial((1+t+R)/n)^\lambda\}\right].
+\]
+For $\kappa<c_3/2$ the discarded conditional probability is
+exponentially small. Jensen's inequality on the retained event
+and Cauchy--Schwarz give the required bound with $1+h$ in place
+of the outside factor $h$, plus an exponentially small error.
+At late low positions $h$ is bounded below. At early times and
+$h<1$, $q_b\ge e^{-1}$ so \eqref{rela316} gives $q_a\ge e^{-1}/2$
+for large $n$ and \eqref{logcost316} directly.
+
+\paragraph{How much of the selected line reaches the inner test.}
+Run \eqref{choose316} from the root and write $S_t$ for the
+probability of remaining out of the cemetery up to $t$, $Y_t$
+for the position then. Write $\widehat E$ for expectation in
+this process, taking functions of live positions to be zero at
+the cemetery. Put
+\[
+ \mathcal M_n=\widehat E[h_n(Y_n)/p(n,Y_n)]
+                =K_b^{0,n}h_n(0)/p(0,0).
+\]
+Zero denominators are assigned value zero. The normalization
+loses no mass here. By \eqref{bothhalves316}, a point with
+$p=0$ almost surely has no descendant giving positive $h_n$.
+We have for some $A>0$
+\begin{equation}\label{suffix316}
+ \mathcal M_n\gtrsim n^{-A},\qquad
+ S_t\lesssim (n/(1+t))^A\mathcal M_n\quad(0\le t\le n).
+\end{equation}
+The first bound follows from the inner test and $K_b\ge K_a$.
+
+For the second, at a late observation put
+$E_t=[m_b(t),F(t)-H]$. Starting anywhere in $E_t$,
+\begin{equation}\label{enter316}
+               K_b^{t,t+J_1}h_{t+J_1}(y)\gtrsim p(t,y)
+\end{equation}
+for some fixed $J_1$, $t+J_1\le n$. In the lower half of $E_t$
+require $J_1$ bounded positive steps bounded away from zero.
+In the upper half require bounded negative steps bounded away
+from zero. One can bound the family sizes and all sibling
+displacements on both events while keeping positive probability.
+Take $J_1$ large enough so that the terminal position is inside
+the test interval with at least unit margins, using
+$m_a-m_b=O_B(1)$. These paths are legal since $F$ changes by
+$o(1)$ over the block. All sibling failure probabilities are
+bounded below by the high-position estimate preceding
+\eqref{logcost316}. At the endpoint $V$ is comparable to
+$1+\min(x,w-x)$. Now \eqref{upTheta} and the bounded changes
+in position and centres give \eqref{enter316}.
+
+Set $U_t=\widehat P(Y_t\in E_t)$, using $\widehat P$ for the
+law of the selected line. By \eqref{enter316} followed by
+\eqref{inner316} and $K_b\ge K_a$,
+$U_t\lesssim(n/t)^A\mathcal M_n$ for $t\le n-J_1$.
+Off $E_t$, put $v_t=p(t,\cdot)$ below it and
+$v_t(y)=e^{m_b(t)-y}$ above it, with $v_t=0$ inside.
+For successive observations in a subsequence of gaps between
+$D_0$ and $D_0+d_0$, with $D_0$ sufficiently large and fixed,
+\begin{equation}\label{excursion316}
+         K_b^{t,t'}v_{t'}\le \rho v_t+K_8\one_{E_t}p(t,\cdot)
+                        \qquad(\rho<1).
+\end{equation}
+To see this, from inside $E_t$ the lower contribution is at most
+$p$ and the upper one at most $e^{m_b(t')-y}\lesssim p$ by
+\eqref{mto} and \eqref{lowTheta}. From below $E_t$, the lower
+contribution is at most $p-\eta$ by the two-success argument for
+\eqref{gtest316}, and the upper contribution is $o(1)$ since
+$v_{t'}\le e^{-W_b(t')+H}$ there and the expected family size
+over the block is bounded. From above $E_t$, divide both
+contributions by $v_t$ and apply \eqref{mto}, dropping sibling
+and intermediate restrictions. With $Y=y+X^{(t'-t)}$ the
+respective bounds are
+\[
+   (1+o(1))Q(Y<m_b(t')),\qquad
+   (1+o(1))Q(|Y-F(t')|\le H).
+\]
+The first tends to zero. The second is less than $1/2$ for all
+late $t$ by choosing $D_0$ large in the central limit theorem,
+uniformly over translates of a fixed-length interval.
+
+Write $V_t'=K_b^{0,t}v_t(0)/p(0,0)$. Then $S_t\le U_t+O(V_t')$
+by \eqref{upTheta}, and $V_{t'}'\le\rho V_t'+K_8 U_t$.
+The initial value at a fixed late observation is bounded by the
+finite expected population and the positive minimum of $p(0,0)$
+over the compact parameter range. Iterate to $t\le n-J_1$.
+Terms from before $t/2$ are exponentially small in $t$, hence
+absorbed by the first bound of \eqref{suffix316}, increasing
+$A$ if necessary. The remaining geometric sum is
+$O((n/t)^A\mathcal M_n)$. Use monotonicity of $S_t$ and bounded
+gaps for other times, including the last $J_1$ steps. This proves
+\eqref{suffix316}.
+
+\paragraph{Changing the threshold along the selected line.}
+On paths reaching $n$ let $H_j$ denote the sum of $H_b$ over
+unselected live siblings born at step $j$ and
+$H_{>t}=\sum_{j=t+1}^n H_j$. For any finite probability list,
+\begin{equation}\label{sqrt316}
+              \sum_i p_i\prod_{j\ne i}\sqrt{1-p_j}
+                       \le 1-\prod_i(1-p_i).
+\end{equation}
+Use induction, joining two lists with failure products $x^2,y^2$.
+The new left side is at most $(1-x^2)y+x(1-y^2)\le1-x^2y^2$
+for $0\le x,y\le1$. Hence multiplication by $e^{H_j/2}$
+in \eqref{choose316} still gives a substochastic kernel.
+Consequently
+$\widehat E[\one_{\{\text{reach }n\}}e^{H_{>t}/2}]\le S_t$.
+
+Let $\PP_*$ be the probability obtained by weighting by
+$h_n(Y_n)/p(n,Y_n)$ and dividing by $\mathcal M_n$. By
+\eqref{bothhalves316} and \eqref{suffix316},
+\[
+ E_*e^{H_{>t}/2}\lesssim(n/(1+t))^A,\qquad
+ E_*H_{>t}^r\lesssim_r (1+\log(n/(1+t)))^r\quad(r>0,\ t<n).
+\]
+The second bound follows by integrating the tail bound capped
+at one. Let $\mathcal C_n$ be the sum of $\log(q_b/q_a)$ over
+all these siblings and $G=\{H_{>0}\le\kappa n\}$. The complement
+of $G$ has exponentially small $\PP_*$ probability.
+On $G$, by \eqref{logcost316}, the part of $\mathcal C_n$ from
+$2^l\le j<2^{l+1}$, truncated at $n$, is bounded by
+\[
+     K_9(2^l/n)^\lambda (H_{>t}+H_{>t}^{1+\lambda}),
+                   \qquad t=2^l-1 .
+\]
+Summing the expectations costs a constant since
+$\sum_{2^l\le n}(2^l/n)^\lambda(1+\log(n/2^l))^{1+\lambda}$
+is bounded. Jensen's inequality on $G$ gives
+$E_*e^{-\mathcal C_n}\gtrsim1$. Restoring the path weights,
+\[
+ K_a^{0,n}h_n(0)
+     =p(0,0)\mathcal M_n E_*e^{-\mathcal C_n}
+     \gtrsim p(0,0)\mathcal M_n .
+\]
+By \eqref{intervalK} and \eqref{bothhalves316} both half
+intervals have probability at least a constant times this last
+quantity. The whole interval has probability at most
+\[
+   K_b^{0,n}p_a(n,\cdot)(0)\lesssim p(0,0)S_n
+                          \lesssim p(0,0)\mathcal M_n
+\]
+by \eqref{rela316} and \eqref{suffix316}. This proves the
+adjacent comparison at small scales. Continuity and full support
+give the remaining compact range of lengths. Each bisection of
+$I$ now splits its mass in proportions bounded away from zero
+and one. Fit a dyadic descendant of comparable length inside $I'$
+and cover $I'$ by at most two such descendants at a possibly
+different level. This gives \eqref{relative316} and finishes
+Theorem~\ref{phaseprob}.
+
+\section{All fluctuation scales}\label{sec:scales}
+
+The random centring in \eqref{profile} admits a deterministic
+normalization. In this section assume \eqref{class}, \eqref{mom}
+and existence of a global solution. For any such solution $W$
+starting at $t_0$ set
+\[
+   L_W(t)=\exp\left(\int_{t_0}^t\frac{2C}{W(u)^3}\,du\right),
+       \qquad
+   R_W(t)=\int_t^\infty \frac{L_W(u)}{W(u)^4}\,du.
+\]
+Here $t_0$ may be moved to the right. Write $L_p,R_p$ for the
+functions belonging to $W_p$, where $p$ refers to initial data
+at the chosen $t_0$.
+
+\begin{thm}\label{scales}
+A global solution $W$ is nonminimal if and only if $R_W(t_0)$
+is finite. For each $p>0$, $L_p(t)=o(t^{1/3})$ and $L_p(t)$
+grows at least like a positive power of $t$. There is a strictly
+increasing $C^1$ bijection $A_p:(0,\infty)\to\R$ with positive
+derivative such that, locally uniformly for $z>0$,
+\begin{equation}\label{scaleexpansion}
+    \frac{W_z(t)-W_p(t)}{L_p(t)}
+      = A_p(z)+3C A_p(z)^2 R_p(t)+o(R_p(t)).
+\end{equation}
+In particular, almost surely on survival,
+\begin{equation}\label{commonfluct}
+ \frac{m_p(n)-M_n}{L_p(n)}\longrightarrow A_p(\Theta),\qquad
+ \frac{\log(1+Z_n(+\infty))-W_p(n)}{L_p(n)}
+                          \longrightarrow A_p(\Theta).
+\end{equation}
+The limit has no atoms and full support on $\R$, conditionally
+on survival. Up to positive constant factors from the choice of
+starting time, the possible $L_p$ over the class of barriers are
+precisely
+\begin{equation}\label{scaleclass}
+ L(t)=\exp\left(\int_{t_0}^t a(\log u)\frac{du}{u}\right),\qquad
+ \int_{t_0}^\infty L(t)t^{-4/3}\,dt<\infty
+\end{equation}
+where $a$ is Lipschitz on the late half-line, bounded above and
+bounded away from zero by a positive constant.
+\end{thm}
+
+\subsection{The least solution and an integral test}
+Let $V,W$ be distinct positive solutions on $[t_0,\infty)$.
+Set $U=(V-W)/L_W$. A subtraction gives the exact identity
+\begin{equation}\label{reciprocal}
+ \left(\frac1U\right)'=
+          \frac{C L_W(2V+W)}{V^2 W^3}.
+\end{equation}
+When $W$ has a smaller global solution $V$, $1/U$ is negative.
+The right side is at least $3C L_W/W^4$. Integration gives
+$R_W(t_0)<\infty$, after moving $t_0$ if necessary. Since
+$W\asymp t^{1/3}$ and $L_W$ increases, integration over $[t,2t]$
+now gives $L_W(t)=o(t^{1/3})$.
+
+Conversely suppose the integral is finite. Start $V$ at
+$W(t_0)-\epsilon$ for a small $\epsilon>0$. Until $V$ reaches
+$W/2$, the right side of \eqref{reciprocal} is at most
+$8C L_W/W^4$. Choose $\epsilon$ so that $8C R_W(t_0)<1/(2\epsilon)$
+and $2\epsilon\sup_{t\ge t_0} L_W(t)/W(t)<1/2$.
+Then $1/U\le-1/(2\epsilon)$ and $W-V\le2\epsilon L_W<W/2$.
+Continuation gives a smaller global solution. This proves the
+test. The lower power bound follows directly from $W=O(t^{1/3})$.
+
+\subsection{A single random amplitude}
+If $q>0$ and $z>q$, \eqref{reciprocal} gives
+\[
+                    0<W_z-W_q\le (z-q)L_q.
+\]
+Thus on every compact interval $[q,b]\subset(0,\infty)$,
+\[
+  0\le\frac{2C}{W_q^3}-\frac{2C}{W_z^3}
+               \le 6C(b-q)L_q/W_q^4
+\]
+with integrable right hand side. It follows that $L_z/L_p$ has a
+strictly positive finite limit locally uniformly on $(0,\infty)$.
+By \eqref{sensitivity}, $(W_z-W_p)/L_p$ converges locally uniformly
+to a $C^1$ function $A_p(z)$ whose derivative is this limit.
+Since $W_z/W_p\to1$ locally uniformly, the equation for
+$U=(W_z-W_p)/L_p$ reads
+\[
+           -U'=(3C+o(1))U^2 L_p/W_p^4.
+\]
+This holds also at $z=p$, where $U$ is identically zero.
+Integrating to infinity gives \eqref{scaleexpansion}.
+
+For $z>p$ we get from \eqref{reciprocal}
+\[
+ \frac1{A_p(z)}
+       \le \frac{L_p(t)}{W_z(t)-W_p(t)}+3C R_p(t).
+\]
+Send $z\to\infty$ at fixed $t$ using \eqref{sep}, then send
+$t\to\infty$. Thus $A_p$ is unbounded above. For $0<z<p$,
+$(W_z-W_p)/L_p$ is decreasing in $t$ and bounded below by
+$A_p(z)$. If the latter were bounded below as $z\downarrow0$,
+then $W_p-W_0\le K L_p$ for a constant $K$, by continuity at
+each finite time. Since $W_0\asymp W_p$, the difference
+$2C/W_0^3-2C/W_p^3$ would be integrable, giving $L_0\asymp L_p$
+and $R_0(t_0)<\infty$. This contradicts minimality. The range
+is therefore all of $\R$. Theorem~\ref{phase} now proves
+\eqref{commonfluct} and the assertions about its law. The same
+substitution gives the second term in \eqref{scaleexpansion}
+for the two normalized observations with an additional
+$O(\log n/L_p(n))$ error.
+
+\subsection{Realization}
+For a nonminimal solution, $a(\log t)=2Ct/W(t)^3$ has the bounds
+in the theorem. Its derivative in logarithmic time is bounded
+almost everywhere since $W'=O(t^{-2/3})$, so it is Lipschitz.
+Conversely for any data in \eqref{scaleclass} set
+\[
+       W(t)=\left(\frac{2Ct}{a(\log t)}\right)^{1/3},
+       \qquad F(t)=W(t)+\int_{t_0}^t C/W(u)^2\,du .
+\]
+This gives a positive barrier in \eqref{class}, with observation
+at every generation and arbitrary nonnegative earlier values.
+The prescribed $W$ solves \eqref{ode}, has $L_W=L$ and is
+nonminimal by the integral test. This finishes the proof of
+Theorem~\ref{scales}.
+
+For example $t^\gamma$ occurs for every $0<\gamma<1/3$.
+The scale $t^{1/3}(\log t)^{-b}$ occurs exactly for $b>1$,
+and at $b=1$ one may divide further by
+$(\log\log t)^c$ exactly for $c>1$. There need not even be
+a single power exponent. Alternate between two constants in
+$(0,1/3)$ on logarithmic time intervals each much longer than
+the sum of the preceding ones, joining them by linear pieces
+of unit length. The two constants are the lower and upper limits
+of $\log L(t)/\log t$. For any one barrier all choices of
+$p>0$ give asymptotically proportional scales by the argument
+above.
+
+\subsection{The shape of the amplitude map}
+
+The two quantities
+\[
+ H_p=L_p/W_p,\qquad J_p(t)=\int_t^\infty L_p^2/W_p^5
+\]
+satisfy $H_p\lesssim R_p$ by integration over $[t,2t]$, and
+$J_p=O(R_p^2)$. Write $W=W_p$, $L=L_p$, $R=R_p$, $H_1=H_p$,
+$J=J_p$, $d\lambda=L W^{-4}\,dt$.
+
+\begin{prop}\label{shape316}
+The diffeomorphism $A_p$ is real analytic, strictly concave and
+has positive Schwarzian derivative. In fact
+\[
+ \frac{A_p''(z)}{A_p'(z)}=-6C R_z(t_0),\qquad
+ \frac{A_p'''(z)}{A_p'(z)}
+   -\frac32\left(\frac{A_p''(z)}{A_p'(z)}\right)^2=24C J_z(t_0).
+\]
+On each compact interval of $z>0$, for all sufficiently late $t$,
+$(W_z-W)/L$ is given by a convergent series in $A=A_p(z)$ with
+coefficient of $A^k$ of order $O_k(R^{k-1})$ for $k\ge1$.
+The expansion starts with
+\begin{equation}\label{cubic316}
+ \frac{W_z-W}{L}
+ = A+3CA^2R + A^3(9C^2 R^2-4C J)+O(R^3).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For $U=(W_z-W)/L$, \eqref{reciprocal} gives
+\begin{equation}\label{volterra316}
+ U(t)=A+C\int_t^\infty U^2 g(H_1 U)\,d\lambda,\qquad
+             g(v)=\frac{3+2v}{(1+v)^2}.
+\end{equation}
+Take $T$ large and a fixed $c>0$ small. For $|A|\le c/R(T)$ the
+right side maps the ball of radius $2c/R(T)$ in the space of
+bounded continuous complex functions on $[T,\infty)$ into itself
+and contracts it. Indeed $|H_1 U|\le1/2$, so the nonlinear term
+has size $O(c^2/R(T))$ and Lipschitz constant $O(c)$. Uniform
+iteration from the constant $A$ gives holomorphic dependence
+on the open disc. On the given compact interval the actual
+solutions are uniformly bounded on late half-lines, hence agree
+with these fixed points. Taking $T=t$ gives coefficient bounds
+$2(R(t)/c)^{k-1}$ by Cauchy's formula. Comparing coefficients
+in \eqref{volterra316} is justified on smaller discs by uniform
+convergence. Since $g(v)=3-4v+O(v^2)$, the first three
+coefficients are $1$, $3CR$ and $C\int_t^\infty (18CR-4H_1)
+\,d\lambda$. This proves \eqref{cubic316}.
+
+For fixed $T$, $W_z(T)$ depends real analytically on $z>0$.
+Indeed subtract a fixed solution and use complex Picard iteration
+for the difference on finitely many short intervals, staying
+away from zero in both denominators. On bounded sets of $A$ the
+derivative of the series for $U(T)$ is $1+O(R(T))$. Local
+inversion at large $T$ gives real analyticity of $A_p$.
+
+Finally, $\partial_z\log L_z(u)=-6C\int_{t_0}^u L_z/W_z^4$.
+Differentiating $\log A_p'(z)=\lim_{t\to\infty}\log(L_z/L_p)$
+gives the stated logarithmic derivative. Differentiating once
+more, use
+\[
+       \partial_z R_z(t_0)=-3C R_z(t_0)^2-4J_z(t_0).
+\]
+Both passages are justified on $z\ge q>0$ by $W_z\ge W_q$,
+$L_z\le L_q$ and the bounds just proved. Substitution gives the
+Schwarzian formula.
+\end{proof}
+
+For either observation in \eqref{commonfluct}, apply
+\eqref{cubic316} with $z=\Theta$ and add $O(\log n/L(n))$.
+For instance, the error bounds resolve the quadratic term when
+$\log n=o(L(n)R(n))$, which for pure powers is $\gamma>1/6$.
+
+\subsection{Separation and right quantiles}
+
+Let $Q_p(u)$ be the unique number satisfying
+$\PP(A_p(\Theta)>Q_p(u)\mid S)=e^{-u}$, $u>0$.
+The least solution and the upper tail of the random amplitude
+are both controlled by $R$.
+
+\begin{prop}\label{quant316}
+For every $p>0$,
+\[
+        W-W_0\asymp L/R,\qquad Q_p(u)\sim A_p(u)\asymp 1/R(u^3).
+\]
+The condition $H_1/R\to0$ is equivalent to $W_0/W\to1$.
+In this case
+\[
+        W-W_0\sim L/(3CR),\qquad Q_p(u)\sim 1/(3C R(u^3)).
+\]
+\end{prop}
+
+\begin{proof}
+The argument proving surjectivity shows that $(W-W_0)/L$
+increases to infinity. Put $f(v)=(2v+1)/v^2$. Then
+\[
+         \frac{L(t)}{W(t)-W_0(t)}
+              = C\int_t^\infty f(W_0/W)\,d\lambda .
+\]
+Here $W_0/W$ is bounded away from zero and $f(1)=3$, giving
+the width assertions. For $z>p$ put $T=z^3$. As $z\to\infty$,
+$z-p\le W_z(T)-W(T)\lesssim z$ and $1\le W_z/W\lesssim1$ on
+$[T,\infty)$ by \eqref{sep} and $W_z'\le F'$. Thus
+\[
+ \frac1{A_p(z)}=\frac{L(T)}{W_z(T)-W(T)}
+               +C\int_T^\infty f(W_z/W)\,d\lambda\asymp R(T)
+\]
+since the first term is $O(H_1(T))$. When $H_1/R\to0$ discard
+the initial $\eps R(T)$ of the $\lambda$-mass. At all subsequent
+times $v$, \eqref{reciprocal} integrated from $T$ gives
+\[
+  \frac{L(v)}{W_z(v)-W(v)}\gtrsim\eps R(T),\qquad
+  \frac{W_z(v)-W(v)}{W(v)}\lesssim
+       \eps^{-1}\sup_{u\ge T} H_1(u)/R(u).
+\]
+Thus $f(W_z/W)\to3$ uniformly on the remainder. The discarded
+integral is at most $3\eps R(T)$. Now let $\eps\downarrow0$.
+For the quantile, Theorem~\ref{phase} gives the corresponding
+quantile of $\Theta$ as $(1+o(1))u$. Concavity of $A_p$ and
+$A_p(p)=0$ imply $A_p((1+o(1))u)\sim A_p(u)$.
+\end{proof}
+
+\subsection{Two tail regimes}
+
+For $L(t)\sim c_L t^{1/3}(\log t)^{-\beta}$, $\beta>1$, put
+$h_*=(6C)^{1/3}$. Then $W\sim h_* t^{1/3}$ and
+$R(t)\sim c_L(\log t)^{1-\beta}/(h_*^4(\beta-1))$.
+Indeed $a(\log t)\to1/3$ in \eqref{scaleclass} since the
+difference of the two log scales tends to zero and its derivative
+in logarithmic time is uniformly continuous. Here $H_1/R\to0$.
+Writing $B=A_p(\Theta)$, Proposition~\ref{quant316} gives
+\[
+ \log\big(-\log\PP(B>x\mid S)\big)
+      \sim \frac13\left(\frac{c_L x}{2h_*(\beta-1)}\right)^{1/(\beta-1)}.
+\]
+The inner logarithm alone requires finer information, as in
+\eqref{crittail}.
+
+For a power scale even the leading constant requires a different
+calculation. Suppose $a(\log t)\to\gamma\in(0,1/3)$ and put
+\[
+\begin{gathered}
+ b=(2C/\gamma)^{1/3},\qquad \alpha=3\gamma/2,\qquad
+ \delta=1-3\gamma,\qquad
+ \{\ell,h_+\}=\left\{\frac{2-\alpha\mp\sqrt{\alpha(\alpha+4)}}{2}\right\},\\
+ u_-=-\frac{(1-\ell)^2}{\ell(h_+-\ell)},\qquad
+ u_+=\frac{(h_+-1)^2}{h_+(h_+-\ell)},\qquad
+ K_\gamma=b^{1-\delta}\ell^{-\delta u_-}h_+^{-\delta u_+}.
+\end{gathered}
+\]
+Then
+\begin{equation}\label{amp316}
+ A_p(z)\sim K_\gamma z/L(z^3).
+\end{equation}
+In particular, if $L(t)\sim c_L t^\gamma$ then the hypothesis
+on $a$ follows as before and
+\[
+          \log\PP(B>x\mid S)\sim -(c_L x/K_\gamma)^{1/\delta}.
+\]
+
+To prove \eqref{amp316}, set $T=z^3$,
+$D_z(v)=(W_z(Tv)-W(Tv))/z$ and $b_z(v)=W(Tv)/z$.
+Then $D_z(t_0/T)=1-p/z$ and
+\[
+             D_z'=C\left(b_z^{-2}-(b_z+D_z)^{-2}\right).
+\]
+Extend $D_z$ constantly to zero. As $z\to\infty$, $b_z(v)\to
+b v^{1/3}$ for each $v>0$. The right side is bounded by
+$O(v^{-2/3})$ and uniformly Lipschitz in $D_z\ge1/2$.
+Dominated convergence and Gronwall's inequality give locally
+uniform convergence to $D$ with initial value 1 and the limiting
+coefficient $b v^{1/3}$. For $v\ge1$, by \eqref{reciprocal},
+\[
+ 0\le\frac{z}{L(T)A_p(z)}-\frac{L(Tv)}{L(T)D_z(v)}
+ \le \frac{3Cz}{L(T)}R(Tv)
+ \lesssim\int_v^\infty s^{\gamma+\eps-4/3}\,ds ,
+\]
+using $L(Ts)/L(T)\le s^{\gamma+\eps}$ for all large $T$ and
+$\gamma+\eps<1/3$. Since $L(Tv)/L(T)\to v^\gamma$ at fixed $v$,
+it remains to evaluate $\lim_{v\to\infty}D(v)/v^\gamma$.
+
+Set $r=v^{1/3}$ and $x=D(v)/(br)$. Then
+\[
+ r\frac{dx}{dr}=-\frac{x(x+\ell)(x+h_+)}{(1+x)^2},\qquad
+ \frac{(1+x)^2}{x(x+\ell)(x+h_+)}
+ =\frac{1/\delta}{x}+\frac{u_-}{x+\ell}+\frac{u_+}{x+h_+}.
+\]
+Here $0<\ell<1<h_+$ and the three residues sum to one. Thus
+$r x^{1/\delta}(x+\ell)^{u_-}(x+h_+)^{u_+}=1/b$ by the initial
+condition at zero. Sending $r$ to infinity gives $x\to0$ and the
+claimed constant. For example $C=1/18$, $\gamma=1/9$ give
+$K_\gamma=2^{-2/5}(3/4)^{1/15}$, whereas using $1/(3C R(z^3))$
+for $A_p(z)$ here would give the incorrect constant $4/3$.
+
+\subsection{The opposite tail}
+
+At the other end of the phase range a ratio of three widths is
+useful. It gives an asymmetry independent of the particular
+fluctuation scale.
+
+\begin{prop}\label{left316}
+There exists $\eta>0$ such that as $z\downarrow0$
+\[
+                     z^{-\eta}\lesssim -A_p(z)\lesssim z^{-1}.
+\]
+If $W_0/W_p\to s_*$, then
+\[
+       \lim_{z\downarrow0}\frac{\log(-A_p(z))}{\log(1/z)}
+                    =\frac{s_*(1+2s_*)}{2+s_*}.
+\]
+In particular the negative part of $A_p(\Theta)$ conditional on
+survival has some finite positive moment and some infinite
+positive moment. Its positive part has moments of every order.
+\end{prop}
+
+\begin{proof}
+For $0<z<p$ put
+\[
+    s=W_0/W_p,\quad r=W_z/W_p,\quad
+    b_z=\frac{W_z-W_0}{W_p-W_0}.
+\]
+By \eqref{sep} and Proposition~\ref{quant316}, $b_z$ increases
+from $z/p$ to one, since $W_p-W_z=O_z(L_p)$ and $R_p\to0$.
+Consequently
+\[
+ \log A_p'(z)=\int_{t_0}^\infty k(s,r)\,d\log b_z,\qquad
+ k(s,r)=\frac{2(1+r+r^2)s^2}{r(r+(1+r)s)} .
+\]
+Indeed the two densities being compared, after dividing by
+$C/W_p^3$, are $2(r^{-3}-1)$ and
+$(r^{-1}-1)/s^2+(r^{-2}-1)/s$. We have $0<c_0\le s\le r\le1$,
+and $k(s,r)\le k(r,r)\le2$. Along the diagonal
+\[
+                 k(s,s)=1+\frac{s(1+2s)}{2+s}>1 .
+\]
+When $b_z\le\eps$, $r-s\le\eps$. Hence for small fixed $\eps$
+we have $k\ge1+\eta$ on this part, uniformly, while the remainder
+has $\log b_z$-mass $\log(1/\eps)$. It follows that
+$z^{-1-\eta}\lesssim A_p'(z)\lesssim z^{-2}$. Integrating to $p$
+gives the two bounds. One explicit version, verified in Lean,
+uses $k(s,r)\ge1+c_0/4-10 b_z/c_0^2$. Indeed the denominator
+$r(r+(1+r)s)$ increases from its diagonal value by at most
+$5(r-s)$, while the numerator increases and $r-s\le b_z$.
+Thus the integrated error is at most $10/c_0^2$.
+
+If $s\to s_*$, any fixed initial time interval contributes a
+bounded amount to the integral, by \eqref{sep}. First taking
+$z\downarrow0$ and then $\eps\downarrow0$ shows that
+$\log A_p'(z)/\log(1/z)\to k(s_*,s_*)$. Integrating upper and
+lower powers differing from this exponent by arbitrarily small
+amounts gives the claimed limit. The moment assertions follow
+from \eqref{relative316} with $I'=(0,z]$, $I=(0,1]$ and the right tail of
+$\Theta$, using concavity on $z\ge p$.
+\end{proof}
+
+\subsection{Absolute continuity for a class of families}
+
+The doubling estimate alone does not imply absolute continuity.
+Here is a sufficient condition under which the phase law can be
+identified more closely. It includes both independent and fully
+correlated sibling steps.
+
+\begin{prop}\label{ac316}
+Assume the hypotheses of Theorem~\ref{phase}. Suppose
+$\xi_i=Y+Z_i$, where $Y$, $N$ and the i.i.d.\ sequence $(Z_i)$
+are independent, and each of $Y,Z_1$ has a log-concave density
+or is constant. Put $\psi(u)=\EE[1-(1-u)^N]$. Assume
+$t\mapsto\log\psi(e^t)$ is concave for $t<0$. Then for every
+$p>0$ the function
+\[
+                 x\longmapsto \PP(A_p(\Theta)>x\mid S)
+\]
+is log-concave on $\R$. The conditional phase law has a density
+bounded above and bounded away from zero on each compact
+subinterval of $(0,\infty)$.
+\end{prop}
+
+\begin{proof}
+At a finite horizon $n$, let $f_j(y,s)$ be the probability that
+from position $y$ at $j$ there is a descendant at $n$ at or below
+$s$, with the barrier imposed also at $j$ for $j>0$. The terminal
+indicator of $y\le\min(G(n),s)$ is jointly log-concave in $(y,s)$.
+For $j<n$ first average $f_{j+1}(y+z,s)$ over $Z_1=z$, then apply
+$\psi$ to the result, then translate $y$ by $Y$ and average over
+it. Finally impose the current barrier. This is exactly the
+recursion by conditioning on the common step and the family size.
+The two integrations preserve joint log-concavity by
+Pr\'ekopa's theorem \cite[Theorem 6]{Prekopa}, or by translation
+for a constant. The middle operation preserves it by the increasing
+concave composition rule, extending to zero and one by continuity.
+The barrier indicator is log-concave. Thus
+$f_0(0,m_p(n)-xL_p(n))$ is log-concave in $x$.
+By \eqref{commonfluct}, absence of atoms, and eventual emptiness
+on extinction, this converges pointwise to the asserted tail times
+$\PP(S)$. Pass to the limit in the defining inequality.
+
+The logarithm of the conditional tail is a finite strictly
+decreasing concave function. On compact intervals its slopes
+are bounded and bounded away from zero in absolute value by
+secants on disjoint intervals to the left and right. The density
+assertion follows first for $A_p(\Theta)$ and then for $\Theta$
+by the positive continuous derivative of $A_p$.
+\end{proof}
+
+For a simple test of the offspring condition put
+$a_k=\PP(N>k)$, $k\ge0$. It suffices that
+$(k+1)(1-a_{k+1}/a_k)$ be nondecreasing where $a_k>0$.
+Indeed $\psi(u)=u\sum_{k\ge0}a_k(1-u)^k$, so
+\[
+ \frac{u\psi'(u)}{\psi(u)}
+   =\frac{\sum_{k\ge0}(k+1)(a_k-a_{k+1})(1-u)^k}
+          {\sum_{k\ge0} a_k(1-u)^k}.
+\]
+This weighted mean of the displayed sequence is nonincreasing
+in $u$, as seen by cross multiplication and pairing the terms
+with indices $i<j$. It is the derivative with respect to
+$\log u$. This covers log-concave tails, in particular any
+family size supported on $\{0,d\}$ for fixed positive integer $d$.
+
+\section{Comparison with the two periodic fronts}\label{sec:periodic}
+
+We give one application to the family of \cite{fronts}.
+Only this section uses its results. Take any fixed member with
+positive decisive eigenvalue and use its precise formula as the
+reference wall $F$, with observations at all generations.
+Under \eqref{mom} the weighted tail there satisfies
+$L(x)=o(d_j(x)^2)$ in the notation of that paper, since
+$E_Q[X^2\one_{\{|X|>e^{x/3}\}}]=O(e^{-x/3})$.
+
+Recall the notation $x=\log t$, $z_0=x$, $z_i=\log z_{i-1}$ and
+$d_i=dz_i/dx$. For the fixed finite number $j$ of levels put
+$E_t=t^{1/3}d_j(x)$. The two centres are
+\[
+ m_\pm(t)=F(t)-h t^{1/3}(1+Y_\pm(x)),\qquad
+ Y_\pm=\sum_{i=1}^j D_i(1+U_i(z_i))+D_jp_j(z_j)v_\pm(z_j),
+ \qquad D_i=d_i\prod_{\ell<i}p_\ell(z_\ell).
+\]
+The functions come from the periodic equations in \cite{fronts}.
+Here $p_i$ is positive with mean one, $U_i$ has mean zero, and
+$v_-<0<v_+$, all periodic at their respective levels. They are
+$C^1$. Write $\langle\cdot\rangle$ for the periodic mean.
+In particular $m_--m_+\asymp E_t$.
+
+\begin{cor}\label{cor:periodic}
+For every fixed admissible parameter with positive decisive
+eigenvalue,
+\[
+       m_0(t)=m_-(t)+o(E_t),\qquad
+       m_z(t)=m_+(t)+o(E_t)\quad\text{for every }z>0 .
+\]
+For this parameter, almost surely on survival the population
+follows the positive branch in \cite[Theorem 1.4]{fronts}.
+\end{cor}
+
+\begin{proof}
+Survival has positive probability by \cite[Theorem 1.1]{fronts},
+so Theorem~\ref{iff} applies. The one-particle cost in
+\cite[Theorem 1.2]{fronts} at $y=F(n)$ and \eqref{cost} give
+\[
+ W_0(n)=-\log s(n,F(n))+O(1)=F(n)-m_-(n)+o(E_n).
+\]
+The derivative bounds extend this to real times. No $W_z$ for
+$z>0$ can have the same approximation. Otherwise \eqref{sep}
+and $h^3=6C$ give
+\[
+   \frac{d}{dx}\log(W_z-W_0)
+       =\tfrac13-Y_-(x)+o(d_j(x))+O(x^{-2}).
+\]
+We use the identity
+\[
+ \int^x Y_-(u)\,du
+        =\sum_{i=1}^j z_i(x)+\langle p_jv_-\rangle z_j(x)+O(1).
+\]
+Indeed for each term $D_i f(z_i)$ remove the factors $p_\ell$,
+$\ell<i$, in increasing order. In the variable $z_\ell$, the
+multiplier of $p_\ell$ after removing the earlier factors is
+\[
+      \frac{f(z_i)\prod_{\ell<k<i}p_k(z_k)}
+                          {z_\ell\cdots z_{i-1}} .
+\]
+It is $O(1/z_\ell)$ with derivative $O(1/z_\ell^2)$.
+Integration by parts with a bounded primitive of $p_\ell-1$ costs
+$O(1)$. After these removals integrate the periodic function in
+$z_i$. This proves the identity. Since $\log d_j=-\sum_{i=1}^j z_i$,
+\[
+   \log\frac{W_z-W_0}{E_t}
+       =-\langle p_jv_-\rangle z_j+o(z_j)\longrightarrow+\infty ,
+\]
+contradicting $W_z-W_0=o(E_t)$.
+
+Now Theorem~\ref{phase} and \cite[Theorem 1.4]{fronts} on their
+common event leave only $m_+(n)+o(E_n)$ for the minimum, since
+$\Theta>0$ on survival and $\log n=o(E_n)$. For any fixed $z>0$
+the conditional support assertion gives two realisations on this
+event with phases $0<z_1<z<z_2$. The corresponding centres
+$m_{z_i}$ both agree with $m_+$ up to $o(E_n)$, so the same holds
+for $m_z$ by order. Use the derivative bounds again to pass to real
+times.
+\end{proof}
+
+This last probability statement is for each deterministic parameter.
+The argument uses the almost sure random phase at that parameter.
+It does not give a common event for a parameter chosen after
+inspection of the entire tree.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{BG}
+J.~B\'erard and J.-B.~Gou\'er\'e,
+Survival probability of the branching random walk killed below
+a linear boundary, \arX{0911.3755v2}.
+
+\bibitem{BBS}
+J.~Berestycki, N.~Berestycki and J.~Schweinsberg,
+Critical branching Brownian motion with absorption: survival probability,
+\arX{1212.3821v2}.
+
+\bibitem{fronts}
+AxelHu, with Codex,
+\emph{Two fronts at a periodic critical barrier for branching random walk},
+Preprint 315 (2026).
+\href{https://github.com/AxelHu/math-research/tree/2ae2c310f2802b0916be017dc905689296ca041a/papers/barrier-fronts}{Paper and verification}.
+
+\bibitem{GHS}
+N.~Gantert, Y.~Hu and Z.~Shi, Asymptotics for the survival
+probability in a killed branching random walk, \arX{0811.0262}.
+
+\bibitem{J}
+B.~Jaffuel, The critical barrier for the survival of branching
+random walk with absorption, \emph{Ann. Inst. Henri Poincar\'e
+Probab. Stat.} \textbf{48} (2012), 989--1009.
+\href{https://doi.org/10.1214/11-AIHP453}{doi:10.1214/11-AIHP453}.
+
+\bibitem{MS}
+P.~Maillard and J.~Schweinsberg,
+Yaglom-type limit theorems for branching Brownian motion with
+absorption, \arX{2010.16133}.
+
+\bibitem{Prekopa}
+A.~Pr\'ekopa, On logarithmic concave measures and functions,
+\emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), 335--343.
+\href{https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf}{Article}.
+\end{thebibliography}
+\end{document}

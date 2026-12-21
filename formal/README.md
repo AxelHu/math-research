@@ -148,6 +148,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [312](../papers/interpolation-height/) | [`InterpolationHeight`](InterpolationHeight.lean) | [7 modules](InterpolationHeight/) | — | [305](../papers/phase-scales/) |
 | [313](../papers/klein-game/) | [`KleinGame`](KleinGame.lean) | [16 modules](KleinGame/) | — | — |
 | [315](../papers/barrier-fronts/) | [`BarrierFronts`](BarrierFronts.lean) | [16 modules](BarrierFronts/) | — | — |
+| [316](../papers/barrier-phase/) | [`BarrierPhase`](BarrierPhase.lean) | [27 modules](BarrierPhase/) | — | — |
 | [318](../papers/small-characteristic/) | [`SmallCharacteristic`](SmallCharacteristic.lean) | [19 modules](SmallCharacteristic/) | — | [309](../papers/high-degree/) |
 | [319](../papers/klein-correlations/) | [`KleinCorrelations`](KleinCorrelations.lean) | [22 modules](KleinCorrelations/) | — | [313](../papers/klein-game/) |
 | [321](../papers/cayley-game/) | [`CayleyGame`](CayleyGame.lean) | [43 modules](CayleyGame/) | — | [313](../papers/klein-game/), [319](../papers/klein-correlations/) |
