@@ -1,0 +1,3668 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,enumitem}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={A local Pollard inequality with a sharp mesh error},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\T}{\mathbb T}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-8mm}A local Pollard inequality with a sharp mesh error}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#323}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+Suppose that a function with values in $[0,1]$ has mean at least
+$a$ on every translate of a cube of side $h$ inside $[0,2]^d$.
+We integrate it at $x+y$ against two densities on the unit cube,
+bounded by one and of masses $p,q$. The least possible integral
+differs from the compact connected group bound by $O_d(h)$.
+In one dimension the loss is at most $4h/9$. Its order is sharp
+even at fixed interior parameters and reciprocal integer meshes.
+With no periodicity assumption, the sharp uniform first-order
+coefficient is $(51\sqrt{17}-107)/1024$. At reciprocal integer
+meshes it is $1/16$. We determine the limiting masses in both
+cases and show that the two inputs of an extremizing sequence
+approach the same indicator. More generally we compute the
+first-order term uniformly as a function of the fractional part
+of $1/h$. It has four explicit pieces. A separate optimization
+at each point gives a strictly larger answer on an open interval,
+where constraints between different points are necessary.
+The proof combines a finite descent,
+rigidity of a limiting character, estimates for the change of
+cell under real addition, and a separate analysis near each
+face of the compact group inequality.
+\end{abstract}
+
+\section{The local problem}
+
+Write $C=[0,1]^d$ and $2C=[0,2]^d$. Let $P,Q$ on $C$ and $T$ on
+$2C$ be measurable, with values in $[0,1]$. Put
+\[
+  p=\int_C P,\qquad q=\int_C Q,\qquad
+  J=\int_C\int_C P(x)Q(y)T(x+y)\,dy\,dx.
+\]
+The addition here is ordinary vector addition. For
+$0<h\le1$ and $0\le a\le1$ our hypothesis is
+\begin{equation}\label{eq:test}
+    \int_I T\ge ah^d\qquad
+    (I\subset 2C\text{ an axis-parallel cube of side }h).
+\end{equation}
+Only this one side length is tested. Define
+\begin{equation}\label{eq:cost}
+  F(p,q,a)=\max_{0\le z\le\min(p,q,a)}
+                      z(p+q+a-1-z).
+\end{equation}
+A subscript $V$ on $F$ will replace $1$ in this formula by $V$,
+with all three arguments in $[0,V]$.
+
+\begin{theorem}\label{thm:main}
+Let $z_*$ maximize \eqref{eq:cost}, and set
+$r=\max(a,1-a)^{1/d}$ and $L=1+2rh$. Under \eqref{eq:test},
+\begin{equation}\label{eq:boxmain}
+  J\ \ge\ F(p,q,a)-z_*
+      \big[L^d-1-a((L-h)^d-1)\big].
+\end{equation}
+For $d=1$ we have the stronger estimate
+\begin{equation}\label{eq:line}
+  J\ge F(p,q,a)-z_*(1-a)(2r+a)h
+      \ \ge\ F(p,q,a)-4h/9.
+\end{equation}
+For every $h,p,q,a$ there are inputs satisfying \eqref{eq:test}
+with $J$ arbitrarily close to $F(p,q,a)$, and there is exact
+attainment of that value for $h=1/N$, $N\in\N$, $N\ge1$.
+For these same meshes there are also inputs at the fixed values
+$p=q=5/8$, $a=1/4$ with
+\begin{equation}\label{eq:fixed}
+                    J=F(p,q,a)-h/16+O(h^2).
+\end{equation}
+\end{theorem}
+
+Thus the compact group value is the sharp limiting cost.
+The actual infimum at a fixed mesh can be strictly smaller.
+We give the more precise form of the lower bound in
+\cref{sec:descent}. The coefficient $4/9$ is an upper bound on
+the general loss. The following theorem gives the best uniform
+coefficient as the mesh tends to zero.
+
+\begin{theorem}\label{thm:optimal}
+In dimension one write $\mathfrak D(h)$ for the supremum of
+$(F(p,q,a)-J)/h$ over all three functions and all $a$ satisfying
+\eqref{eq:test}. Then
+\begin{equation}\label{eq:optimal}
+  \limsup_{h\downarrow0}\mathfrak D(h)
+     = C_*:=\frac{51\sqrt{17}-107}{1024},\qquad
+  \lim_{N\to\infty}\mathfrak D(1/N)=\frac1{16}.
+\end{equation}
+If the normalized loss tends to the indicated constant in
+either problem, then $(p,q,a)$ tends, respectively, to
+\begin{equation}\label{eq:mass}
+ \left(\frac{7+\sqrt{17}}{16},\frac{7+\sqrt{17}}{16},
+       \frac{\sqrt{17}-1}{8}\right)
+ \quad\text{or}\quad
+                  (5/8,5/8,1/4).
+\end{equation}
+In both cases there are measurable sets $E_h\subset[0,1]$ with
+$\|P-\one_{E_h}\|_1+\|Q-\one_{E_h}\|_1\to0$ along the sequence.
+\end{theorem}
+
+On the face $F(1-p,1-q,a)=0$ the two upper bounds for the
+normalized loss have uniform errors $O(h)$, with a quantitative
+common indicator estimate \eqref{eq:face-stability}.
+For the first coefficient one can use a target with period $h$.
+That construction has zero loss at reciprocal integer meshes.
+For the second coefficient the period must be adjusted in our
+examples by an amount of order $h^2$. We first give exact
+information for these two periodic families.
+
+Let $N$ be a positive integer, $0\le\theta\le1$, and
+$\ell=(N+\theta)^{-1}$. In dimension one require that $T$ be
+the restriction of an $\ell$-periodic function. The period need
+not be the least one. Write $\mathcal D(h,\ell)$ for the supremum
+of $(F-J)/h$ over these tests, the two inputs and $a$ subject to
+\eqref{eq:test}.
+
+\begin{theorem}\label{thm:profiles}
+Uniformly for $0\le\theta\le1$, as $N\to\infty$,
+\begin{align}
+  \mathcal D(\ell,\ell)&=C(\theta)+O(\ell),
+   & C(\theta)&=\begin{cases}
+     4\theta(1-\theta)^2/(9-8\theta),&\theta\le3/4,\\
+     (1-\theta)/4,&\theta\ge3/4,
+   \end{cases} \label{eq:true}\\
+  \mathcal D(1/N,\ell)&=S(\theta)+o(1),
+   & S(\theta)&=\begin{cases}
+     \theta/3-4\theta^2/9,&\theta\le3/5,\\
+     (1-\theta)^2/4,&\theta\ge3/5 .
+   \end{cases}\label{eq:short}
+\end{align}
+The maxima are
+\[
+ \max C=\frac{51\sqrt{17}-107}{1024}
+  \quad\text{at }\theta=\frac{27-3\sqrt{17}}{32},\qquad
+ \max S=\frac1{16}\quad\text{at }\theta=\frac38 .
+\]
+Requiring $T$ to be an arc indicator in its period gives the
+same two profiles, with error $O(1/N)$ in both. Indicator inputs
+suffice for the lower examples.
+\end{theorem}
+
+One issue in \eqref{eq:short} is that a test with many components
+per period can have a larger minimum on the excess piece of a
+window than a single arc of the same mass. We handle this by
+separating the affine parts of the cost from its strictly
+admissible part. In the latter part we use the stability theorem
+of Christ and Iliopoulou \cite[Theorem 1.6]{CI}.
+
+\paragraph{Background.}
+Pollard's truncated representation inequality \cite{Pol} and its
+compact connected abelian group form \cite[Theorem 1.1]{Tao}
+lead to \eqref{eq:cost}. More directly,
+\cite[Theorem 1.5]{CI} applied with the complementary test gives
+precisely $F$ on such groups with probability Haar measure.
+We recall the circle calculation below. The finite descent uses
+the translated intersection and union method of additive
+combinatorics, as in \cite[Section 2]{Tao}. It must keep both
+residual functions and allow shifts only within a prescribed
+box. A global convolution bound using just the mass of $1-T$
+on $2C$ can charge up to $2^d(1-a)+O_d(h)$ for that complement.
+The translated windows allow us to charge $1-a+O_d(h)$.
+
+The local question arose in passing from a reflected array to a
+constraint on three weak limits in the pinned distance problem
+\cite{reflect,rank}. We obtain both weak limit bounds and a
+simultaneous realization of each one in \cref{sec:weak}.
+In one dimension the qualitative bounds can also be deduced
+from the resonant profile representation of M\'etivier and
+Schochet \cite{MS} and the compact group inequality. Our proof
+by localization retains an explicit estimate at the single
+tested scale. We give sharper error estimates for fixed inputs
+and unions of a bounded number of intervals in \cref{sec:fixed}.
+
+\paragraph{The complete phase dependence.}
+The final part of the paper strengthens \eqref{eq:optimal}.
+By \cref{thm:complete}, the normalized supremum equals
+$\mathcal M(\{1/h\})+o(1)$, where \eqref{eq:complete} gives
+a continuous four-piece formula with minimum $(\sqrt2-1)/8$.
+The lower examples still use a single arc in each period.
+For the upper bound one must handle competing endpoint
+distributions, first locally and then using sums across the
+macroscopic interval. The latter step uses three inequalities,
+each involving only pairs of weakly converging functions.
+
+\section{A finite descent inside a box}\label{sec:descent}
+
+The proof applies on an arbitrary bounded measurable set $D$ in
+$\R^d$, of volume $V>0$. Suppose now that $P,Q$ are supported
+in $D$ and that $P$ is supported in a subset $C_0$ with
+\begin{equation}\label{eq:padding}
+     C_0+[-b_0,b_0]^d\subset D,\qquad
+     b_0=rh,\qquad r=\max(a,1-a)^{1/d}.
+\end{equation}
+Use \eqref{eq:test} on all of $\R^d$. Integrals without specified
+regions are over the whole space, and $J$ uses the two extended
+inputs. All functions remain between zero and one.
+
+Take a grid $\mathcal G$ of cubes of side $h$, translated by a
+uniform point of $[0,h)^d$. Define
+\begin{equation}\label{eq:budget}
+  A=\E\sum_{I\in\mathcal G}
+       (|I\cap D|-(1-a)h^d)_+ .
+\end{equation}
+For every $x$, the integral of $T$ over $x+D$ is at least $A$.
+Indeed, each full cube has missing mass at most $(1-a)h^d$,
+and the law of the grid is invariant under translation.
+In particular
+\begin{equation}\label{eq:row}
+         J\ge p(q+A-V).
+\end{equation}
+
+\begin{proposition}\label{prop:buffer}
+Under these assumptions $J\ge F_V(p,q,A)$.
+\end{proposition}
+
+The argument needs two ways to end a descent. If translated
+overlaps are small, we apply a local packing estimate to the two
+inputs. If they almost exhaust the first input, we use that same
+estimate with the complement of the second one. We give bounds on
+the size of the descent step in both cases.
+
+\begin{lemma}\label{lem:gap}
+On a cube $I$ of side $h$ take functions $P,Y$ between zero and
+one with masses $u,v$. Suppose both vanish off $D'$ in $I$.
+Write
+\[
+  Z=\iint_{I^2}P(x)Y(y)
+                \one_{\{\|x-y\|_\infty\le b_0\}}\,dx\,dy .
+\]
+For $k\ge h^d-b_0^d$,
+\[
+    \min(u,k)+\min(v,k)
+       \le \min(k,|I\cap D'|)+(2+2^{d/2})\sqrt Z .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\eta=\sqrt Z$. Divide each side of $I$ in half. On each
+new cube the squared integral of $\min(P,Y)$ is bounded by that
+cube's contribution to $Z$, since $b_0\ge h/2$. Thus
+$\int_I\min(P,Y)\le 2^{d/2}\eta$. This gives the bound with
+$|I\cap D'|$. It remains to get the bound with $k$.
+
+If one mass is at most $\eta$ this follows at once. Otherwise
+keep those points of each function's positive set for which the
+other function has mass at most $\eta$ in the closed sup-norm
+ball of radius $b_0$, restricted to $I$. At most $\eta$ mass is
+lost from each function, by integration, also when $\eta=0$.
+
+If some two retained points, one from each side, have distance
+at most $b_0$, put them together in a cube of side $b_0$ in
+$\overline I$. This can be done separately in every coordinate.
+The sum of the two masses in that cube is at most $2\eta$.
+On the rest of $I$ the sum is at most
+$h^d-b_0^d+2^{d/2}\eta$.
+
+In the remaining case the closures of the retained sets have
+distance $b'\ge b_0$. Choose a closest pair and a cube of
+side $b'$ in $\overline I$ containing it. Each interior point
+of the cube has distance strictly less than $b'$ to both points.
+Neither retained set meets the interior. The retained sets are
+disjoint, so their total mass is at most $h^d-(b')^d$.
+Adding back the lost masses proves the estimate.
+\end{proof}
+
+Write
+\[
+ H(t)=\int P(x)Q(x-t)\,dx,\qquad
+ M=\frac1{(2b_0)^d}\int_{[-b_0,b_0]^d}H(t)\,dt,\qquad w=V-q.
+\]
+For the rest of this section $c_d=(2+2^{d/2})6^{d/2}$ may be
+used if $C_0$ is contained in a unit cube and $h\le1$.
+More generally take a constant that also depends on the diameter
+of $C_0$ and an upper bound for $h$.
+
+\begin{lemma}\label{lem:ends}
+For $p,q>0$ we have
+\begin{align}
+   p+q&\le V-A+J(1/p+1/q)+c_d\sqrt M,\label{eq:sparse}\\
+   J&\ge pA-w\big(J/p+c_d\sqrt{p-M}\big).\label{eq:dense}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $u_I,v_I$ be the masses of $P,Q$ on a grid cube, and put
+$k_0=(1-a)h^d,\ k_1=ah^d$. Both numbers are at least
+$h^d-b_0^d$. For $Y=Q$ in \cref{lem:gap}, the sum of the $Z_I$
+is at most $(2b_0)^d M$. Only cubes meeting $C_0$ need an error
+term. When $C_0$ lies in a unit cube there are at most
+$(2+1/h)^d$ of these. Cauchy--Schwarz therefore bounds the sum
+of the errors by $c_d\sqrt M$. The contributions to $J$ with
+$x\in I$ or with $y\in I$ are at least $q(u_I-k_0)_+$ and
+$p(v_I-k_0)_+$, respectively, by \eqref{eq:test}.
+Applying \cref{lem:gap} with $D'=D$ and $k=k_0$, summing and
+averaging over grids gives \eqref{eq:sparse}.
+
+For the second estimate define $W=1-Q$ on the whole space, so
+that $\int_D W=w$. In each target grid cube multiply $T$ by
+a constant in $[0,1]$ to give it integral exactly $k_1$, obtaining
+$T_0\le T$. Take zero on a cube of zero mass. The integrals
+over translated cubes depend measurably on the translation, so
+this can be done jointly measurably. For every $x$ we still have
+\[
+                  \E\int_{x+D}T_0\ge A.
+\]
+Fix $y$ and translate the target grid back by $-y$. On a cube
+$I$ of this new grid write $w_I=\int_I W$. We have
+\begin{align*}
+ \int_I P(x)T_0(x+y)\,dx
+   &\le\min(u_I,k_1)\\
+   &\le (k_1-w_I)_++(2+2^{d/2})\sqrt{Z_I}\\
+   &\le p^{-1}\int_I Q(v)\int P(x)T(x+v)\,dx\,dv
+                                +(2+2^{d/2})\sqrt{Z_I}.
+\end{align*}
+Here the middle line uses \cref{lem:gap} with $Y=W$ and
+$D'=\R^d$. The last line uses the original target and the
+window $x+I$. In particular it holds even if $I$ crosses the
+boundary of $D$. Now $\sum_I Z_I\le(2b_0)^d(p-M)$.
+We conclude, uniformly in $y$ and the target grid, that
+\[
+    \int P(x)T_0(x+y)\,dx\le J/p+c_d\sqrt{p-M}.
+\]
+On $D$ write $Q=1-W$, integrate with $T_0$ and average the grid.
+This gives \eqref{eq:dense}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:buffer}]
+Suppose that for some $\delta>0$ and $0\le z\le\min(p,q,A)$,
+\begin{equation}\label{eq:bad}
+             J+\delta\le z(\sigma-z),\qquad \sigma=p+q+A-V.
+\end{equation}
+In particular $p,q,\sigma$ are positive. For $0\le\sigma\le p+q$,
+\[
+             (p+q)z(\sigma-z)\le pq\sigma .
+\]
+Both sides are affine in $\sigma$ and the two endpoint checks
+use $z^2\ge0$ and $(p-z)(q-z)\ge0$. By \eqref{eq:sparse}
+this implies $\delta\le Vc_d\sqrt M$.
+
+If $A\ge p+w$, the quadratic $z(p+A-w-z)$ is nondecreasing
+up to $p$, and \eqref{eq:row} precludes \eqref{eq:bad}.
+For $z\le A\le p+w$ we have
+\[
+              (p+w)z(p+A-w-z)\le p^2 A.
+\]
+Indeed the difference of right and left sides is affine in $A$
+and takes the values $zw^2$ and $(p+w)(p-z)^2$ at the endpoints.
+Using \eqref{eq:dense} yields $\delta\le V c_d\sqrt{p-M}$.
+Consequently
+\begin{equation}\label{eq:step}
+              \min(M,p-M)\ge(\delta/(V c_d))^2.
+\end{equation}
+
+Translations are continuous in $L^1$, hence $H$ is continuous.
+The shift box is connected, so there is a $t$ in it with
+$H(t)=M$. For this shift define
+\[
+ \begin{array}{ll}
+ U(x)=P(x)Q(x-t), & U'(x)=P(x)(1-Q(x-t)),\\
+ B(y)=Q(y)+(1-Q(y))P(y+t), & B'(y)=Q(y)(1-P(y+t)).
+ \end{array}
+\]
+By \eqref{eq:padding} the pairs $(U,B)$ and $(U',B')$ belong to
+the original class, with the same $C_0,D$. Their masses are
+$(M,p+q-M)$ and $(p-M,q-M)$. With the same target,
+\begin{equation}\label{eq:split}
+                 J(P,Q)=J(U,B)+J(U',B').
+\end{equation}
+To check the identity, expand $B$. The term using
+$(1-Q(y))P(y+t)$ becomes $J(U',Q(\cdot)P(\cdot+t))$
+under $(x,y)\mapsto(y+t,x-t)$, which preserves $x+y$.
+
+If $M\ge z$, the first pair satisfies \eqref{eq:bad} with the
+same $z,\delta$. If $M<z$, its cost is at least $M(\sigma-M)$
+by \eqref{eq:row}. Subtracting this from $z(\sigma-z)$ leaves
+\[
+               (z-M)\big(\sigma-2M-(z-M)\big).
+\]
+Thus the second pair satisfies \eqref{eq:bad} with $z-M$ and
+the same $\delta$. Either step reduces the first mass by at
+least the fixed positive quantity in \eqref{eq:step}.
+Iteration contradicts nonnegativity in finitely many steps.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in \cref{thm:main}]
+Extend $T$ by one off $2C$. Every cube of side $h$ still passes
+the test, since its intersection with $2C$ is contained in an
+allowed cube. Extend both inputs by zero. Use $C_0=C$,
+$D=[-b_0,1+b_0]^d$ and $V=L^d$.
+
+The expected contribution to \eqref{eq:budget} of cubes entirely
+in $D$ is $a(L-h)^d$. More precisely, for independent uniform
+variables $U_i$ on $[0,1]$,
+\begin{equation}\label{eq:fringe}
+ A=\sum_{j=0}^d\binom dj(L-h)^{d-j}(2h)^j
+               \E\big(U_1\cdots U_j-(1-a)\big)_+,
+\end{equation}
+where the empty product is one. In one coordinate the expected
+number of complete intervals is $(L-h)/h$, and each of the two
+end pieces has uniform relative length. Linearity of expectation
+uses one piece per coordinate and does not require independence
+of the two ends. Different axes have independent offsets.
+
+As $L-h\ge1$, we have $A\ge a$. The original $z_*$ is feasible
+for $F_V(p,q,A)$, giving \eqref{eq:boxmain}. In one dimension
+$A=a(L-h)+a^2 h$. This gives the first part of \eqref{eq:line}.
+Using $z_*\le a$, the loss divided by $h$ is at most
+$a(1-a)(2-a)$ on $[0,1/2]$ and $3a^2(1-a)$ on $[1/2,1]$.
+Their maxima are $2/(3\sqrt3)$ and $4/9$.
+\end{proof}
+
+\begin{remark}\label{rem:trim}
+For a version with the original domain, restrict $P$ to
+$[h,1-h]^d$, interpreted as empty when $h>1/2$. With $D=C$ we
+may use $b_0=h$, and just the complete grid cubes give
+$A\ge a(1-h)^d$. In dimension one this yields
+\[
+              J\ge F\big((p-2h)_+,q,a(1-h)\big).
+\]
+In particular, suppose $0<h\le\eta$, $a\ge 3\eta/2$,
+$p\ge\eta/2+2h$, $q\ge2\eta$, and
+$p+q+a\ge1+5\eta/2+2h$. The choice $z=\eta/2$ gives
+$J\ge\eta^2/2$, strictly if $a<1$.
+Here $a(1-h)\ge a-h\ge\eta/2$. This estimate is useful when
+the masses determining the cost can be of order $h$.
+\end{remark}
+
+\section{Circle costs and the incomplete period}\label{sec:fold}
+
+For later use, let $v=q+a-1$. The same cost has the expression
+\begin{equation}\label{eq:dual}
+     F(p,q,a)=\max_{v_+\le z\le\min(q,a)} z(p+v-z).
+\end{equation}
+If $p\ge v$, the optimum in \eqref{eq:cost} may be taken in
+the displayed interval and the new optimum does not exceed $p$.
+If $p<v$, the two optima $p$ and $v$ both give $pv$.
+In particular $F$ is separately convex, nondecreasing and
+$1$-Lipschitz in each argument. Its first partial derivative is
+\begin{equation}\label{eq:derivative}
+ F_1(p,q,a)=\max\big((q+a-1)_+,
+                   \min(q,a,(p+q+a-1)/2)\big).
+\end{equation}
+We use the continuous one-sided values on faces. This follows
+by differentiating the three pieces at the unique maximizing
+point of \eqref{eq:dual}. All partial derivatives are
+$1$-Lipschitz for the $\ell^1$ metric.
+
+On $\T=\R/\mathbb Z$ use normalized Lebesgue measure and write
+$J_{\T}(f,g,H)=\int f(u)g(v)H(u+v)\,du\,dv$.
+For three densities between zero and one, with masses $p,q,a$,
+\begin{equation}\label{eq:circle}
+                       J_{\T}(f,g,H)\ge F(p,q,a).
+\end{equation}
+This follows from \cite[Theorem 1.5]{CI} applied to $f,g,1-H$.
+It also follows from \eqref{eq:line} by repeating all three
+functions with period $1/j$ and letting $j\to\infty$.
+For arcs of lengths $p,q$ centered at zero, the circular
+convolution at distance $u\in[0,1/2]$ from zero is
+\[
+      \max\big((p+q-1)_+,\min(p,q,(p+q)/2-u)\big).
+\]
+For $p+q\le1$ this is the intersection length. For $p+q>1$ use
+the two complementary arcs and add $p+q-1$. Integrating on the
+arc of length $a$ centered at $1/2$ gives $F(p,q,a)$, since the
+derivative in $a$ is the third-variable version of
+\eqref{eq:derivative} and the value at zero is zero. Translations
+allow the input centers to be arbitrary and the target center
+to be opposite their sum.
+
+At $h=1/N$ take the three arc functions with phase $Nx$ in the
+first coordinate, and likewise for $y$ and $x+y$. This realizes
+$F$ and proves the attainment claim in \cref{thm:main}.
+For arbitrary fixed $h$ use period $1/j$ and target arc length
+$\min(1,a+1/(jh))$. Each window contains $\lfloor jh\rfloor$
+periods. More precisely, deleting the excess piece from a
+window loses at most $1/j$ of target mass compared to its
+mean times $h$. This verifies the window condition and gives
+the approximation claim by continuity as $j\to\infty$.
+
+\subsection{An exact formula at fixed input masses}
+
+Work in dimension one. For $\ell=1/(N+\theta)$ put
+\[
+ L_0=N\ell=1-\theta\ell,\qquad E=[0,\theta)\subset\T,\qquad
+               g_\theta(u)=\min(u,\theta)-\theta u .
+\]
+The image of Lebesgue measure on $[0,1]$ under $x\mapsto x/\ell$
+modulo one has density $L_0+\ell\one_E$.
+Assume that $T(x)=H(x/\ell)$ with $H$ of mean $\alpha$ on the
+circle. Denote the phase densities of $P,Q$ by $f,g$.
+They have masses $p,q$ and are bounded by $L_0+\ell\one_E$.
+The cost is exactly $J_\T(f,g,H)$.
+
+\begin{proposition}\label{prop:fold}
+At fixed $p,q,\alpha,\ell$ the minimum over both inputs and
+$H$ is
+\begin{equation}\label{eq:four}
+ \mathcal J=L_0^2F(b,c,\alpha)
+    +\ell L_0\big(F(x,c,\alpha)+F(b,y,\alpha)\big)
+    +\ell^2 F(x,y,\alpha),
+\end{equation}
+where $b,c$ are the unique solutions of
+\[
+   p=b+\ell g_\theta(b),\qquad q=c+\ell g_\theta(c),
+   \qquad x=\min(b,\theta),\quad y=\min(c,\theta).
+\]
+It is achieved with $H$ an arc indicator.
+\end{proposition}
+
+\begin{proof}
+Write $f=L_0 f_0+\ell f_1$ with
+$f_0=\min(f/L_0,1)$ and $f_1=(f-L_0)_+/\ell$.
+Then $0\le f_1\le f_0\le1$ and $f_1$ vanishes off $E$.
+Use the same decomposition for $g$. Let the four masses be
+$b,x$ and $c,y$, so $x\le\min(b,\theta)$ and $y\le\min(c,\theta)$
+at this point. The four terms in \eqref{eq:four} give a lower
+bound by \eqref{eq:circle}. Increase $x$ at fixed
+$p=L_0 b+\ell x$, until $x=\min(b,\theta)$. For fixed $v$ the
+derivative of $L_0 F(b,v,\alpha)+\ell F(x,v,\alpha)$ along this
+motion is $\ell(F_1(x,v,\alpha)-F_1(b,v,\alpha))\le0$.
+Do the same for $y$. This proves the lower bound with the stated
+parameters. Each mass equation is strictly increasing in its
+unknown.
+
+Use input arc indicators on the phase circle centered at
+$\theta/2$, of lengths $b,c$. They intersect $E$ in concentric
+arcs of lengths $x,y$. With $H$ the arc of length $\alpha$
+opposite the sum of the input centers, all four terms attain
+equality.
+\end{proof}
+
+\subsection{The first variation}
+
+For $v,c,\alpha\in[0,1]$ put
+\[
+ G_\theta(v;c,\alpha)=g_\theta(v)F_1(v,c,\alpha)
+       +\theta F(v,c,\alpha)-F(\min(v,\theta),c,\alpha).
+\]
+Set $D_\theta=G_\theta(b;c,\alpha)+G_\theta(c;b,\alpha)$,
+suppressing its three arguments. Expansion of \eqref{eq:four}
+gives
+\begin{equation}\label{eq:first}
+                 F(p,q,\alpha)-\mathcal J
+                       =\ell D_\theta+O(\ell^2).
+\end{equation}
+The error is absolute by the derivative bounds above.
+Differentiating $G_\theta$ in $v$ away from finitely many
+breakpoints cancels all terms except $g_\theta(v)F_{11}(v,c,\alpha)$.
+The value at $v=0$ is zero, and hence
+\begin{equation}\label{eq:g}
+    G_\theta(v;c,\alpha)=\frac12
+           \int_{|c+\alpha-1|}^{\min(v,1-|c-\alpha|)}
+                  g_\theta(u)\,du .
+\end{equation}
+An interval with upper endpoint below the lower one means zero.
+
+At $h=\ell$ we can use $a=\alpha$.
+For $h=1/N$ and a single target arc of length $\alpha$, the
+largest allowed $a$ is
+\[
+               a=\frac{\alpha+(\alpha+\theta h-1)_+}{1+\theta h}.
+\]
+The excess piece of the window has phase length $\theta h$, and
+all starting phases occur. When $\alpha+\theta h\le1$ we get
+$a=\alpha(1-\theta\ell)$ and
+\begin{equation}\label{eq:shortvar}
+ F(p,q,a)-\mathcal J
+       =\ell\big[D_\theta-\theta\alpha F_3(b,c,\alpha)\big]
+                +O(\ell^2).
+\end{equation}
+If $\alpha+\theta h>1$, then $a\le\alpha$ and both integration
+intervals in \eqref{eq:g} have length at most $2(1-\alpha)$.
+The possible positive loss is only $O(h^2)$ in that case.
+
+\section{Optimization of the first variation}\label{sec:opt}
+
+Put $t=(b+c+\alpha-1)/2$, $z=\max(0,\min(t,b,c,\alpha))$ and
+\[
+ v=\min(b,1-|c-\alpha|),\qquad w=\min(c,1-|b-\alpha|).
+\]
+On $[z,1]$ define
+\[
+             H_z(v)=\frac12\int_{|v-2z|}^v g_\theta(u)\,du .
+\]
+
+\begin{lemma}\label{lem:reduce}
+We have $v,w\ge z$, $v+w\le 1+z$ and
+\begin{equation}\label{eq:reduce}
+ D_\theta=H_z(v)+H_z(w),\qquad
+             \alpha F_3(b,c,\alpha)=z(1+2z-v-w).
+\end{equation}
+Moreover $H_z$ is concave and $H_z(v)+\theta zv$ is nondecreasing.
+\end{lemma}
+
+\begin{proof}
+For $t\le0$ the identities are immediate. For $t>0$ put
+$d_b=2(t-b)_+$ and define $d_c,d_\alpha$ likewise.
+At most one of the three is positive, since $2t$ is bounded by
+each pair sum. Direct substitution gives
+\[
+ 2(t-z)=d_b+d_c+d_\alpha,\qquad
+ v=b-d_c-d_\alpha,\qquad w=c-d_b-d_\alpha,\qquad
+ F_3=z+d_\alpha.
+\]
+Thus $v-2z=1-c-\alpha+d_b$. For $d_b=0$ its absolute value
+is the lower endpoint in \eqref{eq:g}. When $d_b>0$ we have
+$v=b=z$ and the two integrals in question vanish. Apply the same
+calculation to $w$. The lower bounds on $v,w$ follow from their
+definitions, and $1+2z-v-w=\alpha+d_\alpha\ge z$. If $d_\alpha>0$
+then $z=\alpha$. This proves \eqref{eq:reduce}.
+
+Writing $g=g_\theta$, we have
+\[
+  2H_z'(v)=g(v)-\operatorname{sgn}(v-2z)g(|v-2z|),\qquad
+  2H_z''(v)=g'(v)-g'(|v-2z|)\le0
+\]
+where the second identity is almost everywhere. Indeed
+$|v-2z|\le v$, $g$ is concave and $H_z'$ is continuous and
+piecewise linear since $g(0)=0$. For $v\le2z$ the first derivative
+is nonnegative. For $v\ge2z$ the bound $g'\ge-\theta$ gives
+$H_z'\ge-\theta z$.
+\end{proof}
+
+\subsection{The period equals the window}
+
+At fixed $z,v+w$ we may bound $D_\theta$ by setting $v=w$.
+This leaves $z\le v\le (1+z)/2$ and the integral
+$\int_{|v-2z|}^v g_\theta$. For fixed $v\le2/3$ we can bound
+it by $\int_0^{2/3}g_\theta$. For $v\ge2/3$ its lower endpoint
+is smallest at $z=2v-1$. This choice is attained with $b=c=v$
+and $\alpha=z$, including $v=2/3$. With $x=1-v$, the maximum is
+therefore
+\[
+             \max_{0\le x\le1/3} I(x),\qquad
+             I(x)=\int_{1-3x}^{1-x}g_\theta(u)\,du .
+\]
+The derivative $3g_\theta(1-3x)-g_\theta(1-x)$ equals
+$8\theta x$ up to $x=(1-\theta)/3$. After that point
+$I''\le-8(1-\theta)$ almost everywhere.
+The maximum occurs at $x=3(1-\theta)/(9-8\theta)$ when
+$\theta\le3/4$, with the peak of $g_\theta$ between the
+endpoints, and at $x=1/4$ when $\theta\ge3/4$.
+For $\theta=0,1$ the integrand vanishes throughout.
+Integrating these linear pieces gives $C(\theta)$
+in \eqref{eq:true}. On the first branch its derivative is
+\[
+      \frac{4(1-\theta)(9-27\theta+16\theta^2)}{(9-8\theta)^2}.
+\]
+The unique global maximum follows as stated in
+\cref{thm:profiles}. This proves \eqref{eq:true} for all periodic
+targets. At the maximizing $\theta$ one can also fix both
+physical input masses at $1-(9-\sqrt{17})/16$.
+Solving the mass equations in \cref{prop:fold} perturbs the two
+input arc lengths by $O(\ell)$ and preserves the limiting loss
+coefficient.
+
+\subsection{A shortened period and a single arc}
+
+By \cref{lem:reduce} the maximum in \eqref{eq:shortvar} is
+bounded by taking $v=w=(1+z)/2$, which again is attained by
+$b=c=v$, $\alpha=z$. For $0\le z\le1$ put
+\[
+ V_z=(1+z)/2,\qquad s_z=(1-3z)/2,\qquad
+ S_\theta(z)=\int_{|s_z|}^{V_z}g_\theta(u)\,du-\theta z^2.
+\]
+We will also use the identity
+\begin{equation}\label{eq:shortflat}
+               S_\theta(z)=\theta z-2F(\theta,V_z,z).
+\end{equation}
+It follows from the expression for $G_\theta$ at $b=c=V_z$,
+$\alpha=z$. If $\theta>V_z$, use the fact that
+$F(u,V_z,z)$ has constant slope $z$ for $u\ge V_z$.
+
+Writing $g=g_\theta$ as before gives
+\[
+ S_\theta'(z)=\tfrac12g(V_z)
+       +\tfrac32\operatorname{sgn}(s_z)g(|s_z|)-2\theta z,\qquad
+ 4S_\theta''(z)=(g'(V_z)+\theta)-9(g'(|s_z|)+\theta)\le0
+\]
+almost everywhere, since $g'+\theta$ is a left interval
+indicator and $|s_z|\le V_z$. The first derivative is continuous.
+For $\theta\le3/5$ its zero occurs at $z=(3-2\theta)/9$,
+where $s_z=\theta/3\le\theta\le V_z$. For $\theta\ge3/5$ use
+$z=(1-\theta)/2$, where $0\le s_z\le V_z\le\theta$.
+Substitution gives $S(\theta)$ in \eqref{eq:short}.
+The maximizing choices satisfy $z+\theta h\le1$ for all
+$N\ge1$, so the examples indeed use \eqref{eq:shortvar}.
+The first quadratic attains $1/16$ at $\theta=3/8$, and the
+second is bounded by $1/25$. The errors are uniform because
+\eqref{eq:first} and \eqref{eq:shortvar} have absolute remainder
+bounds and $\ell/h=1-\theta\ell$ here.
+
+For the fixed parameters in \eqref{eq:fixed} take $\theta=3/8$
+and use the arcs of \cref{prop:fold} with
+\[
+              b=c=5/8-9h/64,\qquad \alpha=1/4+3h/32 .
+\]
+They give $p=q=5/8$ and $a=1/4$ exactly. In \eqref{eq:four}
+the three distinct circle costs are $(1/4-3h/32)^2$,
+$(1/8-3h/128)^2$ and $(3h/64)^2$, respectively.
+All three vertices are feasible for $0<h\le1$. This gives
+\[
+ (1+3h/8)^2(F-J)
+   =h/16+3h^2/256-9h^3/8192-9h^4/4096 .
+\]
+The same example on the first coordinate works in every
+dimension. This completes the proof of \cref{thm:main} and the
+single-arc case of \cref{thm:profiles}.
+
+\section{Measurable targets and the excess piece}\label{sec:target}
+
+We first give the compactness step used for the upper bound
+in \eqref{eq:short}. The limiting target will retain a pointwise lower bound from
+the small excess piece of the sliding window.
+
+Consider a sequence $\ell\to0$ with $h\to0$ and positive loss.
+Use $N_0=\lfloor1/\ell\rfloor$, $\theta=\{1/\ell\}$ and
+$L_0=N_0\ell$ in the decomposition of \cref{prop:fold}.
+Here $\theta$ need not equal the excess of the test window
+in units of the period. We can use the actual minimum window
+mean as $a$, so $a\le\alpha$. Pass to subsequences on which
+$\theta,b,c,\alpha$ converge and $f_0,g_0,H$ have weak star
+limits $f_*,g_*,H_*$. In limit expressions the same letters
+denote limiting scalar parameters. Put
+\[
+ B_0=F(b,c,\alpha),\qquad
+       (\lambda,\mu,\nu)=\nabla F(b,c,\alpha),
+\]
+\[
+ U(s)=\int g_*(v)H_*(s+v)\,dv,\quad
+ V(s)=\int f_*(v)H_*(s+v)\,dv .
+\]
+For $0\le\tau\le1$ write $E_\tau=[0,\tau)$ and
+\begin{equation}\label{eq:phi}
+ \Phi_\tau(f_*,g_*,H_*)=
+   \int_{E_\tau}\big((\lambda-U)_++(\mu-V)_+\big)
+                  +\tau(2B_0-b\lambda-c\mu).
+\end{equation}
+These conventions also define $\Phi_\tau$ for any triple of
+circle densities of the stated masses. In particular
+\begin{equation}\label{eq:phibound}
+ \Phi_\tau\le D_\tau,\qquad
+ \Phi_1\le0,\qquad
+ \Phi_\tau-\tau\alpha\nu\le S(\tau).
+\end{equation}
+Indeed \eqref{eq:circle} and convexity give
+\begin{align*}
+ \int_{E_\tau}(\lambda-U)_+
+ &\le\max_{0\le x\le\tau}\{\lambda x-F(x,c,\alpha)\}\\
+ &=\lambda\min(\tau,b)-F(\min(\tau,b),c,\alpha).
+\end{align*}
+Use the indicator of $E_\tau\cap\{U<\lambda\}$ as input to get
+the first line. The analogous bound for $V$ gives the first
+inequality in \eqref{eq:phibound}, and the other two follow
+from \cref{sec:opt}.
+
+\begin{lemma}\label{lem:limit}
+Suppose along the sequence that $a\le\alpha-\ell e_\ell$,
+where $e_\ell\ge0$ tends to a finite $e$.
+For a subsequence attaining the upper limit, either that upper
+limit is nonpositive or
+\begin{equation}\label{eq:lin}
+       \limsup\frac{F(p,q,a)-J}{\ell}
+              \le \Phi_\theta(f_*,g_*,H_*)-e\nu .
+\end{equation}
+In the second alternative, if
+$0<t=(b+c+\alpha-1)/2<\min(b,c,\alpha)$ then $H_*$ is the
+indicator of a nontrivial arc pulled back by a nonzero integer
+frequency.
+\end{lemma}
+
+\begin{proof}
+At the finite parameters, positive loss and $p=b+O(\ell)$,
+$q=c+O(\ell)$ imply
+\[
+           0\le J_\T(f_0,g_0,H)-F(b,c,\alpha)=O(\ell),
+\]
+because $J\ge L_0^2 J_\T(f_0,g_0,H)$.
+First increase $a$ to $\alpha-\ell e_\ell$. In the expansion
+of $F(p,q,a)$ use $p-b=\ell(x-\theta b)$ and
+$q-c=\ell(y-\theta c)$, where $x,y$ are the masses of
+$f_1,g_1$. In the cost retain the sign of the nonnegative
+main term error and use $0\le f_1,g_1\le\one_{E_\theta}$ on the
+two cross terms. This gives \eqref{eq:lin} with the integral in
+\eqref{eq:phi} replaced, for now, by its upper limit for the
+two convolutions $U_\ell,V_\ell$ formed from $f_0,g_0,H$.
+The moving integration arc can be replaced by the limiting one,
+since the integrands are bounded.
+
+If $t\le0$ all terms on the right vanish. If $t>0$ and the
+minimum $z$ of $t,b,c,\alpha$ equals $\alpha$, then
+$\lambda=\mu=\alpha$ and $U_\ell,V_\ell\le\alpha+o(1)$.
+For $z=b$ we have $\lambda=c+\alpha-1$,
+$\mu=b$, $U_\ell\ge\lambda-o(1)$ and $V_\ell\le b+o(1)$.
+The case $z=c$ follows by exchange. Thus in all these cases
+the positive parts reduce to linear expressions up to $o(1)$.
+The integral of a convolution on the fixed arc passes to the
+weak star limits by approximating the kernel
+$\one_{E_\theta}(s-v)$ in $L^1(\T^2)$ by sums of rectangle
+indicators.
+
+In the remaining case $0<t<\min(b,c,\alpha)$ the triangle
+margins and the margin from total length two of the triple
+$b,c,1-\alpha$ are $2t,2(b-t),2(c-t),2(\alpha-t)$ in some order.
+They are positive, and all three lengths are in $(0,1)$.
+Thus \cite[Theorem 1.6]{CI} applies with a fixed admissibility
+parameter along this subsequence. The deficit there for
+$f_0,g_0,1-H$ is exactly the displayed $O(\ell)$ error.
+The three functions are within $o(1)$ in $L^1$ of arc indicators
+pulled back by a common nonzero integer frequency $k_\ell$.
+For bounded $k_\ell$ take it fixed and let the arc centers and
+lengths converge along a further subsequence. This gives strong
+$L^1$ convergence and proves the assertion about $H_*$.
+
+If $|k_\ell|\to\infty$ the two convolutions differ uniformly by
+$o(1)$ from bounded functions of period $1/|k_\ell|$. The same
+holds for their positive part expressions. Their integrals on
+$E_\theta$ are therefore $\theta$ times the full integrals up
+to $o(1)$. The bound $\Phi_1\le0$ at finite parameters then
+gives an upper limit at most $-e\nu\le0$.
+\end{proof}
+
+The following estimate for a lower constraint on
+the limiting target will be useful. In its statement we keep
+the conclusion about $H_*$ in the strict case of \cref{lem:limit}.
+
+\begin{lemma}\label{lem:floor}
+If $H_*\ge\beta\ge0$, then
+\begin{equation}\label{eq:floor}
+       \Phi_\tau-\tau(\alpha-\beta)\nu\le S(\tau).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $t\le0$ the inequality follows immediately.
+In \eqref{eq:floor} the case $\beta=0$ follows from
+\eqref{eq:phibound}, so take $\beta>0$. This excludes the
+strict case. For $z=b$ the left side becomes
+$\tau\beta b-J_\T(\one_{E_\tau},f_*,H_*)\le0$,
+and similarly for $z=c$. For $z=\alpha$ put $\gamma=\alpha-\beta$.
+The left side becomes
+\begin{align*}
+ \tau\gamma-J_\T(\one_{E_\tau},f_*,H_*-\beta)
+           -J_\T(\one_{E_\tau},g_*,H_*-\beta)
+ &\le\tau\gamma-2F(\tau,(1+\gamma)/2,\gamma)\\
+ &=S_\tau(\gamma)\le S(\tau).
+\end{align*}
+Here we used separate convexity, $b+c\ge 1+\alpha\ge1+\gamma$,
+monotonicity and \eqref{eq:shortflat}.
+
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:profiles}]
+For \eqref{eq:short}, if $\theta>0$ let $\beta_\ell$ be the
+least mean of $H$ on an arc of length $\theta h$.
+Then $a=\alpha-\theta\ell(\alpha-\beta_\ell)$.
+For $\theta=0$ there is zero loss at the supremum.
+Along any subsequence we may take further limits of all the
+parameters, including $\beta_\ell\to\beta$.
+The limiting target satisfies $H_*\ge\beta$, by filling each
+fixed arc with intervals of length $\theta h$, passing to the
+weak star limit and differentiating. Apply \cref{lem:limit}
+with $e=\theta(\alpha-\beta)$ and then \eqref{eq:floor}.
+Since $\ell/h\to1$ uniformly and $S$ is continuous, this proves
+the uniform upper bound. The same argument applies to sequences
+with varying $\theta$, including limits zero and one.
+The lower bound was obtained with the single arcs above.
+\end{proof}
+
+\section{Sharp local bounds for weak limits}\label{sec:weak}
+
+\begin{theorem}\label{thm:weak}
+Let $P_n,Q_n,T_n$ be measurable functions on $\R^d$ with values
+in $[0,1]$, converging locally weak star in $L^\infty$ to
+$P,Q,T$, respectively. Every local weak star subsequential limit
+$U$ of $P_n(x)Q_n(y)T_n(x+y)$ satisfies, almost everywhere,
+\begin{equation}\label{eq:weak}
+ \begin{split}
+ F(P(x),Q(y),T(x+y))&\le U(x,y)\\
+ &\le P(x)Q(y)-F(P(x),Q(y),1-T(x+y)).
+ \end{split}
+\end{equation}
+For any prescribed $P,Q,T$ with values in $[0,1]$ there is one
+sequence of indicators giving the lower endpoint almost
+everywhere. A second such sequence gives the upper endpoint.
+\end{theorem}
+
+\begin{proof}
+Restrict to the convergent subsequence. Choose a Lebesgue point
+$(x,y)$ of $U$ for which $x,y,x+y$ are Lebesgue points of
+$P,Q,T$, respectively. This holds almost everywhere by Fubini.
+Use cubes $I,J$ of side $r_0$ centered at $x,y$. At fixed
+$r_0>0$ and fixed $0<h<1$, convergence of the integrals of
+$T_n$ to those of $T$ is uniform over all cubes of side $hr_0$
+in $I+J$. Their indicators form a compact set in $L^1$.
+The means of $T$ on those cubes differ from $T(x+y)$ by at most
+\[
+           (hr_0)^{-d}\int_{I+J}|T(z)-T(x+y)|\,dz
+                    =h^{-d}o_{r_0\to0}(1).
+\]
+Apply \cref{thm:main} after translation and dilation of
+$I\times J$, using the minimum tested mean of $T_n$.
+First let $n\to\infty$, then $r_0\to0$, then $h\to0$.
+This gives the lower bound. The products $P_n(x)Q_n(y)$
+converge weak star to $P(x)Q(y)$ by testing first against
+rectangle indicators. Apply the lower bound with $1-T_n$
+to obtain the upper bound.
+
+Let $I_b$ denote nested circular arcs centered at zero of
+length $b$, with $I_0=\varnothing$, $I_1=\T$. Define
+\[
+  P_n(x)=\one_{I_{P(x)}}(nx_1),\qquad
+  Q_n(y)=\one_{I_{Q(y)}}(ny_1),\qquad
+  T_n(z)=\one_{I_{T(z)}}(nz_1-1/2).
+\]
+For finite-valued widths split the test functions according to
+the level sets of the widths. On each piece the fast variables
+give a fixed bounded periodic function of $(nx_1,ny_1)$, whose
+weak star limit is its mean. This averaging follows on
+rectangles by counting full periods and then for all $L^1$
+tests by approximation. The means are exactly the lower costs
+because $n(x+y)_1=nx_1+ny_1$. The same argument gives the
+individual marginals. For general widths round all three up
+and down to multiples of $1/j$. By nesting, the two finite
+constructions bound the individual functions and the product
+pointwise. Test against nonnegative functions and pass first
+in $n$ and then in $j$, using continuity of $F$.
+Complementing the third function in the construction for
+$1-T$ realizes the upper endpoint.
+\end{proof}
+
+For example, on the triangle $0<x<y<1$, suppose $A_n,m_n,B_n$
+are bounded between zero and one with local weak star limits
+$A,m,B$. By the change of variables $(x,y)\mapsto(-x,2y)$,
+\begin{equation}\label{eq:tri}
+ \int_{0<x<y<1} F(A(x),m(y),1-B(2y-x))\,dx\,dy
+  \le \liminf_n\int_{0<x<y<1}
+           A_n(x)m_n(y)(1-B_n(2y-x))\,dx\,dy .
+\end{equation}
+Take a subsequence attaining the lower limit and a further
+weak star convergent subsequence of the products.
+In particular if the original integrals vanish in the limit,
+then at almost every pair with $A(x)m(y)>0$ one has
+$B(2y-x)=1$ or $A(x)+m(y)\le B(2y-x)$.
+The first alternative matters if $A(x)+m(y)>1$.
+This is the reflected constraint used in \cite{reflect,rank}.
+
+\begin{remark}
+For $d=1$ the three functions are constant along their respective
+characteristic fields for the coordinates $(-x-y,x,y)$.
+In the terminology of \cite[(1.17), (2.2), (5.2.8)]{MS}, the derivatives
+along the fields vanish. The representation there gives the
+product limit as a resonant integral over two copies of a compact
+abelian group, with the three prescribed marginal means.
+The group is connected because its dual is torsion-free
+by the real frequency separation in \cite[(1.15)]{MS}.
+Applying \cite[Theorem 1.5]{CI} to the resulting profiles
+and their complements gives the two inequalities in
+\eqref{eq:weak}. The finite window argument above works directly
+in all dimensions and needs no identification of the group.
+\end{remark}
+
+\section{Rigidity away from the faces}\label{sec:rigid}
+
+We turn to general targets on the line. Write $z$ for the
+maximizer in \eqref{eq:cost}. Throughout the proof of
+\cref{thm:optimal} we may take any sequence $h\downarrow0$ with
+positive loss, and pass to subsequences on which the scalar
+parameters $p,q,a,z$ converge. Write $p_0,q_0,a_0,z_0$ for
+their limits. By \eqref{eq:line} we can assume
+$z_0>0$, $a_0<1$, with
+\[
+             J\longrightarrow F(p_0,q_0,a_0).
+\]
+In this section and the next we impose
+\begin{equation}\label{eq:strict}
+          0< z_0<\min(p_0,q_0,a_0).
+\end{equation}
+In particular $2z=p+q+a-1$ eventually. Our first step is a
+qualitative statement. Its proof uses a single compact group
+for the entire interval in order to identify the phase.
+
+\begin{proposition}\label{prop:rigid}
+Under \eqref{eq:strict}, after taking a subsequence there are
+$\lambda\to+\infty$ and circular arc indicators $A,B,H$ of
+lengths $p,q,a$, respectively, such that
+\begin{equation}\label{eq:approx}
+ \|P-A(\lambda\,\cdot)\|_1+
+ \|Q-B(\lambda\,\cdot)\|_1+
+ \|T-H(\lambda\,\cdot)\|_1=o(1)
+\end{equation}
+on the respective domains. The center of $H$ is opposite the
+sum of the other centers. Every finite accumulation point of
+$h\lambda$ is a positive integer.
+\end{proposition}
+
+\begin{proof}
+Take weak star limits $P_*,Q_*,T_*$ on the three intervals.
+Then $T_*\ge a_0$ by filling each fixed subinterval with
+windows. By \cref{thm:weak} and successive applications of
+Jensen's inequality,
+\[
+ \lim J\ge \iint F(P_*(x),Q_*(y),T_*(x+y))\,dx\,dy
+ \ge\iint F(P_*(x),Q_*(y),a_0)\,dx\,dy\ge F(p_0,q_0,a_0).
+\]
+All are equalities. The last Jensen step in either order has
+a strictly supporting tangent at the mean, since $F$ is
+strictly convex there in each variable separately.
+Thus $P_*=p_0$ and $Q_*=q_0$. As $F_3(p_0,q_0,a_0)=z_0>0$,
+also $T_*=a_0$ almost everywhere on $(0,2)$.
+
+\paragraph{A compact group representation.}
+Use normalized Haar measure on $B_4=\R/4\mathbb Z$ and extend
+the functions by zero. For the $n$th triple let $k_{nj}$,
+$j\ge1$, be the distinct integer frequencies of the nonzero
+Fourier coefficients of $T$, ordered by decreasing absolute
+value. In the finite case fill out the list with unused
+frequencies. Use the homomorphism
+\[
+ \iota_n:B_4\longrightarrow B_4\times\T^{\N},\qquad
+    x\longmapsto (x,(k_{nj}x/4)_{j\ge1}).
+\]
+Along a subsequence the image measures of Haar and the three
+weighted Haar measures converge weakly. For each character of the
+product the pullback is either trivial eventually or nontrivial
+eventually, since its Haar integral is zero or one. The unweighted
+limit is Haar on the subgroup $G$ cut out by all the eventually
+trivial characters. Indeed it is supported there and its Fourier
+integrals vanish on every character nontrivial there. By domination
+the other limits have densities $P_G,Q_G,T_G$ between zero and one.
+
+The projection of $G$ onto $B_4$ is surjective. Its kernel $K$
+is connected. To see this, every character of $K$ extends to one
+of the product, by density of the restricted character span and
+orthogonality. If its $m$th power, $m\ge1$, is trivial on $K$,
+the $m$th power of the extension on $G$ factors through the base,
+with some fixed integer frequency $k$. Thus the pullback
+frequencies $l_n$ of the extension satisfy $m l_n=k$ eventually.
+This makes the extension itself a base character on $G$, by the
+same eventual relation criterion. Hence the dual of $K$ is
+torsion-free, as required.
+
+The trilinear integral on $B_4$ converges to the trilinear
+integral of these densities on $G$. In fact its Fourier sum is
+\[
+              \sum_k \widehat T(k)\widehat P(-k)\widehat Q(-k).
+\]
+The terms outside the first $M$ target frequencies cost at most
+$(M+1)^{-1/2}$ by Parseval and Cauchy--Schwarz. The first $M$
+terms pass individually to the corresponding characters of $G$,
+which are distinct by the eventual relation criterion.
+Every character of $G$ with nonzero target coefficient occurs on
+this list for some $M$. Extend it to the product as above.
+Its pullback coefficient stays bounded away from zero, so the
+frequency stays among a bounded number of leading terms.
+Some index then occurs infinitely often, forcing equality on
+$G$. This proves the assertion by letting $M\to\infty$.
+
+\paragraph{The character and the centers.}
+Decompose Haar on $G$ over the base into Haar probabilities on
+cosets of $K$. Above almost every $x,y\in[0,1]$, the three
+densities on the fibers at $x,y,x+y$ have integrals $p_0,q_0,a_0$.
+The trilinear integral on these fibers is at least $F(p_0,q_0,a_0)$
+by \cite[Theorem 1.5]{CI}, using the complementary third function.
+Its average attains equality, since the integral on $G$ equals
+$\lim J/16$ and the inputs vanish off the indicated base intervals.
+Thus almost every pair of fibers attains equality.
+
+The three lengths $p_0,q_0,1-a_0$ are in $(0,1)$. The three
+triangle margins and the margin from total length two are,
+in some order, twice $z_0,p_0-z_0,q_0-z_0,a_0-z_0$.
+By \cite[Theorem 1.6]{CI} at zero deficit, in each such triple
+the functions are indicators of compatible arcs in a common
+nontrivial character on $K$, with the third center moved by
+$1/2$ for complementation. This character is unique up to sign.
+Indeed the largest absolute nonconstant Fourier coefficient of
+an arc of length $b\in(0,1)$ is attained only at frequencies
+$\pm1$, by $|\sin(k\pi b)|<|k|\sin(\pi b)$ for $|k|>1$.
+Every nontrivial character on $K$ maps it onto $\T$.
+Fubini now gives a single character up to sign for almost every
+fiber, since the first and second choices agree for almost every
+pair. One can read these choices from countably many measurable
+fiber Fourier integrals.
+
+Fix an extension of that character to the product. Measuring
+centers in its coordinate, we get measurable functions
+$\alpha,\beta,\gamma$ from the first Fourier coefficients on
+the fibers. No section of the projection is needed. They satisfy
+\[
+             \alpha(x)+\beta(y)+1/2=\gamma(x+y)
+                         \pmod1\quad\text{almost everywhere}.
+\]
+For each $|t|<1/4$ compare $(x+t,y)$ with $(x,y+t)$ on their
+common domain. The increments of $\alpha$ and $\beta$ are
+equal for almost every pair, hence constant almost everywhere
+for this $t$. These constants vary continuously with $t$, by
+translation continuity in $L^1$ of the circle-valued functions
+in complex notation. They form a local homomorphism, hence
+are $\sigma t\bmod 1$ for some real $\sigma$. Subtract the
+slope and use Fubini on nearby pairs to see that each center
+is affine with this slope.
+
+Let $\chi$ be the extension to the ambient product. Its pullback
+is $l_n x/4$ in additive notation, with $|l_n|\to\infty$ since
+a constant subsequence of integer frequencies would make the
+restriction to $K$ trivial. We choose representatives on the
+whole ambient product. For example, for the first input take
+the indicator of
+\[
+    x\in[0,1],\qquad \chi(g)-\sigma x-\alpha_0\in I_{p_0},
+\]
+where $x$ is the base coordinate of $g$ represented in $[0,4)$,
+$\alpha_0$ is the first intercept, and $I_{p_0}$ is the centered
+arc of length $p_0$. Use the corresponding sets for the second
+input and target, with the latter over $[0,2]$. These indicators
+agree with the limiting densities almost everywhere on $G$.
+Their boundaries are Haar null on $G$ by uniformity of $\chi$
+on each fiber and the null base endpoints. Thus they are
+continuity sets for the four limiting measures. Their pullbacks
+have frequency $l_n/4-\sigma$. Weak convergence on the ambient
+product now gives the $L^1$ approximation by these indicators,
+using $|u-e|=u+e-2ue$ for $e\in\{0,1\}$ and $0\le u\le1$.
+Reflect the coordinate if necessary and change the three
+lengths to $p,q,a$, at cost $o(1)$. This proves \eqref{eq:approx}.
+
+Finally suppose $h\lambda$ tends to a finite number that is
+not a positive integer. If it is zero, windows beginning in
+a fixed interior part of the gap of $H$ miss the arc.
+If it is positive and nonintegral, the limiting arc has
+nonconstant window integrals at that length. Otherwise
+differentiation in the start point would give a nonintegral
+period of a single nontrivial arc. In both cases on a set of
+starting phases of length bounded below the mean falls below
+$a$ by a fixed amount. These phases occupy a positive proportion
+of $[0,2-h]$. But the $L^1$ error of the window means is at most
+the target error in \eqref{eq:approx}, a contradiction.
+\end{proof}
+
+\section{Sums across cell boundaries}\label{sec:carry}
+
+In \cref{prop:rigid} let
+\[
+ \ell=1/\lambda,\qquad m=\lfloor1/\ell\rfloor,\qquad
+ \theta=\{1/\ell\},\qquad L_0=m\ell .
+\]
+In particular $\ell=O(h)$. We cannot simply substitute the three
+arcs in the integral. The error in \eqref{eq:approx} need not be
+$o(h)$. We first show that the possible change in target cell
+when two phases add to more than one can be paid for by
+nonnegative remainders in a supporting plane inequality.
+
+Write $f_i(u)=P(\ell(i+u))$, $g_i(u)=Q(\ell(i+u))$,
+$H_k(u)=T(\ell(k+u))$ on $0\le u<1$, with $0\le i<m$,
+$0\le k<2m$. Denote their $L^1$ distances to $A,B,H$ by
+$\alpha_i,\beta_i,\gamma_k$. Each of the three sums of distances
+is $o(m)$. Put $w_k=\#\{(i,j):0\le i,j<m,\ i+j=k\}$.
+For $k=i+j$, let
+\[
+ D_{ij}=J_\T(f_i,g_j,H_k)-F(p,q,a)
+          -z\left[\int(f_i-A)+\int(g_j-B)+\int(H_k-H)\right].
+\]
+Single cells need not have the original masses, so these numbers
+need not all be nonnegative.
+
+\begin{lemma}\label{lem:carry}
+The contribution to $J$ from $[0,L_0]^2$ is at least
+\begin{equation}\label{eq:full}
+ \ell^2\sum_{i,j}\left(F(p,q,a)+z\left[
+   \int(f_i-A)+\int(g_j-B)+\int(H_{i+j}-H)\right]\right)-o(\ell).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $\nu>0$ with $z,p-z,q-z,a-z\ge\nu$. These four numbers
+sum to one. Changing $A$ to $f$ alone costs, above the displayed
+supporting plane, exactly
+\[
+ L_A=\int |f(u)-A(u)|\,\left|\int B(v)H(u+v)\,dv-z\right|du .
+\]
+Indeed, if $d(u)$ denotes the distance to the center of $A$,
+the expression inside the last absolute value is $d(u)-p/2$
+clipped to $[-\min(z,p-z),\min(q-z,a-z)]$ by the arc formula.
+Its absolute value is at least $\min(\dist(u,\partial A),\nu)$.
+For $b=\int|f-A|$ this gives $L_A\ge\nu b^2/4$ by discarding
+the $\nu b/2$ neighborhoods of the two endpoints. These
+neighborhoods have total length at most $2\nu b\le b/2$.
+The same statements apply to each of the other two coordinates
+by symmetry, reflecting the sum coordinate. Also every sum of
+an endpoint of $A$ and an endpoint of $B$ lies at distance
+at least $\nu$ from the endpoints of $H$. The four possible
+distances are obtained by reducing $z,p-z,q-z,a-z$ modulo one
+and taking distance to zero.
+
+Put $r_0=\nu/8$ and fix $0<r<r_0/100$. Superscript $\mathrm f$
+on the three distances restricts their integrals to points
+at distance at least $r$ from the respective arc endpoints
+for the inputs, and at least $r_0$ for the target. Put
+\[
+ E_{ij}=r(\alpha_i^{\mathrm f}+\beta_j^{\mathrm f})
+                   +r_0\gamma_{i+j}^{\mathrm f}.
+\]
+We claim that for large $m$,
+\begin{equation}\label{eq:reserve}
+                    \sum_{i,j}D_{ij}\ge\tfrac16\sum_{i,j}E_{ij}.
+\end{equation}
+
+Write $\eps=r/8$, $\eta=\nu\eps^2/128$, $\sigma=\nu\eta^2/128$.
+If all three distances are at most $\eps$, restore one coordinate
+to its ideal value on the indicated far set. The cost saved above
+the supporting plane is at least half the corresponding term
+of $E_{ij}$, since the variation of the weight from the other
+two changes is at most $2\eps$. After restoration all masses
+are still at least $z$, so \eqref{eq:circle} with parameter $z$
+gives a nonnegative remainder. Average over the three choices.
+
+If one distance exceeds $b$ and the others are at most
+$\nu b^2/128$, restore those two entirely. The resulting
+one-coordinate cost $L$ satisfies $L\ge\nu b^2/4$,
+$D_{ij}\ge L-4\nu b^2/128$ and $E_{ij}\le L+2\nu b^2/128$.
+Thus
+\[
+                       D_{ij}-E_{ij}/6\ge\nu b^2/8 .
+\]
+Applying this with $b=\eps$ leaves only pairs with their two
+largest distances exceeding $\eps,\eta$, respectively.
+Let $R$ count input indices with distance greater than $\eta$
+in the two lists combined. Each exceptional pair contains one
+such index. With that index fixed, the other input and the
+target each run through distinct indices, so there are $o(m)$
+exceptional partners, uniformly. The $R\,o(m)$ exceptional
+pairs have remainders bounded below by an absolute constant.
+For each of the $R$ indices there are $m-o(m)$ partners with
+both other distances at most $\sigma$. The last display with
+$b=\eta$ gives a fixed positive surplus for each. No such pair
+is used twice or is exceptional. This proves \eqref{eq:reserve}.
+
+For each pair the integral over its two physical cells divided
+by $\ell^2$ equals the circle integral plus
+\[
+     \int_{u+v\ge1} f_i(u)g_j(v)
+                 (H_{k+1}-H_k)(u+v-1)\,du\,dv .
+\]
+Expand $f_i=A+(f_i-A)$ and $g_j=B+(g_j-B)$. The term without
+an input difference sums in absolute value after cancellation
+to at most $\sum_k|w_{k-1}-w_k|\gamma_k=o(m)$, with the $w_k$
+zero outside their range. The two terms with one difference
+telescope along each row or column, costing at most
+$\sum_i\alpha_i+\sum_j\beta_j=o(m)$. For the term with both
+differences the part involving a far input costs at most
+\[
+ \sum_i\alpha_i^{\mathrm f}\sum_j\beta_j+
+ \sum_i\alpha_i\sum_j\beta_j^{\mathrm f}
+ =o(m)\left(\sum_i\alpha_i^{\mathrm f}+\sum_j\beta_j^{\mathrm f}\right).
+\]
+If both inputs are near endpoints, the sum phase is far from
+the target endpoints. For each sum phase the allowed $u$ have
+length at most $4r$. The remaining absolute sum is thus at most
+\[
+   4r\sum_k (w_k+w_{k-1})\gamma_k^{\mathrm f}
+      \le 8r\sum_k w_k\gamma_k^{\mathrm f}+4r\sum_k\gamma_k .
+\]
+Since $8r<r_0/6$, \eqref{eq:reserve} covers all these terms
+except for $o(m)$. Multiplying by $\ell^2$ proves the lemma.
+\end{proof}
+
+\subsection{The two end pieces and a weighted window test}
+
+Let $f',g'$ denote the final incomplete cells extended by zero
+off $[0,\theta)$, of masses $x,y$. The exact identity for the
+first full-cell sum is $\sum_i\int(f_i-A)=\theta p-x$, with
+the analogous identity for the other input.
+The contribution from pairs with just one incomplete cell is
+\[
+       \ell L_0[J_\T(f',B,H)+J_\T(A,g',H)]+o(\ell).
+\]
+Indeed the three sums of $L^1$ errors are $o(m)$. For each type
+at most one mixed pair can reach a target cell outside the first
+$2m$ cells, and it costs $O(\ell^2)$.
+The final pair has nonnegative contribution.
+
+Set $\psi(s)=\max(0,\min(s,2-s))$. Replacing the constant
+$\ell w_k$ on each target cell by $\psi$ costs
+$O(\ell)\|T-H(\cdot/\ell)\|_1=o(\ell)$, including the end pieces.
+Also $\int\psi(s)H(s/\ell)\,ds=a+O(\ell^2)$, by averaging
+over $[0,1]^2$ where only the pair of incomplete cells can
+give an error. By \cref{lem:carry} and \eqref{eq:circle} we get
+\begin{align*}
+ \frac{F-J+z\int\psi(T-a)}{\ell}
+  &\le 2\theta F-\theta z(p+q)+zx+zy-F(x,q,a)-F(p,y,a)+o(1)\\
+  &\le D_\theta(p,q,a)+o(1).
+\end{align*}
+For the last line maximize over $x,y\in[0,\theta]$ by separate
+convexity and $F_1=F_2=z$ at $(p,q,a)$.
+Thus the required one-sided estimate is
+\begin{equation}\label{eq:weighted}
+        F-J\le\ell D_\theta(p,q,a)-z\int\psi(T-a)+o(\ell).
+\end{equation}
+
+The integral in \eqref{eq:weighted} is at least $-O(h^2)$.
+Average $\psi$ on centered intervals of length $h$ and apply
+the window test. The weight changes in $L^1$ by $O(h^2)$
+since it is piecewise linear with only three corners. Omitting
+the centers within $h/2$ of the endpoints costs another $O(h^2)$.
+Consequently when $h/\ell\to\infty$ the normalized loss has
+upper limit at most zero, and when $h/\ell\to j\in\N$, $j\ge1$,
+it has upper limit at most $C_*/j$. For $j\ge2$ this is less
+than $1/16$.
+
+Now suppose $h=1/N$ and $h/\ell=1+\delta\to1$. For $\delta>0$
+choose a nonnegative bounded periodic weight $b$ of mean one
+supported a fixed distance inside the gap of $H$ on the phase
+circle. For $\delta<0$ use the interior of $H$ instead.
+The weights are uniformly bounded since $0<a_0<1$.
+Integrate \eqref{eq:test} in the starting point $s\in[0,2-h]$
+with weight $\psi(s)b(s/\ell)$ of total integral $1+O(h^2)$.
+On these starts, the arc average is $a/(1+\delta)$ for
+$\delta>0$ and $(a-|\delta|)/(1+\delta)$ for $\delta<0$.
+The error function $T-H(\cdot/\ell)$ receives weight
+\[
+      h^{-1}\int_{[v-h,v]\cap[0,2-h]}\psi(s)b(s/\ell)\,ds
+                         =\psi(v)+O(h+|\delta|)
+\]
+uniformly at $v$. Indeed one can freeze $\psi$ at $v$ in the
+interior and average over almost one period, and both sides are
+$O(h)$ near the endpoints. By \eqref{eq:approx},
+\[
+ \int\psi(T-a)\ \ge\ \frac{|\delta|}{1+\delta}
+     \begin{cases}a,&\delta>0,\\1-a,&\delta<0\end{cases}
+                      -o(h+|\delta|).
+\]
+Positive loss in \eqref{eq:weighted} first gives $|\delta|=O(h)$.
+Now $|\delta|/(1+\delta)=\ell|1/\ell-N|$, which is at least
+$\ell\theta$ for positive drift and $\ell(1-\theta)$ for negative
+drift. In the first case the upper bound on the coefficient is
+$D_\theta-\theta az\le S(\theta)$ in the limit by \cref{sec:opt}.
+In the second case use $g_\theta(u)\le(1-\theta)u$ in
+\cref{lem:reduce} to get
+\[
+ D_\theta\le(1-\theta)z(p+q-2z)=(1-\theta)z(1-a),
+\]
+so there is no positive coefficient. If $\delta=0$ then
+$\theta=0$.
+
+\paragraph{Strictness.}
+Neither global maximum can occur in \eqref{eq:strict}.
+For the general maximum take limits after fixing a subsequential
+limit of $\theta$. Equality requires $\theta=(27-3\sqrt{17})/32$.
+In the optimization of \cref{sec:opt} it requires
+$v=(p_0+q_0)/2>2/3$ and then $z_0=2v-1$ since the integrand is
+positive in the open interval. This forces $a_0=z_0$.
+For reciprocal integers equality requires $\theta=3/8$ and
+$z_0=1/4$ in the limit, by the unique maximum of $S_\theta(z)$
+at that $\theta$. There $H_{z_0}'(5/8)+\theta z_0=1/8>0$.
+Concavity forces $(p_0+q_0)/2=(1+z_0)/2$, again impossible.
+
+\section{The row integral on the target face}\label{sec:levels}
+
+At the boundary the strict margins used in \cref{lem:carry}
+can vanish. We will use the complements of the inputs. It is
+convenient to dilate the entire problem by $X=1/h=N+\theta$,
+$N=\lfloor X\rfloor$, $0\le\theta<1$. In this and the next
+section $P,Q$ are on $[0,X]$, $T$ is on $[0,2X]$, the means of
+$P,Q$ are $p,q$, and every unit interval has target integral at
+least $a$. Put
+\[
+ J_X(U,W,S)=\int_0^X\int_0^X U(x)W(y)S(x+y)\,dy\,dx,\qquad
+ D=X^2F(p,q,a)-J_X(P,Q,T).
+\]
+Then $D/X$ is the normalized loss. Define
+\[
+ A=1-P,\quad B=1-Q,\quad u=1-p,\quad v=1-q,\quad f=A+B-1 .
+\]
+By taking complementary input arcs in \eqref{eq:circle},
+\begin{equation}\label{eq:comp}
+            F(p,q,a)=a(p+q-1)+F(u,v,a).
+\end{equation}
+Our aim is to bound the loss when $F(u,v,a)$ vanishes or is
+small. We keep track of the densities of $A,B$ because their
+joint form will determine all possible limiting mass triples.
+
+\subsection{Removing excess target mass}
+
+Set $c=a(1-a)$ and $H(t)=\int_0^t(T-a)$. On every interval
+$[s,t]\subset[0,2X]$,
+\[
+                      H(t)-H(s)\ge-c .
+\]
+Indeed remove complete unit intervals. The remaining segment
+of length $\rho<1$ can be extended to a unit interval, so its
+deficit is at most $\min(a\rho,(1-a)(1-\rho))$.
+For $0\le x\le X$ write
+\begin{align*}
+ L(x)&=H(X)-H(x), & R(x)&=H(X+x)-H(X),\\
+ l(x)&=\big(\min_{0\le t\le x}L(t)-c\big)_+,
+ &r(x)&=\big(\min_{x\le t\le X}R(t)-c\big)_+ .
+\end{align*}
+Then $l(X)=r(0)=0$. The decrease of $l$ on any interval is
+bounded by the integral there of $(T-a)_+$, by comparing the
+old minimum with a new point attaining a lower minimum.
+The increase of $r$ has the corresponding bound on the interval
+shifted by $X$. Thus we may put
+\[
+      G(x)=-l'(x),\qquad G(X+x)=r'(x),\qquad S=T-G
+\]
+almost everywhere, with $0\le G\le T$.
+Let
+\[
+       M=L+R,\qquad V=M-l-r,\qquad
+       V(x)=\int_x^{x+X}(S-a).
+\]
+Both $L-l$ and $R-r$ are between $-c$ and $2c$, since
+$L(x)\le L(t)+c$ for $t\le x$ and $R(x)\le R(t)+c$ for $t\ge x$.
+In particular, by taking the primitive based at $X$,
+\begin{equation}\label{eq:primitive}
+         \left|\int_I(S-a)\right|\le4c
+                    \qquad(I\subset[0,2X]\text{ an interval}).
+\end{equation}
+On every interval $[x,X+y]$ of integer length containing $X$
+the integral of $S-a$ is nonnegative. If $l(x)+r(y)=0$ this
+follows from the window hypothesis. Otherwise one of the
+remaining two terms is at least $c$ and the other at least $-c$.
+No assertion about arbitrary unit intervals for $S$ is needed.
+
+The function $V$ is $1$-Lipschitz since $V'=S(\cdot+X)-S$.
+We have
+\begin{equation}\label{eq:v}
+ \begin{gathered}
+ |V|\le4c,\qquad V\ge0\ \text{if }X\in\N,\\
+ \int_I V\ge -4c,\qquad
+ \int_I(V')_+\le \min(a,1-a)|I|+4c\qquad (I\subset[\theta,X]).
+ \end{gathered}
+\end{equation}
+For the integral lower bound use the first $N$ units of
+$[x,x+X]$, which contain $X$ when $x\ge\theta$. Integrate the
+last piece over $x\in I$ first, using \eqref{eq:primitive}.
+For the derivative bound use $(V')_+\le S(\cdot+X),1-S$.
+
+Expansion using \eqref{eq:comp} gives two exact identities,
+\begin{align}
+ D&=\int_0^X f M+X^2F(u,v,a)-J_X(A,B,T),\label{eq:ms}\\
+ D&=\int_0^X f V+X^2F(u,v,a)-J_X(A,B,S)-J_X(P,Q,G).
+                                                    \label{eq:vs}
+\end{align}
+In particular $D>0$ implies
+\begin{equation}\label{eq:budgetG}
+              J_X(A,B,S)+J_X(P,Q,G)\le 4c X+X^2 F(u,v,a).
+\end{equation}
+
+\subsection{Averaging unit translates}
+
+Suppose $I=[x_0,x_1]\subset[\theta,X]$ has length at least one
+and $\int_{x_0}^{x_1+X}G\le K$. Then
+\begin{equation}\label{eq:TV}
+        \int_{x_0}^{x_1-1}|V(x+1)-V(x)|\,dx\le 4K+8c .
+\end{equation}
+In fact the nonnegative unit window excess of $T$ integrates
+over starting points $[x_0,x_1+X-1]$ to at most $K+4c$,
+by Fubini and \eqref{eq:primitive}. Replacing $T$ by $S$ gives
+a bound $2K+4c$ on the integral of the absolute excess.
+Subtract the two unit windows at $x+X$ and $x$.
+
+Use disjoint blocks $J=[d,d+L]$ of integer length $L$ in $I$.
+For any function $W$ on a block write
+\[
+        \bar W_J(t)=L^{-1}\sum_{j=0}^{L-1} W(d+j+t),
+                                    \qquad 0\le t\le1.
+\]
+If $|W|\le1$, telescoping gives
+\begin{equation}\label{eq:averaging}
+ \sum_J\left|\int_J WV-L\int_0^1\bar W_J\bar V_J\right|
+                          \le L(4K+8c).
+\end{equation}
+The averaged graph $\bar V_J$ is $1$-Lipschitz with endpoint
+difference at most $8c/L$ by telescoping. Subtract that difference
+times $t$, divide by $1+8c/L$ and add a constant $O(1/L)$ if
+necessary. By \eqref{eq:v} the result is a function $U$ on $\T$
+with
+\begin{equation}\label{eq:graph}
+ \begin{gathered}
+ \|U-\bar V_J\|_\infty=O(1/L),\qquad \Lip U\le1,\qquad
+ \int U\ge0,\qquad U\ge0\ \text{if }X\in\N,\\
+ H_*:=\max U-\min U\le\min(a,1-a)+O(1/L).
+ \end{gathered}
+\end{equation}
+For the last inequality the height is at most the positive
+variation around the circle. It is also at most $1/2$.
+
+\subsection{Layer length inequalities}
+
+\begin{lemma}\label{lem:level}
+Let $U$ be $1$-Lipschitz on the circle with height $H_*$.
+For $0\le W\le1$ of integral $w$,
+\begin{equation}\label{eq:center}
+             \int(W-w)U\le w(1-w)H_*(1-H_*).
+\end{equation}
+Let $W_1,W_2$ have values in $[0,1]$, masses $w_1,w_2$,
+$l=(w_1+w_2)/2\le1/2$ and $\Delta=|w_1-w_2|$.
+If $\int U\ge0$ then
+\begin{equation}\label{eq:levelG}
+ \int(W_1+W_2-1)U\le[2l(1-l)-\Delta^2/2]H_*(1-H_*).
+\end{equation}
+If $U\ge0$ then also
+\begin{equation}\label{eq:levelN}
+ \int(W_1+W_2-1)U\le l H_*-H_*^2/2-\min(\Delta,2H_*)^2/8 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0<t<H_*$ put $d(t)=|\{U-\min U>t\}|$. For
+$0<s<t<H_*$,
+\[
+                         d(s)-d(t)\ge 2(t-s).
+\]
+Each of the two paths from a minimum to a maximum must spend
+at least $t-s$ of length crossing the layer, by considering
+the first visit to $t$ and the last preceding visit to $s$.
+The case $H_*=0$ is immediate.
+
+For the centered integral the contribution of a layer is at
+most $\min(d(t),w)-wd(t)$. Let $s_0$ be the length of the
+initial interval where $d>w$. Relative to $w(1-w)$ the loss
+is at least $2w(s_0-t)$ below $s_0$ and at least
+$2(1-w)(t-s_0)$ above $s_0$, using one-sided limits. Its
+integral is at least
+\[
+       w s_0^2+(1-w)(H_*-s_0)^2\ge w(1-w)H_*^2 .
+\]
+This proves \eqref{eq:center}, and summing proves
+\eqref{eq:levelG} since the constant term is nonpositive.
+
+For \eqref{eq:levelN} discard the nonpositive contribution of
+$\min U$. Each layer contributes at most
+\[
+ \min(d,w_1)+\min(d,w_2)-d
+           =l-\tfrac12\big(|d-w_1|+|d-w_2|\big).
+\]
+Pair $t$ with $H_*-t$ for $0<t<H_*/2$. The sum of the two
+subtracted quantities is at least
+$\max(2(H_*-2t),\Delta)$ by the two triangle inequalities.
+Its integral on that half interval is at least
+$H_*^2/2+\min(\Delta,2H_*)^2/8$, as required.
+\end{proof}
+
+On each block use
+\begin{equation}\label{eq:coincide}
+ W_1=(\bar A_J+\bar B_J-1)_+,\qquad
+ W_2=\min(1,\bar A_J+\bar B_J).
+\end{equation}
+Their sum is unchanged, and
+$\Delta=\int\min(\bar A_J+\bar B_J,2-\bar A_J-\bar B_J)$.
+In particular $\Delta$ measures how far the two inputs are
+from a common choice of zero or one on each phase of the block.
+
+If $2l\le1-a+\eps$ and $l\le1/2$, then \eqref{eq:graph} and
+\cref{lem:level} bound the block mean of $\bar f_J U$ by
+$B(a)+O(\eps+1/L)$, or $B_{\N}(a)+O(\eps+1/L)$ for integer $X$,
+where
+\begin{align}
+ B(a)&=\tfrac12 a(1-a)(1-a^2),\label{eq:ba}\\
+ B_{\N}(a)&=\max_{0\le H\le a}\big((1-a)H/2-H^2/2\big)
+  =\begin{cases}
+         a/2-a^2,&a\le1/3,\\ (1-a)^2/8,&a\ge1/3.
+     \end{cases}\label{eq:bi}
+\end{align}
+The unique maxima are $C_*$ at $a=(\sqrt{17}-1)/8$ and
+$1/16$ at $a=1/4$, respectively. For the first one use
+$2B'(a)=(a-1)(4a^2+a-1)$.
+
+\section{Exact and limiting target faces}\label{sec:face}
+
+\begin{proposition}\label{prop:face}
+If $F(u,v,a)=0$, then
+\begin{equation}\label{eq:face}
+ D/X\le C_*+O(X^{-1}),\qquad
+ D/X\le 1/16+O(X^{-1})\quad\text{for }X\in\N .
+\end{equation}
+If $u\to u_0>0$, $v\to v_0>0$, $a\to a_0\in(0,1)$ and
+$u_0+v_0+a_0=1$, then, without requiring $F(u,v,a)=0$,
+\[
+        \limsup D/X\le B(a_0),\qquad
+        \limsup_{X\in\N}D/X\le B_{\N}(a_0)
+\]
+where the second bound is for sequences of integers.
+\end{proposition}
+
+For integer $L$ split $[0,X]$ into blocks $I_i$ of length $L$
+and a final remainder of length less than $L$. Write $A_i,B_i$
+for the means of $A,B$ on complete blocks. By \eqref{eq:primitive}
+every interval of length $\sqrt L$ has $S$-mean at least
+$(a-4c/\sqrt L)_+$. Thus \eqref{eq:line} on each complete
+block pair, with the target translated by the sum of the left
+endpoints and all scales divided by $L$, gives
+\begin{equation}\label{eq:localpair}
+ L^{-2}\int_{I_i\times I_j}A(x)B(y)S(x+y)\,dx\,dy
+                       \ge F(A_i,B_j,a)-4/\sqrt L .
+\end{equation}
+Here we also used the Lipschitz bound on $F$ in its last
+argument.
+
+\subsection{The exact face}
+
+We prove the stronger estimate
+\begin{equation}\label{eq:face-rate}
+ D+c_1\left(W+X\big(\mathcal R^2+|a-a_*|^2+(1-a-u-v)_+\big)\right)
+                                   \le\mathcal C X+O(1)
+\end{equation}
+with an absolute $c_1>0$. Here
+\[
+ \begin{gathered}
+ W_S=J_X(A,B,S),\quad W_G=J_X(P,Q,G),\quad W=W_S+W_G,\\
+                 \mathcal R=\frac1X\int_0^X\min(A+B,2-A-B).
+ \end{gathered}
+\]
+Use $(\mathcal C,a_*)=(C_*,(\sqrt{17}-1)/8)$ in general and
+$(1/16,1/4)$ for integer $X$. The quantity $\mathcal R$ is the
+minimum sum of mean absolute errors from one common indicator.
+The constant loss in \eqref{eq:face-rate} comes from two choices.
+We measure the failure of periodicity on a fixed block by the
+actual unit window errors. We then charge the positive excess of
+the block means on intervals of consecutive blocks, with only a
+constant charge per interval.
+
+Write $\rho=1/4096$. We have $D+W\le 4cX\le X$ by \eqref{eq:vs}.
+Thus any fixed strict improvement on $\mathcal C$ for $D/X$
+implies \eqref{eq:face-rate} with small enough $c_1$.
+This applies if $D\le0$ or $a$ is outside $[1/64,63/64]$,
+since in the latter case $4c\le63/1024$.
+We suppose $D>0$ and first take $u,v\ge\rho$.
+
+\paragraph{A weighted estimate for removed mass.}
+Put $\varepsilon=\rho/8$ and $t_0=1-a$. For any two intervals
+$I,J$ of the same length $d\ge C_0\sqrt{1+W}$ in $[0,X]$,
+their corresponding means satisfy
+\begin{equation}\label{eq:face-long}
+           A_I+B_J\le t_0+\varepsilon,\qquad
+                A_I,B_J\le t_0-3\varepsilon .
+\end{equation}
+Indeed if both means are at least $\varepsilon$ and the sum
+bound fails, \eqref{eq:localpair} at length $d$, using
+$z=\varepsilon/2$, yields $W_S\ge d^2\varepsilon^2/8>W$ for a
+large enough absolute $C_0$. The proof of that bound applies to
+any two such intervals, also for real lengths. Covering $[0,X]$
+by $\lceil X/d\rceil$ intervals of length $d$ gives an interval
+of each type with mean at least $\rho/2=4\varepsilon$.
+Replace any smaller mean by one of these larger ones to obtain
+the sum bound in general. Pairing with one of the large opposite
+means gives the individual bounds.
+
+Put $d_X(s)=\min(s,2X-s)$ on $[0,2X]$. Since both coordinates
+on the fiber of $s$ range over the same interval of length
+$d_X(s)$, using $PQ\ge P+Q-1$ gives
+\begin{equation}\label{eq:fiber}
+ (P*Q)(s)\ge (a-\varepsilon)d_X(s)
+                          \qquad(d_X(s)\ge C_0\sqrt{1+W}).
+\end{equation}
+Integrating against $G$ here and using $G\le1$ on the two
+end intervals gives
+\begin{equation}\label{eq:face-price}
+ \int d_X G\lesssim 1+W,\qquad
+ \int G\lesssim\sqrt{1+W},\qquad
+                 J_X(A,B,T)\lesssim 1+W .
+\end{equation}
+For the second estimate split at $d_X=\sqrt{1+W}$.
+For the last use $A*B\le d_X$.
+
+\paragraph{Accurate averaging on fixed blocks.}
+Choose a sufficiently large fixed integer $L$. Constants in
+estimates involving $O_L$ may depend on it. Use complete blocks
+$J=[d,d+L]$ starting at $d=\theta+\xi+iL$, $i\ge0$, with a
+common shift $\xi\in[0,1]$. The discarded length is $O(L)$.
+Let $E(x)=\int_x^{x+1}(S-a)$ on $[0,2X-1]$. As in
+\eqref{eq:TV}, $\int |E|\le 2\int G+4c$. We may choose $\xi$
+so that the sum over all complete blocks of
+\[
+ L\eta_J=\sum_{j=0}^{L-1}\left(
+     |E(d+j)|+|E(d+j+X)|+\int_0^\theta |E(d+j+N+w)|\,dw\right)
+\]
+is $O(1+\int G)$. Indeed integrate the first two sums over
+$\xi$, and the intervals in the third are already disjoint
+up to endpoints.
+
+The graph $U_J$ in \eqref{eq:graph} can now be taken with
+all its $O(1/L)$ errors replaced by $O(\eta_J)$.
+In fact the endpoint difference of $\bar V_J$ is at most
+$\eta_J$ by subtracting the two unit windows in the first
+two terms. They also bound the positive variation by
+$\min(a,1-a)+\eta_J$ using $(V')_+\le S(\cdot+X),1-S$.
+Further, $\int\bar V_J\ge-\eta_J$ by taking the first $N$
+units of each row and integrating the last $\theta$ units
+first in the starting point. The first $N$ contain $X$,
+and the remainder gives exactly the third sum with signed
+$E$ after division by $L$. Thus the same linear correction,
+rescaling and constant adjustment as before cost $O(\eta_J)$.
+Explicitly, take
+\[
+ U_J(t)=\frac{\bar V_J(t)-t(\bar V_J(1)-\bar V_J(0))+2\eta_J}
+                   {1+\eta_J}.
+\]
+For integer $X$ we keep $U_J\ge0$. By \eqref{eq:averaging}
+and \eqref{eq:face-price},
+\begin{equation}\label{eq:face-sum}
+ \int_0^X fV=\sum_J L\int_{\T}\bar f_J U_J+O_L(\sqrt{1+W}).
+\end{equation}
+
+\paragraph{Exceptional blocks.}
+Write $t_J=A_J+B_J$. Mark a block if $t_J>t_0+\varepsilon$
+or one of the individual bounds of \eqref{eq:face-long} fails.
+Denote their total length by $B_0$. Then
+\begin{equation}\label{eq:face-mark}
+                         B_0\lesssim W/L
+\end{equation}
+with an absolute constant independent of $L$. Indeed, for large
+$X$ there is a complete block of each type with mean at least
+$4\varepsilon$. When an individual bound fails pair the block
+with a fixed such opposite block. For a failing sum with both
+means at least $\varepsilon$ use the block with itself. If one
+mean is smaller, the other violates the individual bound.
+By \eqref{eq:localpair} each selected pair costs at least
+$L^2\varepsilon^2/8$ for $L$ large. The multiplicity is at most
+three. This proves \eqref{eq:face-mark}.
+
+\paragraph{The tangent bound.}
+Write $\mathcal B=B$ in general and $\mathcal B=B_{\N}$ in
+the integer case. In the latter case we can restrict to
+$1/5\le a\le 3/10$. Indeed outside this interval
+$B_{\N}(a)\le1/16-1/400$. On the unmarked blocks
+\eqref{eq:levelN} gives the upper bound
+$B_{\N}(a)+\varepsilon/4+O(\eta_J)$ since the height is at
+most $1/2$ and at most $a+O(\eta_J)$. With \eqref{eq:face-sum}
+and \eqref{eq:face-mark}, the desired fixed strict improvement
+follows for large $L$ and then large $X$.
+
+Among unmarked blocks call those with $t_J<t_0-1/20$ low,
+with total length $B_1$, and denote the remaining collection
+by $\mathcal I$. There are absolute constants $c_2,c_3>0$ and
+a slope $\zeta$ bounded above and below by positive absolute
+constants such that
+\begin{align}
+ \int\bar f_J U_J&\le\mathcal B(a)-c_2+O(\eta_J)
+                                      &&(J\text{ low}),\notag\\
+ \int\bar f_J U_J&\le\mathcal B(a)+\zeta(t_J-t_0)
+                          -c_3\Delta_J^2+O(\eta_J)
+                                      &&(J\in\mathcal I).
+ \label{eq:face-tangent}
+\end{align}
+Here $\Delta_J$ is defined by \eqref{eq:coincide}.
+In the general case use the tangent to
+$a(1-a)(t-t^2/2)$ at $t=t_0$, so $\zeta=a^2(1-a)$.
+This follows from \eqref{eq:levelG}, since $t_J<1$ and
+$H_*(1-H_*)\le a(1-a)+O(\eta_J)$. In the integer case the
+maximum of $tH/2-H^2/2$ for $0\le H\le a$ is
+$ta/2-a^2/2$ whenever $t\ge t_0-1/20\ge2a$. Use
+$\zeta=a/2$ and monotonicity in $t$ for the low blocks.
+In both cases the penalty for $\Delta_J$ follows from
+\cref{lem:level} whenever the height is bounded below.
+For smaller heights use the bound $H_*/2$ for the block
+integral. On $\mathcal I$ the two affine majorants are bounded
+below by positive constants on the indicated compact ranges.
+This gives \eqref{eq:face-tangent} with a smaller $c_3$.
+
+\paragraph{Intervals of consecutive blocks.}
+Put $Y=\sum_{J\in\mathcal I}L(t_J-t_0)$.
+We have
+\begin{equation}\label{eq:face-two}
+ Y\le -X(t_0-u-v)+B_0+B_1+O(L),\qquad
+ Y\lesssim m+\sqrt{m(1+W)},\quad m=1+(B_0+B_1)/L .
+\end{equation}
+The first inequality follows by including the other blocks.
+For the second, merge consecutive blocks of $\mathcal I$
+into intervals $I$, at most $m$ of them. For $e_I=(A_I+B_I-t_0)_+$
+both individual means exceed $e_I$ whenever it is positive
+by the individual bounds. Also $e_I\le\varepsilon<a$.
+The maximizing parameter for $F(A_I,B_I,a)$ is $e_I/2$.
+Using \eqref{eq:line} on $I^2$ with the original target $T$ gives
+\[
+  W_I:=\iint_{I^2} A(x)B(y)T(x+y)\,dx\,dy
+      \ge (|I|e_I)^2/4-3|I|e_I/2 .
+\]
+Thus $|I|e_I\le 6+2\sqrt{W_I}$. The squares are disjoint, so
+\eqref{eq:face-price} and Cauchy--Schwarz give the second bound.
+
+Take a small fixed $\lambda<\min(c_2/4,\zeta/2)$, use the first
+bound on $\lambda Y$ and the second on $(\zeta-\lambda)Y$.
+Here $t_0-u-v\ge0$ since $u,v,a>0$ and $F(u,v,a)=0$.
+By Young's inequality the second contribution is at most
+$W/8+C m$ with an absolute $C$. Summing \eqref{eq:face-tangent}
+in \eqref{eq:face-sum}, and using \eqref{eq:vs}, gives
+\[
+ D+\tfrac78 W+\lambda X(t_0-u-v)+\tfrac34 c_2 B_1+
+            c_3\sum_{J\in\mathcal I} L\Delta_J^2
+ \le X\mathcal B(a)+C'(B_0+m)+O_L(\sqrt{1+W}) .
+\]
+Choose $L$ so large that \eqref{eq:face-mark} and the definition
+of $m$ absorb the term with $C'$ up to an absolute constant.
+The last error is at most $W/4+O_L(1)$. By concavity of
+$t\mapsto\min(t,2-t)$ and Cauchy--Schwarz,
+\[
+ X\mathcal R^2\le \sum_{J\in\mathcal I}L\Delta_J^2
+                         +B_0+B_1+O(L).
+\]
+Since $\mathcal C-\mathcal B(a)\gtrsim |a-a_*|^2$ by
+\eqref{eq:ba}--\eqref{eq:bi}, this proves \eqref{eq:face-rate}.
+
+\paragraph{Small complements.}
+If $u<\rho$, replacing $f=A-Q$ by $-Q$ in $\int fV$ costs
+at most $\rho X$. For integer $X$ the remaining integral is
+nonpositive. Otherwise we may assume $q>8\rho$, since the
+opposite case costs at most $9\rho X$ in total.
+Choose $x_0,x_1$ so that $Q$ has mass $4\rho X$ on each of
+$[0,x_0]$ and $[x_1,X]$. For $x_0\le s\le X+x_1$,
+$(P*Q)(s)\ge4\rho X-uX\ge3\rho X$, by using the prefix of
+$Q$ for $s\le X$ and the suffix otherwise. Thus
+$\int_{x_0}^{X+x_1}G\le 1/(3\rho)$. Use \eqref{eq:averaging}
+on complete blocks of length $\lceil\sqrt X\rceil$ in
+$[x_0,x_1]\cap[\theta,X]$, discarding $Q$-mass at most
+$8\rho X+2\lceil\sqrt X\rceil+1$. On each block
+$\int-\bar Q_J U\le1/16$ by \eqref{eq:center} applied to
+$1-\bar Q_J$ and by $\int U\ge0$. Thus
+$D/X\le1/16+9\rho+O(X^{-1/2})$, strictly below $C_*$ in the
+limit. Exchange inputs if $v<\rho$. This proves
+\eqref{eq:face-rate} in the remaining cases.
+
+In particular, writing $p_*=q_*=(1+a_*)/2$, we have on the
+exact face
+\begin{equation}\label{eq:face-stability}
+ \mathcal R+|a-a_*|+|p-p_*|+|q-q_*|
+       \lesssim\sqrt{(\mathcal C-D/X)_+}+X^{-1/2}.
+\end{equation}
+Indeed $|u-v|\le\mathcal R$ and $u+v\le1-a$ when $u,v,a>0$.
+All excluded parameter ranges with a fixed strict gap are covered
+by increasing the implied constant.
+
+\subsection{Approaching the face at arbitrary speed}
+
+Let $u_0,v_0,a_0$ be as in the second assertion of
+\cref{prop:face}. It suffices to work on a subsequence with
+$D>0$ since both upper bounds are nonnegative. We have $F(u,v,a)=o(1)$, but $X F(u,v,a)$
+need not tend to zero. We retain the full complementary cost
+using the original $T$.
+
+Fix $0<\eta<\min(u_0,v_0,a_0)/10$ and then a sufficiently large
+integer $L$ depending on $\eta$. Mark each complete block with
+$A_i>u_0+\eta$ or $B_i>v_0+\eta$. Write $b$ for the total
+marked length, excluding the final remainder. A marked $A$ row
+can be paired with all columns having $B_j\ge v_0-\eta/2$.
+These have proportion bounded below in terms of $\eta$, by
+the limiting mean. Each such pair has $A_i+B_j+a-1\ge\eta/3$
+eventually, so \eqref{eq:localpair} gives cost at least
+$c_\eta L^2$ with $c_\eta>0$, by using $z=\eta/6$.
+The same reasoning applies to marked $B$ columns. Counting
+each pair at most twice gives
+\begin{equation}\label{eq:marked}
+   \iint_{\{x\text{ or }y\text{ in a marked block}\}}
+             A(x)B(y)S(x+y)\,dx\,dy\ge c'_\eta b X .
+\end{equation}
+Thus $b=o(X)$ by \eqref{eq:budgetG}. On unmarked complete
+blocks the two means satisfy $A_i+B_j\le1-a_0+2\eta$.
+
+Set both complementary inputs to zero on all marked blocks
+and the final remainder, obtaining $A',B'$ of means $u',v'$.
+Each mean changes by at most $(b+L)/X$. Since $\nabla F$
+vanishes at $(u_0,v_0,a_0)$ and is continuous,
+\[
+ X^2F(u',v',a)\ge X^2F(u,v,a)-o(1)(b+L)X .
+\]
+By \eqref{eq:line} applied to $A',B',T$ the cost is at least
+$X^2F(u',v',a)-o(X)$, because the maximizing parameter tends
+to zero. The pairs in \eqref{eq:marked} are disjoint from the
+retained contribution and $S\le T$. Therefore
+\begin{equation}\label{eq:recovery}
+   J_X(A,B,T)\ge X^2F(u,v,a)+\tfrac12 c'_\eta b X-o(X).
+\end{equation}
+
+The price of replacing $M$ by $V$ in \eqref{eq:ms} is bounded by
+\[
+ \int_0^{2X}G(s)
+     \left(\int_{[0,X]\cap[s-X,s]} f(x)\,dx\right)_+ ds .
+\]
+The inner integral before taking the positive part is at most
+$-(a_0-2\eta)d_X(s)+O(b+L)$ by the mean bounds on unmarked
+blocks. Hence the price is $O_{a_0}((b+L)^2)$ since $G\le1$.
+As $b=o(X)$ and $L$ is fixed, this is covered by the surplus
+in \eqref{eq:recovery} up to $o(X)$, also when $b=0$. We obtain
+\begin{equation}\label{eq:recovered}
+                        D\le\int_0^X fV+o(X).
+\end{equation}
+
+Fix $0<\delta<1/2$. On the fiber of $s$ both coordinates
+range over the same interval of length $d_X(s)$. Summing the
+complementary input means on its unmarked complete blocks and
+using $PQ\ge P+Q-1$ gives
+$(P*Q)(s)\ge(a_0-2\eta)d_X(s)-O(b+L)$. Thus on
+$[\delta X,(2-\delta)X]$ this is at least a positive multiple of $X$. By \eqref{eq:budgetG}
+the $G$-mass there is $o(X)$. Thus \eqref{eq:averaging} for
+the unmarked blocks in $[\delta X,(1-\delta)X]$ costs
+$L\,o(X)=o(X)$. By \eqref{eq:graph}--\eqref{eq:bi} the
+upper limit of $D/X$ is at most $B(a_0)+O(\eta+\delta+1/L)$
+or $B_\N(a_0)+O(\eta+\delta+1/L)$ for integer $X$.
+First let $L\to\infty$, then $\eta,\delta\to0$.
+This proves \cref{prop:face}.
+
+\section{Descent with a complementary window test}\label{sec:upper}
+
+It remains to handle the faces $z=p,q$ and sequences approaching
+them from the interior. For $z=p$ the bound comes from one row.
+Near the face the small quadratic term in $F$ must also be
+recovered. We prove an estimate for upper window bounds in
+which the cost includes the missing mass of entire rows.
+
+Return to intervals of length one. In the next lemma let
+$h=1/N$ with $N$ a positive integer. Put $d=1-a$ and suppose
+$W:[0,2]\to[0,1]$ is measurable with
+$\int_I W\le dh$ for every allowed window $I$.
+For inputs $P,V:[0,1]\to[0,1]$ of masses $p,v$ put
+\begin{equation}\label{eq:dualC}
+ \begin{split}
+ M(x)&=d-\int_0^1W(x+y)\,dy\ge0,\qquad \Delta=\int_0^1 PM,\\
+ J_0&=J(P,V,W),\qquad
+ C_0=J_0+\Delta=\int_0^1 P(x) C(x)\,dx ,\\
+ C(x)&=d-\int_0^1(1-V(y))W(x+y)\,dy .
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{lem:dual}
+Fix $0<\alpha\le1$ and take $a\ge\alpha$. Suppose $P$ vanishes
+off $[2h,1-2h]$ and
+\[
+     0\le s\le\min(p,v,d,\alpha^4/400),\qquad p+v-a\ge2s .
+\]
+Then, with $K=64/\alpha$,
+\begin{equation}\label{eq:dualmost}
+                            C_0\ge s^2-Khs.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $h,a,\alpha$. In the closure of the bounded set of attainable
+tuples $(p,v,s,C_0)$ maximize $s^2-Khs-C_0$, and among maximizers
+minimize $p$. If the maximum is positive, then $s>Kh$ and
+$C_0<s^2$. Take a sequence approaching this tuple and pass to
+subsequences so $P,V$ have weak star limits and $J_0,\Delta$
+converge. We use the same symbols for the scalar limits.
+No continuity of the triple integral under weak star convergence
+is assumed.
+
+For each member of the sequence take a shift $|t|\le2h$ for
+which $\int P(x)V(x-t)\,dx$ equals its average over these shifts.
+The average converges to some $m\in[0,p]$ computed with the weak
+limits. This follows by approximating the fixed kernel
+$\one_{\{|x-y|\le2h\}}/(4h)$ in $L^1$ by finite sums of
+rectangle indicators.
+
+\paragraph{Intermediate overlap.}
+If $0<m<p$, use the two pairs of \eqref{eq:split} with second
+input $V$. The margin of the first support makes this legitimate
+and $\Delta$ is exactly additive in the two new first inputs,
+so $C_0$ also splits. We always have $C(x)\ge v-a$.
+At a finite step with overlap $m'\ge s$ the first pair keeps
+parameter $s$, mass sum and at least the old deficit, with the
+first mass reduced to $m'$. If $m'<s$, that pair costs at least
+$m'(p+v-m'-a)\ge m'(2s-m')$. The second pair is admissible at
+$s-m'$ and keeps at least the old deficit, by subtracting this
+cost and reducing the linear penalty. Pass to a subsequence
+of one type, including at a limiting tie. In either case this
+contradicts maximality or minimality of the limiting $p$.
+
+Write $I_i=[ih,(i+1)h]$, $0\le i<N$, and
+\[
+ u_i=\int_{I_i}P,\quad v_i=\int_{I_i}V,\quad
+ e_i=(u_i-ah)_+,\quad f_i=(v_i-ah)_+,\quad
+ e=\sum e_i,\quad f=\sum f_i .
+\]
+Every $I_i$ contributes at least $f_i$ to $C(x)$, since
+\[
+          dh-\int_{I_i}(1-V(y))W(x+y)\,dy\ge f_i .
+\]
+Thus $pf\le C_0$. These cell masses and their functions pass
+to the limit, since $h$ is fixed.
+
+\paragraph{Full overlap.}
+For $m=p$ each cell with limiting $u_i>0$ has limiting $v_i=h$,
+by applying the kernel above to $P,1-V$ and using the support
+margin. Consequently on the approximating sequence, uniformly
+in $y$,
+\[
+     j(y):=\int_0^1 P(x)W(x+y)\,dx
+          \le\sum_i\min(u_i,dh)\le f+o(1).
+\]
+In the limit $C_0\ge pd-(1-v)C_0/p$. But
+$p+1-v\le 2p+d-2s$ and
+\[
+     p^2d-s^2(2p+d-2s)=(p-s)(d(p+s)-2s^2)\ge0 .
+\]
+This contradicts $C_0<s^2$.
+
+\paragraph{Zero overlap.}
+Now $m=0$, so the supports of the two limiting measures have
+distance at least $2h$. In each cell at most one limiting mass
+is positive, giving $e+f\ge p+v-a\ge2s$. We first show that
+$p<4s/\alpha$.
+
+For a finite member of the sequence and fixed $y$, put
+\[
+        j_i(y)=\int_{I_i}P(x)W(x+y)\,dx,\qquad
+        D_i=(e_i-j_i(y))_+.
+\]
+Then $D_i\le d u_i$ and
+$D_i\le dh-\int_{I_i}W(x+y)\,dx$. For the latter use the
+window bound when $D_i=0$ and otherwise
+$\int_{I_i}(1-P(x))W(x+y)\,dx\le h-u_i$.
+Separate the cells into two lists lying in the two halves of
+$[0,1]$, omitting at most one straddling cell.
+For $y\le1/2$, $x\in I_l$ and $i>l$ in the same list,
+$y+I_i$ lies inside $[x,x+1]$. These cells are consecutive.
+For $y\ge1/2$ use $i<l$ instead. The two leftover intervals
+can each lose at most $h$ after removing complete windows, so
+\[
+           M(x)\ge\sum_{\text{selected }i}D_i-2h .
+\]
+Since $M\ge0$, on $I_l$ we may use just $D_l/d\le u_l$ of
+the mass. Let $D$ be the sum of the $D_i$ in the two lists.
+Counting each unordered pair within a list once and using
+$\sum D_i^2\le hD$, we get
+\[
+       d\Delta\ge D^2/4-5hD/2,\qquad
+       e-j(y)-h\le D\le2\sqrt{d\Delta}+10h .
+\]
+Choose $j(y)\le J_0/v$ and pass to the limit. It follows that
+\[
+ 2s\le C_0/p+J_0/v+2\sqrt{d\Delta}+11h
+      \le s^2/p+(1+d)s+11h ,
+\]
+since $(s^2-\Delta)/s+2\sqrt{d\Delta}\le(1+d)s$.
+As $a\ge\alpha$ and $s>Kh$, this gives $p<4s/\alpha$.
+
+\paragraph{A small first support.}
+Let $S_0$ be the support of the limiting first measure and let
+$U$ be the length of its closed $h$-neighborhood. Each cell of
+positive limiting $V$-mass avoids this neighborhood up to
+endpoints. Thus
+\[
+       f\ge v-a(1-U),\qquad aU\le p-2s+f,\qquad U\le p/a
+\]
+using $f\le C_0/p<s$. In each half $H_j$ of the unit interval
+write $p_j,U_j$ for the limiting first mass and neighborhood
+length there. Put
+\[
+           e_j^*=(p_j-a(U_j+h))_+,\qquad
+           e_1^*+e_2^*\ge 2s-f-2h .
+\]
+
+Fix $\eps\in(0,h)$ and take the closed $\eps$-neighborhood
+$S_\eps$ of $S_0$. Outside it the approximating $P$ has mass
+$o(1)$. For $x\in H_j$ take $y$ in $Y_x=[x,x+1/2]$ in the
+left half and $Y_x=[x-1/2,x]$ in the right half. Then
+$y+H_j\subset[x,x+1]$. Uniformly for all sufficiently late
+members of the sequence,
+\[
+ \int_{Y_x}V\ge v-a(1/2+2h)-f-o(1)>\alpha/4.
+\]
+Indeed the complement is covered by cells of total length at
+most $1/2+2h$, and $v\ge a+2s-p$, $p<4s/\alpha$,
+$f<s$, $s\le\alpha^4/400$ at the limit.
+
+Select indices $\mathcal I$ for which $x+I_i$ meets
+$y+(S_\eps\cap H_j)$. The union of the selected translated
+cells covers this set and has length at most
+$U_j+h+o_{\eps\to0}(1)$. This follows by taking the
+$h$-neighborhood before translation and allowing an extra $h$
+across the midpoint. On those cells use only the nonnegative
+terms $dh-\int_{x+I_i}W$ of $C(x)$. Their sum is at least
+\[
+         e_j^*-j(y)-o(1)-o_{\eps\to0}(1).
+\]
+Indeed the integral of $1-W$ on their union is at least
+$\int_{S_\eps\cap H_j}P(t)(1-W(t+y))\,dt\ge p_j-j(y)-o(1)$.
+On all other cells retain $f_i$.
+
+For fixed $x,i$, the set of $y$ selecting $i$ has length at most
+$U+o_{\eps\to0}(1)$, by inclusion in $x+I_i-S_\eps$.
+Thus averaging over $Y_x$ against normalized $V(y)\,dy$ costs
+at most
+\[
+       4(J_0+Uf)/\alpha+o(1)+o_{\eps\to0}(1)
+\]
+for $j(y)$ and the discarded $f_i$ together. Here the errors
+are uniform in $x$, and the selections are measurable by using
+closed intervals. Integrate against $P(x)$, pass to the limit
+and then let $\eps\downarrow0$. We conclude that
+\begin{align*}
+ C_0 &\ge pf+\sum_j p_j e_j^* -4p(J_0+Uf)/\alpha\\
+     &\ge sf+\tfrac12(2s-f-2h)_+^2-80s^3/\alpha^4\\
+     &\ge (3/2-4/K-80/400)s^2>s^2 .
+\end{align*}
+Here $p_j\ge e_j^*$, $U\le4s/\alpha^2$ and $0\le f<s$.
+This last contradiction proves \cref{lem:dual}.
+\end{proof}
+
+\subsection{Returning to the lower window bound}
+
+Resume the notation $p,q,a,z$ for the original problem, with
+$h\to0$ arbitrary. Suppose $z=p>0$ or $0<z<\min(p,q,a)$,
+with $s=p-z\to0$ and $a$ bounded below by $\alpha>0$.
+We will prove, uniformly for $\eta=\{1/h\}$,
+\begin{equation}\label{eq:pface}
+                    (F-J)/h\le\eta(1-\eta)/4+o(1).
+\end{equation}
+The cases related by exchange of the inputs have the same bound.
+
+Write $V=1-Q$, $v=1-q$, $W=1-T$, $d=1-a$. Then
+\[
+  F=p(q+a-1)+s^2,\qquad
+  s=(p+v-a)_+/2\le\min(p,v,d).
+\]
+For $s>0$ the last inequalities follow from $z\le p,q,a$.
+Put $L=h\lfloor1/h\rfloor$ and
+\[
+ M_L(x)=dL-\int_x^{x+L}W\ge0,\qquad
+ R(x)=\int_{x+L}^{x+1}(W-d).
+\]
+We have the exact identity
+\begin{equation}\label{eq:end}
+   F-J=s^2+\int PR-
+                       \left[J(P,V,W)+\int P M_L\right].
+\end{equation}
+If $s\le5h$, discard the nonnegative bracket. In particular
+we need no lower bound on $p+v-a$ when $s=0$.
+If $s>5h$, retain only $P$ on $[2h,L-2h]$ and $V$ on $[0,L]$,
+of masses $p',v'$. The losses are at most $5h,h$ respectively.
+Now $p'+v'-aL\ge2s-6h$, $dL\ge s-h$ and
+$p',v'\ge s-5h$. Use \cref{lem:dual} after division of
+lengths by $L$ with window $h/L$ and parameter $(s-5h)/L$,
+which is sufficiently small eventually. Both terms in the
+bracket scale by $L^2$. Thus it is at least
+$(s-5h)^2-Kh(s-5h)$. In both cases
+\[
+                       F-J\le\int PR+O_\alpha(sh+h^2).
+\]
+For reciprocal integer meshes $R=0$.
+
+In general assume $F-J>0$ and let $\eps=(s^2+h)^{1/2}$.
+Then \eqref{eq:end} gives $\int P M_L\le\eps^2$.
+If $p\le\eps$ we are done. Otherwise choose $u$ in the
+rightmost tail of $P$ of mass $\eps$ such that $M_L(u)\le2\eps$.
+Set $Y=R/h$ and write
+\[
+ g(w)=d-h^{-1}\int_w^{w+h}W\ge0,\qquad 0\le w\le2-h .
+\]
+By Fubini, $\int_u^{u+L-h}g\le2\eps+2h$.
+For $0\le x\le u-h$,
+\[
+       Y(x+h)-Y(x)=g(x+L)-g(x+L+\eta h).
+\]
+The two ranges extend beyond $[u,u+L-h]$ by at most $2h$
+on either side. Therefore the integral of the absolute
+difference is $O(\eps+h)$.
+
+Split $[0,u]$ into blocks of $m$ complete $h$-cells and a
+remainder shorter than $mh$, with $m=\lceil\eps^{-1/2}\rceil$.
+On each block starting at $x_0$ replace $Y$ by its phase average
+$m^{-1}\sum_{j=0}^{m-1}Y(x_0+h(j+t))$, $0\le t<1$.
+The total $L^1$ error is $O(m(\eps+h))$ by telescoping.
+On that block the average is, up to a uniform $O(1/m)$,
+\[
+       Z(t)=\int_t^{t+\eta}(\bar W(v)-d)\,dv,\qquad
+       \bar W(t)=m^{-1}\sum_{j=0}^{m-1}W(x_0+L+h(j+t))
+\]
+with $\bar W$ extended periodically. Crossing phase one changes
+only the first and last summands. Now $\int\bar W\le d$, so
+$\int Z\le0$. The function $Z$ is $1$-Lipschitz with height at
+most $\min(\eta,1-\eta)$, by using the arc or its complement.
+Apply \eqref{eq:center} to $Z$ with the indicator of $Z>0$.
+It gives $\int Z_+\le\eta(1-\eta)/4$.
+The omitted tail of $P$ costs at most $\eps$ since $|Y|\le1$.
+This proves \eqref{eq:pface}.
+
+\begin{remark}\label{rem:onezero}
+There is the same improvement in the small-complement case of
+\cref{prop:face}. If $F(u,v,a)=0$ and $u\to0$, then
+$D/X\le\eta(1-\eta)/4+o(1)$, where $\eta=\{X\}$.
+Indeed replace $f$ by $-Q$ as there. Take tails of $Q$
+of mass $2\eps X$ with $\eps=\sqrt{u+X^{-1}}$, or finish
+directly if $q\le4\eps$. Now $\int G=O(1/\eps)$ on the indicated
+interval, so use $L=\lfloor\sqrt{\eps X}\rfloor$ in
+\eqref{eq:averaging}. In the average of $V$ on each retained
+block, the first $N$ units of $[x,x+X]$ have nonnegative excess.
+The last $\eta$ units give a lower bound
+$\int_{t-\eta}^t(\bar S(v)-a)\,dv-O(1/L)$, with $\bar S$
+the phase average of $S(\cdot+X)$ on that block. Its mean
+is $a+O(1/L)$ by \eqref{eq:primitive}. Apply the preceding
+height argument to the negative of this arc integral. The case
+$v\to0$ is symmetric.
+\end{remark}
+
+\section{Sharp constants and the near-extremizing inputs}\label{sec:best}
+
+\begin{proof}[Proof of \cref{thm:optimal}]
+The lower examples are in \cref{thm:profiles}. For the upper
+bounds pass to convergent subsequences of the parameters as
+in \cref{sec:rigid}. We can suppose $z_0>0$, $a_0<1$.
+First take those terms on which $z=a$, including all ties.
+Then $F(1-p,1-q,a)=0$ by \eqref{eq:comp}, and
+\cref{prop:face} applies. On terms with $z=p$ or $z=q$ use
+\eqref{eq:pface}. The remaining terms have $2z=p+q+a-1$ and
+$0<z<\min(p,q,a)$. If $z_0=p_0$ or $z_0=q_0$, use
+\eqref{eq:pface} again, even in a tie with $a_0$. If
+$z_0=a_0<\min(p_0,q_0)$, the two limiting complementary
+masses are positive and have sum $1-a_0$, so the second part
+of \cref{prop:face} applies. The only remaining case is
+\eqref{eq:strict}, proved in \cref{sec:carry}. This proves
+both upper bounds.
+
+For the mass assertion use \eqref{eq:face-stability} on the exact
+face. The strict case was excluded at the end of \cref{sec:carry}
+and \eqref{eq:pface} also rules out equality. It remains to treat
+the second assertion of \cref{prop:face}. Retain its blocks,
+first using fixed $\eta,\delta,L$ with $L$ large enough for that
+$\eta$, then letting the parameters approach their limiting values
+sufficiently slowly. The discarded proportion, the error in
+\eqref{eq:averaging} divided by $X$, and the errors in
+\eqref{eq:graph} and $2l\le1-a+o(1)$ all tend to zero. Here $l$
+denotes half the sum of the two block means as in
+\cref{lem:level}.
+
+The maxima in \eqref{eq:ba} and \eqref{eq:bi} force the stated
+limits of $a$. Moreover, in blocks sampled with probabilities
+proportional to their lengths,
+\[
+     H_*\longrightarrow a_0,\qquad
+     l\longrightarrow (1-a_0)/2,\qquad \Delta\longrightarrow0
+                    \qquad\text{in probability}.
+\]
+Indeed the limiting feasible triples $(H_*,l,\Delta)$ lie in a
+compact set, and \eqref{eq:levelG} or \eqref{eq:levelN}
+has a strict gap away from those values at the maximizing
+$a_0$. In particular $H_*$ has a positive limit. On each phase
+of each retained block choose the common value zero or one
+nearest to $(\bar A_J+\bar B_J)/2$, repeating that choice on
+each unit cell of the block. The sum of the two mean absolute
+errors for $A,B$ is exactly $\Delta$ by \eqref{eq:coincide}.
+Complement, rescale, and fill the discarded part arbitrarily.
+This gives the stated common indicator approximation.
+The two limiting input masses coincide and their sum is
+$1+a_0$, yielding \eqref{eq:mass}.
+\end{proof}
+
+\begin{example}\label{ex:nonperiodic}
+Even tests having no period $0<s\le1$ on their domain can give
+the two sharp coefficients. For $C_*$ take the optimizing arcs
+of \cref{prop:fold}, and fill a short subinterval strictly inside
+the gap of the first target period, near the origin. Give it
+length less than half the ordinary pulse length. The new
+isolated pulse cannot repeat under any such period, and its
+added cost is $O(h^2)$ since the sum density is at most $x$
+at $x$ near zero. The construction can equally be used on the
+first available full gap within distance $2h$ of the origin.
+
+For $1/16$ there is a deletion example. Work at scale $X=N$
+with $N\ge3$, $a=1/4$, and set
+\[
+ d=\frac{1-a}{2N-1},\qquad R=1-d,\qquad
+ w=(N-1)d=(R-a)/2 .
+\]
+Let $A=B$ indicate the union of the intervals
+$[1/2+jR,1/2+jR+w]$, $0\le j<N$, and let $T$ indicate
+$[1-a+jR,1+jR]$, $0\le j<2N$, taken in union.
+The initial and final gaps are $1-a$ and the interior gaps
+have length $R-a$. A unit window meeting two gaps contains
+a full pulse, and one meeting only a single gap also passes
+the test. Any period $0<s\le N$ would translate the first
+upward jump to another one, so $s=jR$ for some $j\ge1$.
+But for $0<t<d$ the values at $t$ and $t+jR$ differ.
+
+The sums of the intervals of $A$ lie in the gaps between
+pulses, so $J_N(A,B,T)=0$. Direct integration gives
+\begin{align*}
+    J_N(1,1,T)&=aN(N+1-a-w),\\
+    J_N(A,1,T)&=N\big(Naw+aw-(a-d)^2/4\big).
+\end{align*}
+For the first integral use symmetry about $N$ and integrate
+the weight $x$ on the first $N$ pulses. For the second, for
+each $x$ in the support of $A$, the interval $[x,x+N]$ sees
+the same target as the infinite periodic extension. There
+are $N$ full periods and a piece of length $Nd$. After
+translation to $1/2\le x\le1/2+w$, that last piece misses
+two triangles of area $(a-d)^2/8$ each in the integral.
+Since $p=q=1-w$ and $p+q-1=a+d$, expansion gives
+\[
+                    D/N=1/16-(ad+d^2)/2 .
+\]
+\end{example}
+
+\section{Inputs varying on larger scales}\label{sec:fixed}
+
+We finish the basic estimates with some comparisons in dimension
+one. For $W=P*Q$ on $\R$, extending the inputs by zero, let
+$\omega_W(h)$ be the supremum of $|W(x)-W(y)|$ over $|x-y|\le h$.
+For all $a$,
+\begin{equation}\label{eq:macro}
+       J\ge pqa-(2+h)\min(a,1-a)\omega_W(h).
+\end{equation}
+Indeed on complete $h$-cells bound $W$ from below by its
+infimum when integrating $T$, and from above by its supremum
+when integrating $1-T$. On the incomplete last piece use
+$W(2)=0$ and the bound for the missing mass in the last
+allowed window. This gives both errors in \eqref{eq:macro}.
+
+If $p,q$ stay in a compact subinterval of $(0,1)$ and
+$\omega_W(h)\to0$, it follows that $J\ge F$ for all $a$
+as soon as $h$ is sufficiently small. Indeed $pqa-F$ is
+concave in $a$, vanishes at both ends and is strictly positive
+at $a=1/2$ by the nonconstant circular convolution of the two
+arcs. Its lower bound is thus at least a fixed positive
+multiple of $\min(a,1-a)$, by compactness.
+Fixing just one input gives the modulus condition by
+$L^1$ translation continuity.
+
+For the complementary observation, take the fixed masses
+$p=q=a=2/5$, but allow all three functions to change with the
+mesh. For $h=1/N$, $\theta=1/10$ and $\ell=(N+\theta)^{-1}$,
+use \cref{prop:fold} with $b=c=p-(1-p)\theta h$ and
+$\alpha=a(1+\theta h)$. The mixed terms vanish since
+$\theta+c+\alpha<1$. Directly,
+\[
+          J=\tfrac14(1/5-\theta\ell)^2,\qquad
+          F-J\sim h/100 .
+\]
+In particular linear loss can occur even with fixed masses
+strictly inside the quadratic region.
+
+\subsection{Interval inputs}
+
+Suppose the inputs indicate unions of at most $N_P,N_Q$
+intervals. Then the second distributional derivative of $W$ has
+total variation at most $4N_PN_Q$. For the centered averaging
+operator $A_h$ of width $h$,
+\[
+        \|A_hW-W\|_1\le h^2\|W''\|_{\mathrm{TV}}/24 ,
+\]
+by integrating the symmetric second difference, which is
+$W''$ convolved with a triangular kernel. Extend $T$ by zero.
+Then $A_hT\ge a$ on $[h/2,2-h/2]$. As
+$W(s)\le\min(s,2-s)$ on $[0,2]$, self-adjointness gives
+\[
+             J\ge pqa-h^2(1/4+N_PN_Q/6)\ge F-h^2(1/4+N_PN_Q/6).
+\]
+The last comparison also follows by using constant inputs
+in \eqref{eq:circle}.
+
+Quadratic order is possible even for $h=1/N$.
+Set $a=1/10$ and let both inputs indicate the complement of
+$U=[h/4,9h/20]$ in $[0,1]$. In the first $h$-cell let $T$
+indicate phases $[7/20,9/20]$ and in all later cells
+$[1/4,7/20]$. The cumulative integrals of the second pattern
+dominate those of the first, so all windows pass.
+The row excess $\int_x^{x+1}(T-a)$ is a triangle on $U$
+of area $h^2/100$, and $U+U$ misses the target. By
+\eqref{eq:comp} and expansion, $J=F-h^2/100$.
+
+\subsection{Two fixed inputs}
+
+For any two fixed inputs the bound is $J\ge F-o(h)$ as
+$h\downarrow0$. Only the case of one full input remains,
+say $P=1$. Now $W'=Q-Q(\cdot-1)$ is in $L^1$, so
+$\|A_hW-W\|_1=o(h)$ by cancellation of the first derivative
+and its $L^1$ translation continuity. Use the same edge estimate
+as above. At $h=1/N$ the exact bound follows by tiling each row.
+
+There is no fixed higher power valid for all meshes even with
+continuous inputs. Let $\xi_j=2^{j^2}+1/2$, $h_j=1/\xi_j$,
+$j\ge1$, and take
+\[
+   P=1,\quad Q(y)=\tfrac12+\sum_{j\ge1}2^{-j-2}\sin(2\pi\xi_j y),
+   \quad a=\tfrac12,\quad T_j(s)=\tfrac12(1+\cos(2\pi\xi_j s)).
+\]
+The series converges uniformly and every window at $h_j$ has
+mean $a$. Orthogonality of the half-integer sine frequencies
+gives
+\[
+       F-J=\frac{h_j}{2\pi}\int_0^1Q(y)\sin(2\pi\xi_j y)\,dy
+           =\frac{h_j^2}{4\pi^2}+\frac{2^{-j-2}h_j}{4\pi}.
+\]
+Dividing by $h_j^{1+\gamma}$ gives divergence for every
+$\gamma>0$.
+
+\section{Dependence on the fractional part of the inverse mesh}
+\label{sec:phase}
+
+We now compute the whole first-order term. The first-order
+coefficient does not vary monotonically with the fractional
+part. In particular its minimum is attained strictly between
+the two ends of the phase interval.
+
+Let
+\[
+  \eta_0=(3-\sqrt3)/4,\qquad
+  \eta_1=(3-\sqrt2)/2,\qquad
+  \theta_*=(27-3\sqrt{17})/32 .
+\]
+Define the continuous function
+\begin{equation}\label{eq:complete}
+ \mathcal M(\eta)=
+ \begin{cases}
+     1/[16(1-\eta)], &0\le\eta\le\eta_0,\\
+     4\eta(1-\eta)^2/(9-8\eta),&\eta_0\le\eta\le3/4,\\
+     (1-\eta)/4,&3/4\le\eta\le\eta_1,\\
+     1/[16(2-\eta)],&\eta_1\le\eta\le1 .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:complete}
+Uniformly for $0\le\eta\le1$ as the integer $N\to\infty$,
+\[
+                \mathfrak D(1/(N+\eta))=\mathcal M(\eta)+o(1).
+\]
+In particular $\liminf_{h\downarrow0}\mathfrak D(h)
+=(\sqrt2-1)/8$. The three functions in the lower examples
+can be taken to be indicators of periodic sets.
+\end{theorem}
+
+Here and below a period may vary with $N$. In the two middle
+ranges \cref{thm:profiles} with $h$ equal to the target period
+gives the examples. In the first range take $j=0$, in the last
+take $j=1$, and put
+\[
+     a'=\frac1{4(1+j-\eta)},\quad d=(1-a')/2,\quad
+     \lambda=N+j+d,\quad h=\frac1{N+\eta}.
+\]
+Then $d+j\ge\eta$, $a'\le2d$ and $\lambda h=1+(d+j-\eta)h$.
+Use the arcs of \cref{prop:fold} with period $1/\lambda$,
+input lengths $1-d,1-d$ and target length $a'$.
+All windows have mean at least $a=a'/(\lambda h)$.
+Since $F_3(1-d,1-d,a')=a'$, the coefficient given by
+\eqref{eq:first} up to $O(h)$ is
+\[
+    D_d(1-d,1-d,a')-(d+j-\eta)(a')^2
+       =a'/2-(1+j-\eta)(a')^2 .
+\]
+Use \eqref{eq:shortflat} and $F(d,1-d,a')=(a')^2/4$.
+This is exactly the required value. The claimed minimum follows
+by elementary differentiation of \eqref{eq:complete}.
+
+\subsection{What is left of the upper bound}
+
+Pass to any sequence with $X=1/h\to\infty$ and
+$\{X\}\to\eta\in[0,1]$. By continuity of $\mathcal M$ it
+suffices to bound its upper limit by $\mathcal M(\eta)$.
+The bound $\eta(1-\eta)/4$ in \eqref{eq:pface} and
+\cref{rem:onezero} never exceeds $C(\eta)\le\mathcal M(\eta)$.
+The first comparison follows by direct substitution, and the
+second on the first range uses
+\[
+             9-8\eta-64\eta(1-\eta)^3=(8\eta^2-12\eta+3)^2 .
+\]
+
+In the strict case the terms with $h/\ell$ tending to infinity
+or to an integer at least two have coefficient at most
+$C_*/2<(\sqrt2-1)/8$ by \cref{sec:carry}. Suppose
+$h/\ell\to1$. The weighted test there works unchanged without
+the integrality of $X$. We have $1/\ell-X=O(1)$ for positive
+loss, and may assume that $\{1/\ell\}\to\tau$ and
+$\lfloor1/\ell\rfloor-\lfloor X\rfloor=j$ is fixed.
+Use limiting parameters $p,q,a,z$ and put $d=(1-a)/2$.
+By \cref{lem:reduce} and concavity, $D_\tau(p,q,a)$ is bounded
+by its value with both inputs $(p+q)/2=d+z$, namely
+\[
+                 \Psi_\tau=\int_{|d-z|}^{d+z}g_\tau(u)\,du .
+\]
+Thus \eqref{eq:weighted} and the two drift tests give an upper
+bound
+\begin{equation}\label{eq:drift}
+         \Psi_\tau-az(j+\tau-\eta)_+
+                      -2dz(\eta-j-\tau)_+ .
+\end{equation}
+
+The function $\Psi_\tau+2dz\tau$ is nondecreasing, with
+derivative $(d+z-\max(\tau,|d-z|))_+$ away from breakpoints.
+If $j\le-1$ expression \eqref{eq:drift} is nonpositive, and for
+$j=0$, $\tau\le\eta$ it is at most $\Psi_\eta\le C(\eta)$.
+In the other direction $\Psi_\tau-az\tau$ is nonincreasing
+when $z\ge2d$. For $z\le2d$ its maximum is at $\tau=d$
+and equals $dz-z^2/2$. These assertions follow from the same
+derivative formula and $2d+a=1$.
+
+If $j\ge1$ the upper bound is therefore at most
+\[
+      dz-z^2/2-(1-\eta)az
+        \le z/2-(2-\eta)z^2\le1/[16(2-\eta)]
+\]
+or zero, since $a\ge z$. This bound does not exceed
+$\mathcal M(\eta)$, by the definition and the minimum just
+computed. For $j=0$, $\tau\ge\eta$, it remains to treat
+$z\le2d$ and $\eta\le d$. We get at most
+\[
+       dz-z^2/2+\eta az\le z/2-(1-\eta)z^2,\qquad z\le1-2\eta .
+\]
+Here $\eta\le1/2$ and we used $a\ge z$ again. For
+$\eta\le\eta_0$ take the unrestricted maximum. For
+$\eta\ge\eta_0$ the quadratic is nondecreasing up to $1-2\eta$.
+At that endpoint the expression equals
+$z/2-(1-\eta)z^2-(\eta-(1-z)/2)^2/2$, whose unrestricted
+maximum in $z$ is $C(\eta)$ for this range of $\eta$.
+This proves the strict-case assertion.
+
+According to the case division in \cref{sec:best}, only the
+target face with both limiting complementary masses positive,
+or its approach as in \cref{prop:face}, remains. In these cases
+we will keep the phase of the unit windows in a limiting
+description of the row integral.
+
+\section{A two-sided truncation on the phase circle}\label{sec:early}
+
+The following data on $\T$ will be called a local diagram.
+Write $\delta=1-\eta$. Let $r,s,W$ take values in $[0,1]$,
+$\int r=\int s=a$ and $w=\int W\le(1-a)/2$. Let $U$ be an
+absolutely continuous function on the circle with
+\begin{equation}\label{eq:late1}
+       U'=s-r,\qquad
+       U(t)\ge a\delta-\int_t^{t+\delta}s(v)\,dv .
+\end{equation}
+Circle integrals with endpoints are taken using the periodic
+extensions on the line. We will estimate
+$\cP=\int(2W-1)U$. In \cref{sec:middle-pass} we obtain these
+data by keeping the two ends of the row in \eqref{eq:v} at
+their true phases. In particular $\int U\ge0$, and $U$ has
+Lipschitz constant at most one and height at most $\min(a,1-a)$.
+Put $Z=U+a\eta$. The one-sided bound and its translate give
+\begin{equation}\label{eq:twosides}
+             Z(t)\ge\int_{t-\eta}^t s,\qquad
+             Z(t)\ge\int_t^{t+\eta} r .
+\end{equation}
+In fact the first bound uses $\int s=a$ and the second follows
+by integrating $Z'=s-r$.
+
+\begin{lemma}\label{lem:twoends}
+Suppose $0\le k\le\eta$ and $\min Z=m\le k$.
+With $H=\max Z$,
+\begin{equation}\label{eq:twoends}
+                  \int\min(Z,k)\ge k(a+H-k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Place a minimum at zero and a maximum at $d\in[0,1]$.
+For $0\le t\le d$ count first $\int_{\max(0,t-k)}^t s$
+towards $\min(Z(t),k)$. For $d\le t\le1$ count
+$\int_t^{\min(1,t+k)}r$. Both are legitimate by
+\eqref{eq:twosides}. Their combined integral is at least
+\[
+ k\left(\int_0^d s+\int_d^1 r\right)-k^2+
+   \frac{(k-d)_+^2+(k-1+d)_+^2}{2}
+ = k(a+H-m)-k^2+\frac{(k-d)_+^2+(k-1+d)_+^2}{2}.
+\]
+Indeed for the first term the shortfall from counting each
+point $k$ times is at most $\int_0^d(k-d+t)_+\,dt$.
+The other estimate is symmetric.
+
+It remains to recover $km$ up to the two corner terms.
+Write $A(v)$ for the uncounted part on the first side at $v$,
+and $B(v)$ for that on the second side at $1-v$. Set each
+to zero beyond its side. For $0\le v\le k$ put
+$R=\int_0^v r$ and $S'=\int_{v-k}^0 s$. We have
+\begin{align*}
+ A(v)&\ge\max\{S',\min(m-R,k-v)\} &&(v\le d),\\
+ B(k-v)&\ge\max\{R,\min(m-S',v)\} &&(k-v\le1-d).
+\end{align*}
+The first alternatives use the full arcs of length $k$ in
+\eqref{eq:twosides}. The second use the derivative identity
+starting from $Z(0)=m$ and the density bound one.
+
+When both estimates apply, their sum is at least $m$.
+If either inner minimum is untruncated, pair it with the
+opposite first alternative. If both are truncated the sum
+is at least $k$. For $v>d$ the second estimate alone gives
+at least $m-(k-v)$ since $S'\le k-v$ and $m\le k$.
+For $k-v>1-d$ the loss is similarly at most $v$.
+Both estimates cannot be absent. Integrating on $[0,k]$
+recovers $km$ minus at most the two indicated corner terms.
+\end{proof}
+
+\begin{proposition}\label{prop:early}
+If $0\le\eta\le\theta_*$, every local diagram has
+$\cP\le\mathcal M(\eta)$.
+\end{proposition}
+
+\begin{proof}
+Put $b=1-2w\ge a$ and
+\[
+ G(b)=b/2-(1-\eta)b^2,\qquad
+ L(b)=G(b)-(\eta-w)^2/2=B(b)-(\eta-w-b^2)^2/2 ,
+\]
+where $B$ is from \eqref{eq:ba}. The unrestricted maxima of
+$G,L$ in $b$ are $1/[16(1-\eta)]$ at
+$b_*=1/[4(1-\eta)]$ and $C(\eta)$ at
+$(3-2\eta)/(9-8\eta)$, respectively.
+
+We first give an inequality for any $0\le k\le b\eta$.
+If $\min Z>k$, lower $Z$ by a constant until its minimum
+is $k$. This only increases the objective since $2w-1=-b$.
+Use $H$ for the new maximum, or the original one if unchanged.
+After a change, \eqref{eq:twoends} still holds since $H-k\le1-a$
+and the left hand side is $k$.
+If $a<k$ or $H<k$, the original height is at most $k$, so
+\eqref{eq:center} gives
+\[
+              \cP\le(1-b^2)k/2\le\eta/(3\sqrt3)\le C(\eta).
+\]
+The last inequality follows from the formula for $C$ on
+$[0,\theta_*]$. We may thus assume $a,H\ge k$.
+
+At threshold $(H+k)/2$ the two choices for $W$ give
+\begin{align*}
+ \cP &\le ba\eta+w(H+k)-\int\min(Z,H+k-Z)\\
+ &\le ba\eta+wH-H^2/2-(a-w)k+k^2/2 .
+\end{align*}
+Indeed $\min(Z,H+k-Z)=\min(Z,k)+\min((Z-k)_+,H-Z)$.
+Apply \cref{lem:twoends} to the first term. The second integral
+is at least $(H-k)^2/2$, since each of the two paths to the
+maximum crosses all heights from $k$ to $H$ with speed at most one.
+When $a+\eta\le1+k$ we have the improvement
+\begin{equation}\label{eq:improved}
+ \cP\le ba\eta+wH-H^2/2-(a-w)k+k^2/2-k(\eta-H)_+ .
+\end{equation}
+In fact $\int\min(Z,k)\ge k(a+\eta-k)$ as well. This is immediate
+after the constant change. Otherwise use the first convolution
+in \eqref{eq:twosides}. On its low set of measure $x$ the
+integral is at least $F(x,a,\eta)\ge k(x+a+\eta-1-k)$ by
+\eqref{eq:dual}. Add $k(1-x)$ on the high set.
+
+\paragraph{The first range.}
+For $b\le1/3$ the original height $h_0$ is at most $a\le b\le w$.
+Use $\min U\ge-a\eta$ and \eqref{eq:levelN} on $U-\min U$
+with $W_1=W_2=W$. Thus
+$\cP\le b^2\eta+wh_0-h_0^2/2\le G(b)$.
+For $b>1/3$ take $k=\min(b-w,b\eta)$ in the bound without the
+last term of \eqref{eq:improved}. The coefficient of $a$ is
+nonnegative, so replace $a$ by $b$. Using $wH-H^2/2\le w^2/2$
+gives $G(b)$ for $b\le b_1=1/(3-2\eta)$ and $(w+b\eta)^2/2$
+for $b\ge b_1$. The latter is decreasing in $b$ and agrees with
+$G(b_1)$ at the junction. This proves the claim up to $\eta_0$.
+
+\paragraph{From $\eta_0$ to $\theta_*$.}
+If $w\ge\eta$, then $b\le1-2\eta\le\min(b_*,b_1)$.
+The bounds just obtained give at most
+$G(1-2\eta)=L(1-2\eta)\le C(\eta)$.
+Suppose $w<\eta\le b$. The same $k$ as above satisfies
+$k\ge\eta-w$, and $a+\eta\le b+\eta\le1+k$.
+The part of \eqref{eq:improved} depending on $H$ is maximized
+at $H=\eta$. This subtracts $(\eta-w)^2/2$ from the previous
+bound. For $b\le b_1$ it gives $L(b)$, and for $b\ge b_1$ the
+improved bound is again decreasing from $L(b_1)$.
+
+There remains $w<\eta$ and $b<\eta$. Set $\lambda=(\eta-w)/b$.
+If $\lambda\le b$, add $\lambda U$ to the integrand, using
+$\int U\ge0$. At a level of superlevel length $D$ the layer
+contribution is at most
+\[
+       (1+\lambda)w-|D-w|+\lambda(D-w).
+\]
+As in \cref{lem:level}, the loss relative to the first term
+integrates to at least $(1-\lambda^2)h_0^2/2$. Indeed if
+$D>w$ over length $s_0$ in the height variable, the lower
+bound is $(1-\lambda)s_0^2+(1+\lambda)(h_0-s_0)^2$.
+Using $\min U\ge-a\eta$ yields
+\[
+ \cP\le(b-\lambda)b\eta+(1+\lambda)wh_0-(1-\lambda^2)h_0^2/2 .
+\]
+Since $w-(1-\lambda)b=\eta-b>0$, use $h_0\le b$ to obtain
+$L(b)$. If instead $\lambda>b$, we have $w+b^2<\eta$.
+Let $b_+$ be the larger root of $(1-x)/2+x^2=\eta$.
+Then $b<b_+\le(\sqrt{17}-1)/8$. By \eqref{eq:levelG} and
+$h_0\le b<1/2$ the upper bound is
+$B(b)\le B(b_+)=L(b_+)$, as desired.
+\end{proof}
+
+\section{The two orientations of an incomplete window}\label{sec:late}
+
+For the remainder of the phase interval, the local optimization
+itself has three different regimes. Its middle regime will
+show why the interaction between different rows matters.
+
+\begin{proposition}\label{prop:late}
+Put $\delta_0=(\sqrt3-1)/4$. In the local problem
+\eqref{eq:late1} the supremum over all the data including $a$
+for $0\le\delta\le11/20$ is
+\begin{equation}\label{eq:late2}
+ \begin{cases}
+   1/[16(1+\delta)],&0\le\delta\le\delta_0,\\
+   4\delta^3/(8\delta-1),&\delta_0\le\delta\le1/4,\\
+   4(1-\delta)\delta^2/(1+8\delta),&1/4\le\delta\le11/20.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+\subsection{Directed pairs}
+
+Put $k(t)=r(t-\delta)$ and
+$d(t)=U(t-\delta)-a\delta+\int_{t-\delta}^t s$.
+Then $d\ge0$, $d'=s-k$ and
+\begin{equation}\label{eq:late3}
+             U(t)=a\delta-\int_t^{t+\delta}s+d(t+\delta).
+\end{equation}
+We can subtract $\min d$ from $d$ and $U$, only increasing
+$\cP$ since $w\le1/2$. Cut at a zero of $d$.
+The first cumulative mass for $s,k$ dominates the second.
+Pair the two left quantiles at equal mass parameters in $(0,a)$.
+Their coupling $\pi$ of mass $a$ has ordered endpoints $l,l+L$,
+$0\le L\le1$, with
+\begin{equation}\label{eq:late4}
+             d(t)=\int \one_{[l,l+L)}(t)\,d\pi .
+\end{equation}
+Indeed the right side is the difference of the two distribution
+functions. Intervals are projected onto the circle after taking
+them in the cut coordinate. The case $a=0$ uses $\pi=0$.
+
+Write $f=2W-1$. By Fubini, with the subtracted constant omitted,
+\begin{equation}\label{eq:late5}
+       \cP=2wa\delta+
+          \int\left[2\int_l^{l+L-\delta}W(t)\,dt-L\right]d\pi .
+\end{equation}
+The integral is directed. In fact each pair contributes
+$\int_{l-\delta}^{l+L-\delta}f-\int_{l-\delta}^l f$
+in addition to the original constant term $(2w-1)a\delta$.
+Pairs with $L<\delta$ thus contribute at most $-L$ in the
+brackets of \eqref{eq:late5}.
+
+Let the long pairs $L\ge\delta$ have mass $H$, and the short
+pairs have mass $b=a-H$. Define their respective nonnegative
+coverage functions
+\[
+   n(t)=\int_{L\ge\delta}\one_{[l,l+L-\delta)}(t)\,d\pi,\qquad
+   m(t)=\int_{L<\delta}\one_{[l+L-\delta,l)}(t)\,d\pi .
+\]
+Both are $1$-Lipschitz since their distributional derivatives
+are differences of densities bounded by one. Moreover
+\begin{equation}\label{eq:late6}
+             0\le n\le H,\qquad 0\le m\le\min(b,\delta),
+                      \qquad \int m\le b\delta .
+\end{equation}
+For the bound by $\delta$, a short pair covering $t$ must have
+$l\in[t,t+\delta]$. We obtain
+\begin{equation}\label{eq:late7}
+                  \cP=2wa\delta-a\delta+\int f n+\int(-f)m.
+\end{equation}
+Conversely any distribution of oriented intervals of lengths
+between zero and one with both endpoint densities bounded by one
+gives admissible data by \eqref{eq:late4} and \eqref{eq:late3},
+taking $s,k$ to be its endpoint densities. No common cut is
+needed in this converse.
+
+\subsection{Bounding the two coverage functions}
+
+By \eqref{eq:levelN} applied to $n$ with both inputs $W$ and
+height at most $H$,
+\begin{equation}\label{eq:late8}
+               \int f n\le wH'-\tfrac12(H')^2,\qquad H'=\min(H,w).
+\end{equation}
+For $b+\delta\le1$ and $\max(b,\delta)+w\le1$, we claim that
+\begin{equation}\label{eq:late9}
+              \int(-f)m\le b\delta-\tfrac12(b+\delta+w-1)_+^2.
+\end{equation}
+Put $c=\min(b,\delta)$, $h_1=\max(b,\delta)$, assuming $c>0$.
+The decreasing rearrangement $m^*$ on $[0,1]$ is $1/2$-Lipschitz
+by the two crossings of every intermediate layer used in
+\cref{lem:level}, or by taking generalized inverses there.
+Compare it with
+\[
+             m_0(x)=\max\{0,\min(c,(h_1+c-x)/2)\}.
+\]
+This has integral $b\delta$. The difference $m_0-m^*$ has
+nonnegative integral, is nonnegative on $[0,h_1-c]$,
+nonpositive on $[h_1+c,1]$ and nonincreasing in between.
+
+For $x_0=1-w\ge h_1$, the integral of the difference on
+$[x_0,1]$ is at most half its full integral. If the tail
+integral is positive, necessarily $x_0<h_1+c$. On the middle
+interval the part to the left of $x_0$ is at least as long
+as the part to the right and has average at least as large.
+The two outer signs give the assertion. If the tail integral
+is nonpositive the assertion is immediate. Hence
+\[
+ \int(1-2W)m\le\int_0^1m^*-2\int_{x_0}^1m^*
+     \le\int_0^1m_0-2\int_{x_0}^1m_0
+     =b\delta-\tfrac12(h_1+c-x_0)_+^2 .
+\]
+This proves \eqref{eq:late9}. Together, for $a+\delta\le1$
+and $w+\delta\le1$, the two bounds give
+\begin{equation}\label{eq:late10}
+ \cP\le 2wa\delta-\delta H+wH'-\tfrac12(H')^2
+                       -\tfrac12(a-H+\delta+w-1)_+^2 .
+\end{equation}
+
+\subsection{Optimizing the local problem}
+
+Write $\ell=(1-a)/2$. First \eqref{eq:levelG} and the height
+bound from \eqref{eq:late1} give
+\begin{equation}\label{eq:late11}
+                  \cP\le 2w(1-w)a(1-a)\le B(a).
+\end{equation}
+If $a+\delta>1$ then $a>1-\delta\ge9/20$ and
+$B(a)\le\delta^2(1-\delta)(2-\delta)/2$. This is at most
+$\delta/4$ for $\delta\le1/4$, and at most the last line of
+\eqref{eq:late2} for $\delta\ge1/4$ since
+$(2-\delta)(1+8\delta)\le8$ here.
+If $\ell+\delta>1$, then $1/2<\delta\le11/20$ and $a<1/10$,
+so the bound is less than $1/20$ and suffices.
+
+We can now assume $a+\delta,\ell+\delta\le1$.
+At fixed $a,\delta,H$ the right hand side of \eqref{eq:late10}
+is nondecreasing for $w\le\ell$. Its derivative is
+$2a\delta+\min(w,H)-(a-H+\delta+w-1)_+$.
+For $\delta\ge1/2$ the positive part is at most $a$.
+For smaller $\delta$ it is at most $(\delta-\ell)_+\le2a\delta$
+by checking $\delta=0,1/2$. Hence use $w=\ell$.
+
+If $\delta\ge\ell$ the maximum occurs at $H=0$.
+Indeed the first terms depending on $H$ lose at least
+$(\delta-\ell)H$ and the last term gains at most this.
+The resulting bound is $a(1-a)\delta-(\delta-\ell)^2/2$.
+For $\delta\ge1/4$ its vertex in $\ell$ is
+$3\delta/(1+8\delta)\le\delta$, giving the last line of
+\eqref{eq:late2}. For $\delta\le1/4$ use $\delta/4$ as an
+upper bound in this case.
+
+If $\delta\le\ell$, the final term in \eqref{eq:late10}
+vanishes and the optimum is at $H=\min(a,\ell-\delta)$.
+With $A=(1-2\delta)/3$ we obtain
+\begin{equation}\label{eq:late12}
+ \cP\le
+ \begin{cases}
+ a/2-(1+\delta)a^2,&0\le a\le A,\\
+ a(1-a)\delta+\tfrac12(\ell-\delta)^2,&A\le a\le1-2\delta .
+ \end{cases}
+\end{equation}
+The two pieces have matching derivatives at $A$. The linear and
+quadratic coefficients of the second piece are
+$(6\delta-1)/4,(1-8\delta)/8$.
+For $0\le\delta\le\delta_0$ the first piece has vertex
+$1/[4(1+\delta)]\le A$. The second piece is either concave
+and nonincreasing, or bounded by its endpoint values, with the
+right endpoint at most $\delta/4\le1/[16(1+\delta)]$.
+For $\delta_0\le\delta\le1/4$ the second piece is concave,
+its derivative at $A$ is nonnegative and at $1-2\delta$
+is $\delta(4\delta-1)\le0$. Its vertex
+$a=(6\delta-1)/(8\delta-1)$ gives $4\delta^3/(8\delta-1)$.
+For $1/4\le\delta\le1/2$ the second piece is concave and its
+derivative at the right endpoint is nonnegative. Both pieces
+are nondecreasing and the endpoint is covered by the result for
+$\delta\ge\ell$. This proves the upper bounds.
+
+\paragraph{Sharpness of the relaxation.}
+For $1/4\le\delta\le11/20$ take
+$\ell=3\delta/(1+8\delta)$, $a=1-2\ell$, $w=\ell$.
+Use pairs of length zero on one arc of length $a$ at density one.
+Then $m$ is the convolution of two arcs of lengths $a,\delta$.
+Its decreasing rearrangement is $m_0$, and $W$ can select the
+bottom $w$ part, giving equality in \eqref{eq:late9}.
+
+For $0\le\delta\le1/4$ take the optimizing $a$ in
+\eqref{eq:late12}, $w=\ell$, $H=\min(a,\ell-\delta)$ and
+$W=\one_{[0,\ell]}$. Pair $l\in[-H/2,H/2]$ at density one with
+$l+\ell+\delta$. Place the remaining mass $a-H$ at density at
+most one on $[\ell+\delta+H/2,1-H/2]$ in pairs of length zero.
+There is room since $\delta\le\ell$. The long coverage is the
+convolution of the centered arc of length $H$ with $[0,\ell]$,
+so $\int fn=\ell H-H^2/2$. The short pairs contribute zero
+in the brackets in \eqref{eq:late5} because $[l-\delta,l]$
+misses $W$ up to endpoints. This gives equality and proves
+\cref{prop:late}.
+
+In particular at $\delta=21/100$ the choice
+$a=2/5$, $w=3/10$, $H=9/100$ gives
+\[
+       \cP=1089/20000>\max(21/400,25/484)=\mathcal M(79/100).
+\]
+The local conditions alone cannot yield \cref{thm:complete}.
+In fact on $(\delta_0,1/4)$ the middle value of \eqref{eq:late2}
+exceeds $1/[16(1+\delta)]$ and $\delta/4$ by
+\[
+   \frac{(8\delta^2+4\delta-1)^2}{16(1+\delta)(8\delta-1)}
+       \quad\text{and}\quad
+   \frac{\delta(4\delta-1)^2}{4(8\delta-1)},
+\]
+respectively.
+
+\section{Excluding mixtures across the two ends}\label{sec:middle}
+
+We close the gap left by the local bound in the interval
+\[
+        \delta_0=\frac{\sqrt3-1}{4}\le\delta\le\frac14,\qquad
+        D_0(\delta)=\max\left\{\frac{\delta}{4},
+                               \frac1{16(1+\delta)}\right\}.
+\]
+The extra information comes from sums between different points
+of the macroscopic interval. It limits how far the two endpoint
+distributions in a local diagram can depart from arcs.
+
+For three densities $E,F,G$ on $\T$ with values in $[0,1]$
+we say that they are compatible if, writing
+$e=E(t)$, $f=F(u)$ and $g=G(t+u)$, we have
+\begin{equation}\label{eq:middle-compatible}
+     g(e+f-1)\le0,\qquad e(f+g-1)\le0,\qquad f(e+g-1)\le0
+     \quad\text{a.e.\ in }(t,u).
+\end{equation}
+This symmetric condition is preserved by passing to smaller
+densities, permuting the three variables with the appropriate
+reflections, and translating the phases compatibly with addition.
+Each expression is at most $efg$. The advantage of
+\eqref{eq:middle-compatible} is that every term involves at
+most two densities.
+
+\begin{theorem}\label{thm:middle}
+Fix $\delta_0\le\delta\le1/4$, with the same $\delta$ in every local diagram.
+Take jointly measurable families of densities
+$\alpha_x,\beta_x,T_z$ on $\T$ bounded between zero and one,
+for $x\in[0,1]$ and $z\in[0,2]$.
+Write $u_x,v_x$ for the masses of the first two densities.
+Assume $\int T_z=a$ almost everywhere and
+\begin{equation}\label{eq:middle-zero}
+ \begin{gathered}
+ u_x+v_y\le1-a,\qquad
+ (\alpha_x,\beta_y,T_{x+y})\ \text{are compatible}\\
+ \text{for almost every }(x,y)\in[0,1]^2 .
+ \end{gathered}
+\end{equation}
+Put $\ell=(1-a)/2$, $W_x=(\alpha_x+\beta_x)/2$ and $w_x=\int W_x$.
+Suppose that for almost every $x$ we have a local diagram
+$U_x,s_x,r_x$ as in \eqref{eq:late1}, with $s_x,r_x$ translates
+of $T_{1+x},T_x$, respectively. Assume that
+$x\mapsto\cP_x=\int_{\T}(2W_x-1)U_x$ is Lebesgue measurable.
+Then
+\[
+   \int_0^1\cP_x\,dx\le D_0(\delta).
+\]
+The integral may be $-\infty$. Its positive part is controlled by
+the local upper bound of \cref{sec:late}.
+\end{theorem}
+
+In \eqref{eq:middle-zero} we may even allow a separate translation
+of the target for each pair $(x,y)$. The three compatibility
+inequalities in \eqref{eq:middle-compatible} hold for projections
+of zero triples on any compact abelian group onto a circle quotient.
+The mass bound in \eqref{eq:middle-zero} is a separate hypothesis.
+Indeed, to check compatibility, integrate each of the three inequalities
+against a nonnegative test in the two phases. The product of all
+three original densities vanishes almost everywhere. Each pair
+of the two group variables and their sum has product Haar law, so
+each term on the left projects to the corresponding product of
+two phase densities. The three projected densities need not have
+zero triple integral. For instance, on $\T\times\mathbb Z/2$
+take the first two functions supported on the even component
+and the third on the odd one, all equal to one on their supports. Their projected masses are
+all $1/2$, so in this example the separate mass bound fails.
+
+\subsection{Concentration in a single diagram}
+
+Write
+\[
+ d_x=\ell-w_x,\qquad \theta=(\sqrt2-1)/2,\qquad
+ \lambda=0.086,\qquad \Gamma=D_0(\delta)-a(1-a)\delta\ge0.
+\]
+The essential suprema of $u_x$ and $v_x$ sum to at most $2\ell$,
+so $d_x\ge0$ almost everywhere. All terminating decimals in this
+section are exact.
+
+\begin{lemma}\label{lem:middle-anchor}
+At a point with a local diagram, $w_x\le\ell$ and
+$\cP_x>D_0(\delta)$, put $w=w_x$, $d=d_x$ and
+$e=\max_I\int_I(2W_x-1)$, over circular arcs. Then
+\begin{align}
+ &0.2<a<0.54,\qquad d<0.0095,\qquad
+       d<0.0045\ \text{if }a\ge1/2,\notag\\
+ &e>\max(0.205,0.77\ell),\qquad a>3(\ell-e)+d .
+ \label{eq:middle-constants}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Recall the directed pairing of \eqref{eq:late5}. For a pair
+with starting point $l$ and length $L$ the contribution above
+the baseline $2wa\delta$ is
+\begin{equation}\label{eq:middle-pair}
+              2\int_l^{l+L-\delta}W_x-L .
+\end{equation}
+The short pairs $L<\delta$ contribute nonpositively. For the
+long pairs let $H$ be their mass and $n$ the coverage function
+of $[l,l+L-\delta)$. Thus $n$ is $1$-Lipschitz and its total
+positive variation is at most $H$. The contribution of these
+pairs is $\int f n-\delta H$, with $f=2W_x-1$. Any discarded
+constant in the local diagram has nonpositive contribution.
+
+First take $n$ piecewise linear. At a regular intermediate height
+$t$ write $j$ for the number of arcs in $\{n>t\}$ and $D$ for
+their total length. Then $-D'(t)\ge 2j$ and $\int j\,dt\le H$.
+The integral of $f$ on this set is at most $je$ and at most
+$\min(D,2w-D)$. Consequently
+\[
+ \left(\int_{\{n>t\}} f-j\delta\right)_+
+          \le j\big(\min(e,D,2w-D)-\delta\big)_+ .
+\]
+The constant part $\min n$ costs nothing since $\int f\le0$.
+Changing variables to $D$ and ignoring any jumps gives
+\[
+ \cP_x-2wa\delta
+   \le\int f n-\delta H
+   \le \frac12\int_0^1(\min(e,v,2w-v)-\delta)_+\,dv.
+\]
+Linear interpolation on finer grids gives the same inequality
+for general $n$ since neither the Lipschitz bound nor the positive
+variation increases. The left side is positive, so $w\ge e>\delta$
+and the right side equals $((w-\delta)^2-(w-e)^2)/2$.
+
+For $b\ge0$ let
+\[
+ R_b(a,\delta)=(\ell-b-\delta)^2-2\Gamma-4a\delta b .
+\]
+We have $R_d>0$ and $(\ell-e)^2<R_0$, the latter by $e>\delta$.
+On $\delta\le\ell-b$, $R_b$ is convex up to $\theta$ and
+nonincreasing thereafter, since the derivative on the second
+branch is at most $4a(\ell-b)-1/2$. At $\delta_0$ in this range it is bounded
+by $R_0(a,\delta_0)$, a concave quadratic in $a$ with double root
+$(1-2\delta_0)/3$. At $\delta=\ell-b$ it is nonpositive.
+Thus whenever $R_b>0$ in this range we have
+$\theta<\ell-b$ and $R_b(a,\delta)\le R_b(a,\theta)$.
+
+Here are details of the numerical margins. Put
+$R_*=(\ell-\theta)^2-2\theta(a-1/2)^2=R_0(a,\theta)$.
+It is concave in $a$, with vertex in $(0.36,0.38)$, maximum
+less than $0.00465$ and negative values at $0.2,0.54$.
+The following quadratics in $a$ have positive leading coefficients.
+The right column gives strict upper bounds on their discriminants.
+\[
+\begin{array}{lr}
+ (\ell-0.205)^2-R_* & -0.00030\\
+ (0.23\ell)^2-R_* & -0.00016\\
+ (a-0.0095)^2-9R_* & -0.35\\
+ -R_{0.0095}(a,\theta)& -0.00014
+\end{array}
+\]
+Also $-R_{0.0045}(a,\theta)$ is convex, with value greater
+than $0.00038$ and derivative greater than $0.042$ at $a=1/2$.
+All these checks follow by expansion with
+$1.4142135623<\sqrt2<1.4142135624$. If $d\ge b$ then $R_b\ge
+R_d>0$, so the last two checks bound $d$. The others and
+$(\ell-e)^2<R_*$ give \eqref{eq:middle-constants}.
+\end{proof}
+
+\subsection{Widths on the phase circle}
+
+For a positive-mass density $E$ on $\T$ let $m_E$ denote its
+mass and $h_E$ the length of a shortest closed arc containing the
+support of its measure. Thus $m_E\le h_E$. Let $E,F,G$ be a
+compatible triple of positive masses. For every
+$y\in\supp(F\,dt)$ and every $z\in\supp(G\,dt)$,
+\begin{equation}\label{eq:middle-translations}
+ E(t)\le1-G(t+y),\qquad E(t)+F(z-t)\le1
+                    \quad\text{for almost every }t.
+\end{equation}
+Indeed, Fubini gives each assertion for a dense set of points
+of the corresponding support, and translations are continuous
+in $L^1$. The exceptional sets in $t$ may depend on $y,z$.
+
+First, suppose parts of $E,F$ of masses $b,c$ lie in arcs
+of lengths $h,k$ with $b+c>\max(h,k)$. Then
+\begin{equation}\label{eq:middle-core}
+                   h_G\le 1-\big(2(b+c)-h-k\big).
+\end{equation}
+In fact $b+c\le1$ by \eqref{eq:middle-translations}.
+If $z$ lies in the open arc of length $2(b+c)-h-k$ centred
+at the sum of the two centres, the union of the first arc
+and the reflection of the second under $t\mapsto z-t$ has
+length less than $b+c$. To see this, lift the centres to
+distance $r<(b+c)-(h+k)/2$. The union has length at most
+$\max(h,k,(h+k)/2+r)$. Thus $z$ cannot belong to the
+support of $G$.
+
+Second, if $h_E+h_F<1$ and $m_E+m_F>\max(h_E,h_F)$, then
+\begin{equation}\label{eq:middle-lift}
+      m_E+h_F\le 1-m_G,\qquad m_F+h_E\le 1-m_G .
+\end{equation}
+We give a density version of the endpoint lifting argument
+in \href{https://arxiv.org/pdf/2609.27322#page=7}{Jing and Meng,
+Proposition 3.1}. Translate so that the shortest arcs of $E,F$
+are $[0,h_E]$ and $[0,h_F]$. Lift the two densities to these
+intervals and extend by zero to $\R$. Put $h=h_F>0$ and lift
+$1-G$ to $[0,h_E+h]$, again extending by zero, to obtain $U$.
+Both endpoints $0,h$ are in the support of $F$. By
+\eqref{eq:middle-translations},
+\[
+               U(t)\ge\max(E(t),E(t-h))\quad\text{a.e.}
+\]
+Choose $G=0$ off its support. On $\R/h\mathbb Z$ let
+$E^\#(t)=\max_{j\in\mathbb Z}E(t+jh)$ and define $F^\#$
+in the same way. With mass measured by length,
+\[
+   \int E^\#+\int F^\#
+   \ge m_E-(h_E-h)_++m_F>h .
+\]
+For each $r\in[0,h)$ there is a positive-measure set of $t$
+with $E^\#(t)+F^\#(r-t)>1$. Lifting the two terms, some
+$s=r+jh$ therefore has $E(x)+F(s-x)>1$ on a positive-measure
+set of $x$. In particular $0\le s\le h_E+h<1$. By
+\eqref{eq:middle-translations}, $s\bmod1$ is outside the
+support of $G$, so $U(r+jh)=1$.
+For almost every $r$ use $U(r+ih)\ge E(r+ih)$ for $i<j$
+and $U(r+ih)\ge E(r+(i-1)h)$ for $i>j$. Thus
+\[
+          \sum_i U(r+ih)\ge 1+\sum_i E(r+ih).
+\]
+Integrating over $r$ gives $1-m_G\ge h+m_E$. Interchange the
+two inputs to finish the proof of \eqref{eq:middle-lift}.
+
+\subsection{Propagation from one pair of inputs}
+
+Suppose that the theorem fails. Choose a point with
+$\cP_x>D_0(\delta)$ satisfying \cref{lem:middle-anchor}, also
+a Lebesgue point for both $L^1(\T)$-valued inputs and a good
+point for both slices in \eqref{eq:middle-zero}. Require their
+masses to be at most the respective essential suprema. Call
+these two inputs $A,B$ and their masses $u,v$. They are
+compatible with some $T$ of mass $a$. To justify this diagonal
+step, take pairs of typical points tending to $(x,x)$ with both
+inputs converging in $L^1$. Take a weak star subsequence of the
+third densities, including any translations. Each inequality in
+\eqref{eq:middle-compatible} passes to the limit against
+nonnegative tests, by strong convergence of the first two
+inputs and weak star convergence of the third evaluated at the
+sum. This avoids restricting an almost everywhere hypothesis
+to a diagonal.
+
+Put $\sigma=2\ell-u-v=2d_x$. Let $I$ attain $e$ in
+\cref{lem:middle-anchor}, with length $l$. Write $u_0,v_0$
+for the input masses over $I$ and $u_1,v_1$ for the other masses.
+We have
+\[
+  u_0+v_0=l+e,\qquad u_0,v_0\ge e,\qquad e\le l\le2w_x-e .
+\]
+Interchange the inputs so that $u_0+v_1\ge w_x$.
+By \eqref{eq:middle-core}, $h_T\le1-2e$.
+We have $l<2e$ and $u_0+a>\max(l,1-2e)$ since
+$a>2(\ell-e)$ and $3e>2\ell$. Thus \eqref{eq:middle-lift}
+for the part of $A$ over $I$ and the reflected target gives
+$h_T\le1-v-u_0$. By \eqref{eq:middle-core} for this pair,
+$h_B\le1-g$ with $g=2(u_0+a)-l-h_T$. The margins needed to
+use \eqref{eq:middle-lift} with $B,T$ are
+\[
+ \begin{aligned}
+ g-h_T&\ge2(u_0+v_1+e+l/2-2\ell)>0,\\
+ g-(2\ell-v)&\ge1+w_x+3e-6\ell>0,\\
+ v+a-h_T&\ge2v+u_0-2\ell>0.
+ \end{aligned}
+\]
+Here $w_x+3e/2>2\ell$ by \eqref{eq:middle-constants},
+and the second strict inequality uses its last bound.
+We obtain $h_B\le2\ell-u=v+\sigma$ and
+$h_T\le1-u-v=a+\sigma$. By \eqref{eq:middle-core} for
+$B,T$ this gives $h_A\le u+3\sigma$. We can now apply
+\eqref{eq:middle-lift} to $A,T$ since $v>0.205$, $a>0.2$
+and $\sigma<0.019$. We have proved
+\begin{equation}\label{eq:middle-seed}
+    h_A\le u+\sigma,\qquad h_B\le v+\sigma,\qquad
+    \min(u,v)\ge e>\max(0.205,0.77\ell).
+\end{equation}
+
+\begin{lemma}\label{lem:middle-cover}
+Suppose $E,B'$ are compatible with a target of mass $a$ and
+\[
+ e\le v'=m_{B'}\le 2\ell-e,\qquad h=h_{B'}\le v'+\sigma,
+ \qquad m_E+v'\ge2\ell-\lambda .
+\]
+Then $h_E\le 2\ell-v'$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the support of $E\,dt$ and $J$ a shortest arc
+for $B'$. With $G$ the target, \eqref{eq:middle-translations}
+gives $1-G\ge B'(\cdot-p)$ almost everywhere for each $p\in P$.
+Thus the target mass in $p+J$ is at most $h-v'\le\sigma$.
+
+If $P+J$ covers the circle, at most $2/h$ translates suffice
+up to arbitrarily small enlargement. Indeed enlarge both ends
+by $\eps$, use a finite subcover by the open arcs and take a
+minimal subcover. Multiplicity is at most two since the middle
+of three equal arcs through a point is redundant, as seen by
+lifting at that point. Each enlarged strip costs at most
+$\sigma+2\eps$. This would give $a\le2\sigma/h<0.2$.
+
+Thus $P$ has a gap longer than $h$. If there were two such
+gaps, translate the left endpoint of $J$ to zero, translating
+$G$ accordingly. This endpoint belongs to the support of $B'$,
+so $1-G\ge E$ almost everywhere. In each gap with left endpoint
+$p\in P$, we also have $1-G\ge B'(\cdot-p)$ almost everywhere.
+The three lower bounds have disjoint supports up to endpoints,
+which contradicts $2\ell=\int(1-G)\ge m_E+2v'>2\ell$.
+
+Hence $P+J$ is one arc of length $h_E+h<1$. The same minimal
+cover argument gives an integer $k$ with
+\[
+        kh\le2(h_E+h),\qquad h_E+h\le2\ell+k\sigma .
+\]
+Indeed the enlarged arcs stay within the corresponding
+enlargement of $P+J$, and the mass of the complement of the
+target density is $2\ell$. Take a constant subsequence of the
+cover sizes as $\eps$ decreases to zero. Now
+$k\le4\ell/(h-2\sigma)<7$ since $h>0.77\ell$, $\ell>0.23$
+and $2\sigma<0.038$. Thus
+\[
+ h_E\le2\ell-h+6\sigma<2\ell-\lambda\le m_E+v'
+\]
+by $0.205-6(0.019)>0.086$. Also $m_E\ge e-\lambda>\sigma$,
+so $m_E+v'>h$. Apply \eqref{eq:middle-lift}.
+\end{proof}
+
+Call $y$ high if $d_y<\lambda/2$, and let $u^*,v^*$ be the two
+essential suprema of the input masses. First apply
+\cref{lem:middle-cover} with the fixed input $A$ in the role
+of $B'$ and second inputs of mass tending to $v^*$ from
+$[v,v^*]$. If $v=v^*$ we may use $B$ itself. Otherwise select
+a countable sequence of good slices by Fubini. The selected
+second inputs have widths at most $2\ell-u=v+\sigma$, so
+each qualifies in turn as $B'$. For almost every high $y$
+we have $u_y+v^*>2\ell-\lambda$. Apply the lemma again and
+take the limit. This and the symmetric argument give
+\[
+             h_{\alpha_y}\le2\ell-v^*,\qquad
+             h_{\beta_y}\le2\ell-u^* .
+\]
+
+For almost every pair of high points $x,y$, choose the order of
+the inputs giving the larger mass sum. It is at least
+$w_x+w_y=2\ell-\Delta$ with $\Delta=d_x+d_y<\lambda$.
+The width sum is at most $2\ell+\sigma$, and each width is
+at most $2\ell-e$. By \eqref{eq:middle-core},
+$h_{T_{x+y}}\le a+2\Delta+\sigma$.
+Write $E$ for the heavier input. Then
+\[
+ h_E+h_{T_{x+y}}\le1-e+2\lambda+\sigma<1,\qquad
+ h_E-m_E\le\Delta<a .
+\]
+Also $m_E\ge\ell-\lambda/2>2\lambda+\sigma$. For $a<1/2$
+use $\ell>0.25$ and $\sigma<0.019$, and for $a\ge1/2$ use
+$\ell>0.23$ and $\sigma<0.009$. Applying
+\eqref{eq:middle-lift} to this input and the target proves
+\begin{equation}\label{eq:middle-width}
+             h_{T_{x+y}}\le a+d_x+d_y
+          \quad\text{for almost every high pair.}
+\end{equation}
+
+\subsection{A bound for the sum of the two excess widths}
+
+For $0<z<2$ put
+\[
+ R(z)=\min\left(\lambda,\ 2\operatorname*{ess\,inf}_{u+v=z}
+                              \max(d_u,d_v)\right),\qquad
+ D_x=(R(x)+R(1+x)-2d_x)_+ .
+\]
+The essential infimum is over $u,v\in[0,1]$, with Lebesgue
+measure in $u$. By \eqref{eq:middle-width} and Fubini, almost
+every $z$ with $R(z)<\lambda$ satisfies $h_{T_z}\le a+R(z)$.
+
+\begin{lemma}\label{lem:middle-charge}
+We have $\int_0^1D_x\,dx\le2\int_0^1d_x\,dx$.
+\end{lemma}
+
+\begin{proof}
+For $0<t<\lambda/2$ set $S=\{x:d_x<t\}$,
+$E=\{z:(\one_S*\one_S)(z)>0\}$, using real-line convolution.
+Then $R(z)<2t$ if and only if $z\in E$. Write
+$N(x)=\one_E(x)+\one_E(1+x)$. We claim that
+\[
+ \int_0^1(2-N-\one_{S^c})_+
+        =|\{N=0\}|+|S\cap\{N\le1\}|\le1-|S| .
+\]
+For $|S|\le1/2$ the projection of $E$ to the circle has measure
+at least $2|S|$ by \eqref{eq:circle}, testing against the zero
+set of the circular convolution. This gives the claim.
+For $|S|>1/2$ we have $N\ge1$ almost everywhere. Set
+$G(x)=\int_0^x(2\one_S-1)$ and $g=G(1)>0$. Wherever
+$0<G(x)<g$, the set $S$ occupies more than half of both
+$[0,x]$ and $[x,1]$. Reflection in the two midpoints gives
+$N=2$. The measure of $S$ in this region is at least $g$,
+by integrating the derivative of $G$ clipped to $[0,g]$.
+Hence the left side is at most $|S|-g=1-|S|$.
+Integrate the claim against $2\,dt$, using the positive part
+inside the layer integral as an upper bound and
+$2\min(d_x,\lambda/2)\le2d_x$.
+\end{proof}
+
+\subsection{The length difference for two quantile pairs}
+
+\begin{proof}[Proof of \cref{thm:middle}]
+Continue under the assumption of failure, so the restrictions
+on $a$ from \cref{lem:middle-anchor} hold and $p'=\ell-\delta>0$.
+Write $\xi=a\delta$ and $G_x=\cP_x-2w_xa\delta$. It suffices
+to prove
+\begin{equation}\label{eq:middle-paid}
+                  G_x-\xi D_x\le\Gamma
+                  \quad\text{almost everywhere.}
+\end{equation}
+Indeed $2w_xa\delta=a(1-a)\delta-2\xi d_x$, so integration
+and \cref{lem:middle-charge} will give the theorem.
+
+Use increasing quantile pairs in \eqref{eq:late5}. More explicitly,
+their two marginals are $s_x(t)\,dt$ and $r_x(t-\delta)\,dt$.
+Cut the circle at a minimum of the primitive of their difference.
+The first distribution function then dominates the second, so
+the left quantiles at the same mass parameter give $l\le l+L$.
+The coverage function of $[l,l+L)$ is the difference of the two
+distribution functions, as required for \eqref{eq:middle-pair}.
+By \eqref{eq:late8} with $H$ the mass of the long pairs,
+\[
+ G_x\le B(H,w_x),\qquad
+ B(H,w)=
+ \begin{cases}
+ H(w-\delta)-H^2/2,&H\le w,\\
+ w^2/2-\delta H,&H\ge w .
+ \end{cases}
+\]
+In particular $G_x\le(p'-d_x)_+^2/2$ and we may replace $w_x$
+by $\ell$ in $B$. If $H=a\le\ell$ then
+$a(1-a)\delta+B(a,\ell)=a/2-(1+\delta)a^2\le D_0(\delta)$.
+For $H=a>\ell$ the corresponding sum is
+$\ell^2/2-a^2\delta\le1/18-\delta/9<D_0(\delta)$.
+
+If either $R(x)$ or $R(1+x)$ equals $\lambda$, we have
+$D_x\ge(\lambda-2d_x)_+$. We need only compare
+\[
+            \tfrac12(p'-d_x)_+^2-\xi(\lambda-2d_x)_+
+\]
+with $\Gamma$. The expression is convex up to $d_x=\lambda/2$
+and nonincreasing thereafter. At zero use
+$R_0(a,\delta)\le R_*<0.00465<2a\delta\lambda$ if
+$R_0(a,\delta)>0$, in the notation of \cref{lem:middle-anchor}.
+At $b=\lambda/2$ we need $(\ell-b-\delta)_+^2\le2\Gamma$.
+It suffices to consider $\delta\le\ell-b$, since otherwise
+the positive part vanishes. On this range the difference is
+nonpositive at $\delta_0$, convex up to $\theta$ and
+nonincreasing thereafter. It is nonpositive at $\ell-b$
+whenever that endpoint occurs. At $\theta$ use
+$1/4-b=0.207<\theta$ to get
+\[
+    (\ell-b-\theta)_+^2\le(a-1/2)^2/4\le2\theta(a-1/2)^2.
+\]
+This proves \eqref{eq:middle-paid} in the capped case.
+
+In the remaining case both widths are controlled and there is a
+positive mass of short pairs. Choose any typical short pair of
+length $L_2<\delta$. Any pair contributing positively in
+\eqref{eq:middle-pair} must have length $L_1>2\delta$.
+
+Consider a density of mass $a$ bounded by one and supported
+on an arc of length $a+c$. In coordinates after the cut, take
+two quantiles whose mass parameters differ by $v$. The distance
+between the quantiles minus $v$ equals the integral of one minus
+the density between them. It lies in
+\[
+                    [0,c]\ \cup\ [1-a-c,1-a] .
+\]
+Indeed an open arc of length $1-a-c$ misses the support.
+The two quantiles belong to the support and their oriented
+interval either contains that open arc or misses it.
+
+Apply this observation to the starting and ending points of the
+two pairs with $c=R(1+x)$ and $c=R(x)$, respectively.
+Translations preserve the width bounds. The two quantile
+spacings in mass are the same. Thus $L_1-L_2$ is the absolute
+difference of the two integrals just described. If both are
+in their lower ranges or both are in their upper ranges the
+difference is at most $\lambda<\delta$. Therefore
+\[
+                   L_1-L_2\ge1-a-R(x)-R(1+x).
+\]
+The positive contribution is at most $2w_x-L_1\le D_x$,
+which proves $G_x\le HD_x$.
+
+For $H\le\xi$ or $B(H,\ell)\le0$ this already suffices.
+Otherwise
+\[
+ G_x-\xi D_x\le\min(HD_x,B(H,\ell))-\xi D_x
+                         \le(1-\xi/H)B(H,\ell).
+\]
+When $H\ge\ell$, the derivative of the last expression in $H$
+is $\xi\ell^2/(2H^2)-\delta<0$. Since $\ell>\delta\ge\xi$,
+we can reduce this case to $H=\ell$. For $H\le\ell$ the
+expression is
+\[
+              (H-\xi)(p'-H/2)\le\tfrac12(p'-\xi/2)_+^2 .
+\]
+It remains to verify
+\begin{equation}\label{eq:middle-last}
+ a(1-a)\delta+\tfrac12(\ell-\delta-a\delta/2)_+^2\le D_0(\delta).
+\end{equation}
+When the positive part is nonzero,
+$a<(1-2\delta)/(1+\delta)$. The quadratic on the left has
+leading coefficient $(\delta^2-6\delta+1)/8<0$ and its vertex is
+at $(2\delta^2+5\delta-1)/(6\delta-\delta^2-1)$.
+For $\delta\ge1/5$ the vertex is at or to the right of the
+indicated endpoint, by the sign of $5\delta-1$. Use the endpoint
+value. For $\delta_0\le\delta\le1/5$ the vertex value
+$\delta^2(6\delta-1)/(6\delta-\delta^2-1)$ is at most
+$1/[16(1+\delta)]$, since
+\[
+           96\delta^4+80\delta^3-15\delta^2-6\delta+1\le0
+\]
+by convexity and the negative values at $0.183$ and $0.2$.
+This proves \eqref{eq:middle-last}, hence
+\eqref{eq:middle-paid} and the theorem.
+\end{proof}
+
+\section{Passing to a single phase in the real interval problem}
+\label{sec:middle-pass}
+
+We finish the proof of \cref{thm:complete} by constructing the
+circle densities and the local diagrams. We use only the
+actual unit phase on $[0,X]$.
+Use the notation of \cref{sec:levels} and suppose
+\[
+ X=N+\eta_X\longrightarrow\infty,\qquad
+ 0\le\eta_X<1,\quad \eta_X\to1-\delta,\quad D>0,
+ \qquad (u,v,a)\to(u_0,v_0,a_0),
+\]
+where $0\le\delta\le1$, $u_0,v_0>0$, $0<a_0<1$ and
+$u_0+v_0+a_0\le1$. We show
+\begin{equation}\label{eq:middle-real}
+                        \limsup D/X\le \mathcal M(1-\delta).
+\end{equation}
+Pass to a subsequence realizing the upper limit.
+For $A,B$ and the original target $T$, take weak limits of
+their weighted phase measures. For example,
+\[
+ \int_0^1 A(Xx)\phi(x,Xx\bmod1)\,dx
+   \longrightarrow
+   \int_0^1\int_{\T}\alpha_x(t)\phi(x,t)\,dt\,dx
+\]
+for continuous tests. Denote the other two limits by $\beta_y(u')$
+and $T_z(t)$, with $0\le z\le2$. These are measurable densities
+in $[0,1]$, since the unweighted graph measures converge to product
+Lebesgue measure by summing over cells of length $1/X$.
+Use $u_x,v_y$ for the phase integrals of the first two densities.
+
+\paragraph{Interior mass of the removed part.}
+By \eqref{eq:budgetG} we have $J_X(A,B,S)=o(X^2)$.
+For two fixed intervals $I,J\subset[0,1]$ of equal positive
+length, apply \eqref{eq:localpair} on $XI,XJ$. Its proof works
+unchanged at any real length $X|I|$ tending to infinity.
+The limiting value of $F$ at the two interval means of
+$u_x,v_y$ and $a_0$ is zero. Differentiating gives
+$F(u_x,v_y,a_0)=0$ for almost every $(x,y)$.
+Both essential suprema are positive, so taking means arbitrarily
+close to them gives
+\[
+               \operatorname*{ess\,sup}_x u_x+
+               \operatorname*{ess\,sup}_y v_y\le1-a_0 .
+\]
+In particular, the two original complementary inputs on every
+interval of $[0,X]$ have integrals bounded above by their
+respective limiting essential suprema times its length, up to
+$o(X)$ uniformly. Indeed the rescaled primitives converge
+uniformly by their common Lipschitz bound.
+
+For each fixed $0<\eps<1/2$ we claim that
+\begin{equation}\label{eq:middle-G}
+ D+c_\eps X\int_{\eps X}^{(2-\eps)X}G
+               \le\int_0^X fV+o(X),\qquad c_\eps>0.
+\end{equation}
+If $F(u,v,a)=0$, use \eqref{eq:vs} and the preceding interval
+bounds. On the fiber of $s$, $PQ\ge P+Q-1$ gives
+$(P*Q)(s)\ge a_0\min(s,2X-s)-o(X)$ uniformly.
+This also deals with the whole sequence if $u_0+v_0+a_0<1$.
+At equality of the limiting masses, fix the marking parameters
+of \eqref{eq:recovery}, with marked length $b=o(X)$ and
+fixed block length $L$. In \eqref{eq:ms} retain the signed error
+\[
+ \int_0^X f(M-V)
+    =\int_0^{2X}G(s)\int_{[0,X]\cap[s-X,s]} f(t)\,dt\,ds .
+\]
+On the indicated interior range the inner integral is at most
+$-a_0\eps X+o(X)$, by the same uniform interval bounds.
+On the rest, the positive cost is $O_{a_0}((b+L)^2)$ as in
+the proof of \eqref{eq:recovered}, which \eqref{eq:recovery}
+absorbs up to $o(X)$. This proves \eqref{eq:middle-G}.
+
+Since $D>0$ and $|V|\le1$, the removed mass is $O_\eps(1)$
+in this interior range. Hence $\int_0^{2X}G=o(X)$ by sending
+$\eps$ to zero. In particular $S=T-G$ has the very same phase
+limit as $T$, and \eqref{eq:primitive} gives
+$\int_{\T}T_z=a_0$ for almost every $z$. Moreover
+\[
+  J_X(A,B,T)\le J_X(A,B,S)+X\int_0^{2X}G=o(X^2).
+\]
+
+\paragraph{The three pair inequalities.}
+Use a nonnegative continuous test $\Phi(x,t,y,u')$ on
+$([0,1]\times\T)^2$. Evaluate at $t=Xx\bmod1$, $u'=Xy\bmod1$,
+and multiply by each expression on the left of
+\eqref{eq:middle-compatible} with values $A(Xx)$, $B(Xy)$ and
+$T(X(x+y))$. Each integral is bounded above by
+$\|\Phi\|_\infty J_X(A,B,T)/X^2=o(1)$.
+Products of the first two factors pass to the limit by weak
+convergence of product measures. For a product of the first
+and third use coordinates $(x,z)=(x,x+y)$. The test becomes
+\[
+ \one_{\{0\le z-x\le1\}}\Phi(x,t,z-x,r-t),
+           \qquad r=Xz\bmod1 .
+\]
+The boundary has zero limiting measure, so again the two
+weighted graph measures pass to their product limit. Returning
+to $y=z-x$, $u'=r-t$, we obtain the factors
+$\alpha_x(t)T_{x+y}(t+u')$. The second and third factors work
+the same way. Single factors use an unweighted measure in the
+other coordinate. This proves \eqref{eq:middle-compatible} for
+almost every $(x,y)$, without passing a product of three weak
+limits.
+
+\paragraph{Strong convergence of the row diagram.}
+For $0\le x,t\le1$ put
+\[
+   \mathcal V_X(x,t)=V(\lfloor Xx\rfloor+t)
+\]
+on complete cells, setting it to zero on the incomplete end.
+Its variation in $x$ on $[\eps,1-\eps]$, measured in
+$L^1([0,1],dt)$, is $O_\eps(1)$. Indeed the sum of consecutive
+cell differences in this norm is bounded by \eqref{eq:TV}
+on the slightly larger interval with endpoints
+$\eps X/2,(1-\eps/2)X$, using \eqref{eq:middle-G}.
+The sections in $t$ are $1$-Lipschitz. Averaging on a rectangular
+mesh of side at most $1/m$ therefore costs $O_\eps(1/m)$ in
+$L^1$ on this interior rectangle, by integrating the variation
+over each interval of the mesh. Finite-dimensional compactness
+and a diagonal subsequence give strong $L^1$ convergence to
+$U_x(t)$ on the whole square, since $|\mathcal V_X|\le1$.
+Take the diagonal subsequence on $[1/k,1-1/k]$, $k\ge3$, within
+the subsequence that gives all three graph limits. All cells use
+the original phase $Xx\bmod 1$.
+The analogous unfolded functions for $A,B$ converge weak star
+to $\alpha_x,\beta_x$. This follows first against continuous
+phase tests by moving $x$ within its cell, then by $L^1$
+approximation. Consequently
+\begin{equation}\label{eq:middle-strong}
+ \lim\frac1X\int_0^X fV
+       =\int_0^1\int_{\T}(\alpha_x(t)+\beta_x(t)-1)U_x(t)\,dt\,dx .
+\end{equation}
+
+It remains to identify the local diagram, including the relative
+shift of the two target pieces. Write
+\[
+          r_x(t)=T_x(t),\qquad
+          s_x(t)=T_{1+x}(t+1-\delta).
+\]
+In phase tests, $S(Xx)$ tends to $r_x(t)$ and $S(X+Xx)$ tends
+to $s_x(t)$, by the substitution $z=1+x$ in the latter test.
+For smooth $\phi$ of compact support in the macroscopic interior
+and periodic in phase, integrate $V'(Xx)\phi(x,Xx)$ in $x$.
+Integration by parts gives
+\[
+  \int_0^1 V'(Xx)\phi(x,Xx)\,dx
+    =-\int_0^1 V(Xx)(\partial_t+X^{-1}\partial_x)
+                           \phi(x,Xx)\,dx .
+\]
+Since $V'=S(\cdot+X)-S$, the limiting identity gives
+$\partial_tU_x=s_x-r_x$ on the circle for almost every $x$.
+We use the absolutely continuous periodic representative, which
+is $1$-Lipschitz. For the one-sided bound put $\delta_X=1-\eta_X$.
+The interval starting at $Xx$ of length $X+\delta_X=N+1$
+contains $X$ and fits in $[0,2X]$ on each fixed interior
+range for large $X$. Hence
+\[
+       V(Xx)\ge a\delta_X-\int_0^{\delta_X}S(X+Xx+v')\,dv' .
+\]
+For fixed $v'$ the shifted density tends in phase tests to
+$s_x(t+v')$ by moving the macroscopic variable by $v'/X$.
+Indeed, with $z=1+x+v'/X$ the phase test is evaluated at
+$Xz-\eta_X-v'$ modulo one. On interior tests, changing the
+macroscopic argument by $v'/X$ and replacing $\eta_X$ by
+$1-\delta$ cost $o(1)$ uniformly for $0\le v'\le1$. Thus the
+same subsequence works for every fixed shift.
+Bounded convergence in $v'$ and nonnegative tests now yield
+\[
+       U_x(t)\ge a_0\delta-\int_t^{t+\delta}s_x(t')\,dt'
+\]
+for almost every $x$ and all $t$, by continuity in $t$.
+This proves \eqref{eq:late1} with $a=a_0$. In particular
+$\int U_x\ge0$ for almost every $x$.
+When $\delta_0\le\delta\le1/4$ all the hypotheses of
+\cref{thm:middle} hold. Its conclusion bounds the right side
+of \eqref{eq:middle-strong} by $D_0(\delta)=\mathcal M(1-\delta)$.
+Elsewhere use \cref{prop:early,prop:late} directly for almost
+every $x$, with $w_x\le(1-a_0)/2$ by the essential supremum
+bounds. They cover the remaining ranges and give the same
+upper bound after integration. Combine with \eqref{eq:middle-G}
+to get \eqref{eq:middle-real}. The case division at the start of
+\cref{sec:phase} and the explicit examples there now complete
+the proof of \cref{thm:complete}.
+
+\begin{thebibliography}{99}
+
+\bibitem{CI}
+M.~Christ and M.~Iliopoulou.
+\emph{Inequalities of Riesz--Sobolev type for compact connected
+Abelian groups}.
+Amer. J. Math. \textbf{144} (2022), 1367--1435.
+Theorem numbers follow \arX{1808.08368v2}.
+
+\bibitem{MS}
+G.~M\'etivier and S.~Schochet.
+\emph{Trilinear resonant interactions of semilinear hyperbolic waves}.
+Duke Math. J. \textbf{95} (1998), 241--304.
+\href{https://www.math.u-bordeaux.fr/~gmetivie/reso_trilin.pdf}{Author version}.
+
+\bibitem{Pol}
+J.~M.~Pollard.
+\emph{A generalisation of the theorem of Cauchy and Davenport}.
+J. London Math. Soc. (2) \textbf{8} (1974), 460--462.
+\href{https://doi.org/10.1112/jlms/s2-8.3.460}{DOI}.
+
+\bibitem{Tao}
+T.~Tao.
+\emph{An inverse theorem for an inequality of Kneser}.
+Proc. Steklov Inst. Math. \textbf{303} (2018), 193--219.
+\arX{1711.04337v4}.
+
+\bibitem{reflect}
+AxelHu, with Codex.
+\emph{Reflected scales in the pinned distance problem}.
+\href{https://github.com/AxelHu/math-research/tree/3e117de2cf82bec5e7fd13b20f73d4802b5bc58b/papers/reflected-pins}{Preprint 275}.
+
+\bibitem{rank}
+AxelHu, with Codex.
+\emph{First occurrences of angular ranks and pinned distances}.
+\href{https://github.com/AxelHu/math-research/tree/3e117de2cf82bec5e7fd13b20f73d4802b5bc58b/papers/angular-ranks}{Preprint 281}.
+
+\end{thebibliography}
+\end{document}

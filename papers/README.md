@@ -49,6 +49,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 156 | [Quadric sections and two gaps on the Fermat septic](septic-quadrics/) | [PDF](septic-quadrics/paper.pdf) · [TeX](septic-quadrics/paper.tex) · [Lean](../formal/SepticQuadrics.lean) |
 | 158 | [Common differences of filtered semifield graphs](semifield-markers/) | [PDF](semifield-markers/paper.pdf) · [TeX](semifield-markers/paper.tex) · [Lean](../formal/SemifieldMarkers.lean) |
 | 160 | [Trace directions and parabola differences](trace-directions/) | [PDF](trace-directions/paper.pdf) · [TeX](trace-directions/paper.tex) · [Lean](../formal/TraceDirections.lean) |
+| 323 | [A local Pollard inequality with a sharp mesh error](local-pollard/) | [PDF](local-pollard/paper.pdf) · [TeX](local-pollard/paper.tex) · [Lean](../formal/LocalPollard.lean) |
 
 ## Algebra, tensors and finite fields
 

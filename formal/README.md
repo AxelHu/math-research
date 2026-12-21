@@ -171,6 +171,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [318](../papers/small-characteristic/) | [`SmallCharacteristic`](SmallCharacteristic.lean) | [19 modules](SmallCharacteristic/) | — | [309](../papers/high-degree/) |
 | [319](../papers/klein-correlations/) | [`KleinCorrelations`](KleinCorrelations.lean) | [22 modules](KleinCorrelations/) | — | [313](../papers/klein-game/) |
 | [321](../papers/cayley-game/) | [`CayleyGame`](CayleyGame.lean) | [43 modules](CayleyGame/) | — | [313](../papers/klein-game/), [319](../papers/klein-correlations/) |
+| [323](../papers/local-pollard/) | [`LocalPollard`](LocalPollard.lean) | [79 modules](LocalPollard/) | [TerminalDensity](TerminalDensity.lean) | — |
 | [326](../papers/slice-coarea/) | [`SliceCoarea`](SliceCoarea.lean) | [13 modules](SliceCoarea/) | — | — |
 | [327](../papers/triality-slices/) | [`TrialitySlices`](TrialitySlices.lean) | [13 modules](TrialitySlices/) | — | — |
 | [328](../papers/labelled-trees/) | [`LabelledTrees`](LabelledTrees.lean) | [15 modules](LabelledTrees/) | — | — |
