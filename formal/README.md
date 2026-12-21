@@ -121,6 +121,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [271](../papers/pinned-marginals/) | [`PairedEntropy`](PairedEntropy.lean) | [44 modules](PairedEntropy/) | [PinnedProfiles](PinnedProfiles.lean) | — |
 | [272](../papers/lattice-stationarity/) | [`LatticeStationarity`](LatticeStationarity.lean) | [13 modules](LatticeStationarity/) | — | — |
 | [273](../papers/irregular-pins/) | [`IrregularPins`](IrregularPins.lean) | [54 modules](IrregularPins/) | [PairedEntropy](PairedEntropy.lean) | — |
+| [275](../papers/reflected-pins/) | [`ReflectedPins`](ReflectedPins.lean) | [97 modules](ReflectedPins/) | — | — |
 | [276](../papers/spectral-sampling/) | [`SpectralSampling`](SpectralSampling.lean) | [31 modules](SpectralSampling/) | — | — |
 | [277](../papers/planar-pins/) | [`PlanarPins`](PlanarPins.lean) | [51 modules](PlanarPins/) | [IrregularPins](IrregularPins.lean) | — |
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
