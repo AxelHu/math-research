@@ -207,6 +207,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 333 | [Phase weights and boundary effects for free squares of the multiplication shift](lattice-defects/) | [PDF](lattice-defects/paper.pdf) · [TeX](lattice-defects/paper.tex) · [Lean](../formal/LatticeDefects.lean) |
 | 335 | [Optimal probabilities under product section bounds](section-programs/) | [PDF](section-programs/paper.pdf) · [TeX](section-programs/paper.tex) · [Lean](../formal/SectionPrograms.lean) |
 | 336 | [Sections of the Boolean cube under bounded conditional bias](binary-transition/) | [PDF](binary-transition/paper.pdf) · [TeX](binary-transition/paper.tex) · [Lean](../formal/BinaryTransition.lean) |
+| 341 | [Entropy increments and fractional entropy powers of discrete sums](entropy-increments/) | [PDF](entropy-increments/paper.pdf) · [TeX](entropy-increments/paper.tex) · [Lean](../formal/EntropyIncrements.lean) |
 
 ## Combinatorics and discrete geometry
 

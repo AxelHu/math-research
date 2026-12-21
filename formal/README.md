@@ -191,3 +191,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [338](../papers/reverse-laws/) | [`ReverseLaws`](ReverseLaws.lean) | [single file](ReverseLaws.lean) | — | — |
 | [339](../papers/localized-perturbations/) | [`LocalizedPerturbations`](LocalizedPerturbations.lean) | [single file](LocalizedPerturbations.lean) | — | — |
 | [340](../papers/entropy-slopes/) | [`EntropySlopes`](EntropySlopes.lean) | [34 modules](EntropySlopes/) | — | — |
+| [341](../papers/entropy-increments/) | [`EntropyIncrements`](EntropyIncrements.lean) | [64 modules](EntropyIncrements/) | — | — |
