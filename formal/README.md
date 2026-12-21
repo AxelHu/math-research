@@ -115,6 +115,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [137 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |
 | [256](../papers/holomorphic-pressure/) | [`ProjectiveMultipliers`](ProjectiveMultipliers.lean) | [15 modules](ProjectiveMultipliers/) | — | — |
 | [258](../papers/two-strips/) | [`TwoStrips`](TwoStrips.lean) | [41 modules](TwoStrips/) | — | — |
+| [259](../papers/joint-rank/) | [`JointRank`](JointRank.lean) | [12 modules](JointRank/) | — | — |
 | [260](../papers/holomorphic-spectra/) | [`HolomorphicSpectra`](HolomorphicSpectra.lean) | [9 modules](HolomorphicSpectra/) | — | — |
 | [262](../papers/mobius-overlaps/) | [`MobiusOverlaps`](MobiusOverlaps.lean) | [76 modules](MobiusOverlaps/) | — | — |
 | [263](../papers/joint-images/) | [`JointImages`](JointImages.lean) | [16 modules](JointImages/) | — | — |

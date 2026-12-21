@@ -115,6 +115,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 253 | [Common states and exact overlaps for dependent similarities](common-states/) | [PDF](common-states/paper.pdf) · [TeX](common-states/paper.tex) · [Lean](../formal/CommonStates.lean) |
 | 254 | [Exact overlaps for holomorphic iterated function systems](holomorphic-overlaps/) | [PDF](holomorphic-overlaps/paper.pdf) · [TeX](holomorphic-overlaps/paper.tex) · [Lean](../formal/HolomorphicOverlaps.lean) |
 | 256 | [Distinct products and the dimension of holomorphic attractors](holomorphic-pressure/) | [PDF](holomorphic-pressure/paper.pdf) · [TeX](holomorphic-pressure/paper.tex) · [Lean](../formal/ProjectiveMultipliers.lean) |
+| 259 | [Dimension and disintegration of nonlinear images of independent conformal measures](joint-rank/) | [PDF](joint-rank/paper.pdf) · [TeX](joint-rank/paper.tex) · [Lean](../formal/JointRank.lean) |
 | 260 | [Low-order dimensions for holomorphic systems and the failure of stationary optimization](holomorphic-spectra/) | [PDF](holomorphic-spectra/paper.pdf) · [TeX](holomorphic-spectra/paper.tex) · [Lean](../formal/HolomorphicSpectra.lean) |
 | 262 | [Exact overlaps and dimension for conformal systems in higher dimensions](mobius-overlaps/) | [PDF](mobius-overlaps/paper.pdf) · [TeX](mobius-overlaps/paper.tex) · [Lean](../formal/MobiusOverlaps.lean) |
 | 263 | [Simultaneous dimensions of linear images of independent factors](joint-images/) | [PDF](joint-images/paper.pdf) · [TeX](joint-images/paper.tex) · [Lean](../formal/JointImages.lean) |
