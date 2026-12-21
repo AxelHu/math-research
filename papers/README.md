@@ -76,6 +76,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 312 | [Height growth in sequential interpolation](interpolation-height/) | [PDF](interpolation-height/paper.pdf) · [TeX](interpolation-height/paper.tex) · [Lean](../formal/InterpolationHeight.lean) |
 | 313 | [Perfect strategies for the Klein XOR game and the smallest failures of ordered cancellation](klein-game/) | [PDF](klein-game/paper.pdf) · [TeX](klein-game/paper.tex) · [Lean](../formal/KleinGame.lean) |
 | 318 | [Completely split rational maps in small characteristic](small-characteristic/) | [PDF](small-characteristic/paper.pdf) · [TeX](small-characteristic/paper.tex) · [Lean](../formal/SmallCharacteristic.lean) |
+| 319 | [Four-question XOR games and the Klein obstruction to exponential decay](klein-correlations/) | [PDF](klein-correlations/paper.pdf) · [TeX](klein-correlations/paper.tex) · [Lean](../formal/KleinCorrelations.lean) |
 
 ## Geometry and fractals
 

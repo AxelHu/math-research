@@ -149,3 +149,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [313](../papers/klein-game/) | [`KleinGame`](KleinGame.lean) | [16 modules](KleinGame/) | — | — |
 | [315](../papers/barrier-fronts/) | [`BarrierFronts`](BarrierFronts.lean) | [16 modules](BarrierFronts/) | — | — |
 | [318](../papers/small-characteristic/) | [`SmallCharacteristic`](SmallCharacteristic.lean) | [19 modules](SmallCharacteristic/) | — | [309](../papers/high-degree/) |
+| [319](../papers/klein-correlations/) | [`KleinCorrelations`](KleinCorrelations.lean) | [22 modules](KleinCorrelations/) | — | [313](../papers/klein-game/) |
