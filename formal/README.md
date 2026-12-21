@@ -96,6 +96,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [218](../papers/quarter-slices/) | [`QuarterSlices`](QuarterSlices.lean) | [15 modules](QuarterSlices/) | [SliceOscillations](SliceOscillations.lean) | — |
 | [219](../papers/cone-contacts/) | [`ContactProfiles`](ContactProfiles.lean) | [13 modules](ContactProfiles/) | — | — |
 | [220](../papers/finite-height-deficit/) | [`FiniteHeightDeficit`](FiniteHeightDeficit.lean) | [21 modules](FiniteHeightDeficit/) | [TwoIndicators](TwoIndicators.lean) | — |
+| [221](../papers/equal-atom-stability/) | [`AtomPerturbations`](AtomPerturbations.lean) | [10 modules](AtomPerturbations/) | — | — |
 | [222](../papers/window-products/) | [`WindowProducts`](WindowProducts.lean) | [single file](WindowProducts.lean) | — | — |
 | [223](../papers/analytic-overlaps/) | [`AnalyticOverlaps`](AnalyticOverlaps.lean) | [164 modules](AnalyticOverlaps/) | — | — |
 | [224](../papers/return-entropy/) | [`ReturnEntropy`](ReturnEntropy.lean) | [14 modules](ReturnEntropy/) | — | — |
