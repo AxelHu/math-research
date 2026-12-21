@@ -46,6 +46,8 @@ D = ⌊hᴮ⌋. Control of the mass outside those neighborhoods remains open.
 The paper also gives a consequence of a vanishing energy infimum
 for a fixed pair. It does not classify nonatomic invariant probabilities.
 
+[Addendum on orbit energy and rational neighborhoods](README-orbit-energy.md) · [Finite checks](../../tools/check_order_energy.py)
+
 ## Verification
 
 [TwoStrips](../../formal/TwoStrips.lean) imports 41 proof modules.
