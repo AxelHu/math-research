@@ -1,0 +1,913 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Stationary projections at fixed and predictable resolutions},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\B}{\overline B}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\dimB}{\dim_{\rm B}}
+\newcommand{\dimH}{\dim_{\rm H}}
+\newcommand{\dimA}{\dim_{\rm A}}
+\newcommand{\dimq}{\dim_{\rm qA}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{\vspace{-8mm}Stationary projections at fixed\\and predictable resolutions}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+proofs and writing.}}
+\date{December 2026\qquad\textnormal{Companion to preprint \#222}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+Let a stationary ergodic process on finitely many contracting
+similarities of the line code a probability measure. The information
+per digit in a block of $k$ fine digits given a coarse cell tends
+in $L^1$ to the dimension, uniformly over the starting resolution
+and the position of the grid. This holds without a separation
+assumption. A resolution chosen from past contraction ratios can
+behave differently, even when its entropy is logarithmic in $k$.
+We give a strongly separated example with a strict upward deviation
+and a second example with nearly full entropy in actual cells with
+probability bounded below. We also bound the total variation of
+a smoothed entropy slope, prove a fixed-precision consequence of
+the sparse-scale theorem for stationary words, and construct
+three similarities attaining full local covering at prescribed
+sublinear widths.
+\end{abstract}
+
+\section{Uniformity at deterministic levels}
+
+Take a nonempty finite alphabet $\A$ and
+$f_a(x)=b_a+\lambda_a x$ with $0<|\lambda_a|<1$.
+Write $f_w(x)=B_w+\Lambda_w x$ for composition in word order,
+$T_w=-\log|\Lambda_w|$, and $\ell_-,\ell_+$ for the least and
+greatest letter durations. For a two-sided stationary ergodic
+process $(W_i)$ on $\A$, set
+\[
+ Y_i=\lim_{l\to\infty}f_{W_i}\cdots f_{W_{i+l}}(0),\qquad
+ \mu=\law(Y_0),\quad \chi=\E T_{W_0},\quad s=\dim\mu .
+\]
+All logarithms and entropies use base two unless indicated.
+The measure is exact dimensional by \cite[Theorem~2.8]{FH}.
+In particular we allow overlaps and arbitrary dependence across
+the origin. Write $K$ for the attractor of the entire family,
+$D=\dimB K$ and $q=\dimq K$.
+
+For real $t,u$ let $\D_t^u$ have half-open intervals of length
+$2^{-t}$ with left endpoints in $u+2^{-t}\Z$. Write $\D_t=\D_t^0$.
+The information of a discrete label $V$ given $Q$ is evaluated
+at the sampled value, so $-\log\PP(V\mid Q)$ is a random variable.
+
+\begin{thm}\label{det}
+For $Q=\D_t^u(Y_0)$ and $V=\D_{t+k}^u(Y_0)$, as the positive
+integer $k$ tends to infinity,
+\begin{equation}\label{uniform}
+ \sup_{t\ge0,\ u\in\R}
+ \E\left|-\frac1k\log\PP(V\mid Q)-s\right|\longrightarrow0.
+\end{equation}
+In particular, writing $\mu_Q$ for the normalized restriction to
+the sampled coarse cell,
+\[
+ \sup_{t\ge0,\ u\in\R}
+ \E\left|k^{-1}H_{\mu_Q}(\D_{t+k}^u)-s\right|\longrightarrow0 .
+\]
+\end{thm}
+
+Hochman's uniform entropy dimension for self-similar measures
+\cite[Definition~5.1 and Proposition~5.2]{Ho} involves an average
+over levels. In \eqref{uniform} the supremum over deterministic
+levels is outside the expectation. The result also permits
+levels independent of the sample. The last two sections explain
+the restriction on moving that supremum inside the expectation.
+
+\subsection{Mean slope}
+
+For a bounded real variable $X$ put
+\[
+ h_X(t)=\int_0^1 H(\floor{2^tX+v})\,dv .
+\]
+At the same level changing the origin changes entropy by at most
+one bit. For $b\ge0$,
+\begin{equation}\label{bounds}
+        -1\le h_X(t+b)-h_X(t)\le b+2
+\end{equation}
+by counting intersections with cells of the other grid.
+Fix $L\ge1$ and write $A=W_{[0,L)}$, $p_a=\PP(A=a)$,
+$Y=Y_0$, $Z=Y_L$. Use $h_a$ for the function of the conditional
+law of $Z$ given $A=a$, omitting zero masses. Write $i_X(t)$ for
+the average of $I(A\,;\,\floor{2^tX+v})$ over $v$.
+Since $Y=f_A(Z)$ and $Y,Z$ have the same law,
+\begin{equation}\label{balance}
+     \sum_a p_a\big(h_a(t)-h_a(t-T_a)\big)=i_Y(t)-i_Z(t).
+\end{equation}
+Indeed each affine translation preserves the uniform origin
+modulo the mesh, and reflection causes endpoint exceptions of
+zero measure in the origin.
+
+The right side tends to $c_L=I(A\,;\,Y)-I(A\,;\,Z)$. For this,
+approximate the information with $X$ by a finite interval
+partition with null boundary. Fine labels recover its cell with
+error tending to zero uniformly over origins. Such finite
+partitions generate the Borel information by refinement.
+Integrate \eqref{balance} over $[b,b+k]$, $b\ge0$.
+The right integral is $kc_L+o_L(k)$ uniformly in $b$, since the
+integrand is bounded and has a limit at infinity. On the left,
+only two integrals of length $T_a$ survive for each $a$.
+Replacing their integrands by the values at the right endpoints
+costs $O_L(1)$ by \eqref{bounds}. Therefore
+\begin{equation}\label{slope}
+       \sum_a p_a T_a(h_a(b+k)-h_a(b))=k c_L+o_L(k).
+\end{equation}
+
+For a bounded exact dimensional law of dimension $s$ its level-$k$
+information divided by $k$ tends to $s$ in $L^1$ for any sequence
+of grid origins. Indeed the ball of radius $2^{-k}$ contains
+the sampled cell and is contained in that cell and its two neighbours.
+The mean ratio of ball mass to sampled cell mass is at most three,
+so the logarithmic difference has bounded mean. Exact dimension
+gives convergence in probability. Uniform integrability follows from
+$\PP(-\log\PP(\D_k^u(X))>k+x)\le C2^{-x}$, by counting cells
+meeting the support. Each conditional law of $Z$ above is absolutely
+continuous with respect to $\mu$ and has the same exact dimension
+by differentiation of measures. Thus \eqref{slope} at $b=0$ gives
+\begin{equation}\label{identity}
+                    c_L=s\chi L .
+\end{equation}
+Replace $T_a$ by $\chi L$ in \eqref{slope}. After division by
+$k\chi L$ the error is at most
+$(1+2/k)\E|T_A-\chi L|/(\chi L)$.
+Since $\sum p_a h_a=h_Y-i_Z$ and $0\le i_Z\le H(A)$, first
+letting $k\to\infty$ and then $L\to\infty$ gives
+\begin{equation}\label{mean}
+      \lim_{k\to\infty}\sup_{b\ge0}
+      \left|\frac{h_Y(b+k)-h_Y(b)}k-s\right|=0
+\end{equation}
+by the ergodic theorem. The bounded cost of grid translations
+and nesting for integer $k$ give the same conclusion for
+$H(V\mid Q)/k$ uniformly in $t,u$.
+
+\subsection{The past and the first crossing}
+
+Let $\mathcal P=\sigma(W_j:j<0)$ and $D_k=\D_k(Y_0)$.
+We claim
+\begin{equation}\label{past}
+       -k^{-1}\log\PP(D_k\mid\mathcal P)\longrightarrow s
+                                \quad\text{in }L^1.
+\end{equation}
+For $l=\ceil{k/\ell_-}+1$ there are only boundedly many possible
+$D_k$ given $W_{[0,l)}$. If $h$ is the symbol entropy rate, then
+\[
+ I(D_k\,;\,\mathcal P)\le H(W_{[0,l)})-lh+O(1)=o(k).
+\]
+The mean drop in information on conditioning equals this mutual
+information. Its negative part has bounded expectation since
+$\E[\PP(D_k)/\PP(D_k\mid\mathcal P)]\le1$ on actual samples.
+Use the unconditional convergence just proved to obtain \eqref{past}.
+
+For fixed $t$ let $J=\min\{r\ge0:T_{W_{[0,r)}}\ge t\}$.
+For the shift $\sigma$ and every nonnegative measurable $g$,
+\begin{equation}\label{stop}
+           \E g(\sigma^J W)\le (2+\ceil{\ell_+/\ell_-})\E g(W).
+\end{equation}
+Expand by $J=r$ and use stationarity. The shifted sample then
+has the sum of the last $r$ past durations in $[t,t+\ell_+]$.
+There are at most the indicated number of possible $r$ for each
+sample, since each step adds at least $\ell_-$.
+
+Report $J$ and the complete past before $J$, as a sigma field
+$\mathcal P_J$. On $J=r$ the crossing event is measurable in this
+past. Thus the stationary conditional kernel for the tail applies
+at the shifted sample. By \eqref{past} and \eqref{stop} the conditional
+information of $\D_k(Y_J)$ is $sk+o_{L^1}(k)$ uniformly in $t$.
+Given this past, $V$ is a label on $Y_J$ of mesh between
+$2^{-k}$ and $2^{\ell_+-k}$, possibly reflected.
+Both labels meet boundedly many cells of the other partition.
+Their conditional information differs by $O(1)$ in $L^1$, by
+comparison with the joint label. Also $Q$ has boundedly many
+possibilities given $\mathcal P_J$. Hence
+\[
+          -\log\PP(V\mid Q,\mathcal P_J)=sk+o_{L^1}(k)
+\]
+uniformly. When forgetting $\mathcal P_J$, the expected positive
+part of the decrease in information is bounded by the same
+likelihood-ratio argument as above, now conditional on $Q$.
+This controls the negative deviation in \eqref{uniform}.
+Equation~\eqref{mean} then controls the positive deviation.
+Conditional Jensen proves the second assertion of
+Theorem~\ref{det}.
+
+\section{Variation of a smoothed slope}
+
+Let $G$ be an independent standard Gaussian. In this section set
+$X[t]=X+2^{-t}G$ and use $h_X(t)=I(X\,;\,X[t])$ in place of
+the grid average. For bounded $X$ this differs from grid entropy
+by an absolute constant. Indeed, given the noisy observation the
+integer label has bounded remaining entropy, since its difference
+from the noisy integer label has bounded second moment.
+Given the integer label the remaining input after rescaling lies
+in an interval of length one, with bounded information through a
+standard Gaussian channel. These bounds follow from the Gaussian
+maximum-entropy bound, adding independent uniform noise on a unit
+interval for the integer estimate.
+For $b\ge0$,
+$0\le h_X(t+b)-h_X(t)\le b$. The first inequality follows by
+Gaussian degradation and the second by writing $h_X(t)$ as the
+differential entropy of $X[t]$ plus $t$ minus that of $G$.
+For finite $A$, $I(A\,;\,X[t])$ increases continuously to
+$I(A\,;\,X)$ by the same degradation, data processing and
+finite interval approximation.
+
+\begin{prop}\label{var}
+With $A,Y,Z,h_a$ as in Section~1, now using Gaussian information,
+put
+\[
+ F_L(t)=\frac1{\chi L}\sum_a p_a\int_{t-T_a}^{t}h_a(u)\,du .
+\]
+Then
+\[
+  F_L'(t)=\frac{I(A\,;\,Y[t])-I(A\,;\,Z[t])}{\chi L},
+  \qquad 0\le F_L'\le1,\qquad
+  \Var_{\R}F_L'\le 2H(A)/(\chi L).
+\]
+Here $\Var$ denotes total variation of a function. In addition
+\[
+   \Var_{[\chi L,\infty)}F_L'+
+     \sup_{t\ge\chi L}|F_L'(t)-s|\longrightarrow0
+                        \quad(L\to\infty).
+\]
+\end{prop}
+\begin{proof}
+As in \eqref{balance} the information identity follows by
+conditioning on $A$, using the reflection symmetry of the
+Gaussian. Nonnegativity and the upper bound follow by the
+increment bounds for $h_a$. For $b\in\R$ the variation on
+$[b,\infty)$ is bounded by
+\[
+ \frac{I(A\,;\,Y)-I(A\,;\,Y[b])+I(A\,;\,Z)-I(A\,;\,Z[b])}{\chi L}.
+\]
+This gives the global bound and \eqref{identity} gives the limiting
+slope $s$. By the entropy chain rule in reverse time
+\[
+ I(A\,;\,Z)\le I(W_{[0,L)}\,;\,W_{[L,\infty)})=H(A)-Lh=o(L).
+\]
+At $b=\chi L$, $h_Y(b)=s\chi L+o(L)$ and
+$\sum p_a h_a(b-T_a)\le O(1)+\E|T_A-\chi L|=o(L)$.
+Thus $I(A\,;\,Y[b])\ge s\chi L-o(L)$, proving the tail assertion.
+\end{proof}
+
+For a finite label $C$, let $F_{L,c}$ use the law conditional on
+$C=c$ with the same denominator. If the point $t_c$ depends on
+the label, the exact identity becomes
+\begin{align*}
+ \chi L F'_{L,c}(t_c)
+ &= I(A\,;\,Y[t_c]\mid C=c)-I(A\,;\,Z[t_c]\mid C=c)\\
+ &\quad+h_{Z\mid c}(t_c)-h_{Y\mid c}(t_c).
+\end{align*}
+We take fresh Gaussian noise independent of the label.
+The first line averaged over $c$ is at most
+$I(A\,;\,Y\mid C)\le s\chi L+o(L)+H(C)$.
+For constant $t_c$ the averaged second line is bounded in absolute
+value by $H(C)$ by the chain rule. Different $t_c$ need not
+preserve the stationarity cancellation.
+
+\section{Stationary words at a fixed multiple of their length}
+
+This section uses the sparse-scale estimate of \cite[Section~3]{Clock}.
+The local information theorem and the examples below are independent
+of this input. Assume $D<1$ throughout this section.
+For a word $w$ of length $m$ put
+\[
+ U_m=(\Lambda_w,\D_{\ceil{T_w}}(B_w)),\qquad
+ V_{m,A}=(\Lambda_w,\D_{\ceil{Am}}(B_w)),\qquad A>\ell_++1 .
+\]
+Here $A$ is a fixed precision factor.
+
+\begin{thm}\label{fixed}
+For every stationary letter law, $H(V_{m,A}\mid U_m)=o(m)$.
+For an ergodic law $H(V_{m,A})/m\to\chi s$.
+\end{thm}
+\begin{proof}
+First take an ergodic law. The multiplier costs $O(\log(m+1))$
+bits since it is determined by letter counts. The original point
+and $B_w$ differ by $O(2^{-T_w})$. Replacing $\ceil{T_w}$ by
+$\ceil{\chi m}$ in a label costs at most
+$\E|T_w-\chi m|+O(1)=o(m)$ once the multiplier is known.
+Thus $H(U_m)=\chi s m+o(m)$ by exact dimension. Let
+$R=\lim_m H(B_w,\Lambda_w)/m$, which exists by subadditivity.
+If $R=\chi s$, we are done.
+
+Suppose $R>\chi s$. As $s\le D<1$, the hypothesis excluding a
+saturated line in the sparse-scale lemma of \cite[Section~3]{Clock}
+holds. We spell out its use. One may first rescale all translations
+by a common fixed positive constant to put them in the unit ball.
+This changes each of the grid entropies by $O(1)$ and leaves the
+exact map entropy unchanged. Take $N=4mM$ sufficiently large with
+$M$ even. The first $M/2$ slots of length $4m$ each supply a start
+$i$ for an $m$-word in the slot, independently of the letter sample.
+The starts are separated by at least $m$ letters. Choose a uniform
+one among these starts. Its word has the stationary marginal.
+Let $\xi$ be the conditional law of its translation given the
+finite data from that lemma. These include the starts, its signed
+multiplier, $J_i=\ceil{T_{W_{[0,i)}}}$ and a common random set
+$E\subset\Z$. For a translation law let $d_h$ be the sum over the
+three grids of origins $0,1/3,2/3$ of $2^h$ times the mean
+absolute distance of two independent samples after selecting
+a level-$h$ cell with its original mass. The cited estimate gives
+\[
+ \E H(\xi)\ge(R-\chi s)m-o(m),\quad
+ \E\#E=o(N),\quad
+ \E\sum_{h\ge0:\ h+J_i\notin E}d_h(\xi)=o(m).
+\]
+In the range $0\le h\le\ceil{Am}$ each element of $E$ can occur as
+$h+J_i$ at only $O_A(1)$ starts by the lower duration bound.
+The dispersion is bounded uniformly. Averaging over the $M/2$
+starts therefore gives
+$\E\sum_{h\le\ceil{Am}}d_h(\xi)=o_A(m)$.
+
+For any fixed integer $k$, the same-cell independent anchor
+estimate in \cite[Section~2]{Main} and Markov's inequality yield
+\[
+ H_\xi(\D_{h+k}\mid\D_h)\le 3+k2^k d_h(\xi).
+\]
+Sum with stride $k$, using a last partial block if needed.
+The initial cell has bounded entropy. Consequently
+$\E H_\xi(\D_{\ceil{Am}})\le O_A(m/k)+o_{A,k}(m)=o_A(m)$,
+taking $m\to\infty$ first and then $k\to\infty$.
+Conditioning further on the data gives
+\[
+ H(B_w,\Lambda_w\mid V_{m,A})
+       \ge \E H(\xi)-\E H_\xi(\D_{\ceil{Am}})
+       \ge (R-\chi s)m-o(m).
+\]
+Subtract this from the exact entropy. As $V_{m,A}$ determines
+$U_m$, both claims follow.
+
+For a stationary law with ergodic component label $C$,
+$I(C\,;\,W_{[0,m)})=o(m)$ by affinity of entropy rate and bounded
+convergence on the finite alphabet. Apply the ergodic case in each
+component and use bounded convergence again. Removing $C$ from the
+conditioning costs at most this mutual information.
+\end{proof}
+
+Order the alphabet and call a word canonical if it is the first
+among words of the same length inducing its map. Let $\mathcal X$
+be the two-sided subshift whose finite subwords are canonical.
+Choose $C\ge1$ with $|b_a|\le C(1-|\lambda_a|)$ and set
+\[
+ M_m=\max_x\#\{f_w: |w|=m,\ |B_w-x|\le C|\Lambda_w|\},\qquad
+            \Gamma=\lim_m m^{-1}\log M_m .
+\]
+Only distinct maps are counted. The limit exists by submultiplicativity.
+
+\begin{cor}
+For a stationary ergodic law on $\mathcal X$,
+\[
+ -m^{-1}\log\PP(W_{[0,m)}\mid V_{m,A})
+     \longrightarrow h-\chi s
+        =H(W_0\mid W_{<0},Y_0)
+          \quad\text{in }L^1 .
+\]
+For every fixed $A>\ell_++1$, the maximum number of distinct
+length-$m$ maps of the same signed multiplier in one level-$\ceil{Am}$
+translation cell has logarithm $\Gamma m+o(m)$.
+This last conclusion also holds for some $A_m\to\infty$.
+\end{cor}
+\begin{proof}
+The points corresponding to any realized $V_{m,A}$ all lie in a
+ball about $Y_0$ of radius $O(2^{-T_w})$. Exact dimension and the
+ergodic theorem give almost sure lower limit at least $\chi s$
+for its information divided by $m$. Theorem~\ref{fixed} gives the
+same limit of expectations, so convergence holds in $L^1$ by
+bounding the negative deviation and using the mean.
+Subtract from the finite-alphabet Shannon--McMillan--Breiman
+theorem in $L^1$. The identity for the conditional entropy and
+the existence of an ergodic law on $\mathcal X$ maximizing it
+with value $\Gamma$ are as in \cite[Section~5]{Clock}.
+For that law, conditional entropy is bounded by the logarithm of
+the maximum number of words in a cell, which equals the corresponding
+count of maps on the canonical language. The converse bound is
+$M_m$. Choose a slowly increasing step function $A_m$ by
+diagonalization.
+\end{proof}
+
+This counts maps \emph{inside} a very fine cell. The resolved
+quantity $G$ in \cite{Main} counts different fine cells in a
+natural interval. The two counts have different meanings.
+
+\subsection{Which subwords account for a resolved family?}
+
+Suppose we are given families $\mathcal F_n$ along a sequence of
+lengths $n$, with $\log\#\mathcal F_n\ge\delta n$. Suppose each
+family has one multiplier $\Lambda$, translations within
+$C|\Lambda|$ of a common center and mutual distances greater than
+$2^{-\sigma n}$ for fixed $\sigma>\ell_++1$. Such families exist
+if $q>D$ by \cite[Theorem~1]{Main}. Sample uniformly in each family,
+extend the words on both sides, average their laws over the $n$
+starting positions and pass to a weakly convergent subsequence.
+The limit is stationary.
+
+For fixed $m$ choose a uniform offset $u\in\{0,\ldots,m-1\}$
+and partition into successive complete $m$-blocks from that offset,
+retaining the two leftover fragments. Put
+\[
+ b_n=\ceil{\sigma n}+\ceil{\log(n+1)}+4,\qquad
+ Z_j=(\Lambda_j,\D_{b_n}(B_j)),\qquad V_j=V_{m,A}
+\]
+on the indicated block. Let $P_j$ report the offset, the block
+index, the initial fragment and the preceding $Z$ labels.
+
+\begin{prop}
+With entropies computed under the indicated fixed offset,
+\[
+ \lim_{m\to\infty}\limsup_{n\to\infty}
+       \frac1n\E_u\sum_j H(V_j\mid P_j)=0,\qquad
+ \liminf_{m\to\infty}\liminf_{n\to\infty}
+       \frac1n\E_u\sum_j H(Z_j\mid P_j,V_j)\ge\delta .
+\]
+\end{prop}
+\begin{proof}
+Given $P_j$ and the multiplier on the current block, its natural
+translation cell has boundedly many possibilities. Subtract the
+reported prefix translation from the common center and undo the
+prefix. After division by both the prefix and current multipliers
+the error of the earlier labels is at most
+$n2^{-b_n+\ell_+ n}=o(1)$. The suffix translation and the normalized
+cluster width are bounded as well. Thus the natural label including
+the multiplier costs $O(\log(m+1))$ bits. For the residual cost
+$H(V_j\mid U_j)$ use concavity of conditional entropy over all
+complete starts. Each such start occurs once as the offset varies.
+For fixed $m$ the resulting word law tends to the stationary
+marginal above, since discarding the final incomplete starts costs
+$O(m/n)$ in total variation. Theorem~\ref{fixed} gives the first
+claim. The fine labels together with both raw fragments determine
+the original representative since the total error is at most
+$n2^{-b_n}<2^{-\sigma n}$. Their chain-rule sum therefore costs at
+least $\delta n-O(m)$ bits. For fixed $m$ and large $n$ each $V_j$
+is a function of $Z_j$, so subtracting gives the second claim.
+\end{proof}
+
+Each term is at most $m\log\#\A$. Thus for large fixed $m$ and then
+large $n$, a positive fraction of the block and history mass
+admits exponentially many different fine labels even after fixing
+$P_j,V_j$. One may discard end portions of combined relative
+length less than $\delta/(4\log\#\A)$. The precision $b_n$ here
+can be much larger than any fixed multiple of $m$. Moreover fine
+information in a sum can appear late even when each summand was
+resolved early. For example, the two values $0$ and $1+2^{-j-1}$
+are in different unit cells for every $j\ge1$. Add one independent
+choice for each $j=1,\ldots,k$. The unit cell records only the
+number of nonzero choices, whereas the fractional part recovers
+all $k$.
+
+\section{A mesh at prescribed sublinear widths}
+
+\begin{thm}\label{mesh}
+Fix an integer $B\ge4$ and a finite or countable family of positive
+functions $w_i$ with $w_i(t)\to\infty$ and $w_i(t)=o(t)$. There
+exists $0<\tau<1$ such that the three maps
+\[
+              x/B,\qquad 1+x/B,\qquad \tau+x/B
+\]
+have exponential separation, no exact overlaps and an attractor
+with $\dimH K=D=q=\log_B3$. There are $S_j,k_j\to\infty$ and
+$x_j\in K$ with $k_j/S_j\to0$ and $w_i(S_j)/k_j\to0$ for every
+fixed $i$, such that simultaneously for $1\le v\le k_j$
+\[
+ N_{B^{-S_j-v}}\big(K\cap\B(x_j,B^{-S_j})\big)\ge B^v/5.
+\]
+\end{thm}
+
+When $w_i(t)=t\psi_i(B^{-t})$ for dimension functions as in
+\cite{BRT}, every fixed positive multiple of each prescribed width
+therefore gives both prescribed and upper dimension one.
+Theorem~H of \cite{BRT} gives a three-map example reaching one in a
+logarithmic range. Here the system may depend on the given family.
+The order of quantifiers is important for Question~1.7 of \cite{BRT},
+which asks about one rate window for a fixed system.
+
+\begin{proof}
+Build an increasing set $\mathcal N$ of positive integers with
+successive ratios at least four, and put
+$\tau=\sum_{n\in\mathcal N}B^{-n}$. At stage $j$ let $E$ consist of
+the earlier positions and zero, $C=(\#E)^2+1$, $J=(B-1)C$.
+Choose a large integer $k>2\max E$ and add positions
+\[
+             N_l=4^{l+1}k\quad(1\le l\le J),\qquad S=2N_J .
+\]
+The ratio $S/k$ is fixed before choosing $k$. We may therefore
+require $w_i(S)/k\le1/j$ for every $i\le j$ present, and $k$ can
+be a power of two. Use $k_j=k,S_j=S$ at this stage.
+The increasing number of old positions gives $k_j/S_j\to0$.
+
+Color $1,\ldots,k$ with $C$ colors so that two positions differing
+by a nonzero element of $E-E$ have different colors. A greedy
+coloring works by the degree bound. Assign a distinct $l$ to each
+pair consisting of a color and an integer $1\le d<B$.
+For $1\le u\le k$ and such a $d$, use the $l$ assigned to the
+color of $u$ and $d$. Write
+\[
+          i=S-N_l+u,\qquad
+          E_l=\{0\}\cup\{n\in\mathcal N:n<N_l\}.
+\]
+At the positions $i+E_l$ of the expansion $\sum_{r\ge0}a_rB^{-r}$
+make a binary choice. Choice zero writes $0$ at $i$ and $1$
+elsewhere in this group. Choice one writes $\tau$ at $i$ and $0$
+elsewhere. The groups are disjoint. For the same $l$ any collision
+would involve a difference below $k$ in absolute value, which
+can only come from old positions and contradicts the coloring.
+For different $l$ the intervals
+$[S-N_l+1,S-3N_l/4+k]$ are disjoint and lie strictly between
+$S/2$ and $S$.
+
+The exact difference of the two choices is
+\[
+ B^{-S-u}\left(1+\sum_{n\in\mathcal N:\,n>N_l}B^{-(n-N_l)}\right),
+\]
+and the sum in parentheses after the one is at most $2B^{-3N_l}$.
+Put zero at all unused positions and use the all-zero choices
+as $x_j$. For digits $a_1,\ldots,a_k\in\{0,\ldots,B-1\}$ use
+choice one exactly for $d\le a_u$. We obtain
+\begin{equation}\label{approx}
+ x_j+B^{-S}\left(\sum_{u=1}^k a_u B^{-u}+\epsilon(a)\right),
+       \qquad 0\le\epsilon(a)\le2B^{-3N_1}<B^{-k}/10 .
+\end{equation}
+All points lie in the required ball. A ball of radius $B^{-S-v}$
+contains at most $2B^{k-v}+3$ points, proving the estimate.
+
+The expansion of $\tau$ is nonperiodic, so $\tau$ is irrational.
+A difference of length-$n$ translations multiplied by $B^{n-1}$
+has the form $p+q'\tau$ with integers $p,q'$ and
+$|q'|\le(B^n-1)/(B-1)<B^n$. If both coefficients vanish,
+uniqueness of finite base-$B$ expansions of the two indicator
+words gives identical addresses. Different lengths give different
+multipliers. For $n\in\mathcal N$, the truncation $\tau_n$ through
+position $n$ has reduced denominator $B^n$, as the numerator is
+one modulo $B$. Thus for distinct words
+$|p+q'\tau_n|\ge B^{-n}$ and
+$|\tau-\tau_n|\le 2B^{-4n}$. The original distance is at least
+$B^{-2n}$, which gives the claimed subsequence separation.
+By \cite[Theorem~1.3]{BF}, since $3/B\le1$, the system has
+asymptotically weak separation. A ball of radius $B^{-n}$ thus
+meets at most $\exp(o(n))$ level-$n$ cylinders, counted by words
+because there are no exact overlaps. The dyadic stopping levels
+in that condition can be taken within a bounded number of letters
+of $n$. The uniform Bernoulli measure gives the lower dimension
+bound $\log_B3$ and the similarity cover gives the upper box bound.
+Further covering each intersecting cylinder at width $v$ costs
+$O_B(3^v)$ balls. For $v\ge\delta n$ the initial multiplicity is
+$\exp(o(v))$ for fixed $\delta>0$, proving $q=D$.
+\end{proof}
+
+Two variants will be useful. Subtract the zero choice separately
+on each group. The translations used are now $0,-1,\tau$ and
+the common baseline is zero. If $B=2^L$, assign only $L$ positions
+per color and use the bits $0\le b<L$ of each digit, with positive
+choice $2^b\tau$ at the first site of a group and $-2^b$ at its
+other sites. Take $J=LC$ in this variant. The estimate
+\eqref{approx} is unchanged since the weights sum to $B-1$.
+Only the mesh assertion will be used for this larger alphabet.
+
+\section{Prediction from durations}
+
+The examples are based on a uniform $2$-adic integer $U$ (independent
+fair binary digits, indexed from zero). At integer time $i$ the state
+is $U+i$. We call each such time a pair of consecutive letters, and
+place its first letter at symbol position $2i-e$, with $e$ uniform
+on $\{0,1\}$ and independent. At pair times take also a two-sided
+independent sequence of random seeds. The product of the adding
+machine with the Bernoulli shift is ergodic, since addition by one
+is ergodic on all finite residue quotients and the Bernoulli shift
+is mixing. The symbol shift exchanges the phases and its square is
+ergodic in each phase. Thus every shift-compatible construction
+below gives a stationary ergodic letter process. Null events where
+any state equals zero can be omitted.
+
+Here is the decoding rule used twice. Let $b(z)=v_2(z)$ and
+report in each pair the parity of $b(z)$ and the $l$ bits starting
+at bit $l b(z)$, with $l$ a fixed positive integer.
+From the reports at $i=-2^p,\ldots,-1$ one recovers
+$U\bmod 2^{l(p-1)}$ for $p\ge2$. First, if two candidate states
+differ at valuation $b\le p-2$, some $i$ gives the first candidate
+valuation $b+1$ at $U+i$, since the required modulus
+$2^{b+2}\le 2^p$. The other valuation would be $b$, contradicting
+the parity. Thus the low $p-1$ bits are known. For
+$b=0,\ldots,p-2$, they identify a position with valuation exactly
+$b$. Knowing the low $lb$ bits of $U$, add $i$, append the reported
+$l$ bits and subtract $i$ modulo $2^{l(b+1)}$. Induction proves
+the claim. The same rule works relative to any time origin.
+
+\subsection{A strict deviation with strong separation}
+
+\begin{prop}\label{ssc}
+There is a strongly separated system with $q=D<1$ and a stationary
+ergodic law for which deterministic block lengths $k\to\infty$
+admit past-duration measurable integer levels $t$ with
+$H(t)=O(\log k)$, $t\asymp k^4$, and, for some $c>0$,
+\[
+          H_{\mu_Q}(\D_{t+k})\ge(s+c)k
+            \quad\text{almost surely},\qquad Q=\D_t(Y_0).
+\]
+The entropy here and below uses the original measure restricted to
+the realized cell. It does not condition on how $t$ was chosen.
+\end{prop}
+\begin{proof}
+Declare the pair at state $z$ high if, for some $p\ge8$,
+$z\bmod 2^{4p}<2^p$. Its frequency $p_H$ satisfies
+$0<p_H\le\sum_{p\ge8}2^{-3p}<1/2$.
+Combine this indicator and the preceding report with $l=8$
+into one marker. Index the at most $1024$ markers from zero and
+take first-letter duration $d=20+\mathrm{index}$ and second-letter
+duration $d_*-d$ with $d_*=3000$. A high pair has an independent
+fair choice of its first letter. Every other letter is determined
+by its marker and position in the pair. The disjoint duration
+ranges identify the position and marker.
+
+Use distinct numbers $a=1,\ldots,2560$ as needed and set
+$f_a(x)=2a/8192+2^{-\ell_a}x$ for the letter duration $\ell_a$.
+These intervals on $[0,1]$ are disjoint, inside $(0,1)$ and
+dyadically aligned at the respective durations. Alignment holds
+for every word by composition. The dimension is bounded by
+$\log(2560)/20<1$, and $q=D$ by strong separation.
+The marker process has entropy rate zero, since any one marker
+can be approximated with arbitrarily small error from finitely
+many low bits of $U$, and these bits suffice for the same error
+at each position of an arbitrarily long block. Apply the
+finite-alphabet conditional entropy bound at each position and
+take the length to infinity before reducing the error.
+Hence the pair entropy rate is $p_H$. By alignment a level-$nd_*$
+label recovers $n-O(1)$ complete pairs and is determined by
+$n+O(1)$ pairs and the phase. Thus $s=p_H/d_*$.
+
+For $M=2^p$ put $P=M^4$, $r=P+((-U)\bmod P)$,
+$t=d_* r-e\,d(U)$ and $k=d_* M$. Here $d(U)$ is the first
+duration of pair zero, available from the past when $e=1$.
+The previous $2M+2$ durations report $M$ whole past pairs,
+hence recover $U\bmod P$ by the decoding rule, as $8(p-1)\ge4p$.
+Then $H(t)\le4\log M+O(1)$, and $t$ is the exact duration to the
+first letter of pair $r$. The realized cell determines this whole
+prefix, since it is precisely the dyadic interval of the prefix
+and the system is strongly separated. The markers of the last
+$M$ full pairs in the prefix locate the target phase modulo $P$.
+Every coding in that cell therefore has $M$ high pairs ahead,
+with their fair bits independent of the prefix. They can be read
+from the finer label, giving entropy at least $M$ and the claim.
+\end{proof}
+
+\section{Nearly full information in actual cells}
+
+\begin{thm}\label{full}
+For every function $f(t)\to\infty$ there are finitely many
+similarities with ratios integer powers of $1/2$, $q=D<1$, a
+stationary ergodic letter law, and integers $k_j\to\infty$
+with the following property. Write $M_j=64k_j$. An integer level
+$t_j$ determined by the previous $2k_j+2$ letter durations satisfies
+\[
+       H(t_j)=O(\log k_j),\qquad
+       t_j/M_j\longrightarrow\infty,\qquad
+       t_j/f(t_j)\le M_j .
+\]
+For $Q_j=\D_{t_j}(Y_0)$ the event
+\begin{equation}\label{atoms}
+ \max_{I\in\D_{t_j+M_j}}\mu_{Q_j}(I)
+                     \le 2^{-M_j+\sqrt{k_j}+1}
+\end{equation}
+has probability with liminf at least $0.49$.
+In particular on this event
+$H_{\mu_{Q_j}}(\D_{t_j+M_j})\ge M_j-\sqrt{k_j}-1$.
+\end{thm}
+
+\subsection{Words and their exact values}
+
+Set $B=2^{64}$ and use the binary variant after
+Theorem~\ref{mesh}. In stage $j\ge1$ use $J=64C$ and choose
+$k_j=2^{p_j}$, $S_j=2\cdot4^{J+1}k_j$ and
+$P_j=2^{j+10}S_j$. Require
+\[
+ p_j\ge2J+j+15,\quad S_j>j+10,\quad
+ P_j\ge2^j P_{j-1}\quad(j\ge2),\qquad
+ \inf_{t\ge64P_j} f(t)\ge(2P_j+S_j)/k_j.
+\]
+We also keep $k_j>2\max E$ at the stage in question.
+The last right side is fixed before choosing $p_j$, so this is
+possible. The period is a power of two and
+$\log P_j=p_j+2J+j+13\le2p_j-2$.
+All stages use the same $\tau$.
+
+The effective map of a pair will be $x\mapsto a+z+x/B$ with
+\[
+ a\in\{0,2,3,4,5,3B/4\},\qquad
+ z\in\{0\}\cup\{-2^b,2^b\tau:0\le b<64\}.
+\]
+An ordinary pair uses $a=3B/4,z=0$. A special word of stage $j$
+uses pairs numbered $0,\ldots,S+k$ where $S=S_j,k=k_j$.
+Its markers $a$ start with 3, then $j$ copies of 4 and one 5,
+followed by 2 through position $S$, then $k$ zeros.
+Use the binary construction to write any integer $D_0$ in
+$\{0,\ldots,B^k-1\}$ in its $z$ digits. All nonzero $z$ are at
+positions strictly between $S/2$ and $S$. Equation~\eqref{approx}
+gives the exact value
+\begin{equation}\label{word}
+ \sum_{i=0}^{S+k} z_i B^{-i}
+    = D_0B^{-(S+k)}+\epsilon_{D_0},\qquad
+ 0\le\epsilon_{D_0}\le 2 B^{-S-48k}<B^{-(S+k)}/100 .
+\end{equation}
+Fix the coloring and placement once for every stage, so the digits
+and this residual error are functions of $j,D_0$.
+
+At state $u=U+i$ request a special word of stage $j$ starting there
+whenever $u\bmod P_j=0$. Delete any request intersecting a request
+of a strictly higher stage, including higher requests themselves
+deleted. The retained intervals are disjoint since intervals of
+the same stage are disjoint. In a retained interval choose $D_0$
+uniformly and independently from the seed at its initial time.
+All other pairs are ordinary. The scheduling is measurable, depends
+only on $U$, and commutes with the pair shift.
+
+Take the decoding report with $l=2$, index its eight possible values
+$c$ from zero and set $d_c=16+\mathrm{index}(c)$.
+The two actual letters are
+\[
+  g_c(x)=2B+2^{-d_c}x,\qquad
+  h_{c,a,z}(x)=2^{d_c}(a+z-2B)+2^{-(64-d_c)}x .
+\]
+Their composition in this order gives the effective map.
+The durations are in disjoint ranges $16,\ldots,23$ and
+$41,\ldots,48$, and each identifies the report. The stationarity
+and ergodicity argument of Section~5 applies. The sum of the
+contraction ratios over all letters is bounded by
+\[
+           8\cdot 2^{-16}+8\cdot6\cdot129\cdot2^{-41}<1 .
+\]
+Thus $D<1$ by the similarity cover. The common-power case
+in \cite{Cl} gives $q=D$ for this full system.
+
+\subsection{The selector}
+
+Fix $j$ and abbreviate $P=P_j$. From the previous $2k+2$ durations
+we know the last $k$ whole reports at indices $-k,\ldots,-1$ and
+the phase. The decoding rule gives the low $2p_j-2$ bits of $U$,
+hence $U\bmod P$. Set in either phase
+\[
+            r=P+((-U)\bmod P),\qquad T=r+S,\qquad t_j=64T .
+\]
+This choice gives all three numerical assertions of
+Theorem~\ref{full}, using $P\le r<2P$ and $H(t_j)\le\log P$.
+A request of stage $j$ starts at $r$. For its deletion a higher
+request must intersect $[P,2P+2S]$. The probability is at most
+\[
+        \sum_{l>j}\frac{2S_l+3P+2}{P_l}=o(1)
+\]
+by the choice of periods. The probability that pair zero is
+ordinary is at least $1-\sum_{l\ge1}2S_l/P_l>0.99$.
+Thus the event of first-letter phase, an ordinary start and a
+retained target has probability with liminf greater than $0.49$.
+
+\subsection{What a realized coarse cell determines}
+
+Work on this event, with the realized $T$. For this paragraph
+compare all codings carrying the stationary law in the same
+level-$T$ base-$B$ cell. Their own selectors need not equal the
+realized one. For values starting at the first letter of a pair,
+even inside a special word, $|y|<0.76B$ because $|a+z|\le3B/4$
+on the actual schedule. A second-letter start gives
+$2^{d_c}(a+z-2B+y'/B)<-B$, with $|y'|<0.76B$.
+A first-letter start at a pair in a special word gives a value
+at most $B/2+6$. An ordinary first-letter start has distance
+less than one from $3B/4$. Thus all relevant codings in the cell start at an
+ordinary first letter.
+
+Call the beginning of an ordinary pair or an entire special word
+a boundary. Values at boundaries are in $[0,0.76B)$ by grouping
+whole words and using \eqref{word}. For a special word of length
+$m=S_l+k_l+1$ beginning at a boundary, multiplying the coded value
+there by $B^{m-1}$ gives
+\[
+               Z_0+D_0+\rho,\qquad 0\le\rho<0.77 ,
+\]
+where $Z_0$ is the known integer of the markers, $D_0$ is the
+encoded integer for this word, and $\rho$ includes both the residual
+in \eqref{word} and the next boundary value divided by $B$.
+
+Suppose the codings agree on all whole effective words before
+pair $i$. Subtract their common \emph{exact} translation including
+the earlier residuals. After multiplication by $B^i$ the remaining
+values are less than $B^{i-T}$ apart. At a boundary an ordinary
+pair and a special word are separated by more than one. If two
+special words differ in stage, compare their first mismatch
+between markers 4 and 5. After rescaling there the difference
+has magnitude at least $1/2$, since both remaining marker strings
+are bounded by 5, their encoded integers start only after the
+marker strings and the subsequent boundary contributions are
+farther still. More explicitly, there is at least one further
+marker before either integer string, so the two tails after the
+mismatch are each bounded by $5/(B-1)+2/B$ in these units.
+This mismatch is no later than the end of the realized header,
+strictly before $T-1$ for all preceding special words and the
+target. Hence the stages agree.
+
+For a realized special word ending before pair $r$, if its two
+integers differed, the values at its start would differ by at
+least $0.23 B^{-(m-1)}>B^{i-T}$. Thus these integers also agree,
+and the entire effective translations, including their errors,
+can be removed. Induction identifies all complete effective words
+up to pair $r$ and the start of a stage-$j$ word there.
+Let $J_0$ denote precisely this prefix information, including
+the phase and the start of the target but excluding its integer.
+For a fixed tested start $r$ we may assign a separate null label
+to schedules without this phase and target. The argument shows
+that all codings in the realized coarse cell have the same $J_0$.
+
+\subsection{Accounting for the offset of the grid}
+
+Given $J_0$, the target integer $D_0$ is still uniform and
+\begin{equation}\label{boundary}
+         B^T Y_0=C_*+B^{-k}(D_0+\rho),\qquad 0\le\rho<0.77,
+\end{equation}
+where $C_*$ depends only on $J_0$ and includes the earlier actual
+translations. It need not be integral. The coarse label $q_0$ at
+this fixed $T$ has at most two values. Let $p_{q_0}$ denote their
+conditional probabilities given $J_0$, computed with the original
+law at this deterministic $T$, without conditioning on the selector.
+
+For a specified $q_0$, at most one integer $D_0$ can give either
+of the two labels depending on the residual in \eqref{boundary}.
+Indeed the possible intervals in units of $B^{-k}$ are disjoint
+translates of $[0,0.77)$ inside an interval of length less than
+$B^k$. A single boundary can lie in at most one such interval.
+Thus at most $B^k p_{q_0}+1$ integers can give $q_0$.
+Even after revealing the whole schedule, the selected time and
+the preceding effective words, the target integer is uniform.
+Consequently on the favourable schedules the probability of
+landing in a label with $p_{q_0}<2^{-\sqrt k}$ is at most
+$2(2^{-\sqrt k}+B^{-k})$. This estimate is conditional on the
+schedule and so does not require a union bound over times.
+
+In the remaining realized coarse cells a fine cell admits at most
+two integers $D_0$ by \eqref{boundary}. As the coarse cell already
+specifies $J_0$, its original normalized mass on any fine cell
+is at most $2 B^{-k}/p_{q_0}\le2^{-64k+\sqrt k+1}$.
+This proves \eqref{atoms} and Theorem~\ref{full}.
+
+In this construction each pair has total duration 64. The selector
+uses the information inside a pair. The examples concern arbitrary
+selection from the past. They do not show that the exceptional
+scales in the sparse-scale lemma for a positive hidden rate can
+be chosen in this way, or that the quasi-Assouad and box dimensions
+differ on the line.
+\begin{thebibliography}{99}
+\bibitem{FH} D.-J.~Feng and H.~Hu,
+\href{https://arxiv.org/abs/1002.2036}
+{Dimension theory of iterated function systems},
+\emph{Comm. Pure Appl. Math.} \textbf{62} (2009), 1435--1500.
+
+\bibitem{Ho} M.~Hochman,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v180-n2-p07-p.pdf}
+{On self-similar sets with overlaps and inverse theorems for entropy},
+\emph{Ann. of Math.} (2) \textbf{180} (2014), 773--822.
+
+\bibitem{Clock} A.~Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/bd7792c05b4d30eaf28ee346e3b0ba78a4f6af00/papers/dependent-clock/paper.pdf}
+{Exact overlap rates with a dependent clock},
+preprint \#116, 2026.
+
+\bibitem{Main} A.~Hu,
+\href{paper.pdf}{Finite resolution and sparse covering exceptions for self-similar sets on the line},
+preprint \#222, 2026.
+
+\bibitem{BRT} A.~Banaji, A.~Rutar and S.~Troscheit,
+\href{https://doi.org/10.1007/s12220-025-02099-w}
+{Interpolating with generalized Assouad dimensions},
+\emph{J. Geom. Anal.} \textbf{35} (2025), article 270.
+
+\bibitem{BF} J.~Barral and D.-J.~Feng,
+\href{https://doi.org/10.1007/s00209-020-02622-5}
+{On multifractal formalism for self-similar measures with overlaps},
+\emph{Math. Z.} \textbf{298} (2021), 359--383.
+
+\bibitem{Cl} A.~Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/bd7792c05b4d30eaf28ee346e3b0ba78a4f6af00/papers/cluster-pressure/paper.pdf}
+{Clustering, rotations and quasi-Assouad dimension},
+preprint \#112, 2026.
+\end{thebibliography}
+\end{document}

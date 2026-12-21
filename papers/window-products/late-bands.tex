@@ -1,0 +1,759 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Delayed separation in finite families of similarities},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\B}{\overline B}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\dimB}{\dim_{\rm B}}
+\newcommand{\dimH}{\dim_{\rm H}}
+\newcommand{\dimA}{\dim_{\rm A}}
+\newcommand{\dimq}{\dim_{\rm qA}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{\vspace{-8mm}Delayed separation in finite families\\of similarities}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+proofs, writing and partial formalization.}}
+\date{December 2026\qquad\textnormal{Companion to preprint \#222}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+For similarities on the line we estimate the amount of separation
+that words of equal multiplier can exhibit at resolutions far beyond
+their length. Repeating a law in many slots and exchanging a single
+successful coordinate converts one substantial band of delayed
+separations into an excess local cover. Below quasi-Assouad dimension
+one this gives simultaneous bounds for different laws, even when
+the word length varies across bands. We show that nearly maximizing
+families at all fixed fractions of a large length can be found with
+their fine information in a common absolute range of scales.
+We also give a weighted finite-entropy identity for splitting words.
+\end{abstract}
+
+\section{Late pairs}
+
+We use the notation of \cite{Main}. Letters in a finite alphabet
+$\A$ act on the line by contracting similarities. A word acts by
+$f_w(x)=B_w+\Lambda_w x$, with signed multiplier $\Lambda_w\ne0$
+and duration $T_w=-\log|\Lambda_w|$. Letter durations lie between
+$\ell_->0$ and $\ell_+$. Write $K$ for the compact attractor,
+$D=\dimB K$ and $q=\dimq K$. Logs and entropies are in bits.
+
+In a law on words of length $m\ge1$ with one fixed signed multiplier,
+put $Z=B_w/\Lambda_w$. We allow arbitrary such laws in all suprema.
+For $h\ge0$ an integer set
+\[
+ g_h(Z)=\max\PP(1/4\le2^h|Z-Z'|\le1)
+\]
+over couplings with both marginals equal to the law of $Z$.
+The law can be symmetrized. Replacing the second coordinate by the
+first on failure then preserves both marginals. A pair of translations
+can always be lifted to a pair of words by conditional sampling.
+
+\begin{lem}\label{summable}
+For any finitely supported $Z$ on the line,
+$\sum_{h\ge0}g_h(Z)\le C H(Z)$ for an absolute $C$.
+For a fixed grid of mesh $2^{-h}$, let $Z'_h$ be an independent
+resampling in the cell of $Z$, given that cell. Then
+\[
+       2^h\E|Z-Z'_h|\le\sum_{s\ge0}2^{-s}g_{h+s}(Z).
+\]
+\end{lem}
+\begin{proof}
+For $h\ge2$ a successful pair belongs to a common level-$(h-2)$
+cell in at least one of the three dyadic grids translated by
+$0,1/3,2/3$. The boundary offsets modulo the coarse mesh are evenly
+spaced. The pair is separated at level $h+3$. For a common coarse
+cell $I$, one of the points must lie outside its heaviest fine
+subcell. The probability is at most twice the mass of $I$ times
+the conditional entropy of its fine label. Sum over grids and
+levels. In one grid, a single entropy increment occurs at most
+five times. At levels zero and one bound by twice the probability
+of missing the heaviest atom. For the second claim use the
+disjoint distance ranges $2^h|Z-Z'_h|\in(2^{-s-1},2^{-s}]$.
+\end{proof}
+
+For positive integers $T$, call $[T,2T)$ active at level $\eta>0$
+if for some $m$ and some such law
+\begin{equation}\label{active}
+            \sum_{T\le h<2T} g_h(Z)\ge\eta m .
+\end{equation}
+This entails $m\le T/\eta$ and allows $T/m\to\infty$.
+
+\begin{thm}\label{bands}
+Suppose $D<1$. For every sufficiently large $T$ satisfying
+\eqref{active} there are $t\asymp T$, $L\asymp T$ and $x\in K$
+with
+\[
+ \log N_{2^{-t-L}}(K\cap\B(x,2^{-t}))\ge (D+c)L .
+\]
+The comparison constants and $c>0$ can depend on the system and
+$\eta$. Conversely, each sufficiently large exceptional time in
+\cite[Theorem~2]{Main} yields an active dyadic $T\asymp t$ for a
+fixed positive level depending on its two thresholds.
+\end{thm}
+
+\begin{proof}
+Let $M=\floor{T/4}$. Begin with an independent $X$ on $K$ of
+level-$M$ entropy $DM+o(M)$. Partition the integers from
+$\floor{T/2}$ to $2T-1$ into consecutive slots of length $m$,
+extending the last slot on the right if necessary. Color the slots
+cyclically with $b$ colors, $b>3+2\ell_+$. Choose one uniform color
+and use all its slots, in increasing order. Independently in each
+such slot choose an integer $H$ uniformly and a fresh copy of $Z$.
+If the current multiplier is $\rho$, repeat a fixed letter as
+padding until $-\log|\rho\Lambda_v|\in[H,H+\ell_+]$, then insert
+the new word to the left. The current duration is at most $H$
+before padding, by the spacing of slots and the upper bound
+$m\ell_+$ on the duration of a new word.
+
+In that slot also choose an independent uniform origin $U$ modulo
+$2^{-H}$. Report $H,U$ and the cell of $Z$ at level $H$ with this
+origin. With $c$ the left endpoint, the new normalized summand is
+$(Z-c)/(\rho\Lambda_v)$, of absolute value at most $2^{\ell_+}$,
+by the composition identity in \cite[Section~4]{Main}. Given the
+reports and color, the multiplier and common translation at each
+step are determined. The simultaneous sum of the normalized
+summands is denoted by $V$.
+
+Fix $1\le i<M$. Before conditioning on the reports, in each slot
+choose a symmetric maximizing pair at $H+i$, independently from
+slot to slot given the color. Retain a successful exchange only
+when both members are in the same reported cell, and on failure
+repeat the first member. The random origin retains at least half
+the original success probability, since the distance is at most
+$2^{-H-i}$. In particular the resulting pair is symmetric within
+each reported cell. Given the color, the success indicators are
+independent, since they use only that slot's $H$, pair and origin.
+Denote the sum of success probabilities for color $c$ by $a_c$.
+For each $T\le h<2T$, $h-i$ lies in one of the slots. Hence
+\[
+       \sum_c a_c\ge \frac1{2m}\sum_{T\le h<2T}g_h(Z)\ge\eta/2 .
+\]
+Some color has $a_c\ge\eta/(2b)$. Thus a uniform color gives at
+least one success with probability at least
+$b^{-1}(1-\exp(-\eta/(2b)))$. This estimate is for each $i$,
+and the law of the reports and first members is independent of $i$.
+
+Exchange only the first successful slot. This operation is an
+involution preserving the joint law of the pairs, all indicators
+and all reports, by slotwise symmetry. In particular the new sum
+$V'$ has the same conditional law as $V$ given the reports.
+The two sums differ by exactly the change at that slot. Thus on
+success $2^i|V-V'|\in[1/4,2^{\ell_+}]$.
+Apply \cite[Lemma~6]{Main} with $\bar q=(1+D)/2$ to the entire
+sum. The parameters there include the color and all reports.
+One obtains a choice with level-$M$ entropy at least
+$(D+c_0)M$ for some fixed $c_0>0$. Such a choice uses at least
+one slot when $T$ is large. The resulting duration $S$ satisfies
+\[
+       \floor{T/2}\le S\le 2T+(1+\ell_+)m+O(1).
+\]
+The normalized radius is $O(1+T/m)$, so take the outer radius
+$C(1+T/m)2^{-S}$ and fine radius $2^{-S-M}$, centering the outer
+ball on a point of the support. This gives $t=S-O(\log T)$ and
+$L=M+O(\log T)$, as required.
+
+Conversely, the extraction and pair lemmas of \cite{Main} produce
+a word length $m\asymp t$ and $\gg t$ levels $d\le Ct$ with
+positive probability bounded below for
+$2^d|Z-Z'_d|\in[2^{-k_0},1]$. Remove the first $\lfloor c_1t\rfloor$
+levels for a sufficiently small $c_1>0$. Each remaining probability
+is bounded by $\sum_{r=0}^{k_0}g_{d+r}(Z)$. The levels used have
+bounded multiplicity and fit in a bounded number of dyadic bands
+of size comparable to $t$. This gives the converse.
+\end{proof}
+
+\section{A budget for many laws}
+
+\begin{prop}\label{budget}
+Suppose $q<1$. Fix $a,\eta>0$. There is a constant $R>1$
+such that for every fixed $A>1$ the following bound holds
+as $t\to\infty$. Consider ordered integer intervals $[u,v)$ in
+$[t,At]$, each with its own $m,Z$ satisfying
+\[
+         u\ge am,\qquad \sum_{u\le h<v}g_h(Z)\ge\eta m ,
+\]
+with each next left endpoint at least $R$ times the preceding
+right endpoint. The limsup of their number is at most
+$C(a,\eta,q,K)$, independent of $A$.
+\end{prop}
+\begin{proof}
+Fix the common target $M=\floor{t/4}$. For each interval insert its
+own group of slots as above, from $\floor{u/2}$ to $v-1$, with a
+new uniform color for each group. At the end of a group the total
+duration is at most $v+(1+\ell_+)m+O(1)$. Thus a fixed
+$R>2(1+(1+\ell_+)/a)+2$ permits the next group. Every $h-i$
+needed in the group is again sampled. The entropy increase averaged
+over fresh parameters given each old history is at least
+$c(\eta,q,K)M-O(1)$ by the same exchange, using any fixed
+$q<\bar q<1$.
+
+Indeed after any group the total duration is $O_A(t)$, and the
+normalized radius is at most $O_A(t)$ since the total number of
+slots is $O_A(t)$. The entropy upper bound is $(q+o_A(1))M$
+uniformly in all histories. This follows from the definition of
+$q$ with a fixed positive relative width depending on $A$,
+using the global box bound when the duration is below $\sqrt t$.
+The radius contributes only $O_A(\log t)=o(M)$ to the logarithm
+of the cover. The bound applies also at the start. Summing gains
+from the initial entropy $DM+o(M)$ proves the claim.
+\end{proof}
+
+For example, for dyadic $T$ satisfying \eqref{active} we have
+$T\ge\eta m$. A fixed coloring of their exponents gives the required
+spacing. The number of active dyadic bands in $[t,At]$ has limsup
+bounded independently of $A$.
+
+Here are two additive variants. Write $g_h(Z)$ for the same pair
+statistic even when the laws used in distinct summands differ.
+
+\begin{prop}\label{additive}
+Suppose $q<1$. For each fixed $C_0>0$,
+\begin{equation}\label{gridbudget}
+ \sup_{A\in\N}\limsup_{n\to\infty}
+ \sum_{j=1}^A \ \sup_{\substack{m\le C_0n\\ Z}}
+       \frac1n\sum_{h=jn}^{(j+1)n-1}g_h(Z)
+       \le C(q,K,C_0)(q-D).
+\end{equation}
+Let $I_l=[u_l,v_l)$ be finitely many disjoint intervals of positive
+length with $0<u_l<v_l<\infty$. If $n_i\to\infty$ and for each $l$
+we use any lengths $m_{il}=o(n_i)$ and laws $Z_{il}$ of these
+lengths, then
+\begin{equation}\label{short}
+ \limsup_i\sum_l\frac1{m_{il}}
+       \sum_{h/n_i\in I_l}g_h(Z_{il})\le C(q,K)(q-D).
+\end{equation}
+The constant in the latter bound is independent of the intervals.
+\end{prop}
+\begin{proof}
+For \eqref{gridbudget} fix $A$ and near maximizers. Color the
+indices cyclically with $b>4+C_0\ell_++\ell_+$ colors and keep
+the color with largest sum. For each retained $j$ insert one word,
+choosing $H$ uniformly among the integers of
+$[(j-1)n,(j+1)n)$ and using the shifted coarse grid from
+Theorem~\ref{bands}. The duration constraint holds by the spacing.
+For each $1\le i<n$, the possible $H+i$ cover the entire $j$th band,
+so success has probability at least one quarter of the normalized
+summand. Use the linear dependence on success probability in
+\cite[Lemma~6]{Main} with $M=n$ and sum as in
+Proposition~\ref{budget}. Restoring the fixed color factor gives
+\eqref{gridbudget}.
+
+For \eqref{short} order the intervals and work separately with odd
+and even indices. Take $\rho>0$ smaller than a tenth of every
+left endpoint and length. With $n=n_i$ set $M=\floor{\rho n}$.
+For interval $l$ repeat its law in slots of length $m_{il}$ over
+$[\ceil{u_l n}-M,\ceil{v_l n})$, completing the final slot.
+The gap containing an intervening interval allows for all padding,
+since the previous duration exceeds the previous right endpoint
+times $n$ by at most $O_K(m_{i,l-2}+1)$. For every target index the
+necessary times are covered. If $x_l$ denotes the normalized summand
+in \eqref{short}, the success probability is at least
+\[
+             b^{-1}(1-\exp(-x_l/(2b)))\ge c_K x_l .
+\]
+The latter bound uses $x_l\le C\log|\A|$ by Lemma~\ref{summable},
+with $b$ now the fixed slot color count of Theorem~\ref{bands}.
+The gain is at least $c_{q,K}x_lM-O_{q,K}(1)$.
+The intervals are fixed before taking $i\to\infty$. The duration
+and normalized radius are both $O_{I_1,\ldots,I_l,K}(n)$, which
+again gives a uniform entropy cap $(q+o(1))M$. Dividing by $M$
+eliminates the dependence on $\rho$. Sum the two bounds.
+\end{proof}
+
+\begin{cor}[Relative and absolute times]\label{times}
+Assume $q<1$ and fix $n_i\to\infty$. Along a subsequence there is a
+nondecreasing function $F$ on the positive rationals, of oscillation
+at most $C(q,K)(q-D)$, such that for every rational $0<u<v$
+\begin{equation}\label{envelope}
+ \lim_{b\to\infty}\lim_i\sup_{1\le m\le n_i/b,\ Z}
+      \frac1m\sum_{u\le h/n_i<v}g_h(Z)\le F(v)-F(u).
+\end{equation}
+For the full sequence set $0\le s_{il}\le R n_i$,
+$s_{i,l+1}-s_{il}\ge c m_{il}$ with $c,R>0$ fixed,
+$\max_l m_{il}=o(n_i)$, allowing a finite list of arbitrary size
+at each $i$. Fix $0<a<b<\infty$. Then for every bounded interval $J$,
+\begin{equation}\label{density}
+ \limsup_i\frac1{n_i}\sum_l
+   \sum_{\substack{a\le h/n_i\le b\\(h+s_{il})/n_i\in J}}
+                   g_h(Z_{il})\le \frac{C(q,K)(q-D)}c\,|J| .
+\end{equation}
+\end{cor}
+\begin{proof}
+Pass to a common subsequence on which the inner limits in
+\eqref{envelope} exist for all positive integer $b$ and all rational
+intervals, using Lemma~\ref{summable}. The outer limit is monotone.
+Write $A(I)$ for the resulting quantity. For any finite disjoint
+family choose near maximizers with $b$ increasing sufficiently
+slowly. Equation~\eqref{short} gives $\sum_I A(I)\le C(q,K)(q-D)$.
+Take $F(v)$ to be the supremum of these sums over families in
+$(0,v)$. A family in $(0,u)$ can be extended by $[u,v)$, giving
+the claim. No continuity convention at a jump is needed.
+
+For the second assertion take a subsequence realizing the limsup
+and then one on which the first assertion holds. Cover $[a,b]$
+by a finite disjoint family of rational half-open intervals of
+length at most $\Delta$, extending the two endpoints outward.
+For $I=[u,v)$ in this family, a contributing $s_{il}/n_i$ lies in
+$J-[u,v]$. By the spacing, the sum of $m_{il}/n_i$ for these starts
+is at most $(|J|+\Delta)/c+o(1)$, counting the final block separately.
+The normalized contribution per unit word length is bounded in
+limsup by $A(I)$ since $\max_l m_{il}/n_i\to0$. Now sum and send
+$\Delta$ to zero.
+\end{proof}
+
+In particular any weak limit of the measures of absolute times
+in \eqref{density} has bounded Lebesgue density. This assertion
+tests fixed intervals. A varying set of $o(n_i)$ lattice points
+may carry all the mass of a sequence converging to a measure
+with bounded density. Uniform grids of spacing of order
+$n_i^{-1/2}$ give an example.
+
+\section{A sharper common-scale estimate}
+
+For a finite random vector $X$ in the unit ball of $\R^d$, use
+the level-$t$ dyadic grids with origins
+$\theta\in\Theta=\{0,1/3,2/3\}^d$. Select a cell $C$ with its
+original mass. Write $D_t(C)$ for the mean distance between two
+independent samples in that cell, multiplied by $2^t$. Put
+\[
+ d_t(X)=\sum_{\theta\in\Theta}\E_C D_t(C),\qquad
+ b_t(X)=\sum_{\theta\in\Theta}\E_C\sqrt{D_t(C)}.
+\]
+
+\begin{prop}\label{product}
+For each $l,d$ and $\epsilon>0$ there is a finite $C$ such that
+independent finite random vectors $X_1,\ldots,X_l$ in the unit
+ball satisfy
+\[
+ \sum_i H(X_i)-H\Big(\sum_iX_i\Big)
+ \le\epsilon\sum_i H(X_i)+C\left(1+
+        \sum_{i<j}\sum_{t\ge0}d_t(X_i)d_t(X_j)\right).
+\]
+\end{prop}
+\begin{proof}
+The proof of the common-scale loss estimate in \cite[Section~3]{Real},
+up to its final Cauchy--Schwarz step, bounds the loss by
+\begin{equation}\label{pre}
+ C_{l,d}\left(1+\sum_{i<j}\sum_{t\ge0}b_t(X_i)b_t(X_j)\right).
+\end{equation}
+We specify the intermediate estimate used. At refinement of a
+parent of side $r=2^{-t-2}$, the covering product cell
+$C=\prod C_i$ has sides $4r$ in our fixed grids.
+For a midpoint test of the $i$th input, the integrated threshold
+bound there gives, after averaging over grid origins, at most
+\[
+ C_{l,d}\,\PP(C)\sum_{j\ne i}\sqrt{D_t(C_i)D_t(C_j)} .
+\]
+The factor $1/r$ in the threshold integral is absorbed in the
+normalization of the two distances. By independence the cell masses
+factor. Summing first over the unused coordinates and then over
+$C_i,C_j$ gives \eqref{pre}. This use of \cite{Real} only requires
+its finite independent-input estimate.
+
+For a positive integer $k$, let $x=1-\sum p_j^2$ in cell $C$, where
+$(p_j)$ are its conditional subcell masses $k$ levels later.
+The subcell entropy $H_C$ is at least $x$ and at least
+$c x\log(1/x)$, with the usual convention at zero. Indeed
+$1-\max p_j$ lies between $x/2$ and $x$, and for small $x$ one
+may separate off the heaviest subcell.
+For each fixed grid, $\sum_{t\ge0}\E H_C\le kH(X)$ by nesting.
+Also
+\[
+ D_t(C)\le \sqrt d\,x+
+           2^{-k}\sum_{C'\subset C}p_{C'}^2 D_{t+k}(C').
+\]
+In particular $\sum_t d_t(X)\le C_d H(X)$ by taking $k=1$
+and summing, since the distinct points of the support are
+eventually separated. Jensen gives
+$\sum_t b_t(X)^2\le C_d H(X)$ as well.
+
+On $D_t(C)\le\zeta$ and $x>\sqrt\zeta$ use $D_t(C)\le\sqrt\zeta x$.
+For $x\le\sqrt\zeta$ use the last inequality for $D_t(C)$ with
+$x\le C H_C/\log(1/\zeta)$. Summing in $t$ and $\theta$ gives
+\[
+ \sum_{t,\theta}\E_C D_t(C)\one_{\{D_t(C)\le\zeta\}}
+ \le C_d\left(2^{-k}+k\sqrt\zeta+\frac{k}{\log(1/\zeta)}\right)H(X).
+\]
+The contribution of these cells to $b_t$ therefore has arbitrarily
+small squared $\ell^2$ norm relative to $H(X)$, by first choosing
+$k$ large and then $\zeta$ small. Apply Cauchy--Schwarz to each
+term in \eqref{pre} involving such a contribution.
+On the remaining cells the contribution to $b_t$ is at most
+$d_t/\sqrt\zeta$. This proves the assertion.
+\end{proof}
+
+\begin{cor}\label{table}
+Suppose a random parameter $\omega$ specifies a law $\xi_\omega$
+on the unit ball, supported on a translate of the subset sums of
+one common list of at most $C_0m$ vectors. The translate may vary.
+If $\E H(\xi_\omega)\ge\gamma m$, then for large $m$
+\[
+         \sum_{t\ge0}\big(\E d_t(\xi_\omega)\big)^2\ge c m .
+\]
+In particular at least $c' m$ levels satisfy
+$\E d_t(\xi_\omega)\ge c'$, for some $c'>0$ depending only on
+$\gamma,d,C_0$.
+\end{cor}
+\begin{proof}
+Choose $l$ with $l\gamma/2>C_0\log(l+1)$. Use $l$ independent
+parameters and, conditionally, $l$ independent samples.
+Given these parameters the sum has entropy at most $C_0m\log(l+1)$.
+Apply Proposition~\ref{product} with $\epsilon=1/2$ and average.
+The second conclusion uses $\sum_t\E d_t\le C_d C_0m$ and the
+uniform bound on each entry. For different lists the same counting
+step costs at most $\sum_v\log(1+m_v)$ where $m_v$ is the total
+multiplicity of $v$ in the chosen lists.
+\end{proof}
+
+A useful qualification concerns a random set $E$ of exceptional
+levels and a random offset $J$. If in such a class
+$\E\sum_{t:\,t+J\notin E}d_t(\xi_\omega)=o(m)$, then $\gg m$
+of the levels in Corollary~\ref{table} have
+$\PP(t+J\in E)\gg1$. Indeed discard levels with expected leakage
+at least $c'/2$ and use boundedness of $d_t$. When the entropy
+and leakage hypotheses hold on average over classes with a
+uniform list-length bound, one can first keep classes of positive
+total probability with entropy at least $\gamma m/2$ and small
+leakage, by the elementary first moment bounds. This gives no
+common location for levels from different classes.
+
+\begin{lem}\label{thick}
+Use $P_m(u,v)$ of \cite{Main}. For any $\theta>0$ and all sufficiently
+large $m$, if $P_m(u,v)\ge\theta m$ then some equal-multiplier
+law satisfies $\sum_{u\le h<v}g_h(Z)\ge c(\theta,K)m$.
+The integers $0\le u<v$ can be arbitrarily large relative to $m$.
+\end{lem}
+\begin{proof}
+Keep one word per fine cell. Divide the words into blocks of
+a fixed length $b$ and a remainder. Fixing the signed multiplier
+of every block costs $O(m\log(b+1)/b+\log(m+1))$ bits by counting
+letters. Take $b$ large and keep at least $2^{\theta m/2}$ words
+with a common list of block multipliers. All normalized translations
+are now subset sums of a list of $C_bm$ entries. For each block
+include its possible translations scaled by the known prefix
+multiplier and divided by the known total multiplier.
+
+Map the common coarse cell onto $[0,1/4)$, calling the uniform
+random image $X$. It is still a translate of subset sums.
+Round all entries and the common translate to multiples of
+$2^{-s}$, with
+\[
+             s=v-u+\ceil{\log(C_bm+1)}+8 .
+\]
+Individual entries need not be bounded. The resulting variable
+$\widetilde X$ is in the unit ball and differs from $X$ by at most
+$2^{-(v-u)-6}$. Thus a rounded value can represent only boundedly
+many original fine cells and $H(\widetilde X)\ge\theta m/2-O(1)$.
+Corollary~\ref{table} gives $\sum_j d_j(\widetilde X)\gg m$.
+At $j\ge s$ the dispersions vanish even in shifted half-open grids.
+Discarding $j<3$ and $j\ge v-u$ costs $O(\log m)$.
+
+Lift each conditional same-cell pair to a pair of original values
+using their conditional laws. The total error in the normalized
+distances summed over the retained $j$ is $O(1)$. A lifted pair
+has distance at most $2^{1-j}$ in $X$, hence at most
+$2^{-(u+j-3)}$ in $Z$. Splitting into dyadic distance classes
+bounds its contribution by
+$C\sum_{l\ge0}2^{-l}g_{u+j-3+l}(Z)$.
+Summing in $j$, the part at levels $\ge v$ is $O(1)$ and the
+remaining part is bounded by $C\sum_{u\le h<v}g_h(Z)$.
+\end{proof}
+
+In particular, on the subsequence of Corollary~\ref{times}, if
+$m_i\to\infty$ and $m_i/n_i\to0$ and
+$P_{m_i}(\ceil{un_i},\ceil{vn_i})\ge\theta m_i$ infinitely often,
+then $F(v)-F(u)\ge c(\theta,K)$. Only finitely many points can have
+this property in every rational neighbourhood for the same
+$\theta$, by taking disjoint neighbourhoods.
+
+\section{One absolute interval for proportional subwords}
+
+\begin{thm}\label{common}
+Assume $D<q<1$ and let $G>0$ be the resolved cluster rate of
+\cite{Main}. For every $\tau>0$ there are fixed $0<\epsilon<A$
+and lengths $n_i\to\infty$ such that for every fixed $0<x<1$ and
+all sufficiently large $i$, all integers $x n_i\le m\le n_i$
+satisfy, with $u=\ceil{\epsilon n_i}$ and $v=\ceil{A n_i}$,
+\begin{align}
+ (G-\tau)m&\le P_m(u,v)\le P_m(0,v)\le(G+\tau)m,\label{optimal}\\
+ P_m(0,u)&\le\tau m .\label{early}
+\end{align}
+The final upper bound in \eqref{optimal} also holds with any
+larger fixed $A'$ in place of $A$.
+\end{thm}
+\begin{proof}
+We establish the early exclusion first. From any sequence of
+lengths pass to a common subsequence for which
+\[
+ L(x,y)=\lim_i\max_{xn_i\le m\le n_i}
+                   P_m(0,\ceil{yn_i})/m
+\]
+exists for all rational $0<x<1,\ y>0$. These quantities are
+bounded by $\log|\A|$. We claim
+\begin{equation}\label{earlyex}
+            \lim_{y\downarrow0}\lim_{x\downarrow0}L(x,y)=0.
+\end{equation}
+Otherwise choose $\sigma>0$ such that arbitrarily small $y$
+admit a fixed $x>0$ with $L(x,y)>\sigma$. For each such choice and
+all large $i$, some $m\ge xn_i$ has the corresponding rate above
+$\sigma$. Remove the first $u'=\floor{\sigma m/4}$ levels.
+The loss is at most $u'$ by refinement, so
+$P_m(u',\ceil{yn_i})\ge\sigma m/2$. By Lemma~\ref{thick} this
+interval has pair mass at least $\eta m$ for a fixed $\eta>0$.
+It starts at least at $\sigma m/8$ for large $i$.
+Use Proposition~\ref{budget} with these common constants.
+Choose successively smaller $y$ so that each new right endpoint
+factor is less than $\sigma x/(16R)$ for the preceding choice of
+$x$. Any prescribed finite number of the intervals then coexist
+for all large $i$. In increasing order they have the required
+spacing and all lie in $[c_1 n_i,c_2 n_i]$ for fixed $c_1,c_2>0$
+depending on the finite family. The upper bound of the proposition
+is independent of $c_2/c_1$, a contradiction. This proves
+\eqref{earlyex}.
+
+Fix $0<s<\tau/8$. Use the definition of $G$ to choose $A_0$
+and $n=n_i\to\infty$ with
+$P_n(0,\ceil{A_0n})\ge(G-s)n$. Pass to the subsequence above.
+Take $A>A_0+\ell_++2$ and use \eqref{earlyex} to fix
+$\epsilon>0$ giving the bound $sm$ in \eqref{early} for all
+fixed $x$ eventually. Rational approximation from below suffices
+for real $x$. The last upper bound of \eqref{optimal} follows
+directly from $\ceil{A'n}\le\ceil{(A'/x)m}$.
+
+Divide an $n$-word in the witnessing unit cell into $J=\floor{n/m}$
+full blocks and a remainder of length $r<m$.
+Report the block multipliers and the level-$v$ labels of their
+normalized translations in order. Given the preceding reports,
+the current normalized translation is in one of boundedly many
+unit cells. To see this in the original coordinates, the total
+translation is known within $|\Lambda_w|$ from the common unit
+cell and the total multiplier. Subtract the reported prefix
+translation, whose error is $O(n2^{-v})$, and divide by the
+product of the prefix and current multipliers. The remaining
+suffix translation is uniformly bounded, and the magnified error
+is at most $O(n2^{-v+\ell_+n})$. The full list gives the original
+level-$\ceil{A_0n}$ normalized label up to bounded ambiguity.
+Consequently
+\[
+ (G-s)n\le J P_m(0,v)+P_r(0,v)+O_x(\log(n+1)).
+\]
+Use zero for the empty remainder. When $r<cn$ with
+$c\log|\A|\le s$, use $r\log|\A|$ for the remainder.
+Otherwise the definition of $G$ bounds it by $(G+s)r$ eventually.
+In both cases it is at most $Gr+sn$. Since $Jm\ge n/2$, we have
+$P_m(0,v)\ge (G-4s-o_x(1))m$. Finally subtract the early bound
+using $P_m(0,v)\le P_m(0,u)+P_m(u,v)$.
+\end{proof}
+
+The same argument excludes uniformly positive rates in arbitrarily
+late fixed multiples. For clarity, for any fixed $\delta'>0$ one
+can pass to a further subsequence with
+\[
+ \lim_{C\to\infty}\sup_{A>C}\lim_{x\downarrow0}\limsup_i
+ \max_{x n_i\le m\le\delta'n_i}
+         \frac{P_m(\ceil{Cn_i},\ceil{An_i})}{m}=0.
+\]
+Take simultaneous limits first at rational $C,A,x$, extending
+the bounds outward for real intervals. A positive lower threshold
+would allow arbitrarily many fixed intervals, each new $C$
+larger than $2R$ times the previous $A$. They would all work
+eventually, violating Proposition~\ref{budget} by
+Lemma~\ref{thick}. This conclusion does not put an upper bound
+on a moving multiple $A_i\to\infty$.
+
+\begin{prop}[One family for many subwords]\label{family}
+Under the hypotheses and notation of Theorem~\ref{common} fix
+$0<\alpha\le1$ with $\ell_+\alpha<\epsilon/4$, take
+$m\sim\alpha n$, and put $v'=\ceil{(A+\ell_++1)n}$.
+Fix a partition into consecutive blocks of lengths $m_j\ge cn$
+for some fixed $c>0$. There is a family $\mathcal F$ of at least
+$2^{(G-2\tau-o(1))m}$ such words with distinct level-$v$
+normalized labels. For each block its multiplier and level-$u$
+normalized label are constant on $\mathcal F$. For the uniform
+law on $\mathcal F$ write $Y_j=\D_{v'}(Z_j)$ for the normalized
+block labels. Then
+\begin{equation}\label{total}
+ \left(\sum_j H(Y_j)-H((Y_j)_j)\right)
+      +\sum_j\big((G+\tau)m_j-H(Y_j)\big)
+      \le(3\tau+o(1))m ,
+\end{equation}
+with every displayed deficit nonnegative.
+\end{prop}
+\begin{proof}
+Take representatives of the level-$v$ cells supplied by
+\eqref{optimal} in a common level-$u$ cell and freeze block
+multipliers at a cost $O_c(\log n)$. Report the level-$u$
+block labels in order as in Theorem~\ref{common}. The magnification
+of prefix error is now $O_c(2^{-u+\ell_+m})=o(1)$, so the reports
+cost at most $\sum_j P_{m_j}(0,u)+O_c(1)\le\tau m+O_c(1)$ bits.
+Keep a largest class. The finer block reports determine the
+normalized whole up to $O_c(2^{-v'+\ell_+m})<2^{-v}$, whence
+their joint entropy is at least $\log\#\mathcal F-1$.
+Each $H(Y_j)$ is bounded by $(G+\tau)m_j$ by Theorem~\ref{common}
+at the enlarged fixed resolution. This proves \eqref{total}.
+\end{proof}
+
+For a fixed integer $k$ take $k$ nearly equal blocks, and set
+$u_-=\floor{\epsilon n/2}$. For every contiguous subword $I$ of
+length $r\ge\zeta m$ with fixed $\zeta>0$, the same law satisfies
+\begin{equation}\label{sliding}
+ H(\D_{v'}(Z_I)\mid\Lambda_I,\D_{u_-}(Z_I))
+   \ge Gr-\big(3\tau+4\log|\A|/k+o(1)\big)m .
+\end{equation}
+Indeed supply the raw letters in at most two blocks cut by the
+endpoints and all $Y_j$ in the remaining exterior blocks. With the
+fine label and multiplier of $I$ these recover the whole label to
+bounded ambiguity. This gives a lower bound on the joint entropy
+of that label and multiplier by subtracting
+$(G+\tau)(m-r)+2\ceil{m/k}\log|\A|+O(1)$ from $\log\#\mathcal F$.
+For the coarse information of $I$ the endpoint blocks suffice
+up to $O(1)$ bits, because the interior has fixed block reports
+with combined error $O_k(2^{-u+\ell_+m})\ll2^{-u_-}$.
+This proves \eqref{sliding}. One first fixes $\zeta$ and the
+desired error per letter, then chooses $\tau$ small and $k$ large.
+The absolute interval may depend on this error.
+
+\section{Weighted finite precision}
+
+We give another finite description valid without assuming $q<1$.
+Keep a signed multiplier fixed on the $n$-words under a law $\nu$,
+put $T=-\log|\Lambda|$ and write
+\[
+ U=\D_{\ceil T}(B),\qquad Z_{n,A}=\D_{\ceil{An}}(B),
+             \qquad A>\ell_++1 .
+\]
+Here $B$ is the translation in the original coordinates.
+For $0\le p\le1$ define
+\[
+ F_{n,A,p}(\nu)=H(Z_{n,A})-pH(U),\qquad
+ G(p)=\sup_A\limsup_n n^{-1}\sup_\nu F_{n,A,p}(\nu),
+\]
+the last supremum allowing a choice of multiplier.
+Then $G(1)=G$, since converting to normalized coordinates moves
+the precision by at most $\ell_+ n+O(1)$ levels and replacing a
+grid by one of comparable mesh costs $O(1)$ bits. Both statements
+about the two coordinate systems follow by increasing the fixed
+multiple $A$. For fixed multiplier let $d_u$ be the number of
+distinct fine labels in coarse label $u$. Uniformity within
+each coarse cell followed by the entropy variational formula gives
+\[
+ \sup_\nu F_{n,A,p}(\nu)=
+ (1-p)\log\sum_{d_u>0}d_u^{1/(1-p)}
+ \quad(0\le p<1).
+\]
+At $p=1$ the answer is $\max_u\log d_u$. The function $G(p)$
+is convex, nonincreasing and $\log|\A|$-Lipschitz. These properties
+pass from suprema over finite laws to suprema over tails of $n$,
+their decreasing limit and the outer supremum.
+
+Cut the word into a fixed number $k$ of proportional blocks,
+of lengths $m_j$. Freeze their multipliers. The average weighted
+objective decreases by at most the entropy of this list,
+$O_k(\log(n+1))$, so a list can be selected at this cost.
+With $t_j$ the duration preceding block $j$, $T_j$ its duration,
+$B_j$ its translation, put
+\[
+ U_j=\D_{\ceil{T_j}}(B_j),\qquad
+ Z_j=\D_{\ceil{An}-\floor{t_j}+\ceil{\log k}+3}(B_j),\qquad
+ Z=(Z_j)_j.
+\]
+In this section $Z_j$ uses the original block coordinates.
+The total absolute uncertainty of the translations given $Z$
+is less than $2^{-\ceil{An}}$. Also $H(U_j\mid U,Z_{<j})=O(1)$,
+since subtracting earlier translations and undoing the prefix
+leaves an error of order $2^{-T_j}$ including the suffix.
+Set
+\[
+ I=\sum_jH(Z_j)-H(Z),\quad J=\sum_jH(U_j\mid Z_{<j}),\quad
+ I_U=\sum_j I(U_j\,;\,Z_{<j}).
+\]
+As $U_j$ is a function of $Z_j$, $I_U\le I$ and the chain rule
+gives $H(U)\ge I(U\,;\,Z)\ge J-O(k)$. The exact identity is
+\begin{align}
+ \sum_j\big(H(Z_j)-pH(U_j)\big)-F_{n,A,p}(\nu)
+   &=(1-p)I+p(I-I_U)+p(H(U)-J)\notag\\
+   &\quad+H(Z)-H(Z_{n,A}).\label{split}
+\end{align}
+The first two terms are nonnegative and the remaining two are
+bounded below by $-O(k)$.
+
+\begin{prop}\label{near}
+For $0<p<1$ there are $A_l,n_l\to\infty$ and laws with weighted
+objective per letter tending to $G(p)$ such that, simultaneously
+for every fixed finite partition with rational proportions,
+\begin{align*}
+ \frac{H(Z_j)-pH(U_j)}{m_j}&\longrightarrow G(p),\qquad I=o(n_l),\\
+ H(U)-\sum_j H(U_j)&=o(n_l),\qquad H(Z)-H(Z_{n_l,A_l})=o(n_l).
+\end{align*}
+Block multipliers in each such partition are eventually fixed.
+At a differentiability point of $G(p)$ the same choices give
+$H(U_j)/m_j\to-G'(p)$ and $H(Z_j)/m_j\to G(p)-pG'(p)$.
+\end{prop}
+\begin{proof}
+Enumerate the partitions, rounding cut points down. At step $l$
+choose a fixed $A_l$ approximating $G(p)$ to within $1/l$ in
+limsup and tending to infinity. Freeze the multipliers of the
+common refinement of the first $l$ partitions. All the required
+block precisions divided by block length have a common finite upper
+bound $A_l'$ for this step. For $n_l$ sufficiently large the
+weighted objective on each block is at most
+$(G(p)+1/l)m_j$, by using $A_l'$ and the limsup definition.
+Choose $n_l$ among near maximizers of the whole objective, large
+enough also to absorb the multiplier cost. Then each fixed
+partition has left side in \eqref{split} at most $o(n_l)$.
+All deficits must be $o(n_l)$, and the individual objective
+bounds are attained up to $o(n_l)$. This proves the first claims.
+At step $l$ impose the block upper bounds also at the finitely
+many $p\pm1/r$ in $(0,1)$ for $1\le r\le l$.
+Using the same law at both nearby parameters bounds $H(U_j)/m_j$
+by the two secant slopes with signs reversed. Take $l\to\infty$
+and then $r\to\infty$.
+\end{proof}
+
+In particular if $G(1)>0$, differentiability points arbitrarily
+close to one give strictly positive fine entropy per letter beyond
+the coarse label. Another consequence is
+\[
+ H(U\mid Z)=O(1),\qquad
+ \sum_j I(U\,;\,Z_j\mid Z_{<j},U_j)=o(n_l),
+\]
+by expanding $I(U\,;\,Z)$ in order through each $U_j$ first.
+These estimates leave open the amount of information in $U$
+given only $(U_j)_j$. They do not permit arbitrary recombination
+of the blocks, or force their separations into intervals of length
+proportional to each block individually when the proportions shrink.
+\begin{thebibliography}{99}
+\bibitem{Main} A.~Hu,
+\href{paper.pdf}{Finite resolution and sparse covering exceptions for self-similar sets on the line},
+preprint \#222, 2026.
+
+\bibitem{Real} A.~Hu,
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/bd7792c05b4d30eaf28ee346e3b0ba78a4f6af00/papers/real-overlap/paper.pdf}
+{Exact overlap formulas for ergodic projections and $L^q$ dimensions},
+preprint \#64, 2026.
+\end{thebibliography}
+\end{document}
