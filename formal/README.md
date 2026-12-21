@@ -144,4 +144,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [309](../papers/high-degree/) | [`HighDegree`](HighDegree.lean) | [13 modules](HighDegree/) | [PhaseDetection](PhaseDetection.lean) | — |
 | [310](../papers/sharp-critical/) | [`SharpCritical`](SharpCritical.lean) | [8 modules](SharpCritical/) | — | — |
 | [311](../papers/critical-absorption/) | [`CriticalAbsorption`](CriticalAbsorption.lean) | [18 modules](CriticalAbsorption/) | — | — |
+| [312](../papers/interpolation-height/) | [`InterpolationHeight`](InterpolationHeight.lean) | [7 modules](InterpolationHeight/) | — | [305](../papers/phase-scales/) |
 | [313](../papers/klein-game/) | [`KleinGame`](KleinGame.lean) | [16 modules](KleinGame/) | — | — |

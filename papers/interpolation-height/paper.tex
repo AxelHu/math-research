@@ -1,0 +1,2010 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Height growth in sequential interpolation},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Dc}{D_{\C}}
+\newcommand{\Da}{D_{\mathrm{abs}}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\title{\vspace{-10mm}\textcolor{ink}{Height growth in sequential interpolation}}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}
+An interpolation row copies one stored value at each site of a basis
+and makes all remaining evaluations available for later use. How fast
+can the rational height of the stored values grow?
+For any finite family of rational linear forms of rank at least two,
+with a redundant site and every basis-sized subset independent, we
+prove a growth law $\Theta(\Lambda^n)$ with an effectively computable
+constant. The proof converts an open linear circuit into a repeatable
+scalar multiplier at bounded extra cost. At every fixed period, an
+optimal program exists even when delays are unbounded. These optima
+converge to $\Lambda$ with $O(1/s)$ error in the logarithm for period
+$s$. With signed square outputs,
+every rational direction of height $h$ has leading cost
+$\log h/(2\log\Lambda)$, uniformly in the direction.
+
+For seven cubic evaluations a single nonzero input per row gives
+rate $8$. With arbitrary reuse of earlier evaluations we prove
+$10.6126993219<\Lambda\le10.7$. In an alternating three-phase family
+we determine the exact algebraic optimum and the unique maximizing
+wiring up to symmetry, allowing arbitrary fixed delays. We also
+classify the programs whose rates approach this optimum. These bounds
+use computer-assisted proofs. We apply the construction to permutation
+moments of a pair of quadratic phase states.
+\end{abstract}
+
+\section{The problem and the results}\label{sec:intro}
+
+Consider the three readouts $x,y,x+y$. If $x$ and $y$ are prescribed,
+a row produces their sum. If $x+y$ and $x$ are prescribed, it produces
+their difference. Each value stays at the site where it was obtained.
+With more readouts the same choice of inputs produces several outputs
+at once. One may combine outputs from different rows, and a value that
+is small in the real absolute value may provide a large denominator
+many steps later. These features make it useful to track a whole list
+of rationals with a common denominator.
+
+\subsection{The model}
+
+Fix rational linear forms $L_i$ on $\Q^d$, indexed by a finite set $I$.
+Assume $d\ge2$, $|I|\ge d+1$, and any $d$ of the forms independent.
+Call a $d$-element subset $B$ a basis. For $j\notin B$ write
+\begin{equation}\label{eq:interp}
+ L_j=\sum_{i\in B}c_{ji}(B)L_i.
+\end{equation}
+All coefficients in this display are nonzero. Initially there is a zero
+at every site and a one at a chosen anchor $o$. One row chooses a basis
+and at each of its sites copies a value already stored \emph{at that site}.
+The prescribed values determine a vector of $\Q^d$. Store its readouts at
+all sites, keeping all previous values. A row costs one, and later copies
+are free. There is no cost for selecting a wiring.
+
+Let $\calP$ contain all primes in the numerators and denominators of
+the coefficients in \eqref{eq:interp}, and set $\calS=\calP\cup\{\infty\}$,
+with $\calP$ finite. Use $|p|_p=p^{-1}$ and the usual real absolute
+value. The height of a finite list $V$ of stored values is
+\begin{equation}\label{eq:height}
+ \htn(V)=\prod_{v\in\calS}\max(1,\max_{s\in V}|s|_v).
+\end{equation}
+All denominators are supported on $\calP$. If $D$ is their least common
+positive denominator, this height is $\max(D,\max_{s\in V}|Ds|)$.
+In particular a reduced fraction $a/b$ has height $\max(|a|,|b|)$.
+Let $H_n$ be the maximum height after at most $n$ rows.
+
+An optional terminal operation takes a stored anchor value $s$ and
+adds $s^2$ or $-s^2$ to either of two accumulators, both initially
+zero. Its cost is a fixed positive integer. The two accumulators are
+outputs only. Write $k([a:b])$ for the minimum total cost of producing
+a nonzero rational multiple of $(a,b)$. Throughout, $h$ denotes the
+height $\max(|a|,|b|)$ of a primitive integer representative and $\log$
+denotes the natural logarithm.
+
+\begin{thm}[General growth law]\label{thm:growth}
+There is a computable $\Lambda>1$, independent of the anchor, with
+$H_n=\Theta(\Lambda^n)$. The open-circuit quantities $U_n$ defined in
+Section~\ref{sec:closing} give effective bounds
+\[
+ (C U_n)^{1/(n+b_0)}\le\Lambda\le U_n^{1/n}\qquad(n\ge1)
+\]
+for a constant $0<C\le1$ and a nonnegative integer $b_0$.
+Uniformly in the rational direction as $h\to\infty$,
+\begin{equation}\label{eq:uniform}
+ \frac{\log h}{2\log\Lambda}-O(1)
+ \ \le\ k([a:b])\ \le\
+ \frac{\log h}{2\log\Lambda}
+      +O\!\left(\frac{\log h}{\log\log h}\right).
+\end{equation}
+The upper construction uses eight signed squares.
+Its common multiplier on $(a,b)$ is a unit at every prime outside
+$\calP\cup\{2\}$.
+\end{thm}
+
+The assumptions rule out two elementary obstructions. With exactly
+$d$ sites, every row merely copies inputs. In rank one, even with
+redundancy, multiplication along successive sites telescopes.
+
+\subsection{Seven cubic evaluations}
+
+Let $L_i$ evaluate a binary cubic at $P_i$, using exactly the
+representatives
+\begin{equation}\label{eq:sites}
+ P_0,\ldots,P_6=(1,0),\ (0,1),\ (1,1),\ (1,2),\
+                  (2,1),\ (1,-2),\ (-2,1).
+\end{equation}
+We use anchor $2$. Swapping the variables permutes the sites by
+$\iota=(0\,1)(3\,4)(5\,6)$. A string of digits lists site indices.
+Define
+\begin{align}
+ P(X)&=256X^7-1085X^6-852X^5+1500X^4+396X^3-285X^2+200X-130,
+       \label{eq:poly}\\
+ J&=[4.669147726367,4.669147726369],\qquad
+ \kappa=(256\rho)^{1/3},\label{eq:kappa}
+\end{align}
+where $\rho$ is the unique root of $P$ in $J$.
+
+\begin{thm}[Seven sites, computer-assisted]\label{thm:seven}
+For \eqref{eq:sites}, the rate with a single nonzero input allowed
+per row is $8$. This rate persists if a sublinear number of rows
+may combine inputs. Under the unrestricted rule,
+\[
+ 10.6126993219<\kappa\le\Lambda\le 10.7.
+\]
+The rate $\kappa$ is attained by a three-row block followed by its
+mirror image, repeated indefinitely.
+\end{thm}
+
+The following subclass permits unbounded memory across its members.
+At time $t$ local site $i$ means physical site $\iota^t(i)$, after
+an optional global mirror. Use local bases $A=1246$ and $C=0146$.
+The basis and the four delays repeat every three rows. An input
+is zero (delay zero), or is a new nonbasis output at the same physical
+site from $d$ rows ago (delay $d\ge1$). Equivalently, its source is
+local site $\iota^d(i)$ in the earlier row. Copies are traced back to
+their producing row. We call this the \emph{alternating three-phase
+family}. The initial history comprises arbitrary fixed rational values
+in the finitely many past slots needed to start the program. The rate
+of a program is the supremum, over fixed initial histories, of the
+limsup of the $n$th root of the stored height. Here one uses all places
+in the height, including primes of the initial denominators. The delays
+are fixed before taking $n$ to infinity.
+
+\begin{thm}[Exact optimum with delays, computer-assisted]\label{thm:period}
+The maximum rate in the alternating three-phase family is $\kappa$.
+Up to cyclic shift and global mirror, the unique maximizing program is
+\begin{equation}\label{eq:best}
+ A(5,1,5,1),\qquad A(3,0,1,5),\qquad C(2,1,3,1)
+\end{equation}
+in local basis order. It needs just one nonzero initial value at site $2$.
+Up to the same symmetries, the other programs of rate greater than
+$10.61$ are precisely those obtained by replacing the zero in
+\eqref{eq:best} by $3j-1$ for an integer $j\ge5$.
+\end{thm}
+
+The optimal rate is an accumulation point. Theorem~\ref{thm:near}
+computes the rates of an explicit family approaching it and gives
+the exact largest rate outside this family and the optimizer.
+Section~\ref{sec:budget} determines the optimum at every positive
+delay budget and the second largest rate whenever $W_*$ is allowed.
+The remaining relative gap for the unrestricted rate is less than
+$0.83\%$. Theorem~\ref{thm:period} does not provide an upper bound
+of $\kappa$ for longer periods or aperiodic programs. In
+Section~\ref{sec:application} the lower construction improves the
+base $4096$ of a logarithmic copy bound from \cite{PS} to at least
+$\kappa^4>12685.37879$. The optimality in \eqref{eq:uniform} concerns
+sequential interpolation with square outputs. General permutation
+moments may impose simultaneous equations.
+
+\subsection{Related work and method}
+
+Talamanca's spectral height formula \cite[Theorem~A]{Tal} describes
+the growth of powers of a single endomorphism. Breuillard's
+normalized height of finite matrix sets
+\cite[\S1]{Bre} uses the height of the whole set of words of length
+$n$, with a local maximum at each place. Roberts and Vivaldi
+\cite{RV} study local and global heights along orbits of rational
+piecewise-affine maps. Here the same circuit must work at all places,
+and its number of available inputs grows with the length. Our main
+step is to recover a single repeatable multiplier from an open circuit.
+A bounded integer dictionary suffices even if the maximizing input and
+output coordinates differ at every place.
+
+Rational base expansions go back in particular to the modified
+division algorithm of Akiyama, Frougny and Sakarovitch
+\cite[\S3]{AFS}. Our expansion prescribes the length and a common
+denominator. Its assembly uses the idea of reusing powers for several
+targets, familiar from Yao's work on addition chains \cite{Yao}.
+The case $64/25$ and the signed square construction for the present
+seven points appear in \cite[Section~8]{PS}. We allow an arbitrary
+repeatable multiplier and let its cost grow with the target height.
+
+For the upper bounds we use a finite convex hull calculation in the
+spirit of invariant polytopes for the joint spectral radius
+\cite{GP} and of multinorms on graphs \cite{CGP}. We work with
+intervals of real signals and a small number of nonarchimedean states.
+A convexity argument for each \emph{future word} is needed because
+the endpoint maps need not be monotone. For fixed periodic programs
+we also exploit the rank-one dependence on each delayed input.
+The use of Bernstein coefficients to certify polynomial stability
+has a precedent in Zettler and Garloff \cite{ZG}. Our intervening
+step is an explicit trigonometric loss estimate. It converts the
+infinite set of possible delays into a finite list of polynomial
+inequalities on the circle.
+
+\section{From an open circuit to one multiplier}\label{sec:closing}
+
+\subsection{Elementary operations}
+
+Choose a basis $B=\{i_1,\ldots,i_d\}$ avoiding a site $o$ and write
+$L_o=\sum c_\nu L_{i_\nu}$. We may add two values $s,t$ at $o$
+in three rows. First copy $s$ at $o$ and impose zeros on $B$
+except at $i_1$, obtaining $s/c_1$ there. Do the same with $t$
+and $i_2$. A third row using these two values and zeros elsewhere
+on $B$ produces $s+t$ at $o$. Negation also costs three rows.
+Having made $s/c_1$, copy it at $i_1$ with zeros at $o$ and
+$i_3,\ldots,i_d$. This produces $-s/c_2$ at $i_2$.
+Take this as the only nonzero input on $B$ to obtain $-s$ at $o$.
+
+For two distinct sites, fix $d-1$ other sites at zero. A single
+row transfers a signal from one site to the other with a nonzero
+rational gain. Keeping the same zeros gives the reciprocal gain
+in the reverse direction. Fix such gains $u_i$ from the anchor
+to each site, with $u_o=1$. Each $u_i$ is a unit outside $\calP$.
+
+\subsection{Open inputs and a cut}
+
+An open circuit permits a fresh variable at each input slot in place
+of a copy from a previous row. Include all variables among the outputs
+and allow one idle variable at the anchor, so the empty circuit has
+norm one. Zeros may be prescribed explicitly. An output is a rational
+linear form in the variables. For its coefficient matrix $M$, including
+the retained variables, put
+\[
+ N_\infty(M)=\max_j\sum_i |M_{ji}|,\qquad
+ N_p(M)=\max_{j,i}|M_{ji}|_p,\qquad
+ U_n=\max_M\prod_{v\in\calS}N_v(M)
+\]
+over circuits of at most $n$ rows. There are finitely many wirings
+up to naming the variables. Thus $U_n$ is a computable rational number.
+
+Identifying variables, or setting some to zero, can only decrease
+each norm, by the triangle inequalities. Specializing external inputs
+to the constants of a closed circuit gives $H_n\le U_n$.
+Cut a circuit after $n$ rows, retaining all stored signals and
+passing unused later variables through the first part by identity
+coordinates. The second part uses a subset of these inputs, possibly
+with identifications. The full map is a composition, retaining the
+first outputs as well. At each place the corresponding operator norm
+is submultiplicative. Applying this to the \emph{same} cut at every
+place gives
+\begin{equation}\label{eq:cut}
+ U_{n+m}\le U_n U_m,\qquad U_0=1 .
+\end{equation}
+
+\subsection{Simultaneous selection}
+
+\begin{lem}\label{lem:select}
+For a rational matrix $M$ with at least one nonzero entry, write
+$D_0=\prod_{p\in\calP}p$. There is an integer vector $x$ with
+$1\le|x_i|\le D_0$ such that
+\[
+ \max_j |(Mx)_j|_p=N_p(M)\quad(p\in\calP),\qquad
+ \max_j |(Mx)_j|\ge N_\infty(M).
+\]
+\end{lem}
+\begin{proof}
+For each $p$, choose one maximal entry, say in column $i(p)$.
+Prescribe the \emph{magnitudes} $|x_i|$ to be one modulo $p$ at
+$i(p)$ and zero elsewhere. Use the Chinese remainder theorem with
+representatives in $[1,D_0]$. Choose the signs to agree with the
+coefficients in a maximizing real row, choosing either sign at a
+zero. At $p$ the selected term in its row has strictly larger absolute
+value than all the other terms. The real row has no cancellation.
+\end{proof}
+
+\begin{prop}[Closing lemma]\label{prop:close}
+There are effective constants $C>0$ and $b_0\in\N$ such that
+an anchor-to-anchor circuit of length at most $n+b_0$ produces
+a nonzero multiplier $g$ with $\htn(g)\ge C U_n$.
+\end{prop}
+\begin{proof}
+Take a maximizing open circuit and apply Lemma~\ref{lem:select}.
+Choose a positive integer $D$, supported on $\calP$, with $D/u_i$
+integral for every $i$. For example, take the least common multiple
+of the absolute reduced numerators of the $u_i$. At each site prepare
+the dictionary of values $Dx$ for $1\le|x|\le D_0$, using integer
+multiples of $1$ at the anchor followed by the transfer $u_i$.
+The dictionary size and cost are independent of $n$. Every external
+slot now has the required value times $D$, and equal assigned values
+can use the very same stored signal.
+
+For each place keep one output witnessing the corresponding bound
+of the lemma. These outputs may include the retained inputs. Transfer
+the chosen values to the anchor using the reciprocal gains.
+Among these at most $|\calS|$ values, the largest absolute value at $v$
+is at least
+\[
+ |D|_v\, N_v(M)\min_{i\in I}|u_i^{-1}|_v.
+\]
+Apply Lemma~\ref{lem:select} to this list as a single row.
+The resulting integer linear combination takes boundedly many rows
+at the anchor. Its value $g$ is nonzero by the real estimate.
+Multiplying the lower bounds and using $\prod_{v\in\calS}|D|_v=1$
+proves the assertion with
+$C=\prod_{v\in\calS}\min_i |u_i^{-1}|_v\le1$.
+All auxiliary row counts can be bounded by the explicit operations
+above. Their sum gives $b_0$.
+\end{proof}
+
+\subsection{The limit and the error}
+
+Replacing the starting one by a stored anchor value scales the whole
+closed computation, including its dictionaries. Repeating it $m$
+times therefore gives $g^m$. Since $\htn(g^m)=\htn(g)^m$,
+\[
+ (CU_n)^m\le H_{(n+b_0)m}\le U_{(n+b_0)m}
+             \le U_m^{n+b_0}.
+\]
+Define $\Lambda=\inf_{m\ge1} U_m^{1/m}$. Taking roots in this chain
+yields the two effective bounds in Theorem~\ref{thm:growth}. In
+particular, for $n>b_0$,
+\begin{equation}\label{eq:theta}
+ C\Lambda^{n-b_0}\le C U_{n-b_0}\le H_n\le U_n
+       \le C^{-1}\Lambda^{n+b_0}.
+\end{equation}
+Both $n$th roots tend to $\Lambda$. The logarithmic gap in the
+effective bounds is at most
+$(b_0\log U_1-\log C)/(n+b_0)$ by \eqref{eq:cut}.
+This gives an algorithm for arbitrary absolute precision without
+an assumed rate of convergence. The open circuit did not depend
+on the anchor, since the idle coordinate contributes only one.
+Finally $H_{3m}\ge2^m$ by doubling. Thus $\Lambda\ge 2^{1/3}>1$.
+
+\subsection{A fixed period with no bound on the delays}\label{sec:fixed}
+
+There is a useful intermediate optimization between single scalar
+circuits and arbitrary histories. Fix a word of $s$ bases, repeated
+periodically. We allow a period dividing $s$. At each basis input
+choose either zero or a fixed positive delay to a previous nonbasis
+output at the same physical site. A repeated reference to the same
+past slot always uses the same value. One can also work in coordinates
+relabeled after each row by a fixed symmetry of the interpolation
+coefficients, as in Theorem~\ref{thm:period}. Define the rate by
+taking the supremum over fixed rational initial histories of the limsup
+of the $n$th root of the height, as in Section~\ref{sec:intro}.
+
+\begin{thm}\label{thm:compact}
+For fixed bases and period, the maximum rate over all delays exists,
+is algebraic, and is computable to arbitrary precision. A fixed
+integer history realizes it as a limit of $n$th roots. Let $M_s$
+denote the maximum over all basis words of length $s$ in physical
+coordinates, with no relabelling. Then
+\begin{equation}\label{eq:periodic-limit}
+ \Lambda(C\Lambda^{-b_0})^{1/s}\le M_s\le\Lambda\qquad(s>b_0).
+\end{equation}
+In particular $M_s\to\Lambda$.
+\end{thm}
+
+\begin{proof}
+\emph{The rate of one wiring.}
+Stack all nonbasis outputs in one period into a vector $y_n$.
+With $u$ a backward shift by one period, write the equations as
+$y_n=\sum_{i=0}^l U_i y_{n-i}$ and put
+\[
+ U(u)=\sum_{i=0}^l U_i u^i,\qquad
+ D(u)=\det(I-U(u))=1+\sum_{k\ge1}c_k u^k .
+\]
+Take $l\ge1$, padding with zeros if necessary. Dependencies within
+the block are strictly triangular, so $\det(I-U_0)=1$.
+The companion matrix $A$ has first block row
+$(I-U_0)^{-1}(U_1,\ldots,U_l)$ and shifts the older blocks.
+Eliminating the shift rows gives $\det(I-uA)=D(u)$.
+
+The local spectral factors of the retained history are
+\begin{equation}\label{eq:local-rate}
+ R_\infty=\max(1,\max_{D(u)=0}|u|^{-1}),\qquad
+ R_p=\max(1,\max_{k\ge1}|c_k|_p^{1/k}).
+\end{equation}
+Take an empty maximum to be zero. Each factor is the local spectral
+radius of $A$ enlarged to at least one. At $p$ work in a finite
+splitting field. The elementary symmetric functions give one
+inequality. For the reverse, if $|\xi|_p>R_p$ then the constant
+term dominates in $D(1/\xi)$, so $\xi$ cannot be an eigenvalue.
+At the level of operator heights this is the spectral formula for
+$\diag(1,A)$ of \cite[Theorem~A]{Tal}, see also
+\cite[Remark~2.20]{Bre}. We verify the version with a single
+integer input below.
+
+We claim that the rate $\lambda$ satisfies
+\begin{equation}\label{eq:rate-det}
+ \lambda^s=R_\infty\prod_{p\in\calP}R_p.
+\end{equation}
+At infinity Jordan form bounds $\|A^n\|$ by a polynomial in $n$
+times $R_\infty^n$. At $p$, Cayley--Hamilton and $|c_k|_p\le R_p^k$
+give $\|A^n\|_p\ll R_p^n$ by induction. Maxima over retained values
+respect these bounds. Primes outside $\calP$ cost only a constant
+from the initial history.
+
+For each $R_v>1$ take a nonzero left eigenvector $\ell_v$ at an
+eigenvalue of absolute value $R_v$, in the appropriate extension.
+If $A$ has size $a$, choose an integer $t$ for which
+$x=(1,t,\ldots,t^{a-1})^\top$ satisfies $\ell_v x\ne0$ for all
+these places. Only finitely many roots of nonzero polynomials need
+to be avoided. Now
+$\|A^n x\|_v\gg_v |\ell_v A^n x|_v=R_v^n|\ell_v x|_v$ at each
+of them. The retained one supplies the remaining factors. Unused
+slots in the padded history may be forgotten, since after $l$ steps
+the companion vector consists entirely of computed outputs.
+This proves \eqref{eq:rate-det} and attainment by an integer history.
+At intermediate rows the height lies between those at adjacent
+block boundaries, giving the same per-row limit.
+
+\emph{Compactness with a variable state dimension.}
+Represent a positive delay $d$ by $1/d$ and a zero input by $0$.
+For each slot this gives a compact set, including all its possible
+accumulation points. The finite product parametrizes all wirings
+for the fixed word. We show that \eqref{eq:rate-det} is continuous.
+Along any convergent sequence, positive delays at the limit are
+eventually fixed. Every other varying slot is zero or has block
+delay tending to infinity. Thus the coefficients of $D$ up to each
+fixed degree eventually agree with the limiting ones. The uncollected
+determinant expansion has boundedly many terms with coefficients
+in a fixed finite set, independently of the delays.
+
+On every closed disk of radius less than one the determinants
+therefore converge uniformly. A smaller disk free of zeros remains
+free of zeros eventually. If a smallest-modulus zero lies inside the
+unit circle, a small circle about it gives nearby zeros by Rouch\'e's
+theorem. This proves continuity of $R_\infty$, also when the limiting
+factor is one. At each $p$ the coefficients have a common bound
+$|c_k|_p\le C_p$ with $C_p\ge1$. Terms of degree greater than $M$
+contribute at most $C_p^{1/(M+1)}$, which tends to one. This proves
+continuity at finite places. A maximum exists, and it is algebraic
+by \eqref{eq:local-rate} applied to a maximizing wiring.
+
+\emph{Effective approximation.}
+For rational $\tau>1$ fix some input slots and set the others to
+zero provisionally. Write $D_0,R_{v,0}$ for this baseline. Choose
+a rational radius
+$1/(\tau R_{\infty,0})<r<1/R_{\infty,0}$. One can compute a
+strictly positive lower bound on $|D_0|$ on this disk by factoring
+over the algebraic numbers and bounding each factor $1-\xi u$
+below by $1-|\xi|r$. If all unfixed nonzero slots have block delay
+at least $M$, then $|D-D_0|\le C_\infty r^M$ there, where
+$C_\infty$ is a computable bound on the sum of absolute coefficients
+before collection. Choose $M\ge1$ so this is smaller than the lower
+bound and $C_p^{1/M}\le\tau$ for all $p$. Every local factor is
+then at most $\tau R_{v,0}$. For every remaining possibility some
+unfixed slot has a positive row delay with block delay less than $M$.
+Branch over the finitely many such choices, fixing one further slot
+at a time. The recursion depth is bounded by the number of inputs.
+All baselines are legal wirings. The largest baseline rate is a lower
+bound within a factor $\tau^{|\calS|/s}$ of the maximum.
+
+\emph{Comparison with unrestricted circuits.}
+A fixed finite initial history costs at most a constant factor in
+height relative to $U_n$, by treating its values as open inputs
+and using the local operator bounds. This proves $M_s\le\Lambda$.
+For the reverse bound close a maximizing $(s-b_0)$-row open circuit.
+If $C\Lambda^{s-b_0}\le1$ there is nothing to prove. Otherwise the
+anchor multiplier $g$ has height greater than one. Trace its anchor
+output back to the row where it was a new nonbasis output. Pad the
+circuit to $s$ rows with zero inputs. Repeat the circuit, replacing
+the seed by the preceding block's multiplier output and tracing every
+copy to its producing row. This is a permitted fixed-delay wiring,
+and from one initial unit it gives $g^n$ in $n$ blocks. The closing
+estimate now gives \eqref{eq:periodic-limit}.
+\end{proof}
+
+\begin{cor}\label{cor:shape}
+Suppose a fixed period has only finitely many maximizing programs,
+allowing a finite choice of basis words. Along any sequence approaching
+its maximum, each program eventually agrees with some maximizer on
+the word and all its nonzero delays. Additional positive delays
+at positions that are zero in that maximizer must tend to infinity,
+in the sense that any prescribed finite lower bound eventually holds.
+\end{cor}
+\begin{proof}
+Take the union of the corresponding neighborhoods of the maximizers.
+Its complement is compact and contains no maximizer. Continuity gives
+a strict gap there.
+\end{proof}
+
+\section{The cost of a direction}\label{sec:cost}
+
+\subsection{Homogeneous digits}
+
+\begin{lem}\label{lem:digits}
+Suppose $A,B$ are coprime integers, $B>0$, and $R=\max(|A|,B)>1$.
+For every integer $m\ge0$ and $0\le N\le R^m$ there exist integers
+$d_i$ with
+\begin{equation}\label{eq:digits}
+ N=\sum_{i=0}^m d_i A^i B^{m-i},\qquad |d_i|\le1+R^2.
+\end{equation}
+\end{lem}
+\begin{proof}
+First take $A>B>0$. For $m>0$ choose $0\le r<A$ so that
+$N+rB^m$ is divisible by $A$. Put $d_0=-r$ and recurse on
+$(N+rB^m)/A$ with one fewer digit position. Use the final nonnegative
+integer as $d_m$. This recursion requires no size restriction on the
+intermediate integers. Only the last digit needs an estimate. We have
+\[
+ 0\le d_m A^m-N\le (A-1)\sum_{i=0}^{m-1}A^i B^{m-i}
+     = (A-1)B\frac{A^m-B^m}{A-B}.
+\]
+Thus $d_m\le1+(A-1)B/(A-B)$. For a negative $A$ use $|A|$ and
+change the signs at odd indices. If $B>|A|$, reverse the digits
+from the construction with the positive bases exchanged, before
+applying the sign change. The excluded cases $A=0$ and $|A|=B$
+would give $R=1$ by coprimality.
+\end{proof}
+
+\begin{lem}[Shared powers]\label{lem:assembly}
+Let a repeatable anchor multiplier $g=A/B$ of height $R>1$ cost $l$
+rows. For a fixed number of targets $0\le N\le R^m$, all the values
+$N B^{-m}$ can be made together in
+\[
+ lm+O(m+R^2)
+\]
+rows, with the implied constant independent of $g$. If the multiplier
+is fixed, all the values $N B^{w-1-m}$ can instead be made in
+$lm+O_g(1+m/\log(m+2))$ rows for a common positive integer $w$.
+\end{lem}
+\begin{proof}
+Form $1,g,\ldots,g^m$ once. For each target the sum
+$\sum_i d_i g^i$ equals $N B^{-m}$. Group the powers according to
+the integer $d_i$. For the positive groups in descending order of
+the digit, keep a running sum. Add that running sum to an accumulator
+at each integer down to one, including missing digits. This counts
+each power exactly as often as prescribed. Treat the negative groups
+separately and subtract. The grouping costs $O(m)$ additions and
+the two passes cost $O(1+R^2)$ by Lemma~\ref{lem:digits}.
+
+For fixed $g$ take $w=\max(1,\lfloor\frac12\log_R m\rfloor)$
+for $m\ge1$, and $w=1$ for $m=0$. Pad the last group with zeros.
+Define
+\[
+ D_j=\sum_{s=0}^{w-1}d_{jw+s} A^s B^{w-1-s},\qquad
+ \sum_j D_j g^{jw}= N B^{w-1-m}.
+\]
+Since $|A|\ne B$, summing a geometric progression gives
+$|D_j|=O_g(R^w)$. Apply the same two passes to the grouped
+coefficients. The extra cost is $O_g(1+m/w+R^w)$.
+In both versions the powers are made in forward order, even when
+$B>|A|$. No division by $A$ is performed on a stored signal.
+\end{proof}
+
+\subsection{Uniformity}
+
+\begin{proof}[Proof of the direction bounds in Theorem~\ref{thm:growth}]
+Let the two rational outputs after cost $k$ be $x,y$. For a nonzero
+rational pair the product over all places of $\max(|x|_v,|y|_v)$
+is the height of its direction, by the product formula. If there are
+$t\ge1$ terminals, the real triangle inequality costs a factor $t$
+and the finite places incur no loss. Each terminal costs at least
+one, leaving at most $k-t$ interpolation rows. Consequently
+\[
+ h\le t H_{k-t}^2\le C_1\Lambda^{2k}t\Lambda^{-2t}
+      \le C_2\Lambda^{2k},
+\]
+since $\Lambda>1$. This proves the lower bound with a constant
+loss. In a variant allowing up to $O(k)$ \emph{free} output terms,
+the same height argument gives $h\ll k\Lambda^{2k}$ and only
+an $O(\log\log h)$ loss once the upper bound is known.
+
+Set $u=\lfloor\sqrt h\rfloor\ge1$. For $N=|a|$ and $N=|b|$ write
+$N=uv+r$ with $0\le r<u$. Then $v\le u+2$ and
+\begin{equation}\label{eq:squares}
+ 4N=(u+v)^2-(u-v)^2+(r+1)^2-(r-1)^2.
+\end{equation}
+Use absolute values of the eight square inputs and reverse the
+terminal signs for negative targets. All inputs are at most $2u+2$.
+
+For sufficiently large $h$ choose an integer $n\asymp\log\log h$
+so that $U_1^{2(n+b_0)}\le\sqrt{\log h}$. One may take the floor of
+$\log\log h/(8\log U_1)$ for large $h$. Close a maximizing
+$n$-row circuit. Its multiplier has height $R$ with
+\[
+ C\Lambda^n\le C U_n\le R\le\Lambda^{n+b_0}.
+\]
+The last inequality follows by repeating this particular multiplier
+and using \eqref{eq:theta}. In particular $\log R=n\log\Lambda+O(1)$
+and $R>1$ eventually. Take $m=\lceil\log_R(2u+2)\rceil$.
+By Lemma~\ref{lem:assembly} and \eqref{eq:squares} the total cost is
+at most
+\[
+ (n+b_0)m+O(m+R^2+1)
+ =\frac{\log h}{2\log\Lambda}+O\!\left(\frac{\log h}{\log\log h}\right).
+\]
+The output vector is $4B^{-2m}(a,b)$. Every denominator in the
+multiplier circuit is supported on $\calP$, so this factor is a
+unit outside $\calP\cup\{2\}$. In particular a new prime divisor
+of $A$ imposes no restriction. The estimates are uniform because
+the choice of $n,m$ depends only on $h$ and the fixed readouts.
+\end{proof}
+
+\begin{rem}\label{rem:explicit}
+The construction need not enumerate open circuits when an explicit
+sequence of anchor multipliers of cost $n+O(1)$ and height
+$\Theta(\lambda^n)$ is available for $n$ in an arithmetic progression,
+where $\lambda>1$. Choose $n$ from that progression with a sufficiently
+small positive multiple of $\log\log h$ as above. This gives the same
+upper bound with $\lambda$ in place of $\Lambda$. The row count
+measures the size of the resulting circuit, independently of the time
+spent choosing it.
+\end{rem}
+
+\section{Few rows with several inputs}\label{sec:sparse}
+
+Make a directed multigraph with vertex set $I$. For a choice of $d-1$
+zero sites, and two distinct other sites $i,j$, put in the edge
+$i\to j$ labelled by the corresponding transfer gain $g_e$.
+Each edge has a reciprocal reverse edge. Define
+\[
+ L=\max_{\text{simple directed cycles }D}
+          \htn\left(\prod_{e\in D}g_e\right)^{1/|D|}.
+\]
+Here $\htn$ is the height of one rational number, so $L\ge1$.
+A row is called mixed if it takes more than one nonzero input.
+
+\begin{prop}\label{prop:sparse}
+There is a constant $C_2\ge1$ such that any program of $n$ rows
+with $r$ mixed rows has height at most $C_2^{1+r}L^n$. Hence with
+any nonnegative budget $r(n)=o(n)$ on mixed rows the maximal height
+has $n$th root tending to $L$.
+\end{prop}
+\begin{proof}
+At each place select a stored value attaining the maximum, using
+the initial one if possible. Follow it back to the initial one.
+At a new output of a mixed row choose an input with largest local
+absolute contribution. The ultrametric inequality incurs no loss
+and the real triangle inequality costs a factor at most $d$.
+Ignore copied values by referring to their original producers.
+At a row with one nonzero input the predecessor is uniquely determined.
+This gives at most $|\calS|$ paths and a total extra factor at most
+$d^r$.
+
+To count the cost of their union, remove the mixed rows. The remaining
+paths split into at most $|\calS|(r+1)$ pieces. Use the producing row
+as the vertex, with the edge to its parent labelled by the input
+site. A row with one nonzero input has at most one parent, and time
+strictly decreases toward that parent. The union is a forest. Mark
+all piece endpoints and all branching vertices. There are
+$O(|\calS|(r+1))$ marks, since every leaf is an endpoint and the
+number of branching vertices is bounded by the number of leaves.
+If a row is used for two different outputs it is either an endpoint
+or has two different children, since a nonmixed child uses only one
+site. Charge the marked and mixed rows separately. Their contribution
+is bounded by a fixed constant per row, since there are finitely many
+coefficients and places.
+
+The unmarked vertices split into $O(|\calS|(r+1))$ chains. On each
+chain the same subset of places uses the same sequence of transfers.
+The product of these local contributions is at most the height of
+the product of the gains along the chain. Removing simple cycles
+one at a time leaves a simple path of bounded length. By
+submultiplicativity of rational height, the chain contributes at
+most a fixed constant times $L$ to the power of its length. Each
+unmarked row is charged once, so the total length is at most $n$.
+This proves the stated bound.
+
+To obtain the reverse exponential inequality, transfer once to a
+maximizing cycle if necessary, then repeat that cycle. A fixed
+nonzero initial gain changes the height by at most a constant factor
+in either direction. Unused rows may be omitted.
+\end{proof}
+
+When $L=1$, one must keep the factor $C_2^{1+r}$.
+The three readouts $x,y,x+y$ have only gains $\pm1$ but a bounded
+number of mixed rows permits doubling. When $L>1$, for directions
+we obtain the lower leading cost $\log h/(2\log L)$ along every
+sequence of programs with $r=o(k)$. It is attained to within
+$O(\log h/\log\log h)$ on the upper side by a construction with
+$o(k)$ mixed rows. Indeed use the maximizing cycle at its own site,
+transfer there at the start and back at the end by reciprocal gains,
+and use the fixed multiplier part of Lemma~\ref{lem:assembly} for the
+eight square inputs. This is an existence statement with sublinear
+overhead. An arbitrarily prescribed smaller budget, such as zero
+mixed rows, need not permit every direction.
+
+\subsection{A seven-site calculation}
+
+For the points in \eqref{eq:sites}, put $[i,j]=\det(P_i,P_j)$ for the
+determinant of two rows. For a triple of roots $R$ put
+$F_R(j)=\prod_{s\in R}[j,s]$. Interpolation gives
+\begin{equation}\label{eq:weight}
+ c_{ji}(B)=\frac{F_{B\setminus\{i\}}(j)}{F_{B\setminus\{i\}}(i)}.
+\end{equation}
+The possible absolute values of nonzero brackets are in
+$\{1,2,3,4,5\}$, so take $\calP=\{2,3,5\}$.
+The following transfer calculation from \cite[\S8]{PS} also fixes
+the weights for our unrestricted upper bound.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$w_{v,i}$ & $0,1$ & $2$ & $3,4$ & $5,6$\\
+\midrule
+$\infty$ & $2/3$ & $1$ & $5$ & $10$\\
+$2$ & $1/2$ & $1$ & $1/4$ & $1/4$\\
+$3$ & $3$ & $1$ & $2$ & $1$\\
+$5$ & $1$ & $1$ & $2/5$ & $2/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Track $M_v=\max_{i,s}|s|_v/w_{v,i}$ over stored values $s$ at site $i$.
+The initial product is one. With input at $i\notin R$, the factor
+at $v$ is at most
+\[
+ \frac{w_{v,i}}{|F_R(i)|_v}\max_j\frac{|F_R(j)|_v}{w_{v,j}}.
+\]
+This already includes retention, by the term $j=i$. The first
+fraction cancels in the product, by the product formula and the
+column products of the table. Direct evaluation gives
+\begin{center}
+\begin{tabular}{@{}c*{10}{r}@{}}
+\toprule
+Product bound & $3/2$ & $2$ & $5/2$ & $3$ & $4$ & $9/2$ & $5$ & $6$ & $15/2$ & $8$\\
+Triples & 1 & 4 & 2 & 2 & 10 & 2 & 2 & 2 & 4 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the rate is at most $8$. Transfer $3\to4$ with roots $126$
+and $4\to3$ with roots $025$. Both gains are $-8/5$, so the cycle
+has height $64$ and rate $8$. This proves the restricted assertions
+of Theorem~\ref{thm:seven} by Proposition~\ref{prop:sparse}.
+If one additionally allows same-site scalar sums or differences,
+each costing at least one row and exposing only that scalar, the
+product bound still holds. Such a step costs a factor at most two
+at infinity and one elsewhere.
+
+Here is a short witness to the gain from unrestricted interpolation.
+Start with $s$ at site $3$. Missing basis inputs are zero.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Row & Basis & Inputs (site, source) & New values used\\
+\midrule
+1 & $1236$ & $(3,s)$ & $4:-8s/5,\ \ 0:-s/5$\\
+2 & $0245$ & $(4,\text{row }1)$ & $3:64s/25$\\
+3 & $1234$ & $(3,\text{row }2)$ & $6:-512s/25$\\
+4 & $0256$ & $(6,\text{row }3),(0,\text{row }1)$ & $3:4546s/225$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row gives $(-8/9)(-512/25)+(-10)(-1/5)=4546/225$.
+This fraction is reduced. Its numerator exceeds $8^4=4096$.
+Just one additional use of the first row breaks the single-input
+bound.
+
+\section{A three-row block and its mirror}\label{sec:lower}
+
+\subsection{A single input and output}
+
+Start with the local and physical labels equal. In physical labels
+the first block of \eqref{eq:best} is
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Time & Basis & Delays in basis order\\
+\midrule
+0 & $1246$ & $5,1,5,1$\\
+1 & $0235$ & $3,0,1,5$\\
+2 & $0146$ & $2,1,3,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the next block apply $\iota$ to every physical label. The physical
+period is six. A delay refers to a value at the very same physical
+site. The change of coordinates never transports a stored signal.
+
+In the coordinates at the start of a block, use the ordered state
+of pairs (site, relative time) given by
+\begin{equation}\label{eq:slots}
+ (0,-2),(1,-5),(2,-1),(3,-2),(4,-5),(4,-1),(5,-4),(6,-1).
+\end{equation}
+To obtain entry $(i,t)$ of the next state, read $(\iota(i),3+t)$
+in the current coordinates. For example the first row uses the
+four slots $(1,-5),(2,-1),(4,-5),(6,-1)$. Two of the other
+sites needed later are produced at time zero. Formula~\eqref{eq:weight}
+gives the transition $T$ on column vectors,
+\begin{equation}\label{eq:transfer}
+\begingroup
+\setlength{\arraycolsep}{3pt}
+ 1536T=
+ \begin{pmatrix}
+384&720&960&0&-120&0&-64&-24\\
+1536&0&0&0&0&0&0&0\\
+2448&198&3336&0&-801&576&72&147\\
+5760&-3600&-4800&0&600&0&-192&120\\
+0&0&0&1536&0&0&0&0\\
+15840&4500&21360&0&-4590&1920&240&618\\
+0&0&0&0&0&0&0&1536\\
+18720&-3060&11280&0&-3330&1152&1680&870
+ \end{pmatrix}.
+\endgroup
+\end{equation}
+In \eqref{eq:slots} take the entry numbered $2$, counting from zero,
+to be one, and the rest zero. This entry is at the anchor.
+Write $b_n=(T^n)_{22}$ and $a_n=256^n b_n$. Thus $b_n$ is a
+multiplier obtainable at the anchor in $3n$ rows. No prehistory
+has to be computed, since zero is available at every site.
+
+\begin{lem}\label{lem:den}
+For $n\ge1$, the reduced denominator of $b_n$ is $256^n/4$.
+Moreover $b_n=\Theta(\rho^n)$.
+\end{lem}
+\begin{proof}
+Summing principal minors gives $\det(XI-T)=XP(X)/256$.
+For $n=1,\ldots,7$ the values of $a_n$ are
+\[
+\begin{gathered}
+ 556,\quad762236,\quad915462796,\quad1092944327516,\\
+ 1306313408077036,\quad1561456076379063356,\quad
+ 1866412821834841612876.
+\end{gathered}
+\]
+All are $4$ modulo $8$. Put
+$(c_1,\ldots,c_7)=(1085,852,-1500,-396,285,-200,130)$.
+Cayley--Hamilton gives for $n\ge8$
+\begin{equation}\label{eq:rec}
+ 256 b_n=\sum_{j=1}^7 c_j b_{n-j},\qquad
+ a_n=\sum_{j=1}^7 c_j 256^{j-1} a_{n-j}.
+\end{equation}
+The second recurrence preserves integrality and the residue
+$4\bmod 8$, proving the denominator formula.
+
+Write $J=[l,u]$. To isolate the growth of the selected
+coordinate we use the rational bounds
+\begin{align*}
+ P(l)&<0<P(u),\\
+ 256l&<\sum_{j=1}^7\min(c_j/l^{j-1},c_j/u^{j-1})
+       \ \le\ \sum_{j=1}^7\max(c_j/l^{j-1},c_j/u^{j-1})<256u,\\
+ \frac1{256}\sum_{j=2}^7\frac{(j-1)|c_j|}{l^j}&<\frac12,\qquad
+ l<b_n/b_{n-1}<u\quad(18\le n\le23).
+\end{align*}
+These can be checked by integer arithmetic using \eqref{eq:rec}.
+The update for a ratio, in terms of the preceding six ratios
+$x_1,\ldots,x_6$ starting with the most recent, is
+\[
+ f(x)=\frac1{256}\sum_{j=1}^7
+               \frac{c_j}{x_1\cdots x_{j-1}} .
+\]
+It sends $J^6$ into $J$, with sup-norm Lipschitz constant less
+than $1/2$ by the derivative bound above. A root of $P$ in $J$
+exists and is unique, since it is a fixed point of $x\mapsto
+f(x,\ldots,x)$. Every six steps the maximum error of the six
+ratios from $\rho$ decreases by a factor at least two. The errors
+in their logarithms are therefore summable. This proves the
+claimed estimate for $b_n$.
+\end{proof}
+
+In particular $\htn(b_n)=\Theta((256\rho)^n)$, which proves the
+lower bound $\Lambda\ge\kappa$. Substitution of the rational endpoints
+also gives
+\[
+ 10.6126993219<\kappa<10.6126993220,\qquad
+ \kappa^4>12685.37879.
+\]
+This construction supplies the explicit multipliers of
+Remark~\ref{rem:explicit}.
+
+\subsection{A trace test and two shorter descriptions}\label{sec:trace}
+
+A useful preliminary test for a block does not require isolating
+a scalar entry. Suppose a block of $s$ rows followed by a relabelling
+preserving all interpolation coefficients induces a rational matrix
+$V$ on a finite state of stored signals. Assume each input of the next
+block is available in this state or generated within that block.
+If $\det(XI-V)$ has coefficients in $D^{-1}\Z$ for an integer $D>1$
+and $\gcd(D,D\Tr V)=1$, then every nonzero real eigenvalue $\eta$
+gives
+\begin{equation}\label{eq:trace}
+ \Lambda\ge(D|\eta|)^{1/s}.
+\end{equation}
+Indeed the characteristic polynomial of $DV$ is integral with
+coefficients below its first two divisible by $D$. Newton's identities
+give $\Tr((DV)^n)\in\Z$ and
+$\Tr((DV)^n)\equiv(D\Tr V)^n\pmod D$ for every $n\ge1$.
+Thus for each $p\mid D$ some entry of $V^n$ has $p$-adic absolute
+value at least $|D|_p^{-n}$. These primes belong to $\calP$ because
+the block entries are integral away from $\calP$. The real operator
+norm is at least $|\eta|^n$. The initial state may be used as open
+inputs, with repetitions identified. All estimates hold for the
+same open circuit, proving \eqref{eq:trace} by \eqref{eq:theta}.
+
+For comparison, the following blocks use a mirror after a whole block.
+Each basis is in physical order for its first occurrence.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Rows & Bases with delays\\
+\midrule
+4 & $0145(1,2,0,1),\ 1246(3,1,2,3),\ 1236(0,6,1,2),\ 0245(0,3,1,7)$\\
+3 & $1246(3,4,1,0),\ 0235(0,2,1,3),\ 0146(2,1,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their respective input states and characteristic polynomials are
+\begin{align*}
+ & (0,-1),(1,-2),(2,-4),(4,-1),(5,-4),(5,-1),(6,-2),\\
+ & \frac{X^2}{1000}(1000X^5+9107X^4-11037X^3-8859X^2+7562X+742),\\[2pt]
+ & (1,-3),(2,-4),(2,-1),(4,-1),(5,-2),\\
+ & \frac{X}{256}(256X^4+1085X^3-572X^2-270X+210).
+\end{align*}
+Substitution at negative arguments with magnitudes in
+$[10.10519794,10.10519795]$ and $[4.66100888999,4.66100889001]$,
+respectively, gives opposite signs at the endpoints. The resulting
+lower bounds exceed $10.02619636$ and $10.6065293694$. The trace
+test allows the maximizing entries to vary from place to place.
+Lemma~\ref{lem:den} gives the more useful single-coordinate statement
+for \eqref{eq:best}.
+
+\section{A joint upper bound for arbitrary histories}\label{sec:upper}
+
+We prove the upper bound in Theorem~\ref{thm:seven}. Fix a word $W$
+of bases in chronological order. We bound the real maximum by a
+function $F_W$ of the initial intervals and the product of the
+finite-place maxima by a function $G_W$ of their initial states.
+They use the same word, while the local relaxations of input choices
+may differ. The single-step bound obtained by taking a separate
+weighted maximum at every place is $25$. We will retain information
+on which sites can be large at the next step.
+
+\subsection{Real histories}
+
+At each site $j$ allow every real signal in the interval
+$[-v_{2j+1},v_{2j}]$, where $v\in\R_{\ge0}^{14}$.
+After taking inputs from these intervals and computing the three new
+values, enlarge each old interval by taking its convex hull with the
+new value at that site. Let $F_W(v)$ be the maximum attainable
+absolute value after the word, with all the old intervals retained.
+For the empty word this is $\max_i v_i$. For a basis $B$ and one of
+the sixteen joint endpoint choices $e$ denote the updated vector by
+$T_{B,e}(v)$.
+
+\begin{lem}\label{lem:corners}
+$F_W$ is monotone in the coordinate order, convex and positively
+homogeneous. It satisfies
+\[
+ F_{BW}(v)=\max_e F_W(T_{B,e}(v)).
+\]
+\end{lem}
+\begin{proof}
+Monotonicity follows from inclusion of the initial intervals.
+Suppose the assertions hold for the suffix $W$. Write any four
+inputs as a convex combination of the sixteen corners of their
+box. Each new endpoint bound is a maximum of the old bound and a
+linear form in the inputs. The updated vector is therefore dominated
+coordinatewise by the same convex combination of endpoint updates.
+Monotonicity and convexity for $W$ give the upper inequality, and
+every corner is allowed. For a fixed corner the new coordinate
+bounds are convex and positively homogeneous in $v$. Composing with
+$F_W$ and taking the maximum proves the induction. The proof uses
+monotonicity of the value function, which need not hold for the map
+of a fixed corner.
+\end{proof}
+
+\subsection{Nonarchimedean histories}
+
+Use the weights from Section~\ref{sec:sparse}, scaling the $2$-row
+by $4$ and the $5$-row by $5$. For $p=2,3,5$ write
+\[
+ \gamma^p_{ji}(B)=|c_{ji}(B)|_p\,w_{p,i}/w_{p,j},\qquad
+ c_p(B)=\max\bigl(1,\max_{j\notin B,\,i\in B}\gamma^p_{ji}(B)\bigr).
+\]
+If $z_j$ bounds all normalized magnitudes $|s|_p/w_{p,j}$ at
+site $j$, update it by the monotone homogeneous map
+\[
+ (P_{p,B}z)_j=
+ \begin{cases}
+ z_j,&j\in B,\\
+ \max(z_j,\max_{i\in B}\gamma^p_{ji}(B)z_i),&j\notin B.
+ \end{cases}
+\]
+At $p=3$ use just the all-ones box and charge $c_3(B)$.
+At each of $2,5$ keep one of four boxes. Box $0$ is all ones.
+For $h=1,2,3$, box $h$ has ones on class $h$ of the table below
+and halves elsewhere.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$p$ & class 1 & class 2 & class 3\\
+\midrule
+2 & $\{4,6\}$ & $\{3,5\}$ & $\{0,1,2\}$\\
+5 & $\{4,5\}$ & $\{3,6\}$ & $\{0,1,2\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Denote the box vector by $z_{p,h}$. Look at the coordinates of
+$P_{p,B}z_{p,h}$ strictly exceeding $c_p(B)/2$.
+If there are none, the new box is $0$ with multiplier $c_p(B)/2$.
+If they belong to exactly one class, take that class with multiplier
+$c_p(B)$. Otherwise take box $0$ with multiplier $c_p(B)$.
+Each rule gives coordinatewise domination by the new box times its
+multiplier.
+
+For the joint state $h=(h_2,h_5)$ let $t=t(B,h)$ be the new state
+and $m(B,h)$ the product of the three multipliers. Define $G_W(h)$
+by multiplying the $c_3$ factors along $W$, then multiplying by
+the two sup norms obtained by applying the \emph{exact box maps}
+$P_{p,B}$ along $W$ starting at $z_{p,h_p}$ for $p=2,5$.
+In particular $G_{\varnothing}=1$. Write $h'\succeq h$ if
+$h'_p\in\{0,h_p\}$ for $p=2,5$. Then
+\begin{equation}\label{eq:finite}
+ G_{BW}(h)\le m(B,h)G_W(t),\qquad
+ G_W(h)\le G_W(h')\quad(h'\succeq h).
+\end{equation}
+Using the exact maps in this definition makes the second inequality
+immediate. We need no monotonicity of the rounded state transition.
+
+\subsection{Finite convex certificates}
+
+A template is a pair $(v,h)$ of a vector of interval bounds and a
+joint state. Fix $K>0$. The test on a finite family of templates is
+as follows. Include a strictly positive initial vector at $(0,0)$.
+For every template $(v,h)$, basis $B$ and corner $e$, require
+\begin{equation}\label{eq:cover}
+ \frac{m(B,h)}{K}T_{B,e}(v)
+ \ \le\ \sum_i \lambda_i v_i,\qquad
+ \lambda_i\ge0,\quad\sum_i\lambda_i=1,\quad h_i\succeq t(B,h),
+\end{equation}
+where $(v_i,h_i)$ are templates of the family. Inequalities between
+vectors are coordinatewise.
+
+\begin{lem}\label{lem:hull}
+If the test succeeds, $\Lambda\le K$.
+\end{lem}
+\begin{proof}
+Let $C_0$ be the largest coordinate of any template. For each word
+$W$ prove simultaneously for all templates that
+\[
+ F_W(v)G_W(h)\le C_0 K^{|W|}.
+\]
+This holds for the empty word. For $BW$ take a maximizing corner
+from Lemma~\ref{lem:corners}, then use \eqref{eq:finite} and
+\eqref{eq:cover} to bound the left side by
+\[
+ K\sum_i\lambda_i F_W(v_i)G_W(t)
+ \le K\sum_i\lambda_i F_W(v_i)G_W(h_i)
+ \le C_0 K^{1+|W|}.
+\]
+The same suffix $W$ occurs in every term. By rescaling the initial
+bounds by fixed factors we can include all starting signals. The
+fixed weights change the final bound by at most a constant. This
+gives $H_n=O(K^n)$ for $K\ge1$, and the argument on exactly $n$
+rows already forces $K\ge1$ by retention.
+\end{proof}
+
+For $K=107/10$ the program \texttt{check\_height\_upper.cpp} constructs
+and verifies a family satisfying \eqref{eq:cover}. The starting vector is
+\begin{equation}\label{eq:start}
+ v_*=(2,2,2,2,3,3,15,15,15,15,30,30,30,30).
+\end{equation}
+Negating all signals exchanges each pair of endpoints. The mirror
+$\iota$ permutes sites and interchanges classes $1,2$ at both
+tracked primes. These operations preserve the template inequalities
+for the full set of bases. Our run used $32681$ orbit representatives,
+with $32681\cdot35\cdot16=18301360$ corner conditions. This proves
+Theorem~\ref{thm:seven}. Section~\ref{sec:verify} gives the exact
+acceptance criteria. In particular the proof uses no tolerance in
+\eqref{eq:cover}.
+
+\section{Three phases with arbitrary fixed delays}\label{sec:period}
+
+Write $W_*$ for \eqref{eq:best}. For integers $j\ge1$ let $W_j$
+be the wiring with its sole zero input changed to delay $3j-1$.
+A second program plays a distinguished role. Write
+\begin{equation}\label{eq:other}
+ W_\circ:\qquad A(3,4,1,0),\qquad A(0,2,1,3),\qquad C(2,1,0,1).
+\end{equation}
+This is the three-row example of Section~\ref{sec:trace} in local
+coordinates. Let $\rho_0$ be the root of
+$256X^4-1085X^3-572X^2+270X+210$ in
+$[4.66100888999,4.66100889001]$. The endpoint signs are opposite
+and the polynomial is strictly increasing on $[4,5]$. Put
+\[
+ K_0=(256\rho_0)^{1/3},\qquad
+ 10.60652936<K_0<10.60652938.
+\]
+
+\begin{prop}\label{prop:isolate}
+Outside $W_*$ and the $W_j$, the largest rate in the alternating
+three-phase family is $K_0$. Up to cyclic shift and global mirror
+the only program attaining it is $W_\circ$.
+\end{prop}
+
+In the local coordinates of Theorem~\ref{thm:period} the nonbasis outputs are $(0,3,5)$ for $A$ and $(2,3,5)$
+for $C$. The respective interpolation matrices, multiplied by $24$,
+are
+\begin{equation}\label{eq:small}
+ \begin{pmatrix}6&-8&3&-1\\90&120&-15&-3\\-270&120&-27&-15\end{pmatrix},
+ \qquad
+ \begin{pmatrix}-72&18&9&-3\\-360&180&30&-18\\-360&-180&18&-30\end{pmatrix}.
+\end{equation}
+At $3$ and $5$ both normalized multipliers are one. At $2$ they
+are $m_A=8$ and $m_C=4$. The factors from primes outside $\calP$
+are bounded by the initial history.
+
+\subsection{A dyadic loss}
+
+Call a phase \emph{saturated} if exactly one of the inputs at $4,6$
+has delay one. In the preceding row's coordinates these two sites
+are $3,5$. The following three facts follow from \eqref{eq:small}
+with $w_2=(2,2,4,1,1,1,1)$. Write $m=m_B$ for the row multiplier,
+and let the incoming normalized $2$-adic bound be $M$.
+\begin{enumerate}
+\item The new output other than those at $3,5$ has normalized
+magnitude at most $mM/2$.
+\item The difference of the new outputs at $3,5$ has $2$-adic
+absolute value at most $mM/2$.
+\item For every new output $j$,
+$|c_{j4}(B)+c_{j6}(B)|_2\,w_{2,4}/w_{2,j}\le m/2$.
+\end{enumerate}
+These are coefficient inequalities, obtained by testing a column,
+a difference of rows, and a sum of columns, respectively.
+
+Suppose some phase is not saturated. Select one such phase per
+period, always at the same position. Charge it only $m/2$ and
+charge all other phases their full multipliers. After the first
+period, each selected phase has a predecessor charged its full
+$m'\ge4$. Let $M$ be the resulting bound just before the selected
+phase. Older signals are bounded by $M/m'$ in normalized units.
+The predecessor's third output is bounded by $M/2$. Thus if neither
+of the two inputs is fresh, every input is bounded by $M/2$.
+If both are fresh, their values $u,v$ satisfy $|u-v|_2\le M/2$.
+For their coefficients $\alpha,\beta$ write
+\[
+ \alpha u+\beta v=(\alpha+\beta)u+\beta(v-u).
+\]
+The third fact and the ordinary multiplier estimate give $mM/2$
+in normalized units. Retained values remain within the new bound
+since $m\ge4$. We have proved a discount by two per block.
+
+For the real place apply Lemma~\ref{lem:hull} with no discrete
+states, relabelling each update by $\iota$ and weighting it by
+the \emph{undiscounted} $m_B$. Take both bases, all sixteen corners
+and the initial vector \eqref{eq:start}. A certificate for $K=13$
+uses $35$ sign orbits. Restoring the dyadic discount gives rate
+at most $(13^3/2)^{1/3}<K_0$ for every nonsaturated program.
+
+\subsection{The word \texorpdfstring{$AAA$}{AAA}}
+
+Suppose all phases are saturated and all bases are $A$. Keep the
+seven old intervals, together with two intervals containing zero and
+the last new values at $3,5$, now at $4,6$. Exactly one of these
+two fresh intervals supplies its input. The other input at $4,6$
+comes from an old interval. Inputs at $1,2$ come from the ordinary
+intervals, which include the third output of the preceding row.
+After each step merge the two previous fresh intervals into the old
+ones. Add the third output to its ordinary interval, store the new
+outputs at $3,5$ separately with zero, and relabel. This process
+bounds every permitted history, with an initial constant for the
+prehistory. Its coordinate updates are maxima of linear functions
+and zero, so Lemma~\ref{lem:corners} applies to each choice of fresh
+site. One may regard that choice as part of the letter.
+
+The eighteen endpoint bounds start at $(v_*,15,15,30,30)$.
+With multiplier $8$ a certificate for $K=10606/1000$ uses
+$1477$ sign orbits. Since $10.606<K_0$, this rules out $AAA$.
+Both small certificates are checked by
+\texttt{check\_height\_covers.cpp}.
+
+\subsection{A nine-dimensional determinant}
+
+Up to cyclic shift the remaining words are $AAC,ACC,CCC$.
+A shift changes at most a fixed initial segment and may require
+a global mirror. Write $m$ for the product of the three dyadic
+multipliers and set
+\[
+ \mu=\frac{K_0^3}{m}=\frac{256\rho_0}{m}>4,\qquad m=256,128,64,
+\]
+respectively. To prove Proposition~\ref{prop:isolate} we need a real
+exponential upper bound $\mu$ per block. Since every delay is fixed, the three rows together give
+a constant-coefficient linear recurrence on the nine nonbasis
+outputs of a block and finitely many past blocks. The original
+program may retain older outputs as well. The running maximum
+does not increase an exponential rate greater than one.
+
+Let $u$ denote a one-block backward shift. For a delay $d>0$
+at phase $t\in\{0,1,2\}$ and local site $i$, let
+\[
+ r\equiv t-d\pmod3,\quad 0\le r<3,\qquad j=(r+d-t)/3.
+\]
+The source is the output at local site $\iota^d(i)$ of phase $r$,
+$j$ blocks earlier. Its contribution to the $9$-by-$9$ matrix
+$U(u)$ is a column of the current interpolation matrix, supported
+on the three current output rows, times the coordinate functional
+of the source and $u^j$. Zero inputs make no contribution.
+Put
+\[
+ D(u)=\det(I-U(u)).
+\]
+Within a block all dependencies point back to earlier phases, so
+$U(0)$ is strictly block lower triangular and $D(0)=1$.
+
+By \eqref{eq:local-rate}, outside the specified family it suffices
+to prove
+\begin{equation}\label{eq:circle}
+ \Re D(u)\ge0\qquad (|u|=1/\mu)
+\end{equation}
+with strict inequality except possibly for $W_\circ$. Since
+$D(0)=1$, the minimum principle gives strict positivity inside.
+If the boundary bound is strict, the real growth factor is strictly
+below $\mu$. The entire circle matters because a dominant
+eigenvalue need not be positive or real.
+
+\subsection{Eliminating arbitrarily long delays}
+
+In each phase fix which of $4,6$ has delay one. These three mandatory
+inputs leave nine optional inputs. For each optional input list the
+smallest allowed delay $d_i^0$ in each residue class modulo six,
+excluding delay one for the nonfresh member of $4,6$. The site must
+be a nonbasis output at the source. Each remaining positive delay
+has the form
+\[
+ d_i=d_i^0+6n_i,\qquad n_i\in\Z_{\ge0},\qquad d_i^0\le7 .
+\]
+The source coordinate does not change, and its block delay increases
+by $2n_i$. A zero input may use any one of its listed residue classes
+with coefficient set to zero. If the list is empty it is forced to
+zero. With the fresh choices included, the three words yield
+$13824,864,216$ base patterns respectively.
+
+Because each input contributes a rank-one matrix, the determinant is
+affine in each input amplitude separately. This follows by expanding
+in columns, since terms taking two columns from one rank-one matrix
+vanish. Collect terms with the same optional subset $S$ and total
+base block delay $k$. For active inputs this gives
+\begin{equation}\label{eq:terms}
+ D(u)=1+\sum_{S,k}c_{S,k}\,u^{k+2N_S},\qquad
+ N_S=\sum_{i\in S}n_i.
+\end{equation}
+A term meeting an input set to zero is omitted. Each nonconstant
+term has $1\le k\le21$. Indeed, in a nonzero determinant term the
+multisets of source and target phases agree. The sum of the base
+block delays is therefore one third of the sum of the base row
+delays. At most nine inputs occur and each base row delay lies
+between one and seven.
+
+Take $u=\mu^{-1}e^{\mathrm i\theta}$, $x=|\cos\theta|$ and
+$\sigma=\operatorname{sign}(\cos\theta)$ with either sign at zero.
+Write $T_k$ for the Chebyshev polynomial of the first kind.
+For each optional input put $h_i=\mu^{-2n_i}$ if active and $h_i=0$
+otherwise. Let $h_S=\prod_{i\in S}h_i$.
+\begin{lem}\label{lem:delay}
+The real part of the $(S,k)$ term in \eqref{eq:terms}, counted as
+zero if omitted, is at least
+\begin{equation}\label{eq:loss}
+ c_{S,k}\mu^{-k}\sigma^k h_S T_k(x)
+ - |c_{S,k}|\mu^{-k}(1-h_S)\frac{2 f_k(x)}{\mu^2-1},
+\end{equation}
+where either $f_k(x)=1$ or $f_k(x)=(k+1)(1-x^2)$ may be used.
+\end{lem}
+\begin{proof}
+The assertion for an omitted term follows from nonnegativity of
+$f_k$. Otherwise put $N=N_S$. When $N=0$ there is equality.
+When $N\ge1$, the cosine difference formula and
+$|\sin(j\theta)|\le j|\sin\theta|$ give
+\[
+ |\cos((k+2N)\theta)-\cos(k\theta)|
+ \le 2\min(1,N(k+N)\sin^2\theta).
+\]
+Here
+\[
+ \frac{N(k+N)}{k+1}\le N^2\le4^{N-1}
+             \le 1+\mu^2+\cdots+\mu^{2N-2}
+             =\frac{\mu^{2N}-1}{\mu^2-1}.
+\]
+Multiplying by $\mu^{-2N}$ yields the required loss bound for
+either choice. Finally $\cos(k\theta)=\sigma^k T_k(x)$.
+\end{proof}
+
+\subsection{A finite certificate on the circle}
+
+Sum the lower bounds \eqref{eq:loss} and add one. For fixed $x$
+and $\sigma$ this function is affine in each $h_i$ separately.
+It is the convex combination of its $2^9$ corner values with weights
+$\prod_{i\in E}h_i\prod_{i\notin E}(1-h_i)$ for corners indexed
+by $E$. Thus it suffices to check the corners. The corner calculation
+may formally allow both choices for a forced zero. This only enlarges
+the set being checked.
+
+At a corner $E$ the polynomial to check is
+\begin{equation}\label{eq:corner-poly}
+ 1+\sum_{S\subseteq E,k} c_{S,k}\mu^{-k}\sigma^k T_k(x)
+   -\sum_{S\not\subseteq E,k}|c_{S,k}|\mu^{-k}
+                           \frac{2 f_k(x)}{\mu^2-1}.
+\end{equation}
+The table gives our choices of the loss function on three closed intervals.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Interval & Use $(k+1)(1-x^2)$ for these $k$, and $1$ otherwise\\
+\midrule
+$[0,19/25]$     & none\\
+$[19/25,7/8]$   & $k\le2$\\
+$[7/8,1]$     & all\\
+\bottomrule
+\end{tabular}
+\end{center}
+After mapping each interval affinely to $s\in[0,1]$, a polynomial
+$\sum_{j=0}^{21}a_j s^j$ has degree-$21$ Bernstein coefficients
+\[
+ \beta_i=\sum_{j=0}^i a_j\frac{\binom ij}{\binom{21}j},\qquad
+ \sum_{j=0}^{21}a_j s^j=\sum_{i=0}^{21}\beta_i
+                \binom{21}i s^i(1-s)^{21-i}.
+\]
+This identity follows by the binomial theorem. The basis functions
+are nonnegative and sum to one.
+
+The integer computation in Section~\ref{sec:verify} yields the
+following bounds for all patterns, corners, signs, intervals and
+coefficient indices. The last column counts exceptions to strict
+positivity, before identifying duplicate descriptions.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Word & Patterns & Least positive certified bound & Exceptions\\
+\midrule
+$AAC$ & $13824$ & $28305187/2^{35}$ & $20$\\
+$ACC$ & $864$   & $14913670700/2^{35}$ & $0$\\
+$CCC$ & $216$   & $28528728968/2^{35}$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All exceptions occur at $i=21$ on the last interval. Two have
+$\sigma=+1$. Each corresponding corner has the active delays of
+\eqref{eq:best}, the duplication coming from two possible base
+residues of the input set to zero. For each one the computation
+checks each coefficient of the identity
+\begin{equation}\label{eq:exact-endpoint}
+ D(u)=1-\frac{1085u+852u^2-1500u^3-396u^4+285u^5-200u^6+130u^7}{256}.
+\end{equation}
+Both have certified lower bound $-61761453/2^{35}$.
+The other eighteen exceptions have $\sigma=-1$. These are the
+$3\cdot2\cdot3$ choices of base residues for the three zero inputs
+of $W_\circ$. At each of them the checker verifies exactly
+\begin{equation}\label{eq:negative-endpoint}
+ D_\circ(u)=1+\frac{1085u-572u^2-270u^3+210u^4}{256}.
+\end{equation}
+At $x=1$ the loss vanishes on the last interval. The last Bernstein
+coefficient there equals the value at $x=1$, hence for these negative
+sign exceptions it is exactly $D_\circ(-1/\rho_0)=0$.
+No base pattern has more than one exceptional corner.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:isolate}]
+For $\sigma=+1$, the weight of an exceptional corner
+is zero if any of its active inputs is absent. If a delay at one
+of those inputs increases by a positive multiple of six, then its
+weight is at most $\mu^{-2}<1/16$. If neither occurs, the active
+inputs of $W_*$ have exactly their specified delays, and the only
+possible change is at site $2$ in phase one. This site is a nonbasis
+output only in phase two and is fixed by $\iota$. The permitted
+positive delays are precisely $3j-1$, giving the excluded programs.
+
+Thus for $\sigma=+1$ the convex combination is bounded below by
+\[
+ \frac{15\cdot28305187-61761453}{16\cdot2^{35}}>0 .
+\]
+
+For $\sigma=-1$ all coefficients are nonnegative, and equality
+requires the endpoint $x=1$ and total weight one on an exceptional
+corner. A missing prescribed input, an additional active input,
+or a positive increase by six or more in a prescribed delay makes
+this weight strictly less than one. Equality therefore requires
+$W_\circ$. This proves \eqref{eq:circle} and excludes every other
+program under consideration. Finally \eqref{eq:negative-endpoint}
+has a zero at $-1/\rho_0$ and its linear coefficient has dyadic
+absolute value $256$. Together with \eqref{eq:local-rate} and
+the upper bounds this gives rate $K_0$ for $W_\circ$.
+\end{proof}
+
+\section{All programs approaching the periodic optimum}\label{sec:near}
+
+The unique optimal program has a zero input. Replacing it by a
+sufficiently old signal has a small cost in the rate. We can quantify
+that cost and show that this is the only way, up to symmetry, to
+approach the maximum without attaining it.
+
+Write $\alpha=1/\rho$ and let $D_*$ be the polynomial in
+\eqref{eq:exact-endpoint}. Define
+\begin{equation}\label{eq:correction}
+ F(u)=\frac{(u-1)(u+1)^2}{256}
+       (40u^4+180u^3-395u^2-141u-224).
+\end{equation}
+For $j\ge1$ let $W_j$ be \eqref{eq:best} with its sole zero
+changed to $3j-1$. The second phase now takes its site $2$ input
+from the third phase $j$ blocks earlier.
+
+\begin{thm}\label{thm:near}
+For every $j\ge1$, $D_j(u)=D_*(u)+u^jF(u)$ has a unique zero
+$\alpha_j$ in $|u|\le1/3$. It is simple and real, with
+$\alpha<\alpha_j<1/3$. The exact rate of $W_j$ is
+\[
+ \lambda_j=(256/\alpha_j)^{1/3},\qquad
+ \lambda_j\nearrow\kappa,\qquad
+ \alpha_j=\alpha-\frac{F(\alpha)}{D_*'(\alpha)}\alpha^j
+                   +O(j\alpha^{2j}).
+\]
+The increase is strict. Starting with a single one at the anchor,
+the anchor output after $n$ blocks has reduced denominator $256^n/4$
+for every $n\ge1$ and height $\Theta_j(\lambda_j^{3n})$.
+The optimizer $W_*$ has rate $\kappa$.
+\end{thm}
+
+\begin{proof}
+\emph{Determinant.}
+Replace the missing input by the indicated source with a formal
+amplitude $v$ in place of its block shift. This is a rank-one change,
+so the determinant is affine in $v$. Expansion gives $D_*(u)+vF(u)$.
+For a small independent check, each entry has degree at most two
+in $u$ because all the other delays are at most five. Thus the
+determinant has degree at most eighteen in $u$. The rational checker
+verifies the identity at $v=0,1$ and $u=-9,-8,\ldots,9$. Substitution
+of $v=u^j$ proves the asserted formula for $W_j$.
+
+\emph{A common spectral disk.}
+Write $256D_*(u)=\sum_{k=0}^7 p_k u^k$ and
+$256F(u)=\sum_{k=0}^7 f_k u^k$, where
+\[
+ (f_0,\ldots,f_7)=(224,365,312,-150,-756,-255,220,40).
+\]
+On $u=r e^{\mathrm i\theta}$ with $r=1/3$, combine the constant
+and quadratic terms after rotating by $e^{-\mathrm i\theta}$.
+Since $256-852r^2>0$ and $j\ge1$,
+\begin{align*}
+ 256\Re(e^{-\mathrm i\theta}D_j(u))
+ &\le -1085r+(256-852r^2)
+       +\sum_{k=3}^7|p_k|r^k+\sum_{k=0}^7|f_k|r^{k+1}\\
+ &=-40580/3^8<0.
+\end{align*}
+The same strict bound holds for $D_*$. The straight-line homotopy
+between either polynomial and $-u$ avoids zero on this circle.
+The argument principle gives one zero inside, counted with
+multiplicity. For $D_*$ this is $\alpha$, so $D_*'(\alpha)<0$
+by simplicity and $D_*(0)=1$. On $[0,1/3]$ the function $F$ is
+positive by \eqref{eq:correction}. Thus $D_j(\alpha)>0$ and
+$D_j(1/3)<0$, placing the unique zero as claimed.
+
+Since $D_{j+1}(\alpha_j)=(\alpha_j-1)\alpha_j^jF(\alpha_j)<0$,
+the sequence $\alpha_j$ decreases strictly to $\alpha$ by uniform
+convergence. Simplicity first gives
+$\alpha_j-\alpha=O(\alpha_j^j)=O(3^{-j})$.
+Consequently
+$\alpha_j^j=\alpha^j(1+O(j(\alpha_j-\alpha)))=O(\alpha^j)$.
+Reinserting this improved bound and using Taylor's formula at
+$\alpha$ gives the displayed expansion.
+
+\emph{One scalar at both places.}
+The spectral disk and the dyadic estimate give the upper rate
+$(256/\alpha_j)^{1/3}$. To match it, start with the same anchor
+seed $e$ in \eqref{eq:slots} as in Lemma~\ref{lem:den}, and all
+other past values zero. Let $x_n$ be the eight-slot state after
+$n$ blocks, $x_0=e$, and put $b_n^{(j)}=e^\top x_n$ with
+$b_i^{(j)}=0$ for $i<0$. The additional input in block $n$, numbering
+from zero, is $b_{n+1-j}^{(j)}$. Formula~\eqref{eq:small} gives
+\[
+ x_{n+1}=T x_n+w b_{n+1-j}^{(j)},\qquad
+ w=(-1/3,0,-7/8,5,0,-25/4,0,-15/4)^\top.
+\]
+Indeed the changes to the three outputs of the middle row for a
+unit input are $(-1/3,5,5)$ in physical order. The last row uses
+the first and third of these.
+
+By summing this recursion as a formal power series,
+\begin{equation}\label{eq:series}
+ \sum_{n\ge0} b_n^{(j)} u^n
+  =e^\top(I-uT-u^j w e^\top)^{-1} e
+  =\frac{N(u)}{D_j(u)},
+\end{equation}
+where
+\[
+ 256N(u)=256-529u-231u^2+999u^3-315u^4-420u^5+290u^6-50u^7 .
+\]
+For the last equality, the determinant of $I-uT-v w e^\top$ is
+$D_*(u)+vF(u)$, and deleting row and column $2$ gives the cofactor
+$N(u)$ independently of $v$. These identities are verified on the
+same grid as the nine-dimensional calculation above.
+On $[0,1/3]$ the polynomial $N$ is positive, even on discarding
+its positive nonconstant terms and evaluating the negative terms
+at $1/3$. Hence the simple pole at $\alpha_j$ is present.
+The coefficient $b_n^{(j)}$ is asymptotic to
+$-N(\alpha_j)\alpha_j^{-n}/(\alpha_jD_j'(\alpha_j))$ by partial
+fractions. The leading constant is positive by the sign change.
+
+Both $D_j(256u)$ and $N(256u)$ are integral with constant term one.
+Modulo eight they equal $1+3u$ and $1+7u$, respectively, since
+$8\mid224$ even in the case $j=1$. Thus
+\[
+ \sum_{n\ge0}256^n b_n^{(j)}u^n
+          \equiv 1+\frac{4u}{1+3u}\pmod8 .
+\]
+Every positive-index coefficient on the right is $4$ modulo eight.
+This proves the exact denominator and gives the matching lower rate
+from one scalar with the same initial condition for all $j$.
+
+Finally $D_*$ has just the simple zero $\alpha$ in the disk.
+The same spectral upper bound for $W_*$ and Lemma~\ref{lem:den}
+give its exact rate $\kappa$.
+\end{proof}
+
+To locate the cutoff at $10.61$, the following entries are the
+integers $\lfloor 10^8\lambda_j\rfloor$. Each is checked by
+substitution of $u=256/\lambda^3$ at the two consecutive grid
+points in $\lambda$, using the unique zero in the disk.
+\begin{center}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$j$ & 1 & 2 & 3 & 4 & 5 & 8 & 12\\
+\midrule
+$\lfloor 10^8\lambda_j\rfloor$ &
+945042090 & 1039891466 & 1057002374 & 1060376770 &
+1061079932 & 1061268070 & 1061269928\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $\lambda_4<K_0<10.61<\lambda_5$. Proposition~\ref{prop:isolate}
+and Theorem~\ref{thm:near} now prove Theorem~\ref{thm:period}.
+
+\subsection{A sharp delay budget}\label{sec:budget}
+
+For a positive integer $d$ require every input delay to be at most
+$d$. We continue to identify cyclic shifts and the global mirror.
+A program may have period dividing three.
+
+\begin{cor}\label{cor:budget}
+For $d\ge5$ the unique maximizer is $W_*$. The second largest rate
+is attained by a unique program,
+\[
+ \begin{cases}
+ W_\circ & 5\le d\le13,\\
+ W_{\lfloor(d+1)/3\rfloor} & d\ge14 .
+ \end{cases}
+\]
+Its gap from the largest rate is $\Theta(\rho^{-d/3})$ as $d\to\infty$.
+For $d=4$ the unique maximizer is $W_\circ$.
+\end{cor}
+\begin{proof}
+The delay budgets for $W_\circ,W_*,W_j$ are respectively $4,5$ and
+$\max(5,3j-1)$. Proposition~\ref{prop:isolate} and
+$\lambda_4<K_0<\lambda_5$ give the result by strict monotonicity.
+The gap estimate follows from Theorem~\ref{thm:near} because
+$(256/x)^{1/3}$ has nonzero derivative at $\alpha$.
+\end{proof}
+
+\begin{prop}[Short delays, computer-assisted]\label{prop:short}
+For $d=1$ the largest rate is $8$. Precisely the saturated $AAA$
+programs attain it, giving $24$ classes. For $d=2,3$ the unique
+maximizers, in order, are
+\[
+\begin{array}{lll}
+ A(0,0,1,0), & A(0,2,1,0), & C(2,1,0,1),\\
+ A(0,1,0,1), & A(3,0,1,0), & C(2,1,3,1).
+\end{array}
+\]
+Their rates are $(256r_d)^{1/3}$, where $r_2,r_3$ are the positive
+roots of
+\[
+ 256x^2-989x-165,\qquad
+ 256x^4-1085x^3-352x^2-115x-54,
+\]
+respectively.
+\end{prop}
+\begin{proof}
+The program \texttt{check\_height\_short.py} takes the four basis
+words $AAA,AAC,ACC,CCC$. At each slot it enumerates zero and all
+admissible positive delays up to the cap. This gives $1344,3392,107892$
+wirings respectively for the three caps, including rotations that
+preserve the basis word. Since no delay exceeds three, each source
+is in the present block or the preceding one. The checker computes
+the block transition $T$ with scale $24^3$ by direct substitution of
+\eqref{eq:small}. Omitting coordinates never read from the preceding
+block preserves $\det(I-uT)$, since their columns vanish. Newton's
+identities followed by removal of the scale give the coefficients of
+this determinant. Clearing denominators yields a primitive polynomial
+whose constant coefficient is always a power of two.
+
+For the stated $d=1$ maximizers the checker finds $R_2=512$ and
+the sum of absolute nonconstant coefficients is bounded by the
+constant coefficient. Thus $R_\infty=1$. There are four possible
+saturated rows, from the two choices of fresh site and the two
+choices at site $1$. Cyclic rotation gives $(4^3+2\cdot4)/3=24$
+classes. For the displayed maximizers at $d=2,3$ the checker finds
+$R_2=256$ and the primitive polynomials
+\[
+ 256+989u-165u^2,\qquad
+ 256-1085u-352u^2-115u^3-54u^4.
+\]
+The smallest root moduli are $1/r_2,1/r_3$, by substitution of
+$-1/r_2,1/r_3$ respectively and strict domination by the constant
+term inside these circles. The rates exceed $10.09$ and $10.53$,
+as verified by rational substitution.
+
+All other wirings have rates strictly below $8,10.09,10.53$ for
+the respective caps. Here are the exact tests. For the relevant
+threshold $q$, round $R_2$ from \eqref{eq:local-rate} upward to a
+multiple $B$ of $2^{-20}$ by integer comparisons. The checker verifies
+$q^3/B>1$ and that all roots of the reversed polynomial have modulus
+less than $q^3/B$. Scale the variable by this radius, clearing
+denominators, so the required disk is the unit disk. If the leading
+coefficient dominates the remaining coefficients in absolute sum
+strictly, the test succeeds. Otherwise for a real polynomial $P$
+of degree $n>0$ with leading and constant coefficients $a,b$ require
+$|a|>|b|$ and repeat with
+\[
+ \bigl(aP(z)-b z^n P(1/z)\bigr)/z .
+\]
+This is the Schur reduction. Any unit-circle zero persists, and in
+its absence Rouch\'e's theorem gives the numerator and $P$ the same
+number of zeros in the disk. Division removes one zero at the origin.
+Success down to degree zero proves the asserted strict bound.
+Equation~\eqref{eq:rate-det} completes the verification.
+\end{proof}
+
+
+\section{Application to seven-site permutation moments}\label{sec:application}
+
+We give the application in the notation of \cite{PS}, including
+the matching argument so that the cost can be checked directly.
+
+\subsection{States and tests}
+
+Let $p\equiv1\pmod8$ be prime, $\theta^2=2$ in $\F$, and
+$\psi(t)=\exp(2\pi\mathrm i t/p)$. Use the seven sites
+\eqref{eq:sites} over $\F$ and identify $x\in\F^4$ with
+$\sum_{i=0}^3 x_i S^{3-i}T^i$. Put $Q_z(x)=x_1^2+z x_2^2$.
+The fourteen labelled parties of the state
+\[
+ \Psi_z=p^{-2}\sum_{x\in\F^4}\psi(Q_z(x))
+      \bigotimes_{j=0}^6\big(\ket{L_jx}\otimes\ket{L_jx}\big)
+\]
+may each permute their $k$ copies independently. A test is specified
+by two permutations $\pi_j,\tau_j$ at each site, mapping output rows
+to input rows. Its moment is the overlap of the permuted power
+with the original power. Expanding in the standard basis gives
+\begin{align}
+ W&=\{(X,Y): L_j Y_i=L_j X_{\pi_j(i)}=L_j X_{\tau_j(i)}
+                   \text{ for all }i,j\},\label{eq:matching}\\
+ M_z&=p^{-4k}\sum_{(X,Y)\in W}\psi(d_z(X,Y)),\qquad
+ d_z=\sum_i(Q_z(X_i)-Q_z(Y_i)).\label{eq:moment}
+\end{align}
+The comparison orders $\Dc(p),\Da(p)$ are the least $k$ for which a
+test distinguishes $z=\theta$ from $z=-\theta$ using $M_z$, respectively
+$|M_z|$. If the defect on the full solution space is $c_z t^2$ for a
+surjective linear parameter $t$, a zero coefficient gives magnitude
+$p^{\dim W-4k}$ and a nonzero one gives $p^{\dim W-4k-1/2}$.
+Two nonzero coefficients with opposite quadratic characters give
+opposite moments. Indeed the one-dimensional sum at $c\ne0$ equals
+$\chi_p(c)$ times that at $1$ by counting square roots. The squared
+magnitude of the latter sum is $p$ by the invertible change
+$(x,y)\mapsto(x-y,x+y)$ in the double sum.
+
+\subsection{One signed square in three rows}
+
+Here is the three-row test of \cite[\S3]{PS}. Use indices modulo three.
+At the sites of the first triple $(2,0,3)$ take $j\mapsto j+h$
+as the first permutation at its $h$th member. At the second triple
+$(4,5,6)$ take $j\mapsto h-j$. Use identity at the omitted site $1$
+and identify all three input values there. Additional equalities are
+implemented below.
+
+To see the entire solution space, subtract a common cubic taking the
+common value at site $1$ and divide all rows by $S$. For the resulting
+quadratic rows put
+\[
+ (U_0,U_1,U_2)=(-2S+2T,-T,2S-T),\qquad
+ (V_0,V_1,V_2)=(3S-6T,-8S-4T,5S+10T).
+\]
+Their roots are the two triples in order and each triple sums to
+zero. Let $F_i=U_iV_i$ and $G_j=U_0V_0-U_{-j}V_j$.
+Substitution gives $F_i-G_j=U_{i-j}V_{i+j}$. Conversely each difference
+of an input quadratic and an output quadratic has these two roots,
+so is a scalar multiple of this expression. In the alternating
+sum on the square with corners $(i,j),(i+1,j),(i,j+1),(i+1,j+1)$
+evaluate at the root of $V_{i+j+1}$. The two off-diagonal terms
+vanish and the zero-sum relation for the $V$'s makes the two
+diagonal scalars equal. Evaluating at the root of $U_{i-j}$ gives
+equality of the other two. These directions generate the grid
+modulo three. Thus all differences share a single scalar, and the
+cubic solutions are common translates of scalar multiples of
+$(SF_i,SG_j)$.
+
+Direct substitution gives the defects of $x_1^2,x_2^2$ on this
+table as $-240,0$. At site $2$ the input value of row one minus
+that of row zero is $12$. The defect is unchanged by translation
+because the two row sums agree. With the actual difference as
+parameter $t$ the defect is $ct^2$, $c=-5/3$. Swapping $S,T$
+fixes site $2$ and gives the second test with triples $(2,1,4)$ and
+$(3,6,5)$, contributing $czt^2$. Reversing a test by exchanging its
+input and output tables negates the defect and preserves the
+parameter since the anchor permutation is identity. This supplies
+all four signed squares.
+
+\subsection{Joining the operations}
+
+Choose a first permutation at each site, block diagonal over the
+three-row tests and identity on all other rows. At the site let
+$\sigma$ be any permutation having as cycles the desired equivalence
+classes of input values. Put $\tau=\sigma\circ\pi$. Because $\pi$
+is onto, the two equations in \eqref{eq:matching} impose exactly
+the desired equalities in addition to the first matching. Take
+the equivalence closure of all prescribed equalities at the site
+before forming the cycles.
+
+Use two unrestricted identity rows $O,E$ and set
+$t=L_2(E)-L_2(O)$. Every signal is represented by the difference
+from the corresponding readout of $O$. To perform a sequential
+interpolation row, add one identity row and impose the four input
+equalities at its basis sites. Any previous assignment extends
+uniquely to it. The row has identical input and output cubics
+and contributes no defect. All brackets used in the computation
+are units at the allowed primes.
+
+For each terminal, set the anchor entries of its input rows zero
+and one equal to those of $O$ and of the supplying row, respectively.
+The common translation in the three-row test realizes the first
+condition, and the free scalar realizes the second, leaving three
+free translation coordinates. Hence the original $t$ remains
+surjective. With $l$ scalar rows and eight terminals the order is
+$l+26$ and $\dim W=8+8\cdot3=32$. On the whole space the defect is
+\begin{equation}\label{eq:defect}
+ 4c B^{-2m}(a+bz)t^2
+\end{equation}
+for the ungrouped version of Section~\ref{sec:cost}. This is a single
+wiring for all allowed primes. The factor in front of $a+bz$ is a
+unit even at primes dividing the numerator of the repeated multiplier.
+The same matching analysis works in characteristic zero.
+
+\subsection{Consequences for the orders}
+
+Let $\calS_2=\{q\text{ prime}:q\equiv\pm1\bmod8\}$ and
+$q_p=\min\{q\in\calS_2:\chi_p(q)=-1\}$. The minimum exists by the
+prime number theorem in arithmetic progressions, taking $q\equiv1$
+modulo eight and a fixed nonresidue modulo $p$.
+For comparison with \cite[\S6]{PS}, define $s_k$ over $\Q(\sqrt2)$
+as follows. For each test of order at most $k$ take the determinant
+$\delta$ of the nonsingular quotient of $d_{\sqrt2}$ on $W$.
+Use determinant one for rank zero. Its norm to $\Q$ gives the vector
+\[
+ \left(\ord_q\left|N_{\Q(\sqrt2)/\Q}\delta\right|\bmod2\right)_{q\in\calS_2}.
+\]
+A change of basis affects the determinant by a square. Let $s_k$ be
+the dimension over $\mathbb F_2$ of the span of these vectors.
+
+For each fixed test, the ranks at the two conjugate parameters agree
+outside a finite set of primes. Indeed use a rational kernel basis
+for \eqref{eq:matching}, omitting primes of its denominators and
+of a nonzero maximal constraint minor. The basis persists after
+also omitting primes of a nonzero maximal basis minor. The two
+restricted matrices are conjugate over $\Q(\sqrt2)$, and their
+common rank persists away from the divisors of the norm of a
+nonzero maximal minor, after clearing denominators. A rank-zero
+matrix needs no such exclusion. Diagonalization and the preceding
+one-dimensional sum give magnitude $p^{\dim W-4k-r/2}$ in rank $r$.
+Thus the prime counts below are finite at fixed $k$.
+
+\begin{cor}\label{cor:application}
+With $B_*=\Lambda^4$ one has
+\[
+ \Dc(p)\le\log_{B_*}q_p+O\!\left(\frac{\log q_p}{\log\log q_p}\right),
+ \qquad
+ \Da(p)\le\log_{B_*}p+O\!\left(\frac{\log p}{\log\log p}\right)
+\]
+as $q_p$ or $p$ respectively tends to infinity. For some constant $C_3$
+and all sufficiently large $k$,
+\[
+ \min\bigl(s_k,\ \#\{p\equiv1\bmod8:\ p\text{ prime},\ \Da(p)\le k\}\bigr)
+       \ \ge\ B_*^{\,k-C_3 k/\log k}.
+\]
+The construction with the explicit three-row block gives the same
+statements for $B_*=\kappa^4$.
+\end{cor}
+\begin{proof}
+Each $q\in\calS_2$ has a representation $|a^2-2b^2|=q$ with
+$0<|a|,|b|\le n=\lfloor\sqrt q\rfloor$. Indeed take
+$\alpha^2=2\bmod q$. Among $0,\alpha,\ldots,n\alpha$ in cyclic
+order modulo $q$, a positive gap is at most $q/(n+1)$.
+This gives $a\equiv\alpha b$ with the asserted bounds, taking a
+signed difference of indices. The nonzero integer $a^2-2b^2$ is
+divisible by $q$ and has magnitude at most $2n^2<2q$.
+The representative is primitive.
+
+For $q=q_p$ the product $(a+b\theta)(a-b\theta)$ has character $-1$,
+since $-1$ is a square modulo $p$. For $q=p$ exactly one factor
+vanishes. Equation~\eqref{eq:defect} gives the two comparisons, and
+\eqref{eq:uniform} gives the order bounds. Over $\Q(\sqrt2)$ the
+rank-one determinant from \eqref{eq:defect} contributes precisely
+the unit vector at $q$. For a sufficiently large fixed $C_4$ all
+$q\in\calS_2$ up to $B_*^{k-C_4 k/\log k}$ have order at most $k$
+in this construction. Counting even just the class $1\bmod8$ by
+the prime number theorem in progressions \cite[Theorem~4.12]{Ked}
+and increasing $C_4$ to $C_3$ absorbs the logarithmic loss. For
+the explicit version use Remark~\ref{rem:explicit}.
+\end{proof}
+
+\section{Verification and scope}\label{sec:verify}
+
+\subsection{Convex hulls}
+
+The files \texttt{interpolation\_seven.hpp} and
+\texttt{interpolation\_hull.hpp} contain the common arithmetic.
+Both cover programs use the following procedure.
+Start with the given vector on a queue. On removal, check whether
+the vector is already covered, allowing the stated symmetries and
+wider states. Otherwise add its orbit and generate the successors
+for every basis and corner. Each scaled successor is rounded upward
+coordinatewise on the grid $10^{-9}\Z$. An uncovered successor
+returns to the queue. The unrestricted checker sometimes tests a
+coordinatewise maximum over all corners of one basis. A cover of
+this larger vector certifies every one of those corners. If the
+maximum fails, the corners are tested individually. All the
+inequalities are preserved under adding further vertices.
+Acceptance requires an empty queue, so any candidate added to the
+family has had all its outgoing conditions checked.
+
+For direct domination the program compares actual vertices. For a
+convex combination, a floating-point linear program proposes indices
+and weights. The acceptance test uses nonnegative integer weights
+of total mass $10^{10}$, assigning any remainder to the initial
+vertex. For each coordinate it checks
+\[
+ 10^{10} y_j \le \sum_i a_i v_{ij},\qquad
+ \sum_i a_i=10^{10}
+\]
+on grid integers. No decision of feasibility depends on a floating
+point inequality alone. A search tree, priorities and changes of
+floating-point rounding may affect how many templates are found
+or whether a resource limit is reached. Only a completed certificate
+proves a bound.
+
+The grid coordinates are capped at $10^{13}$. The interpolation
+denominators divide $60^3$ and the program checks that the common
+denominator for each basis is at most $120$. The corresponding
+integer numerators are bounded by $120\cdot125$. Before reduction
+each normalized $p$-adic gain has numerator and denominator at most
+$625$. Thus the three-factor multiplier has both parts at most
+$625^3<2^{31}$. In processing the two half-size boxes, ratio
+comparisons are on individual gains with at most two extra factors
+of two. The scaled real updates and integer coverage tests fit in
+signed $128$-bit arithmetic. For example the unrestricted numerator
+is bounded by $4\cdot15000\cdot10^{13}\cdot625^3\cdot10$.
+
+\subsection{The determinant calculation}
+
+The checker \texttt{check\_height\_period.cpp} constructs the two
+bases from the points. In a base pattern let $V$ be the $9$-by-$12$
+matrix of interpolation columns, placed in their target phases,
+and $R$ the $12$-by-$9$ matrix selecting source coordinates.
+Writing the monomial factors in a diagonal matrix $Z$, compute
+$\det(I-VZR)=\det(I-ZRV)$ by principal minors on the twelve inputs.
+A minor with a repeated or missing source is zero. Otherwise sort
+its selected rows by source coordinate, recording the permutation
+sign. The remaining submatrix of $V$ has nonzero determinant only
+if each phase has as many selected sources as target columns.
+Then it factors into three determinants of orders at most three.
+Include the sign $(-1)^d$ for a minor of order $d$.
+This gives all terms of \eqref{eq:terms}. We combine equal pairs
+$(S,k)$ \emph{before} taking absolute values in the loss.
+
+For exact arithmetic multiply the interpolation matrices by $24$
+and pad each minor by $24^{9-d}$ to the common denominator $24^9$.
+The contribution of any one minor to an integer coefficient is at
+most $6^3\,360^9$, and at most $2^{12}$ contributions are combined.
+The signed $128$-bit sums are checked to fit in $57$ magnitude bits
+before further multiplication.
+
+The Python program \texttt{height\_period\_weights.py} uses the
+rational endpoints enclosing $\mu=256\rho_0/m$. It computes the Bernstein coefficients of
+$\mu^{-k} T_k(x)$ by the Chebyshev recurrence and the displayed
+basis change, taking lower and upper bounds according to sign.
+The factor $1-x^2=(1-T_2(x))/2$ has nonnegative Bernstein coefficients
+on the three intervals, as is also checked directly.
+Enclose each coefficient by rounding its interval outwards on
+the grid $2^{-35}\Z$. For the loss use the lower endpoint for $\mu$
+and round upward.
+After multiplication by the signed integer coefficients and division
+by $24^9$, round down for contributions, and up for loss magnitudes.
+
+For each term subtract its loss at the empty subset and add back
+the loss plus its signed contribution at subset $S$. The subset
+sum transform now gives \eqref{eq:corner-poly} at all Boolean
+corners at once, with downward rounding. The code checks before
+each addition that the sum of absolute contribution bounds, including
+both copies of every loss, stays below $2^{61}$ in grid units.
+Every nonpositive certificate must occur at a marked endpoint
+of \eqref{eq:exact-endpoint} or \eqref{eq:negative-endpoint}.
+The program checks the full wiring and polynomial of each one
+and the positive margin for the positive sign in
+Proposition~\ref{prop:isolate}.
+
+\subsection{Other checks}
+
+The standard-library program \texttt{check\_height.py} recomputes
+the single-input histogram, mixed four-row example, dyadic
+inequalities, transfer matrices, characteristic polynomials and
+rational interval tests. It also checks \eqref{eq:correction}, both
+determinants and the cofactor in \eqref{eq:series}, and the
+strict bound on the circle of radius
+$1/3$. The separate \texttt{interpolation\_wiring.py}
+produces both permutations at all seven sites for a target pair.
+Its decoder takes only those permutations, recovers the input
+equivalence classes, checks the four links to earlier rows at each
+scalar step, and checks the signed terminal blocks. This verifies
+the structure of the constructed tests, without purporting to
+classify arbitrary wirings.
+
+The Lean library \texttt{InterpolationHeight} proves simultaneous
+integer selection, the real growth and limit estimates under the
+cut and closing inequalities, the paid-terminal lower bound from the
+height inequality, the homogeneous digit lemma for $A>B>0$, and the
+abstract convex certificate implication. It checks \eqref{eq:small}
+on cubic evaluations and the composition giving \eqref{eq:transfer},
+proves the exact denominator in Lemma~\ref{lem:den}, and establishes
+the two trigonometric loss estimates. The circuit interpretation,
+the fixed-period theorem, the asymptotic cost argument, the spectral
+analysis and the moment application are proved in the text.
+The large finite computations are separate from Lean. Reproduction
+commands and the precise interfaces are in the accompanying README.
+
+\subsection{Open questions}
+
+The main remaining question is whether $\Lambda=\kappa$ for
+\eqref{eq:sites}. In the upper certificate the real interval and
+the two special finite-place states can be large at different stored
+signals. Tracking which real endpoints can also realize a large
+dyadic norm could improve the bound. A separate question is whether
+some bounded-period program always attains the rate of a rational
+readout family. By Theorem~\ref{thm:compact}, this asks whether $M_s=\Lambda$
+for some finite $s$. That theorem proves approximation and attainment
+at each prescribed period without giving a uniform period bound.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{PS} AxelHu, with Codex,
+\emph{Three scales for permutation moments of quadratic phase states},
+\href{https://github.com/AxelHu/math-research/tree/main/papers/phase-scales}{Math research, preprint 305}, December 2026.
+\bibitem{AFS} S.~Akiyama, C.~Frougny and J.~Sakarovitch,
+\emph{Powers of rationals modulo 1 and rational base number systems},
+\href{https://doi.org/10.1007/s11856-008-1056-4}{Israel J. Math.
+\textbf{168} (2008), 53--91}.
+\bibitem{Bre} E.~Breuillard,
+\emph{A height gap theorem for finite subsets of
+$\mathrm{GL}_d(\overline{\Q})$ and nonamenable subgroups},
+\href{https://doi.org/10.4007/annals.2011.174.2.7}{Ann. of Math.
+\textbf{174} (2011), 1057--1110}, \arX{0804.1391}.
+\bibitem{CGP} A.~Cicone, N.~Guglielmi and V.~Protasov,
+\emph{Linear dynamical systems on graphs}, \arX{1607.00415}.
+\bibitem{GP} N.~Guglielmi and V.~Yu.~Protasov,
+\emph{Invariant polytopes of linear operators with applications
+to regularity of wavelets and of subdivisions}, \arX{1502.01192}.
+\bibitem{Ked} K.~S.~Kedlaya, \emph{Notes on analytic number theory},
+\href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{Chapter~4,
+Primes in arithmetic progressions}.
+\bibitem{RV} J.~A.~G.~Roberts and F.~Vivaldi,
+\emph{Growth of heights in piecewise-affine planar maps},
+\arX{1408.4264}.
+\bibitem{Tal} V.~Talamanca,
+\emph{A Gelfand--Beurling type formula for heights on endomorphism rings},
+\href{https://doi.org/10.1006/jnth.1999.2506}{J. Number Theory
+\textbf{83} (2000), 91--105}, \arX{math/9912251}.
+\bibitem{Yao} A.~C.-C.~Yao, \emph{On the evaluation of powers},
+\href{https://doi.org/10.1137/0205008}{SIAM J. Comput.
+\textbf{5} (1976), 100--103}.
+\bibitem{ZG} M.~Zettler and J.~Garloff,
+\emph{Robustness analysis of polynomials with polynomial parameter
+dependency using Bernstein expansion},
+\href{https://doi.org/10.1109/9.661615}{IEEE Trans. Automat. Control
+\textbf{43} (1998), 425--431}.
+\end{thebibliography}
+\end{document}
