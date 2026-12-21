@@ -1,0 +1,24 @@
+import ContactProfiles
+
+#check ContactProfiles.Section.attained
+#check ContactProfiles.Section.omega_attained
+#check ContactProfiles.Section.omega_right
+#check ContactProfiles.Section.omega_littleO
+#check ContactProfiles.Section.Anchor.H_attained
+#check ContactProfiles.Section.Anchor.from_contact
+#check ContactProfiles.Section.Anchor.to_contact
+#check ContactProfiles.tangent_scaled
+#check ContactProfiles.Section.Anchor.upper
+#check ContactProfiles.Section.Anchor.winners_below
+#check ContactProfiles.Section.Anchor.lower
+#check ContactProfiles.Section.Anchor.sharp_comparison
+#check ContactProfiles.AffineData.H_eq
+#check ContactProfiles.AffineData.omega_eq
+#check ContactProfiles.AffineData.sharp
+#check ContactProfiles.QuotientData.Ambient.subset_actual
+#check ContactProfiles.QuotientData.zero_iff
+#check ContactProfiles.QuotientData.newHeights_eq
+#check ContactProfiles.QuotientData.domination_iff
+#check ContactProfiles.QuotientData.stability_iff
+#check ContactProfiles.QuotientData.Ambient.reduction
+#check ContactProfiles.QuotientData.actual_littleO

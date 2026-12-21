@@ -94,6 +94,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [216](../papers/truncated-entropy/) | [`TruncatedEntropy`](TruncatedEntropy.lean) | [1 modules](TruncatedEntropy/) | — | — |
 | [217](../papers/exposure-length/) | [`ExposureLength`](ExposureLength.lean) | [111 modules](ExposureLength/) | [TangentChains](TangentChains.lean) | — |
 | [218](../papers/quarter-slices/) | [`QuarterSlices`](QuarterSlices.lean) | [15 modules](QuarterSlices/) | [SliceOscillations](SliceOscillations.lean) | — |
+| [219](../papers/cone-contacts/) | [`ContactProfiles`](ContactProfiles.lean) | [13 modules](ContactProfiles/) | — | — |
 | [220](../papers/finite-height-deficit/) | [`FiniteHeightDeficit`](FiniteHeightDeficit.lean) | [21 modules](FiniteHeightDeficit/) | [TwoIndicators](TwoIndicators.lean) | — |
 | [222](../papers/window-products/) | [`WindowProducts`](WindowProducts.lean) | [single file](WindowProducts.lean) | — | — |
 | [223](../papers/analytic-overlaps/) | [`AnalyticOverlaps`](AnalyticOverlaps.lean) | [164 modules](AnalyticOverlaps/) | — | — |
