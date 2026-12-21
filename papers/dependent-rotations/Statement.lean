@@ -71,3 +71,12 @@ theorem comparison (ρ : K →* (E ≃ₗᵢ[ℝ] E)) (v : α → K)
 #print axioms comparison
 
 end DependentRotations.Reader
+
+#check DependentRotations.Mixing.Single.derived_width
+#check DependentRotations.Mixing.Single.derived_correction
+#check DependentRotations.Mixing.Single.matrix_precision
+#check DependentRotations.Mixing.Two.exact_pair
+#check DependentRotations.Mixing.Two.derived_eq_closure
+#check DependentRotations.Mixing.Two.algebraic_properties
+#check DependentRotations.Mixing.Two.algebraic_pair
+#check DependentRotations.Mixing.Two.algebraic_precision

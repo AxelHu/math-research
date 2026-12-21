@@ -21,6 +21,8 @@ and upper product bounds. Its law is chosen before the test function.
 
 The entry points `matrix_compare_rotations` and `matrix_rare_rotations` use a compact Hausdorff group, its continuous faithful finite-dimensional real orthogonal representation, a finite set of letters generating a dense subgroup, and the hypotheses `StationaryWords` and `WordSource` on the cylinder probabilities. The proof constructs short nets of equal-count word ratios on the closed derived subgroup of the identity component. It proves openness of that component, the spanning of the tangent space by brackets and the quantitative commutator approximation. It uses the operator norm for the matrix distance. No group approximation bound or mixing rate is a hypothesis.
 
+The [algebraic group results](../../formal/DependentRotations/WeakAlgebraicGroup.lean) identify that closed subgroup with the algebraic derived group of the identity component and prove that it is connected and perfect. A single approximate commutator at each correction step gives an approximation to every element by a product of equal-count word ratios. The number of factors is at most a constant times $\log(1/\varepsilon)^{\log 5/\log(3/2)}$ for every sufficiently large common block length. This counts pairs of words. Each word has the chosen block length. The exponent is independent of dimension. Separately, two commutators give an exact local representation. At each sufficiently small scale $s$, their first entries can be fixed for the entire ball of radius $s^2$, with all four entries at distance $O(s)$ from the identity.
+
 The dimension statements, the general change of law under absolute continuity in Sections 12–20 and the examples remain paper proofs.
 
 From the repository root, run
