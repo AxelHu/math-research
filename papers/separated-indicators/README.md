@@ -15,7 +15,7 @@ A weighted decreasing isotonic regression computes the optimum in a full neighbo
 
 ## Supplements
 
-The [geometric window](README-window.md) locates the first loss of optimality of the fitted suffix model at order two. The [singleton correction](README-capped.md) gives the next transition, an exact criterion for global optimality of the enlarged model and cubic bounds beyond it. The supplements use unit weights. Divide their values by $n$ for equal normalized weights.
+The [geometric window](README-window.md) locates the first loss of optimality of the fitted suffix model at order two. The [singleton correction](README-capped.md) gives the next transition, an exact criterion for global optimality of the enlarged model and cubic bounds beyond it. The [periodic cubic coefficient](README-cubic.md) · [Coefficient](../../tools/check_cubic_coefficient.py) · [Transition](../../tools/check_cubic_transition.py) · [Endpoints](../../tools/check_cubic_edges.py) identifies the leading term and its exact rescaling near the half phase. The supplements use unit weights. Divide their values by $n$ for equal normalized weights.
 
 ## Verification
 
@@ -61,10 +61,12 @@ lake env lean -j1 -t0 -DwarningAsError=true papers/separated-indicators/Audit.le
 
 [Capped indicators](capped-indicators.pdf) · [Source](capped-indicators.tex) · [Checks and coverage](README-capped.md) · [Exact arithmetic](../../tools/check_capped_indicators.py)
 
-The main library imports both extensions. The [combined audit](Audit.lean) checks all 43 modules. The supplementary statements and audits can also be run separately.
+[Periodic coefficient](cubic-coefficient.pdf) · [Source](cubic-coefficient.tex) · [Proof scope and checks](README-cubic.md)
+
+The main library imports all three extensions. The [combined audit](Audit.lean) checks all 49 modules. The supplementary statements and audits can also be run separately.
 
 ~~~sh
-for f in WindowStatement WindowAudit CapStatement CapAudit; do
+for f in WindowStatement WindowAudit CapStatement CapAudit CubicStatement; do
     lake env lean -j1 -t0 -DwarningAsError=true "papers/separated-indicators/$f.lean"
 done
 ~~~

@@ -7,6 +7,9 @@ import SeparatedIndicators.Matching
 import SeparatedIndicators.Duality
 import SeparatedIndicators.GeometricWindow
 import SeparatedIndicators.CappedIndicators
+import SeparatedIndicators.CallsDual
+import SeparatedIndicators.PhaseModel
+import SeparatedIndicators.PhaseTransition
 
 /-!
 Exact comparison for separated indicator costs and its first transitions.

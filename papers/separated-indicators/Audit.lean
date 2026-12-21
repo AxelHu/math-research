@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless modules == 43 do throwError "unexpected count: {modules}"
+  unless modules == 49 do throwError "unexpected count: {modules}"
   logInfo m!"AXIOM_AUDIT_PASS {modules} modules / {decls} declarations / {proofs} proof constants {audit.axioms}"
 
 #print axioms SeparatedIndicators.ordered_bound
@@ -54,3 +54,27 @@ run_cmd do
 #print axioms SeparatedIndicators.active_support
 #print axioms SeparatedIndicators.expense_derivative
 #print axioms SeparatedIndicators.controls_iff
+
+#print axioms SeparatedIndicators.Cubic.all_thresholds
+#print axioms SeparatedIndicators.Cubic.weak_dual
+#print axioms SeparatedIndicators.Cubic.draw_cost
+#print axioms SeparatedIndicators.Cubic.lift_cost
+#print axioms SeparatedIndicators.Cubic.tag_slack
+#print axioms SeparatedIndicators.Cubic.prefix_repair
+#print axioms SeparatedIndicators.Cubic.floor_price
+#print axioms SeparatedIndicators.Cubic.rise
+#print axioms SeparatedIndicators.Cubic.step_bounds
+#print axioms SeparatedIndicators.Cubic.move
+#print axioms SeparatedIndicators.Cubic.model_rise
+
+#print axioms SeparatedIndicators.Cubic.Transition.tail_identity
+#print axioms SeparatedIndicators.Cubic.Transition.price_identity
+#print axioms SeparatedIndicators.Cubic.Transition.predecessor_bound
+#print axioms SeparatedIndicators.Cubic.Transition.reduction
+#print axioms SeparatedIndicators.Cubic.Transition.realizing_prefixes
+#print axioms SeparatedIndicators.Cubic.Transition.gain_shift
+#print axioms SeparatedIndicators.Cubic.Transition.optimal_gain
+#print axioms SeparatedIndicators.Cubic.Transition.reciprocal
+#print axioms SeparatedIndicators.Cubic.Transition.cylinder_error
+#print axioms SeparatedIndicators.Cubic.Transition.cylinder_gaps
+#print axioms SeparatedIndicators.Cubic.Transition.first_slope_gap
