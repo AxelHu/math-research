@@ -20,6 +20,8 @@ The [library](../../formal/SpectralSampling.lean) uses real representatives, wit
 * **Two proof routes.** `Waves.packet_obstruction` and `Waves.packet_return` use conditional expectation over invariant Borel events. `dictionary_atomic` permits separate dictionaries at every scale. Independently, `Waves.summable_errors_atomic` starts from a single ordered sequence with distinct eigenvalues and constructs a conditional profile by restricting finite-section identities to invariant events.
 * **Sampling and accumulation.** `shared_sampling` proves the risk and output entropy estimates for finite experiments, using $512m$ samples. `sampling_to_blocks` proves the numerical block bound from explicit hypotheses on first moments, squared biases, record updates, information costs and terminal decoding. The analytic passage from an arbitrary invariant law to such estimates, the general Shannon entropy argument, the joint and invariant-dependent phase extensions, the optimal chord ratio, finite discrete entropy and the infinite examples are paper proofs.
 
+[Addendum on joint spectral measures](README-joint-spectrum.md) · [Finite checks](../../tools/check_joint_spectrum.py)
+
 ## Verification
 
 Run from the repository root with its pinned Lean toolchain and registered library.
