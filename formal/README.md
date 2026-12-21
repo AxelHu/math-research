@@ -129,6 +129,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [262](../papers/mobius-overlaps/) | [`MobiusOverlaps`](MobiusOverlaps.lean) | [76 modules](MobiusOverlaps/) | — | — |
 | [263](../papers/joint-images/) | [`JointImages`](JointImages.lean) | [16 modules](JointImages/) | — | — |
 | [264](../papers/fibre-entropy/) | [`FibreEntropy`](FibreEntropy.lean) | [24 modules](FibreEntropy/) | [TwoStrips](TwoStrips.lean) | — |
+| [265](../papers/compact-orbit/) | [`CompactOrbit`](CompactOrbit.lean) | [27 modules](CompactOrbit/) | — | — |
 | [266](../papers/rotating-products/) | [`RotatingProducts`](RotatingProducts.lean) | [38 modules](RotatingProducts/) | — | — |
 | [267](../papers/spread-projections/) | [`SpreadProjections`](SpreadProjections.lean) | [23 modules](SpreadProjections/) | — | — |
 | [268](../papers/sparse-returns/) | [`SparseReturns`](SparseReturns.lean) | [34 modules](SparseReturns/) | [FibreEntropy](FibreEntropy.lean), [ReturnEntropy](ReturnEntropy.lean) | — |

@@ -124,6 +124,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 261 | [Nonlinear projections and the two dimensions of self-similar fibres](curved-fibres/) | [PDF](curved-fibres/paper.pdf) · [TeX](curved-fibres/paper.tex) · [Lean](../formal/CurvedFibres.lean) |
 | 262 | [Exact overlaps and dimension for conformal systems in higher dimensions](mobius-overlaps/) | [PDF](mobius-overlaps/paper.pdf) · [TeX](mobius-overlaps/paper.tex) · [Lean](../formal/MobiusOverlaps.lean) |
 | 263 | [Simultaneous dimensions of linear images of independent factors](joint-images/) | [PDF](joint-images/paper.pdf) · [TeX](joint-images/paper.tex) · [Lean](../formal/JointImages.lean) |
+| 265 | [Projections of self-similar measures under compact rotation groups](compact-orbit/) | [PDF](compact-orbit/paper.pdf) · [TeX](compact-orbit/paper.tex) · [Lean](../formal/CompactOrbit.lean) |
 | 266 | [Low-order dimensions with arbitrary rotations](rotating-products/) | [PDF](rotating-products/paper.pdf) · [TeX](rotating-products/paper.tex) · [Lean](../formal/RotatingProducts.lean) |
 | 267 | [Absolute continuity and slicing for spread-out families of projections](spread-projections/) | [PDF](spread-projections/paper.pdf) · [TeX](spread-projections/paper.tex) · [Lean](../formal/SpreadProjections.lean) |
 | 269 | [Pinned distances from the ranks of local covariance matrices](pinned-profiles/) | [PDF](pinned-profiles/paper.pdf) · [TeX](pinned-profiles/paper.tex) · [Lean](../formal/PinnedProfiles.lean) |
