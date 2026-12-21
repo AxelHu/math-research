@@ -91,7 +91,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [212](../papers/priority-chains/) | [`PriorityChains`](PriorityChains.lean) | [15 modules](PriorityChains/) | [ThreeIndicators](ThreeIndicators.lean) | — |
 | [213](../papers/drifting-orders/) | [`PhaseLattices`](PhaseLattices.lean) | [single file](PhaseLattices.lean) | — | — |
 | [214](../papers/separated-indicators/) | [`SeparatedIndicators`](SeparatedIndicators.lean) | [48 modules](SeparatedIndicators/) | [ThreeIndicators](ThreeIndicators.lean) | — |
-| [215](../papers/sharp-remainder/) | [`SharpRemainder`](SharpRemainder.lean) | [25 modules](SharpRemainder/) | — | — |
+| [215](../papers/sharp-remainder/) | [`SharpRemainder`](SharpRemainder.lean) | [29 modules](SharpRemainder/) | — | — |
 | [216](../papers/truncated-entropy/) | [`TruncatedEntropy`](TruncatedEntropy.lean) | [1 modules](TruncatedEntropy/) | — | — |
 | [217](../papers/exposure-length/) | [`ExposureLength`](ExposureLength.lean) | [111 modules](ExposureLength/) | [TangentChains](TangentChains.lean) | — |
 | [218](../papers/quarter-slices/) | [`QuarterSlices`](QuarterSlices.lean) | [15 modules](QuarterSlices/) | [SliceOscillations](SliceOscillations.lean) | — |

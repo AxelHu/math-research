@@ -7,7 +7,7 @@ Section 10 of [the rank-two analysis](../rank-two-dynamics/README.md) motivates 
 
 At a prescribed mass the infimum changes twice. Three equal masses, a tied pair with vanishing third mass, and a single dominant mass in a limiting configuration give the three regimes. Theorem statements in the paper also cover countably many atoms and any diffuse part. The paper proves uniform stability through both transitions and identifies the upper envelope.
 
-## Verification
+## Verification of the main article
 
 The Lean theorem [Law.State.sharp](../../formal/SharpRemainder/Sharp.lean) proves the strict lower bound from a positive largest mass, an arbitrary finite list of nonnegative masses bounded by it, a nonnegative diffuse mass, total mass at most one and positive second elementary coefficient in the remaining law. The product is represented by its infinite sum of logarithms.
 
@@ -34,3 +34,9 @@ python3 check_series.py
 python3 critical.py
 python3 edges.py
 ~~~
+
+## Local stability at the one- and two-atom boundaries
+
+[Supplement](boundaries.pdf) · [TeX](boundaries.tex) · [Results, proof scope and exact checks](README-boundaries.md) · [Lean statements](BoundaryStatement.lean)
+
+The supplement obtains the exact extremizers at prescribed small distances and the joint ranges of the first two variations. The minimizing coordinate for the second variation at the two-atom boundary has two switches, with a further one precisely above a critical mass between 0.36186 and 0.36189. The combined Lean audit includes the four new modules alongside the original 26.

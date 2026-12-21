@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 26 do throwError "unexpected count: {m}"
+  unless m == 30 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -45,3 +45,10 @@ run_cmd do
 #print axioms SharpRemainder.Law.State.mass_rate
 #print axioms SharpRemainder.Law.State.log_summable
 #print axioms SharpRemainder.lower
+#print axioms SharpRemainder.MomentTransfer.pair_gap
+#print axioms SharpRemainder.MomentTransfer.transfer_mass_lt
+#print axioms SharpRemainder.GapExit.strong_model
+#print axioms SharpRemainder.KnotBound.chord_lower
+#print axioms SharpRemainder.KnotBound.reciprocal_bound
+#print axioms SharpRemainder.PhaseChoice.Data.switches
+#print axioms SharpRemainder.PhaseChoice.extra_switch
