@@ -177,3 +177,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [332](../papers/uniform-inverse-images/) | [`UniformInverseImages`](UniformInverseImages.lean) | [single file](UniformInverseImages.lean) | — | — |
 | [333](../papers/lattice-defects/) | [`LatticeDefects`](LatticeDefects.lean) | [8 modules](LatticeDefects/) | [ReturnEntropy](ReturnEntropy.lean) | — |
 | [334](../papers/transcendental-slopes/) | [`TranscendentalSlopes`](TranscendentalSlopes.lean) | [single file](TranscendentalSlopes.lean) | — | — |
+| [335](../papers/section-programs/) | [`SectionPrograms`](SectionPrograms.lean) | [single file](SectionPrograms.lean) | — | — |

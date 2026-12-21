@@ -193,6 +193,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 316 | [Survival below moving barriers and a random phase for branching random walk](barrier-phase/) | [PDF](barrier-phase/paper.pdf) · [TeX](barrier-phase/paper.tex) · [Lean](../formal/BarrierPhase.lean) |
 | 328 | [Exact Hausdorff measures for random subsets coded by labelled trees](labelled-trees/) | [PDF](labelled-trees/paper.pdf) · [TeX](labelled-trees/paper.tex) · [Lean](../formal/LabelledTrees.lean) |
 | 333 | [Phase weights and boundary effects for free squares of the multiplication shift](lattice-defects/) | [PDF](lattice-defects/paper.pdf) · [TeX](lattice-defects/paper.tex) · [Lean](../formal/LatticeDefects.lean) |
+| 335 | [Optimal probabilities under product section bounds](section-programs/) | [PDF](section-programs/paper.pdf) · [TeX](section-programs/paper.tex) · [Lean](../formal/SectionPrograms.lean) |
 
 ## Combinatorics and discrete geometry
 

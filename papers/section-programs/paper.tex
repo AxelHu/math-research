@@ -1,0 +1,705 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Optimal probabilities under product section bounds},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\MI}{\mathrm I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\title{\vspace{-8mm}Optimal probabilities under product section bounds}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#335}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+An event in a finite product is tested by resampling any subset of
+coordinates independently while fixing the others arbitrarily.
+We give a linear program that computes its largest possible
+probability under a prescribed law up to a polynomial factor in
+the length. The program is exactly multiplicative for independent
+blocks. For a quasi-Bernoulli source of constant $C$ its value on
+words of length $n$ determines the optimal exponential rate to
+within $(\log_2 C)/n$. We also give a variational formula over
+stationary laws and random partial observations, with ergodic
+optimizers, allowing a nonstationary source under an asymptotic
+block comparison. At a weak constraint the first-order rate for a
+stationary quasi-Bernoulli source is the maximum density of sites
+which can be filled independently with the reference law. We compute
+it for symmetric binary Markov chains with a uniform error estimate.
+The reference law may have zero atoms or atoms
+exactly at the one-coordinate threshold.
+\end{abstract}
+
+\section{The finite problem}
+
+All logarithms are in bits unless indicated otherwise. Let $q$
+be a law on a finite alphabet $\A$, $0<a\le1$ and $n\ge1$. For
+$T\subseteq[n]$ a face $F$ is obtained by prescribing all
+coordinates outside $T$. We call $E\subseteq\A^n$ admissible if
+\begin{equation}\label{eq:tests}
+ \sum_{x\in E\cap F}\ \prod_{i\in T} q(x_i)\le a^{|T|}
+                     \qquad\text{for every face }F .
+\end{equation}
+These are the independent tests of \cite[Section~3]{Reveal}
+with $a=2^{-\gamma}$. Our question concerns the sharp exponent
+for a given source. The finite argument requires no stochastic
+hypothesis on the law $P$ whose mass is being maximized.
+
+Write $D=\{b\in\A:q(b)\le a\}$ and $b_s=q(s)/a$.
+Every admissible set lies in $D^n$, by testing one free
+coordinate at a time. This restriction is essential in the
+linear program. Put
+\[
+ w_F(x)=\mathbf1_{\{x\in F\}}\prod_{i\in T} b_{x_i},
+ \quad
+ M(P)=\max_{E\ {\rm admissible}}P(E),
+ \quad
+ \Lambda(P)=\max_u\sum_{x\in D^n}P(x)u(x),
+\]
+where $u$ is nonnegative on $D^n$ and
+\begin{equation}\label{eq:program}
+     \sum_{x\in D^n}w_F(x)u(x)\le1
+                            \qquad\text{for every face }F .
+\end{equation}
+Singleton faces give $u\le1$. Equivalently extend $u$ by zero outside
+$D^n$ and sum over the full alphabet. When $D$ is empty both values
+vanish. In what follows $D$ is nonempty.
+
+\begin{thm}\label{thm:finite}
+For any two finite block laws $P,P'$,
+\[
+             \Lambda(P\otimes P')=\Lambda(P)\Lambda(P').
+\]
+Let $\beta=\max(\{b_s:0<b_s<1\}\cup\{0\})$. If $\beta=0$,
+then $M(P)=\Lambda(P)$. Otherwise, with
+\[
+  A=\frac{\beta}{1-\beta},\qquad
+  c=\frac{2(1-\beta)}{3\mathrm e}\,4^{-A},
+\]
+let $s_n=n+1$ if some $q(s)=a$, and $s_n=1$ otherwise.
+Every law $P$ on $\A^n$ satisfies
+\begin{equation}\label{eq:round}
+             c n^{-A}s_n^{-1}\Lambda(P)\le M(P)\le\Lambda(P).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Indicators give the upper bound. Products of feasible functions
+are feasible since every face splits as a product. Conversely
+let $u(x,y)$ be feasible on the product of two blocks. For
+each face $F$ of the first block the function
+$y\mapsto\sum_x w_F(x)u(x,y)$ is feasible on the second block.
+Thus the function $x\mapsto\sum_y P'(y)u(x,y)$ satisfies all the
+first-block inequalities with right side $\Lambda(P')$.
+Divide by $\Lambda(P')$ when positive. If it is zero, singleton
+faces force the resulting first-block function to vanish. This
+proves multiplicativity in both cases.
+
+Call a coordinate of a word tight if $b_{x_i}=1$. Partition
+$D^n$ by recording the positions and values of all coordinates
+which are not tight. The sum of $u$ in each class is at most
+one, by freeing all the remaining coordinates. If $\beta=0$,
+all positive contributions to a face inequality come from
+one class and have weight one. Selecting a point of maximum
+$P$-mass in each class proves the assertion in this case.
+
+Suppose $\beta>0$. Choose an optimizer $u$. If there are tight
+letters, retain one level of
+$k(x)=|\{i:0<b_{x_i}<1\}|$ on which the sum of $P(x)u(x)$
+is largest. Set $u$ to zero on the other levels. In all cases
+the remaining objective is at least $\Lambda(P)/s_n$.
+Independently in each class select at most one point, with
+probability $p u(x)$ of selecting $x$, where
+\[
+                    p=\frac{1-\beta}{\mathrm e}(4n)^{-A}.
+\]
+Remove every selected point that contributes positively to
+any violated face inequality. The resulting set is admissible.
+
+Condition on the selection of $x$ with $u(x)>0$. Only a face
+with $w_F(x)>0$ can cause its removal, so every zero coordinate
+of $x$ is fixed. Enlarge the face by freeing all tight
+coordinates of $x$. This leaves all weights of its original
+points unchanged. Hence we only need to check the enlarged faces,
+determined by $j$ of the $k(x)$ other positive coordinates to
+free. In such a face every contributing selected point has
+exactly $j$ positive non-tight free coordinates. This follows
+from the common level when tight letters exist, and is automatic
+otherwise. For $j=0$ only the class of $x$ contributes.
+
+For $j\ge1$ the contribution of $x$ is at most $\beta^j$.
+The contributions from the other classes are independent random
+variables in $[0,\beta^j]$ with sum $Y$ of mean at most $p$.
+For $t>p$ their upper tail satisfies
+\[
+  \Prb(Y\ge t)\le(\mathrm e p/t)^{t/\beta^j}.
+\]
+Indeed divide each term by $\beta^j$, bound its exponential
+moment by the chord on $[0,1]$ and use parameter $\ln(t/p)$.
+Taking $t=1-\beta^j$ gives
+\[
+ \Prb(Y\ge1-\beta^j)
+ \le(4n)^{-A(\beta^{-j}-1)}
+ \le(4n)^{-j},
+\]
+where $\beta^{-j}-1\ge j(\beta^{-1}-1)$.
+There are at most $n^j$ relevant faces for each $j$, so the
+conditional probability of removal is at most
+$\sum_{j\ge1}4^{-j}=1/3$. Summing over $x$ with weights $P(x)$
+gives \eqref{eq:round}.
+\end{proof}
+
+\paragraph{Why a loss can be necessary.}
+Take binary uniform $q$ and put $\lambda=2a>1$.
+Fix an integer $l\ge1$ with $\lambda^{3l}<3$.
+For $n\ge l$ let $P$ be uniform on the level of Hamming weight
+$l$. Any three distinct points of this level lie in a face of
+dimension at most $3l$, obtained by freeing the union of their
+supports. Hence $M(P)\le 2/\binom nl$. In contrast, $\Lambda(P)$
+is bounded below independently of $n$. A face of dimension $m$
+contains at most $(m+1)^l$ points of the level, so its indicator
+times $\inf_{m\ge0}\lambda^m/(m+1)^l>0$ is feasible.
+Here $l$ can have order $1/\ln\lambda$ as $\lambda\downarrow1$,
+the order of $A=1/(\lambda-1)$ in Theorem~\ref{thm:finite}.
+This example concerns arbitrary finite laws.
+
+\section{Fixed sources and independent blocks}
+
+Let $P_n$ be the length-$n$ marginal of a fully supported law $P$
+on one-sided sequences. We allow the block comparison condition
+of \cite[Sections~1 and~9]{Weighted}, without stationarity of $P$.
+For each $m$ put
+\begin{equation}\label{eq:comparison}
+ e_m=\limsup_{k\to\infty}\frac1{km}
+      \max_{x\in\A^{km}}
+        \left|\log\frac{P_{km}(x)}{P_m^{\otimes k}(x)}\right|,
+          \qquad  e_m\longrightarrow0\quad(m\to\infty).
+\end{equation}
+A quasi-Bernoulli law of constant $C\ge1$ satisfies
+$C^{-1}P_m\otimes P_n\le P_{m+n}\le C P_m\otimes P_n$
+for all $m,n$. For this class $e_m\le(\log C)/m$.
+
+\begin{thm}\label{thm:rate}
+Under \eqref{eq:comparison} the limit
+$\chi(P)=\lim_{n\to\infty}-n^{-1}\log M(P_n)$ exists and
+\begin{equation}\label{eq:rate}
+ \left|-\frac1m\log\Lambda(P_m)-\chi(P)\right|
+                 \le e_m\qquad(m\ge1).
+\end{equation}
+In particular for quasi-Bernoulli $P$, $M(P_n)\le C2^{-n\chi(P)}$,
+and for $\beta>0$ we have
+$M(P_n)\ge c C^{-1}n^{-A}s_n^{-1}2^{-n\chi(P)}$.
+For $\beta=0$ the lower bound holds with $c n^{-A}s_n^{-1}$
+replaced by one.
+\end{thm}
+\begin{proof}
+Write $n=km+j$ with $0\le j<m$. At fixed $m$ with finite $e_m$,
+comparison at length $(k+1)m$ and then marginalization show that
+$P_n$ and $P_m^{\otimes k}\otimes P_j$ agree up to factors
+$2^{\pm(e_m+o_m(1))n}$ as $n\to\infty$. The same is true of their
+program values by positivity. By Theorem~\ref{thm:finite} the
+second value is $\Lambda(P_m)^k\Lambda(P_j)$, with empty block
+value one. Hence all limit points of $-n^{-1}\log\Lambda(P_n)$
+lie within $e_m$ of $-m^{-1}\log\Lambda(P_m)$, and these
+quantities are bounded for large $n$ by fixing one such $m$.
+Let $m\to\infty$ and use the rounding estimate.
+\end{proof}
+
+\paragraph{Products and thresholds.}
+For a product of one-coordinate laws one only has to solve
+the one-coordinate program for each factor. For a law $p$
+it is
+\[
+      \max\Big\{\sum_{s\in D}p(s)u(s):
+          0\le u\le1,\quad \sum_{s\in D}q(s)u(s)\le a\Big\}.
+\]
+Use all zero-cost letters and then the positive-cost letters
+in decreasing order of $p(s)/q(s)$, filling the last one
+fractionally if necessary. This is optimal by exchanging
+equal amounts of cost. For $p=q$ the answer is $\min(a,q(D))$.
+In particular a threshold atom cannot simply be removed before
+rounding. For $q=(3/4,1/4)$ the exponent for its own product
+source changes from $-\log(3/4)$ at $a=3/4$ to $2$ just below
+it. More generally $\chi(P)$ as a function of $\gamma=-\log a$
+is nondecreasing, and is $1$-Lipschitz on each interval where
+$D$ is constant. Indeed increasing $\gamma$ by $u\ge0$ there
+preserves feasibility after multiplying the test by $2^{-nu}$.
+
+Among all $p\ge\delta q$, $0<\delta\le1$, the largest value
+of the one-coordinate program is
+$1-\delta+\delta\min(a,q(D))$. For the upper bound split off
+$\delta q$. To attain it choose one letter of $D$ on which
+the test equals one, fill the remaining budget up to
+$\min(a,q(D))$ and put the residual probability $1-\delta$
+on that letter. By Theorem~\ref{thm:finite} this gives the
+optimal exponent for independent inputs, including products
+whose one-coordinate laws may vary.
+
+\paragraph{Arbitrary dependence.}
+Let $\mathcal P_n$ be a family of input laws closed under
+independent concatenation, meaning
+$\mathcal P_m\otimes\mathcal P_n\subseteq\mathcal P_{m+n}$.
+Assume that each family contains a fully supported law.
+Then the largest universal exponent for the tests, with no
+prefactor, is
+\begin{equation}\label{eq:family}
+ \inf_{n,P\in\mathcal P_n}\frac{-\log M(P)}{n}
+       =\inf_{n,P\in\mathcal P_n}\frac{-\log\Lambda(P)}{n}.
+\end{equation}
+Indeed apply Theorem~\ref{thm:finite} to arbitrarily many
+copies of any one law. The same argument permits any
+subexponential prefactor. The families with all single-site
+conditional laws bounded below by $\delta q$, as in
+\cite[Section~3]{Reveal}, satisfy the concatenation hypothesis.
+
+For binary uniform $q$ and $a\ge1/2$, one can enumerate the
+possible input laws needed on the right of \eqref{eq:family}
+at each length under this conditional lower bound. For
+$0<\delta<1$ put $\rho=\delta/(2-\delta)$. The feasible
+probability vectors are given by $P(y)\ge\rho P(x)$ on every
+oriented edge of the cube. A maximum of the convex function
+$\Lambda(P)$ is attained at a vertex of this polytope.
+Every vertex has the form
+\[
+ P(x)\ \propto\ \rho^{g(x)}, \qquad
+ g(x)\in\mathbb Z,\quad |g(x)-g(y)|=1
+                    \quad\text{on all edges}.
+\]
+Indeed the graph of edges where a ratio is tight must be
+connected. Otherwise scale its components separately, preserving
+total mass, by sufficiently small perturbations of both signs.
+Along a spanning tree the tight ratios give integer heights,
+unique up to translation. The inequalities on all other edges
+give height differences at most one, and bipartiteness makes
+each such difference odd. Conversely a connected graph of
+tight ratios fixes all probabilities after normalization.
+This reduces each finite optimization to finitely many linear
+programs. Estimate~\eqref{eq:rate} concerns a prescribed source
+and does not assert a convergence rate in~\eqref{eq:family}.
+
+\section{An entropy formula}
+
+Write $\star$ for an erasure. A report $Z$ of $X\in D^n$
+is a random vector in $(D\cup\{\star\})^n$ with
+$Z_i=X_i$ or $Z_i=\star$. Erasures are allowed only where
+$q(X_i)>0$. A report determines a face, with erasures at its
+free coordinates. Define its cost by
+\[
+   c_n(X,Z)=\sum_{i:Z_i=\star}\log\frac{a}{q(X_i)}
+               =-\log w_Z(X).
+\]
+For a law $Q$ on $D^n$ define
+\begin{align*}
+ R_n(Q)&=\min_{Z\mid X}\big\{\MI(X;Z)+\E c_n(X,Z)\big\},\\
+ B_n(Q)&=\HH(Q)-R_n(Q)
+        =\max_{Z\mid X}\big\{\HH(X\mid Z)-\E c_n(X,Z)\big\},
+\end{align*}
+with $X\sim Q$ and the extrema over all allowed channels.
+Fully revealing $X$ shows that $B_n(Q)\ge0$.
+
+\begin{prop}\label{prop:dual}
+For every fully supported block law $P_n$,
+\begin{equation}\label{eq:dual}
+       -\log\Lambda(P_n)
+         =\min_{Q\ {\rm on}\ D^n}\{\KL(Q\Vert P_n)+B_n(Q)\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+For each feasible $u$ the inequality
+$\sum_x w_z(x)u(x)\le1$ gives, by the log-sum inequality
+conditional on the report,
+\[
+           \E_Q\log u(X)\le \E c_n(X,Z)-\HH(X\mid Z).
+\]
+Thus $\E_Q\log u(X)\le-B_n(Q)$. The elementary formula
+\[
+ \log\sum_xP_n(x)u(x)
+    =\sup_Q\{\E_Q\log u(X)-\KL(Q\Vert P_n)\}
+\]
+follows by comparison with the law proportional to $P_nu$
+when the sum is positive. This gives one direction.
+
+For an optimizing $u$, take optimal nonnegative dual weights
+$t_z$ on the faces. Finite linear programming duality gives
+$\sum_z t_z=\Lambda(P_n)$ and
+$\sum_z t_z w_z(x)\ge P_n(x)$ on $D^n$. Complementary
+slackness shows that
+\[
+          \frac{u(x)t_z w_z(x)}{\Lambda(P_n)}
+\]
+is a joint law with marginals $Q(x)=P_n(x)u(x)/\Lambda(P_n)$
+and $t_z/\Lambda(P_n)$. For each report of positive mass the
+conditional law is exactly $u(x)w_z(x)$. Both inequalities
+are therefore equalities, proving \eqref{eq:dual}.
+\end{proof}
+
+\begin{thm}\label{thm:stationary}
+Let $P$ be as in Theorem~\ref{thm:rate}. For a stationary
+process law $Q$ on $D^{\mathbb Z}$ write
+$h(Q\Vert P)=\lim_n n^{-1}\KL(Q_n\Vert P_n)$. Then
+\begin{equation}\label{eq:variational}
+ \chi(P)=\min_{Q\ {\rm stationary}}\left[
+ h(Q\Vert P)+
+ \max_{\substack{(X,Z)\ {\rm stationary}\\ X\sim Q}}
+ \left\{h(X\mid Z)-\E c_1(X_0,Z_0)\right\}\right] ,
+\end{equation}
+where the reports obey the same coordinate restrictions,
+and $h(X\mid Z)=\lim_n n^{-1}\HH(X_{[n]}\mid Z_{[n]})$.
+One can choose an ergodic minimizing $Q$ and, for this $Q$,
+an ergodic maximizing joint law.
+\end{thm}
+
+\begin{proof}
+For any block law $Q_n$ set
+$L_n(Q_n)=\E_{Q_n}[-\log P_n(X_{[n]})]$.
+For stationary $Q$ the normalized cross entropies $L_n(Q_n)/n$
+converge uniformly to a continuous affine function $L(Q)$.
+Indeed the block comparison of Theorem~\ref{thm:rate} bounds
+their distance to $L_m(Q_m)/m$ by $e_m+o_m(1)$ uniformly.
+Subtracting the entropy rate gives existence of $h(Q\Vert P)$. The quantity $R_n$ is subadditive on
+concatenated blocks of any joint law, with equality on independent
+blocks. In fact one can apply the two optimizing channels
+independently given the input blocks. The output entropy is
+subadditive and the output entropy conditional on the inputs
+is additive. For independent inputs, the reverse inequality
+follows from
+\[
+ \HH(X,Y\mid Z,W)\le\HH(X\mid Z)+\HH(Y\mid W)
+\]
+applied to any joint report $(Z,W)$ of the two blocks.
+Thus $R_n(Q_n)/n$ and $B_n(Q_n)/n$ have limits for stationary $Q$.
+
+We first identify $\lim_n B_n(Q_n)/n$ with the inner maximum
+in \eqref{eq:variational}. The inequality bounding each stationary
+joint law from above follows at every length. For the converse,
+fix $n$, split the input on $\mathbb Z$ into blocks of length $n$
+and apply an optimal $R_n$ channel independently on the blocks.
+Randomize the origin of the split uniformly modulo $n$,
+independently of $X$. The joint law is stationary. On an interval
+of length $N$ we may include the origin of the split in the
+report and extend both vectors to the intersecting complete
+blocks. Since the origin is independent of the input, the
+mutual information on the interval is at most
+$(N/n+2)\MI(X_{[n]};Z_{[n]})_{\rm block}$, by the same entropy
+argument as above. The expected cost per coordinate is the
+one-block expected cost divided by $n$. Letting $N\to\infty$
+gives a value at least $h(Q)-R_n(Q_n)/n$. Finally
+$h(X\mid Z)$ is upper semicontinuous on stationary joint laws,
+being the infimum over lengths of the normalized conditional
+entropies by subadditivity. Compactness and then $n\to\infty$
+give the claimed maximum.
+
+For a general law $Q_n$ on $D^n$ set
+\[
+ J_n(Q_n)=\KL(Q_n\Vert P_n)+B_n(Q_n)
+         =L_n(Q_n)-R_n(Q_n).
+\]
+This function is continuous and convex. Indeed for each fixed
+channel mutual information is concave in the input law, and
+the minimum in $R_n$ is over a fixed compact set of channels.
+For stationary $Q$ we have
+\[
+ J(Q)=\lim_n J_n(Q_n)/n
+     =L(Q)-\inf_n R_n(Q_n)/n
+\]
+by subadditivity of $R_n$.
+Consequently $J$ is lower semicontinuous. Equations
+\eqref{eq:rate} and \eqref{eq:dual} imply $J(Q)\ge\chi(P)$.
+
+Conversely take an optimizer $Q_n^*$ in \eqref{eq:dual},
+concatenate independent blocks of this law on $\mathbb Z$ to
+obtain $\nu$, and let $\bar\nu$ be its uniform phase average.
+Concavity and additivity of $R$ on independent blocks yield
+$\lim_{N\to\infty} R_N(\bar\nu_N)/N\ge R_n(Q_n^*)/n$ by
+counting the complete blocks in each phase. Moreover
+\[
+             |L(\bar\nu)-L_n(Q_n^*)/n|\le e_n .
+\]
+To see this compare the expected cross entropy per coordinate
+under $\nu$ at lengths $knj$ using blocks of lengths $n$ and
+$j$ coprime to $n$. The $j$-block starts visit all $n$ phases
+equally often. Letting $k\to\infty$ gives
+$|L_j(\bar\nu_j)/j-L_n(Q_n^*)/n|\le e_n+e_j$.
+Now let $j\to\infty$ through such lengths. Thus
+$J(\bar\nu)\le -n^{-1}\log\Lambda(P_n)+e_n$.
+Letting $n\to\infty$ proves the minimum formula by compactness.
+
+Finally $J$ is affine on stationary laws. For a finite mixture
+$\sum_i p_i Q^i_n$ the corresponding $R_n$ lies between
+$\sum_i p_i R_n(Q^i_n)$ and that sum plus $\HH(p)$.
+The lower bound is concavity. For the upper bound sample the
+mixture index conditionally on the input and use the corresponding
+channel, bounding mutual information by including the index.
+Divide by $n$ and take limits. Thus the minimizing laws form a
+compact face of the stationary laws and admit an extreme point,
+which is ergodic. For this ergodic $Q$ its stationary extensions
+also form a face, since any stationary decomposition of an
+ergodic marginal is trivial by invariance of its density ratios.
+Entropy rates are affine by the same bounded
+mixture error, so the inner maximizers form a compact face there
+as well. In both cases an extreme point may be obtained by
+successively maximizing the probabilities of a countable
+enumeration of the cylinders. An extreme stationary law is
+ergodic since an invariant event of intermediate probability
+would give a nontrivial decomposition.
+\end{proof}
+
+
+\section{The first-order coefficient at a weak constraint}
+
+Fix a stationary, fully supported quasi-Bernoulli source $P$.
+Write $a=2^{-\gamma}$ and $\chi_\gamma(P)$ for the corresponding
+rate, and assume $\max_s q(s)<1$ so that $D=\A$ for all small
+$\gamma\ge0$. For a report $z$ write $q_z$ for the law obtained
+by keeping its displayed letters and filling all stars
+independently with law $q$.
+
+Call a stationary joint law of $X,Z$ an independent filling of
+$P$ if $X\sim P$ and for every finite interval the conditional
+input law given the report on that interval is $q_z$. Equivalently,
+one first generates the entire report and then fills the stars
+independently with law $q$. Indeed the latter construction and
+the interval specification have the same finite joint laws.
+
+\begin{thm}\label{thm:slope}
+Let $\rho$ be the largest possible $\Prb(Z_0=\star)$ among
+stationary independent fillings of $P$. Then
+\[
+              \lim_{\gamma\downarrow0}
+                  \frac{\chi_\gamma(P)}{\gamma}=\rho .
+\]
+Moreover if $\rho_n$ is the maximum expected number of stars
+in a length-$n$ representation $P_n=\sum_z p_z q_z$ with
+probability weights $p_z$, then
+$\rho=\lim_n\rho_n/n=\inf_n\rho_n/n$.
+\end{thm}
+\begin{proof}
+The finite maxima are subadditive by restriction, and each
+$\rho_n/n$ bounds $\rho$ from above. Conversely concatenate
+independent optimizing joint blocks and choose a uniform phase.
+Any limit point as $n\to\infty$ is a stationary independent
+filling of $P$. The filling identities are closed, and a fixed
+window of length $m$ crosses a block boundary with probability
+at most $(m-1)/n$ for $n\ge m$. This proves the finite formula.
+
+Since $P$ is ergodic, one may choose a maximizing stationary
+filling with ergodic report law. Indeed $P$ is ergodic by the
+lower product bound across arbitrarily long gaps and approximation
+of invariant sets by cylinder sets. The map taking a stationary
+report law to its filled law is continuous and affine, so the
+preimage of $P$ is a compact face. Maximize the star probability
+and take an extreme point as in Theorem~\ref{thm:stationary}.
+
+For this report write
+$K_m=\sum_{i=1}^m\mathbf1_{\{Z_i=\star\}}$. By the ergodic
+theorem $K_m/m\to\rho$ almost surely. Each feasible test has
+conditional expectation at most $2^{-\gamma K_m}$, hence
+$\Lambda(P_m)\le\E 2^{-\gamma K_m}$. With $m=\lfloor L/\gamma\rfloor$
+for fixed $L>0$, the right side tends to $2^{-L\rho}$.
+Equation~\eqref{eq:rate} gives
+$\liminf_{\gamma\downarrow0}\chi_\gamma(P)/\gamma
+\ge\rho-(\log C)/L$. Let $L\to\infty$.
+
+For the reverse inequality take $Q=P$ in
+\eqref{eq:variational}. The resulting upper bound is
+\[
+ \max_{\substack{J\ {\rm stationary}\\X\sim P}}
+    \big\{\gamma\Prb_J(Z_0=\star)-d(J)\big\},\qquad
+ d(J)=\sup_m\frac1m\E_J\KL\big(
+    \mathcal L(X_{[m]}\mid Z_{[m]})\Vert q_{Z_{[m]}}\big),
+\]
+on the compact space of allowed joint laws. Indeed expanding
+the divergence and using subadditivity of conditional entropy
+gives this expression. The nonnegative function $d$ is lower
+semicontinuous and vanishes exactly on independent fillings.
+Every maximizer has $d(J)\le\gamma$ by comparison with the
+fully revealed report. Any limit point as $\gamma\downarrow0$
+therefore has star probability at most $\rho$, proving the result.
+\end{proof}
+
+\begin{cor}\label{cor:gibbs}
+Suppose, in addition, that for some constant $c_0>0$,
+$P_n$ dominates $c_0$ times the normalized law with weights
+\[
+ \exp\left(\sum_{i=1}^n
+      \phi(x_i\cdots x_n b^\infty)\right)
+\]
+for a fixed letter $b$ and a bounded potential $\phi$ with
+$\sum_{m\ge1}\operatorname{var}_m\phi<\infty$. Here the variation
+is the oscillation bound on pairs with the first $m$ letters
+equal. Then $\rho>0$.
+\end{cor}
+\begin{proof}
+Let $\phi_k$ evaluate $\phi$ on the first $2^k$ letters followed
+by $b^\infty$. Put $\psi_0=\phi_0$, $\psi_k=\phi_k-\phi_{k-1}$
+for $k\ge1$ and $\omega_k=\sup\psi_k-\inf\psi_k$. Then
+$W=\sum_k 2^k\omega_k<\infty$, since
+$\omega_k\le2\operatorname{var}_{2^{k-1}}\phi$ for $k\ge1$
+and variations are nonincreasing. For words of length $n$ the
+telescoping expansion stops when $2^k\ge n$.
+
+At each position and level divide the exponential factor by
+its minimum and write it as $1+v$ with $0\le v\le e^{\omega_k}-1$.
+Expand the product by selecting either term of each factor.
+This gives a mixture in which, conditionally on the word,
+the selections are independent, with probability at least
+$e^{-\omega_k}$ of selecting the constant term. A given site
+is covered by the domains of at most $2^k$ factors of level $k$.
+Thus it avoids every selected nonconstant term with probability
+at least $e^{-W}$. Given the selections and all covered letters,
+the uncovered letters are independent uniform. Split off
+$\delta q$ from each such law, where
+$\delta=1/(|\A|\max_s q(s))$, and reveal the residual letters.
+Use this representation with weight $c_0$ in $P_n$, fully
+revealing the remaining component. This gives
+$\rho_n/n\ge c_0\delta e^{-W}$, as required.
+\end{proof}
+
+\section{The symmetric binary Markov chain}
+
+Let the letters be $-1,1$, let $q$ be uniform, and let $P$
+be the stationary symmetric Markov chain with
+$\E X_iX_{i+1}=\lambda$, $|\lambda|=u<1$. Thus
+$\Prb(X_{i+1}=X_i\mid X_i)=(1+\lambda)/2$.
+This source is quasi-Bernoulli. For $a\in[1/2,1]$ let $R(a,u)$
+be the positive root of
+\[
+                       R^2=(1-u)aR+u .
+\]
+
+\begin{thm}\label{thm:markov}
+For $a=2^{-\gamma}$ and $0\le\gamma\le1$,
+\[
+   0\le \chi_\gamma(P)+\log R(a,u)
+                 \le C_0 u(1-u)\gamma^{3/2}
+\]
+with an absolute constant $C_0$. In particular
+\[
+          \chi_\gamma(P)=
+           \frac{1-u}{1+u}\gamma+O\big(u(1-u)\gamma^{3/2}\big).
+\]
+The independent filling density in Theorem~\ref{thm:slope} is
+$(1-u)/(1+u)$.
+\end{thm}
+\begin{proof}
+Changing the sign on alternate coordinates preserves all face
+constraints and changes the sign of the correlation. Work with
+$\lambda=-u$. Generate a word from left to right by taking
+independent tiles. Each tile is a star with probability $1-u$,
+or the ordered pair $(+1,-1)$ with probability $u$. Fill the
+stars with independent fair signs. At the beginning of a tile
+the probability of a plus is $(1+u)/2$. After a minus the next
+tile is fresh. Given a plus and the preceding history, the plus
+must begin a tile, and the probability of a star there is
+$(1-u)/(1+u)$. Thus the probability of a plus following a plus
+is $(1-u)/2$. This gives precisely the desired transitions.
+The initial distribution differs from the stationary one by
+ratios bounded above and below by positive constants for each
+fixed $u$, which does not affect the exponent.
+
+For the first $n$ letters of this construction let $K_n$ count
+the stars. Then $\E a^{K_n}$ satisfies the recursion
+$z_n=(1-u)a z_{n-1}+u z_{n-2}$ for $n\ge2$, with $z_0=1$
+and $z_1=(1-u)a+u$. Every feasible function has expectation
+at most $z_n$ under the constructed law. Comparing with a
+constant times $R(a,u)^n$ gives $\chi_\gamma(P)\ge-\log R(a,u)$.
+
+For the reverse estimate we use matrix products. On
+$\mathbb R^h$, $h\ge2$, let $A_+$ have ones on the first
+superdiagonal and zeros elsewhere, and put $A_-=A_+^{\mathsf T}$.
+Then
+\[
+ K=(A_++A_-)/2,\qquad D_0=A_+A_-=\operatorname{diag}(1,\ldots,1,0).
+\]
+The Euclidean operator norm of $K$ is $a_h=\cos(\pi/(h+1))$.
+A positive unit eigenvector for $a_h$ is
+$v^{(h)}_j=(2/(h+1))^{1/2}\sin(\pi j/(h+1))$.
+These assertions follow from the sine addition formula using
+the $h$ frequencies $1,\ldots,h$.
+
+For a nonnegative unit vector $v$ and $0<b\le1$ with $b a_h\le a$,
+the function
+\[
+                b^n v^{\mathsf T} A_{x_1}\cdots A_{x_n} v
+\]
+is feasible. Indeed averaging on a face replaces its free factors
+by $K$, and each of the others has norm one. Let $z>0$. Sum
+the expectations of these functions, multiplied by $z^n$, over
+all $n\ge0$, keeping only realizations ending at a tile boundary.
+Grouping by the number of tiles gives
+\[
+   \sum_{j\ge0} v^{\mathsf T}T^j v,\qquad
+             T=z b(1-u)K+z^2 b^2uD_0 .
+\]
+This diverges whenever $v^{\mathsf T}Tv\ge1$, since the even
+terms dominate $(v^{\mathsf T}Tv)^{2j}$ by the spectral theorem
+and convexity. Consequently
+\begin{equation}\label{eq:rayleigh}
+ 2^{-\chi_\gamma(P)}\ge r_0,\qquad
+ r_0^2=b(1-u)(v^{\mathsf T}Kv)r_0+b^2u(v^{\mathsf T}D_0v)
+\end{equation}
+where $r_0$ is the largest nonnegative root. For $r_0=0$ the
+bound is immediate. Otherwise set $z=1/r_0$. Divergence for
+the boundary terms implies divergence for the full sequence
+of program values at $z$, so Theorem~\ref{thm:rate} gives
+\eqref{eq:rayleigh}.
+
+For small $\gamma>0$ choose $h$ with $a_h\le a<a_{h+1}$.
+Then $h\asymp\gamma^{-1/2}$ and $a_{h+1}-a_{h-1}=O(h^{-3})$.
+First take dimension $h$, $b=1$ and $v=v^{(h-1)}$ padded by
+a final zero. This gives $r_0=R(a_{h-1},u)$ and an error in
+the root of at most $O((1-u)h^{-3})$. Next take dimension
+$h+1$, $v=v^{(h+1)}$ and $b=a/a_{h+1}$. The coefficient of
+$r_0$ in \eqref{eq:rayleigh} is now exactly $(1-u)a$, and the
+constant term differs from $u$ by $O(u h^{-3})$, since
+$1-b=O(h^{-3})$ and the last squared coordinate is $O(h^{-3})$.
+For these parameters the roots and the discriminants stay
+uniformly away from zero, giving a logarithmic error of
+$O(\min(u,1-u)h^{-3})=O(u(1-u)\gamma^{3/2})$.
+
+For $\gamma$ bounded away from zero, the constant test $a^n$
+and a most probable singleton give
+$\chi_\gamma(P)\le\min(\gamma,1-\log(1+u))$.
+The first bound differs from $-\log R$ by $O(u)$ and the
+second by $O(1-u)$, by smoothness on the compact parameter
+rectangle. Finally $-\log R(2^{-\gamma},u)$ has first derivative
+$(1-u)/(1+u)$ at $\gamma=0$. Its second derivative in $\gamma$
+is $O(u(1-u))$ by smoothness and vanishing at $u=0,1$.
+This proves the estimates.
+\end{proof}
+
+The density also admits a direct check. In a stationary tiling
+the proportion of stars is $(1-u)/(1+u)$ by the mean tile
+length. A stationary version is obtained by averaging translations
+of the one-sided construction and passing to a limit.
+Conversely the variance of $\sum_{i=1}^n X_i$ dominates the
+expected number of stars by conditioning on the report. Its
+ratio to $n$ tends to $1+2\sum_{j\ge1}(-u)^j=(1-u)/(1+u)$.
+For positive correlation use the alternating sum instead.
+\begin{thebibliography}{9}
+\bibitem{Reveal}
+AxelHu, with Codex.
+\emph{Exact overlaps for quasi-Bernoulli sources}.
+Preprint \#249, revision 2, December 2026.
+\bibitem{Weighted}
+AxelHu, with Codex.
+\emph{Low-order dimensions, stationary laws and exact overlaps}.
+Preprint \#247, revision 3, December 2026.
+\end{thebibliography}
+\end{document}
