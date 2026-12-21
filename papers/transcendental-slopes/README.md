@@ -18,6 +18,8 @@ The single module `TranscendentalSlopes` works with the actual similarities on t
 
 The statements hold for all natural $k$, including the paper's range $k\ge1$. These are the two finite injectivity results behind the entropy lower bounds. The smaller denominator in the upper bound, the Markov and entropy arguments, and the approximation and continuity theorems remain paper proofs.
 
+[Joint exact map entropy and moving invariant projections](README-joint-projections.md) treats simultaneous approximation for several systems and an invariant subspace varying with the source.
+
 ## Verification
 
 The [finite calculation](../../tools/check_transcendental_slopes.py) composes the actual similarities using rational arithmetic. It checks 77,382 words in two finite tests, one with a composite value of $p$. In the mixed case it compares the values within each class determined by the positions of the reversals and the labels. See the [reference output](digits_expected.txt).
