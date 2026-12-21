@@ -7,6 +7,21 @@ For independent planar source and pin laws the paper proves absolute continuity 
 
 The proof first shows that a large band forces lower bounds on both spatial mass profiles. A positive trace expansion controls the number of exceptional unit frequency intervals in each pin square. The final angular estimate allows those exceptional lists to vary with the square.
 
+## Larger simultaneous decreases
+
+[Supplement](bias.pdf) · [Source](bias.tex) · [Trace orders](bias/exponents.py) · [Single frequency list](bias/check.py)
+
+The supplement improves the symmetric threshold to $5/4-1/40000000$. With the notation above, set $\ell_b=1+\tfrac13\log_2(b/m)$. The new simultaneous decrease $wm/(5000000\ell_b)$ works throughout the open segment. The proof changes the trace order at each scale and sums unit-interval suprema by Fourier reproduction. A separate argument for $0<w\le 10^{-4}$ uses just one list of exceptional intervals for the entire pin patch.
+
+Combining the new estimate with [Preprint 279](../circle-lists/paper.pdf) permits $m/500000000$ everywhere. For $0<w\le 7/500$, Preprint 279 already gives the sharp strict cutoff $w/2$ for a simultaneous decrease. The new argument with one list gives a weaker bound there.
+
+These improvements are proved on paper. The two Python scripts check rational inequalities and sample schedules. The Lean verification below applies to the main paper. From this directory run
+
+```sh
+python3 -B bias/exponents.py
+python3 -B bias/check.py
+```
+
 ## Verification
 
 The 52-module library PlanarPins checks selected implications of the proof in Lean 4.29.0. It imports IrregularPins. The statement file identifies the main declarations and the audit visits every declaration from the library.
@@ -27,4 +42,4 @@ lake env leanchecker -v PlanarPins
 lake env leanchecker -v --fresh PlanarPins
 ```
 
-Run pdfLaTeX three times in the paper directory to resolve cross-references.
+Run pdfLaTeX three times on each source in the paper directory to resolve cross-references.
