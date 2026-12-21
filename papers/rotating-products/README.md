@@ -16,7 +16,19 @@ $$
 - $J$ charges the original spelling by relative entropy rate against the reference law. The latter is positive on every word and obeys the uniform block condition in Section 1. It can be nonstationary.
 - At zero the formula gives Hausdorff, packing and both box dimensions. The proof realizes near-optimal values with independent word systems. The score need not be the dimension of an individual dependent trial law.
 
+## Tests using the translations
+
+Sections 8 and 9 give a second formula. On the original alphabet let $M_{k,n}$ be the largest probability that the translation of the length-$n$ product lies in an affine $k$-flat. Use the same spelling cost, and replace the inner quantity by
+$$
+\liminf_n \min_{0\le k\le d}\left(k-\frac{\log M_{k,n}}{n\chi}\right).
+$$
+The limsup gives the same optimized value. One may also use the least Rényi entropy of the translation modulo a real $k$-plane in place of $-\log M_{k,n}$. For inner orders $\alpha_n\ge1$, the sharp universal condition for the limsup formula is $n(\alpha_n-1)\to\infty$. The liminf only requires this along a subsequence. In dimensions at most three every such sequence works. In dimension four a rational system already gives a counterexample for Shannon entropy.
+
+Section 10 applies the connected irreducible case to the examples of [Preprint 260](../holomorphic-spectra/README.md). The endpoint of the strict interval and both one-sided slopes have the stated errors of order $1/k$ in every dimension.
+
 ## Verification
+
+The translation formula, the change of inner order, the four-dimensional example and the endpoint application in Sections 8–10 are proved in the paper. The Lean coverage below concerns the proof of the graph formula.
 
 The [statement file](Statement.lean) and [audit](Audit.lean) cover the following exact steps. They use Lean and
 mathlib 4.29.0. The ergodic, geometric and arithmetic parts of the

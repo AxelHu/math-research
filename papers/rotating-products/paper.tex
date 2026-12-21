@@ -50,6 +50,13 @@ rates of exact products on invariant quotients, with a spelling
 cost for positive orders. If the rotation group is connected one
 can work directly on the original full shift.
 
+A second formula uses the largest probability that a finite
+translation lies in an affine flat. It works on the original
+alphabet even for disconnected groups. For projected
+R\'enyi entropies we determine exactly how close the inner
+orders can be to one in a universal formula. The smallest
+dimension in which Shannon entropy can fail is four.
+
 The proof constructs independent word laws from arbitrary ergodic
 laws on the graph. A common choice of auxiliary words preserves
 the linear products in several representations. For the translations
@@ -161,6 +168,12 @@ of equality between the quotient score and the dimension of that
 particular dependent projection. The distinction between optimizing
 over ergodic laws and over all stationary laws matters already
 on the line \cite{LO} and for plane similarities \cite{LS}.
+
+For an alternative that uses neither rotations nor graph states
+in the inner test, see Theorem~\ref{thm:flat}. Theorem~\ref{thm:transition}
+shows why the choice of inner entropy matters.
+Corollary~\ref{cor:dense-rates} extends the critical interval
+and slope estimates of \cite[Theorem~9.1]{LS} to all dimensions.
 
 Our geometric input is the Bernoulli theorem
 \cite[Theorem~1.1]{SD}, also \cite[Theorem~1.2]{EO}.
@@ -1671,7 +1684,657 @@ Thus the Hausdorff dimension has that value as well, and the
 packing dimension follows by the two bounds.
 \end{proof}
 
-\clearpage
+\section{A formula on the original alphabet using only translations}
+\label{sec:flat}
+
+The component graph can be removed from the statement, even for
+disconnected rotation groups. The price is a change of entropy
+in the inner test. At word length $n$ the observation needs only the translation.
+For a stationary
+ergodic law $\nu$ on the original two-sided letter shift write
+$\chi=\E_\nu T_{W_1}$ and $J(\nu)=\lim_n n^{-1}
+\KL(\law_\nu W_n\Vert p|_n)$. Let
+\[
+ M_{k,n}(\nu)=\max_{\dim A=k}\nu\{B_{W_n}\in A\},
+                         \qquad 0\le k\le d ,
+\]
+where $A$ ranges over affine flats in $E$. This uses exact
+incidence. At each length one need only take affine spans of
+subsets of the finite support of dimension at most $k$, extending
+them to $k$-flats.
+
+\begin{thm}\label{thm:flat}
+Under the hypotheses of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:flat}
+ D_q(\mu)=\sup_{\nu\ {\rm ergodic}}
+ \left\{\liminf_{n\to\infty}\min_{0\le k\le d}
+       \left(k-\frac{\log M_{k,n}(\nu)}{n\chi}\right)
+                  -c\,\frac{J(\nu)}{\chi}\right\}.
+\end{equation}
+The $\liminf$ may be replaced by $\limsup$. More generally the
+same assertions hold upon replacing $-\log M_{k,n}(\nu)$ by
+\[
+ \inf_{\dim V=k}
+     H_{\alpha_n}\big(\law_\nu \pi_V B_{W_n}\big)
+\]
+for any $\alpha_n>1$ with $n(\alpha_n-1)\to\infty$, allowing
+$\alpha_n=\infty$, where $H_\infty(P)=-\log\max_xP(x)$.
+As in Section~\ref{sec:grid}, $\pi_V$ is the projection onto
+$V^\perp$. For $1<\alpha<\infty$ use the same formula for
+$H_\alpha$ as in Section~\ref{sec:main}. All linear subspaces
+$V$ are allowed. In each formula one may
+restrict the supremum to uniform phase averages of independent
+fixed-length words of one letter-count vector.
+\end{thm}
+
+\begin{proof}
+First lift any ergodic letter law $\nu$ to an ergodic graph law
+$\sigma$. Indeed the uniform initial state gives an invariant
+lift and its ergodic components have projection $\nu$ almost
+surely. Fix $V\in\cV$ of dimension $k$. Write $e$ for the initial
+state. Each atom of $g_{Z_n}^V$ at fixed $e$ puts $B_{W_n}$ in
+an affine translate of $O_e^{-1}V$, by evaluating at the origin.
+In particular
+\[
+        -\log M_{k,n}(\nu)\le
+             \HH_\sigma(g_{Z_n}^V)+\log|K/H|.
+\]
+For the general assertion take a state $e$ of positive probability
+whose conditional map entropy is no greater than the unconditional
+entropy. Such a state may depend on $n$. Write $\beta$ for the
+smallest positive initial state probability. Conditional on that
+state, $\pi_{O_e^{-1}V}B_{W_n}$ is a function of $g_{Z_n}^V$.
+The unconditional mass function dominates $\beta$ times the
+conditional one. Thus for $\alpha>1$,
+\[
+ \inf_{\dim U=k} H_{\alpha}(\law_\nu\pi_U B_{W_n})
+ \le \HH_\sigma(g_{Z_n}^V)+
+                         \frac{\alpha}{\alpha-1}\log(1/\beta).
+\]
+We used $H_\alpha\le\HH$ on the conditional law, with the usual
+interpretation at infinity. Divide by $n\chi$ and take the upper
+limit before taking the infimum over invariant $V$.
+Theorem~\ref{thm:main} bounds the proposed suprema from above.
+
+For the converse fix a large grid level $t$ and stop at the first
+loss at least $t$. For each letter-count vector $a$ and each grid
+cell $z$ let $P_{a,z}$ be the reference mass of stopped words
+of that type with $[B_w]_t=z$. Among the positive masses group
+by $a$ and $\ell=\lfloor-\log P_{a,z}\rfloor$. There are
+polynomially many groups in $t+2$: lengths are $O(t)$ and
+$a_n=O(n)$ uniformly, so even the smallest positive mass is
+at least $2^{-O(t)}$. The translation cell entropy differs by
+$O(1)$ from the entropy of $[Y]_t$, since each of the two indices determines
+the other up to boundedly many possibilities. Splitting its masses over
+types can only increase the sum of their $q$-th powers, also
+at $q=0$ when only positive entries are counted. Some group
+of $N$ cells therefore satisfies
+\begin{equation}\label{eq:flat-group}
+ (1+c)\log N-c\ell
+          \ge H_q(\law[Y]_t)-O_q(\log(t+2)).
+\end{equation}
+
+Draw a cell uniformly from this group and then a spelling by
+the reference conditional probabilities for this cell and type.
+The resulting word law $Q$ has fixed length $m\asymp t$, common
+loss $T=t+O(1)$, and
+\[
+                    \KL(Q\Vert p|_m)\le\ell+1-\log N .
+\]
+Concatenate independent such words with uniform phase. The
+resulting original letter law $\nu$ is ergodic, $m\chi=T$ and
+$mJ(\nu)=\KL(Q\Vert p|_m)+o(m)$ by \eqref{eq:phase} and the
+entropy rate of independent words.
+
+The point law of the independent words starting at a boundary
+obeys a uniform ball bound of exponent
+\[
+                s=\max\{0,(\log N-\log C)/T\}
+\]
+with $C$ independent of $t$. Indeed a ball of radius at most
+$2^{-T}$ can meet first word images of the attractor only from
+at most $C$ of the selected cells, since $T\ge t$ and the
+attractor is bounded. Their total probability is at most $C/N$.
+Pulling the ball back by any such word multiplies the radius
+by $2^T$. Iteration proves the assertion, allowing a constant
+depending on $Q$. The stationary phase law has the same bound
+since its point law is a finite mixture of similarity images of
+the boundary law.
+
+Every length-$n$ prefix of this process has loss $n\chi+O_Q(1)$,
+including the two incomplete ends. If its translation lies on a
+$k$-flat, the coded point is within $O_Q(2^{-n\chi})$ of that
+flat. Within the fixed compact support the resulting tube is
+covered by $O_Q(2^{kn\chi})$ balls of radius $2^{-n\chi}$,
+uniformly over all flats. Consequently
+\[
+                   M_{k,n}(\nu)\le C_Q\,2^{-n\chi(s-k)}
+                          \qquad(0\le k\le d,\ n\ge1).
+\]
+This bound also suffices for all the indicated orders since
+$H_\alpha\ge H_\infty$. The score of this phase law is at least
+\[
+      s-cJ(\nu)/\chi
+       \ \ge\ \frac{(1+c)\log N-c\ell-O_c(1)}{T}-o(1).
+\]
+Now use \eqref{eq:flat-group} and let $t$ increase.
+\end{proof}
+
+The same proof allows exact observations of the functions
+$\pi_V f_{W_n}$ instead of their values at zero. Indeed the
+conditional map bound is unchanged, since the terminal frame
+can be specified with bounded entropy, and the ball bound only
+uses the value at zero. The lower bound from the independent
+words even holds at inner order one.
+
+\section{Sharpness of the change of entropy}
+\label{sec:transition}
+
+The growth requirement in Theorem~\ref{thm:flat} is sharp for
+the upper-limit version. Even the ordinary Shannon entropy,
+with every real projection tested and all lengths available,
+can give too large a score.
+
+\begin{thm}\label{thm:transition}
+Fix $0\le q<1$ and $0<L<\infty$. There is a four-dimensional
+system of similarities with rational data and a positive Bernoulli
+reference, and a stationary ergodic law $\nu$ on the original
+letters, such that, with $\chi=\chi(\nu)$,
+\begin{align}
+ \lim_{n\to\infty}
+  \inf_{\substack{1\le\alpha\le1+L/n\\V\subseteq E}}
+    \left(\dim V+
+      \frac{H_\alpha(\law_\nu\pi_V B_{W_n})}{n\chi}\right)
+    &=4,\label{eq:transition-high}\\
+ D_q(\mu)\le\overline{\dim}_{\rm B} X
+    &<4-cJ(\nu)/\chi .\label{eq:transition-low}
+\end{align}
+Here $H_1=\HH$, and $V$ ranges over all real linear subspaces.
+The conclusions also hold with $\pi_V f_{W_n}$ in place of
+$\pi_V B_{W_n}$. One can take the same system for all $q$ in
+a given compact subinterval of $[0,1)$.
+\end{thm}
+
+Consequently, for any fixed $0\le q<1$ and inner orders
+$\alpha_n\in[1,\infty]$, the formula with $\limsup$ is valid
+for every system precisely if $n(\alpha_n-1)\to\infty$.
+For the formula with $\liminf$ the precise condition is
+$\limsup_n n(\alpha_n-1)=\infty$. Indeed a subsequence with
+$n(\alpha_n-1)\to\infty$ is enough for the latter upper bound
+in the proof of Theorem~\ref{thm:flat}, while its lower bound
+applies at all lengths. For necessity, a bounded subsequence
+makes the upper-limit formula fail by the present example, and
+an eventual bound makes the lower-limit formula fail as well.
+In particular, a test using ordinary unconditional Shannon entropy
+on all real projections can overestimate the graph formula.
+
+\subsection{Two exchanged planes and a common letter type}
+
+Use $E=\C^2$, viewed as a real space. Put $\varpi=1+2i$,
+let $m$ be a sufficiently large multiple of $16$, and set
+\[
+ M=5^m,\quad B=M-1,\quad T=\log M,\quad T_0=\log B,\quad
+ \delta=T/16,\quad \gamma=1/(64T),\quad \tau=T^{-2}.
+\]
+For a Gaussian integer $z\ne0$, take complete representatives
+of $\mathbb Z[i]/z\mathbb Z[i]$ inside $z[0,1)^2$, identifying
+the square with a subset of $\C$. Choose digits
+\begin{itemize}
+\item $d$ from the full list modulo $\bar\varpi^{3m}$, of size
+$M^3$,
+\item $e,e'$ independently from any fixed $5^{15m/16}$ of the
+representatives modulo $\varpi^m$,
+\item $b,b'$ independently from any fixed
+$N=\lfloor B^2 2^{-\gamma}\rfloor$ representatives modulo $B$.
+\end{itemize}
+Write $\gamma_0=2T_0-\log N$, so
+$\gamma\le\gamma_0\le2\gamma$ for large $m$.
+Let $S(x,y)=(y,x)$ and define
+\[
+ \begin{aligned}
+ D(x,y)&=\left(\frac{\varpi^m x+d}{\bar\varpi^{3m}},
+         \frac{y}{\varpi^{2m}}+
+            \frac e{\varpi^m}+\frac {e'}{\varpi^{2m}}\right),\\
+ C(x,y)&=\left(\frac{x+b}B,\frac{y+b'}B\right).
+ \end{aligned}
+\]
+The letters are $DS,SD,C$ for all the indicated digits, with
+$DS,SD$ called signals. Their losses are $T,T,T_0$ respectively.
+The reference chooses these types independently at each position
+with probabilities $\tau/2,\tau/2,1-\tau$, and uses independent
+uniform digits conditional on the type. In particular $\tau$
+is the probability of a signal at a given position.
+
+All translations and the attractor have a uniform bound independent
+of $m$, by geometric summation. The choices of $C$ give full
+affine span since the retained planar digits are noncollinear
+for large $m$. The closed rotation group consists of the two
+independent circle rotations and their compositions with $S$.
+Indeed if $z=\varpi/\bar\varpi$, the rotation of $D$ is
+$U=\operatorname{diag}(z^{2m},z^{-m})$, and $z$ has infinite
+order since $z+z^{-1}=-6/5$ is not an algebraic integer.
+The products $U^2$ and $SU^2S$ occur. Their powers generate
+a dense subgroup of the two-torus, as the two integer directions
+$(2,-1),(-1,2)$ are independent. This also gives $S$ in the
+closure.
+
+\subsection{A uniform covering bound}
+
+Fix a type pattern of length $n$ with $k$ signals, of loss
+$T_n=kT+(n-k)T_0$. Push the exchanges to the right, interchanging
+the two digits of $C$ as necessary. On each signal one output
+plane receives the high step $(\varpi^m x+d)/\bar\varpi^{3m}$
+and the other receives two low steps $(y+e)/\varpi^m$ with
+independent digits. One plane has $h\le k/2$ high steps. On
+this plane assign height changes $+1,-1,0$ to high, single low
+and common steps, respectively. There are $2(k-h)$ single low
+steps. Through the first visit to the minimum height, the
+$u$ strict record lows separate balanced segments staying above
+or at their own starting heights. In particular
+\[
+                        u\ge 2(k-h)-h\ge k/2 .
+\]
+
+A balanced segment with $p$ high steps, $p$ single low steps
+and $l$ common steps has fixed linear part and translation in
+\[
+              \bar\varpi^{-3mp} B^{-l}\mathbb Z[i].
+\]
+Indeed the preceding linear part at relative height $a$ has
+numerator $\varpi^{ma}$ over the factors already used in this
+denominator. A low step has $a\ge1$, so its digit denominator
+cancels. The translation is bounded uniformly, hence the number
+of segment maps is at most $C_1 M^{3p}B^{2l}$ for an absolute
+constant $C_1\ge1$. This is the two-dimensional count at the
+segment's own loss, up to $C_1$. A strict record low of loss
+$T/2$ costs only $T-\delta$ bits. The remaining suffix can be
+covered at the two-dimensional cost of its loss, up to a fixed
+factor, since after any prefix its points stay in a disk of radius
+a fixed multiple of the prefix contraction. All these estimates
+also apply to cuts inside a pair of low steps.
+
+The other plane costs at most $2T_n+O(1)$ bits. Thus at side
+$2^{-T_n}$ the number of cells meeting the images of $X$ for
+this pattern is at most
+\begin{equation}\label{eq:pattern-dyck}
+       2^{4T_n-\delta k/2+C_2(k+1)}
+\end{equation}
+with an absolute constant $C_2$, since $u\le2k$.
+For few signals it is better to count spellings directly. The
+same cell number is at most
+\begin{equation}\label{eq:pattern-count}
+       2^{4T_n-2\gamma_0(n-k)+(T-2\delta)k+O(1)}.
+\end{equation}
+Indeed the two common digits cost $4T_0-2\gamma_0$, and a signal
+costs $5T-2\delta$.
+
+There are $\binom nk 2^k$ patterns of these counts.
+When $k\le\gamma n/T$, their logarithmic cost is
+$O(n(\gamma/T)\log(T/\gamma))=o_m(\gamma n)$, where $o_m$
+denotes a bound tending to zero in ratio as $m$ increases.
+Use \eqref{eq:pattern-count}, saving at least $\gamma n/2$
+apart from a bounded cost for all sufficiently large $m$.
+When $k\ge\gamma n/T$ the pattern cost is
+$O(k\log(T/\gamma))=o_m(\delta k)$. Use
+\eqref{eq:pattern-dyck}, saving at least
+$\delta k/4\ge\gamma n/64$ apart from a bounded cost.
+Stop at the first $T_n\ge t$. The overshoot is at most $T$,
+$n\ge t/T$ and there are polynomially many pairs $(n,k)$.
+Covering at the finer side $2^{-T_n}$ also bounds the number
+of coarser cells at bounded factor. We obtain
+\begin{equation}\label{eq:box-defect}
+             \overline{\dim}_{\rm B} X
+                      \le4-\gamma/(128T).
+\end{equation}
+
+\subsection{A stationary trial and all its projections}
+
+For the trial law $\nu$ use the very same independent signal
+indicators of probability $\tau$, and the same conditional digits.
+Alternate $DS$ and $SD$ at successive signals, choosing either
+initial phase uniformly. This is a stationary ergodic law. It
+is a factor of a stationary two-state chain toggling at a signal,
+which is irreducible and aperiodic, with fresh independent digits.
+Thus
+\[
+           \chi=\tau T+(1-\tau)T_0,\qquad J(\nu)=\tau .
+\]
+Indeed given the positions of $k>0$ signals their types cost
+$k-1$ bits of divergence to the reference, and no cost occurs
+for $k=0$.
+
+Conditional on the positions and the phase, one plane receives
+every high step and the other receives every low pair. This
+follows by moving the exchanges to the right, since the types
+alternate. The plane translations are independent. On the high
+plane all translations are distinct and uniform on a subset of
+\[
+                  \bar\varpi^{-3mk} B^{-(n-k)}\mathbb Z[i]
+\]
+of cardinality $M^{3k}N^{n-k}$. On the low plane the corresponding
+lattice and cardinality are
+\[
+             \varpi^{-2mk} B^{-(n-k)}\mathbb Z[i],
+                         \qquad 2^{2k(T-\delta)}N^{n-k}.
+\]
+For distinctness clear the total denominator and reduce modulo
+the last digit denominator. Earlier terms vanish and the last
+digit has coefficient the product of the earlier numerators.
+This is a unit modulo the last denominator because $\varpi$ and
+$\bar\varpi$ are coprime and $B$ is prime to $5$. Cancel that
+digit and repeat, treating the two low steps separately.
+
+A bounded planar lattice subset of spacing $2^{-a}$ has at most
+$C_3 2^{(2-j)a}$ points in any fibre of a real linear map of
+rank $j$. Use packing inside an affine space of dimension $2-j$.
+Fix an arbitrary real projection of rank $r$ on $E$. In phase
+$i=1,2$ let $h_i$ be its rank on the plane receiving the high
+steps. Then $h_1+h_2\ge r$. To bound the mass of a single output,
+first project modulo the image of the high plane, imposing rank
+$r-h_i$ on the low plane, and then impose rank $h_i$ on the high
+plane with the low translation fixed. The lattice counts and
+independence show that the conditional output has maximum mass
+at most $C_3^2 2^{-n b_i(k/n)}$ where
+\[
+ b_i(x)= r\big(xT+(1-x)T_0\big)
+        +\tfrac12 h_i x T-2\delta x-2\gamma_0(1-x).
+\]
+This bound is uniform in the projection, including those with very
+small nonzero singular values on a plane.
+
+Put $\lambda=n(\alpha-1)\in[0,L]$. For $\lambda>0$, convexity of
+the sum of $\alpha$-powers under mixtures gives
+\begin{align}
+ \frac{H_\alpha(\law_\nu\pi_V B_{W_n})}{n}
+ &\ge -\frac1\lambda\log\left(
+       \frac12\sum_{i=1}^2\E_{K_n} 2^{-\lambda b_i(K_n/n)}
+                              \right)-O(1/n),\label{eq:phase-mean}
+\end{align}
+where $K_n$ is binomial with parameters $n,\tau$.
+This does not discard any exceptional signal counts. Writing
+$b_i(x)=a_i+d_i x$, the individual averages are exactly
+\[
+    2^{-\lambda a_i}(1-\tau+\tau 2^{-\lambda d_i/n})^n
+       =2^{-\lambda b_i(\tau)+O_{m,L}(\lambda^2/n)}
+\]
+by Taylor expansion of the logarithm, uniformly even as
+$\lambda\downarrow0$. At $\lambda=0$ use continuity.
+The bound $\ln\cosh z\le z^2/2$ therefore bounds
+\eqref{eq:phase-mean} below by
+\[
+ \frac{b_1(\tau)+b_2(\tau)}2
+    -\frac{L\ln2}{8}\big(b_1(\tau)-b_2(\tau)\big)^2
+    -O_{m,L}(1/n).
+\]
+For $r\ge1$ this is at least
+\[
+ r\chi+\tfrac14\tau T-2\delta\tau-4\gamma
+        -\frac{L\ln2}{8}(\tau T)^2-O_{m,L}(1/n)
+ =r\chi+\frac1{16T}-\frac{L\ln2}{8T^2}-O_{m,L}(1/n).
+\]
+Choose $m$ large depending on $L$. Rank zero gives exactly the
+score $4$, proving \eqref{eq:transition-high}. Passing to projected
+maps only increases the projection entropies, with rank zero
+unchanged. Finally $c\tau/\chi=O(c/T^3)$ is smaller than the
+loss in \eqref{eq:box-defect} for large $m$, proving
+\eqref{eq:transition-low}.
+
+\subsection{The minimum ambient dimension}
+
+The preceding Bernoulli weights may also be taken rational.
+Replace $\tau$ in the reference and trial by
+$1/\lceil T^2\rceil$. Then $\tau=T^{-2}+O(T^{-4})$, changing
+the positive surplus $1/(16T)$ in the last estimate by
+$O(T^{-3})$ and leaving the covering argument unchanged.
+
+\begin{prop}\label{prop:lowdim-flat}
+If $K$ is finite, or if every $H$-invariant linear subspace is
+$K$-invariant, Theorem~\ref{thm:flat} holds for all orders
+$\alpha_n\in[1,\infty]$ in the inner test. In particular this
+holds whenever $d\le3$. Thus dimension four in
+Theorem~\ref{thm:transition} is least possible.
+\end{prop}
+
+\begin{proof}
+The approximation from below by phase averages in
+Theorem~\ref{thm:flat} already works with $H_\infty$.
+By monotonicity it suffices to bound the upper-limit expression
+from above with the inner order one. We may even observe
+$\pi_V f_{W_n}$, which determines $\pi_V B_{W_n}$.
+
+First suppose all the $V\in\cV$ are $K$-invariant. Lift any
+ergodic letter law $\nu$ to an ergodic graph law $\sigma$.
+For these $V$ the two endpoints and $g_{Z_n}^V$ determine
+$\pi_V f_{W_n}$, since both frames act on $E/V$. The chain rule
+gives an upper bound $\HH_\sigma(g_{Z_n}^V)+2\log|K/H|$.
+Take the upper limit and then the infimum over $V\in\cV$,
+and apply Theorem~\ref{thm:main}.
+
+Suppose now $K$ is finite. We detail the change needed in the
+construction of Sections~\ref{sec:cut}--\ref{sec:mix}, since a
+random initial component could average several different rates.
+Fix an ergodic letter law $\nu$ and put
+\[
+ L_*=\limsup_n\inf_{V\subseteq E}
+     \left(\dim V+
+       \frac{\HH_\nu(\pi_V f_{W_n})}{n\chi}\right),\qquad
+ J_* = J(\nu)/\chi .
+\]
+Here $H=\{\Id\}$, and the frame at vertex $e$ is the rotation $e$
+itself. Read each raw word from the identity vertex, using its
+original distribution under $\nu$. This gives a path law at
+length $n$ which need not be stationary on the graph. Its framed
+map is $B_{W_n}+r_{W_n}\Id$. Its exact quotient on $E/V$,
+together with the final vertex, determines $\pi_V f_{W_n}$
+even when $V$ is not preserved by $K$. Along a sequence $n_j$
+realizing the upper limit, simultaneously for every $V$,
+\begin{equation}\label{eq:letter-raw}
+ \HH_\nu(g_{Z_{n_j}}^V)
+       \ge n_j\chi(L_*-\dim V-o(1))-\log|K| .
+\end{equation}
+
+All linear matrices of framed edges are scalars $r_a\Id$.
+On every irreducible component they are the single number $r_a$,
+independently of the starting vertex. The typicality estimates
+\eqref{eq:typical} therefore hold for the paths just defined,
+at all sufficiently large lengths, with probability tending to
+one. Indeed the center log norms for the letters and their
+inverses are additive and the ergodic theorem on the \emph{letter}
+shift controls every subinterval up to $o(n)$ by subtraction of
+prefix sums. At each series place take the radius so small that
+each one-letter log norm and its inverse log norm differ from
+their center values by less than the required tolerance.
+Submultiplicativity then gives the series bounds. There is no
+interior cut on a one-dimensional component. No stationarity on
+the graph is used in the remainder of the splitting proof.
+Proposition~\ref{prop:split} is deterministic for paths satisfying
+those estimates, and the requisite deterministic guards exist at
+every sufficiently large length. In particular one does not need
+to find guard lengths on the subsequence $n_j$.
+
+In Lemma~\ref{lem:finite} take the common raw length along $n_j$,
+using \eqref{eq:letter-raw} in place of the bound by the graph
+entropy rates. Restricting to typicality and conditioning on the
+polynomially many labels in weighted average loses $o(n_j)$,
+uniformly since the entropy of any such raw map is at most
+$n_j\log|\cA|$. The letter entropy, expected cost and expected
+loss are $n_j h(\nu)+o(n_j)$, $n_j A_p(\nu)+o(n_j)$ and
+$n_j\chi+o(n_j)$ after the same treatment. Thus this lemma gives
+the stated finite-list bounds with $L_*,J_*$ and any prescribed
+minimum raw length. In Lemma~\ref{lem:all} the larger lengths
+are obtained by repetitions and by new deterministic guards,
+so the restriction on the original raw lengths requires no other
+change. That lemma and \eqref{eq:lower} give
+$D_q(\mu)\ge L_*-cJ_*$, as required.
+
+Finally $H$ is a connected closed subgroup of $\mathrm{SO}(d)$.
+In dimensions at most three its nontrivial possibilities are the
+full special orthogonal group or, in dimension three, the rotations
+about a fixed axis. Indeed in dimension three identify the Lie
+bracket with the cross product, ruling out a two-dimensional Lie
+subalgebra. For the axis group the only proper nonzero invariant
+subspaces are the fixed axis and its orthogonal plane. Both are
+preserved by $K$ since $H$ is normal. The full group acts
+irreducibly in dimensions two and three. If $H$ is trivial then
+$K$ is finite. This exhausts the possibilities.
+\end{proof}
+
+\begin{cor}\label{cor:iso}
+The same unrestricted inner orders in Proposition~\ref{prop:lowdim-flat}
+are valid if conjugation by $K$ fixes the equivalence class of every
+complex irreducible representation occurring in the list of
+Section~\ref{sec:linear}, namely the constituents $E_j$ of
+$E_\C$ and those of each $\wedge^i E_j$. In particular this holds when
+$K=H C_K(H)$, where $C_K(H)$ denotes the centralizer of $H$ in $K$.
+\end{cor}
+
+\begin{proof}
+Use the proof for finite $K$ in Proposition~\ref{prop:lowdim-flat}.
+Again start each raw word at vertex $1$.
+Its framed map is $f_{W_n}O_v^{-1}$ for the final vertex $v$,
+so \eqref{eq:letter-raw} is unchanged. For typicality only, lift
+$\nu$ to any ergodic graph law and use its exponents and summands
+in Section~\ref{sec:cut}. We verify the transfer of these estimates
+to the chosen paths.
+
+Two readings of the same letters differ by left translation of
+all vertices by some $u\in K/H$. Put
+$C_{u,s}=O_u O_s O_{us}^{-1}\in H$. On any subinterval with
+endpoints $s,t$ in the first reading, the two framed rotations
+$h,h'$ satisfy
+\[
+                    h'=C_{u,s}^{-1}O_u h O_u^{-1}C_{u,t}.
+\]
+For each listed representation $\rho$ choose a fixed invertible
+intertwiner $T_{\rho,u}$ realizing conjugation by $O_u$. Then
+\[
+ \rho(h')=\rho(C_{u,s})^{-1}
+       T_{\rho,u}\rho(h)T_{\rho,u}^{-1}\rho(C_{u,t}).
+\]
+Include these finitely many fixed matrices and inverses in the
+coefficient data before choosing the places. Thus the identities
+for each path persist under specialization and as series, and
+all outer factors and inverses have bounded norms at the chosen
+places and sufficiently small series radii. The scalar ratios
+agree. Every log norm in \eqref{eq:typical}, including those on
+inverse products and the individual summands, therefore changes
+by $O(1)$ uniformly over subintervals. Start with half the stated
+tolerances. A typical lifted sample now has a typical reading
+from vertex $1$ for all sufficiently large lengths. This proves
+the needed estimate for the letter law, and all later steps
+apply as before.
+\end{proof}
+
+For example, let $H$ act by the same rotation of $\mathrm{SO}(3)$
+on two copies of $\R^3$, and adjoin the interchange of the two
+copies to form $K$. The conjugacy criterion applies although the
+individual copies are $H$-invariant and exchanged by $K$.
+This noncommutative group is realized using simultaneous irrational
+rotations about two perpendicular axes, the interchange, and
+identity rotations with translations spanning the space, all
+with a common contraction ratio.
+
+\section{Critical parameters with dense rotations}\label{sec:dense-rates}
+
+A consequence for the examples of \cite[Section~9]{LS} extends
+their endpoint and slope estimates from dimensions one and two
+to every dimension. We include the argument to distinguish the
+two optimizations involved. In this section the reference is a
+positive Bernoulli law. Let $R(\nu)$ be the entropy rate of the
+exact affine products under a stationary letter law $\nu$. Write
+\[
+ \begin{aligned}
+ F(c)&=D_{c/(1+c)}(\mu),\\
+ B(c)&=\max_{\nu\ {\rm stationary}}
+   \left\{\min\left(d,\frac{R(\nu)}{\chi(\nu)}\right)
+                                    -c\frac{J(\nu)}{\chi(\nu)}\right\}.
+ \end{aligned}
+\]
+When $K$ is connected and acts irreducibly on $E$, the graph in
+Theorem~\ref{thm:main} has a single vertex. Only $0$ and $E$ enter
+the inner infimum. The two terms are $R/\chi$ and $d$, respectively,
+so $F$ has the same expression as $B$ with the maximum replaced
+by a supremum over ergodic laws. In particular the analysis of a single cutoff in
+\cite[Section~3]{LS} applies. Indeed the set there
+is the closure of the pairs $(R/\chi,J/\chi)$ for ergodic laws,
+and the stationary score uses its closed convex hull. The assertion about the score is justified below.
+
+\begin{cor}\label{cor:dense-rates}
+In the systems of \cite[Theorem~9.1]{LS} of dimension $d\ge1$
+with $0<r<d$ and $\lambda>0$, set $G_k=B_k-F_k$. For all large
+$k$ its positive set is a single interval $(0,u_k)$. The two
+inward slopes
+\[
+  \alpha_{0,k}=\lim_{c\downarrow0}\frac{G_k(c)}{c},
+  \qquad
+  \alpha_{1,k}=\lim_{c\uparrow u_k}\frac{G_k(c)}{u_k-c}
+\]
+satisfy
+\[
+ u_k=\frac d\lambda+O(k^{-1}),\quad
+ \alpha_{0,k}=\frac{\lambda r}{d}+O(k^{-1}),\quad
+ \alpha_{1,k}=\frac{\lambda(d-r)}{d}+O(k^{-1}).
+\]
+The constants may depend on $d,r,\lambda$.
+\end{cor}
+
+\begin{proof}
+The examples have $K=\mathrm{SO}(d)$. For every
+$u\ge0$ the maximum of $(R-uJ)/\chi$ is obtained on an ergodic
+law. Indeed $R$ is an infimum of continuous functions by
+subadditivity and $-J$ is upper semicontinuous. Both are affine
+under finite mixtures since revealing the mixture label costs
+bounded entropy. At the maximum value $b$, the zero set of the
+nonpositive functional $R-uJ-b\chi$ is thus a compact face.
+Maximizing cylinder probabilities successively on this face
+gives an ergodic maximizer. Equivalently all linear scores
+$x-uz$, $u\ge0$, have the same supremum over the closed ergodic
+pair set and the stationary pairs. Convexifying the former
+does not increase the optimal stationary score, since a convex
+combination of rates divided by $\chi$ is realized by reweighting
+a finite mixture inversely to the individual $\chi$'s, then
+passing to the limit in the score bound. For the converse let $\mathcal A$ be
+the closed set of ergodic pairs. The minimax identity for
+a bilinear objective on compact convex sets gives
+\[
+ \max_{(x,z)\in\operatorname{conv}\mathcal A}
+       \big(\min(d,x)-cz\big)
+ =\min_{0\le b\le1}\max_{(x,z)\in\mathcal A}
+          \big(bx+(1-b)d-cz\big).
+\]
+By the supporting-line result above each inner maximum bounds
+the corresponding affine objective for every stationary law.
+For $b=0$ use $J\ge0$ and the Bernoulli reference law itself.
+This proves the converse, supplying the hypotheses used in
+\cite[Section~3]{LS}.
+
+Put $c_p=(d-r)/\lambda$, $c_*=d/\lambda$,
+$s_*=\lambda(d-r)/d$. By the uniform estimates of
+\cite[Theorem~9.1]{LS}, valid in all dimensions for the values
+of the functions, we have
+\[
+  F_k(c)=\max\{r,d-\lambda c\}+O(k^{-1}),\qquad
+  B_k(c)=d-s_*\min(c,c_*)+O(k^{-1}).
+\]
+Thus $G_k(c_p)=r(d-r)/d+O(k^{-1})>0$. By the single-cutoff result
+the gap is strict precisely on $(0,u_k)$, where $u_k>c_p$,
+and $B_k(c)=d-s_k c$ on $[0,u_k]$. Testing at $c_p$ gives
+$s_k=s_*+O(k^{-1})$. At $u_k$ the common value is
+$r+O(k^{-1})$ since $u_k>c_p$, so $u_k=c_*+O(k^{-1})$.
+
+The gap is concave on $[0,u_k]$. In the construction of
+\cite[Section~9]{LS}, alternating high and low steps
+with identity high rotations give
+$F_k(c)\ge d-\eta_k c$, $\eta_k=\lambda+O(k^{-1})$.
+Since $F_k$ is nonincreasing, the two one-sided derivatives
+are bounded by
+\[
+ \frac{G_k(c_p)}{c_p}\le\alpha_{0,k}\le\eta_k-s_k,\qquad
+ \frac{G_k(c_p)}{u_k-c_p}\le\alpha_{1,k}\le s_k .
+\]
+Substitution gives both estimates.
+\end{proof}
+
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{SD} AxelHu, with Dot.
