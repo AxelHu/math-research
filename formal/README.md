@@ -121,7 +121,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [282](../papers/plane-gap/) | [`PlaneGap`](PlaneGap.lean) | [34 modules](PlaneGap/) | — | — |
 | [284](../papers/attained-profiles/) | [`ExactProfiles`](ExactProfiles.lean) | [12 modules](ExactProfiles/) | — | — |
 | [286](../papers/vertical-prediction/) | [`VerticalPrediction`](VerticalPrediction.lean) | [19 modules](VerticalPrediction/) | — | — |
-| [290](../papers/two-lines/) | [`TwoLines`](TwoLines.lean) | [33 modules](TwoLines/) | — | — |
+| [290](../papers/two-lines/) | [`TwoLines`](TwoLines.lean) | [69 modules](TwoLines/) | — | — |
 | [292](../papers/derivative-decay/) | [`DerivativeDecay`](DerivativeDecay.lean) | [29 modules](DerivativeDecay/) | — | — |
 | [303](../papers/phase-detection/) | [`PhaseDetection`](PhaseDetection.lean) | [63 modules](PhaseDetection/) | — | — |
 | [305](../papers/phase-scales/) | [`PhaseScales`](PhaseScales.lean) | [31 modules](PhaseScales/) | [PhaseDetection](PhaseDetection.lean) | — |
