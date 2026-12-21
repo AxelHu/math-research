@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Fixed-weight cancellation and the cost of scheduled writes},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\B}{\overline B}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\dimB}{\dim_{\rm B}}
+\newcommand{\dimH}{\dim_{\rm H}}
+\newcommand{\dimA}{\dim_{\rm A}}
+\newcommand{\dimq}{\dim_{\rm qA}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{\vspace{-8mm}Fixed-weight cancellation and the cost\\of scheduled writes}
+\author{AxelHu, with Codex\thanks{Codex assisted with the derivation,
+proofs, writing and finite checks.}}
+\date{December 2026\qquad\textnormal{Addendum to preprint \#234}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+An integer function supported on one Hamming layer of the binary
+cube has a sharp lower bound on the size of its convolution with
+the cube when the output coefficients have magnitude at most one.
+We apply the bound to histories with a common dictionary of signed
+changes and a separate cost for each change. For the two-row
+schedule of preprint \#248 we obtain matching upper and lower
+bounds for the time to reach a fixed positive terminal entropy.
+The matching rate uses the prescribed colors. Without that color
+restriction we give a packing bound using 63 rather than 54 sites
+per group of four coordinates. The estimates concern specified
+ways of producing a common scalar history.
+\end{abstract}
+
+\section{A sharp inequality on one Hamming layer}
+
+Identify $\{0,1\}^d$ with the subsets of $[d]=\{1,\ldots,d\}$.
+Extend functions by zero and use convolution on $\Z^d$.
+Write $U_d=\{0,1\}^d$ and $\rho=\log_2(3/2)$.
+
+\begin{thm}\label{weight}
+Let $f$ be integer valued on $U_d$, supported on sets of size $r$.
+Suppose $g=f*\one_{U_d}$ satisfies $|g|\le1$ everywhere. Then,
+writing $L=|\supp f|$,
+\begin{equation}\label{sharp}
+           |\supp g|=\|g\|_1=\|g\|_2^2\ \ge\ 2^d L^\rho .
+\end{equation}
+The factor one and the exponent $\rho$ are sharp.
+\end{thm}
+\begin{proof}
+The coefficient at $z\in\{0,1,2\}^d$ is the sum of $f(X)$ over
+\[
+             \{i:z_i=2\}\subseteq X\subseteq\{i:z_i\ge1\}.
+\]
+Every Boolean interval arises this way, including singletons.
+Thus fixing any input coordinates preserves the hypothesis on the
+remaining cube, and every upper sum
+$F(S)=\sum_{X\supseteq S}f(X)$ is in $\{0,\pm1\}$.
+
+Let $M(f)=2^{-d}\|g\|_2^2$, $p=3/4$ and $q=1/4$.
+Two translated cubes based at $X,Y$ meet in
+$2^{d-|X\triangle Y|}$ points. For inputs of size $r$ this gives
+\begin{equation}\label{moment}
+ M(f)=\sum_{|X|=|Y|=r} f(X)f(Y)q^{r-|X\cap Y|}
+     =\sum_{|S|\le r}p^{|S|}q^{r-|S|}F(S)^2.
+\end{equation}
+For the last equality expand $(p+q)^{|X\cap Y|}=1$ over the
+subsets of $X\cap Y$.
+
+Induct on $d$. The zero function and $d=0$ are immediate.
+Slice on the last bit to get $f_0,f_1$ on $U_{d-1}$ and write
+$L_i=|\supp f_i|$, $M_i=M(f_i)$. If a slice is empty $M(f)$
+equals the other $M_i$. Otherwise we may assume $L_0\ge L_1$.
+Indeed reflect \emph{all} input bits if necessary. This replaces
+$r$ by $d-r$ and reflects the output by $z\mapsto2\mathbf1-z$,
+preserving the hypothesis and $M(f)$.
+
+The slice weights are now $r$ and $r-1$. In the cross term of
+\eqref{moment}, the intersection contains no last bit. Applying
+the expansion on the remaining $d-1$ bits gives
+\[
+ M(f)=M_0+M_1+
+       2q\sum_{S\subseteq[d-1],\ |S|\le r-1}
+                p^{|S|}q^{r-1-|S|} F_0(S)F_1(S).
+\]
+Since the upper sums are in $\{0,\pm1\}$, their product is at least
+$-F_1(S)^2$. By \eqref{moment} for $f_1$ and induction,
+\[
+ M(f)\ge M_0+\tfrac12 M_1
+       \ge L_0^\rho+\tfrac12 L_1^\rho
+       \ge (L_0+L_1)^\rho .
+\]
+For the last step use $0<u=L_1/L_0\le1$.
+The function $((1+u)^\rho-1)/u^\rho$ is nondecreasing by
+differentiation and equals $1/2$ at one.
+Integrality and $|g|\le1$ give the two equalities in \eqref{sharp}.
+
+In generating polynomial notation take
+$f=\prod_{i=1}^k(X_{2i-1}-X_{2i})$ in $d=2k$ dimensions.
+Multiplying each factor by $(1+X_{2i-1})(1+X_{2i})$ gives six
+nonzero coefficients, all $\pm1$. Thus $L=2^k$ and the output
+has size $6^k=2^{2k}L^\rho$, proving both sharpness assertions.
+\end{proof}
+
+The single-layer hypothesis matters. The signs $(-1)^{|X|}$ on
+all of $U_d$ give output polynomial $\prod_i(1-X_i^2)$ with
+$2^d$ nonzero coefficients for $L=2^d$. No positive exponent
+works uniformly in this example.
+
+\section{Counting terminal changes without recording their times}
+
+We use the following elementary counting fact. Write $H_2$ for
+binary entropy in bits. Here and below $j\to\infty$ and $N=N_j$
+will grow at least exponentially in $j$.
+
+\begin{lem}\label{cost}
+Fix $0<\sigma<1$ and $A,C>0$. A dictionary contains at most
+$Nj^A$ subsets of $[N]$. Suppose each member of a family of
+binary words is obtained from a fixed word by flipping the
+subsets of some list from that dictionary, allowing repetitions.
+For each word assume that its list satisfies
+\begin{equation}\label{budget}
+         \sum_{U\text{ in list}} |U|^\sigma
+                    \le \frac{CMN}{2^{j-1}}.
+\end{equation}
+If the family has size at least $2^{\eta N}$ for a fixed $\eta>0$,
+then
+\begin{equation}\label{rate}
+             M\gtrsim_{\eta,A,C,\sigma}
+                       \frac{2^j}{(\log_2 j)^{1-\sigma}} .
+\end{equation}
+For a dictionary of size at most $N\,2^{A(\log_2 j)^b}$ with
+$b>0$ fixed, the exponent of $\log_2 j$ becomes $b(1-\sigma)$.
+\end{lem}
+\begin{proof}
+Take $J=\log_2 j$, or $J=(\log_2 j)^b$ for the last statement.
+Suppose $M\le c\,2^j/J^{1-\sigma}$ with $0<2Cc<1/2$.
+Subsets of size at most $J$ touch in total at most
+$J^{1-\sigma}\sum |U|^\sigma\le2CcN$ sites. Their combined
+effect has at most $2^{H_2(2Cc)N}$ possibilities by the binary
+Hamming ball bound. There are at most $2CcN/J$ larger subsets
+on the list. In the final word only their multiplicities modulo
+two matter. With the same dictionary for every list, the binomial
+sum bound gives at most
+\[
+            \frac{2CcN}{J}\log_2\frac{e\,2^{AJ}J}{2Cc}
+                       =(2Cc A+o(1))N
+\]
+bits to specify them. Here we used the upper bound
+$\sum_{l\le t}\binom nl\le(en/t)^t$ for $0<t\le n$, obtained
+by evaluating $(1+x)^n$ at $x=t/n$. Take $c$ so small that
+$H_2(2Cc)+2CcA<\eta$. This contradicts the assumed size.
+\end{proof}
+
+\section{Equal-weight requests}
+
+For the system of \cite{NSW,Early}, fix $B\ge6$ integral,
+$N_1=16$, $N_{i+1}=2^{N_i}$, $N=N_j$, and put
+\[
+ E_j=\left\{\sum_{i<j}\delta_iN_i:\delta_i\in\{0,1\}\right\},
+       \qquad \lambda_j=\sum_{e\in E_j}B^{-e}.
+\]
+The $2^{j-1}$ shifts are distinct. A history has binary rows
+$a_t,c_t$ of length $N$ with $a_t+c_t\le\mathbf1$ coordinatewise.
+Write $A_t,C_t$ for their base-$B$ fractions, with the first
+digit of weight $B^{-1}$. Set $c_0=0$ and observe
+\begin{equation}\label{obs}
+                  Y_t=A_t+\lambda_j(C_t+C_{t-1}).
+\end{equation}
+Fix the real numbers $Y_1,\ldots,Y_M$ and consider a family of
+histories with these observations. The terminal states are the
+distinct rows $c_M$. Fix one reference sequence of binary rows
+$c_t^*$, $c_0^*=0$, common to the family. Put
+\begin{equation}\label{changes}
+           \xi_t=c_t+c_{t-1}-c_t^*-c_{t-1}^* .
+\end{equation}
+Summing over $t$ modulo two leaves exactly $c_M-c_M^*$.
+
+An equal-weight request uses a translate of a binary cell, with
+axes a subset of $d$ of the $j-1$ place values $N_i$. Its
+coefficients on that cell are a nonzero $f$ as in
+Theorem~\ref{weight}. Require the shifts to stay in the row
+without carries in the mixed-radix coordinates. More precisely,
+if the base site is $v$, use the sites $v+\sum x_iN_i$ with
+$x_i\in\{0,1\}$ on the chosen axes and zero elsewhere.
+When adding the shifts $E_j$, require that the different resulting
+coordinate vectors used in the convolution give different sites,
+all in $[N]$. For example this holds if the chosen axes admit
+additions through two and the others through one without crossing
+any radix boundary. Thus $\one_{E_j}*f$, using $f$ now at its row
+sites, consists of $2^{j-1-d}$ disjoint copies of $g$. Each
+nonzero coefficient of $f$ is $\pm1$.
+
+\begin{prop}\label{equal}
+Suppose each $\xi_t$ is a sum of equal-weight requests, and assume
+the following bounds with fixed $A,C>0$.
+\begin{enumerate}
+\item The number of distinct request supports, including their
+locations, over all rows and all histories is at most $Nj^A$.
+\item In each row the sum of the \emph{individual} costs
+$\|\one_{E_j}*f\|_1$ is at most $CN$.
+\end{enumerate}
+If there are at least $2^{\eta N}$ terminal states, $\eta>0$ fixed,
+then
+\[
+                 M\gtrsim_{\eta,A,C}
+                       2^j/(\log_2 j)^{\log_2(4/3)} .
+\]
+\end{prop}
+\begin{proof}
+A request of support size $L$ costs at least $2^{j-1}L^\rho$
+by Theorem~\ref{weight} and the copy count. Apply
+Lemma~\ref{cost} to the supports using \eqref{changes} modulo two.
+Here $1-\rho=\log_2(4/3)$.
+\end{proof}
+
+Disjoint convolution supports within a row suffice for the second
+assumption, as does bounded multiplicity. A dictionary of size
+$N\,2^{O((\log j)^2)}$ allows a choice of $O(\log j)$ axes
+with a bounded list of patterns for each such choice. Its version
+of the bound follows from the last part of Lemma~\ref{cost}.
+
+\section{Matching bounds for the prescribed colors}
+
+Here we impose the two-row rule of \cite[Sections~2--5]{Early}.
+We give the restrictions explicitly so that the lower bound can
+be read independently of the randomized construction there.
+
+\subsection{The requests and their allowed positions}
+
+Use zero-based indices for sites in this description.
+Take $1\le i_0<j$, $n=N_{i_0}$. A site has coordinates
+\begin{equation}\label{rad}
+          u+\sum_{i=i_0}^{j-1}z_iN_i,\quad 0\le u<n,\qquad
+          0\le z_i<Q_i=N_{i+1}/N_i .
+\end{equation}
+Every $Q_i$ is even. A shift in $E_j$ adds one member of
+$E_{i_0}$ to $u$ and either zero or one to each $z_i$.
+Choose $m$ of the $z$ axes as data axes. A slot consists of
+two consecutive rows and uses one ordered block of $4k$ data
+axes, grouped into $k\ge1$ quadruples. Slots may make different
+choices. Unused rows have zero change in \eqref{changes}.
+
+In a quadruple take the six incidence vectors of edges of $K_4$.
+Give edges $12,34$ label zero, $13,24$ label one and $14,23$ label
+two. Put $L=6^k$. Among the $L$ words consisting of one edge per
+quadruple let $D_i$ consist of those with label sum $i$ modulo
+three. The three sizes are $L/3$. In one request, at one corner
+of \eqref{rad}, the consecutive changes are translates of
+\[
+               \one_{D_0}-\one_{D_1},\qquad
+               \one_{D_0}-\one_{D_2}
+\]
+on the block, with all other coordinates fixed. The two rows of
+$\xi_t$ in a slot are the sums of these changes over that slot's
+requests. The terminal effect modulo two of a request has support
+the translate of $D_1\cup D_2$, of size $2L/3$.
+
+For $z\in\{0,1,2\}^4$ let $t$ count twos and $v$ count ones, and
+define
+\[
+ \mathcal P=\{z:(t,v)\in
+          \{(0,2),(1,1),(1,2),(2,0),(2,1),(2,2)\}\}.
+\]
+This is the 54-point set of \cite[Lemma~3]{Early}. It contains
+all six inputs. In both rows the outputs after the binary shifts
+have magnitude at most one and are supported in $\mathcal P^k$
+on the block by that lemma. The enlarged set of a request is
+the translate from its corner of $\mathcal P^k$ in the block,
+all binary shifts on the remaining $z$ axes, and $E_{i_0}$ on
+the $u$ axis. We impose three restrictions.
+\begin{enumerate}
+\item Within each history the enlarged sets of the requests in
+the same slot are disjoint. All translated sets lie in the row
+without carries in \eqref{rad}.
+\item The dictionary of terminal effect supports over \emph{all}
+histories and slots has size at most $Nj^A$, for a fixed $A\ge1$.
+\item Within a slot every request has the same vector of colors.
+For each quadruple of the block the color of the corner is
+\[
+             z_1+3z_2+23z_3+53z_4\pmod {67},
+\]
+with indices local to that quadruple. On the remaining data axes
+the colors are the individual parities of the corner coordinates.
+\end{enumerate}
+In all cases the reference in \eqref{changes} is common to the
+family of histories. The lower bounds only need the first and
+third conditions within each individual history. The family as a
+whole must satisfy the second condition.
+
+\begin{thm}\label{time}
+Fix $A\ge1$. Among the schedules just specified, the minimum number
+$M$ of rows with a common observation list and at least $2^{\eta N}$
+terminal states, for a fixed $0<\eta<1$, has order
+\begin{equation}\label{order}
+                      \frac{2^j}{(\log j)^{\log_6(96/67)}} .
+\end{equation}
+The same order holds if the target is at least
+$B^{(s_3+\eta)N}$ distinct next scalar observations from the
+terminal states, for fixed $0<\eta<s_5-s_3$, where $s_d=\log_Bd$.
+The next row can use any legal raw letters. Constants may depend
+on $B,\eta,A$.
+\end{thm}
+
+\begin{proof}
+Fix one slot and let $Z$ be the product of the radices of its $m$
+data coordinates. Fixing the last three positions in a quadruple
+makes the first a single residue class modulo 67. The number
+of data corners permitted by the color is therefore at most
+\[
+          C_0\frac{Z}{67^k 2^{m-4k}},\qquad
+             C_0=\exp\left(67\sum_{i\ge1}Q_i^{-1}\right)<\infty .
+\]
+Indeed $\ceil{Q_i/67}\le(Q_i/67)(1+67/Q_i)$ and the parity counts
+are exact. At the same data corner take one common displacement
+in $\mathcal P^k$ and zero on all other data axes.
+Each request then uses $2^{j-1-m}$ different sites in the
+nondata coordinates, including the $2^{i_0-1}$ possible shifts
+of $u$. These sets are disjoint. Hence at most
+$(N/Z)/2^{j-1-m}$ requests use that data corner, and the total
+in the slot is at most
+\[
+              \frac{C_0 N}{2^{j-1}(67/16)^k}
+             =\frac{C_0 N}{2^{j-1}L^\sigma},
+                   \qquad \sigma=\log_6(67/16).
+\]
+Charge the two rows together, using the terminal effect of size
+$2L/3\le L$. Sum over slots and apply Lemma~\ref{cost}.
+This gives \eqref{order} as a lower bound because
+$1-\sigma=\log_6(96/67)$. Also a terminal state gives at most
+$3^N$ next scalars. Thus the scalar target requires at least
+$B^{\eta N}$ terminal states and the same lower bound applies.
+
+For the upper bounds use the construction proving
+\cite[Theorem~1 and Proposition~6]{Early}. Its table assigns a single
+block and color to each slot. After deleting conflicts the enlarged
+sets of actual requests are disjoint, and the boundary check
+ensures the coordinate conditions. Once the position types, rank
+phase and table are fixed, the reference is common to the entire
+family. Although cube partitions can still depend on the trial,
+there are at most $T\le j$ candidate blocks and at most $N$ corners
+per block. These specify the terminal effect, so $A=1$ suffices.
+Choose the fixed error in that construction sufficiently small for
+the requested threshold. The state count is then at least
+$2^{\eta N}$ for the first target. For the scalar target use the
+same constructed state family with rate as close to one as needed.
+A family $S$ gives at least $5^N|S|/2^N$ visible labels by summing
+$2^{|I|}|\pi_I S|$ over subsets $I$ and using
+$|\pi_I S|\ge 2^{|I|-N}|S|$. Each scalar receives at most $B^{o(N)}$
+labels by \cite[Lemma~4]{NSW}, replacing $\lambda_j$ by $\tau$
+as in \cite[Section~6]{Early}. This gives the second target within
+the same order.
+\end{proof}
+
+\subsection{Dropping the color requirement}
+
+Let $\mathcal Q\subseteq\{0,1,2\}^4$ comprise the vectors with at
+most two zeros and at most two twos. We use the following finite
+identity, for which we include a direct proof.
+
+\begin{lem}\label{difference}
+One has $|\mathcal Q|=63$ and
+\[
+ \mathcal P-\mathcal P=\mathcal Q-\mathcal Q
+ =\left\{z\in\{-2,-1,0,1,2\}^4:
+         \sum_i (z_i)_+\le4,\quad\sum_i(-z_i)_+\le4\right\}.
+\]
+\end{lem}
+\begin{proof}
+The count is $3^4-2(1+4\cdot2)=63$.
+Among the points of $\mathcal Q$, membership in $\mathcal P$
+amounts to having at least two entries in $\{0,2\}$, called
+extreme entries here. For $z=x-y$ in $\mathcal Q-\mathcal Q$
+each unit of positive difference needs a two of $x$ or a zero
+of $y$, and each difference of two needs both. The negative
+bound follows by exchange.
+
+Conversely, for each entry $2$ in $z$ take $(x_i,y_i)=(2,0)$
+and for $-2$ take $(0,2)$. For positive units split as evenly
+as possible between $(2,1)$ and $(1,0)$, and for negative units
+between $(0,1)$ and $(1,2)$. Because the positive and negative
+budgets are each at most four, neither vector has more than two
+twos or two zeros. In case of odd counts, assign the extra extreme
+entries so that the total numbers of extreme entries in $x,y$
+differ by at most one. Their sum is $T=\sum_i|z_i|$.
+Set all unused pairs to $(1,1)$ initially.
+
+If $T\ge4$ both vectors are in $\mathcal P$ already. If $T=2$ or
+$3$, a zero coordinate of $z$ is available. Put one common extreme
+there. At most one vector could already have two entries of the
+same extreme, so a choice respecting both caps exists. If $T\le1$
+put one common zero and one common two in two unused positions.
+In all cases the vectors belong to $\mathcal P$ and have the
+prescribed difference.
+\end{proof}
+
+\begin{cor}\label{uncolored}
+Retain the common block within a slot, the disjoint enlarged sets
+and the dictionary bound, dropping the requirement of a common
+color. For either fixed positive target in Theorem~\ref{time},
+\[
+              M\gtrsim_{B,\eta,A}
+                       2^j/(\log j)^{\log_6(96/63)} .
+\]
+\end{cor}
+\begin{proof}
+Within one slot replace $\mathcal P^k$ by $\mathcal Q^k$ in every
+enlarged set. These new translates stay disjoint, since a collision
+would put the corner difference in the same product difference
+set by Lemma~\ref{difference}. They stay in range because
+$\mathcal P$ already attains both zero and two in each coordinate.
+Each now occupies $63^k 2^{j-1-4k}$ sites.
+Use the preceding slot argument with $\sigma=\log_6(63/16)$.
+\end{proof}
+
+\section{Scope}
+
+Equal scalar observations alone need not exhibit a common dictionary,
+a bound on individual costs before cancellation or a representation
+by equal-weight requests. An arbitrary realization can also use
+carries. For unrestricted histories \cite[Corollary~3]{Delayed}
+gives a lower bound $j^c$ for some $c>0$ and the upper bound
+\eqref{order}. The lower bounds here apply only under their explicit
+hypotheses. Whether the earlier unrestricted hitting times satisfy
+the comparison needed in \cite[Theorem~9]{Early} remains open.
+
+The accompanying \href{../../tools/check_scheduled_writes.py}{finite checks}
+verify the difference sets, small fixed-weight examples and the
+sharp product family using integer arithmetic.
+\begin{thebibliography}{99}
+\bibitem{NSW} A.~Hu,
+\href{paper.pdf}{No single dimension rate window for a three-map self-similar set},
+preprint \#234, 2026.
+
+\bibitem{Early} A.~Hu,
+\href{../early-saturation/paper.pdf}{Early saturation in a three-map self-similar set},
+preprint \#248, 2026.
+
+\bibitem{Delayed} A.~Hu,
+\href{../delayed-fibres/paper.pdf}{A power saving for the entropy of delayed binary fibres},
+preprint \#250, 2026.
+\end{thebibliography}
+\end{document}

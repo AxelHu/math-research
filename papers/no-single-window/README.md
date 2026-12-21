@@ -24,6 +24,8 @@ Theorem 2 confines every window to a single interval $[\theta_i,\theta_{i+1}]$ w
 
 For the transitions, a column of delayed copies is an alphabet of integer vectors. Its dimension is computed in Theorem 11 using [the exact quotient entropy formula](https://github.com/AxelHu/exact-overlaps/blob/1585e00d322f1ed7742d7a585b2e1c9f6f0dcb9f/paper/main.tex#L156). The dimension must be capped at each integer chain length before interpolation. At $B=6$, $h=2$ and $c=11/2$ this gives about $0.998634$.
 
+[Addenda on the first rate window and the cost of scheduled writes](README-first-window.md) · [Window checks](../../tools/check_first_window.py) · [Schedule checks](../../tools/check_scheduled_writes.py)
+
 ## Verification
 
 The Lean part proves the following results.
