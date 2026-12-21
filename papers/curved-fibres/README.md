@@ -7,6 +7,14 @@ AxelHu, with Codex · Preprint 261 · December 2026
 
 Let a self-similar probability measure with positive weights have dimension $S>1$ on an attractor of Hausdorff dimension $D$. For each fixed pin the distance law is absolutely continuous. For almost every radius with respect to that law the conditional measure has exact dimension $S-1$. Its support and the entire geometric section have Hausdorff, packing, lower box and upper box dimensions $D-1$. The exceptional radii may depend on the pin.
 
+## Planar supplement
+
+[A common exceptional set for linear and smooth images](angles.pdf) · [Source](angles.tex)
+
+For positive Bernoulli weights with $S>1$, one Borel set of directions of Hausdorff dimension zero works for every scalar $C^{1,\alpha}$ map whose gradient is nonzero and points outside that set almost surely. Its image law is absolutely continuous and the conditional law has exact dimension $S-1$. For linear projections outside the exceptional set, the conditional support and the full fibre have dimension $D-1$ almost surely. The projected laws and conditional supports can be compared across any given countable family of such weights.
+
+The proof allows overlaps and reflections. It uses Hochman's structural inverse theorem with separate tolerances. Remark 1.5 explains the distinction using a fixed binary measure. The supplement is a paper proof. Its nonnegative smoothing kernel is chosen independently of the Fourier cutoff in the main paper.
+
 ## Reading guide
 
 - Theorem 1.3 gives the distinction between $S-q$ and $D-q$ for curved submersions of rank $q<S$. It assumes subexponential growth of the number of rotations and gives densities in $L^p$ on pieces. Sections 2–6 develop a criterion on the distribution of row spaces, a conditional convolution and a comparison after a change of weights at a symbolic cut.
