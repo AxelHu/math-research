@@ -1,0 +1,24 @@
+import PairedEntropy
+
+#check PairedEntropy.eventual_euclidean
+#check PairedEntropy.eventual_product
+#check PairedEntropy.eventual_paired
+#check PairedEntropy.finite_energy
+#check PairedEntropy.exp_energy
+#check PairedEntropy.polar_from_geometry
+#check PairedEntropy.euclidean_grid
+#check PairedEntropy.gram
+#check PairedEntropy.grid_count
+#check PairedEntropy.pair_upper
+#check PairedEntropy.polar_sum
+#check PairedEntropy.selected_iff
+#check PairedEntropy.conditional_cross
+#check PairedEntropy.light_spatial
+#check PairedEntropy.pair_posterior
+#check PairedEntropy.angular_terminal
+#check PairedEntropy.reverse_cap
+#check PairedEntropy.clock_bits
+#check PairedEntropy.reverse_location
+#check PairedEntropy.observed_tail
+#check PairedEntropy.angular_tail
+#check PairedEntropy.eventual_budget
