@@ -125,5 +125,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [292](../papers/derivative-decay/) | [`DerivativeDecay`](DerivativeDecay.lean) | [29 modules](DerivativeDecay/) | — | — |
 | [302](../papers/semigroup-limits/) | [`SemigroupLimits`](SemigroupLimits.lean) | [26 modules](SemigroupLimits/) | — | [292](../papers/derivative-decay/) |
 | [303](../papers/phase-detection/) | [`PhaseDetection`](PhaseDetection.lean) | [63 modules](PhaseDetection/) | — | — |
+| [304](../papers/fourier-envelopes/) | [`FourierEnvelopes`](FourierEnvelopes.lean) | [27 modules](FourierEnvelopes/) | [SemigroupLimits](SemigroupLimits.lean) | [302](../papers/semigroup-limits/) |
 | [305](../papers/phase-scales/) | [`PhaseScales`](PhaseScales.lean) | [31 modules](PhaseScales/) | [PhaseDetection](PhaseDetection.lean) | — |
 | [307](../papers/conic-detection/) | [`ConicDetection`](ConicDetection.lean) | [51 modules](ConicDetection/) | [PhaseDetection](PhaseDetection.lean) | — |
