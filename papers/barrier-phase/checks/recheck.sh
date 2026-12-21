@@ -20,7 +20,7 @@ cd "$run/source"
 lean --version
 test -z "$(find . ../objects -name '*.olean' -print -quit)"
 echo "Fresh sources and object directory contain no old Lean objects"
-modules=(BarrierPhase/{Law,Taylor,Moments,Harmonic,Wave,Width,Geometry,Clipping,Gain,Success,Family,Recursion,Lower,LowerConstant,Contraction,UpperProfile,Upper,Asymptotic,TreeLaw,Arrival,InfinitePath,LinearBarrier,Twins,Selection,WidthFlow,Sensitivity,ThreeWidths} BarrierPhase)
+modules=(BarrierPhase/{Law,Taylor,Moments,Harmonic,Wave,Width,Geometry,Clipping,Gain,Success,Family,Recursion,Lower,LowerConstant,Contraction,UpperProfile,Upper,Asymptotic,TreeLaw,Arrival,InfinitePath,LinearBarrier,Twins,Selection,WidthFlow,Sensitivity,ThreeWidths,DensityLimit,DensityIdentification} BarrierPhase)
 test "$(find . -name '*.lean' | wc -l)" = "${#modules[@]}"
 for mod in "${modules[@]}"; do
     echo "lean -j1 -t0 -DwarningAsError=true -o ../objects/$mod.olean $mod.lean"

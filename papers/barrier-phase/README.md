@@ -3,6 +3,14 @@
 
 AxelHu, with Codex · Preprint 316 · [Paper](paper.pdf) · [Source](paper.tex) · [Lean library](../../formal/BarrierPhase.lean) · [Statements](Statement.lean) · [Audit](Audit.lean) · [Exact finite tests](checks/verify.py)
 
+## A positive phase density
+
+[Supplement](density.pdf) · [Supplement source](density.tex)
+
+Assume the law of the entire finite family has finite support and every displacement lies in a common $h\mathbb Z$. The barrier can still have the roughness and upward spikes permitted below. The positive part of the phase law has a strictly positive, locally Hölder continuous density $A$, including a right limit at zero. Extinction may leave an atom at zero.
+
+At generation $n$ count the living vertices whose descendant subtree has phase above $z$, using the original clock and absolute positions. Let $M_n(z)$ be the probability of counting exactly one. Then $L_z(n)M_n(z)$ converges to $A(z)$ at a power rate uniformly on each compact interval $[0,Z]$. The conditional density on survival is $A(z)/\mathbb P(S)$.
+
 ## Survival and population counts
 
 For a branching random walk in boundary normalization assume a finite mean family size and a third moment of the sum of the absolute displacement and log family size under the weighted law. The wall can be a bounded perturbation of an absolutely continuous reference $F$ with $F'(t)=O(t^{-2/3})$ on a late half-line. Upward spikes of arbitrary height are allowed between observations with bounded gaps.
@@ -47,6 +55,10 @@ Write C = π²σ²/2. The measure on trees is the independent product of this fa
 | Twins | The correlated finite example above. |
 | Selection | For any finite list, bounds on the difference between two success probabilities by the two sums over a selected child. The square-root weighting used to control the logarithm of the sibling failure probabilities also gives a subprobability. |
 | WidthFlow, Sensitivity, ThreeWidths | The reciprocal equation for two widths, the exact derivative ratio for three widths and the integrated bounds on the logarithm of the sensitivity ratio given the limiting relative separation. |
+| DensityLimit | Uniform convergence with explicit power error and positive lower bound from the dyadic log estimate in Section 6 of the supplement. |
+| DensityIdentification | Identification at a Lebesgue point from the two mass inequalities and limiting data in Section 8 of the supplement. |
+
+The two density files verify these limit arguments. Estimates for the branching process and killed walk, the threshold comparisons and the deduction of absolute continuity remain in the paper.
 
 The linear-wall formalization uses bounded jumps and a bounded number of slots. The additional statements `Valid.interval`, `Valid.sqrt_cost`, `WidthFlow.reciprocal` and `WidthFlow.three_widths` isolate deterministic parts of Sections 8 and 9. The general marked third-moment case, Theorems 1.1–1.2, the random term in Corollary 1.3, the doubling theorem, fluctuation laws and periodic selection still require paper proofs.
 
@@ -59,6 +71,6 @@ bash papers/barrier-phase/checks/recheck.sh
 python3 -I -B -O papers/barrier-phase/checks/verify.py
 ```
 
-Run pdfLaTeX three times on `paper.tex` in the paper directory.
+Run pdfLaTeX three times each on `paper.tex` and `density.tex` in the paper directory.
 
 The standard-library Python check exhausts all labels of complete binary trees through height three and compares the event probabilities to a separate exact recursion for six slopes. It checks the correlated example, including equality at the wall. The finite-law linear asymptotics are proved in Lean.

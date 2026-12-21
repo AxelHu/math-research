@@ -82,3 +82,31 @@ example {t C c a : ℝ} {U V W h : ℝ → ℝ}
   WidthFlow.three_widths hC hc walls dv dw dh hstart hend close
 
 end BarrierPhaseComparisons
+
+/-!
+The density supplement. The two conclusions start respectively at
+the dyadic estimate and at the adjacent interval estimates.
+-/
+namespace PhaseDensityStatements
+
+open BarrierPhase.Density Real Filter Topology
+
+example {Z : Type*} {N : ℕ} {K κ B : ℝ} {F : ℕ → Z → ℝ}
+    (hN : 1 ≤ N) (hK : 0 ≤ K) (hκ : 0 < κ)
+    (hpos : ∀ n ≥ N, ∀ z, 0 < F n z)
+    (hinit : ∀ z, |log (F N z)| ≤ B)
+    (hblock : ∀ n ≥ N, ∀ q, n ≤ q → q ≤ 2 * n → ∀ z,
+      |log (F n z / F q z)| ≤ K * (n : ℝ) ^ (-κ)) :
+    ∃ A : Z → ℝ, TendstoUniformly F A atTop ∧
+      (∀ z, 0 < A z) ∧ ∀ n ≥ N, ∀ z, |F n z - A z| ≤
+        exp (logEnvelope N B K κ) * dyadicLoss K κ * (n : ℝ) ^ (-κ) := by
+  obtain ⟨A,hlim,helo,hA,_,_,herr⟩ := dyadic_log_limit hN hK hκ hpos hinit hblock
+  exact ⟨A,hlim,fun z => helo.trans_le (hA z).1,herr⟩
+
+example {f A lo hi : ℝ} (hf : 0 ≤ f) (hA : 0 < A) (hlo : 0 < lo)
+    (hhi : lo ≤ hi)
+    (h : ∀ᶠ η : ℝ in 𝓝[>] 0, ∀ k : ℕ, 1 ≤ k → MassWindow f A lo hi η k) :
+    f = A :=
+  identify_from_masses hf hA hlo hhi h
+
+end PhaseDensityStatements

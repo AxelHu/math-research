@@ -44,7 +44,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 28 do throwError "unexpected count: {m}"
+  unless m == 30 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {count} declarations / {proof} proof constants, {audit.axioms}"
 
 #print axioms BarrierPhase.Step.wave_margin
@@ -72,3 +72,6 @@ run_cmd do
 #print axioms BarrierPhase.Valid.sqrt_cost
 #print axioms BarrierPhase.WidthFlow.reciprocal
 #print axioms BarrierPhase.WidthFlow.three_widths
+#print axioms BarrierPhase.Density.dyadic_log_limit
+#print axioms BarrierPhase.Density.prod_adjacent
+#print axioms BarrierPhase.Density.identify_from_masses
