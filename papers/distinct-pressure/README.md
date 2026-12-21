@@ -7,6 +7,8 @@ Let finitely many real analytic contractions of an interval have nonvanishing de
 
 The paper builds on the comparison maps and measure theorem of [Exact overlaps for real analytic contractions on the line](../analytic-overlaps/). For the affine branch it uses [Guarded words and low-order dimensions of self-similar measures](https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/guarded-words/).
 
+[Addendum on four-disk graphs and short guards](README-short-blocks.md) · [Finite checks](../../tools/check_short_blocks.py)
+
 ## Verification
 
 The proof of the full theorem is in the paper. The Lean library verifies the following parts. The statements and audit expose the inputs retained in each part.
