@@ -155,6 +155,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 302 | [Gaussian limits and sharp Fourier cutoffs for semigroup sums](semigroup-limits/) | [PDF](semigroup-limits/paper.pdf) · [TeX](semigroup-limits/paper.tex) · [Lean](../formal/SemigroupLimits.lean) |
 | 304 | [Sharp logarithmic Fourier envelopes and semigroup limit laws](fourier-envelopes/) | [PDF](fourier-envelopes/paper.pdf) · [TeX](fourier-envelopes/paper.tex) · [Lean](../formal/FourierEnvelopes.lean) |
 | 306 | [Sharp double-logarithmic restriction and moment thresholds for semigroup sums](restriction-moments/) | [PDF](restriction-moments/paper.pdf) · [TeX](restriction-moments/paper.tex) · [Lean](../formal/RestrictionMoments.lean) |
+| 311 | [Survival at the critical absorption barrier for branching random walk](critical-absorption/) | [PDF](critical-absorption/paper.pdf) · [TeX](critical-absorption/paper.tex) · [Lean](../formal/CriticalAbsorption.lean) |
 
 ## Combinatorics and discrete geometry
 

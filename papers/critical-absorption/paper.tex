@@ -1,0 +1,874 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=21.5mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Survival at the critical absorption barrier for branching random walk},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dimh}{\dim_{\rm H}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\mathcal S}
+\newcommand{\FI}{\mathcal F}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\al}{\boldsymbol\iota}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hd}{\HH^{s_0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\law}{\mathsf R}
+\newcommand{\Ex}{\mathsf E}
+\newcommand{\mz}{\mathfrak m}
+\newcommand{\wstar}{w_{\!*}}
+\title{\vspace{-9mm}Survival at the critical absorption barrier\\for branching random walk}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, writing and Lean verification.}}
+\date{December 2026 \qquad\textnormal{Preprint \#311}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+For a branching random walk in the boundary case we prove positive
+probability of survival below $a_c n^{1/3}$ at Jaffuel's critical
+coefficient $a_c$. We give a hierarchy of lower barriers. The first
+one is $a_c n^{1/3}(1-b/(\log n)^2)$, with survival for $b\le1$
+under finite weighted variance and a logarithmic moment condition
+on family size under the weighted law. A moment above two for the weighted step
+gives extinction for $b>1$. A bounded-offspring example shows
+why finite variance alone allows a different second term.
+We also determine the logarithmic population profile on an event
+of positive probability. The proof constructs a martingale from
+a law on marked paths and uses a tilted sine function to control
+the cost of staying in an interval.
+\end{abstract}
+
+\section{Results}
+
+Each particle has a finite random family of displacements
+$\{\xi_i:1\le i\le N\}$. The families of distinct particles are
+independent with the same law. Siblings may be dependent. Start
+with one particle at zero, write $V(v)$ for the position of a
+vertex $v$ and $v_j$ for its ancestor at generation $j$.
+A vertex of generation $n$ is alive if $V(v_j)\le G(j)$ for
+$1\le j\le n$. Survival means the existence of an infinite ray
+all of whose vertices are alive. Write $\PP$ and $\EE$ for the
+probability and expectation on trees.
+
+Assume $\EE N<\infty$ and the boundary conditions
+\begin{equation}\label{boundary}
+ \EE\sum_i e^{-\xi_i}=1,\qquad
+ \EE\sum_i \xi_i e^{-\xi_i}=0,\qquad
+ \sigma^2=\EE\sum_i \xi_i^2e^{-\xi_i}\in(0,\infty).
+\end{equation}
+Define the probability $Q$ on pairs $(X,D)$ by
+\[
+             E_Q f(X,D)=\EE\sum_i e^{-\xi_i}f(\xi_i,N).
+\]
+Here $D$ counts all children of the parent, including the chosen child.
+The two additional moment conditions below will be used separately.
+\begin{align}
+ E_Q (\log D)^{2+\eta}&<\infty\quad\text{for some }\eta>0,\tag{M}\label{mark}\\
+ E_Q |X|^{2+\eps}&<\infty\quad\text{for some }\eps>0.\tag{S}\label{step}
+\end{align}
+Put
+\[
+   C=\frac{\pi^2\sigma^2}{2},\qquad
+   h_*=(6C)^{1/3},\qquad
+   A=\frac32 h_*=\min_{h>0}\left(h+\frac{3C}{h^2}\right).
+\]
+
+\begin{thm}[Critical barrier]\label{main}
+Under \eqref{boundary} and \eqref{mark} the branching random walk
+survives with positive probability below $G(n)=A n^{1/3}$.
+\end{thm}
+
+This answers the equality question raised after Theorem~1.2 of
+Jaffuel \cite[p.~991]{J} and proves the prediction of Shi
+\cite[Conjecture~6.5]{Shi} under the explicit hypotheses above.
+Under Jaffuel's assumptions the process dies
+out below $a n^{1/3}$ for $a<A$ and can survive for $a>A$.
+His assumptions for the second moment argument imply \eqref{mark}.
+Indeed bounded $N$ suffices. If instead
+$\EE\sum_i e^{-(1+\delta_1)\xi_i}<\infty$ and
+$\EE N^{1+\delta_2}<\infty$ for some $\delta_1,\delta_2>0$,
+H\"older's inequality on the offspring intensity gives
+$E_Q D^\alpha<\infty$ for $0<\alpha\le
+\delta_1\delta_2/(1+\delta_1)$.
+
+There is a subtlety in reading the equality question.
+The sketch in \cite[\S6.1, p.~1007]{J} proposes a barrier with
+coefficient $a^+$ except on geometric generations where it is
+$a^-$. Read with $a^+=A$ and $A/3<a^-<A$, the survival assertion
+there would already give Theorem~\ref{main} under that paper's
+hypotheses, by monotonicity. The proportional corridor in the
+cited argument of \cite[\S4.4]{J} does not give this endpoint.
+In its notation, putting $z=e^{-\lambda/3}$ gives at $a=A$
+\[
+  G_\lambda(0)/f(0)
+       =(1-z)(b+3C/b^2-A)+zb>0
+                   \qquad (b>0,\ 0<z<1),
+\]
+whereas (4.11) requires a strictly negative maximum. We give
+a direct argument for the critical wall.
+
+\subsection{Further barriers}
+
+For $x$ large define
+\[
+ \begin{gathered}
+ L_1(x)=x,\qquad L_{j+1}(x)=\log L_j(x),\qquad
+ d_0(x)=1,\qquad d_j(x)=\frac{1}{L_1(x)\cdots L_j(x)},\\
+ P_j=\sum_{i=1}^j d_i,\qquad S_j=\sum_{i=1}^j d_i^2 .
+ \end{gathered}
+\]
+Empty sums are zero. Fix an integer $r\ge1$ and $b\in\R$.
+For all sufficiently large $n$ set
+\begin{equation}\label{barrier}
+  G(n)=A n^{1/3}F(\log n),\qquad
+  F(x)=1-S_{r-1}(x)-b d_r(x)^2.
+\end{equation}
+The finitely many earlier values of $G$ can be any nonnegative
+numbers. All logarithms are natural.
+
+\begin{thm}[Successive logarithmic corrections]\label{levels}
+Assume \eqref{boundary} and use the barrier \eqref{barrier}.
+\begin{enumerate}
+\item If $b\le1$ and \eqref{mark} holds, there is positive probability
+of survival.
+\item If $b>1$ and \eqref{step} holds, extinction is almost sure.
+\item There is a single offspring law satisfying \eqref{boundary}
+with bounded $N$ for which the probability of survival is positive
+for every fixed $r,b$.
+\end{enumerate}
+\end{thm}
+
+For instance, at $r=1$ the correction is $-b/(\log n)^2$ in the
+parenthesis multiplying $A n^{1/3}$. Taking $r=1,b=0$ gives
+Theorem~\ref{main}. The case $r=1,b=1$ is also $r=2,b=0$.
+Part 3 concerns the weighted step, which can have a heavy negative
+tail even with very few children.
+
+\subsection{Population near the wall}
+
+Suppose $b\le1$. If $b=1$, replace $(r,b)$ by $(r+1,0)$, so
+that in the following formulas $b<1$. Define
+\begin{align}
+ \theta&=\sqrt{1-b},\qquad E_n=n^{1/3}d_r(\log n),\notag\\
+ \wstar(n)&=h_* n^{1/3}\big[1+P_{r-1}(\log n)
+                         +(1+\theta)d_r(\log n)\big],\qquad
+ \mz_n=G(n)-\wstar(n).\label{profile}
+\end{align}
+Write $Z_n(y)$ for the number of particles alive at generation
+$n$ with position at most $y$, and $M_n$ for the smallest position
+of an alive particle, with $\min\varnothing=+\infty$.
+
+\begin{thm}[Population profile]\label{counts}
+Assume \eqref{boundary}, \eqref{mark} and \eqref{step}.
+For the barrier \eqref{barrier} with $b\le1$, on an event of positive
+probability there is survival and
+\begin{equation}\label{prof}
+ M_n=\mz_n+o(E_n),\qquad
+ \sup_{y\le G(n)}
+ \left|\log(1+Z_n(y))-(y-\mz_n)_+\right|=o(E_n).
+\end{equation}
+The lower bound for $M_n$ and the upper bound for the counts hold
+almost surely, also on extinction.
+\end{thm}
+
+In particular, at $G(n)=An^{1/3}$ the total population on this event
+has logarithm
+\[
+         h_* n^{1/3}\big(1+2/\log n+o(1/\log n)\big).
+\]
+Whether the same asymptotics hold almost surely conditional
+on survival is a separate question.
+
+\subsection{Method}
+
+For a walk to stay in a corridor of width $w(t)$ the leading
+logarithmic cost is $C\int^n w(t)^{-2}\,dt$. The cost of the
+lower edge of the corridor adds $w(n)$ in the branching problem.
+This is the variational structure of \cite{J}. We need errors
+below $n^{1/3}d_j(\log n)^2$ for each fixed $j$. A slightly
+wider corridor at earlier times saves more in the integral than
+it costs at the endpoint. The calculation of this difference
+is sensitive to the derivative of the width. It leads to a
+Riccati equation at each logarithmic scale.
+
+To use this calculation at equality we need two probabilistic
+estimates. First we control the cost of an entire marked path
+by its density on each finite prefix. This gives a martingale
+whose second moments require only a summable bound on one
+family's contribution. Second we use a sine function with a
+small exponential tilt to bound the probability of confinement
+from below. A positive fourth-order remainder pays for the
+asymmetry of the jump distribution even when only its second
+moment is finite. For the profile we change the path law in
+its last block, keeping a single event of positive probability
+for all generations and target intervals.
+
+For binary branching Brownian motion, Roberts
+\cite[Theorem~1]{Rob} obtains survival at the corresponding first
+logarithmic correction with coefficient one and a constant shift
+of the barrier. We work in discrete time with arbitrary dependence
+within a family.
+Related problems include stable domains of attraction
+\cite{LZ} and time-dependent random environments \cite{LH}.
+Our arguments concern the homogeneous model \eqref{boundary}.
+
+\section{A path law and its martingale}\label{mart}
+
+Let $\law=Q^{\otimes\N}$, with coordinate pairs $(X_j,D_j)$ and
+sums $T_n=\sum_{j\le n}X_j$. The history $H(v)$ of a vertex
+records the successive displacements and the number of children
+of the corresponding parents. By conditioning one generation at
+a time we have the marked many-to-one identity
+\begin{equation}\label{many}
+ \EE\sum_{|v|=n}e^{-V(v)}f(H(v))=\Ex_{\law} f
+\end{equation}
+for every nonnegative function of the first $n$ pairs. This is
+the marked extension of the identity in \cite[Lemma~2.2]{J}.
+
+Let $\nu$ be a probability on marked paths whose restriction to
+each finite prefix is absolutely continuous with respect to $\law$.
+Denote the respective densities by $f_n$, with $f_0=1$. We allow
+laws defined only to a finite horizon in the finite statements.
+Put
+\[
+          W_n=\sum_{|v|=n} e^{-V(v)} f_n(H(v)).
+\]
+The choice of density versions makes no difference to these sums.
+By \eqref{many} no vertex has a history in any prescribed
+$\law$-null set of the corresponding length, almost surely.
+
+\begin{lem}\label{weights}
+The variables $W_n$ form a nonnegative mean-one martingale for the
+tree filtration. If
+\begin{equation}\label{cost}
+          D_n e^{-T_n} f_n\le a_n\quad\law\text{-almost surely},
+\end{equation}
+then $\EE(W_n-W_{n-1})^2\le a_n$. If the law is infinite,
+$\sum_n a_n<\infty$ and $\nu$ gives full mass to paths below $G$,
+there is positive probability of survival.
+\end{lem}
+\begin{proof}
+For each parent $v$ at generation $n-1$, let $Y_v$ be the sum of
+the weights of its children at generation $n$. Its conditional
+mean is $e^{-V(v)} f_{n-1}(H(v))$ by consistency of the densities.
+For a nonempty family of size $d$, each child contributes at most
+$a_n/d$ by \eqref{cost}. Thus $Y_v^2\le a_nY_v$, also for
+an empty family. The conditional variance of the sum is bounded
+by $a_n W_{n-1}$ by independence between parents. This proves
+the two assertions. In the summable case $W_n$ has an $L^2$
+limit of mean one. With positive probability this limit is
+positive. All nonzero weights are on alive particles, so on
+that event there are alive particles at arbitrarily late times.
+The tree is locally finite and hence has an infinite surviving ray.
+\end{proof}
+
+\section{Confinement in a fixed interval}\label{fixed}
+
+We first give a lower bound using only the variance of the
+weighted step. Choose $\alpha<1$ with $\alpha>0$ and
+$\alpha(2+\eta)>2$ in \eqref{mark}. For width $W$ we keep only
+steps satisfying
+\[
+              \mathcal A_W=\{\log D\le W^\alpha\}.
+\]
+Then $Q(\mathcal A_W^c)=O(W^{-2-\gamma})$ for some
+$0<\gamma\le1$. The argument works with any step restriction
+having this bound. In particular it can be omitted by taking
+$\mathcal A_W$ to be the whole space.
+
+\subsection{A lower bound for the killed transition}
+
+For $k=\pi/W$ put
+\[
+       R_k=E_Q[X^2\min(k^2 X^2,1)],\qquad
+       B_k=E_Q[X^2\min(k|X|,1)].
+\]
+They both tend to zero. Constants denoted by $c,c_0,C_0,\ldots$
+may change from line to line. The letter $C$ without a subscript
+always denotes $\pi^2\sigma^2/2$.
+
+\begin{lem}\label{sine}
+For all large $W$ there are $t_k$ with $|t_k|W=o(1)$ and
+$\lambda_k>0$ such that, for $\varphi(y)=e^{t_k y}\sin(ky)$
+and every $0\le y\le W$,
+\begin{align}
+ E_Q\big[\varphi(y+X)\one_{\{0\le y+X\le W\}}\one_{\mathcal A_W}\big]
+    &\ge \lambda_k\varphi(y),\label{sub}\\
+ \log\lambda_k&\ge-\sigma^2 k^2/2+c k^2 R_k-C_0 k^{2+\gamma}.
+ \label{rate}
+\end{align}
+\end{lem}
+\begin{proof}
+Write $J=\{|X|\le W\}\cap\mathcal A_W$. For $|t|\le k$ consider
+$H(t)=E_Q[e^{tX}\sin(kX)\one_J]$. Its derivative is bounded below
+by $c k$. Indeed $X\sin(kX)\ge0$ on $J$, and some fixed bounded
+interval contributes a positive second moment, of which at most
+$o(1)$ is lost by the restriction $\mathcal A_W$.
+Since $E_Q X=0$,
+\[
+ |H(0)|\le C_0 k^2(B_k+k^\gamma).
+\]
+For this estimate use $|\sin u-u|\le C_0 u^2\min(|u|,1)$ on
+$[-\pi,\pi]$. On $|u|>\pi$ the same majorant bounds $|u|$,
+and removing the remaining excluded marks costs at most
+$Q(\mathcal A_W^c)$. Hence there is a zero $t_k$ of $H$ with
+$|t_k|\le C_0 k(B_k+k^\gamma)$.
+
+Take $\lambda_k=E_Q[e^{t_kX}\cos(kX)\one_J]$.
+In the full expectation on $J$ the sine addition formula gives
+$\lambda_k\varphi(y)$, since $H(t_k)=0$. When $y+X$ lies outside
+$[0,W]$ on $J$, its sine is nonpositive. This proves \eqref{sub}.
+
+For a constant $c_1>0$ and every real $u$,
+\begin{equation}\label{remainder}
+   \one_{\{|u|\le\pi\}}\cos u\ \ge\
+       1-u^2/2+c_1 u^2\min(u^2,1).
+\end{equation}
+Use the fourth-order term at zero, strictness of the quadratic
+lower bound away from zero on $[-\pi,\pi]$, and the elementary
+inequality outside that interval. Also
+\[
+ \big|E_Q[X\cos(kX)\one_J]\big|\le C_0 k(B_k+k^\gamma).
+\]
+Indeed subtract $E_Q X=0$ and estimate $\cos(kX)-1$, the tail
+$|X|>W$ and the remaining excluded marks. The last term is at
+most $WQ(\mathcal A_W^c)$. As $|t_kX|\le\pi$ on $J$ for large $W$,
+the second-order error in expanding $e^{t_kX}$ is bounded in
+expectation by $C_0t_k^2\sigma^2$. Thus
+\[
+  \lambda_k\ge 1-\sigma^2k^2/2+c_1 k^2 R_k
+                      -C_2 k^2 B_k^2-C_2k^{2+\gamma}.
+\]
+For any fixed $L>0$, Cauchy--Schwarz gives
+\[
+ B_k^2\le 2 k^2 L^2\sigma^4+2 E_Q[X^2\one_{\{|X|>L\}}] R_k .
+\]
+Choose $L$ large enough to absorb the second term. Taking the
+logarithm of the resulting positive lower bound costs $O(k^4)$,
+which proves \eqref{rate}.
+\end{proof}
+
+\subsection{Reaching a specified interval at the end}
+
+We need a polynomial loss, uniformly over starting points, to
+place the walk in a desired subinterval. We give details to allow
+arithmetic steps and the restriction on marks.
+
+\begin{lem}\label{reset}
+There are fixed $K,B,H_0>0$ such that, from any $y\in[0,W]$ and
+for any interval $I\subset[0,W]$ of length at least $H_0$, the
+probability of staying in $[0,W]$ with all steps in $\mathcal A_W$
+and ending in $I$ after $\lceil K W^2\rceil$ steps is at least
+$W^{-B}$ for all large $W$.
+\end{lem}
+\begin{proof}
+We first record a uniform consequence of the central limit theorem.
+On scale $d$ the walk can follow a given straight segment, within
+$\rho d$, with probability bounded below, for all sufficiently
+large $d\le W$. Here offsets from the starting point are at most
+$A_0d$, the duration is between $a_0d^2$ and $A_0d^2$, and
+$\rho,a_0,A_0$ are fixed positive numbers. Divide the duration
+into $m$ nearly equal integer parts. Require each increment to
+agree with that of the segment within $\rho d/(4m)$ and the
+fluctuation from the start of that part to be at most $\rho d/4$.
+By the central limit theorem the first condition has probability
+at least $c/\sqrt m$ for $m$ large and then $d$ large. This is
+uniform since the prescribed standardized increments are in
+a bounded interval and the limiting normal distribution is
+continuous with positive density there. The chance of violating
+the second condition is at most $C_0/m$ by Kolmogorov's maximal
+inequality. Fix $m$ large enough and use independence between
+parts. Restricting the marks throughout the segment costs
+$O(W^2 Q(\mathcal A_W^c))=o(1)$ in absolute probability, so the
+uniform lower bound still holds.
+
+Suppose the distance to the nearest endpoint is $d<W/8$. If it
+is below a fixed large $d_0$, force a bounded number of inward
+steps, chosen in a bounded interval of positive probability
+bounded away from zero in the required direction, until the
+distance is at least $d_0$. This has a uniform positive probability
+for large $W$ by centering and nondegeneracy. Now for
+$d_0\le d<W/8$, in $\lceil d^2\rceil$ steps stay at distances
+between $d/2$ and $3d$ from the same endpoint, and end at distance
+between $2d$ and $5d/2$. The segment estimate gives a fixed positive
+probability. After at most $O(\log W)$ stages the distance to
+both ends is at least $W/8$, at a total cost of at most $C_0 W^2$
+steps.
+
+For the final part take the midpoint $z$ of $I$ and nested
+intervals $I_j=[z-2^{-j}W,z+2^{-j}W]\cap[0,W]$, starting with
+$I_0=[0,W]$. Stop at the first $j$ with $2^{-j}W\le H_0/2$.
+From the middle third of each interval reach the middle third of
+the next while staying in the former, in the ceiling of the square
+of the former length. This uses the same segment estimate, since
+the ratio of lengths is at least $1/4$. Choose $H_0$ large enough
+for the estimate throughout. The number of stages is $O(\log W)$
+and their total duration is at most $C_1 W^2$.
+Choose $K>C_0+C_1+2$. Between the initial and final parts use the
+remaining time to reach the middle third of $[0,W]$. This duration
+lies between $W^2$ and $(K+1)W^2$ and is known at the end of the
+initial part. Multiplication of the conditional lower bounds
+proves the lemma.
+\end{proof}
+
+Consequently for $\ell\ge\lceil K W^2\rceil$, starting in
+$[W/4,3W/4]$, staying in the interval with the allowed marks and
+ending in $I$ as in Lemma~\ref{reset} has probability at least
+\begin{equation}\label{lowerblock}
+       \exp\{-C\ell/W^2+c R_{\pi/W}\ell/W^2
+              -O(\ell W^{-2-\gamma}+\log W)\}.
+\end{equation}
+Indeed first iterate \eqref{sub}, using the uniform bound on
+$\varphi$ and its positive lower bound on the starting interval.
+Then apply Lemma~\ref{reset} for the last $\lceil K W^2\rceil$
+steps.
+
+\subsection{An upper bound}
+
+Under \eqref{step}, we may decrease $\eps$ to at most one.
+For all large $W$ put $\delta=(\log W)^{-6}$ and
+$\tau=\pi/((1+2\delta)W)$. Set $H(y)=\sin(\tau(y+\delta W))$.
+On $[0,W]$ we have $c\delta\le H\le1$. The function is still
+nonnegative on the interval enlarged by $\delta W$ at each end.
+Using the characteristic function at zero and a tail bound gives
+\[
+ E_Q[H(y+X)\one_{\{0\le y+X\le W\}}]\le
+ (1-\sigma^2\tau^2/2)H(y)+O(W^{-2-\eps}+(\delta W)^{-2-\eps}).
+\]
+For the first error one can use
+$|e^{iu}-1-iu+u^2/2|\le C_0|u|^{2+\eps}$.
+After division by $H(y)$ the multiplier is at most
+$1-C/W^2+O(\delta/W^2)$. Hence the probability of remaining
+in the interval for $\ell$ steps from any starting point there
+is at most
+\begin{equation}\label{upperblock}
+             \exp\{-C\ell/W^2+O(\delta\ell/W^2+\log\log W)\}.
+\end{equation}
+
+\section{Moving corridors}\label{moving}
+
+For large $t$ consider intervals
+\[
+            I(t)=[G(t)-w(t),G(t)],\qquad w(t)\asymp t^{1/3},
+ \qquad |G'(t)|+|w'(t)|\le C_0 t^{-2/3}.
+\]
+Local absolute continuity and almost everywhere derivative bounds
+suffice. All error terms in this section are uniform for fixed
+comparison and derivative constants. Define
+\[
+ J(k,n)=C\int_k^n w(t)^{-2}\,dt,\qquad
+ B(n)=n^{1/3}(\log n)^{-4}.
+\]
+
+Starting at a large integer $m$, use a block of length
+$\ell_m=\lfloor w(m)^2(\log m)^6\rfloor$ and iterate with
+$m+\ell_m$ as new starting point. Over a block, either endpoint
+moves by at most $O((\log m)^6)$. The intersection of its intervals
+and the smallest interval containing them all have widths
+$W=w(m)+O((\log m)^6)$. In either case
+\[
+      C\ell_m/W^2=J(m,m+\ell_m)+O((\log m)^{12}/m^{1/3}).
+\]
+The same estimates apply to a final block of length between
+$\ell_m$ and $3\ell_m$.
+
+\begin{lem}\label{uppercorridor}
+Under \eqref{step}, uniformly for large $k$ and $n\ge k$,
+\[
+       \law\{T_i\in I(i),\ k\le i\le n\}
+                    \le \exp\{-J(k,n)+O(B(n))\}.
+\]
+The same estimate applies when starting at any point at time $k$.
+\end{lem}
+\begin{proof}
+Use \eqref{upperblock} on the enclosing interval of each full block
+and the bound one for the last incomplete block. The error per
+full block is $O(\log m)$, and on the incomplete one we lose
+$O((\log n)^6)$. There are at most $O(1+t^{1/3}/(\log t)^6)$
+block starts in $(t,2t]$. Summing over dyadic ranges bounds the
+total error by $O(B(n))$.
+\end{proof}
+
+\begin{lem}\label{lowercorridor}
+Assume \eqref{mark}. Suppose an initial law to a fixed large
+generation $n_0$ has bounded density with respect to $\law$,
+bounded displacements and marks, and ends in the middle third of
+$I(n_0)$. It extends to a law on infinite paths staying in
+$I(j)$ for all $j\ge n_0$. The densities $f_j$ on finite prefixes
+satisfy, wherever they are positive,
+\begin{equation}\label{prefix}
+    \log f_j\le\log\|f_{n_0}\|_\infty+J(n_0,j)+O(B(j)),\qquad
+    \log D_j\le C_1 j^{\alpha/3}\quad (j>n_0).
+\end{equation}
+In addition, given any large $n$, the law can be changed on its
+last part to end in any prescribed subinterval of length $H_0$
+in the intersection of that part's intervals. The law up to a
+deterministic block endpoint $m=n-O(n^{2/3}(\log n)^6)$ is
+unchanged. The same bounds hold uniformly for all such changes
+and all prefixes from $n_0+1$ to $n$, with the initial law unchanged.
+\end{lem}
+\begin{proof}
+Start at $m=n_0$. Given the current position in the middle third
+of $I(m)$, use the product law on the next block, conditioned on
+staying in the intersection interval with the restrictions
+$\mathcal A_W$ and ending between relative positions $0.45$ and
+$0.55$ there. For all large $m$ the starting point is in the middle
+half of the intersection and each allowed endpoint is in the middle
+third of $I(m+\ell_m)$. By \eqref{lowerblock} the conditioning event
+has probability at least
+\begin{equation}\label{blockprob}
+        \exp\{-J(m,m+\ell_m)-O(\log m)\}.
+\end{equation}
+The probability is a measurable function of the starting point.
+These conditional laws define the infinite path law by successive
+sampling. At each completed block multiply the density by at most
+the reciprocal of \eqref{blockprob}. Within the next block, the
+same full reciprocal is an upper bound for the partial density
+factor since the numerator is a conditional probability. The
+block count in the proof of Lemma~\ref{uppercorridor} gives
+\eqref{prefix}, allowing $O((\log j)^6)$ for the unfinished block.
+Only the count is used here, so \eqref{step} is unnecessary.
+
+For the change ending at $n$, take $m$ one block before the
+latest block start at or before $n$. The length $n-m$ lies between
+$\ell_m$ and $3\ell_m$ for large $n$. Treat this as one final block
+with the new endpoint restriction in \eqref{lowerblock}. Nothing
+in the density bound changes except the uniform constant.
+\end{proof}
+
+\begin{rem}\label{gain}
+If $R_{\pi/W}\ge c/\log W$ for all large $W$, the right side of the
+first inequality of \eqref{prefix} can be reduced by
+$c_0 j^{1/3}/\log j$ for all large $j$. Keep the positive term of
+\eqref{lowerblock} and sum over the complete blocks in $[j/2,j]$.
+These cover all but $O(j^{2/3}(\log j)^6)$ steps there.
+\end{rem}
+
+\section{Survival at and below the critical barrier}\label{survival}
+
+For \eqref{barrier} with $b\le1$, take
+\begin{equation}\label{survivalwidth}
+    w(t)=h_*t^{1/3}\big(1+P_{r+1}(\log t)\big).
+\end{equation}
+To see the size of the saving, let more generally
+$w(t)=h_*t^{1/3}(1+y(\log t))$. The following identities are exact.
+\begin{align}
+ \frac{3t^{2/3}}{A}\frac{d}{dt}\big(w(t)+J(k,t)\big)
+     &=1+2y'(x)+\Phi(y(x)),\quad
+       \Phi(y)=\frac{y^2(3+2y)}{3(1+y)^2},\qquad x=\log t,
+       \label{eqwidth}\\
+ d_j'&=-d_jP_j,\qquad 2P_j'+P_j^2=-S_j .\label{eqlogs}
+\end{align}
+The derivative of $G$ with the same normalization is
+$F+3F'=1-S_{r-1}-b d_r^2+O(x^{-3})$.
+For \eqref{survivalwidth}, the right side of \eqref{eqwidth} is
+$1-S_{r+1}+O(x^{-3})$, since $\Phi(y)=y^2+O(y^3)$ at zero.
+Thus the normalized derivative of $G-w-J$ is bounded below by
+$\tfrac12 d_{r+1}(x)^2$ for all large $x$. Here we use
+$x^{-3}=o(d_j(x)^2)$ for each fixed $j$. Integrating gives
+\begin{equation}\label{saving}
+ G(n)-w(n)-J(n_0,n)\ge c n^{1/3}d_{r+1}(\log n)^2
+\end{equation}
+for all large $n$. It suffices to keep the contribution from
+$[n/2,n]$ once the derivative is positive.
+
+We explain the initial law required by Lemma~\ref{lowercorridor}.
+Here $G$ is nonnegative at the finitely many earlier generations,
+$G(n)\sim A n^{1/3}$ and $w(n)\sim h_*n^{1/3}$.
+Choose a negative and a positive point in the support of the
+step law. For a sufficiently large fixed $n_0$, take first
+negative steps and then positive steps at these two values,
+choosing their numbers to reach the midpoint of $I(n_0)$ within
+a bounded error. All positive partial sums occur in the last
+$O(n_0^{1/3})$ steps. Throughout this final part the upper barrier
+exceeds the terminal position by a fixed positive multiple of
+$n_0^{1/3}$. At every earlier time the partial sum is nonpositive
+and the barrier is nonnegative. The switch can be chosen so the
+early sums before the final part are strictly negative.
+Taking sufficiently small neighbourhoods of the chosen steps
+preserves the required inequalities and puts the endpoint in the
+middle third. There is positive probability of this finite event
+with all marks bounded by a sufficiently large fixed constant.
+Condition on it.
+
+For the resulting path law, \eqref{prefix} and $T_n\ge G(n)-w(n)$
+give
+\begin{equation}\label{bounda}
+  \log(D_n e^{-T_n} f_n)
+       \le w(n)+J(n_0,n)-G(n)+O(B(n)+n^{\alpha/3})
+\end{equation}
+on the support of the density. The right side is at most
+$-c_0n^{1/3}d_{r+1}(\log n)^2$ eventually by \eqref{saving}.
+The exponential of this bound is summable. Finitely many earlier
+terms are bounded, so Lemma~\ref{weights} proves
+Theorem~\ref{levels}(1) and Theorem~\ref{main}.
+
+\subsection{A weighted step with a heavy negative tail}
+
+Give the step distribution mass $c/[j^3(\log j)^2]$ at $-j$ for
+$j\ge2$. Add an atom at $1$ to center the law and choose $c$
+to normalize. Call the law $Q_X$. It has positive finite variance.
+Put $m=\int e^x Q_X(dx)\in(1,\infty)$. In the branching process take
+$N$ supported on $\lfloor m\rfloor,\lceil m\rceil$ with mean $m$.
+Given $N$, use independent displacements of law $e^x Q_X(dx)/m$.
+The weighted step law is exactly $Q_X$ and the offspring count
+is bounded.
+
+Now $R_{\pi/W}\ge c_1/\log W$ by summing the contribution of
+$j>W$. Take $w(t)=h_*t^{1/3}$. Then
+$w(n)+J(n_0,n)=A n^{1/3}+O(1)$. The gain of Remark~\ref{gain}
+in \eqref{bounda} dominates the loss $O(n^{1/3}/(\log n)^2)$
+for every fixed $r,b$. Lemma~\ref{weights} proves
+Theorem~\ref{levels}(3).
+
+\section{Extinction}\label{extinction}
+
+Assume \eqref{step} and $b>1$. Choose $1<\wt b<b$ and use tildes
+for the functions in \eqref{barrier} with parameter $\wt b$.
+For each sufficiently large integer $k$, solve for $x\ge x_0=\log k$
+\begin{equation}\label{ode}
+      2y'=\wt F+3\wt F'-1-\Phi(y),\qquad
+             1+y(x_0)=\tfrac32\wt F(x_0).
+\end{equation}
+This choice gives
+\begin{equation}\label{exactode}
+              w(t)+J(k,t)=\wt G(t)
+\end{equation}
+for $w(t)=h_*t^{1/3}(1+y(\log t))$ by \eqref{eqwidth}.
+Stop the equation at $1+y=\zeta$, for a small fixed $\zeta>0$.
+Until then $y$ is decreasing and the width bounds of
+Section~\ref{moving} hold uniformly in $k$.
+
+\begin{lem}\label{finite}
+The stopping level is reached in finite time.
+\end{lem}
+\begin{proof}
+Otherwise $y$ would decrease to zero by \eqref{ode}, since
+$\Phi(y)>0$ for $y\ne0$ on $(-1,\infty)$. Thus $y>0$, and
+$2y'\le-c y^2$ gives $y=O(1/x)$. For some $\kappa>0$ we would
+then have
+\[
+        2y'+y^2\le-S_{r-1}-(1+\kappa)d_r^2
+\]
+for all sufficiently large $x$, absorbing $O(x^{-3})$.
+Put
+\[
+     z=L_r(x),\qquad y=P_{r-1}+d_{r-1}v(z),\qquad
+                    v(z)=\frac{1+u(\log z)}{z}.
+\]
+Here $z'=d_{r-1}$ and $d_r=d_{r-1}/z$. By \eqref{eqlogs} the
+first substitution gives $2v'+v^2\le-(1+\kappa)/z^2$, and the
+second gives $2u'+u^2\le-\kappa$. Hence
+$\arctan(u/\sqrt\kappa)$ decreases at rate at least
+$\sqrt\kappa/2$ on an infinite half-line, which is impossible.
+\end{proof}
+
+Write $T$ for the value of $t$ at the stop. Continue with
+$w(t)=\zeta h_* t^{1/3}$ to $n_*=\lceil8T\rceil$.
+By \eqref{eqwidth}, for sufficiently small fixed $\zeta$,
+\begin{equation}\label{endcap}
+   w(t)+J(k,t)\ge\wt G(t)\quad(k\le t\le n_*),\qquad
+   J(k,n_*)\ge G(n_*)+c n_*^{1/3}.
+\end{equation}
+For the last inequality the part of the integral from $T$ to $8T$
+alone contributes $3CT^{1/3}/(\zeta h_*)^2$.
+The constants in Lemma~\ref{uppercorridor} remain uniform.
+
+Classify alive paths by their first position below $G(j)-w(j)$
+for $k\le j\le n_*$. By \eqref{many}, the expected number of such
+first crossings at $j$ is at most
+\[
+ e^{G(j)-w(j)}
+     \law\{T_i\in I(i),\ k\le i<j\}.
+\]
+By Lemma~\ref{uppercorridor} and \eqref{endcap} this is at most
+$\exp\{-c j^{1/3}d_r(\log j)^2\}$, including $j=k$.
+The difference between the integrals ending at $j-1$ and $j$ is
+bounded. The expected number still in the corridor at $n_*$,
+without an earlier crossing, is at most
+$\exp\{G(n_*)-J(k,n_*)+O(B(n_*))\}$. Summing over $j$ and sending
+$k$ to infinity proves Theorem~\ref{levels}(2).
+
+\section{The spatial population profile}\label{proofprofile}
+
+Use the convention $b<1$ in \eqref{profile}. For brevity, write
+$d_j=d_j(\log n)$ and $P_j=P_j(\log n)$ in formulas indexed by $n$.
+
+\subsection{Upper bounds on the population}
+
+For fixed $\delta>0$ choose $\wt b=b-\delta$ in \eqref{ode}.
+We show that the solution now exists on the whole half-line and
+\begin{equation}\label{attractor}
+    y(x)=P_{r-1}(x)
+      +\big(1+\sqrt{1-b+\delta}+o(1)\big)d_r(x)
+                            \qquad(x\to\infty).
+\end{equation}
+First, $P_r$ is a lower solution by \eqref{eqlogs}, since
+\[
+ 2P_r'+\Phi(P_r)=-S_{r-1}-d_r^2+O(x^{-3})
+        <\wt F+3\wt F'-1
+\]
+for $x\ge x_0$ sufficiently large. The initial value of $y$
+exceeds $P_r(x_0)$. An upper solution is $x_0/x$, because
+$\Phi(a)\ge c a^2$ on $[0,1]$ and $|\wt F+3\wt F'-1|\le C_0/x^2$.
+These comparisons imply global existence, the uniform width
+bounds of Section~\ref{moving}, and $y(x)=O_k(1/x)$. Using the
+substitutions of Lemma~\ref{finite} gives
+\[
+            2u'+u^2=1-b+\delta+o(1),\qquad u\ge0.
+\]
+The error tends to zero since $x^{-3}/d_r(x)^2\to0$. Outside
+any sufficiently small fixed neighbourhood of the positive
+root the derivative points towards that neighbourhood and is
+bounded away from zero. This proves \eqref{attractor}.
+
+By \eqref{exactode} and the first-crossing argument in
+Section~\ref{extinction}, the probability of any such crossing
+after the start at $k$, also allowing a crossing at $k$, is at most
+\[
+             \sum_{j\ge k}\exp\{-c_\delta j^{1/3} d_r(\log j)^2\}.
+\]
+This is summable in $k$. Almost surely, for all large $k$ all
+alive paths stay above the corresponding lower edge from time $k$.
+For fixed $k$, the expected number at $n$ below any specified $v$
+that have stayed in the corridor since $k$ is at most
+\[
+          \exp\{v-J(k,n)+O(B(n))\}.
+\]
+This follows from \eqref{many} and Lemma~\ref{uppercorridor}.
+Markov's inequality, using an extra $n^{1/4}$ in the exponent,
+and Borel--Cantelli give an almost sure bound by this enlarged
+expression simultaneously for all large $n$ and all integer
+$0\le v\le\lceil G(n)\rceil$. Take the countable intersection
+over $k$ and then use a $k$ with no crossing. Negative positions
+are absent eventually, since $G(n)-w(n)\sim (h_*/2)n^{1/3}$.
+Rounding up $v$ and using $\log(1+e^v)\le v_++\log 2$ now give
+\[
+ M_n\ge G(n)-w(n),\qquad
+ \log(1+Z_n(v))\le(v-G(n)+w(n))_++o(E_n)
+                       \qquad(v\le G(n)),
+\]
+where we used $J(k,n)=\wt G(n)-w(n)\ge G(n)-w(n)$.
+Let $\delta$ decrease to zero through a sequence in
+\eqref{attractor}. This proves the almost sure sides of
+\eqref{prof}.
+
+\subsection{A single law for the reverse bounds}
+
+Put $a=1+\theta$ and use a width slightly below \eqref{profile}.
+\begin{equation}\label{nearwidth}
+ y=P_{r-1}+a d_r-d_{r+1},\qquad
+ w(n)=h_*n^{1/3}(1+y(\log n))=\wstar(n)-h_*n^{1/3}d_{r+1}.
+\end{equation}
+The first equality is an identity of functions of $x$.
+Using \eqref{eqlogs} and $a^2-2a=-b$ gives
+\[
+     2y'+y^2=-S_{r-1}-b d_r^2-2\theta d_r d_{r+1}+3d_{r+1}^2 .
+\]
+Since $\theta>0$, \eqref{eqwidth} now yields
+\begin{equation}\label{nearsaving}
+ G(n)-w(n)-J(n_0,n)\ \asymp\ n^{1/3}d_r d_{r+1} .
+\end{equation}
+Indeed the normalized derivative on the left is asymptotic to
+$2\theta d_r(x)d_{r+1}(x)$. On the right, differentiation of the
+product of logarithms contributes a lower order term by
+\eqref{eqlogs}. As $d_{r+1}=o(d_r)$, we have
+\[
+             J(n_0,n)=\mz_n+o(E_n).
+\]
+
+Construct the law of Lemma~\ref{lowercorridor} with this width and
+the initial segment from Section~\ref{survival}. By \eqref{bounda}
+and \eqref{nearsaving}, Lemma~\ref{weights} applies with
+\begin{equation}\label{smallfamily}
+          a_j=\exp\{-c j^{1/3}d_r(\log j)d_{r+1}(\log j)\}
+\end{equation}
+for all large $j$. Let $W_\infty$ be its martingale limit.
+
+For each large $n$ make the finite changes of
+Lemma~\ref{lowercorridor} ending in $[l,l+H_0]$, for all integers $l$
+such that this interval lies in the intersection over the final
+block. Write $W_n^{(l)}$ for the corresponding terminal martingale
+value. The initial part to generation $m$ is unchanged. As
+\eqref{prefix} is uniform also at intermediate times, the same
+choice in \eqref{smallfamily}, decreasing $c$ if needed, works for
+each of the changed laws through time $n$. Thus
+\[
+        \EE (W_n^{(l)}-W_m)^2\le\sum_{j=m+1}^n a_j .
+\]
+Here $m\ge n/2$ for large $n$, and there are $O(n^{1/3})$ choices
+of $l$. By Chebyshev's inequality and Borel--Cantelli, almost surely
+$\max_l|W_n^{(l)}-W_m|\to0$. On the single event $W_\infty>0$
+of positive probability, all these terminal values are therefore
+at least $W_\infty/2$ eventually.
+
+Each particle contributing to $W_n^{(l)}$ is alive and has weight
+at most $\exp(-l+\mz_n+o(E_n))$ by \eqref{prefix}.
+Consequently each such interval contains at least
+\[
+                 (W_\infty/2)\exp(l-\mz_n-o(E_n))
+\]
+alive particles, with a uniform error. In particular every tested
+interval is occupied. The intersection of the final block has
+lower endpoint $\mz_n+o(E_n)$ and upper endpoint $G(n)-o(E_n)$
+by \eqref{nearwidth} and the $O((\log n)^6)$ motion during the
+block. Its first tested interval gives the upper bound on $M_n$.
+For a position $v$ at or above the end of that interval take the
+last tested interval ending at or below $v$. Below the first such
+endpoint the desired lower bound on $\log(1+Z_n(v))$ is trivial
+up to $o(E_n)$. This proves \eqref{prof} for all $v\le G(n)$
+simultaneously and completes the proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{J}
+B.~Jaffuel, The critical barrier for the survival of branching
+random walk with absorption, \emph{Ann. Inst. Henri Poincar\'e
+Probab. Stat.} \textbf{48} (2012), 989--1009.
+\href{https://doi.org/10.1214/11-AIHP453}{doi:10.1214/11-AIHP453}.
+
+\bibitem{LZ}
+J.~Liu and M.~Zhang, Critical survival barrier for branching random
+walk, \emph{Front. Math. China} \textbf{14} (2019), 1259--1280.
+\href{https://doi.org/10.1007/s11464-019-0806-4}{doi:10.1007/s11464-019-0806-4}.
+
+\bibitem{LH}
+Y.~Lv and W.~Hong, On the barrier problem of branching random walk
+in time-inhomogeneous random environment,
+\emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{21} (2024), 39--71.
+\href{https://doi.org/10.30757/ALEA.v21-03}{doi:10.30757/ALEA.v21-03}.
+
+\bibitem{Rob}
+M.~I.~Roberts, Fine asymptotics for the consistent maximal
+displacement of branching Brownian motion,
+\emph{Electron. J. Probab.} \textbf{20} (2015), no.~28, 1--26.
+\href{https://doi.org/10.1214/EJP.v20-2912}{doi:10.1214/EJP.v20-2912}.
+
+\bibitem{Shi}
+Z.~Shi, \emph{Branching Random Walks},
+\href{https://igor-kortchemski.perso.math.cnrs.fr/MAP575/docs/brw.pdf\#page=116}{lecture notes, p.~112, Conjecture~6.5}.
+\end{thebibliography}
+\end{document}

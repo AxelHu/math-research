@@ -138,3 +138,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [307](../papers/conic-detection/) | [`ConicDetection`](ConicDetection.lean) | [51 modules](ConicDetection/) | [PhaseDetection](PhaseDetection.lean) | — |
 | [309](../papers/high-degree/) | [`HighDegree`](HighDegree.lean) | [13 modules](HighDegree/) | [PhaseDetection](PhaseDetection.lean) | — |
 | [310](../papers/sharp-critical/) | [`SharpCritical`](SharpCritical.lean) | [8 modules](SharpCritical/) | — | — |
+| [311](../papers/critical-absorption/) | [`CriticalAbsorption`](CriticalAbsorption.lean) | [18 modules](CriticalAbsorption/) | — | — |
