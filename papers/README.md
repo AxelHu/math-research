@@ -145,6 +145,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 327 | [Hölder densities and slices from hyperbolic triality](triality-slices/) | [PDF](triality-slices/paper.pdf) · [TeX](triality-slices/paper.tex) · [Lean](../formal/TrialitySlices.lean) |
 | 329 | [Full-dimensional fibres on compact metric spaces](full-dimensional-fibres/) | [PDF](full-dimensional-fibres/paper.pdf) · [TeX](full-dimensional-fibres/paper.tex) · [Lean](../formal/FullFibres.lean) |
 | 330 | [Large ultrametric subsets with prescribed moduli of continuity](ultrametric-moduli/) | [PDF](ultrametric-moduli/paper.pdf) · [TeX](ultrametric-moduli/paper.tex) · [Lean](../formal/UltrametricModuli.lean) |
+| 331 | [Smooth deformations with interior in every projection](smooth-deformations/) | [PDF](smooth-deformations/paper.pdf) · [TeX](smooth-deformations/paper.tex) · [Lean](../formal/SmoothDeformations.lean) |
 | 334 | [Transcendental multipliers and ergodic approximation of exact map entropy](transcendental-slopes/) | [PDF](transcendental-slopes/paper.pdf) · [TeX](transcendental-slopes/paper.tex) · [Lean](../formal/TranscendentalSlopes.lean) |
 
 ## Probability and dynamics
