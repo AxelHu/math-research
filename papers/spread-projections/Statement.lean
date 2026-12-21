@@ -1,0 +1,20 @@
+import SpreadProjections
+
+#check SpreadProjections.Tilt.local_integral
+#check SpreadProjections.Tilt.power_bound
+#check SpreadProjections.Tilt.evaluate_power
+#check SpreadProjections.exponent_pos
+#check SpreadProjections.Tilt.independent_bound
+#check SpreadProjections.Tilt.terminal_bound
+#check SpreadProjections.Tilt.combined
+#check SpreadProjections.Tilt.budget
+#check SpreadProjections.Tilt.instability_sum
+#check SpreadProjections.Tilt.density_telescope
+#check SpreadProjections.Tilt.weight_total
+#check SpreadProjections.ReverseTree.accounting
+#check SpreadProjections.ReverseTree.witness_bill
+#check SpreadProjections.ReverseTree.all_depths
+#check SpreadProjections.Law.chain_rule
+#check SpreadProjections.Law.data_processing
+#check SpreadProjections.Law.pinsker
+#check SpreadProjections.Law.child_test
