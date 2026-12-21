@@ -1,0 +1,1322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Completely split rational maps in small characteristic},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathbf P^1}
+\newcommand{\PGL}{\operatorname{PGL}_2}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dd}{\mathrm d}
+\title{\vspace{-10mm}\textcolor{ink}{Completely split rational maps\\in small characteristic}}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, computation and writing.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $s\ge3$ be a prime power, $q$ an odd power of $s$ and
+$h=(q+1)/(s+1)$. We prove that a degree-$h$ rational map taking
+exactly $s+1$ values on the projective line over $\FF_q$ takes
+them on a projective image of the line over $\FF_s$. If $q=s^3$,
+every such map is projectively equivalent to the power map of
+degree $s^2-s+1$. The proof uses a polar map for the target binary
+form. When its Hessian matrix is nonzero, ramification restricts
+the problem to four types of spherical triples. We lift to auxiliary
+quotients of the corresponding signatures. Polynomial interpolation
+on a general fiber and a trace of differentials then constrain
+the new polar map. This either gives a contradiction or increases
+the power of the characteristic in a normal form. For every odd composite
+extension degree the same target size admits non-Galois examples.
+We compute their geometric monodromy by composing two cyclic maps.
+\end{abstract}
+
+\section{Introduction}
+
+Write $q$ for a power of the prime $p$ and $k=\overline{\FF}_p$.
+A degree $h$ rational map $f:\PP_k\to\PP_k$ takes at least
+$\lceil(q+1)/h\rceil$ values on $\PP(\FF_q)$. We consider equality
+when $h$ divides $q+1$. In that case each observed fiber consists
+of $h$ distinct rational points. We call such a map \emph{completely
+split over $\FF_q$}. All changes of coordinates, degrees, ramification
+and deck groups are geometric unless stated otherwise. A \emph{subline
+of order $s$} is a projective image of $\PP(\FF_s)$.
+
+\begin{thm}\label{thm:target}
+Let $s\ge3$ be a power of $p$ and let $q+1=h(s+1)$. If $f$ is
+completely split over $\FF_q$ of degree $h$, its $s+1$ values
+form a subline of order $s$.
+\end{thm}
+Here $q$ is necessarily an odd power of $s$. Indeed, if $s=p^a$,
+then $p$ has order $2a$ modulo $s+1$, since $p^a$ acts by $-1$
+and no smaller positive exponent gives either $1$ or $-1$.
+The case $h=1$ is immediate, so we may assume $q\ge s^3$.
+
+\begin{thm}\label{thm:main}
+Let $s\ge3$ be a prime power, $q=s^3$ and $h=s^2-s+1$.
+Every completely split map of degree $h$ over $\FF_q$ is equivalent
+to $x\mapsto x^h$ under projective changes of source and target.
+Its geometric deck group is cyclic of order $h$, consists of
+projectivities over $\FF_q$ and acts freely on $\PP(\FF_q)$.
+If $f$ is defined over $\FF_q$, then $\FF_q(x)/\FF_q(f)$ is Galois.
+\end{thm}
+
+For example, choose a projectivity carrying $\PP(\FF_q)$ to the
+$(q+1)$-st roots of unity, raise to the $h$-th power, then map the
+$(s+1)$-st roots of unity to $\PP(\FF_s)$. Theorem~\ref{thm:main}
+asserts rigidity of this construction over the cubic extension.
+The degree exceeds the characteristic. All branch points are
+initially allowed to be wild. If $q=s^a$ with $a$
+odd and composite, Corollary~\ref{cor:composite} gives non-Galois
+maps of the same extremal degree $(q+1)/(s+1)$.
+
+Let $W(U,V)$ be a squarefree form cutting out the target values.
+The proof of Theorem~\ref{thm:target} separates two cases.
+Section~\ref{sec:polar} treats a zero Hessian matrix. This includes
+characteristic two. In Section~\ref{sec:inverse} we deduce
+Theorem~\ref{thm:main} conditional on the subline assertion, using
+Hasse derivatives of an inverse matrix.
+Sections~\ref{sec:odd}--\ref{sec:signatures} exclude a nonzero
+Hessian matrix. Three distinguished fibers have ramification
+constrained by a spherical triple. In order to use the earlier
+polar argument we need a suitable change of variable, which in
+this case is a finite cover of the target line. The main step is
+a vanishing lemma on the normalized fiber product,
+Lemma~\ref{lem:vanishing}. A trace to the source line replaces
+the small-degree argument available before base change.
+
+\begin{cor}\label{cor:degen}
+For $q=p^3$, if $q+1=hN$, $N\ge4$, and $p\mid N-1$, then any
+completely split map of degree $h>1$ has a Galois geometric cover.
+\end{cor}
+\begin{proof}
+Write $N=bp+1$, $h=ap+1$. Then $abp+a+b=p^2$, so
+$p\le a+b\le ab+1\le p$. Hence $\{a,b\}=\{1,p-1\}$.
+The case $N=p+1$ follows from Theorem~\ref{thm:main}. For $h=p+1$
+apply Lemma~\ref{lem:weil} below, since $2(p-1)<p^{3/2}$.
+\end{proof}
+
+\paragraph{Related work.}
+Bartoli, Borges and Quoos \cite{BBQ} studied small value sets of
+rational functions and the connection with Galois extensions.
+Their converse direction depends on the degrees and the field size.
+Fukasawa \cite{Fuk} related such value sets to Galois points on
+plane curves. Zheng, Wang, Yang and Wang \cite{ZWYW} study
+many-to-one maps on the projective line in degrees two and three.
+Jaindungarwal and Vaghasiya \cite{JV} treat completely split
+rational places for functions of degree at most six in connection
+with locally recoverable codes. The smallest degree in
+Theorem~\ref{thm:main} is seven.
+Our setting requires every observed fiber to split completely.
+This permits the direct fiber-product argument in
+Lemma~\ref{lem:weil}. It gives no general Galois conclusion for
+larger degrees, as Section~\ref{sec:counter} shows. For polynomials on the
+affine line, Borges and Reis \cite{BR} give a classification using
+Hasse derivatives and factorizations into lower-degree data. A
+polynomial of degree greater than one has a ramified point at
+infinity and cannot meet our projective splitting hypothesis.
+Here the main differential calculations concern binary forms and
+a matrix of coefficients indexed by two residue classes.
+
+A projective splitting problem also arises in the study of
+permutation tests on binary forms. In \cite[Section~3]{HD} the
+Galois conclusion holds for $h<p$ and $N=(q+1)/h\ge4$. The
+fiber-product estimate and the example over $\FF_{343}$ below
+also occur there. We include their proofs to keep the argument
+self-contained. The subline theorem treats $N=s+1$ without
+requiring a bound on $h$ in terms of $p$.
+
+\section{Preliminaries}
+
+Write $Q(S,T)=S^q T-ST^q$. Suppose $N=(q+1)/h\ge3$ and take
+coprime binary forms $A,B$ of degree $h$ representing $f$.
+The splitting hypothesis gives, up to a scalar,
+\begin{equation}\label{eq:pullback}
+W(A,B)=Q.
+\end{equation}
+The map is separable. If desired, we can choose target coordinates
+so that $f$ and all target values are defined over $\FF_q$. Send
+three observed values to $0,\infty,1$. The zero and pole divisors
+then give a quotient over $\FF_q$ up to a scalar, fixed by evaluating
+at a rational point over $1$.
+
+After any projective source change, the right side in the affine
+variable $x=S/T$ has the form
+\begin{equation}\label{eq:Q}
+Q(x)=L_0(x^q)+x L_1(x^q),
+\end{equation}
+where $L_0,L_1$ are independent polynomials of degree at most one.
+We continue to denote this transformed form by $Q$. In particular
+$Q^{[j]}=0$ for $2\le j<q$, where $F^{[j]}$ denotes the coefficient
+of $z^j$ in $F(x+z)$. These Hasse derivatives apply also to rational
+functions via expansion over $k(x)$. We use that a rational function
+with $F^{[j]}=0$ for $2\le j<t$, with $t$ a power of $p$, belongs
+to $k(x^t)+xk(x^t)$. Indeed, express $F$ in the basis
+$1,x,\ldots,x^{t-1}$ over $k(x^t)$ and differentiate in the largest
+occupied residue class if it exceeds one. At a finite point such a
+function has Laurent exponents congruent to $0$ or $1$ modulo $t$,
+including negative exponents.
+
+\begin{lem}\label{lem:weil}
+Suppose $N=(q+1)/h\ge3$. If $f$ is completely split and
+$h<2+(q+1)/(2\sqrt q)$, its geometric cover is Galois.
+\end{lem}
+\begin{proof}
+Use the model over $\FF_q$ above. Each geometric irreducible
+component of $f(x)=f(z)$ has the same degree $d$ over either
+coordinate, by composing both projections with $f$. All points over
+a rational first coordinate are smooth and rational because both
+maps are unramified there. Each component contains such a point and
+is therefore fixed by Frobenius. Its normalization has $d(q+1)$
+rational points and genus at most $(d-1)^2$ by the arithmetic genus
+of a curve of bidegree $(d,d)$. The Hasse--Weil bound gives
+$(d-1)(q+1)\le2(d-1)^2\sqrt q$. A component of degree greater than
+one has $d\le h-1$ since the diagonal is present. The hypothesis
+excludes this possibility. Separability now gives $h$ graphs of
+projectivities, hence $h$ automorphisms.
+\end{proof}
+
+For any Galois cover in this setting, the geometric deck group
+permutes the points in the completely split fibers, and acts freely
+there. A projectivity taking three rational points to rational
+points is defined over $\FF_q$. This proves the descent assertions
+in Theorem~\ref{thm:main} once the geometric statement is known.
+
+
+\section{Detecting the target subline}\label{sec:polar}
+
+\begin{prop}\label{thm:polar}
+In the setting of Theorem~\ref{thm:target}, the target is a
+subline if and only if the Hessian matrix of $W$ is zero.
+\end{prop}
+
+Both first partial derivatives of $W$ are $p$-th powers exactly
+when the Hessian matrix is zero. This condition is invariant under
+projective changes and holds automatically in characteristic two
+because $s+1$ is odd. If the target is a subline, $W$
+is projectively equivalent to $U^sV-UV^s$, whose partial derivatives
+are $s$-th powers. Conversely, let $\pi$ be the largest power of $p$
+such that both derivatives are $\pi$-th powers, and assume $\pi\ge p$.
+By Euler's identity and squarefreeness,
+\begin{equation}\label{eq:grad}
+ W=U P^\pi+V R^\pi,\qquad
+ P=W_U^{1/\pi},\quad R=W_V^{1/\pi},\quad \gcd(P,R)=1 .
+\end{equation}
+The polar map $g=(P:R)$ has degree $m=s/\pi$ and is separable.
+If $m=1$ the form is $U$ times an $s$-th power of a linear form
+plus $V$ times another. Its zeros satisfy $y^s=T(y)$ in projective
+notation for some projectivity $T$. After sending three of them to
+$0,1,\infty$, the transformed projectivity fixes these three points
+and is the identity. The zero set is a subline.
+
+Assume henceforth $m>1$. Thus $p\mid m$. The case $h=1$ is
+immediate, so $q>s$ and $h=1+\pi l$ with $l\ge1$.
+
+\subsection{A matrix and a quadratic form}
+
+In affine coordinates, split $A$ and $B$ according to exponents
+modulo $\pi$. For each residue $2\le i<\pi$, their coefficient
+polynomials $a_i^\pi,b_i^\pi$ after factoring out $x^i$ satisfy
+\[
+a_i P(A,B)+b_i R(A,B)=0.
+\]
+Indeed these are the missing residues in \eqref{eq:Q}. The two
+composed forms are coprime and have maximum affine degree $mh$,
+while $\deg a_i,\deg b_i\le l$. Hence $a_i=b_i=0$. Write
+\begin{equation}\label{eq:matrix}
+ A=a^\pi+xc^\pi,\quad B=b^\pi+xd^\pi,\qquad
+ M=\begin{pmatrix}a&b\\ c&d\end{pmatrix},\quad D=\det M.
+\end{equation}
+Homogeneously $a,b,c,d$ have degree $l$.
+We have $AB'-A'B=D^\pi\ne0$. Comparing residues $0,1$ gives
+\begin{equation}\label{eq:MV}
+ M v=u_0+x^{q/\pi}u_1,\qquad v=\binom{P(A,B)}{R(A,B)}
+\end{equation}
+for independent constant vectors $u_0,u_1$.
+The matrix is nowhere of rank zero. In any local source chart we
+may make the same calculation. Under the homogeneous change
+$(S,T)\mapsto(\alpha S+\beta T,\gamma S+\delta T)$, use
+$A=T a^\pi+S c^\pi$ and similarly for $B$. The new matrix is
+the substituted $M$ left multiplied by the entrywise $\pi$-th
+root of $\left(\begin{smallmatrix}\delta&\beta\\ \gamma&\alpha\end{smallmatrix}\right)$.
+In particular the zero divisor of $D$ transforms by substitution.
+
+For a fixed column $Z=(Z_1,Z_2)^t$ put
+\[
+ C(x;Z)=\det(MZ,M'Z).
+\]
+Its coefficients have degree at most $2l-2<h$, since the top
+terms in the two columns are proportional. Let $J_g$ denote the
+homogeneous ramification form of degree $2m-2$, with affine
+expression $P'R-PR'$. This form is nonzero by separability.
+The ordinary affine derivative defines it in any characteristic,
+even when $m$ vanishes in $k$. Its order at each point is the
+different exponent $\delta$, which equals $e-1$ for tame
+ramification index $e$ and is at least $e$ at wild points
+\cite{RH}. Differentiating \eqref{eq:MV} gives
+\begin{equation}\label{eq:quadratic}
+ C(x;v)=-D^{\pi+1}J_g(A,B).
+\end{equation}
+Indeed $\det(v,v')=D^\pi J_g(A,B)$, with the sign fixed by
+$AB'-A'B=D^\pi$.
+
+In particular $C\ne0$, and we have the stronger divisibility
+\begin{equation}\label{eq:divide}
+ J_g(U,V)\ \mid\ C\bigl(x;P(U,V),R(U,V)\bigr)
+                  \quad\text{in }k[x,U,V].
+\end{equation}
+To see this, choose source infinity outside the inverse images of
+the zeros of $J_g$. For a linear factor $L$ of $J_g$, reduce
+\eqref{eq:quadratic} modulo $L(A,B)$. The resulting scalar
+coefficient, obtained by evaluating the right-hand polynomial of
+\eqref{eq:divide} at the zero of $L$, is zero modulo $L(A,B)$.
+Here a power of the other source form can be cancelled by
+coprimality. The coefficient has degree less than $h$, whereas
+$L(A,B)$ has degree $h$. It must vanish identically. Divide out
+$L$ and repeat, including repeated factors. This argument also
+works for any form whose coefficients have $x$-degree less than $h$.
+
+Every branch value of $g$ is consequently a constant root of $C$.
+There is at least one by Riemann--Hurwitz. When making a constant
+linear change to the two entries of $v$, right multiply $M$ by
+the inverse matrix. In \eqref{eq:grad} this amounts to replacing
+$U,V$ as multipliers of $P^\pi,R^\pi$ by independent linear forms
+$L_1,L_2$. In particular if the columns of $M$ in this basis are
+$w_i$, the homogeneous forms $L_i(A,B)$ are still obtained from
+the two entries of $w_i$ as in \eqref{eq:matrix}. The quadratic
+$C$ changes by the corresponding substitution. This freedom is
+independent of choosing coordinates on the domain of $g$.
+
+\subsection{Two constant roots, counted with multiplicity}
+
+Suppose first that $C$ has two distinct constant roots. Put them
+at $0,\infty$. Then $\det(w_i,w_i')=0$, so
+$w_i'=\lambda_i w_i$ for rational functions $\lambda_i$. The
+function $\lambda_i$ is regular wherever $w_i$ is nonzero.
+The two entries $v_i$ satisfy $v_i'=-\lambda_i v_i$ by
+\eqref{eq:MV}.
+
+Over $0$ and $\infty$ for $g$, divisibility \eqref{eq:divide}
+gives $\delta\le e$. A tame point contributes $e-\delta=1$ and
+a wild one contributes zero. There are exactly two tame points,
+since $\sum\delta=2m-2$. They must be in the same fiber, since a
+single tame index and a sum of indices divisible by $p$ cannot
+add to $m$. If their common fiber has $v_i=0$, consider either
+point $y$ in it. Some point over $y$ for $f$ has index prime to
+$p$, since $p\nmid h$. Thus $v_i'/v_i$ has a pole there. It
+follows that $w_i$ vanishes there, so $L_i(y)=0$. The same
+linear form cannot vanish at the two distinct points. All local
+pole arguments here and below may be made with source infinity
+away from the finitely many points in question.
+
+Suppose instead that $C$ has a double constant root, placed at
+$\infty$. Its coefficients give
+\[
+ w_1'=\lambda w_1,\qquad w_2'=\lambda w_2+\mu w_1 .
+\]
+Indeed the first identity follows from the coefficient of $Z_1^2$
+and the second from that of $Z_1Z_2$. Both $\lambda$ and $\mu$
+are regular wherever $w_1$ is nonzero. We obtain
+$(g\circ f)'=-\mu$ from \eqref{eq:MV}. The differential $\dd g$
+is nonzero and must have a pole, necessarily at a point $y$ over
+$\infty$. Its pullback has a pole above $y$ at any tame point of
+$f$. Hence $L_1(y)=0$. But $R(y)=0$ as well, so $W(y)=0$.
+The fiber of $f$ above $y$ is unramified. This contradicts the
+vanishing of $w_1$, which implies $D=0$.
+
+\subsection{One constant root and a moving root}
+
+Put the constant root at $\infty$. It is simple. In
+\eqref{eq:divide}, only $R$ can contribute constant factors
+above this root, and all ramification maps to it. Therefore
+$J_g\mid R$ and $2m-2\le m$. Thus $m=p=2$, $s=2\pi$, and $R$
+is a multiple of the ramification form of a separable quadratic.
+It is the square of a linear form, since the different has degree
+two and every ramification index is two.
+
+Take $U=L_1$, $V=L_2$ as coordinates. The first column $w_1=(a,c)^t$
+in these coordinates satisfies $ac'-a'c=0$. With $t=\gcd(a,c)$
+we obtain
+\begin{equation}\label{eq:factor}
+ A=t^\pi E,\qquad E=a_0^{2\pi}+xc_0^{2\pi}.
+\end{equation}
+Indeed the coprime entries of $(a/t,c/t)$ are squares. Use
+homogeneous gcds and choose infinity away from their relevant
+zeros. If $R$ is a multiple of $U^2$, then $W$ vanishes at $U=0$.
+The form $A$ has only simple zeros, so $t$ is constant. The
+gradient component $W_V$ is a nonzero multiple of $U^{2\pi}$.
+The identity
+\[
+ Q'A-QA' = W_V(A,B)\,(AB'-A'B)
+\]
+shows that $D^\pi$ is a $2\pi$-th power, because the left side
+is a $2\pi$-th power by \eqref{eq:Q} and \eqref{eq:factor}.
+Hence $D'=0$. In characteristic two $D'$ is the coefficient of
+$Z_1Z_2$ in $C$, contradicting simplicity.
+
+Otherwise choose $V$ so that $R$ is a multiple of $V^2$.
+Absorb the $U V^{2\pi}$ term into $U P^\pi$ and rescale $W$.
+We may write
+\[
+ W=U P^\pi+V^{2\pi+1},\qquad P=u U^2+v_0 UV+w V^2,\quad uv_0\ne0.
+\]
+Here $u\ne0$ by coprimality, and $v_0\ne0$ by separability.
+The square factorization \eqref{eq:factor} is preserved since
+the first multiplier is still $U$. The $\pi$-th Hasse derivative
+of \eqref{eq:pullback} gives
+\[
+ E(t')^\pi P(A,B)^\pi + t^\pi E v_0^\pi D^{\pi^2}
+     + B^{2\pi} B^{[\pi]}=0 .
+\]
+In particular $B^{[\pi]}/E$ is a polynomial by coprimality.
+It is also a $\pi$-th power in $k(x)$, so equals $\lambda^\pi$
+for a polynomial $\lambda$. Since $\deg E=h-\pi\deg t$, we have
+$\deg\lambda\le\deg t-1$ for nonzero $\lambda$. Taking a
+$\pi$-th root yields
+\[
+ t'P(A,B)+v_0 tD^\pi+\lambda B^2=0.
+\]
+Reducing modulo $t$ gives $t\mid w t'+\lambda$, forcing the
+latter polynomial to vanish by degree, also when $t$ is constant.
+It follows that
+\[
+ A t'(uA+v_0B)=v_0tD^\pi .
+\]
+In particular $t'\ne0$. At the zeros of $uA+v_0B$ both $A$ and
+$t$ are units. Since $t'$ is a square and $\pi$ is even, each
+such zero has even multiplicity. Choosing source infinity away
+from these zeros contradicts the odd degree $h$. This exhausts
+the cases and proves Proposition~\ref{thm:polar}.
+
+\section{An inverse matrix and the cubic extension}\label{sec:inverse}
+
+Suppose $s\ge3$, $q>s$ and the target is a subline of order $s$.
+Choose target coordinates with $W=U^{s+1}-V^{s+1}$. This is possible
+since the $(s+1)$-st roots of unity form a subline, for instance
+by the usual fractional linear parametrization of the norm-one group.
+Use \eqref{eq:matrix} with $\pi=s$, absorbing the sign of the
+second gradient form into the second column. Thus
+\begin{equation}\label{eq:subline}
+ M=\begin{pmatrix}a&-b\\c&-d\end{pmatrix},\qquad
+ M\binom{A}{B}=u_0+x^{q/s}u_1,\qquad h=1+sl.
+\end{equation}
+Thus $q/s\ge s^2$.
+
+\begin{lem}\label{lem:inverse}
+All entries of $M^{-1}$ belong to $k(x^s)+xk(x^s)$. The determinant
+$D$ is a binary form of degree $2l$, and every zero of $D$ has
+multiplicity $0$ or $-1$ modulo $s$.
+\end{lem}
+\begin{proof}
+Put $v=(A,B)^t$. Since $v^{[j]}=0$ for $2\le j<s$, the Hasse
+equations from \eqref{eq:subline} are
+\[
+ M^{[j]}v+M^{[j-1]}v'=0,\qquad 1\le j<s.
+\]
+Write $C=M^{-1}M'$. Substituting $v'=-Cv$ and multiplying by $D$
+gives
+\[
+ \bigl(DM^{[j]}-M^{[j-1]}\operatorname{adj}(M)M'\bigr)v=0.
+\]
+For $j\ge2$ the coefficients have degree at most $3l-j<h$,
+because $s\ge3$. A row of this degree cannot give a nonzero
+linear relation on the coprime forms $A,B$. Consequently
+$M^{[j]}=M^{[j-1]}C$, also valid for $j=1$ by definition.
+Modulo $z^s$ this reads
+\[
+ M(x+z)=M(x)(I-z C)^{-1},\qquad
+ M(x+z)^{-1}=(I-z C)M(x)^{-1}.
+\]
+This proves the first assertion. At a finite zero of $D$, the
+matrix $M$ has rank one. Some entry of its adjugate is a unit,
+so the order of this zero is the pole order of an entry of
+$M^{-1}$. Apply the Laurent observation following \eqref{eq:Q}.
+The calculation works at infinity as well after changing source
+coordinates, by the homogeneous transformation formula for $M$
+after \eqref{eq:MV}. In particular the new determinant has the
+same multiplicities in the new coordinate and the same argument
+reestablishes the missing Laurent exponents.
+\end{proof}
+
+The lemma also bounds the number of distinct ramification points
+over larger odd extensions. Since $AB'-A'B$ is $D^s$ up to a sign,
+there are at most $2l/(s-1)$ such points.
+
+\begin{prop}\label{prop:subline}
+If $q=s^3$ and the target is a subline of order $s\ge3$, the map
+is projectively equivalent to $x^{s^2-s+1}$.
+\end{prop}
+\begin{proof}
+Now $l=s-1$. The degree of $D$ is $2(s-1)$, and a positive
+multiplicity is at least $s-1$. A single zero of multiplicity
+$2(s-1)$ is impossible since this integer is neither $0$ nor
+$-1$ modulo $s$. There are exactly two zeros of multiplicity
+$s-1$ each. Move them to $0,\infty$, and recompute the matrix in
+these coordinates. Its affine determinant is a nonzero multiple
+of $x^{s-1}$. Each entry of the adjugate has degree at most $s-1$.
+By Lemma~\ref{lem:inverse} there are constant matrices $C_0,C_1$
+with
+\[
+ M^{-1}=C_0+x^{1-s}C_1.
+\]
+In \eqref{eq:subline} the column $v=M^{-1}(u_0+x^{s^2}u_1)$
+has no negative powers and has degree at most $s^2-s+1$.
+The coefficients at $1-s$ and $s^2$ therefore vanish. What remains
+is a constant vector plus $x^{s^2-s+1}$ times a constant vector.
+The two vectors are independent because $f$ is nonconstant.
+\end{proof}
+
+Thus Theorem~\ref{thm:target} implies Theorem~\ref{thm:main}.
+It remains to exclude a nonzero Hessian matrix in odd characteristic.
+
+
+\section{Ramification when the Hessian is nonzero}\label{sec:odd}
+
+By Proposition~\ref{thm:polar} it suffices to show that a nonzero
+Hessian matrix is impossible. Henceforth $p$ is odd.
+
+\subsection{Four target values in characteristic three}
+
+For $s=3$ the conclusion follows from coefficient extraction.
+On $k(x)$ use the operator $\mathcal C$ which sends
+$a^3+xb^3+x^2c^3$ to $c$. It is additive, and
+$\mathcal C(P^3 T)=P\mathcal C(T)$. It kills derivatives, and
+$\mathcal C(f^2f')=f'$ by direct expansion of $f$ in the same
+basis. If $w$ is the coefficient of $U^2V^2$ in $W$, these identities
+and $J_0=B^2 f'$ give
+\[
+ \mathcal C(J_0 Q)=\mathcal C(B^6 f' W(f,1))=w^{1/3} J_0 .
+\]
+Indeed $f^i f'$ is a derivative for $0\le i\le4$ except at $i=2$.
+If $q=3^b$ and $w\ne0$, iterating gives
+$\mathcal C^b(J_0 Q^{(q-1)/2})\ne0$, since $(q-1)/2=1+3+\cdots+3^{b-1}$
+and $J_0\ne0$. In the original source chart $Q=x^q-x$ and
+$\deg J_0\le2h-2=(q-3)/2$. Thus $J_0 Q^{(q-1)/2}$ has no
+exponent congruent to $q-1$ modulo $q$, a contradiction.
+Consequently $w=0$, which is precisely the zero Hessian condition.
+
+\subsection{Three distinguished fibers}
+
+Assume $s\ge5$.
+
+Suppose the Hessian matrix is nonzero. Euler's identities for the
+gradient, whose entries have degree $s$, give
+\begin{equation}\label{eq:Hessian}
+ (W_{UU},W_{UV},W_{VV})=K(V^2,-UV,U^2)
+\end{equation}
+with $K$ a nonzero binary form of degree $s-3$. Put $J=AB'-A'B$.
+Taking two derivatives of \eqref{eq:pullback} yields
+\begin{equation}\label{eq:scalar}
+ A'' W_U(A,B)+B''W_V(A,B)+J^2 K(A,B)=0.
+\end{equation}
+Choose source infinity away from the inverse images of the zeros
+of $K$. By the coefficient argument for \eqref{eq:divide},
+$K$ divides $A''W_U+B''W_V$ in $k[x,U,V]$. Because $K$ has
+positive degree and $W_U,W_V$ have no common zero, $A'',B''$
+are linearly dependent over $k$. They cannot both vanish.
+Thus a target change gives
+\begin{equation}\label{eq:cubic}
+ B''=0,\qquad W_U=K T,\qquad A'' T(A,B)=-J^2
+\end{equation}
+for a binary cubic $T$. These assertions are compatible with
+source changes. Indeed $A$ and $B$ have homogeneous degree
+$1$ modulo $p$, so their terms with affine exponents $0,1$
+modulo $p$ are exactly sums of linear forms times $p$-th powers.
+This is an invariant subspace. In particular the target change
+making $B''=0$ may be made over $\FF_q$ when we start with the
+model over $\FF_q$. We may then choose any source chart required
+for a local computation.
+
+Write $R=W_U$ and $y=U/V$. At finite points $R'(y)=K(y,1)$.
+At any finite root of $R$, the multiplicity drops by one on
+differentiating if it is prime to $p$. Otherwise it cannot drop,
+so the divisibility $K\mid R$ forces no change. Thus the finite
+roots of $T$ are simple. The point at infinity cannot be a multiple zero of $T$.
+Otherwise $B^2\mid J^2$, forcing $B\mid B'$ by coprimality,
+which is impossible in a chart where $\deg B=h$. If $j$ is the order of $R(1,z)$ at $z=0$, then
+$\partial_V R=-UVK$ has order $j+1-\ord_\infty(T)\ge j$
+there. This forces $p\mid j$, including when infinity is not
+a root of $T$. If infinity is a simple root of $T$ there are
+two distinct finite roots. We rule this out below.
+
+For a finite root $y_i$ of $T$, write $m_i$ for the least
+positive residue modulo $p$ of its multiplicity in $R$. If
+infinity is a simple root of $T$, the sum $m_1+m_2$ is zero
+modulo $p$, since every other multiplicity in $R$ is divisible
+by $p$. Otherwise there are three finite roots, and
+\begin{equation}\label{eq:m}
+ R(y,1)=H_0(y,1)^p\prod_{i=1}^3(y-y_i)^{m_i},
+ \qquad 0<m_i<p,\quad \sum_i m_i\equiv0\pmod p,
+\end{equation}
+where a constant factor is absorbed into the binary form $H_0$.
+No finite root of $T$ is a zero of $W$, since a common finite
+zero of $W$ and $W_U$ would be multiple.
+
+For each finite root let $F_i=A-y_i B$. At a point of its zero divisor
+let $e$ be the multiplicity and $\delta$ the order of $J$.
+The polynomial $Q B'-Q'B=R(A,B)J$ is a $p$-th power by
+\eqref{eq:Q} and $B''=0$. Hence
+\[
+ \delta+m_i e\equiv0\pmod p .
+\]
+In particular every tame point in this fiber has
+$e\equiv r_i\pmod p$, where $r_i$ is the least positive residue of
+$(m_i+1)^{-1}$. Each fiber has some tame point since $p\nmid h$,
+so the congruence ensures this inverse exists. We have $2\le r_i<p$.
+
+For the moment, suppose infinity is a simple root of $T$. Then
+$B\mid J^2$ and every point above infinity is ramified. Because
+$B''=0$, all its tame multiplicities are at least $p+1$, by
+the Laurent observation. A fiber with all tame indices at least
+$r$ contributes at least $h-h/r$ to the different. Hence the two
+finite roots and infinity require
+$1/r_1+1/r_2+1/(p+1)>1$. This forces $r_1=r_2=2$ for $p\ge5$,
+and the same holds for $p=3$ since $r_i<p$. But then
+$m_1+m_2\equiv-1\pmod p$, a contradiction. All roots are finite.
+
+Denote the number of tame points in the $i$-th fiber by $k_i$.
+Write $h=r_i k_i+p n_i$, so $n_i\ge0$ is an integer. The different
+of this fiber has degree at least $h-k_i$, with equality precisely
+when every wild point there has $\delta=e$.
+Riemann--Hurwitz therefore gives
+\begin{equation}\label{eq:spherical}
+ k_1+k_2+k_3\ge h+2,\qquad
+ \sum_i 1/r_i>1,\qquad \sum_i 1/r_i\equiv3\pmod p .
+\end{equation}
+The congruence follows from \eqref{eq:m}.
+Ordering the $r_i$, the only triples with reciprocal sum exceeding
+one are $(2,2,n)$ and $(2,3,j)$ with $j=3,4,5$. Substitution in
+the congruence gives, respectively,
+\begin{equation}\label{eq:types}
+ (2,2,(p+1)/2),\qquad (2,3,3)\ (p=11),\qquad
+ (2,3,4)\ (p=23),\qquad (2,3,5)\ (p=59).
+\end{equation}
+In each case $m_i=(p+1)/r_i-1$, so the sum of the $m_i$ is $p$.
+
+\begin{prop}\label{prop:normal}
+Under the nonzero Hessian hypothesis for odd $s\ge5$, the three
+distinguished fibers have one of the signatures \eqref{eq:types}, and
+the target has the normal form
+\[
+ W=H_0^p W_0+V E_0^p,\qquad
+ \deg H_0=s/p-1,\quad \deg E_0=s/p,\quad\deg W_0=p+1
+\]
+with $\partial_U W_0=\prod_i(U-y_i V)^{m_i}$. Moreover $B$ and
+$W_0(A,B)$ belong to $k(x^p)+xk(x^p)$.
+\end{prop}
+\begin{proof}
+Only the normal form and the last assertion remain.
+The affine product in \eqref{eq:m} is the derivative of the
+rational function $W(y,1)/H_0(y,1)^p$.
+A derivative has zero coefficient at degree $p-1$, by Laurent
+expansion. Integrating the degree-$p$ product term by term thus
+gives a polynomial of degree $p+1$. Homogenize it to obtain $W_0$.
+The form $W-H_0^p W_0$ has zero $U$-derivative and degree $1$
+modulo $p$, proving the formula. Substitution in \eqref{eq:pullback}
+and $B''=Q''=0$ give the last assertion.
+\end{proof}
+
+In particular $\sum_i m_i y_i=0$ from the coefficient at degree
+$p-1$. All three target points are outside the zero set of $W$.
+In Section~\ref{sec:signatures} we will match each triple to a
+quotient of another projective line. We first develop the argument
+that will be applied to these quotients.
+
+\section{Lifting the polar argument to a finite quotient}\label{sec:lift}
+
+\subsection{The lifted matrix}
+
+Keep $W(A,B)=Q$ with $\deg W=s+1$ and $q\ge s^3$.
+Let $\pi\ge p$ be a power of $p$ dividing $s$, and put
+\[
+ d=\pi+1,\qquad t=s/\pi,\qquad l=(h-1)/\pi .
+\]
+Suppose a map $\phi=(C:D)$ on a second line with coordinates
+$(Z_1:Z_2)$ is a quotient by a subgroup $J\subset\PGL(k)$ of
+order $d$. Assume that $J$ has no global fixed point. Write
+$z=Z_1/Z_2$. We make the following hypotheses.
+\begin{enumerate}
+\item The forms $C,D$ are coprime of degree $d$. No branch value
+of $\phi$ is a zero of $W$.
+\item $B(x,1)\in k(x^\pi)+xk(x^\pi)$ and
+$D(z,1)\in k(z^\pi)+zk(z^\pi)$.
+\item There are binary forms $P,R$ with
+\begin{equation}\label{eq:polarup}
+ W(C,D)=Z_1 P^\pi+Z_2 R^\pi .
+\end{equation}
+\end{enumerate}
+The form on the left is squarefree by (1). Thus $P,R$ are
+coprime and have degree $m=s+t+1$. The map $g=(P:R)$ is separable
+since $m$ is congruent to one or two modulo $p$ and $p$ is odd.
+
+Let $X$ be the normalization of the reduced fiber product
+$f(x)=\phi(z)$. We use the projections $x,z$ also as functions
+on $X$. Both are separable and finite, of total degrees $d,h$
+respectively. We allow $X$ to be disconnected and make
+function-field calculations on each component. Use additive
+notation for line bundles, and set
+\[
+ L_x=x^*\mathcal O_{\PP}(1),\quad L_z=z^*\mathcal O_{\PP}(1),
+ \quad \Lambda=lL_x-L_z.
+\]
+The equality of the maps to the common target gives
+$hL_x=dL_z$ and therefore
+\begin{equation}\label{eq:bundle}
+ \pi\Lambda=L_z-L_x.
+\end{equation}
+In affine charts put $(A,B)=K(C,D)$ on $X$. The function $K$
+is a unit wherever $x,z$ are finite because both pairs of
+coordinates are base point free. With $D_x=x^*(\infty)$ and
+$D_z=z^*(\infty)$ representing $L_x,L_z$, we have
+$\divi K=dD_z-hD_x$. In particular \eqref{eq:bundle} is an
+isomorphism of line bundles.
+
+Write $D(z,1)=z d_1(z)^\pi+d_2(z)^\pi$ with $d_i$ at most
+linear. We have two simultaneous equations
+\begin{equation}\label{eq:simultaneous}
+ \begin{split}
+ B&=(Kz)d_1^\pi+K d_2^\pi,\\
+ Q&=(Kz)(K^tP)^\pi+K(K^tR)^\pi .
+ \end{split}
+\end{equation}
+The coefficient matrix is invertible since $\deg g>1$.
+By (2) and \eqref{eq:Q}, we obtain decompositions on $X$
+\begin{equation}\label{eq:upM}
+ Kz=a_1^\pi+x b_1^\pi,\quad K=a_2^\pi+x b_2^\pi,\qquad
+ M=\begin{pmatrix}a_1&a_2\\b_1&b_2\end{pmatrix},
+ \qquad \Delta=\det M .
+\end{equation}
+These are unique since $x$ is separating. Comparing the coefficients
+in the second equation of \eqref{eq:simultaneous} gives
+\begin{equation}\label{eq:upMV}
+ M v=u_0+x^{q/\pi}u_1,\qquad
+ v=K^t\binom{P(z,1)}{R(z,1)}
+\end{equation}
+for independent constant vectors $u_0,u_1$.
+
+\begin{lem}\label{lem:sections}
+The entries of $M$ are sections of $\Lambda$. The determinant
+$\Delta$ is nonzero on each component at the generic point.
+\end{lem}
+\begin{proof}
+By differentiation with respect to $x$ we have
+\[
+ \Delta^\pi=-K^2\,\frac{\dd z}{\dd x}\ne0 .
+\]
+At a point with $x,z$ finite the order of $\dd z/\dd x$ is at least
+$1-e_x$, where $e_x$ is the ramification index of the projection
+$x$. Indeed this projection is tame by base change from the
+$J$-quotient. Its inertia is contained in a point stabilizer of
+$J$. This can also be seen by pulling back the local equation
+$u\mapsto u^r$ for $\phi$ and extracting roots of the unit factor,
+with $r$ the stabilizer order. Since $J$ has no fixed point,
+$e_x\le r\le d/2$. Thus the order of $\dd z/\dd x$ is greater
+than $-\pi$ and divisible by $\pi$, so this derivative is regular.
+It follows from $K=A/C$ or $B/D$, with a unit denominator, that
+$\dd K/\dd x$ is regular as well. Differentiation in
+\eqref{eq:upM} proves regularity of the $b_i$ and then of the $a_i$.
+
+At infinity use the same reasoning with inverted coordinates.
+Under $x\mapsto 1/x$ the new $K$ is $x^{-h}K$, so the new matrix
+is $x^{-l}M$ with rows exchanged. Under $z\mapsto 1/z$ it is
+$z^d K$, giving $z M$ with columns exchanged. Both operations
+may be combined. These regularity statements are exactly those
+for the four original entries to be sections of $lL_x-L_z$.
+\end{proof}
+
+\subsection{Vanishing by interpolation}
+
+\begin{lem}\label{lem:vanishing}
+With $\Omega_X$ the line bundle of regular differentials, we have
+\[
+ H^0\bigl(X,\Omega_X-(\pi-2)\Lambda\bigr)=0,
+ \qquad H^0\bigl(X,\Omega_X+2\Lambda-L_z\bigr)=0 .
+\]
+\end{lem}
+\begin{proof}
+First we prove that products of $\pi-2$ entries of $M$, allowing
+repetitions, span the values of sections of $(\pi-2)\Lambda$
+on a geometric generic fiber of $x$. This fiber is a free
+$J$-orbit of $d$ points. Represent an element of $J$ by a matrix
+$T$ with lower row $(c,e)$. Then
+$(C,D)(T Z)=\chi_T(C,D)(Z)$ for some scalar $\chi_T\ne0$, since
+the two coprime pairs give the same map. It follows that
+\[
+ K(Tz)\binom{Tz}{1}
+  =\chi_T^{-1}(cz+e)^\pi T K(z)\binom z1 ,
+\]
+where the notation suppresses the unchanged $x$-coordinate.
+Thus $M(Tz)$ is projectively $M(z)$ times the transpose of
+the entrywise $\pi$-th root of $T$.
+
+The $d$ projective points so obtained in the space of matrices
+span $\mathbf P^3$. Indeed the linear span of representatives of
+$J$ is an algebra. A nonidentity element has two distinct
+eigenlines, as its order is prime to $p$. In this basis the
+algebra contains the two diagonal idempotents. Since neither line
+is fixed by all of $J$, multiplication by the idempotents on
+both sides also produces the two off-diagonal matrix units.
+Taking entrywise $\pi$-th roots, transposing and multiplying by
+an invertible matrix preserve the spanning property.
+
+For any one of the $d$ points, complete it to a projective basis
+in the sense of four linearly independent representatives.
+A hyperplane through the other three avoids the given point.
+For each of the remaining $d-4$ points take a hyperplane containing
+that point and missing the given one. The product of the resulting
+linear forms has degree $d-3=\pi-2$ and isolates the given point.
+This proves the spanning assertion.
+
+Now multiply a section $\omega$ in the first space of the lemma
+by each fixed product of $\pi-2$ entries of $M$. The result is a
+regular differential. Its trace to the
+$x$-line is regular and hence zero. To check regularity locally,
+write a tame map in parameters as $v=u^r$. The trace of $u^j\dd u$
+for $j\ge0$ vanishes unless $r\mid j+1$, in which case it is
+$v^{(j+1)/r-1}\dd v$. Sum over the points above the chosen place.
+On the geometric generic fiber the trace is a sum of the values
+after dividing by $\dd x$ and choosing compatible trivializations.
+The spanning assertion makes every entry of $\omega$ zero there.
+Only in this last linear algebra step do we use coefficients from
+the geometric generic field to combine the products. This proves
+the first assertion. By \eqref{eq:bundle},
+$\Omega_X+2\Lambda-L_z=\Omega_X-(\pi-2)\Lambda-L_x$.
+The second assertion follows since $L_x$ has an effective
+representative.
+\end{proof}
+
+
+\subsection{The branch values of the lifted polar map}
+
+\begin{prop}\label{prop:lifted}
+Under the three hypotheses of this section, the branch values of
+$g$ form a single orbit of size two for the action induced by $J$
+on the target of $g$. In coordinates with these values $0,\infty$,
+each of the two fibers has exactly one tame point. If $P,R$ are
+the two components of $g$ in these coordinates, the corresponding
+columns $w_1,w_2$ in \eqref{eq:upMV} satisfy
+\[
+ \dd(w_1 K^t P(z,1))=\dd(w_2 K^t R(z,1))=0 .
+\]
+\end{prop}
+\begin{proof}
+For a constant column $Z$ put
+\[
+ \mathcal B(Z)=\det(MZ,\dd M\,Z).
+\]
+Its coefficients are sections of $\Omega_X+2\Lambda$, since a
+change of local frame contributes a multiple of the first column
+to the second. In affine coordinates on the target of $g$,
+differentiating \eqref{eq:upMV} gives
+\begin{equation}\label{eq:lifteddiff}
+ \mathcal B\left(\binom{g(z)}1\right)=\Delta\,\dd(g(z)).
+\end{equation}
+This follows by taking the determinant of $M v$ and
+$\dd M\,v=-M\dd v$ and dividing by $(K^t R)^2$.
+Both sides transform by the same factor under changes of local
+frame. They are nonzero on every component. We can change the
+target coordinates of $g$ by a constant matrix, simultaneously
+multiplying $M$ on the right by its inverse.
+
+Let $\gamma$ be a branch value of $g$, taken finite, and choose a
+ramified point $z_0$ over it. At a point above $z_0$ on $X$ of index
+$b$ for the projection $z$, $g(z)-\gamma$ vanishes to order at
+least $2b$, so its differential vanishes to order at least $2b-1$.
+Equation~\eqref{eq:lifteddiff} implies that $\mathcal B((\gamma,1)^t)$
+vanishes along the full pullback $z^*(z_0)$. Lemma~\ref{lem:vanishing}
+makes this section identically zero. Thus the branch values of $g$
+are constant roots of a nonzero quadratic.
+
+The branch set is nonempty by Riemann--Hurwitz. It is invariant
+under the induced action of $J$. Indeed the column of first partial
+derivatives of $W(C,D)$ transforms under $T$ by a scalar times
+$T^{-\mathsf T}$. The induced action on $(P:R)$ is given by the
+entrywise $\pi$-th root of this inverse transpose. Its orbit sizes
+are the same as for $J$ on the $z$-line, since inverse transpose
+is projectively conjugate to the original action in dimension two.
+In particular there is no global fixed point. Consequently there
+are exactly two branch values, exchanged by the group.
+
+Put them at $0,\infty$. Then
+$\mathcal B(Z)=\eta Z_1 Z_2$ for a section $\eta$ of
+$\Omega_X+2\Lambda$ nonzero on each component. At any point
+$z_0$ over zero with index $r$ and different exponent $\delta$ for
+$g$ we have $\delta\le r$. Indeed if $\delta\ge r+1$, the
+right-hand side of \eqref{eq:lifteddiff} has order at least
+$b(r+1)+b-1$ above $z_0$, using the index $b$ as before.
+Thus $\eta$ vanishes along $z^*(z_0)$, contrary to the lemma.
+Interchanging the branch values gives the same bound over infinity.
+A wild point therefore has $\delta=r$ and a tame point has
+$\delta=r-1$. Riemann--Hurwitz leaves exactly two tame points
+in the two fibers together. They are exchanged by equivariance.
+
+Finally $\det(w_i,\dd w_i)=0$ for each column of $M$, so
+$\dd w_i$ is proportional to $w_i$ over the function field.
+Differentiation of \eqref{eq:upMV} and independence of the columns
+give the asserted vanishing for each separate summand.
+\end{proof}
+
+An additional consequence will fix the positions of the two tame
+points. Suppose the given coordinates of $g$ already place the two
+branch values at $0,\infty$. The unique tame zero of $g$ must be
+$z=0$, and the unique tame pole must be $z=\infty$. In fact let
+$z_0$ be a finite tame zero. Some point above it for the projection
+$z$ has index prime to $p$, since its total degree is $h$. We may
+choose a finite $x$-chart there. Inverting $x$ multiplies
+the products in the proposition by $x^{-l-ht}=x^{-q/\pi}$
+and exchanges rows, preserving their zero differentials.
+At this point $K^tP(z,1)$ has
+order prime to $p$, so Proposition~\ref{prop:lifted} forces
+$w_1$ to vanish, since a function of zero differential is a
+$p$-th power. This implies $Kz=0$, hence $z_0=0$. The same argument
+at a finite tame pole forces $w_2=0$ and hence $K=0$, which is
+impossible. To exclude a tame zero at infinity, let $S$ be the matrix
+exchanging coordinates. On substituting $z'=1/z$, the new
+homogeneous gradient entries are $R(1,z'),P(1,z')$ in that order.
+Consequently
+\[
+ \widetilde K=z^d K,\qquad
+ \widetilde M=z M S,\qquad
+ \widetilde v=z^{dt-m}S v=z^{-1}S v .
+\]
+The original first vector product is precisely the new second
+one. A tame zero of $P$ at infinity would force the new second
+column to vanish at a tame point over $z'=0$, contradicting that
+$\widetilde K$ is a unit there.
+
+\section{Excluding the four signatures}\label{sec:signatures}
+
+\subsection{The three exceptional triples}
+
+Consider $(2,3,j)$ for $j=3,4,5$, corresponding to $p=11,23,59$.
+We construct an auxiliary quotient of degree $p+1$ with the same
+branch points $y_i$ as in Proposition~\ref{prop:normal}, with
+indices $r_i$. We include small group certificates to avoid
+requiring a classification of finite projective groups.
+
+In $\PGL(\FF_p)$ let $J$ be generated by
+\[
+ X_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ Y_0=\begin{pmatrix}2&b\\c&-1\end{pmatrix}.
+\]
+The following table gives the sizes and element counts $a_i$
+of orders $i\ge2$. The orbit of $\infty$ has size $p+1$ in each case.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$p$ & $b$ & $c$ & $|J|$ & $a_2$ & $a_3$ & $a_4$ & $a_5$\\
+\midrule
+11 & 5 & 6 & 12 & 3 & 8 & 0 & 0\\
+23 & 6 & 11 & 24 & 9 & 8 & 6 & 0\\
+59 & 2 & 28 & 60 & 15 & 20 & 0 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a direct verification, start a list with the identity. For
+each successive entry $T$, append $X_0T,Y_0T$ if absent, dividing
+each matrix by its first nonzero entry in row order. Stop when the
+list is exhausted. Count distinct first columns up to scaling and
+find the orders by successive multiplication. The accompanying
+\texttt{tools/check\_quotients.py} performs these operations.
+
+All stabilizers are cyclic, since they have order prime to $p$
+and a finite point stabilizer acts faithfully on its tangent line
+in this case. Each nonidentity element fixes two points.
+Consequently, if $b_i$ counts points with stabilizer of order $i>1$,
+then $\sum_{i\mid j} b_j=2a_i/\varphi(i)$ where $\varphi$ is
+Euler's function. Indeed a cyclic group of order divisible by $i$
+has $\varphi(i)$ elements of order $i$. Dividing $b_i$ by the orbit
+size $|J|/i$ gives the branch signatures $(2,3,3)$, $(2,3,4)$,
+$(2,3,5)$ respectively. In particular no orbit has size at most two.
+
+Take $\phi(z)=\sum_{T\in J} Tz$. Its $p+1$ simple poles are the
+rational points, since the action on these points is regular.
+It is therefore a quotient of degree $p+1$ with denominator
+$D(z,1)=z^p-z$. Let its three finite branch values be $c_i$
+with indices $r_i$. They can be matched to the $y_i$ by an
+affine transformation. To prove this, put
+\[
+ R_0(U,V)=\prod_i (U-c_i V)^{m_i},\qquad m_i=(p+1)/r_i-1 .
+\]
+The product $R_0(C,D)(C'D-CD')$ is a $p$-th power, since its
+order above $c_i$ is $r_i m_i+r_i-1=p$ and it has no other zeros.
+Hence the pullback of $R_0(y,1)\dd y$ has the form
+$F(z)^p\dd z/D^2$, which is $\dd(F(z)^p/D)$.
+Taking the field trace and dividing by $p+1$ shows that the
+original differential is exact. Indeed, trace commutes with
+differentiation by summing over the separable conjugates.
+Its degree-$(p-1)$ coefficient vanishes, giving
+$\sum m_i c_i=0$. Since also $\sum m_i y_i=0$ and $\sum m_i=p$,
+an affine transformation matching the first two values matches
+the third. Make this adjustment without changing the denominator.
+
+Now use $W_0$ from Proposition~\ref{prop:normal}. Euler's identity
+gives
+\[
+ W_0(C,D)'D-W_0(C,D)D'
+     =(\partial_U W_0)(C,D)(C'D-CD').
+\]
+The right side is again a $p$-th power, so $W_0(C,D)''=0$
+because $D''=0$. The same holds for $W(C,D)$ by the normal form.
+Its homogeneous degree is one modulo $p$, hence it admits
+\eqref{eq:polarup} with $\pi=p$. All other hypotheses of
+Section~\ref{sec:lift} hold by construction and $B''=0$.
+Proposition~\ref{prop:lifted} contradicts the absence of an
+orbit of size two. This excludes the exceptional triples.
+
+For an independent check, the accompanying script
+\texttt{tools/check\_quotient\_fibers.py} generates the projective
+permutations and reconstructs the actual numerator of the quotient.
+Before affine adjustment, the three lists of branch values in the
+order of the indicated signatures are $(0,2i,-2i)$, $(-1,5,9)$
+and $(-2,11,-3)$, where $i^2=-1$. The script computes all zeros
+of $C'D-CD'$ over $\FF_{p^2}$ and checks that their multiplicities
+sum to $2p$. This calculation is not needed in the proof.
+
+\subsection{The dihedral case}
+
+Suppose the signature is $(2,2,(p+1)/2)$. By an affine change
+arrange $y_1=1,y_2=-1$. Since $m_1=m_2=(p-1)/2$ and $m_3=1$,
+the weighted sum condition gives $y_3=0$. The primitive in
+Proposition~\ref{prop:normal} may be taken to be
+$(U^2-V^2)^{(p+1)/2}$. Thus we have the following conditions
+initially with $\pi=p$,
+\begin{equation}\label{eq:induct}
+ \begin{gathered}
+ W=(U^2-V^2)^n H^\pi+V E^\pi,\qquad
+ n=(\pi+1)/2,\qquad t=s/\pi,\\
+ \deg H=t-1,\qquad\deg E=t,\qquad
+ B\in k(x^\pi)+xk(x^\pi),\qquad W(y,1)\ne0\quad(y=0,1,-1).
+ \end{gathered}
+\end{equation}
+Here $H\ne0$. We will show that if $t>1$ these same conditions
+hold with $\pi$ replaced by $p\pi$.
+
+Use the quotient
+\[
+ C(z,1)=2z^n,\qquad D(z,1)=1+z^{\pi+1},\qquad
+ \phi(z)=C(z,1)/D(z,1).
+\]
+Its group consists of rotations by $n$-th roots of unity and their
+compositions with inversion. Its three branch values are $1,-1,0$
+with indices $2,2,n$, since $C^2-D^2=-(z^{\pi+1}-1)^2$.
+Choose $\epsilon\in k$ with $\epsilon^\pi=(-1)^n$, and abbreviate
+\[
+ L=\epsilon(z^{\pi+1}-1)H(C,D),\qquad F=E(C,D).
+\]
+Then $W(C,D)=zP^\pi+R^\pi$, where
+\begin{equation}\label{eq:dihedral}
+ P=z(F+L),\qquad R=F-L.
+\end{equation}
+Here and below these are affine formulas, with the forms in
+\eqref{eq:polarup} homogenized to degree $m=s+t+1$.
+
+By Proposition~\ref{prop:lifted}, the branch set of $g=(P:R)$
+is an invariant pair. For $n>2$ the rotations show this can only
+be $0,\infty$, since the induced rotations also have order $n$.
+For $n=2$ we can put the pair in this position while preserving
+the setup. We detail this point because an arbitrary coordinate
+change need not preserve \eqref{eq:induct}.
+
+If $n=2$ then $\pi=p=3$. The possible pairs for the induced group
+are $0,\infty$, or $\pm1$, or $\pm i$ with $i^2=-1$. The changes
+of the $z$-coordinate generated by
+\[
+ z\longmapsto iz,\qquad z\longmapsto (z-1)/(z+1)
+\]
+preserve the form $D=Z_1^4+Z_2^4$ up to scalar and take the
+numerator $C$ into the span of $C,D$. They induce the affine
+changes $y\mapsto -y$ and $y\mapsto 1-y$, respectively.
+On the polar target, substitution by a matrix acts by the
+entrywise cube root of its transpose, by the chain rule. These
+two matrices act transitively on the three indicated pairs,
+since the first exchanges the last two and the second exchanges
+the first two. Make a substitution placing the branch pair at
+$0,\infty$, and absorb the induced affine change into $W$ and
+the inverse change into $f$. Condition \eqref{eq:induct} still
+holds. In fact $B$ is unchanged up to scalar, and $\partial_U W$
+in affine coordinates is a cube times $y(y^2-1)$ up to a constant,
+a property preserved by the indicated permutations. The normal
+form follows by the same integration as before. The polar pair
+for this new $W(C,D)$ is now $0,\infty$ as desired.
+
+\subsection{Increasing the power of the characteristic}
+
+The conclusion after Proposition~\ref{prop:lifted} shows that the
+only tame zero and pole are $0$ and $\infty$, respectively.
+Consequently $R$ is a $p$-th power in $k[z]$. If $t>1$ then
+$m=s+t+1\equiv1\pmod p$. Every zero of $P$ except zero has
+multiplicity divisible by $p$, and the multiplicity at zero is
+one modulo $p$. Thus $P/z$ is a $p$-th power as well.
+Equation~\eqref{eq:dihedral} implies that both $F,L$ are
+$p$-th powers.
+
+It follows that
+\begin{equation}\label{eq:step}
+ E=E_1^p,\qquad H=(U^2-V^2)^{(p-1)/2}H_1^p
+\end{equation}
+for binary forms $E_1,H_1$. Indeed the homogeneous versions of
+$F,L$ have degree $(\pi+1)t$ divisible by $p$, so the same
+multiplicity assertion holds at infinity. The quotient $\phi$ is
+tame, giving the assertion for $E$. For $H$ the extra factor in
+$L$ has simple zeros above $1,-1$ and no others. The multiplicity
+$a$ in $H$ at either of these values therefore satisfies
+$1+2a\equiv0\pmod p$. At all other values the multiplicity is
+zero modulo $p$. This proves \eqref{eq:step}. On substitution
+in \eqref{eq:induct}, the exponent $n$ increases to
+$n+\pi(p-1)/2=(p\pi+1)/2$.
+
+We also need the stronger condition on $B$, which does not follow
+from its ordinary second derivative. By Proposition~\ref{prop:lifted},
+using $p\mid t$ and $P/z,R$ being $p$-th powers, we have
+\[
+ \dd(z w_1)=0,\qquad \dd w_2=0 .
+\]
+In \eqref{eq:upM} the coefficient column for $B=K+z^\pi(Kz)$
+is $w_2+zw_1$. Its entries belong to $k(x)$ by uniqueness of the
+decomposition for $B$ in \eqref{eq:induct}. Their differentials
+vanish already in $k(x)$ because the projection $x$ is separable.
+Thus they are $p$-th powers in $k(x)$. This gives
+$B\in k(x^{p\pi})+xk(x^{p\pi})$, as required for the induction.
+
+After finitely many steps $\pi=s$ and $t=1$. Now $H$ is a
+nonzero constant and $E=aU+bV$. Regardless of $m$ modulo $p$,
+$R$ is a $p$-th power. But
+\[
+ R=2a z^n+(b-\epsilon H)z^{s+1}+b+\epsilon H.
+\]
+Since neither $n$ nor $s+1$ is divisible by $p$, we get
+$a=0$ and $b=\epsilon H$. This forces, up to scalar,
+\[
+ W=(U^2-V^2)^{(s+1)/2}+(-1)^{(s+1)/2}V^{s+1}.
+\]
+All zeros of this form lie in $\PP(\FF_{s^4})$. Indeed
+$(y^2-1)^{s+1}=1$ there, so $y^2\in\FF_{s^2}$. On the other hand
+the target set is projectively defined over $\FF_q$ by the initial
+normalization. Choose three of its points and send them in a fixed
+order to $0,1,\infty$. The normalized set lies simultaneously in
+$\PP(\FF_{s^4})$ and $\PP(\FF_q)$, since three points determine a
+projectivity. Their intersection is $\PP(\FF_s)$ as $q$ is an odd
+power of $s$. This makes the target a subline, contradicting the
+nonzero Hessian matrix. This proves Theorems~\ref{thm:target}
+and~\ref{thm:main}.
+
+
+\section{Twisting a cyclic quotient}\label{sec:counter}
+
+The subline in Theorem~\ref{thm:main} also supplies an intermediate
+set for counterexamples at smaller target sizes. Write $\mu_b$ for
+the $b$-th roots of unity in $k$ when $p\nmid b$.
+
+\begin{lem}\label{lem:polygon}
+Let $M\ge3$ be prime to $p$. Every projectivity preserving $\mu_M$
+preserves the unordered pair $\{0,\infty\}$, unless $M-1$ is a power
+of $p$. In the latter case the stabilizer is conjugate to
+$\PGL(\FF_{M-1})$.
+\end{lem}
+\begin{proof}
+If $T(z)=(az+b)/(cz+d)$ preserves $\mu_M$, then
+$(az+b)^M-(cz+d)^M$ is a scalar times $z^M-1$. The coefficients
+at $1,M-1$ in positive intermediate degrees give
+$ab^{M-1}=cd^{M-1}$ and $a^{M-1}b=c^{M-1}d$. A zero entry forces
+a diagonal or antidiagonal matrix. Otherwise put $\rho=ad/(bc)$.
+Each $1\le j<M$ with $\binom Mj\ne0$ in $k$ gives
+$\rho^{j-1}=1$. Two consecutive such indices contradict $\rho\ne1$.
+In the base-$p$ expansion of $M$, the units digit must therefore
+be one, by considering $j=1,2$. If $p^i$ is the smallest higher
+place with a nonzero digit, $p^i,p^i+1$ give consecutive indices
+unless $M=p^i+1$. The coefficient assertions follow immediately
+from expanding $(1+z)^M$ as a product of powers of $1+z^{p^i}$.
+Finally $\mu_{s+1}$ is a subline when $s$ is a power of $p$.
+The stabilizer of $\PP(\FF_s)$ is $\PGL(\FF_s)$ by the three-point
+property of projectivities.
+\end{proof}
+
+\begin{prop}\label{prop:quadratic}
+Let $q+1=2eN$, $e>1$, $N\ge4$. Suppose a completely split map
+of degree $2e$ has a cyclic deck subgroup of order $e$. Then the
+map is Galois unless $2N=s+1$ for a power $s$ of $p$.
+In the exceptional case choose a source coordinate identifying
+$\PP(\FF_q)$ with $\mu_{q+1}$ and the cyclic subgroup with the
+rotations of order $e$. The map has the form $g(z^e)$ with $g$
+quadratic. It fails to be Galois exactly when the deck involution
+of $g$ moves the unordered pair $\{0,\infty\}$. Its deck group
+then has order $e$.
+\end{prop}
+\begin{proof}
+A generator of the subgroup acts freely on $\PP(\FF_q)$ and
+is defined over $\FF_q$. Its two fixed points form a conjugate
+pair $\alpha,\alpha^q$. The coordinate
+$z=(x-\alpha)/(x-\alpha^q)$ has the required properties. Taking
+invariants gives $g(z^e)$. The field has odd characteristic.
+Every fiber of $g$ meeting $\mu_{2N}$ consists of two distinct
+points there. Its deck involution $T$ therefore preserves this
+polygon and has no fixed points in it. If $T$ preserves
+$\{0,\infty\}$, it has the form $z\mapsto c z$ or $z\mapsto c/z$.
+Either form lifts through the $e$-th power map, giving $2e$
+automorphisms. By Lemma~\ref{lem:polygon} this is the only
+possibility unless $2N-1$ is a power of $p$.
+
+If $T$ moves the pair, one member is sent to a finite nonzero
+point. The two points are unramified for $g$, but their preimages
+under the $e$-th power have indices $e$ and one for the composition.
+The cover cannot be Galois. Its deck group contains the cyclic
+subgroup of order $e$ and has order dividing $2e$, proving the
+last assertion.
+\end{proof}
+
+\begin{prop}\label{prop:twist}
+Let $s$ be a prime power, $q=s^{2j+1}$ with $j\ge1$,
+$e=(q+1)/(s+1)$, and let $d\ge2$ divide $s+1$.
+Let $T$ preserve $\mu_{s+1}$, and assume
+$u=T(0)$, $v=T(\infty)$ are both finite and nonzero.
+In any characteristic take $\alpha\in\FF_{q^2}\setminus\FF_q$
+and the source coordinate $z=(x-\alpha)/(x-\alpha^q)$. The map
+\[
+ f(z)=T(z^e)^d
+\]
+is completely split with $N=(s+1)/d$. If $v/u\notin\mu_d$,
+the geometric monodromy group is the wreath product
+$C_e^d\rtimes C_d$ in its degree-$ed$ action.
+If $v/u\in\mu_d$ has order $b$, it is
+\[
+ \left\{(t_0,\ldots,t_{d-1})\in\mu_e^d:
+   \prod_{i\in I}t_i=1\text{ for each orbit }I\right\}\rtimes C_d,
+\]
+where the orbits on $\mu_d$ are those of multiplication by $v/u$,
+and $C_d$ acts on all indices by cyclic shift. The map is Galois
+precisely in the second case with $d=b=2$.
+\end{prop}
+\begin{proof}
+The image of $\mu_{q+1}$ under the first power map is $\mu_{s+1}$.
+The assertion on the fibers follows from the permutation by $T$
+and the last power map.
+
+For an indeterminate $Y$, use $Y^d$ as base parameter. The normal
+closure contains $k(Y)$ and is obtained from it by adjoining
+$e$-th roots $z_i$ of
+\[
+ r_i=T^{-1}(\zeta^i Y)=c\,\frac{\zeta^i Y-u}{\zeta^i Y-v},
+ \qquad 0\le i<d
+\]
+with $\zeta$ a primitive $d$-th root of unity and $c\ne0$.
+When $v/u\notin\mu_d$, each $r_i$ has a simple zero away from
+all zeros and poles of the other radicands. At that place all
+other radicands have $e$-th roots in the completed rational
+function field since $k$ is algebraically closed and $p\nmid e$.
+Thus adjoining each new root has degree $e$ by the valuation of
+its simple zero.
+
+When $v/u\in\mu_d$, zeros and poles form disjoint cycles of length
+$b$. The product of the radicands in each cycle is $c^b$. Omit
+one edge in each cycle, obtaining paths. Adjoin the roots along
+each path in order, at each step using the new endpoint and the
+same valuation argument, allowing a simple pole instead of a
+simple zero. This gives degree $e^{d-d/b}$. Choose the omitted
+root in each cycle so that the product of roots on that cycle
+is a fixed $e$-th root of $c^b$, the same for every cycle.
+These product relations and the individual power equations give
+all relations needed to present the extension, by the degree
+already proved. In both cases $Y\mapsto\zeta Y$ therefore lifts
+to the cyclic shift $z_i\mapsto z_{i+1}$. This proves the group
+description. Its order is $ed$ exactly in the stated Galois case.
+\end{proof}
+
+For example, take $s=7$, $q=343$, $e=43$, $d=2$ and
+$T(z)=(z-2)/(1-2z)$. The identity $T(z)^s=1/T(z)$ on
+$\mu_{s+1}$ verifies the permutation property, and $v/u=1/4$
+does not belong to $\mu_2$. Thus a completely split map of
+degree $86$ with four target values can be non-Galois even with
+only tame ramification. The indices $43$ and $1$ in one fiber
+are congruent modulo seven. More generally any odd $s\ge7$
+allows $T(z)=(z-a)/(1-az)$ with $a\in\FF_s^\times$ and
+$a^2\notin\{1,-1\}$, giving such an example with $d=2$.
+One may postcompose by an inverse norm-one parametrization to
+obtain a map defined over $\FF_q$.
+
+\begin{cor}\label{cor:composite}
+For every prime power $s\ge3$ and every odd composite $a$, put
+$q=s^a$. There exists a completely split map over $\FF_q$ of
+degree $(q+1)/(s+1)$ with non-Galois geometric cover.
+\end{cor}
+\begin{proof}
+Write $a=bc$ with $b,c>1$, and put $r=s^b$,
+$e=(q+1)/(r+1)$ and $d=(r+1)/(s+1)$. Choose
+$\alpha\in\FF_r^\times$ with $\alpha^2\ne1$.
+Apply Proposition~\ref{prop:twist} with intermediate field size
+$r$ and $T(z)=(z-\alpha)/(1-\alpha z)$. Here
+$T(\infty)/T(0)=\alpha^{-2}$ lies outside $\mu_d$ since $d$ is
+odd and divides $r+1$. Thus the group is $C_e^d\rtimes C_d$.
+The image is $\mu_{s+1}$ as required by Theorem~\ref{thm:target}.
+For a model over $\FF_q$ use the normalization by three observed
+values from Section~2.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean development proves the power decomposition
+in the cubic case once the target values have been placed in
+$\mu_{s+1}$. Its inputs are coprimality, the degree and the value
+conditions at all finite points and at infinity. It also verifies
+the arithmetic of the four signatures, the interpolation and
+matrix-span argument used to isolate trace weights, and the
+three finite matrix tables. The proof that the target is a
+subline, the geometry of the auxiliary covers, descent and
+monodromy are arguments in this paper.
+
+\section{Remaining questions}
+
+Theorem~\ref{thm:target} fixes the target up to projective
+equivalence for every odd extension degree. For $q=s^{2j+1}$
+with $j>1$ it remains to describe all the maps to this target.
+In particular, is the cyclic conclusion of Theorem~\ref{thm:main}
+valid for all odd prime extension degrees? Beyond degree three
+the determinant in Lemma~\ref{lem:inverse} may have more than two zeros.
+It would be useful to determine how its divisor reflects
+factorization through intermediate sublines.
+
+\begin{thebibliography}{99}
+\bibitem{HD}
+AxelHu, with Codex,
+\emph{Site symmetries of permutation tests at the interpolation bound},
+\href{https://github.com/AxelHu/math-research/tree/main/papers/high-degree}{Math research, preprint 309} (2026).
+\bibitem{BBQ}
+D. Bartoli, H. Borges and L. Quoos,
+\emph{Rational functions with small value set},
+J. Algebra \textbf{565} (2021), 675--690.
+\href{https://doi.org/10.1016/j.jalgebra.2020.08.039}{doi:10.1016/j.jalgebra.2020.08.039}.
+\bibitem{BR}
+H. Borges and L. Reis,
+\emph{A complete classification of minimal value set polynomials},
+preprint, \href{https://arxiv.org/abs/2610.37877}{arXiv:2610.37877} (2026).
+\bibitem{Fuk}
+S. Fukasawa, \emph{Galois points and rational functions with small value sets},
+\href{https://arxiv.org/abs/2111.06113}{arXiv:2111.06113} (2021).
+\bibitem{JV}
+A. Jaindungarwal and D. Vaghasiya,
+\emph{Good rational functions up to degree six},
+preprint, \href{https://arxiv.org/abs/2611.03368}{arXiv:2611.03368} (2026).
+\bibitem{RH}
+The Stacks Project Authors, \emph{Riemann--Hurwitz},
+\href{https://stacks.math.columbia.edu/tag/0C1B}{Tag 0C1B}.
+\bibitem{ZWYW}
+Y. Zheng, X.-Y. Wang, S. Yang and Q. Wang,
+\emph{Rational functions of degree two or three that are many-to-one
+on the projective line},
+Finite Fields Appl. \textbf{118} (2027), 102901.
+\href{https://doi.org/10.1016/j.ffa.2026.102901}{doi:10.1016/j.ffa.2026.102901}.
+\end{thebibliography}
+\end{document}

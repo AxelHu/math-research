@@ -75,6 +75,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 309 | [Site symmetries of permutation tests at the interpolation bound](high-degree/) | [PDF](high-degree/paper.pdf) · [TeX](high-degree/paper.tex) · [Lean](../formal/HighDegree.lean) |
 | 312 | [Height growth in sequential interpolation](interpolation-height/) | [PDF](interpolation-height/paper.pdf) · [TeX](interpolation-height/paper.tex) · [Lean](../formal/InterpolationHeight.lean) |
 | 313 | [Perfect strategies for the Klein XOR game and the smallest failures of ordered cancellation](klein-game/) | [PDF](klein-game/paper.pdf) · [TeX](klein-game/paper.tex) · [Lean](../formal/KleinGame.lean) |
+| 318 | [Completely split rational maps in small characteristic](small-characteristic/) | [PDF](small-characteristic/paper.pdf) · [TeX](small-characteristic/paper.tex) · [Lean](../formal/SmallCharacteristic.lean) |
 
 ## Geometry and fractals
 
