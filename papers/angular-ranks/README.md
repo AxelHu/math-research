@@ -13,15 +13,16 @@ The proof uses the rank and angular estimates of [Preprint 273](../irregular-pin
 
 ## Verification
 
-The 34-module Lean 4.29.0 library `TerminalDensity` depends only on Mathlib. The reader and declaration audit use the same root import. The rank indices in Lean start at zero.
+The 65-module Lean 4.29.0 library `TerminalDensity` depends only on Mathlib. The reader and declaration audit use the same root import. The rank indices in Lean start at zero.
 
+- [From finite arrays to the first-occurrence inequality](Arrays.md) records the precise hypotheses on the original samples. `LocalAdd.Samples.View.first` gives the full estimate after subsequence extraction. `LocalAdd.Samples.finite_bound` is a direct asymptotic estimate for the original sums without assumed convergence of the layers.
 - `Triad.centre`, `Triad.from_start` and `Triad.at_zero` pass from an almost everywhere addition rule to fixed support times. `Ranks.initial` obtains a joint initial vector for all layers.
 - `Ranks.first_occurrence` proves the full integral estimate of Section 2. The covered length is the measure of the compact union of the intervals $[u,2u]$ inside the horizon. `Ranks.Gap.coverage` computes the contribution of a complementary interval. `Ranks.primary` and `Ranks.signed` give the two signs of the coefficient.
 - `Ranks.Tight.rigid`, `Ranks.Path.boundary` and `Ranks.Path.equality_at` give equality and the piecewise cumulative rates. `Ranks.Path.critical_pair` identifies the dimensions. The early mass equalities and full rank envelopes follow from the scalar information bounds in `Ranks.Path.mass_source`, `Ranks.Path.pin_early` and `Ranks.Path.envelopes`.
 - `Ranks.equal_test` verifies the common threshold in all dimensions at once. `Ranks.Path.equal_shape` and `Ranks.Path.high_source_excluded` give the corresponding implications for paths.
 - `Row.fill` and `ShortRow.local_fill` give Appendix A on genuine Lebesgue integrals, including the short terminal interval and the earlier input deficit.
 
-The Lean results begin with measurable rank layers, their local addition rule and the stated path inequalities. The extraction of these data from distance observations, the information bounds used to recover the two mass profiles, the geometric exclusion of a common plane, the frequency analysis and the resulting absolute continuity statements are proved in the paper.
+The Lean construction of the rank layers starts with finite rows satisfying two vanishing error bounds. The local addition rule and compactness of the marginal primitives are derived. The derivation of the finite rows from distance observations, the information bounds used to recover the two mass profiles, the geometric exclusion of a common plane, the frequency analysis and the resulting absolute continuity statements are proved in the paper.
 
 From the repository root, run
 

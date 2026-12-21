@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 34 do throwError "unexpected count: {m}"
+  unless m == 65 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, {audit.axioms}"
 
@@ -71,3 +71,28 @@ run_cmd do
 #print axioms TerminalDensity.Ranks.Path.high_source_excluded
 #print axioms TerminalDensity.Row.fill
 #print axioms TerminalDensity.ShortRow.local_fill
+#print axioms TerminalDensity.LocalAdd.transform
+#print axioms TerminalDensity.LocalAdd.inner_transform
+#print axioms TerminalDensity.LocalAdd.near_product_bounds
+#print axioms TerminalDensity.LocalAdd.avg_shift
+#print axioms TerminalDensity.LocalAdd.good_shift
+#print axioms TerminalDensity.LocalAdd.single_scale
+#print axioms TerminalDensity.LocalAdd.cubic
+#print axioms TerminalDensity.LocalAdd.weak
+#print axioms TerminalDensity.LocalAdd.triple_rescale_le_triangle
+#print axioms TerminalDensity.LocalAdd.local_cost
+#print axioms TerminalDensity.LocalAdd.Approximation.limit_at
+#print axioms TerminalDensity.LocalAdd.Approximation.triad
+#print axioms TerminalDensity.LocalAdd.threshold_triad
+#print axioms TerminalDensity.LocalAdd.array_losses_le
+#print axioms TerminalDensity.LocalAdd.array_losses_tendsto
+#print axioms TerminalDensity.LocalAdd.arrayApproximation
+#print axioms TerminalDensity.LocalAdd.profile_subsequence_all
+#print axioms TerminalDensity.LocalAdd.Samples.view_exists
+#print axioms TerminalDensity.LocalAdd.Samples.View.triad
+#print axioms TerminalDensity.LocalAdd.Samples.View.base
+#print axioms TerminalDensity.LocalAdd.Samples.View.ranks
+#print axioms TerminalDensity.LocalAdd.Samples.View.first
+#print axioms TerminalDensity.LocalAdd.Samples.View.live
+#print axioms TerminalDensity.LocalAdd.Samples.finite_integrals
+#print axioms TerminalDensity.LocalAdd.Samples.finite_bound

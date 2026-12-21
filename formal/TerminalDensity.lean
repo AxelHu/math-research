@@ -1,2 +1,3 @@
 import TerminalDensity.Local
 import TerminalDensity.Balanced
+import TerminalDensity.LocalAdd
