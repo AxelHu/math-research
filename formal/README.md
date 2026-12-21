@@ -125,6 +125,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [286](../papers/vertical-prediction/) | [`VerticalPrediction`](VerticalPrediction.lean) | [19 modules](VerticalPrediction/) | — | — |
 | [290](../papers/two-lines/) | [`TwoLines`](TwoLines.lean) | [69 modules](TwoLines/) | — | — |
 | [292](../papers/derivative-decay/) | [`DerivativeDecay`](DerivativeDecay.lean) | [29 modules](DerivativeDecay/) | — | — |
+| [294](../papers/smooth-dissonance/) | [`SmoothDissonance`](SmoothDissonance.lean) | [18 modules](SmoothDissonance/) | — | — |
 | [302](../papers/semigroup-limits/) | [`SemigroupLimits`](SemigroupLimits.lean) | [26 modules](SemigroupLimits/) | — | [292](../papers/derivative-decay/) |
 | [303](../papers/phase-detection/) | [`PhaseDetection`](PhaseDetection.lean) | [63 modules](PhaseDetection/) | — | — |
 | [304](../papers/fourier-envelopes/) | [`FourierEnvelopes`](FourierEnvelopes.lean) | [27 modules](FourierEnvelopes/) | [SemigroupLimits](SemigroupLimits.lean) | [302](../papers/semigroup-limits/) |
