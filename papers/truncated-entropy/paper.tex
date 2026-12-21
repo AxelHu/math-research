@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Truncated entropy and the number of test heights},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Kc}{K_m^{\mathrm{com}}}
+\newcommand{\Ki}{K_\infty}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\Dset}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\title{\vspace{-8mm}Truncated entropy and the number of test heights}
+\author{AxelHu, with Codex\thanks{Codex assisted with the proofs, writing and verification.}}
+\date{21 December 2026\qquad\textnormal{Preprint \#216}}
+\begin{document}
+\maketitle\vspace{-7mm}
+
+\begin{abstract}
+We compare a weighted mixture of nonnegative tests with the best
+assignment of disjoint sets to the tests. Suppose that each test takes
+at most $m$ distinct positive values. In the entropy normalization
+the sharp cost is $H+\log(1+A_{m^2})+O_q(1)$, where $H$ is the
+Shannon entropy and $A_r$ is the average of $\min(\log(1/\lambda_i),r)$
+under the mixture weights $\lambda_i$. The estimate is uniform in
+$m$ and in all finite and countable mixtures of finite entropy.
+It holds even when the tests share one alphabet of positive values.
+For uniform weights on $n$ labels the threshold for bounded loss from
+the unrestricted optimum is of order $\sqrt{\log n}$. For other
+weights the required budget can be far larger than $\sqrt H$.
+\end{abstract}
+
+\section{The cost of a height budget}\label{sec:result}
+
+Fix $q>1$ and put
+\[
+ u=1/q,\qquad \beta=1-u,\qquad p=1/\beta,\qquad G=\Gamma(u).
+\]
+All logarithms are natural. Let $\lambda=(\lambda_i)_{i\in I}$ be a
+probability vector on a finite or countable set. We delete zero weights.
+A model consists of a probability space $(\Omega,\mu)$ and nonnegative
+measurable tests $U_i$, finite almost everywhere. Write
+\begin{equation}\label{eq:model}
+ J=\int\Big(\sum_i\lambda_i U_i\Big)^\beta\,d\mu,\qquad
+ D=\sup_{(E_i)}\sum_i\Big(\int_{E_i}U_i^\beta\,d\mu\Big)^q ,
+\end{equation}
+where the $E_i$ are pairwise disjoint measurable sets and may be empty.
+In the notation of \cite{entropy}, $J=N(\lambda)^u$. We take the supremum of
+\[
+                 (J/D^u)^p=(N(\lambda)/D)^{1/(q-1)}
+\]
+over models with $0<D<\infty$. Denote this supremum by $\Ki$ for
+unrestricted tests and by $K_m$ when each test takes at most $m$
+distinct positive values almost everywhere. Each test may use its own
+values. Write $\Kc$ if all tests must use the same alphabet of at most
+$m$ positive values. In both cases zero is free and $m$ is a positive
+integer. Extending a model by zero tests justifies deleting zero weights,
+since an extra label can only increase the assignment cost.
+
+The relevant truncation acts on each logarithm before averaging. Set
+\begin{equation}\label{eq:A}
+ \ell_i=\log(1/\lambda_i),\qquad H=\sum_i\lambda_i\ell_i,\qquad
+ A_r=\sum_i\lambda_i\min(\ell_i,r)\quad (r\ge0).
+\end{equation}
+If the weights are equal then $A_r=\min(H,r)$. For general weights
+the latter expression can be much larger.
+
+\begin{theorem}\label{th:main}
+There exist finite constants $C_-,C_+$ depending only on $q$ such that
+for every probability vector with $H<\infty$ and every $m\ge1$,
+\begin{equation}\label{eq:law}
+ H+\log(1+A_{m^2})-C_-
+ \ \le\ G^p\Kc(\lambda)
+ \ \le\ G^p K_m(\lambda)
+ \ \le\ H+\log(1+A_{m^2})+C_+ .
+\end{equation}
+The lower estimate holds even if the supremum is restricted to finite
+probability spaces. When $H=0$ both costs are one. When $H=\infty$
+the costs are unbounded over finite probability spaces even with
+unit-height indicators.
+\end{theorem}
+
+For $m=1$, common heights give the equal-cost indicator problem
+and individual heights give the variable-cost problem
+of \cite[Theorem 1]{entropy}. The unrestricted problem has a sharper
+expansion with second term $\log H$ as $H\to\infty$
+\cite[Theorem 2]{entropy}. Our result identifies how much of that
+term survives at a given height budget. The proof of
+Theorem~\ref{th:main} is self-contained.
+
+The scale $m^2$ enters twice. Two lists of log heights produce at most
+$m^2$ differences. In an exponential race these differences permit
+a correction whose cost is controlled separately for each weight.
+For the reverse bound, a single list of $m$ marks realizes a whole
+interval of integer differences of length comparable to $m^2$.
+We use it to encode rows with a high value and a random lower value.
+The distribution of rows will depend on the full tail of $\ell_i$.
+
+\section{The upper bound}\label{sec:upper}
+
+We first work with finitely many positive weights. Put
+$s=\sum_i\lambda_i U_i$. At a point with $s>0$ call label $i$ active
+if $U_i>0$, and write
+\[
+     v_i=\log(s/U_i),\qquad r_i=\lambda_i U_i/s=\lambda_i e^{-v_i}
+\]
+for the active labels. All sums involving $v_i$ or $r_i$ at a point
+are over those labels, so $\sum_i r_i=1$.
+
+\subsection*{An exponential race}
+
+Let $Y$ have density $y^{u-1}e^{-y}/G$ on $(0,\infty)$.
+For bounded nonnegative Borel functions $f_i$ on $\R$ put
+\[
+ \cost(f)=\sum_i\lambda_i\int_{\R}
+                  e^{-\lambda_i e^{-v}}f_i(v)^p\,dv .
+\]
+We use the exponential race of \cite[Section 3]{entropy}, with a
+dual weight for each label that works across all its heights.
+
+\begin{lemma}\label{lem:race}
+If on almost every row with $s>0$ one has
+\begin{equation}\label{eq:row}
+                 \sum_i r_i\,\E f_i(v_i-\log Y)\ge1 ,
+\end{equation}
+then $GJ\le D^u\cost(f)^\beta$.
+\end{lemma}
+
+\begin{proof}
+Draw independent mean-one exponential clocks $t_i$, using the same
+clocks at every point. On $\{s>0\}$ assign each point to the active
+label minimizing $t_i/(\lambda_i U_i)$. Breaking ties by a fixed
+ordering makes the winning sets $E_i$ jointly measurable in the point
+and the clocks. For $a_i=\int_{E_i}U_i^\beta\,d\mu$ we have
+$\sum_i a_i^q\le D$ for each realization. H\"older's inequality on the
+product of clock probability and counting measure gives
+\[
+ \mathcal L=\E\sum_i a_i(\lambda_i/t_i)^\beta
+              f_i(\log(\lambda_i/t_i))
+        \le D^u\cost(f)^\beta .
+\]
+Indeed $\beta p=1$ and the change of variables is $v=\log(\lambda_i/t_i)$.
+
+At a fixed row let $w_i=\lambda_i U_i$. Given $t_i=t$, the other clocks
+give active label $i$ the win with probability $e^{-t(s-w_i)/w_i}$.
+Including the density of $t_i$ and substituting $y=ts/w_i$ gives
+\[
+ w_i^\beta\int_0^\infty t^{-\beta}e^{-ts/w_i}
+       f_i(\log(\lambda_i/t))\,dt
+       =G s^\beta r_i\,\E f_i(v_i-\log Y).
+\]
+Tonelli's theorem and \eqref{eq:row} yield $\mathcal L\ge GJ$.
+\end{proof}
+
+\subsection*{Recovering omitted shares}
+
+Let $\Dset_i$ consist of the logarithms of the allowed positive
+heights of test $i$, with $|\Dset_i|\le m$. Define
+\[
+ L=\log\big(2(1+A_{m^2})\big),\qquad k(x)=e^{-u|x|},\qquad
+ b_i(v)=\sum_j\lambda_j
+      \max_{c\in\Dset_i,\,d\in\Dset_j} k(v+c-d-L).
+\]
+An empty maximum is zero. Both $k$ and $b_i$ are bounded by one,
+and the triangle inequality gives $b_i(v-h)\ge k(h)b_i(v)$.
+The same translation bound holds for $k$.
+
+At a fixed row the share lost on truncating at $L$ is
+$\delta=\sum_{v_j>L} r_j$. For every active $i$,
+\begin{equation}\label{eq:lost}
+ \delta\le e^{-L} b_i(v_i)\le e^{-L}\le 1/2 .
+\end{equation}
+Indeed $v_i+\log U_i-\log U_j=v_j$, and
+$e^{-(v_j-L)}\le k(v_j-L)$ when $v_j>L$.
+
+Set
+\[
+ M=\E k(\log Y),\qquad M_+=\E[\ind_{\{Y\ge1\}}k(\log Y)],\qquad
+ \alpha=\frac{1}{M\Gamma(1+u)},\qquad \rho=\frac{2}{M_+}.
+\]
+Both expectations are positive. Use the profiles
+\begin{equation}\label{eq:profiles}
+ f_i(v)=\ind_{\{v\le L\}}+\alpha k(v-L)
+                   +\rho e^{-L}\ind_{\{v\le L\}} b_i(v).
+\end{equation}
+For $v\le L$ the first term after averaging at $v-\log Y$ loses at most
+\[
+ \Prob(Y<e^{v-L})\le \frac{e^{u(v-L)}}{\Gamma(1+u)}.
+\]
+The second term restores this amount by the translation bound.
+For the third term keep only $Y\ge1$. Then $v-\log Y\le L$, so its
+expectation is at least $2e^{-L} b_i(v)$. Thus each retained label
+contributes a factor at least $1+2\delta$ in \eqref{eq:row}.
+Their total share is $1-\delta$, and
+$(1-\delta)(1+2\delta)\ge1$. This proves \eqref{eq:row}.
+
+\subsection*{Two estimates for the same integral}
+
+The cost of the first term of \eqref{eq:profiles} for label $i$ is
+\[
+ T_i=\int_{-\infty}^L e^{-\lambda_i e^{-v}}\,dv
+    =\int_{\lambda_i e^{-L}}^\infty e^{-t}\frac{dt}{t}
+    \le \ell_i+L+1 .
+\]
+The integral of the last profile without its coefficient satisfies
+\[
+ B_i=\int_{-\infty}^L e^{-\lambda_i e^{-v}} b_i(v)\,dv
+ \le \min\left(T_i,\frac{2}{u}\sum_j\lambda_j
+                      |\Dset_i-\Dset_j|\right)
+ \le \min\left(\ell_i+L+1,\frac{2m^2}{u}\right).
+\]
+For the second bound, dominate each maximum by a sum over distinct
+differences and integrate $k$ over $\R$. Consequently
+\[
+ \sum_i\lambda_i B_i\le L+1+\frac{2}{u}A_{m^2},
+ \qquad e^{-L}\sum_i\lambda_i B_i\le 1+1/u .
+\]
+The cutoff on the last term of \eqref{eq:profiles} makes the first
+bound available for labels of large weight.
+
+On $[0,1+\alpha+\rho]$ the function $x^p$ has Lipschitz constant
+$C_f=p(1+\alpha+\rho)^{p-1}$. Comparing $f_i^p$ to the indicator
+in \eqref{eq:profiles} gives
+\begin{align*}
+ \cost(f)&\le H+L+1+
+       C_f\left(2\alpha/u+\rho e^{-L}\sum_i\lambda_i B_i\right)\\
+ &\le H+\log(1+A_{m^2})+C_+,\qquad
+ C_+=1+\log 2+C_f\big(2\alpha/u+\rho(1+1/u)\big).
+\end{align*}
+Lemma~\ref{lem:race} and $\beta p=1$ give the upper bound.
+
+\section{A finite alphabet for the lower bound}\label{sec:model}
+
+Keep the label set finite and assume $H>0$. We will first use a finite
+measure of arbitrary positive total mass. Dividing by the mass scales
+$J$ and $D^u$ equally.
+
+\subsection*{The assignment root}
+
+For a probability vector $z$ on the labels define
+\[
+            M_U(z)=\int\max_i(z_i U_i)^\beta\,d\mu .
+\]
+We have the identity of \cite[Section 2]{entropy}
+\begin{equation}\label{eq:max}
+                     D^u=\sup_z M_U(z).
+\end{equation}
+In fact for a fixed assignment, the supremum of
+$\sum_i z_i^\beta\int_{E_i}U_i^\beta\,d\mu$ is the $\ell^q$ norm of the
+assignment integrals, by duality. Taking the suprema in the other
+order gives the pointwise maximum by assigning each point to a largest
+term, with ties broken by index.
+
+\subsection*{Choosing a row}
+
+Write
+\[
+ g(v)=\sum_{\ell_i\ge v}\lambda_i\quad(v\ge0),\qquad
+ \int_0^r g(v)\,dv=A_r,\qquad \int_0^\infty g(v)\,dv=H .
+\]
+Use the measure $e^{\beta v}g(v)\,dv$ on the set where $g(v)>0$,
+together with the conditional randomness described below. This is a
+finite measure since $v\le\max_i\ell_i$. Use $\E_v,\Prob_v,\Var_v$
+for the conditional expectation, probability and variance at $v$.
+Integrals against $g(v)\,dv$ ignore points where $g(v)=0$.
+
+Given $v$, take independent indicators $I_i$ with
+\begin{equation}\label{eq:hits}
+ t=t(v)=e^{-v}/g(v),\qquad \Prob_v(I_i=1)=1-e^{-t}.
+\end{equation}
+All labels participate, even those with $\ell_i<v$. There is no
+upper bound of one on $t$. We also use a common random variable $W$,
+independent of the indicators given $v$. Our tests before rescaling are
+\begin{equation}\label{eq:U}
+                    U_i=\max(I_i,e^{-v}W).
+\end{equation}
+
+Choose the constants and parameters
+\begin{align}
+ c&=e^{-1}\beta(1-2^{-u})/u,\qquad
+ a=(uc/2)^{1/u}\in(0,1),\label{eq:a}\\
+ d&=\lfloor m/2\rfloor,\qquad V=\lfloor d^2/2\rfloor,\qquad
+ B=1+A_V .\label{eq:B}
+\end{align}
+For $0\le v<V$ consider the grid
+\[
+ \mathcal J(v)=\{j\in\Z:1/B\le w_j\le a\},
+ \qquad w_j=e^{v-j}.
+\]
+For these indices take independent Poisson counts with respective means
+\begin{equation}\label{eq:rates}
+                   \nu_j=\frac{1-(w_j/a)^u}{B w_j}.
+\end{equation}
+Let $W$ be the largest $w_j$ with nonzero count, taking $W=0$ if
+there is none. Also set $W=0$ and $\mathcal J(v)=\varnothing$ when
+$v\ge V$. In particular, for $m\le3$ the construction uses only indicators.
+Since $B\le 1+V$, every grid index satisfies
+\begin{equation}\label{eq:ruler}
+                1\le j\le V+\log B\le 2V\le d^2 .
+\end{equation}
+All conditional laws are measurable in $v$. For instance, one can use
+the finite index set $1,\ldots,2V$ and give unused counts mean zero.
+The model has $0<D<\infty$ because the tests are bounded and the
+indicators have positive success probability on a set of positive measure.
+
+\subsection*{Encoding the heights}
+
+If $W=w_j>0$, the only possible values on that row are $1$ and $e^{-j}$.
+The $2d$ marks
+\[
+           \{0,1,\ldots,d-1\}\ \cup\ \{d,2d,\ldots,d^2\}
+\]
+realize every difference in \eqref{eq:ruler}. In fact, for
+$b=d\lceil j/d\rceil$, both $b$ and $b-j$ are marks. On this row
+multiply all tests by $e^b$ and the measure by $e^{-\beta b}$.
+This preserves $J$ and every assignment integral in \eqref{eq:model}.
+Use $b=0$ on rows with $W=0$. The new tests share the exponentials
+of the marks as an alphabet, with at most $m$ members. If $V=0$
+use just the alphabet $\{1\}$.
+
+Delete all-zero rows and coalesce equal test vectors by adding their
+masses. The resulting model has finitely many rows and preserves
+both $J$ and $D$, the latter by \eqref{eq:max}. Normalize at the end.
+We may therefore estimate both roots on the original rows
+\eqref{eq:U}.
+
+\section{The mixture root}\label{sec:mixture}
+
+We first estimate the random lower value on each grid, uniformly in
+its phase. For $0\le v<V$ with $g(v)>0$ we claim that
+\begin{equation}\label{eq:moments}
+ B\E_v W\ge\log B-C_W,\qquad
+ B\E_v W^2\le\frac{a}{1-e^{-1}},\qquad
+ C_W=1-\log a+\frac{1}{1-e^{-u}}+\frac{1}{(1-e^{-1})^2}.
+\end{equation}
+There are at least $\log B+\log a-1$ eligible indices. For a given
+$j$, the event of exactly one count at $j$ and no counts at larger
+values has probability $\nu_j e^{-S_j}$, where
+\[
+ S_j=\sum_{h\in\mathcal J(v):\,w_h\ge w_j}\nu_h
+        \le\frac{1}{B w_j(1-e^{-1})}.
+\]
+Using $e^{-S_j}\ge1-S_j$ and $B w_j\nu_j\le1$ gives
+\[
+ B\E_v W
+ \ge |\mathcal J(v)|-\sum_{j\in\mathcal J(v)}(w_j/a)^u
+                       -\sum_{j\in\mathcal J(v)}S_j.
+\]
+The first sum is at most $(1-e^{-u})^{-1}$ by geometric spacing.
+The second is at most $(1-e^{-1})^{-2}$ since the smallest eligible
+value is at least $1/B$. For the second moment,
+$B\E_v W^2\le B\sum_j w_j^2\nu_j\le\sum_j w_j\le a/(1-e^{-1})$.
+These bounds include empty grids.
+
+\begin{lemma}\label{lem:J}
+The tests in \eqref{eq:U} satisfy
+\[
+ J\ge H+\beta\log B-C_J,\qquad
+ C_J=\frac32+u+\beta(C_W+e^{-1})+\frac{ua}{1-e^{-1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Use just the labels of weight at most $e^{-v}$ to estimate the
+contribution of the indicators from below. Put
+\[
+ R=e^v\sum_{\ell_i\ge v}\lambda_i I_i,\qquad
+ \E_v R=(1-e^{-t})/t,\qquad
+ 0\le1-\E_v R\le\min(1,t/2).
+\]
+The last bound follows by averaging $1-e^{-x}\le x$ on $[0,t]$.
+Independence gives
+$\Var_v R\le e^v\sum_{\ell_i\ge v}\lambda_i^2/g(v)$.
+Consequently
+\begin{align}
+ \int_0^\infty g(v)(1-\E_v R)\,dv
+   &\le\tfrac12\int_0^\infty e^{-v}\,dv=\tfrac12,\notag\\
+ \int_0^\infty g(v)\Var_v R\,dv
+   &\le\sum_i\lambda_i^2(e^{\ell_i}-1)
+       =1-\sum_i\lambda_i^2\le1 .\label{eq:variance}
+\end{align}
+
+Since $0\le W\le a<1$, we have
+\[
+ e^v\sum_i\lambda_i U_i\ \ge\
+ X=W+(1-e^{-v}W)R,\qquad Y_0=1+W .
+\]
+Conditionally on $v,W$, the mean of $X$ is $Y_0-\Delta$ with
+\[
+ 0\le\Delta=1-(1-e^{-v}W)\E_v R
+       \le\min(1,1-\E_v R+e^{-v}).
+\]
+The conditional variance of $X$ is at most $\Var_v R$.
+For $x\ge0$ and $y>0$ we have
+\begin{equation}\label{eq:tangent}
+ x^\beta\ge y^\beta+\beta y^{\beta-1}(x-y)
+                              -u y^{\beta-2}(x-y)^2 .
+\end{equation}
+Indeed, multiply the tangent bound $r^{-u}\ge1-u(r-1)$ at
+$r=x/y>0$ by $y^\beta r$, and use continuity at zero.
+
+Apply \eqref{eq:tangent} first with $x=X$, $y=Y_0\ge1$ and take
+conditional expectations. Since $\beta\Delta+u\Delta^2\le\Delta$,
+a second application with $x=Y_0$, $y=1$ yields
+\[
+ \E_v X^\beta\ge1+\beta\E_v W-u\E_v W^2-\E_v\Delta-u\Var_v R .
+\]
+Multiply by $g(v)$ and integrate. The left side integrates to at most
+$J$ by the choice of row measure. The last two losses together are at
+most $3/2+u$ by \eqref{eq:variance} and $g\le1$. Finally
+$\int_0^Vg(v)\,dv=B-1$, so \eqref{eq:moments} gives
+\[
+ \int_0^\infty g(v)\E_v W\,dv
+    \ge (1-1/B)(\log B-C_W)
+    \ge \log B-C_W-e^{-1},\qquad
+ \int_0^\infty g(v)\E_v W^2\,dv\le\frac{a}{1-e^{-1}} .
+\]
+This proves the assertion.
+\end{proof}
+
+\section{The assignment root}\label{sec:assignment}
+
+The random lower value is common to all labels. For a fixed vector
+$z$ in \eqref{eq:max} it is therefore enough to compare it with the
+indicators after setting aside a label of largest $z_i$. The choice of
+$a$ in \eqref{eq:a} will pay for this label.
+
+\begin{lemma}\label{lem:D}
+For the same model,
+\[
+       D^u\le G H^u+C_D H^{-\beta},\qquad C_D=a^{-\beta}/u .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $z$ and relabel so that $z_1=\max_i z_i>0$. Put
+\[
+ Z=\max\left\{\max_{i\ne1} z_i e^v I_i,\ z_1 W\right\}.
+\]
+Since $e^v\max_i z_i U_i=\max(z_1 e^v I_1,Z)$, we have
+\begin{equation}\label{eq:leader}
+ M_U(z)\le \frac{z_1^\beta}{u}+\int_0^\infty g(v)\E_v Z^\beta\,dv .
+\end{equation}
+Indeed the cost of the first term in the maximum is at most
+$z_1^\beta\int_0^\infty g(v)e^{\beta v}t(v)\,dv
+\le z_1^\beta\int_0^\infty e^{-uv}\,dv$.
+
+\subsection*{Integrating the exponent}
+
+For $s>0$ conditional independence gives
+\[
+ \Prob_v(Z\le s)=e^{-P(v,s)},\qquad
+ P(v,s)=t(v)\sum_{i\ne1}\ind_{\{z_i>s e^{-v}\}}
+       +\sum_{j\in\mathcal J(v):\,w_j>s/z_1}\nu_j .
+\]
+Strict inequalities here keep atoms at $s$ in the distribution function.
+Integrating the first term against $g(v)\,dv$ costs at most
+\[
+ \sum_{i\ne1}\int_0^\infty e^{-v}\ind_{\{z_i>s e^{-v}\}}\,dv
+   =\sum_{i\ne1}\min(1,z_i/s)\le (1-z_1)/s .
+\]
+
+For the other term we use, for any nonnegative integrable $F$ on $\R$,
+\begin{equation}\label{eq:period}
+ \int_0^V g(v)\sum_{j\in\Z} F(v-j)\,dv
+ \le \bigg(\sum_{k=0}^{V-1}g(k)\bigg)\int_\R F(x)\,dx
+ \le B\int_\R F(x)\,dx .
+\end{equation}
+On each unit interval the periodic sum integrates to $\int_\R F$,
+and $g$ is nonincreasing. The first endpoint contributes at most one.
+For $k\ge1$ use $g(k)\le\int_{k-1}^k g(v)\,dv$. This also proves the
+bound at jumps of $g$, with the empty sum convention when $V=0$.
+The allowance of one matters. For $\lambda=(4/5,1/5)$, $V=2$ and
+$F=\ind_{[0,1/10)}$, the left side is $0.12$, whereas
+$A_V\int_\R F=H/10<0.06$.
+
+Take
+\[
+ F(x)=\ind_{\{1/B\le e^x\le a,\,e^x>s/z_1\}}\,
+                 e^{-x}\big(1-(e^x/a)^u\big).
+\]
+For $v<V$ the sum of the $\nu_j$ in $P(v,s)$ equals
+$B^{-1}\sum_j F(v-j)$. Its integrated contribution is thus at most
+\[
+ \int_\R F(x)\,dx
+ =\int_{[1/B,a]\cap(s/z_1,\infty)}\!\!\!\big(1-(w/a)^u\big)\frac{dw}{w^2}
+ \le\frac{z_1}{s}\big(1-\psi(s)\big),\quad
+ \psi(s)=\min\big(1,(s/(a z_1))^u\big).
+\]
+An empty range contributes zero. For a nonempty range use the
+largest possible value of $1-(w/a)^u$ there and integrate $w^{-2}$
+from $s/z_1$ to infinity. Together,
+\begin{equation}\label{eq:exponent}
+               \int_0^\infty g(v)P(v,s)\,dv
+                \le \frac{1-z_1\psi(s)}{s}.
+\end{equation}
+
+\subsection*{Paying for the largest coordinate}
+
+Apply the layer cake formula and Jensen's inequality for the concave
+function $x\mapsto1-e^{-x}$ under the probability $g(v)\,dv/H$.
+By \eqref{eq:exponent},
+\[
+ \int_0^\infty g(v)\E_v Z^\beta\,dv
+ \le H\int_0^\infty\beta s^{\beta-1}
+                  \big(1-e^{-(1-z_1\psi(s))/(sH)}\big)\,ds .
+\]
+Replacing $1-z_1\psi(s)$ by one would give
+\[
+ H\int_0^\infty\beta s^{\beta-1}(1-e^{-1/(sH)})\,ds
+           =G H^u ,
+\]
+by the substitution $x=1/(sH)$ and integration by parts.
+To estimate the saving restrict the difference to $[1/H,2/H]$.
+There $e^{-1/(sH)}\ge e^{-1}$, so $e^x-1\ge x$ gives a saving of
+at least
+\[
+ e^{-1}\beta z_1\psi(1/H)
+       \int_{1/H}^{2/H}s^{\beta-2}\,ds
+   = c H^u z_1\min\big(1,(a z_1 H)^{-u}\big).
+\]
+If $a z_1 H\ge1$, this is $c a^{-u}z_1^\beta=2z_1^\beta/u$,
+which covers the first term of \eqref{eq:leader}. If $a z_1 H<1$,
+that term is bounded by $(aH)^{-\beta}/u$. The bound is uniform in
+$z$, and \eqref{eq:max} finishes the proof.
+\end{proof}
+
+\section{Completion of the proof}\label{sec:completion}
+
+Let $C_0=C_D/G$. For finite positive support and $H>0$, Lemmas
+\ref{lem:J} and \ref{lem:D} and the encoding in Section~\ref{sec:model}
+give
+\begin{align*}
+ G^p\Kc(\lambda)
+ &\ge H\left(\frac{J}{H+C_0}\right)^p\\
+ &\ge H+\frac{H}{H+C_0}
+             \big(\log B-p(C_J+C_0)\big)\\
+ &\ge H+\log B-p(C_J+C_0)-C_0 .
+\end{align*}
+For the second line apply $x^p\ge1+p(x-1)$ to the actual nonnegative
+ratio $J/(H+C_0)$. This avoids a sign condition on the additive lower
+bound for $J$. The last line uses $\log B\le\log(1+H)\le H$.
+
+If $m\ge4$ then $V\ge m^2/16$. For $d=2$ this is immediate, and
+for $d\ge3$ use $V\ge(d^2-1)/2$ and $m\le2d+1$.
+Thus $A_V\ge A_{m^2}/16$ by \eqref{eq:A}. For $m\le3$ we have
+$1+A_{m^2}\le10$. In either case $1+A_{m^2}\le16B$, so we can take
+\[
+                      C_-=p(C_J+C_0)+C_0+\log 16 .
+\]
+When $H=0$ only one weight is positive. Then $J=D^u$ for every
+admissible model on the positive support, and the constant test one
+attains both suprema. This proves the lower bound also in this case.
+
+\subsection*{Countable supports}
+
+Enumerate the positive weights. Put $s_n=\sum_{i\le n}\lambda_i$ and
+$\lambda^{(n)}=(\lambda_i/s_n)_{i\le n}$. The identities
+\begin{align*}
+ s_n H(\lambda^{(n)})
+     &=\sum_{i\le n}\lambda_i\ell_i+s_n\log s_n,\\
+ s_n A_r(\lambda^{(n)})
+     &=\sum_{i\le n}\lambda_i\min(\ell_i+\log s_n,r)
+\end{align*}
+give limits $H$ and $A_r(\lambda)$ for each fixed $r$. The first limit
+is allowed to be infinite. For the second, the shift changes the sum
+by at most $s_n|\log s_n|$, and the omitted tail costs at most
+$r(1-s_n)$.
+
+Extend any prefix model by zero tests. The assignment root is unchanged
+and $J$ is multiplied by $s_n^\beta$, so the objective is multiplied by
+$s_n$. The finite-space lower bound passes to the limit, including
+divergence when $H=\infty$, using just $m=1$ in that case. Conversely,
+in a given model with $0<D<\infty$ the unnormalized prefix integrals
+$J_n=\int(\sum_{i\le n}\lambda_i U_i)^\beta\,d\mu$ increase to $J$.
+The prefix assignment cost is at most $D$. Hence
+\[
+       G^p(J_n/D^u)^p
+          \le s_n\left(H(\lambda^{(n)})
+             +\log(1+A_{m^2}(\lambda^{(n)}))+C_+\right).
+\]
+If the prefix assignment cost vanishes then $J_n=0$ and the same
+inequality holds. Taking the limit for $H<\infty$ proves
+Theorem~\ref{th:main}.
+
+\section{When is the loss bounded?}\label{sec:consequences}
+
+\begin{corollary}\label{cor:criterion}
+Let $K_m^*$ stand for either $K_m$ or $\Kc$. For finite entropy,
+\[
+ \left|G^p(\Ki-K_m^*)-\log\frac{1+H}{1+A_{m^2}}\right|
+                      \le C_-+C_+ .
+\]
+Along any sequence of vectors of finite entropy $H\to\infty$, with
+$m$ allowed to vary, the additive loss stays bounded if and only if
+$\liminf A_{m^2}/H>0$.
+\end{corollary}
+\begin{proof}
+Both suprema increase to $\Ki$. To see this, fix an admissible unrestricted
+model and use the approximations
+\[
+                  U_i^{(k)}=2^{-k}\lfloor 2^k\min(U_i,k)\rfloor,
+                    \qquad k=1,2,\ldots .
+\]
+They share an alphabet of at most $k2^k$ positive values and increase
+to the original tests. Their assignment costs are at most $D$ and
+eventually positive. Their mixture integrals increase to $J$. Taking
+suprema proves the claim. Let $m$ tend to infinity in
+\eqref{eq:law}, using $A_{m^2}\uparrow H$, then compare with the bound
+at the prescribed $m$. The criterion follows since $0\le A_{m^2}\le H$.
+\end{proof}
+
+\subsection*{Uniform weights and the largest cost on a simplex}
+
+For $\lambda_i=1/n$ and for either height convention,
+\[
+ G^p K_m^*(\lambda)=\log n+\log\big(1+\min(m^2,\log n)\big)+O_q(1).
+\]
+The same estimate holds for the supremum over all probability vectors on
+$n$ labels. Indeed $H\le\log n$ and $A_{m^2}\le\min(H,m^2)$ give the
+upper estimate, and uniform weights supply the lower estimate. In
+particular, as $n\to\infty$, a bounded additive loss at uniform weights
+is equivalent to $\liminf m/\sqrt{\log n}>0$.
+
+\subsection*{One large weight and many small ones}
+
+Take $\lambda=(1-\eps,\eps/n,\ldots,\eps/n)$ with $0<\eps\le1/2$.
+Put $T=\log(n/\eps)$ and $h=(1-\eps)\log(1/(1-\eps))$. Then
+\[
+          H=h+\eps T,\qquad A_{m^2}=h+\eps\min(T,m^2).
+\]
+Along such a sequence with $H\to\infty$, a bounded additive loss is
+equivalent to $\liminf m^2/T>0$, since $0\le h\le1$. For instance,
+when $\eps=1/\sqrt{\log n}$ we have $H\sim\sqrt{\log n}$. The
+threshold for $m$ is then of order $H$. In this example the right limit of $t(v)$ in
+\eqref{eq:hits} at $v=\log(1/(1-\eps))$ is $(1-\eps)/\eps$,
+which tends to infinity.
+
+\subsection*{Scope of the estimate}
+
+The bounded error in Theorem~\ref{th:main} does not resolve the size
+of a loss tending to zero. For each fixed vector with $0<H<\infty$,
+strict loss at every finite budget follows from
+\cite[Theorem 1]{loss}, which gives
+\[
+ \Ki-K_m\ge c_q\frac{1-\sum_i\lambda_i^2}{m^4(1+H)} .
+\]
+For a fixed finite vector with at least two positive weights,
+\cite[Theorem 2]{grids} gives order $m^{-4}$ for either convention.
+The constants in that order estimate can depend on the vector.
+Theorem~\ref{th:main} gives uniform additive bounds as the
+number of labels grows and the weights vary. It leaves the sharp
+bounded remainder undetermined.
+
+\begin{thebibliography}{9}
+\bibitem{entropy}
+AxelHu, with Codex,
+\emph{Entropy and the cost of mixing tests}.
+Preprint \#190, 2026. \href{https://github.com/AxelHu/math-research/blob/cbfe11aa586d724a5c97fb2f3833c2ac99513b2b/papers/mixture-costs/paper.pdf}{PDF}.
+\bibitem{loss}
+AxelHu, with Codex,
+\emph{The cost of restricting test heights}.
+Preprint \#220, 2026. \href{https://github.com/AxelHu/math-research/blob/cbfe11aa586d724a5c97fb2f3833c2ac99513b2b/papers/finite-height-deficit/paper.pdf}{PDF}.
+\bibitem{grids}
+AxelHu, with Codex,
+\emph{The two smallest height budgets}.
+Preprint \#226, 2026. \href{https://github.com/AxelHu/math-research/blob/cbfe11aa586d724a5c97fb2f3833c2ac99513b2b/papers/finite-height-grids/paper.pdf}{PDF}.
+\end{thebibliography}
+\end{document}

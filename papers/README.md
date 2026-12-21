@@ -16,6 +16,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 210 | [A global cost comparison for three equally weighted indicators](three-indicators/) | [PDF](three-indicators/paper.pdf) · [TeX](three-indicators/paper.tex) · [Lean](../formal/ThreeIndicators.lean) |
 | 212 | [Priority chains and sharp stability for indicator tests](priority-chains/) | [PDF](priority-chains/paper.pdf) · [TeX](priority-chains/paper.tex) · [Lean](../formal/PriorityChains.lean) |
 | 214 | [Exact comparison for separated indicator costs and its first transitions](separated-indicators/) | [PDF](separated-indicators/paper.pdf) · [TeX](separated-indicators/paper.tex) · [Lean](../formal/SeparatedIndicators.lean) |
+| 216 | [Truncated entropy and the number of test heights](truncated-entropy/) | [PDF](truncated-entropy/paper.pdf) · [TeX](truncated-entropy/paper.tex) · [Lean](../formal/TruncatedEntropy.lean) |
 | 220 | [The cost of restricting test heights](finite-height-deficit/) | [PDF](finite-height-deficit/paper.pdf) · [TeX](finite-height-deficit/paper.tex) · [Lean](../formal/FiniteHeightDeficit.lean) |
 | 226 | [The two smallest height budgets](finite-height-grids/) | [PDF](finite-height-grids/paper.pdf) · [TeX](finite-height-grids/paper.tex) · [Lean](../formal/FiniteHeightGrids.lean) |
 
