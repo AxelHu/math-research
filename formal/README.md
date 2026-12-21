@@ -123,5 +123,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [286](../papers/vertical-prediction/) | [`VerticalPrediction`](VerticalPrediction.lean) | [19 modules](VerticalPrediction/) | — | — |
 | [290](../papers/two-lines/) | [`TwoLines`](TwoLines.lean) | [69 modules](TwoLines/) | — | — |
 | [292](../papers/derivative-decay/) | [`DerivativeDecay`](DerivativeDecay.lean) | [29 modules](DerivativeDecay/) | — | — |
+| [302](../papers/semigroup-limits/) | [`SemigroupLimits`](SemigroupLimits.lean) | [26 modules](SemigroupLimits/) | — | [292](../papers/derivative-decay/) |
 | [303](../papers/phase-detection/) | [`PhaseDetection`](PhaseDetection.lean) | [63 modules](PhaseDetection/) | — | — |
 | [305](../papers/phase-scales/) | [`PhaseScales`](PhaseScales.lean) | [31 modules](PhaseScales/) | [PhaseDetection](PhaseDetection.lean) | — |
