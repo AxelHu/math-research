@@ -154,3 +154,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [321](../papers/cayley-game/) | [`CayleyGame`](CayleyGame.lean) | [43 modules](CayleyGame/) | — | [313](../papers/klein-game/), [319](../papers/klein-correlations/) |
 | [326](../papers/slice-coarea/) | [`SliceCoarea`](SliceCoarea.lean) | [13 modules](SliceCoarea/) | — | — |
 | [327](../papers/triality-slices/) | [`TrialitySlices`](TrialitySlices.lean) | [13 modules](TrialitySlices/) | — | — |
+| [328](../papers/labelled-trees/) | [`LabelledTrees`](LabelledTrees.lean) | [15 modules](LabelledTrees/) | — | — |

@@ -171,6 +171,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 311 | [Survival at the critical absorption barrier for branching random walk](critical-absorption/) | [PDF](critical-absorption/paper.pdf) · [TeX](critical-absorption/paper.tex) · [Lean](../formal/CriticalAbsorption.lean) |
 | 315 | [Two fronts at a periodic critical barrier for branching random walk](barrier-fronts/) | [PDF](barrier-fronts/paper.pdf) · [TeX](barrier-fronts/paper.tex) · [Lean](../formal/BarrierFronts.lean) |
 | 316 | [Survival below moving barriers and a random phase for branching random walk](barrier-phase/) | [PDF](barrier-phase/paper.pdf) · [TeX](barrier-phase/paper.tex) · [Lean](../formal/BarrierPhase.lean) |
+| 328 | [Exact Hausdorff measures for random subsets coded by labelled trees](labelled-trees/) | [PDF](labelled-trees/paper.pdf) · [TeX](labelled-trees/paper.tex) · [Lean](../formal/LabelledTrees.lean) |
 
 ## Combinatorics and discrete geometry
 
