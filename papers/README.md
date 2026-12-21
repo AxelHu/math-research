@@ -161,6 +161,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 203 | [From a single large observation to a Poisson sum in repeated Boolean blocks](boolean-replicas/) | [PDF](boolean-replicas/paper.pdf) · [TeX](boolean-replicas/paper.tex) · [Lean](../formal/BooleanReplicas.lean) |
 | 205 | [Rare gates and entropy transitions on very large Boolean blocks](rare-gates/) | [PDF](rare-gates/paper.pdf) · [TeX](rare-gates/paper.tex) · [Lean](../formal/RareGates.lean) |
 | 207 | [Recovery of symmetric densities from power moments](power-recovery/) | [PDF](power-recovery/paper.pdf) · [TeX](power-recovery/paper.tex) · [Lean](../formal/PowerRecovery.lean) |
+| 213 | [Drifting orders and local fluctuations of Boolean layer sizes](drifting-orders/) | [PDF](drifting-orders/paper.pdf) · [TeX](drifting-orders/paper.tex) · [Lean](../formal/PhaseLattices.lean) |
 | 215 | [Sharp second remainders for rank-two meet and join dynamics](sharp-remainder/) | [PDF](sharp-remainder/paper.pdf) · [TeX](sharp-remainder/paper.tex) · [Lean](../formal/SharpRemainder.lean) |
 | 224 | [Fast returns force rational atoms for circle multipliers](return-entropy/) | [PDF](return-entropy/paper.pdf) · [TeX](return-entropy/paper.tex) · [Lean](../formal/ReturnEntropy.lean) |
 | 230 | [When do rare tests add pairwise?](rare-levels/) | [PDF](rare-levels/paper.pdf) · [TeX](rare-levels/paper.tex) · [Lean](../formal/RareLevels.lean) |
