@@ -152,6 +152,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 332 | [Continuous occupation densities and uniform dimensions of inverse images](uniform-inverse-images/) | [PDF](uniform-inverse-images/paper.pdf) · [TeX](uniform-inverse-images/paper.tex) · [Lean](../formal/UniformInverseImages.lean) |
 | 334 | [Transcendental multipliers and ergodic approximation of exact map entropy](transcendental-slopes/) | [PDF](transcendental-slopes/paper.pdf) · [TeX](transcendental-slopes/paper.tex) · [Lean](../formal/TranscendentalSlopes.lean) |
 | 337 | [Bounded multiplicity, pressure and fluctuations of information](bounded-incidence/) | [PDF](bounded-incidence/paper.pdf) · [TeX](bounded-incidence/paper.tex) · [Lean](../formal/BoundedIncidence.lean) |
+| 338 | [Analytic determination by the reverse law](reverse-laws/) | [PDF](reverse-laws/paper.pdf) · [TeX](reverse-laws/paper.tex) · [Lean](../formal/ReverseLaws.lean) |
 
 ## Probability and dynamics
 

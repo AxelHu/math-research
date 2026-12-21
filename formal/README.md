@@ -179,3 +179,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [334](../papers/transcendental-slopes/) | [`TranscendentalSlopes`](TranscendentalSlopes.lean) | [single file](TranscendentalSlopes.lean) | — | — |
 | [335](../papers/section-programs/) | [`SectionPrograms`](SectionPrograms.lean) | [single file](SectionPrograms.lean) | — | — |
 | [337](../papers/bounded-incidence/) | [`BoundedIncidence`](BoundedIncidence.lean) | [single file](BoundedIncidence.lean) | — | — |
+| [338](../papers/reverse-laws/) | [`ReverseLaws`](ReverseLaws.lean) | [single file](ReverseLaws.lean) | — | — |
