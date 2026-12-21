@@ -435,3 +435,8 @@ import ExposureLength
 #print TangentChains.Minorants.rawBudget
 #print TangentChains.Minorants.activeBudget
 #print TangentChains.Minorants.Cost
+
+#check TangentChains.Minorants.Minorant.cross_eq
+#check TangentChains.Minorants.Minorant.max_scale
+#check TangentChains.Minorants.greatest_minorant
+#check TangentChains.Minorants.simultaneous_delete

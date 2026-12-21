@@ -31,7 +31,7 @@ run_cmd do
   for a in audited.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless moduleCount == 111 do throwError "unexpected count {moduleCount}"
+  unless moduleCount == 112 do throwError "unexpected count {moduleCount}"
   logInfo m!"AXIOM_AUDIT_PASS {moduleCount} modules / {declarationCount} declarations / {proofCount} proof constants, {audited.axioms}"
 
 #print axioms TangentChains.Minorants.minimal_majorant
@@ -60,3 +60,8 @@ run_cmd do
 #print axioms TangentChains.Minorants.Rows.cover
 #print axioms TangentChains.Minorants.Rows.complete
 #print axioms TangentChains.Minorants.finite_delete
+
+#print axioms TangentChains.Minorants.Minorant.cross_eq
+#print axioms TangentChains.Minorants.Minorant.max_scale
+#print axioms TangentChains.Minorants.greatest_minorant
+#print axioms TangentChains.Minorants.simultaneous_delete

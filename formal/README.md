@@ -90,7 +90,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [214](../papers/separated-indicators/) | [`SeparatedIndicators`](SeparatedIndicators.lean) | [42 modules](SeparatedIndicators/) | [ThreeIndicators](ThreeIndicators.lean) | — |
 | [215](../papers/sharp-remainder/) | [`SharpRemainder`](SharpRemainder.lean) | [25 modules](SharpRemainder/) | — | — |
 | [216](../papers/truncated-entropy/) | [`TruncatedEntropy`](TruncatedEntropy.lean) | [1 modules](TruncatedEntropy/) | — | — |
-| [217](../papers/exposure-length/) | [`ExposureLength`](ExposureLength.lean) | [110 modules](ExposureLength/) | [TangentChains](TangentChains.lean) | — |
+| [217](../papers/exposure-length/) | [`ExposureLength`](ExposureLength.lean) | [111 modules](ExposureLength/) | [TangentChains](TangentChains.lean) | — |
 | [218](../papers/quarter-slices/) | [`QuarterSlices`](QuarterSlices.lean) | [15 modules](QuarterSlices/) | [SliceOscillations](SliceOscillations.lean) | — |
 | [220](../papers/finite-height-deficit/) | [`FiniteHeightDeficit`](FiniteHeightDeficit.lean) | [21 modules](FiniteHeightDeficit/) | [TwoIndicators](TwoIndicators.lean) | — |
 | [223](../papers/analytic-overlaps/) | [`AnalyticOverlaps`](AnalyticOverlaps.lean) | [164 modules](AnalyticOverlaps/) | — | — |
