@@ -117,6 +117,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 271 | [Pinned distances with one regular marginal](pinned-marginals/) | [PDF](pinned-marginals/paper.pdf) · [TeX](pinned-marginals/paper.tex) · [Lean](../formal/PairedEntropy.lean) |
 | 272 | [Stationary optimization for similarity systems with virtually cyclic linear parts](lattice-stationarity/) | [PDF](lattice-stationarity/paper.pdf) · [TeX](lattice-stationarity/paper.tex) · [Lean](../formal/LatticeStationarity.lean) |
 | 273 | [Pinned distances for irregular measures and a strict improvement in higher dimensions](irregular-pins/) | [PDF](irregular-pins/paper.pdf) · [TeX](irregular-pins/paper.tex) · [Lean](../formal/IrregularPins.lean) |
+| 277 | [A strict improvement for planar pinned distances](planar-pins/) | [PDF](planar-pins/paper.pdf) · [TeX](planar-pins/paper.tex) · [Lean](../formal/PlanarPins.lean) |
 | 278 | [The optimal quarter bound for low-order dimensions on the line](quarter-gap/) | [PDF](quarter-gap/paper.pdf) · [TeX](quarter-gap/paper.tex) · [Lean](../formal/QuarterGap.lean) |
 | 282 | [The optimal half bound in the plane and nonlinear projections of products](plane-gap/) | [PDF](plane-gap/paper.pdf) · [TeX](plane-gap/paper.tex) · [Lean](../formal/PlaneGap.lean) |
 | 284 | [Attaining the stationary error in low-order dimensions with mixing sources](attained-profiles/) | [PDF](attained-profiles/paper.pdf) · [TeX](attained-profiles/paper.tex) · [Lean](../formal/ExactProfiles.lean) |

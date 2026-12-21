@@ -122,6 +122,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [272](../papers/lattice-stationarity/) | [`LatticeStationarity`](LatticeStationarity.lean) | [13 modules](LatticeStationarity/) | — | — |
 | [273](../papers/irregular-pins/) | [`IrregularPins`](IrregularPins.lean) | [54 modules](IrregularPins/) | [PairedEntropy](PairedEntropy.lean) | — |
 | [276](../papers/spectral-sampling/) | [`SpectralSampling`](SpectralSampling.lean) | [31 modules](SpectralSampling/) | — | — |
+| [277](../papers/planar-pins/) | [`PlanarPins`](PlanarPins.lean) | [51 modules](PlanarPins/) | [IrregularPins](IrregularPins.lean) | — |
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
 | [282](../papers/plane-gap/) | [`PlaneGap`](PlaneGap.lean) | [34 modules](PlaneGap/) | — | — |
 | [284](../papers/attained-profiles/) | [`ExactProfiles`](ExactProfiles.lean) | [12 modules](ExactProfiles/) | — | — |
