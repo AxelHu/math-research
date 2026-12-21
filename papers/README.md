@@ -169,6 +169,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 264 | [One carry record for a whole fibre of circle multiplication](fibre-entropy/) | [PDF](fibre-entropy/paper.pdf) · [TeX](fibre-entropy/paper.tex) · [Lean](../formal/FibreEntropy.lean) |
 | 268 | [Sparse Fourier returns and block entropy for two and three](sparse-returns/) | [PDF](sparse-returns/paper.pdf) · [TeX](sparse-returns/paper.tex) · [Lean](../formal/SparseReturns.lean) |
 | 276 | [Sharp block entropy bounds from eigenfunction approximation](spectral-sampling/) | [PDF](spectral-sampling/paper.pdf) · [TeX](spectral-sampling/paper.tex) · [Lean](../formal/SpectralSampling.lean) |
+| 280 | [Information and resampling given the entire exterior](outer-entropy/) | [PDF](outer-entropy/paper.pdf) · [TeX](outer-entropy/paper.tex) · [Lean](../formal/OuterEntropy.lean) |
 | 286 | [Vertical prediction from joint eigenfunctions of doubling and tripling](vertical-prediction/) | [PDF](vertical-prediction/paper.pdf) · [TeX](vertical-prediction/paper.tex) · [Lean](../formal/VerticalPrediction.lean) |
 | 302 | [Gaussian limits and sharp Fourier cutoffs for semigroup sums](semigroup-limits/) | [PDF](semigroup-limits/paper.pdf) · [TeX](semigroup-limits/paper.tex) · [Lean](../formal/SemigroupLimits.lean) |
 | 304 | [Sharp logarithmic Fourier envelopes and semigroup limit laws](fourier-envelopes/) | [PDF](fourier-envelopes/paper.pdf) · [TeX](fourier-envelopes/paper.tex) · [Lean](../formal/FourierEnvelopes.lean) |

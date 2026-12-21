@@ -1,0 +1,1014 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Information and resampling given the entire exterior},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\II}{\mathcal I}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\title{\vspace{-9mm}Information and resampling\\given the entire exterior}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, writing and partial Lean formalization.}}
+\date{December 2026 \qquad\textnormal{Preprint \#280}}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+For a stationary field on $\Z^d$ with a countable alphabet, hide a cube
+and reveal every symbol outside it. The conditional information of the
+actual word, per site, converges almost surely, uniformly over cubes
+whose displacement is bounded by a constant times their side length.
+We allow an infinite limit and prove convergence of the maximal error
+in mean when the limiting information is integrable. We also
+characterize single-site finite energy by exponential bounds for
+tests under independent resampling. After restricting the law to
+one event of arbitrarily high probability, these bounds hold
+conditionally on the entire exterior, simultaneously for all sizes,
+positions in the stated range, markings and tests. The exponent is
+uniform in the lattice spacing. The event generally depends on it.
+\end{abstract}
+
+\section{Two questions about a hidden block}\label{sec:main}
+
+Let $T$ be a probability preserving $\Z^d$-action, $d\ge1$, and let
+$X_i=X_0\circ T^i$ take values in a finite or countably infinite
+alphabet $\A$. Write $\Y$ for a translation-stable $\sigma$-field,
+countably generated modulo null sets. It may reveal a whole companion
+process. We work on the completion of $\Y\vee\sigma(X_i:i\in\Z^d)$.
+All information fields below are completed. Write $\II$ for the
+invariant field and use natural logarithms. For a finite set $F$ put
+\[
+ \OO_F=\Y\vee\sigma(X_j:j\notin F),\qquad
+ J_F=-\log p(X_F\mid\OO_F)(X_F).
+\]
+Here $p(Z\mid\mathcal B)$ denotes the conditional probability table of
+a discrete random variable $Z$. Its entry at the actual value is
+positive almost surely. We use compatible versions outside null sets.
+There are only countably many finite site sets and finite words.
+
+\subsection{Conditional information}
+Let $P$ consist of zero and the lexicographically positive sites, and
+put $B_n=[-n,n]^d\cap\Z^d$. Define
+\begin{equation}\label{eq:R}
+ \RR=\bigcap_{k\ge1}\OO_{P\cap B_k},\qquad
+ L=-\log p(X_0\mid\RR)(X_0),\qquad b=\E(L\mid\II).
+\end{equation}
+The join with the past and $\Y$ is taken \emph{inside} the
+intersection in this definition. We use no interchange rule for
+these operations. For $C\ge1$ write
+\[
+ \QQ_n(C)=\{x+\{0,\ldots,n-1\}^d:x\in\Z^d,\
+                    x+\{0,\ldots,n-1\}^d\subseteq B_{\lceil Cn\rceil}\}.
+\]
+
+\begin{thm}\label{thm:info}
+Almost surely, for every finite $C\ge1$,
+\[
+ \min_{Q\in\QQ_n(C)}\frac{J_Q}{n^d}\ \longrightarrow\ b,\qquad
+ \max_{Q\in\QQ_n(C)}\frac{J_Q}{n^d}\ \longrightarrow\ b .
+\]
+The limits may be infinite. If $\E L<\infty$, then for each such $C$
+\begin{equation}\label{eq:mean}
+ \E\max_{Q\in\QQ_n(C)}
+      \left|\frac{J_Q}{n^d}-b\right|\longrightarrow0 .
+\end{equation}
+\end{thm}
+
+This includes choices of $Q$ made after seeing the path. There are
+no assumptions of positivity, mixing or ergodicity. For a nonergodic
+law the limit can be random, as in a mixture of two Bernoulli fields
+with different entropies. The exterior identifies the component
+almost surely in that example.
+
+Tempelman \cite[pp.~355--358, Theorem~5.2(iii)(b)]{T} proved an
+$L^1$ limit for the conditional information per site given the
+environment along F{\o}lner sequences, under his finiteness hypotheses.
+In the finite-alphabet lattice case with no companion, his decreasing
+field for a fixed lexicographic order gives \eqref{eq:R}.
+Theorem~\ref{thm:info} concerns simultaneous pointwise convergence
+on moving cubes and, in \eqref{eq:mean}, a maximum inside the
+expectation. For single-site erasures see Verd\'u and Weissman
+\cite{VW}. For a fixed erased region and the mean volume limit in the
+Gibbs setting see van Enter and Verbitskiy \cite[Theorems~5 and~6]{EV}.
+
+\subsection{Exterior-dependent tests}
+Suppose $|\A|\ge2$. We say the field has \emph{finite energy}
+relative to $\Y$ if almost surely
+\begin{equation}\label{eq:FE}
+ p_0^*(a)>0\quad(a\in\A),\qquad
+ p_i^*(a)=\PP(X_i=a\mid\OO_{\{i\}}).
+\end{equation}
+We require no uniform lower bound. For the distinction in binary
+percolation see H\"aggstr\"om and Mester \cite[p.~43]{HM}.
+
+Fix a probability $q$ positive at every letter, $0<r<1$ and
+$0<\rho\le1$. In a nonempty finite set $F$ mark $M\subseteq F$ with
+$|M|\ge\rho|F|$. A test is a table $E\subseteq\A^F$ satisfying
+\begin{equation}\label{eq:test}
+ q^S\{u\in\A^S:(u,v)\in E\}\le r^{|S|}
+ \quad(S\subseteq M,\ v\in\A^{F\setminus S}).
+\end{equation}
+Here and below tuples on disjoint sets are assembled in their
+specified positions. Both $M$ and the table may be chosen measurably
+from $\OO_F$ and remain fixed under resampling. We also write $E$ for
+the event that $X_F$ passes the test. All assignments in
+\eqref{eq:test} are allowed, including those of probability zero.
+Bounds for every table hold on a common set of full exterior measure.
+Indeed for each $M$ it suffices to check the countably many finite
+subtables satisfying \eqref{eq:test}, then exhaust each table from
+below. We use this observation also for other exterior fields.
+
+\begin{thm}\label{thm:tests}
+Fix a full-support $q$. Finite energy is equivalent to the following
+property. For every $C\ge1$, $0<\eps<1$, $r$ and $\rho$ as above,
+there is $c>0$ such that for each integer $h\ge1$ there is a path
+event $G_h$ of probability greater than $1-\eps$ satisfying
+\begin{equation}\label{eq:normalized}
+ \PP(E\mid G_h,\OO_F)\le \exp(-c|F|)
+ \quad\text{for all } F=hQ,\quad Q\in\QQ_n(C),\quad n\ge1
+\end{equation}
+and all tests. The left side is
+$\PP(E\cap G_h\mid\OO_F)/\PP(G_h\mid\OO_F)$ on the fibres with
+positive denominator. The equivalence also holds with just $h=1$.
+For a finite alphabet one may test necessity with uniform $q$ and
+$r=1-1/|\A|$ alone.
+\end{thm}
+
+The restriction can be chosen before the size, the position and the
+test. It may use the entire path. In the rescaled lattice the allowed
+positions are the same at every spacing $h$. The proof first bounds
+$\PP(E\cap H_h\mid\OO_F)$ for one event $H_h$ and then constructs a
+possibly different event $G_h$ for \eqref{eq:normalized}. This question
+arose from the finite-word resampling estimate in \cite[\S3]{cuts}.
+Here the exterior includes the full infinite complement, and we allow
+the retained event to use coordinates outside the word.
+Section~\ref{sec:limits} gives examples delimiting the quantifiers.
+
+\section{Moving averages and decreasing information fields}\label{sec:tools}
+
+We record two elementary estimates used in both proofs.
+
+\begin{lem}\label{lem:max}
+For $f\in L^1$ and $t>0$,
+\begin{equation}\label{eq:max}
+ \PP\left\{\sup_{n\ge1,\ Q\in\QQ_n(C)}
+ \frac1{|Q|}\sum_{i\in Q}|f|\circ T^i>t\right\}
+       \le D_{d,C}\frac{\E|f|}{t}.
+\end{equation}
+The averages of $f$ converge to $\E(f\mid\II)$ almost surely,
+uniformly over $Q\in\QQ_n(C)$ as $n\to\infty$.
+\end{lem}
+\begin{proof}
+First take centred cubes $B_j$, $0\le j\le R$. For each centre in
+$B_N$ where one of the averages of a nonnegative array exceeds $t$,
+choose a witnessing cube. Select disjoint cubes greedily in order of
+decreasing radius. Every discarded centre is covered by a selected
+cube with its radius tripled. Hence the number of centres is at most
+$3^d/t$ times the array sum on $B_{N+R}$. Apply this to
+$(|f|\circ T^i)_i$, integrate, divide by $|B_N|$ and send $N$ and
+then $R$ to infinity. Each moving average of $|f|$ is bounded by
+$(2C+3)^d$ times the corresponding centred average, proving
+\eqref{eq:max}.
+
+For bounded $g$ and fixed $v\in\Z^d$, the averages of
+$g-g\circ T^v$ tend uniformly to zero. The number of sites lost under
+translation of a cube is at most $\sum_j |v_j|n^{d-1}$. The closed
+linear span in $L^1$ of these differences is the kernel of
+$\E(\,\cdot\,\mid\II)$, since its annihilator in $L^\infty$ consists
+exactly of the invariant functions. Approximate $f-\E(f\mid\II)$
+by finite sums of differences and apply \eqref{eq:max} to the
+errors. For each fixed positive threshold the probability of a
+larger limiting error is zero.
+\end{proof}
+
+\begin{lem}[Last crossing]\label{lem:cross}
+Let $\HH_k$ decrease, $B'_k\in\HH_k$, and let $\mu,\nu$ be finite
+measures. If $\mu(A\cap D)\le a\nu(D)$ whenever
+$D\in\HH_k$ and $D\subseteq B'_k$, with $a\ge0$ and $A$ measurable,
+then
+\[
+ \mu\left(A\cap\bigcup_k B'_k\right)\le a\nu(\Omega).
+\]
+\end{lem}
+\begin{proof}
+For $0\le k\le N$, the disjoint pieces
+$B'_k\setminus\bigcup_{k<j\le N}B'_j$ belong to $\HH_k$ and cover
+the union up to $N$. Sum the inequalities and pass to the limit.
+\end{proof}
+
+In particular, for $Z\ge0$ integrable,
+\begin{equation}\label{eq:reverse}
+ \PP\{\sup_k\E(Z\mid\HH_k)>u\}\le \E Z/u \qquad (u>0)
+\end{equation}
+by taking $\nu=Z\,d\PP$, $\mu=\PP$, $A=\Omega$ and the indicated
+crossings. We shall also use a relative version for small posterior
+probabilities.
+
+\section{Information on all moving cubes}\label{sec:info}
+
+\subsection{Aligned cubes}
+Let $m$ be a fixed positive odd integer. Take a random vector $z$
+of independent Haar dyadic integers and, independently, a uniform
+$\alpha\in(\Z/m\Z)^d$, both independent of the process. Equivalently
+the residues of $z$ modulo $2^k$ are uniform and consistent as $k$
+varies. At level $k\ge0$ use cubes of side $m2^k$ whose lower
+corners $u$ satisfy
+\[
+        u\equiv z \pmod{2^k},\qquad u\equiv\alpha\pmod m .
+\]
+The Chinese remainder theorem gives a nested grid. With $T^v$ on the
+field use the translation $(z,\alpha)\mapsto(z-v,\alpha-v)$.
+The product law is invariant. For each $i$, the level $k$ cube
+$D_k(i)$ through $i$ eventually contains $i+B_R$ for every $R$,
+almost surely. The probability of failure at level $k$ is at most
+$2dR/(m2^k)$, so this follows simultaneously for all $i,R$.
+
+Fix such a grid. The fields and probability rows
+\[
+ \HH_{i,k}=\OO_{D_k(i)\cap(i+P)},\qquad
+ p_{i,k}(a)=\PP(X_i=a\mid\HH_{i,k})
+\]
+give the successive histories and predictions in a lexicographic
+reading of each cube after revealing its exterior. In particular,
+for any grid cube $D$ of level $k$,
+\begin{equation}\label{eq:chain}
+ J_D=\sum_{i\in D} L_{i,k},\qquad
+ L_{i,k}=-\log p_{i,k}(X_i).
+\end{equation}
+For fixed $i$ these histories decrease to the translate $\RR_i$ of
+$\RR$, by cofinality of the finite hidden sets. Reverse martingale
+convergence gives $L_{i,k}\to L_i=L\circ T^i$ almost surely.
+The random fields just constructed are stationary on the product
+space. Conditional rows may be chosen first for each deterministic
+finite hidden set, so all applications after fixing a grid involve
+only countably many versions.
+
+Put $\pi_i(a)=\PP(X_i=a\mid\RR_i)$. For a fixed letter $a$ take in
+Lemma~\ref{lem:cross}
+\[
+ B'_k=\{p_{i,k}(a)<e^{-t}\pi_i(a)\},\qquad
+ A=\{X_i=a\},\qquad \nu=\pi_i(a)\,d\PP,\quad \mu=\PP .
+\]
+The local inequality holds with factor $e^{-t}$ since $\pi_i(a)$
+is measurable at every level. Summing over the letters gives
+\begin{equation}\label{eq:envelope}
+ Z_i=\sup_{k\ge0}(L_{i,k}-L_i)_+,\qquad
+                  \PP(Z_i>t)\le e^{-t}\qquad(t>0).
+\end{equation}
+This bound survives averaging over the grid and is independent of
+the size of the alphabet.
+
+On the invariant set $\{b\le R\}$ the variable
+$\ind_{\{b\le R\}} L$ is integrable, with expectation at most $R$.
+The stationary errors
+\[
+ U_s(i)=\ind_{\{b\le R\}}\sup_{k\ge s}|L_{i,k}-L_i|
+\]
+decrease to zero and are bounded by
+$\ind_{\{b\le R\}} L_i+Z_i$. For $k\ge s$ the mean error on any
+grid cube in $\QQ_{m2^k}(C)$ is bounded on this invariant set by the
+mean of $U_s$ there. Lemma~\ref{lem:max} on the product space bounds
+the limiting supremum by the conditional expectation of $U_s(0)$
+on the \emph{joint} invariant field. This tends to zero as $s$ tends
+to infinity. Apply the same lemma on the original space to
+$\ind_{\{b\le R\}} L$. By \eqref{eq:chain} we obtain uniform
+convergence to $b$ on $\{b\le R\}$.
+
+For the lower bound on $\{b=\infty\}$ replace $L_{i,k},L_i$ by
+$L_{i,k}\wedge R,L_i\wedge R$. The errors now have a bounded
+envelope on the whole space. The limiting lower bound is
+$\E(L\wedge R\mid\II)$, which increases to $b$. Taking integer
+$R,C$ gives the asserted extended limit on aligned cubes. This
+argument did not require ergodicity of either action.
+
+\subsection{Bracketing arbitrary positions}
+For finite $F\subseteq G$, revealing $G\setminus F$ first gives
+the exact monotonicity
+\begin{equation}\label{eq:mon}
+ J_G=J_F-\log p(X_{G\setminus F}\mid\OO_G)(X_{G\setminus F})
+            \ge J_F .
+\end{equation}
+It holds simultaneously for all such pairs. In the grid argument
+we may use the same $z$ for all odd $m$ and take all $\alpha$
+simultaneously, since each residue vector has positive probability.
+Thus for fixed $m$, convergence applies to \emph{all} cubes of side
+$m2^k$ in the stated range whose corners are congruent to $z$
+modulo $2^k$.
+
+Fix an integer $M\ge4$. For $n\ge M$ choose $s=2^k$ with
+$Ms\le n<2Ms$, and set
+\[
+       t=\lfloor n/(2s)\rfloor,\qquad a=2t-1,\qquad b'=2t+3 .
+\]
+Then $a,b'$ are positive and odd, and
+\[
+  n-3s\le as\le n-s,\qquad n+s\le b's\le n+3s .
+\]
+Round the lower corner of $Q$ up coordinatewise to the residue $z$
+modulo $s$ for an inner cube $D_-$ of side $as$. Round it down for
+an outer cube $D_+$ of side $b's$. The inequalities give
+\[
+ D_-\subseteq Q\subseteq D_+,\qquad
+ (1-3/M)^d\le |D_-|/n^d\le |D_+|/n^d\le (1+3/M)^d .
+\]
+For fixed $M$ the odd factors lie in a finite set and the new
+relative displacements are bounded. Apply \eqref{eq:mon}, let
+$n\to\infty$, then $M\to\infty$. The resulting assertion involves
+only the field, so Fubini removes the grid.
+
+Suppose $\E L<\infty$. Fix $M=4$ and use only the outer cubes.
+On the space of the field and $z$ put
+\[
+ V_i=L_i+\sum_{m,\alpha} Z_i^{m,\alpha},
+\]
+where the finite sum uses the possible odd factors, all their
+residues and the envelopes \eqref{eq:envelope} for those grids.
+This is integrable and stationary, since translation permutes the
+residues. By \eqref{eq:chain} and \eqref{eq:mon},
+$\max_{Q\in\QQ_n(C)}J_Q/n^d$ for $n\ge4$ is bounded by a constant
+times a centred average of $V_i$ on $B_{\lceil(C+3)n\rceil}$.
+Such averages are uniformly integrable, by truncating $V_i$ at a
+common height and using stationarity for the remainder. The same
+holds for the maximal absolute error since $\E b<\infty$.
+This proves \eqref{eq:mean} and Theorem~\ref{thm:info}.
+
+\subsection{Other windows}
+\begin{cor}\label{cor:shapes}
+Theorem~\ref{thm:info} holds with $J_Q/|Q|$ for families of at most
+polynomially many windows at each scale $n$, contained in
+$B_{\lceil Cn\rceil}$, with $|Q|\ge\beta n^d$ for a fixed $\beta>0$,
+provided
+\[
+ \lim_{\eta\downarrow0}\limsup_{n\to\infty}\sup_Q
+ \frac{|\{i\in Q:\dist_\infty(i,Q^c)\le\eta n\}|}{|Q|}=0 .
+\]
+This includes moving rectangles of bounded aspect ratio with longest
+side $n$.
+\end{cor}
+\begin{proof}
+The moving average lemma extends to these sets. The volume bound
+gives maximal domination and the boundary hypothesis controls each
+fixed translation in the proof by differences. For fixed $\eta$ use
+the complete dyadic cubes $D_1,\ldots,D_j$ in $Q$ of common side
+in $[\eta n/2,\eta n]$ from a deterministic grid. Their number is
+bounded in terms of $C,d,\eta$, and missed sites lie in the displayed
+boundary.
+
+For a discrete observation with true probabilities $p_x$ and any
+forecast $q_x$ known at the time of prediction, the conditional
+expectation of $q_X/p_X$ is $\sum_{x:p_x>0}q_x\le1$. Read the
+$D_l$ successively, then the remaining sites. The prediction based
+on the reading history is known given $\OO_{D_l}$. Comparing it
+to the full exterior row by this inequality gives
+\[
+ \PP\{J_Q<\textstyle\sum_l J_{D_l}-jt\}\le je^{-t}.
+\]
+In the other direction $\RR_i\subseteq\OO_{Q\cap(i+P)}$ for
+$i\in Q$. Hence the limiting rows in lexicographic order give a
+forecast of the whole word conditional on $\OO_Q$. Fill in any
+null prefixes with arbitrary probability rows. Comparing this
+forecast to the true word probability gives
+\[
+ \PP\{J_Q>\textstyle\sum_{i\in Q} L_i+t\}\le e^{-t}.
+\]
+Take $t=\sqrt n$ and sum over windows and scales. The cube theorem
+for the lower bound and the moving averages of
+$\ind_{\{b\le R\}}L$ for the upper bound give the result by
+Borel--Cantelli, first for fixed $\eta$ and then along
+$\eta\downarrow0$. For an infinite limit the lower bound suffices.
+For convergence in mean use \eqref{eq:mon} with the enclosing
+centred cube and the volume bound.
+\end{proof}
+
+\subsection{Guessing a word on a sublattice}
+For fixed $h$ apply Theorem~\ref{thm:info} to $(X_{hi})_i$ with
+the $h\Z^d$-action and the enlarged companion
+$\Y\vee\sigma(X_j:j\notin h\Z^d)$. The exterior of $Q$ in this
+description is exactly $\OO_{hQ}$. Write $b_h$ for the limit.
+
+\begin{prop}\label{prop:guess}
+If the sublattice action is ergodic, $b_h$ is the supremum of rates
+$\gamma\ge0$ for which, for each fixed $C\ge1$ and $0<\eps<1$,
+there exist a path event $H$ with $\PP(H)>1-\eps$ and $N$ such that
+\[
+ \sup_{w\in\A^{hQ}}\PP(X_{hQ}=w,\ H\mid\OO_{hQ})
+          \le e^{-\gamma|Q|}
+       \qquad(Q\in\QQ_n(C),\ n\ge N).
+\]
+To conclude $\gamma\le b_h$ it suffices to assume positive mass of
+$H$ and the bound along a deterministic sequence $Q_n\in\QQ_n(C)$
+with $n\to\infty$. Without ergodicity, if
+$H(X_0\mid\mathcal P_{\ell_0})<\infty$ for some $\ell_0$, where
+$\mathcal P_\ell=\Y\vee\sigma(X_j:0<\|j\|_\infty\le\ell)$, then
+\begin{equation}\label{eq:erase}
+             \lim_{h\to\infty}\E b_h=H(X_0\mid\OO_{\{0\}}).
+\end{equation}
+The finiteness assumption holds in particular for finite alphabets.
+\end{prop}
+\begin{proof}
+For $\gamma<b_h$ take the event that the information lower bound
+holds on every cube from scale $N$ on, with $N$ large. The rate
+zero is automatic. Conversely the exterior and the word determine
+membership in $H$. On $H$ the restricted table entry at the
+actual word therefore equals its full posterior probability. Apply
+the pointwise theorem to obtain $\gamma\le b_h$.
+
+The limiting history at spacing $h$ lies between
+$\mathcal P_{h-1}$ and $\OO_{\{0\}}$. Thus
+\[
+ H(X_0\mid\OO_{\{0\}})\le\E b_h\le H(X_0\mid\mathcal P_{h-1}).
+\]
+For a finite alphabet the upper bound decreases to the lower one
+by martingale convergence. For a countable alphabet merge all but a
+growing finite set of letters into a single letter, obtaining $X_0'$.
+For $\ell\ge\ell_0$ the entropy lost in this operation is bounded
+by $H(X_0\mid X_0',\mathcal P_{\ell_0})$, which decreases to zero by
+the chain rule and monotone convergence of the entropies of the
+refining finite partitions.
+\end{proof}
+
+\begin{rem}\label{rem:copies}
+Finite single-site erasure entropy alone does not suffice for
+\eqref{eq:erase}. On $\Z$ take independent pairs $(D_i,V_i)$ with
+i.i.d.\ law, independent entries, $D_i$ positive integer valued
+with full support and $V_i$ countably valued with infinite entropy.
+At $i$ record this pair and the list of $(k,V_{i-k})$ for $k\ge1$
+such that $D_{i-k}=k$. The expected list length is one, hence
+the alphabet is countable up to a null set. The whole exterior of
+zero recovers its incoming list from the past and its pair from the
+unique list at $k>0$ containing an entry with first component $k$.
+The erasure entropy is zero. Yet the limiting history at spacing
+$h$ is contained in $\OO_{\{0,h\}}$. On $\{D_0=h\}$, even given
+all input variables other than $V_0$, the records outside
+$\{0,h\}$ give no information on $V_0$. Since $V_0$ is part of
+$X_0$, this forces $H(X_0\mid\OO_{\{0,h\}})=\infty$ and
+$\E b_h=\infty$ for every $h$.
+\end{rem}
+
+\section{Resampling before normalization}\label{sec:raw}
+
+\begin{prop}\label{prop:raw}
+Under \eqref{eq:FE}, for the parameters of Theorem~\ref{thm:tests}
+there exist $c_0>0$ and, for each $h\ge1$, a path event $H_h$ of
+probability greater than $1-\eps$ such that
+\begin{equation}\label{eq:raw}
+       \PP(E\cap H_h\mid\OO_F)\le e^{-c_0|F|}
+\end{equation}
+simultaneously for all the windows and tests there.
+\end{prop}
+
+\begin{proof}
+Write $D=D_{d,C}$ for the constant in \eqref{eq:max}. We work on
+the candidate lattice with sites $i\in\Z^d$ corresponding to
+physical sites $hi$. Set $\tau=\eps\rho/(64D)$.
+
+\paragraph{A finite set of letters.}
+Choose a finite $T_0\subseteq\A$ with $q(T_0)>r$ and
+$\PP(X_0\notin T_0)<\tau/3$. Put
+\[
+         q_0=q(\,\cdot\,\mid T_0),\qquad r_0=r/q(T_0)<1 .
+\]
+A section on any $S\subseteq M$ has $q_0^S$-probability at most
+$r_0^{|S|}$ by \eqref{eq:test}. At every physical site $j$ reveal
+$B'_j=*$ if $X_j\in T_0$ and $B'_j=X_j$ otherwise, with a fresh
+symbol $*$. Let $\widetilde X_j=X_j$ on $\{B'_j=*\}$ and use a
+fixed letter of $T_0$ elsewhere. Enlarge the companion to
+$\widetilde{\Y}=\Y\vee\sigma(B'_j:j\in\Z^d)$ and write
+$\widetilde{\OO}_A$ for the new exterior. We have
+\[
+ \widetilde{\OO}_A=\OO_A\vee\sigma(B'_j:j\in A).
+\]
+On $\{B'_j=*\}$ the full one-site posterior $\widetilde p_j^*$ of
+$\widetilde X_j$ is $p_j^*$ restricted to $T_0$ and divided by
+$p_j^*(T_0)$. All its entries there are positive. This reduction
+allows the actual letters outside $T_0$ to remain fixed while a
+test is evaluated. At the end we condition back down to $\OO_F$.
+
+For a radius $\ell$ let $v_j$ be the posterior of
+$\widetilde X_j$ given $\widetilde{\Y}$ and the punctured
+$\ell$-neighbourhood in the new field. Set
+$Z'_j=\|\widetilde p_j^*-v_j\|_1$. Then $\E Z'_0\to0$ as
+$\ell\to\infty$. Choose $0<\delta<1/4$ so that the probability
+of $B'_0=*$ and $\widetilde p_0^*\not\ge4\delta q_0$ is below
+$\tau/3$. Inequalities between rows are coordinatewise. A site
+is good if $B'_j=*$ and $v_j\ge2\delta q_0$. For all sufficiently
+large $\ell$ the probability of a bad site is below $\tau$.
+Define
+\[
+ \kappa=-\log(1-\delta+\delta r_0)>0,\qquad
+ b'_j=\frac{v_j+\lambda q_0}{1+\lambda},\qquad
+ K_0=\frac{1+\lambda}{\lambda\min_{a\in T_0}q_0(a)}.
+\]
+Choose $0<\lambda\le1$, then $u>0$, then $\ell$ so that also
+\begin{equation}\label{eq:choose}
+   \lambda+K_0(u+\E Z'_0/u)<\kappa\tau .
+\end{equation}
+This order works since $K_0$ is fixed once $\lambda$ is chosen.
+
+\paragraph{Simultaneous predictions.}
+For each $h$ use the integer
+$p=\lfloor2\ell/h\rfloor+1\le2\ell+1$.
+Split candidate sites into classes modulo $p$ in every coordinate.
+The physical spacing within a class is $hp>2\ell$. In each class
+$i=pj+s$ use an independent Haar dyadic offset $z_s$ on the
+$j$-lattice. Under a candidate translation by $w$ write
+$s+w=s'+p\,a(s,w)$ using the canonical residues. The offsets
+transform by $z'_s=z_{s'}-a(s,w)$, with physical translation $hw$.
+The permutation and the carries preserve product Haar measure and
+compose according to the translation law. Thus the decorated
+candidate lattice is stationary.
+
+Write $D_k(i)$ for the block in this class at level $k$ through
+$i$, viewed as a set of candidate indices. The true row $w_{i,k}$
+for $\widetilde X_{hi}$ in a lexicographic reading of $hD_k(i)$
+is conditional on
+\[
+      \HH_{i,k}=\widetilde{\OO}_{h(D_k(i)\cap(i+P))}.
+\]
+This field contains the local information defining $v_{hi}$ and
+is contained in $\widetilde{\OO}_{\{hi\}}$. It decreases with $k$.
+Consequently
+\[
+    \|w_{i,k}-v_{hi}\|_1\le \E(Z'_{hi}\mid\HH_{i,k}).
+\]
+For fixed grids let $A_i$ be the event that the supremum of the
+right side over $k$ exceeds $u$. By \eqref{eq:reverse},
+$\PP(A_i)\le\E Z'_0/u$. On the joint space set
+\[
+                     f_i=\lambda+K_0(u+\ind_{A_i}).
+\]
+Since $b'_{hi}\ge1/K_0$ entrywise and $v_{hi}\le(1+\lambda)b'_{hi}$,
+the coordinate error bound $u$ off $A_i$ and the trivial bound one
+on $A_i$ give, simultaneously for all $a\in T_0,k\ge0$,
+\begin{equation}\label{eq:ratio}
+         w_{i,k}(a)\le b'_{hi}(a)e^{f_i}.
+\end{equation}
+The row $b'_{hi}$ dominates $\delta q_0$ at each good site.
+The error $f_i$ need not be measurable with respect to the history.
+
+The two stationary fields of bad-site indicators and $f_i$ have
+means below $\tau$ and $\kappa\tau$, respectively. Apply
+\eqref{eq:max} to both on the joint space. With probability greater
+than $1-\eps/2$ every candidate cube $Q$ in the theorem satisfies
+\begin{equation}\label{eq:good}
+ \#\{i\in Q:hi\text{ is bad}\}\le\rho|Q|/8,\qquad
+                     \sum_{i\in Q}f_i\le\kappa\rho|Q|/8 .
+\end{equation}
+For each $h$ fix by Fubini a choice of grids giving a path event
+$H'_h$ of probability greater than $1-\eps/2$ with these bounds.
+All the countably many row identities may be imposed at this step.
+
+\paragraph{Choosing a block.}
+Fix $0<a<1$ with $2da\le\rho/8$. If $n\ge2p/a$, put
+$m=\lfloor n/p\rfloor$ and use a common level with
+$am/2\le2^k\le am$. In each class the sides of the candidate
+rectangle in class coordinates are $m$ or $m+1$. Complete grid
+blocks miss at most a fraction $2da$ by counting the two boundary
+strips per direction. The total number of blocks is at most
+$M_0=(2\ell+1)^d(4/a)^d$. Put $F=hQ$. For a block $D'$ write
+$N_{D'}$ for the number of its sites $i$ with $hi$ good and marked.
+On $H'_h$ at least $3\rho|Q|/4$ good marked sites remain in the
+complete blocks. By \eqref{eq:good} at least one such block satisfies
+\begin{equation}\label{eq:score}
+  \kappa N_{D'}-\sum_{i\in D'}f_i\ge \kappa\rho |Q|/(2M_0)=:R_Q .
+\end{equation}
+
+Condition on $\widetilde{\OO}_{hD'}$. The test, its marks, all the
+good-site decisions in $D'$ and the rows $b'_{hi}$ there are fixed.
+Use their product as a reference law for $\widetilde X_{hD'}$,
+recovering the actual letters with the revealed $B'_j$. At each
+good marked position draw independently from $q_0$ with probability
+$\delta$ and from the residual row otherwise. At selected sites
+$i\in S$ we have $B'_{hi}=*$, so the reference letters there are
+used unchanged. Given $S$ and all other draws, the hit probability
+is at most $r_0^{|S|}$. Hence the reference hit probability is at most
+$e^{-\kappa N_{D'}}$.
+
+By the chain rule the likelihood ratio of the true block law to
+this reference law at the actual word is at most
+$\exp(\sum_{i\in D'} f_i)$. On \eqref{eq:score} it is at most
+$\exp(\kappa N_{D'}-R_Q)$. The latter threshold is known on the
+exterior. Integrating over successful words satisfying this ratio
+bound gives conditional probability at most $e^{-R_Q}$ for success
+with \eqref{eq:score}. This uses the pathwise bound only where the
+score is attained. Condition down to $\OO_F$ and sum over the at
+most $M_0$ blocks. We have proved
+\[
+       \PP(E\cap H'_h\mid\OO_F)\le M_0 e^{-R_Q}.
+\]
+This yields a uniform exponential rate from a size $n_0$ independent
+of $h$, taking $n_0\ge2(2\ell+1)/a$.
+
+\paragraph{Small windows.}
+The union of candidate sites for $n<n_0$ has bounded size
+independent of $h$. By \eqref{eq:FE}, stationarity and a union bound
+we may require $p_{hi}^*\ge\delta' q_0$ at all these sites with
+additional loss below $\eps/2$, for a common $\delta'>0$. Here
+$q_0$ is extended by zero to $\A$. Call the resulting event $H_h$.
+For any one marked position, condition on its full original exterior.
+The test section has $q_0$-probability at most $r_0$. On the event
+that the row dominates $\delta' q_0$ the success probability is at
+most $1-\delta'(1-r_0)$, and elsewhere $H_h$ is impossible. A
+marked site can be chosen from $\OO_F$, so conditioning down gives
+the same bound on $\PP(E\cap H_h\mid\OO_F)$. Reducing the common
+rate over the bounded sizes proves \eqref{eq:raw}.
+\end{proof}
+
+\section{Normalization for incomparable windows}\label{sec:norm}
+
+A lower bound on the retained mass is needed simultaneously for
+many different observations. The next lemma concerns arbitrary
+sub-$\sigma$-fields.
+
+\begin{lem}[Simultaneous restriction]\label{lem:prune}
+Let $A$ be an event and let $\DD_j$ be a countable family of
+sub-$\sigma$-fields on a probability space. For summable $t_j\ge0$
+there exists $G_0\subseteq A$ with
+\[
+ \PP(G_0)\ge\PP(A)-\sum_jt_j,\qquad
+ \PP(G_0\mid\DD_j)\in\{0\}\cup[t_j,1]\quad\text{a.s. for every }j .
+\]
+One may take $G_0$ measurable in the field generated by $A$ and
+the $\DD_j$.
+\end{lem}
+\begin{proof}
+For $B=(B_j)$ with $B_j\in\DD_j$ define
+\[
+  K(B)=A\setminus\bigcup_j B_j,\qquad
+  \Phi(B)=\PP(K(B))+\sum_jt_j\PP(B_j).
+\]
+Start with all $B_j$ empty and enlarge coordinates monotonically.
+At step $n\ge1$ choose an enlargement whose value is within $1/n$
+of the supremum over all enlargements of the current family, keeping
+the current family if that gives a higher value. The values do not
+decrease. At the coordinatewise union $B$ the value is the limit,
+by continuity of measure and summability. Every enlargement of $B$
+was available at each step, so none has greater value. In particular
+$\Phi(B)\ge\PP(A)$, giving the mass bound for $G_0=K(B)$.
+
+Enlarging just $B_j$ by $D\in\DD_j$ gives
+$\PP(G_0\cap D)\ge t_j\PP(D\setminus B_j)$.
+Thus the conditional probability is at least $t_j$ off $B_j$.
+On $B_j$ it is zero since $G_0$ is disjoint from $B_j$.
+\end{proof}
+
+\begin{lem}[A finite collection of words]\label{lem:words}
+Under \eqref{eq:FE}, for every nonempty finite $T_1\subseteq\A$,
+integer $m\ge1$ and $\eta>0$ there is $\xi>0$ such that for
+\emph{every} set $K$ of at most $m$ sites,
+\[
+ \PP\left\{\min_{w\in T_1^K}
+        \PP(X_K=w\mid\OO_K)<\xi\right\}<\eta .
+\]
+The exceptional event may depend on $K$.
+\end{lem}
+\begin{proof}
+Let $z_i=\min_{a\in T_1}p_i^*(a)>0$. A row conditional on a field
+$\HH\subseteq\OO_{\{i\}}$ is bounded below on $T_1$ by
+$\E(z_i\mid\HH)$. The probability that its minimum falls below
+$b'/2$ is at most $2\PP(z_0<b')$, since on that event
+$\PP(z_i<b'\mid\HH)>1/2$.
+
+Read $K$ in any fixed order given its exterior. Start with
+$\xi_0=1$. Where every prefix of length $j-1$ over $T_1$ has
+conditional probability at least $\xi_{j-1}$, the existence of a
+prefix with a next row below $b_j/2$ forces conditional probability
+at least $\xi_{j-1}$ of encountering such a row. Thus the exterior
+probability of this failure is at most
+$2\PP(z_0<b_j)/\xi_{j-1}$. Choose $b_j\in(0,1)$ making this less
+than $\eta/m$, then put $\xi_j=\xi_{j-1}b_j/2$. Induction gives the
+claim with $\xi=\xi_m$. In particular every fixed finite word has
+positive exterior probability almost surely.
+\end{proof}
+
+\begin{prop}\label{prop:normalize}
+Suppose \eqref{eq:FE} holds. Let $\mathcal F$ be a countable family
+of nonempty finite sets such that \eqref{eq:raw} holds simultaneously
+for tests at density $\rho/2$, with one event $H$ of probability
+greater than $1-\eps/8$ and one rate $c_0>0$. If
+\begin{equation}\label{eq:tail}
+                  \sum_{F\in\mathcal F} e^{-c_0|F|/2}<\infty ,
+\end{equation}
+then \eqref{eq:normalized} holds over $\mathcal F$ at density $\rho$
+with a common positive rate and an event of mass greater than
+$1-\eps$. No nesting is required.
+\end{prop}
+\begin{proof}
+Set $t_F=e^{-c_0|F|/2}$. Designate finitely many sets as small
+so that on all remaining sets, called large, $t_F\le1/4$ and the
+sum of $t_F$ is below $\eps/8$. Choose a nonempty finite $K$
+containing the union of the small sets. Choose a finite alphabet
+$T_1\subseteq\A$ such that
+\[
+       q(T_1)>r,\qquad \PP(X_K\notin T_1^K)<\eps/8 .
+\]
+By Lemma~\ref{lem:words} and Markov's inequality, for some $\xi>0$
+there is $A\in\OO_K$ with $\PP(A)>1-\eps/2$ on which
+\begin{equation}\label{eq:core}
+       \PP(H\mid\OO_K)\ge1/2,\qquad
+       \PP(X_K=w\mid\OO_K)\ge\xi\quad(w\in T_1^K).
+\end{equation}
+Apply Lemma~\ref{lem:prune} to $A$ and
+$\DD_F=\OO_{F\cup K}\subseteq\OO_K$ for the large sets. It gives
+$G_0\in\OO_K$, $G_0\subseteq A$. Use as the final event
+\begin{equation}\label{eq:finalG}
+              G=G_0\cap\{X_K\in T_1^K\}.
+\end{equation}
+It has probability greater than $1-\eps$. The intermediate event
+$G_0$ permits conditioning on the exterior of $K$ without changing
+any of its word probabilities. The last restriction ensures that
+only finitely many substitutions are needed.
+
+Fix a large $F$ and write $\DD=\DD_F$,
+$U=F\cap K$, $V=K\setminus F$, $W=F\setminus K$. Then
+\[
+       \OO_F=\DD\vee\sigma(X_V),\qquad
+       \OO_K=\DD\vee\sigma(X_W).
+\]
+On a surviving $\DD$-fibre for $G_0$ we have
+$\PP(G_0\mid\DD)\ge t_F$. Denote conditional probabilities given
+$G_0,\DD$ by $P_0$. By \eqref{eq:core}, for each $v\in T_1^V$,
+\begin{equation}\label{eq:den}
+ \xi\le\theta_v:=P_0(X_V=v,\ X_U\in T_1^U)\le1.
+\end{equation}
+Indeed after also revealing $X_W$ each specific word $(u,v)$
+over $T_1$ has probability at least $\xi$.
+
+Fix $v$ and evaluate the exterior test with its table and marks
+chosen at this $v$. For $u\in T_1^U$ substitute $u$ on $U$.
+If at least $\rho|F|/2$ marks remain in $W$, keep just those
+marks. Otherwise use the empty test with all positions marked.
+Denote the resulting event by $E_{uv}$. It depends only on $\DD$
+and $X_W$. It is also a legal density-$\rho/2$ test on $F$ with
+$u,v$ treated as constants, regardless of the actual $X_V$.
+This is where the all-sections condition \eqref{eq:test} is used.
+One may first work with a fixed table and fixed markings, then use
+the countable approximation in Section~\ref{sec:main}.
+
+By \eqref{eq:raw} and conditioning down to $\DD$,
+$\PP(E_{uv}\cap H\mid\DD)\le t_F^2$.
+Since $G_0\cap E_{uv}\in\OO_K$, \eqref{eq:core} gives
+\begin{equation}\label{eq:frozen}
+          P_0(E_{uv})\le2P_0(E_{uv}\cap H)\le 2t_F.
+\end{equation}
+Only $v\in T_1^V$ occur under $G$. At such an exterior the
+normalized probability in question equals
+\[
+       \frac{P_0(E,\ X_V=v,\ X_U\in T_1^U)}{\theta_v}.
+\]
+
+If there is a mark in $U$, reveal all other sites. On a surviving
+fibre each letter of $T_1$ at that mark has probability at least
+$\xi$ by \eqref{eq:core}, since the normalizing denominator for
+the remaining words is at most one. The section misses a letter
+of $T_1$ because $q(T_1)>r$. Thus the hit probability is at most
+$1-\xi$. This argument also applies to every small $F\subseteq K$
+directly given $\OO_K$ and the other sites.
+
+If there is no mark in $U$, every substitution kept enough marks.
+For any fixed $u\in T_1^U$ the failure probability is at least
+\[
+ \frac{P_0(E_{uv}^c,\ X_K=(u,v))}{\theta_v}
+        \ge \xi P_0(E_{uv}^c)\ge \xi(1-2t_F)\ge \xi/2 .
+\]
+The first inequality follows on revealing $X_W$ and using
+\eqref{eq:core}. This gives a strict loss at all intermediate sizes.
+
+Finally, when $|K|\le\rho|F|/2$ all substitutions keep enough marks,
+even when some marks lie in $U$. Summing the success bounds
+\eqref{eq:frozen} over $u$ and using \eqref{eq:den} gives
+\begin{equation}\label{eq:long}
+       \PP(E\mid G,\OO_F)\le 2|T_1|^{|K|}t_F/\xi.
+\end{equation}
+For all sufficiently large volumes the right side is bounded by
+$e^{-c_0|F|/4}$. On the bounded volumes use the loss $\xi/2$ and
+reduce the rate. This order of choices avoids any requirement on
+$\xi$ before selecting $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tests}]
+For each $h$ use Proposition~\ref{prop:raw} at density $\rho/2$
+with loss $\eps/8$. There are at most $(2\lceil Cn\rceil+1)^d$
+positions of side $n$ in candidate coordinates, so
+\eqref{eq:tail} holds with a common tail bound. Select the same
+cutoff in $n$ for every $h$ and dilate a single finite core in
+candidate coordinates by $h$. Its cardinality is independent of
+$h$. Stationarity and a union bound allow the same $T_1$ for
+every $h$, and Lemma~\ref{lem:words} allows the same $\xi$.
+All rates in Proposition~\ref{prop:normalize} are therefore uniform.
+
+Conversely, suppose $p_0^*(a)=0$ on an exterior event of positive
+probability. Mark the origin in the singleton window and use
+$E=\{X_0\ne a\}$ and $r=1-q(a)$. Its normalized probability is
+one on every surviving fibre of that event, forcing the entire
+event to be lost. This contradicts the freedom to take $\eps$
+arbitrarily small.
+\end{proof}
+
+\section{Necessity and limits of uniformity}\label{sec:limits}
+
+\subsection{What the unnormalized estimate detects}
+\begin{prop}\label{prop:necessary}
+For finite alphabets the unnormalized property of
+Proposition~\ref{prop:raw} already implies finite energy at any one
+fixed spacing, using just the singleton and uniform $q$ with
+$r=1-1/|\A|$. For a countable alphabet it implies finite energy
+even if only anchored cubes of side $n\ge n_0$ are tested, provided
+the exponent and $n_0$ are uniform over an unbounded set of spacings
+for each choice of parameters. In the latter assertion one may
+allow extra unseen randomness in the retained events.
+\end{prop}
+\begin{proof}
+Suppose $B=\{p_0^*(a)=0\}$ has mass $\alpha>0$. In the finite case
+put $m_*=\min_{b':p_0^*(b')>0}p_0^*(b')$. For the singleton test
+$X_0\ne a$ the retained mass on each exterior in $B$ must be
+strictly below one. Since the exterior and actual letter determine
+the path event, at least one positive atom must be discarded.
+The loss is at least $\E(\ind_B m_*)>0$ independently of the rate.
+
+For the second assertion take $\rho=\alpha/4$, $\eps<\alpha/16$
+and $r=1-q(a)$. First choose $n\ge n_0$ with $e^{-c_0n^d}<\eps$,
+then $\gamma>0$ with $\gamma n^d<\eps$. By martingale convergence
+choose $\ell$ so that
+$\PP\{\PP(X_0=a\mid\mathcal P_\ell)\le\gamma\}\ge\alpha/2$.
+Take an allowed $h>2\ell$. In the anchored window
+$F=h\{0,\ldots,n-1\}^d$ all these local rows are known from
+$\OO_F$. Mark every site whose local probability of $a$ is at
+most $\gamma$. With probability at least $\alpha/4$ this gives
+enough marks, by taking the expectation of their fraction.
+On this event test that every marked site avoids $a$, and otherwise
+use the empty test with all sites marked. This is legal. The
+probability that any site has both a low row and actual letter $a$
+is at most $\gamma n^d$ by conditioning on each local field.
+Thus the retained success probability exceeds
+$\alpha/4-2\eps>\eps$, contradicting \eqref{eq:raw}.
+\end{proof}
+
+\subsection{Adjacent large windows alone}
+Take the stationary binary Markov chain with $1\to0$ certain and
+both transitions from $0$ positive. It lacks finite energy, since
+a neighbour equal to $1$ forces a zero. Nevertheless for every
+marked interval of length $n$ and $\rho n\ge2$,
+\[
+      \PP(E\mid\OO_F)\le (1-\delta+\delta r)^{(\rho n-2)/4}
+\]
+for some $\delta>0$ depending on the transition law and $q$.
+Indeed discard the endpoints, then greedily take marked centres
+from left to right at distance at least four. Their number is at
+least $(\rho n-2)/4$. Given all symbols outside the triples around
+these centres, the triples are conditionally independent by the
+Markov property. For any possible neighbouring boundary letters
+the triples $000,010$ both have probabilities bounded below by a
+common positive constant. Each triple law thus has a component of
+mass $\delta$ with zero wings and centre distributed as $q$.
+Use independent mixture choices and \eqref{eq:test}, then condition
+back down. This proves an exponential bound for all sufficiently
+large intervals with no restriction of the law.
+
+\subsection{One event cannot serve all spacings}
+Even for $d=1$ without a companion there is a four-letter stationary
+finite-energy field for which no event of mass greater than $3/4$
+works in \eqref{eq:raw} with a common positive rate on any prescribed
+unbounded set of spacings.
+
+Let $(M_i)$ be i.i.d.\ fair bits, let $L'_i$ count consecutive ones
+immediately preceding $i$, and use independent uniform $[0,1]$
+variables $U_i$, independent of the bits. Put
+\[
+          Z'_i=\ind_{\{U_i\le 2^{-L'_i-4}\}},\qquad
+          X_i=(M_i,Z'_i).
+\]
+Given all $M_j$, $j\ne0$, changing $M_0$ affects the likelihoods
+of the observed $Z'_j$, $j\ne0$, only from site $1$ up to and
+including the first subsequent zero of $M$. There are almost surely
+only finitely many such sites, and all the likelihoods are positive.
+Both choices of $Z'_0$ have positive probability as well. This
+proves finite energy. Replacing the inputs through time zero by an
+independent copy couples the two futures from time $k$ onward
+except possibly when $M_1,\ldots,M_{k-1}$ are all ones. Thus the
+joint law of the past through zero and the future from $k$ is
+within $2^{1-k}$ in total variation of the product of its marginals.
+
+Use uniform $q$, $r=1/2$, mark every site and test that all the
+$Z'$ entries are zero. Suppose a common $H$ and $c_0>0$ worked.
+Choose $n\ge2$ with $e^{-c_0 n}<1/4$ and $m$ with
+$(n-1)2^{-m-4}<1/16$. From the given spacings choose $h_1>m$
+and successively $h_{j+1}>(n-1)h_j+m$.
+Put $F_j=h_j\{0,\ldots,n-1\}$. Let $B'_j$ require that the $m$
+bits immediately before each point of $F_j\setminus\{0\}$ are
+ones. The inspected sets are disjoint for different $j$ and avoid
+$\bigcup_j F_j$. Thus these events are independent with the same
+positive probability and their first occurrence $J$ is almost
+surely finite and measurable from every $\OO_{F_j}$. Multiplying
+\eqref{eq:raw} by $\ind_{\{J=j\}}$ and summing gives
+\[
+     \PP(H,\ Z'_i=0\ \forall i\in F_J)\le e^{-c_0 n}<1/4 .
+\]
+Given all the bits, the probability of a failure on $F_J$ is at
+most $1/16+(n-1)2^{-m-4}<1/8$, a contradiction. A common
+normalized event would imply the same unnormalized estimate.
+
+\subsection{The displacement bound in the information theorem}
+For any unbounded sequence $C_n\ge1$ the uniform assertion of
+Theorem~\ref{thm:info} with $\QQ_n(C_n)$ can fail even for a
+mixing binary field with uniform finite energy and no companion.
+
+Choose strictly increasing $n_j$ with $C_{n_j}\ge10j^4$. At each
+site independently start a covering cube of side $n_j$ with that
+lower corner with probability $p_j=c/(j^2n_j^d)$, independently
+also across $j$. Choose $c>0$ so small that
+$\sum_j n_j^d p_j<1$. Let $S$ be the union of these cubes.
+Conditional on the starts, use independent Bernoulli$(a)$ symbols
+on $S$ and fair bits elsewhere, with $0<a<1/2$. Only the symbols
+are observed. The process is a factor of an i.i.d.\ field, hence
+mixing. Each one-site conditional probability is at least $a$.
+Writing $H_2$ for binary entropy, we have
+\[
+ b=H(X_0\mid\RR)\ge
+ \PP(0\in S)H_2(a)+\PP(0\notin S)\log2>H_2(a)
+\]
+by additionally revealing all starts. Fix $3\delta<b-H_2(a)$
+with $\delta>0$.
+
+The probability of no level $j$ start in $[0,j^4 n_j]^d$ is at
+most $\exp(-c j^{4d-2})$. If one exists select the first in
+lexicographic order. Conditional on the starts, its cube has the
+Bernoulli$(a)$ product law. The set of words whose mean information
+under this product law is at most $H_2(a)+\delta$ has cardinality
+at most $\exp((H_2(a)+\delta)n_j^d)$. The probability that the
+selected word misses this set is exponentially small in $n_j^d$
+by the exponential Markov inequality. Indeed if $I$ denotes the
+one-letter information, $I-H_2(a)-\delta$ is bounded with mean
+$-\delta$, so its exponential moment is less than one at some
+positive argument. For each deterministic
+candidate cube, the probability that its word belongs to this set
+but its \emph{actual exterior} information exceeds
+$(H_2(a)+2\delta)n_j^d$ is at most $e^{-\delta n_j^d}$, by summing
+the small conditional table entries. There are at most
+$(1+j^4 n_j)^d$ candidates, so these errors remain summable.
+By Borel--Cantelli, eventually the selected cube belongs to
+$\QQ_{n_j}(C_{n_j})$ and its information per site is at most
+$b-\delta$. This proves the claimed failure without exposing the
+starts to the observer.
+
+\section*{Formal scope}
+The accompanying Lean files in \texttt{OuterEntropy} cover
+Lemma~\ref{lem:prune} for countably many observations, the
+finite and countable last-crossing bounds, and discrete cube
+estimates for bracketing, translated boundaries and counts. The
+probabilistic applications of these lemmas, the limits, the
+resampling argument and the examples have mathematical proofs here.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{cuts}
+AxelHu, with Codex,
+\emph{Exact overlaps with infinite past--future information},
+Preprint \#270 (2026).
+
+\bibitem{EV}
+A.~van Enter and E.~Verbitskiy,
+\emph{Erasure entropies and Gibbs measures},
+\arX{1001.3122}.
+\href{https://arxiv.org/pdf/1001.3122\#page=4}{Theorems~5 and~6}.
+
+\bibitem{HM}
+O.~H\"aggstr\"om and P.~Mester,
+\href{https://doi.org/10.1214/ECP.v14-1446}{\emph{Some two-dimensional finite energy percolation processes}},
+Electron. Commun. Probab. \textbf{14} (2009), 42--54.
+
+\bibitem{T}
+A.~A.~Tempelman,
+\emph{Specific characteristics and variational principle for
+homogeneous random fields},
+Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{65} (1984),
+341--365.
+\href{https://link.springer.com/content/pdf/10.1007/BF00533741.pdf\#page=18}{Theorem~5.2}.
+
+\bibitem{VW}
+S.~Verd\'u and T.~Weissman,
+\href{https://doi.org/10.1109/TIT.2008.929968}{\emph{The information lost in erasures}},
+IEEE Trans. Inform. Theory \textbf{54} (2008), 5030--5058.
+\end{thebibliography}
+\endgroup
+\end{document}

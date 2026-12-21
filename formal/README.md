@@ -129,6 +129,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [277](../papers/planar-pins/) | [`PlanarPins`](PlanarPins.lean) | [51 modules](PlanarPins/) | [IrregularPins](IrregularPins.lean) | — |
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
 | [279](../papers/circle-lists/) | [`CircleLists`](CircleLists.lean) | [139 modules](CircleLists/) | — | — |
+| [280](../papers/outer-entropy/) | [`OuterEntropy`](OuterEntropy.lean) | [8 modules](OuterEntropy/) | — | — |
 | [281](../papers/angular-ranks/) | [`TerminalDensity`](TerminalDensity.lean) | [64 modules](TerminalDensity/) | — | — |
 | [282](../papers/plane-gap/) | [`PlaneGap`](PlaneGap.lean) | [34 modules](PlaneGap/) | — | — |
 | [284](../papers/attained-profiles/) | [`ExactProfiles`](ExactProfiles.lean) | [12 modules](ExactProfiles/) | — | — |
