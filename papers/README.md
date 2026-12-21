@@ -120,6 +120,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 257 | [Information in slices at a moving resolution](slice-windows/) | [PDF](slice-windows/paper.pdf) · [TeX](slice-windows/paper.tex) · [Lean](../formal/SliceWindows.lean) |
 | 259 | [Dimension and disintegration of nonlinear images of independent conformal measures](joint-rank/) | [PDF](joint-rank/paper.pdf) · [TeX](joint-rank/paper.tex) · [Lean](../formal/JointRank.lean) |
 | 260 | [Low-order dimensions for holomorphic systems and the failure of stationary optimization](holomorphic-spectra/) | [PDF](holomorphic-spectra/paper.pdf) · [TeX](holomorphic-spectra/paper.tex) · [Lean](../formal/HolomorphicSpectra.lean) |
+| 261 | [Nonlinear projections and the two dimensions of self-similar fibres](curved-fibres/) | [PDF](curved-fibres/paper.pdf) · [TeX](curved-fibres/paper.tex) · [Lean](../formal/CurvedFibres.lean) |
 | 262 | [Exact overlaps and dimension for conformal systems in higher dimensions](mobius-overlaps/) | [PDF](mobius-overlaps/paper.pdf) · [TeX](mobius-overlaps/paper.tex) · [Lean](../formal/MobiusOverlaps.lean) |
 | 263 | [Simultaneous dimensions of linear images of independent factors](joint-images/) | [PDF](joint-images/paper.pdf) · [TeX](joint-images/paper.tex) · [Lean](../formal/JointImages.lean) |
 | 266 | [Low-order dimensions with arbitrary rotations](rotating-products/) | [PDF](rotating-products/paper.pdf) · [TeX](rotating-products/paper.tex) · [Lean](../formal/RotatingProducts.lean) |

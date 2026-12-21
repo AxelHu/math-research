@@ -124,6 +124,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [258](../papers/two-strips/) | [`TwoStrips`](TwoStrips.lean) | [41 modules](TwoStrips/) | — | — |
 | [259](../papers/joint-rank/) | [`JointRank`](JointRank.lean) | [12 modules](JointRank/) | — | — |
 | [260](../papers/holomorphic-spectra/) | [`HolomorphicSpectra`](HolomorphicSpectra.lean) | [9 modules](HolomorphicSpectra/) | — | — |
+| [261](../papers/curved-fibres/) | [`CurvedFibres`](CurvedFibres.lean) | [17 modules](CurvedFibres/) | — | — |
 | [262](../papers/mobius-overlaps/) | [`MobiusOverlaps`](MobiusOverlaps.lean) | [76 modules](MobiusOverlaps/) | — | — |
 | [263](../papers/joint-images/) | [`JointImages`](JointImages.lean) | [16 modules](JointImages/) | — | — |
 | [264](../papers/fibre-entropy/) | [`FibreEntropy`](FibreEntropy.lean) | [24 modules](FibreEntropy/) | [TwoStrips](TwoStrips.lean) | — |

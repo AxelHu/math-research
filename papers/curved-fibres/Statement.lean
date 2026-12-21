@@ -1,0 +1,26 @@
+import CurvedFibres
+
+#check CurvedFibres.OpenTests.fst_ac
+#check CurvedFibres.OpenTests.ae_support_subset
+#check CurvedFibres.support_eq_of_openTests
+#check CurvedFibres.Cuts.Densities.transfer
+#check CurvedFibres.Cuts.compare
+#check CurvedFibres.Cuts.compare_ae
+#check CurvedFibres.Cuts.compare_normalized_ae
+#check CurvedFibres.grouped_suffix
+#check CurvedFibres.angleLaw_eq
+#check CurvedFibres.paired_cut
+#check CurvedFibres.high_switch
+#check CurvedFibres.Split.kept_ball
+#check CurvedFibres.rare_history
+#check CurvedFibres.Split.discarded_le
+#check CurvedFibres.rare_cost
+#check CurvedFibres.Split.main_factor
+#check CurvedFibres.Spatial.simultaneous
+#check CurvedFibres.histories_le
+#check CurvedFibres.Split.matches_history
+#check CurvedFibres.mesh_loss
+#check CurvedFibres.Split.main_exponential
+#check CurvedFibres.Split.mainLaw_eq
+#check CurvedFibres.Split.convolution
+#check CurvedFibres.Split.conditional_main
