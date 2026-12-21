@@ -66,6 +66,8 @@ denotes a competing grid and real phase. The gap compares bounds on
 exp(G) for different parameters. At fixed parameters, changes of
 weights can have arbitrarily small cost.
 
+[Addendum on sparse carries and local approximation](README-transport.md) · [Finite checks](../../tools/check_local_transport.py)
+
 ## Verification in Lean
 
 [Statement.lean](Statement.lean) fixes five interfaces by their exact
