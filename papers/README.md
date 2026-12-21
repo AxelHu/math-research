@@ -137,6 +137,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 308 | [Volume at the critical dimension for products with conformal sets](critical-nullity/) | [PDF](critical-nullity/paper.pdf) · [TeX](critical-nullity/paper.tex) · [Lean](../formal/CriticalNullity.lean) |
 | 310 | [Sharp critical inverse images on separated conformal sets](sharp-critical/) | [PDF](sharp-critical/paper.pdf) · [TeX](sharp-critical/paper.tex) · [Lean](../formal/SharpCritical.lean) |
 | 326 | [A coarea formula for separated nonlinear conformal sets](slice-coarea/) | [PDF](slice-coarea/paper.pdf) · [TeX](slice-coarea/paper.tex) · [Lean](../formal/SliceCoarea.lean) |
+| 327 | [Hölder densities and slices from hyperbolic triality](triality-slices/) | [PDF](triality-slices/paper.pdf) · [TeX](triality-slices/paper.tex) · [Lean](../formal/TrialitySlices.lean) |
 
 ## Probability and dynamics
 
