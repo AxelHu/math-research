@@ -131,6 +131,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 294 | [Smooth images and dissonance for nonlinear conformal measures](smooth-dissonance/) | [PDF](smooth-dissonance/paper.pdf) · [TeX](smooth-dissonance/paper.tex) · [Lean](../formal/SmoothDissonance.lean) |
 | 296 | [A sharp bias transition on a common support at the critical dimension](critical-partners/) | [PDF](critical-partners/paper.pdf) · [TeX](critical-partners/paper.tex) · [Lean](../formal/CriticalPartners.lean) |
 | 300 | [Conditional supports and critical slices of nonlinear conformal measures](conformal-fibres/) | [PDF](conformal-fibres/paper.pdf) · [TeX](conformal-fibres/paper.tex) · [Lean](../formal/ConformalFibres.lean) |
+| 308 | [Volume at the critical dimension for products with conformal sets](critical-nullity/) | [PDF](critical-nullity/paper.pdf) · [TeX](critical-nullity/paper.tex) · [Lean](../formal/CriticalNullity.lean) |
 | 310 | [Sharp critical inverse images on separated conformal sets](sharp-critical/) | [PDF](sharp-critical/paper.pdf) · [TeX](sharp-critical/paper.tex) · [Lean](../formal/SharpCritical.lean) |
 
 ## Probability and dynamics
