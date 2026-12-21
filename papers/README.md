@@ -146,6 +146,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 300 | [Conditional supports and critical slices of nonlinear conformal measures](conformal-fibres/) | [PDF](conformal-fibres/paper.pdf) · [TeX](conformal-fibres/paper.tex) · [Lean](../formal/ConformalFibres.lean) |
 | 308 | [Volume at the critical dimension for products with conformal sets](critical-nullity/) | [PDF](critical-nullity/paper.pdf) · [TeX](critical-nullity/paper.tex) · [Lean](../formal/CriticalNullity.lean) |
 | 310 | [Sharp critical inverse images on separated conformal sets](sharp-critical/) | [PDF](sharp-critical/paper.pdf) · [TeX](sharp-critical/paper.tex) · [Lean](../formal/SharpCritical.lean) |
+| 314 | [Critical sums, flat endpoints and smooth realizations](flat-endpoints/) | [PDF](flat-endpoints/paper.pdf) · [TeX](flat-endpoints/paper.tex) · [Lean](../formal/FlatEndpoints.lean) |
 | 326 | [A coarea formula for separated nonlinear conformal sets](slice-coarea/) | [PDF](slice-coarea/paper.pdf) · [TeX](slice-coarea/paper.tex) · [Lean](../formal/SliceCoarea.lean) |
 | 327 | [Hölder densities and slices from hyperbolic triality](triality-slices/) | [PDF](triality-slices/paper.pdf) · [TeX](triality-slices/paper.tex) · [Lean](../formal/TrialitySlices.lean) |
 | 329 | [Full-dimensional fibres on compact metric spaces](full-dimensional-fibres/) | [PDF](full-dimensional-fibres/paper.pdf) · [TeX](full-dimensional-fibres/paper.tex) · [Lean](../formal/FullFibres.lean) |

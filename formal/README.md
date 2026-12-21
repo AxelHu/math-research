@@ -165,6 +165,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [311](../papers/critical-absorption/) | [`CriticalAbsorption`](CriticalAbsorption.lean) | [18 modules](CriticalAbsorption/) | — | — |
 | [312](../papers/interpolation-height/) | [`InterpolationHeight`](InterpolationHeight.lean) | [7 modules](InterpolationHeight/) | — | [305](../papers/phase-scales/) |
 | [313](../papers/klein-game/) | [`KleinGame`](KleinGame.lean) | [16 modules](KleinGame/) | — | — |
+| [314](../papers/flat-endpoints/) | [`FlatEndpoints`](FlatEndpoints.lean) | [13 modules](FlatEndpoints/) | — | — |
 | [315](../papers/barrier-fronts/) | [`BarrierFronts`](BarrierFronts.lean) | [16 modules](BarrierFronts/) | — | — |
 | [316](../papers/barrier-phase/) | [`BarrierPhase`](BarrierPhase.lean) | [27 modules](BarrierPhase/) | — | — |
 | [318](../papers/small-characteristic/) | [`SmallCharacteristic`](SmallCharacteristic.lean) | [19 modules](SmallCharacteristic/) | — | [309](../papers/high-degree/) |
