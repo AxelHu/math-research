@@ -117,6 +117,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 256 | [Distinct products and the dimension of holomorphic attractors](holomorphic-pressure/) | [PDF](holomorphic-pressure/paper.pdf) · [TeX](holomorphic-pressure/paper.tex) · [Lean](../formal/ProjectiveMultipliers.lean) |
 | 260 | [Low-order dimensions for holomorphic systems and the failure of stationary optimization](holomorphic-spectra/) | [PDF](holomorphic-spectra/paper.pdf) · [TeX](holomorphic-spectra/paper.tex) · [Lean](../formal/HolomorphicSpectra.lean) |
 | 262 | [Exact overlaps and dimension for conformal systems in higher dimensions](mobius-overlaps/) | [PDF](mobius-overlaps/paper.pdf) · [TeX](mobius-overlaps/paper.tex) · [Lean](../formal/MobiusOverlaps.lean) |
+| 263 | [Simultaneous dimensions of linear images of independent factors](joint-images/) | [PDF](joint-images/paper.pdf) · [TeX](joint-images/paper.tex) · [Lean](../formal/JointImages.lean) |
 | 266 | [Low-order dimensions with arbitrary rotations](rotating-products/) | [PDF](rotating-products/paper.pdf) · [TeX](rotating-products/paper.tex) · [Lean](../formal/RotatingProducts.lean) |
 | 267 | [Absolute continuity and slicing for spread-out families of projections](spread-projections/) | [PDF](spread-projections/paper.pdf) · [TeX](spread-projections/paper.tex) · [Lean](../formal/SpreadProjections.lean) |
 | 269 | [Pinned distances from the ranks of local covariance matrices](pinned-profiles/) | [PDF](pinned-profiles/paper.pdf) · [TeX](pinned-profiles/paper.tex) · [Lean](../formal/PinnedProfiles.lean) |
