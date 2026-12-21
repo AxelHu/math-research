@@ -125,6 +125,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [276](../papers/spectral-sampling/) | [`SpectralSampling`](SpectralSampling.lean) | [31 modules](SpectralSampling/) | — | — |
 | [277](../papers/planar-pins/) | [`PlanarPins`](PlanarPins.lean) | [51 modules](PlanarPins/) | [IrregularPins](IrregularPins.lean) | — |
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
+| [279](../papers/circle-lists/) | [`CircleLists`](CircleLists.lean) | [139 modules](CircleLists/) | — | — |
 | [282](../papers/plane-gap/) | [`PlaneGap`](PlaneGap.lean) | [34 modules](PlaneGap/) | — | — |
 | [284](../papers/attained-profiles/) | [`ExactProfiles`](ExactProfiles.lean) | [12 modules](ExactProfiles/) | — | — |
 | [286](../papers/vertical-prediction/) | [`VerticalPrediction`](VerticalPrediction.lean) | [19 modules](VerticalPrediction/) | — | — |

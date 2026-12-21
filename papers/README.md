@@ -120,6 +120,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 275 | [Reflected scales in the pinned distance problem](reflected-pins/) | [PDF](reflected-pins/paper.pdf) · [TeX](reflected-pins/paper.tex) · [Lean](../formal/ReflectedPins.lean) |
 | 277 | [A strict improvement for planar pinned distances](planar-pins/) | [PDF](planar-pins/paper.pdf) · [TeX](planar-pins/paper.tex) · [Lean](../formal/PlanarPins.lean) |
 | 278 | [The optimal quarter bound for low-order dimensions on the line](quarter-gap/) | [PDF](quarter-gap/paper.pdf) · [TeX](quarter-gap/paper.tex) · [Lean](../formal/QuarterGap.lean) |
+| 279 | [Sharp exceptional sets for planar pinned distances below three halves](circle-lists/) | [PDF](circle-lists/paper.pdf) · [TeX](circle-lists/paper.tex) · [Lean](../formal/CircleLists.lean) |
 | 282 | [The optimal half bound in the plane and nonlinear projections of products](plane-gap/) | [PDF](plane-gap/paper.pdf) · [TeX](plane-gap/paper.tex) · [Lean](../formal/PlaneGap.lean) |
 | 284 | [Attaining the stationary error in low-order dimensions with mixing sources](attained-profiles/) | [PDF](attained-profiles/paper.pdf) · [TeX](attained-profiles/paper.tex) · [Lean](../formal/ExactProfiles.lean) |
 | 290 | [Parallel pieces of planar self-conformal sets](two-lines/) | [PDF](two-lines/paper.pdf) · [TeX](two-lines/paper.tex) · [Lean](../formal/TwoLines.lean) |
