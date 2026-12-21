@@ -1,0 +1,1332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Ordered refutations and perfect strategies for Cayley XOR games},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\V}{V_4}
+\newcommand{\N}{N_H(P)}
+\newcommand{\Cent}{C_H(P)}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}\textcolor{ink}{Ordered refutations and perfect strategies\\for Cayley XOR games}}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, verification of examples and writing.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}
+We prove that the Cayley XOR game of a finite group $H$ admits a
+refutation with repeated clauses if and only if its Sylow $2$-subgroups
+are cyclic. This answers the all-length question of Tang, Zhu, Bai,
+Wang and Chen. Degree-two Magnus coefficients modulo four detect
+every negative case, in which we construct a perfect strategy of
+local dimension at most four. A general lifting theorem for finite
+tables gives the freely cancelling words in the positive cases.
+The primitive signed counts can still be impossible. For $C_3^2$
+the exact index is three, detected in degree three.
+
+We also characterize perfect Pauli strategies by the binary
+degree-two test. Whenever one exists, seven players with one qubit
+each suffice, or six with at most two qubits each. Both player
+bounds are sharp. For the scalar correlation of a product of signs,
+the same Sylow condition separates exponential decay on independent
+repetitions from a constant lower bound under every joint law.
+\end{abstract}
+
+\section{The classification}\label{sec:intro}
+
+Let $H$ be a finite group of order $n\ge2$ with identity $e$.
+The Cayley game of Tang, Zhu, Bai, Wang and Chen
+\cite[\S4]{Tang} has players $a\in H$, questions in $H$, and
+$2n$ clauses $E_g,O_g$ with
+\begin{equation}\label{eq:game}
+ L_a E_g=g,\qquad L_a O_g=ga\qquad(g,a\in H).
+\end{equation}
+A clause is sampled with positive probability, and each player
+returns a sign. The target product is negative at $O_e$ and positive
+elsewhere. Our conclusions hold for any positive clause weights.
+
+A \emph{refutation} is a word of clauses in which $O_e$ occurs
+oddly often, and each player's question list reduces to the empty
+list by deleting adjacent equal questions. Each player can choose
+its own deletions. An ordered product of the corresponding clause
+observables must be the identity, whereas a perfect strategy would
+make it act by $-1$ on the shared state. This is the
+strategy--refutation obstruction of \cite{WHKN}. We will construct
+the strategies directly.
+
+Tang et al.\ \cite[Theorem~4.1]{Tang} prove that a refutation
+using each clause once exists exactly for cyclic $H$. Their
+Theorem~4.2 rules out refutations of any length for elementary
+abelian $2$-groups of rank at least two. They ask in
+\cite[\S5]{Tang} which groups admit repeated-clause refutations
+and when a degree-two obstruction suffices.
+
+\begin{thm}[All lengths]\label{thm:main}
+The Cayley game of $H$ has a refutation if and only if a
+Sylow $2$-subgroup $P$ of $H$ is cyclic, including the trivial
+subgroup. If $P$ is noncyclic, there is a perfect tensor-product
+strategy with local dimension at most four.
+\end{thm}
+
+For instance, every group of odd order admits a refutation.
+The difference between cyclic and noncyclic groups of odd order
+is already visible in the restriction on using each clause only
+once. A finer difference concerns signed counts.
+
+An \emph{integer incidence relation} is a vector of signed clause
+multiplicities whose sum at every player-question pair vanishes.
+Each such pair is an edge $E_g,O_{ga^{-1}}$. The edges form the
+complete bipartite graph on the two families. Thus all relations are
+multiples of
+\[
+ r=\sum_{g\in H}(E_g-O_g)
+\]
+in the free abelian group on clauses. In particular this game has
+no perfect product of circle phases on the separate questions, or
+equivalently no perfect GHZ-equatorial strategy. Multiplying over
+the two families in \eqref{eq:game} would give equal products on
+the left and opposite signs on the right.
+
+In an even word assign signs $+,-,+,-,\ldots$ to the positions.
+A pair deleted in any complete cancellation has opposite original
+signs. Hence a refutation has alternating multiplicity vector $k r$
+with $k$ odd. We call a freely cancelling word with
+counts $kr$ an \emph{ordered lift} of $kr$, whether or not $k$ is
+odd. We allow extra occurrences of opposite signs.
+
+For a question list $s_1,\ldots,s_N$ and alternating signs
+$\epsilon_j=(-1)^{j-1}$ define, for $u\ne v$,
+\begin{equation}\label{eq:pair}
+ M_{uv}=\sum_{j<l}\epsilon_j\epsilon_l
+                      \mathbf1_{s_j=u}\mathbf1_{s_l=v}.
+\end{equation}
+These are the mixed degree-two Magnus coefficients \cite{Mag,Tang}
+of the signed word. In the expansion sending the generator at $s$
+to $1+X_s$, a single inverse contributes only a pure square in
+degree two. The coefficient of $X_s^2$ is the binomial coefficient
+of the signed count at $s$ over two and thus vanishes for a relation.
+All mixed coefficients vanish under free cancellation.
+
+We say that $k r$ \emph{passes the second-order test} over a ring
+if some alternating word of this exact multiplicity has
+$M_{uv}=0$ in that ring for every player and $u\ne v$.
+The word may contain extra occurrences. Section~\ref{sec:pairs}
+explains the equivalence with the based convention of \cite{Tang}.
+
+\begin{thm}[Second-order classification]\label{thm:test}
+Let $P$ be a Sylow $2$-subgroup of $H$, and $k$ an odd integer.
+\begin{enumerate}
+\item The relation $kr$ passes over $\Z$ if and only if it passes
+over $\Z/4\Z$, if and only if $P$ is cyclic.
+\item It passes over $\F_2$ if and only if $P$ is cyclic or
+\[
+ P\simeq \V=C_2^2,\qquad \N=\Cent.
+\]
+For $P\simeq\V$ the normalizer condition is equivalent to the
+existence of a normal subgroup of odd order complementary to $P$.
+\end{enumerate}
+Every even multiple passes over $\Z$.
+Thus the existence of a refutation is equivalent to passing the
+test over $\Z/4\Z$ for some odd multiple. The equivalence is
+existential in the multiplicity.
+\end{thm}
+
+A perfect tensor-product strategy means a unit vector $\psi$
+and local self-adjoint unitaries $A_{a,s}$ such that
+\[
+ \left(\bigotimes_a A_{a,L_a x}\right)\psi
+        =(-1)^{\mathbf1_{x=O_e}}\psi
+\]
+for every clause $x$. A Pauli strategy uses signed tensor products
+of $I,X,Y,Z$ at each player, with any shared state. We call a
+player deterministic when all its observables are signs times the
+identity.
+
+\begin{thm}[Quantum realizations]\label{thm:quantum}
+For any $H$ the following conditions are equivalent.
+\begin{enumerate}
+\item The relation $r$ fails the second-order test over $\F_2$.
+\item There is a perfect Pauli strategy.
+\item There is a perfect Pauli strategy using at most seven
+nondeterministic players, with a single qubit at each.
+\item There is one using at most six nondeterministic players,
+with one qubit each except for at most two who may use two each.
+\end{enumerate}
+For $C_4\times C_2$ the bounds seven and six are both optimal.
+With only six nondeterministic players, at least two need more
+than one qubit.
+\end{thm}
+
+\paragraph{Method.}
+Averaging the degree-two equations over players detects a character
+nontrivial on every involution (Section~\ref{sec:pairs}).
+To produce exact words, Section~\ref{sec:orbit-lift} gives a
+transfer through group actions on arbitrary finite tables. It
+permits separate corrections for different sets of players, while
+giving equal substitutions at any player on rows identified there.
+Section~\ref{sec:cubic} shows how degree three can still prevent a
+lift at a prescribed multiplicity and computes examples of the
+resulting index.
+
+In the other direction a bilinear identity gives three conclusions
+at once, namely a degree-two obstruction, a perfect quantum strategy
+and a lower bound on scalar correlation (Section~\ref{sec:cert}).
+The identity for $\V$ appeared in our companion work \cite{KG,KC}.
+The binary identities come from a different finite list
+(Section~\ref{sec:list}). Section~\ref{sec:seven} proves the sharp
+Pauli bounds by optimizing the ranks of local alternating forms.
+
+\section{From words to a finite system}\label{sec:pairs}
+
+\subsection{Realizing the pair counts}
+
+The even subgroup of a free product of involutions $x_s$ has the
+free basis $x_s x_e$ for $s\ne e$ \cite[Lemma~4.3]{Tang}.
+Indeed, reading an even word with alternating exponents on letters
+$t_s$, where $t_e=1$, is unchanged by adjacent cancellations.
+This defines an inverse to the map $t_s\mapsto x_s x_e$.
+Thus the based convention retains only the pairs not involving $e$.
+For an alternating list of signed count zero at every question,
+the other pairs are determined. Let $N_u$ count occurrences of $u$,
+and extend \eqref{eq:pair} to the diagonal. Then
+\[
+ M_{uv}+M_{vu}=0\quad(u\ne v),\qquad
+ M_{uu}=-N_u/2,\qquad \sum_v M_{uv}=-N_u/2 .
+\]
+The last equality follows by summing the signs strictly after
+a position, which gives $-1$ at positive positions and zero
+at negative ones. Hence the mixed entries in each row sum to zero.
+The two conventions give identical tests.
+
+\begin{lem}\label{lem:system}
+Over any of the three rings in Theorem~\ref{thm:test}, $kr$
+passes precisely when there are arrays $A,D$ on distinct ordered
+pairs and $B$ on all ordered pairs of elements of $H$ satisfying
+\begin{align}
+ A_{ij}+A_{ji}=D_{ij}+D_{ji}&=k^2 &&(i\ne j),\label{eq:sum}\\
+ A_{i,di}+D_{u,du}+B_{i,du}-B_{di,u}&=k^2
+                         &&(i,u\in H,\ d\ne e).\label{eq:cross}
+\end{align}
+\end{lem}
+
+\begin{proof}
+Form signed pair counts at the clause level, using \eqref{eq:pair}
+with clauses in place of questions. Take $A_{ij},D_{ij},B_{iu}$
+to count the ordered pairs $(E_i,E_j),(O_i,O_j),(E_i,O_u)$.
+Opposite orders sum to the product of the two signed counts.
+This proves \eqref{eq:sum} and gives $-k^2-B_{iu}$ for $(O_u,E_i)$.
+For player $a=u^{-1}i$, question $i$ comes from $E_i,O_u$,
+and $di$ comes from $E_{di},O_{du}$. The vanishing of the total
+over the four ordered pairs is \eqref{eq:cross}. This accounts
+for all players and distinct questions.
+
+Conversely, start with any signed word of exact multiplicity $kr$,
+without requiring alternation. Appending
+$x\,y\,x^{-1}y^{-1}$ for two different clauses adds one to the
+ordered count for $(x,y)$ and subtracts one for $(y,x)$.
+No other mixed count changes, since the appended word has zero
+signed counts. Reversing the roles of $x,y$ gives the opposite
+adjustment. Thus we can realize any solution by a signed word,
+using integer representatives for changes modulo two or four.
+
+Scan this word from left to right, inserting $E_e$ with the required
+sign whenever the next sign is out of alternation, starting with
+a positive sign. End with a negative sign by a final insertion if
+necessary. The original and final total signed counts are both zero,
+so these insertions do not alter the signed clause vector.
+Only $e$ is inserted locally. All mixed pairs avoiding $e$ therefore
+still vanish, which suffices by the preceding calculation.
+\end{proof}
+
+In particular, $A=D=k^2/2$ and $B=0$ work over $\Z$ for even $k$.
+For odd $k$, multiplying a solution at $k=1$ by $k^2$ suffices.
+
+\subsection{A character detected by the integral test}
+
+Suppose \eqref{eq:sum}--\eqref{eq:cross} hold over $\Z$ for odd $k$.
+Sum \eqref{eq:cross} over $u$ and put $R_i=\sum_u B_{iu}$ modulo $n$.
+Then
+\[
+ R_{di}-R_i=\sum_u D_{u,du}\pmod n\qquad(d\ne e).
+\]
+The increment is independent of $i$, so $d\mapsto R_d-R_e$
+is a homomorphism $H\to\Z/n\Z$. For an involution $d$ the right
+side groups into $n/2$ pairs summing to $k^2$ each. Thus every
+involution has image $n/2$. The homomorphism is injective on $P$
+because any nontrivial subgroup of $P$ contains an involution.
+In particular $P$ is cyclic.
+
+Conversely suppose there is an additive character
+$\chi:H\to\mathbb Q/\Z$ with $\chi(d)=1/2$ for every involution.
+Let $\rho_i\in[0,1)$ represent $\chi(i)$. For each $d\ne e$ choose
+$a_d\equiv-\chi(d)\pmod1$ with $a_d+a_{d^{-1}}=1$, taking $1/2$
+on involutions. The following arrays are integral.
+\begin{align*}
+ B_{iu}&=\rho_i+\rho_u-\rho_{iu},\\
+ A_{i,di}&=a_d+\rho_{di}-\rho_i,\\
+ D_{u,du}&=1-a_d+\rho_u-\rho_{du}.
+\end{align*}
+They satisfy \eqref{eq:sum}--\eqref{eq:cross} for $k=1$, since
+$\rho_{idu}=\rho_{diu}$ holds even in a nonabelian group.
+In odd order we can simply take $\chi=0$.
+
+\subsection{Retractions onto small Sylow subgroups}
+
+We give the needed special case of the transfer argument.
+If $P$ is abelian and $\N=\Cent$, there is a retraction
+$\pi:H\to P$ with odd-order kernel. Choose representatives $x(c)$
+of the left cosets $c\in H/P$ and set
+\[
+ T(h)=\prod_{c\in H/P}x(hc)^{-1}h x(c).
+\]
+Each factor lies in $P$. Commutativity and reindexing show that
+$T$ is a homomorphism. For $t\in P$ an involution, two-cycles of its
+coset action contribute the identity, and an odd number of cosets
+are fixed. On a fixed coset the factor $x^{-1}t x$ belongs to $P$,
+where $x=x(c)$. Both $P$ and $xPx^{-1}$ are Sylow $2$-subgroups
+of $C_H(t)$, so some $b\in C_H(t)$ satisfies $bx\in\N=\Cent$.
+Thus $x^{-1}t x=t$. It follows that $T(t)=t$ for all involutions
+in $P$, and $T|_P$ is an automorphism. Composing with its inverse
+gives the retraction. Conversely a normal odd-order complement
+gives a retraction by taking the quotient, and for abelian $P$
+this forces $\N=\Cent$ by applying it to $hth^{-1}$ for
+$h\in\N,t\in P$.
+
+When $P$ is cyclic, its automorphism group is a $2$-group and
+$[\N:P]$ is odd. Hence $\N=\Cent$. Composing the retraction with
+an embedding $P\hookrightarrow\mathbb Q/\Z$ gives the character
+above, since the kernel has odd order. This completes the integral
+classification.
+
+For $P\simeq\V$ and $\N=\Cent$, use the retraction
+$\pi:H\to\F_2^2$ and the bilinear form
+\[
+ \beta((x,y),(z,t))=xz+xt+yt .
+\]
+It has $\beta(v,v)=1$ for every $v\ne0$. Write $\bar i=\pi(i)$.
+Over $\F_2$ put $B_{iu}=\beta(\bar i,\bar u)$ and, if $\bar d\ne0$,
+\[
+ A_{i,di}=\beta(\bar i,\bar d),\qquad
+ D_{u,du}=1+\beta(\bar d,\bar u).
+\]
+The diagonal identity for $\beta$ gives \eqref{eq:sum}, and
+bilinearity gives \eqref{eq:cross} for odd $k$. When
+$d\ne e$ and $\bar d=0$, take $A_{i,di}=a_d$, $D_{u,du}=1+a_d$
+with $a_d+a_{d^{-1}}=1$. This is possible in the odd kernel.
+These are all the positive cases of Theorem~\ref{thm:test}.
+
+\subsection{A proof of the modular tests without the strategy tables}
+\label{sec:algebra}
+
+Here is an intrinsic proof of the two remaining necessities in
+Theorem~\ref{thm:test}. It separates the classification from the
+construction of quantum realizations.
+
+Suppose \eqref{eq:sum}--\eqref{eq:cross} hold for odd $k$ modulo
+two or four. Normalize
+\[
+ b(i,u)=B_{iu}-B_{ie}-B_{eu}+B_{ee}.
+\]
+Taking mixed differences of \eqref{eq:cross} in $i,u$, and summing
+the equations for $(i,u,d)=(e,e,z),(z,e,z)$ at an involution $z$,
+give respectively
+\begin{align}
+ b(di,u)&=b(d,u)+b(i,du)-b(i,d),\label{eq:twisted}\\
+ b(z,z)&=k^2-2D_{e,z}-2B_{e,z}+2B_{e,e}.\label{eq:invol}
+\end{align}
+In particular the reduction modulo two has $b(z,z)=1$ on all
+involutions.
+
+Compute $b(dhi,u)$ in two ways by \eqref{eq:twisted}. This gives
+\[
+ b(i,dhu)-b(i,dh)=b(i,hdu)-b(i,hd).
+\]
+Substitute $u=(hd)^{-1}v$ and subtract the case $v=e$.
+For $z=[d,h]=dhd^{-1}h^{-1}$ we get
+\[
+ b(i,zv)=b(i,z)+b(i,v),\qquad
+ b(zi,v)=b(z,v)+b(i,v),
+\]
+the second by \eqref{eq:twisted}. A central commutator $z$ therefore
+gives a homomorphism $i\mapsto b(i,z)$, so $b(z,z)=0$.
+These calculations also hold inside any subgroup.
+
+Work first modulo two. If $P$ were nonabelian, choose $x\in P$
+lifting a central involution of $P/Z(P)$, and $y\in P$ not
+commuting with $x$. Then $[x,y]$ is central in $P$ and its square
+is $[x^2,y]=e$, contradicting \eqref{eq:invol}. Here we used that
+a nontrivial finite $2$-group has a central involution, by the class
+equation. Thus $P$ is abelian.
+
+On an abelian subgroup \eqref{eq:twisted} is the cocycle law, so
+$s(x,y)=b(x,y)-b(y,x)$ is biadditive. Indeed the extension with
+multiplication $(x,a)(y,c)=(xy,a+c+b(x,y))$ has central kernel
+and commutator $s(x,y)$. In the binary case the squares of lifts
+of elements of order dividing two give $q(x)=b(x,x)$ and
+\[
+ q(xy)=q(x)+q(y)+s(x,y).
+\]
+Consequently any two distinct involutions of $P$ have $s(x,y)=1$.
+Three independent involutions would give $s(x,yz)=0$, and any
+involution that is itself a square pairs to zero with every
+involution. By the cyclic decomposition of finite abelian groups,
+the only noncyclic possibility is $P\simeq\V$.
+
+If $h\in\N$ and $x\in P$, put $z=[h,x]\in P$ and $z'=hzh^{-1}$.
+Comparing $b(hz,z)$ and $b(z'h,z)$ gives $b(z,z')=b(z',z)$
+by \eqref{eq:twisted} and additivity at commutators. In the Klein
+case this forces $z'=z$. Thus $h^2xh^{-2}=z^2x=x$.
+Some odd power of $h$ is in $P$, so $h$ centralizes $P$.
+
+Finally a solution modulo four gives the same conclusions by
+reduction modulo two. In the Klein case the biadditive form $s$
+over $\Z/4\Z$ has $2s(x,y)=0$ on involutions. Its binary reduction
+is zero there, contradicting the value one at distinct involutions.
+This proves Theorem~\ref{thm:test}.
+
+
+\begin{cor}\label{cor:all-moduli}
+For any positive integer $m$, every even multiple passes modulo
+$m$. For odd $k$, the test on $kr$ is automatic if $m$ is odd,
+equivalent to the binary test if $m\equiv2\bmod4$, and equivalent
+to the integral test if $4\mid m$.
+\end{cor}
+\begin{proof}
+In odd modulus use $A=D=k^2/2$ and $B=0$ in
+Lemma~\ref{lem:system}. Its proof works over $\Z/m\Z$ without
+change. When $m$ is twice an odd number use the Chinese remainder
+theorem on each entry. When $4\mid m$ use reduction modulo four
+and Theorem~\ref{thm:test}.
+\end{proof}
+
+\section{Lifting through row symmetries}\label{sec:orbit-lift}
+
+Let $X$ be a finite set of rows, with a question map $L_a$ at each
+of $n\ge1$ players. Suppose a finite group $D$ acts on $X$, preserving
+each equivalence relation $L_a x=L_a y$. The quotient table has rows
+$[x]=Dx$ and identifies $[x],[y]$ at player $a$ precisely when
+$L_a(ux)=L_a y$ for some $u\in D$. For an integer vector $z$ on
+quotient rows let
+\[
+ \operatorname{Tr}_D(z)=\sum_{[x]} z_{[x]}\sum_{u\in D} ux
+ \quad\text{in }\Z^X.
+\]
+This counts stabilizer multiplicities and is independent of the
+choice of representatives.
+
+\begin{thm}\label{thm:orbit-lift}
+If $z$ is the alternating count vector of a freely cancelling word
+in the quotient table, then $|D|^j\operatorname{Tr}_D(z)$ is the
+alternating count vector of a freely cancelling word in the original
+table. For nonempty $X$ one may take
+\[
+ j=|X/D| \sum_{s=1}^n
+       \left\lceil\log_2\max(2,n-s)\right\rceil -1 .
+\]
+For empty $X$ take $j=0$.
+\end{thm}
+
+\begin{proof}
+Assume $X$ is nonempty. Use the free group $G$ on \emph{all} rows.
+Let $\pi_a$ send each generator to the free generator of its
+question at player $a$, and let $K_a=\ker\pi_a$. For each nonempty
+player set $S$ put
+\[
+ K_S=\prod_{a\in S}K_a,\qquad \pi_S:G\longrightarrow G/K_S.
+\]
+These are products of normal subgroups, each preserved by $D$.
+Indeed, $K_a$ is normally generated by $xy^{-1}$ for rows
+with $L_a x=L_a y$, as follows by identifying rows one question
+at a time. Call $\pi_S(x)$ the class of $x$.
+
+Starting at the identity, we change an endomorphism $\phi$ of $G$
+while preserving $\phi(K_a)\subseteq K_a$ for each $a$. This says
+that rows with the same question at $a$ still have equal projections
+at $a$ after substitution. Write $f_S(x)=\pi_S\phi(x)$, which depends
+only on the class of $x$. We seek
+\[
+ f_S(ux)=f_S(x)\qquad (u\in D,\ x\in X)
+ \tag{*}\label{eq:orbit}
+\]
+for each singleton $S$. Denote the image of a word in the free
+abelian group on $X$ by a bar. After $i\ge 1$ averaging steps the
+substitution will satisfy
+\begin{equation}\label{eq:transfer-count}
+ \overline{\phi(x)}=|D|^{i-1}\sum_{u\in D}ux+c_i
+\end{equation}
+with $c_i$ independent of $x$.
+
+Descend from $s=n$ to $s=1$, assuming \eqref{eq:orbit} for
+$|S|>s$. For $|S|=s$ put
+\[
+ U_S=\bigcap_{b\notin S}\pi_S(K_b),
+\]
+with empty intersection $G/K_S$. Then \eqref{eq:orbit} holds
+modulo $U_S$ by applying it to each $S\cup\{b\}$.
+
+\smallskip
+\noindent\emph{Averaging.}
+Assume \eqref{eq:orbit} holds modulo $B_S=U_S^{(h)}$ for all
+$|S|=s$, where superscripts indicate the derived series. Fix one
+row $v$. Replace $\phi$ on \emph{every} row by
+\[
+ \phi_*(x)=\prod_{u\in D}
+             \bigl(\phi(ux)\phi(v)^{-1}\bigr),
+\]
+in a fixed order. This preserves the kernel condition since the
+same $v$ is used throughout and $D$ preserves equal questions.
+Increment $i$ by one. The first step gives
+\eqref{eq:transfer-count} with $c_1=-|D|v$. Each subsequent step
+sums the previous formula over the translates, subtracting the
+same vector from every result. The substitution also preserves
+\eqref{eq:orbit} for every larger player set.
+
+For $x\in Dv$ all factors project into $B_S$. Their multiset
+is independent of $x$ in this orbit, so the product is constant
+there modulo $[B_S,B_S]$. Any orbit already treated retains this
+stronger congruence, since $ux$ stays in that orbit. The other
+orbits retain the original congruence. Here both moduli are normal
+in $G/K_S$. Running through one $v$ per orbit therefore advances
+one derived step for all $S$ at once. Repeat for
+$d=\lceil\log_2\max(2,n-s)\rceil$ steps.
+
+\smallskip
+\noindent\emph{Correction.}
+For fixed $|S|=s$, every element of $U_S^{(d)}$ lifts through
+$\pi_S$ to an element of
+\[
+ [G,G]\cap\bigcap_{b\notin S}K_b .
+\]
+Indeed the derived subgroup at depth $d$ is generated by balanced
+iterated commutators with $2^d$ inputs from $U_S$. This follows
+inductively from the commutator identities since conjugation by
+$U_S$ preserves the set of such values. Assign a different input
+to each $b\notin S$ and lift it to $K_b$ by definition of $U_S$.
+Lift the remaining inputs arbitrarily. At each outside player
+one input becomes the identity, killing the entire commutator.
+Its abelianization is zero since $d\ge1$.
+
+In each $D$-orbit of classes choose a target $t$, the current
+$f_S$-value of one class in that orbit. For each class $A$ in
+the orbit take the indicated lift $V_A$ of $f_S(A)^{-1}t$.
+Append $V_A$ to $\phi(x)$ for every $x$ in $A$. At $a\in S$,
+rows identified by $\pi_a$ receive the very same appended word.
+At $b\notin S$ all appended words vanish. Thus the kernel condition
+persists and the count formula is unchanged. This fixes $S$
+and changes no $f_T$ with $T\not\subseteq S$. Correcting all sets
+of size $s$ and completing the descent yields $i=j+1$.
+
+Finally lift the quotient word to a signed word $W$ using any
+representatives and alternating signs. It has total count zero, so
+\eqref{eq:transfer-count} gives
+$\overline{\phi(W)}=|D|^j\operatorname{Tr}_D(z)$.
+At each player $a$, the map $\pi_a\phi$ agrees on rows with equal
+quotient questions, by the kernel condition and \eqref{eq:orbit}
+for $S=\{a\}$. The original cancellations pair opposite signs, so
+$\pi_a\phi(W)=1$. To read $\phi(W)$ as an alternating word fix a row
+$x_0$ and replace $x$ by $x x_0$ and $x^{-1}$ by $x_0 x$.
+The extra signed count at $x_0$ is zero. At each player this
+replacement evaluates the projected free generators $y$ as
+$q_y q_{L_a x_0}$ in the free product of question involutions
+$q_y$. Hence the new word cancels freely.
+\end{proof}
+
+\begin{cor}\label{cor:cyclic-sylow}
+If a Sylow $2$-subgroup of $H$ is cyclic, the Cayley game of $H$
+admits a refutation.
+\end{cor}
+\begin{proof}
+By the retraction in Section~\ref{sec:pairs}, $H$ has a normal subgroup $N$
+of odd order with cyclic quotient $\Z/q\Z$. The group $N$ acts
+on both families by left multiplication. The quotient table is
+the Cayley game of $\Z/q\Z$ with repeated players. Use the word
+$\prod_{i=0}^{q-1} E_i O_{-i}$. At player $t$ its positions in
+$\Z/(2q)$, numbered from zero, pair by $j\mapsto 2t+1-j$,
+a noncrossing reflection with equal questions at paired positions.
+Indeed it reverses each of the intervals $[0,2t+1]$ and
+$[2t+2,2q-1]$, for $0\le t<q$.
+Its alternating count vector transfers to $r$, including when
+$q=1$. Apply Theorem~\ref{thm:orbit-lift} with $D=N$. The resulting
+multiplicity is odd since $|N|$ is odd.
+\end{proof}
+
+In fact for any $N\le H$ one can use the table on $N\backslash H$
+with questions $Ng,Nga$. Taking $N=H$ shows that for every group
+some power of $|H|$ times $r$ is realized exactly.
+
+\section{An odd-order obstruction in degree three}\label{sec:cubic}
+
+The existence of a refutation need not give a cancelling word
+with the primitive alternating counts. Even after allowing extra
+occurrences, degree two can miss an index in odd order.
+
+\begin{thm}\label{thm:three}
+For $H=C_3\times C_3$, the alternating vectors of freely cancelling
+words form $3\Z r$. In fact a word of vector $kr$ whose Magnus
+expansions vanish in degrees one through three modulo three at
+all players must have $3\mid k$.
+\end{thm}
+\begin{proof}
+Work over $\F_3$, writing $x=(x_1,x_2)$ and
+$m_{ij}(x)=x_1^i x_2^j$. Use the six signed strings
+\[
+\begin{array}{rrr}
++\texttt{01022021} & -\texttt{01101221} & +\texttt{02101220}\\
+-\texttt{11022110} & +\texttt{12022010} & +\texttt{12122020}.
+\end{array}
+\]
+A string with sign $\epsilon$ and successive digit pairs
+$A,B,C,D$ contributes
+\[
+ \epsilon\,m_A(a)m_D(z)
+ \bigl(m_B(x)m_C(y)-m_B(y)m_C(x)\bigr)
+\]
+and a second term obtained by interchanging the two coordinates
+simultaneously in $a,x,y,z$. Let $f(a,x,y,z)$ be the sum of these
+twelve contributions. For clauses $u,v,w$ write
+\[
+ \Phi(u,v,w)=\sum_{a\in H} f(a,L_a u,L_a v,L_a w).
+\]
+It is skew in the first two arguments. The following are small
+finite identities checked by \texttt{check\_cayley\_three.py}:
+\begin{align*}
+ \Phi(u,v,u)+\Phi(u,v,v)&=0,\\
+ \Phi(u,v,w)+\Phi(v,w,u)+\Phi(w,u,v)&=0 .
+\end{align*}
+For reproducibility, run through the $18^2$ pairs and $18^3$ triples
+using $L_a E_g=g$, $L_a O_g=g+a$ in the formula above.
+Order the $E$ clauses first and the $O$ clauses second, in
+lexicographic order within each family. Put $\eta(E_g)=1$ and
+$\eta(O_g)=-1$. One further check, with equality of neighboring
+indices allowed only for $O$ clauses, gives
+\begin{equation}\label{eq:cubic-sum}
+ \sum_{u\le v\le w}\eta(u)\eta(v)\eta(w)\Phi(u,v,w)=1 .
+\end{equation}
+
+Here is why the checks detect arbitrary lengths. At each player
+use the free associative algebra on $X_s$ truncated above degree
+three. In the product of these algebras set
+$U_u=(X_{L_a u})_a$ and let $G$ be the group generated by
+$1+U_u$ for the eighteen clauses. On elements with constant one
+and zero degree-one part, apply the linear functional on degree
+three giving the coefficient of $X_xX_yX_z$ at player $a$ weight
+$f(a,x,y,z)$. This is an additive homomorphism since cross terms
+of two positive-degree parts have degree at least four.
+
+It vanishes on $G'$. Indeed, for $U=U_u$, $V=U_v$, the commutator
+of $1+U$ and $1+V$, in the convention $[g,h]=ghg^{-1}h^{-1}$,
+has degree-two term $UV-VU$ and degree-three term
+$-(UV-VU)(U+V)$. The first identity gives zero on the latter.
+Commuting once more with $1+U_w$ gives cubic term
+$(UV-VU)U_w-U_w(UV-VU)$, on which the functional vanishes by
+the cyclic identity, skewness and $2=-1$ in $\F_3$.
+These elements generate the derived subgroup since all commutators
+of weight four vanish.
+
+The product $\prod_u(1+U_u)^{\eta(u)}$ in the chosen order has
+zero degree-one part by incidence balance. Its functional value
+is \eqref{eq:cubic-sum}, since each inverse factor expands as
+$1-U_u+U_u^2-U_u^3$. Any signed word of vector $kr$ agrees with
+the $k$th power of this product modulo $G'$, so its functional
+value is $k$ modulo three. This also works in the based convention,
+since $f$ vanishes when any question argument is zero. A freely
+cancelling word, read with alternating exponents, has product one
+at every player and thus requires $3\mid k$.
+
+For completeness a word giving $3r$ has blocks
+\[
+ U_s(a)=\prod_{j=0}^2 E_{(a+j,s)}O_{(-a-j,-s)},\qquad
+ W=\prod_{a=0}^2 U_0(a)U_1(a)U_2(a).
+\]
+At player $(d,t)$ the block with $2s=t$ cancels by the cyclic
+reflection matching. For the two other colors $s,s'$ the
+projection of $U_s(a)$ is the reverse of that of $U_{s'}(1+d-a)$.
+After removing the first color the same cyclic matching therefore
+cancels the remaining blocks. Concatenation and reversal finish
+the proof.
+\end{proof}
+
+\subsection{Prime factors of the lifting index}
+
+Write $d(H)$ for the positive generator of the group of realizable
+multiplicities $k$. Concatenation and reversal give a subgroup
+of $\Z$. Its positive generator exists by Theorem~\ref{thm:orbit-lift} with
+$N=H$, and all its prime divisors divide $|H|$. For the quotient
+table on $N\backslash H$ define $d(N\backslash H)$ in the same way,
+with the full right action of $H$ understood. This index exists
+as one can project a word of nonzero multiplicity from $H$.
+
+\begin{prop}\label{prop:local-index}
+For every $N\le H$ and prime $p\nmid |N|$ one has
+\[
+ v_p(d(H))=v_p(d(N\backslash H)).
+\]
+Consequently $d(A\times B)=d(A)d(B)$ for groups of coprime orders.
+Also $d(T)\mid d(H)$ for each subgroup $T\le H$.
+\end{prop}
+\begin{proof}
+Collapsing each label to its $N$-coset takes a cancelling word
+to a cancelling word and multiplies its multiplicity by $|N|$.
+Conversely, lifting by Theorem~\ref{thm:orbit-lift} multiplies
+the multiplicity by a power of $|N|$, since left multiplication
+acts freely on both families. This gives the valuation statement.
+For normal $N$ the quotient table is the Cayley game on $H/N$
+with repeated players. Applying this twice and using the prime
+support of each index gives the direct product formula.
+
+For subgroup restriction, retain only players in $T$, and read a
+cancelling word with alternating exponents. Delete all rows at
+indices outside $T$. At every retained player this is precisely
+the free-group homomorphism killing generators outside $T$, so
+the resulting signed word still projects to the identity. Its
+multiplicity is unchanged. The conversion to an alternating word
+in the proof of Theorem~\ref{thm:orbit-lift} finishes the claim.
+\end{proof}
+
+In particular, if a quotient by a normal subgroup of order prime
+to $p$ is cyclic, then $p\nmid d(H)$. If $H$ has a normal subgroup
+of odd order with quotient $\V$, then $v_2(d(H))=1$, since
+$d(\V)=2$ by \cite{KG}. More generally the parity of $d(H)$
+is determined by Theorem~\ref{thm:main}.
+
+\begin{cor}\label{cor:three-index}
+If a Sylow $3$-subgroup of $H$ is noncyclic, then $3\mid d(H)$.
+The same divisibility holds for signed vectors $kr$ passing all
+Magnus tests through degree three modulo three. If $H$ has a normal
+subgroup of order prime to three with quotient $C_3^2$, then
+$v_3(d(H))=1$.
+\end{cor}
+\begin{proof}
+A noncyclic finite $3$-group contains $C_3^2$. Indeed choose a
+minimal noncyclic subgroup $P$. A maximal subgroup
+$\langle a\rangle$ is cyclic of index three. Write $|a|=3^h$.
+If $h=1$ then $P=C_3^2$. Otherwise take $b\in P\setminus\langle a\rangle$.
+We have $b^3\in\langle a^3\rangle$ since $P$ is noncyclic, and
+$b$ centralizes $a^3$ since $\langle a^3,b\rangle$ is proper.
+Thus $bab^{-1}=a^t$ with $t\equiv 1\bmod 3^{h-1}$, so
+$1+t+t^2\equiv 3\bmod 3^h$. It follows that
+$(a^j b)^3=a^{3j} b^3=1$ for some $j$. The order-three subgroup
+generated by this outside element and the order-three subgroup of
+$\langle a^3\rangle$ commute and intersect trivially.
+
+Apply Theorem~\ref{thm:three} to that subgroup of order nine.
+Restriction works unchanged in the truncated algebras, by setting
+all question variables outside the subgroup to zero. For the last
+assertion use Proposition~\ref{prop:local-index} and
+$d(C_3^2)=3$.
+\end{proof}
+\begin{ex}\label{ex:symmetric-index}
+One has $d(S_3)=1$, where extra occurrences are allowed.
+The quotient by $A_3$ is cyclic, so $d(S_3)$ divides a power
+of three. For the other direction let $N$ be generated by a
+transposition. The table on $N\backslash S_3$ has three labels
+$0,1,2$ and projects by $E_i\mapsto i$, $O_i\mapsto \tau(i)$
+for permutations $\tau$. Set the generator at question $0$ to one
+and denote the other two by $a,b$. With $[x,y]=xyx^{-1}y^{-1}$ put
+\[
+ W=E_1E_2 O_0^{-1}O_1^{-1}O_2^{-1},
+ \qquad C=\prod_{0\le i<j\le 2}[O_i,O_j].
+\]
+If $1$ precedes $2$ in $\tau(0),\tau(1),\tau(2)$, both $W$ and $C$
+project to $[a,b]$. Otherwise they project to $1$ and $[a,b]^{-1}$
+respectively. Thus $W^2[E_1,E_2]^{-1}C^{-1}$ projects to the identity
+at every player. Replacing positive $x$ by $x E_0$ and negative
+$x^{-1}$ by $E_0 x$ gives the missing $E_0$ count of two and gives
+a freely cancelling word of multiplicity two. Theorem~\ref{thm:orbit-lift}
+now makes $d(S_3)$ divide a power of two as well.
+\end{ex}
+
+\section{One identity for three consequences}\label{sec:cert}
+
+Use $m=2$ or $4$. Choose a subset $S$ of the players, integer-valued
+functions $f_a,h_a$ on the question set for $a\in S$, and integers
+$w_x$ on clauses with $w_{x_*}=1$ at some clause $x_*$. Write
+\[
+ F_x=(f_a(L_a x))_{a\in S},\quad H_x=(h_a(L_a x))_{a\in S},
+ \quad D_x=F_x\cdot H_x.
+\]
+Here $D_x$ denotes an ordinary integer, separate from the pair
+array of Section~\ref{sec:pairs}. Our certificate consists of
+\begin{align}
+ F_x\cdot H_y&\equiv w_x w_y\pmod m
+                              &&\text{for all }x,y,\label{eq:rankone}\\
+ \sum_x r_x w_x^2&\equiv m\pmod{2m}.\label{eq:defect}
+\end{align}
+The first congruence gives a rank-one matrix even when restricted
+to the selected players. Incidence balance always gives
+$\sum_x r_xD_x=0$.
+
+\subsection{Obstruction modulo \texorpdfstring{$m$}{m}}
+
+\begin{lem}\label{lem:obs}
+Given \eqref{eq:rankone}--\eqref{eq:defect}, no odd multiple of $r$
+passes the second-order test modulo $m$.
+\end{lem}
+\begin{proof}
+Consider an alternating word $(x_j)$ with signed counts $kr$.
+By \eqref{eq:rankone} at $y=x_*$,
+$W=\sum_j\epsilon_j w_{x_j}\equiv0\pmod m$.
+Consequently $W^2\equiv0\pmod{2m}$, since $m$ is even. Expanding,
+\[
+ 0\equiv\sum_j w_{x_j}^2+
+  2\sum_{j<l}\epsilon_j\epsilon_l F_{x_j}\cdot H_{x_l}
+       \pmod{2m}.
+\]
+If all mixed coefficients vanish modulo $m$, then only the local
+diagonal counts $-N_u/2$ contribute in the second term, which
+therefore equals $-\sum_j D_{x_j}$ modulo $2m$.
+Each $w_{x_j}^2-D_{x_j}$ is divisible by $m$, so multiplying it
+by $\epsilon_j$ does not change it modulo $2m$. This gives
+\[
+ 0\equiv k\sum_x r_x(w_x^2-D_x)\equiv km\pmod{2m},
+\]
+as required.
+\end{proof}
+
+\subsection{A direct perfect strategy}
+
+Put $\zeta=\exp(\pi i/m)$ and at each $a\in S$ take a Hilbert
+space with orthonormal basis indexed by $\Z/m\Z$. For question $s$
+define, with $f=f_a(s)$ and $h=h_a(s)$,
+\begin{equation}\label{eq:reflection}
+ A_{a,s}\ket{u}=\zeta^{fh-2hu}\ket{f-u}.
+\end{equation}
+This monomial unitary squares to the identity. At the remaining
+players start with the identity in dimension one. Let $U$ be the
+submodule spanned by the $F_x$ in $(\Z/m\Z)^S$. Set
+\[
+ \kappa(u)=H_{x_*}\cdot u,\qquad
+ \psi=|U|^{-1/2}\sum_{u\in U}\zeta^{\kappa(u)^2}\ket{u}.
+\]
+The square of a residue modulo $m$ is well defined modulo $2m$.
+Equation~\eqref{eq:rankone} gives
+$\kappa(F_x)=w_x$ and $H_x\cdot u=w_x\kappa(u)$ modulo $m$
+for all $u\in U$. In clause $x$ the joint operator sends the
+basis vector at $u$ to the one at $F_x-u$ with multiplier
+$\zeta^{D_x-2H_x\cdot u}$. Since $u\mapsto F_x-u$ permutes $U$,
+the eigenvalue on $\psi$ is
+\[
+ \zeta^{D_x-w_x^2}\in\{1,-1\}.
+\]
+There are oddly many negative eigenvalues by \eqref{eq:defect}
+and incidence balance. Negating one observable flips the signs at
+the two endpoints of an edge of the complete bipartite graph.
+Any even set of vertices can be flipped by pairing its vertices
+and using paths, so the unique negative sign can be put at $O_e$.
+This adjustment keeps all players outside $S$ deterministic.
+
+For $m=2$ the reflections are $I,X,Y,Z$ up to signs. Conversely,
+if $kr$ passes modulo two with $k$ odd, there is no perfect Pauli
+strategy, even allowing any finite number of qubits per player.
+Indeed, sort a passing word by question at each player. Each pair
+of local Pauli observables commutes or anticommutes
+\cite{Gott}. The parity of swaps for each pair of distinct
+questions is its corresponding mixed coefficient modulo two, so
+the sign from sorting is positive. Each local multiplicity is even,
+and the product is the identity. On a perfect state it would act
+as $-1$.
+
+\subsection{Scalar correlation}
+
+Here the same identity gives a consequence for products of scalar
+tests, extending the Klein case of \cite{KC}. Let $q(x)$ denote
+the target sign. For a probability law $\nu$ on lists of $N$
+clauses, set
+\[
+ B_N(\nu)=
+ \max_{b_a:H^N\to\T}
+ \left|\E_\nu\prod_{j=1}^N q(x_j)
+       \prod_{a\in H} b_a(L_a x_1,\ldots,L_a x_N)\right|,
+ \qquad \T=\{z\in\C:|z|=1\}.
+\]
+This tests a single product of targets across the list.
+
+\begin{prop}\label{prop:scalar}
+A certificate modulo $m$ gives $B_N(\nu)\ge m^{-1/2}$ for every
+$N\ge1$ and every $\nu$. For $N=1$ and full support one has
+$B_1(\nu)<1$.
+\end{prop}
+\begin{proof}
+The ratio of $q_*(x)=\zeta^{w_x^2}$ to $q(x)$ has equal products
+on both clause families by \eqref{eq:defect}. It is therefore
+a product of local phases. To see this, restrict to edges of
+a spanning tree and set other phases to one. Remove a leaf,
+assign its required phase to the incident edge and divide its
+neighbor's requirement by that phase. The product identity
+persists and settles the last vertex. Thus one may replace $q$
+by $q_*$ in the maximum.
+
+Write $W=\sum_j w_{x_j}\pmod m$. At each $a\in S$ use the phase
+\[
+ \zeta^{2\sum_{j<l} f_a(L_a x_j)h_a(L_a x_l)} .
+\]
+The product including the $q_*$ factors is $\zeta^{W^2}$
+by \eqref{eq:rankone}. Every character of $W$ factors into local
+tests because $W=\sum_j F_{x_j}\cdot H_{x_*}$ modulo $m$.
+Expand $z\mapsto\zeta^{-z^2}$ in characters of $\Z/m\Z$.
+Its coefficients have sum of absolute values at most $\sqrt m$
+by Parseval and Cauchy--Schwarz. Taking expectation after
+multiplication by $\zeta^{W^2}$ gives $1\le\sqrt m\,B_N(\nu)$.
+Finally, equality to one in the single-clause test with full support
+would force a product of local phases to agree with $q$ up to a
+constant on every clause, which is impossible by incidence balance.
+\end{proof}
+
+\begin{cor}[Repetition dichotomy]\label{cor:scalar}
+For independent clauses of laws $\mu_1,\ldots,\mu_N$, put
+$m_i=\min_x\mu_i(x)$ and $\nu=\bigotimes_i\mu_i$.
+\begin{enumerate}
+\item If $P$ is cyclic, there is a $c_H>0$ such that
+\[
+ \exp\left(-4\log(2)\sum_i m_i\right)
+ \ \le\ B_N(\nu)\ \le\
+ \exp\left(-c_H\sum_i m_i\right).
+\]
+\item If $P$ is noncyclic, $B_N(\nu)\ge1/2$, even if $\nu$ is
+replaced by any joint law. The bound improves to $1/\sqrt{2}$
+whenever a perfect Pauli strategy exists.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Flips along edges give a deterministic strategy losing just a
+chosen lightest clause. Taking products gives the lower bound in
+part 1 since $\log(1-2t)\ge-4t\log 2$ on $[0,1/4]$.
+For the upper bound use Corollary~\ref{cor:cyclic-sylow} to fix
+one ordered lift of $kr$ with $k$ odd. All rows occur and
+$\prod_x q(x)^{kr_x}=-1$. The word estimate of
+\cite[Lemma~3.1]{KC} gives the asserted bound, absorbing
+$|1-(-1)|^2$ into $c_H$. Part 2 follows from
+Proposition~\ref{prop:scalar} and the certificates of
+Section~\ref{sec:list}.
+\end{proof}
+
+\section{The finite list of certificates}\label{sec:list}
+
+\subsection{Two ways to enlarge a game}
+
+Suppose $T\le H$ has a surjection $\pi:T\to G$ with odd kernel.
+A certificate on $G$ gives one on $H$ with the same $m$ and number
+of selected players. Choose one lift in $T$ of each selected player.
+Pull its two functions back along $\pi$ on $T$, and set them to zero
+outside $T$. Pull the clause weights $w$ back in the same way.
+For $g\in T$, both types of clause in \eqref{eq:game} reproduce
+the smaller game, since $\pi(ga)=\pi(g)\pi(a)$. For $g\notin T$,
+all selected players see questions outside $T$. Thus
+\eqref{eq:rankone} persists, and \eqref{eq:defect} is multiplied
+by an odd integer. This covers both subgroup inclusion and pullback
+along a quotient of odd kernel. In particular a Klein subgroup
+already suffices for a certificate modulo four.
+
+\subsection{Certificates on six groups}
+
+For $\V$ label the group by $0,1,2,3$ with bitwise XOR as addition.
+As in \cite{KG,KC}, take $m=4$ and, at each of the four players,
+\[
+ f=(0,1,0,-1),\qquad h=(0,0,1,-1),\qquad
+ w_{E_g}=0,\quad (w_{O_g})_g=(1,-1,-1,1).
+\]
+The sums of $f,h$ vanish. The correlation
+$\sum_a f(a) h(a+g)$ is $(1,-1,-1,1)$, a character of $\V$.
+This gives \eqref{eq:rankone} on odd-family clauses, and the other
+entries vanish modulo four. The signed square sum is $-4$.
+
+For the other five groups use $m=2$. We specify label conventions
+so that each identity can be checked independently.
+\begin{itemize}
+\item $C_2^3$ uses bitwise XOR on $0,\ldots,7$.
+\item For $C_4\times C_2$ and $D_8$, the index $s+4t$ means
+$r^s v^t$ with $0\le s<4$, $0\le t<2$, $r^4=v^2=e$.
+Conjugation by $v$ fixes $r$ in the first group and inverts it
+in the second.
+\item For $Q_8$ use the order $1,i,j,k,-1,-i,-j,-k$.
+\item For $A_4=\V\rtimes C_3$ write $s+4t$ for $(s,t)$,
+$0\le s<4$, $0\le t<3$. Multiplication sends $(s,t),(s',t')$
+to $(s+T^t s',t+t')$ with $T=(1\,2\,3)$ on $\V$.
+\end{itemize}
+
+Each pair in the table gives $f_a/h_a$ as hexadecimal masks,
+in the displayed player order. Bit $s$, starting at zero with
+the least significant bit, is the value at question $s$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Group & Players & Masks\\
+\midrule
+$C_2^3$ & $0,\ldots,5$ & \texttt{14/06 28/22 50/14 24/06 60/14 18/22}\\
+$C_4\times C_2$ & $0,\ldots,6$ &
+\texttt{0A/08 2E/22 0A/04 84/0C A2/A0 A0/22 2C/A0}\\
+$D_8$ & $0,\ldots,5$ & \texttt{52/50 60/22 38/50 78/18 12/18 0A/22}\\
+$Q_8$ & $0,\ldots,5$ & \texttt{08/88 82/84 96/06 14/0A 08/88 14/0C}\\
+$A_4$ & $0,7,8,9,11$ & \texttt{F6C/0CA 350/C6A 21E/CA0 D72/CF6 14E/056}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the full verification rule for the small tables. Number
+$E_g,O_g$ by $g,n+g$ respectively. Take $w_x=D_x\bmod 2$ in
+$\{0,1\}$. The support of $w$, the signed square sum $\Delta$,
+and the number $b$ of bad ordered pairs are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Group & Support & $\Delta$ & $b$\\
+\midrule
+$C_2^3$ & $4,5,9,10,12,14$ & $-2$ & 0\\
+$C_4\times C_2$ & $1,2,3,7,9,12$ & $2$ & 0\\
+$D_8$ & $1,3,5,6,12,15$ & $2$ & 0\\
+$Q_8$ & $1,7,8,10,11,15$ & $-2$ & 0\\
+$A_4$ & $2,3,4,5,10,11,13,14,16,18,20,21,22,23$ & $-2$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Specifically, for each $x,y$ start with $z=w_x w_y$ and for every
+selected player $a$ add bit $L_a x$ of the first mask times bit
+$L_a y$ of the second. Count one bad pair if the result is odd.
+There are at most $24^2$ pairs per table. Thus
+\eqref{eq:rankone}--\eqref{eq:defect} hold. The accompanying
+\texttt{check\_cayley\_game.py} also applies the joint reflections
+to all basis terms in the proposed states, using exponents modulo
+$2m$ throughout.
+
+\subsection{Why the list suffices}
+
+\begin{lem}\label{lem:list}
+If $P$ is noncyclic of order at least eight, it contains a noncyclic
+subgroup of order eight. If $P\simeq\V$ and $\N\ne\Cent$, a subgroup
+of $H$ maps onto $A_4$ with odd kernel.
+\end{lem}
+\begin{proof}
+For the first part, induct on $|P|$. Assume $|P|>8$ and all proper
+subgroups are cyclic. Take a maximal subgroup
+$A=\langle a\rangle$ of index two, of order $2^r$ with $r\ge3$,
+and $x\notin A$. Here we use the elementary fact that a maximal
+subgroup of a finite $2$-group is normal of index two. Indeed its
+action on its own cosets by left translation has evenly many fixed
+points, so its normalizer is larger and maximality finishes the claim.
+We have $x^2\in\langle a^2\rangle$, since otherwise it generates
+$A$ and $P$ is cyclic. The same holds for $ax$.
+The proper subgroups generated by $a^2$ with $x$ and with $ax$
+are cyclic, since each has order $2^r$. Thus $x^2$ and $(ax)^2$
+both generate $\langle a^2\rangle$. Write $xax^{-1}=a^j$.
+As $x$ centralizes $a^2$, we have $j\equiv1\bmod 2^{r-1}$.
+The exponents of $x^2$ and $(ax)^2$ on $a$ are both $2\bmod 4$,
+yet they differ by $1+j\equiv2\bmod4$, a contradiction.
+
+The noncyclic groups of order eight are exactly the four in the
+table. Exponent two gives $C_2^3$. Otherwise an element of order
+four generates a cyclic subgroup of index two. An outside element
+either centralizes a generator, giving $C_4\times C_2$ after adjusting
+the outside element to square to one, or inverts it. In the latter
+case its square is the identity or the central involution, giving
+$D_8$ or $Q_8$.
+
+Finally, for $P\simeq\V$ the image of $\N$ in
+$\op{Aut}(P)\simeq S_3$ has odd order. If nontrivial it has order
+three. Taking a suitable power of a preimage gives an element $z$
+of odd order inducing a $3$-cycle. Then $P\rtimes\langle z\rangle$
+maps onto $A_4$ with odd kernel $\langle z^3\rangle$.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{thm:main} and~\ref{thm:quantum}
+except for the Pauli resource bounds]
+If $P$ is noncyclic and has order at least eight, the tables give
+a binary certificate by subgroup inclusion. The same holds for
+$P\simeq\V$ with $\N\ne\Cent$ by the odd-kernel construction.
+A binary obstruction also rules out passing modulo four. If
+$P\simeq\V$ with $\N=\Cent$, the Klein certificate still obstructs
+modulo four by subgroup inclusion, although the binary test passes.
+This recovers both modular obstructions by explicit certificates.
+Section~\ref{sec:cert} now gives the
+strategies and the converse for Pauli strategies. Since a perfect
+strategy precludes a refutation, Corollary~\ref{cor:cyclic-sylow}
+gives the remaining direction of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Players and qubits}\label{sec:seven}
+
+\subsection{An exact rank criterion}
+
+Label $H$ by $0,\ldots,n-1$, with $0=e$, and put
+$E_0<\cdots<E_{n-1}<O_0<\cdots<O_{n-1}$.
+For a set $S$ of players take one alternating matrix
+$\Omega^a$ over $\F_2$ per $a\in S$, indexed by questions
+with zero row and column at $0$. Consider the equations
+\begin{align}
+ \sum_{a\in S}\Omega^a_{L_a x,L_a y}&=0\qquad(x<y),
+    \label{eq:symplectic}\\
+ \sum_{a\in S}\ \sum_{\substack{x<y\\L_a x>L_a y}}
+        \Omega^a_{L_a x,L_a y}&=1 .
+    \label{eq:inversion}
+\end{align}
+
+\begin{prop}\label{prop:resource}
+There is a perfect Pauli strategy using at most $d_a$ qubits at
+$a\in S$ and deterministic answers elsewhere if and only if
+\eqref{eq:symplectic}--\eqref{eq:inversion} have a solution
+with $\operatorname{rank}\Omega^a\le2d_a$ for each $a\in S$.
+\end{prop}
+\begin{proof}
+Write $A_x$ for the joint observable and put $B_x=A_x A_{E_0}$.
+In a perfect strategy all $B_x$ share a nonzero eigenvector and the
+product of their eigenvalues there is $-1$. Up to a scalar the local
+factor $A_{a,s} A_{a,0}$ is $X^{u_s}Z^{v_s}$ for binary vectors of
+length $d_a$ depending on $a$, with $u_0=v_0=0$. Here $X^u$ and
+$Z^v$ are tensor products over the bits. Use
+\[
+ \Omega^a_{st}=u_s\cdot v_t+u_t\cdot v_s .
+\]
+This form has rank at most $2d_a$. The $B_x$ commute in pairs,
+since two Pauli operators up to phases with a common eigenvector
+cannot anticommute. This gives \eqref{eq:symplectic}.
+The product of the $B_{E_g}$ followed by the inverses of the
+$B_{O_g}$ acts by $-1$. Sort it locally in increasing question
+order. Each factor and its inverse cancel, and each interchange
+of distinct questions $s,t$ contributes $(-1)^{\Omega^a_{st}}$.
+This gives \eqref{eq:inversion}.
+
+Conversely, splitting off hyperbolic pairs expresses every such
+$\Omega^a$ by vectors $u_s,v_s$ as above, setting the radical to
+zero. Take the Hermitian Pauli
+$i^{u_s\cdot v_s}X^{u_s}Z^{v_s}$, with the dot product in the
+exponent taken over the integers. Use identities elsewhere.
+The joint operators commute by \eqref{eq:symplectic}. Their
+signed product is $-I$ by \eqref{eq:inversion}. A common
+eigenvector therefore gives an odd number of negative signs.
+Adjust the signs by the edge argument of Section~\ref{sec:cert},
+which allows deterministic players to change their signs too.
+\end{proof}
+
+The construction with a smaller player set transfers to a larger
+group along the same maps as in Section~\ref{sec:list}. Concretely,
+pull the Pauli observables back to $T$ at the selected lifts, take
+identities outside $T$ and at other players, and use the same
+state. There are still oddly many negative signs because the kernel
+has odd order. Correct the signs on the full table as before.
+
+\subsection{The sharp bounds}
+
+\begin{prop}\label{prop:sharp}
+The following are the minimum numbers of nondeterministic players
+in a perfect Pauli strategy.
+\[
+\begin{array}{lccccc}
+\toprule
+ & C_2^3 & C_4\times C_2 & D_8 & Q_8 & A_4\\
+\midrule
+ \text{One qubit per player} & 6 & 7 & 6 & 6 & 5\\
+ \text{Any number per player} & 6 & 6 & 6 & 5 & 5\\
+\bottomrule
+\end{array}
+\]
+In both columns where the minimum decreases, it can be attained
+with two qubits at two players and one at the others in $S$.
+The two larger registers are necessary at that minimum.
+\end{prop}
+\begin{proof}
+The single-qubit upper bounds are in Section~\ref{sec:list}.
+For the two improvements, encode the upper triangle of each
+$\Omega^a$ as a hexadecimal integer. Bit zero corresponds to the
+first pair in lexicographic order on $1\le s<t\le7$. The following
+blocks in the indicated player order solve
+\eqref{eq:symplectic}--\eqref{eq:inversion}.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Group & Players & Blocks\\
+\midrule
+$C_4\times C_2$ & $0,2,4,5,6,7$ &
+\texttt{80000 1C3600 5000 40300 104740 2240}\\
+$Q_8$ & $0,1,2,3,4$ &
+\texttt{134000 106000 17AA94 1BCCA4 F4630}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their ranks divided by two are respectively $(1,2,1,1,2,1)$ and
+$(2,1,1,1,2)$. Thus Proposition~\ref{prop:resource} applies.
+
+For lower bounds without a rank constraint, one may assume that
+$0\in S$. Replacing all players $a$ by $ha$ simply reindexes the
+$O$ clauses by $g\mapsto gh^{-1}$, preserving the parity of
+negative targets. Pad smaller sets by zero blocks. At the proposed
+minimum $k$ and one below, enumerate all sets containing $0$.
+For each, solve the binary affine equations by elimination.
+We give the numbers of consistent systems over the numbers tested.
+\[
+\begin{array}{lccccc}
+\toprule
+ & C_2^3 & C_4\times C_2 & D_8 & Q_8 & A_4\\
+\midrule
+ |S|=k-1 & 0/35 & 0/35 & 0/35 & 0/35 & 0/165\\
+ |S|=k   & 21/21 & 21/21 & 9/21 & 20/35 & 20/330\\
+\bottomrule
+\end{array}
+\]
+
+It remains to impose rank bounds on the two groups of order eight
+where the two rows of minima differ. Each local form has
+$\binom{7}{2}=21$ variables.
+The set $\mathcal A$ of allowed blocks
+consists of the zero block and the $2667$ nonzero forms $u\wedge v$.
+Indeed ordered independent pairs in $\F_2^7$ give
+$(128-1)(128-2)/6$ two-dimensional subspaces, each with one nonzero
+exterior square. One may simply enumerate all $128^2$ pairs.
+
+Solve \eqref{eq:symplectic}--\eqref{eq:inversion} over $\F_2$ by
+elimination. Starting with this affine space, impose membership
+in $\mathcal A$ one player at a time. The following rule keeps
+a disjoint union of cosets with common direction $V$. For the
+projection $p$ onto the next block, use elimination on a basis
+of $V$ to obtain a linear section $s:p(V)\to V$. Replace each
+coset $v+V$ by
+\[
+ \bigcup_{\substack{t\in\mathcal A\\t-p(v)\in p(V)}}
+  \left(v+s(t-p(v))+(V\cap\ker p)\right).
+\]
+Each summand consists of precisely those vectors in the old coset
+whose block equals $t$. Grouping $t$ by its residue modulo $p(V)$
+avoids iterating through $\mathcal A$ for every coset.
+
+For each of the twenty consistent five-player systems on $Q_8$,
+project the full solution set onto each block separately and
+intersect that image with $\mathcal A$. The sorted list of
+cardinalities is always $(0,0,96,96,96)$.
+
+For $C_4\times C_2$, translation and automorphisms reduce an
+omitted pair to $(0,1),(0,2)$ or $(0,4)$. Indeed the differences
+have order four, lie in $2H\setminus\{0\}$, or are involutions
+outside $2H$. Each class is transitive under automorphisms by
+changing generators of the two direct factors. Leave one of the
+six blocks unrestricted and impose membership in $\mathcal A$
+on the other five in turn. All eighteen final sets are empty.
+As intermediate checks we record the maximum number of cosets
+in each run, in order of the unrestricted player.
+\begin{center}
+\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Omitted & Affine dimension & Peak coset counts\\
+\midrule
+$0,1$ & 45 & $32,\ 32,\ 32,\ 32,\ 32,\ 32$\\
+$0,2$ & 47 & $8192,\ 8192,\ 128,\ 128,\ 128,\ 128$\\
+$0,4$ & 47 & $32768,\ 32768,\ 32768,\ 32768,\ 32768,\ 32768$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{check\_cayley\_game.py} chooses the next
+block minimizing the number of surviving values on the first
+current coset, breaking ties by the smaller player label.
+Only the sizes of intermediate lists depend on this choice.
+This proves the rank assertions.
+\end{proof}
+
+Combining Proposition~\ref{prop:sharp} with Lemma~\ref{lem:list}
+and the transfer of strategies completes
+Theorem~\ref{thm:quantum}.
+
+\subsection{A general lower bound via stabilizer states}
+
+The lower bound of five has an explanation independent of the
+Cayley setting. The following consequence of Diao's classification
+\cite[Theorem~1]{Diao} is separate from the finite checks above.
+
+\begin{cor}\label{cor:four}
+In any finite XOR game, a perfect Pauli strategy in which at most
+four players have noncommuting local observables implies a perfect
+product of local circle phases. The number four cannot be increased.
+\end{cor}
+\begin{proof}
+At each player with commuting observables, project onto a joint
+eigenspace, choosing the projections so the resulting state is
+nonzero. Record the local signs and remove these players.
+On the remaining registers the signed joint Pauli operators have
+a common $+1$ eigenvector, hence commute and generate a subgroup
+excluding $-I$. There is a pure stabilizer state satisfying the
+same constraints. Indeed extend their binary label space to a
+maximal isotropic subspace, assigning signs to additional independent
+generators. The joint positive projector has trace one by the
+Pauli trace identities \cite{Gott}.
+
+By \cite[Theorem~1]{Diao} a local Clifford at each of at most four
+parties takes this state, up to global phase, to the uniform
+superposition on a binary linear code $C$. The transformed local
+observables are $\alpha_{a,s} X^{u_{a,s}} Z^{v_{a,s}}$ with
+$\alpha_{a,s}\in\{1,-1,i,-i\}$. For each clause its joint shift
+$u$ preserves $C$ and its phase vector $v$ belongs to $C^\perp$,
+since the joint operator acts by a scalar on the superposition.
+That scalar is therefore the product of the local $\alpha_{a,s}$.
+Including the recorded signs gives the required phases on every
+clause. The $A_4$ construction in Section~\ref{sec:list} proves
+sharpness since the Cayley signs have no such factorization.
+\end{proof}
+
+\section*{Verification}
+
+The accompanying Lean development proves the general transfer
+theorem and the equivalence between a refutation and cyclic Sylow
+$2$-subgroups using lists with adjacent deletions. It proves the
+second-order classification for every integer multiplicity and
+modulus, including the integral test, by the algebraic method of
+Section~\ref{sec:algebra}. It also verifies the obstruction from
+a bilinear certificate and the exclusion of systems satisfying the
+Pauli commutation and sign laws in the binary passing case.
+
+The constructions of quantum states, the scalar estimates, the
+index examples and the Pauli resource calculations are manuscript
+arguments. The two Python programs named in the proofs use exact
+integer arithmetic. The finite checks of Section~\ref{sec:seven}
+are separate from the stabilizer classification used in
+Corollary~\ref{cor:four}.
+
+\begin{thebibliography}{99}
+\bibitem{KG}
+AxelHu, with Codex,
+\emph{Perfect strategies for the Klein XOR game and the smallest
+failures of ordered cancellation}, \href{https://github.com/AxelHu/math-research/tree/main/papers/klein-game}{Math research, preprint 313} (2026).
+\bibitem{KC}
+AxelHu, with Codex,
+\emph{Four-question XOR games and the Klein obstruction to exponential decay},
+\href{https://github.com/AxelHu/math-research/tree/main/papers/klein-correlations}{Math research, preprint 319} (2026).
+\bibitem{WHKN}
+A.~Bene Watts, A.~W.~Harrow, G.~Kanwar and A.~Natarajan,
+\emph{Algorithms, bounds, and strategies for entangled XOR games},
+\arX{1801.00821}.
+\bibitem{Diao}
+Z.~Diao, \emph{Four-party stabilizer states: unique factorization and
+a filtering gap}, \href{https://hexagonmath.org/pdf/2612.03826v1}{Hexagon 2612.03826v1} (2026).
+\bibitem{Gott}
+D.~Gottesman, \emph{Stabilizer codes and quantum error correction},
+Ph.D. thesis, Caltech, 1997, \arX{quant-ph/9705052}.
+\bibitem{Mag}
+W.~Magnus, \emph{\"Uber Beziehungen zwischen h\"oheren Kommutatoren},
+\href{https://doi.org/10.1515/crll.1937.177.105}{J.\ Reine Angew.\ Math.\ \textbf{177} (1937), 105--115}.
+\bibitem{Tang}
+Z.~Tang, C.~Zhu, G.~Bai, X.~Wang and R.~Chen,
+\emph{A sharp local-question threshold for GHZ-equatorial completeness
+in four-player XOR games}, \arX{2608.11139v1}.
+\end{thebibliography}
+\end{document}

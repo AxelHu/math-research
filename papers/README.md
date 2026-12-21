@@ -77,6 +77,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 313 | [Perfect strategies for the Klein XOR game and the smallest failures of ordered cancellation](klein-game/) | [PDF](klein-game/paper.pdf) · [TeX](klein-game/paper.tex) · [Lean](../formal/KleinGame.lean) |
 | 318 | [Completely split rational maps in small characteristic](small-characteristic/) | [PDF](small-characteristic/paper.pdf) · [TeX](small-characteristic/paper.tex) · [Lean](../formal/SmallCharacteristic.lean) |
 | 319 | [Four-question XOR games and the Klein obstruction to exponential decay](klein-correlations/) | [PDF](klein-correlations/paper.pdf) · [TeX](klein-correlations/paper.tex) · [Lean](../formal/KleinCorrelations.lean) |
+| 321 | [Ordered refutations and perfect strategies for Cayley XOR games](cayley-game/) | [PDF](cayley-game/paper.pdf) · [TeX](cayley-game/paper.tex) · [Lean](../formal/CayleyGame.lean) |
 
 ## Geometry and fractals
 
