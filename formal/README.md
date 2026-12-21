@@ -126,3 +126,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [302](../papers/semigroup-limits/) | [`SemigroupLimits`](SemigroupLimits.lean) | [26 modules](SemigroupLimits/) | — | [292](../papers/derivative-decay/) |
 | [303](../papers/phase-detection/) | [`PhaseDetection`](PhaseDetection.lean) | [63 modules](PhaseDetection/) | — | — |
 | [305](../papers/phase-scales/) | [`PhaseScales`](PhaseScales.lean) | [31 modules](PhaseScales/) | [PhaseDetection](PhaseDetection.lean) | — |
+| [307](../papers/conic-detection/) | [`ConicDetection`](ConicDetection.lean) | [51 modules](ConicDetection/) | [PhaseDetection](PhaseDetection.lean) | — |

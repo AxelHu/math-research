@@ -71,6 +71,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 208 | [Conics and the penultimate double diagonal space in even degree](penultimate-even/) | [PDF](penultimate-even/paper.pdf) · [TeX](penultimate-even/paper.tex) · [Lean](../formal/PenultimateEven.lean) |
 | 303 | [Detecting and comparing quadratic phases by permutation moments](phase-detection/) | [PDF](phase-detection/paper.pdf) · [TeX](phase-detection/paper.tex) · [Lean](../formal/PhaseDetection.lean) |
 | 305 | [Three scales for permutation moments of quadratic phase states](phase-scales/) | [PDF](phase-scales/paper.pdf) · [TeX](phase-scales/paper.tex) · [Lean](../formal/PhaseScales.lean) |
+| 307 | [Four-copy phase detection on a conic](conic-detection/) | [PDF](conic-detection/paper.pdf) · [TeX](conic-detection/paper.tex) · [Lean](../formal/ConicDetection.lean) |
 
 ## Geometry and fractals
 
