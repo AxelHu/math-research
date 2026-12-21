@@ -48,6 +48,8 @@ The finite check at order two enumerates the eight undominated assignments and e
 
 Two other checks use floating point. One constructs three different rare scales and evaluates the hinge increments with the exponential factors cancelled. The other enumerates assignments in 384 unnormalized tables with two positive first heights. It checks each charge, both regional cost bounds, the root inequality and the powered inequality at eight orders from $1.1$ to $5$.
 
+[Addendum on two rare scales](README-two-scales.md) · [Finite checks](../../tools/check_two_rare_scales.py)
+
 ## Verification in Lean
 
 [Standalone statements](Statement.lean) and [audit](Audit.lean) accompany the entry point.
