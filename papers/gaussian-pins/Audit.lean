@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 28 do throwError "unexpected count: {m}"
+  unless m == 60 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants; {audit.axioms}"
 
@@ -52,3 +52,58 @@ run_cmd do
 #print axioms GaussianPins.DarkDimensions.dense_null_dimensions
 
 #print axioms GaussianPins.Thin.matched_dense_dimensions
+
+/-! Prescribed sizes and rational dimensions. -/
+#print axioms GaussianPins.System.singular_of_moment
+#print axioms GaussianPins.System.moment_of_factors
+#print axioms ExactPins.center_half
+#print axioms ExactPins.majority
+#print axioms ExactPins.layout_gap
+#print axioms ExactPins.Plan.spaced
+#print axioms ExactPins.Plan.net
+#print axioms ExactPins.Plan.factors
+#print axioms ExactPins.Plan.singular
+#print axioms ExactPins.Plan.interval
+#print axioms ExactPins.common_residual
+#print axioms ExactPins.Plan.matched
+#print axioms ExactPins.consecutive
+#print axioms ExactPins.common_interval
+#print axioms ExactPins.matched_rational_dimensions
+
+/-! A single replacement of a translation. -/
+#print axioms OnePin.zero_gdelta
+#print axioms OnePin.empty_gdelta
+#print axioms OnePin.length_dichotomy
+#print axioms OnePin.interval_dichotomy
+#print axioms OnePin.Family.exchange
+#print axioms OnePin.Family.spaced
+#print axioms OnePin.Family.singular
+#print axioms OnePin.residual
+#print axioms OnePin.Family.switches
+#print axioms OnePin.exact_size_switches
+#print axioms OnePin.rational_switches
+
+/-! Critical Hausdorff measure on the fibres. -/
+#print axioms FibreCost.almost_cover
+#print axioms FibreCost.charge_integral
+#print axioms FibreCost.lower_fibre
+#print axioms FibreCost.majorant
+#print axioms FibreCost.null_slices
+#print axioms FibreCost.singular_slices
+#print axioms FibreCost.real_slices
+#print axioms FibreCost.critical_projection
+#print axioms FibreCost.lift_switch
+#print axioms FibreCost.interval_pair
+#print axioms FibreCost.rational_intervals
+
+/-! The common set of directions, uniform interval widths and critical slices. -/
+#print axioms ExactPins.window_nonempty
+#print axioms ExactPins.window_53
+#print axioms ExactPins.scaled_window
+#print axioms ExactPins.uniform_window
+#print axioms FibreCost.singular_of_null_image
+#print axioms FibreCost.uniform_pair
+#print axioms FibreCost.prescribed
+#print axioms FibreCost.at_scale
+#print axioms FibreCost.exact_all_pairs
+#print axioms FibreCost.rational_all_pairs

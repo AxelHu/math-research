@@ -46,3 +46,79 @@ theorem matched_approximation :
   GaussianPins.Thin.matched_dense_dimensions
 
 #print axioms matched_approximation
+
+/-! Prescribed sizes and rational dimensions. -/
+#check GaussianPins.System.singular_of_moment
+#check GaussianPins.System.moment_of_factors
+#check ExactPins.center_half
+#check ExactPins.majority
+#check ExactPins.layout_gap
+#check ExactPins.Plan.spaced
+#check ExactPins.Plan.net
+#check ExactPins.Plan.factors
+#check ExactPins.Plan.singular
+#check ExactPins.Plan.interval
+#check ExactPins.common_residual
+#check ExactPins.Plan.matched
+#check ExactPins.consecutive
+#check ExactPins.common_interval
+#check ExactPins.matched_rational_dimensions
+#print ExactPins.Matched
+#print ExactPins.Plan
+#print ExactPins.Admissible
+#print ExactPins.common
+
+/-! A single replacement of a translation. -/
+#check OnePin.zero_gdelta
+#check OnePin.empty_gdelta
+#check OnePin.length_dichotomy
+#check OnePin.interval_dichotomy
+#check OnePin.Family.exchange
+#check OnePin.Family.spaced
+#check OnePin.Family.singular
+#check OnePin.residual
+#check OnePin.Family.switches
+#check OnePin.exact_size_switches
+#check OnePin.rational_switches
+#print OnePin.ThreePairs
+#print OnePin.ByLength
+#print OnePin.ByInterior
+#print OnePin.Switch
+#print OnePin.DiffersOnce
+#print OnePin.FullLength
+#print OnePin.FullInterval
+#print OnePin.Width
+#print OnePin.shadow
+
+/-! Critical Hausdorff measure on the fibres. -/
+#check FibreCost.almost_cover
+#check FibreCost.charge_integral
+#check FibreCost.lower_fibre
+#check FibreCost.majorant
+#check FibreCost.null_slices
+#check FibreCost.singular_slices
+#check FibreCost.real_slices
+#check FibreCost.critical_projection
+#check FibreCost.lift_switch
+#check FibreCost.interval_pair
+#check FibreCost.rational_intervals
+#print FibreCost.Growth
+#print FibreCost.slice
+#print FibreCost.Critical
+#print FibreCost.PositiveSlices
+
+/-! The common set of directions, uniform interval widths and critical slices. -/
+#check ExactPins.window_nonempty
+#check ExactPins.window_53
+#check ExactPins.scaled_window
+#check ExactPins.uniform_window
+#check FibreCost.singular_of_null_image
+#check FibreCost.uniform_pair
+#check FibreCost.prescribed
+#check FibreCost.at_scale
+#check FibreCost.exact_all_pairs
+#check FibreCost.rational_all_pairs
+
+#print FibreCost.UniformPair
+#print FibreCost.OnDirections
+#print FibreCost.AllPairs

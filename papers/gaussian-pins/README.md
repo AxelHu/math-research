@@ -3,7 +3,7 @@
 
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/GaussianPins.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
-Two answers to [Jin and Sahlsten, §10, “The planar set theorem”](https://arxiv.org/abs/2609.29301v2).
+Two answers to [Jin and Sahlsten, §10, “The planar set theorem”](https://arxiv.org/pdf/2609.29301v2#page=27).
 
 * Dense rotations and dimension greater than one do **not** guarantee
   positive length of every orthogonal projection of a planar self-similar
@@ -14,37 +14,43 @@ Two answers to [Jin and Sahlsten, §10, “The planar set theorem”](https://ar
   interval property holds in every direction, and singularity holds on
   a dense $G_\delta$ set of directions.
 
-The two phenomena occur for a pair with the same linear part, number of
-maps and dimension, on the same dense $G_\delta$. In the paper the common
-dimensions attainable this way are dense in $[1,2]$. The null example
-disproves the positive-length assertion; it does not decide the fibre
-question restricted to projections of positive length.
+In a separate paired construction, both systems have the **same linear part, number of maps and
+dimension**. A single dense $G_\delta$ works for every admissible size
+and every rational dimension in $(1,2)$. The construction uses
+$b=(3+4i)^n$ and any integer
+$5^{n+15}\le M\le 5^{2(n-19)}$. The first nonempty window occurs at
+$n=53$, where $M=5^{68}$. For dimension $p/q$ set $n=qk$ and
+$M=5^{pk}$. The exact conditions are $(p-q)k\ge15$ and
+$(2q-p)k\ge38$. The uniform choice $k=38$ is optimal **for this
+window**.
+
+Two further pairs use only **one change of translation** per pair.
+In one pair the residual zero length becomes a uniform positive lower
+bound in every direction. In the other, residual empty interior becomes
+an interval of uniformly positive length in every direction. These
+pairs may differ. On the common residual set, all six natural laws have
+purely singular projections. For each such direction the fibres have
+zero Hausdorff measure in the critical dimension $s-1$ for
+Lebesgue-almost every parameter. This leaves open the question of
+equality of fibre dimensions on projections of positive length.
 
 ## Verification
 
-The [169-map example](../../formal/GaussianPins/Small.lean) and
-[explicit twin pair](../../formal/GaussianPins/Examples.lean) have
-end-to-end Lean proofs. These use the complex plane, with the orthogonal
-coordinate $P_v(z)=\operatorname{Re}(vz)$ for $|v|=1$.
+[AllPairs](../../formal/GaussianPins/AllPairs.lean) gives the joint
+statement for [the prescribed sizes](../../formal/GaussianPins/ExactPins/Interval.lean)
+and the rational scales. The theorem `FibreCost.exact_all_pairs`
+chooses the residual set before the parameters and retains the witnesses
+when applying the [slicing estimate](../../formal/GaussianPins/FibreCost/Planar.lean).
+`FibreCost.rational_all_pairs` and `FibreCost.at_scale` give the
+uniform and fraction-dependent versions.
 
-For the pair this includes the common Hausdorff dimension strictly between
-one and two, positivity and finiteness of the corresponding Hausdorff
-measure, its normalization by equal weights, all-direction interval
-inclusion in the projected support, and the residual nullity and pure
-singularity statements. The Fourier argument in Lean uses a recursion
-and Kolmogorov's zero-one law. For the null-projection side, [rational dimensions](../../formal/GaussianPins/DarkDimensions.lean)
-gives an end-to-end example at **every rational dimension** strictly between
-one and two, with one dense $G_\delta$ working simultaneously for all of
-them. The base is $(3+4i)^{2q}$ and the square grid has side $5^p$, giving
-dimension $p/q$ exactly. Thus the closed-interval approximation, including
-the endpoints, is formalized for this side. The full **paired** density theorem is now also formalized in
-[ThinLimit](../../formal/GaussianPins/ThinLimit.lean): for the same base
-and digit cardinality, the second attractor projects to an interval-containing
-set in every direction, but its projected measure is purely singular on
-the same residual set. See the [proof comparison](LeanCoverage.md) for the
-deterministic digit-bank modification and the distinction between exact
-rational attainment on the dark side and approximation for the pair.
-The TeX/PDF's verification paragraph documents the earlier snapshot.
+The [169-map example](../../formal/GaussianPins/Small.lean), the
+[explicit pair](../../formal/GaussianPins/Examples.lean) and the
+[paired density theorem](../../formal/GaussianPins/ThinLimit.lean)
+remain available through the same Lean entry point. The formal proofs
+use deterministic rectangular grids. The [coverage notes](LeanCoverage.md)
+explain this choice, the three additional imports and the statements
+that concern dimension and Hausdorff measure.
 
 From the repository root after [setup](../../tools/README.md):
 

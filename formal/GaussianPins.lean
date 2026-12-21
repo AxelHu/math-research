@@ -1,3 +1,7 @@
 import GaussianPins.Examples
 import GaussianPins.DarkDimensions
 import GaussianPins.ThinLimit
+import GaussianPins.ExactPins
+import GaussianPins.OnePin
+import GaussianPins.FibreCost
+import GaussianPins.AllPairs
