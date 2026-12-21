@@ -170,4 +170,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [330](../papers/ultrametric-moduli/) | [`UltrametricModuli`](UltrametricModuli.lean) | [single file](UltrametricModuli.lean) | — | — |
 | [331](../papers/smooth-deformations/) | [`SmoothDeformations`](SmoothDeformations.lean) | [single file](SmoothDeformations.lean) | — | — |
 | [332](../papers/uniform-inverse-images/) | [`UniformInverseImages`](UniformInverseImages.lean) | [single file](UniformInverseImages.lean) | — | — |
+| [333](../papers/lattice-defects/) | [`LatticeDefects`](LatticeDefects.lean) | [8 modules](LatticeDefects/) | [ReturnEntropy](ReturnEntropy.lean) | — |
 | [334](../papers/transcendental-slopes/) | [`TranscendentalSlopes`](TranscendentalSlopes.lean) | [single file](TranscendentalSlopes.lean) | — | — |
