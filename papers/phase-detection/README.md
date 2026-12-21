@@ -1,7 +1,7 @@
-<!-- 3001 algebra -->
+<!-- 303 algebra -->
 # Detecting and comparing quadratic phases by permutation moments
 
-AxelHu, with Codex · Preprint 3001 · [PDF](paper.pdf) · [TeX](paper.tex)
+AxelHu, with Codex · Preprint 303 · [PDF](paper.pdf) · [TeX](paper.tex)
 
 Give each coordinate of a linear code over an odd prime field to two distinct labelled parties. Weight the words by a homogeneous quadratic phase. Which differences can a permutation of copies detect? How many copies distinguish two phases up to local unitaries?
 

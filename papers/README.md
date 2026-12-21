@@ -69,7 +69,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 200 | [Exterior lifting and the last transverse degree of ternary Jacobian components](exterior-lifting/) | [PDF](exterior-lifting/paper.pdf) · [TeX](exterior-lifting/paper.tex) · [Lean](../formal/ExteriorLifting.lean) |
 | 204 | [Symmetric matrices and the top double diagonal space on plane curves](even-cotangent-top/) | [PDF](even-cotangent-top/paper.pdf) · [TeX](even-cotangent-top/paper.tex) · [Lean](../formal/EvenCotangentTop.lean) |
 | 208 | [Conics and the penultimate double diagonal space in even degree](penultimate-even/) | [PDF](penultimate-even/paper.pdf) · [TeX](penultimate-even/paper.tex) · [Lean](../formal/PenultimateEven.lean) |
-| 3001 | [Detecting and comparing quadratic phases by permutation moments](phase-detection/) | [PDF](phase-detection/paper.pdf) · [TeX](phase-detection/paper.tex) · [Lean](../formal/PhaseDetection.lean) |
+| 303 | [Detecting and comparing quadratic phases by permutation moments](phase-detection/) | [PDF](phase-detection/paper.pdf) · [TeX](phase-detection/paper.tex) · [Lean](../formal/PhaseDetection.lean) |
 
 ## Geometry and fractals
 

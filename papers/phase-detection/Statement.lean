@@ -1,7 +1,7 @@
 import PhaseDetection
 
 /-!
-# Preprint 3001
+# Preprint 303
 
 Restatements at the level of permutation moments, local unitary
 matrices, circle-valued factors and the projective search problem.
