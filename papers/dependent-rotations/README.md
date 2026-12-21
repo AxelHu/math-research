@@ -23,6 +23,14 @@ The entry points `matrix_compare_rotations` and `matrix_rare_rotations` use a co
 
 The [algebraic group results](../../formal/DependentRotations/WeakAlgebraicGroup.lean) identify that closed subgroup with the algebraic derived group of the identity component and prove that it is connected and perfect. A single approximate commutator at each correction step gives an approximation to every element by a product of equal-count word ratios. The number of factors is at most a constant times $\log(1/\varepsilon)^{\log 5/\log(3/2)}$ for every sufficiently large common block length. This counts pairs of words. Each word has the chosen block length. The exponent is independent of dimension. Separately, two commutators give an exact local representation. At each sufficiently small scale $s$, their first entries can be fixed for the entire ball of radius $s^2$, with all four entries at distance $O(s)$ from the identity.
 
+The following additional lifting results use the same compact group and representation. They concern the algebraic derived group $H$ of the identity component. Distances use the operator norm. At each sufficiently small $s>0$, choose $a,b\in H$ with $d(a,1)+d(b,1)\le Ms$ and keep them fixed. Then every Lipschitz path $x$ on $[0,1]$ in $H$ starting at the identity with Lipschitz constant $L\le\eta s$ has a lift
+$$
+x(t)=[a,u(t)][b,v(t)],\qquad u(0)=v(0)=1 .
+$$
+The pair $(u,v)$ has Lipschitz constant at most $CL/s$ in the sum metric. The choice of $a,b$ works for all these paths. See [`algebraic_path`](../../formal/DependentRotations/WeakUnitPath.lean) and the lower bound [`necessary_cost`](../../formal/DependentRotations/WeakLiftCost.lean) on the order of the lifting cost.
+
+More generally [`algebraic_tree`](../../formal/DependentRotations/WeakAlgebraPath.lean) treats arbitrary rooted partially ordered sets in which the predecessors of each vertex form a chain. The target increments are bounded by differences of a height function between $0$ and $\eta s$. The lifts obey the corresponding estimate with factor $C/s$ on every comparable pair. The proof combines [a local correction bound](../../formal/DependentRotations/WeakLocalMap.lean) with finite trees and compactness. Equal targets on unrelated branches may have different lifts.
+
 The dimension statements, the general change of law under absolute continuity in Sections 12–20 and the examples remain paper proofs.
 
 From the repository root, run

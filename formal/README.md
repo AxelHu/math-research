@@ -109,7 +109,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [248](../papers/early-saturation/) | [`EarlySaturation`](EarlySaturation.lean) | [5 modules](EarlySaturation/) | — | — |
 | [249](../papers/dependent-overlaps/) | [`DependentOverlaps`](DependentOverlaps.lean) | [18 modules](DependentOverlaps/) | — | — |
 | [250](../papers/delayed-fibres/) | [`DelayedFibres`](DelayedFibres.lean) | [9 modules](DelayedFibres/) | — | — |
-| [251](../papers/dependent-rotations/) | [`DependentRotations`](DependentRotations.lean) | [172 modules](DependentRotations/) | — | — |
+| [251](../papers/dependent-rotations/) | [`DependentRotations`](DependentRotations.lean) | [184 modules](DependentRotations/) | — | — |
 | [252](../papers/real-multipliers/) | [`RealMultipliers`](RealMultipliers.lean) | [88 modules](RealMultipliers/) | — | — |
 | [253](../papers/common-states/) | [`CommonStates`](CommonStates.lean) | [39 modules](CommonStates/) | — | — |
 | [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [137 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |

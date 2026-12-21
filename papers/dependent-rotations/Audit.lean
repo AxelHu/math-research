@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 173 do throwError "unexpected count: {m}"
+  unless m == 185 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, {audit.axioms}"
 
@@ -68,3 +68,12 @@ run_cmd do
 #print axioms DependentRotations.Mixing.Two.algebraic_properties
 #print axioms DependentRotations.Mixing.Two.algebraic_pair
 #print axioms DependentRotations.Mixing.Two.algebraic_precision
+
+#print axioms DependentRotations.Mixing.Two.barrier_radius
+#print axioms DependentRotations.Mixing.Two.regular_pair
+#print axioms DependentRotations.Mixing.Two.uniform_lifts
+#print axioms DependentRotations.Mixing.Two.tree_lift
+#print axioms DependentRotations.Mixing.Two.uniform_tree
+#print axioms DependentRotations.Mixing.Two.algebraic_tree
+#print axioms DependentRotations.Mixing.Two.necessary_cost
+#print axioms DependentRotations.Mixing.Two.algebraic_path

@@ -80,3 +80,12 @@ end DependentRotations.Reader
 #check DependentRotations.Mixing.Two.algebraic_properties
 #check DependentRotations.Mixing.Two.algebraic_pair
 #check DependentRotations.Mixing.Two.algebraic_precision
+
+#check DependentRotations.Mixing.Two.barrier_radius
+#check DependentRotations.Mixing.Two.regular_pair
+#check DependentRotations.Mixing.Two.uniform_lifts
+#check DependentRotations.Mixing.Two.tree_lift
+#check DependentRotations.Mixing.Two.uniform_tree
+#check DependentRotations.Mixing.Two.algebraic_tree
+#check DependentRotations.Mixing.Two.necessary_cost
+#check DependentRotations.Mixing.Two.algebraic_path

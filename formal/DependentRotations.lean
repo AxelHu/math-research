@@ -4,3 +4,4 @@ import DependentRotations.StationaryShort
 import DependentRotations.WeakMatrixShort
 import DependentRotations.StationaryMatrix
 import DependentRotations.WeakAlgebraicGroup
+import DependentRotations.WeakUnitPath
