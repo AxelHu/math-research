@@ -1,0 +1,1018 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Detecting and comparing quadratic phases by permutation moments},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\op}{\operatorname}
+\newcommand{\rank}{\op{rank}}
+\newcommand{\Span}{\op{span}}
+\newcommand{\supp}{\op{supp}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\old}[1]{\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/#1}{\texttt{#1}}}
+\title{\vspace{-10mm}\textcolor{ink}{Detecting and comparing quadratic phases\\by permutation moments}}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#3001}}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}
+Give each coordinate of a linear code over an odd prime field to
+two separate parties. Weight the words by a quadratic phase.
+If its polarization vanishes on disjoint supports, any permutation
+moment detecting the phase admits a refinement at the same order to
+a one-variable Gauss sum. This also separates its two nonzero square
+classes. Otherwise detection takes two copies and on a connected
+configuration separating the two classes takes exactly three.
+Let $K_*\ge3$ suffice to detect every nonlocal phase. On a connected
+configuration complex moments through $2K_*+O(\log p)$ copies determine
+any quadratic phase up to a common square multiplier and arbitrary
+local phases. Absolute moments through $3K_*+O(\log p)$ copies
+determine it up to any common nonzero multiplier. These are precisely
+the local-unitary classifications for odd and even grouped powers,
+respectively. We construct the required permutations and prove that
+$K_*=3$ for $2d-1$ readouts in general linear position in dimension
+$d\ge3$.
+\end{abstract}
+
+\section{Detection and comparison}\label{sec:start}
+
+A comparison with the unphased state asks whether a phase is present.
+A comparison between two phased states asks a further question.
+If two tests each allow a change of scale, can \emph{one} scale explain
+both answers? For quadratic phases the distinction is already visible
+in a one-dimensional sum. Write $\psi(x)=\exp(2\pi i x/p)$ on
+$\F$, for an odd prime $p$, and put
+\[
+ G(a)=p^{-1}\sum_{t\in\F}\psi(at^2).
+\]
+Here $G(0)=1$. The other values have modulus $p^{-1/2}$ and differ by
+a sign according to the square class of $a$. Knowing $G(a)$ and $G(b)$
+can leave their ratio $a/b$ undetermined. We will show how to measure
+$G(a+bs^2)$ for a chosen $s$ by joining two permutation tests. Doing
+so requires only equality constraints and a logarithmic number of
+additional copies.
+
+\subsection{The model}
+Let $V$ have dimension $d$ over $\F$ and let the nonzero readouts
+$L_j\in V^*$, $j\in J$, span the dual, with $J$ finite and nonempty.
+The support is fixed and labelled. To each homogeneous quadratic form
+$Q$ associate the unit vector
+\begin{equation}\label{eq:state}
+ \Psi_Q=|V|^{-1/2}\sum_{x\in V}\psi(Q(x))
+   \bigotimes_{j\in J}\big(\ket{L_jx}\otimes\ket{L_jx}\big).
+\end{equation}
+The two factors in parentheses belong to \emph{different} parties.
+We keep labels fixed even for proportional readouts. In a grouped
+power each party collects all its own tensor factors.
+
+Call $Q$ \emph{hidden} if
+\begin{equation}\label{eq:hidden}
+ \big(\forall j,\ L_jx\,L_jy=0\big)
+ \ \Longrightarrow\
+ B_Q(x,y):=Q(x+y)-Q(x)-Q(y)=0 .
+\end{equation}
+Under the hypotheses of \cite[\S2]{SR}, this is equivalent to equality
+with the unphased price at all placements, all primes and all positive
+scales. In particular it holds for all $Q$ if every two nonzero
+codewords have intersecting supports. Call a form \emph{local} if
+\begin{equation}\label{eq:local}
+ \psi(Q(x))=\prod_{j\in J}h_j(L_jx)
+ \qquad\text{for some } h_j:\F\longrightarrow\T,\quad
+ \T=\{z\in\C:|z|=1\}.
+\end{equation}
+We allow the whole circle. After normalizing $h_j(0)=1$, disjoint
+supports give \eqref{eq:hidden} immediately. Write $\calN\subseteq
+\calH$ for these two vector spaces, with $\calN$ the local one.
+Certainly $\Span\{L_j^2\}\subseteq\calN$. The argument requires no
+reverse inclusion.
+
+For each $j$ let $\pi_j,\tau_j$ be permutations of $k$ rows. The
+moment $M_Q(\pi,\tau)$ is the scalar product of $\Psi_Q^{\otimes k}$
+with the vector obtained by permuting the copies at these $2|J|$
+parties. We take the output at row $i$ from the input at row $\pi_j(i)$
+or $\tau_j(i)$, respectively. The moment has bidegree $(k,k)$.
+It is unchanged by local unitaries, which commute with the permutations.
+On the grouped $r$th power the same test gives $M_Q(\pi,\tau)^r$.
+Throughout, order counts copies in the test. Accuracy of physical
+estimation and the computational cost of finding a test are separate
+questions.
+
+Let $k(Q)$ be the first order where a complex moment differs from
+$M_0$ at the same permutations, or infinity if there is no such test.
+Write $\chi$ for the quadratic character, with $\chi(0)=0$.
+
+\begin{thm}[Same-order refinement]\label{thm:one}
+Let $Q$ be hidden. Then $k(Q)=\infty$ exactly for $Q\in\calN$.
+Given any order-$k$ test with $M_Q\ne M_0$, one can keep $\pi$,
+change only $\tau$ and preserve all the original matching constraints
+so that the new test satisfies
+\[
+ M_0=p^{1-d(k-1)},\qquad M_{aQ}/M_0=G(ac)
+ \quad(a\in\F)
+\]
+for some $c\ne0$. Thus for $Q\notin\calN$ the first separating order
+of $aQ,bQ$ equals $k(Q)$ whenever $\chi(a)\ne\chi(b)$.
+If $\chi(a)=\chi(b)$ the states are locally unitarily equivalent.
+\end{thm}
+
+\subsection{Several directions}
+We call the configuration connected if any two distinct labels belong
+to a common circuit, a minimally dependent set of readouts. This is
+matroid connectivity \cite[Chapter~4]{Oxley}. For the quantitative
+statement take
+\[
+ K=\max\big(\{k(Q): Q\in\calH\setminus\calN\}\cup\{0\}\big),
+ \qquad e=\left\lfloor\log_2\frac{p-1}{2}\right\rfloor,\qquad
+ C_p=\begin{cases}1 & e=0,\\3e+3 & e>0.\end{cases}
+\]
+In particular $K$ is finite. The bound uses the worst direction,
+which can be more costly to detect than a specific one.
+Set $K_*=\max(K,3)$, $n_1=2K_*+C_p$ and
+\[
+ n_2=\begin{cases}
+ n_1 & p\equiv 3\pmod4,\\
+ 3K_*+2C_p & p\equiv 1\pmod4.
+ \end{cases}
+\]
+
+\begin{thm}[Comparison]\label{thm:comparison}
+Let $Q,R$ be arbitrary quadratic forms on a connected configuration.
+For each row of the following table, equality of the indicated
+observations through the stated order is equivalent to the condition
+on the right. Here $r$ is a positive integer.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Observation & Order & Condition for some $u\in\F^\times$ \\
+\midrule
+$M$ or $M^r$ with $r$ odd & $n_1$ & $R-u^2 Q\in\calN$ \\
+$|M|$ or $M^r$ with $r$ even & $n_2$ & $R-u Q\in\calN$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each condition implies equality of the observations at \emph{all}
+orders. For the observation $M^r$ it is also equivalent to local-unitary
+equivalence of the grouped $r$th powers. For hidden $Q,R$ one may replace $K_*$ by $K$. For such a pair on
+a disconnected configuration, apply the conditions independently on its
+components, allowing a different multiplier on each.
+\end{thm}
+
+For example, keeping all absolute values can lose a sign in a
+nonzero direction forever. Occasional zeros in the
+\emph{exponent coefficient} of a joined test are enough to determine
+the relative scales. The corresponding complex moments are themselves
+nonzero.
+
+\begin{thm}[Three copies]\label{thm:mds}
+Suppose $d\ge3$, $|J|=2d-1$ and any $d$ readouts are independent.
+Then every quadratic form is hidden,
+$\calN=\Span\{L_j^2\}$ and $k(Q)=3$ for every nonlocal $Q$.
+In particular $K=3$.
+\end{thm}
+
+Theorem~\ref{thm:mds} concerns detection. Even with $K=3$ the
+proof of Theorem~\ref{thm:comparison} still has a term depending
+on $p$. It comes from imposing a relative scale, a different task
+from finding a nonzero coefficient.
+
+\subsection{Relation to previous work}
+Permutation contractions and their behavior on products are classical
+tools in local invariant theory \cite{Rains,BL,Vrana}. The binary description of
+local invariants of stabilizer codes was studied in \cite{VDD}. Grouping copies
+can change equivalence questions substantially \cite{Neven}. The
+distinction between arbitrary local diagonal phases and simpler
+quadratic descriptions occurs already in the binary LU--LC problem
+\cite{GV,J}. Finite-field Gauss sums also enter the evaluation of
+stabilizer multi-entropies \cite{Czech}. These facts motivate the
+choice of observables.
+
+In the present series, \cite{SR} identified condition \eqref{eq:hidden}
+and characterized exact catalytic restriction of a power to the
+unphased state by \eqref{eq:local}.
+The complementary partitions used in its exponential overlap bound
+also give our three-row construction. Earlier work on qubit stabilizers
+\cite{Rep} bounded replica orders using signed trades. Arithmetic in
+permutation contractions was developed for graph tensors in \cite{Wire}.
+Here the support is a doubled linear code with arbitrary dependencies.
+We use the second party at each readout to impose equalities while
+preserving a specified solution. This gives a same-order refinement
+and a way to compare different quadratic directions on that support.
+No completeness theorem for general polynomial invariants is needed.
+
+\section{What a single test measures}\label{sec:single}
+
+\subsection{Matched tables}
+The permutations determine a linear solution space $\calW(\pi,\tau)$
+of pairs of ordered tables $X,Y\in V^k$ satisfying
+\begin{equation}\label{eq:matches}
+ L_jY_i=L_jX_{\pi_j(i)}=L_jX_{\tau_j(i)}\qquad(j\in J,\ 1\le i\le k).
+\end{equation}
+Writing $D_Q(X,Y)=\sum_i Q(X_i)-\sum_i Q(Y_i)$, expansion of
+\eqref{eq:state} gives
+\begin{equation}\label{eq:average}
+ M_Q(\pi,\tau)=|V|^{-k}\sum_{(X,Y)\in\calW(\pi,\tau)}\psi(D_Q(X,Y)).
+\end{equation}
+In particular $M_0>0$. The two row sums agree, since every readout
+has the same sum and the readouts separate points. Thus $D_Q$ is
+unchanged by translating every row in both tables by a common $w$.
+Indeed the constant terms cancel, and the linear correction is
+$B_Q(w,\sum_i X_i-\sum_i Y_i)=0$.
+
+\begin{lem}[Rank formula]\label{lem:rank}
+Let $s$ be the rank of the polarization of $D_Q$ on $\calW=\calW(\pi,\tau)$.
+Then
+\[
+ M_0=p^{\dim\calW-dk},\qquad |M_Q/M_0|^2=p^{-s}.
+\]
+In particular $M_Q\ne M_0$ is equivalent to $D_Q$ being nonzero
+somewhere on $\calW$. Every moment of \eqref{eq:state} is nonzero.
+\end{lem}
+\begin{proof}
+The squared modulus of the sum in \eqref{eq:average}, before
+normalization, is
+\[
+ \sum_{h\in\calW}\psi(D_Q(h))\sum_{y\in\calW}\psi(B_{D_Q}(h,y)).
+\]
+The inner sum vanishes off the radical, and equals $|\calW|$ there.
+On the radical $2D_Q(h)=B_{D_Q}(h,h)=0$. This gives the formula.
+\end{proof}
+
+For later use, counting square roots gives, for $a\ne0$,
+\[
+ pG(a)=\sum_z(1+\chi(z))\psi(az)
+       =\chi(a)\sum_z\chi(z)\psi(z)=p\chi(a)G(1).
+\]
+Lemma~\ref{lem:rank}'s calculation on the line gives
+$|G(1)|=p^{-1/2}$. Consequently $G(a)=G(b)$ exactly when
+$\chi(a)=\chi(b)$, and $|G(a)|=|G(b)|$ exactly when $a,b$ are
+both zero or both nonzero.
+
+\subsection{Local phases and an effective cutoff}
+Call $(X,Y)$ balanced if each column has the same multiset of
+values on the two tables. These are precisely the solutions of some
+test with $\pi=\tau$. We allow repeated rows and distinguish their
+indices. The following criterion also works for general circle phases
+if one replaces $D_Q=0$ by equality of the two phase products.
+
+\begin{lem}[Integral relations]\label{lem:local}
+A form is local if and only if its defect vanishes on every balanced
+pair. Let $A_{(j,z),x}=\mathbf1_{\{L_jx=z\}}$ have rational rank $b$,
+and let $\Delta$ be the largest absolute $b$-rowed minor of $A$.
+It suffices to check pairs of length at most
+$\lfloor(b+1)\Delta/2\rfloor$.
+\end{lem}
+\begin{proof}
+A balanced pair gives the difference of two multiplicity vectors in
+$\ker_{\Z}A$. Conversely every integral kernel vector splits into
+positive and negative parts of equal mass, by summing the equations
+for a single $j$. If all defects vanish, the character
+$z\mapsto\prod_x\psi(Q(x))^{z_x}$ on $\Z^V$ factors through the
+image of $A$. A circle character of a subgroup of a free abelian
+group of finite rank extends to the whole group. Indeed use Smith
+normal form and take the required roots in $\T$. Evaluating the
+extended character on the coordinate vectors gives \eqref{eq:local}.
+The converse follows by cancellation.
+
+For the bound, retain $b$ independent rows containing a minor of
+modulus $\Delta$ and choose its square column block $B$. This
+does not change the integer kernel. Each remaining column has
+coordinates of absolute value at most one in the basis $B$, by
+Cramer's rule. In a kernel relation list the nonbasis columns with
+sign and multiplicity. Their residues in $\Z^b/B\Z^b$ sum to zero.
+Partition them successively into minimal nonempty zero-sum lists.
+Each has length at most $\Delta$, since the partial sums before the
+last entry are distinct in a group of that order. Complete each list
+by basis columns. Their signed coefficients are integers of absolute
+value at most the length of the list. The resulting relations have
+$\ell^1$-norm at most $(b+1)\Delta$ and sum to the original relation
+by independence of the basis. This proves the claim.
+\end{proof}
+
+This elementary cutoff need not be small. For instance
+$b\le1+|J|(p-1)$ and Hadamard gives $\Delta\le |J|^{b/2}$.
+We use the actual $K$ instead. The first assertion of
+Theorem~\ref{thm:one} follows from Lemmas~\ref{lem:rank} and
+\ref{lem:local}.
+
+\subsection{Two rows and disjoint supports}
+There is an exact converse to the two-row obstruction.
+\begin{prop}\label{prop:two}
+A quadratic form satisfies \eqref{eq:hidden} if and only if no
+order-two permutation moment detects it.
+\end{prop}
+\begin{proof}
+If $x,y$ have disjoint supports the pair $(0,x+y)$ and $(x,y)$
+is balanced and its defect is $B_Q(x,y)$. Conversely, translate any
+balanced two-row pair so its first input is zero. The row-sum identity
+then puts it in this form and column matching forces disjoint supports.
+Apply Lemma~\ref{lem:rank}.
+\end{proof}
+A one-row test always has zero defect. Thus hidden nonlocal phases
+start at order at least three.
+
+\section{A one-dimensional refinement}\label{sec:refine}
+We first isolate the algebraic step. It holds over an arbitrary field.
+
+\begin{lem}[Minimal support]\label{lem:min}
+Suppose a finite family of linear coordinates $(\ell_i)$ separates
+points of a vector space $E$. Let $q$ be a quadratic form on $E$
+such that $q(u-v)=q(u)+q(v)$ for vectors with disjoint coordinate
+supports. Choose $x$ with $q(x)\ne0$ of smallest support size.
+Every $y$ supported on $\supp x$ is a scalar multiple of $x$.
+\end{lem}
+\begin{proof}
+If $y$ is independent of $x$, cancel one active coordinate in
+$u=y-ax$. This leaves $u\ne0$ with $q(u)=0$ by minimality.
+Cancel an active coordinate of $u$ by subtracting a nonzero multiple
+of $x$, obtaining $v=u-bx$ with $q(v)=0$.
+Since $q(u-v)=b^2q(x)\ne0$, some coordinate is nonzero on both
+$u$ and $v$. Cancel it in $u-tv$, with $t\ne0$.
+Minimality gives $q(u-tv)=0$. But both vectors are isotropic, so
+$q(u-tv)=tq(u-v)\ne0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of the refinement and separation in Theorem~\ref{thm:one}]
+Translate the solutions of \eqref{eq:matches} to set $X_1=0$. On this
+centered space take as coordinates all entries $L_jX_i$. They separate
+solutions because each output column is prescribed by the first
+permutation and the readouts are jointly injective. If two solutions
+have disjoint entry supports, their corresponding input rows have
+disjoint supports, and the same holds on the output by the prescribed
+permutations. Condition \eqref{eq:hidden} thus gives the hypothesis
+of Lemma~\ref{lem:min} for $q=D_Q$.
+
+Choose a centered solution $(X^*,Y^*)$ of minimal support among
+those with nonzero defect. In each column $j$ partition the input
+indices by equality of $L_jX_i^*$. Let $\sigma_j$ be a permutation
+whose cycles are exactly these classes. Replace $\tau_j$ by
+$\rho_j=\sigma_j\circ\pi_j$. This imposes precisely the stated
+within-column equalities in addition to the first matching. All
+previous constraints hold, since $\pi_j(i)$ and $\tau_j(i)$ belong
+to the same class. In any centered solution, every entry that was
+zero on the witness now agrees with the first row and hence vanishes.
+Lemma~\ref{lem:min} forces the solution to be a multiple of the witness.
+Conversely every multiple still works.
+
+Undoing the centering gives, uniquely,
+\begin{equation}\label{eq:line}
+ X_i=w+tX_i^*,\qquad Y_i=w+tY_i^*,\qquad (w,t)\in V\times\F .
+\end{equation}
+For \emph{every} quadratic form $T$ its defect here is
+$t^2D_T(X^*,Y^*)$. Counting the solutions and applying
+\eqref{eq:average} gives the asserted formula for $Q$.
+Below $k(Q)$ the defect of $Q$ vanishes identically for every test,
+hence so does that of every $aQ$. At $k(Q)$ the displayed Gauss
+sum separates all three character values. Coefficients in the same
+nonzero square class differ by $s^2$ for some $s\ne0$, which is
+absorbed by the simultaneous change of labels $z\mapsto sz$ or its
+inverse on all parties.
+\end{proof}
+
+This attains the largest possible modulus $|M_Q/M_0|$ among
+detecting tests, by Lemma~\ref{lem:rank}. There is no such
+optimality assertion about $|M_Q-M_0|$. The refinement need not
+preserve the original value of $M_0$.
+
+\begin{ex}[Why disjoint supports matter]
+Read the two coordinates of $(x,y)$ separately and take $Q=xy$.
+A two-row test detects $Q$ by Proposition~\ref{prop:two}.
+Yet scaling only the two parties holding the first coordinate
+takes any nonzero coefficient to any other one. In particular a
+one-parameter test separating the two nonzero square classes is
+impossible.
+\end{ex}
+
+\section{Joining tests at a prescribed ratio}\label{sec:join}
+
+\begin{defn}
+A \emph{probe} for a linear functional $a$ on quadratic forms consists
+of a test with a designated input difference
+\[
+ t=L_j(X_h-X_l)
+\]
+such that every solution has $D_T=a(T)t^2$ simultaneously for all
+quadratic forms $T$, and some solution has $X_l=0$ and $t=1$.
+We call the latter a unit witness.
+\end{defn}
+The extra variables in a probe are harmless. The parameter is linear
+and onto, so all its fibers have equal size and $M_T/M_0=G(a(T))$.
+Every refinement \eqref{eq:line} is a probe after rescaling its
+witness by a nonzero entry. Reversing input and output negates $a$.
+Indeed use the inverse permutations, follow the two designated
+entries through the first permutation, and translate the new witness
+to center its lower row.
+
+
+\begin{prop}[Two copies for detection, three for separation]\label{prop:exposed}
+Let $Q$ fail \eqref{eq:hidden} on a connected configuration. Then
+$k(Q)=2$, and for $a,b\ne0$ in distinct square classes the first
+order separating $aQ$ and $bQ$ is three. There is a three-row probe
+nonzero on $Q$.
+\end{prop}
+\begin{proof}
+The detection claim follows from Proposition~\ref{prop:two}. Even at
+arbitrary order, a test in which \emph{every} local permutation is
+an involution gives the same answer for all nonzero coefficients.
+In fact, for $\lambda\ne0$ take $A=(1+\lambda)/2$, $B=(1-\lambda)/2$.
+The invertible substitution
+\[
+ (X,Y)\longmapsto(AX+BY,BX+AY)
+\]
+preserves both matchings because an involution matches in both
+directions. It scales the defect by $A^2-B^2=\lambda$, as the mixed
+terms cancel. This covers every test of order at most two.
+
+Choose a disjoint pair $x,y$ with $B_Q(x,y)\ne0$ minimizing the
+sum of their support sizes. Every vector supported on $\supp x$
+is proportional to $x$. Otherwise the supported subspace would have dimension
+at least two, so it would contain a nonzero $v$ with $B_Q(v,y)=0$.
+Subtracting a multiple of $v$ cancels an active entry of $x$ without
+changing $B_Q(x,y)$, a contradiction. The same holds for $y$.
+
+Take active columns $j,k$ of $x,y$, respectively, and a circuit
+containing them. With all other entries of the circuit zero, its
+unique relation forces the $k$-entry to be $r$ times the $j$-entry
+for some $r\ne0$. Take a row $z$ realizing these entries as $1,r$,
+possible by independence after deleting one column of the circuit.
+Rescale $x,y$ so $L_jx=1$, $L_ky=r$. Use the balanced tables
+\[
+ X=(0,x+y,z),\qquad Y=(x,y,z).
+\]
+Match the third row to itself and impose every input equality as
+in Section~\ref{sec:refine}. In a solution centered at the first
+input, zero input entries remain zero and the same holds for zero
+output entries by the matching. Thus the first two outputs are
+$sx,ty$ and the second input is $sx+ty$. The third row agrees on
+both sides. Its entries on the circuit are $s,tr$ and zeros, by
+the imposed equalities. Consequently $s=t$. For every $T$ the
+defect is $s^2 B_T(x,y)$, with $s$ read off at $j$ in the second
+input. The original witness realizes $s=1$.
+\end{proof}
+
+Let $\calA$ consist of the probe functionals of order at most
+$K_*$. Write $\mathcal Q$ for the space of quadratic forms.
+The functionals span the dual of $\mathcal Q/\calN$ on a connected
+configuration. Indeed they vanish on $\calN$ by Lemma~\ref{lem:local},
+and Theorem~\ref{thm:one} and Proposition~\ref{prop:exposed} detect
+every nonzero class. On $\calH/\calN$ the probes of order at most
+$K$ already suffice, even without connectivity.
+
+\begin{lem}[Joining]\label{lem:join}
+On a connected configuration of rank at least two, given probes
+for $a,b$ of orders $k,l$ and any $s\in\F$, there is a probe for
+$a+s^2b$ of order at most $k+l+C_p$.
+\end{lem}
+
+We will specify a single combined witness and then impose every
+equality it exhibits, exactly as in the refinement. To describe what
+these equalities enforce, consider maps $g_i:\F\to\F$ fixing zero.
+Say they respect a list of sample rows $z\in V$ if for each such
+row there is a $z'$ with
+\[
+ L_i z'=g_i(L_i z)\qquad(i\in J).
+\]
+No linearity or injectivity is assumed of the maps $g_i$.
+
+\begin{lem}[Sample rows]\label{lem:samples}
+Assume the configuration is connected and has rank at least two.
+For any columns $j,k$ and any $s\in\F$ there is a scalar $r$ with
+$r^2=s^2$ and a list of at most $C_p$ rows forcing
+\[
+ g_k(r)=r\,g_j(1)
+\]
+for all zero-preserving maps respecting that list.
+\end{lem}
+\begin{proof}
+\emph{Arithmetic within a column.}
+Choose a circuit through $j$ of size at least three. This is possible
+by taking a second column independent of $j$ and using connectivity.
+Let $S$ be the remaining columns of the circuit. They are independent
+and $L_j$ is a linear combination with all coefficients nonzero.
+Choose $x,y\in V$ with $L_jx=L_jy=1$ such that on $S$ their
+supports are distinct singletons. Indeed any assignment on $S$ is
+realizable. The three rows $ux,vy,ux+vy$ force
+\begin{equation}\label{eq:add}
+ g_j(u+v)=g_j(u)+g_j(v).
+\end{equation}
+On the columns of $S$ the transformed last row has to be the sum
+of the first two transformed rows, since $g_i(0)=0$ and the supports
+are disjoint. The same equality follows at $j$.
+
+For a doubling followed by a unit increment, share the two rows
+$x,x-y$ across all steps. With the following three new rows
+\[
+ U=(m+1)x-y,\qquad D=my,\qquad W=(m+1)x+my,
+\]
+the transformed rows still satisfy
+$W'=U'+D'+x'-(x-y)'$ on $S$. On the support of $x$ this is
+cancellation of the repeated $x$ entry, and on the support of $y$
+it is cancellation of the repeated $-y$ entry. The resulting equality
+at $j$ forces $g_j(2m+1)=2g_j(m)+g_j(1)$.
+
+No rows are needed for $n=0,1$. For integers $2\le n\le(p-1)/2$,
+start with the leading binary
+digit and apply \eqref{eq:add} for each zero bit and the increment
+rule for each one bit. This forces $g_j(n)=n g_j(1)$. There are at
+most $e$ further bits, so at most $3e+2$ rows are needed, or none
+when $e=0$.
+
+\emph{Changing columns.}
+When $j\ne k$, take a circuit through $j,k$. Setting all its other
+entries equal to zero gives a relation $L_kz=uL_jz$ for a fixed
+$u\ne0$. For any $n$ the assignment $L_jz=n,L_kz=un$ and the
+specified zeros is attainable because the circuit has only one
+relation. This one row forces $g_k(un)=u g_j(n)$. It works also for
+a parallel pair. When $j=k$, use $u=1$ and no row.
+Choose $n$ as above with $n\equiv\pm s/u$ and set $r=un$.
+This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:join}]
+Take unit witnesses of the two probes, with designated columns $j,k$.
+Concatenate the first witness and $r$ times the second. Append the
+sample rows of Lemma~\ref{lem:samples}, each equal on input and output.
+Keep the first permutations blockwise, with the identity on the
+appended rows. In each column choose the second permutation by
+cycling the input equality classes of this combined witness as in
+Section~\ref{sec:refine}. This preserves the constraints within both
+blocks, even if one has been scaled to zero.
+
+For any new solution translate the first block's lower row to zero.
+Every original input entry of value zero in a given column now has
+value zero. Every common value has a common new value, giving maps
+$g_i$ as above, extended arbitrarily on unused values. Since the
+appended rows are valid, the maps respect the list of samples. Thus
+the two designated parameters are $t=g_j(1)$ and $g_k(r)=rt$.
+The appended rows have zero defect by joint injectivity. The total
+defect equals
+\[
+ a(T)t^2+b(T)(rt)^2=(a(T)+s^2b(T))t^2.
+\]
+The combined witness itself has first parameter one. This proves
+all parts of the probe definition and permits another join.
+\end{proof}
+
+\section{Recovering a common multiplier}\label{sec:classes}
+
+\begin{lem}[Two scalar comparisons]\label{lem:mix}
+For $a,b,c,d\in\F$ either of the following hypotheses implies
+$ad=bc$.
+\begin{enumerate}
+\item $\chi(a+bs^2)=\chi(c+ds^2)$ for every $s\in\F$.
+\item For every $u\in\F$, $a+bu=0$ if and only if $c+du=0$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+In the first case, with $m=(p-1)/2$, Euler's criterion makes
+$(a+bX^2)^m$ and $(c+dX^2)^m$ equal as functions and hence as
+polynomials, since both have degree at most $p-1$. Compare their
+constant and quadratic coefficients. If $a=0$ then $c=0$.
+Otherwise $a^m=c^m\ne0$, and dividing the second equality by
+$m a^m$ gives $b/a=d/c$. In the second case, substitute $-a/b$
+if $b\ne0$, or interchange the two expressions if $d\ne0$.
+If both slopes vanish the conclusion is automatic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison} for a connected configuration]
+The rank-one case has only local phases, so assume rank at least two.
+Take probes of order at most $K_*$, or at most $K$ on $\calH$.
+For any two of them, $f,g$, write
+\[
+  a=f(Q),\quad b=g(Q),\qquad c=f(R),\quad d=g(R).
+\]
+For ordinary complex observations we can measure $G(a+bs^2)$
+against $G(c+ds^2)$ for every $s$ by Lemma~\ref{lem:join}.
+The normalization by the unphased value is the same on both sides.
+The same decision is possible from any fixed odd power because
+the three possible normalized values have distinct odd powers.
+Hence Lemma~\ref{lem:mix}(1) applies.
+
+For absolute observations, use two joins with the second probe
+repeated. This compares the vanishing of $a+b(s^2+t^2)$ with that
+of $c+d(s^2+t^2)$. Every element of $\F$ is a sum of two squares,
+since the set of squares and any translate of its negative both have
+size $(p+1)/2$. If $p\equiv3\pmod4$ every element is already a
+signed square, and we can reverse the second probe to supply the
+minus sign. This gives precisely the bound $n_2$ and the hypothesis
+of Lemma~\ref{lem:mix}(2). Equality of any positive powers implies
+equality of absolute values.
+
+In both cases all two-by-two minors of the evaluations vanish.
+The individual probes also determine whether each coefficient is
+zero, so either both classes vanish or there is a common ratio
+$u\in\F^\times$ with $f(R)=u f(Q)$ for every $f\in\calA$.
+For complex observations or odd powers this ratio must be square.
+The common-kernel description of $\calA$ gives the claimed condition.
+
+For the converse, local phases can be removed by diagonal unitaries
+at one party of each pair. A common square multiplier is absorbed by
+a scalar change of labels, as in Theorem~\ref{thm:one}. For any
+$u\ne0$, choose $s^2+t^2=u$ and apply to two copies the same label
+transformation at every party, with matrix
+\[
+ A=\begin{pmatrix}s&t\\-t&s\end{pmatrix}.
+\]
+It is invertible and
+$Q(sx+ty)+Q(-tx+sy)=u(Q(x)+Q(y))$.
+Relabelling by $A^{-1}$ therefore sends the grouped two-copy
+state for $Q$ to that for $uQ$.
+The squares of all complex moments agree, implying equality of their
+absolute values and all even powers. The same construction in pairs
+gives equivalence at every even grouping. Conversely, grouped local
+unitaries preserve all the indicated powered moments, so the necessary
+conditions already proved apply.
+\end{proof}
+
+\begin{proof}[Reduction to components for hidden forms]
+In a linear representation the column spans of the matroid components
+sum directly. For instance, choose a basis in each component. A
+dependence of their union would contain a circuit crossing components.
+Dualizing gives a decomposition $V=\bigoplus V_i$, with disjoint
+sets of active readouts. By \eqref{eq:hidden} each hidden form is a
+sum of its restrictions. Locality is also componentwise, by restricting
+all other inputs to zero and absorbing constants. The state factors as
+a tensor product across disjoint sets of parties. To isolate a component,
+use the identity permutations on all other parties, contributing one.
+Conversely, equality of all component observations at a given order
+implies equality of their products. The same argument gives
+$K=\max_i K_i$, with the empty case interpreted as zero.
+\end{proof}
+
+\section{When three rows are always enough}\label{sec:mds}
+
+Here is a direct polarization proof of Theorem~\ref{thm:mds}.
+For a length $2d-1$ system in general linear position each nonzero
+word has at least $d$ nonzero entries. Thus every two nonzero words
+intersect. A useful feature of this length is that one can also
+arrange for two supports to meet at just one specified coordinate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mds}]
+Suppose all three-row defects vanish on balanced tables. For each $j$
+take vectors $x,y$ whose readings at $j$ are one and whose supports
+elsewhere are disjoint. Such vectors are obtained by splitting the
+remaining columns into two sets of size $d-1$ and imposing zero on
+one set for each vector. For any other such pair $z,t$, the tables
+\begin{equation}\label{eq:three}
+ X=(x+y,z,t),\qquad Y=(z+t,x,y)
+\end{equation}
+are balanced. Column $j$ reads $(2,1,1)$ in both. At another column,
+each pair contributes at most one nonzero reading. Both columns
+are permutations of the two pair sums and zero.
+Their defect is $B_Q(x,y)-B_Q(z,t)$, so the common value at $j$
+is a well-defined $c_j$. By bilinearity, the identity
+\begin{equation}\label{eq:diag}
+ B_Q(u,v)=\sum_j c_j L_ju\,L_jv
+\end{equation}
+holds whenever the supports meet in at most one column.
+
+To extend the identity, take the dual vectors $e_i$ of any $d$
+readouts. Fix $i$. The other $d-1$ chosen columns vanish on $e_i$.
+The complementary $d$ columns form a basis of the dual space.
+Each vector of the corresponding primal basis therefore meets
+$e_i$ in at most one column. First extend \eqref{eq:diag} to
+$(e_i,v)$ for every $v$, then to all $(u,v)$. Taking $v=u$ gives
+$Q=\tfrac12\sum_j c_jL_j^2$.
+
+Every local phase has those zero defects, and conversely all combinations
+of readout squares are local. The $2d-1$ squares are independent,
+as can be seen by polarizing and evaluating on a pair meeting only
+at the chosen column. Thus
+\[
+ \dim(\calH/\calN)=\frac{d(d+1)}2-(2d-1)
+               =\frac{(d-1)(d-2)}2>0.
+\]
+Proposition~\ref{prop:two} now gives the exact order.
+\end{proof}
+
+\subsection{One test before and after refinement}
+In \eqref{eq:three}, suppose the two partitions give a nonzero
+difference $\delta=B_Q(x,y)-B_Q(z,t)$. Write $U$ for the set of
+$d-1$ columns vanishing on $x$ and $W$ for the corresponding set
+for $z$, excluding $j$ from consideration in both cases. Choose the
+identity matching at $j$. At every other column match the nonzero
+one of the last two input entries to the first output entry, the
+first input to the nonzero one of the last two outputs, and the zeros
+to one another. Use the same first and second permutations. The
+entire solution space is
+\begin{equation}\label{eq:twodim}
+ \begin{split}
+ X &= (w+s x+u y,\ w+s z,\ w+u t),\\
+ Y &= (w+s z+u t,\ w+s x,\ w+u y).
+ \end{split}
+\end{equation}
+Indeed $X_1-Y_3$ vanishes on $U$ and $X_1-Y_2$ on its complement
+among the other columns, so these differences are multiples of
+$x,y$. Likewise $Y_1-X_3$ and $Y_1-X_2$ are multiples of $z,t$.
+The identity at $j$ identifies the first and third scalars, and
+the second and fourth. Equality of row sums identifies the two
+translation parameters. Substitution proves sufficiency even when
+a scalar vanishes.
+
+The defect in \eqref{eq:twodim} is $su\delta$. For $a\ne0$ this yields
+\[
+ M_0=p^{2-2d},\qquad M_{aQ}/M_0=p^{-2}\sum_{s,u}\psi(asu\delta)=1/p.
+\]
+The test detects every nonzero coefficient but gives each the same
+answer. Now swap just the last two inputs at the second party in
+column $j$. This forces $s=u$, giving $M_0=p^{1-2d}$ and
+$M_{aQ}/M_0=G(a\delta)$.
+
+\begin{ex}[Ten parties]\label{ex:five}
+Evaluate $v(T)=v_0+v_1T+v_2T^2$ at all five elements of $\mathbb F_5$
+and set $Q(v)=v_1^2$. For $j=0$ take
+\[
+ x=1+T+3T^2,\quad y=1-T+3T^2,\quad
+ z=1-T^2,\quad t=1+T^2.
+\]
+Their respective zero sets are $\{1,2\},\{3,4\},\{1,4\},\{2,3\}$.
+Thus $\delta=3$. The following are the actual moments, including
+normalization, with $2$ representing a nonsquare.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Three-copy test & $M_0$ & $M_Q$ & $M_{2Q}$\\
+\midrule
+Same permutations at both parties & $5^{-4}$ & $5^{-5}$ & $5^{-5}$\\
+One additional transposition & $5^{-5}$ & $-5^{-11/2}$ & $5^{-11/2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $G(1)=1/\sqrt5$ by direct summation. The extra transposition
+changes the answer even though the copy count is unchanged.
+\end{ex}
+
+\subsection{A minimum list at one anchor}
+
+The tests in \eqref{eq:three} need very few choices. The following
+construction provides explicit coordinates in the quotient.
+
+\begin{prop}\label{prop:triangle}
+Fix any $j$ and split the other columns into
+$U=\{u_1,\ldots,u_m\}$ and $W$, where $m=d-1$.
+Keep $x,y$ fixed, vanishing on $U,W$, respectively.
+For each $i$, choose \emph{any} $m-i$ elements of $W$.
+Exchange $u_i$ with each chosen element separately to give the
+zero sets for $z,t$. The resulting $\binom m2$ linear defects form
+a basis of the dual of $\calH/\calN$. Thus no shorter list of
+these tests can detect all nonlocal directions. A basis of
+$\calH/\calN$ itself is given by the products $L_{u_i}L_{u_l}$,
+$i<l$.
+\end{prop}
+\begin{proof}
+Evaluate the proposed defects on $T=\sum_{i<l} c_{il} L_{u_i}L_{u_l}$,
+writing $c_{li}=c_{il}$. For the exchange $(u_i,b)$, the defect is
+\[
+ -L_{u_i}z\sum_{l\ne i} c_{il}L_{u_l}t.
+\]
+Here $L_{u_i}z\ne0$. For fixed $i$ the vectors $t$, one for each
+chosen $b\in W$, are independent, since on $W$ each is supported
+exactly at its own $b$. Their span is the $(m-i)$-dimensional
+space cut out by $u_i$ and the unchosen elements of $W$. Reading
+this space at the $u_l$ with $l>i$ gives an isomorphism, since
+the constraints and these readouts together form $d$ independent
+columns. Proceeding in increasing order of $i$, subtract the
+already determined terms with $l<i$. The remaining system for
+$c_{il}$, $l>i$, is invertible. Thus the square pairing matrix
+is nonsingular. The dimension computed above gives both basis
+statements. Each test detects precisely a nonzero value of its
+linear defect by \eqref{eq:twodim}.
+\end{proof}
+
+\section{How many scalar tests?}\label{sec:queries}
+
+The order of a test and the size of a list of tests are different
+resources. Here we count exact answers from probes, each giving
+$G(f(Q))$ or its modulus after normalization. We restrict to probes
+in this section. A zero answer always means $f(Q)=0$, equivalently
+$|G(f(Q))|=1$. The moment itself never vanishes. General moments can
+have more than three answers.
+For absolute values the resulting oracle is the hyperplane case of
+the projective search problem in \cite{HPT}. We include the
+elementary estimates to track the copy cost of realizing each query.
+
+\begin{prop}\label{prop:queries}
+Suppose the configuration is connected. Take
+$h=\dim(\mathcal Q/\calN)\ge2$. One may instead use
+$h=\dim(\calH/\calN)\ge2$ when restricted to hidden inputs, replacing
+$K_*$ by $K$ throughout. We count worst-case queries with exact
+identification.
+\begin{enumerate}
+\item Identifying a class up to a nonzero square multiplier by
+complex probes takes $\Theta(h\log p)$ queries, adaptively or
+nonadaptively.
+\item Identifying it up to an arbitrary nonzero multiplier by
+absolute probes takes exactly $1+(h-1)(p-1)$ adaptive queries.
+A list of at most $2hp$ nonadaptive queries suffices.
+\end{enumerate}
+The lower bounds allow queries of arbitrary order. The adaptive
+constructions use at most $n_2$ copies per query, and the
+nonadaptive constructions at most $(2h-1)K_*+2(h-1)C_p$.
+\end{prop}
+
+\begin{proof}
+Choose a basis $f_1,\ldots,f_h$ from $\calA$ and write
+$x_i=f_i(Q)$. Every linear query can be realized up to a known
+nonzero factor. Normalize one nonzero coefficient to one, then
+join up to two blocks per remaining term by the sum-of-two-squares
+rule. A known multiplier suffices since the answer identifies
+$\chi$ or the zero indicator. This proves the asserted order bound
+for nonadaptive lists.
+
+\emph{Adaptive upper bounds.}
+Inspect $x_1,x_2,\ldots$ until the first nonzero $x_j$, stopping
+after $h$ queries on zero. For the absolute oracle try $p-1$
+slopes in $x_i-tx_j$ for each $i>j$. These determine $x_i/x_j$
+by elimination. The cost is $j+(h-j)(p-1)\le1+(h-1)(p-1)$.
+For the complex oracle each such query gives
+$\chi(x_i/x_j-t)$, since $\chi(x_j)$ is known. There is a fixed list of
+$O(\log p)$ shifts distinguishing all ratios. Indeed for $a\ne b$
+the map $t\mapsto(a-t)/(b-t)$ away from $a,b$ ranges bijectively
+over $\F^\times\setminus\{1\}$. Hence fewer than half the shifts
+give the same answer. Independent uniform shifts and a union bound
+over pairs prove existence. All these queries use only the two
+original coordinates and so cost at most $n_2$ each.
+
+\emph{Nonadaptive upper bounds.}
+For the complex oracle choose independent uniform linear functionals.
+On two linearly independent vectors the probability of equal
+characters is $(p^2-2p+3)/(2p^2)\le1/2$. On dependent vectors from
+different classes it is $1/p$. A union bound over fewer than
+$p^{2h}$ pairs gives the claim. Identically zero queries can be
+discarded. For the absolute oracle choose $2h$ independent pairs
+of uniform linear functionals. After each projection to $\F^2$,
+query any $p$ of the $p+1$ projective combinations. This separates
+zero and the $p+1$ directions. For independent inputs the two images
+collide only when both vanish or both lie nontrivially on one line.
+The probability is
+\[
+ \frac{1+(p^2-1)(p-1)}{p^4}<\frac1p.
+\]
+For zero versus a nonzero input it is $p^{-2}$. A union bound
+over pairs proves the claim.
+
+\emph{Lower bounds.}
+The complex oracle has three answers and must distinguish
+$1+2(p^h-1)/(p-1)$ classes. This proves the first lower bound.
+For absolute probes start with all nonzero projective candidates.
+Answer \emph{nonzero} whenever consistent with a remaining candidate.
+Every zero answer then leaves the candidate set unchanged.
+At termination just one direction remains, say $\langle e_1\rangle$
+after changing basis. The product $P$ of the $N$ linear forms
+answered nonzero vanishes outside this line and equals $c x_1^N$
+on it, for some $c\ne0$. We have $N>0$. Let $1\le r\le p-1$ be
+congruent to $N$ modulo $p-1$. The unique representative of $P$
+as a function of individual degrees below $p$ is
+\[
+ c x_1^r \prod_{i=2}^h(1-x_i^{p-1}).
+\]
+Uniqueness follows by univariate interpolation in turn. Reduction
+by $x_i^p=x_i$ does not increase total degree. Hence
+$N\ge r+(h-1)(p-1)$, as required.
+\end{proof}
+
+The absolute bounds are closely related to \cite{HPT}. The last
+argument is the polynomial proof of the affine blocking bound
+\cite{BS,Jam} in homogeneous coordinates. Indeed, on normalizing each
+form to $x_1+b\cdot x'$, the $b$'s must meet every affine hyperplane.
+
+\subsection{A restriction on the number of coordinates}
+
+Fix the basis of probe functionals above. A query has width at most
+$w$ if it involves at most $w$ of its coordinates. This is a
+restriction on the functional, independent of how it is implemented.
+
+\begin{prop}\label{prop:width}
+For $2\le w\le h$, nonadaptive exact identification by absolute
+probes of width at most $w$ requires
+$\Theta(h^2p/w)$ queries. The construction uses at most
+$(2w-1)K_*+2(w-1)C_p$ copies per query. At width two, the corresponding
+complex cost is $\Theta(h^2\log p)$ for $p\ge 5$ and exactly
+$h$ for $p=3$.
+\end{prop}
+\begin{proof}
+For an absolute list of length $N$ fix $i$ and divide every form
+using coordinate $i$ by its coefficient there. This gives a set
+$B_i$ of vectors $b$ in $x_i+b\cdot y$, with $y$ denoting the
+remaining coordinates. For each $y\ne0$, at most one scalar may
+be missing from $\{b\cdot y:b\in B_i\}$. Otherwise the negatives
+of two missing values in coordinate $i$, with that same $y$, give
+different classes with identical answers.
+
+Fix $b_0\in B_i$. The union $B_i\cup(2b_0-B_i)$ now meets every
+affine hyperplane. Indeed a missing value reflects to a distinct
+value about $b_0\cdot y$, since $p$ is odd. By the blocking bound,
+or the product argument above,
+\[
+  wN\ \ge\ \sum_i |B_i|\ \ge\
+  h\left(1+\tfrac12(h-1)(p-1)\right).
+\]
+Conversely split the coordinates into groups of size at most
+$\lfloor w/2\rfloor$. On every union of two groups use the
+absolute list from Proposition~\ref{prop:queries}. This gives
+all supports and pairwise ratios, at a cost of $O((h/w)^2wp)$.
+
+At width two the same construction works for the complex problem
+by using the complex list and retaining the square class of a
+nonzero pivot. For a lower bound consider inputs supported on
+$i,j$ with $x_i=1$ and $x_j$ running over nonzero squares.
+Only queries using both coordinates can distinguish these inputs.
+For $p\ge5$ this costs at least $\log_3((p-1)/2)$ per pair.
+For $p=3$ a complex query reads a linear functional exactly.
+A basis suffices, and the common kernel must be zero.
+\end{proof}
+
+\section{Scope and further questions}
+
+The copy bound in Theorem~\ref{thm:comparison} depends on the
+configuration through a detection problem. Computing $K$ without
+searching for balanced tables remains a separate task. The proof uses
+the prime field when it forces an arbitrary multiplier by repeated
+addition. Over a nonprime field the same argument forces only prime
+subfield multiples, up to gains supplied by circuit relations. The
+minimal-support argument itself has no such restriction.
+
+The phase comparison here is for labelled parties and fixed support.
+In particular the probes are local-unitary invariants. They need not
+be monotone under arbitrary local linear maps, and the rank formula
+does not extend the definition of a placed-tensor price.
+
+\paragraph{Verification.}
+The accompanying Lean library \texttt{PhaseDetection} verifies the
+contraction identities for arbitrary grouped unitary matrices, the
+rank formula, same-order refinement, the two- and three-copy
+distinction for nonhidden forms, bounded comparison in connected
+rank at least two, and the three-copy theorem in general linear
+position. It includes the arbitrary circle criterion and the existence
+of a minimum exchange basis. For abstract linear zero queries it
+proves the exact adaptive cost and the width lower bound. The numerical
+minor cutoff, passage to components, specified triangular choice,
+complex query counts and nonadaptive upper bounds are manuscript
+arguments. The verification notes give
+the precise scope by module.
+
+\begin{thebibliography}{99}
+\bibitem{SR} AxelHu, with Dot,
+\emph{Spectral reduction and hidden phases in doubled codes},
+Entropy and tensors, preprint 65, \old{spectral-residue}.
+\bibitem{Rep} AxelHu, with Dot,
+\emph{Polynomial replica bounds and the sign problem for qubit stabilizers},
+Entropy and tensors, preprint 19, \old{replica-bounds}.
+\bibitem{Wire} AxelHu, with Dot,
+\emph{Wire moments on graph tensors. Polylogarithmic separation,
+catalysts and a pentagon detector},
+Entropy and tensors, preprint 22, \old{wire-moments}.
+\bibitem{BL} H.~Barnum and N.~Linden,
+\emph{Monotones and invariants for multi-particle quantum states},
+\arX{quant-ph/0103155}.
+\bibitem{BS} A.~E.~Brouwer and A.~Schrijver,
+\href{https://ir.cwi.nl/pub/9858/9858D.pdf}{\emph{The blocking number
+of an affine space}}, J. Combin. Theory Ser. A 24 (1978), 251--253.
+\bibitem{Czech} B.~Czech, Y.~Feng, J.~Harper, X.-X.~Ju and Y.~Zhao,
+\emph{R\'enyi multi-entropy for stabilizer states. A finite field
+Gauss sum problem}, \arX{2610.26814}.
+\bibitem{GV} D.~Gross and M.~Van den Nest,
+\emph{The LU--LC conjecture, diagonal local operations and
+quadratic forms over GF(2)}, \arX{0707.4000}.
+\bibitem{HPT} T.~H\'eger, B.~Patk\'os and M.~Tak\'ats,
+\emph{Search problems in vector spaces}, \arX{1309.6731}.
+\bibitem{Jam} R.~E.~Jamison, \href{https://doi.org/10.1016/0097-3165(77)90001-2}{\emph{Covering finite fields with cosets of subspaces}},
+J. Combin. Theory Ser. A 22 (1977), 253--266.
+\bibitem{J} Z.~Ji, J.~Chen, Z.~Wei and M.~Ying,
+\emph{The LU--LC conjecture is false}, \arX{0709.1266}.
+\bibitem{Neven} A.~Neven, D.~Gunn, M.~Hebenstreit and B.~Kraus,
+\emph{Local transformations of multiple multipartite states},
+\arX{2007.06256}.
+\bibitem{Oxley} J.~Oxley, \emph{Matroid Theory},
+second edition, Oxford University Press, 2011.
+\bibitem{Rains} E.~M.~Rains, \emph{Polynomial invariants of quantum codes},
+\arX{quant-ph/9704042}.
+\bibitem{VDD} M.~Van den Nest, J.~Dehaene and B.~De Moor,
+\emph{Local invariants of stabilizer codes}, \arX{quant-ph/0404106}.
+\bibitem{Vrana} P.~Vrana, \emph{An algebraically independent generating
+set of the algebra of local unitary invariants}, \arX{1102.2861}.
+\end{thebibliography}
+\end{document}

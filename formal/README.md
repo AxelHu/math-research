@@ -123,3 +123,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [286](../papers/vertical-prediction/) | [`VerticalPrediction`](VerticalPrediction.lean) | [19 modules](VerticalPrediction/) | — | — |
 | [290](../papers/two-lines/) | [`TwoLines`](TwoLines.lean) | [33 modules](TwoLines/) | — | — |
 | [292](../papers/derivative-decay/) | [`DerivativeDecay`](DerivativeDecay.lean) | [29 modules](DerivativeDecay/) | — | — |
+| [3001](../papers/phase-detection/) | [`PhaseDetection`](PhaseDetection.lean) | [63 modules](PhaseDetection/) | — | — |
