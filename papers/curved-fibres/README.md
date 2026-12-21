@@ -15,6 +15,16 @@ For positive Bernoulli weights with $S>1$, one Borel set of directions of Hausdo
 
 The proof allows overlaps and reflections. It uses Hochman's structural inverse theorem with separate tolerances. Remark 1.5 explains the distinction using a fixed binary measure. The supplement is a paper proof. Its nonnegative smoothing kernel is chosen independently of the Fourier cutoff in the main paper.
 
+## Supplement on fixed rows
+
+[Fixed rows and nonlinear fibres for self-similar measures](pure-rows.pdf) · [Single-file source](pure-rows.tex)
+
+Write $H$ for the derived subgroup of the identity component of the closed rotation group. Suppose its orthogonal action off the fixed space is a sum of pairwise inequivalent irreducible real representations. Theorem 1.1 of the supplement gives the curved submersion result for every $1\le q<S$, with absolute continuity, conditional dimension $S-q$ and all four dimensions $D-q$ for the conditional support and geometric fibre. In particular, the number of fixed axes is arbitrary when the moving part is the standard action of $\mathrm{SO}(m)$, $m\ge3$.
+
+Theorem 1.2 treats spread-out row spaces whose largest $H$-invariant subspace is fixed pointwise almost surely. It gives absolute continuity, exact conditional dimension and comparison of positive weight systems. The support dimension conclusion there applies to linear families. Proposition 3.1 uses the [countable quotient formula](../compact-orbit/paper.pdf) and an average over row spaces. Example 2.1 shows why this average matters. The density tail estimates are local. Theorem 1.3 gives uniform estimates on larger compact rank families under the additional conditions stated there.
+
+This supplement is a paper proof. It uses the main paper and Preprint 265 and can be read independently of the planar supplement. The existing Lean library covers only the results described below.
+
 ## Reading guide
 
 - Theorem 1.3 gives the distinction between $S-q$ and $D-q$ for curved submersions of rank $q<S$. It assumes subexponential growth of the number of rotations and gives densities in $L^p$ on pieces. Sections 2–6 develop a criterion on the distribution of row spaces, a conditional convolution and a comparison after a change of weights at a symbolic cut.
