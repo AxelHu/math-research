@@ -21,6 +21,8 @@ $$
 
 Theorem 2 gives the leading coefficient for $k/T\to\infty$. Theorem 3 gives both asymptotic equivalents as the smaller weight tends to zero, uniformly in the budgets. At equal weights and order two, Proposition 7 gives the exact optimum when one test has one height. It also proves that budgets $(1,6)$ and $(2,3)$ have different optima despite having the same product.
 
+[Addendum on one-column height budgets](README-one-column.md) · [Finite checks](../../tools/check_one_column.py)
+
 ## Verification
 
 Run the following commands at the repository root. The Python checker uses the standard library in Python 3.11 or later.
