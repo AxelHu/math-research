@@ -120,6 +120,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [269](../papers/pinned-profiles/) | [`PinnedProfiles`](PinnedProfiles.lean) | [36 modules](PinnedProfiles/) | [SpreadProjections](SpreadProjections.lean) | — |
 | [271](../papers/pinned-marginals/) | [`PairedEntropy`](PairedEntropy.lean) | [44 modules](PairedEntropy/) | [PinnedProfiles](PinnedProfiles.lean) | — |
 | [272](../papers/lattice-stationarity/) | [`LatticeStationarity`](LatticeStationarity.lean) | [13 modules](LatticeStationarity/) | — | — |
+| [273](../papers/irregular-pins/) | [`IrregularPins`](IrregularPins.lean) | [54 modules](IrregularPins/) | [PairedEntropy](PairedEntropy.lean) | — |
 | [276](../papers/spectral-sampling/) | [`SpectralSampling`](SpectralSampling.lean) | [31 modules](SpectralSampling/) | — | — |
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
 | [282](../papers/plane-gap/) | [`PlaneGap`](PlaneGap.lean) | [34 modules](PlaneGap/) | — | — |
