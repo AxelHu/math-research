@@ -1,0 +1,1614 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=23mm,vmargin=21mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Layer sizes and Renyi entropy transitions in Boolean meet and join dynamics},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\title{\vspace{-9mm}Layer sizes and R\'enyi entropy transitions\\in Boolean meet and join dynamics}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#195}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+Iterate a law on binary strings by drawing two independent
+strings and keeping their coordinatewise meet or join with
+equal probabilities. On a block of equally biased, distinct
+coordinates, condition on a nonconstant string and first let
+time tend to infinity. We study the resulting law as the block
+size $k$ grows. A beta integral gives an expansion uniform
+over all Hamming layers. The smaller of the numbers of zeros
+and ones has a double logarithmic limit law with distribution
+function $t^2$ and an explicit first correction. At fixed
+orders below, at and above one, the R\'enyi entropies have
+respective orders $k$, $k/(\log\log k)^2$ and $\log k$.
+We classify the transitions when the order varies with $k$.
+On the lower side a Gaussian component appears in the middle
+layers. On the upper side the limiting laws include a truncated
+power distribution and the logarithmic series distribution.
+For orders above one we find the smallest total variation
+distance to a conditional law. In the moving cutoff regime,
+the best threshold shifts by Euler's constant. In the discrete
+regime an optimizer may have to take only part of a layer.
+Negative orders on the positive support exhibit a further
+transition to discrete Gaussian weights that depend on parity.
+\end{abstract}
+
+\section{The law of a nonconstant block}\label{s:intro}
+
+Let $X,Y$ be independent binary strings of the same law.
+One step replaces this law by
+$\tfrac12\Law(X\wedge Y)+\tfrac12\Law(X\vee Y)$, where the
+operations are coordinatewise minimum and maximum. Fix
+$k\ge2$ coordinates having the same probability of being one
+and satisfying $\Pr(X_i\ne X_j)>0$ for every distinct pair. The law of these
+coordinates evolves by the same rule. The probability of seeing
+both symbols on this block goes to zero, but conditional on
+seeing both there is a limiting law $\mu_k$ independent of the
+initial law \cite{linear}. Throughout we take this time limit
+at fixed $k$ before sending $k$ to infinity.
+
+For a nonconstant string with $i$ ones, that result gives
+unconditional probability $w_{k,i}/n+o(1/n)$ at time $n$.
+We recall the measure representation from \cite{linear}
+and the density and asymptotic results from \cite{mixing}.
+Put $p(x)=x(1-x)$ and $\dd\Pi(x)=f(x)\dd x/p(x)$ on $(0,1)$.
+Here $f$ is a symmetric probability density. With
+$M_{k,i}=\binom ki w_{k,i}$ we have
+\begin{align}
+ w_{k,i}&=\int_0^1 x^i(1-x)^{k-i}\dd\Pi(x),\qquad
+ h_k=\int_0^1(x-x^k)\dd\Pi(x),\label{eq:block-integral}\\
+ \mu_k(\omega)&=\frac{w_{k,i}}{2h_k}\quad (|\omega|=i),\qquad
+ \sum_{i=1}^{k-1}M_{k,i}=2h_k,\qquad
+ w_{k,1}=h_k-h_{k-1}.\label{eq:block-normalization}
+\end{align}
+The last two identities also follow by summation and reflection.
+The limit of $n^2$ times the probability of two independent
+strings being incomparable on the block is \cite{linear}
+\begin{equation}\label{eq:boolean-w}
+          K_k=4h_k^2-4h_k+
+                  \sum_{i=1}^{k-1}\binom ki w_{k,i}^2.
+\end{equation}
+
+\subsection*{Inputs concerning the mixing law}
+
+For precision we list the analytic inputs we use from
+\cite{mixing}. The density has the representation
+\[
+ f(x)=\sum_{r=1}^\infty \alpha_r\frac{2r+1}{2r}
+                   (1-(2x-1)^{2r}),\qquad
+        \alpha_r>0,\quad \sum_r\alpha_r=1 .
+\]
+In particular it is bounded, positive and smooth in the open
+interval and continuous with value zero at both endpoints.
+Let
+\[
+ a=\log2,\quad T=\log k,\quad s=\log T,\quad
+ c=\frac{3}{\pi^2},\quad b=\frac{\zeta(3)}{\zeta(2)},\qquad
+ g(u)=f(e^{-u}),\quad l(u)=\frac{g(u)}{1-e^{-u}} .
+\]
+All logarithms are natural. For a constant $\theta$,
+\begin{equation}\label{eq:source-phase}
+ h_k=c(s+b\log s+\theta)^2+O(\log s),\qquad
+ l^{(j)}(u)\sim (-1)^j j!\frac{2c\log u}{u^{j+1}}
+                              \quad (u\to\infty)
+\end{equation}
+for each fixed integer $j\ge0$. The same equivalent holds
+for $g^{(j)}$. The full phase expansion and the differentiated
+expansion in \cite{mixing} imply these statements. No
+uniformity in $j$ is needed.
+
+\subsection*{Results for fixed and varying orders}
+
+Let $I$ count the ones under $\mu_k$, and write
+$J=\min(I,k-I)$. Although singletons and their complements
+carry the largest individual probabilities, $J$ tends to
+infinity in probability. Theorem~\ref{t:layer-law} gives
+a uniform second term for the limit
+\[
+      \Pr\left(\frac{\log\log(k/J)-\log a}{s-\log a}\le t\right)
+                   \longrightarrow t^2,\qquad 0\le t\le1 .
+\]
+The layer expansion in Theorem~\ref{t:layer-local} also
+determines the small positive correction in \eqref{eq:boolean-w}.
+
+Write $\mathcal H(x)=-x\log x-(1-x)\log(1-x)$, with zero
+endpoint values, and put
+\[
+ C_{\mathcal H}=\int_0^1 \mathcal H(x)\dd\Pi(x),\qquad
+ F_*=\sqrt{2\pi}\,f(1/2).
+\]
+The integral is positive and finite, since near zero its
+integrand against Lebesgue measure is $O(1+|\log x|)$,
+and likewise at one. Sum over the nonconstant strings only,
+and set
+\[
+ Z_k(q)=\sum_\omega\mu_k(\omega)^q,\qquad
+ H_q(\mu_k)=\frac{\log Z_k(q)}{1-q}\qquad (0\le q<\infty,\ q\ne1),
+\]
+with Shannon entropy at $q=1$ and minus the logarithm of
+the maximum probability at $q=\infty$.
+
+\begin{thm}\label{t:fixed}
+At each fixed order, as $k\to\infty$,
+\begin{align*}
+ H_q(\mu_k)&=k\log2+
+     \frac{q}{1-q}\log\frac{F_*}{h_k\sqrt k}
+                  -\frac{\log(1-q)}{2(1-q)}+o(1)
+                                   &&(0\le q<1),\\
+ H_1(\mu_k)&=\frac{k C_{\mathcal H}}{2h_k}
+                  +\frac T2-\frac Ts+o(T/s),\\
+ H_q(\mu_k)&=\log(2k)+\frac{q}{q-1}\log\frac{h_k}{g(T)}
+                      +o(1)       &&(1<q\le\infty).
+\end{align*}
+Use the factor one for $q/(q-1)$ at infinity.
+\end{thm}
+
+The proof will give a more precise Shannon formula in
+Section~\ref{s:shannon}. For varying orders we use the law
+\begin{equation}\label{eq:tilt}
+            \mu_{k,q}(\omega)=\mu_k(\omega)^q/Z_k(q)
+                         \qquad(0\le q<\infty).
+\end{equation}
+For $k|q-1|$ bounded, Section~\ref{s:window} gives a single
+integral formula through $q=1$. For $k(1-q)\to\infty$,
+Section~\ref{s:below} identifies the mass and shape of the
+central contribution, including the transition at
+$k(1-q)\sim(\log h_k)/\log2$. For $k(q-1)\to\infty$,
+Section~\ref{s:above} describes first a moving cutoff in
+the layer distribution and then a limit on the positive
+integers when $(q-1)\log k$ has a positive limit.
+Theorem~\ref{t:best-conditioning} gives the second term,
+the optimal conditioning event to leading order and a stability
+criterion. Proposition~\ref{p:finite-events} resolves when
+splitting atoms improves the exact finite minimum.
+Corollary~\ref{c:bounded-event} and
+Theorem~\ref{t:discrete-events} describe optimal conditioning
+in the adjacent regimes. These cases
+cover every sequence of nonnegative orders after passage to
+subsequences. Section~\ref{s:negative} treats negative orders
+on the same support.
+\section{All layers of a large Boolean block}
+\label{s:finite-layers}
+
+The following expansion has a single error bound from the
+singleton layer to the central layer.
+
+\begin{thm}\label{t:layer-local}
+For $1\le i\le k/2$ put $u=\log(k/i)$ and define
+\[
+    m_r(k,i)=r![z^r]\left(e^{-uz}
+                            \prod_{j=i}^{k-1}\frac{j}{j-z}\right).
+\]
+For every integer $N\ge0$, uniformly in these layers,
+\begin{equation}\label{eq:layer-local}
+    M_{k,i}=\frac{k}{i(k-i)}
+      \left(\sum_{r=0}^N\frac{m_r(k,i)}{r!}\,g^{(r)}(u)
+       +O_N\left(\frac{g(u)}{i^{(N+1)/2}(1+u)^{N+1}}\right)\right).
+\end{equation}
+In particular
+\begin{equation}\label{eq:layer-ratio}
+             M_{k,i}=\frac{l(\log(k/i))}{i}
+                   \left(1+O\left(\frac1{i(1+\log(k/i))}\right)\right).
+\end{equation}
+The other layers follow by reflection.
+\end{thm}
+
+\begin{proof}
+By \eqref{eq:block-integral}, for $X$ of beta law with parameters
+$i,k-i$,
+\[
+             M_{k,i}=\frac{k}{i(k-i)}\,\E f(X).
+\]
+Set $Z=-\log X-u$. The beta integral gives the generating
+function above for $\E e^{zZ}$. Its logarithm has first
+coefficient
+\[
+       m_1(k,i)=\sum_{j=i}^{k-1}\frac1j-u,\qquad
+                                  0\le m_1(k,i)\le1/i ,
+\]
+and coefficients $r^{-1}\sum_{j=i}^{k-1}j^{-r}=O_r(i^{1-r})$
+for $r\ge2$. Exponentiating and using even moments gives
+$\E|Z|^r\le C_r i^{-r/2}$ for each fixed $r>0$.
+
+By the positive expansion and \eqref{eq:source-phase}, $g$ is strictly positive on
+$[a/2,\infty)$ and
+\[
+       \sup_{v\ge u/2}|g^{(r)}(v)|
+                  \le C_r\,g(u)(1+u)^{-r}\qquad(u\ge a).
+\]
+Taylor's formula on $Z\ge-u/2$ gives the required error there.
+On $Z<-u/2$ use boundedness of $f$ and the moment of order
+$N+2$, noting that $1/g(u)\le C(1+u)$. The omitted Taylor
+terms on this event obey the same estimate by the moment
+bound and $|Z|\ge u/2$. This proves \eqref{eq:layer-local}.
+Use $N=1$ and the bound on $m_1$ to obtain
+\eqref{eq:layer-ratio}.
+\end{proof}
+
+\subsection*{The positive correction to the crossing coefficient}
+
+For each fixed integer $r\ge1$,
+\begin{align}
+ K_k-4h_k^2+4h_k-2\sum_{i=1}^{r-1}
+                         \frac{M_{k,i}^2}{\binom ki}
+      &\sim\frac{2r!}{r^2 k^r}\,g(T)^2 .\label{eq:layer-hierarchy}
+\end{align}
+Indeed $M_{k,r}\sim g(T)/r$ by \eqref{eq:layer-ratio}.
+The layers with $r+1\le i\le k-r-1$ together contribute
+$O_r(k^{-r-1})$, by the lower bound $\binom k{r+1}$ for
+their binomial coefficients and the uniform bound for
+$\sum_i M_{k,i}^2$ from \eqref{eq:layer-ratio}. Thus every
+fixed number of outer layers may be removed. In particular,
+\begin{align}
+  K_k-4h_k^2+4h_k
+     &= 2k(h_k-h_{k-1})^2\left(1+\frac{1+o(1)}{2k}\right)
+             \sim \frac{8c^2(\log\log k)^2}{k(\log k)^2}.
+                          \label{eq:layer-first}
+\end{align}
+For a finer description of the first layer,
+\[
+ k(h_k-h_{k-1})=
+ \sum_{j=0}^N \big([z^j]\Gamma(1-z)\big)g^{(j)}(T)
+                            +O_N(g(T)/T^{N+1}).
+\]
+To see this, the logarithm of the moment generating function
+at $i=1$ has first coefficient $\gamma_E+O(1/k)$, and for
+each fixed $r\ge2$ the coefficient of degree $r$ is
+$\zeta(r)/r+O_r(1/k)$. Apply the Euler product and
+\eqref{eq:layer-local}. The identity uses
+$w_{k,1}=h_k-h_{k-1}$.
+
+\subsection*{The distribution of the smaller side}
+
+For $k>2$ set
+\[
+         Y_k=\frac{\log\log(k/J)-\log a}{s-\log a}\in[0,1].
+\]
+
+\begin{thm}\label{t:layer-law}
+Write $u_m=\log(k/m)$ and
+$b_m=\gamma_E+\log m-\sum_{i=1}^{m-1}1/i$. Uniformly in
+$1\le m\le k/2$,
+\begin{equation}\label{eq:layer-count}
+ h_k\Pr(J\ge m)=\int_a^{u_m}l(u)\dd u+b_m l(u_m)
+                   +O\left(\frac{l(u_m)}{m(1+u_m)}\right).
+\end{equation}
+Uniformly for $0\le t\le1$,
+\begin{align}
+ \Pr(Y_k\le t)
+   &=t^2+\frac{2t}{s}
+       \left[(1-t)(b\log s+\theta+\log a)+b\log t\right]
+                     +O\big((\log s)^2/s^2\big).
+                     \label{eq:layer-limit}
+\end{align}
+Here $t\log t$ is zero at $t=0$. In particular
+$\sup_{0\le t\le1}|\Pr(Y_k\le t)-t^2|\sim b\log s/(2s)$.
+\end{thm}
+
+\begin{proof}
+We detail the rounding at both ends of the range. Put
+$u(x)=\log(k/x)$ and $F(x)=l(u(x))$ for $1\le x\le k/2$.
+By the endpoint derivatives and positivity,
+\[
+       |F'(x)|\le C\frac{l(u(x))}{x(1+u(x))}.
+\]
+For $a\le u\le U$ and $b_0=0,1$ we have
+\[
+   \frac{l(u)}{(1+u)^{b_0}}
+           \le C(1+U-u)^{1+b_0}\frac{l(U)}{(1+U)^{b_0}},
+\]
+by $l(u)\asymp \log(2+u)/(1+u)$. Hence
+\begin{equation}\label{eq:layer-sum}
+  \sum_{m\le i\le k/2}
+       \frac{l(u_i)}{i^2(1+u_i)^{b_0}}
+           \le C\frac{l(u_m)}{m(1+u_m)^{b_0}},
+\end{equation}
+and the same bound holds for the corresponding integral.
+For instance split at $2^jm$ and sum $O((1+j)^2/2^j)$.
+
+For $m\le x\le k/2$ put
+\[
+       d(x)=\lim_{N\to\infty}
+           \left(\sum_{x\le i\le N}\frac1i-\log(N/x)\right).
+\]
+Then $d(m)=b_m$ and $d(x)=O(1/x)$ by integral comparison.
+Integrating $F(x)=F(m)+\int_m^x F'(t)\dd t$ against the
+difference between the harmonic sum and $\dd x/x$ gives
+\[
+ \sum_{m\le i\le k/2}\frac{F(i)}i
+        -\int_m^{k/2}\frac{F(x)}x\dd x
+    =b_m F(m)+O\left(\frac1k+\int_m^{k/2}
+                                     \frac{|F'(x)|}x\dd x\right).
+\]
+Indeed the upper boundary term is at most $C F(k/2)/k$.
+If $k$ is even take only half the central summand for $J$,
+a further cost $O(1/k)$. Combine \eqref{eq:layer-ratio} and
+\eqref{eq:layer-sum} with $b_0=1$. The $1/k$ term is absorbed
+since $e^{-u_m}(1+u_m)/l(u_m)$ is bounded. This gives
+\eqref{eq:layer-count}.
+
+Put $U=a^{1-t}T^t$. The event $Y_k\le t$ is
+$J\ge\lceil ke^{-U}\rceil$. Rounding the threshold in
+\eqref{eq:layer-count} gives
+\[
+      h_k\Pr(Y_k\le t)=\int_a^U l(u)\dd u+O(1)
+\]
+uniformly, since $l$ is bounded on $[a,\infty)$ and the
+logarithmic shift is at most $\log2$. If rounding leaves no
+layer, the same estimate holds directly. For $z=\log U$ large,
+use \eqref{eq:layer-count} at $m=1$ with block size
+$\lfloor e^U\rfloor$, followed by \eqref{eq:source-phase}.
+Since $l$ is bounded for $u\ge a$, this gives
+\[
+               \int_a^U l(u)\dd u
+                       =c(z+b\log z+\theta)^2+O(\log z).
+\]
+Now $z=st+(1-t)\log a$. For $st$ larger than a fixed
+constant, $\log z=\log(st)+O(1/(st))$. Thus the numerator is
+\[
+   c s^2t^2+2cst\big[(1-t)\log a+b\log(st)+\theta\big]
+                                                +O((\log s)^2).
+\]
+This also holds for bounded $st$ by boundedness of $st\log(st)$
+there. Divide by
+$h_k=c s^2+2cs(b\log s+\theta)+O((\log s)^2)$
+to get \eqref{eq:layer-limit}. The largest leading deviation
+is at $t=1/2$. Finally \eqref{eq:layer-ratio} shows
+$\Pr(J\le m)\to0$ for each fixed $m$.
+\end{proof}
+\section{Shannon entropy to additive precision}\label{s:shannon}
+
+For $u\ge a$ put
+\[
+       A(u)=\log\frac{\sqrt{p(e^{-u})}}{f(e^{-u})}
+           =-\frac u2-\log l(u)-\frac12\log(1-e^{-u}).
+\]
+The leading contribution to Shannon entropy comes from a
+small probability of seeing a layer of size comparable to $k$.
+The next contributions involve the whole range of smaller layers.
+
+\begin{thm}\label{t:shannon}
+For the exact $h_k$ of \eqref{eq:block-integral},
+\begin{align}
+ H_1(\mu_k)
+ &=\frac{k C_{\mathcal H}}{2h_k}
+        +\frac12\log\frac{k}{2\pi e}+\log(2h_k)\notag\\
+ &\quad+\frac1{h_k}\left[\int_a^T l(u)A(u)\dd u
+                     +\gamma_E l(T)A(T)\right]
+                +O\left(\frac{l(T)}{h_k}\right).
+                                \label{eq:shannon}
+\end{align}
+\end{thm}
+
+The exact normalizer in the first term matters for this
+additive error. A fixed truncation in powers of $1/s$ of its
+asymptotic expansion would give an error of a larger order.
+
+\begin{proof}
+For $1\le i\le k/2$ put $x_i=i/k$, $u_i=\log(k/i)$, and write
+$D_i=-\log(w_{k,i}/(2h_k))$, the information in any one
+string in layer $i$. By Stirling's formula and
+\eqref{eq:layer-ratio},
+\begin{equation}\label{eq:information}
+ D_i=k\mathcal H(x_i)+\tfrac12\log(k/(2\pi))+
+                         \log(2h_k)+A(u_i)+O(1/i).
+\end{equation}
+Indeed $D_i=\log\binom ki-\log M_{k,i}+\log(2h_k)$ and
+$M_{k,i}=f(x_i)/(k p(x_i))$ times the relative factor in
+\eqref{eq:layer-ratio}. This factor tends uniformly to one.
+For $i>k/2$ use reflection, still writing $x_i=i/k$.
+The sum of the errors weighted by $M_{k,i}$ is $O(l(T))$
+by \eqref{eq:layer-sum}. We also have
+\begin{equation}\label{eq:information-rough}
+                 D_i=k\mathcal H(x_i)+O(T)
+                              \quad(1\le i<k).
+\end{equation}
+
+By \eqref{eq:source-phase}, $|A(u)|\le C(1+u)$ and
+$|(l A)'(u)|\le C l(u)$ for $u\ge a$. The same summation as
+in \eqref{eq:layer-count}, with $m=1$ and $lA$ in place
+of $l$, gives
+\[
+  \frac12\sum_{i=1}^{k-1}M_{k,i} A(u_{\min(i,k-i)})
+       =\int_a^T l A+\gamma_E l(T) A(T)+O(l(T)).
+\]
+In detail, the relative error in \eqref{eq:layer-ratio}
+multiplied by $|A|$ costs at most $C l(u_i)/i^2$ per layer,
+and the derivative error in summation is bounded by the
+corresponding integral in \eqref{eq:layer-sum} with $b_0=0$.
+
+It remains to keep track of the bias in $k\mathcal H(x_i)$.
+Let $Y=N/k$ for a binomial variable $N$ with parameters $k,x$,
+and put
+\[
+ B_k(x)=k\big(\mathcal H(x)-\E\mathcal H(Y)\big)
+       = k\E\left[Y\log\frac Yx+(1-Y)\log\frac{1-Y}{1-x}\right].
+\]
+For $kp(x)\ge1/2$ we claim
+\begin{equation}\label{eq:bias}
+                   B_k(x)=\tfrac12+O((kp(x))^{-1/2}).
+\end{equation}
+The bracket is between zero and $(Y-x)^2/p(x)$ by convexity
+and $\log z\le z-1$. For $|Y-x|\le p(x)/2$, Taylor's formula
+gives $(Y-x)^2/(2p(x))+O(|Y-x|^3/p(x)^2)$.
+Use $\E(Y-x)^2=p(x)/k$ and
+\[
+ \E(Y-x)^4=\frac{3p(x)^2}{k^2}+
+              \frac{p(x)(1-6p(x))}{k^3}
+                     \le C p(x)^2/k^2 .
+\]
+Cauchy--Schwarz bounds the cubic remainder after multiplication
+by $k$ by $C(kp(x))^{-1/2}$. On the complement the fourth
+moment bounds the cost of the quadratic estimate by $C/(kp(x))$.
+This proves \eqref{eq:bias}.
+
+For $x<1/k$ we have
+$B_k(x)\le C kx(1+|\log(kx)|)$.
+Indeed $N\log N\le N^2$ and $\E N^2\le2kx$, and the second
+part of the bracket after multiplication by $k$ is bounded
+above by $-k\log(1-x)\le2kx$. Integrate using symmetry
+and $x=e^{-u}$. On $a\le u\le T$ the error in
+\eqref{eq:bias} has integral at most
+$C\int_a^T e^{(u-T)/2}l(u)\dd u=O(l(T))$.
+Above $T$ the corresponding bound is
+$C\int_T^\infty(1+u-T)e^{T-u}l(u)\dd u=O(l(T))$.
+These bounds follow from $l(u)\asymp\log(2+u)/(1+u)$.
+Thus by \eqref{eq:layer-count} at one,
+\[
+ \int_0^1 B_k(x)\dd\Pi(x)=\int_a^T l(u)\dd u+O(l(T))
+                         = h_k+O(l(T)).
+\]
+The two constant strings contribute zero to $\mathcal H(Y)$,
+so \eqref{eq:block-integral} yields
+\[
+             \sum_{i=1}^{k-1}M_{k,i}\,k\mathcal H(x_i)
+                      = k C_{\mathcal H}-h_k+O(l(T)).
+\]
+Putting all terms in \eqref{eq:information} together proves
+\eqref{eq:shannon}.
+\end{proof}
+
+Finally $A(u)\sim-u/2$ and $l(u)\sim 2c(\log u)/u$, whence
+$\int_a^T l A\sim -c T\log T$. Since $h_k\sim c s^2$,
+this gives the Shannon assertion of Theorem~\ref{t:fixed}.
+\section{A single formula across order one}\label{s:window}
+
+For bounded real $\lambda$ let
+\[
+ \begin{split}
+ B_\lambda&=2h_k+\int_0^1(e^{-\lambda\mathcal H(x)}-1)\dd\Pi(x),\\
+ V_\lambda&=\int_0^1 p(x)\mathcal H'(x)^2
+                                    e^{-\lambda\mathcal H(x)}\dd\Pi(x),\\
+ C_\lambda&=2\int_a^T l(u)A(u)e^{-\lambda\mathcal H(e^{-u})}\dd u
+                           +2\gamma_E l(T)A(T).
+ \end{split}
+\]
+The two full integrals converge absolutely since $f$ is bounded
+and $|\mathcal H'(x)|\le |\log p(x)|$. The quantities $B_\lambda$
+and $C_\lambda$ depend on $k$, and $B_\lambda=2h_k+O(1)$
+is positive for all sufficiently large $k$.
+
+\begin{thm}\label{t:window}
+Uniformly on each fixed compact interval of $\lambda$,
+\begin{align}
+ H_{1+\lambda/k}(\mu_k)
+   &=-\frac{k}{\lambda}\log\frac{B_\lambda}{2h_k}
+        +\frac12\log\frac{k}{2\pi e}+\log(2h_k)
+        +\frac{C_\lambda-\lambda V_\lambda/2}{B_\lambda}
+        +O\left(\frac{l(T)}{h_k}\right).
+                                       \label{eq:window}
+\end{align}
+The value at zero is read by continuity. In particular,
+\begin{equation}\label{eq:window-limit}
+  H_{1+\lambda/k}(\mu_k)\sim
+             \frac{k}{2h_k}\int_0^1
+              \frac{1-e^{-\lambda\mathcal H(x)}}{\lambda}\dd\Pi(x).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Keep $N,Y,B_k(x)$ from the proof of Theorem~\ref{t:shannon}
+and put
+\[
+       F(x)=e^{-\lambda\mathcal H(x)},\qquad
+       R(x)=F(x)-1+\lambda\mathcal H(x).
+\]
+We first show
+\begin{equation}\label{eq:window-bias}
+ k\int_0^1(\E R(Y)-R(x))\dd\Pi(x)
+       =\tfrac12\int_0^1 p R''\dd\Pi+O(\lambda^2/\sqrt k).
+\end{equation}
+Write $L_x=1+|\log p(x)|$. Direct differentiation gives
+\[
+ |R(x)|\le C\lambda^2 p(x)^2 L_x^2,\qquad
+ |R''(x)|+p(x)|R'''(x)|\le C\lambda^2 L_x^2 .
+\]
+On $1/k\le x\le1-1/k$ use Taylor's formula through order two.
+For any $y\in[0,1]$ the remainder is at most
+$C\lambda^2 L_x^2 |y-x|^3/p(x)$. Indeed
+$p(x+t(y-x))\ge(1-t)p(x)$ by concavity, and the integral
+remainder uses the finite integral of
+$(1-t)(1+|\log(1-t)|)^2$. This bound extends to $y=0,1$
+by continuity. The fourth moment used for \eqref{eq:bias}
+yields $k\E|Y-x|^3\le C p(x)^{3/2}/\sqrt k$ here.
+Since $\int L_x^2\sqrt{p(x)}\dd\Pi(x)<\infty$, the middle
+range gives the desired error. Below $1/k$ we have
+$k\E Y^2\le2x$ and $R(0)=R(1)=0$. For the remaining possible
+values of $Y$, $L_Y\le C(1+T)$. Thus
+$k\E|R(Y)|\le C\lambda^2 x(1+T)^2$. Together with the direct
+bounds on $R(x),pR''(x)$, this gives integrated cost
+$O(\lambda^2(1+T)^2/k)$ on the two ends, proving
+\eqref{eq:window-bias}.
+
+As $p R''=\lambda(F-1)+\lambda^2 p \mathcal H'^2 F$, the
+identity $\int B_k\dd\Pi=h_k+O(l(T))$ from the Shannon proof
+now gives
+\begin{align}
+ \sum_{i=1}^{k-1}M_{k,i}F(x_i)
+   &= 2h_k+\int_0^1(\E F(Y)-1)\dd\Pi\notag\\
+   &= B_\lambda+\frac{\lambda}{2k}
+                  \big(B_\lambda+\lambda V_\lambda+O(l(T))\big).
+                                  \label{eq:window-sum}
+\end{align}
+In the first line $F(Y)-1$ vanishes on the two constant outcomes.
+The split into $R$ and $\mathcal H$ controls the singular
+second derivative of the latter without integrating it all
+the way to either endpoint.
+
+The same summation as for \eqref{eq:shannon} gives
+\[
+       \sum_{i=1}^{k-1}M_{k,i}F(x_i)A(u_{\min(i,k-i)})
+                                    =C_\lambda+O(l(T)).
+\]
+Indeed $|\partial_u F(e^{-u})|\le C(1+u)e^{-u}$ on $u\ge a$,
+so the derivative bound for $l A$ still applies to the product
+with $F(e^{-u})$. Also $F(e^{-T})=1+O((1+T)/k)$ in the
+boundary term.
+
+Write $L_k=\frac12\log(k/(2\pi))+\log(2h_k)$. Evaluate
+$2h_k Z_k(1+\lambda/k)=\sum_i M_{k,i}e^{-\lambda D_i/k}$.
+Remove the factor $e^{-\lambda L_k/k}$ from this sum.
+By \eqref{eq:information} and \eqref{eq:window-sum} what remains
+is
+\[
+       B_\lambda+\frac{\lambda}{k}
+         \left(\frac{B_\lambda+\lambda V_\lambda}{2}
+                              -C_\lambda+O(l(T))\right).
+\]
+Here $\sum M_{k,i}/\min(i,k-i)=O(l(T))$ and the quadratic
+Taylor cost $O(\lambda^2 h_k T^2/k^2)$ is absorbed since
+$h_k T^2/k=o(l(T))$. Taking logarithms and multiplying by
+$-k/\lambda$ proves \eqref{eq:window}, as $C_\lambda=O(h_k T)$
+and the resulting quadratic cost $O(|\lambda|T^2/k)$ is
+again absorbed. The errors are uniform through zero, where
+\eqref{eq:shannon} gives exactly the continuous value. Finally
+expand the first logarithm for \eqref{eq:window-limit}, using
+that its integral coefficient is uniformly positive on compact
+$\lambda$ intervals.
+\end{proof}
+\section{Orders below one and the Gaussian component}
+\label{s:below}
+
+Here and below total variation of two probability laws means
+the supremum of the absolute difference over events.
+Suppose $0\le q<1$ depends on $k$ and $d=k(1-q)\to\infty$.
+Define
+\begin{equation}\label{eq:central-mass}
+      W_{k,q}=\frac{2^d}{\sqrt{1-q}}
+                    \left(\frac{F_*}{h_k\sqrt k}\right)^q .
+\end{equation}
+There are two contributions to $Z_k(q)$, of which either
+may dominate.
+
+\begin{thm}\label{t:below}
+For every sequence as above,
+\begin{equation}\label{eq:below}
+                    Z_k(q)-1\sim W_{k,q}.
+\end{equation}
+Define a probability law by
+\[
+          \tau_{k,q}(\omega)=
+           \frac{\mu_k(\omega)^q-\mu_k(\omega)}{Z_k(q)-1}.
+\]
+The law of $I$ under $\tau_{k,q}$ has total variation distance
+tending to zero from the probability law on $1\le i<k$ with
+weights proportional to $\exp(-2d(i/k-1/2)^2)$. In particular
+$\sqrt d(I/k-1/2)$ under $\tau_{k,q}$ tends in distribution
+to a centered normal variable of variance $1/4$, and
+\begin{equation}\label{eq:below-tv}
+        \|\mu_{k,q}-\mu_k\|_{\TV}\sim
+                        \frac{W_{k,q}}{1+W_{k,q}}.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+By \eqref{eq:information-rough}, uniformly on
+$|x_i-1/2|\ge1/4$ we have $D_i/k\le\log2-\delta$ with
+some fixed $\delta>0$ for all large $k$. Since
+$\sum_i M_{k,i}D_i/k=O(1)$ by Theorem~\ref{t:shannon}, the
+contribution of these layers to $Z_k(q)-1$ is at most
+\[
+ \frac1{2h_k}\sum_{|x_i-1/2|\ge1/4}
+           M_{k,i}(e^{d D_i/k}-1)
+        \le C d\,2^d e^{-\delta d}/h_k .
+\]
+Use $e^y-1\le y e^y$ for $y\ge0$. This is $o(W_{k,q})$ since
+\[
+     W_{k,q}=\frac{2^d F_*}{h_k\sqrt d}
+                      \left(\frac{h_k\sqrt k}{F_*}\right)^{d/k}.
+\]
+The subtraction of the original probabilities in
+$|x_i-1/2|<1/4$ costs $O(1/h_k)=o(W_{k,q})$
+by \eqref{eq:layer-ratio}.
+
+In that central interval the contribution of the $q$-th
+powers at layer $i$ is, uniformly also in $q$,
+\[
+   \binom ki^{1-q}\left(\frac{M_{k,i}}{2h_k}\right)^q
+    =(1+O(1/k))e^{d\mathcal H(x_i)}
+      (2\pi k p(x_i))^{-(1-q)/2}
+      \left(\frac{f(x_i)}{2h_k k p(x_i)}\right)^q .
+\]
+Divide by the expression at $x_i=1/2$ on the right, without
+its error factor. With $y_i=\sqrt d(x_i-1/2)$ the ratios tend
+uniformly to $e^{-2y_i^2}$ on each bounded $y_i$ interval,
+by Taylor's formula at the center. They are bounded by
+$C e^{-2y_i^2}$ throughout the central interval, since
+$\mathcal H''(x)=-1/p(x)\le-4$.
+The mesh $\sqrt d/k$ tends to zero. Thus the sum equals
+\[
+ (1+o(1))\,2^d
+      \left(\frac{2}{\pi k}\right)^{(1-q)/2}
+      \left(\frac{2f(1/2)}{h_k k}\right)^q
+                         \frac{k}{\sqrt d}\sqrt{\frac\pi2}
+           \sim W_{k,q}.
+\]
+The same argument for absolute differences gives the stated
+total variation convergence of the layer laws. Under $\mu_k$,
+the central interval has mass tending to zero. Under $\tau_{k,q}$
+it has mass tending to one, so these two laws have total
+variation distance tending to one. The identity
+\[
+          \mu_{k,q}=Z_k(q)^{-1}\mu_k+
+                       (1-Z_k(q)^{-1})\tau_{k,q}
+\]
+proves \eqref{eq:below-tv}.
+\end{proof}
+
+For fixed $q<1$ we have $W_{k,q}\to\infty$, so taking
+logarithms proves the lower-order formula of
+Theorem~\ref{t:fixed}. This includes $q=0$, where the exact
+entropy is $\log(2^k-2)$. More generally
+$H_q(\mu_k)\sim(k/d)\log(1+W_{k,q})$ in
+Theorem~\ref{t:below}, even when $W_{k,q}\to0$.
+For the transition, put
+\[
+                 x_k=d\log2-\log h_k-\tfrac12\log d .
+\]
+If $x_k\to x\in\mathbb R$, then $d=O(\log h_k)$ and
+\[
+        Z_k(q)\to1+F_*e^x,\qquad
+        \|\mu_{k,q}-\mu_k\|_{\TV}\to
+                      \frac{F_*e^x}{1+F_*e^x}.
+\]
+If $x_k\to-\infty$ the limiting distance is zero, since again
+$d=O(\log h_k)$. If $x_k\to+\infty$ the limiting distance
+is one. Thus the term $\frac12\log d$ in the centering is
+needed to see nontrivial mixing proportions.
+\section{Orders above one and the smaller layers}\label{s:above}
+
+Let $q>1$, $\lambda=k(q-1)\to\infty$, and $\sigma=(q-1)T$.
+There are two different descriptions of the layer law.
+When $\sigma\to0$ the tilt selects an interval of the original
+distribution. When $\sigma$ has a positive limit, each fixed
+layer can contribute a positive fraction of the sum.
+
+\subsection*{The moving cutoff}
+
+Write $U=\log(k/J)$ and let $u_\lambda$ be the unique solution
+on $[a,\infty)$ of
+\begin{equation}\label{eq:threshold}
+                  \lambda\mathcal H(e^{-u_\lambda})=1 .
+\end{equation}
+It exists at large $\lambda$ by strict monotonicity. The
+expansion $\mathcal H(e^{-u})=e^{-u}(u+1+O(e^{-u}))$ gives
+$u_\lambda=\log\lambda+\log\log\lambda+o(1)$.
+
+\begin{thm}\label{t:cutoff}
+Suppose $\lambda\to\infty$ and $\sigma\to0$. Then
+$u_\lambda\to\infty$, $T-u_\lambda\to\infty$, and
+\begin{align}
+ Z_k(q)&\sim \frac1{h_k}\int_{u_\lambda}^T l(u)\dd u
+                       \sim 1-\frac{(\log u_\lambda)^2}{s^2},
+                   \label{eq:upper-sum}\\
+ 1-Z_k(q)&\sim\|\mu_{k,q}-\mu_k\|_{\TV}
+           \sim\frac1{h_k}\int_a^{u_\lambda} l(u)\dd u
+                       \sim \frac{(\log u_\lambda)^2}{s^2}.
+                   \label{eq:upper-loss}
+\end{align}
+The law $\mu_{k,q}$ is at total variation distance $o(1)$
+from $\mu_k$ conditioned on $U\ge u_\lambda$.
+If $\log u_\lambda/s\to r\in[0,1]$, then under $\mu_{k,q}$
+\begin{equation}\label{eq:upper-law}
+ \Pr_{\mu_{k,q}}\left(
+      \frac{\log U-\log u_\lambda}{s-\log u_\lambda}\le t\right)
+           \longrightarrow \frac{2rt+(1-r)t^2}{1+r},
+                     \qquad 0\le t\le1 .
+\end{equation}
+In particular the limit is uniform when $r=1$, including
+when $s-\log u_\lambda\to0$.
+\end{thm}
+
+\begin{proof}
+Since $\lambda\mathcal H(e^{-T})\sim\sigma\to0$, we have
+$u_\lambda<T$ eventually and the difference $T-u_\lambda$
+must tend to infinity. We first record a consequence of
+\eqref{eq:layer-count}. For every $a\le t\le T$,
+\begin{equation}\label{eq:harmonic-discrepancy}
+        \left|h_k\Pr_{\mu_k}(U\le t)-\int_a^t l(u)\dd u\right|
+                                                    \le C l(T).
+\end{equation}
+In fact $m=\lceil ke^{-t}\rceil$ gives an error
+$O(l(u_m)/m)$ in \eqref{eq:layer-count}, including rounding
+since $|u_m-t|\le C/m$ and $b_m=O(1/m)$. Also
+$l(u_m)/m\le C(1+\log m)l(T)/m$ by the comparison in the
+proof of Theorem~\ref{t:layer-law}. The possibly empty central
+range costs only $O(1/k)$. By one-sided limits this estimate
+holds also with a strict inequality, and by integration of
+step functions it holds against any test of uniformly bounded
+size and variation with a corresponding constant.
+
+Let $P_+=\Pr_{\mu_k}(U\ge u_\lambda)$ and $P_-=1-P_+$.
+The two integrals over $[a,u_\lambda]$ and $[u_\lambda,T]$
+are both large compared with $l(u_\lambda)+l(T)$.
+For the latter integral use
+$[u_\lambda,\min(2u_\lambda,T)]$ and the endpoint equivalent.
+Thus \eqref{eq:harmonic-discrepancy} gives relative equivalents
+for both $h_kP_-$ and $h_kP_+$. Using
+$l(u)\sim2c(\log u)/u$, the first integral is asymptotic to
+$c(\log u_\lambda)^2$. The second is asymptotic to
+$c(s^2-(\log u_\lambda)^2)$ by uniform relative approximation
+on the entire interval starting at $u_\lambda$.
+
+Put $W(u)=\exp(-\lambda\mathcal H(e^{-u}))$. The elementary
+bound $\mathcal H(e^{-u})\asymp(1+u)e^{-u}$ for $u\ge a$
+gives
+\[
+ \begin{aligned}
+     1-W(u)&\le C(1+u-u_\lambda)e^{-(u-u_\lambda)}
+                                                    &&(u\ge u_\lambda),\\
+     W(u)&\le \exp(-c_1 e^{(u_\lambda-u)/2})
+                                                    &&(u\le u_\lambda)
+ \end{aligned}
+\]
+for an absolute $c_1>0$. In the second line use
+$(1+u)/(1+u_\lambda)\ge1/(1+u_\lambda-u)$.
+The integral of $|W(u)-\ind_{\{u\ge u_\lambda\}}|$ against
+$l(u)\dd u$ over $[a,T]$ is therefore $O(l(u_\lambda))$.
+Indeed $l(u)\le C(1+|u-u_\lambda|)l(u_\lambda)$ on that range.
+The difference in absolute value has bounded variation, so
+\eqref{eq:harmonic-discrepancy} gives
+\[
+     \E_{\mu_k}|W(U)-\ind_{\{U\ge u_\lambda\}}|
+                                     =o(\min(P_+,P_-)).
+\]
+By \eqref{eq:information-rough},
+$e^{-(q-1)D_I}=W(U)(1+O(\sigma))$ uniformly.
+The additional average error $O(\sigma P_+)$ is $o(P_-)$
+as well. If $\lambda\le e^{T/2}$ this follows from
+$\sigma h_k\to0$ and $h_kP_-\to\infty$. Otherwise
+$u_\lambda\ge T/2$ eventually and $P_-\to1$.
+These estimates prove both equivalents for the partition sum.
+
+Normalizing the last two weights gives
+\[
+  \|\mu_{k,q}-\mu_k(\cdot\mid U\ge u_\lambda)\|_{\TV}
+              \le\frac{\E_{\mu_k}|e^{-(q-1)D_I}
+                              -\ind_{\{U\ge u_\lambda\}}|}{P_+}
+              =o(P_-).
+\]
+For the last equality use $\max(P_+,P_-)\ge1/2$.
+The distance of the conditioned law from $\mu_k$ equals $P_-$,
+proving \eqref{eq:upper-loss}. Finally, by
+\eqref{eq:harmonic-discrepancy}, the conditional distribution
+up to $U=\exp(\log u_\lambda+t(s-\log u_\lambda))$ is given
+up to $o(1)$ by the corresponding ratio of integrals of
+$2c(\log u)/u$. Evaluating this ratio proves \eqref{eq:upper-law}.
+\end{proof}
+
+Both equivalents in \eqref{eq:upper-sum}--\eqref{eq:upper-loss}
+are needed to read off entropy, since $Z_k(q)$ may approach
+one. Together they give
+\[
+ H_q(\mu_k)\sim
+    \frac{-\log(1-(\log u_\lambda)^2/s^2)}{q-1}.
+\]
+\subsection*{The best conditioning event}
+
+We refine the moving cutoff to resolve shifts of bounded size.
+Throughout this subsection $\lambda=k(q-1)\to\infty$ and
+$\sigma=(q-1)T\to0$. Write
+\[
+ u=u_\lambda,\quad Z=Z_k(q),\quad \mu=\mu_k,\quad
+ w=e^{-(q-1)D_I},\quad B=\frac{l(u)}{h_k},\qquad
+ A_d=\{U\ge u+d\}.
+\]
+Thus $\mu_{k,q}$ has density $w/Z$ relative to $\mu$.
+For each nonempty set $A$ of nonconstant strings put
+\[
+        \Delta(A)=\|\mu_{k,q}-\mu(\cdot\mid A)\|_{\TV}.
+\]
+We use $E_1(v)=\int_v^\infty e^{-y}\dd y/y$ and
+$N(d)=E_1(e^{-d})$.
+
+\begin{thm}\label{t:best-conditioning}
+The partition sums have the two expansions
+\begin{align}
+  h_k(1-Z)&=\int_a^u l(v)\dd v+\gamma_E l(u)+o(l(u)),
+                   \label{eq:second-loss}\\
+  h_k Z&=\int_u^T l(v)\dd v+
+                   \gamma_E(l(T)-l(u))+o(l(u)).
+                   \label{eq:second-sum}
+\end{align}
+For every fixed real $d$,
+\begin{align}
+   \mu(A_d)&=Z+(\gamma_E-d)B+o(B),\label{eq:mass-shift}\\
+   \Delta(A_d)&\sim
+          \left[N(d)+(\gamma_E-d)_+\right]\frac{B}{Z}.
+                                 \label{eq:shift-tv}
+\end{align}
+In particular the unshifted constant is
+$\gamma_E+E_1(1)$. The unique best fixed shift is $\gamma_E$,
+and even among all conditioning events
+\begin{equation}\label{eq:best-tv}
+       \min_{A\ne\varnothing}\Delta(A)
+              \sim\Delta(A_{\gamma_E})
+              \sim E_1(e^{-\gamma_E})\,\frac{B}{Z}.
+\end{equation}
+A sequence of events attains this equivalent if and only if
+\begin{equation}\label{eq:rigid-event}
+             \mu(A\mathbin{\triangle} A_{\gamma_E})=o(B).
+\end{equation}
+\end{thm}
+
+The error in \eqref{eq:second-sum} is stated on the scale
+$l(u)$ even when $l(T)-l(u)$ is much smaller. The statement
+allows both $Z\to0$ and $Z\to1$.
+
+\begin{proof}
+Let $D=T-u\to\infty$. The measure $B^{-1}\Law_\mu(U-u)$
+converges on bounded intervals to Lebesgue measure, with
+either choice of endpoint inclusion. Indeed, for bounded
+$x$ the threshold $\lceil e^{D-x}\rceil$ tends to infinity.
+The rounding and boundary terms in \eqref{eq:layer-count}
+are $o(l(u))$ in the formula for $h_k\Pr(U\le u+x)$,
+also for strict inequality. Integrate between two such
+thresholds and use $l(u+x)\sim l(u)$ locally uniformly.
+Moreover by \eqref{eq:harmonic-discrepancy} the scaled mass
+of $[j,j+1]$ is at most $C(1+|j|)$ for all integers $j$.
+
+For bounded $x$, $W(u+x)\to F(x)=\exp(-e^{-x})$ uniformly
+on compact intervals. The two tail bounds in the proof of
+Theorem~\ref{t:cutoff} give integrable domination by summing
+over unit intervals. Replacing $W(U)$ by $w$ costs $o(B)$
+in mean absolute error. In fact
+\[
+     \sigma\le C(1+D)e^{-D},\qquad Z\le C(1+D)B .
+\]
+The first inequality follows from \eqref{eq:threshold} and
+$T=u+D$. For the second use \eqref{eq:upper-sum} and
+monotonicity of $l$ on $[a,\infty)$. Thus the relative
+$O(\sigma)$ error from \eqref{eq:information-rough} suffices.
+
+Consequently, for each fixed $d$,
+\begin{equation}\label{eq:two-sides}
+ \begin{split}
+    B^{-1}\E_\mu[w\ind_{A_d^c}]&\longrightarrow
+                      \int_{-\infty}^d F(x)\dd x=N(d),\\
+    B^{-1}\E_\mu[(1-w)\ind_{A_d}]&\longrightarrow
+                      \int_d^\infty(1-F(x))\dd x
+                         =N(d)+\gamma_E-d=:M(d).
+ \end{split}
+\end{equation}
+Use $y=e^{-x}$ and $\int_0^\infty e^{-y}\log y\dd y=-\gamma_E$
+with integration by parts for the constants.
+Subtracting proves \eqref{eq:mass-shift}. At $d=0$ combine
+this with the strict threshold estimate above and
+\eqref{eq:layer-count} at $m=1$ to obtain
+\eqref{eq:second-loss} and \eqref{eq:second-sum}.
+
+For any event of mass $P=\mu(A)>0$ the negative part of
+the difference of the two densities gives
+\begin{equation}\label{eq:exact-tv}
+                Z\Delta(A)=\E_\mu[\ind_A(Z/P-w)_+] .
+\end{equation}
+By Theorem~\ref{t:cutoff}, $B=o(Z)$. For $A=A_d$ the
+right side of \eqref{eq:exact-tv} equals
+\[
+       (Z-P)_++\E_\mu[\ind_A(1-w-(1-Z/P)_+)_+] .
+\]
+The expectation is at most $(M(d)+o(1))B$. Restricting to
+$d\le U-u\le R$ for fixed $R>d$, then letting $R\to\infty$,
+gives the matching lower bound since $Z/P\to1$. This proves
+\eqref{eq:shift-tv}. The resulting constant is
+$\max(N(d),M(d))$, with $N$ strictly increasing and $M$
+strictly decreasing, crossing at $d=\gamma_E$.
+
+It remains to allow arbitrary sets of strings. The weights
+$w$ increase with $U$, since the $w_{k,i}$ are symmetric and
+log-convex in $i$ by H\"older's inequality in
+\eqref{eq:block-integral}. Consider any sequence satisfying
+\[
+       Z\Delta(A)\le (N(\gamma_E)+o(1))B
+\]
+and write $A_*=A_{\gamma_E}$. First $P/Z\to1$.
+Indeed $1-\Delta(A)\le\mu_{k,q}(A)\le P/Z$, while
+$\mu_{k,q}(A_*)-\Delta(A)\le\mu(A_*)/P$ and
+$\mu_{k,q}(A_*)\to1$.
+
+If $P\le\mu(A_d)$ for a fixed $d>\gamma_E$, then
+$\E_\mu[w\ind_A]\le\E_\mu[w\ind_{A_d}]$ by ordering.
+Hence $Z\Delta(A)\ge(N(d)+o(1))B$ by \eqref{eq:two-sides}.
+If $P\ge\mu(A_d)$ for a fixed $d<\gamma_E$, ordering in
+\eqref{eq:exact-tv} gives
+\[
+    Z\Delta(A)\ge\E_\mu[\ind_{A_d}(Z/P-w)_+]
+                                     \ge(M(d)+o(1))B ,
+\]
+using the same bounded-interval restriction as above.
+Both alternatives are impossible along infinite subsequences.
+Letting $d\to\gamma_E$ in \eqref{eq:mass-shift} therefore
+gives $P=Z+o(B)$.
+
+By the triangle inequality, the two conditioned laws differ
+by $O(B/Z)$ in total variation. Testing the two set differences
+gives $\mu(A\mathbin{\triangle} A_*)=O(B)$. Moreover
+\[
+  \E_\mu[(\ind_{A_*}-\ind_A)(w-F(\gamma_E))]
+          \le Z\Delta(A)-\E_\mu[w\ind_{A_*^c}]+o(B)\le o(B).
+\] The integrand on the symmetric difference
+is bounded below by $-o(1)$ by monotonicity and the local
+uniform approximation to $F$. Off the strip
+$|U-u-\gamma_E|<\epsilon$ it is bounded below there by a
+positive constant depending on $\epsilon$, for large $k$.
+The strip has mass $(2\epsilon+o(1))B$. Letting
+$\epsilon\downarrow0$ proves \eqref{eq:rigid-event}.
+Conversely \eqref{eq:rigid-event} changes the conditioned
+law by $o(B/Z)$ by direct normalization. Since a minimizing
+event exists on the finite space, this proves both the
+equivalent and its equality criterion.
+\end{proof}
+\subsection*{Conditioning closer to order one}
+
+Temporarily allow $\lambda=k(q-1)>0$ to stay bounded.
+Keep $U,\mu,Z,w$ and $\Delta$ as above. For $b>0$, define
+\[
+  W_b(t)=\exp(-b\mathcal H(e^{-t})),\quad
+  N_b(x)=2\int_a^x W_b(t)l(t)\dd t,\quad
+  M_b(x)=2\int_x^\infty (1-W_b(t))l(t)\dd t .
+\]
+There is a unique $x_b>a$ where $N_b(x_b)=M_b(x_b)$,
+equivalently $2\int_a^{x_b} l=M_b(a)$.
+
+\begin{cor}\label{c:bounded-event}
+For $\lambda\to b\in(0,\infty)$,
+\[
+     2h_k\min_{A\ne\varnothing}\Delta(A)
+          \longrightarrow N_b(x_b).
+\]
+An event attains this limit precisely when its symmetric
+difference from $\{U\ge x_b\}$ has $\mu$-mass $o(1/h_k)$.
+At the lower end, if $\lambda\to0$ through positive values,
+\[
+      \min_{A\ne\varnothing}\Delta(A)
+           \sim\Delta(\{U\ge a\})
+           \sim \frac{\lambda C_{\mathcal H}}{2h_k}.
+\]
+In this case a sequence attains the minimum to leading order
+precisely when $\limsup 2h_k\mu(A^c)/\lambda\le C_{\mathcal H}$.
+\end{cor}
+
+\begin{proof}
+First take $b>0$. By \eqref{eq:harmonic-discrepancy} the
+measures $2h_k\Law_\mu(U)$ converge on bounded intervals
+to $2l(t)\dd t$. There $w$ tends uniformly to $W_b(U)$ by
+\eqref{eq:information-rough}. Also $2h_k(1-Z)\to M_b(a)$
+by \eqref{eq:window-limit}. For every fixed $x>a$ this gives
+\[
+ \begin{split}
+   2h_k\E_\mu[w\ind_{\{U<x\}}]&\to N_b(x),\\
+   2h_k\E_\mu[(1-w)\ind_{\{U\ge x\}}]&\to M_b(x),
+ \end{split}
+\]
+by subtraction for the second limit. These are
+\eqref{eq:two-sides} with scale $1/(2h_k)$, center $x_b$
+and the new increasing and decreasing functions $N_b,M_b$.
+The rest of the proof of Theorem~\ref{t:best-conditioning}
+applies verbatim, taking the strip about $x_b$, with limiting
+scaled mass $2\int_{x_b-\epsilon}^{x_b+\epsilon}l=O(\epsilon)$.
+The limiting weight $W_b$ is strictly increasing there.
+
+Now suppose $\lambda\to0$. Uniformly $w=1+O(\lambda)$,
+and $1-Z\sim\lambda C_{\mathcal H}/(2h_k)$ by
+\eqref{eq:window-limit}. With $P=\mu(A)$,
+\eqref{eq:exact-tv} gives
+\[
+  (1+o(1))\mu(A^c)\le\Delta(A)
+                   \le\big(1-Z+(Z-P)_+\big)/Z .
+\]
+For a competing sequence of cost $O(1-Z)$ it follows that
+$\mu(A^c)=O(\lambda/h_k)$. Restrict the expectation in
+\eqref{eq:exact-tv} to $U\le R$ for fixed $R>a$. Replacing
+$Z/P$ by one costs $O(\lambda/h_k^2)$ there, and restoring
+the excluded part costs $O(\lambda^2/h_k)$. Since
+$(1-w)/\lambda=\mathcal H(e^{-U})+o(1)$ uniformly,
+\[
+   \liminf\frac{2h_k}{\lambda}\Delta(A)
+             \ge 2\int_a^R\mathcal H(e^{-t})l(t)\dd t.
+\]
+Let $R\to\infty$ and use the two bounds above to conclude.
+\end{proof}
+
+The constants agree at the adjoining limits. As $b\downarrow0$,
+$M_b(a)\sim b C_{\mathcal H}$ and $W_b\to1$ uniformly, so
+$N_b(x_b)\sim b C_{\mathcal H}$. As $b\to\infty$ let $u_b$
+be the moving cutoff in \eqref{eq:threshold} with parameter
+$b$. Then
+\begin{equation}\label{eq:bounded-join}
+      x_b=u_b+\gamma_E+o(1),\qquad
+      N_b(x_b)\sim 2l(u_b)N(\gamma_E).
+\end{equation}
+Indeed by the two exponential tail bounds for $W$ and
+$l(u_b+x)/l(u_b)\to1$ for fixed $x$, the two integrals
+$N_b(u_b+d),M_b(u_b+d)$ divided by $2l(u_b)$ converge
+respectively to $N(d),M(d)$ as in \eqref{eq:two-sides}.
+Their crossing is squeezed between the values at
+$d=\gamma_E\pm\epsilon$ for every $\epsilon>0$.
+
+\subsection*{What finite atoms allow}
+
+A sharp equivalent need not be an exact optimum on a fixed
+finite space. We give a finite comparison and an example.
+This paragraph applies to any finite probability $\mu$ with
+positive atom masses $p_1\ge\cdots\ge p_m$. Here $q>1$,
+$w_j=p_j^{q-1}$, $Z=\sum_j p_jw_j$ and
+$\Delta(A)$ compares the law of masses $p_jw_j/Z$ to
+$\mu(\cdot\mid A)$. Put $s_i=\sum_{j\le i}p_j$, $s_0=0$,
+and define $w(s)=w_i$ on $s_{i-1}<s\le s_i$. For $0<P\le1$ set
+\[
+   R(P)=\frac1Z\int_0^P(Z/P-w(s))_+\dd s,\qquad
+                       R_*=\min_{0<P\le1} R(P).
+\]
+
+\begin{prop}\label{p:finite-events}
+For nonconstant weights, $R_*$ is the minimum on the finite list
+\[
+              s_i,\qquad Z/w_i\ \text{when }Z/w_i\le1 .
+\]
+Every minimizing $P$ belongs to this list. We have
+\[
+    R_*\le\min_{A\ne\varnothing}\Delta(A)
+                  \le R_*+\frac{p_1w_1}{Z}.
+\]
+Equality on the left holds exactly when some $s_i$ minimizes
+$R$. In that case a prefix of $i$ atoms is optimal.
+\end{prop}
+
+\begin{proof}
+Replace each atom by its interval $(s_{i-1},s_i]$ with
+Lebesgue measure. For any subset of this interval space with
+measure $P$, \eqref{eq:exact-tv} is minimized by $(0,P]$,
+since the integrand is nondecreasing. This gives the lower
+bound and the value $R(P)$ on the interval space. Both
+probabilities here are compared on the enlarged space.
+If an auxiliary variable is used for acceptance and then
+forgotten, accepting atom $i$ with probability $w_i/w_1$
+instead produces the tilted law exactly on the original
+space.
+
+The function $R$ extends continuously to $R(0)=1$ and
+decreases strictly up to $Z/w_1$. Between consecutive
+points of the displayed list the endpoint lies in one
+interval and the length $s_j$ with $w(s)\ge Z/P$ is fixed.
+One has $s_j<P$, since otherwise the integral of $w$ up
+to $P$ would be at least $Z$, impossible by positivity
+and nonconstancy. Thus on such an open interval
+\[
+                R(P)=1-s_j/P-\frac1Z\int_{s_j}^P w(s)\dd s
+\]
+is strictly concave if $s_j>0$ and strictly decreasing if
+$s_j=0$. This proves the finite list assertion. At any
+minimizing $P$ the last atom included, possibly in part,
+has $w_i<Z/P$ by the same strict inequality. Thus any
+minimizing subset at that mass must include all higher
+weights, exclude all lower weights and take the required
+mass from the tied level. Since equal weights correspond to
+equal atom masses, whole atoms suffice exactly when $P=s_i$
+for some $i$. Finally round a minimizing $P$ up to the next
+prefix mass $s_i\ge P$. The integrand in \eqref{eq:exact-tv}
+on the old interval decreases and the extra cost is at most
+$(s_i-P)/s_i\le p_1/P\le p_1w_1/Z$.
+\end{proof}
+
+In the regime of Theorem~\ref{t:best-conditioning} this
+rounding error is $o(B/Z)$, since
+$p_1=O(l(T)/(k h_k))$ by \eqref{eq:layer-ratio} and
+$w_1\le1$. The event $A_{\gamma_E}$ attains the sharp
+equivalent even if only unions of whole layers are allowed.
+
+For a strict finite example take $k=4$, $q=2$.
+The recursion in \cite{linear} gives $h_2=1$, $h_3=3/2$,
+$h_4=(1+\sqrt7)/2$. Hence the eight outer strings and six
+central strings have respective individual probabilities
+\[
+     p=\frac{\sqrt7-2}{2(1+\sqrt7)},\qquad
+     r=\frac{3-\sqrt7}{2(1+\sqrt7)} .
+\]
+Write $\alpha=8p$, $Z=8p^2+6r^2$, $P_0=Z/p$.
+Then $R$ decreases up to $P_0$ and is concave from $P_0$
+to one. Moreover $R(P_0)<R(1)$ since $r/p<\alpha$, by
+direct substitution. But
+$(P_0-\alpha)/r=6r/p=2(\sqrt7-1)$ is not an integer, so
+the minimum cannot be attained with whole atoms.
+In fact a best event consists of all eight outer strings
+and any three central strings. Omitting an outer string
+costs at least $p^2/Z>0.10$. With all eight included, the
+only candidates by the monotonicity and concavity just
+proved have $3,4,6$ central strings. Their respective
+distances lie in
+\[
+        (0.0920,0.0922),\qquad (0.0924,0.0926),
+                      \qquad (0.1073,0.1075)
+\]
+by substitution in $R(8p+jr)$ with
+$2.645751<\sqrt7<2.645752$.
+\subsection*{The logarithmic series law}
+
+Write $p_1=w_{k,1}/(2h_k)$ for the probability of a specified
+singleton. For $v>0$ put
+\[
+        L(v)=\sum_{i\ge1}\frac{e^{-v(i-1)}}i
+                         =-e^v\log(1-e^{-v}).
+\]
+The probability law with masses $e^{-v(i-1)}/(iL(v))$ is the
+logarithmic series law of parameter $e^{-v}$.
+
+\begin{thm}\label{t:discrete}
+For each fixed $\sigma_0>0$, uniformly for finite orders
+$q>1$ satisfying $\sigma=(q-1)T\ge\sigma_0$,
+\begin{equation}\label{eq:discrete}
+            Z_k(q)=2k p_1^q\big(L(\sigma)+o(1)\big).
+\end{equation}
+The distribution of $J$ under $\mu_{k,q}$ has total variation
+distance $o(1)$ from the logarithmic series law with parameter
+$e^{-\sigma}$. When $\sigma\to\infty$ this distribution
+concentrates on $J=1$.
+\end{thm}
+
+\begin{proof}
+For $i\le k/2$ the contribution to $Z_k(q)/(2k p_1^q)$ of
+the two layers with smaller side $i$ is
+\begin{equation}\label{eq:ratio-weights}
+     \frac{M_{k,i}}{M_{k,1}}
+                \left(\frac{w_{k,i}}{w_{k,1}}\right)^{q-1}
+\end{equation}
+with half weight when $i=k/2$. For fixed $i$ the first ratio
+tends to $1/i$ and the ratio inside parentheses is asymptotic
+to $(i-1)! k^{1-i}$ by \eqref{eq:layer-ratio}.
+Consequently \eqref{eq:ratio-weights} differs from
+$e^{-\sigma(i-1)}/i$ by $o(1)$ uniformly for
+$\sigma\ge\sigma_0$. Indeed for $i\ge2$ the logarithm of the
+ratio of string probabilities divided by $T$ tends to
+$1-i<0$, and exponentiation after multiplication by $\sigma$
+is uniformly continuous in this negative argument, uniformly
+over $\sigma\ge\sigma_0$. The singleton term is exact.
+
+For domination, the comparison used in
+\eqref{eq:harmonic-discrepancy} and
+$\binom ki\ge(k/i)^i$ imply
+\[
+ \frac{M_{k,i}}{M_{k,1}}\le C\frac{1+\log i}{i},\qquad
+ \frac{w_{k,i}}{w_{k,1}}
+          \le C(1+\log i)(i/k)^{i-1}
+          \le(i/k)^{(i-1)/2}\qquad (2\le i\le k/2)
+\]
+for all sufficiently large $k$. The final inequality follows
+first for large $i$ from $i/k\le1/2$, and then separately
+for the remaining finitely many $i$. For $i\le\sqrt k$,
+$\log(k/i)\ge T/2$. For $i>\sqrt k$, use $\log(k/i)\ge\log2$
+and $\sqrt i\ge T$ for large $k$. This gives a summable
+majorant $C(1+\log i)e^{-c_2\sigma_0\sqrt i}$ for
+\eqref{eq:ratio-weights}, with some absolute $c_2>0$.
+Extension by zero beyond the last layer and summation of
+absolute differences prove both assertions.
+\end{proof}
+
+For fixed $q>1$, $L(\sigma)\to1$ and $k w_{k,1}\sim g(T)$.
+This proves the last line of Theorem~\ref{t:fixed} at finite
+orders. For $q=\infty$, the maximum is exactly $p_1$.
+Indeed H\"older's inequality in \eqref{eq:block-integral}
+makes $w_{k,i}$ log-convex in $i$, and the two extremes agree
+by symmetry. Strictness for internal indices follows from
+the positive density of $\Pi$. This finishes the proof of
+Theorem~\ref{t:fixed}.
+
+At moving orders the exact singleton probability in
+\eqref{eq:discrete} avoids raising a relative approximation
+to an unbounded power. For example if $\sigma\to v\in(0,\infty)$,
+that formula gives
+\[
+              Z_k(q)\sim \frac{g(T)}{h_k}
+                                     [-\log(1-e^{-v})].
+\]
+Here $2kp_1=M_{k,1}/h_k$ and
+$\log p_1=-T+o(T)$. As $v\downarrow0$ the logarithmic
+factor diverges, in agreement with the growing range of
+layers in Theorem~\ref{t:cutoff}.
+
+\subsection*{Optimal conditioning in the discrete regime}
+
+The same optimization changes form when the number of
+relevant layers stays bounded. Although each string is still
+a small atom, a whole layer can be too large to take at once.
+Let $s_0=0$, $s_i=\sum_{j=1}^i 1/j$ in this subsection.
+For $v>0$ put
+\[
+ r_v(s)=\frac{e^{-v(i-1)}}{L(v)}\quad(s_{i-1}<s\le s_i),
+ \qquad
+ R_v(x)=\int_0^x(1/x-r_v(s))_+\dd s .
+\]
+The function $r_v$ is a probability density on the positive half-line.
+
+\begin{thm}\label{t:discrete-events}
+If $\sigma\to v\in(0,\infty)$, then
+\begin{equation}\label{eq:discrete-best}
+        \min_{A\ne\varnothing}\Delta(A)\longrightarrow
+            \min_{x>0}R_v(x)>0 .
+\end{equation}
+Here $\Delta$ again refers to the strings of length $k$.
+Every minimizing $x$ is either $s_i$ or $L(v)e^{v(i-1)}$
+for some $i\ge1$. Each such optimum is approached using
+initial layers and possibly part of one more layer.
+In particular, if $L(v)\le6/5$, the unique optimum is
+$x=L(v)$ and its value is
+\[
+                 (1-1/L(v))(1-e^{-v}).
+\]
+In this case no sequence of events depending on $J$ alone
+attains \eqref{eq:discrete-best}.
+
+If $\sigma\to\infty$, then for finite $q>1$
+\begin{equation}\label{eq:largest-best}
+ \min_{A\ne\varnothing}\Delta(A)\sim
+        \Delta(\{J=1\})\sim\frac{M_{k,2}}{M_{k,1}}
+                        \left(\frac{w_{k,2}}{w_{k,1}}\right)^{q-1}.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Let $b_k=\mu_k(J=1)=M_{k,1}/h_k$ for $k>2$. Represent
+the original probability space by consecutive intervals,
+now of lengths $\mu_k(\omega)/b_k$, in increasing order
+of $J$. The tilted probabilities represented on these
+intervals have density $r_k^*$ equal to the ratio of each
+tilted mass to its interval length. Extend it by zero to
+the rest of the positive axis. For each fixed $i$, the
+total length at $J=i$ tends to $1/i$ by
+\eqref{eq:layer-ratio}, and the tilted mass there tends
+to $e^{-v(i-1)}/(i L(v))$ by Theorem~\ref{t:discrete}.
+Consequently $r_k^*\to r_v$ in $L^1$ by restricting to
+finitely many layers and then using the unit total mass.
+
+The relaxed cost at $x=\mu_k(A)/b_k$ is
+$\int_0^x(1/x-r_k^*)_+$, which differs from $R_v(x)$ by
+at most $\|r_k^*-r_v\|_1$ uniformly in $x$. For the reverse
+bound any fixed $x>0$ can be approximated by a prefix length,
+since the largest individual interval has length $1/(2k)$.
+The function $R_v$ is continuous and tends to one both at
+zero and at infinity. For the latter statement, bound the
+overlap with the uniform density on $(0,x)$ by
+$M/x+\int_M^\infty r_v$ for fixed $M$. At finite positive
+$x$ this overlap is strictly between zero and one. Thus the
+minimum exists, is positive, and is the limit in
+\eqref{eq:discrete-best}. On any compact subinterval of
+$(0,\infty)$ the proof of Proposition~\ref{p:finite-events}
+applies with only finitely many breakpoints, giving the list
+of candidates.
+
+If $L=L(v)\le6/5$, the function decreases strictly up to
+$L$ and is concave from $L$ to $3/2$, since $Le^v>3/2$.
+Indeed $L\ge1+e^{-v}/2$ implies $e^{-v}\le2/5$.
+For $x\ge3/2$ the first layer alone gives
+$R_v(x)\ge 1/L-2/3\ge1/6$. Direct substitution gives
+$R_v(L)=(1-1/L)(1-e^{-v})<1/6$. This proves uniqueness.
+If an event depending on $J$ omits the first layer its cost
+has lower limit at least $1/L$. Consider events taking that layer.
+A sequence attaining the minimum must have lengths tending
+to $L$ by uniqueness and the two endpoint bounds. The first
+layer then has length one, and the selected length beyond
+it tends to $L-1\in(0,1/2)$. Thus the second layer cannot
+be included as a whole. Replacing the required extra length
+from later layers by that length of the second layer improves
+the overlap by at least
+\[
+             (L-1)(e^{-v}-e^{-2v})/L+o(1),
+\]
+since both densities are below $1/L$ in the limit. This
+contradicts optimality even in the relaxed comparison.
+
+Finally let $\sigma\to\infty$, and denote the rightmost
+expression in \eqref{eq:largest-best} by $\epsilon_k$.
+Then $\epsilon_k\to0$ and
+$\mu_{k,q}(J>1)\sim\epsilon_k$. In fact the total of
+\eqref{eq:ratio-weights} for $i\ge3$, divided by its second
+term, tends to zero. At $\sigma=1$ that ratio is bounded
+by Theorem~\ref{t:discrete}. Increasing $\sigma$ multiplies
+it by at most $(w_{k,3}/w_{k,2})^{(\sigma-1)/T}=o(1)$,
+since $w_{k,3}/w_{k,2}\sim2/k$. Conditioning on $J=1$
+has cost exactly $\mu_{k,q}(J>1)$. For any competing event
+of cost $O(\epsilon_k)$ one has
+$\mu_k(A\cap\{J>1\})=O(\epsilon_k b_k)$, by testing that
+set under the two laws and using $\mu_k(A\cap\{J=1\})\le b_k$.
+The tilted mass of the selected part beyond the first layer
+is therefore $O(\epsilon_k^2)$, since the largest density
+ratio there is $O(\epsilon_k/b_k)$ by the second layer
+and $M_{k,2}/M_{k,1}\to1/2$. Thus the excluded tilted mass
+alone gives the matching lower bound.
+\end{proof}
+
+We finally compare the optimal costs as $v\downarrow0$.
+Every minimizer $x_v$ of $R_v$ satisfies
+\begin{equation}\label{eq:discrete-join}
+      x_v=L(v)+o(1),\qquad
+              \min R_v\sim N(\gamma_E)/L(v).
+\end{equation}
+To prove this write $L=L(v)=\log(1/v)+o(1)$ and
+$w_v(s)=Lr_v(s)$. For fixed $z$, $s_{i-1}<L+z\le s_i$
+implies $\log i=L+z-\gamma_E+o(1)$ by the harmonic sum.
+Thus $w_v(L+z)\to F(\gamma_E-z)$, where
+$F(x)=\exp(-e^{-x})$. Also
+$1-w_v(L+z)\le C e^z$ for $-L<z\le0$, since
+$i\le\exp(L+z)$ there. Consequently
+\[
+             L R_v(L)=\int_0^L(1-w_v(s))\dd s
+                  \longrightarrow M(\gamma_E)=N(\gamma_E).
+\]
+Every minimizer satisfies $x_v\ge L$ by strict decrease
+below $L$. Also $\int_0^L r_v\to1$, so $x_v/L\to1$ by
+testing $(0,L)$ against the two densities of distance $R_v(x_v)$.
+If $x_v\ge L+\epsilon$ along a subsequence, then restricting
+$L R_v(x_v)$ to $L-R\le s\le L+\epsilon$ gives a lower
+limit at least $\int_{-R}^\epsilon(1-F(\gamma_E-z))\dd z$.
+For large $R$ this strictly exceeds $N(\gamma_E)$.
+Hence $x_v=L+o(1)$, and the same test up to $L$ gives the
+matching lower bound in \eqref{eq:discrete-join}.
+\subsection*{The sharp cost of rounding a split atom}
+
+Return to the finite table in Proposition~\ref{p:finite-events}.
+Write $\rho=p_1^q/Z$ for the largest atom of the tilted law and
+$g=\min_{A\ne\varnothing}\Delta(A)-R_*$ for the cost of requiring
+whole atoms.
+
+\begin{prop}\label{p:rounding-cost}
+For every $q>1$ put $b=q/(q-1)$, $u=q/(2q-1)$ and
+$C_q=u^b(1-u)$. Then
+\[
+       0\le g,\qquad g+g^2\le \rho C_q,\qquad
+       g\le\frac{\rho}{4(1+\rho)} .
+\]
+For fixed $q$ the supremum of $g/\rho$ over positive finite
+tables is $C_q<1/4$. With varying $q$ there are examples with
+$\rho\to0$ and $g=\rho/4-\rho^2/4+O(\rho^3)$.
+\end{prop}
+
+\begin{proof}
+The constant case has $g=0$. Suppose $g>0$ and choose a minimizing
+split mass $P$. Put $F=1-R$. By Proposition~\ref{p:finite-events},
+$L=s_{i-1}<P<U=s_i$ and $P\ge Z/w_1$. With $d=p_i$ and
+$w=w_i/Z$, we have $Uw<1$ by positivity and nonconstancy.
+In particular $i>1$. The old prefix contributes to $F$ through
+the clipped values $\min(1/P,w_j/Z)$. Testing the two adjacent
+prefixes therefore gives
+\begin{align*}
+ g &\le F(P)-F(L)\le (P-L)w,\\
+ g &\le F(P)-F(U)\le L(1/P-1/U)-(U-P)w\\
+   &\hspace{35mm}\le (U-P)\big(1/(P+d)-w\big).
+\end{align*}
+The last step uses $L(P+d)\le PU$. Since the right side is positive,
+$\alpha=(P+d)w\in(0,1)$. Average the first and last bounds with
+weights $1-\alpha$ and $\alpha$. For $a=dw$ and
+$\theta=w_i/w_1$ this gives
+\[
+ g\le a(1-\alpha),\qquad
+ g+a^2\le a(1-Pw)\le a(1-\theta),\qquad a=\rho\theta^b.
+\]
+In particular $g<a$ and $\theta\ge a/\rho$. Maximizing
+$\theta^b(1-\theta)$ gives $C_q$, strictly below $1/4$ since
+$b>1$. Completing the square in $a-(1+1/\rho)a^2$ gives the
+order-independent inequality.
+
+For sharpness use $n$ heavy atoms of mass $d_H=1/(n+mx)$ and
+$m$ light atoms of mass $d_L=xd_H$, with $0<x<1$. Put
+$\theta=x^{q-1}$, $H=nd_H$ and $P=H+md_L\theta$. The normalized
+likelihood ratios are $1/P$ and $\theta/P$, and $\rho=d_H/P$.
+We use $m/n\to0$ and $\theta$ bounded away from one.
+Then $F$ increases up to $P$ and decreases thereafter, as
+$F(V)=H/V+(V-H)\theta/P$ for $V\ge P$ and $H>\theta/P$
+eventually. For an event of mass $V$ omitting $h$ heavy atoms,
+subtracting its overlap from $F(P)$ gives exactly
+\[
+ \Delta(A)-R_*=\frac{(1-\theta)h d_H}P+
+ \begin{cases}
+     \theta(P-V)/P,&V\le P,\\
+     \big((n-h)d_H/V-\theta\big)(V-P)/P,&V\ge P .
+ \end{cases}
+\]
+In the second line $(n-h)d_H/V\ge1-md_L/P>\theta$ for large $n$.
+
+Fix $q$ and let $m\to\infty$, $n=m^3$. Choose $0<\theta<1$
+with $(m+1)\theta=\ell+1$ integral and $\theta\to u$, and set
+$x=\theta^{1/(q-1)}$. An event retaining all heavy atoms needs
+only be tested with $\ell$ or $\ell+1$ light atoms, since
+$m\theta=\ell+1-\theta$. The two excesses divided by $\rho$ are
+\[
+ x\theta(1-\theta),\qquad
+ x\theta\big(H/(H+(\ell+1)d_L)-\theta\big).
+\]
+Both are below $1-\theta$, so omitting a heavy atom cannot help.
+Their common limit is $C_q$.
+
+Finally take $m=1$, $x=1-n^{-2}$, $\theta=n/(2n+x)$, and
+$q=1+\log\theta/\log x$. The two choices with all heavy atoms
+have equal normalized excess since $\theta=H/(1+H)$. Omitting
+one costs at least $1-\theta$ in the same units, hence
+\[
+       g/\rho=x\theta^2=\tfrac14-\tfrac1{4n}+O(n^{-2}),
+       \qquad \rho=1/(n+x\theta).
+\]
+This proves both sharp coefficients in the uniform expansion.
+\end{proof}
+\section{Negative orders on the positive support}\label{s:negative}
+
+The two constant strings have been excluded from the sample
+space. Every remaining string has positive probability.
+We may therefore take the same finite sums over this support
+for $q<0$, and use $H_{-\infty}=-\log\min_\omega\mu_k(\omega)$.
+There is a further change when $1-q$ is of the same order
+as $k$. The parity of $k$ then matters.
+
+Write $m=\lfloor k/2\rfloor$, $\epsilon=k/2-m\in\{0,1/2\}$,
+$p_m=w_{k,m}/(2h_k)$, $\rho=1-q$ and $\lambda=\rho/k$.
+For $\lambda>0$ put
+\[
+       \Theta_\epsilon(\lambda)=
+         \sum_{t\in\mathbb Z+\epsilon}
+                          e^{-2\lambda(t^2-\epsilon^2)} .
+\]
+
+\begin{thm}\label{t:negative}
+For negative finite orders with $\rho=o(k)$,
+\[
+                      Z_k(q)\sim W_{k,q}
+\]
+with $W_{k,q}$ as in \eqref{eq:central-mass}. The law of $I$
+under $\mu_{k,q}$ has total variation distance $o(1)$ from the
+law proportional to $e^{-2\lambda(i-k/2)^2}$ on $1\le i<k$.
+In particular the first line of Theorem~\ref{t:fixed} holds
+also at each fixed negative order on this support.
+
+For each $\lambda_0>0$, uniformly when $\lambda\ge\lambda_0$,
+\begin{equation}\label{eq:negative-theta}
+      Z_k(q)=\binom km p_m^q\big(\Theta_\epsilon(\lambda)+o(1)\big).
+\end{equation}
+The law of $I-k/2$ now has total variation distance $o(1)$
+from the corresponding discrete Gaussian on $\mathbb Z+\epsilon$.
+As $\lambda\to\infty$ its mass concentrates on $0$ for even $k$
+and equally on $-1/2,1/2$ for odd $k$. Finally
+\[
+             H_{-\infty}(\mu_k)=k\log2+
+                        \log(h_k\sqrt k/F_*)+O(1/k).
+\]
+\end{thm}
+
+\begin{proof}
+First $M_{k,i}$ increases strictly with $|i-k/2|$.
+To see this, let $X$ have beta parameters $i+1,k-i+1$. Then
+\[
+           M_{k,i}=\frac1{k+1}\E\frac{f(X)}{p(X)} .
+\]
+By the positive expansion in Section~\ref{s:intro}, the quotient
+$f(x)/p(x)$ is a positive sum of multiples of
+$\sum_{j=0}^{r-1}(2x-1)^{2j}$ and increases strictly with
+$|2x-1|$. Fold the beta density about $1/2$. At $x>1/2$,
+with $z=\log(x/(1-x))$ and $t=|i-k/2|$, the folded density
+is proportional to $p(x)^{k/2}\cosh(tz)$. The density ratio
+for $t_2>t_1$ is strictly increasing in $z$, since
+$t_2\tanh(t_2z)>t_1\tanh(t_1z)$ there. Its covariance with
+$f(x)/p(x)$ under the first folded law is positive, as seen
+by averaging the product of differences over two independent
+samples. This proves the assertion and identifies the minimum
+string probability as $p_m$.
+
+Use signed $t=i-k/2$ below and put $B_i=\binom ki$.
+The ratio of the contribution of layer $i$ to that of layer
+$m$ satisfies
+\begin{equation}\label{eq:negative-domination}
+       \left(\frac{B_i}{B_m}\right)^\rho
+       \left(\frac{M_{k,i}}{M_{k,m}}\right)^q
+       \le\left(\frac{B_i}{B_m}\right)^\rho
+       \le \exp\left(-\frac{2\rho(t^2-\epsilon^2)}{k+1}\right).
+\end{equation}
+Indeed the consecutive binomial ratio starting at $t\ge0$
+is $(1-z)/(1+z)$ with $z=(2t+1)/(k+1)$, whose logarithm
+is at most $-2z$. Summing, and using reflection, proves
+the last inequality. For $|t|=O(\sqrt k)$, Taylor expansion
+of these ratios gives
+\[
+ \log(B_i/B_m)=-\frac{2(t^2-\epsilon^2)}{k+1}
+                                 +O((1+|t|)^4/k^3).
+\]
+
+We also have, uniformly on that range,
+\[
+              \log(M_{k,i}/M_{k,m})=O(t^2/k^2+k^{-3/2}).
+\]
+In fact for the beta law with parameters $i,k-i$, Taylor
+expansion of the first beta formula in Section~\ref{s:finite-layers}
+gives
+\[
+ k M_{k,i}=\frac{f(x_i)}{p(x_i)}
+                       +\frac{f''(x_i)}{2(k+1)}+O(k^{-3/2}).
+\]
+The variance is $p(x_i)/(k+1)$ and the fourth centered moment
+is $O(k^{-2})$ by the beta moments
+$\E X^r=\prod_{j=0}^{r-1}(i+j)/(k+j)$. The third absolute
+moment is therefore $O(k^{-3/2})$. The cubic Taylor remainder
+bound extends away from the center by boundedness of $f$.
+Both displayed main terms are smooth and symmetric near the
+center, giving the claimed log ratio.
+
+For $\rho=o(k)$ the ratio in \eqref{eq:negative-domination}
+on the left is $e^{-2\lambda t^2}(1+o(1))$ on each bounded
+range of $\sqrt\lambda\,t$. The mesh $\sqrt\lambda$ tends to
+zero. The majorant gives convergence of the sums after
+multiplication by this mesh and also convergence of the
+normalized weights in total variation. Thus
+\[
+         Z_k(q)\sim B_m p_m^q\sqrt{\pi/(2\lambda)}.
+\]
+Stirling and the central estimate give
+$p_m=2^{-k}F_*/(h_k\sqrt k)\,(1+O(1/k))$. Since $|q|=o(k)$,
+this proves the first assertion and also gives $H_{-\infty}$.
+
+Finally if $\lambda\ge\lambda_0$, the same expansion for
+each fixed $t$ of either parity gives
+$e^{-2\lambda(t^2-\epsilon^2)}+o(1)$ for the layer ratio,
+uniformly even for unbounded $\lambda$. For $|t|>\epsilon$
+the exponent is $\lambda(-2(t^2-\epsilon^2)+o(1))+o(1)$
+with strictly negative limiting coefficient. At $|t|=\epsilon$
+the ratio equals one exactly. The summable majorant in
+\eqref{eq:negative-domination} now proves
+\eqref{eq:negative-theta} and the convergence of the laws.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{linear} AxelHu, with Codex,
+\href{https://github.com/AxelHu/math-research/blob/cbfe11aa586d724a5c97fb2f3833c2ac99513b2b/papers/linear-rate/paper.pdf}{\emph{Linear rank bounds and exact
+Boolean rates for iteration by meets and joins}}, preprint 187,
+2026.
+\bibitem{mixing} AxelHu, with Codex,
+\href{https://github.com/AxelHu/math-research/blob/cbfe11aa586d724a5c97fb2f3833c2ac99513b2b/papers/boolean-mixing/paper.pdf}{\emph{The Boolean mixing law,
+its real zeros and its asymptotic expansions}}, preprint 189,
+2026.
+\end{thebibliography}
+\end{document}

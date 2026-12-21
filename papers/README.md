@@ -152,6 +152,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 187 | [Linear rank bounds and exact Boolean rates for iteration by meets and joins](linear-rate/) | [PDF](linear-rate/paper.pdf) · [TeX](linear-rate/paper.tex) · [Lean](../formal/LinearRate.lean) |
 | 189 | [The Boolean mixing law, its real zeros and its asymptotic expansions](boolean-mixing/) | [PDF](boolean-mixing/paper.pdf) · [TeX](boolean-mixing/paper.tex) · [Lean](../formal/BooleanMixing.lean) |
 | 191 | [Stability and transitions in rank-two meet and join dynamics](rank-two-dynamics/) | [PDF](rank-two-dynamics/paper.pdf) · [TeX](rank-two-dynamics/paper.tex) · [Lean](../formal/RankTwoDynamics.lean) |
+| 195 | [Layer sizes and Rényi entropy transitions in Boolean meet and join dynamics](boolean-layers/) | [PDF](boolean-layers/paper.pdf) · [TeX](boolean-layers/paper.tex) · [Lean](../formal/BooleanLayers.lean) |
 | 199 | [Stochastic kernels commuting with pure death chains](death-kernels/) | [PDF](death-kernels/paper.pdf) · [TeX](death-kernels/paper.tex) · [Lean](../formal/DeathKernels.lean) |
 | 207 | [Recovery of symmetric densities from power moments](power-recovery/) | [PDF](power-recovery/paper.pdf) · [TeX](power-recovery/paper.tex) · [Lean](../formal/PowerRecovery.lean) |
 | 215 | [Sharp second remainders for rank-two meet and join dynamics](sharp-remainder/) | [PDF](sharp-remainder/paper.pdf) · [TeX](sharp-remainder/paper.tex) · [Lean](../formal/SharpRemainder.lean) |
