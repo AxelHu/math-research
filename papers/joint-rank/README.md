@@ -73,6 +73,8 @@ evaluation bounds and the finite peak witnesses. The library does not
 prove estimates uniform in arbitrary varying matrices, Frostman or Fourier
 bounds, or the nonlinear dimension conclusion of the paper.
 
+[Typical and prescribed fibres of Cantor products](cantor-fibres.md) gives a translated Fourier estimate for a regular factor plus a curved Cantor factor and a smooth submersion with prescribed conditional dimensions. [Finite checks](../../tools/check_cantor_fibres.py).
+
 ## Verification
 
 From the repository root, using its pinned Lean toolchain, run
