@@ -27,6 +27,8 @@ $$
 
 for every $\gamma>0$. There is also a bound for compact families of lower semicontinuous nonnegative costs normalized under Haar measure. For a single multiplier, polynomial approximation of the coordinate in $L^2$ by sums of $m$ eigenfunctions at rate $O(m^{-a})$ implies atomicity for $a>1/2$. A rotation example attains $a=1/2$ without atoms. See the paper for hypotheses, sharpness and the distinction between a near return and approximation in arbitrary eigenspaces.
 
+[Addendum on inverse-fiber entropy on the punctured circle](README-punctured-circle.md) · [Finite checks](../../tools/check_punctured_circle.py)
+
 ## Verification in Lean
 
 The library gives an explicit reduction to estimates on horizontal sections. Its statements separate the following steps.
