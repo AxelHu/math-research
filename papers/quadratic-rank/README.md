@@ -27,6 +27,8 @@ Section 6 uses the exceptional-set reduction of [preprint 170](../moving-excepti
 
 Both minima occur at budget two and use a common projection. The same costs apply to the volume, slicing and measure exceptions specified in the paper.
 
+[Addendum on mixed generator degrees](README-generators.md) · [Finite checks](../../tools/check_generator_degrees.py)
+
 ## Verification
 
 * [Finite block pencils](FinitePencils.md) gives a separate proof of the Schur conditions in Section 3 over any field. A sample of $u+1$ distinct parameters suffices for a pivot of dimension $u$. The cutoff is sharp. The proof works even if some sampled pivots are singular.
