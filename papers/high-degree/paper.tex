@@ -1,0 +1,1763 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Site symmetries of permutation tests at the interpolation bound},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\K}{\mathbb F_{p^2}}
+\newcommand{\PP}{\mathbf P^1}
+\newcommand{\GL}{\operatorname{GL}_2}
+\newcommand{\PGL}{\operatorname{PGL}_2}
+\newcommand{\N}{\mathcal N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}\textcolor{ink}{Site symmetries of permutation tests\\at the interpolation bound}}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, computation, formalization and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#309}}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+
+\begin{abstract}
+Read a binary form of odd degree $e$ at all $p+1=em$ rational
+projective points. A permutation moment detecting a quadratic phase
+uses at least $m$ copies. We ask how much projective symmetry the
+permutations can retain at exactly $m$ copies. The group fixing the
+permutation at every site is cyclic of order at most $e/\ell$, where
+$\ell$ is the least prime divisor of $e$. Its order equals the degree
+of the map onto the projective curve traced by the matched rows.
+The proof gives a Galois criterion for rational maps taking exactly
+$(p+1)/h$ values in degree $h$, when this is an integer at least four.
+Three values allow even full symmetric monodromy.
+For $m=4$ and $e=3d$ the symmetry
+bound is sharp. For $d>1$ we classify all attaining tests and compute
+their common kernel. Their rank divided by the dimension of the
+nonlocal quadratic quotient tends to $8/9$. For $m=4$
+and $e=5d$ a group of order $d$ is impossible for sufficiently large
+$p$. Both classifications use finite certificates. We also prove a
+different obstruction by Wronskians. If $m\ge12$, rotations and
+reflections of the copy labels cannot detect any quadratic phase at
+the bound in odd degree.
+\end{abstract}
+
+\section{The problem and the results}\label{sec:results}
+
+Fix an odd prime $p$ and write $V_e=\F[S,T]_e$ for the binary forms
+of degree $e$. Read $f\in V_e$ at the sites $t\in\PP(\F)$, using
+$L_t f=f(1,t)$ at a finite site and $L_\infty f=f(0,1)$. Multiplying
+the readout at a site by a fixed nonzero scalar changes none of the
+arguments. Unless specified otherwise, assume
+\begin{equation}\label{eq:setting}
+ e\ge3 \text{ odd},\qquad p+1=em,\qquad m\ge3 .
+\end{equation}
+In particular $m$ is even and $p>2e$.
+
+Consider a quadratic form $Q$ on the vector space $V_e$. A
+\emph{wiring} on $a$ rows assigns a permutation $\pi_t\in S_a$ to
+every site. It matches two tables $X,Y$ of $a$ binary forms if
+\begin{equation}\label{eq:match}
+ L_tY_j=L_tX_{\pi_t(j)}\qquad\text{for all }t,j .
+\end{equation}
+We call the wiring effective for $Q$ if some such pair has
+\[
+ \Delta_Q(X,Y)=\sum_i Q(X_i)-\sum_j Q(Y_j)\ne0.
+\]
+It is effective if this holds for at least one $Q$. Write $k(Q)$ for
+the smallest number of rows effective for $Q$, with value $\infty$
+when there is no such wiring. In Section~\ref{sec:phases} we explain
+the equivalent question about local permutation moments on copies of
+a multipartite state. A phase is local exactly when
+$Q\in\N=\Span\{L_t^2\}$.
+
+The bound $k(Q)\ge m$ follows by interpolation. At equality, each
+input row meets each output row at $e$ sites, all column symbols are
+distinct, and the permutations are forced. We study the
+\emph{site symmetry group}
+\[
+ H(\pi)=\{g\in\PGL(\F):\ \pi_{gt}=\pi_t\text{ for all }t\}.
+\]
+The equality is literal. Simultaneous fixed changes of the two row
+labelings do not change this group. We allow both changes when
+classifying wirings. Permutations of the sites act by precomposition.
+
+\begin{thm}[Symmetry bound and cubic quotient]\label{thm:main}
+Under \eqref{eq:setting}, let $\ell$ be the least prime factor of $e$.
+For any effective wiring on $m$ rows, $H(\pi)$ acts freely on the
+sites, is cyclic, and has order a proper divisor of $e$. In particular
+$|H(\pi)|\le e/\ell$.
+
+If $m=4$ and $e=3d$, effective wirings with $|H(\pi)|=d$ exist.
+For $d>1$ they form one orbit under projectivities and independent
+relabelings of the two tables. In this case their number, with sites
+and rows labeled and the two sides ordered, is $6912p(p-1)$.
+The orbit classification and count are computer-assisted.
+\end{thm}
+
+The construction is explicit. A cubic identity on twelve roots of
+unity generates every test in the orbit. We give the identity in
+Section~\ref{sec:seed} and prove the classification in
+Section~\ref{sec:twelve}. The next result specifies exactly what
+these symmetries cost in quadratic information.
+
+\begin{thm}[Rank of the orbit]\label{thm:rank}
+Let $p=12d-1$ be prime with $d$ odd and put $e=3d$.
+Let $\mathcal B$ be the space of quadratic forms undetected by all
+four-row wirings with $|H(\pi)|=d$. Define $\eta_0=1$ in $\F$ and set
+\begin{equation}\label{eq:rec}
+ \eta_{i+1}=-\frac{(2i+1)(2d-i)}{(2d-2i-1)(3d-i)}\eta_i
+ \qquad(0\le i<d).
+\end{equation}
+Then
+\[
+ \operatorname{codim}\mathcal B
+   =\sum_{\substack{1\le i\le d\\ \eta_i\ne1}}(6d-4i+1)
+   =4d^2-d-O(d^{5/3}).
+\]
+The full kernel is given in \eqref{eq:kernel}. In particular
+\[
+ \frac{\operatorname{codim}\mathcal B}{\binom{3d}{2}}
+   =\frac89+O(d^{-1/3}).
+\]
+Every $Q\notin\mathcal B$ has $k(Q)=4$.
+\end{thm}
+
+For example the ranks at $p=59,83,107$ are $95,170,315$ in quotients
+of dimensions $105,210,351$. For $p=83$ the index $i=6$ has
+$\eta_i=1$. Even when no such coincidence occurs, all indices above
+$d$ are absent from the rank. The fraction $8/9$ concerns dimensions.
+The proportion of quadratic forms in the kernel is
+$p^{-\operatorname{codim}\mathcal B}$. Other four-row wirings might
+detect directions missed by the whole orbit.
+
+\begin{thm}[Quintic quotient, computer-assisted]\label{thm:quintic}
+Let $m=4$, $e=5d$ be odd and $p=20d-1$. If $p>240^{14}$ or
+$p\in\{59,139\}$, no effective four-row wiring has a group
+of site symmetries of order $d$.
+\end{thm}
+
+This gives infinitely many cases where $e/\ell$ cannot be attained.
+Take primes $p\equiv19\bmod120$ and use Dirichlet's theorem.
+Then $d=(p+1)/20\equiv1\bmod6$ and $\ell=5$. The large cutoff is
+an explicit bound for a change of characteristic. The strict bound
+already holds at $p=139$ by a direct computation. At $p=19$ all
+nonlocal quadratic directions do have $k(Q)=4$.
+
+
+There is an intrinsic version of the order bound. For a detecting
+pair subtract $X_0$ from every row and take all remaining rows as
+homogeneous coordinates of a map $\Phi$ from the projective line.
+They have no common zero over the algebraic closure. Indeed, such a
+zero would lie on each cross difference, hence would be rational,
+contrary to distinctness in the column. Let $h_\Phi$ be the degree of
+this map onto its image, or equivalently the index in the rational
+function field of the subfield generated by the coordinate ratios,
+over the algebraic closure.
+
+\begin{thm}[Rational quotients]\label{thm:quotient}
+At the interpolation bound in \eqref{eq:setting},
+$h_\Phi=|H(\pi)|$. The image curve has degree $e/|H(\pi)|$.
+In particular the cubic classification for $d>1$ includes
+\emph{every} detecting pair with a cubic image, even if no symmetry
+is assumed. The quintic exclusion likewise applies to all pairs
+with quintic image.
+\end{thm}
+
+The key is a statement independent of permutation tests. A rational
+map of degree $h$ taking exactly $(p+1)/h$ values on the rational
+projective line, with this number integral and at least four, is
+a quotient by a group of $h$ ground-field projectivities. We
+prove it without assuming $h$ odd or bounded as $p$ increases.
+Three values admit a non-Galois example at degree eight, and
+one with geometric monodromy $S_{10}$ at degree ten.
+Section~\ref{sec:three-values} classifies the first cases.
+
+
+A separate restriction concerns the copy labels. In a
+\emph{dihedral} wiring, order the input and output rows cyclically,
+once each. At each site allow a rotation or a reflection. There is no
+condition on how this choice varies with the site.
+
+\begin{thm}[Dihedral obstruction]\label{thm:dih}
+Under \eqref{eq:setting} with $m\ge12$, every dihedral wiring on
+$m$ rows has $\Delta_Q=0$ for every matched pair and every quadratic
+form. The conclusion holds after deleting any $r<e$ sites provided
+$m\ge 4r+12$.
+\end{thm}
+
+This is a statement about a whole permutation class. Even for these
+$e,m$ there are nontrivial matched tables at the bound. For
+unrestricted detection we do not know a general answer in odd degree.
+
+\subsection{Background and proof strategy}
+
+Copy permutations as polynomial invariants are classical
+\cite{Rains}. The doubled evaluation states considered here continue
+the spectral question of \cite{Spectral} and the detection problem
+of \cite{Detect}. The companion work \cite{Conic} treats binary
+quadratics. We recall the saturation and rigidity arguments we need,
+including the exclusion of a permutation repeated $e$ times.
+Our main additional step is to descend literal symmetries of the
+sites to tests on roots of unity. This produces small incidence
+problems with different answers in degrees three and five.
+
+In coding theory a match is a collision of column compositions in
+the symmetric multiple-access channel of \cite{MAC}. Section~\ref{sec:phases}
+separates this collision question from quadratic detection. The
+rational function giving the quotient of the sites has the smallest
+possible image size. The relation between small value sets and
+Galois rational functions is studied in \cite{BBQ}. Their converse
+results include estimates in the range of small degree relative
+to the field size. Proposition~\ref{prop:split} treats exact
+divisibility and allows the degree to grow linearly with the field
+size over prime fields. It also applies over prime powers for
+degrees below the characteristic. Its proof uses linear relations among
+second derivatives and uniform ramification in a fiber.
+
+The decomposition in Section~\ref{sec:rank} is the binary-form
+Clebsch--Gordan decomposition, for which we give an elementary
+argument in the required characteristic. A Dixon sum computes the
+visibility of each summand. Section~\ref{sec:dih} uses multiplicities
+in Wronskians, a method familiar from polynomial $abc$ estimates
+and their extensions \cite{CT}. Our use of a higher derivative
+first removes the projective Frobenius polynomial. The four terms
+left in the relation have a common product structure which controls
+the Wronskian at every root.
+
+
+\section{Phases, matches and the boundary}\label{sec:phases}
+
+Here we can take any degree $e\ge2$ and any $n>2e$ sites in
+$\PP(\F)$. Write $\psi(x)=\exp(2\pi i x/p)$. Give the two factors
+at each site to distinct labeled parties in the state
+\[
+ \Psi_Q=p^{-(e+1)/2}\sum_{f\in V_e}\psi(Q(f))
+      \bigotimes_t(\ket{L_tf}\otimes\ket{L_tf}).
+\]
+Every cut has the same spectrum for all $Q$. Indeed, any nonzero
+difference of two rows is nonzero at more than half the sites.
+If neither side of the cut determines a row, the two sides yield
+two nonzero differences with disjoint supports. This is impossible.
+Tracing out the injective side leaves a diagonal reduced state
+independent of $Q$.
+
+In a permutation moment on $a$ copies, each party independently
+permutes its factors and we take the overlap with the original tensor
+power. Such overlaps are invariant under local unitaries. Expanding
+gives a common positive factor times a sum of $\psi(\Delta_Q)$ over
+the solutions of the matching equations for both parties at every
+site. Its value agrees with the unphased value exactly when every
+exponent vanishes, by taking real parts. One may use identical
+permutations at the two parties to realize any given match.
+Conversely, dropping either set of constraints retains any witness.
+Thus the least order of a detecting permutation moment is $k(Q)$.
+This is an exact invariant comparison with a specified reference
+state.
+
+\begin{lem}[Interpolation and saturation]\label{lem:sat}
+If two matched lists of $a$ rows are different as multisets of rows,
+then $ea\ge n$. At equality all $a$ evaluations are distinct in
+every column, and each pair of opposite rows agrees at exactly
+$e$ sites. If the same permutation occurs
+at $e$ sites, the wiring cannot detect a quadratic phase.
+\end{lem}
+\begin{proof}
+Compare $\prod_i(Z-X_i)$ with $\prod_j(Z-Y_j)$. The coefficients of
+$Z^{a-h}$ in the difference have degree $eh$ in $S,T$ and vanish at
+all sites. If $ea<n$, the products agree identically, so they have
+the same roots with multiplicities over $\F(S,T)$.
+
+At equality, canceling any common row would give the strict case.
+A fixed row therefore has to meet each of the $a$ opposite rows at
+$e$ sites, with disjoint sets of meetings. Applying this argument
+on both sides proves distinctness. For the last assertion, relabel
+so that $X_i-Y_i=c_i P$ where $P$ is the product of the $e$ indicated
+linear factors. The sums of the squares agree as polynomials by
+$n>2e$. Cancel $P$ to get $\sum_i c_i(X_i+Y_i)=0$. Writing
+$Q(f)=B(f,f)$ with $B$ symmetric bilinear, we get
+$\Delta_Q=B(P,\sum_i c_i(X_i+Y_i))=0$.
+\end{proof}
+
+\subsection{Ordinary collisions}
+
+At $p+1=em$ with $m\ge3$ there is always a nontrivial match on the
+whole projective line with $m$ rows. To see this, work in $\K$,
+write a bar for conjugation, and take independent conjugate linear
+forms $U,V=\bar U$. The coordinate $U/V$ maps the rational projective
+line bijectively onto the cyclic norm-one group $\U$ of order $p+1$.
+Let $D$ be its subgroup of order $m$ and take
+$\bar\gamma/\gamma\notin D$, possible by cyclicity. Use
+\begin{align*}
+ X_h&=\gamma h U^e+\bar\gamma h^{-1}V^e,\\
+ Y_h&=\bar\gamma h U^e+\gamma h^{-1}V^e \qquad(h\in D).
+\end{align*}
+These are ground-field rows. At a site the permutation
+$h\mapsto (V/U)^e/h$ matches $Y$ to $X$. The two lists are disjoint
+and have no repeated rows by independence of $U^e,V^e$ and the
+choice of $\gamma$. Thus the least nontrivial collision length is $m$.
+The same lower bound applies to equality of symbol sets for lists of
+distinct words, by covering the sites with the agreements of a word
+present on only one side. This proves the corresponding threshold
+for that version of the channel as well.
+
+Here the two lists agree on the sums of \emph{all} coefficient
+polynomials of total degree less than $m$. On expanding a monomial,
+summation over $D$ retains only terms with equal numbers of $h$ and
+$h^{-1}$. Such terms depend on $\gamma$ only through its norm.
+A linear functional extracting the $U^e$ coefficient on this
+two-dimensional space has different $m$th power sums. There is also
+a ground-field functional with this property, by interpolation since
+$m<p$ in \eqref{eq:setting}.
+
+\subsection{Which phases are local?}\label{sec:local}
+
+Let $f_i=[S^{e-i}T^i]f$. The span $\N$ consists of the forms
+$Q(f)=B(f,f)$ with $B_{ij}$ depending only on $i+j$ in these
+coordinates. In fact, the squares of the readouts have this property
+and span the $2e+1$ possible entries by homogeneous interpolation.
+The quotient dimension is $\binom e2$. A form in $\N$ has
+$\psi(Q(f))=\prod_t h_t(L_tf)$ for circle-valued $h_t$. Any such
+factorization makes $\Delta_Q=0$ on every match. We prove the
+converse and a copy bound together.
+
+\begin{prop}[Proper divisors]\label{prop:proper}
+Let $a\ge3$ divide one of $p-1,p+1$ and let $b$ be the corresponding
+quotient. If $1\le b<e$, at most $\binom{b+1}2$ fixed dihedral
+wirings on $a$ rows suffice as a family to detect every
+$Q\notin\N$. Thus all such $Q$ have $k(Q)=a$ when $e(a-1)<n$.
+\end{prop}
+\begin{proof}
+For forms $A,C$ of degree $b$ and $R,W$ of degree $e-b$, put
+\[
+ D_B(A,C;R,W)=B(AR,CW)-B(CR,AW).
+\]
+This is alternating bilinear in each pair. If it always vanishes,
+consider $B$ evaluated on two products of $e$ linear factors each.
+It is invariant under exchanging the first $b$ factors of the
+two products. It is also invariant under all permutations within
+each product. Conjugating a transposition of factors $b,b+1$ by the
+exchange gives a cross transposition. These permutations generate the
+whole symmetric group on $2e$ letters. Taking each factor to be $S$
+or $T$ proves that $B$ depends only on the index sum.
+
+For $a\mid p-1$, use independent linear forms $U,V$ over $\F$,
+put $A=U^b,C=V^b$, and let $D\le\F^\times$ have order $a$. Set
+\begin{equation}\label{eq:exchange}
+ X_h=hAR+h^{-1}CW,\qquad Y_h=hCR+h^{-1}AW \qquad(h\in D).
+\end{equation}
+Off $UV=0$ we have $L_t X_h=L_t Y_{h(U/V)^b}$. Fix $c\in D$ with
+$c\ne1$. Impose $W=R$ at $V=0$ and $W=cR$ at $U=0$. In the same
+input-to-output direction the two permutations there are $1/h$ and
+$c/h$, respectively. Summing gives $\Delta_Q=2aD_B(A,C;R,W)$ since
+$\sum_{h\in D}h^{\pm2}=0$.
+
+The allowed $R\wedge W$ span the alternating square in their degree.
+In the monomial basis in $U,V$, all interior pairs are allowed.
+For an endpoint $R$ take $W$ to be the prescribed multiple of $R$
+plus any interior monomial. For the two endpoints take
+$R=U^{e-b}+V^{e-b}$ and $W=U^{e-b}+cV^{e-b}$. Consequently a single
+wiring for $U,V$ tests vanishing for all $R,W$. Take all pairs of a
+basis of $b$th powers of linear forms. Such a basis exists by
+Vandermonde interpolation and $b<p$.
+
+For $a\mid p+1$, take the conjugate forms $U,V$ and the norm-one
+group as above. Use the subgroup $D$ of order $a$, the same powers
+$A,C$, and $W=\bar R$ in \eqref{eq:exchange}. All rows are defined
+over $\F$ and the off-zero matching applies everywhere. If the
+discrepancy is always zero, write $R=R_1+\theta R_2$ with $R_i$
+defined over $\F$ and $\bar\theta=-\theta\ne0$. Alternation gives
+$D_B(A,C;R_1,R_2)=0$.
+
+It remains to span the alternating square in degree $b$ by these
+conjugate pairs. The vectors $(U^b\wedge\bar U^b)/\theta$ are defined
+over $\F$. If an alternating form kills all the pairs, write
+$U=L+\theta M$ for ground-field $L,M$. The vanishing holds also for
+dependent $L,M$. It is a polynomial identity by $2b<p$. Over the
+extension, passing from $L,M$ to $U,\bar U$ is an invertible change
+of variables. Spanning by powers proves the assertion. Choose a basis
+from the indicated vectors.
+\end{proof}
+
+Taking $b=1$ proves the criterion for $\psi\circ Q$ to admit arbitrary
+circle-valued single-site factors.
+For $e\ge3$, taking $b=2$ on the split side gives the upper bound
+$(p-1)/2$ with at most three wirings. For the four-row cases,
+we obtain short unrestricted intervals. When $p=12d-1$, $e=3d$,
+every nonlocal form has $4\le k(Q)\le6$ by taking $a=6$ and
+$b=2d$. The upper bound is five if $5\mid p-1$ or $5\mid p+1$.
+When $p=20d-1$, $e=5d$, taking $a=5$ and $b=4d$ gives
+$4\le k(Q)\le5$.
+
+\section{Rigidity and the group on sites}\label{sec:group}
+
+We record a consequence of saturation used in the classification.
+The argument applies over any field of more than two elements and
+in odd characteristic for quadratic forms.
+
+\begin{lem}[Rigidity]\label{lem:rigid}
+At $n=em$ with $m\ge3$ the solution space of an effective wiring
+modulo common translations is a line. No such wiring can consist
+entirely of involutions after independent relabelings of the two
+tables.
+\end{lem}
+\begin{proof}
+The two sums of rows are equal by interpolation. Common translations
+therefore preserve $\Delta_Q$, and we set $X_0=0$. Take a nonzero
+quadratic discrepancy polynomial on this solution space. Every
+difference of two distinct entries of a column is a linear functional.
+For clarity, take the differences within the input table. Each is
+nonzero on a detecting solution, and the discrepancy vanishes on its
+kernel by Lemma~\ref{lem:sat}. Each such functional thus divides the
+discrepancy, by choosing it as a coordinate and interpolating on its
+kernel. At most two nonproportional directions can occur.
+
+If both occur, all entries of any one input column are in one of
+the two directions, since subtracting two nonproportional entries
+would give a third. The entries span the dual of the solution space
+by injectivity of the readouts and \eqref{eq:match}. Choosing values
+$(1,0)$ and $(0,1)$ for the two directions gives two nonzero
+solutions with disjoint column supports. Each contains a nonzero
+input row supported on more than half the sites. This contradiction
+proves the line assertion.
+
+If all site permutations were involutions, swapping the two tables
+would act on the quotient line by a scalar of square one. It would
+preserve the quadratic discrepancy there, although it negates it.
+\end{proof}
+
+In particular one effective wiring at saturation tests one linear
+functional of $Q$ up to a square factor. If a family of wirings has
+a common undetected space of codimension $r$, precisely $r$ of its
+wirings are needed and suffice to retain that space.
+
+
+\subsection{Free action and descent}
+
+Take an effective wiring under \eqref{eq:setting}. Fix an output row.
+Its meetings with the input rows partition the sites into $m$ sets of
+size $e$, each invariant under $H=H(\pi)$. A nonidentity
+projectivity of order $h$ has at most two fixed sites, and all
+nonfixed sites are in cycles of length $h$. Indeed in coordinates
+over the algebraic closure it is either a dilation or a nonidentity
+translation. One part of the partition has no fixed sites. Thus
+$h\mid e$ and $h$ is odd. In every part the number of fixed sites
+is divisible by $h$ and at most two, so is zero. This proves
+freeness and $|H|\mid e$.
+
+Here is a short proof of cyclicity. Suppose $|H|=h>1$. Since $p$
+does not divide $h$, each nonidentity element fixes exactly two
+geometric points. Group the points with nontrivial stabilizers into
+orbits, with stabilizer orders $s_i$. Counting fixed-point incidences
+gives
+\[
+ \sum_i(1-1/s_i)=2-2/h.
+\]
+Each $s_i$ is odd and at least three. There are at most two terms,
+and each is at most $1-1/h$. Hence there are exactly two orbits and
+each consists of one point. They form a conjugate pair since neither
+is rational. In the coordinate $z=U/V$ vanishing and having its pole
+at these points, $H$ acts by multiplication by the unique subgroup
+of order $h$ of $\U$. Here $U,V=\bar U$ can be taken as in
+Section~\ref{sec:phases}. Conversely all rotations by $\U$ and
+the inversion of $z$ act by ground-field projectivities, as is seen
+by conjugation or by their action on three rational points.
+
+Put $s=e/h$. After the common translation $X_0=0$, the rows of a
+detecting solution belong to
+\begin{equation}\label{eq:power}
+ \Span_{\K}\{U^{hj}V^{h(s-j)}:0\le j\le s\}.
+\end{equation}
+In fact each cross difference has $e$ simple rational roots, a union
+of $s$ orbits. Each orbit is cut out by $U^h-cV^h$. Factoring the
+differences proves \eqref{eq:power} first for every output and then
+for every input. We obtain a degree-$s$ match on the $ms$th roots
+of unity in the coordinate $z^h$. If $s=1$, agreement of the sums
+of the squares at $m\ge3$ points makes all three quadratic
+coefficient sums agree. This is incompatible with effectiveness
+even after lifting back by \eqref{eq:power}. Thus $h<e$ and
+$h\le e/\ell$, also true if $H$ is trivial. This proves the first
+part of Theorem~\ref{thm:main}.
+
+We will also use the reverse implication for the construction. A
+match in the quotient can be made homogeneous and substituted in
+$U^h,V^h$. The resulting equations \eqref{eq:match} are defined
+over $\F$, even when the solution is given over an extension.
+If a ground-field quadratic discrepancy is nonzero on that solution,
+it is nonzero on some ground-field solution. Choose a ground-field
+basis of the linear solution space and interpolate the discrepancy in
+the coordinates of that basis. Its degree is two. More generally a
+nonzero matrix of coefficient-product differences over the extension
+already gives a ground-field quadratic form with nonzero discrepancy,
+by choosing one nonzero entry in ground-field coordinates.
+
+
+\subsection{Recovering every rational quotient}
+
+We prove the converse needed for Theorem~\ref{thm:quotient}.
+Write $k$ for the algebraic closure of $\F$. All degrees of maps
+and all branch fibers in the next statement are geometric.
+
+\begin{prop}[Completely split fibers]\label{prop:split}
+Let $q$ be a power of the prime $p$ and $q+1=hN$ with $N\ge4$
+and $h<p$. Suppose a rational map $f:\PP_k\to\PP_k$ of degree $h$
+takes exactly $N$ values on $\PP(\mathbb F_q)$. Then $k(x)/k(f)$
+is Galois. Its automorphisms belong to $\PGL(\mathbb F_q)$ and act
+freely on $\PP(\mathbb F_q)$. In particular, for a map defined
+over $\mathbb F_q$ the extension $\mathbb F_q(x)/\mathbb F_q(f)$
+is Galois. For $q=p$ the degree restriction is automatic.
+\end{prop}
+\begin{proof}
+Assume $1<h<p$. Both $N$ and $N-1$ are nonzero in $k$ since
+$hN\equiv1\bmod p$ and $h\not\equiv1\bmod p$. The $N$ fibers
+in question consist of $h$ distinct rational points each. Write $f=A/B$ in coprime binary
+forms of degree $h$. Let $W$ be the product of $N$ linear forms
+cutting out the given values. Then
+\[
+ W(A,B)=c(S^qT-ST^q)
+\]
+for a nonzero scalar $c$. We may change both coordinates over $k$.
+Choose infinity on the target away from the branch values and
+infinity on the source away from all their preimages. After this
+change and dehomogenization in a variable $x$, the right side has
+the shape $x^q L(x)+J(x)$ with $\deg L,\deg J\le1$.
+
+\smallskip
+\noindent\emph{A differential expression descends.}
+Differentiate twice. Use Euler's identities
+$(N-1)W_U=U W_{UU}+V W_{UV}$ and its counterpart for $W_V$.
+With $H=(W_{UU},W_{UV},W_{VV})$ this gives $M\cdot H(A,B)=0$,
+where
+\begin{align*}
+ M_0&=(A')^2+A''A/(N-1),\\
+ M_1&=2A'B'+(A''B+B''A)/(N-1),\\
+ M_2&=(B')^2+B''B/(N-1).
+\end{align*}
+Every polynomial of degree at most $2h-1$ has a unique expression
+$A U+B V$ with $\deg U,\deg V<h$. Indeed the map is injective by
+coprimality and $\max(\deg A,\deg B)=h$, and the dimensions agree.
+In particular
+\[
+ M=B\sum_{j=0}^{h-1}x^j R_j(f)
+\]
+for triples $R_j$ of linear polynomials, allowing constants.
+The powers $1,x,\ldots,x^{h-1}$ are independent over $k(f)$,
+since the map has degree $h$. Thus each $R_j(y)$ gives a relation
+on $H(y,1)$.
+
+We claim that the nonzero triples $R_j$ are proportional over $k(y)$.
+Homogenize each to degree one. If two of them, say $R,T$, are
+independent over $k(y)$, their cross product is a nonzero triple
+of binary quadratics proportional to $H$. The entries of $H$
+have no common projective zero, since Euler's identities would
+give a multiple zero of $W$. The proportionality factor is
+therefore a polynomial of degree $4-N$. This is impossible if $N>4$.
+
+Suppose $N=4$. Now $R\times T=cH$ for a nonzero constant $c$,
+so $R,T$ are independent at every point. Moreover, for every $j$,
+each of $R_j\times T$ and $R\times R_j$ is a constant multiple of
+$H$, possibly zero. Thus $R_j$ is a constant linear combination of
+$R,T$. It follows that
+\[
+ M=\alpha(x)R(A,B)+\beta(x)T(A,B),\qquad
+ \deg\alpha,\deg\beta<h .
+\]
+The coefficient polynomials are linearly independent since
+$R,T$ themselves occur among the $R_j$. Set $D=\gcd(\alpha,\beta)$
+and $(a,b)=(\alpha/D,\beta/D)$. The rational map $g=(a:b)$
+is nonconstant of degree less than $h$.
+
+Let $x_0$ be any ramification point of $f$, let $y_0=f(x_0)$
+and let $r\ge2$ be the local degree there. Our choices of coordinates
+ensure $x_0,y_0$ are finite and $B(x_0)\ne0$. Since $r\le h<p$,
+\[
+ M_1-2fM_2=\frac{B^2 f''+2NBB'f'}{N-1}
+\]
+has order exactly $r-2$ at $x_0$, so $\operatorname{ord}_{x_0}D\le r-2$.
+For a triple $R$ put
+$\phi_R(y)=R(y,1)\cdot(1,-y,y^2)$. Then
+\[
+ BD\left(a\phi_R(f)+b\phi_T(f)\right)
+       =M_0-fM_1+f^2 M_2=(Bf')^2 .
+\]
+The right side has order $2r-2$. Dividing by $BD$ and replacing
+$f$ by $y_0$ modulo $(x-x_0)^r$ shows that
+$a\phi_R(y_0)+b\phi_T(y_0)$ vanishes to order at least $r$.
+The two constants $\phi_R(y_0),\phi_T(y_0)$ cannot both vanish.
+Indeed, otherwise $H(y_0,1)$ would be proportional to
+$(1,-y_0,y_0^2)$, and Euler's identities would make both first
+derivatives of $W$ vanish there. Thus $g$ has local degree at
+least $r$ at $x_0$. This holds at every ramification point of $f$.
+Both maps are separable and tame, as their degrees are less than $p$.
+Riemann--Hurwitz would give
+$2\deg g-2\ge2h-2$, a contradiction. This proves the claim.
+
+Consequently ratios of $k(f)$-linear combinations of the entries
+of $M$ belong to $k(f)$ whenever defined. In particular
+\begin{equation}\label{eq:descent}
+ \Gamma=(N-1)\frac{M_1-2fM_2}{M_0-f M_1+f^2 M_2}
+        =\frac{f''+2N(B'/B)f'}{(f')^2}\in k(f).
+\end{equation}
+The denominator on the left is $(A'-fB')^2=(Bf')^2\ne0$
+since $h<p$.
+
+\smallskip
+\noindent\emph{Every branch fiber has uniform ramification.}
+Let $y_0$ be a branch value. At each preimage $x_0$ we have
+$B(x_0)\ne0$. If the local degree is $r$, write
+$f-y_0=c_0(x-x_0)^r+\cdots$ with $c_0\ne0$. Since $1\le r\le h<p$,
+equation~\eqref{eq:descent} gives
+\[
+ \left.(f-y_0)\Gamma\right|_{x_0}=(r-1)/r .
+\]
+For $r=1$ the right side is zero. The left side is a rational
+function of $f$ regular above $y_0$, so has the same value at
+every preimage. Distinct indices in this range give distinct values.
+
+\smallskip
+\noindent\emph{The covering is Galois.}
+Consider the curve $f(x)=f(z)$. At each pair over a common value
+the two local degrees are the same $r$. With a local parameter on
+the target, each expression for its pullback is an $r$th power of
+a local parameter in the completed local ring. Indeed units have
+$r$th roots there since $k$ is algebraically closed and $p\nmid r$.
+The local equation thus becomes $u^r=v^r$. Each of its $r$ branches
+is unramified over the first coordinate. Hence the normalization
+of each irreducible component is an unramified cover of $\PP_k$,
+necessarily of degree one by Riemann--Hurwitz \cite{RH}. Each
+component is therefore the graph of a rational map $z=g(x)$, and
+$f\circ g=f$ gives $\deg g=1$. There are $h$ graphs by separability.
+
+Undo the coordinate changes. Each graph permutes the rational
+points in the $N$ completely split fibers. A projectivity taking
+three distinct rational points to rational points is defined over
+$\mathbb F_q$. The graphs do not meet over these fibers, so the group acts
+freely there. This also proves the last assertion by equality of
+the group order and the field degree.
+\end{proof}
+
+\begin{rem}[Sharpness of the four-value threshold]
+Three values need not suffice. In $\mathbb F_{23}[x]$ set
+\[
+ A=\prod_{a\in\{0,1,4,6,8,11,12\}}(x-a),\qquad
+ B=\prod_{b\in\{7,9,10,13,14,16,17,20\}}(x-b).
+\]
+The degree-eight function $f=B/A$ takes just the values
+$\infty,0,-1$ on $\PP(\mathbb F_{23})$, since
+$A+B=\prod_{c\in\{2,3,5,15,18,19,21,22\}}(x-c)$.
+Write $J=B'A-BA'$ and $D=x^2+11x+3$. Direct polynomial arithmetic
+gives
+\[
+ \gcd(J,J')=1,\quad \gcd(J,B^2+AB+A^2)=D,\quad
+ B\equiv(9x+3)A\pmod D .
+\]
+Thus the two roots of $D$ are simple critical points with distinct
+values, the two primitive cube roots of unity. Each of these fibers
+has just one point of local degree two and six points of local degree
+one. The extension is therefore not Galois, even geometrically.
+\end{rem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quotient}]
+By L\"uroth's theorem \cite{Luroth} the coordinate ratios generate
+$k(f)$ for a rational map $f=A/B$ of degree $h=h_\Phi$.
+Write the coordinates of the induced map on the target of $f$ as
+forms of a common degree $s$ without common zero, by clearing
+denominators and canceling common factors. The resulting forms in
+$A,B$ are proportional to the original coordinates by a single
+constant. Indeed neither tuple has a common factor, so the ratio
+has no numerator or denominator of positive degree. Thus $hs=e$.
+The map on the target is birational onto its image by construction,
+so $s$ is the degree of the image, as can also be seen by pulling
+back a general hyperplane.
+
+Fix an input row. Its $m$ cross differences are forms of degree
+$s$ in $A,B$. Each has $e$ distinct rational zeros and the zero
+sets partition the sites. Consequently the fibers above all $ms$
+zeros on the target are completely split, with no overlaps, and
+$f$ takes precisely $ms$ values on the rational sites. The case
+$s=1$ is impossible by the same sum-of-squares argument as in
+\eqref{eq:power}. Since $e$ is odd we have $s\ge3$ and $ms\ge12$.
+
+Proposition~\ref{prop:split} now gives $h$ projectivities preserving
+$f$. Each preserves the matching permutation at every site because
+the projective coordinate tuple determines the column equalities.
+Conversely \eqref{eq:power} implies that every element of $H(\pi)$
+fixes all coordinate ratios, hence fixes $f$. This proves equality.
+\end{proof}
+
+
+\subsection{The first three-value exceptions}\label{sec:three-values}
+
+\begin{prop}[Three values]\label{prop:three-values}
+Let $p+1=3h$ for a prime $p$. Among degree-$h$ maps taking just
+three values on $\PP(\F)$, the first non-Galois examples have $h=8$.
+At $h=10$ there is an example with geometric monodromy group
+$S_{10}$ and trivial deck group even over the algebraic closure.
+\end{prop}
+\begin{proof}
+First consider $p=29$. Take the monic polynomials
+with the listed roots.
+\[
+\begin{array}{c|l}
+ A&0,1,3,4,6,11,12,13,15\\
+ B&5,8,9,14,16,20,21,23,25,27\\
+ C&2,7,10,17,18,19,22,24,26,28
+\end{array}
+\]
+We have $C=B-5A$, so $B/A$ takes precisely three values on
+$\PP(\mathbb F_{29})$, with a simple pole at infinity.
+The monic polynomial $J=B'A-BA'$ has degree $18$ and
+$\gcd(J,J'A)=1$. The coefficient matrix, in ascending powers
+$1,x,\dots,x^{17}$, of
+\[
+ A^{17-i}B^i\bmod J,\qquad 0\le i\le17,
+\]
+has determinant $15$ in $\mathbb F_{29}$. These checks use
+ordinary polynomial arithmetic. Thus the eighteen critical values
+are distinct. Indeed, evaluation at the roots of $J$ gives an
+invertible matrix, and dividing by $A^{17}$ in each evaluation
+gives a Vandermonde matrix.
+An alternative certificate is a polynomial $L$ with coefficients
+in ascending order
+\[
+ (2,14,16,19,6,9,2,4,18,24,21,11,23,3,17,28,3,9).
+\]
+It satisfies $A^{17}L(B/A)\equiv xA^{17}\pmod J$, so each
+critical point is recovered by applying $L$ to its critical value.
+The Lean proof checks this identity after multiplication by $A$
+and proves the recovery statement in every field of characteristic
+$29$.
+
+Each ramification point has local degree two and is alone among
+ramification points in its fiber. The nontrivial inertia groups
+act by transpositions. Locally, one need only adjoin a square root
+of a parameter as the unramified sheets split over the completed
+local ring. The inertia groups generate the geometric monodromy
+group, since killing them would leave an unramified cover of the
+projective line. A transitive group generated by transpositions
+is symmetric by connectedness of their graph. Every deck
+transformation fixes every ramification point and is the identity.
+
+We finish with a finite classification, including the minimality
+of degree eight. For $h=1,2$ every such map is Galois.
+Otherwise normalize one of the fibers to contain $\infty,0,1$
+by a source projectivity. Call its monic finite part $A$ of degree
+$h-1$, and let $B,C$ be the other two monic fiber polynomials.
+After a target projectivity the function is $B/A$. Hence $B-C$
+is a nonzero multiple of $A$. With $R=(x^p-x)/A$, all possible
+completions are obtained by testing
+\[
+ D^2=R+t^2 A^2,\qquad t\in\F^\times/\{\pm1\}.
+\]
+Indeed $D=(B+C)/2$ is monic of degree $h$. Conversely
+$D+tA,D-tA$ are monic factors of $R$ with product $R$,
+so their roots partition the remaining points. At a finite root
+$a$ of $A$ the necessary test is that $-1/A'(a)$ be a square.
+The leading $h+1$ coefficients of a monic square determine its
+candidate square root successively.
+
+The table gives the number of $A$ tried, the number passing the
+necessary test, the number of normalized partitions found, and one
+pair $(u,v)$ per projective orbit. Here $u$ is the order of the group
+preserving each fiber and $v$ that of the group permuting the fibers.
+\[
+ \begin{array}{c|r|r|r|l}
+ p&\binom{p-2}{h-3}&\text{pass}&\text{partitions}&(u,v)\\ \hline
+ 11&9&3&6&(4,24),(4,24)\\
+ 17&455&35&40&(6,12),(6,36)\\
+ 23&20349&315&168&(2,12),(8,16),(8,48)\\
+ 29&888030&3780&504&(1,6),(10,20),(10,60)
+ \end{array}
+\]
+To reproduce the last column, for each partition send every ordered
+triple in each of the three blocks to $\infty,0,1$ and keep the
+resulting unordered partitions. This gives exactly
+$3h(h-1)(h-2)/v$ normalized partitions in the orbit and counts both
+stabilizers. Any projectivity preserving each block fixes the function,
+as the zeros and poles determine it up to scale and the third value
+fixes the scale. Conversely every geometric deck transformation
+preserves each block, hence is defined over $\F$. Thus $u=h$ is
+equivalent to the Galois property. This finishes the classification
+through $h=10$.
+\end{proof}
+
+\subsection{What changes over prime powers}\label{sec:prime-powers}
+
+Here are two useful qualifications to Proposition~\ref{prop:split}.
+First, if $N\ge5$ and $p\nmid(N-1)$, the same proof works with
+$h<p$ replaced by the condition that every local degree is less
+than $p$. Indeed $f$ is separable since $p\nmid h$. The cross product
+argument already gives proportionality, and only the comparison of
+local degrees needs the new hypothesis. More generally it suffices
+that all ramification be tame and that distinct local degrees in
+the same fiber be distinct modulo $p$.
+
+Second, a standard point count gives a range even without a
+restriction on the characteristic. Suppose $q+1=hN$ and $N\ge2$,
+and $f$ takes exactly $N$ values on the rational points. Let $a$
+be the number of geometric deck transformations. Then either $a=h$
+or
+\begin{equation}\label{eq:weil}
+ h\ge a+1+\frac{q+1}{2\sqrt q}.
+\end{equation}
+To see this, use two of the split fibers as zeros and poles to
+define $f$ over $\mathbb F_q$ up to a target projectivity.
+The equation $f(x)=f(z)$ has $a$ graph components and is generically
+reduced by separability. Any other geometric component has equal
+projection degrees $d\ge2$, as composition with $f$ gives the same
+map from either side. Each point over a rational $x$ is smooth,
+rational and unramified for both projections. Such a point belongs
+to a unique component, so that component is defined over
+$\mathbb F_q$. Its normalization has $d(q+1)$ rational points.
+Its genus is at most $(d-1)^2$, the arithmetic genus given by the
+divisor sequence for bidegree $(d,d)$ on $\PP\times\PP$.
+The Hasse--Weil bound \cite{Weil} now gives
+$d(q+1)\le q+1+2(d-1)^2\sqrt q$. Since $d\le h-a$ this proves
+\eqref{eq:weil}.
+
+\begin{prop}[Tame examples with many values]\label{prop:small}
+For every odd prime power $s\ge7$ and $q=s^3$ there is a tame
+rational map over $\mathbb F_q$ of degree $2(s^2-s+1)$ taking
+exactly $(s+1)/2$ values on $\PP(\mathbb F_q)$ which is not
+geometrically Galois.
+\end{prop}
+\begin{proof}
+Put $e=s^2-s+1$. Choose $a\in\mathbb F_s^\times$ with
+$a^2\ne\pm1$. In coordinates identifying $\PP(\mathbb F_q)$
+with $\mu_{q+1}$ take
+\[
+ f_0(z)=T(z^e)^2,\qquad T(w)=\frac{w-a}{1-aw}.
+\]
+Indeed $\psi(x)=(x-\alpha)/(x-\alpha^q)$ with
+$\alpha\in\mathbb F_{q^2}\setminus\mathbb F_q$ identifies the two
+sets. Frobenius on the coefficients sends $\psi$ to its reciprocal,
+and $f_0$ commutes with inversion, so $\psi^{-1} f_0\psi$ is
+defined over $\mathbb F_q$. The $e$th power maps $\mu_{q+1}$ onto
+$\mu_{s+1}$, $T$ permutes the latter group and squaring halves
+its size. The maps in the composition are tame. Over $a^2$ the
+point $z=0$ has local degree $e$ while the $e$ solutions of
+$z^e=2a/(1+a^2)$ have local degree one. This excludes a Galois
+cover. Both degrees are one modulo the characteristic.
+\end{proof}
+
+For example, take $s=7$, $a=2$ and $\alpha=i$ with $i^2=-1$.
+Writing $P+iQ=(x+i)^{43}$ over $\mathbb F_7$, the map in the
+original coordinates is
+\[
+ \frac{P^2-2Q^2}{PQ}.
+\]
+It takes the four values $\infty,0,1,-1$ on $\PP(\mathbb F_{343})$,
+each exactly $86$ times. Thus four values can fail in small
+characteristic even with tame ramification and $p\nmid N(N-1)$.
+
+\section{The twelve-site identity}\label{sec:seed}
+
+Let $p=12d-1$ be prime and $e=3d$ with $d$ odd. Take $w$ of order
+twelve in $\K$. For the site with quotient coordinate $z^d=w^k$
+use the following permutation, with images in order from 0 to 3.
+\begin{center}
+\begin{tabular}{@{}r*{6}{c}@{}}
+\toprule
+$k$ & 0&1&2&3&4&5\\
+$\pi_k$&0123&0231&0312&1302&3012&1230\\
+\midrule
+$k$ & 6&7&8&9&10&11\\
+$\pi_k$&3021&2013&2301&1230&2103&3120\\
+\bottomrule
+\end{tabular}
+\end{center}
+We write $\pi_k$ here for the induced permutation at a quotient site.
+Define monic cubics
+\[
+ F_{ij}(Z)=\prod_{k:\pi_k(j)=i}(Z-w^k).
+\]
+Use the two lists of constants
+\begin{align*}
+ \gamma={}&(3,\ 3w^3+w^2-3w-2,\ 3w^3+4w^2-2,\ 3w^2+3w+3),\\
+ \rho={}&(-3,\ 3w^3+3w^2-3w-6,\ w^2+3w+1,\ 3w^3+4w^2-2).
+\end{align*}
+The output and input rows are
+\begin{equation}\label{eq:seed}
+ y_j=\gamma_j F_{0j},\qquad x_i=y_0+\rho_i F_{i0}.
+\end{equation}
+In particular $x_0=0$.
+
+\begin{lem}\label{lem:seed}
+The two tables in \eqref{eq:seed} match under the displayed
+permutations. Regarding coefficient vectors in ascending order as
+columns, their difference of second moments is
+\begin{equation}\label{eq:delta}
+ \sum_i x_i x_i^\top-\sum_j y_j y_j^\top
+ =18(1+w)^2
+ \begin{pmatrix}
+ 0&0&1&0\\
+ 0&-2&0&w^4\\
+ 1&0&-2w^4&0\\
+ 0&w^4&0&0
+ \end{pmatrix}.
+\end{equation}
+\end{lem}
+\begin{proof}
+These are small identities in $\mathbb Z[w]/(w^4-w^2+1)$.
+For explicit verification set $f_{ij}=(-abc,ab+ac+bc,-a-b-c,1)$
+for the three roots $a,b,c$ prescribed by $\pi_k(j)=i$.
+Reducing $w^4$ to $w^2-1$ gives
+\[
+ 3 f_{00}+\rho_i f_{i0}-\gamma_j f_{0j}
+       =(3+\rho_i-\gamma_j) f_{ij}.
+\]
+Only $i,j\ge1$ require a check. Thus $x_i-y_j$ vanishes at the
+indicated sites. To verify \eqref{eq:delta}, the agreement of the
+square sums makes each anti-diagonal sum zero. It suffices to take
+entries $(0,2),(0,3),(1,3)$. Substitution of
+$3 f_{00}+\rho_i f_{i0}$ and $\gamma_j f_{0j}$ gives respectively
+\[
+ 18+36w+18w^2,\quad 0,\quad -36-36w+18w^2+36w^3 .
+\]
+These identities also have a kernel-checked verification using the
+expanded rows.
+\end{proof}
+
+For the lift replace $Z^i$ by $U^{di}V^{d(3-i)}$. The four monomials
+are independent. Thus the matrix stays nonzero under the corresponding
+injection of coefficient spaces. The descent in Section~\ref{sec:group}
+gives effectiveness over $\F$. The rotations by the subgroup of
+order $d$ preserve the wiring. The symmetry bound forces equality.
+This proves existence for every odd $d$ under consideration.
+
+\section{What the identity detects}\label{sec:rank}
+
+We calculate the rank for the orbit generated by the seed.
+Section~\ref{sec:twelve} shows that it is the whole family in
+Theorem~\ref{thm:rank} for $d>1$. For $d=1$ the orbit already detects
+all nonlocal forms.
+
+\subsection{The quadratic summands}
+
+Write $F_B(A,C)=B(A^e,C^e)$ for formal linear forms $A,C$. Since
+$e<p$, expansion identifies symmetric bilinear forms $B$ with
+symmetric biforms of bidegree $(e,e)$ in their coefficients.
+Let $[A,C]$ denote the determinant of the two coefficient vectors.
+For $0\le 2i\le e$ put
+\[
+ W_{2i}=\Span_{L}\ [A,C]^{2i} L(A)^{e-2i} L(C)^{e-2i}
+\]
+with $L$ a linear functional. These give a direct sum, with
+$\dim W_{2i}=2(e-2i)+1$ and $W_0=\N$.
+
+Indeed, in bidegree $(u,u)$ the powers $L(A)^u L(C)^u$ span a
+space of dimension at most $2u+1$ by expansion in the coefficients
+of $L$. Restricting to $A=C$ gives all degree-$2u$ forms by
+Vandermonde interpolation, since $2u<p$. Subtract the unique lift
+of the diagonal restriction. The remainder vanishes on proportional
+vectors and is divisible by $[A,C]$. This follows by substitution after
+inverting the first coordinate of $A$, then by coprimality. Its
+quotient is alternating, so the process divides by $[A,C]$ once
+more. Iteration proves the decomposition. For $W_0$ the spanning
+vectors correspond to squares of evaluations.
+
+The summands are irreducible under $\GL(\F)$. After removing the
+determinant twist they are spaces of binary forms of degree
+$u'=2(e-2i)<p$. Move a nonzero value to $(1,0)$ and use the
+substitutions $(S,T)\mapsto(S+tT,T)$. Interpolation in $t$ extracts a
+nonzero multiple of $T^{u'}$ in any nonzero invariant subspace. Its
+translates span. As the dimensions differ, the summands are pairwise
+nonisomorphic. Every invariant subspace is therefore a sum of
+summands. This last fact uses the displayed decomposition into simple
+modules, without assuming complete reducibility for arbitrary
+representations in characteristic $p$.
+
+\subsection{Computing the obstruction}
+
+Put $P_a=U^aV^{3d-a}$ for $0\le a\le3d$. Up to a nonzero factor
+the functional from \eqref{eq:delta} is
+\begin{align}
+ &B(P_0,P_{2d})-B(P_d,P_d)\notag\\
+ &\qquad{}+w^4\big[B(P_{3d},P_d)-B(P_{2d},P_{2d})\big].
+ \label{eq:functional}
+\end{align}
+On a generator of $W_{2i}$, the first line of \eqref{eq:functional}
+has value
+\[
+ [V,U]^{2i} L(V)^{4d-2i} L(U)^{2d-2i}(R_i-S_i)
+\]
+for $0\le i\le d$. For $i>d$ it vanishes. To see this, substitute
+$A=V+xU$ and $C=V+yU$ into $F_B$. Divide the coefficient of $x^a y^b$
+by $\binom{3d}a\binom{3d}b$ to get $B(P_a,P_b)$. The determinant
+contributes $(y-x)^{2i}$ up to the constant factor. Consequently
+\begin{align*}
+ R_i&=\binom{2d}{2i}/\binom{3d}{2i},\\
+ S_i&=\binom{3d}d^{-2}\sum_{j=0}^{2i}(-1)^j\binom{2i}j
+       \binom{3d-2i}{d-j}\binom{3d-2i}{d-2i+j}.
+\end{align*}
+An out-of-range binomial coefficient means zero. The second line is
+the same computation with $U,V$ interchanged and the multiplier $w^4$.
+The two monomials in $L(U),L(V)$ are distinct. Thus, by interpolation
+and the independence of $U,V$, the orbit detects the summand precisely
+when $i\le d$ and $S_i/R_i\ne1$. Vanishing on the displayed solution
+tests the whole wiring by Lemma~\ref{lem:rigid} after extension of
+scalars.
+
+For clarity, the closed form for the ratio is
+\begin{equation}\label{eq:eta}
+ \frac{S_i}{R_i}=(-1)^i
+   \frac{\binom di\binom{2i}i}{\binom{3d}i\binom{2d-i}i}
+   =\eta_i.
+\end{equation}
+We derive it over the rationals before reduction. Dixon's sum
+\cite{Dixon} is
+\[
+ \sum_t(-1)^t\prod_{x\in\{a,b,c\}_{\rm mult}}\binom{2x}{x+t}
+ =\frac{(a+b+c)!(2a)!(2b)!(2c)!}
+ {a!b!c!(a+b)!(b+c)!(c+a)!}.
+\]
+One short proof writes the summand as $w_t$. Summing
+$w_{t+1}\prod_x(x+t+1)=-w_t\prod_x(x-t)$ gives
+$(a+b+c)\sum t^2w_t=-abc\sum w_t$. For $a>0$ lowering $a$ by
+one multiplies the summand by $(a^2-t^2)/(2a(2a-1))$. This determines
+the sum from $a=0$ and gives the stated factorial expression.
+Now take $t=j-i$ and $(a,b,c)=(i,d-i,2d-i)$. The product of the
+last two binomials in $S_i$ is
+\[
+ \frac{(b+c)!^2}{(2b)!(2c)!}
+ \binom{2b}{b+t}\binom{2c}{c+t}.
+\]
+Canceling factorials proves \eqref{eq:eta}, whose consecutive ratios
+give \eqref{eq:rec}. The denominators in these formulas are nonzero
+modulo $p$.
+
+
+\subsection{How many indices can be lost?}
+
+The common kernel for the orbit, and hence for the entire family
+once the classification is proved, is
+\begin{equation}\label{eq:kernel}
+ \mathcal B =
+ \bigoplus_{\substack{0\le i\le d\\ \eta_i=1}}W_{2i}
+ \ \oplus\!\!\!\bigoplus_{d<i\le\lfloor 3d/2\rfloor} W_{2i}.
+\end{equation}
+For $d=1$ one has $\eta_1\ne1$, so the construction alone proves
+$\mathcal B=\N$ without any classification.
+
+Here is a uniform bound for coincidences in \eqref{eq:rec}. Define
+\[
+ a(x)=-(x+1)(4d-x),\qquad b(x)=(6d-x)(2d-x-1).
+\]
+The recurrence has multiplier $a(2i)/b(2i)$. Two consecutive terms
+cannot be one since $b(2i)-a(2i)=2d(6d-1-4i)$ is nonzero for $0\le i<d$.
+For $1\le k\le d$ every pair $\eta_i=\eta_{i+k}=1$ gives a root $2i$
+of
+\[
+ P_k(x)=\prod_{j=0}^{k-1} a(x+2j)-\prod_{j=0}^{k-1} b(x+2j).
+\]
+This polynomial has degree at most $2k$ and is nonzero at $-1$.
+In fact the second product there has factors
+$(6d+1-2j)(2d-2j)$, all nonzero modulo $p$. Thus there are at most
+$2k$ pairs at distance $k$. Among consecutive hits in the interval
+$[0,d]$, at most $L(L+1)$ gaps have size at most $L$, and at most
+$d/L$ are larger. Take $L=\lceil d^{1/3}\rceil$. There are
+$O(d^{2/3})$ hits, each costing at most $6d+1$ dimensions.
+Summing $6d-4i+1$ over $1\le i\le d$ gives $4d^2-d$.
+This proves the numerical assertions of Theorem~\ref{thm:rank}.
+The sequence of primes under consideration is infinite since it is
+the progression $11\bmod24$.
+
+\section{Completeness on twelve sites}\label{sec:twelve}
+
+Assume $d>1$ in Theorem~\ref{thm:rank}. In the coordinate from
+Section~\ref{sec:group}, any effective wiring with $|H|=d$ descends
+to a cubic match on the twelve roots $w^k$. It must still have a
+nonzero matrix of second-moment differences. Conversely, the lift
+of a nonzero matrix remains nonzero. This section gives the finite
+classification, implemented in \texttt{high\_degree\_twelve\_sites.cpp} and
+\texttt{check\_high\_degree.py}.
+
+\subsection{A coplanarity test}
+
+Let $A_{ij}$ be the set of exponents $k$ such that $\pi_k(j)=i$.
+Each $A_{ij}$ is a triple and each row and column is a partition of
+the twelve exponents. For a triple $A$ let $v_A$ be the coefficient
+vector in ascending order of $\prod_{k\in A}(Z-w^k)$. The difference
+$x_i-y_j$ is a nonzero multiple of $v_{A_{ij}}$. In each two-by-two
+rectangle the alternating sum of the four differences vanishes.
+This gives the necessary condition
+\begin{equation}\label{eq:coplanar}
+ \det(v_{A_{ij}},v_{A_{i'j}},v_{A_{ij'}},v_{A_{i'j'}})=0 .
+\end{equation}
+A permutation occurring at least three times rules out effectiveness
+by Lemma~\ref{lem:sat}. For this application and the analogous
+quintic application the sites and forms may be over an extension.
+
+We need this test simultaneously in many characteristics. The
+following elementary observation will be used twice.
+
+\begin{lem}\label{lem:cyclo}
+Let $\zeta$ be a primitive $N$th root of unity over the complex
+numbers, $p\equiv-1\bmod N$ prime, $N>2$. If an element of
+$\mathbb Z[\zeta]$ vanishes on reduction at a primitive $N$th root
+in characteristic $p$, then $p^2$ divides its integer norm.
+\end{lem}
+\begin{proof}
+The norm is the determinant of multiplication on the free abelian
+group $\mathbb Z[\zeta]$. After reduction, the map taking $\zeta$ to
+the chosen root surjects onto $\K$, since the root has degree two.
+The image of multiplication is in the kernel of this surjection, so
+its rank drops by at least two. Modular row reduction, using
+operations with determinant prime to $p$, proves the divisibility.
+\end{proof}
+
+For $N=12$ compute \eqref{eq:coplanar} in the basis
+$1,w,w^2,w^3$ with $w^4=w^2-1$. If the determinant is $D$ then
+$D\bar D=a+b(2w-w^3)$ and its norm is $a^2-3b^2$. Enumerate the
+$220\cdot84=18480$ ordered pairs of disjoint triples. Use each as
+one column of a rectangle, paired with every other such column
+having disjoint triples along both rows. One may take the first
+column only up to $k\mapsto uk+c$ with $u$ a unit modulo twelve
+and $c$ arbitrary. The translation scales the monomial coordinates
+by units and the multiplier applies a cyclotomic automorphism. Both
+preserve the norm. The computation gives 600 distinct positive
+norms, with maximum $16777216$.
+
+There are 19 primes $p>11$ in the class $11\bmod24$ whose squares
+divide some recorded positive norm. They are generated directly from
+this list of norms. At all other primes only the identically zero
+determinants are allowed. For an exceptional prime take the least
+nonnegative $h$ with $h^2=3\bmod p$ and use $w^2=hw-1$. This gives
+a primitive twelfth root. A single choice of root suffices because the
+site group gives the whole set of twelfth roots and we enumerate
+all assignments on that set.
+
+\subsection{Completing the arrays}
+
+The following steps apply to characteristic zero and to each of the
+19 primes. Order triples by the integer having their three bits set,
+with bit zero least significant.
+\begin{enumerate}
+\item Take the first row to be a sorted partition up to rotations
+and reversals of the twelve positions. There are 713 representatives.
+\item For each first row $A$, list the possible second rows $B$.
+Take all ordered partitions with $A_j\cap B_j=\varnothing$ and
+check all six rectangles between these two rows.
+\item Choose two such rows $B,C$ in increasing order, disjoint in
+each column. The fourth row is forced by the column complements.
+It must also be on the list and follow $C$. Check the rectangles
+between each pair of the three further rows.
+\item Identify arrays under independent row and column permutations,
+transposition, and the dihedral action on the twelve exponents. To
+find the least representative, try either orientation, every site
+action and every proposed first row. Sort the columns on that row
+and sort the rows lexicographically.
+\end{enumerate}
+Transposition is allowed at this step because it exchanges the two
+tables and negates the discrepancy. Its effect on the final orbit
+is checked below.
+
+For identically zero determinants the steps give 57 choices in
+step 2, summed over the first rows. There are 12 arrays in step 3
+and seven classes in step 4. Six classes have a permutation repeated
+three times. The seventh gives exactly the displayed seed.
+The numbers of additional classes in the exceptional reductions
+are as follows, omitting zero counts.
+\[
+\begin{array}{c|rrrrrrrr}
+p&59&83&107&131&179&227&251&443\\ \hline
+\text{extra}&4&24&12&28&4&8&8&4
+\end{array}
+\]
+All 92 additional arrays give matching systems of full column rank.
+Here are the details of the check. Write $w=(h+\iota)/2$,
+$\iota^2=-1$. If $w^k=u+v\iota$, use the rational coordinate
+$t=v/(1-u)$ when $u\ne1$ and $\infty$ otherwise.
+Indeed $w^k=(t+\iota)/(t-\iota)$. After this homogeneous change
+of variable, set $x_0=0$ and take four coefficients each for the
+remaining seven cubics. The 48 equality equations have rank 28 over
+$\F$ for every additional array. The rank is unchanged by extension.
+This finishes the classification on the quotient.
+
+\subsection{Counting on the original sites}
+
+The nonsplit conjugate pairs are all equivalent under $\PGL(\F)$.
+For example, affine changes are transitive on the points of
+$\PP(\K)\setminus\PP(\F)$. Each pair determines a unique subgroup
+of order $d$ in the rotations of the corresponding coordinate.
+Conversely the two geometric fixed points recover the pair, since
+$d>1$. There are $(p^2-p)/2$ pairs.
+
+For a fixed pair, all rotations and reversals of the twelve exponents
+are induced by ground-field projectivities. The seed sequence has
+stabilizer of order two under these 24 actions, the two independent
+row labelings, and the optional transpose. Besides the identity
+the symmetry uses $k\mapsto2-k$, a transpose, and the permutation
+$0312$ on both sides of the product of permutations. Explicitly,
+$\pi_{2-k}^{-1}=s\pi_k s$ where $s=0312$. To check completeness,
+try $k\mapsto u k+c$ with $u=\pm1$ and optional inversion of
+the permutations. For $\pi'_k=a\pi_k b$ the value at zero
+determines $b$ once $a$ is chosen. Testing the $24$ choices gives
+the two stated solutions.
+
+Thus transpose does not split the orbit when removed from the
+allowed equivalences. Each pair gives $24\cdot24^2=13824$ labeled
+wirings. Their groups are exactly of order $d$ by the bound, so
+different pairs give disjoint sets. This proves the remaining
+claims of Theorems~\ref{thm:main} and~\ref{thm:rank}.
+
+\section{Why the quintic quotient can fail}\label{sec:twenty}
+
+We first prove Theorem~\ref{thm:quintic} for $p>240^{14}$.
+Suppose there were such a
+wiring. It would descend to an effective quintic matching on the
+twentieth roots of unity, with four rows. Fix input zero to be
+the zero polynomial. The remaining seven polynomials give 42
+unknowns in 80 equations. The following elimination reduces these
+to seven unknowns and gives an explicit bound on the exceptional
+characteristics.
+
+For a primitive twentieth root $\zeta$, write
+\[
+ F_{ij}(Z)=\prod_{k:\pi_k(j)=i}(Z-\zeta^k).
+\]
+These are monic quintics by saturation in the original
+characteristic. In any characteristic where $\zeta$ has order
+twenty, the matching equations imply
+$y_j=\gamma_j F_{0j}$ and
+$x_i=y_0+\rho_i F_{i0}$ for $1\le i\le3$. Hence a nonzero solution
+is equivalent to a nonzero vector $(\gamma_0,\ldots,\gamma_3,
+\rho_1,\ldots,\rho_3)$ satisfying
+\[
+ \gamma_0(F_{00}-F_{ij})+\rho_i(F_{i0}-F_{ij})
+                   -\gamma_j(F_{0j}-F_{ij})=0
+ \qquad (1\le i,j\le3).
+\]
+Indeed the coefficient of $Z^5$ in $x_i-y_j$ determines its
+multiplier of $F_{ij}$. We have a $45$ by $7$ matrix over
+$\mathbb Z[\zeta]$ before reduction.
+
+Here is a small bound for its minors. For an element $v$ write
+$\langle |v|^2\rangle$ for the mean square of its absolute value
+under the eight complex embeddings. For a coefficient of any $F_{ij}$
+this is at most $20$. To check the bound, take each of the
+$\binom{20}5$ sets $A$ of five exponents. For $j=0,1,2$ form the
+list $T$ of sums of the $j$-subsets of $A$, keeping multiplicities.
+The maximum of
+\[
+ \sum_{u,v\in T} r(\gcd(u-v,20)),\qquad
+ (r(1),r(2),r(4),r(5),r(10),r(20))=(0,2,-2,0,-8,8)
+\]
+is respectively $8,48,160$. This sum is eight times the mean
+square, by summing $\zeta^{a(u-v)}$ over the units $a$ modulo
+twenty. Complementary subset sizes give the same absolute values.
+
+Each matrix row has at most three nonzero entries, all differences
+of coefficients, so its mean squared length is at most
+$3\cdot4\cdot20=240$. For a seven-row determinant, use Hadamard's
+inequality under each embedding and the arithmetic-geometric mean
+inequality on the squared lengths for each row. Its norm has
+absolute value at most $240^{28}$. All these minors vanish modulo
+the original prime, so by Lemma~\ref{lem:cyclo} any nonzero norm
+is divisible by $p^2$. This contradicts $p>240^{14}$. Thus every
+maximal minor vanishes in characteristic zero.
+
+In particular there must be a nonzero solution after reduction
+at a primitive twentieth root in characteristic 19, and also at any
+such root in characteristic 41. We exploit these two necessary
+conditions separately.
+
+\subsection{Why reduction to 19 gives a disjoint pair}
+
+The meeting sets of every pair of opposite rows in the prescribed
+sequence have size five. In characteristic 19 the Cayley coordinate
+$z=(t+\iota)/(t-\iota)$ with $\iota^2=-1$ identifies the twenty roots
+with $\PP(\mathbb F_{19})$. The resulting matching equations are
+defined over $\mathbb F_{19}$, so they have a nonzero solution there
+with input zero fixed.
+
+Suppose the two multisets of rows of this solution coincide.
+If some row is repeated, choose a different row on the other side,
+possible by nonconstancy. It meets the two identical rows at two
+disjoint sets of five sites, impossible for distinct quintics.
+Thus all rows are distinct. Relabel to make the tables identical.
+For any two different labels $i,j$ the five sites sending $i$ to $j$
+and the five sending $j$ to $i$ are then the same, since the row
+difference has at most five zeros. Every permutation is now an
+involution. This property of the given sequence would contradict
+effectiveness in the original characteristic by
+Lemma~\ref{lem:rigid}. Hence the reduction is a nontrivial match
+and by Lemma~\ref{lem:sat} it has all distinct symbols in each
+column.
+
+\subsection{The finite calculation over 19 and 41}
+
+The program \texttt{high\_degree\_twenty\_sites.cpp} enumerates the required
+quintic matches over $\mathbb F_{19}$ as follows.
+\begin{enumerate}
+\item Normalize $X_0=0$ and $X_1=q$ monic and rootless. The
+normalization is possible by the infinity column. Among the
+$19^5$ monic quintics there are 885096 rootless ones. Apply all
+6840 projectivities by homogeneous substitution and renormalization.
+This leaves 131 representatives.
+\item For each $q$ list the $Y$ with $Y$ and $Y-q$ both having
+five distinct projective roots. Generate candidates as the
+$18\binom{20}5=279072$ nonzero scalar multiples of products of
+five distinct site factors. Choose four outputs with pairwise
+rootless differences, always choosing the row covering the first
+uncovered zero site. The resulting 1777 choices of four outputs
+are counted over all representatives.
+\item At every site remove the symbols of $0,q$ from the four output
+symbols. The remaining two must be the values of $X_2,X_3$.
+On the first six finite sites try the $2^5$ assignments up to
+interchanging the two inputs. Interpolate and check all other
+sites. This gives 146 matched pairs under the stated normalizations.
+\end{enumerate}
+Discard the six having a permutation repeated five times. This is
+a combinatorial exclusion valid already in the original
+characteristic by Lemma~\ref{lem:sat}.
+
+We must restore possible identifications of the 20 exponents with
+the sites after normalizing by projectivities over $\mathbb F_{19}$.
+Rotations and reversals of exponents are also projectivities of the
+twentieth roots in characteristic 41. Thus it suffices to use
+$6840/40=171$ orders. Fix a primitive twentieth root in characteristic
+19 and list the Cayley coordinates of its powers, starting at
+infinity. Rotate the arguments of any projectivity to put its pole
+at infinity. This leaves the affine maps $t\mapsto at+b$. Reversal
+interchanges the first two neighbors of infinity, so retain the
+maps putting the smaller of their integer representatives first.
+
+All $140\cdot171=23940$ resulting sequences give full column rank
+over $\mathbb F_{41}$, contradicting the second necessary condition.
+The verifier uses a primitive twentieth root in that field. One can
+check the rank using four unknowns. Each output has its five roots
+prescribed by its meetings with the zero input, so is a scalar
+multiple of the corresponding monic quintic. Each remaining input is
+determined by its values at the first six sites. Substitute these
+interpolants into the other equations. The resulting linear system
+has rank four in every case. This completes the proof for large $p$.
+
+For comparison, at $p=19$ take the following coefficient lists in
+ascending order.
+\[
+\begin{array}{rrrrrr|rrrrrr}
+\multicolumn{6}{c|}{X}&\multicolumn{6}{c}{Y}\\
+0&0&0&0&0&0&0&1&3&13&15&6\\
+1&2&0&0&0&1&7&13&11&12&17&14\\
+3&14&10&10&12&6&1&5&9&9&5&1\\
+7&6&5&16&1&14&3&3&11&11&14&0
+\end{array}
+\]
+They match directly. On the generators $[A,C]^jL(A)^{5-j}L(C)^{5-j}$
+with $L$ extracting the constant coefficient, the discrepancies
+for $j=2,4$ are $14,15$. Indeed the quadratic form on $f$ is
+$\sum_{i=0}^j(-1)^i\binom ji f_i f_{j-i}/
+(\binom5i\binom5{j-i})$. The orbit therefore sees both nonlocal
+summands.
+
+
+\subsection{Two direct exclusions and a second certificate}
+
+We now prove the assertions at $p=59,139$. In both cases we can
+test the twenty-site problem directly, including all possible
+permutation sequences. The calculation also yields an independent
+way to exclude characteristic zero.
+
+Write $\iota^2=-1$ and identify the twentieth roots with the set of
+twenty rational sites given by $z=(t+\iota)/(t-\iota)$.
+An effective wiring has a detecting solution over the ground field
+in these coordinates by linear descent as in Section~\ref{sec:group}.
+Normalize $X_0=0$ and $X_1=q$ monic, which is possible because
+infinity is among the sites. The quintic $q$ has no zero on the
+twenty sites. We exploit one further normalization to reduce memory.
+
+Let $q(t)$ denote the affine polynomial and put
+\[
+ q^*(z)=(z-1)^5 q\big(\iota(z+1)/(z-1)\big),\qquad
+ b(q)=[z^2]q^*(z).
+\]
+The six coefficients satisfy $\bar q^*_j=-q^*_{5-j}$. These
+relations also suffice, by the inverse substitution.
+Let $w$ generate the twentieth roots. The projectivity $z\mapsto wz$
+acts by $q^*(z)\mapsto c q^*(wz)$, with $\bar c/c=w^5$ to retain
+ground-field coefficients in $t$. Renormalization to monic only
+introduces a ground-field scalar. Thus the direction of $b(q)$ in
+$\K^\times/\F^\times$, if defined, is multiplied by the class of
+$cw^2$, of order twenty since $\overline{cw^2}/(cw^2)=w$.
+Keep $b(q)=0$ and one direction per orbit, choosing in order
+$1,1+\iota,\ldots,1+(p-1)\iota,\iota$. This gives respectively
+three and seven directions.
+
+For each unordered pair of disjoint five-subsets $A,B$ of the
+twenty sites, take the forms $F_A,F_B$ cutting them out, monic
+after dehomogenization. If $Y$ meets the two known inputs on
+$A,B$, then $Y$ is a nonzero multiple of $F_A$ and $Y-q$ a
+nonzero multiple of $F_B$. Hence $q$ is a monic normalization of
+\[
+ F_A+\beta F_B,\qquad \beta\in\F^\times .
+\]
+The condition that $b(F_A)+\beta b(F_B)$ lie in one of the chosen
+one-dimensional subspaces is linear in $\beta$. Retain all solutions
+including the zero vector for $b$, rejecting a vanishing degree-five
+coefficient. Group the records by the five free coefficients of $q$.
+
+Discard groups where the union of the recorded subsets misses a
+site or $q$ vanishes at a site. Each record gives two output choices,
+one in each orientation of $A,B$. For the displayed orientation
+the scalar multiplying $F_A$ is determined by $Y=q$ at a site in
+$B$. Choose four outputs with distinct symbols at every site, whose
+first subsets partition the sites and whose second subsets do
+likewise. As before, always take the output covering the first
+uncovered site for the first input. Both orientations of one record
+may be used in the same table.
+
+The remaining inputs have prescribed sum $T$ and squared difference
+$D$,
+\[
+ T=\sum_j Y_j-q,\qquad D=2\Big(\sum_j Y_j^2-q^2\Big)-T^2.
+\]
+These identities hold as polynomials by interpolation. Check that
+$D$ is a square, solving for a square root from the leading
+coefficient down. Its leading coefficient is nonzero by distinctness
+at infinity. Conversely, a square root gives the remaining inputs
+$(T\pm\sqrt D)/2$. At each site their sum and sum of squares specify
+exactly the two remaining symbols.
+
+Here are the counts from \texttt{high\_degree\_quintic\_census.cpp}, with the
+last column checked independently from the output rows in Python.
+\[
+\begin{array}{c|r|r|r|r|r}
+p&\text{records}&\text{groups kept}&\text{outputs}&
+ \text{squares}&\text{fivefold repetition}\\ \hline
+59&67357552&1808602&1072&168&168\\
+139&160384144&3706&1242&408&408
+\end{array}
+\]
+Every completion has a permutation repeated five times. This
+proves the two direct exclusions. Either calculation can also
+replace the two reductions at 19 and 41 above. Indeed a nonzero
+reduction at the chosen prime would have to be a disjoint match
+by the same involution argument, and fivefold repetition is a
+property of the permutation sequence alone.
+
+For $p=59$ the image degree divides $15$. A four-row witness
+detecting any of the ten dimensions missed by the cubic orbit
+must therefore be birational onto its image of degree $15$.
+For $p=139$ the least prime divisor of $35$ is five, so the
+symmetry bound is already strict at this prime.
+
+
+\section{A Wronskian obstruction on the row labels}\label{sec:dih}
+
+Here we return to general odd $e$ and $em=p+1$. Delete $r<e$
+sites. We prove Theorem~\ref{thm:dih} under the slightly more
+general conditions
+\begin{equation}\label{eq:strong}
+ m\ge 2r+5,\qquad (4r+12-m)e<3r+18 .
+\end{equation}
+They include $m\ge4r+12$ and, at $r=0$, the cases $e=3$,
+$m\ge8$.
+
+\subsection{Fourier reduction}
+
+Write $D\le\U$ for the subgroup of order $m$. Suppose that a
+dihedral wiring detects some $Q$. Label by $D$ so that rotations
+multiply by an element of $D$ and reflections also invert.
+Expand rows as $\sum_{k\bmod m} h^k P_k$, where $P_{-k}=\bar P_k$.
+Projecting the two tables to any orbit $\{k,-k\}$ gives another
+matched pair over the ground field. Indeed these projections commute
+with the site permutations. Different orbits are orthogonal for the
+sum of products over $D$, so some projection detects $Q$. For
+$\gcd(k,m)>1$ the tables repeat a shorter match, which has no
+discrepancy by Lemma~\ref{lem:sat} and $p+1-r>e(m-1)$.
+Relabeling by $h\mapsto h^k$ leaves rows of the form
+\[
+ hP+h^{-1}\bar P,\qquad hR+h^{-1}\bar R .
+\]
+Equality of column square sums yields $P\bar P=R\bar R$ by
+interpolation. These forms are nonzero.
+
+Factor out the homogeneous gcd $C$ of $P,R$ and write
+$P=AC$, $R=A'C$. As $A,A'$ are coprime and have equal degree,
+$A'=u\bar A$ for a scalar of norm one. Rescale $A,C$ inversely
+using the surjectivity of $z\mapsto\bar z/z$ onto $\U$. We have
+\[
+ P=AC,\qquad R=\bar A C,\qquad
+ \gcd(A,\bar A)=\gcd(C,\bar C)=1.
+\]
+For the last gcd, a common factor of $C,\bar C$ can be taken over
+$\F$ by normalizing the gcd. If its degree is $l>0$, divide all
+rows by it. At least $p+1-r-l>m(e-l)$ sites still match, so the
+multisets must have been the same. Both $a=\deg A$ and $b=\deg C$
+are positive. A constant factor would make
+$B(P,\bar P)=B(R,\bar R)$.
+
+Neither factor has a rational zero. At each retained site the
+coefficients of $h,h^{-1}$ must match under a rotation or a reflection.
+The two alternatives imply, respectively,
+\[
+ (A/\bar A)^m=1\qquad\text{or}\qquad(C/\bar C)^m=1.
+\]
+With $A_0=A,A_1=\bar A,C_0=C,C_1=\bar C$ put
+\[
+ F=(A_0^m-A_1^m)(C_0^m-C_1^m).
+\]
+It is a nonzero form of degree $p+1$. Each factor has at least $ma-r$
+or $mb-r$ distinct rational roots, respectively, by the degree bound
+on the other factor. If $M$ is the product of the missing linear
+factors, then
+\begin{equation}\label{eq:frob}
+ MF=(S^p T-ST^p)J,\qquad \deg J=r .
+\end{equation}
+
+\subsection{Using the four products}
+
+Work over the algebraic closure. By a linear change put no zero of
+the four factors or $M$ at infinity, then dehomogenize with variable
+$x$. The right side of \eqref{eq:frob} becomes $x^p L(x)+N(x)$
+with $\deg L,\deg N\le r+1$, by Frobenius. Set $s=r+2$ and use the
+ordinary derivative of order $s$ to form
+\[
+ H_{ij}=\left(M(A_iC_j)^m\right)^{(s)}\qquad (i,j=0,1).
+\]
+The four polynomials have alternating sum zero and degree at most
+$p-1-s$, since every monomial of degree $p$ through $p+s-1$
+differentiates to zero. A polynomial of degree at most $p+s-1$
+killed by this derivative has no terms of degrees $s$ through
+$p-1$. The same statement applies after translating $x$. Thus a
+zero of multiplicity at least $s$ has multiplicity at least $p$.
+
+Suppose some $H_{ij}=0$. Every root of $A_iC_j$ is then a root of
+$M(A_iC_j)^m$ of multiplicity at least $p$. Since its degree
+$p+s-1$ is less than $2p$, both $A_i,C_j$ are powers of the same
+linear factor, up to scalars. Returning to the original coordinates,
+that factor is defined over $\K$ and independent of its conjugate.
+The parameter given by their ratio runs once over $\U$. The number
+of rational zeros of $A_0^m-A_1^m$ is therefore zero or
+$\gcd(ma,p+1)=m\gcd(a,e)$. The lower bound $ma-r$ and $r<m$ force
+$a\mid e$. Similarly $b\mid e$. Two positive proper divisors of $e$
+can sum to $e$ only if both equal $e/2$, contrary to oddness.
+
+We may now assume all $H_{ij}$ nonzero. Two sharing a row or column
+are linearly independent. Otherwise, for example,
+$M A_i^m(C_0^m-\lambda C_1^m)$ with $\lambda\ne0$ is killed by
+the derivative. At a root of $A_i$ its multiplicity is at least $p$,
+leaving degree at most $r+1$ elsewhere. Yet
+$C_0^m-\lambda C_1^m$ is a product of $m$ pairwise coprime positive
+degree forms, yielding at least $m-1>r+1$ distinct other zeros,
+counted projectively. To include infinity in this last argument,
+one can make the initial change of coordinates generic, or note that
+the residual degree at infinity is exactly the difference between
+the homogeneous degree and the affine degree.
+
+The span has dimension two or three. For a basis of size $j$ its
+Wronskian, formed with orders $0,\ldots,j-1$, is nonzero. Indeed
+one can first choose distinct degrees by elimination. They are below
+$p$, so the leading Vandermonde is nonzero. Changing the basis scales
+the Wronskian by a nonzero constant. The distinct degrees sum to
+at most $j(p-1-s)-j(j-1)/2$. The derivatives subtract a further
+$j(j-1)/2$, so its degree is at most
+\[
+ j(p-1-s)-j(j-1).
+\]
+If the basis elements vanish to orders at least $l_1,\ldots,l_j$ at
+a point, the Wronskian vanishes to order at least
+$\sum l_i-j(j-1)/2$ there.
+
+At a root of $A_0 A_1 C_0 C_1$, let $u$ be the order from the $A$
+pair and $v$ the order from the $C$ pair. Each positive order comes
+from just one member. If the dimension is two, choose a basis
+sharing the factor of larger order, with one member containing both
+chosen factors. The Wronskian has order at least
+\[
+ m(u+v+\max(u,v))-2s-1 .
+\]
+Summing over the roots gives at least $2me$ since
+$\sum(u+v)=2e$ and $m\ge2s+1$. This exceeds the degree bound.
+
+If the dimension is three, any three polynomials form a basis by
+the alternating relation. When $uv>0$ the three products involving
+the vanishing factors give Wronskian order at least
+$2m(u+v)-3s-3$. When only one factor vanishes, two members have
+order at least $m(u+v)-s$. A linear combination of the two has order
+at least one higher, by canceling the initial coefficient.
+Thus the Wronskian order is at least $2m(u+v)-2s-2$ in that case.
+In both cases it is at least $(2m-2s-2)(u+v)$.
+Adding gives the contradiction
+\[
+ 4me-(4r+12)e\ \le\ \deg\operatorname{Wr}\ \le\
+ 3me-3r-18 ,
+\]
+by \eqref{eq:strong}. This proves Theorem~\ref{thm:dih}.
+
+\subsection{An exact cubic comparison}
+
+\begin{cor}\label{cor:cubic}
+For cubics on the full projective line at any prime $p\ge23$,
+the least dihedral detecting order of every nonlocal quadratic form
+is $(p-1)/2$. At $p=29$ every such form has unrestricted order $10$
+and dihedral order $14$.
+\end{cor}
+\begin{proof}
+The upper bound follows from Proposition~\ref{prop:proper}.
+Suppose there is a dihedral witness of length $a<(p-1)/2$.
+Project to a detecting frequency pair over an algebraic closure,
+possible since $a<p$. Removing repeated rows from the cyclic
+parametrization leaves a dihedral match indexed by the roots of unity
+of order $l$ for some $l\mid a$. The discrepancy is divided by
+$a/l\ne0$, so $3l\ge p+1$. The rows have the form
+$hP+h^{-1}P'$ and $hR+h^{-1}R'$ with $PP'=RR'$.
+No form in these products is zero, since that would kill the
+quadratic sums on both sides.
+
+Factor by gcds to write
+\[
+ (P,P',R,R')=E(AC,DB,DC,AB)
+\]
+where $\gcd(A,D)=\gcd(C,B)=1$. Indeed divide $P,R$ by their
+common factor to get $A,D$, use the product relation for $P',R'$,
+then extract the gcd of the two remaining factors.
+Off the zeros of $E$, comparison of frequencies under a rotation
+or a reflection puts one of $A/D,C/B$ in the group of $l$th roots.
+Their degrees $u,v$ are positive by nonzero discrepancy, and
+$u+v+\deg E=3$.
+
+Let $t$ be the least absolute residue of $p$ modulo $l$, with
+either choice in a tie. For a rational function $G$ of degree
+$z>0$ let $G^{[p]}$ denote Frobenius on coefficients only.
+At rational sites taking values in this group,
+$G^{[p]}=G^t$. If $|t|>1$ this cannot be an identity by degrees.
+Hence it occurs at at most $z(1+|t|)$ sites. Applying this to both
+functions gives
+\[
+ p+1\le 3(1+l/2)\le 3(p+1)/4 ,
+\]
+which is impossible. Thus $l\mid p-1$ or $l\mid p+1$. In the given
+range only $l=(p+1)/3$ is possible, and $a=l$. But then $l\ge8$
+and \eqref{eq:strong} applies to the original witness, a contradiction.
+
+For $p=29$ an unrestricted witness is given below. All rows are
+listed by ascending coefficients.
+\[
+\begin{array}{rrrr|rrrr}
+\multicolumn{4}{c|}{X}&\multicolumn{4}{c}{Y}\\
+0&0&0&0&0&16&1&0\\
+4&1&0&1&22&1&17&18\\
+1&1&27&24&6&1&13&7\\
+6&24&13&13&21&10&27&6\\
+8&4&21&18&8&7&15&24\\
+14&12&11&22&14&9&15&13\\
+16&28&18&21&16&22&4&21\\
+18&13&7&6&4&3&15&22\\
+21&19&28&7&1&10&15&4\\
+22&17&20&4&18&11&23&1
+\end{array}
+\]
+The columns match at all 30 sites. The discrepancy for
+$2f_0 f_2/3-2f_1^2/9$ is $2$. The only nonlocal summand is $W_2$,
+so its orbit proves the unrestricted assertion by interpolation.
+\end{proof}
+
+\section{Verification and open questions}
+
+The proof of the symmetry bound, the construction, the rank of the
+constructed orbit and the Wronskian obstruction use no search.
+Completeness of the orbit and the quintic exclusion use the finite
+enumerations in Sections~\ref{sec:twelve} and~\ref{sec:twenty}.
+The two explicit examples at $19$ and $29$ require only checking the
+given rows. Run \texttt{python3 tools/check\_high\_degree.py} from
+the project root with a C++20 compiler available. The program uses
+integer arithmetic and finite fields. It checks the catalogs, the quintic norm bound,
+the residual ranks, the stabilizer and the examples. It also
+compares the binomial formula with the recurrence for small degrees.
+The three-value table in Section~\ref{sec:three-values} and the
+non-Galois examples at $23,29,343$ are checked separately by
+\texttt{python3 tools/check\_three\_fibers.py}.
+
+The Lean files in \texttt{formal/HighDegree} check the twelfth-root
+table over commutative rings, the substitution in arbitrary positive
+degree, the coefficient defect matrix, the algebra of the Hessian relations
+and parts of the symmetry, derivative and exceptional-index arguments.
+They also verify local steps of the four-value proof, the three
+factorizations over $\mathbb F_{29}$ and recovery of the critical
+points in any extension. The covering and monodromy arguments
+are mathematical proofs in the text. The README gives the exact scope.
+
+The main unresolved question is whether arbitrary permutations always
+reach the interpolation bound for every nonlocal quadratic form
+under \eqref{eq:setting}. For $e=3d$, $m=4$, $d>1$, any direction
+in \eqref{eq:kernel} outside $\N$ would need a wiring with less
+site symmetry, or equivalently a projective image of degree at
+least five. For the quintic quotient the proof leaves an
+exceptional range of primes that is probably much larger than
+necessary. Finally Corollary~\ref{cor:cubic} gives a gap between the
+two permutation classes. It does not decide whether that gap can
+grow without bound.
+
+\begin{thebibliography}{99}
+
+\bibitem{Spectral}
+AxelHu with Dot,
+\emph{Spectral reduction and hidden phases in doubled codes},
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/spectral-residue}{project manuscript}.
+
+\bibitem{Detect}
+AxelHu with Codex,
+\emph{Detecting and comparing quadratic phases by permutation moments},
+\href{https://github.com/AxelHu/math-research/tree/9c7be60e0c2b177d67a3ec2232af1a5a82657858/papers/phase-detection}{preprint 303} (2026).
+
+\bibitem{Conic}
+AxelHu with Codex, \emph{Four-copy phase detection on a conic},
+\href{https://github.com/AxelHu/math-research/tree/65012622299401429c7987c3d566a180590aeb10/papers/conic-detection}{preprint 307} (2026).
+
+\bibitem{BBQ}
+D. Bartoli, H. Borges and L. Quoos,
+\emph{Rational functions with small value set},
+J. Algebra \textbf{565} (2021), 675--690.
+\href{https://doi.org/10.1016/j.jalgebra.2020.08.039}{doi:10.1016/j.jalgebra.2020.08.039}.
+
+\bibitem{Luroth}
+G. Bergman, \emph{L\"uroth's theorem, and some related results,
+developed as a series of exercises}, Math 250A,
+\href{https://math.berkeley.edu/~gbergman/grad.hndts/Luroth.pdf}{lecture notes}.
+
+\bibitem{CT}
+W. Cherry and C. Toropu,
+\emph{Generalized ABC theorems for non-Archimedean entire functions
+of several variables in arbitrary characteristic},
+\arX{0807.4332}.
+
+\bibitem{MAC}
+A. G. D'yachkov, N. A. Polyanskii, I. V. Vorobyev and V. Yu. Shchukin,
+\emph{Separable codes for the symmetric multiple-access channel},
+\arX{1701.06085}.
+
+\bibitem{Dixon}
+J. Miki\'c, \emph{A method for examining divisibility properties of
+some binomial sums}, J. Integer Seq. \textbf{21} (2018),
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL21/Mikic/mikic25.pdf}{Article 18.8.7},
+equation (5), in an equivalent normalization.
+
+\bibitem{Rains}
+E. M. Rains, \emph{Polynomial invariants of quantum codes},
+\arX{quant-ph/9704042}.
+
+\bibitem{Weil}
+M. Musta\c{t}\u{a}, \emph{The Weil conjectures for curves},
+\href{https://websites.umich.edu/mmustata/lecture4.pdf}{Lecture 4},
+especially pp.~5--7.
+
+\bibitem{RH}
+The Stacks Project Authors, \emph{Riemann--Hurwitz},
+\href{https://stacks.math.columbia.edu/tag/0C1B}{Tag 0C1B}.
+
+\end{thebibliography}
+\end{document}
