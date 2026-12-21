@@ -1,0 +1,1938 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,enumitem}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Information in slices at a moving resolution},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-8mm}Information in slices at a moving resolution}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#257}}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+We observe a point at dyadic level $i$ and its projection at a
+later level $n$. How much information about the point remains in
+the next $l$ digits? We characterize the deterministic schedules
+$l=l(n)$ for which a projection estimate holds almost surely in
+the direction and the point, in mean over the starting levels.
+For nondecreasing schedules the condition is
+$l(n)/\log\log n\to\infty$. Every fixed multiple can fail for
+Ahlfors regular probabilities, with both signs of the error
+present along the same subsequence at the critical dimension.
+The obstruction also occurs if
+one first fixes the window and then takes a pointwise upper limit
+in $n$. We prove the estimate in this latter order after integrating
+in the direction, or pointwise under a restriction on the family
+of tangent distributions. A simultaneous projection estimate has
+a sharp loss
+in the packing dimension of a family of laws of measures.
+For families whose mixtures dominate the tangent distributions,
+Hausdorff dimension suffices, with the same sharp coefficient.
+\end{abstract}
+
+\section{Observing the point and one of its projections}
+
+Let $k\ge1$, $d=k+1$ and $Y=(T,Z)\in\R^k\times\R$ have law $\nu$.
+Independently choose $e\in\R^k$ with law $\kappa$. Write
+\[
+    \pi_e(T,Z)=Z+e\cdot T,\qquad D_i=[Y]_i,\quad Q_j=[\pi_eY]_j.
+\]
+Here $[\,\cdot\,]_i$ is the half-open dyadic cell of side $2^{-i}$.
+In all conditional probabilities defining information, the direction
+is known. Write $I(A\mid B)=-\log\Prob(A\mid B)$ for the information
+of the realized cell, with the same convention for several observations.
+All logarithms are to base two unless indicated otherwise. We study
+\[
+             r_i^{n,l}=\frac1l I(D_{i+l}\mid D_i,Q_n),
+                \qquad 0\le i\le n-l,\quad 1\le l\le n .
+\]
+The observation $Q_n$ can convey information about the first few
+digits of $Y$ long after those digits have passed. We ask for bounds
+on the positive deviations of $r_i^{n,l}$ from a given value, averaged
+over $i$. The position of the positive part inside the average is
+important. The chain rule alone gives the sum of the informations.
+
+For a probability, $\dim$ means the infimum of the Hausdorff
+dimensions of its positive-mass Borel sets. Write $t=\dim\nu$,
+$0<s\le k$, $\dim\kappa\ge s$ and
+\[
+ \beta_\Delta=\min\{1,(t+s-k-\Delta)_+\},\qquad
+ c_\Delta=t-\beta_\Delta,\qquad
+ A_{n,l}(f)=\frac1n\sum_{i=0}^{n-l} f(r_i^{n,l}) .
+\]
+In particular $c_0\le k-s$ below the dividing line $t+s=k+1$,
+and $c_0=t-1$ on and above that line. Accordingly, set
+\begin{equation}\label{eq:loss}
+ f_0(x)=(x-c_0)_+\quad(t+s<k+1),\qquad
+ f_0(x)=|x-(t-1)|\quad(t+s\ge k+1).
+\end{equation}
+We assume that $\nu$ is tangent-regular in the sense of
+\cite[Definition~1.1]{Pyorala}. This means that at almost every
+centre every tangent distribution is concentrated on measures
+of dimension $t$.
+This includes Ahlfors regular probabilities. A precise scenery
+convention is given in \cref{sec:tangent}.
+
+\begin{theorem}\label{thm:schedule}
+Let $l(n)$ be deterministic integers in $[1,n]$ tending to infinity.
+For $j\ge0$ put
+\[
+             b_j=\min_{2^j\le n<2^{j+1}}l(n).
+\]
+If
+\begin{equation}\label{eq:criterion}
+               \sum_{j\ge0}2^{-c b_j}<\infty
+                         \qquad\text{for every }c>0,
+\end{equation}
+then for every pair of laws as above with $\nu$ tangent-regular,
+\[
+                A_{n,l(n)}(f_0)\longrightarrow0
+                           \quad\text{for }(\kappa\times\nu)
+                                 \text{-almost every }(e,Y).
+\]
+
+For fixed epoch minima $(b_j)$ satisfying \eqref{eq:criterion},
+one full-measure set works simultaneously for all choices of
+$l(n)\in[b_j,n]$ when $2^j\le n<2^{j+1}$.
+
+Conversely, suppose that \eqref{eq:criterion} fails. The following
+examples have both laws Ahlfors regular and $\dim\kappa=s$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each $k\ge1$ and $0<s<k$ there are examples on either
+strict side of $t+s=k+1$. Below the line even the positive
+deviations above $k-s$ fail to vanish. Above the line even the
+negative deviations below $k-s$ fail to vanish.
+\item For every $0<s\le k$ and every $1<t<k+1$ with $t+s\ge k+1$,
+both the positive and the negative deviations from $t-1$ fail
+to vanish in the same example, along the same subsequence.
+\end{enumerate}
+\end{theorem}
+
+The criterion concerns validity for all pairs of laws in the
+stated class. The converse gives examples in the indicated ranges
+of dimensions. The failure assertions are almost sure upper
+limits bounded away from zero. They persist after restricting
+the starting levels to
+$[\lfloor\delta n\rfloor,n-l)$ for any $0\le\delta<1$. The positive
+assertions also hold on any macroscopic subinterval using its
+length in the normalization. A further observation of the spatial
+cell at its left endpoint does not change the probabilities.
+
+For nondecreasing $l(n)$, \eqref{eq:criterion} is equivalent to
+$l(n)/\log\log n\to\infty$. Indeed the latter condition implies
+summability. If $b_j\le C\log j$ infinitely often, monotonicity
+bounds $b_i$ by the same quantity for $i\le j$, and one can take
+$cC<1$. For irregular schedules only the number of epochs with
+short windows matters. Sparse short windows are allowed.
+
+\subsection*{Two other orders of observation}
+
+If $l$ is fixed while $n$ varies, a single direction may repeatedly
+select very different observations. In \cref{thm:delay} a digit
+shift produces two contrasting half-periods, giving failure even
+after the outer limit $l\to\infty$. Averaging first in the
+direction restores convergence. In fact \cref{thm:average} gives
+\[
+     \lim_{l\to\infty}\limsup_n
+         \int A_{n,l}(f_0)(e,Y)\,d\kappa(e)=0
+                         \quad\text{for }\nu\text{-almost every }Y.
+\]
+Alternatively, \cref{cor:domination} gives a pointwise estimate
+using $c_\Delta$ when each tangent distribution at the point
+is dominated by a mixture from one family of Hausdorff dimension
+at most $\Delta$. A singleton family gives the estimate at $c_0$.
+The metric is the $1$-Wasserstein metric applied twice.
+\Cref{thm:sharpcomplexity} computes both the least Hausdorff
+dimension and the least packing dimension of a dominating family
+in an example.
+
+The projection estimates behind this distinction use one
+exceptional set of directions for a whole family of laws of
+measures. For general projections \cref{thm:complexity} uses packing
+dimension. For points where the projected local dimension exists,
+\cref{thm:hausdorfflaws} uses Hausdorff dimension. This includes
+the projections needed for tangent distributions. An example in
+\cref{sec:hausdorfflaws} shows why the distinction matters.
+
+Local entropy averages and the scenery approach to projections
+were developed in \cite{HS,Hochman}. The tangent-regularity
+assumption here is taken from \cite{Pyorala}. For a different
+criterion ensuring simultaneous conclusions for families of
+measures, see the relative dimension separability condition of
+\cite{BSS}. We study a conditional observation at two resolutions.
+The time restriction in \cref{thm:schedule} concerns a pointwise
+limit over those resolutions. It does not impose a restriction on
+a projection theorem at a single resolution.
+
+We first construct the delayed observations. We next prove the
+tangent criterion, including a spatial information estimate, and a
+projection theorem for families. These estimates are used in
+\cref{sec:schedule} to prove \cref{thm:schedule}. We end by
+computing all the tangent distributions in a variant of the
+construction.
+
+\section{A delay in the projected digits}\label{sec:delay}
+
+A small change of direction can move a block of horizontal digits
+to a later block of the scalar observation. We use two successive
+halves of a period to prescribe what that later observation reveals.
+The measure and the order of its stages are fixed before the
+direction is sampled.
+
+\begin{theorem}\label{thm:delay}
+Let $k=1$, let $a=p/q\in(0,1)$ be rational, and put
+$h=(2a-1)_+$. There is a compactly supported $(1+a)$-Ahlfors
+regular probability $\nu$ with the following property. For every
+$e\in[0,1]$ there is a sequence of endpoints $n\to\infty$, depending
+only on $e$, along which the following holds for $\nu$-almost every
+$Y$. Simultaneously for all fixed $l\ge1$, all $0\le\delta<1$, all
+$0<\alpha<1$ and $m=\lfloor\delta n\rfloor$,
+\begin{align}
+ \liminf\frac1{n-m}\sum_{i=m}^{n-l-1}(r_i^{n,l}-\alpha)_+
+       &\ge a-\tfrac12(h+\alpha),\label{eq:delayup}\\
+ \liminf\frac1{n-m}\sum_{i=m}^{n-l-1}(\alpha-r_i^{n,l})_+
+       &\ge \tfrac12(\alpha-h).\label{eq:delaydown}
+\end{align}
+Both estimates hold also for $l=o(L)$, where $L$ is the half-period
+at the selected endpoint.
+\end{theorem}
+
+For $a=1/2$ the bounds at $\alpha=1-s$ are $s/2$ and $(1-s)/2$.
+One measure thus gives examples below, at and above $t+s=2$,
+by choosing an $s$-Ahlfors regular direction law on $[0,1]$
+with $s=1/3,1/2,2/3$, respectively. The same subsequence works
+for almost every point in a given direction. In particular, integrating
+in $Y$ first and keeping the direction fixed still permits the
+obstruction.
+
+\subsection{The digit law}
+
+In a stage choose $c\in[-1,1]$ and a multiple $L$ of $q$. Repeat a
+period of length $2L$ consisting of halves A and B, each of length
+$L$. A final incomplete period may be stopped at any position.
+Use the following activation rule within each half.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Half & Horizontal digits $\xi_j$ & Vertical digits $\zeta_j$\\
+\midrule
+A & all & first $p$ of every $q$\\
+B & last $p$ of every $q$ & all\\
+\bottomrule
+\end{tabular}
+\end{center}
+All active digits are independent fair bits. Inactive digits are zero.
+Write $c_j=c$ on the stage and put
+\begin{equation}\label{eq:digitlaw}
+ T=\sum_{j\ge1}2^{-j}\xi_j,\qquad
+ Z=\sum_{j\ge1}2^{-j}(\zeta_j-c_j\xi_j),\qquad Y=(T,Z).
+\end{equation}
+For a stage ending after a partial period, take as many full periods
+as fit and use the activation rule above on any remaining complete
+groups of $q$ sites within that period. On the final fewer than $q$
+sites use one horizontal bit at each site and the number of extra
+vertical bits needed to bring the cumulative count of extra bits to
+$\lfloor aj\rfloor$ at the stage endpoint $j$. This last prescription
+works when prior stages have used the same convention. Indeed, if
+the stage begins after position $j_0$ and has length $bq+r$ with
+$0\le r<q$, the required count in the last $r$ sites is
+$\lfloor a(j_0+r)\rfloor-\lfloor aj_0\rfloor\in[0,r]$.
+The proof uses only complete adjacent halves within the stage.
+
+Thus the first $j$ positions contain $(1+a)j+O(q)$ active bits.
+Every prefix of length $j$ has probability comparable to
+$2^{-(1+a)j}$ and its image has diameter $O(2^{-j})$. Each $j$-cell
+meets only boundedly many prefix images. In fact $T$ gives the
+horizontal prefix integer up to at most two choices. Once it is
+specified, the shear in the prefix is known, and the absolute value
+of the vertical tail is at most $2\cdot2^{-j}$. Hence the vertical
+prefix integer has only boundedly many choices as well. With $t=1+a$
+this proves
+\begin{equation}\label{eq:digitcells}
+  \max_D\nu(D)\lesssim 2^{-tj},\qquad
+  \#\{D:\nu(D)>0\}\lesssim 2^{tj}
+\end{equation}
+at level $j$. Covering a ball by cells gives the upper regularity
+bound. A prefix through its centre at a fixed number of levels
+deeper gives the lower bound. Both constants are uniform over the
+choices of stages.
+
+\begin{lemma}\label{lem:readB}
+Suppose $e\in[0,1]$, $|e-c-2^{-L}|\le 2^{-3L}$, and positions
+$u+1,\ldots,u+2L$ form a complete B half followed by a complete
+A half of the same stage. For $n\ge u+2L$, each pair $(D_u,Q_n)$
+admits at most $C2^{hL}$ possible cells $D_{u+L}$. The constant
+is independent of $u,n,L,c,e$ and the rest of the stage schedule.
+\end{lemma}
+
+\begin{proof}
+Enumerate the boundedly many exact prefixes compatible with $D_u$.
+For each such choice let $S_u$ be its contribution to $\pi_eY$.
+Then
+\begin{equation}\label{eq:delayread}
+ 2^u(\pi_eY-S_u)=
+ \sum_{b=1}^L2^{-b}\zeta_{u+b}
+ +\sum_{b=1}^L2^{-L-b}(\xi_{u+b}+\zeta_{u+L+b})
+ +O(2^{-2L}).
+\end{equation}
+The error includes the coefficient error on B, the horizontal
+digits in the following A and the tail after both halves. The
+observed interval on the left has length at most $2^{-2L}$,
+so the main sum has only boundedly many possible values on
+$2^{-2L}\mathbb Z$. In the second sum the two activation sets
+overlap in exactly $hL$ places. Guess the horizontal bits at
+these places and subtract their exact contribution. Each of the
+remaining $2L$ places now holds at most one bit. The finite binary
+expansion of the remainder determines every bit of B. Each resulting
+prefix meets only boundedly many cells $D_{u+L}$.
+\end{proof}
+
+\subsection{Conditional information at the selected stages}
+
+For $0\le u\le v\le n$ write
+\[
+ J_{u,v}^n=I(D_v\mid D_u,Q_n)
+           =\sum_{j=u}^{v-1}I(D_{j+1}\mid D_j,Q_n).
+\]
+Fix $e$. We establish estimates valid almost surely for all
+sufficiently large $n$, with errors uniform in the starting level.
+By \eqref{eq:digitcells} the number of possible pairs $(D_b,Q_n)$
+is at most $C2^{tb+n-b}$, since the image of a $b$-cell has
+diameter $O(2^{-b})$. The probability of seeing a pair of mass
+less than $2^{-tb-(n-b)}(n+1)^{-4}$ is at most $C(n+1)^{-4}$.
+Summing over $b,n$ and using the upper bound on the mass of $D_v$
+gives, almost surely,
+\begin{equation}\label{eq:delaytotal}
+ J_{b,v}^n\ge t(v-b)-(n-b)-O(\log(n+1))
+                  \qquad(0\le b\le v\le n).
+\end{equation}
+
+Let $[m,n]$ be a range of levels within one stage satisfying the
+direction condition of \cref{lem:readB}. Select every complete
+B half in the range followed by an entire A half before or at $n$.
+If there are $M$ such halves, then $ML=(n-m)/2+O(L)$. For each,
+\[
+ \E(2^{J_{u,u+L}^n}\mid D_u,Q_n)\le C2^{hL},
+\]
+since the conditional mean of the reciprocal of the actual atom
+probability counts the positive atoms. All preceding terms for
+these disjoint halves are measurable with respect to the current
+$D_u,Q_n$. Iterating conditional expectation starting with the last
+half gives
+\[
+          \E 2^{\sum_{\mathrm B}J_{u,u+L}^n}
+                    \le (C2^{hL})^M .
+\]
+An excess of $4\log(n+1)$ over the logarithm of this bound has
+probability at most $(n+1)^{-4}$. A second summation over $m,n$
+yields, almost surely,
+\begin{equation}\label{eq:delaycost}
+ \sum_{\mathrm B}J_{u,u+L}^n
+       \le M(hL+\log C)+O(\log(n+1)).
+\end{equation}
+No independence after observing $Q_n$ is used.
+
+For $1\le l\le L$, let $\mathcal I$ consist of the starts
+$m\le i<n-l$ for which the window is inside a selected B half.
+Then
+\[
+  \#\mathcal I=(n-m)/2+O(L+l(n-m)/L).
+\]
+Since each single-step information is nonnegative and occurs at
+most $l$ times, the sum of $r_i^{n,l}$ on $\mathcal I$ is bounded
+by \eqref{eq:delaycost}. The sum over all starts is at least
+$J_{m+l,n-l}^n$ when $n-m\ge2l$, hence at least
+$a(n-m)-O(l+\log(n+1))$ by \eqref{eq:delaytotal}. The same lower
+bound with a larger constant holds for $n-m<2l$ by nonnegativity.
+Using only the complement of $\mathcal I$ for the upper excess and
+only $\mathcal I$ for the lower deficit, we obtain
+\begin{align}
+ \sum_{i=m}^{n-l-1}(r_i^{n,l}-\alpha)_+
+     &\ge (n-m)(a-(h+\alpha)/2)-E,\label{eq:finiteup}\\
+ \sum_{i=m}^{n-l-1}(\alpha-r_i^{n,l})_+
+     &\ge (n-m)(\alpha-h)/2-E,\label{eq:finitedown}\\
+ E&=C_q\big(L+l(n-m)/L+\log(n+1)\big).\notag
+\end{align}
+
+\begin{proof}[Proof of \cref{thm:delay}]
+For each successive positive multiple $L$ of $q$, take a finite
+$2^{-3L}$-net in $[0,1]$. Give each net point its own stage,
+subtracting $2^{-L}$ from the point to obtain $c$. Give each
+stage a length at least $L^2$ times one plus the total preceding
+length, rounded up to complete periods. For each $e$ take one
+matching stage for every $L$. At its last level $n$ the total
+preceding length is $o(n)$ and $L=o(n)$. Apply
+\eqref{eq:finiteup} and \eqref{eq:finitedown} starting at the
+larger of $\lfloor\delta n\rfloor$ and the initial level of
+this stage. All omitted summands are nonnegative. Dividing by
+$n-\lfloor\delta n\rfloor$ proves both assertions. The same
+construction works for any compact set of directions in $[0,1]$
+by taking nets in that set.
+\end{proof}
+
+\begin{remark}[The exceptional set depends on the schedule]
+\label{rem:scheduleorder}
+The almost sure conclusion of \cref{thm:schedule} is for each
+predetermined schedule. In general there is no single set of full
+measure on which it holds for every schedule satisfying
+\eqref{eq:criterion}. Indeed, use \cref{thm:delay} with $a=s=1/2$
+and a $1/2$-Ahlfors regular direction law on $[0,1]$. For each
+direction $e$ take the endpoint $n_L(e)$ of the first matching
+stage for each even $L$. Define $l_e(n_L(e))=\lfloor\sqrt L\rfloor$
+and put $l_e(n)=\lfloor\sqrt n\rfloor$ elsewhere. For each $e$ this
+is a sequence tending to infinity, and for every $c>0$ its sum in
+\eqref{eq:criterion} is at most
+\[
+        \sum_{j\ge0}2^{-c\lfloor 2^{j/2}\rfloor}
+             +\sum_{L\ {\rm even}}2^{-c\lfloor\sqrt L\rfloor}
+                   <\infty.
+\]
+Yet for this direction and almost every point both one-sided mean
+deviations from $1/2$ have lower limit at least $1/4$ along the
+matching endpoints, since $\sqrt L=o(L)$. The first matching stage
+is a Borel choice, so Fubini gives failure for almost every pair
+when the schedule is chosen in this way after seeing the direction.
+\end{remark}
+
+\begin{corollary}\label{cor:delaydimensions}
+For every $k\ge1$ and $0<s<k$ there are Ahlfors regular examples
+on either strict side of $t+s=k+1$ for which the corresponding
+one-sided estimate at $k-s$ fails.
+\end{corollary}
+
+\begin{proof}
+Write $b=\lfloor k-s\rfloor$, $u=k-b-1$ and $s_0=s-u\in(0,1]$.
+Use directions $e=(e_1,e',0_b)$, with $e_1$ drawn from an
+$s_0$-Ahlfors regular probability on $[0,1]$ and $e'$ uniform
+on $[0,1]^u$, independently. The first probability can be the
+equal-weight two-end Cantor law with contraction $2^{-1/s_0}$,
+or Lebesgue measure when $s_0=1$. Take $T=(T_1,0_u,X)$ with
+$(T_1,Z)$ as in \cref{thm:delay}. If $s$ is nonintegral, $X$ is
+independent uniform on $[0,1]^b$ and has dimension $d_0=b$.
+If $s$ is integral then $b\ge1$, and $X$ has $b-1$ uniform
+coordinates and one independent coordinate with fair bits at
+even positions and zeros elsewhere. Here $d_0=b-1/2$. An empty
+product is a point. All these products are Ahlfors regular.
+
+Now $\pi_eY=Z+e_1T_1$ and $t=1+a+d_0$. The full conditional
+information per digit equals the planar one plus $d_0+O(1/l)$
+in every window. Put $\alpha=k-s-d_0\in(0,1)$. For the first
+side choose rational $\alpha/2<a<\alpha$, so $t+s<k+1$ and
+\eqref{eq:delayup} has positive right-hand side. For the other
+side choose rational $\alpha<a<(1+\alpha)/2$, so $t+s>k+1$
+and the right-hand side of \eqref{eq:delaydown} is positive.
+\end{proof}
+
+\section{A criterion in terms of tangent distributions}\label{sec:tangent}
+
+We use the continuous-time sceneries of \cite[Section~2]{Pyorala},
+with closed balls for the maximum norm. Thus $\nu_{y,u}$ is obtained by restricting to the ball of radius
+$2^{-u}$ about $y$, centring at $y$, dilating by $2^u$ and normalizing.
+Write $\mathrm{TD}(\nu,y)$ for the weak limits of
+$N^{-1}\int_0^N\delta_{\nu_{y,u}}\,du$. By tangent regularity,
+for almost every $y$ each such limit gives full mass to measures
+of lower Hausdorff dimension $t$. In particular $\nu$ is
+exact-dimensional by \cite[Proposition~2.4]{Pyorala}. Throughout this
+section $\dim$ of a measure denotes its lower Hausdorff dimension.
+
+For a probability $\vartheta$ on directions and a bounded or
+nonnegative function of the observations, put
+\[
+ \mathcal A_{n,l}^{\vartheta} f(y)=
+       \frac1n\sum_{i=0}^{n-l}\int f(r_i^{n,l}(e,y))\,d\vartheta(e).
+\]
+We include the last possible window. Removing it only helps in
+upper bounds for nonnegative functions.
+
+\begin{theorem}\label{thm:tangent}
+Let $\nu$ be tangent-regular of dimension $t$. Fix $\vartheta$ and
+$0\le\beta\le\min(1,t)$. For $\nu$-almost every $y$ the following
+implication holds. Suppose that for every $P\in\mathrm{TD}(\nu,y)$,
+\begin{equation}\label{eq:tdcriterion}
+       \dim\pi_e\eta\ge\beta
+                 \quad\text{for }(\vartheta\times P)\text{-almost every }
+                      (e,\eta).
+\end{equation}
+Then
+\begin{equation}\label{eq:tdupper}
+ \lim_{l\to\infty}\limsup_{n\to\infty}
+    \mathcal A_{n,l}^{\vartheta}\big(x\mapsto(x-(t-\beta))_+\big)(y)=0 .
+\end{equation}
+When $\beta=1$ one can replace the integrand by $|x-(t-1)|$.
+Both conclusions also hold along every sequence $l_n\to\infty$,
+$l_n\le n$.
+\end{theorem}
+
+A point mass $\vartheta=\delta_e$ gives the fixed-direction
+criterion. Its exceptional set of points can depend on $e$.
+The probability-one estimates used in the proof below are all
+measurable in $(e,y)$ in this case. Consequently, for any fixed
+direction law one can work on a full product-measure set before
+testing \eqref{eq:tdcriterion} at each pair.
+
+\begin{theorem}\label{thm:average}
+Let $\dim\kappa\ge s>0$ and let $\nu$ be tangent-regular of dimension
+$t$. For $\nu$-almost every $y$, \eqref{eq:tdupper} holds with
+$\vartheta=\kappa$ and $\beta=\beta_0$. If $t+s\ge k+1$, the same
+holds with integrand $|x-(t-1)|$. The growing-window conclusions
+also hold.
+\end{theorem}
+
+\begin{proof}[Deduction from the criterion]
+For any one $P\in\mathrm{TD}(\nu,y)$ at a typical point, apply
+the simultaneous projection estimate of \cref{thm:complexity}
+to the singleton family $\{P\}$, with complexity zero. Its proof
+is independent of this section. Since $\dim\eta=t$ for $P$-almost
+every $\eta$, this gives \eqref{eq:tdcriterion}. The exceptional
+directions are allowed to depend on $P$ in this argument.
+\end{proof}
+
+\subsection{Comparison of cells with centred sceneries}
+
+We first prove \cref{thm:tangent} for bounded directions.
+Translate the dyadic grids in $\R^d$ and in $\R$ by independent
+uniform translations in the respective unit cubes, using the
+same translations at all levels. Write $\widetilde D_j,\widetilde Q_j$
+for the resulting cells, $A_j=(\widetilde D_j,\widetilde Q_j)$ and
+$\mathcal F_j=\sigma(A_j)$. The parameter $z$ consists of the
+direction and the two translations. Its law $\Lambda$ is the
+product of $\vartheta$ and the two uniform laws. At a fixed $z$,
+probabilities and conditional expectations are for $Y\sim\nu$.
+We also write $A_j(y)$ for the corresponding atom in $\R^d$.
+
+For $\nu$-almost every $y$,
+\begin{equation}\label{eq:cellaverage}
+ -\log\nu(D_j(y))=tj+o(j),\qquad
+ \int-\log\nu(A_j(y))\,d\Lambda(z)=tj+o(j).
+\end{equation}
+Indeed each atom is in a ball of radius $C2^{-j}$ about its point.
+The expectation in $y$ of the ratio of the ball mass to the atom
+mass is uniformly bounded. To see this, enlarge each spatial cell
+by a fixed number of neighbours and sum their masses. Each spatial
+cell has only boundedly many projection cells, by boundedness of
+the directions. These enlargements thus have bounded overlap.
+Integrate the ratio in $z$ and apply Markov's inequality and
+Borel--Cantelli with threshold $(j+1)^2$. Jensen's inequality
+bounds the integrated logarithm of the ratio by $O(\log(j+1))$.
+Exact dimensionality gives \eqref{eq:cellaverage}, with the same
+argument for the original spatial grid.
+
+Choose an integer $b$ so large that $A_j(y)$ is contained in
+$B(y,2^{b-j})$. For $0\le v\le1$ let $\eta_{j,v}=\nu_{y,j-b-v}$
+and let $\theta_{j,v,z}$ be the conditional law on $A_j(y)$
+with the same centring and dilation. The first finitely many
+negative times use the same definition of restriction to a ball.
+
+\begin{lemma}\label{lem:weightedscenery}
+For $\nu$-almost every $y$ the following holds for every sequence
+of nonnegative measurable weights satisfying
+\[
+       \sum_{j=0}^{n-1}\int w_j(z)\,d\Lambda(z)=1,\qquad
+       w_j(z)\le C_*/n
+\]
+with fixed $C_*$. Every weak limit $\mathcal R$ of
+\[
+ \sum_{j=0}^{n-1}\int w_j(z)\int_0^1
+       \delta_{(e,\theta_{j,v,z},\eta_{j,v})}\,dv\,d\Lambda(z)
+\]
+has $\theta\ll\eta$ almost surely. Its $(e,\eta)$ marginal is
+dominated by $C_*(\vartheta\times P)$ for some
+$P\in\mathrm{TD}(\nu,y)$.
+\end{lemma}
+
+\begin{proof}
+For the marginal take a further subsequence on which the unweighted
+scenery averages converge. Integrating $v$ joins the intervals of
+scenery time into a single interval with a fixed shift. Under the
+unweighted average $e$ is independent of $\eta_{j,v}$.
+
+Fix an integer $L>b+1$. Except on a set of indices of upper
+density at most $C2^{-L}$, the ball $B(y,2^{b+1-j})$ lies inside
+$A_{j-L}(y)$ for $j\ge L$. Indeed the only exclusions are proximity
+to the translated grid boundaries, in the spatial coordinates or
+at $\pi_e y$. For each fixed $e,y$ the frequency bound follows for
+almost every translation by the ergodic theorem for doubling modulo
+one in each coordinate. It holds simultaneously for every $L$,
+and the same upper bound holds after averaging the frequencies in
+$z$ by reverse Fatou. At the remaining indices,
+\[
+      \theta_{j,v,z}\le
+          \frac{\nu(A_{j-L}(y))}{\nu(A_j(y))}\,\eta_{j,v}.
+\]
+The sum of the logarithms of these ratios over all $L\le j<n$
+is at most $L(-\log\nu(A_n(y)))$ by telescoping. Thus by
+\eqref{eq:cellaverage} the limiting upper weight of the exceptions
+to $\theta_{j,v,z}\le M\eta_{j,v}$ is at most
+$C_*(C2^{-L}+Lt/\log M)$ for $M>1$. The relation
+$\theta\le M\eta$ is closed under weak convergence of pairs, so
+the same exception bound holds in the limit. Let $M\to\infty$
+and then $L\to\infty$.
+\end{proof}
+
+Under \eqref{eq:tdcriterion}, for each such limit,
+\begin{equation}\label{eq:weightedlower}
+       \dim\theta\ge t,\qquad \dim\pi_e\theta\ge\beta
+                         \quad\mathcal R\text{-almost surely}.
+\end{equation}
+Here lower Hausdorff dimension can only increase under absolute
+continuity with respect to the original probability.
+
+\subsection{Information in short windows}
+
+Take $B_j=A_j$ or $B_j=\widetilde Q_j$. Let $\gamma$ be $t$ or
+$\beta$, respectively, and let $\Pi$ be the identity or $\pi_e$.
+Write
+\[
+ V_i^l=I(B_{i+l}\mid A_i),\qquad
+ H_j^m=\E[V_j^m\mid\mathcal F_j].
+\]
+We claim that at almost every point satisfying
+\eqref{eq:tdcriterion},
+\begin{equation}\label{eq:shortlower}
+ \lim_{l\to\infty}\limsup_{n\to\infty}\frac1n
+       \sum_{i=0}^{n-l}\int(\gamma-V_i^l/l)_+\,d\Lambda=0 .
+\end{equation}
+
+First fix $m\le l$. At almost every point,
+\begin{equation}\label{eq:twowindows}
+ \limsup_{n\to\infty}\frac1n\sum_{i=0}^{n-l}\int
+   \left(\frac1{ml}\sum_{j=i}^{i+l-m}H_j^m-\frac{V_i^l}{l}\right)_+
+                 d\Lambda\le C_m/\sqrt l .
+\end{equation}
+For the proof, fix $z,i$ and group the starting levels $j$ by
+their residues modulo $m$. For one such group put
+$W_j=I(B_{j+m}\mid A_i,B_j)$. By the chain rule
+$V_i^l\ge\sum_j W_j$ on this group. Moreover
+\[
+           \E[2^{V_j^m-W_j}\mid\mathcal F_j]\le1 .
+\]
+The ratio inside is the coarser prediction divided by the actual
+conditional probability. Summing the former over the positive
+atoms of the latter gives at most one. Iterating over the group
+bounds the conditional expectation given $\mathcal F_i$ of
+$(\sum_j V_j^m-V_i^l)_+$ by $1/\log_e 2$. The terms
+$V_j^m-H_j^m$ are martingale differences along the group, with
+conditional second moments bounded in terms of the number of
+possible successors for fixed $m$. Hence
+\[
+   \E\left[\left|\sum_j(V_j^m-H_j^m)\right|
+                             \,\middle|\,\mathcal F_i\right]
+                         \le C_m\sqrt l .
+\]
+Averaging the groups and dividing by $l$ gives the required bound
+on the conditional expectation of the positive part in
+\eqref{eq:twowindows}. That positive part is bounded in terms
+of $m$ and is $\mathcal F_{i+l}$-measurable. Subtract its conditional
+expectation and apply the strong law for bounded martingale
+differences in each residue class of $i$ modulo $l$. Fubini and
+reverse Fatou for the bounded positive parts give
+\eqref{eq:twowindows} simultaneously for all $m,l$.
+
+If \eqref{eq:shortlower} fails, choose $l\to\infty$, $n/l\to\infty$
+and a fixed $\eps>0$ such that the sets
+\[
+ S(z)=\{0\le i\le n-l:V_i^l/l\le\gamma-\eps\}
+\]
+satisfy $\int\#S\,d\Lambda\ge\eps n$. For each $l$ we can choose
+$n$ sufficiently large that \eqref{eq:twowindows} holds at this $n$
+up to an error tending to zero for every fixed $m$. Set
+\[
+       w_j(z)=\frac{\#\{i\in S(z):i\le j<i+l\}}
+                         {l\int\#S\,d\Lambda}
+              \le 1/(\eps n).
+\]
+By \eqref{eq:twowindows}, for every fixed $m$,
+\begin{equation}\label{eq:badweight}
+       \limsup\sum_j\int w_j(z)H_j^m/m\,d\Lambda(z)
+                      \le\gamma-\eps .
+\end{equation}
+The last $m-1$ positions added in each window cost $O_m(1/l)$.
+Crucially, the weights in \eqref{eq:badweight} do not depend on $m$.
+
+Take a subsequence in \cref{lem:weightedscenery} with limit
+$\mathcal R$, using compactness of the closed bounded direction
+box and the spaces of probabilities on a compact ball. Let
+$\varphi$ be continuous, equal to one on a fixed sufficiently large
+ball, zero outside its double and valued in $[0,1]$. For each $m$
+the functional below is continuous in $e$ and $\theta$.
+\[
+ \Phi_m(e,\theta)=
+ \int-\log\max\left\{2^{-(d+1)m},
+         \int\varphi(2^m(\Pi x-\Pi x'))\,d\theta(x')\right\}
+                                                   d\theta(x).
+\]
+Points in the same $B_{j+m}$ atom, after the common centring and
+dilation, give kernel value one. Thus
+$H_j^m\ge\Phi_m(e,\theta_{j,v,z})$ for every $v$. Passing to the
+limit in \eqref{eq:badweight} yields
+$\int\Phi_m/m\,d\mathcal R\le\gamma-\eps$ for every $m$.
+By \eqref{eq:weightedlower} the lower local dimension of
+$\Pi\theta$ is at least $\gamma$ almost everywhere for
+$\mathcal R$-almost every triple. The support bound for the kernel
+and Fatou's lemma give $\liminf_m\Phi_m/m\ge\gamma$ on those
+triples. A second application of Fatou is a contradiction.
+This proves \eqref{eq:shortlower}.
+
+\subsection{Prediction on the original grids}
+
+Write $U_i^l=I(A_{i+l}\mid A_i)$, now reserving $V_i^l$ for the
+projection. By telescoping \eqref{eq:cellaverage}, the integrated
+average of $U_i^l/l$ tends to $t$ for each fixed $l$. Thus
+\eqref{eq:shortlower} for $U$ also controls the upper deviations
+from $t$. The chain rule gives
+\[
+   \widetilde J_i^l=I(\widetilde D_{i+l}\mid
+                    \widetilde D_i,\widetilde Q_{i+l})
+                    =U_i^l-V_i^l .
+\]
+Consequently the integrated average of
+$(\widetilde J_i^l/l-(t-\beta))_+$ tends to zero in the iterated
+limit.
+
+To pass to $Q_n$ and the original spatial grid, fix $z$ and let
+$p_i(D')=\Prob(D_{i+l}=D'\mid D_i,Q_n)$. Given these two observations,
+list all translated starting cells meeting $D_i$ and all translated
+projection cells at level $i+l$ meeting $Q_n$. For each such pair
+$(D,Q)$ use the table
+\[
+           \Prob(\widetilde D_{i+l}=E\mid
+                         \widetilde D_i=D,\widetilde Q_{i+l}=Q).
+\]
+For a null conditioning atom use the zero table. Copy each entry
+to every level $i+l$ original cell $D'$ meeting $E$. Sum all the
+tables and divide by $C=2^{2d+1}$. The resulting prediction
+$\widehat p_i$ has total mass at most one by the overlap counts.
+On the observed outcome it satisfies
+\[
+                 \widehat p_i(D_{i+l})\ge C^{-1}2^{-\widetilde J_i^l}.
+\]
+This construction uses only $D_i,Q_n$ for its input. In particular,
+the translated successor need not be known from the original one.
+
+Set $R_i=\widehat p_i(D_{i+l})/p_i(D_{i+l})$. Then
+\[
+ l r_i^{n,l}\le\widetilde J_i^l+\log C+(\log R_i)_+,\qquad
+ \E[2^{(\log R_i)_+}\mid D_i,Q_n]\le2 .
+\]
+For each residue class $\mathcal I$ modulo $l$, first use Jensen
+and then iterate the conditional estimate with the same $Q_n$.
+\[
+ \E_Y 2^{\int\sum_{i\in\mathcal I}(\log R_i)_+\,d\Lambda}
+ \le\int\E_Y 2^{\sum_{i\in\mathcal I}(\log R_i)_+}\,d\Lambda
+ \le 2^{\#\mathcal I}.
+\]
+Taking an excess of $3\log(n+1)$ in each class and applying
+Borel--Cantelli gives, for each fixed $l$,
+\[
+ \limsup_n\frac1n\sum_{i=0}^{n-l}
+                    \int(\log R_i)_+\,d\Lambda\le1
+                         \qquad\text{almost surely}.
+\]
+After division by $l$ this proves \eqref{eq:tdupper}.
+
+\begin{lemma}\label{lem:windows}
+For a tangent-regular $\nu$ of dimension $t$ and $\nu$-almost every
+$Y$,
+\[
+ \lim_{l\to\infty}\limsup_{n\to\infty}\frac1n
+       \sum_{i=0}^{n-l}\left|\frac{I(D_{i+l}\mid D_i)}l-t\right|=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the identity-output case of \eqref{eq:shortlower} with
+$A_j=\widetilde D_j$ alone. The proof omits the projection coordinate
+and uses just $\dim\theta\ge t$ in \eqref{eq:weightedlower}. Apply
+the preceding prediction argument without the projection tables
+to bound the upper deviations on the original grid. The average
+of $I(D_{i+l}\mid D_i)/l$ tends to $t$ for fixed $l$ by
+\eqref{eq:cellaverage} and telescoping. This gives the lower
+deviations as well.
+\end{proof}
+
+\subsection{Lower deviations at full projected dimension}
+
+For bounded directions the number of possible $Q_n$ given $D_l$
+is at most $C2^{n-l}$. Thus Jensen and counting give
+$\E_Y 2^{\int I(Q_n\mid D_l)\,d\vartheta}\le C2^{n-l}$.
+Almost surely the integrated information is at most
+$n-l+O(\log(n+1))$ for fixed $l$. Every single-step conditional
+information between levels $l$ and $n-l$ is counted $l$ times
+in the sum over windows. It follows that
+\begin{align*}
+ \sum_{i=0}^{n-l}\int r_i^{n,l}\,d\vartheta
+ &\ge \int I(D_{n-l}\mid D_l,Q_n)\,d\vartheta\\
+ &\ge -\log\nu(D_{n-l})+\log\nu(D_l)
+                       -\int I(Q_n\mid D_l)\,d\vartheta\\
+ &\ge (t-1)n-o_l(n).
+\end{align*}
+Together with the upper deviation estimate this controls the
+absolute deviation from $t-1$. Only the total information lower
+bound uses the full remaining depth at this step.
+
+\begin{proof}[Completion of the proof of \cref{thm:tangent}]
+For unbounded directions first restrict $\vartheta$ to increasing
+bounded boxes and normalize. For every normalized positive-mass
+complement, the conditional number of spatial successors is at
+most $2^{dl}$. Hence
+$\E[2^{(l r_i^{n,l}-dl)_+}\mid D_i,Q_n]\le2$ for each direction.
+The same Jensen and residue-class argument bounds the limiting
+upper average of $r_i^{n,l}$ under the normalized complement by
+$d+1/l$. Multiplying by the complement mass and increasing the
+boxes completes the iterated limits.
+
+For a longer window of length $L=ql+r$, $0\le r<l$, use $q$
+complete short windows. To estimate an upper deviation cover the
+remainder by one more short window ending at the longer endpoint.
+For a lower deviation simply discard the remainder. Nonnegativity
+of the single-step informations gives, for each
+$f(x)=(x-c)_+$ or $(c-x)_+$ with $c\ge0$,
+\[
+ \mathcal A_{n,L}^{\vartheta} f
+ \le \frac{(q+1)l}{L}\mathcal A_{n,l}^{\vartheta} f+\frac{cl}{L}.
+\]
+Indeed each fixed short-window offset contributes at most the
+sum over all short-window starts. First let $n$ and $L=L_n$ tend
+to infinity and then let $l$ tend to infinity. The same argument
+applies to \cref{lem:windows}. Restricting nonnegative errors to
+any interval of a fixed positive proportion of the levels costs
+only that proportion in the normalization. Conditioning also on
+its initial spatial cell changes nothing, since $D_i$ determines
+that cell.
+\end{proof}
+
+\section{Simultaneous projections of families of laws}\label{sec:complexity}
+
+On probabilities on a compact ball $K\subset\R^d$ use the
+$1$-Wasserstein metric $W_1$, the infimum of the mean distance over
+couplings. Use $W_1$ again on laws of these probabilities, with
+the first metric as its ground metric. The covering numbers below
+refer to a family of laws, even when the individual laws have large
+supports.
+
+\begin{theorem}\label{thm:complexity}
+Let $\dim\kappa\ge s>0$, and let
+$\mathcal G\subset\cP(\cP(K))$ have packing dimension at most
+$\Delta$ in the above metric. Fix $0\le t\le d$. For
+$\kappa$-almost every $e$, simultaneously for every $P\in\mathcal G$,
+for $P$-almost every $\eta$ we have
+\begin{equation}\label{eq:simproj}
+             \dim\eta\ge t\quad\Longrightarrow\quad
+             \dim\pi_e\eta\ge\beta_\Delta.
+\end{equation}
+If $t+s>k+1+\Delta$, the conclusion can be strengthened to
+$\pi_e\eta\ll\cL^1$.
+\end{theorem}
+
+The proof uses only the following covering consequence of packing
+dimension. For each $\Delta'>\Delta$ there is a countable cover
+by subfamilies each admitting at most $C r^{-\Delta'}$ balls
+of radius $r$ at all sufficiently small scales. Indeed, take
+a countable cover with finite packing premeasure of exponent
+$\Delta'$ on each piece. An $r$-separated subset gives a disjoint
+packing by balls of radius $r/3$, so its cardinality satisfies
+the required bound. The constants can depend on the piece.
+
+\subsection{Truncation stable under transport}
+
+The case $\beta_\Delta=0$ is immediate. Otherwise take $0<t'<t$
+and $0<s'<s$, to be chosen close to $t,s$. By the lower local
+dimension characterization of $\dim\kappa$, we can restrict
+$\kappa$ to countably many bounded sets covering almost every
+direction and assume on each restriction that
+$\kappa(B(e,r))\le C r^{s'}$. In this section all bounds involving
+directions are on one such set.
+
+Put $\varphi(x)=(1+|x|^2)^{-d-2}$. Fix an integer $M\ge1$ and set
+\[
+     a_j=M2^{-jt'},\qquad
+     F_{\eta,j}(x)=\int\varphi(2^j(x-z))\,d\eta(z).
+\]
+Take a smooth nonincreasing function $\chi$ with values in $[0,1]$,
+equal to one on $[0,1]$ and zero on $[2,\infty)$. Define
+\[
+ w_{\eta,j}(x)=\chi(F_{\eta,j}(x)/a_j),\qquad
+ \rho_m(\eta)=\left(\prod_{j=1}^m w_{\eta,j}\right)\eta,\qquad
+ \rho_0(\eta)=\eta .
+\]
+For fixed $M$ these subprobabilities decrease to $\rho_\infty$.
+If $\dim\eta\ge t$, then $\rho_\infty\uparrow\eta$ as $M\to\infty$.
+Indeed at almost every $x$ the local ball bound of exponent $t'$
+and summation on dyadic annuli give
+$\sup_j 2^{jt'}F_{\eta,j}(x)<\infty$.
+
+For every $\eta$, including those with no dimension bound,
+$\rho_{m-1}$ gives any ball of radius $C2^{-m}$ mass at most
+$C'M2^{-mt'}$. A ball of positive mass contains a point at which
+$F_{\eta,m-1}\le 2a_{m-1}$, and the kernel has a positive lower
+bound on bounded sets. For $m=1$ use total mass.
+
+\begin{lemma}\label{lem:softtransport}
+For a fixed Schwartz function $H$ on $\R$ write
+$H_m(x)=2^m H(2^m x)$. Uniformly for $\eta,\eta'\in\cP(K)$,
+\begin{equation}\label{eq:softtransport}
+ \|H_m*\pi_e\rho_{m-1}(\eta)-H_m*\pi_e\rho_{m-1}(\eta')\|_1
+          \le C_H 2^m W_1(\eta,\eta').
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a coupling $(x,x')$ and interpolate along
+$x_\tau=(1-\tau)x+\tau x'$ with velocity $v=x'-x$ and law
+$\mu_\tau$. Write $(z_\tau,v_z)$ for an independent copy. Set
+$F=F_{\mu_\tau,j}$. Since $|\nabla\varphi|\le C\varphi$,
+\[
+ \left|\frac{d}{d\tau}F_{\mu_\tau,j}(x_\tau)\right|
+ \le C2^j\big(
+       |v|F(x_\tau)+
+       \E_z[|v_z|\varphi(2^j(x_\tau-z_\tau))]\big).
+\]
+Differentiating the cutoff introduces a factor at most $C/a_j$
+supported where $F(x_\tau)\le2a_j$. For any fixed $z$ we have
+\[
+       \int_{\{F\le2a_j\}}\varphi(2^j(x-z))\,d\mu_\tau(x)
+                                      \le C a_j.
+\]
+In fact every cube of side $2^{-j}$ meeting this set has total
+$\mu_\tau$-mass at most $C a_j$, and the supremum bounds on the
+kernel over these cubes are summable with a uniform sum.
+Integrating first in $x_\tau$ for the term containing $|v_z|$
+therefore gives
+\[
+     \E\left|\frac{d}{d\tau}w_{\mu_\tau,j}(x_\tau)\right|
+                         \le C2^j\E|v|.
+\]
+All the other factors in the product are bounded by one.
+Summing in $j<m$ costs $O(2^m)\E|v|$. Differentiating the translated
+convolution kernel costs at most $\|\pi_e\|\,\|H_m'\|_1\E|v|$,
+with $\|H_m'\|_1=2^m\|H'\|_1$. At fixed $m$ these differentiations
+are justified by smoothness and compactness of the input support.
+Integrate in $\tau$ and take the infimum over couplings.
+\end{proof}
+
+\subsection{One covering estimate for all frequencies}
+
+Let $\psi$ be a real even Schwartz function whose Fourier transform
+is one on $[-1,1]$ and zero outside $[-2,2]$. We use
+\[
+       g_m(\eta,e)=(\psi_m-\psi_{m-1})*\pi_e\rho_{m-1}(\eta),
+                   \qquad m\ge1.
+\]
+We first check
+\begin{equation}\label{eq:dirshell}
+       \int\|g_m(\eta,e)\|_2^2\,d\kappa(e)
+                       \lesssim M\,2^{m(d-t'-s')}.
+\end{equation}
+Write $R=2^m$, $\rho=\rho_{m-1}(\eta)$. The ball estimate for
+$\rho$ and a Gaussian majorant give, for fixed $A$,
+\[
+ \int_{|\zeta|\le AR}|\widehat\rho(\zeta)|^2\,d\zeta
+ \lesssim_A R^d\iint e^{-c_A R^2|x-y|^2}\,d\rho(x)d\rho(y)
+ \lesssim_A M R^{d-t'}.
+\]
+For the second inequality one can cover successive annuli by
+balls of radius $1/R$. On $R/2\le|\xi|\le2R$ the image of
+$d\xi\,d\kappa(e)$ under $(\xi,e)\mapsto(\xi e,\xi)$ gives any
+unit ball mass $O(R^{-s'})$, since the last coordinate confines
+$\xi$ to a bounded interval and the first $k$ coordinates confine
+$e$ to a ball of radius $O(1/R)$ at fixed $\xi$. Multiplying
+$\rho$ by a smooth compactly supported function equal to one
+on $K$ and applying Cauchy--Schwarz in the resulting convolution
+gives $|\widehat\rho|^2\le C|\widehat\rho|^2*\Psi$ with a
+nonnegative rapidly decaying $\Psi$. The image measure convolved
+with $\Psi$ has density $O(R^{-s'})$ by the unit ball bound.
+Outside a sufficiently large ball of radius $AR$ its total mass
+is $O_N(R^{-N})$ for every $N$, by boundedness of the directions.
+Plancherel and $\widehat{\pi_e\rho}(\xi)=\widehat\rho(\xi e,\xi)$
+now give \eqref{eq:dirshell}.
+
+Fix $0<\gamma<t+s-k-\Delta$, $\gamma\ne1$. Choose $t',s'$
+sufficiently close to $t,s$, and $\Delta'>\Delta$, $b>1$, so that
+\begin{equation}\label{eq:budgetnet}
+                    b\Delta'<t'+s'-k-\gamma .
+\end{equation}
+Put $L_m=2^{(1-\gamma)m}$ and
+\[
+       E_m(P,e)=\int\!\int (|g_m(\eta,e)(x)|-L_m)_+\,dx\,dP(\eta).
+\]
+By \cref{lem:softtransport}, applied with the fixed kernel
+$H(x)=\psi(x)-\psi(x/2)/2$, the dependence of $E_m$ on the
+outer law $P$ is $C2^m$-Lipschitz. By \eqref{eq:dirshell} and
+$(u-L)_+\le u^2/L$ for $u\ge0$,
+\[
+        \int E_m(P,e)\,d\kappa(e)
+                  \lesssim M\,2^{-m(t'+s'-k-\gamma)}.
+\]
+In one of the covering subfamilies choose a $2^{-bm}$-net
+with at most $C2^{b\Delta'm}$ centres $P_{m,i}$. For every member,
+\[
+          E_m(P,e)\le C2^{-(b-1)m}+\sum_i E_m(P_{m,i},e).
+\]
+By \eqref{eq:budgetnet} the right sides have a sum integrable
+in $e$. Taking all the subfamilies gives a common full measure
+set of directions on which $\sum_m E_m(P,e)<\infty$ for every
+$P\in\mathcal G$. Thus for each such $P$, for $P$-almost every
+$\eta$,
+\begin{equation}\label{eq:overflow}
+                 \sum_m\|(|g_m|-L_m)_+\|_1<\infty .
+\end{equation}
+No dimensional hypothesis was needed for the centres of the nets.
+
+\subsection{Recovering interval bounds}
+
+Fix $\eta,e,M$ for which \eqref{eq:overflow} holds. Decompose
+$g_m=u_m+v_m$ by clipping $g_m$ to $[-L_m,L_m]$ to get $v_m$.
+Then $\sum_m\|u_m\|_1<\infty$. Clipping may change the frequency
+support. Take a real even Schwartz function $B$ whose Fourier
+transform is one on $1/2\le|\xi|\le2$ and vanishes near zero and
+outside a bounded set. The original frequency support gives exactly
+\[
+       g_m=B_m*u_m+B_m*v_m,\qquad
+       \sum_m\|B_m*u_m\|_1<\infty .
+\]
+In addition the identity
+\[
+ \psi_m*\pi_e\rho_m-\psi_{m-1}*\pi_e\rho_{m-1}
+        =g_m+\psi_m*\pi_e(\rho_m-\rho_{m-1})
+\]
+has a last term absolutely summable in $L^1$ since $\rho_m$
+decreases. The left side telescopes and
+$\psi_m*\pi_e\rho_m\to\pi_e\rho_\infty$ in distributions.
+Consequently for some $h\in L^1$,
+\begin{equation}\label{eq:primitive}
+       \pi_e\rho_\infty=h\,dx+\sum_{m\ge1}B_m*v_m
+                         \quad\text{in distributions}.
+\end{equation}
+
+For $\gamma>1$ the series converges uniformly since $\sum L_m$
+is finite, giving absolute continuity. For $0<\gamma<1$ let
+$K_B(x)=\int_{-\infty}^x B(z)\,dz$. This is a Schwartz function
+because $B$ has mean zero. A primitive
+$F_m=K_B(2^m\,\cdot)*v_m$ of $B_m*v_m$ satisfies
+\[
+         \|F_m\|_\infty\le C2^{-\gamma m},\qquad
+         \|F_m'\|_\infty\le C2^{(1-\gamma)m}.
+\]
+Splitting the sum where $2^{-m}$ crosses the distance between
+two points shows that $F=\sum_m F_m$ is $\gamma$-H\"older.
+By \eqref{eq:primitive}, $F'$ is a finite signed measure.
+Continuity of $F$ excludes atoms, and the mass of an interval
+under $F'$ is its endpoint increment. Hence
+\[
+          \pi_e\rho_\infty(I)\le \int_I |h(x)|\,dx+C|I|^\gamma
+\]
+for every bounded interval $I$. Cover a Hausdorff $\gamma$-null
+set by open intervals with arbitrarily small sum of the $\gamma$
+powers of their lengths. Merging overlapping intervals does not
+increase this sum, and the total length tends to zero. The last
+display therefore gives zero mass to the set.
+
+\begin{proof}[Completion of the proof of \cref{thm:complexity}]
+Take countable intersections over the direction restrictions,
+the integers $M$ and a sequence of $\gamma<1$ increasing to
+$\beta_\Delta$. For each $\eta$ with $\dim\eta\ge t$ that satisfies
+the resulting estimates, passage to the increasing limit in $M$
+gives \eqref{eq:simproj}. If $t+s>k+1+\Delta$ take in addition
+one $1<\gamma<t+s-k-\Delta$ for absolute continuity.
+\end{proof}
+
+\subsection{Hausdorff dimension for projections with local dimensions}
+\label{sec:hausdorfflaws}
+
+For tangent distributions we can replace packing dimension by
+Hausdorff dimension. The difference lies in whether small projected
+dimension forces an obstruction at all sufficiently fine scales.
+
+\begin{theorem}\label{thm:hausdorfflaws}
+In \cref{thm:complexity} assume only
+$\dim_{\rm H}\mathcal G\le\Delta$ in place of the packing dimension
+bound. For $\kappa$-almost every $e$, simultaneously for every
+$P\in\mathcal G$, for $P$-almost every $\eta$ with $\dim\eta\ge t$,
+the measure $\pi_e\eta$ gives zero mass to points at which its
+local dimension exists and is less than $\beta_\Delta$.
+In particular \eqref{eq:simproj} holds for those $\eta$ whose
+projection is exact-dimensional.
+\end{theorem}
+
+\begin{proof}
+Suppose $\beta_\Delta>0$ and fix $0<\gamma<\beta_\Delta$.
+Use the restrictions of $\kappa$, cutoffs $\rho_j$ and kernel
+$\psi$ from the proof of \cref{thm:complexity}. Choose $t'<t$,
+$s'<s$, $0<\theta<1$, $b>1$ and $\Delta'>\Delta$ sufficiently
+close to their respective endpoints that, with $a=d-t'-s'$,
+\begin{equation}\label{eq:hausbudget}
+                  1-\gamma-\max(a,\theta a)>b\Delta'.
+\end{equation}
+Indeed the limiting left side is $t+s-k-\gamma>\Delta$.
+
+Take a nonnegative Schwartz function $\varphi$ on the line, positive
+near zero, with Fourier transform supported in $[-2,2]$. One may
+square a real Schwartz function with Fourier support in $[-1,1]$
+which does not vanish at zero. Put $j=\lfloor\theta m\rfloor$ and
+\[
+ d_m=\varphi_m*\pi_e\rho_{m-1}(\eta),\qquad
+ h_m=d_m-\psi_j*d_m,\qquad L_m=2^{(1-\gamma)m}.
+\]
+This leaves a positive fine-scale kernel in $d_m$ while the Fourier
+support of $h_m$ is contained in $2^j\le|\xi|\le 2^{m+1}$.
+Set
+\[
+ J_m(\eta,e)=\int (|h_m(x)|-L_m)_+\,dx,\qquad
+ J_m(P,e)=\int J_m(\eta,e)\,dP(\eta).
+\]
+By \cref{lem:softtransport} and $\|\psi_j\|_1=\|\psi\|_1$,
+the second quantity is $C2^m$-Lipschitz in $P$, since taking
+the absolute value and then the positive part costs at most the
+$L^1$ distance. For every
+$v\le m$, $v\ge1$, we have $\rho_{m-1}\le\rho_{v-1}$, so the
+proof of \eqref{eq:dirshell} applies to this same fine truncation
+on all the frequency shells $|\xi|\asymp 2^v$. Hence for large $m$,
+\[
+ \int J_m(P,e)\,d\kappa(e)
+       \lesssim M 2^{-(1-\gamma)m}\sum_{v=j}^m2^{av}
+       \lesssim M(m+1)2^{-m(1-\gamma-\max(a,\theta a))}.
+\]
+
+For each $n$ cover $\mathcal G$ by countably many balls with
+centres $P_i$, radii $0<r_i\le 2^{-bn}$ and
+$\sum_i r_i^{\Delta'}\le2^{-n}$. Write
+$m_i=\lfloor b^{-1}\log(1/r_i)\rfloor$. By \eqref{eq:hausbudget},
+the expectation in $e$ of $\sum_i J_{m_i}(P_i,e)$ is at most
+$C M2^{-n}$. Thus for almost every $e$ this sum tends to zero.
+A member $P$ of the $i$th ball satisfies
+\[
+ J_{m_i}(P,e)\le J_{m_i}(P_i,e)+C2^{m_i}r_i
+                   \le J_{m_i}(P_i,e)+C2^{-(b-1)n}.
+\]
+Only the error of a single covering ball is paid for any $P$.
+It follows that $\liminf_m J_m(P,e)=0$ simultaneously for
+every $P\in\mathcal G$. By Fatou, for each such $P$,
+$\liminf_m J_m(\eta,e)=0$ for $P$-almost every $\eta$.
+
+We show why this lower limit suffices. Write $\sigma=\pi_e\eta$,
+$\sigma_*=\pi_e\rho_\infty(\eta)$. Choose $c>0$ with $\varphi$
+bounded below by a positive constant on $[-2c,2c]$. At
+$\sigma_*$-almost every $y$ where $\sigma$ has local dimension
+$q<\gamma$, $\sigma_*$ has the same local dimension by
+differentiation, since $\sigma_*\le\sigma$. At these points,
+uniformly for $|x-y|\le c2^{-m}$,
+\begin{align*}
+ d_m(x)&\gtrsim 2^m\sigma_*([y-c2^{-m},y+c2^{-m}])
+                         =2^{(1-q+o(1))m},\\
+ |\psi_j*d_m(x)|&\le 2^{(1-q+o(1))j}.
+\end{align*}
+For the second estimate use $\pi_e\rho_{m-1}\le\sigma$ and
+\[
+ |(\psi_j*\varphi_m)(z)|\le C_N 2^j(1+2^j|z|)^{-N}
+\]
+uniformly for $m\ge j$, by integrating the Schwartz bound on $\psi_j$
+against $\varphi_m$. Summing annuli at $y$ with any ball exponent
+less than $q$ gives the assertion, using total mass when $q=0$.
+Since $\theta<1$ and $q<\gamma<1$, both this coarse term and
+$L_m$ are $o(d_m(x))$ on the indicated interval.
+
+Consequently the set $A_m=\{x:(|h_m(x)|-L_m)_+\ge d_m(x)/2\}$
+eventually contains that interval for each such $y$. We have
+\[
+     J_m(\eta,e)\ge \tfrac12\int\!\int_{A_m}
+                       \varphi_m(x-y)\,dx\,d\sigma_*(y).
+\]
+Fatou now bounds $\liminf_m J_m(\eta,e)$ below by
+$\tfrac12\int_{-c}^c\varphi$ times the $\sigma_*$-mass of the
+set of these $y$. That mass must vanish. Take countable intersections
+over the integers $M$, the direction restrictions and a sequence
+$\gamma\uparrow\beta_\Delta$. For $\dim\eta\ge t$ use
+$\rho_\infty(\eta)\uparrow\eta$ as $M\to\infty$ to finish.
+The event about local dimensions is Borel by computing the limits
+on dyadic radii and integrating their indicators.
+\end{proof}
+
+\begin{example}[Why the local dimension hypothesis matters]
+\label{ex:irregularprojection}
+Fix $0<s<1$ and let $C\subset[1/2,1]$ be a two-end Cantor
+set of ratio $2^{-1/s}$, with equal-weight direction law
+$\kappa$. There is a family of Dirac laws of $3/2$-Ahlfors
+regular probabilities whose Hausdorff dimension is zero and
+whose packing dimension is $s$, such that for every $c\in C$
+one member has projection of lower Hausdorff dimension $1/2$
+in direction $c$.
+
+Choose integers $a_j<b_j<a_{j+1}$ tending to infinity with
+$a_j/b_j\to0$ and $b_j/a_{j+1}\to0$. For $c\in C$, let $c_j$
+be the left endpoint of its Cantor interval at generation
+$\lceil sb_j\rceil$. Then $|c_j-c|\le 2^{-b_j}$, and
+$c\mapsto c_j$ is uniformly Lipschitz by the gap between the
+two basic intervals, applied at the first differing digit.
+Use \eqref{eq:digitlaw} with horizontal bits active everywhere
+and vertical bits active at odd positions. The shear at position
+$i$ is $c_j$ if $a_j<i\le b_j$, and zero in the gaps.
+Call the resulting measure $\eta_c$. The prefix count in
+\eqref{eq:digitcells} gives the asserted uniform regularity.
+
+Coupling by the same bits shows that $c\mapsto\delta_{\eta_c}$
+is Lipschitz, giving the packing upper bound. For all parameters
+sharing a Cantor interval at generation $\lceil sb_j\rceil$
+the shears agree through position $a_{j+1}$. Thus the family has
+a cover by $2^{\lceil sb_j\rceil}$ sets of diameter
+$O(2^{-a_{j+1}})$, giving Hausdorff dimension zero.
+
+In $\pi_c\eta_c$, the horizontal digits of the block
+$(a_j,b_j]$ contribute at most $2^{-b_j}$ in absolute value.
+Counting both coordinates before the block and only the vertical
+digits in the block covers the projected support at level $b_j$
+by $O(2^{b_j/2+a_j})$ cells. This gives lower Hausdorff
+dimension at most $1/2$. The independent vertical coordinate
+before shearing has a uniform $1/2$ ball exponent, giving the
+reverse bound. On the gap $(b_j,a_{j+1}]$ the horizontal
+coefficient is $c\ge1/2$. Holding all other bits fixed gives
+mass $O(2^{-a_{j+1}+b_j})$ in every interval of length
+$2^{-a_{j+1}}$, by the uniform horizontal bits. Thus the upper
+local dimension is at least one almost everywhere, as required
+for consistency with \cref{thm:hausdorfflaws}.
+Finally, a packing dimension smaller than $s$ would contradict
+\cref{thm:complexity}, since then $\beta_\Delta>1/2$ for some
+admissible $\Delta<s$. This proves the packing lower bound.
+\end{example}
+
+\begin{corollary}\label{cor:domination}
+Suppose $\dim\kappa\ge s$ and $\nu$ is tangent-regular of
+dimension $t$. Suppose that for almost every $y$ there is a
+family $\mathcal G_y$ of laws, of Hausdorff dimension at most
+$\Delta$ in the iterated $W_1$ metric, such that each
+$P\in\mathrm{TD}(\nu,y)$ is absolutely continuous with respect to
+some probability mixture of members of $\mathcal G_y$.
+Here a mixture is the barycentre of a random member of
+$\mathcal G_y$, whose law may depend on $P$. For
+$\kappa\times\nu$-almost every $(e,y)$ the fixed-direction
+conclusion of \cref{thm:tangent} holds with $\beta=\beta_\Delta$.
+In particular, when $t+s\ge k+1+\Delta$ there is convergence in
+mean absolute deviation from $t-1$ along the windows. If all the
+tangent distributions at $y$ are absolutely continuous with respect
+to one probability depending on $y$, one may take $\Delta=0$.
+\end{corollary}
+
+\begin{proof}
+Fix a typical $y$ for which the fixed-direction estimates in the
+proof of \cref{thm:tangent} hold for almost every direction, using
+Fubini. We may require that every tangent distribution at $y$
+is a fractal distribution, by \cite[Theorem~2.6(1)]{Pyorala}.
+Apply \cref{thm:hausdorfflaws} to $\mathcal G_y$. For almost every
+direction the set of $\eta$ with $\dim\eta\ge t$ for which
+$\pi_e\eta$ gives positive mass to points with local dimension
+existing and less than $\beta_\Delta$ is null for all members
+of $\mathcal G_y$. Hence it is null for their mixtures and for
+all tangent distributions at $y$.
+
+Fix such a direction $e$ and any $P\in\mathrm{TD}(\nu,y)$.
+By \cite[Theorem~1.22]{Hochman}, $\pi_e\eta$ is exact-dimensional
+for $P$-almost every $\eta$. Indeed $\pi_e$ differs from the
+orthogonal projection onto the line through $(e,1)$ only by the
+identification of this line with $\R$ and a nonzero scaling. Here $e$ is fixed before taking
+the exceptional set of measures, and no exact-dimensionality
+assumption on projections of the dominating family is needed.
+Tangent regularity supplies $\dim\eta=t$ for $P$-almost every
+$\eta$. This gives \eqref{eq:tdcriterion} for the point mass at
+$e$. The final window event is measurable in $(e,y)$, so the
+argument on sections needs no measurable selection of the families.
+A single dominating probability gives a singleton family.
+\end{proof}
+
+\section{How fast must the window grow?}\label{sec:schedule}
+
+We first prove the positive implication of \cref{thm:schedule}.
+In fact we use only the spatial conclusion of \cref{lem:windows}
+and exact dimensionality. Write
+\[
+       U_{i,v}=I(D_{i+v}\mid D_i),\qquad \beta=\beta_0 .
+\]
+By the longer-window argument at the end of \cref{sec:tangent},
+for almost every sample, along every sequence $l\to\infty$,
+$l\le n$,
+\begin{equation}\label{eq:spatiallong}
+         \frac1n\sum_{i=0}^{n-l}|U_{i,l}/l-t|\longrightarrow0.
+\end{equation}
+
+\subsection{The projection test on a single parent}
+
+Suppose first that $\beta>0$. Fix
+$0<\eps<\min(s,t,\beta)/20$. As in \cref{sec:complexity},
+restrict $\kappa$ to a bounded box and to a subset where it has
+a uniform ball bound with exponent $s-\eps$. Normalize this
+restriction. Countably many such choices cover almost every
+direction.
+
+At a given starting level $i$ call a sample good for length $l$ if
+\begin{equation}\label{eq:frostevent}
+          U_{i,v}\ge(t-\eps)v-\eps l
+                         \quad\text{for all }1\le v\le l .
+\end{equation}
+This event uses only the spatial cells. Conditional on $D_i$,
+rescale the parent to the unit cube and write $\eta$ for the
+resulting probability. Write $\rho$ for its restriction to the
+good samples, keeping its mass. Each cell at level $v\le l$ has
+$\rho$-mass at most $2^{\eps l-(t-\eps)v}$. The same bound up to a
+constant holds on balls of radius $2^{-v}$. For the projected grid
+of length $2^{-l}$ in the rescaled coordinates, whose offset may
+depend on the parent and the direction, we get
+\begin{align}
+ \int\sum_P(\pi_e\rho)(P)^2\,d\kappa(e)
+ &\lesssim 2^{-l+\eps l}
+        \sum_{v=0}^l 2^{(d-t-s+2\eps)v} \notag\\
+ &\lesssim (l+1)2^{-(\beta-3\eps)l}.                  \label{eq:parentproj}
+\end{align}
+Indeed, majorize coincidence by a nonnegative Schwartz function
+of $2^l\pi_e(y-y')$ with compactly supported Fourier transform.
+One can take a constant times the square of a real function with
+smooth compactly supported Fourier transform, dilated so the square
+is bounded below on $[-1,1]$. Fourier inversion gives the integral
+of $|\widehat\rho(\xi e,\xi)|^2$ up to $C2^l$ times $O(2^{-l})$.
+Apply the calculation of \eqref{eq:dirshell} on each shell
+$|\xi|\asymp 2^v$, replacing $M$ there by $2^{\eps l}$. At the
+largest scale use a fixed multiple of $2^l$ and the ball estimate
+at $v=l$. The part $|\xi|\le1$ is bounded directly.
+
+Thus, except on an event of probability $O_\eps(2^{-\eps l})$
+under the product law,
+\begin{equation}\label{eq:projinfo}
+ \text{\eqref{eq:frostevent} holds}\quad\Longrightarrow\quad
+                   I(Q_{i+l}\mid D_i)\ge(\beta-6\eps)l .
+\end{equation}
+In fact the mass of samples with $\rho$-projection cell mass
+greater than $2^{-(\beta-5\eps)l}$ is bounded by multiplying
+\eqref{eq:parentproj} by $2^{(\beta-5\eps)l}$. On good samples,
+the probability that the full projection mass exceeds the
+restricted one by a factor $2^{\eps l}$ is at most $2^{-\eps l}$,
+by summing over cells. All bounds are uniform on the parents.
+
+\subsection{All final resolutions at once}
+
+For each $i,l$ put
+\[
+ L_{i,l}= I(Q_{i+l}\mid D_{i+l}),\qquad
+ B_{i,l}=\sup_{n\ge i+l}
+   \left(I(D_{i+l}\mid D_i,Q_n)-I(D_{i+l}\mid D_i,Q_{i+l})\right).
+\]
+For every $u\ge0$,
+\begin{equation}\label{eq:postmax}
+             \Prob(L_{i,l}>u)\le C2^{-u},\qquad
+             \Prob(B_{i,l}>u)\le 2^{-u}.
+\end{equation}
+The first bound counts the possible projected cells of one
+spatial child. For the second, fix the direction and condition
+on $D_i,Q_{i+l}$. For each child $A$ with initial posterior
+probability $p_A>0$, stop at the first deeper projection cell on
+which its posterior probability is less than $2^{-u}p_A$.
+These stopping cells are disjoint. Their joint conditional mass
+with the event $D_{i+l}=A$ is at most $2^{-u}p_A$. Sum over $A$.
+This is the step that permits a maximum over the entire future.
+
+Let $E_{i,l}$ indicate a failure of \eqref{eq:projinfo} and
+write
+\[
+ X_{i,l}=\beta E_{i,l}
+          +l^{-1}\big((L_{i,l}-\eps l)_++(B_{i,l}-\eps l)_+\big).
+\]
+The expectation of $X_{i,l}$ is $O_\eps(2^{-\eps l})$. The chain
+rule at resolution $i+l$ and \eqref{eq:postmax} give, for all
+$n\ge i+l$ on the same sample,
+\begin{equation}\label{eq:keybound}
+ (r_i^{n,l}-c_0)_+
+  \le |U_{i,l}/l-t|+8\eps+
+       \beta\,\one_{\{\text{\eqref{eq:frostevent} fails}\}}+X_{i,l}.
+\end{equation}
+Here the short conditional information is exactly
+$U_{i,l}+L_{i,l}-I(Q_{i+l}\mid D_i)$. When $\beta=0$ one can
+omit the projection test, use $\eps>0$ arbitrary and set
+$E_{i,l}=0$. Only the boundedness of the directions is then needed.
+
+Under \eqref{eq:criterion}, Tonelli's theorem gives almost surely
+\[
+ \sum_{j=0}^\infty\sum_{l\ge b_j}
+              2^{-j}\sum_{i=0}^{2^{j+1}-1} X_{i,l}<\infty .
+\]
+Indeed the expected sum is bounded by a constant times
+$\sum_j2^{-\eps b_j}$. This controls the last term of
+\eqref{eq:keybound} in mean over $i$ for every endpoint in
+an epoch, uniformly for all lengths at least its minimum.
+For the fixed envelope $(b_j)$, the same probability-one estimate
+works if a length in that range is selected after seeing the sample.
+All subsequent estimates on the spatial terms are likewise uniform
+over such choices.
+
+For the bad starting levels in \eqref{eq:frostevent}, fix $b\ge1$
+and put $Z_j=(t-U_{j,b}/b)_+$. A failure with witness $v$ and
+$l\ge 2(t+1)b/\eps$ implies $v\ge b$ and
+\[
+ \sum_{j=i}^{i+v-b}Z_j\ge t(v-b+1)-U_{i,v}\ge \eps v .
+\]
+Each single-step information is nonnegative and appears at most
+$b$ times. Select the first bad start, discard all starts in its
+witness interval $[i,i+v)$ and repeat. The selected intervals
+are disjoint. The number of bad starting levels is at most
+$\eps^{-1}\sum_{j=0}^{n-b} Z_j$. Divide by $n$, take an upper limit
+and send $b\to\infty$ using \cref{lem:windows}. Together with
+\eqref{eq:spatiallong}, this proves the upper-deviation bound
+after letting $\eps\downarrow0$.
+
+\subsection{Full scalar information}
+
+If $\beta=1$ and $l=o(n)$, the counting argument at the end of
+\cref{sec:tangent} gives, almost surely,
+\[
+  \sum_{i=0}^{n-l}r_i^{n,l}
+       \ge I(D_{n-l}\mid D_l,Q_n)\ge(t-1)n-o(n).
+\]
+Indeed $I(Q_n\mid D_l)\le n-l+O(\log(n+1))$ simultaneously for
+all $l\le n$, by counting and summing the exceptional probabilities.
+Use exact dimensionality on $D_l,D_{n-l}$.
+For the simultaneous assertion replace the fixed lower bounds
+$b_j$ by $b'_j=\min(b_j,\lfloor 2^{j/4}\rfloor)$.
+They still satisfy \eqref{eq:criterion}, by summing the two
+individual costs. Use the upper-deviation conclusion with this
+envelope. The last lower bound is uniform for $b'_j\le l\le\sqrt n$,
+since the two exact-dimensionality errors are $o(n)$ uniformly
+and $l=o(n)$ there. Thus the absolute deviations tend to zero
+uniformly on this range, including at $l=\lfloor n^{1/4}\rfloor$.
+For any longer window of length above $\sqrt n$, use the
+longer-window estimate from \cref{sec:tangent} with that same
+short length $\lfloor n^{1/4}\rfloor$. The length ratio tends
+to zero uniformly. This finishes the positive part of
+\cref{thm:schedule}.
+
+\subsection{The converse, including irregular schedules}
+
+We give a version of the delayed observations with arbitrary real
+digit densities. Matching all $k$ coefficients of the projection
+will allow arbitrary dimensions in the range of part~\textup{(ii)}.
+
+Failure of \eqref{eq:criterion} implies that for some $\lambda>0$
+there are arbitrarily large integers $M$ with
+\[
+                  \#\{j:b_j\le M\}\ge 2^{\lambda M}.
+\]
+Indeed the counts are finite since $l(n)\to\infty$, and subexponential
+growth would give convergence for every $c>0$ by grouping the terms
+by $b_j$. Fix an odd integer $H=2q_0+1$ so large that
+$3k/H<\lambda/2$. Fix $a\in(0,1)$ and $d_0\in[0,k-1]$ for now.
+Put
+\[
+    h=(2a-1)_+,\quad g=a-h=\min(a,1-a)>0,\quad
+    \tau=a+d_0,\quad t=1+\tau .
+\]
+Choose an $s$-Ahlfors regular direction law on $[0,1]^k$, using
+Lebesgue probability in $\lfloor s\rfloor$ coordinates, a two-end
+Cantor probability of dimension $s-\lfloor s\rfloor$ if this is
+positive, and point masses in the remaining coordinates.
+
+\paragraph{Assigning the stages.}
+Choose successively large $M$ satisfying the displayed count. Ignore
+all epochs up to the last assigned epoch and the next $M$ epochs,
+and ignore $j<M$. The last assigned epoch is fixed before choosing
+$M$, so at least $2^{\lambda M}/2$ eligible epochs remain if $M$
+is sufficiently large. Some value $l\le M$ of $b_j$ occurs at least
+$2^{\lambda M}/(2M)$ times among them. Keep a subcollection with
+pairwise gaps at least $M$, losing at most a factor $2M+1$ in
+the count. The chosen lengths tend to infinity. Let $L$ be the
+nearest positive integer to $l/H$. Then
+\begin{equation}\label{eq:oddwindow}
+                     l=HL+O_H(1),\qquad L\to\infty .
+\end{equation}
+Choose a $2^{-3L}$-net of $[0,1]^k$ in the maximum metric, with
+at most $C_k2^{3kL}$ points. This is smaller than the available
+count since $L\le M/H+1$. Assign one epoch to each point in
+increasing order of the selected epochs. End its stage at an
+index $n$ in that epoch attaining the minimum $l(n)=l$. The stage
+starts immediately after the previous assigned endpoint. The ratio
+of the preceding endpoint to $n$ is at most $2^{1-M}$, and
+$L=o(n)$ since $n\ge2^M$. For a net point $v$ use the constant
+shear vector $c=v-2^{-L}e_1$, where $e_1$ is the first coordinate
+vector. This fixes the entire construction before sampling a
+direction.
+
+\paragraph{Digital realization.}
+Set $T=\sum_{j\ge1}2^{-j}\xi_j$ with $\xi_j\in\{0,1\}^k$ and
+$Z=\sum_{j\ge1}2^{-j}(\zeta_j-c_j\cdot\xi_j)$, where $c_j$ is
+the shear vector in force. Active bits are independent fair bits
+and the other bits vanish. In coordinates $2,\ldots,k$ of $T$
+use $d_0b+O(1)$ active bits on every interval of length $b$.
+This is achieved by $\lfloor d_0\rfloor$ fully active coordinates
+and, for a positive fractional part $d'$, one further coordinate
+with activity $\lfloor jd'\rfloor-\lfloor(j-1)d'\rfloor$ at site $j$.
+
+For the first coordinate and the vertical digit, repeat A and B
+halves of length $L$ as in \cref{sec:delay}, truncating the last
+half if necessary. In A activate the first coordinate throughout
+and in B activate the vertical digit throughout. The other of
+these two bits is called the extra bit. At local site $j\ge1$
+of a half, let $\{u\}=u-\lfloor u\rfloor$. The extra-bit templates
+are
+\[
+ \text{A}:\ \{(j-1)a\}\in[1-a,1),\qquad
+ \text{B}:\ \{(j-1)a\}\in[0,a).
+\]
+The A indicator is $\lfloor ja\rfloor-\lfloor(j-1)a\rfloor$
+and the B indicator is $\lfloor(j-1)a\rfloor-\lfloor(j-2)a\rfloor$,
+including at $j=1$. Both counts in a prefix of length $b$ lie
+between $\lfloor ab\rfloor$ and $\lceil ab\rceil$. In each half
+of actual length $b$ beginning after global position $j_0$, adjust
+at most one extra-bit site so the count is exactly
+$\lfloor a(j_0+b)\rfloor-\lfloor aj_0\rfloor$. This is possible
+since the requested count lies between the same two integers.
+Consequently the cumulative number of active bits through position
+$j$ is $tj+O(1)$ uniformly across all stage changes. At matching
+sites of a complete B followed by a complete A, the two extra-bit
+templates are disjoint for $a\le1/2$ and cover all sites for
+$a>1/2$. The number of positions active in both, after adjustment,
+is $hL+O(1)$.
+
+Each spatial cell meets only boundedly many digit prefixes of
+its level. Indeed each horizontal prefix integer has at most two
+choices, then all prefix shears are known, and the remaining
+vertical tail after $j$ sites has size at most $(k+1)2^{-j}$.
+Conversely each prefix image has diameter $O_k(2^{-j})$.
+As in \eqref{eq:digitcells}, this proves $t$-Ahlfors regularity.
+
+\paragraph{Information on the periods.}
+For $e\in[0,1]^k$ take the first matching stage in each round,
+a Borel choice independent of the sample. At a complete B followed
+by a complete A of that stage, the expansion \eqref{eq:delayread}
+holds with the first horizontal coordinate in place of $\xi$
+and error $O_k(2^{-2L})$. Indeed the remaining $k-1$ coefficients
+of $e-c$ have absolute value at most $2^{-3L}$, as does the
+error in its first coefficient. Enumerate the $hL+O(1)$ overlapping
+bits as in \cref{lem:readB} and also the $d_0L+O(1)$ other horizontal
+bits of B. Hence given $D_u,Q_n$ the number of possible $D_{u+L}$
+for this B half is at most $C_k2^{(h+d_0)L}$ when $u+2L\le n$.
+
+Write $J_{u,v}^n$ as in \cref{sec:delay}. Fix $0\le\delta<1$.
+Retain complete periods in $[\lfloor\delta n\rfloor,n]$ belonging
+to the matching stage and followed by a complete period before or
+at $n$. If there are $P$ of them, then $2PL=(1-\delta)n+o(n)$.
+Write $U$ for the sum of all single-step informations over the
+retained periods and $U_{\mathrm A},U_{\mathrm B}$ for its two
+partial sums. Almost surely along these endpoints,
+\begin{equation}\label{eq:periodcost}
+       U\ge2\tau PL-o(n),\qquad U_{\mathrm B}\le(h+d_0)PL+o(n).
+\end{equation}
+Indeed \eqref{eq:delaytotal} holds with the present $t$, by the
+same count of pairs of cells. The right endpoint of the retained
+interval is within $O(L)$ of $n$. For the second inequality use
+the conditional exponential moment argument of
+\eqref{eq:delaycost} with the preceding bound on the number of
+cells. The errors are $O_k(P+L+\log(n+1))=o(n)$. One may sum
+the probability bounds over all choices of the left endpoint,
+so the estimates hold for all fixed $\delta$ on one event.
+
+In the range $t+s\ge k+1$ we also have
+\begin{equation}\label{eq:periodupper}
+                          U\le 2\tau PL+o(n)
+\end{equation}
+for $(\kappa\times\nu)$-almost every pair. Apply the positive part
+of \cref{thm:schedule}, already proved, to the auxiliary schedule
+$\lfloor\sqrt n\rfloor$. Single-step informations are
+$O_d(\log(n+1))$ almost surely uniformly at level $n$, by counting
+the $2^d$ successors and summing the tail probabilities. Sum the
+auxiliary window averages over starts with windows in the
+retained interval. This counts all but $O(\sqrt n)$ boundary steps
+with weight one and the rest with weights in $[0,1]$. Its upper
+bound is $\tau$ times the number of starts plus the global $o(n)$
+sum of positive errors. This proves \eqref{eq:periodupper} also
+along the direction-dependent subsequence.
+
+For $0\le u\le v\le n$ the pair $D_u,Q_n$ permits at most
+$C_k 2^{k(v-u)}$ cells $D_v$, by counting horizontal cells and then
+vertical cells. For any fixed collection of $p'$ disjoint
+intervals $[u,v)$, iterating the conditional exponential moment
+estimate therefore gives
+\begin{equation}\label{eq:portion}
+       \sum J_{u,v}^n \le k\sum(v-u)+O_k(p'+\log(n+1))
+\end{equation}
+except on an event of probability at most $(n+1)^{-10}$.
+We use this for a fixed subinterval of A or B repeated over
+consecutive periods, and for single intervals. The stage containing
+the endpoint determines $L$ and the alignment. There are at most
+$O((n+1)^4)$ choices of the first and last periods and the two
+offsets. Summing these probability bounds gives eventual validity
+simultaneously for all such choices, for each fixed direction
+almost surely.
+
+\paragraph{Counting the odd windows.}
+Let $0<\rho<g/(4k)$. For each integer $0\le z\le\lfloor\rho L\rfloor$
+take starts $z$ positions into A in each retained period, dropping
+a bounded number of periods at each end to keep the windows in the
+range of starts $[\lfloor\delta n\rfloor,n-l)$. Summing $l r_i^{n,l}$
+over these starts gives at least
+\[
+                    q_0 U+U_{\mathrm A}-k\rho PL-o(n).
+\]
+For length $HL=2q_0L+L$, an interior position is counted $q_0$
+times and there is an extra copy of A with its initial $z$ positions
+removed and the initial $z$ positions of B added. The removed
+positions cost at most $k\rho PL+O_k(P+\log(n+1))$ by
+\eqref{eq:portion}. The end periods cost $O_{H,k}(L+\log(n+1))$
+by the same estimate. Changing $HL$ to $l$ costs
+$O_{H,k}(P+\log(n+1))$ by \eqref{eq:oddwindow} and
+\eqref{eq:portion}, splitting a repeated interval at a boundary
+if needed. These errors are uniform in $z$. By \eqref{eq:periodcost}
+and $U_{\mathrm A}=U-U_{\mathrm B}$ the mean of $r_i^{n,l}$
+over these starts is at least
+\begin{equation}\label{eq:manyA}
+                      \tau+(g-k\rho)/H-o(1).
+\end{equation}
+
+When $t+s\ge k+1$, take starts $z$ positions into B instead.
+The extra copy is bounded above by $U_{\mathrm B}$ plus the
+initial $z$ positions of A in the next period. By
+\eqref{eq:periodcost}, \eqref{eq:periodupper} and the same error
+estimates, the mean is at most
+\begin{equation}\label{eq:manyB}
+                      \tau-(g-k\rho)/H+o(1).
+\end{equation}
+Summing over the indicated $z$, each type of starts has density
+tending to $\rho/2$ within the macroscopic range. Thus the signed
+mean gaps imply positive lower bounds for the corresponding
+one-sided deviations. The estimates for fixed directions hold on
+a full product-measure set by Fubini, using the Borel choice of
+matching stages. The auxiliary estimate \eqref{eq:periodupper}
+is taken on its own full product-measure set.
+
+For part~\textup{(i)} choose $d_0\in[0,k-1]$ with
+$\alpha=k-s-d_0\in(0,1)$. Such a choice exists since $0<k-s<k$.
+Choose $a$ slightly below or slightly above $\alpha$ so that
+$|a-\alpha|<g/(2H)$. The first choice gives the claimed positive
+deviations above $k-s$ by \eqref{eq:manyA}, and the second the
+negative deviations below $k-s$ by \eqref{eq:manyB}.
+For part~\textup{(ii)}, given $t$, write $t-1=a+d_0$ with
+$0<a<1$ and $0\le d_0\le k-1$. Both bounds apply directly to the
+same endpoints, also at equality. This completes the proof of
+\cref{thm:schedule}.
+
+\section{Sharpness of the complexity loss}\label{sec:models}
+
+The example of \cref{sec:delay} also measures how much complexity
+is required to dominate the tangent distributions of a single
+regular measure.
+
+\begin{theorem}\label{thm:sharpcomplexity}
+Let $0<s<1$, let $C\subset[0,1]$ be the two-end Cantor set
+of contraction ratio $2^{-1/s}$ and let $\kappa$ be its equal-weight
+probability. There is a $3/2$-Ahlfors regular probability $\nu$
+in the plane and a bi-Lipschitz family $c\mapsto P_c$, $c\in C$,
+in the iterated $W_1$ metric with the following properties.
+For $\nu$-almost every $y$,
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every $P_c$ belongs to $\mathrm{TD}(\nu,y)$ and every
+member of $\mathrm{TD}(\nu,y)$ is a convex combination of at most
+two of the $P_c$,
+\item every family whose mixtures dominate all members of
+$\mathrm{TD}(\nu,y)$ as in \cref{cor:domination} has Hausdorff
+dimension at least $s$.
+\end{enumerate}
+Thus the minimum Hausdorff dimension and the minimum packing
+dimension of a dominating family are both $s$. The coefficient
+of $\Delta$ in $\beta_\Delta$ cannot be decreased in general,
+even for the one-sided window bound.
+\end{theorem}
+
+Use \eqref{eq:digitlaw} with $a=1/2$ and complete periods.
+For each successive even $L$ take a finite $2^{-3L}$-net in
+$C$, subtract $2^{-L}$ from each net point and give it its own
+stage of the length prescribed in \cref{thm:delay}. Thus the
+estimates there hold for every $e\in C$. For a digit sample
+$\omega$ write $V=\sum_{j\ge1}2^{-j}\zeta_j$ for the vertical
+coordinate before shearing. We also use two periodic models.
+In the first, the digits always follow the A rule, and in the
+second they always follow the B rule. In either model the shear
+is constant, with parameter $c\in[-1,1]$, and the point is
+$(T,V-cT)$. The proof of \eqref{eq:digitcells} gives uniform
+two-sided ball bounds with exponent $3/2$ for the original
+construction and all these models.
+
+\subsection{Averaging the radius}
+
+Put $r=2^{-j}$. At a sampled point take the centred, normalized
+scenery at radius $vr$, averaged over $1\le v\le2$ with probability
+density $1/(v\log_e 2)$. Denote the resulting law of measures
+by $\mathfrak S_j(\omega)$. Averaging these laws for
+$j=1,\ldots,n$ is precisely the continuous scenery average on
+$[0,n]$. Nonintegral final times change the average by $O(1/n)$
+in $W_1$.
+
+Here is a useful comparison for this averaging procedure. Suppose
+a coupling of coded neighbours changes their displacements relative
+to the respective centres by at most $\eps r$, $0<\eps<1$,
+whenever either displacement has norm at most $2r$. The two
+membership decisions can differ only over a set of radii of
+$v$-length at most $2\eps$ per neighbour. The relevant original
+neighbours are within $3r$, with mass $O(r^{3/2})$. Thus the
+average unnormalized mass of different decisions is
+$O(\eps r^{3/2})$. The original ball mass is at least a fixed
+multiple of $r^{3/2}$. After normalization, the average $W_1$
+distance of the two sceneries is $O(\eps)$. Indeed, one can
+couple the commonly included part up to the smaller normalized
+weight, at cost $O(\eps)$ per unit mass. The remaining mass is
+bounded by a constant times the mass of different decisions
+divided by the original ball mass. Only positivity of the second
+ball mass is needed. This argument still applies to a common
+restriction of the coding law containing all original neighbours
+within $2r$, with masses measured before the restriction.
+
+In a periodic model couple two parameters by the same digits.
+If either point lies in the corresponding ball, its horizontal
+displacement is at most $2r$, so the change of relative vertical
+displacement is at most $2r|c-c'|$. The preceding comparison
+and the bounded diameter for larger parameter changes give
+\begin{equation}\label{eq:modelLip}
+ W_1\big(\E_\omega\mathfrak S_j(c),\E_\omega\mathfrak S_j(c')\big)
+                               \le C_0|c-c'|.
+\end{equation}
+The expectations denote mixtures of the laws at the sampled centres.
+
+\subsection{Local comparison with the periodic models}
+
+Fix $R\ge10$, $j>R$, and set $m=j-R$. Suppose that the positions
+$m+1,\ldots,j+R$ lie in one half, with shear $c$. Call the centre
+good if each of the two unsheared coordinates has both a zero
+and a one among the digits $m+1,\ldots,j-4$. The exceptional
+probability is $O(2^{-R/2})$ since each coordinate has at least
+$(R-4)/2-O(1)$ fair bits there. At a good centre, $T$ and $V$
+are each at distance at least $16r$ from the level $m$ grid
+boundaries.
+
+Every coding in the ball of radius $2r$ about a good centre shares
+both prefixes of length $m$. Indeed the horizontal prefix agrees
+by the boundary distance. For the unsheared vertical coordinate,
+agreement of the earlier horizontal digits and constancy of the
+shear on the window give
+\[
+     |V'-V|\le |Z'-Z|+|c|\,|T'-T|
+                     +2\sum_{h>j+R}2^{-h}\le 4r+2^{1-R}r.
+\]
+This forces agreement of the vertical prefix as well.
+
+Retain the extensions of this one prefix, truncate the centre and
+all extensions after $j+R$, and use their relative displacements
+for the ball restriction, rescaling, normalization and radius
+average. Call the result $\mathfrak S_{j,R}^*$. It is well defined
+even at a bad centre, since the truncated centre word has
+positive probability. The prefix translation cancels, its mass
+cancels on normalization, and the extension law is independent of
+the prefix. Thus $\mathfrak S_{j,R}^*$ uses just the $2R$ digits
+of each coordinate in the window, its type, the parity of $j$
+and the parameter $c$. The truncation changes relative displacements
+by $O(2^{-R}r)$. At a good centre the common restriction contains
+all original neighbours within $2r$. The radius comparison gives
+\[
+              W_1(\mathfrak S_j,\mathfrak S_{j,R}^*)
+                                    \le C_1 2^{-R}.
+\]
+Using the diameter bound at bad centres gives an expected error
+$O(2^{-R/2})$, uniformly for the stages and the periodic models.
+
+For each periodic model the expectation of the truncated law
+depends only on $R$, the type, the parity and $c$. As $j$ tends
+to infinity with fixed parity, the expectations of the full laws
+are therefore uniformly Cauchy in $c$. Denote their limits by
+$P_{\mathrm A,0,c},P_{\mathrm A,1,c},P_{\mathrm B,0,c},P_{\mathrm B,1,c}$.
+Each is Lipschitz in $c$ by \eqref{eq:modelLip}. Define $P_c$
+to be their equal mixture.
+
+\subsection{Identification of all the limits}
+
+For fixed $R$, the levels whose comparison window meets a change of
+half have density zero, since $L\to\infty$. At all other levels
+the bad-centre indicator and the integral of a bounded continuous
+test function against $\mathfrak S_{j,R}^*$ depend only on the
+window digits. Set these variables to zero at excluded levels.
+In each residue class modulo $2R+1$ the variables at different
+levels are independent and uniformly bounded. Their averages
+minus their expected averages tend to zero almost surely.
+Apply this to a countable dense set of continuous test functions
+and all integer $R$. The good-centre comparison, the bad-centre
+frequency bound and then $R\to\infty$ yield almost surely
+\[
+ W_1\left(\frac1n\sum_{j=1}^n\mathfrak S_j,\
+          \frac1n\sum_{j=1}^n P_{\mathrm{type}(j),\,j\bmod 2,\,c_j}
+       \right)\longrightarrow0 .
+\]
+Here weak convergence is metrized by $W_1$ on the compact spaces
+in question. Each complete period uses the four type and parity
+combinations equally often. Hence the second average can be
+replaced by $n^{-1}\sum_{j=1}^nP_{c_j}$, at a cost $O(L/n)$ for
+the unfinished period of the current stage. This tends to zero
+since even the total length preceding the current stage grows
+faster than $L$.
+
+Along any sequence of final times tending to infinity, the
+current stage and the immediately preceding one account for
+all but $o(n)$ positions. Both shear parameters have distance
+tending to zero from $C$. Passing to a subsequence on which the
+two parameters and their proportions converge shows that every
+limit is a mixture of at most two $P_c$ with $c\in C$. Conversely,
+for any $c\in C$, take endpoints of stages with net points tending
+to $c$. Their current-stage proportions tend to one and the
+limit is $P_c$. This argument works for all $c$ on the same
+probability-one event and proves part~\textup{(i)} of
+\cref{thm:sharpcomplexity}.
+
+\subsection{Reading the shear from a tangent measure}
+\label{sec:readshear}
+
+We prove a more precise separation property. There is a Lipschitz
+function $f:\cP(B)\to[0,2]$, where $B$ is the closed unit ball, such
+that
+\begin{equation}\label{eq:readshear}
+                 f_*P_c=\tfrac12\delta_c+\tfrac12\delta_2
+                          \qquad(c\in C).
+\end{equation}
+The atom at $c$ comes from the horizontal Lebesgue factor in type A.
+
+By the uniform regularity estimates, the sceneries in the periodic
+models at all sufficiently small radii belong to the compact set
+\[
+  \mathcal K=\{\eta\in\cP(B):
+     \eta(\overline B(0,r))\ge b r^{3/2}\ \text{for all }0<r<1\}
+\]
+for some $b>0$. Compactness follows from the upper semicontinuity
+of mass on closed sets. For $c\in C$ let $\mathcal U_c$ consist
+of the $\eta\in\mathcal K$ satisfying
+\[
+        \int(\partial_1\phi-c\partial_2\phi)\,d\eta=0
+              \qquad(\phi\in C_c^\infty(\operatorname{int} B)).
+\]
+Define $\mathcal V$ by the same condition with $\partial_2\phi$
+alone. Both $\mathcal V$ and $\mathcal U=\bigcup_{c\in C}\mathcal U_c$
+are compact, the latter by compactness of the set of pairs $(c,\eta)$
+satisfying the condition.
+
+In type A the law before shearing is the product of Lebesgue
+probability on $[0,1]$ in $T$ and a probability in $V$. Varying
+$T$ at fixed $V$ moves the sheared point along $(1,-c)$. At every
+centre with $2r<T<1-2r$, integration in $T$ therefore gives the
+displayed identity for the centred sceneries at every radius
+between $r$ and $2r$. Indeed the test function vanishes near
+the boundary of the rescaled ball and the endpoints of the
+horizontal integration interval give no boundary terms.
+The exceptional probability is $O(r)$. In type B the vertical
+coordinate $V$ before shearing is uniform, independently of $T$.
+Take centres with $4r<V<1-4r$. Indeed a neighbour in a sheared
+ball of radius $2r$ differs in its unsheared $V$ coordinate by
+at most $2r(1+|c|)\le4r$. Thus integration in $V$ gives the
+identity defining $\mathcal V$, again outside probability $O(r)$.
+Taking the limits along either parity gives
+\[
+    P_{\mathrm A,i,c}(\mathcal U_c)=
+    P_{\mathrm B,i,c}(\mathcal V)=1\qquad(i=0,1).
+\]
+
+No $\eta\in\mathcal K$ has both distributional partial derivatives
+zero in the interior of $B$. Otherwise its restriction there would
+be a constant multiple of Lebesgue measure, by mollifying on
+smaller balls, contradicting the lower bound at the origin as
+$r\downarrow0$. Thus $\mathcal V$ is disjoint from $\mathcal U$,
+and the parameter of each $\eta\in\mathcal U$ is unique.
+Moreover, compactness gives finitely many test functions $\phi_j$
+and $b'>0$ such that
+\[
+    \max_j\left|\int\partial_2\phi_j\,d\eta\right|\ge b'
+                                  \qquad(\eta\in\mathcal U).
+\]
+Taking a maximizing test for $\eta\in\mathcal U_c$ and comparing
+with $\eta'\in\mathcal U_{c'}$ gives
+\[
+ b'|c-c'|
+ \le\left|\int(\partial_1\phi_j-c'\partial_2\phi_j)
+                                      \,d(\eta-\eta')\right|
+ \le C_1 W_1(\eta,\eta').
+\]
+Define $f=c$ on $\mathcal U_c$ and $f=2$ on $\mathcal V$.
+These prescriptions are Lipschitz since the disjoint compact
+sets $\mathcal U,\mathcal V$ have positive distance. Extend
+with the same Lipschitz bound $L$ by taking the infimum of
+$f(\eta')+L W_1(\eta,\eta')$ over the original domain and
+clipping at two. This proves \eqref{eq:readshear}. Comparing
+the means of $f$ gives
+$W_1(P_c,P_{c'})\ge |c-c'|/(2L)$, proving the bi-Lipschitz claim.
+
+\begin{proof}[Completion of the proof of \cref{thm:sharpcomplexity}]
+Fix a point satisfying part~\textup{(i)} and a dominating family
+$\mathcal G$ there. For every $c\in C$, domination of $P_c$ by
+a mixture requires some $P\in\mathcal G$ with $(f_*P)(\{c\})>0$,
+by \eqref{eq:readshear}. For an integer $m\ge1$ let $C_m$ be
+the set of $c\in C$ for which such a mass is at least $1/m$.
+Consider a ball of radius $r>0$ about a law $P_*$ in the outer
+metric. Every such atom from a member of this ball satisfies
+\[
+       (f_*P_*)([c-2mLr,c+2mLr])\ge 1/(2m),
+\]
+since otherwise transporting it to $f_*P_*$ would cost more than
+$Lr$. There are at most $2m$ pairwise disjoint such intervals,
+so the set of their centres can be covered by at most $2m$
+intervals of radius $4mLr$. Apply this to a Hausdorff cover of
+$\mathcal G$ by balls of arbitrary small radii. It follows that
+$\dim_{\rm H} C_m\le\dim_{\rm H}\mathcal G$. Since $C=\bigcup_m C_m$,
+we obtain $\dim_{\rm H}\mathcal G\ge s$. The family of the
+$P_c$ itself attains both minima by part~\textup{(i)} and the
+bi-Lipschitz estimate.
+
+Finally, decreasing the coefficient of $\Delta$ at $\Delta=s$
+would give $\beta_\Delta>1/2$ in this example, hence an upper
+window bound at $c_\Delta<1$. Choose $c_\Delta<\alpha<1$.
+The lower bound \eqref{eq:delayup} is $(1-\alpha)/2$ for every
+fixed window, contradicting this conclusion. The matching endpoints
+are measurable in the direction by choosing the first matching
+net point, and Fubini gives the contradiction on a full product
+measure set.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BSS}
+B.~B\'ar\'any, K.~Simon and A.~\'Spiewak.
+\emph{Universal projection theorems with applications to
+multifractal analysis and the dimension of every ergodic measure
+on self-conformal sets simultaneously}. \arX{2412.03529}.
+
+\bibitem{Hochman}
+M.~Hochman.
+\emph{Dynamics on fractals and fractal distributions}.
+\arX{1008.3731}.
+
+\bibitem{HS}
+M.~Hochman and P.~Shmerkin.
+\emph{Local entropy averages and projections of fractal measures}.
+\arX{0910.1956}.
+
+\bibitem{Pyorala}
+A.~Py\"or\"al\"a.
+\emph{On dissonance and orthogonal projections of self-conformal
+measures}. \arX{2511.14493v2}.
+\end{thebibliography}
+\end{document}

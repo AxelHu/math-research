@@ -120,6 +120,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [254](../papers/holomorphic-overlaps/) | [`HolomorphicOverlaps`](HolomorphicOverlaps.lean) | [137 modules](HolomorphicOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DistinctPressure](DistinctPressure.lean) | — |
 | [255](../papers/common-extrema/) | [`CommonExtrema`](CommonExtrema.lean) | [15 modules](CommonExtrema/) | [CommonStates](CommonStates.lean) | — |
 | [256](../papers/holomorphic-pressure/) | [`ProjectiveMultipliers`](ProjectiveMultipliers.lean) | [15 modules](ProjectiveMultipliers/) | — | — |
+| [257](../papers/slice-windows/) | [`SliceWindows`](SliceWindows.lean) | [15 modules](SliceWindows/) | — | — |
 | [258](../papers/two-strips/) | [`TwoStrips`](TwoStrips.lean) | [41 modules](TwoStrips/) | — | — |
 | [259](../papers/joint-rank/) | [`JointRank`](JointRank.lean) | [12 modules](JointRank/) | — | — |
 | [260](../papers/holomorphic-spectra/) | [`HolomorphicSpectra`](HolomorphicSpectra.lean) | [9 modules](HolomorphicSpectra/) | — | — |
