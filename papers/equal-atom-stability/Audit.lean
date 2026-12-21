@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 11 do throwError "unexpected count: {m}"
+  unless m == 16 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, {audit.axioms}"
 
@@ -89,3 +89,16 @@ run_cmd do
 #print axioms AtomPerturbations.Tail.rigid_count
 #print axioms AtomPerturbations.Tail.uniform_data
 #print axioms AtomPerturbations.Tail.arbitrarily_many_atoms
+#print axioms AtomPerturbations.Power.denominator_block
+#print axioms AtomPerturbations.Power.weight_norm
+#print axioms AtomPerturbations.Power.scalar_eq
+#print axioms AtomPerturbations.Power.scalar_block
+#print axioms AtomPerturbations.Power.scalar_ne_zero
+#print axioms AtomPerturbations.Power.coefficients_of_solves
+#print axioms AtomPerturbations.Power.existsUnique_solves
+#print axioms AtomPerturbations.Power.coefficient_ne_zero
+#print axioms AtomPerturbations.Power.low_injective
+#print axioms AtomPerturbations.Power.leading_ne_zero
+#print axioms AtomPerturbations.Power.boundary_test
+#print axioms AtomPerturbations.Power.correction_pos
+#print axioms AtomPerturbations.Power.cancellation_iff
