@@ -19,6 +19,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 216 | [Truncated entropy and the number of test heights](truncated-entropy/) | [PDF](truncated-entropy/paper.pdf) · [TeX](truncated-entropy/paper.tex) · [Lean](../formal/TruncatedEntropy.lean) |
 | 220 | [The cost of restricting test heights](finite-height-deficit/) | [PDF](finite-height-deficit/paper.pdf) · [TeX](finite-height-deficit/paper.tex) · [Lean](../formal/FiniteHeightDeficit.lean) |
 | 226 | [The two smallest height budgets](finite-height-grids/) | [PDF](finite-height-grids/paper.pdf) · [TeX](finite-height-grids/paper.tex) · [Lean](../formal/FiniteHeightGrids.lean) |
+| 325 | [Zero-free arcs for prescribed trigonometric spectra](trigonometric-gaps/) | [PDF](trigonometric-gaps/paper.pdf) · [TeX](trigonometric-gaps/paper.tex) · [Lean](../formal/TrigonometricGaps.lean) |
 
 ## Additive combinatorics and number theory
 

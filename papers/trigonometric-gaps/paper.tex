@@ -1,0 +1,1870 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Zero-free arcs for prescribed trigonometric spectra},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-9mm}Zero-free arcs for prescribed trigonometric spectra}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026 \qquad\textnormal{Preprint \#325}}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+We study the longest interval on which a real trigonometric polynomial
+with prescribed allowed frequencies can avoid zero. For an arithmetic
+progression of arbitrary step we give an exact formula. In the
+large-step case it uses a uniquely specified real algebraic number and
+an inverse cosine. We give a lower bound for any finite set of
+positive real frequencies in terms of opposite pairs in the ordered
+set, with a complete equality criterion. It yields a two-term
+asymptotic for short runs of consecutive squares, the sharp order
+for longer runs, and an equality test for positive subset-sum nets.
+A Pfaffian identity gives a sharp sufficient spacing condition for
+polynomials with unit-modulus zeros to have positive coefficients,
+with one explicit boundary case.
+For Bernoulli frequencies we estimate the entire contribution beyond
+the lowest frequency, obtaining the typical scale, a tail asymptotic
+and moment estimates. Among $m$ frequencies in $\{1,\ldots,N\}$, the
+unique minimizer consists of the highest $m$ frequencies. We identify
+the dual measure and compute the sharp first term of the local
+transport error.
+\end{abstract}
+
+\section{The problem and the results}\label{sec:intro}
+The circle $\T=\R/\mathbb Z$ has length one. For a finite nonempty set
+$A$ of positive integers, write $M(A)$ for the supremum of the lengths
+of intervals on which some real polynomial
+\begin{equation}\label{eq:trial}
+ f(x)=\sum_{\lambda\in A}
+     \big(c_\lambda\cos(2\pi\lambda x)+d_\lambda\sin(2\pi\lambda x)\big)
+\end{equation}
+is strictly positive. This is $M(\pm A)$ in the notation of Kozma
+and Oravecz \cite[p.~2]{KO}. A real continuous function avoiding zero
+on an interval has constant sign there. Passing to closed subintervals
+preserves the supremum, and translation allows us to centre the
+interval at zero. Taking the even part then suffices for strict
+positivity. We allow vanishing coefficients. Requiring each frequency
+to occur gives the same supremum by small perturbations on shorter
+closed intervals. Put $M(\varnothing)=0$.
+
+We address the four questions in \cite[p.~2]{KO}. The answers have
+different forms.
+\begin{enumerate}
+\item For $A=\{N+jb:0\le j\le K\}$ the value $(K+1)/(2N+Kb)$
+of \cite[Theorem~3]{KO} applies when $b<2N$.
+Theorem~\ref{th:ap} gives the remaining values. When $b/(2N)$
+is not an integer, $b>2N$ and $K\ge1$, the value is determined by
+a phase error that increases strictly with the arc length and has
+$K+1$ alternating contacts.
+We give the algebraic conditions that select its root and an explicit
+probability at the contacts.
+\item For $A=\{n^2:N\le n\le N+K\}$,
+\[
+                  M(A)\asymp \frac{1+\min(K,N)}{N^2}.
+\]
+In particular the order $1/N$ is attained when $K\ge N$.
+For $K=o(N)$ we determine the first correction to $(K+1)/(2N^2)$
+(Theorem~\ref{th:squares}). The finite optimization in
+Proposition~\ref{pr:cheb} applies for all $K$.
+\item Select independently from $1,\ldots,N$ with probability $p$
+and let $n_1$ be the smallest selected integer, with $1/n_1=0$ if
+the set is empty. For $1\le q<2$,
+\[
+            \left\|M(A)-\frac{1}{2n_1}\right\|_{L^q}\le C_q p .
+\]
+In the regime $p\to0$, $Np\to\infty$ the typical order is $p$,
+whereas the mean is $\frac p2\log(1/p)+O(p)$.
+Theorems~\ref{th:random} and~\ref{th:distribution} include the
+endpoint estimate and the tail constant.
+\item For arbitrary positive frequencies we pair opposite ends
+of each initial segment of the sorted list. The largest pair sum
+controls how long the polynomial can stay positive
+(Theorem~\ref{th:reflect}). For $A=L-A\subset(0,L)$ this gives
+$M(A)\ge |A|/L$. A coefficient test detects all equality cases.
+For positive subset-sum nets we deduce exact values in a range of
+parameters. In the strict cases the ratio to $|A|/L$ can be
+unbounded. We also discuss nets lacking reflection symmetry.
+\end{enumerate}
+
+One additional result concerns all integer spectra. For
+$A\subset\{1,\ldots,N\}$, $|A|=m\ge1$,
+\begin{equation}\label{eq:card}
+                     M(A)\ge\frac{m}{2N-m+1}.
+\end{equation}
+Equality holds exactly for $A=\{N-m+1,\ldots,N\}$.
+The value on this consecutive block is already
+\cite[Theorem~2]{KO}. The extremal assertion over all choices of
+the frequencies, the dual equality case and sharp stability follow in
+Section~\ref{sec:sparse} from a bound for missing arcs of measures.
+
+\section{Dual intervals and square frequencies}\label{sec:dual}
+
+For a probability $\tau$ on the real line put
+$\widehat\tau(z)=\int e^{-2\pi i zx}\,d\tau(x)$, using complex
+arguments when the support is bounded. At integer frequencies the
+same convention applies on the circle. Call a probability \emph{dual}
+for $A$ if $\widehat\tau(\lambda)=0$ for every $\lambda\in A$.
+The negative frequencies then vanish as well.
+
+\begin{lem}\label{le:dual}
+$M(A)$ is the least length of a closed interval supporting a dual
+probability. For each $R>0$,
+\begin{equation}\label{eq:jensen}
+ \max\left\{\frac{1}{2\min A},
+     \frac1R\sum_{\substack{\lambda\in A\\\lambda<R}}\log(R/\lambda)\right\}
+      \le M(A)\le\frac12\sum_{\lambda\in A}\lambda^{-1}.
+\end{equation}
+These assertions also hold for finite nonempty sets of positive
+real frequencies if the intervals in the definition are arbitrary
+real intervals with no upper bound on their length.
+\end{lem}
+
+\begin{proof}
+The cosine and sine coordinates in \eqref{eq:trial} send a closed
+interval into a compact subset of $\R^{2|A|}$. Its convex hull is
+compact. It contains the origin precisely when the interval supports
+a dual probability. Otherwise strict separation gives a positive
+polynomial. The condition of containing the origin persists on
+increasing the centred interval and is closed in its length by
+compactness, using at most $2|A|+1$ points in the convex combinations.
+Translation preserves duality. For integer spectra a uniform grid
+of $\max A+1$ points gives a dual probability on an interval of
+length strictly below one. Thus the circle and real-line conventions
+agree here.
+
+The lowest cosine gives the first lower bound. Convolve the equal
+two-point laws on $\{\pm1/(4\lambda)\}$ to obtain the upper bound,
+the one-dimensional case of \cite[Theorem~1]{KO}. This also ensures
+existence of a bounded dual interval in the real case.
+For a dual law on $[-M/2,M/2]$, $M=M(A)$, the entire function
+$F=\widehat\tau$ has $F(0)=1$ and
+$|F(z)|\le e^{\pi M|\Im z|}$. Jensen's formula counts the two
+zeros $\pm\lambda$ for each $\lambda<R$, giving
+\[
+ 2\sum_{\lambda<R}\log(R/\lambda)
+ \le\frac1{2\pi}\int_0^{2\pi}\pi M R|\sin t|\,dt=2MR .
+\]
+Here the sum is over $A$. Take limits from radii avoiding zeros
+on the circle if needed. All logarithms are natural.
+\end{proof}
+
+\begin{prop}\label{pr:cheb}
+For $m=|A|$ and positive integer frequencies, $\cos(\pi M(A))$
+is the largest $v\in[-1,1]$ for which there are $m+1$ nodes and
+weights satisfying
+\begin{equation}\label{eq:cheb}
+ y_j\in[v,1],\qquad w_j\ge0,\qquad
+ \sum_{j=0}^m w_j=1,\qquad
+ \sum_{j=0}^m w_j T_\lambda(y_j)=0\quad(\lambda\in A).
+\end{equation}
+Here $T_\lambda(\cos t)=\cos(\lambda t)$. In particular
+$\cos(\pi M(A))$ is a computable real algebraic number.
+\end{prop}
+\begin{proof}
+Symmetrize a centred dual law and project by $y=\cos(2\pi x)$.
+A length $\ell\le1$ gives $y\in[\cos(\pi\ell),1]$. Conversely
+one can lift each node to a symmetric pair at
+$\pm\arccos(y)/(2\pi)$. Carath\'eodory's theorem in dimension
+$m$ gives \eqref{eq:cheb}. Shortest length means largest $v$.
+The feasible set is compact and is described by polynomial
+conditions with integer coefficients after eliminating the
+quantifiers. Effective real quantifier elimination and univariate
+root isolation give the assertion, see \cite[Section~2.1]{Basu}.
+\end{proof}
+
+\begin{thm}[Squares]\label{th:squares}
+For integers $N\ge1$, $K\ge0$, put
+$A=\{(N+j)^2:0\le j\le K\}$ and $m=1+\min(K,N)$. Then
+\begin{equation}\label{eq:square}
+ \frac{m}{5N^2}\le \max_{0\le j\le K}\frac{j+1}{N^2+(N+j)^2}
+ \le M(A)\le\frac12\sum_{j=0}^K\frac1{(N+j)^2}
+ \le\frac12\min\big\{(K+1)N^{-2},\,N^{-2}+N^{-1}\big\}.
+\end{equation}
+If $K=o(N)$, uniformly in such $K$,
+\begin{equation}\label{eq:short-squares}
+         M(A)=\frac{K+1}{2N^2}
+              \left(1-\frac KN+O\left(\frac{K^2}{N^2}\right)\right).
+\end{equation}
+\end{thm}
+\begin{proof}
+In the first $j+1$ squares, opposite pairs have largest sum
+$N^2+(N+j)^2$ by convexity. Apply Theorem~\ref{th:reflect} below.
+Its bound for each $j\ge2$ is strict by strict convexity.
+Taking $j=m-1$ proves the first inequality. For the upper bound
+use \eqref{eq:jensen} and integrate past the first term.
+For \eqref{eq:short-squares} use $j=K$ on the left. With $u=K/N$,
+the ratio to $(K+1)/(2N^2)$ is bounded below by
+$(1+u+u^2/2)^{-1}\ge 1-u$ and above by $1-u+3u^2$ using
+$(1+t)^{-2}\le1-2t+3t^2$ for $t\ge0$ in the sum.
+\end{proof}
+Equality with the maximum in \eqref{eq:square} occurs exactly for
+$K=0$ or for $K=1$, $N\ge2$. Indeed for $N\ge2$ the bound at
+$j=1$ exceeds that at zero and is attained by the pair, by
+\eqref{eq:separated} below. If present, the third square is
+congruent to neither of the first two modulo $N^2+(N+1)^2$ since
+$4N+4<N^2+(N+1)^2$. For $N=1$, $K\ge1$, the second square rules
+out equality at $j=0$ by parity, and the bound at $j=1$ is smaller.
+When $K\ge\lfloor\sqrt2 N\rfloor$, the choice
+$j=\lfloor\sqrt2 N\rfloor$ gives $M(A)\ge(\sqrt2-1)/(2N)$.
+The general limiting constant for $K$ comparable to or larger
+than $N$ remains open here.
+
+\section{Arithmetic progressions}\label{sec:ap}
+
+\begin{thm}\label{th:ap}
+Let $A=\{N+jb:0\le j\le K\}$ with integers $N,b\ge1$ and
+$K\ge0$. Suppose $b\ge2N$ and put
+\[
+ \alpha=N/b,\qquad h=\left\lfloor b/(2N)\right\rfloor,\qquad
+ \delta=\pi(1/2-h\alpha).
+\]
+If $\delta=0$ or $K=0$, then $M(A)=1/(2N)$. In all other cases
+\begin{equation}\label{eq:ap}
+              M(A)=\frac{h+T/\pi}{b}.
+\end{equation}
+In this latter case there is a unique triple consisting of
+$T\in(0,\pi)$, a real polynomial
+$Q(z)=1+\sum_{j=1}^K a_jz^j$ without zeros in the closed unit disk,
+and an ordered list $0<u_1<\cdots<u_K<u_{K+1}=T$ satisfying
+\begin{equation}\label{eq:contacts}
+ \begin{gathered}
+ \phi(t)=\alpha t+\Im\log Q(e^{it}),\qquad
+ \eps_i=(-1)^{K+1-i},\\
+ \phi(u_i)=\eps_i\delta\quad(1\le i\le K+1),\qquad
+ \phi'(u_i)=0\quad(1\le i\le K).
+ \end{gathered}
+\end{equation}
+The logarithm is analytic on a neighbourhood of the closed disk
+with $\log Q(0)=0$. The number $\cos(T/b)$ is real algebraic and
+can be found by the conditions in Section~\ref{sec:algebraic}.
+\end{thm}
+
+For $b<2N$, the formula in \cite[Theorem~3, p.~4]{KO} applies
+instead. At $b=2N$ the two values agree. For $b>2N$, using
+$(K+1)/(2N+Kb)$ with $K\ge1$ would give less than the length
+already available from the lowest frequency.
+
+\subsection{The phase on a fixed arc}
+
+In this subsection $K\ge1$. Call a real polynomial \emph{stable}
+if it is one at zero and has no zeros on the closed unit disk.
+For such $Q$ the logarithm above is real on $[-1,1]$, since $Q$
+is positive there. Thus $\phi$ is odd and
+$\phi(\pi)=\alpha\pi$ as an equality of real numbers.
+
+\begin{lem}\label{le:phase}
+For $0<\alpha<1/2$ and fixed $0<T<\pi$ the system
+\eqref{eq:contacts} with $\delta$ replaced by an unknown real $E$
+has a unique stable solution of degree at most $K$. It has degree
+$K$. The $K$ specified stationary points are simple zeros of
+$\phi'$ and there are no others on $[0,\pi]$. Moreover
+\begin{equation}\label{eq:control}
+ \begin{gathered}
+ 0<E\le\alpha T<\alpha\pi,\qquad |\phi(t)|\le E\quad(|t|\le T),\\
+ E\le\phi(t)\le\alpha\pi\quad(T\le t\le\pi).
+ \end{gathered}
+\end{equation}
+For fixed $\alpha$ the function $E(T)$ is smooth with
+$E'(T)>0$ and has endpoint limits $0,\alpha\pi$.
+\end{lem}
+
+\begin{proof}
+\emph{Critical points.}
+For any stable solution, at $z=e^{it}$ we have
+\begin{equation}\label{eq:derivative}
+ |Q(z)|^2\phi'(t)=\alpha |Q(z)|^2+\Re\big(zQ'(z)\overline{Q(z)}\big).
+\end{equation}
+This is a polynomial in $\cos t$ of degree at most $\deg Q$.
+It cannot vanish identically since $\phi(\pi)>\phi(0)$.
+The $K$ distinct prescribed zeros in $(0,T)$ therefore exhaust
+the degree and are simple, including as zeros in the angle.
+In particular $\deg Q=K$ and $Q$ has exactly $K$ complex roots
+counted with multiplicity, all outside the closed disk.
+The phase is strictly monotone from $u_K$ to $\pi$.
+Its values at $u_K,T$ are $-E,E$. Equal values are impossible,
+and $E<0$ would imply $\phi(\pi)<E<0$. Thus $E>0$ and the
+last segment increases strictly. This gives the bounds in
+\eqref{eq:control} except for $E\le\alpha T$.
+
+\emph{Comparison.}
+Put $X_i=\cos u_i$, $Q_i=Q(e^{\mathrm i u_i})$ and
+$d_i=\prod_{j\ne i}(X_i-X_j)$. Since $X_1>\cdots>X_{K+1}$,
+$\operatorname{sgn}d_i=(-1)^{i-1}$. The coefficient of degree
+$K$ in the interpolation formula for a polynomial $P$ gives
+\begin{equation}\label{eq:divdiff}
+                    \sum_i P(X_i)/d_i=0\qquad(\deg P<K).
+\end{equation}
+If all $\eps_iP(X_i)$ have the same weak sign, each term vanishes
+and $P=0$.
+
+For every real polynomial $D$ of degree at most $K$,
+\begin{equation}\label{eq:imag}
+ \Im\big(D(e^{it})\overline{Q(e^{it})}\big)=\sin t\,P_D(\cos t),
+                     \qquad\deg P_D<K,
+\end{equation}
+by the sine addition formulas. Suppose $D(1)>0$, $D$ is nonzero
+on the arc $0\le t\le T$, and the continuous phase
+$\alpha t+\arg D(e^{it})$, starting at zero, stays in $[-E,E]$.
+At each $u_i$ the difference from $\phi$ has weak sign $-\eps_i$
+and absolute value at most $2E<\pi$. Its sine has the same weak
+sign, so \eqref{eq:divdiff} forces $P_D=0$. The analytic function
+$D/Q$ has real boundary values and hence is a real constant,
+positive by evaluation at one. Thus there is no strict improvement.
+The constant competitor $D=1$ gives $E\le\alpha T$. Comparing
+any two stable solutions, using the larger error as $E$, gives
+the same normalized polynomial and the same contacts.
+
+\emph{Starting at zero.}
+Write $Q(z)=1+\alpha\sum_{j=1}^K c_j z^j$ and $e=E/\alpha$.
+The equations for $\phi/\alpha$ extend smoothly to $\alpha=0$,
+where the phase divided by $\alpha$ becomes
+\[
+                       f(t)=t+\sum_{j=1}^K c_j\sin(jt).
+\]
+Minimize $\|f\|_{\infty,[0,T]}$ over the coefficients. A minimizer
+exists by finite dimensionality, and its error $e$ is positive
+since $f'$ has constant cosine coefficient one. It is at most $T$.
+The extremal points where $|f|=e$ form a finite set away from zero,
+since the interior points are zeros of $f'$, a polynomial in
+$\cos t$ of degree at most $K$.
+
+There must be at least $K+1$ alternating extremal points. Otherwise
+put a simple root of a polynomial $P$ between the cosines of
+each successive pair of opposite-sign groups in the extremal set.
+Then $\deg P\le K-1$. Choose its sign so that $\sin t\,P(\cos t)$
+opposes $f$ on the extremal set. Adding a sufficiently small positive
+multiple gives a strict improvement, first on small neighbourhoods
+of these points by strict signs, then on the complement by compactness.
+This perturbation is a sine polynomial of degree at most $K$.
+Hence there are exactly $K$ interior contacts, all with simple
+derivative zeros, and the last contact is $T$. Since $f(\pi)=\pi>T$,
+the final monotone segment increases and $f(T)=e$.
+
+\emph{Local continuation.}
+For the unknowns $c_1,\ldots,c_K,e,u_1,\ldots,u_K$, use first the
+$K+1$ value equations, then the $K$ stationary equations for the
+divided phase. A coefficient variation $D(z)=\sum_{j=1}^K v_jz^j$
+gives
+\[
+ \Im\frac{D(e^{it})}{Q(e^{it})}
+       =\frac{\sin t\,P_D(\cos t)}{|Q(e^{it})|^2},
+\]
+also at the starting point with $Q=1$. If these variations have
+values $\eps_i\dot e$, then \eqref{eq:divdiff} gives $P_D=0$,
+so $D/Q$ is constant and $D(0)=0$ forces $D=0$, $\dot e=0$.
+This proves invertibility of the value block. The derivatives of
+the values in the interior nodes vanish, and the stationary block
+in these nodes is diagonal with nonzero entries. The implicit
+function theorem starts the solution and continues it locally at
+every positive parameter where it remains stable and ordered.
+
+\emph{No loss of stability.}
+Fix $\alpha_0<1/2$ and continue with $\alpha\le\alpha_0$.
+Write $Q(z)=\prod_{j=1}^K(1-w_jz)$ with $|w_j|<1$, allowing zero
+parameters. The coefficients are bounded, and
+\begin{equation}\label{eq:poisson}
+ \phi'(t)=\alpha+\frac K2-\frac12\sum_{j=1}^K
+                 \frac{1-|w_j|^2}{|1-w_je^{it}|^2}.
+\end{equation}
+If a parameter approaches the unit circle along a subsequence,
+let $t_*$ be its limiting peak, so $w_je^{it_*}\to1$.
+On any fixed short interval $I$ about $t_*$ the integral of
+this Poisson kernel tends to $2\pi$, since its integral over the
+circle is $2\pi$ and it vanishes uniformly away from the peak.
+All the kernels are nonnegative. The net change of phase on $I$
+is at most $(\alpha_0+K/2)|I|-\pi+o(1)$.
+For $-\pi<t_*<\pi$ take $I$ so small that this contradicts
+$|\phi|\le\alpha_0\pi$ on $[-\pi,\pi]$.
+At the remaining point, represented by $\pi$, the derivative is
+positive on $[T,\pi]$ and even about $\pi$. A short interval about
+$\pi$ gives the same contradiction to positivity of the derivative.
+
+Take any positive limit parameter of the continuation. A subsequence
+now gives a stable limit and convergence of the phases with all
+derivatives. The errors cannot tend to zero, since then the limiting
+phase would vanish on $[0,T]$, contradicting \eqref{eq:derivative}
+and its endpoint values. They stay below $\alpha\pi$ by the bound
+$\alpha T$. Nonzero alternating values prevent any merger of
+adjacent nodes, a first contact at zero or an interior contact
+reaching $T$. The derivative zeros remain simple by the degree count.
+Thus the continuation reaches $\alpha_0$. This proves existence
+throughout the claimed range.
+
+\emph{Dependence on the endpoint.}
+The same local argument gives smooth dependence on $T$. Set
+\[
+                  \lambda_i=\frac{|Q_i|^2}{\sin u_i\,|d_i|}.
+\]
+Differentiate the value equations for $\phi$ and multiply by
+$\eps_i\lambda_i$. On summing, the coefficient terms disappear
+by \eqref{eq:divdiff}. Only the last node contributes a positional
+derivative. Hence
+\[
+ E'(T)=\frac{\lambda_{K+1}\phi'(T)}{\sum_i\lambda_i}>0 .
+\]
+The error tends to zero with $T$ by comparison with $\alpha T$.
+Integrating \eqref{eq:poisson} on $[T,\pi]$ gives
+$0<\alpha\pi-E(T)\le(\alpha+K/2)(\pi-T)$, proving the other limit.
+\end{proof}
+
+\subsection{The original interval and its contacts}
+
+\begin{proof}[Proof of Theorem~\ref{th:ap}, apart from the algebraic assertion]
+For $K=0$ the single cosine gives the result. If $\delta=0$,
+$b$ is a multiple of $2N$. Translation by $1/(2N)$ negates every
+allowed polynomial, and the lowest cosine suffices for the lower
+bound. Otherwise $0<\delta<\alpha\pi$ and $0<\alpha<1/2$.
+Lemma~\ref{le:phase} gives exactly one $T$ with $E(T)=\delta$.
+
+Put $t=2\pi b x$. An even polynomial takes the form
+\[
+                 \Re\big(e^{i\alpha t}D((-1)^h e^{it})\big)
+\]
+with $D$ real of degree at most $K$. Strict positivity on
+$|t|\le h\pi+T$, tested at both $t=s\pm h\pi$ for $|s|\le T$,
+would force $e^{i\alpha s}D(e^{is})$ into the open sector of
+angles $(-\delta,\delta)$ about the positive real axis.
+In particular $D(1)>0$ and $D$ does not vanish on this arc.
+This contradicts the phase comparison in Lemma~\ref{le:phase}.
+It gives the upper bound without any assumption on the zeros
+of the competing polynomial elsewhere.
+
+For $0<T'<T$ take the solution for $T'$ and denote its phase
+and error by $\phi_*,E_*$. Use its polynomial as $D$. On
+$|t|\le h\pi+T'$ write $t=s+j\pi$ with $|s|\le\pi$ and
+$j\equiv h\pmod 2$. Necessarily $|j|\le h$. The phase to test
+is $\phi_*(s)+j\pi\alpha$. If $|s|\le T'$ its absolute value
+is at most $E_*+h\pi\alpha<\pi/2$. If $s>T'$, then $j\le h-2$
+and
+\[
+ -\pi/2<E_*-h\pi\alpha\le\phi_*(s)+j\pi\alpha
+                     \le(h-1)\pi\alpha<\pi/2.
+\]
+Use reflection for $s<-T'$. This proves strict positivity on
+an interval of length $(h+T'/\pi)/b$. Let $T'\uparrow T$.
+\end{proof}
+
+\begin{prop}[Critical polynomial and dual weights]\label{pr:apdual}
+Suppose $K\ge1$ and $b>2N$ with $\delta>0$. Use $Q,T,u_i$ from
+Theorem~\ref{th:ap} and $X_i,Q_i,d_i$ from the proof of
+Lemma~\ref{le:phase}. Put
+\begin{equation}\label{eq:nodes}
+       t_i=u_i+\eps_i h\pi,\qquad
+       \omega_i=\frac{|Q_i|}{\sin u_i\,|d_i|}.
+\end{equation}
+On the centred closed interval of length $M(A)$, the nonzero
+nonnegative polynomials with allowed frequencies are exactly the
+positive multiples of
+\[
+         f_*(x)=\Re\big(e^{i\alpha t}Q((-1)^h e^{it})\big),
+                           \qquad t=2\pi b x.
+\]
+The unique dual probability on this interval places mass
+$\omega_i/(2\sum_j\omega_j)$ at each of $\pm t_i/(2\pi b)$.
+\end{prop}
+\begin{proof}
+Use the preceding interval argument at $T'=T$. Equality in the
+phase bound can occur only when $|s|\le T$, $|j|=h$ and
+$\phi(s)=\operatorname{sgn}(j)\delta$. Thus all zeros are precisely
+the displayed pairs. On the positive half in the $t$ variable,
+those with $\eps_i=-1$ occur first at $h\pi-u_i$ in decreasing
+index order, followed by $h\pi+u_i$ with $\eps_i=1$ in increasing
+index order. They are distinct. The $K$ interior pairs are double
+zeros by simplicity of the stationary points, while the endpoints
+are simple zeros by $\phi'(T)>0$.
+
+At the signed points $t_i$, $e^{\mathrm i\alpha t_i}Q_i=\mathrm i\eps_i|Q_i|$,
+where $\mathrm i$ denotes the imaginary unit.
+For arbitrary real $D$ of degree at most $K$, \eqref{eq:imag} gives
+\[
+    \Re\big(e^{\mathrm i\alpha t_i}D(e^{\mathrm i u_i})\big)
+          =-\eps_i\sin u_i\, P_D(X_i)/|Q_i|.
+\]
+Multiplying by $\omega_i$ and summing gives zero by
+\eqref{eq:divdiff}. Symmetry handles the odd part. This proves
+duality with strictly positive weights.
+
+Any allowed polynomial nonnegative on this interval must vanish at
+every displayed point, so its even and odd parts vanish there
+separately. The even part has $P_D=0$ by the $K+1$ nodes, and
+hence $D/Q$ is a real constant. For the odd part, represented by
+the imaginary part with real coefficients, vanishing gives
+$\Re(D(e^{\mathrm i u_i})\overline{Q_i})=0$. This real part is a polynomial
+in $X_i$ of degree at most $K$. It vanishes identically, so $D/Q$
+is a purely imaginary constant, necessarily zero by reality at zero.
+This proves the polynomial assertion. In particular, there is no
+strictly positive polynomial on the entire critical open interval.
+
+Conversely every dual law on this closed interval is supported on
+the zeros of $f_*$. The calculation for the odd part shows that
+evaluation at the $K+1$ signed points has rank $K+1$ on the odd
+space, so the two masses in each pair agree. On the even space
+the evaluation map has a one-dimensional kernel, hence rank $K$.
+The pair masses are therefore determined up to normalization.
+\end{proof}
+
+\subsection{Algebraic selection of the phase}\label{sec:algebraic}
+We finish the proof of Theorem~\ref{th:ap}. In the nontrivial case use
+\[
+ \begin{gathered}
+ x_i=\cos(u_i/b),\quad 1>x_1>\cdots>x_{K+1}>\cos(\pi/b),\\
+ y_i>0,\quad x_i^2+y_i^2=1,\quad z_i=(x_i+\mathrm i y_i)^b .
+ \end{gathered}
+\]
+Here $X_i=\Re z_i=T_b(x_i)$ differs from $x_i$. Require
+\begin{align*}
+ \alpha |Q(z_i)|^2+\Re(z_i Q'(z_i)\overline{Q(z_i)})&=0
+                                            &&(1\le i\le K),\\
+ e^{-\mathrm i\eps_i\delta}(x_i+\mathrm i y_i)^N Q(z_i)&\in(0,\infty)
+                                            &&(1\le i\le K+1).
+\end{align*}
+Membership in $(0,\infty)$ means zero imaginary part and positive
+real part. The constants are algebraic since $\delta/\pi$ is
+rational. Use real coefficients $a_j$ with $a_0=1$, the condition
+$|Q(v+iw)|^2>0$ for $v^2+w^2\le1$, and additionally
+\begin{equation}\label{eq:branch}
+           \sum_{j=0}^K a_j T_{N+jb}(x)>0
+                        \qquad(\cos(\pi/b)\le x\le1).
+\end{equation}
+This last inequality keeps the phase in $(-\pi/2,\pi/2)$ throughout
+$[0,\pi]$, since it starts at zero. Thus the equations select the
+stated real angles without any extra turns. Conversely the desired
+solution satisfies \eqref{eq:branch} by \eqref{eq:control}.
+Effective quantifier elimination over the real algebraic numbers
+\cite[Section~2.1]{Basu} therefore singles out exactly one real
+$x_{K+1}$. In isolating real roots of the resulting univariate
+polynomials one must retain the sign conditions and the ordering
+of the nodes. Only one real value satisfies the projected formula.
+In particular
+\[
+                      M(A)=h/b+\arccos(x_{K+1})/\pi .
+\]
+Algebraicity here concerns $x_{K+1}$. No complexity bound for
+this elimination is needed.
+
+\paragraph{A two-frequency example.}
+For $A=\{1,4\}$ put
+\[
+ r=\sqrt{(2+\sqrt{10})/12},\quad
+ c=\frac{1}{16r(1-2r^2)},\quad v=-r+\sqrt{1-2r^2}.
+\]
+Since $24r^4-8r^2-1=0$ and $1/3<r^2<4/9$,
+\[
+    x+cT_4(x)=8c(x-r)^2(x^2+2rx+3r^2-1).
+\]
+The bound $r<2/3$ gives $1-2r^2>(1-r)^2$, so the simple roots
+satisfy $-r-\sqrt{1-2r^2}<-1<v<0$. The remaining root $r$ is
+double. The expression is nonnegative on $[v,1]$.
+On any $[v+\eps,1]$ with $\eps>0$ small, adding a sufficiently
+small positive multiple of $x$ makes it strictly positive.
+Weights $-v/(r-v),r/(r-v)$ at $r,v$ annihilate both $x$ and
+$T_4(x)$. Hence $M(A)=\arccos(v)/\pi$, approximately $0.591074276021$.
+
+\section{A bound from opposite pairs of frequencies}\label{sec:nets}
+
+List the frequencies in increasing order. Pair the first with the
+last, the second with the penultimate, and so on, using the middle
+frequency twice if necessary. The largest pair sum gives a lower
+bound, and every initial segment gives its own bound.
+
+\begin{thm}[Opposite pairs]\label{th:reflect}
+Let $0<\lambda_1<\cdots<\lambda_m$ be real, $A=\{\lambda_i:1\le i\le m\}$.
+For $1\le r\le m$ put
+\[
+ A_r=\{\lambda_1,\ldots,\lambda_r\},\qquad
+ L_r=\max_{1\le i\le r}(\lambda_i+\lambda_{r+1-i}),\qquad
+ P_r(z)=\prod_{\lambda\in A_r}(z-e^{2\pi i\lambda/L_r}).
+\]
+Then
+\begin{equation}\label{eq:pairs}
+                    M(A)\ge \max_{1\le r\le m} r/L_r .
+\end{equation}
+For a fixed $r$, $M(A)=r/L_r$ if and only if
+\begin{enumerate}
+\item all $r$ pair sums equal $L_r$,
+\item $P_r$ has nonnegative coefficients,
+\item every frequency outside $A_r$ is congruent modulo $L_r$
+to a member of $A_r$.
+\end{enumerate}
+In that case the shortest dual probability is unique up to
+translation. It assigns the coefficients of $P_r(z)/P_r(1)$
+in ascending order to the nodes $(l-r/2)/L_r$, $0\le l\le r$.
+In particular, if $A=L-A\subset(0,L)$, then
+\begin{equation}\label{eq:reflect}
+ M(A)\ge m/L,\qquad
+ M(A)=m/L\quad\Longleftrightarrow\quad
+                    \text{all coefficients of $P_m$ are nonnegative}.
+\end{equation}
+For these symmetric sets $\max A\le3\min A$ suffices for equality.
+\end{thm}
+
+\subsection{A positive integral for a symmetric set}
+Fix $L>0$ and let $B=L-B\subset(0,L)$ have $m$ distinct elements.
+Write $\zeta_\nu=e^{2\pi i\nu/L}$ and
+$P(z)=\prod_{\nu\in B}(z-\zeta_\nu)$. Conjugate pairs and the
+possible root $-1$ give $P(0)=1$ and $P(v)>0$ for $v>0$.
+Use the scaled coordinate $t=Lx$. Put $T=2\pi$,
+$\epsilon=-(-1)^m$ and define, for $|t|<m/2$,
+\begin{equation}\label{eq:mellin}
+ H(t)=\int_{\R}\frac{e^{(t+m/2)u}}{P(e^u)}\,du,\qquad
+ Q(t)=(1+\epsilon\cos(Tt))H(t).
+\end{equation}
+The integral is positive and converges exponentially at both ends.
+To see that $Q$ is a polynomial in the allowed frequencies, integrate
+the integrand for $H$ around the rectangle with vertices
+$-R,R,R+2\pi i,-R+2\pi i$. The integrals on the vertical sides
+tend to zero by the same exponential decay, uniform in the height.
+The poles in the strip are simple, at $2\pi i\nu/L$ for $\nu\in B$.
+Thus
+\[
+ (1-e^{2\pi i(t+m/2)})H(t)
+ =2\pi i\sum_{\nu\in B}
+    \frac{e^{2\pi i(t+m/2)\nu/L}}{\zeta_\nu P'(\zeta_\nu)} .
+\]
+The real part on the left is $Q(t)$. On the right it is a real
+trigonometric polynomial with angular frequencies $2\pi\nu/L$
+in $t$, hence frequencies $\nu$ in $x$.
+
+As either endpoint is approached,
+$H(t)=(m/2-|t|)^{-1}+O(1)$. Indeed the leading terms of
+$1/P(e^u)$ at the two ends are $1$ and $e^{-mu}$, respectively,
+each with relative error $O(e^{-|u|})$. Consequently $Q$ extends
+as a nonnegative polynomial on the closed interval, with simple
+zeros at its endpoints and double zeros at the interior nodes
+$t=l-m/2$, $1\le l\le m-1$, and no other zeros there.
+
+\begin{rem}\label{rem:beta}
+To explain the formalization, we give a second proof that $Q$
+in \eqref{eq:mellin} is a trigonometric polynomial. It uses simple
+fractions and a beta integral. Put $w=t+m/2=k+v$, $k=\lfloor w\rfloor$. Suppose
+$0<v<1$. Interpolate $y^k$ at the roots of $P$ and divide by
+$P(y)$ to get
+\[
+ \frac{y^k}{P(y)}=\sum_{\nu\in B}
+       \frac{\zeta_\nu^k}{P'(\zeta_\nu)(y-\zeta_\nu)} .
+\]
+For $|\theta|<\pi$,
+\[
+  \int_{\R}\frac{e^{vu}}{e^u+e^{i\theta}}\,du
+     =\frac{\pi e^{i(v-1)\theta}}{\sin(\pi v)}.
+\]
+Indeed replace $e^{i\theta}$ by $a>0$ and use
+$e^u=as/(1-s)$ in Euler's beta integral. Both sides continue
+analytically in $a$ to the slit plane, since on compact subsets
+$|e^u+a|$ is bounded below by a positive multiple of $1+e^u$.
+Set $y=e^u$, $s_\nu=2\pi\nu/L$ and $\theta=s_\nu-\pi$.
+Multiplication by $2\sin^2(\pi w)$ gives
+\[
+ Q(t)=\pi i\sum_{\nu\in B}\frac{e^{i(\pi-s_\nu)}}{P'(\zeta_\nu)}
+       \left(e^{i(s_\nu-2\pi)w}-e^{is_\nu w}\right).
+\]
+At integral $w$ in the open interval both sides vanish directly.
+The two frequencies in each term are allowed by reflection. The
+formal version multiplies the integral and polynomial by $P(1)>0$.
+\end{rem}
+
+\subsection{Lowering individual frequencies}\label{sec:exchange}
+We need one feature of \eqref{eq:mellin}. With
+$d\mu(u)=e^{mu/2}\,du/P(e^u)$, the polynomial has the form
+\begin{equation}\label{eq:contrast}
+ f(t)=\int_{\R}e^{ut}
+       \left(C(u)+\epsilon\Re\big(e^{iTt}D(u)\big)\right)d\mu(u),
+ \qquad C\ge |D|,\quad C>0 .
+\end{equation}
+Initially $C=D=1$. It suffices here to have bounded continuous
+$C,D$, a finite nonzero positive measure $\mu$ and finite exponential
+moments throughout the open interval.
+
+Suppose the positive angular frequencies allowed for $f$ include
+$s$ and omit $j$, with $0<j<s<T$. Replace $s$ by $j$ in this list.
+We claim that we can keep \eqref{eq:contrast} and make the inequality
+$C>|D|$ strict everywhere. Multiply $C(u)$ by $R(u)$ and $D(u)$
+by $R(u+iT)$, where
+\begin{equation}\label{eq:exchange}
+ R(z)=\frac{z^2+s^2}{z^2+j^2}
+  =1+\frac{s^2-j^2}{2ij}
+        \left(\frac1{z-ij}-\frac1{z+ij}\right).
+\end{equation}
+The multipliers are bounded on the three lines $z=u,u\pm iT$.
+Moreover,
+\[
+ v\longmapsto\frac{|(u+iT)^2+v|^2}{(u^2+v)^2}
+           =1+\frac{T^2(T^2+2u^2-2v)}{(u^2+v)^2}
+\]
+has derivative $2T^2(v-T^2-3u^2)/(u^2+v)^3<0$ for $0<v<T^2$.
+Hence $|R(u+iT)|<R(u)$, giving the strict inequality.
+
+To verify the frequencies, expand the integrand as three
+exponentials of rates $z=u,u+iT,u-iT$, with respective coefficients
+$C,\epsilon D/2,\epsilon\overline D/2$. For $n=\pm j$ divide each
+coefficient by $z-in$ and denote the resulting integral by $g_n$.
+Then
+\[
+             (e^{-int}g_n(t))'=e^{-int}f(t).
+\]
+The denominators stay away from zero. Exponential moments at two
+interior points on opposite sides of $t$ justify differentiation.
+For each term $a_p e^{ipt}$ of $f$, a particular solution is
+$a_p e^{ipt}/(ip-in)$ since $p\ne n$. Only a multiple of $e^{int}$
+can be added to their sum. Combining these solutions according to
+\eqref{eq:exchange} multiplies each old coefficient by $R(ip)$
+and adds at most the two frequencies $\pm j$. In particular the
+coefficients at $\pm s$ disappear. This proves the claim.
+
+After even one replacement the resulting polynomial is strictly
+positive on the \emph{closed} interval. Indeed on the open interval
+it is bounded below by
+\[
+      \int_K e^{-m|u|/2}(C(u)-|D(u)|)\,d\mu(u)>0
+\]
+using the new coefficients and any compact interval $K$ of positive
+mass. Continuity of the polynomial gives the same bound at the
+endpoints. No exponential moments at the endpoints are needed.
+
+\subsection{Proof of the bound and the equality criterion}
+\begin{proof}[Proof of Theorem~\ref{th:reflect}]
+First take $r=m$, $L=L_m$. The numbers
+\[
+          \nu_i=\frac{\lambda_i+L-\lambda_{m+1-i}}2
+                          \qquad(1\le i\le m)
+\]
+are strictly increasing, lie in $(0,L)$, form a symmetric set $B$
+and satisfy $\nu_i\ge\lambda_i$. Unless all pair sums are equal,
+$B\ne A$. Strike the common elements from the two lists. The
+remaining elements of $B$ strictly exceed the corresponding elements
+of $A$ in increasing order. Indeed $B$ has at most as many elements
+below each threshold as $A$, a comparison preserved by the deletions,
+and the remaining lists are disjoint. Starting from \eqref{eq:mellin},
+make the corresponding replacements in angular frequencies, scaled
+by $2\pi/L$. Each new frequency is absent at its insertion. We obtain
+a polynomial with frequencies in $A$ strictly positive on
+$|x|\le m/(2L)$, hence on a slightly larger interval. This gives
+$M(A)>m/L$.
+
+If all pair sums equal $L$, take $B=A$ in \eqref{eq:mellin}.
+Integration of $Q$ confines any dual law on $|x|\le m/(2L)$ to
+the indicated nodes. Its weight polynomial $\sum_{l=0}^m w_lz^l$
+vanishes at all $e^{-2\pi i\lambda/L}$ for $\lambda\in A$. These
+are the $m$ distinct roots of $P_m$ by reflection. Normalization
+forces the weight polynomial to be $P_m/P_m(1)$, with positive
+endpoint weights. Thus a shorter interval centred at zero cannot
+support a dual law. Conversely nonnegative coefficients give a dual
+law at the claimed length. Lemma~\ref{le:dual} proves the assertion,
+including strict inequality if a coefficient is negative.
+If $\max A\le3\min A$, the ratios $\lambda/L$ lie in $[1/4,3/4]$.
+The factors $z^2-2z\cos(2\pi\lambda/L)+1$ and the possible factor
+$z+1$ have nonnegative coefficients.
+
+For general $r$, $M(A)\ge M(A_r)\ge r/L_r$. Equality requires
+equality for $A_r$ and its unique centred dual law to annihilate
+the remaining frequencies. The zeros of its Fourier transform
+are exactly the classes of $A_r$ modulo $L_r$, by the formula
+for the weight polynomial. This also proves sufficiency.
+\end{proof}
+
+The first $r$ frequencies give the largest bound by this method
+among all $r$-element subsets, by coordinatewise comparison. As
+another consequence, suppose $\lambda_m\le B$ and consecutive gaps
+are at least $h>0$. Then $\lambda_i\le B-(m-i)h$, so
+\begin{equation}\label{eq:separated}
+                M(A)\ge\frac{m}{2B-(m-1)h}.
+\end{equation}
+Equality requires every coordinate to attain its upper bound.
+Indeed each pair must attain the sum of its two upper bounds. For
+$m\ge2$ and this final progression put $a=B-(m-1)h$. The value
+in \eqref{eq:separated} is attained if and only if $h\le2a$.
+For $h>2a$ use the lowest cosine. For $h=2a$ use the two-point
+law at $\pm1/(4a)$. For $h<2a$ we can check the coefficients
+directly, also for real $a,h$. Set $L=2a+(m-1)h$, $\delta=\pi h/L$,
+$q=e^{2i\delta}$ and $\zeta_j=-e^{i(2j-m+1)\delta}$ for $0\le j<m$.
+These are the roots of $P_m=\sum p_j z^j$. Their progression gives
+$(z-\zeta_{m-1})P_m(qz)=q^m(z-\zeta_0/q)P_m(z)$.
+Comparing coefficients yields
+\[
+ \sin(j\delta)p_j=\sin((m+1-j)\delta)p_{j-1}\qquad(1\le j\le m).
+\]
+Since $m\delta<\pi$ and $p_0=1$, all $p_j>0$.
+For $m=1$ equality in \eqref{eq:separated} means $\lambda_1=B$.
+
+\subsection{A spacing test for equality}\label{sec:spacing}
+
+Consider a symmetric $A=L-A\subset(0,L)$ with $m=|A|$. The
+following sufficient condition is sharp for a bound on the gaps
+alone. It allows unequal gaps.
+
+\begin{thm}\label{th:spacing}
+If consecutive frequencies of $A$ are at distance at most $L/m$,
+then $M(A)=m/L$. The extremal probability charges every one of
+the $m+1$ nodes unless $A$ is exactly
+$\{(2j-1)L/(2m):1\le j\le m\}$. In that exception the two
+endpoints have equal mass and all other masses vanish.
+Only gaps in the linear ordering of $A$ are constrained.
+\end{thm}
+
+For a progression of $m\ge2$ terms the condition is precisely
+$h\le2\min A$, so no larger universal spacing suffices. The theorem
+is a consequence of a coefficient inequality for polynomials with
+unit-modulus zeros. It gives, in particular, a test for conjugation
+invariant subsets of roots of unity as asked in \cite{Deaett}.
+For even degree with equally spaced arguments in the upper half of
+the circle see the positivity results of Evans and Greene
+\cite[Theorems~1--3]{EG}. Here the upper-half arguments can be
+arbitrarily nonuniform subject to the gap bound. We give the
+proof and a stronger criterion in Appendix~\ref{app:spacing}.
+
+\subsection{Which nets give the progression value?}
+For positive integer parameters put
+\[
+ A=\left\{a_0+\sum_{j=1}^n e_j a_j:e_j\in\{0,1\}\right\},\qquad
+                    L=2a_0+\sum_{j=1}^n a_j.
+\]
+Complementing the choices gives $A=L-A$. The same holds for a
+positive generalized arithmetic progression with $0\le e_j\le k_j$
+integral, replacing $a_j$ by $k_ja_j$ in the formula for $L$.
+Repeated representations count only once in $m$.
+
+For the nets of \cite[Question~4]{KO} with positive parameters and
+all sums distinct, $m=2^n$. Thus
+\begin{equation}\label{eq:net}
+ \frac{2^n}{L}\le M(A),\qquad
+ M(A)=\frac{2^n}{L}\quad\text{if }\sum_{j=1}^n a_j\le2a_0.
+\end{equation}
+Another sufficient condition for equality, when the steps
+$a_1\le\cdots\le a_n$ are sorted, is
+\begin{equation}\label{eq:net-gap}
+              \max_{1\le j\le n}\left(a_j-\sum_{i<j,\ i\ge1}a_i\right)
+                      \le L/2^n\qquad(n\ge1).
+\end{equation}
+Indeed the left side is the largest gap of the ordered subset
+sums. Each positive candidate is a gap from the sum of all earlier
+steps to the next step. For the reverse bound add one step at a
+time. The new set is the union of the old one with its translate,
+so the largest gap can increase only across disjoint hulls.
+Apply Theorem~\ref{th:spacing}. For example $A=\{3,6,8,11\}$,
+from $(a_0,a_1,a_2)=(3,3,5)$, gives $M(A)=2/7$ by this test,
+although $\max A>3\min A$.
+
+The full equality test is \eqref{eq:reflect}. In particular,
+the coefficient of $z^{m-1}$ in $P=P_m$ is
+\[
+ -e^{2\pi i a_0/L}\prod_{j=1}^n(1+e^{2\pi i a_j/L})
+                =2^n\prod_{j=1}^n\cos(\pi a_j/L).
+\]
+If $a_n>2a_0+\sum_{j<n}a_j$, precisely one cosine is negative.
+Then $M(A)>2^n/L$. Fixing the other parameters with distinct
+partial sums and letting $a_n\to\infty$ makes
+$M(A)/(2^n/L)$ unbounded, by the single cosine at $a_0$.
+
+The definition in \cite[p.~2]{KO} gives the symmetrized sumset
+and its cardinality. If signed parameters are admitted, the
+positive half after symmetrization can fail to be reflection
+symmetric. For example $(-1,3,5)$ gives $A=\{1,2,4,7\}$,
+with $1+7\ne2+4$. For an arbitrary finite nonempty set $A$ of
+distinct positive integer frequencies, put $a=\min A$, $B=\max A$
+and $m=|A|$.
+Then
+\begin{equation}\label{eq:general}
+ \max\left\{\frac1{2a},\frac{m}{2B-m+1}\right\}
+ \le M(A)\le
+ \min\left\{\frac12\sum_{\lambda\in A}\lambda^{-1},
+                       \frac{B-a+1}{B+a}\right\}.
+\end{equation}
+The upper bounds follow from \eqref{eq:jensen} and inclusion in
+the full band $[a,B]$ using \cite[Theorem~2]{KO}. The lower
+bounds follow from \eqref{eq:pairs} and \eqref{eq:separated}.
+For the signed example $A=\{1,2,4,7\}$ the segment $\{1,2,4\}$
+already gives $M(A)>3/5$ since the pair sums differ.
+For individual integer nets Proposition~\ref{pr:cheb} gives an
+exact finite procedure even without symmetry. We give no general
+closed expression for the value in the strict cases of
+\eqref{eq:reflect} or for nets lacking reflection symmetry.
+
+\section{Independent random frequencies}\label{sec:random}
+
+In Question~3 of \cite{KO}, each $n\in\{1,\ldots,N\}$ is included
+independently with probability $p$. Denote the resulting positive
+set by $A_N$, and write $M_N=M(A_N)$. Let $n_1<n_2<\cdots$ be
+the selected positions in this finite sample, with $1/n_j=0$
+for missing positions. Define $D_m=\sum_{j=1}^m 1/(2n_j)$.
+The dependence of $D_m$ on $N$ will be understood.
+Each $M_N$ is measurable since there are only finitely many
+possible samples up to position $N$.
+
+\begin{thm}\label{th:random}
+Fix $0\le p\le1$ and use initial segments of one Bernoulli sequence
+of parameter $p$. For each integer $m\ge1$ there is a nonnegative
+random variable $Z_m$ satisfying
+\begin{equation}\label{eq:weak}
+  D_1\le M_N\le D_m+Z_m\quad\text{a.s.\ for all }N,\qquad
+  \PP(Z_m>px)\le C_m x^{-(m+1)}\quad(x>0).
+\end{equation}
+The constants are independent of $p,N$. In particular
+\[
+ \|Z_m\|_{L^q}\le C_{m,q}p\quad(1\le q<m+1),\qquad
+ \|M_N-D_1\|_{L^q}\le C_qp\quad(1\le q<2).
+\]
+For $p\to0$, $Np\to\infty$ the endpoint satisfies
+\begin{equation}\label{eq:endpoint}
+                 \E(M_N-D_1)^2\asymp p^2\log(1/p).
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{th:distribution}
+Suppose $p\to0$, $Np\to\infty$. This includes $p=N^{-\delta}$
+for fixed $0<\delta<1$. Then $M_N/p$ is tight and
+\[
+ \PP(M_N/p<1-\eps)\longrightarrow0\quad(\eps>0),\qquad
+ \liminf\PP(M_N>Cp)\ge 1-e^{-1/(2C)}\quad(C>0).
+\]
+Along every choice $x\to\infty$ with $px\to0$,
+\begin{equation}\label{eq:tail}
+                         \PP(M_N>px)\sim\frac{1}{2x}.
+\end{equation}
+The mean and moments satisfy
+\begin{equation}\label{eq:moments}
+ \begin{gathered}
+ \E M_N=\frac p2\log(1/p)+O(p),\\
+ \E M_N^q\sim 2^{-q}\zeta(q)p\quad(q>1),\qquad
+ \E M_N^q\asymp_q p^q\quad(0<q<1).
+ \end{gathered}
+\end{equation}
+\end{thm}
+
+The lowest frequency is responsible for the leading term in the
+mean and the tail in \eqref{eq:tail}. To control the remaining
+frequencies we construct a single nonnegative function whose
+Fourier transform vanishes at all sufficiently large selected
+frequencies on the rescaled line. This step uses the whole
+infinite sequence even when the original question uses only $N$
+positions. The conclusions do not identify a limiting distribution
+for $M_N/p$.
+
+\subsection{Counting and spacing on the rescaled line}
+
+Take $0<p\le1$, as $p=0$ is immediate with $Z_m=0$. Let
+$\Lambda=\{pn:n\ge1\text{ is selected}\}$. Denote its points
+in increasing order by $\lambda_1,\lambda_2,\ldots$. These indices
+refer to the infinite sequence, which almost surely has infinitely
+many selections. Put $N_\Lambda(u)=|\Lambda\cap(0,u]|$. Write $d(u)$ for
+the minimum distance between distinct points of
+$(\Lambda\cup\{0\})\cap[0,u]$, with value $+\infty$ for a singleton.
+
+\begin{lem}\label{le:count}
+There exists a random $A\ge2$ with $\PP(A>v)\le C e^{-cv}$ for
+absolute $C,c>0$ independent of $p$, such that simultaneously
+for all $u\ge0$
+\begin{equation}\label{eq:spacing}
+      |N_\Lambda(u)-u|\le A(1+u)^{2/3},\qquad
+      d(u)\ge e^{-A}(1+u)^{-3}.
+\end{equation}
+\end{lem}
+\begin{proof}
+At integer $j\ge1$ the mean of $N_\Lambda(j)$ differs from $j$ by
+less than one and the variance is at most $j$. For $v\ge2$,
+Bernstein's inequality gives
+\[
+ \PP\big(|N_\Lambda(j)-j|>v(1+j)^{2/3}\big)
+ \le 2\exp\big(-c\min\{v^2(1+j)^{1/3},v(1+j)^{2/3}\}\big)
+ \le 2e^{-cv(1+j)^{1/3}} .
+\]
+This is summable over $j$ with sum at most $C e^{-c'v}$.
+For $d>0$ the expected number of selected points within distance
+$d$ of zero is at most $d$ when the inequality is strict.
+The expected number of ordered pairs $\lambda<\nu\le j$ with
+$\nu-\lambda<d$ is at most $(j/p)(d/p)p^2=jd$. Thus
+$\PP(d(j)<e^{-v}(1+j)^{-3})\le e^{-v}(1+j)^{-2}$.
+Take the maximum of two and the countable suprema of
+$|N_\Lambda(j)-j|/(1+j)^{2/3}$ and $-\log d(j)-3\log(1+j)$,
+with the latter term understood as $-\infty$ for $d(j)=+\infty$.
+A fixed enlargement of this maximum suffices for $A$ by rounding
+$u$ to its neighbouring integers. At zero use $N_\Lambda(0)=0$.
+\end{proof}
+
+\subsection{Removing a single zero from a product}
+
+Hereafter fix a realization satisfying \eqref{eq:spacing}. The
+notation $CA^C$ allows the absolute constant and exponent to
+increase from one estimate to the next. For $\lambda\in\Lambda$
+put
+\[
+             P_\lambda(z)=\prod_{\nu\in\Lambda\setminus\{\lambda\}}
+                                (1-z^2/\nu^2).
+\]
+The counting bound implies $\sum_{\nu\in\Lambda}\nu^{-2}<\infty$,
+so the products converge locally uniformly and $P_\lambda(\lambda)$
+is nonzero.
+
+\begin{lem}\label{le:product}
+Uniformly in the deleted point $\lambda$,
+\begin{align}
+ \log|P_\lambda(z)|&\le\pi|z|+CA^C(1+|z|)^{3/4} &&(z\in\C),\notag\\
+ \log|P_\lambda(x)|&\le CA^C(1+|x|)^{3/4} &&(x\in\R),\label{eq:product}\\
+ \log|P_\lambda(\lambda)|&\ge-CA^C(1+\lambda)^{3/4}.\notag
+\end{align}
+\end{lem}
+\begin{proof}
+Deleting one point increases the count error by at most one.
+For $R>0$ consider
+\[
+ f_R(u)=\log|1-R^2/u^2|,\qquad g_R(u)=\log(1+R^2/u^2).
+\]
+Their integrals over $(0,\infty)$ are zero and $\pi R$,
+respectively. Primitives are
+\begin{gather*}
+ (u-R)\log|u-R|+(u+R)\log(u+R)-2u\log u,\\
+ u g_R(u)+2R\arctan(u/R).
+\end{gather*}
+The first primitive extends continuously at $R$. Use $f_R$ at
+$R=|x|$ for the real estimates and $g_R$ at $R=|z|$ to
+majorize the logarithm for complex arguments. At $R=0$ the
+upper bounds are immediate.
+
+Remove $0<u<1$ and $|u-R|<1$. On their union the integral of
+the absolute value of either function is $O(\log(2+R))$,
+by integrability of the logarithms at zero and $R$.
+By \eqref{eq:spacing} this union contains $O(A(1+R)^{2/3})$
+nodes of $\Lambda\setminus\{\lambda\}$. Each term there is bounded
+above by $C(A+\log(2+R))$ by separation from zero. For the lower
+estimate at $R=\lambda$ each of these nodes satisfies
+\[
+             |\nu-\lambda|\ge e^{-A}(2+\lambda)^{-3}
+\]
+and $\nu$ is separated from zero by the same bound. Thus
+$f_\lambda(\nu)\ge-C(A+\log(2+\lambda))$. A real zero at
+another evaluation point only makes the desired upper bound
+automatic.
+
+On the parts left in $[1,2R+2]$ the endpoint values and total
+variation are $O(\log(2+R))$ by monotonicity on each side of
+the singularity. Partial summation against the count error costs
+$O(A(1+R)^{2/3}\log(2+R))$, allowing either convention at the
+finite endpoints. Above $2R+2$ the derivatives are $O(R^2u^{-3})$.
+Integrating this against $O(A(1+u)^{2/3})$ costs
+$O(A(1+R)^{2/3})$, including the lower boundary term,
+and the boundary term at infinity is zero. Absorb the logarithm
+into $(1+R)^{3/4}$ in the combined error to get \eqref{eq:product}.
+\end{proof}
+
+\subsection{Nonnegative interpolation}
+
+\begin{lem}\label{le:killing}
+For some $B=CA^C\ge2$ there is a probability on $[-2,2]$
+whose Fourier transform vanishes at every $\lambda\in\Lambda$
+with $\lambda>B$.
+\end{lem}
+\begin{proof}
+Take a smooth even probability density $\psi$ supported on
+$[-1/4,1/4]$ with
+\[
+          0\le\widehat\psi(x)\le C e^{-c|x|^{7/8}}\quad(x\in\R).
+\]
+For instance take two copies of the centred uniform law of length
+$c_0 j^{-8/7}$ for each $j\ge1$, and convolve all these laws.
+Choose $c_0$ small enough for the sum of the radii to be at most
+$1/4$. The series of independent variables converges absolutely.
+Its transform is a product of squared sinc functions. At large
+$|x|$ the first $\lfloor c_1|x|^{7/8}\rfloor$ sinc factors
+have modulus at most $1/2$ for fixed small $c_1>0$. This gives
+the estimate and smoothness by Fourier inversion.
+
+For $\lambda\in\Lambda$ form
+\[
+ F_\lambda(z)=\frac{P_\lambda(z)}{P_\lambda(\lambda)}
+   \frac{\widehat\psi(z-\lambda)+\widehat\psi(z+\lambda)}
+        {1+\widehat\psi(2\lambda)} .
+\]
+It is even, real on the real axis, and
+$F_\lambda(\nu)=\one_{\{\nu=\lambda\}}$ at all positive nodes.
+By \eqref{eq:product} it is entire of exponential type at most
+$3\pi/2$. Indeed each shifted transform is bounded by
+$e^{(\pi/2)|\Im z|}$, and the additional radial exponent in
+\eqref{eq:product} is sublinear. On the real line,
+\begin{equation}\label{eq:interpolation}
+ |F_\lambda(x)|\le
+ e^{CA^C(1+\lambda)^{3/4}}
+ \left(e^{-c'|x-\lambda|^{7/8}}+e^{-c'|x+\lambda|^{7/8}}\right).
+\end{equation}
+Here we used subadditivity of the power $3/4$ and
+$K v^{3/4}\le (c/2)v^{7/8}+C_cK^7$ for $v,K\ge0$.
+
+The inverse Fourier transform $g_\lambda$ is real, even and
+continuous, supported on $[-3/4,3/4]$, and
+$\|g_\lambda\|_\infty\le\exp(CA^C(1+\lambda)^{3/4})$.
+The norm bound follows by integration. We detail the support
+step of the Paley--Wiener argument to fix the normalization.
+Write $F=F_\lambda$, $\sigma=3\pi/2$. For every $\eta>0$,
+\[
+                |F(z)|\le C_{\eta,\lambda,A}
+                             e^{(\sigma+\eta)|\Im z|}.
+\]
+Indeed $F(z)e^{i(\sigma+\eta)z}$ is bounded on the real and
+positive imaginary axes by \eqref{eq:interpolation} and the
+radial type estimate. Apply the maximum principle in each upper
+quadrant, first multiplying by
+$\exp(-\gamma(e^{-i\beta}z)^{3/2})$ with $\beta$ the central
+angle of the quadrant and $\gamma>0$. On this sector the real
+part of the power is at least $\cos(3\pi/8)|z|^{3/2}$, which
+absorbs exponential growth on the outer circular arc. Let
+$\gamma\downarrow0$ and use reflection below.
+
+Multiply $F$ by $(\sin(\eta z)/(\eta z))^2$. The resulting
+bound is $C_{\eta,\lambda,A}e^{(\sigma+3\eta)|\Im z|}
+(1+|z|)^{-2}$. Shift the inverse Fourier contour upwards for
+$x>(\sigma+3\eta)/(2\pi)$ and downwards for the opposite range
+$x<-(\sigma+3\eta)/(2\pi)$. Sending its height to infinity
+gives zero there. On the real axis let $\eta\downarrow0$ by
+dominated convergence. This proves the support assertion, and
+$\widehat g_\lambda=F_\lambda$ at every real point by continuity.
+
+Set $f_0=\one_{[-3/2,3/2]}*\psi$. It equals one on $[-1,1]$,
+is supported on $[-2,2]$ and has
+$|\widehat f_0(\lambda)|\le C e^{-c\lambda^{7/8}}$. Define
+\[
+         f=f_0-\sum_{\substack{\lambda\in\Lambda\\\lambda>B}}
+                                   \widehat f_0(\lambda)g_\lambda .
+\]
+Choose $B=CA^C$ with absolute constant and exponent sufficiently
+large. For $\lambda>B$ the growth exponent in the sup norm
+is then at most $c\lambda^{7/8}/2$. By \eqref{eq:spacing} the
+sum of the sup norms of the corrections is at most
+\[
+       CA\sum_{j\ge\lfloor B\rfloor}(2+j)e^{-c' j^{7/8}}<1/2 .
+\]
+All corrections are supported where $f_0=1$, so $f$ is nonnegative
+with positive integral. The sum converges absolutely uniformly
+and in $L^1$. At each required frequency all but the corresponding
+correction vanish in Fourier space. Normalize $f$ by its integral.
+\end{proof}
+
+\subsection{Low frequencies and the endpoint}
+
+\begin{proof}[Proof of Theorem~\ref{th:random}]
+Start from Lemma~\ref{le:killing} and convolve with the equal
+two-point laws on $\{\pm1/(4\lambda)\}$ for the finitely many
+$\lambda\in\Lambda$ with $\lambda\le B$ and $\lambda\le pN$.
+Multiplying the resulting variable by $p$ gives a law whose
+Fourier transform at $n$ is the former one at $pn$.
+By Lemma~\ref{le:dual},
+\begin{equation}\label{eq:random-bound}
+            D_1\le M_N\le p\left(4+
+             \sum_{\substack{\lambda\in\Lambda\\\lambda\le B,\ \lambda\le pN}}
+                       \frac1{2\lambda}\right).
+\end{equation}
+For the empty finite sample use our convention. The part of
+the sum with $\lambda\ge1$ is at most $CA^C$ by counting up
+to $B$. Set $H=N_\Lambda(1)$, the number of nodes up to one.
+Removing the first $m$ terms when present bounds the remaining
+small-frequency sum by $H\one_{\{H\ge m+1\}}/(2\lambda_{m+1})$.
+Thus one can take
+\begin{equation}\label{eq:Zm}
+           Z_m=p\left(CA^C+
+                    \frac{H\one_{\{H\ge m+1\}}}{2\lambda_{m+1}}\right).
+\end{equation}
+This bound depends only on measurable counts, spacings and order
+statistics of the infinite sequence. No measurable choice of the
+interpolating density is required.
+
+Put $J=\lfloor1/p\rfloor$ and $r=m+1$. All fixed moments of
+$H$ are uniformly bounded, since $H$ is binomial with $Jp\le1$
+and its factorial moments are at most one.
+Condition on any $H=h\ge r$ of positive probability.
+The selected sites among the first $J$ form a uniform $h$-element
+subset.
+If $h/\lambda_r>x$, at least $r$ of them belong to the first
+$K$ sites where $pn<h/x$, restricting to $1\le n\le J$.
+We have $K\le h/(px)$ and $pJ\ge1/2$. Counting the possible
+$r$-subsets gives
+\[
+ \PP(h/\lambda_r>x\mid H=h)
+       \le \binom{h}{r}\frac{\binom{K}{r}}{\binom{J}{r}}
+       \le \binom{h}{r}(2h/x)^r .
+\]
+Average this inequality and use the exponential tail of $A$ for
+the other term of \eqref{eq:Zm}. This proves \eqref{eq:weak}.
+Integration gives the stated strong bounds below the endpoint.
+
+For $m=1$ use $0\le M_N-D_1\le1$ and integrate
+$\min(1,Cp^2/y^2)$ against $2y\,dy$ on $(0,1)$ for the upper
+bound in \eqref{eq:endpoint}. For the lower bound take the
+disjoint events $n_1=n<n_2=j\le2n$ with
+$n\le\lfloor1/(2p)\rfloor$. Eventually $2n\le N$. Each event
+has probability $p^2(1-p)^{j-2}\gtrsim p^2$. By
+Theorem~\ref{th:reflect} for $\{n,j\}$ and monotonicity,
+\[
+                 M_N-D_1\ge\frac2{n+j}-\frac1{2n}\ge\frac1{6n}.
+\]
+Summing the squared bound over the $n$ choices of $j$ and then
+over $n$ gives the matching logarithm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:distribution}]
+Jensen's bound at radius $N$ gives
+\[
+        NM_N\ge\sum_{n=1}^N \one_{\{n\in A_N\}}\log(N/n).
+\]
+The mean of the sum is $(1+o(1))pN$ and its variance is $O(pN)$,
+by comparison with the integrals of $-\log u$ and $\log^2u$
+on $(0,1]$. This proves the asserted lower bound in probability.
+For any $x>0$ we have exactly
+\[
+ \PP(D_1>px)=1-(1-p)^{\min\{N,\lceil1/(2px)\rceil-1\}} .
+\]
+This probability is at most $1/(2x)$, and for fixed $x>0$
+it tends to $1-e^{-1/(2x)}$. Together with \eqref{eq:weak}
+this proves tightness and the fixed-level lower bound.
+
+If $x\to\infty$ and $px\to0$, the truncation at $N$ is eventually
+inactive and rounding changes the exponent times $p$ by
+$O(p)=o(1/x)$. Thus $\PP(D_1>px)\sim1/(2x)$.
+For fixed $0<\eps<1$ use
+\[
+ \PP(D_1>px)\le\PP(M_N>px)
+ \le \PP(D_1>(1-\eps)px)+\PP(Z_1>\eps px).
+\]
+The last term is $O_\eps(x^{-2})$. Letting $\eps\downarrow0$
+after taking limits proves \eqref{eq:tail}.
+
+Finally
+\[
+             \E D_1^q=2^{-q}p\sum_{n=1}^N (1-p)^{n-1}n^{-q}.
+\]
+For $q=1$ the infinite sum including its prefactor is
+$p\log(1/p)/(2(1-p))$ and the discarded tail is at most
+$(1-p)^N/(2(N+1))=O(p)$. The difference in means is $O(p)$.
+For $q>1$ dominated convergence gives the asserted asymptotic
+for $\E D_1^q$. Choose $1<r<\min(q,2)$. Since $M_N-D_1\le1$,
+its $q$th moment is at most its $r$th moment, which is
+$O_r(p^r)=o(p)$. Apply the $L^q$ triangle inequality in both
+directions. For $0<q<1$ the geometric sum is $O_q(p^{q-1})$
+before the prefactor by comparison with an exponential integral.
+Subadditivity and $\E Z_1^q\le(\E Z_1)^q$ give the upper bound,
+and the lower bound in probability gives the reverse order.
+\end{proof}
+
+\section{The shortest dual interval with a given number of frequencies}
+\label{sec:sparse}
+
+Here the set of required Fourier zeros may vary. We first count the
+coefficients that remain nonzero. Write $[k]=\{1,\ldots,k\}$, with
+$[0]=\varnothing$. An open arc of length one means the complement
+of a single point.
+
+\begin{thm}[Missing arc]\label{th:gap}
+Let $\tau$ be any probability on $\T$, $N\ge1$, and put
+\[
+  S=\{n\in[N]:\widehat\tau(n)\ne0\},\qquad k=|S|,\qquad L=N+k+1 .
+\]
+Every open arc disjoint from $\supp\tau$ has length at most
+\begin{equation}\label{eq:gap}
+                          g_{N,k}=\frac{2k+1}{N+k+1}.
+\end{equation}
+Equality forces $S=[k]$ and determines the measure up to rotation.
+For $k=N$ it is a point mass. For $k<N$ rotate the midpoint of
+the missing arc to angle $\pi$ and use radians in $[-\pi,\pi]$.
+Set
+\begin{equation}\label{eq:grid}
+ \begin{gathered}
+ c_j=(2j+1)\pi/L\quad(0\le j\le k),\qquad b=\pi-c_k=(N-k)\pi/L,\\
+ x_l=-b+2\pi l/L\quad(0\le l\le N-k),\qquad
+ W(x)=\prod_{j=0}^{k-1}(\cos x+\cos c_j).
+ \end{gathered}
+\end{equation}
+The extremizer $\tau_{N,k}$ has weights proportional to $W(x_l)$
+at these points, in angular coordinates. It attains \eqref{eq:gap}
+and has precisely the stated $k$ nonzero coefficients in $[N]$.
+\end{thm}
+
+\begin{proof}
+The assertion for $k=N$ is immediate. Suppose $k<N$ and an arc
+of length at least $g_{N,k}$ is missing. Rotate as in the statement,
+which preserves $S$. The support is then contained in $[-b,b]$.
+We use the same notation for the measure in radians, so Fourier
+testing at $n$ uses $e^{-inx}$.
+
+\paragraph{A polynomial for the final block.}
+Put $\epsilon=(-1)^L$ and for $|x|<b$ define
+\[
+             Q(x)=\frac{1+\epsilon\cos(Lx)}
+                    {\prod_{j=0}^k(\cos x+\cos c_j)}.
+\]
+Every denominator factor is positive there. Let $z=e^{ix}$ and
+$D(z)=\prod_{j=0}^k(z+e^{ic_j})(z+e^{-ic_j})$. Its $2k+2$
+roots are distinct because $0<c_0<\cdots<c_k<\pi$. They all
+satisfy $z^L=-\epsilon$. Thus
+\begin{equation}\label{eq:gapQ}
+          Q(x)=2^k\epsilon\,z^{-N}(z^L+\epsilon)
+                                 \frac{z^L+\epsilon}{D(z)}
+\end{equation}
+is a trigonometric polynomial with frequencies confined to
+$k+1\le |n|\le N$, since the quotient has degree $N-k-1$.
+The zeros of its numerator on $[-b,b]$ are the $N-k+1$ nodes
+in \eqref{eq:grid}. Each is double before cancellation. Only the
+two endpoints lose one order to the denominator and each becomes
+a simple zero. Thus $Q\ge0$ on $[-b,b]$ with exactly those zeros.
+
+\paragraph{Why the frequencies are forced.}
+Let $A=[N]\setminus S$ and $m=N-k$. A lift of the rotated law
+to the line is dual for $A$ on an interval of length $m/L$ in turns.
+Successive gaps in $A$ are at least one. Equality is necessary
+in \eqref{eq:separated}, since $2N-(m-1)=L$. Hence $A$ is
+the final block and $S=[k]$.
+
+\paragraph{The equality measure.}
+Now $\int Q\,d\tau=0$ forces support on the displayed nodes.
+The equations for their weights are
+\begin{equation}\label{eq:vander}
+       \sum_{l=0}^{N-k}w_l e^{inx_l}=0\qquad(k+1\le n\le N).
+\end{equation}
+After factoring $e^{i(k+1)x_l}$ from column $l$ the matrix is
+Vandermonde of rank $N-k$, since the $e^{ix_l}$ are distinct.
+The weights are unique up to scale.
+
+Extend the grid through $l=L-1$. Each of the $2k$ extra points
+is a zero of $W$, since the angles $\pi\pm c_j$ for $0\le j<k$
+are precisely the grid points outside $[-b,b]$ modulo $2\pi$.
+Every weight $W(x_l)$ on the original nodes is positive.
+The degree of $W$ is $k$, and $1\le n-k\le n+k\le L-1$ in
+\eqref{eq:vander}. Summation over the full grid therefore verifies
+these equations for the proposed weights. For $k=0$ this is the
+uniform grid. Both endpoints always carry mass. A strictly longer
+missing arc would confine the support strictly inside $[-b,b]$,
+which proves the bound for all $k$. The constructed measure attains
+it. None of its first $k$ coefficients can vanish, since the bound
+just proved is strictly increasing in $k$.
+\end{proof}
+
+\begin{rem}\label{rem:exchange}
+For the integer result we record another way to apply the same
+exchange argument. This is the version used in the Lean proof.
+In radians the explicit $Q$ in \eqref{eq:gapQ} has the form
+\eqref{eq:contrast} with $T=L$, $C=D=1$ on $(-b,b)$. Indeed
+\[
+ \frac1{\cos x+\cos c}=\frac12\sec\frac{x+c}2\sec\frac{x-c}2,
+ \qquad
+ \sec(y/2)=\frac1\pi\int_0^1
+ \frac{\exp\!\left(\frac{y}{2\pi}\log\frac{t}{1-t}\right)}
+ {\sqrt{t(1-t)}}\,dt\quad(|y|<\pi).
+\]
+The last integral including its prefactor is
+$\Gamma(a)\Gamma(1-a)/\pi$ for $a=1/2+y/(2\pi)$ by Euler's
+beta integral. Use $y=x\pm c_j$ and convolve the positive
+measures. Their exponential moments are finite throughout
+$(-b,b)$. If $S\ne[k]$, pair $S\setminus[k]$ bijectively with
+$[k]\setminus S$ and replace the former frequencies by the latter
+as in Section~\ref{sec:exchange}, giving the required strict
+polynomial directly.
+\end{rem}
+
+\begin{thm}[Stability]\label{th:stability}
+Fix $N\ge1$ and $0\le k<N$. Suppose $\tau$ has exactly $k$
+nonzero Fourier coefficients in $[N]$ and omits an open arc of
+length at least $g_{N,k}-\rho$, with $0\le\rho\le\rho_{N,k}$
+for some sufficiently small constant $\rho_{N,k}>0$.
+Then $S=[k]$. After rotating the arc midpoint to $\pi$ as above,
+\[
+ \int\dist(x,\{x_0,\ldots,x_{N-k}\})^2\,d\tau(x)
+              \le C_{N,k}\rho,\qquad
+ W_1(\tau,\tau_{N,k})\le C_{N,k}\sqrt{\rho}.
+\]
+Here $W_1$ is the infimum of the expected circular distance over
+couplings of the two laws, using angular distance in radians.
+\end{thm}
+\begin{proof}
+Each noninitial choice of $S$ gives a strictly positive polynomial
+on $[-b,b]$ by strict inequality in \eqref{eq:separated} for the
+complement. It stays positive on a slightly larger interval. There are only finitely many choices. For sufficiently
+small $\rho$, the support lies in $[-b-\pi\rho,b+\pi\rho]$,
+so all such choices are excluded. When there are none this
+conclusion is immediate. Take $\rho_{N,k}$ small enough also
+that the enlarged interval lies inside $(-\pi,\pi)$.
+
+For $Z=\{x_l:0\le l\le N-k\}$, the zeros of $Q$ are simple at
+the endpoints and double in the interior. Thus
+$Q(x)\ge c_{N,k}\dist(x,Z)^2$ on $[-b,b]$. On the two added
+pieces $Q\ge-C_{N,k}\rho$ by bounded derivative, and the distance
+to $Z$ is at most $\pi\rho$. Integrating and using
+$\int Q\,d\tau=0$ gives the first bound.
+
+Move each point to a nearest node, breaking ties by the smallest
+index. By Cauchy--Schwarz this costs $O_{N,k}(\sqrt\rho)$.
+It changes each of the first $N$ Fourier coefficients by at most
+$O_{N,k}(\sqrt\rho)$ by the Lipschitz bound for the corresponding
+character. Adjoin the row of ones to the matrix in
+\eqref{eq:vander}. The resulting square matrix is invertible,
+since the one-dimensional kernel of the original matrix is spanned
+by a positive vector. The moved weights are therefore within
+$O_{N,k}(\sqrt\rho)$ in $\ell^1$ of the normalized extremal
+weights. Transport the excess mass on this bounded grid to get
+the second bound.
+\end{proof}
+
+\begin{cor}\label{co:shortest}
+Among all $A\subset[N]$ of size $1\le m\le N$ the minimum of
+$M(A)$ is $m/(2N-m+1)$ and is attained only for the final block
+$\{N-m+1,\ldots,N\}$. Its shortest dual law is $\tau_{N,N-m}$
+up to translation. For fixed $N,m$, if a dual law for any such
+$A$ is carried by an interval of length at most
+$m/(2N-m+1)+\rho$, with $\rho\ge0$ sufficiently small, then
+$A$ is the final block and the same $W_1$ estimate holds with
+$k=N-m$ after centring the interval.
+\end{cor}
+\begin{proof}
+It suffices to consider intervals of length below one, by
+Lemma~\ref{le:dual} and the restriction to small $\rho$.
+Project the interval to the circle. The number $k'$ of nonzero
+coefficients among the first $N$ is at most $N-m$. The complementary
+arc has length at most $g_{N,k'}\le g_{N,N-m}$ by
+Theorem~\ref{th:gap}. Subtracting from one gives \eqref{eq:card}.
+For equality we must have $k'=N-m$, $S=[N-m]$, and the extremal
+law constructed above. Conversely this law supplies the required
+zeros and interval length. For small positive $\rho$, strict
+increase of $g_{N,k'}$ over finitely many indices still gives
+$k'=N-m$. Apply Theorem~\ref{th:stability} to the complementary arc.
+\end{proof}
+
+The constants here depend on the fixed frequency cutoff and the
+number of constraints. We do not assert uniform stability as $N$
+increases.
+
+\subsection{The sharp local transport error}\label{sec:sharp-transport}
+
+There is an exact first term in the stability estimate. Continue
+to use radians for distances and put $m=N-k\ge1$, $w_l=
+\tau_{N,k}\{x_l\}$. For $d\ge0$ let $\mathcal H(d)$ be the largest
+possible $W_1(\tau,\tau_{N,k})$ for a probability on
+$[-b-d,b+d]$ with at least $m$ vanishing coefficients in $[N]$.
+Thus the loss in missing arc length in turns is at most $d/\pi$.
+One can equivalently take a supremum. On any sufficiently small
+fixed range of $d$, compactness and continuity give attainment.
+
+\begin{thm}\label{th:sharp-transport}
+As $d\downarrow0$, for $m\ge2$,
+\begin{equation}\label{eq:transport-constant}
+ \begin{aligned}
+    \mathcal H(d)&=C_{N,k}^*\sqrt d+O_{N,k}(d),\\
+    (C_{N,k}^*)^2
+       &=\frac{2}{\sin b}\sum_{l=1}^{m-1}w_l^2(\cos x_l-\cos b).
+ \end{aligned}
+\end{equation}
+For $m=1$,
+$\mathcal H(d)=(1+\pi/2)d+O_N(d^2)$.
+\end{thm}
+
+\begin{proof}
+All estimates here may depend on $N,k$. For small $d$ the required
+zeros are exactly $k+1,\ldots,N$. Indeed apply
+Corollary~\ref{co:shortest} to each choice of $m$ of them.
+Write $a=-Q'(b)=Q'(-b)>0$ and
+$q_l=Q''(x_l)/2>0$ at the interior nodes. From the quotient for $Q$,
+\[
+ a=\frac{L^2}{2W(b)\sin b},\qquad
+ q_l=\frac{L^2}{2W(x_l)(\cos x_l-\cos b)} .
+\]
+
+\paragraph{Mass and first moments in each cell.}
+Split the supporting interval into cells $J_l$ by the midpoints
+of successive nodes, assigning ties either way. Write
+\[
+ p_l=\tau(J_l),\qquad v_l=\int_{J_l}(x-x_l)\,d\tau .
+\]
+The integral of $Q$ is zero, and its negative part is bounded by
+$O(d)$, so $\int Q_+\,d\tau=O(d)$. Since the two end zeros are
+simple and the interior zeros double, we have
+\[
+ \sum_l\int_{J_l}(x-x_l)^2\,d\tau=O(d),\qquad
+ \sum_{l\in\{0,m\}}\int_{J_l}|x-x_l|\,d\tau=O(d).
+\]
+On the outer portions of the two end cells use $|x-x_l|\le d$
+directly.
+
+Let $Y(x)$ be the real vector consisting of the constant one and
+the cosine and sine of $nx$ for $k+1\le n\le N$. Taylor expansion
+now gives
+\[
+ \sum_{l=0}^m \big((p_l-w_l)Y(x_l)+v_lY'(x_l)\big)=O(d).
+\]
+The matrix with these $2m+2$ columns has rank $2m+1$. In fact a
+real trigonometric combination $P$ of the rows annihilating all
+columns must have constant term zero by integration against
+$\tau_{N,k}$. Write its positive-frequency coefficients as $c_n$.
+Since $e^{iLx_l}=(-1)^m=:\zeta$, vanishing at the nodes gives
+\[
+ c_n+\zeta\overline{c_{L-n}}=0,\qquad k+1\le n\le N,
+\]
+by independence of the $m$ consecutive powers on the $m+1$ nodes.
+Applying the same argument to the derivative gives
+$n c_n-\zeta(L-n)\overline{c_{L-n}}=0$. Thus all coefficients vanish.
+The right kernel is generated by $(0,w)$, from translation of
+the dual law. Since $v_0=O(d)$ and $w_0>0$, we get
+\[
+               p_l=w_l+O(d),\qquad v_l=O(d)\quad(0\le l\le m).
+\]
+
+\paragraph{Upper bound for $m\ge2$.}
+The two end cells can contribute at most
+$(ad+O(d^2))(p_0+p_m)$ to the integral of the negative part of $Q$.
+Thus $\int Q_+\,d\tau\le 2aw_0d+O(d^2)$. On an interior cell
+Taylor expansion at its only zero and compactness give
+\[
+          |x-x_l|\le \sqrt{Q(x)/q_l}+O(Q(x)).
+\]
+Move the mass in each cell to its node. Correcting the resulting
+weights costs $O(d)$ by the mass estimates. Cauchy--Schwarz and the
+end cell bounds give
+\[
+ W_1(\tau,\tau_{N,k})\le
+ \left(\sum_{l=1}^{m-1}p_l/q_l\right)^{1/2}
+ \left(\int Q_+\,d\tau\right)^{1/2}+O(d).
+\]
+Putting $B=\sum_{l=1}^{m-1} w_l/q_l$, we get the coefficient
+$\sqrt{2aw_0B}$. Substitution of $w_l=W(x_l)/\sum_i W(x_i)$
+gives \eqref{eq:transport-constant}.
+
+\paragraph{Simultaneous splitting of the interior atoms.}
+Place the two end atoms at $-b-d,b+d$. Replace each interior atom
+by equal masses at
+\[
+                  x_l+y_l\ \pm\ \sqrt{\lambda}/q_l .
+\]
+We solve for the $m+1$ cell masses, the $m-1$ shifts $y_l$ and
+$\lambda$ by prescribing the $2m+1$ moments of $Y$. The moment map
+is real analytic near $(p,y,\lambda,d)=(w,0,0,0)$, using the even
+Taylor series of the averaged pair for the extension through
+$\lambda=0$. Its mass and shift columns there are $Y(x_l)$ and
+$w_lY'(x_l)$, the latter only at interior nodes. These $2m$
+columns are independent by the kernel calculation above. Their
+common left annihilator is generated by $Q$. Applying $Q$ to the
+$\lambda$ column gives $B>0$, and to the $d$ column gives
+$-2aw_0$. The implicit function theorem therefore gives positive
+masses, $y_l=O(d)$ and
+\[
+                 \lambda=(2aw_0/B)d+O(d^2).
+\]
+For small $d>0$ these are genuine pairs inside the prescribed
+interval. The old nodes are at least $2\pi/L$ apart around the
+circle, including across the seam since $L-m=2k+1$.
+The expected circular distance to the old node set is
+a lower bound on every transport cost. Here it is
+$B\sqrt{\lambda}+O(d)$, proving sharpness.
+
+\paragraph{One required zero.}
+Now $b=\pi/(2N)$ and the old masses are $1/2$ at $\pm b$.
+From $x$ send the proportions $(1\pm\sin(Nx))/2$ to the two
+corresponding endpoints. The sine moment makes this a coupling.
+For $u=|x|\le b$ its cost per unit mass is at most
+$b-u\sin(Nu)\le b\cos(Nu)$. The last inequality follows from
+$\tan(v/2)\le2v/\pi$ on $[0,\pi/2]$ by convexity. For
+$u=b+t$, $0<t\le d$, the cost is at most
+$t+b(1-\cos(Nt))\le d+O(d^2)$. The cosine moment
+bounds the integral of $\cos(Nx)$ on $[-b,b]$ by $\sin(Nd)$.
+This gives the required upper bound. For the reverse inequality
+place mass $\sin(Nd)/(1+\sin(Nd))$ at zero and split the rest
+evenly at $\pm(b+d)$. The prescribed moment vanishes. The expected
+distance to the two old nodes is $(1+\pi/2)d+O(d^2)$.
+\end{proof}
+
+\section{Integer checks for the progression formula}\label{sec:checks}
+
+The accompanying \texttt{check\_progression.py} gives a separate
+check using the original frequencies, without computing the
+continuation in Lemma~\ref{le:phase}. For $K=1,2,3,4$ and
+\[
+         (N,b)=(1,3),(2,5),(2,7),(2,9),(2,11),(2,13),(3,13)
+\]
+it certifies integers $q$ with $D=10^{18}$ such that
+\begin{equation}\label{eq:bracket}
+ \frac{q}{D}\le\cos(\pi M(A))\le\frac{q+1}{D},\qquad
+ \frac{\arccos((q+1)/D)}{\pi}\le M(A)\le
+                               \frac{\arccos(q/D)}{\pi}.
+\end{equation}
+For example the four $q$ for $(N,b)=(1,3)$ are
+\[
+ \begin{array}{c|r}
+ K&q\\ \hline
+ 1&-282230442326017413\\
+ 2&-363908016642149878\\
+ 3&-401406107272727237\\
+ 4&-422792103085600649
+ \end{array}
+\]
+
+Here is the certificate. In each case the file supplies $K$ trial
+integer nodes above $q+1$, in strictly decreasing order. Append
+$q+1,q$. Evaluate the $K+1$ integer polynomials
+$D^d T_{N+jb}(y/D)$ for $0\le j\le K$, $d=N+Kb$, at these
+$K+2$ nodes. The signed maximal minors of the matrix are a null
+vector for its transpose and are checked to be strictly of one
+sign. Normalization gives \eqref{eq:cheb} at $v=q/D$.
+For the other inequality delete the last row and use Cramer's
+rule to produce a polynomial in the same span with common positive
+values at the remaining nodes. Its positivity throughout
+$[q+1,D]$ is verified by midpoint subdivision in the Bernstein
+basis. All coefficients on every final interval are strictly
+positive after multiplication by a common positive integer.
+The partition of unity of the Bernstein basis then gives strict
+positivity, including at the endpoints.
+
+The program additionally checks stability and \eqref{eq:branch}
+for these nearby witnesses after correcting the coefficient signs
+by $(-1)^{jh}$ and normalizing. The branch interval is covered
+using $\cos(\pi/b)\ge1-5/b^2$. For stability a real polynomial
+$Q$ with coefficients $a_0,\ldots,a_l$ is reduced to
+$a_0Q(z)-a_l z^l Q(1/z)$ after checking $|a_l|<|a_0|$.
+If the reduced polynomial has no zero on the closed disk then
+$Q$ has no boundary zero, and Rouch\'e's theorem gives the same
+number of interior zeros for both polynomials. Starting with
+the final constant proves stability. The printed floating-point
+angles and derivatives are diagnostics. Neither the integer bounds
+nor the general theorems require their accuracy.
+
+\appendix
+\section{Positive coefficients from angular gaps}\label{app:spacing}
+
+We prove Theorem~\ref{th:spacing}. Let $B\subset(0,2\pi)$ have $m$
+elements and be invariant under $y\mapsto2\pi-y$. Write
+\[
+           P(z)=\prod_{y\in B}(z-e^{iy})=\sum_{k=0}^m p_kz^k .
+\]
+If $m=1$ then $P=1+z$. Suppose $m\ge2$ and let
+$n=\lfloor m/2\rfloor$, $t=\pi/m$. List the angles strictly below
+$\pi$ as $y_1<\cdots<y_n$. For odd $m$ the set also contains $\pi$.
+Define
+\[
+ x_j=(2j-1)t,\qquad w_j=\frac{\cos x_j-\cos y_j}{\sin x_j}
+ \quad(1\le j\le n),\qquad w_{n+1}=0 .
+\]
+
+\begin{thm}\label{th:monoweight}
+If $w_1\ge\cdots\ge w_n\ge0$, then for $1\le k<m$,
+\begin{equation}\label{eq:coeff-lower}
+           p_k\ge 2\sum_{j=1}^n w_j\sin(kx_j)
+                         \ge 2(w_1-w_2)\sin(kt).
+\end{equation}
+The constant and leading coefficients are both one.
+\end{thm}
+
+\begin{proof}[Deduction of Theorem~\ref{th:spacing}]
+Take $B=2\pi A/L$. The gaps imply
+$\delta_1\ge\cdots\ge\delta_n\ge0$ for $\delta_j=y_j-x_j$.
+For the last inequality use $2\pi-2y_n\le2t$ in even degree
+and $\pi-y_n\le2t$ in odd degree. Now
+\[
+     \frac{\cos x-\cos(x+d)}{\sin x}=\sin d+\cot x(1-\cos d)
+\]
+increases strictly with $d$ for $0\le d<\pi-x$ and decreases
+with $x$ in $(0,\pi-d)$, strictly for $d>0$. First reduce
+$\delta_j$ to $\delta_{j+1}$, then increase $x_j$ to $x_{j+1}$.
+Thus the weights are nonincreasing and $w_1>w_2$ if $\delta_1>0$,
+including the case $n=1$. Theorem~\ref{th:monoweight} and
+\eqref{eq:reflect} give the claim. If $\delta_1=0$, the roots
+are exactly the roots of $1+z^m$.
+\end{proof}
+
+The weight condition is more general. For $m=4$, $y_1=\pi/3$ and
+$y_2=\arccos(-7/8)$ give $y_2-y_1>\pi/2$ but
+$w_1=1-\sqrt2/2>w_2=7\sqrt2/8-1>0$. Conversely, keeping only
+the two outermost gaps small does not suffice. Take $m=6$ and
+$(y_1,y_2,y_3)=(\pi/6,\pi/2,11\pi/12)$. Each $y_j\ge x_j$,
+and both outer gaps equal $\pi/3$. But
+\[
+ P(z)-(1+z^6)=
+ 2\big(\cos(5\pi/6)-\cos(11\pi/12)\big)z(1-\sqrt3z+z^2)(1+z^2),
+\]
+so $p_2<0$.
+
+\subsection{A sign lemma for Pfaffians}
+We use the usual Pfaffian of a skew-symmetric matrix of even size,
+with sign $+1$ for pairing consecutive indices. A matching has
+sign $(-1)$ to the number of crossings. The empty Pfaffian is one,
+and $\operatorname{Pf}(A)^2=\det A$. Subsets inherit their given
+order.
+
+\begin{lem}\label{le:pfaffian}
+Let $r_1<\cdots<r_d$ be real numbers and let $D$ be a real
+symmetric matrix with zero diagonal satisfying
+\[
+          c^\mathsf{T}Dc\le0\quad\text{whenever }\sum_i c_i=0.
+\]
+Set $A_{ii}=0$ and $A_{ij}=D_{ij}/(r_j-r_i)$ for $i\ne j$.
+Every even principal Pfaffian of $A$ is nonnegative. If the
+quadratic inequality is strict for every nonzero $c$ of sum zero,
+all these Pfaffians are positive.
+\end{lem}
+\begin{proof}
+Restriction preserves the hypothesis, so take $d=2l>0$.
+First assume strictness. Put $X=\operatorname{diag}(r_i)$.
+Then $D=AX-XA$. For $Ac=0$ one has $c^\mathsf{T}Dc=0$ by
+skew-symmetry. Thus summation of the coordinates is injective on
+the kernel, so its dimension is at most one. The rank of a real
+skew-symmetric matrix is even. Hence $A$ is nonsingular.
+
+Take $D_{ij}=1$ off the diagonal, giving $C_{ij}=1/(r_j-r_i)$
+for $i\ne j$. On the zero-sum subspace the quadratic form is
+$-\|c\|^2$. Thus $\operatorname{Pf}(C)$ is nonzero throughout
+the connected region of ordered points. At
+$r_{2j-1}=j,\ r_{2j}=j+\varepsilon$ the consecutive matching
+contributes $\varepsilon^{-l}$, and every other matching is of
+lower order as $\varepsilon\downarrow0$. This fixes the positive
+sign. For the original $D$ under the weak hypothesis, the matrix
+$A+\rho C$ satisfies the strict hypothesis on its numerator for
+$\rho>0$. Its Pfaffian never vanishes there and has positive leading
+coefficient $\operatorname{Pf}(C)$ as a polynomial in $\rho$.
+Take the limit at zero. In the strict case this limit is nonzero.
+\end{proof}
+
+In particular, one may take $D_{ab}=\|v_a-v_b\|^2$ for Euclidean
+vectors. On the zero-sum subspace the quadratic form is then
+$-2\|\sum_a c_a v_a\|^2$.
+
+\subsection{The coefficient identity}
+For $h_s=\sum_{j=1}^n w_j\sin(sx_j)$ form the skew-symmetric
+matrix $K_{ab}=h_{b-a}$ on $0,\ldots,m-1$. For a nonempty subset
+$S=\{s_1<\cdots<s_{2l}\}$ put $d(S)=\sum_{i=1}^l(s_{2i}-s_{2i-1})$.
+We claim
+\begin{equation}\label{eq:pfcoeff}
+ P(z)=1+z^m+
+ \sum_{\substack{\varnothing\ne S\subseteq\{0,\ldots,m-1\}\\ |S|\ {\rm even}}}
+         (2/m)^{|S|/2}\operatorname{Pf}(K[S])
+                          (z^{d(S)}+z^{m-d(S)}).
+\end{equation}
+This identity does not need monotone weights.
+
+Work over $\C(z)$ and let $D_j=1-2z\cos x_j+z^2$.
+Pair conjugate roots and cancel $1+z$ in odd degree to obtain
+\[
+ \frac{P(z)}{1+z^m}=\prod_{j=1}^n
+                      \left(1+\frac{2w_jz\sin x_j}{D_j}\right).
+\]
+Let $T$ be skew-symmetric with
+$T_{ab}=(z^{b-a}+z^{m-b+a})/(1+z^m)$ for $a<b$.
+The vectors $(r^a)_{0\le a<m}$ for $r^m=-1$ form a common
+eigenbasis for $K,T$. For $r=e^{ix_j}$ the eigenvalue of $K$
+is $imw_j/2$ by expanding the sines in exponentials. The term
+$-e^{-i(b-a)x_j}/(2i)$ gives this contribution with weight $w_j$,
+and the other terms vanish by summing powers of nontrivial
+$m$th roots of unity. For $T$, crossing the last index gives two
+signs from skew-symmetry and $r^m=-1$. Its eigenvalue is
+\[
+ \sum_{s=1}^{m-1}\frac{z^s(r^s-r^{-s})}{1+z^m}
+   =\frac{z(r-r^{-1})}{(1-rz)(1-r^{-1}z)}
+   =\frac{2iz\sin x_j}{D_j}.
+\]
+For $r=e^{-ix_j}$ the two eigenvalues change sign. Both vanish
+on the extra column $r=-1$ when present. Hence
+\[
+             \det(I-(2/m)KT)=\big(P(z)/(1+z^m)\big)^2.
+\]
+
+For two skew-symmetric matrices $U,V$ of size $m$,
+\[
+ \det(I-UV)=\left(\sum_{|S|\ {\rm even}}
+           \operatorname{Pf}(U[S])\operatorname{Pf}(V[S])\right)^2 .
+\]
+Indeed use the block matrix
+$\left(\begin{smallmatrix} U&I\\-I&-V\end{smallmatrix}\right)$,
+of determinant $\det(I-VU)=\det(I-UV)$ by exchanging column
+blocks and eliminating. All cross pairs in its Pfaffian have
+matching indices. Thus the two internal matchings use the same
+subset $S$ with $|S|=2l$. Move $S$ first within each block, then
+move the second copy across the first complement. The two equal
+permutation signs cancel and the last move crosses an even number
+of indices. The remaining sign from $-V$ and the cross pairs is
+$(-1)^{l+\binom{m-2l}2}=(-1)^{\binom m2}$, independent of $S$.
+This proves the formula. Take $U=2K/m$, $V=T$ and choose the
+square root equal to one at $z=0$.
+
+For $S\ne\varnothing$ we have
+\[
+            \operatorname{Pf}(T[S])
+                       =\frac{z^{d(S)}+z^{m-d(S)}}{1+z^m}.
+\]
+To see this, a skew-symmetric matrix of order $2l$ with upper
+entries $a_i+q a_j$ for $i<j$ has Pfaffian
+\[
+         (1+q)^{l-1}
+          \left(\prod_{i\ {\rm odd}}a_i+q\prod_{i\ {\rm even}}a_i\right).
+\]
+In a matching expansion mark the endpoint of each edge providing
+the variable $a_i$. If two adjacent indices have the same status,
+they cannot be paired together. For the first such adjacent pair,
+interchange their partners. This reverses the sign and preserves
+the monomial and power of $q$. Only the two alternating markings
+survive. Group odd indices before even ones. The permutation sign
+$(-1)^{\binom l2}$ cancels the sign of converting cross matchings
+to a determinant. Marking odd indices gives the $l$ by $l$
+determinant with entries $1$ on and above the diagonal and $-q$
+below. Marking even indices gives $q$ on and above and $-1$
+below. Subtract each preceding row starting at the bottom to get
+$(1+q)^{l-1}$ and $q(1+q)^{l-1}$ respectively.
+Now put $a_i=z^{-2s_i}$ and $q=z^m$. Multiply row and column
+$i$ by $z^{s_i}$ and divide the matrix by $1+z^m$. This gives
+$T[S]$ and proves the claim, hence \eqref{eq:pfcoeff}.
+
+\begin{proof}[Proof of Theorem~\ref{th:monoweight}]
+Write $\Delta_j=w_j-w_{j+1}\ge0$. Summing the first $j$ odd
+sines and using summation by parts gives, for $1\le s<m$,
+\[
+ h_s=\sum_{j=1}^n\Delta_j\frac{\sin^2(jst)}{\sin(st)}
+             \ge \Delta_1\sin(st),\qquad h_{m-s}=h_s .
+\]
+For $0\le a<m$ put
+\[
+ v_a=\big(\sqrt{\Delta_j}\,(\cos(2ajt),\sin(2ajt))\big)_{j=1}^n,
+ \qquad \phi_a=(a-(m-1)/2)t,\qquad r_a=\tan\phi_a.
+\]
+The $r_a$ are strictly increasing, and the tangent difference
+formula gives
+\[
+ K_{ab}=\frac1{2\cos\phi_a}\,\frac{\|v_a-v_b\|^2}{r_b-r_a}\,
+                         \frac1{2\cos\phi_b}\qquad(a\ne b).
+\]
+By Lemma~\ref{le:pfaffian} and positive diagonal scaling,
+every even principal Pfaffian of $K$ is nonnegative. In
+\eqref{eq:pfcoeff} we have $1\le d(S)\le m-1$. For $p_k$,
+the two-element subsets alone contribute
+$(2/m)((m-k)h_k+k h_{m-k})=2h_k$. For $2k=m$ the two powers
+from each such subset coincide and contribute twice as required.
+This proves both inequalities.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Basu}
+S.~Basu,
+\emph{Algorithms in real algebraic geometry: a survey},
+\arX{1409.1534}, Theorem~2.1 and Section~2.1.1.
+\bibitem{Deaett}
+L.~Deaett,
+\href{https://mathoverflow.net/questions/214784/}{\emph{Which sets of
+roots of unity give a polynomial with nonnegative coefficients?}}
+MathOverflow question 214784, 2015.
+\bibitem{EG}
+R.~Evans and J.~Greene,
+\href{https://mathweb.ucsd.edu/~revans/PolynomialsGreene.pdf}{\emph{Polynomials
+with nonnegative coefficients whose zeros have modulus one}},
+SIAM J. Math. Anal. \textbf{22} (1991), 1173--1182.
+\bibitem{KO}
+G.~Kozma and F.~Oravecz,
+\emph{On the gaps between zeros of trigonometric polynomials},
+\arX{math/0601021}. We use the numbering in the preprint,
+\href{https://arxiv.org/pdf/math/0601021\#page=2}{Questions 1--4 on p.~2}.
+\end{thebibliography}
+\end{document}
