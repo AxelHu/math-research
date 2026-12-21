@@ -136,6 +136,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 300 | [Conditional supports and critical slices of nonlinear conformal measures](conformal-fibres/) | [PDF](conformal-fibres/paper.pdf) · [TeX](conformal-fibres/paper.tex) · [Lean](../formal/ConformalFibres.lean) |
 | 308 | [Volume at the critical dimension for products with conformal sets](critical-nullity/) | [PDF](critical-nullity/paper.pdf) · [TeX](critical-nullity/paper.tex) · [Lean](../formal/CriticalNullity.lean) |
 | 310 | [Sharp critical inverse images on separated conformal sets](sharp-critical/) | [PDF](sharp-critical/paper.pdf) · [TeX](sharp-critical/paper.tex) · [Lean](../formal/SharpCritical.lean) |
+| 326 | [A coarea formula for separated nonlinear conformal sets](slice-coarea/) | [PDF](slice-coarea/paper.pdf) · [TeX](slice-coarea/paper.tex) · [Lean](../formal/SliceCoarea.lean) |
 
 ## Probability and dynamics
 
