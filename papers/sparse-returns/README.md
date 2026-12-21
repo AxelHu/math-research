@@ -19,6 +19,8 @@ The gaps between consecutive frequencies may be arbitrary. For example, if H(n) 
 
 **Theorem 7** drops the divisor hypothesis. If H_L = O(t), the uniform law on the complete orbit of the nearest k-grid point converges in probability to the ergodic component of X. On the irrational part the reduced orders d grow and log |G_d| / log d tends to zero in probability. **Corollary 8** gives a block-entropy restriction for power returns at arbitrary integers. **Theorem 9** treats pointwise approximants with unrestricted denominators.
 
+[Addendum on return grids and common windows](README-common-windows.md) · [Finite checks](../../tools/check_common_windows.py)
+
 ## Verification
 
 The [library](../../formal/SparseReturns.lean) uses the circle estimates of [Preprint 224](../return-entropy/README.md) and the finite observations of [Preprint 264](../fibre-entropy/README.md).
