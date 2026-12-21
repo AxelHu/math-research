@@ -1,0 +1,22 @@
+import PinnedProfiles
+
+#check PinnedProfiles.eventual_energy
+#check PinnedProfiles.sum_roots
+#check PinnedProfiles.observed
+#check PinnedProfiles.moving_energy
+#check PinnedProfiles.choose_gaps
+#check PinnedProfiles.choose_power
+#check PinnedProfiles.Block.margins
+#check PinnedProfiles.ranked_energy
+#check PinnedProfiles.witness_energy
+#check PinnedProfiles.inaccurate_mass
+#check PinnedProfiles.light_tail
+#check PinnedProfiles.all_tests
+#check PinnedProfiles.profiles
+#check PinnedProfiles.Window.macro_product
+#check PinnedProfiles.Window.angle_injective
+#check PinnedProfiles.select_offset
+#check PinnedProfiles.micro_bound
+#check PinnedProfiles.heavy_sibling
+#check PinnedProfiles.covariance
+#check PinnedProfiles.component_bound

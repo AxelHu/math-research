@@ -111,6 +111,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 262 | [Exact overlaps and dimension for conformal systems in higher dimensions](mobius-overlaps/) | [PDF](mobius-overlaps/paper.pdf) · [TeX](mobius-overlaps/paper.tex) · [Lean](../formal/MobiusOverlaps.lean) |
 | 266 | [Low-order dimensions with arbitrary rotations](rotating-products/) | [PDF](rotating-products/paper.pdf) · [TeX](rotating-products/paper.tex) · [Lean](../formal/RotatingProducts.lean) |
 | 267 | [Absolute continuity and slicing for spread-out families of projections](spread-projections/) | [PDF](spread-projections/paper.pdf) · [TeX](spread-projections/paper.tex) · [Lean](../formal/SpreadProjections.lean) |
+| 269 | [Pinned distances from the ranks of local covariance matrices](pinned-profiles/) | [PDF](pinned-profiles/paper.pdf) · [TeX](pinned-profiles/paper.tex) · [Lean](../formal/PinnedProfiles.lean) |
 | 272 | [Stationary optimization for similarity systems with virtually cyclic linear parts](lattice-stationarity/) | [PDF](lattice-stationarity/paper.pdf) · [TeX](lattice-stationarity/paper.tex) · [Lean](../formal/LatticeStationarity.lean) |
 | 278 | [The optimal quarter bound for low-order dimensions on the line](quarter-gap/) | [PDF](quarter-gap/paper.pdf) · [TeX](quarter-gap/paper.tex) · [Lean](../formal/QuarterGap.lean) |
 | 282 | [The optimal half bound in the plane and nonlinear projections of products](plane-gap/) | [PDF](plane-gap/paper.pdf) · [TeX](plane-gap/paper.tex) · [Lean](../formal/PlaneGap.lean) |

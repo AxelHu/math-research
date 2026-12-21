@@ -116,6 +116,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [266](../papers/rotating-products/) | [`RotatingProducts`](RotatingProducts.lean) | [38 modules](RotatingProducts/) | — | — |
 | [267](../papers/spread-projections/) | [`SpreadProjections`](SpreadProjections.lean) | [23 modules](SpreadProjections/) | — | — |
 | [268](../papers/sparse-returns/) | [`SparseReturns`](SparseReturns.lean) | [34 modules](SparseReturns/) | [FibreEntropy](FibreEntropy.lean), [ReturnEntropy](ReturnEntropy.lean) | — |
+| [269](../papers/pinned-profiles/) | [`PinnedProfiles`](PinnedProfiles.lean) | [36 modules](PinnedProfiles/) | [SpreadProjections](SpreadProjections.lean) | — |
 | [272](../papers/lattice-stationarity/) | [`LatticeStationarity`](LatticeStationarity.lean) | [13 modules](LatticeStationarity/) | — | — |
 | [276](../papers/spectral-sampling/) | [`SpectralSampling`](SpectralSampling.lean) | [31 modules](SpectralSampling/) | — | — |
 | [278](../papers/quarter-gap/) | [`QuarterGap`](QuarterGap.lean) | [18 modules](QuarterGap/) | — | — |
