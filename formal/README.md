@@ -182,3 +182,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [336](../papers/binary-transition/) | [`BinaryTransition`](BinaryTransition.lean) | [single file](BinaryTransition.lean) | [DependentOverlaps](DependentOverlaps.lean) | — |
 | [337](../papers/bounded-incidence/) | [`BoundedIncidence`](BoundedIncidence.lean) | [single file](BoundedIncidence.lean) | — | — |
 | [338](../papers/reverse-laws/) | [`ReverseLaws`](ReverseLaws.lean) | [single file](ReverseLaws.lean) | — | — |
+| [339](../papers/localized-perturbations/) | [`LocalizedPerturbations`](LocalizedPerturbations.lean) | [single file](LocalizedPerturbations.lean) | — | — |
