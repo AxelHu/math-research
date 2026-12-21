@@ -92,6 +92,8 @@ decision procedure. The proof term establishes the inequalities without
 requiring the partition-generation or potential-search algorithms to be
 optimal.
 
+[Addendum on extremal slices](README-extremal.md) · [Finite checks](../../tools/check_extremal_slices.py)
+
 ## Verification
 
 With the repository's locked Lean toolchain, run at the repository root.
