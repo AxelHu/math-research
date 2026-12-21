@@ -138,6 +138,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 310 | [Sharp critical inverse images on separated conformal sets](sharp-critical/) | [PDF](sharp-critical/paper.pdf) · [TeX](sharp-critical/paper.tex) · [Lean](../formal/SharpCritical.lean) |
 | 326 | [A coarea formula for separated nonlinear conformal sets](slice-coarea/) | [PDF](slice-coarea/paper.pdf) · [TeX](slice-coarea/paper.tex) · [Lean](../formal/SliceCoarea.lean) |
 | 327 | [Hölder densities and slices from hyperbolic triality](triality-slices/) | [PDF](triality-slices/paper.pdf) · [TeX](triality-slices/paper.tex) · [Lean](../formal/TrialitySlices.lean) |
+| 329 | [Full-dimensional fibres on compact metric spaces](full-dimensional-fibres/) | [PDF](full-dimensional-fibres/paper.pdf) · [TeX](full-dimensional-fibres/paper.tex) · [Lean](../formal/FullFibres.lean) |
 | 330 | [Large ultrametric subsets with prescribed moduli of continuity](ultrametric-moduli/) | [PDF](ultrametric-moduli/paper.pdf) · [TeX](ultrametric-moduli/paper.tex) · [Lean](../formal/UltrametricModuli.lean) |
 
 ## Probability and dynamics
