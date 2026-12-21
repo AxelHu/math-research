@@ -1,0 +1,32 @@
+<!-- 270 geometry -->
+# Exact overlaps with infinite past–future information
+
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Audit](Audit.lean)
+
+## The cut assumption
+
+Let $p$ be a stationary law on a finite alphabet, with every symbol of positive probability. At a cut let $p^-$ and $p^+$ be its two marginals. Assume $p^-\otimes p^+\ll p$. This direction of absolute continuity forces equivalence, full support on finite words and ergodicity under every positive power of the shift. It still permits infinite information between the two halves.
+
+For the first $n$ symbols let $P_n$ be the exact composition of their maps, outermost first. The entropy rate $R$ uses the law of $P_n$, adding the probabilities of all spellings of one map. Write $\chi$ for the Lyapunov exponent, in the same logarithmic base.
+
+* On the real interval, for analytic contractions with nowhere zero derivative and no common fixed point, the dimension is $\min(1,R/\chi)$. On a plane domain under the compact inclusion in Theorem 1.1, a nonreal periodic multiplier gives the cap two. For all real multipliers the cap is one except for a simultaneous reduction to real homotheties spanning the plane.
+* For similarities with zero entropy rate of the orthogonal products, Theorem 1.2 gives the minimum of $\dim V+R_V/\chi$ over common invariant subspaces. Here $R_V$ uses the induced exact maps on the quotient by $V$. The proof gives the affine cases of Theorem 1.1 without approximating the rotation law on its compact group. For arbitrary rotations on the affine span see [Preprint 251](../dependent-rotations/paper.pdf).
+* Section 8 gives a nonlinear example with infinite information between the past and the coded future and a strictly positive entropy loss at exact relations.
+
+The main estimates use a single exceptional set for many resampling lengths and control both ends of a word when summing over refinements. The event tested by Lemma 3.1 is a subset of the specified finite word space. Conditioning on additional symbols outside that space is a different experiment.
+
+## Verification
+
+Start with the [guide to hypotheses and results](Coverage.md). The analytic entries prove exact dimensionality on realized models and derive the capped formula from geometric inputs. The general construction of the angular experiment, the first-return comparison and the changes of model are paper proofs. For similarities the strict-case entries derive the projection and sparsity estimates needed for the entropy equality. They take exact dimensions and the indicated strict quotient inequalities as inputs. The reduction to the strict case is proved in the paper.
+
+The guide links directly to the entries of the two arguments. The root imports both and also collects special cases and auxiliary estimates. Use the repository's pinned Lean 4.29.0 environment. From the root run
+
+~~~sh
+lake build CutOverlaps
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Statement.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean
+lake env leanchecker -v CutOverlaps
+lake env leanchecker -v --fresh CutOverlaps
+~~~
+
+The sources use [MobiusOverlaps](../../formal/MobiusOverlaps.lean) and the finite-fibre library in [DependentOverlaps](../../formal/DependentOverlaps.lean). The audit covers declarations in this library. For the article, run pdfLaTeX three times on `paper.tex` in this directory.
