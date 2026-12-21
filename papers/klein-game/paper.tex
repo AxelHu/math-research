@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Perfect strategies for the Klein XOR game and the smallest failures of ordered cancellation},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-10mm}\textcolor{ink}{Perfect strategies for the Klein XOR game\\and the smallest failures of ordered cancellation}}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, verification of examples and writing.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}
+The Klein four-group XOR game of Tang, Zhu, Bai, Wang and Chen
+has commuting-operator value one but no perfect GHZ-equatorial
+strategy. We give a perfect tensor-product strategy with local
+dimension four and prove optimality at each site. Every positive
+eigenvalue of a local reduced state has multiplicity divisible by four.
+When the four local ranks are four, the state is unique up to local
+unitaries. We also classify the
+four-player supports of at most eight distinct clauses on which an
+integer incidence relation can fail to lift to a freely cancelling
+word. The Klein support is the unique exception up to relabelling,
+with no bound on the question alphabets. On that support the
+liftable relations have index two. The classification uses a finite
+check of 2,232 triples of partitions. For at most three questions
+per player we bound the GHZ-equatorial loss by a constant times the
+commuting-operator loss, uniformly over clause weights. The two values
+coincide when the relation lattice has rank at most one.
+\end{abstract}
+
+\section{The game and the obstruction}\label{sec:intro}
+
+In a four-player binary XOR game a clause $x$ specifies a question
+$L_a x$ for each player $a$ and a target bit $b_x$. All clauses under
+consideration have positive probability. The players win if the
+product of their output signs is $(-1)^{b_x}$. A perfect tensor-product
+strategy consists of a unit vector $\psi$ and self-adjoint unitaries
+$A_{a,s}$ on the respective local spaces such that
+\begin{equation}\label{eq:perfect}
+ \left(\bigotimes_a A_{a,L_a x}\right)\psi=(-1)^{b_x}\psi
+ \qquad\text{for every clause }x.
+\end{equation}
+In the commuting-operator model, observables act on a common Hilbert
+space and commute across different players. The value is the
+supremum winning probability.
+
+The \emph{Klein game} of Tang, Zhu, Bai, Wang and Chen
+\cite[Table~1]{Tang} uses $V=\F_2^2=\{0,1,2,3\}$, with addition
+$\oplus$ given by bitwise XOR. Players and questions are both
+indexed by $V$. The uniform game has eight clauses
+\[
+ L_a E_g=g,\qquad L_a O_g=g\oplus a,\qquad
+ b_x=\mathbf 1_{\{x=O_0\}}\qquad(g,a\in V).
+\]
+For example, $O_0$ asks $(0,1,2,3)$ and $O_1$ asks $(1,0,3,2)$.
+We write $K$ for this question support.
+
+For a perfect GHZ-equatorial strategy, also called a MERP strategy,
+the condition on local angles $\theta_{a,s}$ is
+\begin{equation}\label{eq:merp}
+ \prod_a e^{i\theta_{a,L_a x}}=(-1)^{b_x}.
+\end{equation}
+Indeed the product expectation in the four-qubit GHZ state is the
+cosine of the sum of the angles. Multiplying \eqref{eq:merp} over
+the $E$-clauses and over the $O$-clauses gives the same left side,
+as each question occurs once per player in each family. The right
+sides are opposite. Tang et al.\ proved that the commuting-operator
+value is nevertheless one. They asked in \cite[\S5]{Tang} whether a
+finite-dimensional perfect strategy exists and how few clauses
+can exhibit the obstruction.
+
+\begin{thm}\label{thm:strategy}
+The Klein game has a perfect tensor-product strategy on
+$(\C^4)^{\otimes 4}$.
+\end{thm}
+
+Theorem~\ref{thm:dimension} determines the local dimension and the
+state at equality. A separate issue is the approximation question
+in \cite[\S5]{Tang}. Theorem~\ref{thm:quantitative} gives a linear
+bound on the loss with three questions per player. The proof rounds
+the angular errors of a strategy using the lengths of primitive
+relations. In the rank-one case it preserves or improves the success
+probability on every clause.
+
+For a support $S$ of distinct question tuples, its \emph{incidence
+lattice} consists of the integer vectors
+\begin{equation}\label{eq:lattice}
+ \mathcal R(S)=
+ \left\{n\in\Z^S:\ \sum_{x:L_a x=s} n_x=0
+                  \text{ for every }a,s\right\}.
+\end{equation}
+A \emph{cancelling word} is a list of clauses, with repetitions
+allowed, such that each player's question list reduces to the empty
+list by deleting adjacent equal letters. Each list may use its own
+deletions. The alternating vector of a word $x_1,\ldots,x_N$ has
+coordinates $\sum_{j:x_j=x}(-1)^{j-1}$. Each deleted pair has opposite
+original parities, so every cancelling word has even length and
+alternating vector in $\mathcal R(S)$. These vectors form a subgroup
+$\mathcal W(S)$ by concatenating and reversing words.
+
+\begin{thm}\label{thm:small}
+Let $S$ be any support of at most eight distinct question tuples
+for four players with arbitrary alphabets.
+Unless $S$ is $K$ up to permuting the players and relabelling the
+questions separately at each player, every primitive circuit in
+$\mathcal R(S)$ is the alternating vector of a cancelling word of
+length equal to its $\ell^1$ norm. In particular
+$\mathcal W(S)=\mathcal R(S)$. On $K$ one has
+\[
+ \mathcal R(K)=\Z r,\quad \mathcal W(K)=2\Z r,\qquad
+ r_{E_g}=1,\quad r_{O_g}=-1.
+\]
+Here a primitive circuit is a nonzero relation of minimal support
+under inclusion, with relatively prime coordinates.
+\end{thm}
+
+The assertion about shortest words is for individual circuits.
+The uniqueness is at the minimum number of clauses. We leave open
+the classification of larger supports minimal under inclusion.
+
+\begin{cor}\label{cor:separation}
+Among four-player binary XOR games with at most eight distinct
+question tuples, commuting-operator value one without a perfect
+MERP strategy occurs exactly on the Klein support with an odd
+number of negative targets, up to the relabellings in
+Theorem~\ref{thm:small}. All such games have perfect strategies of
+local dimension four.
+\end{cor}
+
+\begin{proof}
+Different targets on a repeated tuple preclude value one. Otherwise
+merge duplicates. By the MERP criterion of Bene Watts, Harrow,
+Kanwar and Natarajan \cite{WHKN}, equation \eqref{eq:merp} is
+solvable exactly when $\sum_x n_x b_x$ is even for all
+$n\in\mathcal R(S)$. To see sufficiency, the character on $\Z^S$
+given by the target signs then factors through the incidence map
+in \eqref{eq:lattice}. It extends from the image to the target
+lattice by taking roots in Smith coordinates.
+
+On the other hand, commuting-operator value one forces evenness
+for all $n\in\mathcal W(S)$. Indeed for any sequence of strategies
+with loss tending to zero, each clause product acts on the state
+within $o(1)$ in norm of its target sign times the state. Multiply
+along a fixed cancelling word and telescope. The product operator is
+the identity by commutation across players and cancellation within
+each player, so the product of target signs must be one.
+
+It remains to change the single negative target of
+Theorem~\ref{thm:strategy} to any odd set. Flipping one local
+observable changes exactly two signs, at $E_g$ and $O_{g\oplus a}$
+for player $a$ and question $g$. These pairs are the edges of a
+complete bipartite graph. Flips along a path change only its two
+endpoint signs, so every even change is possible.
+\end{proof}
+
+\paragraph{Prior work.}
+Bene Watts et al.\ \cite{WHKN} introduced the comparison between
+incidence obstructions and ordered refutations, and gave a
+six-player separation in finite dimension. For three players,
+Bene Watts and Helton \cite{WH} proved completeness of MERP at
+value one for arbitrary alphabets. For four players with at most
+three active questions per player, Tang et al.\
+\cite[Theorem~3.1]{Tang} constructed exact cancelling words for
+primitive circuits. We use this result on the support of a circuit.
+It already rules out every four-player separation below eight
+clauses. Our finite check identifies the unique exceptional support
+at eight. The matrices below give an independent proof of the
+positive quantum assertion for $K$, without the Magnus expansion
+used in \cite[Theorem~4.2]{Tang}.
+
+\section{A perfect strategy in local dimension four}\label{sec:strategy}
+
+Use the basis $\ket u$ indexed by $u\in\Z/4\Z$. Put
+\[
+ \zeta=e^{\pi i/4},\qquad
+ (f_0,f_1,f_2,f_3)=(0,1,0,-1),\qquad
+ (h_0,h_1,h_2,h_3)=(0,0,1,-1).
+\]
+Before changing one output sign, use the same observable at all
+four sites for question $s$.
+\begin{equation}\label{eq:obs}
+ A_s\ket u=\zeta^{f_s h_s}\,i^{-h_su}\ket{f_s-u}.
+\end{equation}
+It permutes the basis up to phases. Applying it twice contributes
+$\zeta^{2f_s h_s}i^{-h_s f_s}=1$, so it is a self-adjoint unitary.
+
+For each clause write $F_x=(f_{L_a x})_a$, $H_x=(h_{L_a x})_a$,
+as vectors modulo four, and define
+\[
+ w(E_g)=0,\qquad (w(O_0),w(O_1),w(O_2),w(O_3))=(1,-1,-1,1).
+\]
+The two lists $f,h$ satisfy the rank-one identity
+\begin{equation}\label{eq:rank}
+ H_x\cdot F_y=w(x)w(y)\pmod 4 \qquad (x,y\in K).
+\end{equation}
+If either clause is constant, use the zero sums of $f,h$ or the
+four equal terms. For two $O$-clauses the dot product depends on the
+difference $t$ of their labels. In order $t=0,1,2,3$ the sums
+$\sum_{a\in V}h_a f_{a\oplus t}$ are $1,-1,-1,1$ as integers.
+This list is a character of $V$.
+
+Let $U$ be the submodule of $(\Z/4\Z)^4$ generated by all $F_x$.
+One generating list is $(1,1,1,1)$, $(0,1,0,-1)$ and
+$(1,0,-1,0)$. The order is $32$, since the map from the three
+coefficients has kernel
+$\{(0,0,0),(2,2,2)\}$. Define
+\begin{equation}\label{eq:state}
+ \kappa(u)=H_{O_0}\cdot u=u_2-u_3,\qquad
+ \psi=|U|^{-1/2}\sum_{u\in U}\zeta^{\kappa(u)^2}\ket u .
+\end{equation}
+Here $\ket u$ denotes the product basis vector, and squaring a
+residue modulo four gives a well-defined residue modulo eight.
+On $U$, identity \eqref{eq:rank} gives both
+$\kappa(F_x)=w(x)$ and $H_x\cdot u=w(x)\kappa(u)$ modulo four.
+
+\begin{proof}[Proof of Theorem~\ref{thm:strategy}]
+On clause $x$ the joint operator sends $\ket u$ to a multiple of
+$\ket{F_x-u}$, permuting the support of \eqref{eq:state}. With
+$D_x=\sum_a f_{L_a x}h_{L_a x}$ taken in $\Z$, the exponent of
+$\zeta$ in the new coefficient relative to the original
+coefficient at $F_x-u$ is
+\[
+ \kappa(u)^2+D_x-2H_x\cdot u-\kappa(F_x-u)^2
+    \equiv D_x-w(x)^2 \pmod 8.
+\]
+This is independent of $u$. Every $O$-clause has $D_x=1$ and
+$w(x)^2=1$. Among the $E$-clauses, only $E_3$ has nonzero $D_x$,
+namely four. The unique negative eigenvalue thus occurs at $E_3$.
+Change the sign of $A_3$ at player $3$ only. This changes exactly
+the signs at $E_3$ and $O_0$, proving \eqref{eq:perfect}.
+\end{proof}
+
+\section{Local dimensions and the state at equality}\label{sec:dimension}
+
+The construction above has the smallest possible dimension at every
+site. We give a more precise statement. Local unitary equivalence of
+states in this section fixes the four party labels.
+
+\begin{thm}\label{thm:dimension}
+In every perfect finite-dimensional tensor-product strategy for the
+Klein game, each positive eigenvalue of each player's reduced density
+matrix has multiplicity divisible by four. If all four local ranks
+are four, the shared state is pure and locally unitarily equivalent
+to the state in Section~\ref{sec:strategy}.
+\end{thm}
+
+The proof allows binary POVMs and mixed states. Its first step uses
+only the pattern of shared questions.
+
+\subsection{Commutators on one site}
+
+Purify the state to a unit vector $\xi$ with an unused reference system.
+Write $x_i=L_i x$, and write $A_{i,s}$ for the difference of the two effects at site $i$ on
+question $s$. These are Hermitian contractions. For a row $x$ of
+sign $\sigma_x=(-1)^{b_x}$, its product observable $A(x)$ satisfies
+$A(x)\xi=\sigma_x\xi$ by equality in the norm bound. Each local
+factor preserves the norm of $\xi$ when applied by itself. Thus
+$I-A_{i,s}^2$ vanishes on the support of the reduced state $\rho_i$.
+Applying the other three factors in the row also preserves the reduced
+state at site $i$, since they act isometrically on their supports.
+It follows that $A_{i,s}\rho_i A_{i,s}=\rho_i$. All questions occur.
+After restriction to the four supports we have reflections commuting
+with the corresponding $\rho_i$.
+
+Put $B_{i,s}=A_{i,s}A_{i,0}$, so $B_{i,0}=I$. The operators
+$B(x)=\bigotimes_i B_{i,x_i}$ have the same eigenvalues
+$\sigma_x$ on $\xi$, by multiplication by $A(E_0)$. Use
+$[S,T]=STS^{-1}T^{-1}$. At a fixed site $i$ suppress the first index
+and write
+\[
+ H_d=\langle B_rB_{r\oplus d}^{-1}:r\in V\rangle,\qquad
+ d\in\{1,2,3\}.
+\]
+Every element of $H_d$ occurs at $i$ in a tuple of local unitaries
+whose product preserves the ray of $\xi$ and whose entry at $i\oplus d$
+is the identity. Indeed, lift a generator using
+$B(E_r)B(O_{r\oplus i\oplus d})^{-1}$. Thus for distinct nonzero
+$d,e,f$ we have
+\[
+ [[H_d,H_e],H_f]=1 .
+\]
+The triple commutator of the lifts is supported only at $i$ and fixes
+$\xi$ with sign $+1$. A one-site operator fixing $\xi$ is the identity
+on the local support.
+
+Take distinct nonzero $s,t$ and write $u=s\oplus t$. The commutator
+$[B_s,B_t]$ centralizes $H_u$. It also equals
+$[B_s,B_t B_s^{-1}]$, so it centralizes $H_t$. Together $H_u,H_t$
+generate all the $B$'s. This proves centrality of all pairwise
+commutators in the group generated by the $B$'s at that site.
+
+\subsection{The forced fourth root}
+
+Decompose into simultaneous eigenspaces of the local commutators,
+which are commuting unitaries. All $B(x)$ preserve the resulting
+sectors. Fix a tuple of sectors on which $\xi$ has nonzero projection.
+Denote the three local scalar commutators in this tuple by
+\[
+ C_i=[B_{i,1},B_{i,2}],\qquad D_i=[B_{i,1},B_{i,3}],\qquad
+ K_i=[B_{i,2},B_{i,3}].
+\]
+For any two rows the product of the four local commutators is one.
+Using $E_1,E_2$ in turn against $O_g$ gives
+\[
+ C_{g\oplus2}D_{g\oplus3}=1,\qquad
+ C_{g\oplus1}^{-1}K_{g\oplus3}=1.
+\]
+Comparing $O_g$ with $O_{g\oplus1}$ and $O_{g\oplus2}$ gives
+$K_{g\oplus2}=K_{g\oplus3}$ and $D_{g\oplus1}=D_{g\oplus3}$.
+Consequently $C_i=C$, $D_i=C^{-1}$, $K_i=C$ for all $i$.
+The pair $E_1,E_2$ gives $C^4=1$.
+
+Now multiply the four odd rows in the order $0,1,2,3$ and sort the
+local factors into the order of the four even rows. The four scalar
+multipliers from inversions are
+\[
+ 1,\qquad K_1^{-1},\qquad C_2^{-1}D_2^{-1},\qquad
+ C_3^{-1}D_3^{-1}K_3^{-1}.
+\]
+The odd product acts by $-1$ and the even product by $+1$.
+Hence $C^{-2}=-1$. In particular $C$ is a primitive fourth root.
+
+Every nonzero local sector occurs in at least one such tuple, by full
+local support. We may further split it into eigenspaces of $\rho_i$.
+The two unitaries $B_{i,1},B_{i,2}$ preserve each of these spaces.
+Taking determinants of their commutator gives $C^m=1$ on each
+nonzero summand of dimension $m$, proving the multiplicity assertion.
+
+\subsection{The state on four-dimensional sites}
+
+Suppose all local ranks are four. Each site then has just one
+commutator sector. Put $X|t\rangle=|t+1\rangle$ and
+$Z|t\rangle=\mathrm i^t|t\rangle$ on $\mathbb C^4$, using indices modulo
+four. For $C=-\mathrm i$, after a basis change and up to scalar
+multipliers the three $B$'s are $X,Z,X^{-1}Z^{-1}$. In fact the first
+operator cycles four distinct eigenlines of the second, and rephasing
+the basis gives the claimed pair. Their commutant consists only of
+scalars. The commutators of the third operator then determine it up to
+a scalar. For $C=\mathrm i$ take the conjugate triple.
+
+Write $W(u,v)=\bigotimes_i X^{u_i}Z^{v_i}$ for labels
+$(u,v)\in(\mathbb Z/4)^8$. Consider first the case $C=-\mathrm i$.
+The row operators are scalar multiples of $W(F_x,H_x)$.
+Their labels span an isotropic subgroup $S$ for the alternating form
+\[
+ ((u,v),(u',v'))\longmapsto v\cdot u'-u\cdot v' .
+\]
+Indeed, the row commutators are trivial. Write $e_j,o_j$ for the
+labels of $E_j,O_j$. The five generators
+$(e_1,e_2,o_0,o_1,o_2)$ suffice since $e_0=0$, $e_3=-e_1-e_2$ and
+$\sum_j o_j=0$. The relations on these generators modulo four are
+generated by
+\[
+ (0,2,2,0,2),\qquad (2,0,2,2,0).
+\]
+To see this, a relation $(a,b,c,d,e)$ has first two $u$-entries
+$a+d=a+c-e=0$, and first two $v$-entries $b+e=b-e=0$.
+The other entries give $2a=0$ and no further restriction. Hence
+$|S|=4^5/4=256$.
+
+The $W(s)$ for $s\in S$ commute, and are trace-orthogonal since a
+nonidentity label has trace zero. They thus span the diagonal algebra
+in any simultaneous eigenbasis of the $256$-dimensional space.
+Every nonzero simultaneous eigenspace has dimension one, and any one can be taken to any other
+by a product of local Weyl operators. For the latter assertion, the
+ratio of eigenvalues defines a character of $S$, since the scalar in
+the Weyl multiplication law cancels. Every such character is induced
+by pairing with an ambient label, by nondegeneracy and character
+extension. Conjugation by the corresponding Weyl operator implements
+this character. The state of Section~\ref{sec:strategy} is on one of
+these lines. A purifying reference must factor off, as the prescribed
+row eigenvalues select only one line.
+
+It remains to compare the conjugate case with the original one while
+keeping all sites fixed. Complex conjugation acts on labels by
+$J(u,v)=(u,-v)$. The following local matrices, acting on the columns
+$(u_i,v_i)^t$ in site order, each have determinant $-1$ modulo four:
+\[
+ T_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ T_1=\begin{pmatrix}1&2\\0&-1\end{pmatrix},\quad
+ T_2=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad
+ T_3=\begin{pmatrix}-1&2\\0&1\end{pmatrix}.
+\]
+Together they preserve $S$. The five generators above go in order to
+\[
+ o_0+o_1,\quad e_2+2o_2,\quad o_0,\quad e_1-o_0,\quad -o_2.
+\]
+The product transformation $TJ$ therefore sends $JS$ to $S$ and
+has local determinant one. Each local transformation is implemented
+on Weyl labels by a unitary, up to scalar phases. Indeed, the images
+of $X,Z$ have commutator $-\mathrm i$ and the same four-eigenline
+argument applies. This carries any conjugate-case line to a line
+for $S$, finishing the proof of Theorem~\ref{thm:dimension}.
+
+This argument determines the state at the smallest local ranks.
+It does not assert that all larger perfect strategies admit a
+simultaneous reduction to the same measurements by local isometries.
+
+\subsection{Short words for the dimension bound}\label{sec:shortwords}
+
+Here is a second way to force the divisibility by four. It isolates
+the relevant identities before taking any spectral decomposition and
+is the route used in the Lean verification. Encode the rows
+$E_0,\ldots,E_3,O_0,\ldots,O_3$ by digits $0,\ldots,7$. Write
+$P=A_{0,1}A_{0,0}$, $Q=A_{0,2}A_{0,0}$,
+$R=A_{0,3}A_{0,0}$ and $D=[P,Q]$.
+\[
+\begin{array}{llc}
+\toprule
+\text{Row word}&\text{operator at site zero}&\text{target product}\\
+\midrule
+\mathtt{0410250637146146} & D^2 & -1\\
+\mathtt{1061061460160141} & [D,P] & +1\\
+\mathtt{14216416426146}   & [D,Q] & +1\\
+\mathtt{1421423424124143} & [D,R] & +1\\
+\bottomrule
+\end{array}
+\]
+To verify the table, substitute the local questions, and delete
+adjacent equal letters. All other sites give the empty word.
+For instance, $D$ reduces to $102102$ at site zero. Replacing each
+$O_g$ by $O_{g\oplus i}$ moves the surviving column to site $i$
+and preserves every target product, since the four odd-row counts
+have the same parity within each word.
+
+A product supported on one site acts by its indicated sign on the
+local span, namely the span of the vectors obtained by fixing
+all other basis indices of the state and any reference. On every
+invariant subspace of this span, $D^2=-I$ and $D$ commutes with
+$P,Q$. On the two eigenspaces of $D$ the determinant of $[P,Q]$
+again forces dimensions divisible by four. This argument uses only
+the involution and winning equations once the local span is given.
+
+\section{The minimum number of clauses}\label{sec:small}
+
+\subsection{Localizing a failure}
+
+We recall two facts about circuits from \cite[Propositions~3.4
+and~3.6]{Tang}. First, primitive circuits generate the incidence
+lattice over the integers. Indeed, for a nonzero relation $n$
+choose a primitive circuit $c$ supported inside $\operatorname{supp}n$.
+For every $x$ in the support of $c$, the vector $c_x n-n_x c$
+has smaller support than $n$. By induction $c_x n$ belongs to
+the circuit span for every such $x$, and B\'ezout's identity gives
+the claim. Second, on the support of a circuit the rational
+nullspace is one-dimensional. Two independent relations would
+give a nonzero rational relation vanishing on another coordinate.
+
+Every question appearing on the support of a circuit occurs at
+least twice there, by \eqref{eq:lattice}. If this leaves at most
+three questions per player, the exact lifting theorem
+\cite[Theorem~3.1]{Tang} gives a cancelling word with exactly the
+prescribed multiplicities and alternating vector up to sign.
+Reversing the word fixes the sign if needed. This applies in
+particular to circuits of support at most seven.
+
+Thus it suffices to consider a circuit on eight clauses with some
+player asking four distinct questions. For this player each question
+occurs twice with opposite coefficients. Name the clauses
+$P_0,\ldots,P_3,N_0,\ldots,N_3$ so that the distinguished player
+pairs $P_j$ with $N_j$ and the coefficients are $w_j,-w_j$,
+respectively, where
+\[
+ 0<w_0\le w_1\le w_2\le w_3,\qquad \gcd(w_0,w_1,w_2,w_3)=1.
+\]
+In this section $w$ denotes the positive weight vector.
+
+\subsection{An enumeration with short witnesses}
+
+Each other player gives a partition, called a page, of the eight
+clauses into blocks of equal questions. For each block $B$ the balance equation is
+\begin{equation}\label{eq:block}
+ \sum_j (\mathbf 1_{P_j\in B}-\mathbf 1_{N_j\in B}) w_j=0 .
+\end{equation}
+Since the distinguished page already identifies opposite weights,
+the remaining equations have rank three in the four variables
+$w_j$. Select three independent rows. They have entries in
+$\{-1,0,1\}$ and each contains both signs. The four signed maximal
+minors give $w$ up to sign and common divisor. Enumerating these
+triples of rows yields the first column below.
+
+Refine every page into inclusion-minimal nonempty balanced blocks.
+This is always possible, since removing a balanced subset from a
+balanced block leaves a balanced remainder. Any successful word
+after refinement also works before refinement. Let $p(w)$ count
+all such refined pages including the distinguished page $I$.
+It suffices to check triples of \emph{distinct} pages different
+from $I$. Fewer distinct pages can be completed arbitrarily and the
+resulting word will still work after dropping the extra constraints.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$w$ & $p(w)$ & $\binom{p(w)-1}{3}$ & triples with a word\\
+\midrule
+$(1,1,1,1)$ &24&1771&1770\\
+$(1,1,1,2)$ &15&364&364\\
+$(1,1,1,3)$ &7&20&20\\
+$(1,1,2,2)$ &8&35&35\\
+$(1,1,2,3)$ &7&20&20\\
+$(1,1,2,4)$ &4&1&1\\
+$(1,2,2,3)$ &7&20&20\\
+$(1,2,3,4)$ &4&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{tools/check\_klein\_game.py} implements the
+following finite check in standard Python. It verifies all positive cases by deleting adjacent
+pairs in the returned words. No negative result of a search is
+needed for the proof.
+\begin{enumerate}
+\item For the weight list, take all three-element subsets of the
+rows above, keeping just one of each pair of opposite rows.
+Keep cofactor vectors with all coordinates strictly of one sign,
+take absolute values, divide by the gcd and sort.
+\item For each $w$, list all nonempty subsets of the eight rows
+in increasing order of size. Keep a subset if it satisfies
+\eqref{eq:block} and contains no earlier retained subset. Generate
+pages recursively, covering the first unused row by any retained
+block disjoint from the rows already used. Name blocks by order
+of first occurrence.
+\item For each triple, start with four empty stacks, and counts
+$w$ on each of the two lists $P,N$. Append a row of positive
+remaining count, from $P$ at odd positions and $N$ at even ones.
+Decrement its count. In each stack, pop if the top is its question
+and otherwise push the question. Backtrack if any stack is longer
+than the number of letters still available. A word succeeds when
+all counts and stacks are empty. Try shorter stacks first, for
+example by minimizing the sum of squares of the new heights.
+\end{enumerate}
+
+The only triple without a supplied word consists of the matchings
+$N_j\leftrightarrow P_{j\oplus a}$ for $a=1,2,3$. Together with
+$I$ this is $K$. In particular repeated pages cause no exception,
+since at least two completions are available in the equal-weight
+case. If a page was strictly refined to reach this configuration,
+it had a block containing two matching edges. Switch the two
+partners in that block. This is still a balanced refinement because
+all weights are one. The changed matching differs in two places
+from the old one, whereas distinct Klein matchings differ everywhere.
+The distinguished page stays fixed, and the new triple has a word.
+Consequently only $K$ itself needs to be treated.
+
+\subsection{The integer index}
+
+On $K$, balance gives $n_{E_g}+n_{O_{g\oplus a}}=0$ for all
+$g,a$. Thus the relation lattice is generated by $r$ in
+Theorem~\ref{thm:small}. In any cancelling word the product of
+clause signs must be positive by the strategy of
+Section~\ref{sec:strategy}. In particular $O_0$ occurs evenly
+often, so the alternating vector is an even multiple of $r$.
+The following word realizes $2r$.
+\[
+ E_0\, O_0\, E_1\, O_2\, E_0\, O_3\, E_2\, O_1\,
+ E_3\, O_3\, E_1\, O_2\, E_3\, O_0\, E_2\, O_1 .
+\]
+Substituting $g$ at $E_g$ and $g\oplus a$ at $O_g$ reduces to the
+empty word for each of the four $a$. This proves
+Theorem~\ref{thm:small}, including the assertion for relations
+with arbitrary repetitions.
+
+\section{Arbitrary clause weights below the threshold}\label{sec:quantitative}
+
+A third question in \cite[\S5]{Tang} asks for a quantitative
+comparison when each player sees at most three questions. Write
+$\omega_{\rm co}$ and $\omega_{\rm M}$ for the commuting-operator and
+MERP values. We give a linear estimate uniform in all clause weights.
+We also give an exact comparison for supports with one relation.
+
+\begin{thm}\label{thm:quantitative}
+Let $H$ be the largest $\ell^1$ norm of a primitive circuit in the
+full four-player ternary cube. For four players with at most three
+active questions apiece,
+\[
+  1-\omega_{\rm M}\ \le\
+   \frac{1-\omega_{\rm co}}{\sin^2(\pi/(2H))} .
+\]
+We have $H\le110$ by a determinant bound and $H=74$ by finite
+enumeration. If the incidence lattice on the given clauses has rank at most one, then
+$\omega_{\rm M}=\omega_{\rm co}$, with no assumption on the value.
+\end{thm}
+
+We do not claim an optimal numerical constant. The order in the
+loss cannot be improved, since $\omega_{\rm M}\le\omega_{\rm co}$
+and games with a positive loss arbitrarily close to zero exist.
+For instance, give one clause of an inconsistent two-by-two
+rectangle a small positive probability and let the other two
+players have one question each.
+
+\subsection{A bound on circuit length}
+
+\begin{lem}\label{lem:length}
+A primitive circuit in the four-player ternary question cube has
+$\ell^1$ norm at most $110$.
+\end{lem}
+\begin{proof}
+Use the nine incidence columns consisting of a constant and two
+question indicators at each site. They have the same relation
+lattice as all twelve indicators. A circuit can be augmented, using
+other rows of the full cube, to ten rows of rank nine by extending
+a maximal independent subset to a basis. The vector of signed
+nine-row minors is a nonzero integral multiple of the circuit
+extended by zeros. Append a tenth column of signs chosen to agree
+with the signs of the minors including the cofactor signs. The
+absolute determinant is at least the $\ell^1$ norm in question.
+
+Transform each pair of indicator columns, using the constant column,
+to the two coordinates of a centred equilateral triangle of squared
+radius $2$. This multiplies the determinant by $(3\sqrt3)^4=729$,
+as the two edge vectors have squared lengths six and inner product
+three. The row Gram matrix $G$ now has diagonal $10$. An off-diagonal
+entry is $3m-3\pm1$ where $m$ counts agreeing questions, so
+its square is at least $1+3\binom m2$. For every pair of sites
+the ten rows project to at most nine pairs of questions, so at least
+one pair of rows agrees at those two sites. Summing $\binom m2$ over
+unordered pairs of rows thus gives at least six.
+
+We include the small determinant estimate. The positive eigenvalues
+$\lambda_j$ have sum $100$ and sum of squares at least $1000+90+6\cdot6=1126$.
+Write $u=59/50$, $a=10-u$, $b=10+9u$, so that $9a+b=100$ and
+$9a^2+b^2=1000+90u^2\le1126$.
+If the largest eigenvalue is $s\ge b$, the determinant is at most
+$s((100-s)/9)^9\le ba^9$. Otherwise use the quadratic polynomial
+$P$ tangent to $\log t$ at $a$ and agreeing with it at $b$.
+Its quadratic coefficient is negative by concavity, and
+$\log t\le P(t)$ for $0<t\le b$ by the interpolation remainder,
+whose sign is that of $(t-a)^2(t-b)$. Therefore
+\[
+ \log\det G\le\sum_j P(\lambda_j)\le 9P(a)+P(b).
+\]
+In either case the original absolute determinant is at most
+$\sqrt{ba^9}/729<112$ by direct substitution.
+The circuit norm is even by the constant column.
+\end{proof}
+
+\subsection{Angular errors}
+
+Consider a commuting strategy with vector $\xi$ and signed row
+unitaries $T_x=(-1)^{b_x}\prod_a A_{a,L_a x}$. Put
+\[
+ d_x=\arccos\operatorname{Re}\langle\xi,T_x\xi\rangle\in[0,\pi].
+\]
+The conditional loss is $\sin^2(d_x/2)$. For a primitive circuit
+$c$ with $\sum_x c_x b_x$ odd we claim
+\begin{equation}\label{eq:angle}
+  \sum_x |c_x|d_x\ge\pi .
+\end{equation}
+Indeed, the exact lift of \cite[Theorem~3.1]{Tang} gives a cancelling
+word with exactly $|c_x|$ occurrences of each row. The product of the
+signed operators is $-I$. Apply the successive prefix products to
+$\xi$. Consecutive unit vectors have angular distance $d_x$ on the
+real unit sphere, since the common prefix is unitary. The endpoints
+are antipodes. This proves \eqref{eq:angle} by the triangle inequality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quantitative}]
+Keep the clauses with $d_x<\pi/H$. By \eqref{eq:angle} and
+the definition of $H$, every primitive circuit of this subgame
+has even target sum. Its entire incidence lattice therefore has
+even target sums. The MERP criterion gives a strategy perfect on the
+retained clauses. The total weight discarded is at most the original
+loss divided by $\sin^2(\pi/(2H))$. Taking the supremum over commuting
+strategies proves the first assertion, including when the supremum
+is not attained.
+
+For the exact assertion we need only consider a single primitive
+generator $c$ of odd target sum. Set
+\[
+ r_x=\operatorname{sgn}(c_x)d_x
+       \frac{\pi}{\sum_y |c_y|d_y},\qquad \operatorname{sgn}(0)=0.
+\]
+Then $|r_x|\le d_x$ and $\sum_x c_x r_x=\pi$. The targets
+$(-1)^{b_x}e^{ir_x}$ annihilate every relation, so the same character
+extension used in Corollary~\ref{cor:separation} realizes them by local
+unit phases. Their equatorial measurements have conditional losses
+$\sin^2(r_x/2)\le\sin^2(d_x/2)$ on every clause. The cases of zero
+lattice or even target sum already have perfect MERP strategies.
+\end{proof}
+
+One may treat repeated clauses as separate rows in both assertions.
+A circuit involving two identical question tuples and no other
+rows has length two and the two-row word is an exact lift. A larger
+circuit cannot contain such a pair. The angular argument thus also
+covers repetitions with conflicting targets when computing the
+lattice on the full clause list.
+
+The same proof of equality works with any number of questions and
+players whenever the relation lattice is generated by primitive
+circuits with pairwise disjoint supports, each admitting an exact
+lift using its own absolute coefficients. For each odd generator
+take the indicated angular correction on its support and set it to
+zero elsewhere.
+
+\subsection{The sharp circuit length by enumeration}
+
+\begin{lem}\label{lem:exactcircuit}
+The largest $\ell^1$ norm of a primitive circuit on four ternary
+pages is $74$.
+\end{lem}
+\begin{proof}
+Use the same nine incidence columns as in Lemma~\ref{lem:length}. Extend a maximal independent set
+of rows of the circuit to a basis using other rows of the full cube.
+Including the remaining circuit row gives ten distinct rows of
+rank nine. Their primitive relation is the original one padded by
+zeros. Thus it suffices to test such ten-row tables, allowing zero
+entries in the relation.
+
+The following calculation is implemented in \texttt{tools/check\_klein\_ternary.cpp}.
+Project to the first three pages. The seven retained columns have
+rank seven, as adding the last page increases rank by at most two.
+There are $k\in\{7,8,9,10\}$ distinct projected points.
+\begin{enumerate}
+\item List $k$-subsets of the $27$ triples, keeping one per orbit
+under permutations of the three coordinates and separate permutations
+of the three symbols in each coordinate. Mark all images of each
+retained set. For sets of rank seven append $10-k$ repeats in
+nondecreasing order, allowing total multiplicity at most three at
+each point.
+\item Construct a basis of the three-dimensional left nullspace of
+the seven columns. Use elimination on the distinct triples, adding
+one difference of unit vectors per repeat. Write $b_i\in\Z^3$ for
+the rows of this basis matrix. Enumerate partitions of the ten rows
+into three nonempty blocks, naming the symbols by order of first
+occurrence. Equal projected points must carry different symbols.
+\item For the first two blocks let $u,v$ be the sums of $b_i$ over
+the respective blocks. The completed table has rank nine exactly
+when $u\times v\ne0$. Then its relation is proportional to
+$(b_i\cdot(u\times v))_{i=1}^{10}$. Divide by the gcd and measure
+the $\ell^1$ norm. One may skip the gcd if the unnormalized norm
+does not exceed the current maximum.
+\end{enumerate}
+The program checks each basis vector against the block equations.
+The counts use no further reductions, even when projected points
+repeat.
+\[
+\begin{array}{r|r r r r r}
+k&\text{orbits}&\text{projections}&\text{tables}&\text{rank nine}&\max\\
+7&846&27\,412&57\,335\,936&54\,096\,336&6\\
+8&1\,984&49\,752&188\,482\,688&170\,901\,266&48\\
+9&4\,023&31\,005&195\,486\,525&170\,542\,431&66\\
+10&7\,074&6\,587&61\,456\,710&51\,317\,579&74
+\end{array}
+\]
+For example, the four lists
+\[
+\texttt{0000011122},\quad\texttt{0012201201},\quad
+\texttt{0121221010},\quad\texttt{0120101221}
+\]
+give the primitive relation $(-11,12,3,5,-9,6,-10,4,-7,7)$.
+\end{proof}
+
+\section*{Verification}
+
+The accompanying Lean package proves the eight winning equations
+for the normalized state, the obstruction to equatorial phases, and
+the dimension bound from the involution and winning equations.
+The formal lower bound permits a family of state vectors indexed by
+a reference and proves divisibility by four for every invariant
+subspace of the span of the local slices. The reduction from general
+measurements, the classification of the state at equality, the
+support classification and the angular comparison are proved here
+in the text. The programs accompanying Sections~\ref{sec:small} and
+\ref{sec:quantitative} reproduce the two enumerations with integer
+arithmetic. The first also checks the four local word identities
+and the finite Weyl label calculations.
+
+\begin{thebibliography}{99}
+\bibitem{WHKN}
+A.~Bene Watts, A.~W.~Harrow, G.~Kanwar and A.~Natarajan,
+\emph{Algorithms, bounds, and strategies for entangled XOR games},
+\arX{1801.00821}.
+\bibitem{WH}
+A.~Bene Watts and J.~W.~Helton,
+\emph{3XOR games with perfect commuting operator strategies have
+perfect tensor product strategies and are decidable in polynomial
+time}, \arX{2010.16290}.
+\bibitem{Tang}
+Z.~Tang, C.~Zhu, G.~Bai, X.~Wang and R.~Chen,
+\emph{A sharp local-question threshold for GHZ-equatorial completeness
+in four-player XOR games}, \arX{2608.11139v1}.
+\end{thebibliography}
+\end{document}

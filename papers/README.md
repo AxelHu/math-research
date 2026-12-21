@@ -73,6 +73,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 305 | [Three scales for permutation moments of quadratic phase states](phase-scales/) | [PDF](phase-scales/paper.pdf) · [TeX](phase-scales/paper.tex) · [Lean](../formal/PhaseScales.lean) |
 | 307 | [Four-copy phase detection on a conic](conic-detection/) | [PDF](conic-detection/paper.pdf) · [TeX](conic-detection/paper.tex) · [Lean](../formal/ConicDetection.lean) |
 | 309 | [Site symmetries of permutation tests at the interpolation bound](high-degree/) | [PDF](high-degree/paper.pdf) · [TeX](high-degree/paper.tex) · [Lean](../formal/HighDegree.lean) |
+| 313 | [Perfect strategies for the Klein XOR game and the smallest failures of ordered cancellation](klein-game/) | [PDF](klein-game/paper.pdf) · [TeX](klein-game/paper.tex) · [Lean](../formal/KleinGame.lean) |
 
 ## Geometry and fractals
 
