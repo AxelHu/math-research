@@ -1,7 +1,7 @@
 <!-- 270 geometry -->
 # Exact overlaps with infinite past–future information
 
-AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Audit](Audit.lean)
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Audit](Audit.lean)
 
 ## The cut assumption
 
@@ -23,7 +23,7 @@ In the absence of a common chart, a pair of equally long words differing by one 
 
 For the plane, [Domain.lean](Domain.lean) starts from holomorphic injections on a connected open set with relatively compact images. It checks the real multiplier criterion and the dimension formula in all three geometric cases. In homothetic coordinates the minimum runs over real subspaces and uses exact equality of induced maps on the quotient. See [StepDomain](../../formal/CutOverlaps/StepDomain.lean).
 
-For general similarities the strict-case entries derive the projection and sparsity estimates needed for the entropy equality. They take exact dimensions and the indicated strict quotient inequalities as inputs. The reduction to the strict case is proved in the paper.
+For similarities in any finite dimension, [Similarity.lean](Similarity.lean) checks Theorem 1.2. The minimum is attained for the original measure and for every invariant projection. Almost every conditional measure on the fibres of a fixed projection has dimension equal to the drop in dimension. In dimensions at most two, orthogonal products have zero entropy rate even in the presence of reflections. The formalization also isolates the strict quotient inequalities needed to go beyond the zero-rate case.
 
 The guide links to the entries of these arguments. The root also collects special cases and auxiliary estimates. Use the repository's pinned Lean 4.29.0 environment. From the root run
 
@@ -32,6 +32,7 @@ lake build CutOverlaps
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Statement.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Line.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Domain.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Similarity.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean
 lake env leanchecker -v CutOverlaps
 lake env leanchecker -v --fresh CutOverlaps

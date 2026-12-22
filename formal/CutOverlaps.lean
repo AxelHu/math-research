@@ -12,3 +12,6 @@ import CutOverlaps.PairPeriodTests
 import CutOverlaps.PairCriterion
 import CutOverlaps.PairGraphEquality
 import CutOverlaps.StepDomain
+import CutOverlaps.PairCosetPlanar
+import CutOverlaps.PairResidualControl
+import CutOverlaps.PairNormalCriterion

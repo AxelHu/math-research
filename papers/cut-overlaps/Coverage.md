@@ -2,13 +2,13 @@
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Library](../../formal/CutOverlaps.lean) · [Declaration guide](Statement.lean) · [Axiom audit](Audit.lean)
 
-This guide follows the two theorems in §1. Both the interval and the plane statements of Theorem 1.1 now start from the original maps and process. The general similarity theorem still uses additional inputs.
+The reader files check both theorems in §1 from the stated assumptions on the original maps and the stationary process. The table lists the three starting points.
 
 | Paper result | Verified conclusion | What the caller still supplies |
 | --- | --- | --- |
 | Theorem 1.1, analytic maps of the interval | Exact dimensionality and $\min(1,R/\chi)$, with equality of products on the original interval. The independent case includes the invariant measure equation and both finite sums. | The interval hypotheses and the stationary law with the stated cut and positivity, or a positive probability vector. See [Line.lean](Line.lean). |
 | Theorem 1.1, plane domains | Exact dimensionality with the cap two for a nonreal multiplier, the cap one for an invariant curve, and the attained real-subspace minimum in homothetic coordinates. | Holomorphic injections on a connected open domain with relatively compact images, no common fixed point and the stated stationary law. See [Domain.lean](Domain.lean). |
-| Theorem 1.2, similarities | $R=D\chi$ in the strict case by combining `proper_result` or `image_result` with `Similarity.equality`. | Exact dimensionality of the full image, and when $D\ge1$ the indicated exact quotient dimensions and strict inequalities. The reduction from the minimum formula to this case is on paper. |
+| Theorem 1.2, similarities | The attained minimum over invariant subspaces, also on each invariant quotient. Exact dimensionality of almost every conditional measure for each such projection. | Contracting similarities, the stationary law with cut and positivity, and zero entropy rate of the orthogonal products. The rate condition is automatic in dimensions at most two. See [Similarity.lean](Similarity.lean). |
 
 Here $s$ is projection entropy, $D$ is the dimension of the coded measure, and $R$ is the entropy rate after merging all spellings of each product map. Entropies are in bits. Module links below point into `formal/CutOverlaps/` unless another library is specified. Names omit the initial `CutOverlaps.` where clear.
 
@@ -122,7 +122,21 @@ These entries concern the stationary measure. They do not deduce a formula for t
 
 ## Theorem 1.2. Similarities
 
-### §7. The verified strict case
+### Starting from the original maps
+
+[Similarity.lean](Similarity.lean) uses $x\mapsto b_i+\rho_i U_i x$ on an arbitrary finite-dimensional Euclidean space, including dimension zero. Write $D_T$ for the dimension of the orthogonal projection onto $T^\perp$ and $R_T$ for the entropy rate of the exact maps on the quotient by $T$. The quotient maps are well defined on cosets. The reader checks their action on every representative.
+
+* `SimilarityCheck.zero` takes $H(U_{w_1}\cdots U_{w_n})/n\to0$. For each invariant $T$ it gives
+  $$
+  D_T=\min_{W\supseteq T}\left(\dim W-\dim T+R_W/\chi\right)
+  $$
+  where $W$ is invariant. `Formula.ambient` takes $T=0$ and recovers Theorem 1.2.
+* `SimilarityCheck.planar` drops the rate hypothesis in dimensions at most two. In the plane a finite state records orientation, and the remaining increments commute. Counts of state-letter pairs and the final state determine the product. See [PairCosetWords](../../formal/CutOverlaps/PairCosetWords.lean) and [PairCosetPlanar](../../formal/CutOverlaps/PairCosetPlanar.lean).
+* `SimilarityCheck.arbitrary` retains exact dimensions and the upper bounds by all the displayed scores for any orthogonal products. For each fixed invariant $T$ the actual conditional distributions on the fibres have exact dimension $D_0-D_T$ almost surely. The conclusion includes both lower and upper Hausdorff dimensions. The simultaneous minimum formula is equivalent to the following condition. Whenever $D_T<\dim W-\dim T+D_W$ for every strictly larger invariant $W$, one has $R_T\le D_T\chi$.
+
+The proof normalizes the translations internally. [PairMetricSaturation](../../formal/CutOverlaps/PairMetricSaturation.lean) selects an invariant extension of maximal dimension among those saturating the dimension bound. [PairMetricZero](../../formal/CutOverlaps/PairMetricZero.lean) applies the strict argument on the remaining quotient. [PairSliceOrdinary](../../formal/CutOverlaps/PairSliceOrdinary.lean) puts the minimum together with the conditional measure theorem in the original coordinates.
+
+### §7. The strict case within the proof
 
 Work in `CutOverlaps.Dictionary` with a nonempty finite coordinate set $K$, $d=|K|$, translations $c_i$, ratios $0<r_i<1$ and norm-preserving real linear maps $U_i$. The library uses `Layout.normalized`, namely $\|c_i\|+r_i\le1$ for each letter. This ensures the closed unit ball is invariant. The coded measure is `Natural.image` for the clock built from `RatioMark.maps`. Write $\mu$ for that measure. The exact-dimension hypothesis [`Ball.Exact`](../../formal/CutOverlaps/DyadicSet.lean) is the almost sure open-ball limit, with all positive radii tending to zero.
 
@@ -156,10 +170,12 @@ The Lean argument uses projected mass estimates and short words. It reaches the 
 
 [`AbsoluteRare.sparse`](../../formal/CutOverlaps/AbsoluteEndpoint.lean) constructs the sparse experiment under a putative positive rate gap. [`CutOverlaps.Lags.delay`](../../formal/CutOverlaps/LagLimit.lean) proves the delayed-observation limit for batches with positive letter durations and vanishing relative expected exceptional size. The upper-bound proof uses the quantitative estimate [`CutOverlaps.Lags.sparse`](../../formal/CutOverlaps/LagSparse.lean) in [`Affine.posterior_bound`](../../formal/CutOverlaps/FactorRate.lean). [`Similarity.from_sparse`](../../formal/CutOverlaps/SparseEndpoint.lean) rules out the rate gap.
 
-**What remains on paper.** The general similarity proof supplies the initial rescaling, exact dimensionality for the full and quotient systems, the fibre inequality $D\le\dim V+D_V$, selection of a largest saturated subspace, passage of the hypotheses and product rates to the quotient, and lifting back to the minimum over invariant subspaces. The zero-dimensional ambient case and the automatic planar rotation condition are also outside the combined strict-case result.
+### Beyond Theorem 1.2
+
+Two tests apply when the orthogonal entropy rate need not vanish. [PairResidualControl](../../formal/CutOverlaps/PairResidualControl.lean) reduces the simultaneous minimum formula to small residual entropy on the strict quotients. [PairNormalCriterion](../../formal/CutOverlaps/PairNormalCriterion.lean) studies an invariant linear subspace $L$ containing the translations. Suppose the formula holds on $L$ and its invariant quotients. For the ambient formula alone, the extra condition is zero rate of the normal rotations **given** the restricted products on the quotient by the least minimizing subspace in $L$. For the formula on **all** ambient quotients, the normal rotation rate itself must vanish. These are equivalences. They do not assume that every system on its affine span has already been treated.
 
 ## §8 and verification scope
 
 The renewal and copying example with infinite past–future information and strict entropy loss at exact relations is on paper.
 
-[Statement.lean](Statement.lean), [Line.lean](Line.lean) and [Domain.lean](Domain.lean) display the interfaces. [Audit.lean](Audit.lean) traverses all 1,482 `CutOverlaps` modules including the root and follows the axiom dependencies of their declarations. The Lean 4.29.0 audit counted 13,412 declaration entries, including 9,211 theorem entries. Removing duplicate generated names gives 13,393 and 9,192 respectively. Only `propext`, `Classical.choice` and `Quot.sound` occurred. An independent traversal of referenced constants reaches 1,214 local modules from `Line.interval_target`, 1,224 from `Line.Iid.vector` and 1,295 from `Domain.stationary`. These counts describe this implementation, without implying that the same number of files is necessary for a proof.
+[Statement.lean](Statement.lean), [Line.lean](Line.lean), [Domain.lean](Domain.lean) and [Similarity.lean](Similarity.lean) display the interfaces. [Audit.lean](Audit.lean) traverses all 1,547 `CutOverlaps` modules including the root and follows the axiom dependencies of their declarations. The Lean 4.29.0 audit counted 13,894 declaration entries, including 9,588 theorem entries. Removing duplicate generated names gives 13,872 and 9,566 respectively. Only `propext`, `Classical.choice` and `Quot.sound` occurred. An independent traversal of referenced constants reaches 1,214 local modules from `Line.interval_target`, 1,224 from `Line.Iid.vector`, 1,295 from `Domain.stationary` and 606 from `Dictionary.MetricCode.zero_rotation`. These counts describe this implementation, without implying that the same number of files is necessary for a proof.
