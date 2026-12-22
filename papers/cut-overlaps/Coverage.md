@@ -2,12 +2,12 @@
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Library](../../formal/CutOverlaps.lean) · [Declaration guide](Statement.lean) · [Axiom audit](Audit.lean)
 
-This guide follows the two theorems in §1. The real-interval case of Theorem 1.1 now has a proof directly from its hypotheses. The plane and the general similarity theorem still use additional inputs in this revision.
+This guide follows the two theorems in §1. Both the interval and the plane statements of Theorem 1.1 now start from the original maps and process. The general similarity theorem still uses additional inputs.
 
 | Paper result | Verified conclusion | What the caller still supplies |
 | --- | --- | --- |
 | Theorem 1.1, analytic maps of the interval | Exact dimensionality and $\min(1,R/\chi)$, with equality of products on the original interval. The independent case includes the invariant measure equation and both finite sums. | The interval hypotheses and the stationary law with the stated cut and positivity, or a positive probability vector. See [Line.lean](Line.lean). |
-| Theorem 1.1, plane domains | Exact dimension $s/\chi$ for the realized systems. The capped formula follows from the angular and return hypotheses below. | In a strict dimension deficit, a finite angular experiment and, for general maps, a conditional section estimate. For the plane, first obtain the appropriate contracting model and coordinate. |
+| Theorem 1.1, plane domains | Exact dimensionality with the cap two for a nonreal multiplier, the cap one for an invariant curve, and the attained real-subspace minimum in homothetic coordinates. | Holomorphic injections on a connected open domain with relatively compact images, no common fixed point and the stated stationary law. See [Domain.lean](Domain.lean). |
 | Theorem 1.2, similarities | $R=D\chi$ in the strict case by combining `proper_result` or `image_result` with `Similarity.equality`. | Exact dimensionality of the full image, and when $D\ge1$ the indicated exact quotient dimensions and strict inequalities. The reduction from the minimum formula to this case is on paper. |
 
 Here $s$ is projection entropy, $D$ is the dimension of the coded measure, and $R$ is the entropy rate after merging all spellings of each product map. Entropies are in bits. Module links below point into `formal/CutOverlaps/` unless another library is specified. Names omit the initial `CutOverlaps.` where clear.
@@ -22,7 +22,7 @@ Four other project libraries are direct dependencies alongside Mathlib.
 * [Rows.lean](../../formal/CutOverlaps/Rows.lean) imports [`DependentOverlaps.Reveal.Cylinders`, #249](../../formal/DependentOverlaps/Reveal/Cylinders.lean). The proof of `Sections.row` uses its finite fibres with the complementary coordinates fixed. This import involves no quasi-Bernoulli assumption on the source.
 * [AnalyticOverlaps, #223](../../formal/AnalyticOverlaps/FieldSystemTubes.lean) supplies the linearizing coordinate for the new periodic criterion. Its information estimates are not needed for this application.
 
-* [HolomorphicOverlaps, #254](../../formal/HolomorphicOverlaps/PlaneEstimate.lean) supplies the variable-precision return estimate used for the real interval. The reference to the planar multiplier classification in #252 is on paper in this revision.
+* [HolomorphicOverlaps, #254](../../formal/HolomorphicOverlaps/PlaneEstimate.lean) supplies the variable-precision return estimate. [RealMultipliers, #252](../../formal/RealMultipliers/FiniteCurve.lean) supplies geometric results for the bounded model. The passage to an arbitrary domain is implemented here.
 
 ## §§2–3. Cuts, endpoints and a common good set
 
@@ -109,7 +109,16 @@ There is an important special case. [GrowthReal](../../formal/CutOverlaps/Growth
 * [`Components.TreeAt` and `TreeReports`](../../formal/CutOverlaps/TreeReports.lean) express Proposition 5.1 using one decreasing error profile tending to zero. The entropy bound uses the difference of the profile at $\lfloor 2^N/8\rfloor$ and $(2^N)^7$, so the errors can be summed. [`rate_transfer`](../../formal/CutOverlaps/RateTransfer.lean) takes these reports, `ExpReports`, experiment data and the section law as inputs. The higher-level route through [`rate_from_products`](../../formal/CutOverlaps/GeometricRate.lean) constructs the estimates from product tests and ordinary reports. It selects one good grid translation. The paper averages over an independent shift. See [`Phase.Reports.tree`](../../formal/CutOverlaps/PhaseReports.lean) for the tree estimate. Callers of the angular entries supply neither tree reports nor ordinary reports.
 * For §6 see [`Slots.spelled_targets`](../../formal/CutOverlaps/FixedTargets.lean), [`Geometry.cover`](../../formal/CutOverlaps/ReturnGeometry.lean), [`Ends.report_total`](../../formal/CutOverlaps/ReportTotal.lean) and [`Ends.tested_charge`](../../formal/CutOverlaps/TestedCharge.lean). The proof charges the losses across the tree using [`maximal_weak`](../../formal/CutOverlaps/Peak.lean), a weak $(1,1)$ estimate. [`remove_exterior`](../../formal/CutOverlaps/Removal.lean) and `out` handle the exterior information.
 
-For the planar result, the paper still passes from a general plane domain to a suitable compact contracting model, matches rates and dimensions across the geometric changes of coordinates and blocks, applies the multiplier dichotomy, and handles simultaneous affine reductions. The formal coding results on the chosen model do not perform those reductions.
+### The planar theorem on the given domain
+
+[Domain.lean](Domain.lean) expands the limiting point, one-step derivative integral, entropy rates and quotient maps. [StepDomain](../../formal/CutOverlaps/StepDomain.lean) assembles the three mutually exclusive alternatives from the input data. No boundedness or simple connectedness of the domain is assumed.
+
+* [PairOpenStatement](../../formal/CutOverlaps/PairOpenStatement.lean) proves unique attracting fixed points for all nonempty words and the real multiplier criterion. Without a homothetic coordinate, if every multiplier is real, the normalized linearizer of any prescribed word realizes a curve on finitely many open intervals of a line. [PairOpenClassification](../../formal/CutOverlaps/PairOpenClassification.lean) identifies the case with no such curve by the affine span of the centres.
+* For a nonreal multiplier, [StepComplex](../../formal/CutOverlaps/StepComplex.lean) gives dimension $\min(2,R/\chi)$. [StepSquare](../../formal/CutOverlaps/StepSquare.lean) bounds the joint entropy deficit in two coordinates by testing two successive rectangular enlargements. [StepPlanar](../../formal/CutOverlaps/StepPlanar.lean) converts the resulting tests to the required entropy gain. [HistorySourceFormula](../../formal/CutOverlaps/HistorySourceFormula.lean) expresses the conclusion on the original domain, at all word lengths.
+* For an invariant curve, [PairAxisResult](../../formal/CutOverlaps/PairAxisResult.lean) combines the collinear homothety case and the nonlinear curve case. The cap is one even if the invariant curve has more than one component.
+* For real homotheties, [PairQuotientSource](../../formal/CutOverlaps/PairQuotientSource.lean) gives the formula in every prescribed coordinate. The space $V$ is a real subspace of $\mathbb C$. The entropy rate $R_V$ counts distinct actions on the actual quotient $\mathbb C/V$. The rates at $0$ and $\mathbb C$ are respectively $R$ and zero. An `IsLeast` statement includes attainment of $\min_V(\dim V+R_V/\chi)$.
+
+These entries concern the stationary measure. They do not deduce a formula for the dimension of the attractor from the pressure of distinct maps.
 
 ## Theorem 1.2. Similarities
 
@@ -153,4 +162,4 @@ The Lean argument uses projected mass estimates and short words. It reaches the 
 
 The renewal and copying example with infinite past–future information and strict entropy loss at exact relations is on paper.
 
-[Statement.lean](Statement.lean) and [Line.lean](Line.lean) display the interfaces. [Audit.lean](Audit.lean) traverses all 1,328 `CutOverlaps` modules including the root and follows the axiom dependencies of their declarations. The Lean 4.29.0 audit counted 12,311 declaration entries, including 8,412 theorem entries. Removing duplicate generated names gives 12,299 and 8,400 respectively. Only `propext`, `Classical.choice` and `Quot.sound` occurred. An independent traversal of referenced constants reaches 1,214 local modules from `Line.interval_target` and 1,224 from `Line.Iid.vector`. These counts describe this implementation, without implying that the same number of files is necessary for a proof.
+[Statement.lean](Statement.lean), [Line.lean](Line.lean) and [Domain.lean](Domain.lean) display the interfaces. [Audit.lean](Audit.lean) traverses all 1,482 `CutOverlaps` modules including the root and follows the axiom dependencies of their declarations. The Lean 4.29.0 audit counted 13,412 declaration entries, including 9,211 theorem entries. Removing duplicate generated names gives 13,393 and 9,192 respectively. Only `propext`, `Classical.choice` and `Quot.sound` occurred. An independent traversal of referenced constants reaches 1,214 local modules from `Line.interval_target`, 1,224 from `Line.Iid.vector` and 1,295 from `Domain.stationary`. These counts describe this implementation, without implying that the same number of files is necessary for a proof.

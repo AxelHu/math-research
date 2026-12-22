@@ -11,3 +11,4 @@ import CutOverlaps.IidVector
 import CutOverlaps.PairPeriodTests
 import CutOverlaps.PairCriterion
 import CutOverlaps.PairGraphEquality
+import CutOverlaps.StepDomain
