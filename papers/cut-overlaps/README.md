@@ -1,7 +1,7 @@
 <!-- 270 geometry -->
 # Exact overlaps with infinite past–future information
 
-AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Audit](Audit.lean)
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Audit](Audit.lean)
 
 ## The cut assumption
 
@@ -17,13 +17,14 @@ The main estimates use a single exceptional set for many resampling lengths and 
 
 ## Verification
 
-Start with the [guide to hypotheses and results](Coverage.md). The analytic entries prove exact dimensionality on realized models and derive the capped formula from geometric inputs. The general construction of the angular experiment, the first-return comparison and the changes of model are paper proofs. For similarities the strict-case entries derive the projection and sparsity estimates needed for the entropy equality. They take exact dimensions and the indicated strict quotient inequalities as inputs. The reduction to the strict case is proved in the paper.
+Start with the [guide to hypotheses and results](Coverage.md). The [standalone interval check](Line.lean) proves the capped formula for simultaneous bi-Lipschitz conjugacy to signed similarities on the unit interval. It also specializes to literal similarities and constructs independent sources from their one-letter laws. The proof includes the common fixed point case. The obstruction to the derivative experiment is proved for the full class admitting a common bi-Lipschitz coordinate. The general analytic entries prove exact dimensionality on realized models and derive the capped formula from geometric inputs. The general construction of the angular experiment, the first-return comparison and the changes of model are paper proofs. For similarities the strict-case entries derive the projection and sparsity estimates needed for the entropy equality. They take exact dimensions and the indicated strict quotient inequalities as inputs. The reduction to the strict case is proved in the paper.
 
 The guide links directly to the entries of the two arguments. The root imports both and also collects special cases and auxiliary estimates. Use the repository's pinned Lean 4.29.0 environment. From the root run
 
 ~~~sh
 lake build CutOverlaps
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Statement.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Line.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean
 lake env leanchecker -v CutOverlaps
 lake env leanchecker -v --fresh CutOverlaps
