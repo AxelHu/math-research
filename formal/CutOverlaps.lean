@@ -7,3 +7,7 @@ import CutOverlaps.DynamicApproximation
 import CutOverlaps.QuotientFinal
 import CutOverlaps.LineReduction
 import CutOverlaps.LinePeriodic
+import CutOverlaps.IidVector
+import CutOverlaps.PairPeriodTests
+import CutOverlaps.PairCriterion
+import CutOverlaps.PairGraphEquality

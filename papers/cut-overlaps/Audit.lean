@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 1187 do throwError "unexpected module count {m}"
+  unless m == 1328 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -268,3 +268,16 @@ run_cmd do
 #print axioms CutOverlaps.Line.Chart.analytic_replacement
 #print axioms CutOverlaps.Line.Tests.formula
 #print axioms CutOverlaps.Line.Tests.no_angles
+#print axioms CutOverlaps.Line.interval_target
+#print axioms CutOverlaps.Line.Interval.independent
+#print axioms CutOverlaps.Line.Interval.finiteAngles
+#print axioms CutOverlaps.Line.Interval.swap_pair_iff
+#print axioms CutOverlaps.Line.Period.coincidence_iff
+#print axioms CutOverlaps.Line.Period.failure
+#print axioms CutOverlaps.Step.Scalar.increments
+#print axioms CutOverlaps.History.alternative
+#print axioms CutOverlaps.Growth.Charted.graph_equality
+#print axioms CutOverlaps.Line.Iid.vector
+#print axioms CutOverlaps.Line.Iid.entropy
+#print axioms CutOverlaps.Line.Iid.exponent_eq
+#print axioms CutOverlaps.Line.Iid.unique
