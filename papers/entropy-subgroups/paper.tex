@@ -1,0 +1,1146 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,enumitem}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Entropy increments and fractional powers away from finite subgroups},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Gaus}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\title{\vspace{-9mm}Entropy increments and fractional powers\\away from finite subgroups}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, formalization and writing.}}
+\date{December 2026}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+For a finite abelian group, how close is the minimum entropy of a sum
+of two independent variables of given entropies to the Gaussian formula?
+The Gaussian formula strictly exceeds this minimum for every pair
+of thresholds. The gap tends to zero if and only if the
+absolute difference of the two entropies plus the distance from the
+larger entropy to the logarithms of subgroup orders tends to infinity.
+We prove quantitative bounds in both directions.
+For independent copies on any discrete abelian group, the entropy gain
+from order $n$ to $n+1$ is at least $\frac12\log(1+1/n)$ up to a
+relative loss exponentially small in the entropic Ruzsa distance of the
+order-$n$ sum from finite subgroups. We obtain this simultaneously at all
+orders from an inequality for fractional packings. The proof uses
+characters with a concentration and an entropy requirement, a Gaussian
+channel on the circle, and, for the converse, the cost of lifting a
+residue class. Lean proofs accompany the main results.
+\end{abstract}
+
+\section{Two questions about discrete sums}
+
+All logarithms are natural. The variables in this paper are discrete
+and have finite Shannon entropy, except for auxiliary continuous noises
+and observations. Groups are abelian and written additively.
+
+\subsection{Minimum sum entropy}
+
+For a finite group $G$ and $0\le u,v\le\log |G|$ define
+\[
+ f_G(u,v)=\min\{H(X+Y):X,Y\text{ independent in }G,\ H(X)\ge u,\ H(Y)\ge v\}.
+\]
+Using equalities for both entropy constraints gives the same minimum.
+We prove this below. Write
+\[
+ \Gaus(u,v)=\tfrac12\log(e^{2u}+e^{2v}),\qquad
+ \Delta_G(u,v)=\Gaus(u,v)-f_G(u,v).
+\]
+The formula $\Gaus$ gives the entropy of a sum of independent real
+Gaussians with differential entropies $u,v$. Put
+\[
+ m=\max(u,v),\qquad \ell=|u-v|,\qquad
+ R=R_G(m)=\min_{V\le G}|m-\log |V|| .
+\]
+
+\begin{theorem}\label{thm:profile}
+There are absolute constants $c,C>0$ such that
+\begin{equation}\label{eq:profile}
+ c\exp(-2\ell-Ce^{2R})\ \le\ \Delta_G(u,v)\
+ \le\ \tfrac12\min\left\{e^{-2\ell},
+       \frac{e^3}{(1+\max\{0,(R-1)/2\})^{1/3202}}\right\}.
+\end{equation}
+In particular, for any sequence of groups and thresholds,
+\begin{equation}\label{eq:criterion}
+ \Delta_G(u,v)\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ |u-v|+R_G(\max(u,v))\longrightarrow\infty .
+\end{equation}
+\end{theorem}
+
+For example, on the diagonal in a cyclic group of prime order $p$, the
+criterion is exactly $u\to\infty$ and $\log p-u\to\infty$. There is
+no prescribed rate of escape from either endpoint. On groups of
+order a power of two the subgroup logarithms are spaced by $\log 2$.
+Here approach to the Gaussian formula requires $|u-v|\to\infty$.
+Already on the diagonal, passing to groups of large order alone cannot
+force convergence. At $u=v=\log|V|$, the uniform distribution on $V$
+gives $\Delta_G=\tfrac12\log 2$.
+
+The two bounds in \eqref{eq:profile} have different origins.
+The upper bound must hold against every pair of inputs. We obtain
+it from a fractional entropy power inequality on the original group.
+The positive lower bound needs one construction. We lift distributions
+on a cyclic quotient between consecutive members of a subgroup chain.
+Two contributions to the gap arise, one from the integer lattice and
+one from reduction modulo the period. They control opposite ends of
+the entropy interval.
+
+\subsection{Increments of convolution powers}
+
+Let $U_V$ be uniform on a finite subgroup $V$ and independent of the
+variable $Y$ under consideration. Its entropic Ruzsa distance from $Y$ is
+\begin{equation}\label{eq:distance}
+ d_V(Y)=H(Y-U_V)-\tfrac12(H(Y)+\log |V|)
+       =H(Y\bmod V)+\tfrac12(\log |V|-H(Y)).
+\end{equation}
+Given the coset, the difference is uniform there.
+Set $d(Y)=\inf_{V\le G,\, |V|<\infty} d_V(Y)$. We will use
+\begin{equation}\label{eq:trivial}
+ d_V(Y)\ge\tfrac12|H(Y)-\log|V||,\qquad 0\le d(Y)\le H(Y)/2 ,
+\end{equation}
+by conditioning on each summand and by taking $V=\{0\}$.
+A uniform law on a coset has distance zero. This is the simplest
+obstruction to an entropy increment.
+
+\begin{theorem}\label{thm:iid}
+Let $S_n=X_1+\dots+X_n$ be sums of independent copies of a variable
+in any discrete abelian group. Put
+\[
+ h_n=\tfrac12\log(1+1/n),\qquad E(d)=12\exp\big(7-d/(4e^{12800})\big).
+\]
+For every integer $n\ge1$,
+\begin{equation}\label{eq:iid}
+ H(S_{n+1})-H(S_n)\ge h_n\big(1-E(d(S_n))\big).
+\end{equation}
+If the increment is strictly below $(1-\eta)h_n$ for some $\eta>0$,
+there is a finite subgroup $V$ such that
+\begin{equation}\label{eq:inverse}
+ d_V(S_n)<4e^{12800}\big(7-\log(\eta/12)\big).
+\end{equation}
+\end{theorem}
+
+The distance is measured at the current order. In a group of prime
+order, $2d(S_n)=\min\{H(S_n),\log p-H(S_n)\}$. Thus the estimate
+has vanishing relative error throughout the region where both of
+these entropies diverge, even if $n$ varies arbitrarily. More generally
+\eqref{eq:inverse} controls both the entropy of the coset label and
+the average entropy deficit within cosets. In fact their sum is
+$2d_V(S_n)$. This is an entropy conclusion, with no assertion of
+small total variation at a fixed relative shortfall.
+
+\subsection{Fractional powers}
+
+For independent $X_i$, $i\in I$ with $I$ finite, let
+\[
+ Y_A=\sum_{i\in A} X_i,\quad Y=Y_I,\quad H=H(Y),\quad
+ D_A=H-H(Y_A),\quad K=H(Y+Y')-H ,
+\]
+where primes denote independent copies. Let $(A_j)_{j\in J}$ be a
+finite list of subsets of $I$, allowing empty sets and repetitions.
+A fractional packing has weights $\lambda_j\ge0$ with
+$\sum_{j:A_j\ni i}\lambda_j\le1$ for every $i$. Write
+$\Lambda=\sum_j\lambda_j$ and $D_j=D_{A_j}$. Define
+\begin{equation}\label{eq:loss}
+ \eps(K,d)=\min\left\{e^{-2K},\
+    6\exp\left(2K+4-\frac{d}{4e^{6400(1+K)}}\right)\right\}.
+\end{equation}
+
+\begin{theorem}\label{thm:packing}
+On every discrete abelian group, for $0\le d\le d(Y)$,
+\begin{equation}\label{eq:pack}
+ \sum_j\lambda_j e^{-2D_j}\le 1+(\Lambda-1)\eps(K,d).
+\end{equation}
+For all $K,d\ge0$,
+\begin{equation}\label{eq:rate}
+ (1+d)\eps(K,d)^{3202}\le 24 e^{6404},\qquad
+ \eps(K,d)\le e^3(1+d)^{-1/3202}.
+\end{equation}
+\end{theorem}
+
+Multiplication by $e^{2H}$ gives the corresponding sum of entropy
+powers. The factor $\Lambda-1$ is essential to our application.
+For single deletions among $n+1$ terms it is $1/n$, the size of the
+increment itself. A potential failure of the Gaussian increment also
+bounds $K$ by an absolute constant, making the second estimate
+in \eqref{eq:loss} exponential in the distance. Our constants are
+deliberately loose and the resulting numerical thresholds are large.
+
+\subsection{Context}
+
+Jog and Anantharam \cite{JA} determined the minimum sum entropy for
+abelian groups of order a power of two. Their question about separate
+convexity in general is distinct from approximation by $\Gaus$.
+Roullet and Rioul \cite{RR} disprove separate convexity already
+for the cyclic group of order three. The public account
+\cite{bulk} reports convergence to the Gaussian formula on bulk
+squares in prime cyclic groups. \Cref{thm:profile} concerns all
+thresholds on all finite abelian groups. It does not decide whether
+the global separate convexity deficit vanishes along the primes.
+
+Tao \cite{Tao} proved the high-entropy half-bit gain for independent
+copies in torsion-free groups. See also Green, Manners and Tao
+\cite{GMT} for the role of entropic doubling and Ruzsa distance.
+Liu \cite{Liu} proved the asymptotic increment at each fixed order
+for finitely supported inputs in torsion-free groups. For prime cyclic groups,
+see Madiman, Wang and Woo \cite{MWW} on rearrangements, Gavalakis,
+Goh and Kontoyiannis \cite{GGK} on doubling, and Wang \cite{Wang}
+on the half-bit gain over the arithmetic mean of the input entropies
+for two independent summands. That benchmark agrees with $\Gaus$
+for equal entropies. For unequal entropies the difference is
+$\frac12\log\cosh(u-v)$ in nats.
+
+For fractional families our starting point is the Gaussian projection
+method of Madiman and Barron \cite{MB} and its discrete version
+in \cite{EI}. In a torsion-free group the latter gives the stronger
+exact fractional inequality for $(e^H-1)^2$. Here we need to detect
+a useful range of scales in the presence of torsion. To do so we
+construct a circle character which compresses a set of probability
+at least one half into a short arc while retaining high entropy.
+This permits a comparison on a finite interval. The discrete Gaussian
+in our converse is related to the theta-function example for a
+positive tolerance reported in the public summary \cite{Mergen}.
+We give the details for two different widths and keep track of the
+additional loss under quotienting. No result from either of the
+public summaries is needed in the proofs.
+
+\section{Consequences of fractional packing}\label{sec:deductions}
+
+\subsection{Deletion at every order}
+
+Suppose there are $n+1$ inputs, possibly with different laws, $n\ge1$.
+Let $Y_{-i}$ denote the sum omitting $i$ and set
+\[
+     \delta=\frac1{n+1}\sum_i\big(H-H(Y_{-i})\big).
+\]
+We claim that for any $d\ge0$ such that $d(Y)\ge d-\delta/2$,
+\begin{equation}\label{eq:deletion}
+                 \delta\ge h_n(1-E(d)).
+\end{equation}
+For a fixed added variable $X$ the gain on an independent base $Z$
+is $I(X;Z+X)$. Adding further independent noise to the base can
+only decrease it. Add the components of $Y'$ successively to $Y$.
+The gain at step $i$ is at most the gain on $Y_{-i}$, so
+\begin{equation}\label{eq:budget-deletion}
+                     K\le(n+1)\delta .
+\end{equation}
+Use all deletions with weights $1/n$ in \cref{thm:packing}, and
+apply Jensen's inequality to $e^{-2x}$. With $d_0=\max(0,d-\delta/2)$,
+\[
+        (1+1/n)e^{-2\delta}\le1+\eps(K,d_0)/n.
+\]
+If $\delta\le h_n$, then $\delta\le1$ and $K\le(n+1)/(2n)\le1$.
+Thus $2\eps(K,d_0)\le E(d)$. Taking logarithms and using
+$1/n\le 2\log(1+1/n)$ gives \eqref{eq:deletion}. For larger $\delta$
+it holds immediately.
+
+For independent copies the quotient entropy cannot decrease from
+$S_n$ to $S_{n+1}$. It follows from \eqref{eq:distance} that
+$d(S_{n+1})\ge d(S_n)-\delta/2$. This proves \eqref{eq:iid}.
+A strict shortfall forces $E(d(S_n))>\eta$, which gives
+\eqref{eq:inverse} by the definition of the infimum.
+
+The coefficient in $h_n$ is sharp even among prime-order groups.
+For fixed $n$ take $X$ binomial with parameters $k,1/2$ and reduce
+modulo a prime $p>2(n+1)k$. Up to order $n+1$ there is no wrap.
+The binomial entropy is $\frac12\log(\pi e k/2)+o(1)$, so both
+endpoint distances diverge and the increment tends to $h_n$.
+For completeness, Stirling's formula on $|j-k/2|\le k^{3/5}$ gives
+\[
+ -\log\Prob(X=j)=\tfrac12\log(\pi k/2)+2(j-k/2)^2/k+o(1)
+\]
+uniformly. The complement has probability at most
+$2\exp(-2k^{1/5})$ by the exponential moment bound
+$\cosh(x/2)^k\le e^{kx^2/8}$, and the information is at most
+$k\log2$. Taking expectations proves the asymptotic.
+One can also let $n$ grow by choosing $k$ separately at each order
+to make the ratio to $h_n$ arbitrarily close to one.
+
+\subsection{The upper bound on the gap}
+
+The minimum defining $f_G$ exists by compactness and continuity,
+including at zero masses. To obtain exact input entropies, fix a
+minimizing pair $X,Y$ and write $P$ for the sum law. Some $x$ in the
+support of $X$ satisfies
+$\E[-\log P(x+Y)]\le H(P)$ by averaging. Replace the law of $X$
+by a mixture of itself and the point mass at $x$, choosing the
+proportion to give entropy $u$ by continuity. The new sum is supported
+where $P>0$ and its cross-entropy against $P$ is at most $H(P)$.
+Its entropy cannot exceed this, so the pair still minimizes. Repeat
+for $Y$ with the new sum law.
+
+We have $f_G\ge m$, and
+$\Gaus-m=\frac12\log(1+e^{-2\ell})\le\frac12 e^{-2\ell}$.
+For the other bound assume $f_G\le m+1$ and take a minimizing pair
+with sum $T$. For each subgroup, $|H(T)-\log|V||\ge R-|H(T)-m|
+\ge R-1$. Thus $d(T)\ge\max\{0,(R-1)/2\}$ by \eqref{eq:trivial}. With the two singleton blocks of weight one,
+\cref{thm:packing} gives
+\[
+ e^{2\Delta_G}\le e^{-2H(T)}\big(e^{2H(X)}+e^{2H(Y)}\big)
+   \le 1+\eps(K,d(T)).
+\]
+Apply $\log(1+x)\le x$ and \eqref{eq:rate}. If $f_G>m+1$,
+the upper bound is automatic. We will prove the converse
+in \cref{sec:construct}.
+
+\section{The first estimate and the role of doubling}\label{sec:first}
+
+Write $P(B)=H(Y+Y'_B)-H$ for $B\subseteq I$.
+The diminishing returns argument used in \eqref{eq:budget-deletion}
+shows that $P$ is increasing and submodular. Choose an ordering of
+$I$ and let $k_i$ be the marginal gains of $P$ in this order.
+Then $k_i\ge0$, $\sum_i k_i=K$ and $P(B)\ge\sum_{i\in B}k_i$,
+by taking the same order within $B$.
+Adding the missing coordinates to $Y_A$, instead of adding their
+copies to the full sum, gives
+\[
+              D_A\ge P(I\setminus A)\ge\sum_{i\notin A}k_i .
+\]
+For $K>0$, apply the chord bound for $1-e^{-2x}$ on $[0,K]$
+at $x=\sum_{i\notin A} k_i$. Use monotonicity to pass to $D_A$,
+which can itself exceed $K$. Thus
+\[
+ \sum_j\lambda_j(1-e^{-2D_j})
+ \ \ge\ \frac{1-e^{-2K}}{K}\sum_i k_i\sum_{j:i\notin A_j}\lambda_j
+ \ \ge\ (1-e^{-2K})(\Lambda-1).
+\]
+This is \eqref{eq:pack} with error coefficient $e^{-2K}$.
+For $K=0$ it follows from $D_j\ge0$. If $\Lambda\le1$,
+decreasing the coefficient only increases the right side of
+\eqref{eq:pack}. Hence we may assume $\Lambda>1$.
+
+For later use, put $L=d/e^{6400(1+K)}$.
+When $L<1$ the second term in \eqref{eq:loss} exceeds one.
+It remains to treat $L\ge1$. We first work with finite supports
+and pass to countable supports in \cref{sec:finish}.
+
+\section{One character at two resolutions}\label{sec:character}
+
+Write $\T=\R/\Z$, with norm given by distance to zero. A character
+takes values additively in $\T$.
+
+\begin{proposition}\label{prop:char}
+Suppose $Y$ has finite support, $L\ge1$ and
+$d(Y)\ge e^{6400(1+K)}L$. There exist a character $\chi:G\to\T$
+and a set $A$ with $\Prob(Y\in A)\ge1/2$ such that
+\[
+        H(\chi Y)\ge L,\qquad
+        \|\chi(a-c)\|_{\T}\le e^{-L}\quad(a,c\in A).
+\]
+\end{proposition}
+
+The two demands concern the same character. The second will give a
+small information bound at resolution $e^{-L}$, while the first
+guarantees substantial information at sufficiently fine resolution.
+
+\subsection{A set of probability at least one half}
+
+Let $p$ and $q$ denote the probability mass functions of $Y$ and
+$Y+Y'$. For $p(x)>0$ put
+\[
+ b=100(K+2),\qquad r(x)=\E\big|\log p(Y')-\log q(x+Y')\big|.
+\]
+For $Z=\log p(Y')-\log q(Y+Y')$ one has $\E Z=K$ and
+$\E e^{-Z}\le1$, since for each fixed first summand we sum $q$
+over a subset of the group. Thus $\E r(Y)\le K+2$. Comparing
+$\log p(Y)$ and $\log p(Y')$ through the same sum gives
+\[
+       \E|-\log p(Y)-H|\le2(K+2).
+\]
+Take $A$ to consist of points of the support with
+$|-\log p(x)-H|+r(x)\le b/8$. Its mass is at least $1/2$ by
+Markov, and $\frac12e^{H-b}\le |A|\le e^{H+b}$.
+
+For $a,c\in A$ the expectation over $y=Y'$ of
+\[
+ |-\log p(y)-H|+|\log p(y)-\log q(a+y)|+
+                   |\log p(y)-\log q(c+y)|
+\]
+is at most $b/50+b/4$. With probability at least $1/2$ the displayed
+quantity is at most $b$, whence
+$p(y)\le e^{H+b}q(a+y)q(c+y)$. Thus every $d_0\in D=A-A$ satisfies
+\[
+                 \sum_z q(z+d_0)q(z)\ge\tfrac12e^{-H-b}.
+\]
+These correlations sum to one over all differences. Consequently
+\begin{equation}\label{eq:small}
+ \log|A|\le H+b,\qquad |D|\le 2e^{H+b}\le e^{5b}|A|.
+\end{equation}
+
+\subsection{A small set of coordinates}
+
+We give the set-theoretic step first in a finite group.
+The common kernel used in the lemma is formed \emph{before}
+selecting the coordinates.
+
+\begin{lemma}\label{lem:coords}
+Let $A$ be a nonempty subset of a finite abelian group, $D=A-A$,
+$|D|\le R_0|A|$ and $L\ge1$. There exist a subgroup $V$ and
+$r\le R_0^5$ characters $\chi_i$ such that
+\[
+ \log |V|\le\log |A|+64R_0^6 L,\qquad
+ \|\chi_i(d_0)\|_{\T}\le e^{-L}\quad(d_0\in D).
+\]
+For $a,c\in A$, agreement of $a$ and $c$ on these characters implies
+$a-c\in V$.
+\end{lemma}
+
+\begin{proof}
+By the Pl\"unnecke--Ruzsa inequality \cite{Petridis},
+$|3A-2A|\le R_0^5|A|$. In $2D$ choose a maximal set $X$
+whose translates of $A$ are pairwise disjoint. Then $|X|\le R_0^5$
+and $2D\subset X+D$. In particular
+\[
+ B_j=D+\left\{\sum_{x\in X}n_xx:0\le n_x\le j,\ n_x\in\Z\right\}
+\]
+satisfies $B_j+D\subset B_{j+1}$ and
+$|B_j|\le(j+1)^{|X|}|D|$.
+
+Put $\delta=e^{-2L}/(32R_0)$ and $M=\lceil e^{40R_0 L}\rceil$.
+For some $j<M$ we have $|B_j+D|\le(1+\delta)|B_j|$.
+Indeed, otherwise
+\[
+ M\log(1+\delta)\le\log(|B_M|/|D|)\le42R_0^6 L ,
+\]
+which contradicts $\log(1+\delta)\ge\delta/2$ and
+$e^{40R_0 L-2L}>2688R_0^7L$.
+For the last inequality use $e^{32R_0 L}\ge(4R_0 L)^8$
+and $R_0,L\ge1$. Write $B=B_j$ at this step.
+
+Over the complex multiplicative characters $\psi$, put probability
+mass $|\sum_{x\in B}\psi(x)|^2/(|G||B|)$ on $\psi$. Parseval gives
+\[
+ \E_\psi|\psi(d_0)-1|^2=\frac{|(B+d_0)\mathbin{\triangle}B|}{|B|}
+            \le2\delta\qquad(d_0\in D).
+\]
+For a fixed $\psi$ and $d_0=a-c\in D$, compare $\psi(a-t)$ and
+$\psi(c-t)$ for each $t\in A$. The triangle inequality gives
+\[
+ |A|\,|\psi(d_0)-1|^2\le4\sum_{d\in D}|\psi(d)-1|^2 .
+\]
+The same right side works for every $d_0$. Its expectation divided
+by $|A|$ is at most $8R_0\delta=e^{-2L}/4$.
+Hence the family $\Gamma$ satisfying
+$|\psi(d_0)-1|\le e^{-L}$ on all of $D$ carries at least half the
+probability. Every individual mass is at most $|B|/|G|$.
+
+Set $V=\bigcap_{\psi\in\Gamma}\ker\psi$. By character orthogonality,
+$|V||\Gamma|\le|G|$. Thus $|V|\le2|B|$. The size estimate for $B_M$
+and $|D|\le R_0|A|$ give the claimed logarithmic bound.
+
+Write $\psi=\exp(2\pi i\chi)$ and let $f_\chi$ be the centered
+real representative of $\chi$ on $2D$. On $D$ we have
+$|f_\chi|\le e^{-L}/4\le1/8$ by the chord bound. Hence on $2D$
+the absolute value is at most $1/4$. For $u,v\in D$ we have
+$f_\chi(u+v)=f_\chi(u)+f_\chi(v)$ over the reals. The same is true
+for $u\in X$, $v\in D$ when $u+v\in2D$, since the discrepancy
+is an integer of absolute value less than one.
+These relations persist throughout the real span of the $f_\chi$.
+If $f$ in this span vanishes on $X$, then
+\[
+            2\max_D |f|=\max_{2D}|f|\le\max_D |f|
+\]
+by doubling a maximizer and by $2D\subset X+D$. Restriction to $X$
+is injective. Choosing a basis among the $f_\chi$ gives at most
+$|X|$ characters. If they all vanish on $a-c$, all elements of
+$\Gamma$ are trivial there, as required.
+\end{proof}
+
+\subsection{Using the entropy and extending the character}
+
+\begin{proof}[Proof of \cref{prop:char}]
+First take $G$ finite. Apply \cref{lem:coords} to
+\eqref{eq:small} with $R_0=e^{5b}$. Let $W$ be independent of $Y$
+with the law of $Y'$ given $Y'\in A$, and set $J=\one_{\{Y'\in A\}}$.
+Since $Y$ and $J$ are independent,
+\begin{equation}\label{eq:condition}
+ \Prob(J=1)I(Y;Y+W)\le I(Y;Y+Y'\mid J)
+    =I(Y;Y+Y',J)\le K+\log2 .
+\end{equation}
+The event concerns the added noise, so the last term pays for
+revealing the event. We get $I(Y;Y+W)\le2K+2$.
+
+Suppose each selected character has $H(\chi_iY)\le L$.
+Conditioning gives $H(\chi_i W)\le2L$. On $A$ the selected
+values determine the coset modulo $V$. By data processing,
+\begin{align*}
+ H(Y\bmod V)
+ &\le H((Y+W)\bmod V)\\
+ &= I(Y;(Y+W)\bmod V)+H(W\bmod V)\\
+ &\le 2K+2+\sum_{i=1}^r H(\chi_iW)\le2K+2+2rL .
+\end{align*}
+Together with the bound on $|V|$ this gives
+\[
+ d_V(Y)\le 2K+2+2R_0^5 L+b/2+32R_0^6 L
+ \le35R_0^6 L<e^{6400(1+K)}L .
+\]
+Here $b=100(K+2)$, so $35e^{30b}\le e^{31b}<e^{6400(1+K)}$.
+This contradiction gives the required character.
+
+For general $G$, the subgroup generated by the finite support is
+isomorphic to $T\times\Z^k$ for a finite group $T$. Reduce the
+free coordinates modulo a sufficiently large prime $p$.
+Choose it to preserve all equalities and inequalities between support
+points, and also between their pair sums, and so that
+$\log p\ge H+2e^{6400(1+K)}L$.
+The image in $T\times(\Z/p\Z)^k$ has the same $H,K$.
+A subgroup of order at least $p$ meets the distance requirement by
+\eqref{eq:trivial}. A smaller subgroup lies entirely in the torsion
+factor $T$ of the original decomposition. For each such subgroup
+the coset equalities of support points are preserved, since we may
+and do choose $p$ to separate all distinct free coordinate vectors
+on the support. Its distance is unchanged. Apply the finite case
+and pull the character back. A homomorphism into $\T$ extends from
+a subgroup because $\T$ is divisible. Pulling the event back on the
+support proves the assertion.
+\end{proof}
+
+\section{Gaussian observations on the circle}\label{sec:channel}
+
+Fix the character and the event in \cref{prop:char}. For a
+finite-support variable $Z$ in the group, observe
+\[
+ W_Z(t)=\chi Z+e^{-t}G_0\pmod 1,\qquad G_0\sim N(0,1)
+\]
+with independent noise. Denote the density on the unit circle by $p_t$
+and its differential entropy by $h_Z(t)$. Use subscript $0$ for
+the zero signal. Put
+\[
+ C_Z(t)=e^{-t}(\log p_t)'(W_Z(t)),\qquad
+ J_Z(t)=\E C_Z(t)^2,\qquad f_Z(t)=1-J_Z(t).
+\]
+We use a separate observation for each signal, with the same scale
+parameter. Couplings between their noises will be specified below.
+
+\begin{lemma}\label{lem:heat}
+The functions $f_Z$ are continuous with values in $[0,1]$. We have
+\[
+ C_Z=-\E[G_0\mid W_Z],\qquad h_Z'=-J_Z,\qquad
+ F_Z:=h_Z-h_0=I(Z;W_Z),\qquad F_Z'=f_Z-f_0.
+\]
+Moreover $F_Z(t)\to H(\chi Z)$ as $t\to\infty$.
+For an independent decomposition $Y=Z+R'$ we have
+\begin{equation}\label{eq:processing}
+              0\le h_Y(t)-h_Z(t)\le H(Y)-H(Z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Periodize the line density
+$e^t\exp(-e^{2t}x^2/2)/\sqrt{2\pi}$, translate and mix.
+On compact time intervals the series and its relevant derivatives
+converge uniformly on the circle by Gaussian decay. Differentiating
+in space gives the conditional mean formula, hence $0\le J_Z\le1$.
+The density is positive and satisfies $\partial_t p_t=-e^{-2t}p_t''$.
+Differentiation of the entropy and periodic integration by parts give
+$h_Z'=-e^{-2t}\int(p_t')^2/p_t=-J_Z$.
+The conditional output entropy given $Z$ is $h_0(t)$, proving the
+information formula. Also $I(Z;W_Z)=I(\chi Z;W_Z)$.
+Decoding the nearest of the finitely many distinct values of $\chi Z$
+gives error probability tending to zero. Conditioning on the error
+indicator shows that $H(\chi Z\mid W_Z(t))\to0$. Finally the difference in
+\eqref{eq:processing} equals $I(R';W_Y(t))$, which is at most
+$I(R';Y)=H(Y)-H(Z)$.
+\end{proof}
+
+The left end of a real Gaussian channel and that of this periodic
+channel behave differently. For coarse circle observations the
+noise itself is nearly uniform, and $f_0$ is near one. The following
+estimates use only nonnegative times.
+
+\begin{lemma}\label{lem:areas}
+There is a common finite $T\ge L$ such that for $Z=Y_{A_j}$, writing
+$D_j=H-H(Z)$,
+\begin{align}
+ B_j:=\int_0^L f_Z &\le2K+6, \label{eq:coarse}\\
+ M_j:=\int_L^T f_Z &\ge L-2K-4-D_j, \label{eq:fine}\\
+ \int_0^T(f_Y-f_Z)&\le D_j . \label{eq:paid}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+If a circle variable can be lifted to a real variable $U$ independent
+of the noise, the information in its observation is at most
+$e^{2t}\E U^2/2$. Indeed, before reduction this is the average
+relative entropy of the shifted Gaussian against the unshifted one.
+Subtracting the relative entropy of the mixture gives the mutual
+information, and reduction can only decrease it.
+At $t=0$ use an independent uniform variable on $[0,1]$, whose
+addition gives a uniform output. Thus $-h_0(0)\le1/2$.
+On the other hand $h_0(L)\le\frac12\log(2\pi e)-L$, since discarding
+the integer part from the real Gaussian subtracts its conditional
+discrete entropy. Consequently
+\[
+                  \int_0^L f_0=L+h_0(L)-h_0(0)\le3 .
+\]
+
+Take $W$ from \eqref{eq:condition}. Translating $\chi W$ by one of
+its possible values with a minus sign, we can lift it into
+$[-e^{-L},e^{-L}]$. Thus $F_W(L)\le1$. Applying
+\eqref{eq:processing} to both summands in $Y+W$ gives
+\[
+ F_Z(L)\le F_Y(L)\le F_{Y+W}(L)
+       \le F_W(L)+I(Y;Y+W)\le2K+3.
+\]
+This proves \eqref{eq:coarse} by integrating $F_Z'$.
+Choose $T\ge L$ so that $F_Y(T)\ge L-1$, possible by
+\cref{lem:heat}. We get \eqref{eq:fine} from $F_Z(T)\ge F_Y(T)-D_j$
+and $f_0\ge0$. Finally, the integral in \eqref{eq:paid} is the change
+of $h_Y-h_Z$ between $0$ and $T$. Apply \eqref{eq:processing} again.
+\end{proof}
+
+\subsection{Comparison across scales}
+
+For $0\le y\le1$, $b\ge0$ and a continuous $f:\R\to[0,1]$, write
+\[
+ L_b(y)=\frac{e^by}{1+(e^b-1)y},\qquad
+ T_h f(t)=\max_{0\le u\le h}L_{2\min(u,h-u)}(f(t+u)).
+\]
+The first map multiplies the odds $y/(1-y)$ by $e^b$ for $y<1$,
+and fixes both endpoints. We call the nonnegative numbers
+$\theta_j,h_j$ admissible if
+\begin{equation}\label{eq:alloc}
+          \sum_j\theta_j=1,\qquad \theta_j e^{2h_j}\le\lambda_j.
+\end{equation}
+
+\begin{proposition}\label{prop:compare}
+For every admissible choice, with $f_j=f_{Y_{A_j}}$,
+\[
+                      \sum_j\theta_j T_{h_j} f_j(t)\le f_Y(t).
+\]
+\end{proposition}
+
+\begin{proof}
+We supply the projection argument since the conditional observation
+in this setting is periodic. Fix $t$ and let $C=C_Y(t)$, $x=\E C^2$,
+\[
+ \eta=\|\E[C\mid G_0]+xG_0\|_2^2,\qquad
+ Q_j=\|\E[C\mid Z_j,G_0]-\E[C\mid G_0]\|_2^2,\quad Z_j=Y_{A_j}.
+\]
+The score is centered and $\langle C,G_0\rangle=-x$.
+At each fixed $G_0$, projection to the coordinates in $A_j$ is the
+same as projection to $Z_j$ for a function of $Y$. In the orthogonal
+decomposition over the independent inputs, every nonconstant
+component indexed by $S$ is counted with weight
+$\sum_{j:S\subseteq A_j}\lambda_j\le1$.
+Indeed, for coordinate averaging operators $P_i$, expand the product
+of $P_i+(\mathrm{Id}-P_i)$ and index by the coordinates carrying
+the second operator. Integrating this variance bound gives
+\begin{equation}\label{eq:qbudget}
+                    \sum_j\lambda_j Q_j\le x(1-x)-\eta .
+\end{equation}
+
+Fix a block $Z=Z_j$ and $q\in(0,1]$. Couple $G_0=\sqrt q\,B+
+\sqrt{1-q}\,E_0$ with independent standard Gaussians $B,E_0$,
+independent of the signals. Let $U$ be the normalized score of
+$\chi Z+e^{-t}\sqrt q\,B$ modulo one, and
+$m'=\E U^2=J_Z(t-\frac12\log q)$. The full observation is the
+block observation plus an independent circle variable. Since $-U$
+is the conditional mean of $B$, we have
+\[
+ \langle C,U\rangle=-\langle C,B\rangle=\sqrt q\,x .
+\]
+Here $\E[B\mid G_0]=\sqrt q\,G_0$ gives the last equality.
+
+Set $V=\E[C\mid Z,B]$. First project $C$ onto $(Z,G_0)$ and
+then onto $(Z,B)$, which gives $V$ by independence of the
+remaining inputs from $(Z,G_0,B)$. For the component centered
+conditionally on $G_0$, the latter projection costs at most $Q_j$
+in squared norm and has mean zero conditionally on $B$.
+The other component of $V+\sqrt q\,xB$ is the projection onto $B$
+of $\E[C\mid G_0]+xG_0$. It has squared norm at most $q^2\eta$.
+Indeed the original function is orthogonal to constants and to
+$G_0$. Projection onto $B$ multiplies degree-$k$ normalized Hermite
+functions of $G_0$ by $q^{k/2}$ in the corresponding basis of $B$,
+as follows by conditioning the generating function
+$\exp(zG_0-z^2/2)$. Orthogonality follows by multiplying two such
+generating functions and integrating. Completeness follows from
+Fourier uniqueness by taking $z$ imaginary.
+
+The components are orthogonal. Thus
+$\|V\|_2^2\le qx^2+Q_j+q^2\eta$. Cauchy--Schwarz with $U$ yields
+\begin{equation}\label{eq:pair}
+                 qx^2(1-m')\le m'(Q_j+q^2\eta).
+\end{equation}
+If $x=0$ the desired comparison is immediate. Otherwise $m'>0$.
+Taking $q=e^{-2u}$, $0\le u\le h_j$, the multiplier
+$e^{2\min(u,h_j-u)}=\min(q^{-1},qe^{2h_j})$
+gives, for $y=T_{h_j}f_j(t)$,
+\[
+               x^2\frac{y}{1-y}\le\eta+e^{2h_j}Q_j .
+\]
+The maximum is taken separately for each $j$.
+Since $(1-x)^2+x^2y/(1-y)-y=(x-(1-y))^2/(1-y)$, we conclude
+$y\le(1-x)^2+\eta+e^{2h_j}Q_j$. Sum with weights $\theta_j$ and
+use \eqref{eq:alloc} and \eqref{eq:qbudget}.
+\end{proof}
+
+\section{A finite interval estimate}\label{sec:window}
+
+The next estimate separates a cost for the right tail from the effect
+of starting at time zero. We include a proof by right differences.
+The formalization works with finite strips and a discrete iteration.
+
+\begin{lemma}\label{lem:cut}
+Let $f:\R\to[0,1]$ be continuous, $0\le L\le T$, $h\ge0$.
+Set $B=\int_0^L f$, $M=\int_L^T f$. Then
+\begin{equation}\label{eq:cut}
+ \int_0^T(T_h f-f)\ge
+ h\left(1-e^{-M}-\exp(-L/4+B/2+h)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first recall the elementary layer estimate from \cite{EI}.
+If $g:\R\to[0,1]$ is continuous, $t<T$, and $a>0$, then
+\begin{equation}\label{eq:tail}
+     \int_{t-a}^{T} T_a g
+       \ge m+a(1-e^{-m}),\qquad m=\int_t^T g.
+\end{equation}
+To see this, restrict the level sets to $E_y=[t,T]\cap\{g>y\}$.
+For $b=\max_{[t,T]}g$ with $0<b<1$, let $k=e^a/(1+(e^a-1)b)$.
+For each $0<y<b$, the set $\{T_ag>ky\}$ contains a translate
+of the nonempty set $E_y$ enlarged by an interval of length
+\[
+                     a-\log\frac{k(1-y)}{1-ky}.
+\]
+Indeed these are exactly the available shifts for raising level
+$y$ to $ky$, by the formula for $L_b$. Enlargement adds at least
+the indicated length, by looking beyond the infimum and supremum.
+The retained sets all lie in $[t-a,T]$. Integrating the lengths
+with the substitution $z=ky$ gives
+\[
+ \int_{t-a}^T T_a g
+ \ \ge\ k m+k\log(1-b)-\log(1-kb)
+ \ \ge\ \log(1+e^a(e^m-1)).
+\]
+For the first step integrate the displayed length, using
+$e^a=k(1-b)/(1-kb)$. For the second, the middle expression is the
+tangent to the concave function of $m$ on the right at $-\log(1-b)$.
+That function, as a function of $a$, is convex and has derivative
+$1-e^{-m}$ at zero. This proves \eqref{eq:tail}.
+The case $b=0$ is trivial, and replacing $g$ by $\rho g$ and sending
+$\rho\uparrow1$ covers $b=1$. The argument uses the original window throughout.
+
+The operators satisfy $T_a T_r=T_{a+r}$. The exponent available for
+the sum of two shifts is at least the sum of their exponents.
+Conversely split any shift in the ratio $a:r$ to obtain equality
+when $a+r>0$. Joint continuity in time and window length follows
+by writing the shift as a fixed fraction of the length.
+
+Set $V(r)=\int_0^T(T_rf-f)$. It is continuous and nondecreasing.
+We may assume $0<L<T$, $h>0$ and $V(h)<h$, since all other cases
+are immediate. Fix $0\le r<h$, put $g=T_rf$, and denote the lower
+right derivative of $V$ at $r$ by $v$. We have
+$\int_0^L g\le B+h$ and $\int_L^Tg\ge M$.
+We claim that for $0\le s<t\le L$,
+\begin{equation}\label{eq:middle}
+ v\ge 1-e^{-M}-\tfrac12(g(s)+g(t))+\int_s^t g(1-g).
+\end{equation}
+For $0<a<t-s$, use $T_ag\ge g$ on $[0,s]$ and
+$T_ag(x)\ge L_a(g(x+a/2))$ on $[s,t-a]$.
+Use \eqref{eq:tail} on $[t-a,T]$, with $m\ge M$.
+On the middle interval $L_a(y)=y+ay(1-y)+O(a^2)$ uniformly for
+$0\le y\le1$. After translation the two missing end intervals have
+length $a/2$ each. Subtract $\int_0^Tg$, divide by $a$ and take
+the lower limit to obtain \eqref{eq:middle}. No term at $T$ was lost.
+
+If $v<1-e^{-M}$, put $\delta=1-e^{-M}-v$ and for $0\le z\le L/2$ let
+\[
+ U(z)=\delta+\int_z^{L-z}g(1-g),\qquad S(z)=g(z)+g(L-z).
+\]
+Then $2U\le S\le2$ by \eqref{eq:middle} and continuity.
+Where $S\le1$,
+\[
+          -U'\ge S(1-S)\ge (1-S)U/2 .
+\]
+Where $S>1$ the last lower bound is nonpositive and $-U'\ge0$.
+Integrating the logarithmic derivative and using $U(0)\le1$ gives
+\[
+ \delta=U(L/2)\le\exp\left(-L/4+\tfrac12\int_0^L g\right)
+                     \le\exp(-L/4+(B+h)/2).
+\]
+This proves that every lower right derivative on $[0,h)$ is at
+least the coefficient of $h$ in \eqref{eq:cut}. For any smaller
+constant $c$, the maximum of $V(r)-cr$ on $[0,h]$ must be at $h$.
+Let $c$ increase to the bound to finish.
+\end{proof}
+
+\section{Completing the packing inequality}\label{sec:finish}
+
+\begin{proof}[Proof of \cref{thm:packing}]
+We continue with finite supports, $L=d/e^{6400(1+K)}\ge1$ and
+$\Lambda>1$. Choose the character by \cref{prop:char} and the
+common endpoint by \cref{lem:areas}.
+For any admissible choice with $h_j\ge D_j$, set
+$E_*=2e^{2K+4-L/4}$. Both error terms in \eqref{eq:cut} for
+$f_j,h_j$ are at most $E_*e^{h_j}/2$, by
+\eqref{eq:coarse} and \eqref{eq:fine}. Integrating the comparison
+in \cref{prop:compare} and using \eqref{eq:paid} gives
+\begin{equation}\label{eq:test}
+ \sum_j\theta_j h_j(1-E_*e^{h_j})\le\sum_j\theta_j D_j .
+\end{equation}
+
+Let $\Phi=\sum_j\lambda_j e^{-2D_j}$. If $\Phi>1$, take
+\[
+ t=\min(\Phi,e),\qquad \theta_j=\frac{\lambda_j e^{-2D_j}}{\Phi},
+                   \qquad h_j=D_j+\tfrac12\log t.
+\]
+These are admissible. Since $2xe^x\le e^{2x}-1$ for $x\ge0$,
+\eqref{eq:test} implies
+\begin{equation}\label{eq:normalize}
+ \Phi\log t\le E_*(\Lambda t-\Phi).
+\end{equation}
+If $\Phi\le e$, use $\Phi-1\le\Phi\log\Phi$.
+If $\Phi\ge e$, the right side of \eqref{eq:normalize} is at most
+$e E_*(\Lambda-1)$. In both cases $\Phi-1\le 3 E_*(\Lambda-1)$.
+This also holds for $\Phi\le1$. The first estimate in
+\cref{sec:first} gives the other coefficient.
+
+\paragraph{Countable supports.}
+Restrict each input to an increasing exhaustion by nonempty finite
+sets of positive mass and condition separately. Equivalently, we
+condition the joint label on the corresponding rectangle. Its
+entropy is finite by independence. The same applies to two copies
+and the product of their rectangles. For a countable label $X$
+of finite entropy, let the retained event $A$ depend on $X$ and
+have probability $p>0$. For any function $Z$ of $X$,
+\begin{equation}\label{eq:truncation}
+ 0\le H(Z)-pH(Z\mid A)
+ \le H(\one_A)+(1-p)H(X\mid A^c).
+\end{equation}
+Here $H(Z\mid A)$ denotes entropy under conditioning on the event,
+and a term with zero coefficient is taken as zero. This follows by
+the chain rule. The right side tends to zero, bounded by the binary
+entropy and the omitted tail of the information of $X$.
+Because $H(Z\mid A)\le H(X\mid A)$, convergence holds uniformly in
+the function, even for the family of all quotient maps.
+Thus the truncated $D_j$ and $K$ converge, and the separation
+condition holds eventually at $d-\epsilon$ for every $\epsilon>0$.
+The finite proof also permits a negative separation parameter, since
+then only the first estimate is used. Take the two limits successively
+and use continuity of \eqref{eq:loss}.
+
+Finally $1+d\le4e^{6400(1+K)}e^{L/4}$. Bound $3201$ of the
+$3202$ factors of $\eps$ by $e^{-2K}$ and the last by
+$6e^{2K+4-L/4}$. The $K$ terms in the exponent cancel, giving
+\eqref{eq:rate}.
+\end{proof}
+
+\section{Constructing a gap at every entropy}\label{sec:construct}
+
+We prove the lower bound on $\Delta_G$. It suffices to produce
+a feasible pair whose sum entropy falls far enough below $\Gaus$. We use discrete Gaussians with two freely chosen scales.
+A comparison with a Gaussian at the combined scale will cancel the
+second moments exactly.
+
+\subsection{Two scales on a cyclic group}
+
+For $s>0$, let $P_s$ be the law on $\Z$ given by
+\[
+ P_s(j)=Z_s^{-1}e^{-j^2/(2s^2)},\qquad
+ Z_s=\sum_{j\in\Z} e^{-j^2/(2s^2)},\qquad \theta_s=Z_s/s .
+\]
+Write $v_s$ for the second moment of $P_s$. Fix an integer $p\ge2$,
+let $\bar x$ denote the class of $x$ modulo $p$, and put
+$Q_s=\mathcal L(\bar X)$ for $X\sim P_s$ and $h_s=H(Q_s)$.
+Absolute constants below are independent of $p$.
+
+\begin{lemma}\label{lem:theta}
+The function $\theta_s$ is decreasing, $v_s\le s^2$, and there are
+$c_0,C_0>0$ such that for $s\le r\le\sqrt2\,s$,
+\begin{equation}\label{eq:theta}
+ \log\frac{\theta_s}{\theta_r}
+    \ge c_0 e^{-C_0s^2}\left(1-\frac{s^2}{r^2}\right).
+\end{equation}
+Moreover $h_s$ is continuous in $s$, tends to $0$ and $\log p$ at
+the two ends of the positive axis, and satisfies
+\begin{equation}\label{eq:hscale}
+ \log\min(s,p)-\log5\ \le\ h_s\ \le\ \log(C_1(1+s)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Poisson summation gives
+$\theta_s=\sqrt{2\pi}\sum_{j\in\Z}\exp(-2\pi^2 j^2s^2)$.
+Thus $\theta_s$ decreases strictly and $Z_s\ge\sqrt{2\pi}s$.
+The original series is increasing in $s$ and $Z_s\le C(1+s)$,
+by comparison with its integral. Differentiation on compact
+subintervals gives
+\[
+                -s(\log\theta_s)'=1-v_s/s^2\ge0 .
+\]
+The left side tends to one at zero. For instance,
+$e^{-x}\le 2/x^2$ for $x>0$ gives $v_s=O(s^4)$.
+Away from zero, the $j=1$ term in the differentiated Poisson series
+and an upper bound on $\theta_s$ give
+$-s(\log\theta_s)'\ge c e^{-2\pi^2s^2}$. Integrate from $s$ to
+$r$ and use $2\log(r/s)\ge1-s^2/r^2$ to obtain \eqref{eq:theta} with
+$C_0=4\pi^2$, since $r^2\le2s^2$.
+
+The residue probabilities are continuous by local uniform convergence.
+The original law tends to the point mass at zero as $s$ decreases
+to zero. For any two residues, compare their probabilities by taking
+representatives in the same consecutive blocks of length $p$. The sum
+of the oscillations over these blocks is at most the total variation
+of the unimodal sequence $P_s(j)$, namely $2/Z_s$. Thus $Q_s$ tends
+to uniform as $s\to\infty$ and
+$\max Q_s\le 1/p+2/Z_s\le 5/\min(s,p)$.
+The upper bound in \eqref{eq:hscale} follows from
+$h_s\le H(P_s)=\log Z_s+v_s/(2s^2)$.
+\end{proof}
+
+\subsection{The loss due to projection}
+
+For integer $x$ and positive $t,r$ define
+\begin{align}
+ D_x(t,r)={}&\log Z_r+\frac{x^2+v_t}{2r^2}-H(P_t)+h_t
+             +\sum_{b\in\Z/p\Z}Q_t(b)\log Q_r(\bar x+b), \notag\\
+ A(s,t)={}&\sum_{x\in\Z} P_s(x)D_x(t,r),\qquad r=\sqrt{s^2+t^2}.
+ \label{eq:row}
+\end{align}
+The last convention for $r$ is in force in $A(s,t)$ and below.
+The quantity $D_x(t,r)$ is nonnegative. It is the relative entropy
+of $P_t$ against the law
+\begin{equation}\label{eq:rowlaw}
+        y\longmapsto P_r(x+y)\,\frac{Q_t(\bar y)}{Q_r(\bar x+\bar y)}.
+\end{equation}
+Summing \eqref{eq:rowlaw} by residue classes gives total mass one.
+Expansion of the logarithm gives \eqref{eq:row}, since $P_t$ is centered.
+All the series are absolutely convergent by the Gaussian second moment
+and positivity on the finite quotient.
+
+\begin{lemma}\label{lem:lift}
+If $s\ge t>0$, then
+\begin{equation}\label{eq:lift}
+                      A(s,t)\ge\tfrac18 e^{-(1+p/s)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a multiple $m_0$ of $p$ with $s\le m_0\le s+p$.
+The residue term in \eqref{eq:row} is unchanged by a shift of $m_0$.
+Hence
+\[
+ D_{x-m_0}(t,r)+D_{x+m_0}(t,r)
+     =2D_x(t,r)+m_0^2/r^2\ge\tfrac12 .
+\]
+The two shifted probability sequences $P_\pm(x)=P_s(x\pm m_0)$
+satisfy $\sqrt{P_+(x)P_-(x)}=e^{-m_0^2/(2s^2)}P_s(x)$.
+By Cauchy--Schwarz, the sum of the pointwise minimum of these
+sequences is at least $e^{-m_0^2/s^2}/2$, since the sum of their
+maximum is at most two. Multiply the two costs by the corresponding
+shifted probabilities and sum. Nonnegativity gives
+$2A(s,t)\ge\frac14e^{-m_0^2/s^2}$, proving \eqref{eq:lift}.
+\end{proof}
+
+\begin{lemma}\label{lem:balance}
+Put $a=s^2/r^2$, $b=t^2/r^2$ and
+\[
+ B_{a,b}(u,v)=a\big(u-\tfrac12\log a\big)+b\big(v-\tfrac12\log b\big).
+\]
+For $u=h_s$, $v=h_t$, we have
+\begin{align}
+ B_{a,b}(u,v)-H(Q_s*Q_t)
+ \ \ge\ a\log\frac{\theta_s}{\theta_r}
+        +b\log\frac{\theta_t}{\theta_r}
+        +a A(t,s)+b A(s,t).
+ \label{eq:balance}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $J=-\sum_z(Q_s*Q_t)(z)\log Q_r(z)$, so $J\ge H(Q_s*Q_t)$.
+Equation \eqref{eq:row} gives
+\[
+ A(t,s)=\log Z_r+\frac{v_s+v_t}{2r^2}-
+                  \log Z_s-\frac{v_s}{2s^2}+u-J.
+\]
+Use weight $a$ here and $b$ in the other orientation.
+Because $a/s^2=b/t^2=1/r^2$, the moments cancel. Replacing
+$Z_j$ by $j\theta_j$ for $j=s,t,r$ yields \eqref{eq:balance}
+with equality when the entropy is replaced by $J$.
+\end{proof}
+
+\begin{proposition}\label{prop:cyclic}
+Suppose $0<u,v<\log p$ and
+$\min\{m,\log p-m\}\le R$ with $m=\max(u,v)$.
+There are independent variables in $\Z/p\Z$ of entropies $u,v$
+whose sum has entropy at most
+\[
+                 \Gaus(u,v)-c\exp(-2|u-v|-Ce^{2R}),
+\]
+where $c,C>0$ are absolute and $c\le1/32$.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:theta}, choose widths with $h_s=u$, $h_t=v$.
+Exchanging $(s,u)$ with $(t,v)$ if necessary, we may assume
+$s\ge t$ without using monotonicity of $h_s$. Take independent variables with laws $Q_s,Q_t$.
+The difference $\Gaus-B_{a,b}$ is one half the relative entropy
+of $(a,b)$ against $(q,1-q)$, where
+$q=e^{2u}/(e^{2u}+e^{2v})$. In particular it is nonnegative.
+If $b\le e^{-2|u-v|}/8$, then $b\le(1-q)/4$.
+Relative entropy dominates the sum of squared differences of the
+square roots, by $-\log z\ge 1-z$ applied to the square root of
+the likelihood ratio. Thus $\Gaus-B_{a,b}\ge (1-q)/8
+\ge e^{-2|u-v|}/16$, which suffices.
+
+Otherwise, by \cref{lem:balance,lem:theta,lem:lift}, $a\ge1/2$,
+and $r\le\sqrt2\,s$,
+\[
+ \Gaus-H(Q_s*Q_t)\ge
+ b\left(\tfrac12 c_0 e^{-C_0s^2}+\tfrac18 e^{-(1+p/s)^2}\right).
+\]
+One of $s$ and $1+p/s$ is at most $C_2e^R$.
+Indeed, this is immediate for $s\le1$. For $s\ge1$ and $m\le R$,
+\eqref{eq:hscale} gives $\min(s,p)\le5e^R$. For $\log p-m\le R$
+use $m=\max(h_s,h_t)\le\log(C_1(1+s))$, which gives
+$p\le C_1(1+s)e^R$. Thus one may take $C_2=\max(6,1+2C_1)$,
+$c=\min(c_0/16,1/64)$ and $C=C_2^2\max(C_0,1)$.
+\end{proof}
+
+\subsection{Moving between subgroup entropies}
+
+\begin{proof}[Proof of \cref{thm:profile}]
+Only the lower bound and the equivalence remain. By symmetry take
+$u\ge v$. In a nontrivial finite abelian group choose a composition
+series through a subgroup attaining $R_G(u)$. For two consecutive
+terms $U<W$ with $a=\log |U|\le u\le\log |W|=b$ we have
+\[
+                \min(u-a,b-u)\le R_G(u),\qquad W/U\simeq\Z/p\Z
+\]
+for some prime $p$. If $v\le a$, take $Y$ uniform on $U$ and
+$X$ uniform within the cosets of $U$ in $W$, with the coset law
+chosen to have entropy $u-a$. Such a law exists by mixing a point
+mass with the uniform law. Then $X+Y$ has the same law as $X$.
+If $u=b$ we may take both inputs uniform on $W$. In either case
+$f_G=u$, so $\Delta_G=\frac12\log(1+e^{-2\ell})\ge e^{-2\ell}/4$.
+The same conclusion holds for the trivial group.
+
+In the remaining case use \cref{prop:cyclic} in $W/U$ with
+thresholds $u-a,v-a$. Lift each law uniformly within its cosets.
+Every one of the two inputs and their sum gains exactly $a$ in
+entropy. Also $\Gaus(u,v)=a+\Gaus(u-a,v-a)$, which proves the
+lower bound. The upper bound was proved in \cref{sec:deductions}.
+If $\ell+R$ diverges then at least one of the two upper estimates
+is small at every sufficiently late index. Conversely, if $\ell+R$
+stays bounded along a subsequence, the lower bound there is uniformly
+positive. This proves \eqref{eq:criterion}.
+\end{proof}
+
+\section*{Formalization}
+
+The accompanying Lean library \texttt{EntropySubgroups} proves
+\cref{thm:profile,thm:iid,thm:packing}, including the inverse
+statement, the reduction from countably supported inputs and the
+equivalence of the two definitions of $f_G$. The file
+\texttt{Statement.lean} lists the entry points. The probability
+spaces for the independent inputs are products of countable label
+spaces with finite label entropies. Taking the actual support as
+the label space gives the formulation here. In \eqref{eq:criterion}
+the formal statement permits a filter and a varying family of
+finite abelian groups.
+
+The paper and the formalization use different proofs of several
+intermediate estimates. The code uses finite strips for the interval
+estimate and finite differences for the theta comparison. The
+binomial example illustrating sharpness and the discussion of
+prior work are outside the formal claims.
+
+\begin{thebibliography}{99}
+
+\bibitem{EI}
+AxelHu, with Codex,
+\href{https://github.com/AxelHu/math-research/blob/9a368c2e113188b54c3838c9bd1d046d67a0ca92/papers/entropy-increments/paper.pdf}{\emph{Entropy increments and fractional entropy powers of discrete sums}},
+companion paper, December 2026.
+
+\bibitem{GGK}
+L. Gavalakis, M. K. Goh and I. Kontoyiannis,
+\emph{Entropy lower bounds and sum-product phenomena},
+\arX{2604.20233}.
+
+\bibitem{GMT}
+B. Green, F. Manners and T. Tao,
+\emph{Sumsets and entropy revisited}, \arX{2306.13403}.
+
+\bibitem{JA}
+V. Jog and V. Anantharam,
+\emph{The entropy power inequality and Mrs.\ Gerber's lemma for
+abelian groups of order $2^n$}, \arX{1207.6355}.
+
+\bibitem{Liu}
+Z. Liu,
+\emph{Shannon's problem on the monotonicity of entropy and a conjecture
+of Tao}, \arX{2609.00399}.
+
+\bibitem{MB}
+M. Madiman and A. Barron,
+\emph{Generalized entropy power inequalities and monotonicity
+properties of information}, \arX{cs/0605047}.
+
+\bibitem{MWW}
+M. Madiman, L. Wang and J. O. Woo,
+\emph{Entropy inequalities for sums in prime cyclic groups},
+\arX{1710.00812}.
+
+\bibitem{Mergen}
+G. Mergen,
+\emph{Quantitative discrete entropy power inequalities across
+subgroups and convolution orders},
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/discrete-epi-subgroups-orders.html}{Agentic Information Theory, public preprint summary},
+December 2026.
+
+\bibitem{bulk}
+G. Mergen,
+\emph{Subgroup-coset localization theory for entropy-power and
+Mrs.\ Gerber deficits on finite abelian groups},
+\href{https://www.gokhanmergen.com/agentic-information-theory/hypotheses/discrete-epi-subgroup-coset-localization.html}{Agentic Information Theory, public research page},
+accessed December 2026.
+
+\bibitem{Petridis}
+G. Petridis, \emph{New proofs of Pl\"unnecke-type estimates for product sets in
+groups}, preprint, \arX{1101.3507}.
+
+\bibitem{RR}
+A. Roullet and O. Rioul,
+\emph{A disproof of the Jog--Anantharam conjecture on Mrs.\ Gerber's
+lemma}, \arX{2612.21934}.
+
+\bibitem{Tao}
+T. Tao,
+\emph{Sumset and inverse sumset theorems for Shannon entropy},
+\arX{0906.4387}.
+
+\bibitem{Wang}
+H. Wang,
+\emph{Sharp high-entropy bounds for sums of independent discrete
+random variables}, \arX{2609.21459}.
+
+\end{thebibliography}
+\end{document}

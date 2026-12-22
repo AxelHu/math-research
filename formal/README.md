@@ -192,3 +192,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [339](../papers/localized-perturbations/) | [`LocalizedPerturbations`](LocalizedPerturbations.lean) | [single file](LocalizedPerturbations.lean) | — | — |
 | [340](../papers/entropy-slopes/) | [`EntropySlopes`](EntropySlopes.lean) | [52 modules](EntropySlopes/) | [EntropyIncrements](EntropyIncrements.lean) | — |
 | [341](../papers/entropy-increments/) | [`EntropyIncrements`](EntropyIncrements.lean) | [82 modules](EntropyIncrements/) | — | — |
+| [342](../papers/entropy-subgroups/) | [`EntropySubgroups`](EntropySubgroups.lean) | [100 modules](EntropySubgroups/) | [EntropyIncrements](EntropyIncrements.lean) | — |
