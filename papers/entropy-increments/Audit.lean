@@ -44,5 +44,28 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 65 do throwError "unexpected count: {m}"
+  unless m == 83 do throwError "unexpected count: {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {count} declarations / {proof} proof constants, {audit.axioms}"
+
+#print axioms EntropyIncrements.Gauss.Factors.bell_log_bound
+#print axioms EntropyIncrements.Gauss.Factors.posterior_log
+#print axioms EntropyIncrements.Gauss.Factors.sample_log
+#print axioms EntropyIncrements.Gauss.Factors.Law.test_limit
+#print axioms EntropyIncrements.Gauss.Factors.Law.test_cap
+#print axioms EntropyIncrements.Gauss.Factors.Factor.gain_eq
+#print axioms EntropyIncrements.Gauss.Factors.Factor.gain_bounds
+#print axioms EntropyIncrements.Gauss.Factors.Factor.increment_limit
+#print axioms EntropyIncrements.Gauss.Factors.Factor.gain_integral
+#print axioms EntropyIncrements.Gauss.Factors.Factor.pair_test
+#print axioms EntropyIncrements.Gauss.Factors.Criterion.cap_bound
+#print axioms EntropyIncrements.Gauss.Factors.Criterion.common_M
+#print axioms EntropyIncrements.Gauss.Factors.Criterion.integrated
+#print axioms EntropyIncrements.Gauss.Factors.Criterion.realization
+#print axioms EntropyIncrements.Gauss.Factors.Criterion.strict
+#print axioms EntropyIncrements.Gauss.Factors.Factor.coeff_test
+#print axioms EntropyIncrements.Gauss.Factors.Factor.coeff_min
+#print axioms EntropyIncrements.Gauss.Factors.convolution_power
+#print axioms EntropyIncrements.Gauss.Factors.convolution_power_eq_iff
+#print axioms EntropyIncrements.Gauss.Factors.Factor.correlation_lower
+#print axioms EntropyIncrements.Gauss.Factors.Factor.correlation_strict
+#print axioms EntropyIncrements.Gauss.Factors.Factor.correlation_eq_iff
