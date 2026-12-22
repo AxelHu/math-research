@@ -193,3 +193,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [340](../papers/entropy-slopes/) | [`EntropySlopes`](EntropySlopes.lean) | [52 modules](EntropySlopes/) | [EntropyIncrements](EntropyIncrements.lean) | — |
 | [341](../papers/entropy-increments/) | [`EntropyIncrements`](EntropyIncrements.lean) | [82 modules](EntropyIncrements/) | — | — |
 | [342](../papers/entropy-subgroups/) | [`EntropySubgroups`](EntropySubgroups.lean) | [100 modules](EntropySubgroups/) | [EntropyIncrements](EntropyIncrements.lean) | — |
+| [344](../papers/prime-entropy/) | [`PrimeEntropy`](PrimeEntropy.lean) | [14 modules](PrimeEntropy/) | [EntropySubgroups](EntropySubgroups.lean) | — |

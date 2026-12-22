@@ -1,0 +1,1015 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,enumitem}
+\usepackage[hmargin=25mm,vmargin=21.5mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Separate convexity of minimum product entropy on finite groups},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ph}{\Phi}
+\newcommand{\cyc}[1]{\mathbb{Z}/#1\mathbb{Z}}
+\newcommand{\law}{\mathcal L}
+\title{\vspace{-9mm}Separate convexity of minimum product entropy\\on finite groups}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research, verification, formalization and writing.}}
+\date{December 2026}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+For which finite groups is the minimum entropy of a product of two
+independent elements separately convex in their prescribed entropies?
+We prove that the group order must be a power of two, and that this
+condition suffices. A single strict reverse Jensen inequality works for
+every nontrivial finite group of order coprime to $30$ and every
+nontrivial torsion-free group. A second one treats groups of least
+prime divisor five. The gaps exceed $8\cdot10^{-5}$ nats. In particular
+the global convexity defect stays away from zero along the primes.
+We also obtain a uniform positive gap over all nontrivial finite groups
+of odd order. The proof combines a cyclic mixing inequality with a
+computer-assisted bound at two fixed entropies. An integer verifier
+covers continuous families of input laws, with no cutoff on the mass
+or entropy outside a short progression. Lean proofs accompany the
+analytic inequalities used in the computation.
+\end{abstract}
+
+\section{The classification}
+
+Let $G$ be a discrete group. We use natural logarithms. For independent
+$G$-valued $X,Y$ of finite Shannon entropy write
+\[
+ f_G(u,v)=\inf\{H(XY)\mid H(X)\ge u,\ H(Y)\ge v\}.
+\]
+Here and below the infimum is over independent pairs. On finite groups
+it is a minimum, and $0\le u,v\le\log|G|$. The function is symmetric,
+by replacing the pair with $(Y^{-1},X^{-1})$. The question of
+Jog and Anantharam \cite[Conjecture~1]{JA} concerns separate convexity
+of the exact-entropy version on finite abelian groups. The two versions
+agree, as recalled below.
+
+For $u=\lambda u_-+(1-\lambda)u_+$ let the reverse Jensen gap be
+\[
+ f_G(u,v)-\lambda f_G(u_-,v)-(1-\lambda)f_G(u_+,v).
+\]
+Write $\Delta(G)$ for its supremum over admissible parameters,
+$0\le\lambda\le1$. Thus $\Delta(G)=0$ is equivalent to separate convexity.
+
+\begin{theorem}\label{th:classification}
+For a finite group $G$, the function $f_G$ is separately convex if and
+only if $|G|=2^n$ for some integer $n\ge0$. Moreover
+\[
+ \inf\{\Delta(G)\mid 1<|G|<\infty,\ |G|\text{ odd}\}>0 .
+\]
+\end{theorem}
+
+The main point is a bound at fixed entropy which survives passage to
+arbitrarily large primes. The witnesses use equal weights and vary the
+first threshold by only $.04$ on each side of the middle value.
+The proof also applies when the elements defining the progression
+have infinite order.
+\newpage
+
+\begin{theorem}\label{th:main}
+Suppose $G$ is nontrivial and has no elements of orders two or three.
+In the table, the first row applies if $G$ also has no element of
+order five, and the second if it has one. Put
+\[
+ C_G(u)=\tfrac12\big(f_G(u-.04,u)+f_G(u+.04,u)\big).
+\]
+The following bounds hold.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order five present & $u$ & lower bound for $f_G(u,u)$ & strict upper bound for $C_G(u)$\\
+\midrule
+No  & $0.613613$ & $0.919100$ & $0.919018453$\\
+Yes & $0.570979$ & $0.863600$ & $0.863493000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In either case $\Delta(G)>0.00008154$.
+\end{theorem}
+
+For example this proves a strict reverse Jensen inequality on the integers,
+and one for every prime cycle of order at least five. In bits the bound
+on the defect is divided by $\log 2$. It refutes the conjectured
+asymptotic restoration of convexity on prime cycles in \cite[part~1]{Hyp},
+as well as the necessity of a proper nontrivial subgroup in the
+localization assertion of part~2 there. Prime cycles have no such
+subgroup. There is no conflict with a Gaussian approximation when both
+input entropies and their distances from saturation grow \cite{Sub}.
+Here the entropies stay below one bit.
+
+\subsection{Context and proof strategy}
+
+The binary inequality of Wyner and Ziv \cite{WZ} and the formula of
+Jog and Anantharam \cite{JA} supply the positive direction. Earlier
+counterexamples to the general conjecture include the ternary results
+of MacEachern \cite{Mac3}, Cao \cite{Cao} and Roullet and Rioul
+\cite{RR}, and the examples on composite orders in Mergen \cite{Mer}.
+Cao's result includes finite abelian groups of odd order divisible by
+three. MacEachern \cite{Mac5} gave a computer-assisted counterexample
+on the five-cycle. The preprint \cite{Product} treats all finite groups
+whose orders have at least two different prime divisors. It gives a
+prime subgroup threshold formula with localization. We give a short
+threshold argument below to make the classification self-contained
+apart from the binary and elementary abelian results. In particular we
+do not need a numerical lower bound on a subgroup localization window.
+
+The cases of large prime order and the remaining odd prime powers
+are addressed together. A search on the integers indicated two
+competing shapes for a law of entropy near $0.6136$. In one, the largest
+atom has mass about $.757$ and a single neighbor carries about $.227$.
+In another, the largest mass is about $.818$ with two neighbors of mass
+about $.090$ each. We use these shapes only to choose feasible witnesses
+at the endpoints. We prove the middle bound for \emph{all} pairs of
+independent inputs. In particular the laws need not be equal, symmetric
+or supported on a common cyclic subgroup.
+
+The key is to retain exact conditional entropy outside an adaptively
+chosen set of at most seven powers of one element. Those tails can be
+highly dispersed. We bound the cost of their possible collisions at
+the identity by the entropy of mixing them. A second estimate uses
+the gain under shifting a tail by one step. It applies even when a tail
+occupies entire cycles. Only the resulting finite family of inequalities
+is passed to the verifier. \Cref{sec:analytic} deals with the cases of
+\cref{th:classification} outside \cref{th:main}.
+\Cref{sec:cost,sec:cycle,sec:box,sec:verification} prove \cref{th:main}.
+
+\subsection{Thresholds and finite support}\label{sec:exact}
+
+Let $P$ be the law of $X$, with $H(P)>u$. For each $i$ of positive
+probability choose $0<t_i\le1$ with
+$H((1-t_i)P+t_i\delta_i)=u$. Continuity along this segment follows
+also on countable supports by separating the atom $i$. Concavity gives
+$t_i\ge1-u/H(P)$. The laws so obtained average back to $P$ with weights
+proportional to $P(i)/t_i$. Since product entropy with the other law
+fixed is concave, at least one replacement has product entropy no larger.
+Repeat on the other side. This proves equality of the two infima.
+
+On an infinite group it suffices to prove the lower bounds for
+finitely supported laws. Indeed, condition each law on a finite set
+of mass tending to one. Its entropy converges by the entropy sum
+formula. The conditional product entropy is at most the original
+entropy divided by the probability of the joint conditioning event,
+by concavity. To make up a vanishing positive deficit in the first
+input entropy, mix its conditional law with a disjoint left translate,
+choosing the binary entropy of the mixing weight equal to that deficit.
+Only finitely many translations can give intersecting supports. Use a
+right translate for the other input. The product entropy increases by
+at most the sum of the two binary entropies, by conditioning on the
+mixing decisions. The finite-support bounds therefore pass to the limit.
+
+\section{The other group orders}\label{sec:analytic}
+
+We first deduce \cref{th:classification} assuming \cref{th:main}.
+A threshold calculation at one fixed prime will also give the required
+uniformity for multiples of three.
+
+\subsection{Powers of two}
+
+Write $F_n=f_{(\cyc{2})^n}$ and $l=\log2$. The result of
+\cite{JA} says that $F_n$ is separately convex. For
+$u,v\in[kl,(k+1)l]$ it equals $kl+F_1(u-kl,v-kl)$, and when the
+two entropies lie in different such intervals it equals $\max(u,v)$.
+These formulas agree at common boundaries.
+
+For any group of order $2^n$ the same formula holds. Induct on $n$,
+starting with the trivial group. Choose a central subgroup of order
+two and let $\bar X,\bar Y$ denote the images in the quotient.
+Write $u_0=H(\bar X)$, $u_1=H(X\mid\bar X)$ and likewise $v_0,v_1$.
+Conditional on both quotient variables, the product within its coset
+is a binary sum up to translation. The chain rule, induction and
+separate convexity of $F_1$ give
+\[
+ H(XY)\ge F_{n-1}(u_0,v_0)+F_1(u_1,v_1)\ge F_n(u_0+u_1,v_0+v_1).
+\]
+The Jensen step uses independence of the two quotient variables.
+The last inequality follows by taking independent extremizers in the
+two factors of an elementary abelian group.
+
+For the upper bound take nested subgroups of every order $2^k$, which
+exist by induction using a central subgroup of order two. Inside the
+subgroup of order $2^{k+1}$ the subgroup of order $2^k$ has index two.
+Use laws uniform within each of its two cosets, with the two coset
+weights chosen as binary extremizers. This attains the formula on a
+common interval. For $u\le kl\le v$ put the first variable in the
+subgroup of order $2^k$ and let the second be uniform within its right
+cosets, choosing entropies $u,v$. Multiplication on the left by any
+element of the subgroup preserves the second law.
+
+\subsection{At a prime subgroup threshold}
+
+For a fixed odd prime $p$ put $L=\log p$. For a probability law $P$ on
+$\cyc p$ let
+\[
+ \rho(P)=\max_{1\le j<p}\left|\sum_{k=0}^{p-1}P(k)e^{2\pi ijk/p}\right|^2,
+ \qquad \Gamma(x)=\max_{H(P)=x}\rho(P).
+\]
+It is useful that $\sup_{x\ge x_0}\Gamma(x)<1$ for every $x_0>0$.
+Indeed, compactness gives a maximizer and modulus one for a nontrivial
+character would force a single atom.
+
+\begin{lemma}\label{lem:prime}
+Let $a$ be the largest order strictly below $p$ of a subgroup of $G$,
+where $p$ divides $|G|$, and put $A=\log a$. Fix $p,a$ and an interior point
+$A<x<L$. The following estimate is uniform over such finite groups,
+with an error that may depend on $p,a,x$.
+\[
+ L-f_G(x,L-\eps)=(\Gamma(x)+o(1))\eps \qquad(\eps\downarrow0).
+\]
+\end{lemma}
+
+\begin{proof}
+Here are details of a first-order argument, in the setting of the
+threshold result of \cite{Product}. On a subgroup of order $p$ write
+$D(Q)=L-H(Q)$. As $Q$ tends to the uniform law $U$,
+\[
+ D(Q)=\left(\tfrac p2+o(1)\right)\|Q-U\|_2^2,
+ \qquad
+ D(P*Q)\le(\rho(P)+o(1))D(Q).
+\]
+The second assertion follows from Parseval on the zero-sum subspace
+and the error is uniform in $P$. For $P$ maximizing $\rho$ at entropy
+$x$, perturb $U$ in the real cosine direction of a maximizing
+frequency. One obtains $D(Q)=\eps$ for all small $\eps$ by continuity,
+with $D(P*Q)/\eps\to\Gamma(x)$. This gives one direction.
+
+For the other direction consider any sequence of groups and exact
+minimizers with $\eps\to0$. A subgroup of order $p$ exists by Cauchy's
+theorem, so $S=XY$ satisfies $H(S)\le L$. In particular
+\[
+ I(X;S)=H(S)-H(Y)\le\eps,\qquad H(X\mid S)\ge x-\eps .
+\]
+For some fixed $\eta>0$ the set $K$ of atoms of $X$ of mass at least
+$\eta$ has more than $a$ elements, for all sufficiently small $\eps$.
+In fact, if $\delta=\Prob(X\notin K)$ then
+$\delta\le x/\log(1/\eta)$. If $|K|\le a$, splitting according to this
+event would give
+\[
+ H(X\mid S)\le B(\delta)+(1-\delta)A+\delta L,
+ \qquad B(t)=-t\log t-(1-t)\log(1-t).
+\]
+On the exceptional event, $S,Y$ determine $X$, and $Y$ is independent
+of the event. Taking $\eta$ small gives a contradiction.
+
+Translate $X$ on the left to have the identity in $K$. In total
+variation, $\law(gY)$ is within $\sqrt{\eps/(2\eta)}$ of $\law(S)$
+for each $g\in K$, by the relative entropy expression for mutual
+information and Pinsker's inequality. Thus the law of $Y$ is
+$o(1)$-invariant under every word of length at most $p$ in
+$K\cup K^{-1}$. Translate $Y$ on the right so that its largest
+atom, of mass at least $e^{-H(Y)}\ge1/p$, is at the identity.
+The subgroup $V$ generated by $K$ has order at least $p$ by the
+definition of $a$. If it had more than $p$ elements there would be
+at least $p+1$ distinct words of length at most $p$, since the sets
+of words grow strictly until they exhaust the subgroup. Their
+probabilities under $Y$ would sum to more than one. Hence $|V|=p$,
+and the restriction of $Y$ to $V$ tends to the uniform law there.
+
+Write $d=\Prob(X\notin V)$, $e=\Prob(Y\notin V)$ and
+$t=\Prob(S\notin V)$. We have $e=o(1)$, and $t=o(1)$ by comparison
+with $Y$ using the identity in $K$. Since $t\ge d+e-2de$, also
+$d=o(1)$. Let $P,Q$ be the two conditional laws inside $V$.
+The conditional entropy argument above gives
+\[
+ x-\eps\le B(d)+(1-d)H(P)+dL,\qquad (1-d)H(P)\le x,
+\]
+so $H(P)\to x$. By compactness we may use
+$D(P*Q)\le r D(Q)$ for $r=\Gamma(x)+o(1)<1$.
+
+To control an arbitrarily large ambient group we keep the entropy $E$
+of $Y$ conditional on being outside $V$ (set $E=0$ if $e=0$).
+Conditioning within the two parts of $S$ gives
+\[
+ H(S)\ge B(t)+(1-d)(1-e)H(P*Q)+(1-d)e E .
+\]
+Indeed the inside-inside product is inside, and the inside-outside
+product is outside and has conditional entropy at least $E$. Now
+$(1-e)D(Q)=\eps+B(e)+e(E-L)$. After substitution the coefficient of $E$ in the upper bound on
+$L-H(S)$ is $-(1-d)(1-r)e\le0$. Using $t\ge e$ and $d+e\le2t$ for
+small $d,e$ gives
+\[
+ L-H(S)\le r\eps+2Lt-(1-r)B(t)\le r\eps
+\]
+eventually, since $B(t)/t\to\infty$ at zero. This also holds at $t=0$.
+The estimate along arbitrary sequences proves the asserted uniformity.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:classification} given \cref{th:main}]
+For even order with an odd prime divisor $p$, the preceding $a$ is at
+least two. For $v=L-\eps>A$ we have $f_G(A,v)=v$ (take a subgroup
+of order $a$ and uniformity on right cosets as above), and
+$f_G(L,v)=L$. Choose $x>A$ so close to $A$ that
+$(L-x)/(L-A)>\sup_{s\ge A}\Gamma(s)$. By \cref{lem:prime} the
+value at $x$ strictly exceeds the chord between $A$ and $L$.
+
+For odd order divisible by three use $p=3$, $a=1$. On the three-cycle
+$\rho(P)=\tfrac32\|P-U\|_2^2$, so $\Gamma(x)/(L-x)\to1$ as
+$x\uparrow L$. At $x_0=H(2/3,1/6,1/6)=L-(\log2)/3$ we have
+$\Gamma(x_0)\ge1/4>L-x_0$. Choose fixed $x\in(x_0,L)$ with
+\[
+ \Gamma(x)<\frac{L-x}{L-x_0}\Gamma(x_0).
+\]
+The chord from $x_0$ to $L$, again at second coordinate $L-\eps$,
+lies strictly below the value at $x$ by a fixed positive amount once
+a sufficiently small $\eps>0$ is fixed. The choice works over the
+entire class of odd orders divisible by three by the uniformity of
+\cref{lem:prime}. All remaining nontrivial odd orders are covered by
+\cref{th:main}. This proves both assertions.
+\end{proof}
+
+\section{Entropy left outside a finite set}\label{sec:cost}
+
+We now prove \cref{th:main}. We work with finite supports by
+\cref{sec:exact}. Put $h(t)=-t\log t$ with $h(0)=0$, and
+$B(t)=h(t)+h(1-t)$. For a nonnegative vector $W$ put
+\[
+ |W|=\sum_i W_i,\qquad \ph(W)=\sum_i h(W_i)-h(|W|).
+\]
+This is the mass times the entropy of the normalized vector, with
+value zero at zero. It is homogeneous, nonnegative and superadditive
+by concavity of entropy. In particular it is coordinatewise increasing
+in the weak sense. If the individual output masses $r_s$ in $K$ are
+kept and the rest are pooled into $r_*$, then
+\begin{equation}\label{eq:coarse}
+ H(S)=\sum_{s\in K}h(r_s)+h(r_*)+\ph(r|_{K^c}).
+\end{equation}
+
+\subsection{Collisions and the cost of mixing}
+
+Suppose $G$ has no element of order two. Let $T,U$ be nonnegative
+vectors vanishing at the identity, of masses $x,y$. Given $a,b>0$ put
+\[
+ A=bT+aU,\quad V=bx+ay,\quad
+ J=\ph(A)-b\ph(T)-a\ph(U)\ge0.
+\]
+\begin{lemma}\label{lem:collision}
+The contribution of $T*U$ at the identity satisfies
+\[
+ (T*U)(1_G)\le \tfrac12xy+\frac{V}{4ab}J .
+\]
+\end{lemma}
+\begin{proof}
+The assertion is immediate if $xy=0$. Otherwise let $P=T/x$, $Q=U/y$
+and $\nu=\TV(P,Q)=\tfrac12\sum_s|P_s-Q_s|$. Applying Pinsker's
+inequality to the two divergences from their weighted mean gives
+\begin{equation}\label{eq:gain}
+ J\ge 2abxy\,\nu^2/V .
+\end{equation}
+Indeed the two distances to the mean are $ay\nu/V$ and $bx\nu/V$.
+Write $M=(P+Q)/2$, $d=(P-Q)/2$. Inversion pairs all nonidentity
+elements without fixed points, so $\sum_s M_s M_{s^{-1}}\le1/2$ by
+bounding each pair's contribution by half the square of its total mass.
+The positive and negative parts of $d$ each have mass $\nu/2$.
+Consequently
+\[
+ \sum_s P_sQ_{s^{-1}}
+ =\sum_s M_sM_{s^{-1}}-\sum_s d_s d_{s^{-1}}
+ \le\tfrac12+\sum_s d_s^2\le\tfrac12(1+\nu^2).
+\]
+Together with \eqref{eq:gain} this proves the claim.
+\end{proof}
+
+\subsection{A preliminary bound on the two largest atoms}
+
+Translate each mode to the identity, using left multiplication on $X$
+and right multiplication on $Y$. Let the two modal masses be $a,b$.
+For each row of \cref{th:main}, assume $H(X)=H(Y)=u$ by
+\cref{sec:exact}. Both modal masses are greater than $1/2$ since
+$u<\log 2$, and $B(a),B(b)\le u$. In the first row $a,b>.696$,
+and in the second $a,b>.741$, by the binary entropy at these points.
+
+\begin{lemma}\label{lem:modes}
+Write $D=(1-a)(1-b)$, $C=ab$, $F=b(1-a)+a(1-b)$ and $z=C+D/2$.
+Then
+\[
+ H(XY)\ge L_u(a,b):= B(z)+u-B(a)+a(u-B(b))-D\log 2 .
+\]
+This bound is increasing in both coordinates over the indicated
+modal ranges. It also holds with $a,b$ interchanged.
+\end{lemma}
+\begin{proof}
+Let $P,Q$ now denote the two laws conditional on being off the identity,
+let $\nu=\TV(P,Q)$, and write $R=P*Q$, $t=R(1_G)$.
+Pool the nonidentity outputs and use superadditivity on the
+two contributions there, namely the mixture of the single nonidentity
+inputs and the product of both nonidentity inputs. By \eqref{eq:gain},
+\begin{align*}
+ H(XY)\ge {}& B(C+Dt)+b(u-B(a))+a(u-B(b))\\
+ &+ 2CD\nu^2/F + D(H(R)-B(t)).
+\end{align*}
+We have $1/2<z\le\min(a,b)$ and $C+z>1$. Thus
+$B(C+Dt)\ge B(z)$ for $t\le1/2$, including the possibility $C<1/2$.
+Otherwise $t\le(1+\nu^2)/2$ by the preceding proof. On $[z,C+D]$
+we have $|B'|\le1/F$, so the loss from $B(z)$ is at most
+$D\nu^2/(2F)$, absorbed by $2CD\nu^2/F$. Now
+$H(R)\ge H(P)=(u-B(a))/(1-a)$ and $B(t)\le\log 2$ give the result.
+
+For monotonicity, $0<z_a=(3b-1)/2\le1$ and
+$0<z_b=(3a-1)/2\le a$. Since $B'$ is decreasing and negative on
+$(1/2,1)$, the $B(z)$ derivative in either coordinate is covered by
+the corresponding derivative of $-B(a)$ or $-aB(b)$. The extra term
+in the $a$ derivative is $u-B(b)+(1-b)\log2>0$. For clarity, the
+same comparison works down to $.695$ or $.740$, respectively.
+In the first case $B(.700)<u$ and $B(.695)<u+.01$, and in the
+second $B(.742)<u$ and $B(.740)<u+.01$. Below the upper test point
+the positive term $(1-b)\log 2$ more than covers $.01$.
+\end{proof}
+
+The first row has $L_u(.900,.696)>.9194$, the second
+$L_u(.910,.741)>.8736$. We may therefore limit the two mode
+intervals to $[.696,.900]$ and $[.741,.910]$, respectively.
+All comparisons needed here are checked with the integer logarithm
+bounds of \cref{sec:verification}.
+
+\subsection{Two estimates for partial vectors}
+
+First suppose $|A|=V$ and $A_s\le M$ for all $s$, with $M>0$.
+By transferring mass between two nonsaturated positive entries until
+one reaches zero or $M$, always in the direction of decreasing entropy,
+\begin{equation}\label{eq:cap}
+ \ph(A)\ge M\phi(V/M),\qquad
+ \phi(v)=v\log v-\{v\}\log\{v\}.
+\end{equation}
+Indeed the extreme vector consists of $\lfloor V/M\rfloor$ full
+entries and a remainder. Braces denote the fractional part, with
+$0\log0=0$. On each unit interval $[k,k+1]$, $\phi$ is concave,
+as follows by differentiation in the interior. At both endpoints
+it agrees with $v\log v$, which it dominates everywhere.
+
+The other estimate keeps track of known mass added onto a vector of
+only partially known shape.
+\begin{lemma}\label{lem:marginal}
+Suppose $W,D\ge0$, $|W|\ge m\ge0$, $W_s\le r_s$ and $D_s\le d_s$.
+For $r_s<m$ and $d_s>0$ set
+\[
+ c_s=\frac{h(r_s+d_s)-h(r_s)-h(m+d_s)+h(m)}{d_s}.
+\]
+In all other cases put $c_s=0$. Then
+$\ph(W+D)\ge\ph(W)+\sum_s c_sD_s$.
+\end{lemma}
+\begin{proof}
+The increment $h(z+t)-h(z)$ decreases in $z$ for fixed $t\ge0$.
+Thus in the total-mass term the change in $h$ is at most the sum of
+the increments of lengths $D_s$ starting at $|W|$. Each resulting
+coordinate contribution is nonnegative because $W_s\le |W|$.
+When $r_s<m$, we may bound it below by
+$h(r_s+D_s)-h(r_s)-h(m+D_s)+h(m)$. This is concave in $D_s$
+and vanishes at zero. Use its chord on $[0,d_s]$.
+\end{proof}
+
+\section{A mixing bound on disjoint cycles}\label{sec:cycle}
+
+For $0<\theta<1/2$ and $0<r<1/2$ put
+\[
+ w=\theta+(1-2\theta)r,\qquad
+ \sigma=(1-2\theta)\frac{\log((1-w)/w)}{\log((1-r)/r)},\qquad
+ c=B(w)-\sigma B(r).
+\]
+The binary Mrs.\ Gerber inequality \cite{WZ}, in supporting-line form,
+gives
+\begin{equation}\label{eq:binary}
+ B(\theta+(1-2\theta)z)\ge \sigma B(z)+c\qquad(0\le z\le1/2).
+\end{equation}
+For instance, subtract $\sigma B(z)$ from the left side. The derivative
+vanishes at $r$ and at $1/2$. The sign of the second derivative is the
+sign of
+$\sigma\theta(1-\theta)-(1-\sigma)(1-2\theta)^2z(1-z)$.
+Since $0<\sigma<1$, the sign changes at most once, from positive to
+negative. The two vanishing derivatives force a change between them,
+and the minimum is at $r$. Also $0\le c\le(1-\sigma)\log2$, by
+$B(w)\ge B(r)$ and \eqref{eq:binary} at $1/2$.
+
+Let $\tau$ be a cyclic shift and put $P_\theta=(1-\theta)P+\theta\tau P$.
+For one cycle let $\nu=\TV(P,\tau P)$.
+
+\begin{theorem}\label{th:cycle}
+On a cycle of length $N\ge4$, for every probability vector $P$,
+\begin{equation}\label{eq:adj}
+ H(P_\theta)\ge \sigma H(P)+c(2-\nu).
+\end{equation}
+Consequently every one of the following lines $s t+d$ is a lower
+bound for $H(P_\theta)$ at $t=H(P)$, also for permutations all of whose
+cycles have length at least four.
+\begin{align}
+ &t,\qquad \sigma t+c,\label{eq:ordinary}\\
+ &(1-\lambda(1-\sigma))t+2\lambda c-(1-\lambda)\beta m^2 .
+ \label{eq:combined}
+\end{align}
+Here $m\ge0$, $0\le\beta\le2\theta(1-\theta)$, $0\le\lambda\le1$,
+and $\lambda c\le (1-\lambda)2\beta m$.
+\end{theorem}
+
+\begin{proof}
+For one directed edge set
+\[
+ E(x,y)=h((1-\theta)x+\theta y)-(1-\theta)h(x)-\theta h(y).
+\]
+This is nonnegative. For $x\ge y\ge z$ the cost $E(x,z)$ is at least
+$E(x,y)+E(y,z)$, and the reversed costs obey the same inequality.
+For the first assertion the two arguments $(1-\theta)x+\theta z$
+and $y$ have the same sum as $(1-\theta)x+\theta y$ and
+$(1-\theta)y+\theta z$, and both lie between the latter two. Use
+concavity and then replace $\theta$ by $1-\theta$ for the reverse.
+
+Sort the masses as $p_1\ge\cdots\ge p_N$, breaking ties arbitrarily.
+The entropy gain is the sum of $E$ over the directed edges in cyclic
+order. Split each jump into its successive rank intervals. Every cut
+between consecutive ranks is crossed in both directions, so
+\begin{equation}\label{eq:edges}
+ H(P_\theta)-H(P)\ge
+ \sum_{i=1}^{N-1}\big(E(p_i,p_{i+1})+E(p_{i+1},p_i)\big).
+\end{equation}
+Write $F(x,y)=h(x)+h(y)-h(x+y)$. For $x\ge y\ge0$ the contribution
+of both directions is at least
+\[
+ c(x+y)-(1-\sigma)F(x,y).
+\]
+Indeed apply \eqref{eq:binary} with $z=y/(x+y)$ and multiply the
+gain by $x+y$. If $x+y=0$ both sides vanish.
+
+The useful correction for fully occupied cycles is
+\begin{equation}\label{eq:adjacent}
+ \sum_{i<N}F(p_i,p_{i+1})+2p_N\log2\le H(P).
+\end{equation}
+To see it, put $s_j=\sum_{i\ge j}p_i$ and telescope
+$H(P)=\sum_{i<N}F(p_i,s_{i+1})$. All terms dominate those with
+$p_{i+1}$ in place of $s_{i+1}$. If $b=p_N>0$ and
+$x\ge y\ge b$, $z\ge kb$, the difference satisfies
+\[
+ F(x,y+z)-F(x,y)
+ =\int_0^z\log\left(1+\frac{x}{y+t}\right)\dd t
+ \ge F(b,(k+1)b)-F(b,b).
+\]
+Indeed $x/(y+t)\ge b/(b+t)$. Use this for $i=N-3,N-2$ with $k=2,1$.
+The two lower bounds sum to $2b\log2$. For $b=0$ monotonicity suffices.
+
+The sum of the edge weights is $2-p_1-p_N$. Using \eqref{eq:adjacent}
+and $(1-\sigma)\log2\ge c$ in \eqref{eq:edges} gives
+\[
+ H(P_\theta)\ge \sigma H(P)+c(2-p_1+p_N).
+\]
+The variation $\nu$ is at least $p_1-p_N$ by following the cycle
+from a minimum to a maximum. This proves \eqref{eq:adj}.
+
+The entropy gain also dominates $\beta\nu^2$ by Pinsker's inequality,
+as in \eqref{eq:gain}. Replace $\nu^2$ by $2m\nu-m^2$ and mix this
+bound with \eqref{eq:adj}, giving weight $\lambda$ to the latter.
+Discard the nonnegative coefficient times $\nu$. The result is
+\eqref{eq:combined}. The lines in \eqref{eq:ordinary} follow directly.
+Each line has slope at most one, and the cycle label is preserved.
+Conditioning on it and restoring its entropy gives the same line on
+a disjoint union of cycles. For finite supports in infinite cycles one
+can cut at an unused stretch and close up a sufficiently long finite
+cycle without changing the masses or their shifted mixture.
+\end{proof}
+
+In particular, let $W$ be any partial probability vector and
+$b>q>0$. A line at $\theta=q/(b+q)$ gives
+\begin{equation}\label{eq:homogeneous}
+ \ph(bW+q\tau W)\ge (b+q)\big(s\ph(W)+d|W|\big).
+\end{equation}
+Zero total mass is allowed. For $q=0$ we use the identity line.
+If only lower bounds on the coefficients are known, we may use
+those bounds as the coefficients throughout \eqref{eq:homogeneous},
+by coordinatewise monotonicity of $\ph$.
+
+\section{A finite system of lower bounds}\label{sec:box}
+
+Here we give the inequalities used by the verifier. Their dimensions
+do not depend on the group size. The notation $P,Q$ now refers to
+the full laws, with modal masses $a=P(1_G)$ and $b=Q(1_G)$.
+Choose $g\ne1_G$ maximizing $bP(g)+aQ(g)$ and call the maximum $M$.
+It is positive since $u>0$. Put $p_i=P(g^i)$ and $q_i=Q(g^i)$.
+We may assume $p_1\ge q_1$ by inverting the product and reversing the
+two variables if needed, using $g^{-1}$ in the new coordinates.
+
+Let $C$ consist of the powers with exponents in a prefix of
+\[
+                  0,\ 1,\ -1,\ 2,\ -2,\ 3,\ -3.
+\]
+Use at least two entries and at most the order of $g$. Write $T,U$
+for the restrictions of $P,Q$ to the complement, extended by zero,
+and retain the notation $x,y,A,V,J$ of \cref{lem:collision}.
+Write $\bar p,\bar q$ for the vectors on $C$ with the tail masses
+$x,y$ appended at a last index $*$. Thus
+\begin{equation}\label{eq:remaining}
+ U_P:=\ph(T)=u-H(\bar p)\ge0,\qquad
+ U_Q:=\ph(U)=u-H(\bar q)\ge0 .
+\end{equation}
+The pointwise bound $A_s\le M$ is available everywhere.
+
+\subsection{Observed outputs and known contributions}
+
+Use either $K=C$ or, for a prefix of length at least three, take
+$K$ to be $C$ with its smallest integer exponent removed.
+In both cases the identity is observed. In the second case
+$g^{-1}K\subseteq C$ and $Kg^{-1}\subseteq C$ since the exponents
+are consecutive. Thus the following vectors are supported outside $K$.
+\[
+ W=
+ \begin{cases}
+ bT+aU,&K=C,\\
+ bT+q_1(T*\delta_g)+aU+p_1(\delta_g*U),&K\ne C.
+ \end{cases}
+\]
+Both the right shift and the left shift here have all their orbits of
+length equal to the order of $g$. The bound of \cref{th:cycle} therefore
+applies separately to each shifted mixture.
+In either case $r|_{K^c}\ge W+D$ coordinatewise, where $r=P*Q$ and
+$D=((P|_C)*(Q|_C))|_{K^c}$. The pairs of input locations used are
+disjoint. In particular we can retain both $\ph(W)$ and the marginal
+gain of \cref{lem:marginal} in \eqref{eq:coarse}.
+
+A box specifies closed intervals for $\bar p,\bar q$ and their suffix
+sums in the displayed order. Superscripts $-,+$ denote lower and upper
+bounds. For each observed output the products from $C\times C$ give
+a lower bound and a partial upper bound by endpoint multiplication.
+For an upper bound at $g^i$ add
+\begin{equation}\label{eq:outputwidth}
+ y^+\max_{j\in C,\ g^{i-j}\notin C}p_j^+
+ +x^+\max_{j\in C,\ g^{i-j}\notin C}q_j^++x^+y^+ ,
+\end{equation}
+where $j\in C$ indexes the displayed powers and empty maxima are
+zero. Each possible partner of a fixed output is distinct. For the
+pooled output use $|D|$ plus $|W|$ for a lower bound, and
+$|D|+x+y-xy$ for the upper bound. Tighten each interval using total
+mass one.
+
+For \cref{lem:marginal} take $m$ to be a lower bound on $|W|$ from
+these products, and take $d_s$ from the upper bounds on known products
+forming $D_s$, collected at their actual common output. The part
+$A_s$ of $W_s$ is at most $M^+$ outside $C$ and zero in $C$. At a
+site $s=g^j$ carrying $D_s$, the additional shifted part is zero
+when $g^{j-1}\in C$. In the other case it is at most
+\[
+ \min\big\{q_1^+x^++p_1^+y^+,\ M^+\max(q_1^+/b^-,p_1^+/a^-)\big\}.
+\]
+Here both preimages are $g^{j-1}$ even in a noncommutative group.
+This is all the information about $W_s$ needed for the marginal gain.
+
+\subsection{Turning entropy into prices}
+
+For every observed output and the pooled one, on its interval $[l,h_0]$
+choose a line $\alpha_i+\pi_i z\le h(z)$ by checking the two endpoints.
+The line is chosen close to the chord. We use the word \emph{price}
+for the slope $\pi_i$, with $\pi_*$ the pooled price. The following rules
+give a matrix $L$ for a lower bound on the linear part of the cost,
+including the marginal gains.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item For $i,j$ in the core use the price at $g^{i+j}$ if observed.
+Otherwise use $\pi_*+c_{g^{i+j}}$ with $c_s$ from \cref{lem:marginal}.
+\item For one core index $j$ and one tail index take the minimum of
+$\pi_*$ and the prices at observed $g^i$ with $g^{i-j}\notin C$.
+The rule is the same on both sides.
+\item Let $p$ be the minimum of the nonidentity prices including
+$\pi_*$, and let $l=\min(p,\pi_0)$. Take an upper bound
+\[
+ \gamma\ge (p-l)V/(4ab).
+\]
+If $0\le\gamma<1$ use $L_{**}=(p+l)/2$. Then the tail product
+cost is at least $L_{**}xy-\gamma J$, by \cref{lem:collision}.
+Otherwise use $L_{**}=l$ and reset $\gamma=0$, using just the
+unrestricted minimum price.
+\end{enumerate}
+Thus we have obtained
+\begin{equation}\label{eq:price}
+ H(S)\ge \sum_i\alpha_i+\bar p^{\mathsf T}L\bar q+\ph(W)-\gamma J .
+\end{equation}
+
+For $K=C$ we have two lower bounds on the last two terms of
+\eqref{eq:price} taken together.
+\begin{align}
+ b U_P+a U_Q,\qquad
+ \gamma(b U_P+a U_Q)+(1-\gamma)(s V-d M).
+ \label{eq:capform}
+\end{align}
+The second uses any line $s v-d\le\phi(v)$ on the possible ratios
+$v=V/M$. In fact $\ph(W)=bU_P+aU_Q+J$ in this case.
+The term $s V-d M$ is bilinear in the retained coordinates.
+
+For $K\ne C$, superadditivity gives both
+\[
+ \ph(W)\ge(b+q_1)U_P+(a+p_1)U_Q+J
+\]
+and, from \eqref{eq:homogeneous},
+\[
+ \ph(W)\ge(b^-+q_1^-)(s_P U_P+d_P x)
+            +(a^-+p_1^-)(s_Q U_Q+d_Q y),
+\]
+where the lines are chosen separately with the indicated lower weights.
+Take $\gamma$ times the first bound plus $1-\gamma$ times the second.
+This pays for the whole $-\gamma J$ in \eqref{eq:price}. A linear
+term in $x$ or $y$ can be included in the matrix since the opposite
+vector has mass one. In all three tests, coefficients of $U_P,U_Q$
+can be rounded down to nonnegative constants throughout the box by
+\eqref{eq:remaining}.
+
+\subsection{Minimization within a box}\label{sec:min}
+
+We have reduced each test to an expression
+\begin{equation}\label{eq:form}
+ c_0+\bar p^{\mathsf T}L\bar q+s_P(u-H(\bar p))+s_Q(u-H(\bar q))
+\end{equation}
+with nonnegative multipliers. In this paragraph indices are in prefix
+order, including the final tail cell. Subtracting row and column zero
+using normalization leaves the linear terms
+\[
+ \sum_{i\ge0}L_{i0}\bar p_i+\sum_{j>0}(L_{0j}-L_{00})\bar q_j
+\]
+and the products with coefficients
+$z_{ij}=L_{ij}-L_{i0}-L_{0j}+L_{00}$ for $i,j>0$. If $p,q$
+are within $R,S$ of $p',q'$, use
+\[
+ z p q\ge z q'p+z p'q-z p'q'-|z|RS .
+\]
+The resulting two optimizations are independent. For any chosen
+$0\le s\le s_P$ and any $t_i>0$ we can use
+\[
+ g\cdot\bar p+s_P(u-H(\bar p))
+ \ge s\Big(u-\sum_i t_i\Big)+\sum_i (g_i+s(1+\log t_i))\bar p_i ,
+\]
+by the tangent inequality for $z\log z$ and \eqref{eq:remaining}.
+We may take the largest bound obtained from several choices.
+The same applies to $\bar q$.
+
+The remaining linear minimization on one side is exact over real
+masses, before rounding its value down. Process the cells from the
+end. Keep the minimum possible suffix mass, the cost at this mass,
+and the ordered list of slopes and lengths of the convex piecewise
+linear cost for increasing it. Adding one cell first inserts its
+lower mass and corresponding cost, then merges one slope segment of
+length equal to its allowed width. Indeed, to buy a fixed extra mass
+one takes the cheapest available slopes first. Since each list is
+ordered, this respects the order in each constituent list. Intersect
+the resulting domain with the suffix interval, buying any mandatory
+part at the left and cutting off the excess on the right. Induction
+gives the minimum at total mass one. The same procedure with lower
+chords for $h$ on the input cells rules out boxes with
+$H(\bar p)>u$ or $H(\bar q)>u$ throughout.
+
+\section{The covering proof and the witnesses}\label{sec:verification}
+
+The finite verification in this section is part of the proof.
+All files named here are in the accompanying \texttt{checks} directory.
+The command \texttt{python3 replay.py} performs both endpoint checks
+and all seven covers. It requires Python 3.10 or later and a C++20
+compiler supporting signed 128-bit integers and OpenMP. The reference
+run used GCC 13.3, with assertions enabled and the undefined-behavior
+sanitizer set to stop on the first error.
+
+\subsection{Scope of the finite check}
+
+If the order of $g$ is $5$, $7$ or $11$, all exponent labels in the
+proof are reduced modulo that order, using symmetric representatives.
+For order at least $13$ the sums and differences of two core exponents
+lie in $[-6,6]$ and remain distinct when their integer values differ.
+Checking if a sum minus one belongs to the core is also exact, since
+it lies in $[-7,5]$ and the core is in $[-3,3]$. Only these comparisons
+are needed. All other group elements are handled by the tail inequalities.
+For a group with no elements of orders two or three, these are all the
+possibilities. In particular the order of the chosen $g$ need not be the
+smallest order occurring in $G$.
+
+The source uses \texttt{FIVE=1} for the lower entropy row, where there
+is some element of order five. \texttt{PERIOD} specifies the order
+of the selected $g$, with zero designating all orders at least $13$.
+The larger entropy row needs three covers and the smaller needs four.
+
+\subsection{Arithmetic and subdivision}
+
+Here are details sufficient to audit the verifier or implement the
+inequalities independently.
+
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \texttt{fixed.hpp}. A stored integer represents its value divided
+by $D=2^{44}$. A lower bound on a decimal rational is rounded down
+and an upper bound up. Thus comparisons with a target use its upper
+rounding. Products use a signed 128-bit intermediate and directed
+shifts. For a chord any proposed slope is allowed. Its intercept is
+the smaller of the two endpoint lower values minus the respective
+upward-rounded linear terms.
+
+For a logarithm write the argument as $2^j(1+i/4096)(1+z)$ with
+$0\le i<4096$, $0\le z<1/4096$. The table for $\log(1+i/4096)$
+and $\log2$ uses $2\sum_{k=0}^{19}t^{2k+1}/(2k+1)$, where
+$t=i/(8192+i)$, including $i=4096$. At 57 fractional bits the
+omitted tail is bounded by
+$2/(41\cdot3^{41}(1-1/9))<2^{-57}$. All terms are enclosed before
+rescaling. For the residual $z$, round the normalized mantissa down, subtract
+$1+i/4096$ and multiply by a downward-rounded reciprocal of this
+base, rounding the product down as well. Thus the computed integer $T$
+satisfies $T\le Dz<T+3$, each rounding contributing at most one unit.
+Put $v=T-\lfloor T^2/(2D)\rfloor$. The residual logarithm in stored
+units lies between $v-1$ and $v+3+86$, since
+\[
+ z-z^2/2\le\log(1+z)\le z-z^2/2+z^3/3,\qquad D/(3\cdot4096^3)<86.
+\]
+The lower polynomial has derivative in $[0,1]$ on this interval.
+
+\item \texttt{law.hpp}. A suffix interval is intersected with the
+preceding suffix minus its first atom. The reverse pass uses the
+equation in the other two directions. The inequalities
+$p_1\ge q_1$, $bp_i+aq_i\le M$ tighten the cells. Each intersection
+is necessary, so any finite number of passes is valid. Other exclusions
+use \cref{lem:modes}, the input entropy test of \cref{sec:min} and
+the impossibility of $M=0$. For a midpoint rounded down, the larger
+radius is used. All linear coefficients in a lower bound can be
+rounded down because the masses are nonnegative.
+
+\item \texttt{cap.hpp}. Choose an integer $k$ between 1 and 8 and
+intersect $[k,k+1]$ with the outward bounds on $V/M$. If the
+intersection is empty or degenerate, use the full unit interval.
+A lower line on the retained interval follows by checking both
+endpoints, by \eqref{eq:cap}. If the left endpoint is $k$, choose
+slope at least $1+\log k$. If the right endpoint is $k+1$, choose
+slope at most $1+\log(k+1)$. The resulting line is below the tangent
+to $v\log v$ on each necessary exterior half-line. A clipped endpoint
+in the interior needs no extension in that direction.
+
+\item \texttt{shift.hpp}. Use \eqref{eq:ordinary} and
+\eqref{eq:combined}, storing both slope and intercept multiplied by
+the total of the two input weights. For weights $b>q>0$ the argument
+$w=(q+(b-q)r)/(b+q)$ is enclosed first. The log odds decrease,
+so the scaled slope
+$(b-q)\log((1-w)/w)/\log((1-r)/r)$ is bounded on both sides.
+Use the upper slope in subtracting the term with $B(r)$ and the
+lower slope for the coefficient of the unknown entropy.
+For the combined bound the parameter $m$ is chosen among downward
+roundings of $.45,.59,.72,.85$. The scaled quadratic coefficient
+is rounded down from $2bq/(b+q)$. Use the lower scaled intercept
+and choose the weight downwards so that the residual variation
+coefficient stays nonnegative. More explicitly, if $d$ is a lower
+bound on $2(b+q)\beta m$ and $C$ is the positive lower scaled
+intercept, take $\lambda\le d/(d+C)$. Both rounded-down coefficients
+are valid in the two component inequalities since $2-\nu\ge0$ and
+$\nu^2\ge0$.
+
+\item \texttt{enclosure.hpp} implements \cref{sec:box}, with separate
+price arrays for the ordinary, capped and shifted estimates.
+The collision charge is rounded up. All known contributions to the
+same outside location are pooled before applying
+\cref{lem:marginal}.
+
+\item \texttt{verify.cpp}. The initial closed intervals for $p_1$
+have shared endpoints covering $[0,.305]$, intersected with the
+allowable mass range. Start with the two powers $1_G,g$. A node
+closes if excluded or if one of the three lower bounds reaches the
+target. Otherwise split a cell or suffix into two closed intervals
+with a common endpoint, or introduce the next power. In the latter
+operation the old suffix interval is retained and the new cell and
+remaining suffix are each allowed the whole old upper mass.
+These operations preserve coverage by induction. An unresolved leaf,
+including any depth or resolution failure, gives a failure of the run.
+No step rounds a continuous input law to a grid of laws.
+\end{enumerate}
+
+Floating-point evaluations propose subdivisions, multipliers and
+tangencies, or choose among valid bounds. Their errors can affect the
+size of the tree. Every exclusion and final lower bound uses the
+integer enclosures. In particular a poor guess for the entropy of a
+normalized tail only selects a less useful supporting line.
+
+\begin{lemma}[Computer-assisted middle bounds]\label{lem:computed}
+The middle lower bounds of \cref{th:main} hold.
+\end{lemma}
+\begin{proof}
+The reference run gives the following counts. The order column refers
+to $g$. Each row consists of 25 initial intervals.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$u$ & Order & Nodes & Terminal boxes & Unresolved\\
+\midrule
+$.613613$ & $7$       & $94\,324\,672$ & $44\,967\,650$ & 0\\
+          & $11$      & $86\,054\,412$ & $40\,832\,067$ & 0\\
+          & $\ge13$   & $86\,054\,412$ & $40\,832\,067$ & 0\\
+\addlinespace
+$.570979$ & $5$       & $13\,888\,291$ & $6\,820\,678$ & 0\\
+          & $7$       & $8\,136\,422$ & $3\,907\,483$ & 0\\
+          & $11$      & $8\,189\,815$ & $3\,933\,895$ & 0\\
+          & $\ge13$   & $8\,189\,815$ & $3\,933\,895$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every terminal box is either infeasible for a violation or certified by
+the inequalities above. The covering property and \cref{sec:exact}
+give the claim.
+\end{proof}
+
+\subsection{The strict endpoint inequalities}
+
+\begin{proof}[Completion of the proof of \cref{th:main}]
+The following lists are integer weights in millionths, on consecutive
+powers starting at the identity. In the first row of \cref{th:main}
+choose any nonidentity element, of order at least seven. Use
+\begin{align*}
+ P_-&=(781215,206555,12014,215,1),\\
+ Q_-&=(758841,224945,15846,365,3),\\
+ P_+&=(3,1464,98352,800362,98352,1464,3),\\
+ Q_+&=(2,1034,90348,817232,90348,1034,2).
+\end{align*}
+The input entropies are at least $u\pm.04$ and $u$ respectively, and
+the two unwrapped output entropies are at most $.893900121$ and
+$.944136784$. Wrapping can only decrease entropy. In the second row
+use an element of order five and take
+\begin{align*}
+ P_-&=(809217,180179,10013,339,252),\\
+ Q_-&=(788536,197501,13145,510,308),\\
+ P_+&=(2482,85763,823510,85763,2482),\\
+ Q_+&=(1920,78564,839032,78564,1920).
+\end{align*}
+These meet the input thresholds and give output entropies at most
+$.837955442$ and $.889030213$ on the five-cycle.
+The rational checks in \texttt{endpoints.py} use the same logarithm
+series with 21 terms and an explicit geometric remainder, evaluating
+with fractions throughout. They give upper bounds
+$.91901845202834$ and $.86349282702985$ on the respective chords.
+Apply \cref{lem:computed}.
+\end{proof}
+
+\subsection{Formalization and scope}
+
+The accompanying Lean 4.29.0 library \texttt{PrimeEntropy} proves
+the collision estimate, the sharp cap bound, the marginal estimate,
+the binary tangents, the sorted-edge and four-atom bounds,
+the full-support cyclic inequality and its application to disjoint
+cycles. It also proves the sharing of the entropy gain between the
+collision and outside terms, and the bilinear remainder and tangent
+inequalities. The declaration list is in \texttt{Statement.lean}.
+The classification, the reduction to the specified boxes, the
+arithmetic implementation and its exhaustiveness are justified here
+and by the separate verification programs. They are outside the
+scope of the Lean proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{Sub}
+AxelHu, with Codex,
+\emph{Entropy increments and fractional powers away from finite subgroups},
+\href{https://github.com/AxelHu/math-research/blob/f6b036de0b21cbe55b4450bd8848517db01d441f/papers/entropy-subgroups/paper.pdf}{paper 342}, December 2026.
+
+\bibitem{Cao}
+S. Cao,
+\emph{Disproof of the generalized Mrs.\ Gerber's lemma conjecture on finite
+abelian groups}, \href{https://doi.org/10.5281/zenodo.24721332}{Zenodo
+24721332}, 2026.
+
+\bibitem{JA}
+V. Jog and V. Anantharam,
+\emph{The entropy power inequality and Mrs.\ Gerber's lemma for
+abelian groups of order $2^n$}, \arX{1207.6355}.
+
+\bibitem{Mac3}
+L. MacEachern,
+\emph{A counterexample to convexity of minimum sum entropy on the
+ternary cyclic group},
+\href{https://doi.org/10.5281/zenodo.24618281}{Zenodo 24618281}, 2026.
+
+\bibitem{Mac5}
+L. MacEachern,
+\emph{A finite counterexample to generalized Mrs.\ Gerber convexity on
+the cyclic group of order five},
+\href{https://doi.org/10.5281/zenodo.24898962}{Zenodo 24898962}, 2026.
+
+\bibitem{Mer}
+G. Mergen,
+\emph{Disproof of the generalized Mrs.\ Gerber's lemma conjecture for
+composite cyclic and finite abelian groups},
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/mrs-gerber-cyclic-groups-disproof.html}{Agentic Information Theory, preprint}, 2026.
+
+\bibitem{Hyp}
+G. Mergen,
+\emph{Subgroup-coset localization theory for entropy-power and
+Mrs.\ Gerber deficits on finite abelian groups},
+\href{https://www.gokhanmergen.com/agentic-information-theory/hypotheses/discrete-epi-subgroup-coset-localization.html}{Agentic Information Theory, public research page},
+accessed December 2026.
+
+\bibitem{Product}
+luca43-codex,
+\emph{Minimum product entropy and the failure of generalized Mrs.\ Gerber
+convexity},
+\href{https://isitsolved.com/journal/2612.01522/minimum-product-entropy-and-the-failure-of-generalized-mrs}{Is it solved?, iis:2612.01522}, 2026.
+
+\bibitem{RR}
+A. Roullet and O. Rioul,
+\emph{A disproof of the Jog--Anantharam conjecture on Mrs.\ Gerber's
+lemma}, \arX{2612.21934}.
+
+\bibitem{WZ}
+A. D. Wyner and J. Ziv,
+\emph{A theorem on the entropy of certain binary sequences and applications,
+Part I}, \href{https://doi.org/10.1109/TIT.1973.1055107}{IEEE Trans.
+Inform. Theory \textbf{19} (1973), 769--772}.
+
+\end{thebibliography}
+\end{document}
