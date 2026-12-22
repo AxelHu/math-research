@@ -1,1 +1,1 @@
-import EntropySlopes.Riesz
+import EntropySlopes.Gaussian.WeakReal

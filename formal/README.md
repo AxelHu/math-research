@@ -190,5 +190,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [337](../papers/bounded-incidence/) | [`BoundedIncidence`](BoundedIncidence.lean) | [single file](BoundedIncidence.lean) | — | — |
 | [338](../papers/reverse-laws/) | [`ReverseLaws`](ReverseLaws.lean) | [single file](ReverseLaws.lean) | — | — |
 | [339](../papers/localized-perturbations/) | [`LocalizedPerturbations`](LocalizedPerturbations.lean) | [single file](LocalizedPerturbations.lean) | — | — |
-| [340](../papers/entropy-slopes/) | [`EntropySlopes`](EntropySlopes.lean) | [34 modules](EntropySlopes/) | — | — |
+| [340](../papers/entropy-slopes/) | [`EntropySlopes`](EntropySlopes.lean) | [52 modules](EntropySlopes/) | [EntropyIncrements](EntropyIncrements.lean) | — |
 | [341](../papers/entropy-increments/) | [`EntropyIncrements`](EntropyIncrements.lean) | [64 modules](EntropyIncrements/) | — | — |

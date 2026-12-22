@@ -48,3 +48,25 @@ import EntropySlopes
 #check EntropySlopes.integral_kernel
 #check EntropySlopes.Observation.near_summable
 #check EntropySlopes.Observation.riesz
+
+#print EntropySlopes.Gaussian.rieszEnergy
+#print EntropySlopes.Gaussian.normalized
+#print EntropySlopes.Gaussian.exceptional
+#check EntropySlopes.Gaussian.transport_step
+#check EntropySlopes.Gaussian.Pair.compare
+#check EntropySlopes.Gaussian.Pair.deficit_bound
+#check EntropySlopes.Gaussian.Lattice.curve_close
+#check EntropySlopes.Gaussian.Line.whole_entropy
+#check EntropySlopes.Gaussian.Line.sampling_error
+#check EntropySlopes.Gaussian.line_data
+#check EntropySlopes.Observation.line_endpoint
+#check EntropySlopes.Observation.line_riesz
+#check EntropySlopes.Gaussian.radius_bound
+#check EntropySlopes.Gaussian.normDiff_bound
+#check EntropySlopes.Gaussian.rieszEnergy_self
+#check EntropySlopes.Gaussian.infinite_on_diagonal
+#check EntropySlopes.Gaussian.real_energy_bound
+#check EntropySlopes.Gaussian.real_self_convolution
+#check EntropySlopes.Gaussian.near_limit
+#check EntropySlopes.Gaussian.large_scales
+#check EntropySlopes.Gaussian.real_weak_third

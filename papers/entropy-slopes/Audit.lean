@@ -37,7 +37,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 35 do throwError "unexpected count: {m}"
+  unless m == 53 do throwError "unexpected count: {m}"
 
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants, {audit.axioms}"
 
@@ -81,3 +81,22 @@ run_cmd do
 #print axioms EntropySlopes.integral_kernel
 #print axioms EntropySlopes.Observation.near_summable
 #print axioms EntropySlopes.Observation.riesz
+
+#print axioms EntropySlopes.Gaussian.transport_step
+#print axioms EntropySlopes.Gaussian.Pair.compare
+#print axioms EntropySlopes.Gaussian.Pair.deficit_bound
+#print axioms EntropySlopes.Gaussian.Lattice.curve_close
+#print axioms EntropySlopes.Gaussian.Line.whole_entropy
+#print axioms EntropySlopes.Gaussian.Line.sampling_error
+#print axioms EntropySlopes.Gaussian.line_data
+#print axioms EntropySlopes.Observation.line_endpoint
+#print axioms EntropySlopes.Observation.line_riesz
+#print axioms EntropySlopes.Gaussian.radius_bound
+#print axioms EntropySlopes.Gaussian.normDiff_bound
+#print axioms EntropySlopes.Gaussian.rieszEnergy_self
+#print axioms EntropySlopes.Gaussian.infinite_on_diagonal
+#print axioms EntropySlopes.Gaussian.real_energy_bound
+#print axioms EntropySlopes.Gaussian.real_self_convolution
+#print axioms EntropySlopes.Gaussian.near_limit
+#print axioms EntropySlopes.Gaussian.large_scales
+#print axioms EntropySlopes.Gaussian.real_weak_third
