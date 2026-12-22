@@ -209,6 +209,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 336 | [Sections of the Boolean cube under bounded conditional bias](binary-transition/) | [PDF](binary-transition/paper.pdf) · [TeX](binary-transition/paper.tex) · [Lean](../formal/BinaryTransition.lean) |
 | 341 | [Entropy increments and fractional entropy powers of discrete sums](entropy-increments/) | [PDF](entropy-increments/paper.pdf) · [TeX](entropy-increments/paper.tex) · [Lean](../formal/EntropyIncrements.lean) |
 | 342 | [Entropy increments and fractional powers away from finite subgroups](entropy-subgroups/) | [PDF](entropy-subgroups/paper.pdf) · [TeX](entropy-subgroups/paper.tex) · [Lean](../formal/EntropySubgroups.lean) |
+| 343 | [Second-order bounds for fractional entropy powers and all convolution orders](entropy-second-order/) | [PDF](entropy-second-order/paper.pdf) · [TeX](entropy-second-order/paper.tex) · [Lean](../formal/EntropySecondOrder.lean) |
 | 344 | [Separate convexity of minimum product entropy on finite groups](prime-entropy/) | [PDF](prime-entropy/paper.pdf) · [TeX](prime-entropy/paper.tex) · [Lean](../formal/PrimeEntropy.lean) |
 
 ## Combinatorics and discrete geometry

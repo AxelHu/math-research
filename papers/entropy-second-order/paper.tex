@@ -1,0 +1,838 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs,enumitem}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Second-order bounds for fractional entropy powers and all convolution orders},pdfauthor={AxelHu, with Codex}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ent}{H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bH}{\overline H}
+\newcommand{\sumin}{\sum_{i=1}^N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pow}{\mathcal N}
+\newcommand{\powplus}{\mathcal P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\scost}{\mathcal E}
+\title{\vspace{-8mm}Second-order bounds for fractional entropy powers\\
+and all convolution orders}
+\author{AxelHu, with Codex\thanks{With substantial assistance from Codex, an AI assistant, in the research and writing.}}
+\date{December 2026}
+\begin{document}
+\maketitle\vspace{-6mm}
+
+\begin{abstract}
+Let $H$ be the entropy of a sum of independent discrete
+random variables in a torsion-free abelian group. For a fractional
+packing of partial sums with entropies $H_A$ and total weight
+$\Lambda\ge1$, we prove
+$\sum_A\lambda_A e^{2H_A}\le e^{2H}+64(\Lambda-1)$.
+A stronger version charges each low-entropy block a quadratic
+correction. This requires only finite Shannon entropy. Single deletions from
+nonidentical inputs show that the order of the additive error
+is necessary at arbitrarily large $H$. For independent copies, the
+entropy gain from order $n$ to $n+1$ is at least
+$\frac12\log(1+1/n)$ times $1-64e^{-2H_n}$, simultaneously at
+every order. We prove a more general result for convolution
+factors. The argument follows a finite matrix of conditional
+Hermite moments along the Gaussian channel. An average over
+noise splittings bounds the growth of a linear differential
+equation with a prescribed terminal value.
+\end{abstract}
+
+\section{Introduction}
+
+Use natural logarithms. Suppose $X_1,\ldots,X_N$ are independent
+discrete random variables of finite entropy in a torsion-free
+abelian group. Set $H_A=H(\sum_{i\in A}X_i)$ and $H=H_{[N]}$.
+A fractional packing assigns weights $\lambda_A\ge0$ to nonempty
+subsets $A\subseteq[N]$, with $\sum_{A\ni i}\lambda_A\le1$
+for each $i$. Put $\Lambda=\sum_A\lambda_A$.
+
+\begin{theorem}\label{thm:main}
+Every such packing with $\Lambda\ge1$ satisfies
+\begin{equation}\label{eq:plain}
+              \sum_A\lambda_A e^{2H_A}
+              \le e^{2H}+64(\Lambda-1).
+\end{equation}
+The inequality is strict if $\Lambda>1$.
+\end{theorem}
+
+For two summands \eqref{eq:plain} has an absolute additive
+error, even if the input entropies are very different. In
+\cref{sec:example} we give examples with arbitrarily large
+total entropy for which the error exceeds $\Lambda-1$.
+They use single deletions with $\Lambda-1=1/n$ for any $n\ge1$.
+The example uses different input laws. We do not assert optimality
+of the error for identically distributed inputs.
+
+\begin{corollary}\label{cor:orders}
+For a sum $S_n$ of $n$ independent copies of $X$, write
+$H_n=H(S_n)$, $h_n=\frac12\log(1+1/n)$. Then
+$(e^{2H_n}-64)/n$ is strictly increasing, and
+\begin{equation}\label{eq:inc}
+          H_{n+1}-H_n>h_n(1-64e^{-2H_n}) .
+\end{equation}
+In particular $H(X)\ge\log 8+\frac12\log(1/\epsilon)$
+suffices for the relative error $\epsilon$ at every order,
+for $0<\epsilon<1$.
+\end{corollary}
+
+\begin{proof}
+Give weight $1/n$ to each single deletion from $n+1$ terms.
+This gives $e^{2H_{n+1}}>(1+1/n)e^{2H_n}-64/n$, proving
+monotonicity. When $64e^{-2H_n}\le1$, apply concavity of the
+logarithm between $1$ and $1+1/n$. Otherwise use
+$H_{n+1}\ge H_n$, which follows by conditioning.
+\end{proof}
+
+\paragraph{Context.}
+Tao \cite{Tao} proved the asymptotic gain of half a bit on doubling
+and asked about higher convolution orders.
+Liu \cite{Liu} obtained the asymptotic increment at each fixed order
+for finite supports. Wang \cite{Wang} proved explicit high-entropy
+bounds for two independent inputs. El Fartass, Gavalakis and
+Kontoyiannis \cite{EFGK} studied partial sums on $\mathbb Z^d$
+under regularity hypotheses, with a dimensional gain.
+The public summary of Mergen \cite{Mergen} reports a two-summand
+logarithmic deficit $O((1+y)e^{-2y})$ in the smaller input
+entropy $y$, and an all-order estimate with error $\eta/n$ above
+an input entropy threshold $\exp(C/\eta^2)$.
+We use none of these estimates.
+
+Our starting point is the fractional inequality for
+$(e^H-1)^2$ in \cite{First}, which gives a relative loss
+$e^{-H_n}$ in the increment problem. The variance condition in
+that paper is related to the projection method of Madiman and
+Barron \cite{MB}. We retain the condition and improve the loss
+at high entropy. For $z\ge1$ define
+\begin{equation}\label{eq:power}
+ \Phi_c(z)=(z-1)^2-\frac{(z-c)_+^2}{c}
+      =\begin{cases}
+               (z-1)^2,&z\le c,\\
+               (1-1/c)(z^2-c),&z\ge c .
+        \end{cases}
+\end{equation}
+Our proof combines two differential inequalities for the
+same quantity. The transition between the two expressions
+in \eqref{eq:power} occurs where their derivatives agree.
+
+\begin{theorem}\label{thm:general}
+Let $Y$ be a discrete variable of finite entropy $m$ in a
+torsion-free abelian group. Suppose a finite collection of
+independent pairs gives decompositions
+$Y\stackrel{\rm law}=Z_j+R_j$. Independence is required within
+each pair. The pairs may live on different probability spaces.
+Both factors in each pair have countable support, by conditioning
+on the other factor. In particular $a_j=H(Z_j)=H(Y\mid R_j)\le m$,
+and likewise $H(R_j)\le m$. Let $w_j\ge0$. Suppose that
+\begin{equation}\label{eq:var}
+ \sum_j w_j \Var\big(\E[g(Z_j+R_j)\mid Z_j]\big)
+                         \le\Var(g(Y))
+\end{equation}
+for every bounded real function $g$. Write $z_j=e^{a_j}$, $S=e^m$.
+Then, for every $c\ge63$,
+\begin{equation}\label{eq:combined}
+                \sum_j w_j\Phi_c(z_j)\le\Phi_c(S).
+\end{equation}
+If $c>63$ and $m>0$, equality holds exactly when the indices
+with $w_ja_j>0$ have total weight one and $R_j$ is constant
+at every such index.
+\end{theorem}
+
+\begin{corollary}\label{cor:correction}
+If $S>1$, put $T=\min(S,63)$, $W=\sum_j w_j$. Then
+\begin{equation}\label{eq:adaptive}
+ \sum_j w_j\left(z_j^2+\frac{(T-z_j)_+^2}{T-1}\right)
+              \le S^2+T(W-1).
+\end{equation}
+The same conclusion holds with $63$ replaced by any $c>63$,
+with strict inequality for $W>1$ if all $a_j>0$.
+\end{corollary}
+\begin{proof}
+For $S\ge c$, multiply \eqref{eq:combined} by $c/(c-1)$ and
+use
+\[
+     \frac{c}{c-1}\Phi_c(z)=z^2-c+\frac{(c-z)_+^2}{c-1}.
+\]
+For $1<S<c$, we have $\Phi_c(z)=\Phi_S(z)$ throughout
+$[1,S]$, so the same calculation applies with $S$ in place
+of $c$. The equality condition gives strictness as stated.
+\end{proof}
+
+\begin{proof}[Deduction of \cref{thm:main}]
+For each partial sum take its complement as the independent
+remainder. Conditional expectation of a test of the full sum
+given the coordinates in $A$ depends only on their sum.
+In the orthogonal product expansion of the test, a nonconstant
+term supported on $D$ survives exactly when $D\subseteq A$.
+Its total weight is at most one by choosing any $i\in D$.
+This proves \eqref{eq:var}, as in \cite[Section~1]{First}.
+Drop the nonnegative correction in \eqref{eq:adaptive} and
+use $T\le63<64$. If $H=0$ the claim follows from $H_A=0$.
+\end{proof}
+
+\paragraph{Plan.}
+We first associate a matrix to a single factor and introduce a
+parameter $s$ penalizing the part of an observation that varies
+with the signal at fixed noise. We prove a differential inequality
+for the integral of the resulting least-squares error. The finite
+matrix size will have no effect on any of the estimates.
+Only at the end do we use a common test for all decompositions.
+
+\section{A matrix of conditional moments}\label{sec:matrix}
+
+The union of the supports of all variables generates a countable
+torsion-free subgroup. It embeds additively in $\R$, by
+\cite[Section~3]{First}. Such an embedding preserves both entropy
+and \eqref{eq:var}. Fix a countably supported real variable $Z$
+of finite entropy. For $t\in\R$ and an independent standard normal
+$G$ put
+\[
+ U=e^t Z+G,\qquad
+ h_i(g)=\mathrm{He}_i(g)/\sqrt{i!},\qquad
+ g_i(U)=\E[h_i(G)\mid U].
+\]
+Here $\mathrm{He}_i$ are the probabilists' Hermite polynomials,
+so $\exp(zg-z^2/2)=\sum_{i\ge0} h_i(g)z^i/\sqrt{i!}$.
+They give an orthonormal basis for the Gaussian law.
+For an integer $d\ge1$ let
+\[
+ K_{ij}(t)=\E[g_i(U)g_j(U)]\quad(1\le i,j\le d),
+ \qquad D=\operatorname{diag}(1,\ldots,d),\qquad e=e_1 .
+\]
+Vectors use the Euclidean norm. Matrix inequalities are in the
+order of quadratic forms. Orthogonal projection gives $0\preceq
+K\preceq I$. The first entry is the squared norm of the score,
+since $g_1=-p'/p$ for the density $p$ of $U$. In particular
+\cite[Lemma~3.1]{First} gives
+\begin{equation}\label{eq:heat}
+   0<K_{11}\le1,\qquad
+   \lim_{|t|\to\infty}K_{11}(t)=1,\qquad
+   \int_\R (1-K_{11}(t))\dd t=H(Z).
+\end{equation}
+These statements do not require moments of $Z$.
+
+\begin{lemma}\label{lem:riccati}
+The matrix $K$ is continuously differentiable and
+\begin{equation}\label{eq:riccati}
+              \dot K\succeq-DK-KD+2KDK .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First assume finite support. Dots denote time derivatives and
+primes spatial derivatives. With $u$ the observation coordinate,
+\[
+ pg_i=(-1)^i p^{(i)}/\sqrt{i!},\qquad
+ \dot p=-(up)'-p'',\qquad
+ \partial_t(pg_i)=-(upg_i)'-(pg_i)''-ipg_i .
+\]
+In the derivative of $\int (pg_i)(pg_j)/p$, the transport
+terms integrate to zero. The second derivatives give
+$2\int p g_i'g_j'$ by two integrations by parts. Thus
+\begin{equation}\label{eq:deriv}
+       \dot K_{ij}=-(i+j)K_{ij}+2\E[g_i'(U)g_j'(U)] .
+\end{equation}
+The differentiations and boundary limits follow from Gaussian
+tails for the finite mixture and polynomial bounds on its
+conditional moments on compact time intervals.
+For $1\le k\le d$, Gaussian integration by parts gives
+\[
+     \E[g_i'(U) h_{k-1}(G)]
+     =\sqrt k\,\E[g_i(U)h_k(G)]=\sqrt k\,K_{ik}.
+\]
+Project the derivatives onto $h_0(G),\ldots,h_{d-1}(G)$
+and apply Bessel's inequality to obtain \eqref{eq:riccati}.
+
+For general $Z$, condition on events $E_n$ determined by $Z$
+with finite conditional support and probabilities $p_n\uparrow1$.
+Let $g_{i,n}$ be the corresponding conditional moment and
+$\E_n$ the conditioned expectation. For any fixed $i$,
+\[
+ p_n\E_n|g_{i,n}(U)-g_i(U)|
+ =\E\big|\E[\one_{E_n^c}(h_i(G)-g_i(U))\mid U]\big|
+ \le 2\sqrt{1-p_n}.
+\]
+All fixed moments of $g_{i,n}(U)$ under $\E_n$ and of $g_i(U)$
+under $\E$ are bounded uniformly in time by conditional Jensen.
+For $g_i(U)$ under $\E_n$ the bound acquires at most a factor
+$1/p_n$. Interpolation and H\"older's inequality therefore give
+uniform convergence of expectations of fixed polynomials in the
+conditional moments, since removing the conditioning on the
+limiting variables costs $o(1)$ by Cauchy--Schwarz.
+For each finite truncation substitute
+$g'_{i,n}=g_{1,n}g_{i,n}-\sqrt{i+1}\,g_{i+1,n}$ in
+\eqref{eq:deriv}. Taking expectations of the resulting
+polynomials with indices up to $d+1$ gives uniform convergence
+for both $K$ and the right side of \eqref{eq:deriv}. This proves
+continuous differentiability and the claimed inequality.
+\end{proof}
+
+\subsection{A parameter for the cost of signal dependence}
+
+For $s\ge0$ let $\rho=e^{-2s}$ and put
+\begin{equation}\label{eq:A}
+   A=A(t,s)=\rho K(I-(1-\rho)K)^{-1},\qquad
+   x=e\trp A e,\quad f=1-x,\quad Q=e\trp(A-A^2)e .
+\end{equation}
+Dependence on $d$ is suppressed. Spectral calculus gives
+$0\preceq A\preceq I$ and
+\begin{equation}\label{eq:dom}
+  0\le Q\le xf,\qquad
+  1-K_{11}\le f\le e^{2s}(1-K_{11}).
+\end{equation}
+In particular $0<x\le1$ and $x\to1$ at both ends. Write
+\[
+               a(s)=\int_\R f(t,s)\dd t,\qquad
+               B=B(s)=\int_\R Q(t,s)\dd t .
+\]
+
+\begin{lemma}\label{lem:resolvent}
+For each $d$ we have
+\begin{equation}\label{eq:change}
+ A_t\succeq -DA-AD+2ADA,\qquad
+ A_s=-2(A-A^2),\qquad a(0)=H(Z),\qquad a'(s)=2B .
+\end{equation}
+Let $\Pi_d$ denote projection onto the span of
+$h_1(G),\ldots,h_d(G)$ in $L^2(Z,G)$. For centered $F(U)$
+of finite second moment define
+\[
+        \scost_s(F)=\|F(U)\|_2^2+
+                    (e^{2s}-1)\|(I-\Pi_d)F(U)\|_2^2 .
+\]
+Identifying $v\in\R^d$ with $v(G)=\sum_{i=1}^d v_i h_i(G)$,
+we have
+\begin{equation}\label{eq:sup}
+ v\trp A v=\sup_F\left\{2\E[v(G) F(U)]-\scost_s(F)\right\}
+           =\sup_{F\ne0}\frac{\E[v(G) F(U)]^2}{\scost_s(F)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $R=(I-(1-\rho)K)^{-1}=I+(\rho^{-1}-1)A$.
+Then $A_t=\rho R\dot K R$. Inserting \eqref{eq:riccati}
+and using $\rho RK=A$ leaves the coefficient
+$2/\rho-2(\rho^{-1}-1)=2$ on $ADA$.
+Differentiation in $s$ is scalar on the spectral subspaces
+of $K$. Equations \eqref{eq:heat} and \eqref{eq:dom} give
+the assertions for $a$ by dominated differentiation.
+
+Let $T$ send $v$ to $\E[v(G)\mid U]$ in the centered space
+of square-integrable functions of $U$. Then $T^*T=K$ and the
+compression of $\Pi_d$ to this space is $TT^*$.
+The cost operator is
+$J=e^{2s}I-(e^{2s}-1)TT^*\succeq I$.
+Completing the square in the first supremum gives
+$v\trp T^*J^{-1}Tv=v\trp A v$ since $JT=T(e^{2s}I-(e^{2s}-1)K)$.
+Optimizing over scalar multiples of each test gives the second
+supremum.
+\end{proof}
+
+\subsection{Averaging over all Gaussian splittings}
+
+Hereafter fix $s$ and write $x(t)=x(t,s)$. Set
+\begin{equation}\label{eq:smooth}
+             y(t)=\int_0^\infty 2e^{-2u}x(t+u)\dd u .
+\end{equation}
+Then $0<y\le1$, $y'=2(y-x)$ and $y\to1$ at both ends.
+
+\begin{lemma}\label{lem:lowering}
+For all $t,s$ and every matrix size,
+\begin{equation}\label{eq:lowering}
+                         A(t,s)\preceq y(t)(D+I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $0<q<1$ and write $u=-\tfrac12\log q$.
+Take independent standard normal variables $G',B_0$ independent
+of $Z$ and set $G=\sqrt q\,G'+\sqrt{1-q}\,B_0$.
+For every square-integrable $H=H(Z,G)$ define
+\[
+    D_\ell H=\E[H h_\ell(B_0)\mid Z,G']-\E[H h_\ell(B_0)],
+                         \qquad 0\le\ell<d .
+\]
+Bessel's inequality at fixed $(Z,G')$, followed by centering,
+gives $\sum_\ell\|D_\ell H\|_2^2\le\|H\|_2^2$.
+When $H=F(U)$, write $F_\ell(U')=D_\ell H$, where
+$U'=e^{t+u}Z+G'$. This is possible since
+$U=\sqrt q\, U'+\sqrt{1-q}\,B_0$.
+The same family of transformations sends $h_i(G)$ to zero if
+$i\le\ell$ and otherwise to
+\[
+       \binom{i}{\ell}^{1/2} q^{(i-\ell)/2}
+                      (1-q)^{\ell/2}h_{i-\ell}(G').
+\]
+This follows by multiplying Gaussian generating functions.
+The term with $i=\ell$ is removed by centering. Thus the
+transformed old polynomial projections are admissible competitors
+for the new ones. Applying Bessel to the original residual gives
+\[
+      \sum_{\ell=0}^{d-1}\scost_s^{\,t+u}(F_\ell)
+                         \le\scost_s^{\,t}(F),
+\]
+where the superscripts indicate the observation time.
+
+Put $b_i=\E[h_i(G)F(U)]$. Projecting $G'h_\ell(B_0)$ onto
+functions of $G$ and using the same expansion gives
+\[
+   \E[G' F_\ell(U')]
+       =\sqrt{\ell+1}\sqrt q\,(1-q)^{\ell/2} b_{\ell+1}.
+\]
+The variable $Z$ is independent of the Gaussian pair.
+Apply \eqref{eq:sup} at time $t+u$ to each test with $v=e$
+and sum to obtain
+\[
+             \sum_{i=1}^d i q(1-q)^{i-1} b_i^2
+                   \le x(t+u)\scost_s^{\,t}(F).
+\]
+Integrating in $q$ from zero to one gives
+$\sum_i b_i^2/(i+1)\le y(t)\scost_s^{\,t}(F)$.
+Weighted Cauchy--Schwarz bounds
+$(\sum_i v_i b_i)^2$ by $\sum_i(i+1)v_i^2$ times this
+left side. Apply \eqref{eq:sup} again.
+\end{proof}
+
+\section{A terminal value problem}\label{sec:ode}
+
+The next estimate is uniform over the size of the matrix and
+the choice of $s$. Everything in this section takes place at a
+fixed $s$. We write $a=a(s)$ and regard primes on $A,x,y$
+as time derivatives.
+
+\begin{proposition}\label{prop:main}
+We have $2B\ge1-63e^{-2a}$.
+\end{proposition}
+
+\subsection{A differential inequality for the first coordinate}
+
+The first entry of \eqref{eq:change} gives
+\begin{equation}\label{eq:xder}
+    x'/2\ge -x+(Ae)\trp D(Ae)
+             \ge xf-2Q\ge -Q .
+\end{equation}
+Indeed $(Ae)\trp D(Ae)\ge2\|Ae\|^2-x^2$.
+Since $x$ has equal limits at the two ends and $Q$ is integrable,
+\begin{equation}\label{eq:tv}
+                   \int_\R |x'|\le4B .
+\end{equation}
+
+Let $L=D+I-2A$. Its first diagonal entry is $2f$. Our estimate
+will depend on how far its smallest eigenvalue can fall below
+that entry. We have
+\begin{equation}\label{eq:gap}
+   L\succeq 2(f-\delta)I,\qquad
+        \delta=\min\{2y-x,\,2f/3\}.
+\end{equation}
+In fact \cref{lem:lowering} gives
+$L\succeq 2(1-2y)I$ when $y\le1/2$, and for $y>1/2$ the
+same bound follows from $L\succeq0$.
+Also $L\succeq(2f/3)I$. For a unit vector $w$, decompose
+$e$ along $w$ and its orthogonal complement and apply
+$(I-A)^{1/2}$. This gives
+\[
+ \sqrt f\le\sqrt{w\trp(I-A)w}+\sqrt{1-|\ip{w}{e}|^2}
+              \le \sqrt{\tfrac32\, w\trp Lw}.
+\]
+We used $D-I\succeq I-ee\trp$ in the second step.
+This proves \eqref{eq:gap}. In particular $0\le\delta\le2f/3$.
+
+\subsection{Integrating backwards}
+
+On an arbitrary interval $[l,r]$ solve the linear equation
+\begin{equation}\label{eq:z}
+ z'=Lz,\qquad z(r)=-e,\qquad X=(e+z)\trp A(e+z).
+\end{equation}
+The coefficients are continuous. Differentiating the squared
+norm of $z$ and using \eqref{eq:gap} gives
+\begin{equation}\label{eq:znorm}
+           \|z(l)\|\le\exp\left(-2\int_l^r(f-\delta)\right).
+\end{equation}
+With $p=A(e+z)$, the key inequality is
+\begin{equation}\label{eq:terminal}
+          Q+X'/2\ \ge\ z\trp(A-A^2)z+p\trp(D-I)p\ \ge0 .
+\end{equation}
+To check it, insert the bound on $A_t$ in \eqref{eq:change}
+and use $De=e$. The resulting lower bound on the left side is
+\[
+    x-\|Ae\|^2+\ip{-e+(I-2A)z}{p}+p\trp Dp .
+\]
+Here $\ip{z-e}{p}=z\trp A z-x$ and
+$\|Ae\|^2+2\ip{Az}{p}=\|p\|^2+\|Az\|^2$.
+This gives the middle expression in \eqref{eq:terminal}.
+
+Since $X(r)=0$, integration yields
+$2B\ge X(l)\ge x(l)-2\|z(l)\|$. Send $l$ to $-\infty$
+and $r$ to $+\infty$ in \eqref{eq:znorm}. We obtain
+\begin{equation}\label{eq:back}
+       \Delta:=1-2B\le2\exp\left(-2a+2\int_\R\delta\right).
+\end{equation}
+The exponent $2a$ comes from the first entry of $L$.
+It remains to bound the integral of $\delta$ by an absolute
+constant when $\Delta>0$.
+
+\begin{remark}[A local proof of \eqref{eq:back}]\label{rem:affine}
+One can use only affine paths. Put $R'=f-\delta$ and
+$w(t)=\exp(2R(r)+2R(l)-4R(t))$. Minimize
+\[
+ (e+z)\trp A(t)(e+z)+w(t)\|z\|^2+
+                    2\int_l^t Q+\epsilon(t-l)
+\]
+over $[l,r]\times\R^d$ for $\epsilon>0$. A minimum exists since
+$w$ has a positive minimum on this interval. At any $(t,z)$ with
+$t>l$ move along the line of velocity $(1,L(t)z)$.
+By \eqref{eq:terminal} and \eqref{eq:gap} the derivative is
+at least $\epsilon$, so the minimum occurs at $l$.
+There its value is at least $x(l)-1/w(l)$ by completing
+the square, using $\|A(l)e\|\le1$. Comparing with $(r,-e)$
+and sending $\epsilon$ to zero gives the same estimate since
+$w(r)=1/w(l)$. This argument also explains why no control
+of the norm of $D$ enters \eqref{eq:back}.
+\end{remark}
+
+\subsection{The cost of averaging}
+
+Put $\phi(v)=\min\{v,2(1-v)/3\}$ for $0\le v\le1$.
+We claim that
+\begin{equation}\label{eq:med}
+ \int_\R\delta\le\int_\R \phi(y)
+        \le \int_\R \phi(x)+\tfrac56(\log 2)(1-\Delta).
+\end{equation}
+To see the first inequality, take in \eqref{eq:gap} the branch
+selected by $\phi(y)$. Then
+\[
+ \delta\le\phi(y)+\alpha(y)y'/2,\qquad
+ \alpha(v)=
+ \begin{cases}1&v\le 2/5,\\2/3&v>2/5.\end{cases}
+\]
+The last summand integrates to zero. Indeed $y'=2(y-x)$ is
+integrable by \eqref{eq:smooth} and integrability of $1-x$,
+and $y$ has equal limits at the two ends.
+Apply the chain rule to a piecewise linear primitive of
+$\alpha$. At the corner, $y'=0$ almost everywhere on its
+level set.
+
+For the second inequality, $\phi(v)-v/6$ is $5/6$-Lipschitz.
+Take $c=(\log2)/2$, the median of an exponential variable of
+rate two. Both $1-y$ and $1-x$ are integrable with the same integral
+by \eqref{eq:smooth} and Tonelli. Thus $y(t)-x(t+c)$ has
+integral zero and
+\begin{align*}
+ \int_\R \phi(y)-\int_\R\phi(x)
+ &\le \tfrac56 \int_\R |y(t)-x(t+c)|\dd t\\
+ &\le \tfrac56 \int_\R|x'|\int_0^\infty 2e^{-2u}|u-c|\dd u
+ \le \tfrac56(\log2)(1-\Delta).
+\end{align*}
+We used the fundamental theorem of calculus for translations,
+\eqref{eq:tv} and the fact that the mean absolute deviation
+about this median is $c$.
+
+\subsection{An explicit constant}
+
+Let $b=\min_\R x$. This minimum is positive and is attained
+since $x$ is continuous, at most one and tends to one at both
+ends. For every nonnegative continuous $g$ on $[b,1]$ we have
+\begin{equation}\label{eq:occupation}
+ \int_\R g(x)xf
+ \le 2\int_\R g(x)Q
+ \le \int_b^1 g(v)\dd v+(b-\Delta)\max_{[b,1]}g .
+\end{equation}
+For the first step use \eqref{eq:xder} and integrate a primitive
+of $g$. For the second, the image of $2Q(t)\dd t$ under $x$
+dominates Lebesgue measure on $[b,1]$. Indeed, integrate
+$2Q\ge -x'$ against any such test up to a point where $x=b$.
+The remaining mass is $2B-(1-b)=b-\Delta$.
+
+\begin{proof}[Proof of \cref{prop:main}]
+Suppose $\Delta e^{2a}\ge63$. In particular $\Delta>0$.
+Using $g(v)=1/v$ in \eqref{eq:occupation} gives
+\[
+            a\le-\log b+1-\Delta/b,\qquad
+            b\le e^{1-a}\le e/\sqrt{63}<2/5 .
+\]
+Now take $g(v)=\phi(v)/(v(1-v))$, extended at the endpoints.
+Its maximum is $5/3$ and $g\ge1$ on $[0,b]$.
+Thus
+\begin{equation}\label{eq:pent}
+ \int_\R \phi(x)\le
+       \log(5/3)+\tfrac23\log(5/2)+\tfrac23 b-\tfrac53\Delta .
+\end{equation}
+Combine \eqref{eq:back}, \eqref{eq:med} and \eqref{eq:pent}.
+Using $v=e^{-a}$, $b\le e v$ and $\Delta\ge63v^2$ gives
+\[
+ \Delta e^{2a}
+ \le \tfrac{50}9\sqrt[3]{1250}\ \exp(4v-192v^2)
+ <60\exp(1/48)\le60\cdot48/47<63 .
+\]
+This is a contradiction.
+\end{proof}
+
+\subsection{Combining the estimates before integration}
+
+There is a second use of the reciprocal test. When $\Delta>0$,
+\[
+        a\le-\log b+1-\Delta/b\le-\log\Delta ,
+\]
+by $\log v\le v-1$ at $v=\Delta/b$. Thus $\Delta\le e^{-a}$
+in all cases. Returning to the parameter $s$, \eqref{eq:change}
+and \cref{prop:main} give, for the same finite matrix,
+\begin{equation}\label{eq:rates}
+      a'(s)\ge\max\{1-e^{-a(s)},1-63e^{-2a(s)}\}.
+\end{equation}
+Let $z=e^{a(s)}$. Below $c$ the first rate gives
+$z'\ge z-1$, and above $c\ge63$ the second gives
+$zz'\ge z^2-c$. Consequently
+$\frac{\dd}{\dd s}\Phi_c(z)\ge2\Phi_c(z)$, including at
+$z=c$ by continuous differentiability. Integrating yields
+\begin{equation}\label{eq:63}
+      \Phi_c(e^{a(s)})\ge e^{2s}\Phi_c(e^{H(Z)}).
+\end{equation}
+In particular an initial value below the threshold and an
+endpoint above it can use both rates in a single comparison.
+
+\section{Comparing the factors}\label{sec:compare}
+
+\subsection{Removing the matrix cutoff}
+
+For fixed $Z,s$, let $a_\infty(s)$ be the limit of $a(s)$
+as the matrix size tends to infinity. By \eqref{eq:sup},
+\begin{equation}\label{eq:infty}
+ a_\infty(s)=\int_\R\inf_F
+ \left\{\|G-F(U)\|_2^2+
+   (e^{2s}-1)\|F(U)-\E[F(U)\mid G]\|_2^2\right\}\dd t ,
+\end{equation}
+where $F(U)$ ranges over centered square-integrable tests at
+each time. Indeed $f$ at finite size is this infimum with
+$\Pi_d F(U)$ in place of the conditional expectation.
+For every fixed test the cost decreases to the displayed cost
+by completeness of the Hermite polynomials and centering.
+Infima in the matrix size and in the test commute.
+The integrands are measurable as decreasing limits of continuous
+functions, with an integrable majorant in \eqref{eq:dom}.
+Thus the limit exists and \eqref{eq:63} holds with $a_\infty(s)$.
+
+\subsection{One family of tests}
+
+Write $C=\E[G\mid e^tY+G]$, where the normal $G$ is independent
+of all inputs. Put
+\[
+      M=\E C^2,\qquad P_0=\|\E[C\mid G]\|_2^2,\qquad
+      D_0=P_0-M^2 .
+\]
+All these depend only on time and the law of $Y$.
+Since $\ip C G=M$, we have $M^2\le P_0\le M$.
+For each decomposition realize $Y=Z_j+R_j$, put
+$U_j=e^tZ_j+G$, and take
+\[
+   F_j(U_j)=\E[C\mid Z_j,G],\qquad
+   Q_j=\|F_j(U_j)-\E[C\mid G]\|_2^2 .
+\]
+Indeed $F_j$ is a function of $U_j$ by independence of $R_j$
+from $(Z_j,G)$. It is centered. Apply \eqref{eq:var} to the
+test defining $C$ at each fixed noise value and integrate:
+\begin{equation}\label{eq:budget}
+                         \sum_j w_j Q_j\le M-P_0 .
+\end{equation}
+Here \eqref{eq:var} extends to square-integrable tests by
+truncation. The test is square-integrable for almost every
+noise value by Fubini. All quantities are measurable in time,
+for instance by the Gaussian mixture formula and integration
+over the inputs.
+
+Omit zero weights. For arbitrary $s_j\ge0$ define
+\[
+     T_j=1-2M+P_0+e^{2s_j}Q_j,\qquad
+     I_j=\int_\R T_j(t)\dd t .
+\]
+This is the cost in \eqref{eq:infty} evaluated at $F_j$, since
+$\E[GF_j(U_j)]=M$. It is nonnegative and integrable by
+\eqref{eq:heat}, $P_0\le M$ and $w_jQ_j\le M(1-M)$.
+Consequently
+\begin{equation}\label{eq:shift63}
+                \Phi_c(e^{I_j})\ge e^{2s_j}\Phi_c(z_j).
+\end{equation}
+For any choice with $\sum_j w_j e^{-2s_j}=1$, the same costs
+satisfy
+\begin{equation}\label{eq:merge}
+           \sum_j w_j e^{-2s_j}I_j\le m .
+\end{equation}
+Indeed by \eqref{eq:budget} the weighted sum of $T_j$ is at
+most $1-M$ pointwise.
+
+\subsection{Normalization and equality}
+
+\begin{proof}[Proof of \cref{thm:general}]
+Suppose $L=\sum_j w_j\Phi_c(z_j)>\Phi_c(S)$.
+Retain only the indices with $w_j\Phi_c(z_j)>0$, which
+preserves the variance condition. Take
+$e^{-2s_j}=\Phi_c(z_j)/L<1$.
+By \eqref{eq:shift63}, $\Phi_c(e^{I_j})\ge L>\Phi_c(S)$.
+Thus $I_j>m$ for every retained index, contradicting
+\eqref{eq:merge}.
+
+For $c>63$ and $1<S\le63$, all terms in \eqref{eq:combined}
+are on the first branch and equality is characterized by
+\cite[Theorem~1.3]{First}. For $S>63$ consider
+$\Phi_c(z)/\Phi_{63}(z)$ on $(1,\infty)$. The ratio is one up
+to $63$ and strictly increasing thereafter. On $(63,c)$ this
+follows by differentiating $(z-1)^2/(z^2-63)$, and on
+$(c,\infty)$ by differentiating $(z^2-c)/(z^2-63)$.
+Therefore equality at $c$ in \eqref{eq:combined} requires
+$z_j=S$ whenever $w_ja_j>0$, by the inequality at $63$.
+Those weights must then sum to one.
+The condition $a_j=m$ means precisely that $R_j$ is constant.
+Indeed equality implies that the sum is independent of $R_j$,
+which for two distinct values of $R_j$ would force the law
+of $Z_j$ to be invariant under a nonzero translation of
+infinite order. The converse follows by substitution.
+\end{proof}
+
+\begin{remark}
+This comparison also gives \eqref{eq:combined} with $\Phi_c$
+replaced by either $(z^2-64)_+$ or
+$\max\{(z-1)^2,z^2-64\}$. Divide by $\Phi_{64}(z)$ for $z>1$.
+The first ratio is zero up to $8$, then increases up to $64$
+and is constant afterwards. The ratio for $(z-1)^2$ is one
+up to $64$ and then increases. Both numerators vanish at $1$.
+Thus either replacement follows by multiplying the inequality
+at $64$ by the corresponding ratio at $S>1$.
+\end{remark}
+
+\section{The order of the deficit}\label{sec:example}
+
+For each integer $n\ge1$ take the packing by single deletions
+from $n+1$ independent inputs, each deletion receiving weight $1/n$.
+Write
+\[
+          \mathcal D=\sum_A\lambda_A e^{2H_A}-e^{2H}.
+\]
+We give examples with $n\mathcal D>1$ uniformly in $n$ at
+arbitrarily large $H$. In particular the normalized error
+$(\Lambda-1)e^{-2H}$ in the general result cannot be replaced
+by a term of smaller order.
+
+The first input is an integer-valued discrete Gaussian $D_\sigma$
+with masses proportional to $\exp(-k^2/(2\sigma^2))$.
+Set $\epsilon=e^{-10}$ and take for the other inputs independent
+$V_i$ with
+\[
+  \Prob(V_i=1)=\Prob(V_i=-1)=\epsilon/(2n),\qquad
+  \Prob(V_i=0)=1-\epsilon/n .
+\]
+Write $T=\sum_{i=1}^n V_i$ and $Y=D_\sigma+T$.
+For any independent integer perturbation $V$ of finite second
+moment, nonnegativity of relative entropy with reference law
+$D_\sigma$ gives
+\[
+           H(D_\sigma+V)-H(D_\sigma)\le\E[V^2]/(2\sigma^2),
+\]
+by symmetry of $D_\sigma$. For each $i$, data processing gives
+\[
+ H(Y)-H(Y-V_i)
+     =I(V_i;Y)
+     \le I(V_i;D_\sigma+V_i)
+     \le \frac{\epsilon}{2n\sigma^2}.
+\]
+It follows from $1-e^{-v}\le v$ for $v\ge0$ that
+\[
+        n\mathcal D\ge e^{2H(T)}
+                    -\epsilon e^{2H(Y)}/\sigma^2 .
+\]
+The same relative entropy comparison with $V=T$ gives
+$0\le H(Y)-H(D_\sigma)\le\epsilon/(2\sigma^2)$.
+By Riemann sums the normalizing constant of $D_\sigma$ divided
+by $\sigma$ tends to $\sqrt{2\pi}$ and
+$\E[D_\sigma^2]/\sigma^2\to1$.
+Thus $e^{2H(Y)}/\sigma^2\to2\pi e$ uniformly in $n$.
+
+The event of exactly one nonzero $V_i$ has probability at least
+$\epsilon(1-\epsilon)$ and forces $T\ne0$.
+Also $\Prob(T\ne0)\le\epsilon$. Using the entropy of this last
+indicator gives $H(T)\ge\epsilon(1-\epsilon)\log(1/\epsilon)$.
+We conclude that
+\[
+ \liminf_{\sigma\to\infty}\inf_{n\ge1} n\mathcal D
+ \ \ge\ 1+\epsilon\big(20(1-\epsilon)-2\pi e\big)>1 .
+\]
+The growth rate of the best uniform deficit for equal input
+laws remains a separate question.
+
+\begin{thebibliography}{99}
+
+\bibitem{First}
+AxelHu, with Codex,
+\emph{Entropy increments and fractional entropy powers of discrete sums},
+\href{https://github.com/AxelHu/math-research/tree/3358944e444a8806c064f63a9dfb441973bc4c66/papers/entropy-increments}{Math Research, paper 341},
+December 2026.
+
+\bibitem{EFGK}
+N. El Fartass, L. Gavalakis and I. Kontoyiannis,
+\emph{Quantitative stability for Tao's entropy power inequality in
+$\mathbb Z^d$}, \arX{2612.09028}.
+
+\bibitem{Liu}
+Z. Liu,
+\emph{Shannon's problem on the monotonicity of entropy and a conjecture
+of Tao}, \arX{2609.00399}.
+
+\bibitem{MB}
+M. Madiman and A. Barron,
+\emph{Generalized entropy power inequalities and monotonicity
+properties of information}, \arX{cs/0605047}.
+
+\bibitem{Mergen}
+G. Mergen,
+\emph{Quantitative discrete entropy power inequalities across
+subgroups and convolution orders},
+\href{https://www.gokhanmergen.com/agentic-information-theory/papers/discrete-epi-subgroups-orders.html}{Agentic Information Theory, public preprint summary},
+December 2026.
+
+\bibitem{Tao}
+T. Tao,
+\emph{Sumset and inverse sumset theorems for Shannon entropy},
+\arX{0906.4387}.
+
+\bibitem{Wang}
+H. Wang,
+\emph{Sharp high-entropy bounds for sums of independent discrete
+random variables}, \arX{2609.21459}.
+
+\end{thebibliography}
+\end{document}
