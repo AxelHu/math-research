@@ -6,3 +6,4 @@ import CutOverlaps.PastResult
 import CutOverlaps.DynamicApproximation
 import CutOverlaps.QuotientFinal
 import CutOverlaps.LineReduction
+import CutOverlaps.LinePeriodic

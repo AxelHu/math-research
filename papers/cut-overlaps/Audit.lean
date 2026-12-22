@@ -2,7 +2,7 @@ import CutOverlaps
 import Lean.Util.CollectAxioms
 
 /-! Independent check of the entire library, including generated
-declarations and proof dependencies imported from Mathlib and MobiusOverlaps. -/
+declarations and proof dependencies imported from Mathlib and the project libraries. -/
 
 open Lean
 
@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 1181 do throwError "unexpected module count {m}"
+  unless m == 1187 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -261,3 +261,10 @@ run_cmd do
 #print axioms CutOverlaps.Line.Frame.location
 #print axioms CutOverlaps.Line.Frame.angle_price
 #print axioms CutOverlaps.Line.Chart.no_angles
+#print axioms CutOverlaps.Line.Interval.linearizer
+#print axioms CutOverlaps.Line.Linearizer.affine_tail
+#print axioms CutOverlaps.Line.Tests.straighten
+#print axioms CutOverlaps.Line.periodic_iff
+#print axioms CutOverlaps.Line.Chart.analytic_replacement
+#print axioms CutOverlaps.Line.Tests.formula
+#print axioms CutOverlaps.Line.Tests.no_angles

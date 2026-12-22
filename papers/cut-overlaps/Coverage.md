@@ -6,7 +6,7 @@ This guide follows the two theorems in §1. It describes the proof library assem
 
 | Paper result | Verified conclusion | What the caller still supplies |
 | --- | --- | --- |
-| Theorem 1.1, real interval in a common similarity coordinate | Capped dimension from the interval, chart and source hypotheses. Includes literal signed similarities and independent letters. | The chart with its bi-Lipschitz bounds and conjugacy in the nonlinear case. See [the standalone check](Line.lean). |
+| Theorem 1.1, real interval in a common similarity coordinate | Capped dimension from the interval, chart and source hypotheses. Includes literal signed similarities and independent letters. | Either a chart with its two bounds and conjugacy or the periodic tests below. See [the standalone check](Line.lean). |
 | Theorem 1.1, general analytic maps | Exact dimension $s/\chi$ for the realized systems. The capped formula follows from the angular and return hypotheses below. | In a strict dimension deficit, a finite angular experiment and, for general maps, a conditional section estimate. For the plane, first obtain the appropriate contracting model and coordinate. |
 | Theorem 1.2, similarities | $R=D\chi$ in the strict case by combining `proper_result` or `image_result` with `Similarity.equality`. | Exact dimensionality of the full image, and when $D\ge1$ the indicated exact quotient dimensions and strict inequalities. The reduction from the minimum formula to this case is on paper. |
 
@@ -16,10 +16,11 @@ Here $s$ is projection entropy, $D$ is the dimension of the coded measure, and $
 
 The common input is [`MobiusOverlaps.Cuts.Process`](../../formal/MobiusOverlaps/Splice.lean) on a finite nonempty alphabet with measurable singletons. It contains a stationary two-sided probability law $p$ and **the independent cut law is absolutely continuous with respect to $p$**, $p^-\otimes p^+\ll p$. The separate hypothesis [`p.Positive`](../../formal/MobiusOverlaps/Positivity.lean) means positive mass for each letter. No bound on a Radon–Nikodym derivative or finiteness of past–future information is imposed.
 
-Two other project libraries are direct dependencies alongside Mathlib.
+Three other project libraries are direct dependencies alongside Mathlib.
 
 * [MobiusOverlaps, #262](../../formal/MobiusOverlaps.lean) is imported at the root. Its cut, information and probability lemmas supply much of §§2–3. Only the probabilistic results are needed here. No dimension formula from #262 is assumed.
 * [Rows.lean](../../formal/CutOverlaps/Rows.lean) imports [`DependentOverlaps.Reveal.Cylinders`, #249](../../formal/DependentOverlaps/Reveal/Cylinders.lean). The proof of `Sections.row` uses its finite fibres with the complementary coordinates fixed. This import involves no quasi-Bernoulli assumption on the source.
+* [AnalyticOverlaps, #223](../../formal/AnalyticOverlaps/FieldSystemTubes.lean) supplies the linearizing coordinate for the new periodic criterion. Its information estimates are not needed for this application.
 
 The paper also draws on #249 for geometric and information arguments. Its citations of #252 for the multiplier classification and #254 for holomorphic comparisons are paper references. `CutOverlaps` does not import the Lean libraries for those two papers.
 
@@ -56,12 +57,29 @@ For every positive source, [`Intrinsic`](../../formal/CutOverlaps/PositiveDimens
 [LineObstruction](../../formal/CutOverlaps/LineObstruction.lean) explains the separate branch. For literal affine maps of either sign, even with unequal ratios, a word derivative depends only on letter counts. At length $m$ its reading costs at most $|\Lambda|\log_2(m+1)$ bits under any word law and with any conditioning label. Consequently `Line.no_angles` excludes the finite angular experiment for **every** such family.
 
 The obstruction extends to **every** common bi-Lipschitz chart, even where one cannot differentiate the chart. Write $a(P)$ for the absolute slope in this chart and $b(P,x)=\log |P'(x)|-\log a(P)$. [LineMultipliers](../../formal/CutOverlaps/LineMultipliers.lean) proves $b(P,z)=0$ at every fixed point $z$ by repeating the word. [LineRigidity](../../formal/CutOverlaps/LineRigidity.lean) proves the uniform bound
-$
+$$
  |b(P,x)-b(Q,x)|\le C|P(x)-Q(x)|
-$
-at any one coded input, even for products of different lengths. [LineAngleBound](../../formal/CutOverlaps/LineAngleBound.lean) obtains the letter-count entropy bound plus a constant for each level-$L$ derivative reading given a label that locates the outputs to within $2^{-L}$. This yields `Line.Chart.no_angles`. No converse about existence of an analytic change of variable is needed by this proof.
+$$
+at any one coded input, even for products of different lengths. [LineAngleBound](../../formal/CutOverlaps/LineAngleBound.lean) obtains the letter-count entropy bound plus a constant for each level-$L$ derivative reading given a label that, at every coded input, locates the outputs to within $2^{-L}$. This yields `Line.Chart.no_angles`. No converse about existence of an analytic change of variable is needed by this proof.
 
 [LineStatement](../../formal/CutOverlaps/LineStatement.lean) defines `Line.Target` for general analytic maps without a common fixed point. This definition states the goal. Its general proof remains open in Lean. [LineReduction](../../formal/CutOverlaps/LineReduction.lean) proves that failure would require absence of a common chart, $0<s/\chi<1$ and $s<R$. For any chosen realization with enclosure it further requires either failure of `FiniteAngles`, or failure of `Closing` together with crowding and absence of the polynomial graph condition below. `Line.reduction` isolates the inputs still to be supplied. The implication `Line.independent_of_target` uses the general target as a hypothesis.
+
+### An intrinsic periodic test for a common chart
+
+Choose any letter $i$, put $g=f_i$ and let $c$ be its fixed point. Choose a letter $j$ moving $c$. For each letter $k$ use $P_k=f_k$ if $f_k(c)\ne c$, and $P_k=f_j\circ f_k$ otherwise. Every $P_k$ moves $c$. Let $x_{n,k}$ be the fixed point of $g^n P_k$.
+
+For each $k$, ask if the numbers
+
+$$
+  \frac{|(g^n P_k)'(x_{n,k})|}{|g'(c)|^n}
+$$
+
+return to one value for an unbounded set of exponents $n$. The value and unbounded set of exponents may depend on $k$. This is a finite collection of families, each involving infinitely many lengths. Convergence alone would not suffice.
+
+* [LinePeriodic](../../formal/CutOverlaps/LinePeriodic.lean) proves `Line.periodic_iff`. These tests are equivalent to existence of a common bi-Lipschitz coordinate as above. `Line.Chart.analytic_replacement` gives an analytic choice with nonvanishing derivative on the interval when there is no common fixed point.
+* [LinePeriodNecessity](../../formal/CutOverlaps/LinePeriodNecessity.lean) gives necessity by the fixed-point identity. For sufficiency [LineLinearizer](../../formal/CutOverlaps/LineLinearizer.lean) obtains the real coordinate for $g$ from the original real analytic hypotheses, using the complex extension in this library and the Koenigs map of #223. The fixed point may be an endpoint, and $g$ may reverse orientation.
+* [LinePeriodTest](../../formal/CutOverlaps/LinePeriodTest.lean) locates the accumulating fixed points and converts their multipliers to derivative data. [LineAffineTail](../../formal/CutOverlaps/LineAffineTail.lean) takes a constant sign on a subsequence, uses the analytic identity theorem, and integrates the resulting identity. [LinePeriodChart](../../formal/CutOverlaps/LinePeriodChart.lean) cancels the extra letter $j$ and recovers the strict slope bounds.
+* `IntervalCheck.periodic` in [Line.lean](Line.lean) proves the same full dimension formula directly from these periodic tests, the interval and source conditions. `Line.Tests.no_angles` gives the corresponding obstruction.
 
 ### §§4–6. The capped formula and the two geometric inputs
 
@@ -124,4 +142,4 @@ The Lean argument uses projected mass estimates and short words. It reaches the 
 
 The renewal and copying example with infinite past–future information and strict entropy loss at exact relations is on paper.
 
-[Statement.lean](Statement.lean) displays signatures and definitions. [Audit.lean](Audit.lean) traverses all 1,181 `CutOverlaps` modules including the root and follows the axiom dependencies of their declarations. The recorded Lean 4.29.0 audit covers 11,108 declaration entries including 7,525 theorem entries, counted by module. Five generated names occur twice. The corresponding counts of distinct names are 11,103 and 7,520. The only axioms encountered were `propext`, `Classical.choice` and `Quot.sound`. The geometric inputs and dimension hypotheses above occur as explicit arguments. An axiom audit does not discharge them.
+[Statement.lean](Statement.lean) displays signatures and definitions. [Audit.lean](Audit.lean) traverses all 1,187 `CutOverlaps` modules including the root and follows the axiom dependencies of their declarations. The recorded Lean 4.29.0 audit covers 11,154 declaration entries including 7,554 theorem entries, counted by module. Five generated names occur twice. The corresponding counts of distinct names are 11,149 and 7,549. The only axioms encountered were `propext`, `Classical.choice` and `Quot.sound`. The geometric inputs and dimension hypotheses above occur as explicit arguments. An axiom audit does not discharge them.
