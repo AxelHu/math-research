@@ -1,7 +1,7 @@
 <!-- 270 geometry -->
 # Exact overlaps with infinite past–future information
 
-AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Audit](Audit.lean)
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Attractors](Attractors.lean) · [Audit](Audit.lean)
 
 ## The cut assumption
 
@@ -14,6 +14,10 @@ For the first $n$ symbols let $P_n$ be the exact composition of their maps, oute
 * Section 8 gives a nonlinear example with infinite information between the past and the coded future and a strictly positive entropy loss at exact relations.
 
 The main estimates use a single exceptional set for many resampling lengths and control both ends of a word when summing over refinements. The event tested by Lemma 3.1 is a subset of the specified finite word space. Conditioning on additional symbols outside that space is a different experiment.
+
+## Attractors without a prescribed law
+
+[Attractors.lean](Attractors.lean) checks the original hypotheses of the interval and plane set theorems in [246](../distinct-pressure/) and [256](../holomorphic-pressure/). Equal maps are counted once at each length. In the planar homothety case the proof covers all stationary ergodic laws in the variational formula, including those on proper subalphabets. The [seven-map example](../../formal/CutOverlaps/SevenExample.lean) shows that even a free semigroup can have a pressure zero strictly above the dimension. See the [proof guide](Coverage.md) for the block argument and the exact scopes.
 
 ## Verification
 
@@ -33,8 +37,9 @@ lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Statement.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Line.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Domain.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Similarity.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Attractors.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean
-lake env leanchecker -v CutOverlaps
+LEAN_NUM_THREADS=1 lake env leanchecker -v CutOverlaps
 lake env leanchecker -v --fresh CutOverlaps
 ~~~
 

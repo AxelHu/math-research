@@ -3,6 +3,8 @@
 
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/DistinctPressure.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
+**Full set formula in Lean.** The later [AttractorCheck.interval](../cut-overlaps/Attractors.lean) proves the interval pressure formula starting from the maps. See the [main proof](../../formal/CutOverlaps/HistoryRealAttractor.lean) and the [guide](../cut-overlaps/Coverage.md). The scope described below refers to the earlier library of this preprint.
+
 Let finitely many real analytic contractions of an interval have nonvanishing derivatives and no common fixed point. At each length, sum the powers of the derivative norms of the distinct product maps, counting each map once. The zero of the resulting pressure, capped at one, gives the Hausdorff, packing and box dimensions of the attractor. Exact relations and arbitrarily close distinct products are both allowed.
 
 The paper builds on the comparison maps and measure theorem of [Exact overlaps for real analytic contractions on the line](../analytic-overlaps/). For the affine branch it uses [Guarded words and low-order dimensions of self-similar measures](https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/guarded-words/).

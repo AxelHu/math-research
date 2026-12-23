@@ -3,6 +3,8 @@
 
 AxelHu, with Codex · Preprint 256 · [Paper](paper.pdf) · [TeX](paper.tex)
 
+**Full set formula in Lean.** The later [AttractorCheck.plane](../cut-overlaps/Attractors.lean) proves all three cases of the planar formula under the no-common-point assumption starting from the maps. See the [main proof](../../formal/CutOverlaps/HistoryVarFinal.lean) and the [guide](../cut-overlaps/Coverage.md). The scope described below refers to the earlier library of this preprint.
+
 Take finitely many holomorphic injections with relatively compact
 images in the same plane domain. At length n keep one copy of each
 distinct composition X. Let s be the zero of the pressure obtained

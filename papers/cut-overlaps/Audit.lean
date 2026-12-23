@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 1547 do throwError "unexpected module count {m}"
+  unless m == 2852 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -296,3 +296,20 @@ run_cmd do
 #print axioms CutOverlaps.Dictionary.MetricCode.Report.under_span
 #print axioms CutOverlaps.Dictionary.MetricCode.dimension_two
 #print axioms CutOverlaps.Dictionary.MetricCode.virtually_abelian
+#print axioms CutOverlaps.History.Sets.IntervalCase.interval
+#print axioms CutOverlaps.GateGrowth.nonprojective
+#print axioms CutOverlaps.History.Posterior.short
+#print axioms CutOverlaps.History.Posterior.Analytic.layers
+#print axioms CutOverlaps.Places.closure
+#print axioms CutOverlaps.PlaceSelect.select
+#print axioms CutOverlaps.History.Disks.reverse
+#print axioms CutOverlaps.History.Sets.scalar_data
+#print axioms CutOverlaps.History.Sets.quotient_data
+#print axioms CutOverlaps.History.Sets.distinct_map_pressure
+#print axioms CutOverlaps.Seven.seven
+#print axioms CutOverlaps.Seven.distinguish
+#print axioms CutOverlaps.History.Cylinder.Window.posterior
+#print axioms CutOverlaps.History.Sets.Shield.sampled
+#print axioms CutOverlaps.History.Sets.Shield.Plan.actual
+#print axioms CutOverlaps.History.Sets.free_system
+#print axioms DistinctPressure.PacketGain.Stage.pay_atoms

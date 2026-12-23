@@ -134,7 +134,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [267](../papers/spread-projections/) | [`SpreadProjections`](SpreadProjections.lean) | [23 modules](SpreadProjections/) | — | — |
 | [268](../papers/sparse-returns/) | [`SparseReturns`](SparseReturns.lean) | [34 modules](SparseReturns/) | [FibreEntropy](FibreEntropy.lean), [ReturnEntropy](ReturnEntropy.lean) | — |
 | [269](../papers/pinned-profiles/) | [`PinnedProfiles`](PinnedProfiles.lean) | [36 modules](PinnedProfiles/) | [SpreadProjections](SpreadProjections.lean) | — |
-| [270](../papers/cut-overlaps/) | [`CutOverlaps`](CutOverlaps.lean) | [1546 modules](CutOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DependentOverlaps](DependentOverlaps.lean), [HolomorphicOverlaps](HolomorphicOverlaps.lean), [MobiusOverlaps](MobiusOverlaps.lean), [RealMultipliers](RealMultipliers.lean) | — |
+| [270](../papers/cut-overlaps/) | [`CutOverlaps`](CutOverlaps.lean) | [2851 modules](CutOverlaps/) | [AnalyticOverlaps](AnalyticOverlaps.lean), [DependentOverlaps](DependentOverlaps.lean), [DistinctPressure](DistinctPressure.lean), [HolomorphicOverlaps](HolomorphicOverlaps.lean), [MobiusOverlaps](MobiusOverlaps.lean), [RealMultipliers](RealMultipliers.lean) | — |
 | [271](../papers/pinned-marginals/) | [`PairedEntropy`](PairedEntropy.lean) | [44 modules](PairedEntropy/) | [PinnedProfiles](PinnedProfiles.lean) | — |
 | [272](../papers/lattice-stationarity/) | [`LatticeStationarity`](LatticeStationarity.lean) | [13 modules](LatticeStationarity/) | — | — |
 | [273](../papers/irregular-pins/) | [`IrregularPins`](IrregularPins.lean) | [54 modules](IrregularPins/) | [PairedEntropy](PairedEntropy.lean) | — |

@@ -15,3 +15,8 @@ import CutOverlaps.StepDomain
 import CutOverlaps.PairCosetPlanar
 import CutOverlaps.PairResidualControl
 import CutOverlaps.PairNormalCriterion
+import CutOverlaps.HistoryRealAttractor
+import CutOverlaps.HistoryPosteriorAnalyticLayers
+import CutOverlaps.HistoryVarFinal
+import CutOverlaps.HistoryDiskReverse
+import CutOverlaps.SevenExample
