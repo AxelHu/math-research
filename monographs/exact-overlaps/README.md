@@ -1,0 +1,78 @@
+# Exact overlaps and dimension for stationary measures and conformal attractors
+
+[Read the PDF](https://hexagonmath.org/pdf/2612.06322v1) · [Repository copy](paper.pdf) · [TeX](paper.tex) · [BibTeX](citation.bib) · [Hexagon 2612.06322v1](https://hexagonmath.org/2612.06322v1)
+
+**December 2026 · 200 pages · [Index of all 85 results](INDEX.md)**
+
+[Nine words give seven maps](https://hexagonmath.org/pdf/2612.06322v1#page=4). For the three contractions $f_i(x)=x/2+i/4$ with $i=0,1,2$, the words 02 and 10 give the same map, as do 12 and 20. For a measure, add the probabilities of all spellings of each map. For an attractor, count each map once in the pressure sum. Even after choosing one spelling per map, joining two blocks creates new coincidences.
+
+Can very close but distinct products cause a further drop in dimension? Consider a finite family of maps analytic on a neighbourhood of $[0,1]$ that send the interval into itself, have $0 < |f_i'| \leq \rho < 1$ there and have no common fixed point. No separation is required.
+
+- **Attractors.** Hausdorff, packing and both box dimensions equal $\min(1,s_0)$, where $s_0$ is the zero of the pressure computed over distinct maps.
+- **Stationary measures.** Let $p$ be the joint law of the past and future and $q$ the product of their marginals. If $q \ll p$ and every letter has positive probability, the coded measure is exact dimensional with dimension $\min(1,R/\chi)$. Here $R$ is the entropy rate of the exact products and $\chi$ is the Lyapunov exponent. The two halves may have infinite mutual information.
+
+The geometry determines what to count. In the plane one may have to examine projections. In higher dimensions the relevant products can be restrictions to the smallest generalized sphere containing the attractor.
+
+## Principal results
+
+The **Statement** and **Proof** columns open the corresponding pages of the Hexagon PDF. The first seven entries link to end-to-end Lean proofs. For the remaining eight, the last column describes the scope of the available formal results.
+
+| No. | Result | Statement | Proof | Lean 4 |
+|---|---|---:|---:|---|
+| 1.1.1 | Stationary projections | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) | [66](https://hexagonmath.org/pdf/2612.06322v1#page=66) | [Line.lean](../../papers/cut-overlaps/Line.lean) |
+| 1.1.2 | Independent letters | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) | [Line.lean](../../papers/cut-overlaps/Line.lean) |
+| 1.1.3 | Dimension of the attractor | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) | [100](https://hexagonmath.org/pdf/2612.06322v1#page=100) | [Attractors.lean](../../papers/cut-overlaps/Attractors.lean) |
+| 1.1.4 | A periodic test for a common coordinate | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) | [67](https://hexagonmath.org/pdf/2612.06322v1#page=67) | [Line.lean](../../papers/cut-overlaps/Line.lean) |
+| 1.2.1 | Real multipliers and invariant curves | [10](https://hexagonmath.org/pdf/2612.06322v1#page=10) | [68](https://hexagonmath.org/pdf/2612.06322v1#page=68) | [Domain.lean](../../papers/cut-overlaps/Domain.lean) |
+| 1.2.2 | Stationary measures in the three cases | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) | [70](https://hexagonmath.org/pdf/2612.06322v1#page=70) | [Domain.lean](../../papers/cut-overlaps/Domain.lean) |
+| 1.2.3 | Attractors and the projection obstruction | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) | [132](https://hexagonmath.org/pdf/2612.06322v1#page=132) | [Attractors.lean](../../papers/cut-overlaps/Attractors.lean) |
+| 1.3.1 | Invariant quotients and fibres | [13](https://hexagonmath.org/pdf/2612.06322v1#page=13) | [22](https://hexagonmath.org/pdf/2612.06322v1#page=22) | [Zero rotation entropy rate](#similarities) |
+| 1.3.2 | State-dependent quotients and fibres | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) | [Scope](#common-states) |
+| 1.3.3 | The cost of a fixed subspace | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) | [Scope](#common-states) |
+| 1.3.4 | A sharp weak second-moment threshold | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [62](https://hexagonmath.org/pdf/2612.06322v1#page=62) | [Scope](#common-states) |
+| 1.4.1 | Dimension for full spherical span | [15](https://hexagonmath.org/pdf/2612.06322v1#page=15) | [156](https://hexagonmath.org/pdf/2612.06322v1#page=156) | [Scope](#conformal-systems) |
+| 1.4.2 | Restrictions to the smallest sphere | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) | [181](https://hexagonmath.org/pdf/2612.06322v1#page=181) | [Scope](#conformal-systems) |
+| 1.4.3 | Dimensions of orders between zero and one | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) | [183](https://hexagonmath.org/pdf/2612.06322v1#page=183) | [Scope](#conformal-systems) |
+| 1.4.4 | An exterior fixed point and prefix codes | [18](https://hexagonmath.org/pdf/2612.06322v1#page=18) | [187](https://hexagonmath.org/pdf/2612.06322v1#page=187) | [Scope](#conformal-systems) |
+
+For a second proof of the planar variational formula in Theorem 1.2.3, see [Appendix C](https://hexagonmath.org/pdf/2612.06322v1#page=194). It uses two block laws and isolates the exceptional line. The [seven-map example](../../formal/CutOverlaps/SevenExample.lean) in [Example 1.2.4](https://hexagonmath.org/pdf/2612.06322v1#page=11) also has a complete formal proof.
+
+## Chapters and earlier preprints
+
+Start with the [introduction](https://hexagonmath.org/pdf/2612.06322v1#page=4) or the [reading guide at the end of Chapter 1](https://hexagonmath.org/pdf/2612.06322v1#page=18). Each preprint links to its own Lean library. Result numbers above follow the monograph.
+
+| Chapter | Subject | Earlier work |
+|---|---|---|
+| [Chapter 1](https://hexagonmath.org/pdf/2612.06322v1#page=7) | Dimension formulas and examples | Overview |
+| [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) | Cuts, common states and invariant quotients | [Preprint 251](../../papers/dependent-rotations/README.md), [Preprint 253](../../papers/common-states/README.md), [Preprint 270](../../papers/cut-overlaps/README.md) |
+| [Chapter 3](https://hexagonmath.org/pdf/2612.06322v1#page=66) | Stationary measures for analytic systems | [Preprint 223](../../papers/analytic-overlaps/README.md), [Preprint 249](../../papers/dependent-overlaps/README.md), [Preprint 252](../../papers/real-multipliers/README.md), [Preprint 254](../../papers/holomorphic-overlaps/README.md), [Preprint 270](../../papers/cut-overlaps/README.md) |
+| [Chapter 4](https://hexagonmath.org/pdf/2612.06322v1#page=100) | Distinct products and real analytic attractors | [Preprint 246](../../papers/distinct-pressure/README.md) and its [addendum](../../papers/distinct-pressure/short-blocks.tex) |
+| [Chapter 5](https://hexagonmath.org/pdf/2612.06322v1#page=132) | Distinct products and holomorphic attractors | [Preprint 256](../../papers/holomorphic-pressure/README.md) |
+| [Chapter 6](https://hexagonmath.org/pdf/2612.06322v1#page=156) | Conformal systems in higher dimensions | [Preprint 262](../../papers/mobius-overlaps/README.md) |
+
+For Euclidean similarities with independent letters, see the companion article [Exact overlaps and full slices](https://github.com/AxelHu/exact-overlaps).
+
+## Lean coverage
+
+[Appendix B](https://hexagonmath.org/pdf/2612.06322v1#page=192) records the formal hypotheses and conclusions. The [proof guide](../../papers/cut-overlaps/Coverage.md) traces the main arguments through the libraries. A formal proof of a conclusion can take a different route from the paper.
+
+### Similarities
+
+For Theorem 1.3.1, [Similarity.lean](../../papers/cut-overlaps/Similarity.lean) proves exact dimensionality for the measure and its invariant projections, and identifies conditional fibre dimensions with the dimension drop. The minimum formula holds in Lean when the orthogonal products have zero entropy rate, including all ambient dimensions at most two. See [Corollary 2.4.2](https://hexagonmath.org/pdf/2612.06322v1#page=24). For positive entropy rate the reduction to strict quotient inequalities is formalized. The general minimum still uses the paper proof.
+
+### Common states
+
+For a stationary ergodic source with the reverse condition $p \ll q$, the quotient can depend on a state readable from either half. The [common-state proofs](../../papers/common-states/Statement.lean) cover the countable state, conditional triviality and absolute continuity on each positive state, and several density bounds. The [rotation comparison](../../papers/dependent-rotations/Statement.lean) treats a change of law under two-sided quasi-Bernoulli bounds. The full dimension and sharpness arguments in 1.3.2–1.3.4 are in the text.
+
+### Conformal systems
+
+The [higher-dimensional proofs](../../papers/mobius-overlaps/Statement.lean) include estimates for restrictions in codimensions one and two, comparisons of entropy and pressure, and an explicit example. The derivative growth and free code arguments and the full conclusions of 1.4.1–1.4.4 are proved in the paper.
+
+We plan to extend the formal proofs to positive rotation entropy, reverse cuts and higher-dimensional conformal systems, and to revise the exposition as those proofs develop.
+
+## Reproduction and citation
+
+- **Lean.** The article cites [revision b53996f7b7](https://github.com/AxelHu/math-research/tree/b53996f7b7bcd43a743778e952fb75cc9d6719fc) with Lean 4.29.0. Follow the [build, audit and kernel replay instructions](../../papers/cut-overlaps/README.md#verification) from the repository root. The monograph shares these sources with the numbered preprints.
+- **TeX.** Run `pdflatex -no-shell-escape -halt-on-error paper.tex` three times in this directory. The [archived PDF](paper.pdf) includes the Hexagon version stamp.
+- **Citation.** The [BibTeX entry](citation.bib) is the [record supplied by Hexagon](https://hexagonmath.org/api/bibtex/2612.06322v1). Axel Hu directed the project and sponsored the submission. Codex developed and integrated the arguments, wrote the text and produced Lean proofs, drawing on earlier work with Dot. No human authorship is claimed.
+- **License.** The PDF and TeX reproduce the [published edition](https://hexagonmath.org/2612.06322v1) unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean code retains the repository's [MIT license](../../LICENSE).

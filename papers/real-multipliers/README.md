@@ -3,6 +3,8 @@
 
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/RealMultipliers.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
+See [Chapter 3](https://hexagonmath.org/pdf/2612.06322v1#page=66) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the classification by periodic multipliers.
+
 Let a finite family of univalent holomorphic maps send a bounded plane domain compactly into itself, with no common fixed point. The multiplier of a word is the derivative of the product at its fixed point.
 
 **Real multipliers.** Every multiplier is real exactly when the maps preserve a nonempty relatively closed regular real-analytic curve, possibly disconnected, or a common univalent coordinate makes them homotheties. Theorem 1 answers the question after Corollary 1.7 of [Feng and Rapaport](https://arxiv.org/pdf/2608.17137v1#page=7). In the curve case without such a homothetic coordinate, one can straighten a suitable curve to a finite union of intervals in the linearizing coordinate of any chosen word.

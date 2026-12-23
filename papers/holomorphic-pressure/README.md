@@ -3,6 +3,8 @@
 
 AxelHu, with Codex · Preprint 256 · [Paper](paper.pdf) · [TeX](paper.tex)
 
+See [Chapter 5](https://hexagonmath.org/pdf/2612.06322v1#page=132) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the pressure formula for holomorphic attractors.
+
 **Full set formula in Lean.** The later [AttractorCheck.plane](../cut-overlaps/Attractors.lean) proves all three cases of the planar formula under the no-common-point assumption starting from the maps. See the [main proof](../../formal/CutOverlaps/HistoryVarFinal.lean) and the [guide](../cut-overlaps/Coverage.md). The scope described below refers to the earlier library of this preprint.
 
 Take finitely many holomorphic injections with relatively compact

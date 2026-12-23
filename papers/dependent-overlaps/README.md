@@ -3,6 +3,8 @@
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Lean library](../../formal/DependentOverlaps.lean) · [Statements](Statement.lean)
 
+See [Chapter 3](https://hexagonmath.org/pdf/2612.06322v1#page=66) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the analytic argument for dependent sources.
+
 Revision 2, December 2026. For a fully supported stationary quasi-Bernoulli law, merge spellings of the same exact product and take the entropy rate of these products under the actual source. No quantitative separation of distinct maps is required.
 
 * For real analytic contractions of the unit interval with nowhere vanishing derivatives and no common fixed point, the dimension is the product entropy rate divided by the Lyapunov exponent, capped at one.

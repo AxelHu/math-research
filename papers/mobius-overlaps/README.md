@@ -3,6 +3,8 @@
 
 [Paper](paper.pdf) · [Main source](paper.tex) · [Measures](measure.tex) · [Free products](code.tex) · [Restrictions and low orders](extension.tex) · [Lean library](../../formal/MobiusOverlaps.lean) · [Statements](Statement.lean)
 
+See [Chapter 6](https://hexagonmath.org/pdf/2612.06322v1#page=156) of the [unified monograph](../../monographs/exact-overlaps/README.md) for higher-dimensional conformal systems.
+
 Revision 2, December 2026. Consider finitely many conformal injections of a domain in Euclidean dimension at least three, each taking the domain compactly inside itself. Either orientation is allowed. All exact relations between products are permitted.
 
 ## Which maps to count

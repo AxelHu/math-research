@@ -3,6 +3,8 @@
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Lean library](../../formal/CommonStates.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
+See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for quotients depending on a common state.
+
 Revision 2, December 2026. Let `p` be the stationary ergodic law of a finite-alphabet process, and let `q` be the independent product of its past and future marginals. Suppose `p ≪ q`. Theorem 1.1 computes the exact dimension of the point coded by an arbitrary family of contracting similarities. It also computes dimensions on quotients and in fibres. The alphabet may contain forbidden transitions and different words may induce exactly the same map.
 
 A common state is a variable readable from either half of the process. The maximal such variable has only countably many positive states. A subspace may depend on the state provided each positive transition transports the next subspace to the current one. For every positive state $s$, take $V_s$ inside the direction of the affine span $L_s$ of the conditional point law. Compare the induced maps between the two endpoint quotients of these affine spans. The fixed projections in the theorem have invariant kernels. The dimension formula minimizes the sum of its dimension and the rate of entropy of the exact quotient map divided by the Lyapunov exponent. The entropy is conditional on the two endpoint states and uses the original word length.

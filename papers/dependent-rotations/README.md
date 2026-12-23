@@ -3,6 +3,8 @@
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Lean library](../../formal/DependentRotations.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
+See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the dimension formula on invariant quotients.
+
 Revision 4, December 2026. For a stationary finite-alphabet source, suppose the independent product of the past and future marginals is absolutely continuous with respect to the actual two-sided law. In the affine span of the attractor, Theorem 11.1 computes the exact dimension of the coded measure and its conditional dimensions on invariant fibres. It uses the entropy rates of the **exact maps on the quotients**, with arbitrary orthogonal parts and arbitrary exact relations.
 
 * Sections 2–3 prove a quantitative comparison for quasi-Bernoulli laws using two families of orthogonal projections.

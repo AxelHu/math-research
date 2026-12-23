@@ -3,6 +3,8 @@
 
 AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Attractors](Attractors.lean) · [Audit](Audit.lean)
 
+See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the cut estimates.
+
 ## The cut assumption
 
 Let $p$ be a stationary law on a finite alphabet, with every symbol of positive probability. At a cut let $p^-$ and $p^+$ be its two marginals. Assume $p^-\otimes p^+\ll p$. This direction of absolute continuity forces equivalence, full support on finite words and ergodicity under every positive power of the shift. It still permits infinite information between the two halves.

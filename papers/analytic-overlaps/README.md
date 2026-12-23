@@ -3,6 +3,8 @@
 
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/AnalyticOverlaps.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
+See [Chapter 3](https://hexagonmath.org/pdf/2612.06322v1#page=66) of the [unified monograph](../../monographs/exact-overlaps/README.md) for stationary measures on the interval.
+
 Consider a finite family of real analytic contractions of a compact interval, with nonvanishing derivatives and no common fixed point. For every positive Bernoulli law, the paper gives the dimension of its projection as the smaller of one and the random walk entropy divided by the Lyapunov exponent. The entropy counts equal products only once, combining their probabilities. The argument allows orientation reversals and imposes no separation hypothesis.
 
 Without exact overlaps the attractor has dimension given by the usual pressure root capped at one. The last part of the paper also proves an attractor formula using distinct products in the presence of relations for rational systems with a nonlinear map of degree at least two and for a class with an additional marker. For arbitrary real analytic systems with relations, the statement proved here concerns Bernoulli projections.

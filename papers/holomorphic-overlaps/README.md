@@ -3,6 +3,8 @@
 
 [Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/HolomorphicOverlaps.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
+See [Chapter 3](https://hexagonmath.org/pdf/2612.06322v1#page=66) of the [unified monograph](../../monographs/exact-overlaps/README.md) for stationary measures for holomorphic systems.
+
 Consider finitely many univalent holomorphic maps taking a plane domain compactly into itself with no common fixed point. For positive Bernoulli weights, combine the masses of all spellings giving the same map and let h be their entropy rate. Write χ for the mean derivative loss.
 
 - If one periodic multiplier is nonreal, the stationary measure has dimension min(2, h/χ).

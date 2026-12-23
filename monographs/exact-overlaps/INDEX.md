@@ -1,0 +1,145 @@
+# Index of results
+
+[Exact overlaps and dimension for stationary measures and conformal attractors](README.md) · [PDF](paper.pdf) · [Principal results and proofs](README.md#principal-results)
+
+The 85 entries follow the subject order of the printed index on pages 197–198. Page numbers open the statement in the published PDF.
+
+1. [Measures and attractors](#measures-and-attractors)
+2. [What independence at a cut gives](#what-independence-at-a-cut-gives)
+3. [How much a common state can change](#how-much-a-common-state-can-change)
+4. [Bridges, rotations and observation](#bridges-rotations-and-observation)
+5. [Analytic coordinates and the precision of an observation](#analytic-coordinates-and-the-precision-of-an-observation)
+6. [From local comparisons to a bound for two histories](#from-local-comparisons-to-a-bound-for-two-histories)
+7. [Collisions and the pressure deficit on the interval and in the plane](#collisions-and-the-pressure-deficit-on-the-interval-and-in-the-plane)
+8. [Free words and projective selection](#free-words-and-projective-selection)
+9. [Derivatives and codes in higher dimensions](#derivatives-and-codes-in-higher-dimensions)
+
+## Measures and attractors
+
+| Result | Topic | Page |
+|---|---|---:|
+| Theorem 1.1.1 | Stationary measures on the interval | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
+| Corollary 1.1.2 | Independent letters and the entropy of a product | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
+| Theorem 1.1.3 | The pressure of distinct interval maps | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
+| Theorem 1.2.1 | Real multipliers, curves and real homotheties | [10](https://hexagonmath.org/pdf/2612.06322v1#page=10) |
+| Theorem 1.2.2 | Stationary measures in the three planar cases | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
+| Theorem 1.2.3 | Holomorphic attractors and optimization over projections | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
+| Example 1.2.4 | A free system with seven maps and only two vertical digits | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
+| Theorem 1.3.1 | Invariant quotients and the dimensions of fibres | [13](https://hexagonmath.org/pdf/2612.06322v1#page=13) |
+| Theorem 1.3.2 | Quotients depending on a common state | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Theorem 1.4.1 | Measures and attractors with full spherical span | [15](https://hexagonmath.org/pdf/2612.06322v1#page=15) |
+| Theorem 1.4.2 | Counting restrictions to the smallest generalized sphere | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) |
+| Theorem 1.4.3 | Low orders under a block approximation of spelling costs | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) |
+| Theorem 1.4.4 | Prefix codes and low orders at a common exterior fixed point | [18](https://hexagonmath.org/pdf/2612.06322v1#page=18) |
+| Theorem 6.3.1 | The measure formula for a stationary source | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
+
+## What independence at a cut gives
+
+| Result | Topic | Page |
+|---|---|---:|
+| Lemma 2.1.1 | Equivalence at the cut and ergodicity of every power | [19](https://hexagonmath.org/pdf/2612.06322v1#page=19) |
+| Lemma 2.2.1 | One exceptional set at each end, uniform in word length | [20](https://hexagonmath.org/pdf/2612.06322v1#page=20) |
+| Lemma 2.2.2 | Resampling on a single typical set | [21](https://hexagonmath.org/pdf/2612.06322v1#page=21) |
+| Proposition 2.6.1 | Testing the cut after changing finitely many letters | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) |
+| Lemma 2.6.2 | The affine span of a conditional support | [28](https://hexagonmath.org/pdf/2612.06322v1#page=28) |
+| Lemma 2.6.3 | Fixed-time rates and rates at returns | [29](https://hexagonmath.org/pdf/2612.06322v1#page=29) |
+
+## How much a common state can change
+
+| Result | Topic | Page |
+|---|---|---:|
+| Theorem 1.3.3 | The loss from using a fixed subspace | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Theorem 1.3.4 | The sharp weak second-moment threshold | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Proposition 2.4.1 | When the ambient space gives the correct answer | [23](https://hexagonmath.org/pdf/2612.06322v1#page=23) |
+| Corollary 2.4.2 | The ambient formula at zero rotation entropy rate | [24](https://hexagonmath.org/pdf/2612.06322v1#page=24) |
+| Proposition 2.5.1 | A hidden common state with every finite word allowed | [25](https://hexagonmath.org/pdf/2612.06322v1#page=25) |
+| Lemma 2.14.1 | Orbits of subspaces for finitely many states | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) |
+| Theorem 2.15.1 | Attainment of the integer bound and the density at the cut | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
+| Proposition 2.15.2 | Equality of rates forces agreement on exact relations | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
+| Proposition 2.15.3 | A criterion using intersections of sets of pasts | [58](https://hexagonmath.org/pdf/2612.06322v1#page=58) |
+| Lemma 2.15.4 | A record with full support and zero additional entropy rate | [59](https://hexagonmath.org/pdf/2612.06322v1#page=59) |
+
+## Bridges, rotations and observation
+
+| Result | Topic | Page |
+|---|---|---:|
+| Theorem 2.7.1 | The conditional law of a bridge of prescribed length | [30](https://hexagonmath.org/pdf/2612.06322v1#page=30) |
+| Lemma 2.7.2 | The tail of a compact group extension | [31](https://hexagonmath.org/pdf/2612.06322v1#page=31) |
+| Corollary 2.7.3 | Several gaps in one comparison | [32](https://hexagonmath.org/pdf/2612.06322v1#page=32) |
+| Corollary 2.7.4 | Prescribing rotations in a bridge | [33](https://hexagonmath.org/pdf/2612.06322v1#page=33) |
+| Theorem 2.8.1 | Rotation estimates when some words are forbidden | [34](https://hexagonmath.org/pdf/2612.06322v1#page=34) |
+| Lemma 2.10.1 | A single restriction for many directions | [39](https://hexagonmath.org/pdf/2612.06322v1#page=39) |
+| Proposition 2.11.1 | Exchanges from a stationary endpoint | [41](https://hexagonmath.org/pdf/2612.06322v1#page=41) |
+| Proposition 2.12.1 | Testing a point with the original connecting words | [48](https://hexagonmath.org/pdf/2612.06322v1#page=48) |
+| Lemma A.1 | A polynomial kernel concentrated near the identity | [189](https://hexagonmath.org/pdf/2612.06322v1#page=189) |
+| Lemma A.2 | Smoothing after a bounded number of products | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
+
+## Analytic coordinates and the precision of an observation
+
+| Result | Topic | Page |
+|---|---|---:|
+| Proposition 3.1.1 | The derivative obstruction in a common similarity coordinate | [67](https://hexagonmath.org/pdf/2612.06322v1#page=67) |
+| Proposition 1.1.4 | Recognizing a common coordinate by periodic multipliers | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
+| Lemma 3.2.1 | Fixed points and linearization on a plane domain | [68](https://hexagonmath.org/pdf/2612.06322v1#page=68) |
+| Example 3.2.2 | Why a common fixed point must be excluded | [69](https://hexagonmath.org/pdf/2612.06322v1#page=69) |
+| Proposition 3.5.1 | The entropy cost of exponential accuracy on the interval | [73](https://hexagonmath.org/pdf/2612.06322v1#page=73) |
+| Lemma 3.6.1 | Doubly exponential accuracy and the projective case | [75](https://hexagonmath.org/pdf/2612.06322v1#page=75) |
+| Proposition 3.7.1 | A summable estimate for refinement at remote scales | [79](https://hexagonmath.org/pdf/2612.06322v1#page=79) |
+
+## From local comparisons to a bound for two histories
+
+| Result | Topic | Page |
+|---|---|---:|
+| Theorem 3.8.1 | Local disk actions from interval comparisons | [83](https://hexagonmath.org/pdf/2612.06322v1#page=83) |
+| Theorem 3.9.1 | Local disk actions in the presence of a nonreal multiplier | [86](https://hexagonmath.org/pdf/2612.06322v1#page=86) |
+| Theorem 3.10.1 | Counting edges in a graph on four disks | [91](https://hexagonmath.org/pdf/2612.06322v1#page=91) |
+| Corollary 3.10.2 | Bounding the combined mass of two couplings | [92](https://hexagonmath.org/pdf/2612.06322v1#page=92) |
+| Proposition 3.11.1 | Two histories with a separate threshold at each chosen step | [95](https://hexagonmath.org/pdf/2612.06322v1#page=95) |
+
+## Collisions and the pressure deficit on the interval and in the plane
+
+| Result | Topic | Page |
+|---|---|---:|
+| Lemma 4.2.1 | From collision probabilities to loss of label entropy | [101](https://hexagonmath.org/pdf/2612.06322v1#page=101) |
+| Proposition 4.2.2 | Detecting several discrepancies by independent insertions | [102](https://hexagonmath.org/pdf/2612.06322v1#page=102) |
+| Proposition 5.3.1 | Collisions with independent insertions in the plane | [138](https://hexagonmath.org/pdf/2612.06322v1#page=138) |
+| Lemma 4.3.1 | Independent spaces of infinitesimal coordinate changes | [103](https://hexagonmath.org/pdf/2612.06322v1#page=103) |
+| Proposition 4.4.1 | Recovering the inner map of an interval composition | [104](https://hexagonmath.org/pdf/2612.06322v1#page=104) |
+| Proposition 5.4.1 | Recovering an inner holomorphic map | [139](https://hexagonmath.org/pdf/2612.06322v1#page=139) |
+| Theorem 4.5.1 | From reverse tests to a point observation on the interval | [106](https://hexagonmath.org/pdf/2612.06322v1#page=106) |
+| Proposition 5.5.1 | From a sequence of words to a point in the holomorphic case | [141](https://hexagonmath.org/pdf/2612.06322v1#page=141) |
+| Proposition 4.6.1 | A random change of scale at small entropy cost | [111](https://hexagonmath.org/pdf/2612.06322v1#page=111) |
+| Lemma 4.6.2 | Entropy growth under independent addition | [112](https://hexagonmath.org/pdf/2612.06322v1#page=112) |
+| Corollary 4.9.1 | The remaining entropy at fine scales on the interval | [121](https://hexagonmath.org/pdf/2612.06322v1#page=121) |
+| Corollary 5.7.1 | The remaining entropy at fine scales in the holomorphic case | [152](https://hexagonmath.org/pdf/2612.06322v1#page=152) |
+| Proposition 4.10.1 | Information visible at exponential accuracy | [122](https://hexagonmath.org/pdf/2612.06322v1#page=122) |
+| Proposition 4.11.1 | Combining the estimates at three ranges of resolution | [123](https://hexagonmath.org/pdf/2612.06322v1#page=123) |
+| Lemma 4.14.1 | Two independent samples conditional on one report | [130](https://hexagonmath.org/pdf/2612.06322v1#page=130) |
+| Proposition 4.14.2 | An entropy estimate for shorter intervening words | [130](https://hexagonmath.org/pdf/2612.06322v1#page=130) |
+
+## Free words and projective selection
+
+| Result | Topic | Page |
+|---|---|---:|
+| Corollary 5.1.1 | The free case of the holomorphic set formula | [132](https://hexagonmath.org/pdf/2612.06322v1#page=132) |
+| Theorem 4.13.1 | Free selection at polynomial cost on the projective line | [125](https://hexagonmath.org/pdf/2612.06322v1#page=125) |
+| Lemma 4.13.2 | Simultaneous matrix bounds at several absolute values | [126](https://hexagonmath.org/pdf/2612.06322v1#page=126) |
+| Proposition 5.2.1 | Dimension in the complex projective case | [133](https://hexagonmath.org/pdf/2612.06322v1#page=133) |
+| Lemma 5.2.2 | Weighted selection for complex projective maps | [134](https://hexagonmath.org/pdf/2612.06322v1#page=134) |
+| Lemma 5.2.3 | A finite test for a nonreal multiplier | [135](https://hexagonmath.org/pdf/2612.06322v1#page=135) |
+| Lemma 5.2.4 | Choosing the test words at the same length | [136](https://hexagonmath.org/pdf/2612.06322v1#page=136) |
+| Proposition 5.2.5 | Preserving a nonreal multiplier at the original word length | [137](https://hexagonmath.org/pdf/2612.06322v1#page=137) |
+
+## Derivatives and codes in higher dimensions
+
+| Result | Topic | Page |
+|---|---|---:|
+| Lemma 6.1.1 | Zariski density of positive words and of the attractor | [158](https://hexagonmath.org/pdf/2612.06322v1#page=158) |
+| Proposition 6.2.1 | Entropy growth in the full derivative | [160](https://hexagonmath.org/pdf/2612.06322v1#page=160) |
+| Corollary 6.2.2 | Exceptional cells for derivative measurements | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
+| Lemma 6.3.2 | A finite set of directions for testing coefficients | [166](https://hexagonmath.org/pdf/2612.06322v1#page=166) |
+| Proposition 6.3.3 | An information bound at exponential accuracy | [167](https://hexagonmath.org/pdf/2612.06322v1#page=167) |
+| Lemma 6.3.4 | Localizing every difference with a single prefix | [169](https://hexagonmath.org/pdf/2612.06322v1#page=169) |
+| Theorem 6.4.1 | One free code for products of all lengths | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
+| Lemma 6.4.2 | A quotient estimate using partial flags | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
+| Lemma 6.4.3 | Avoiding a polynomial zero set at prescribed lengths | [179](https://hexagonmath.org/pdf/2612.06322v1#page=179) |

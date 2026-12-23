@@ -1,6 +1,6 @@
 # Mathematics research
 
-Research preprints by Axel Hu, with assistance from Dot.
+The numbered series contains research preprints by Axel Hu, with assistance from Dot.
 
 [Paper catalogue](papers/README.md) · [Lean libraries](formal/README.md) · [Reproduction](tools/README.md)
 
@@ -9,6 +9,19 @@ Earlier articles retain their original numbers and links.
 Each entry pairs a manuscript with Lean proofs. The verification section
 of each article states which results are formalized and which rely on
 the manuscript.
+
+## Exact overlaps
+
+[**Exact overlaps and dimension for stationary measures and conformal attractors**](monographs/exact-overlaps/README.md) · [PDF](monographs/exact-overlaps/paper.pdf) · [Index of results](monographs/exact-overlaps/INDEX.md)
+
+This 200-page monograph brings together ten preprints. It follows the effect of
+equal compositions on entropy and pressure from the interval to higher dimensions.
+The [guide to the 15 principal results](monographs/exact-overlaps/README.md#principal-results)
+links each statement to its proof and describes the Lean coverage.
+
+Axel Hu sponsored the monograph. Its [Hexagon edition](https://hexagonmath.org/2612.06322v1)
+is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The Lean code retains the [MIT license](LICENSE).
 
 ## Related collections
 
