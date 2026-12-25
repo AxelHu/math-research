@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 2852 do throwError "unexpected module count {m}"
+  unless m == 2904 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -313,3 +313,7 @@ run_cmd do
 #print axioms CutOverlaps.History.Sets.Shield.Plan.actual
 #print axioms CutOverlaps.History.Sets.free_system
 #print axioms DistinctPressure.PacketGain.Stage.pay_atoms
+#print axioms CutOverlaps.Dictionary.MetricCode.WordTurn.comparison
+#print axioms CutOverlaps.Dictionary.MetricCode.WordTurn.span_minimum
+#print axioms CutOverlaps.Dictionary.MetricCode.WordTurn.full_minimum
+#print axioms CutOverlaps.Dictionary.MetricCode.spanning_formula

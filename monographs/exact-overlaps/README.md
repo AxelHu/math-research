@@ -15,7 +15,7 @@ The geometry determines what to count. In the plane one may have to examine proj
 
 ## Principal results
 
-The **Statement** and **Proof** columns open the corresponding pages of the Hexagon PDF. The first seven entries link to end-to-end Lean proofs. For the remaining eight, the last column describes the scope of the available formal results.
+The **Statement** and **Proof** columns open the corresponding pages of the Hexagon PDF. The first eight entries link to end-to-end Lean proofs. For the remaining seven, the last column describes the scope of the available formal results.
 
 | No. | Result | Statement | Proof | Lean 4 |
 |---|---|---:|---:|---|
@@ -26,7 +26,7 @@ The **Statement** and **Proof** columns open the corresponding pages of the Hexa
 | 1.2.1 | Real multipliers and invariant curves | [10](https://hexagonmath.org/pdf/2612.06322v1#page=10) | [68](https://hexagonmath.org/pdf/2612.06322v1#page=68) | [Domain.lean](../../papers/cut-overlaps/Domain.lean) |
 | 1.2.2 | Stationary measures in the three cases | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) | [70](https://hexagonmath.org/pdf/2612.06322v1#page=70) | [Domain.lean](../../papers/cut-overlaps/Domain.lean) |
 | 1.2.3 | Attractors and the projection obstruction | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) | [132](https://hexagonmath.org/pdf/2612.06322v1#page=132) | [Attractors.lean](../../papers/cut-overlaps/Attractors.lean) |
-| 1.3.1 | Invariant quotients and fibres | [13](https://hexagonmath.org/pdf/2612.06322v1#page=13) | [22](https://hexagonmath.org/pdf/2612.06322v1#page=22) | [Zero rotation entropy rate](#similarities) |
+| 1.3.1 | Invariant quotients and fibres | [13](https://hexagonmath.org/pdf/2612.06322v1#page=13) | [22](https://hexagonmath.org/pdf/2612.06322v1#page=22) | [Similarity.lean](../../papers/cut-overlaps/Similarity.lean#L160) |
 | 1.3.2 | State-dependent quotients and fibres | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) | [Scope](#common-states) |
 | 1.3.3 | The cost of a fixed subspace | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) | [Scope](#common-states) |
 | 1.3.4 | A sharp weak second-moment threshold | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [62](https://hexagonmath.org/pdf/2612.06322v1#page=62) | [Scope](#common-states) |
@@ -54,11 +54,13 @@ For Euclidean similarities with independent letters, see the companion article [
 
 ## Lean coverage
 
-[Appendix B](https://hexagonmath.org/pdf/2612.06322v1#page=192) records the formal hypotheses and conclusions. The [proof guide](../../papers/cut-overlaps/Coverage.md) traces the main arguments through the libraries. A formal proof of a conclusion can take a different route from the paper.
+[Appendix B](https://hexagonmath.org/pdf/2612.06322v1#page=192) records the coverage at the time of publication. The table above follows the current library. The [proof guide](../../papers/cut-overlaps/Coverage.md) traces the main arguments through the libraries. A formal proof of a conclusion can take a different route from the paper.
 
 ### Similarities
 
-For Theorem 1.3.1, [Similarity.lean](../../papers/cut-overlaps/Similarity.lean) proves exact dimensionality for the measure and its invariant projections, and identifies conditional fibre dimensions with the dimension drop. The minimum formula holds in Lean when the orthogonal products have zero entropy rate, including all ambient dimensions at most two. See [Corollary 2.4.2](https://hexagonmath.org/pdf/2612.06322v1#page=24). For positive entropy rate the reduction to strict quotient inequalities is formalized. The general minimum still uses the paper proof.
+[SimilarityCheck.spanning](../../papers/cut-overlaps/Similarity.lean#L160) proves Theorem 1.3.1 for arbitrary orthogonal products. As in Chapter 2, take the affine span of the full attractor as the ambient space. For the stationary law with $q\ll p$ and every letter of positive probability, the proof gives the attained minimum on every invariant quotient, including the original space. Almost every conditional measure on a fibre of each fixed projection has exact dimension equal to the dimension drop.
+
+The choice of space matters. In a larger space, rotations normal to the attractor can contribute extra entropy. The zero entropy rate result in [Corollary 2.4.2](https://hexagonmath.org/pdf/2612.06322v1#page=24) still applies there. The [proof guide](../../papers/cut-overlaps/Coverage.md#arbitrary-rotation-entropy) explains the two arguments.
 
 ### Common states
 
@@ -68,7 +70,7 @@ For a stationary ergodic source with the reverse condition $p \ll q$, the quotie
 
 The [higher-dimensional proofs](../../papers/mobius-overlaps/Statement.lean) include estimates for restrictions in codimensions one and two, comparisons of entropy and pressure, and an explicit example. The derivative growth and free code arguments and the full conclusions of 1.4.1–1.4.4 are proved in the paper.
 
-We plan to extend the formal proofs to positive rotation entropy, reverse cuts and higher-dimensional conformal systems, and to revise the exposition as those proofs develop.
+We plan to extend the formal proofs to reverse cuts and higher-dimensional conformal systems, and to revise the exposition as those proofs develop.
 
 ## Reproduction and citation
 

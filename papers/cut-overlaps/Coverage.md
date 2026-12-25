@@ -2,13 +2,14 @@
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Library](../../formal/CutOverlaps.lean) · [Declaration guide](Statement.lean) · [Axiom audit](Audit.lean)
 
-The reader files check both theorems in §1 from the stated assumptions on the original maps and the stationary process. The table lists the three starting points.
+The reader files check both theorems in §1 from the stated assumptions on the original maps and the stationary process. The last row gives the extension in the monograph.
 
 | Paper result | Verified conclusion | What the caller still supplies |
 | --- | --- | --- |
 | Theorem 1.1, analytic maps of the interval | Exact dimensionality and $\min(1,R/\chi)$, with equality of products on the original interval. The independent case includes the invariant measure equation and both finite sums. | The interval hypotheses and the stationary law with the stated cut and positivity, or a positive probability vector. See [Line.lean](Line.lean). |
 | Theorem 1.1, plane domains | Exact dimensionality with the cap two for a nonreal multiplier, the cap one for an invariant curve, and the attained real-subspace minimum in homothetic coordinates. | Holomorphic injections on a connected open domain with relatively compact images, no common fixed point and the stated stationary law. See [Domain.lean](Domain.lean). |
 | Theorem 1.2, similarities | The attained minimum over invariant subspaces, also on each invariant quotient. Exact dimensionality of almost every conditional measure for each such projection. | Contracting similarities, the stationary law with cut and positivity, and zero entropy rate of the orthogonal products. The rate condition is automatic in dimensions at most two. See [Similarity.lean](Similarity.lean). |
+| [Monograph, Theorem 1.3.1](../../monographs/exact-overlaps/#similarities) | The same attained minima and fibre conclusion with arbitrary orthogonal products. | Use the affine span of the full attractor as the ambient space. Supply the original similarities, the stationary law with the forward cut and positive letters. See [SimilarityCheck.spanning](Similarity.lean#L160). |
 
 Here $s$ is projection entropy, $D$ is the dimension of the coded measure, and $R$ is the entropy rate after merging all spellings of each product map. Entropies are in bits. Module links below point into `formal/CutOverlaps/` unless another library is specified. Names omit the initial `CutOverlaps.` where clear.
 
@@ -132,6 +133,7 @@ These entries concern the stationary measure. They do not deduce a formula for t
   D_T=\min_{W\supseteq T}\left(\dim W-\dim T+R_W/\chi\right)
   $$
   where $W$ is invariant. `Formula.ambient` takes $T=0$ and recovers Theorem 1.2.
+* [`SimilarityCheck.spanning`](Similarity.lean#L160) gives the same formula for all orthogonal products when the coded points of all symbol sequences affinely span the working space. It checks this convention with `affineSpan` of the range of the coding map. The hypotheses do not mention a comparison law, entropy estimate or smoothing kernel.
 * `SimilarityCheck.planar` drops the rate hypothesis in dimensions at most two. In the plane a finite state records orientation, and the remaining increments commute. Counts of state-letter pairs and the final state determine the product. See [PairCosetWords](../../formal/CutOverlaps/PairCosetWords.lean) and [PairCosetPlanar](../../formal/CutOverlaps/PairCosetPlanar.lean).
 * `SimilarityCheck.arbitrary` retains exact dimensions and the upper bounds by all the displayed scores for any orthogonal products. For each fixed invariant $T$ the actual conditional distributions on the fibres have exact dimension $D_0-D_T$ almost surely. The conclusion includes both lower and upper Hausdorff dimensions. The simultaneous minimum formula is equivalent to the following condition. Whenever $D_T<\dim W-\dim T+D_W$ for every strictly larger invariant $W$, one has $R_T\le D_T\chi$.
 
@@ -171,9 +173,18 @@ The Lean argument uses projected mass estimates and short words. It reaches the 
 
 [`AbsoluteRare.sparse`](../../formal/CutOverlaps/AbsoluteEndpoint.lean) constructs the sparse experiment under a putative positive rate gap. [`CutOverlaps.Lags.delay`](../../formal/CutOverlaps/LagLimit.lean) proves the delayed-observation limit for batches with positive letter durations and vanishing relative expected exceptional size. The upper-bound proof uses the quantitative estimate [`CutOverlaps.Lags.sparse`](../../formal/CutOverlaps/LagSparse.lean) in [`Affine.posterior_bound`](../../formal/CutOverlaps/FactorRate.lean). [`Similarity.from_sparse`](../../formal/CutOverlaps/SparseEndpoint.lean) rules out the rate gap.
 
-### Beyond Theorem 1.2
+### Arbitrary rotation entropy
 
-Two tests apply when the orthogonal entropy rate need not vanish. [PairResidualControl](../../formal/CutOverlaps/PairResidualControl.lean) reduces the simultaneous minimum formula to small residual entropy on the strict quotients. [PairNormalCriterion](../../formal/CutOverlaps/PairNormalCriterion.lean) studies an invariant linear subspace $L$ containing the translations. Suppose the formula holds on $L$ and its invariant quotients. For the ambient formula alone, the extra condition is zero rate of the normal rotations **given** the restricted products on the quotient by the least minimizing subspace in $L$. For the formula on **all** ambient quotients, the normal rotation rate itself must vanish. These are equivalences. They do not assume that every system on its affine span has already been treated.
+The new proof of [Theorem 1.3.1](https://hexagonmath.org/pdf/2612.06322v1#page=13) starts from the same independent cut $q\ll p$ as Theorem 1.2. Its main task is to retain information on rotations without paying for an exact rotation label at every scale. All names in this paragraph are relative to `CutOverlaps.Dictionary.MetricCode`.
+
+1. Let $H$ be the closed derived subgroup of the identity component of the rotation group. [`Shuffle.simultaneous`](../../formal/CutOverlaps/RotationShuffle.lean#L410) approximates any finite list of targets in $H$ by products of words having the same letter counts and lying in a single coset. A finite partition of Haar probability then gives the initial distribution in [`WordTurn.initial`](../../formal/CutOverlaps/RotationFormula.lean#L686).
+2. [Products](../../formal/CutOverlaps/RotationProducts.lean) of sufficiently spread laws admit a fixed gain in precision once the starting radius is small enough. Fixed rotations between the random blocks are allowed. In [`Pool.diagonal`](../../formal/CutOverlaps/RotationFormula.lean#L125) the gain can increase as the radius decreases. Each fixed gain eventually remains available. The cumulative gain therefore grows faster than linearly in the number of stages. [`Offer.fits_of_superlinear`](../../formal/CutOverlaps/RotationFormula.lean#L26) shows why this qualitative estimate suffices for every fixed logarithmic test window.
+3. [`WordTurn.advance`](../../formal/CutOverlaps/RotationFormula.lean#L522) passes the estimates to the word law, including coincident spellings. [`WordTurn.terminal`](../../formal/CutOverlaps/RotationFormula.lean#L603) uses one adjusted marginal for all the tests. This supplies the [comparison](../../formal/CutOverlaps/RotationFormula.lean#L734) needed for the entropy estimates on invariant quotients.
+4. [`WordTurn.span_minimum`](../../formal/CutOverlaps/RotationFormula.lean) gives the internal statement on an invariant subspace containing the translations and spanned by differences of coded points. The affine-span hypothesis supplies that last condition in the coordinates of Chapter 2. `spanning_formula` joins the minimum to exact dimensionality and the conditional measure theorem.
+
+### Larger ambient spaces
+
+The internal theorem and the ambient formula agree under the following tests. [PairResidualControl](../../formal/CutOverlaps/PairResidualControl.lean) reduces the simultaneous minimum formula to small residual entropy on the strict quotients. [PairNormalCriterion](../../formal/CutOverlaps/PairNormalCriterion.lean) studies an invariant linear subspace $L$ containing the translations. Take $L$ to be spanned by the coded differences so that the formula holds on $L$ and its invariant quotients. For the ambient formula alone, the extra condition is zero rate of the normal rotations **given** the restricted products on the quotient by the least minimizing subspace in $L$. For the formula on **all** ambient quotients, the normal rotation rate itself must vanish. The two equivalences also apply whenever the internal formula on $L$ and its quotients is known by another method.
 
 ## Attractor dimensions on the interval and in the plane
 

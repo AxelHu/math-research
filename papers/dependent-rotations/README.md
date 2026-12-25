@@ -49,7 +49,7 @@ The pair $(u,v)$ has Lipschitz constant at most $CL/s$ in the sum metric. The ch
 
 More generally [`algebraic_tree`](../../formal/DependentRotations/WeakAlgebraPath.lean) treats arbitrary rooted partially ordered sets in which the predecessors of each vertex form a chain. The target increments are bounded by differences of a height function between $0$ and $\eta s$. The lifts obey the corresponding estimate with factor $C/s$ on every comparable pair. The proof combines [a local correction bound](../../formal/DependentRotations/WeakLocalMap.lean) with finite trees and compactness. Equal targets on unrelated branches may have different lifts.
 
-The dimension statements, the general change of law under absolute continuity in Sections 12–20 and the examples remain paper proofs.
+For the main dimension formula with the independent cut dominated by the actual law, see [SimilarityCheck.spanning](../cut-overlaps/Similarity.lean#L160) in the later [monograph](../../monographs/exact-overlaps/#similarities). Its [Lean proof](../cut-overlaps/Coverage.md#arbitrary-rotation-entropy) uses a qualitative gain in precision sufficient for the quotient tests. The quantitative change of law in this preprint and the examples in Sections 17–20 have separate paper proofs.
 
 From the repository root, run
 
