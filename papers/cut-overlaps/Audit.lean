@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3105 do throwError "unexpected module count {m}"
+  unless m == 3108 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -401,3 +401,17 @@ run_cmd do
 #print axioms CutOverlaps.History.Junction.Exchange.select_covers
 #print axioms CutOverlaps.History.Junction.Exchange.Projected.lower
 #print axioms CutOverlaps.Slots.Typical.resample
+#print axioms CutOverlaps.History.Junction.Mission.together
+#print axioms CutOverlaps.History.Junction.Mission.packets
+#print axioms CutOverlaps.History.Junction.Mission.quotient
+#print axioms CutOverlaps.History.Junction.Mission.close_iff
+#print axioms CutOverlaps.History.Junction.Mission.cost_length
+#print axioms CutOverlaps.History.Junction.Mission.arc
+#print axioms CutOverlaps.History.Junction.Mission.schedule
+#print axioms CutOverlaps.History.Junction.Mission.choose
+#print axioms CutOverlaps.History.Junction.Mission.Experiment.positive
+#print axioms CutOverlaps.History.Junction.Mission.Experiment.test
+#print axioms CutOverlaps.History.Junction.Mission.Experiment.live
+#print axioms CutOverlaps.History.Junction.Mission.fit
+#print axioms CutOverlaps.History.Junction.Mission.event
+#print axioms CutOverlaps.History.Junction.Mission.timing

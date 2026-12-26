@@ -68,6 +68,8 @@ Even a process in which every finite word has positive probability can carry [a 
 
 An [exchange estimate](../../formal/CutOverlaps/StepsBackward.lean#L574) also works without assuming that the common information is trivial. In the formal proof, words of very different probabilities can be compared. See the [six supporting results and the argument about light cells](../../papers/cut-overlaps/Coverage.md#resampling-and-exchanges).
 
+The [packet tests](../../formal/CutOverlaps/ScenePackets.lean#L181) use a single observation. The center, competitors and scale are chosen afterwards. One can even [keep the same words and colors](../../formal/CutOverlaps/ScenePackets.lean#L231) as in the exchange estimate. The [proof guide](../../papers/cut-overlaps/Coverage.md#one-observation) describes the order of choices.
+
 ### A word conditioned on both ends
 
 Suppose we can see everything before and after a missing word. What can we predict about its rotation? [Theorem 2.7.1](../../formal/CutOverlaps/PassageResults.lean#L25) identifies a moving coset. The conditional rotation approaches Haar probability on that coset, even as the right endpoint moves along a single sample. The group coordinate is tested by bounded Lipschitz functions. The two ends themselves become independent in total variation.

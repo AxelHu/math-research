@@ -70,7 +70,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Theorem 2.8.1 | Rotation estimates when some words are forbidden · [Lean](../../formal/CutOverlaps/PassageResults.lean#L93) | [34](https://hexagonmath.org/pdf/2612.06322v1#page=34) |
 | Lemma 2.10.1 | A single restriction for many directions · [Lean](../../formal/CutOverlaps/StepsDeletion.lean#L460) | [39](https://hexagonmath.org/pdf/2612.06322v1#page=39) |
 | Proposition 2.11.1 | Exchanges from a stationary endpoint · [Lean](../../formal/CutOverlaps/StepsBackward.lean#L574) | [41](https://hexagonmath.org/pdf/2612.06322v1#page=41) |
-| Proposition 2.12.1 | Testing a point with the original connecting words | [48](https://hexagonmath.org/pdf/2612.06322v1#page=48) |
+| Proposition 2.12.1 | Testing a point with the original connecting words · [Lean](../../formal/CutOverlaps/ScenePackets.lean#L181) | [48](https://hexagonmath.org/pdf/2612.06322v1#page=48) |
 | Lemma A.1 | A polynomial kernel concentrated near the identity | [189](https://hexagonmath.org/pdf/2612.06322v1#page=189) |
 | Lemma A.2 | Smoothing after a bounded number of products | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
 
