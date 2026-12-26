@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3126 do throwError "unexpected module count {m}"
+  unless m == 3136 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -457,3 +457,20 @@ run_cmd do
 #print axioms CutOverlaps.PlaceSelect.Slopes.quotient
 #print axioms CutOverlaps.PlaceSelect.Slopes.bound
 #print axioms CutOverlaps.Lorentz.Core.full_measure
+#print axioms CutOverlaps.Line.Obstruction.fixed_point
+#print axioms CutOverlaps.DiskExamples.coordinate
+#print axioms CutOverlaps.DiskExamples.example_on_disk
+#print axioms CutOverlaps.History.Reporting.interval
+#print axioms CutOverlaps.History.Reporting.plane
+#print axioms CutOverlaps.History.Cube.line_tree
+#print axioms CutOverlaps.History.Cube.plane_tree
+#print axioms CutOverlaps.History.Cube.curve_tree
+#print axioms CutOverlaps.History.Cube.axis_tree
+#print axioms CutOverlaps.History.Upper.from_interval
+#print axioms CutOverlaps.History.Upper.disks
+#print axioms CutOverlaps.Canopy.graph_additive
+#print axioms CutOverlaps.Canopy.graph
+#print axioms CutOverlaps.Canopy.copies_additive
+#print axioms CutOverlaps.Canopy.copies
+#print axioms CutOverlaps.Tandem.interval_of_gap
+#print axioms CutOverlaps.Tandem.disk_of_gap

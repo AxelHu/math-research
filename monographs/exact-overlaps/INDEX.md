@@ -78,23 +78,23 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Proposition 3.1.1 | The derivative obstruction in a common similarity coordinate | [67](https://hexagonmath.org/pdf/2612.06322v1#page=67) |
+| Proposition 3.1.1 | The derivative obstruction in a common similarity coordinate · [Lean](../../formal/CutOverlaps/CoastObstruction.lean#L243) | [67](https://hexagonmath.org/pdf/2612.06322v1#page=67) |
 | Proposition 1.1.4 | Recognizing a common coordinate by periodic multipliers · [Lean](../../papers/cut-overlaps/Line.lean#L220) | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
-| Lemma 3.2.1 | Fixed points and linearization on a plane domain | [68](https://hexagonmath.org/pdf/2612.06322v1#page=68) |
-| Example 3.2.2 | Why a common fixed point must be excluded | [69](https://hexagonmath.org/pdf/2612.06322v1#page=69) |
-| Proposition 3.5.1 | The entropy cost of exponential accuracy on the interval | [73](https://hexagonmath.org/pdf/2612.06322v1#page=73) |
-| Lemma 3.6.1 | Doubly exponential accuracy and the projective case | [75](https://hexagonmath.org/pdf/2612.06322v1#page=75) |
-| Proposition 3.7.1 | A summable estimate for refinement at remote scales | [79](https://hexagonmath.org/pdf/2612.06322v1#page=79) |
+| Lemma 3.2.1 | Fixed points and linearization on a plane domain · [Lean](../../formal/CutOverlaps/CoastCoordinates.lean#L104) | [68](https://hexagonmath.org/pdf/2612.06322v1#page=68) |
+| Example 3.2.2 | Why a common fixed point must be excluded · [Lean](../../formal/CutOverlaps/CoastCoordinates.lean#L304) | [69](https://hexagonmath.org/pdf/2612.06322v1#page=69) |
+| Proposition 3.5.1 | The entropy cost of exponential accuracy on the interval · [Lean](../../formal/CutOverlaps/CoastReports.lean#L95) | [73](https://hexagonmath.org/pdf/2612.06322v1#page=73) |
+| Lemma 3.6.1 | Doubly exponential accuracy and the projective case · [Lean](../../formal/CutOverlaps/CoastReports.lean#L106) | [75](https://hexagonmath.org/pdf/2612.06322v1#page=75) |
+| Proposition 3.7.1 | A summable estimate for refinement at remote scales · [Lean](../../formal/CutOverlaps/CoastTrees.lean#L637) | [79](https://hexagonmath.org/pdf/2612.06322v1#page=79) |
 
 ## From local comparisons to a bound for two histories
 
 | Result | Topic | Page |
 |---|---|---:|
-| Theorem 3.8.1 | Local disk actions from interval comparisons | [83](https://hexagonmath.org/pdf/2612.06322v1#page=83) |
-| Theorem 3.9.1 | Local disk actions in the presence of a nonreal multiplier | [86](https://hexagonmath.org/pdf/2612.06322v1#page=86) |
-| Theorem 3.10.1 | Counting edges in a graph on four disks | [91](https://hexagonmath.org/pdf/2612.06322v1#page=91) |
-| Corollary 3.10.2 | Bounding the combined mass of two couplings | [92](https://hexagonmath.org/pdf/2612.06322v1#page=92) |
-| Proposition 3.11.1 | Two histories with a separate threshold at each chosen step | [95](https://hexagonmath.org/pdf/2612.06322v1#page=95) |
+| Theorem 3.8.1 | Local disk actions from interval comparisons · [Lean](../../formal/CutOverlaps/CoastUpper.lean#L619) | [83](https://hexagonmath.org/pdf/2612.06322v1#page=83) |
+| Theorem 3.9.1 | Local disk actions in the presence of a nonreal multiplier · [Lean](../../formal/HolomorphicOverlaps/PlanePrescribed.lean#L17) | [86](https://hexagonmath.org/pdf/2612.06322v1#page=86) |
+| Theorem 3.10.1 | Counting edges in a graph on four disks · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L443) | [91](https://hexagonmath.org/pdf/2612.06322v1#page=91) |
+| Corollary 3.10.2 | Bounding the combined mass of two couplings · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L740) | [92](https://hexagonmath.org/pdf/2612.06322v1#page=92) |
+| Proposition 3.11.1 | Two histories with a separate threshold at each chosen step · [Lean](../../formal/CutOverlaps/CoastGaps.lean#L742) | [95](https://hexagonmath.org/pdf/2612.06322v1#page=95) |
 
 ## Collisions and the pressure deficit on the interval and in the plane
 

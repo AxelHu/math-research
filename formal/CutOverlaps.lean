@@ -41,3 +41,11 @@ import CutOverlaps.AtlasScales
 import CutOverlaps.AtlasCollisions
 import CutOverlaps.SurveyFlags
 import CutOverlaps.SurveyLocalization
+import CutOverlaps.CoastTrees
+import CutOverlaps.CoastCoordinates
+import CutOverlaps.CoastUpper
+import CutOverlaps.CoastTrees
+import CutOverlaps.CoastCoordinates
+import CutOverlaps.CoastObstruction
+import CutOverlaps.CoastExtensions
+import CutOverlaps.CoastGaps
