@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3136 do throwError "unexpected module count {m}"
+  unless m == 3152 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -474,3 +474,21 @@ run_cmd do
 #print axioms CutOverlaps.Canopy.copies
 #print axioms CutOverlaps.Tandem.interval_of_gap
 #print axioms CutOverlaps.Tandem.disk_of_gap
+#print axioms CutOverlaps.Rows.many
+#print axioms CutOverlaps.Recover.transfer
+#print axioms CutOverlaps.Chime.transfer
+#print axioms CutOverlaps.History.Switch.change_of_scale
+#print axioms CutOverlaps.GateGrowth.General.random_laws
+#print axioms CutOverlaps.History.Ordinary.packetError_zero
+#print axioms CutOverlaps.History.Ordinary.packet
+#print axioms CutOverlaps.History.Ordinary.tail
+#print axioms CutOverlaps.History.Trial.Plan.actual_tail
+#print axioms CutOverlaps.History.Trial.base_label
+#print axioms CutOverlaps.History.Visible.labelled
+#print axioms CutOverlaps.History.Visible.superlinear
+#print axioms CutOverlaps.History.Trial.original_splice
+#print axioms CutOverlaps.History.Trial.weighted_splice
+#print axioms CutOverlaps.PlaceSelect.Pencil.real_selection
+#print axioms CutOverlaps.PlaceSelect.Pencil.simultaneous
+#print axioms CutOverlaps.History.Posterior.Range.labels
+#print axioms CutOverlaps.History.Posterior.Range.pure

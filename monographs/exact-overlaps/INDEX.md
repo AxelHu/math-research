@@ -100,30 +100,30 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Lemma 4.2.1 | From collision probabilities to loss of label entropy | [101](https://hexagonmath.org/pdf/2612.06322v1#page=101) |
-| Proposition 4.2.2 | Detecting several discrepancies by independent insertions | [102](https://hexagonmath.org/pdf/2612.06322v1#page=102) |
+| Lemma 4.2.1 | From collision probabilities to loss of label entropy · [Lean](../../formal/DistinctPressure/CollisionSum/Hamming.lean#L39) | [101](https://hexagonmath.org/pdf/2612.06322v1#page=101) |
+| Proposition 4.2.2 | Detecting several discrepancies by independent insertions · [Lean](../../formal/CutOverlaps/ChainCollisions.lean#L413) | [102](https://hexagonmath.org/pdf/2612.06322v1#page=102) |
 | Proposition 5.3.1 | Collisions with independent insertions in the plane · [Lean](../../formal/CutOverlaps/AtlasCollisions.lean#L645) | [138](https://hexagonmath.org/pdf/2612.06322v1#page=138) |
-| Lemma 4.3.1 | Independent spaces of infinitesimal coordinate changes | [103](https://hexagonmath.org/pdf/2612.06322v1#page=103) |
-| Proposition 4.4.1 | Recovering the inner map of an interval composition | [104](https://hexagonmath.org/pdf/2612.06322v1#page=104) |
+| Lemma 4.3.1 | Independent spaces of infinitesimal coordinate changes · [Lean](../../formal/CutOverlaps/HistoryMarkerReal.lean#L36) | [103](https://hexagonmath.org/pdf/2612.06322v1#page=103) |
+| Proposition 4.4.1 | Recovering the inner map of an interval composition · [Lean](../../formal/CutOverlaps/ChainCoordinates.lean#L163) | [104](https://hexagonmath.org/pdf/2612.06322v1#page=104) |
 | Proposition 5.4.1 | Recovering an inner holomorphic map · [Lean](../../formal/CutOverlaps/AtlasInverse.lean#L119) | [139](https://hexagonmath.org/pdf/2612.06322v1#page=139) |
-| Theorem 4.5.1 | From reverse tests to a point observation on the interval | [106](https://hexagonmath.org/pdf/2612.06322v1#page=106) |
+| Theorem 4.5.1 | From reverse tests to a point observation on the interval · [Lean](../../formal/CutOverlaps/ChainTransfer.lean#L488) | [106](https://hexagonmath.org/pdf/2612.06322v1#page=106) |
 | Proposition 5.5.1 | From a sequence of words to a point in the holomorphic case · [Lean](../../formal/CutOverlaps/AtlasObservation.lean#L185) | [141](https://hexagonmath.org/pdf/2612.06322v1#page=141) |
-| Proposition 4.6.1 | A random change of scale at small entropy cost | [111](https://hexagonmath.org/pdf/2612.06322v1#page=111) |
-| Lemma 4.6.2 | Entropy growth under independent addition | [112](https://hexagonmath.org/pdf/2612.06322v1#page=112) |
-| Corollary 4.9.1 | The remaining entropy at fine scales on the interval | [121](https://hexagonmath.org/pdf/2612.06322v1#page=121) |
+| Proposition 4.6.1 | A random change of scale at small entropy cost · [Lean](../../formal/CutOverlaps/ChainGate.lean#L260) | [111](https://hexagonmath.org/pdf/2612.06322v1#page=111) |
+| Lemma 4.6.2 | Entropy growth under independent addition · [Lean](../../formal/CutOverlaps/ChainGrowth.lean#L695) | [112](https://hexagonmath.org/pdf/2612.06322v1#page=112) |
+| Corollary 4.9.1 | The remaining entropy at fine scales on the interval · [Lean](../../formal/CutOverlaps/ChainGrid.lean#L333) | [121](https://hexagonmath.org/pdf/2612.06322v1#page=121) |
 | Corollary 5.7.1 | The remaining entropy at fine scales in the holomorphic case · [Lean](../../formal/CutOverlaps/AtlasScales.lean#L213) | [152](https://hexagonmath.org/pdf/2612.06322v1#page=152) |
-| Proposition 4.10.1 | Information visible at exponential accuracy | [122](https://hexagonmath.org/pdf/2612.06322v1#page=122) |
-| Proposition 4.11.1 | Combining the estimates at three ranges of resolution | [123](https://hexagonmath.org/pdf/2612.06322v1#page=123) |
-| Lemma 4.14.1 | Two independent samples conditional on one report | [130](https://hexagonmath.org/pdf/2612.06322v1#page=130) |
-| Proposition 4.14.2 | An entropy estimate for shorter intervening words | [130](https://hexagonmath.org/pdf/2612.06322v1#page=130) |
+| Proposition 4.10.1 | Information visible at exponential accuracy · [Lean](../../formal/CutOverlaps/ChainLabels.lean#L603) | [122](https://hexagonmath.org/pdf/2612.06322v1#page=122) |
+| Proposition 4.11.1 | Combining the estimates at three ranges of resolution · [Lean](../../formal/CutOverlaps/ChainSplices.lean#L686) | [123](https://hexagonmath.org/pdf/2612.06322v1#page=123) |
+| Lemma 4.14.1 | Two independent samples conditional on one report · [Lean](../../formal/CutOverlaps/HistoryPosteriorTemplate.lean#L31) | [130](https://hexagonmath.org/pdf/2612.06322v1#page=130) |
+| Proposition 4.14.2 | An entropy estimate for shorter intervening words · [Lean](../../formal/CutOverlaps/ChainPosterior.lean#L61) | [130](https://hexagonmath.org/pdf/2612.06322v1#page=130) |
 
 ## Free words and projective selection
 
 | Result | Topic | Page |
 |---|---|---:|
 | Corollary 5.1.1 | The free case of the holomorphic set formula · [Lean](../../formal/CutOverlaps/HistorySetsFree.lean#L33) | [132](https://hexagonmath.org/pdf/2612.06322v1#page=132) |
-| Theorem 4.13.1 | Free selection at polynomial cost on the projective line | [125](https://hexagonmath.org/pdf/2612.06322v1#page=125) |
-| Lemma 4.13.2 | Simultaneous matrix bounds at several absolute values | [126](https://hexagonmath.org/pdf/2612.06322v1#page=126) |
+| Theorem 4.13.1 | Free selection at polynomial cost on the projective line · [Lean](../../formal/CutOverlaps/ChainLines.lean#L637) | [125](https://hexagonmath.org/pdf/2612.06322v1#page=125) |
+| Lemma 4.13.2 | Simultaneous matrix bounds at several absolute values · [Lean](../../formal/CutOverlaps/ChainPlaces.lean#L870) | [126](https://hexagonmath.org/pdf/2612.06322v1#page=126) |
 | Proposition 5.2.1 | Dimension in the complex projective case · [Lean](../../formal/CutOverlaps/HistoryVarFinal.lean#L35) | [133](https://hexagonmath.org/pdf/2612.06322v1#page=133) |
 | Lemma 5.2.2 | Weighted selection for complex projective maps · [Lean](../../formal/CutOverlaps/AtlasWeights.lean#L467) | [134](https://hexagonmath.org/pdf/2612.06322v1#page=134) |
 | Lemma 5.2.3 | A finite test for a nonreal multiplier · [Lean](../../formal/CutOverlaps/AtlasMultipliers.lean#L149) | [135](https://hexagonmath.org/pdf/2612.06322v1#page=135) |

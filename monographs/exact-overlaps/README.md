@@ -88,6 +88,10 @@ With full support, how much can one lose by insisting on a single invariant subs
 
 [Chapter 3](../../papers/cut-overlaps/Coast.lean) treats both the interval and the plane. The [tree estimate](../../formal/CutOverlaps/CoastShifts.lean#L861) controls the total cost of many refinements. It chooses the good words before the initial report and the target partition. In the interval case, [real polynomials on an upper half-plane compact set](../../formal/CutOverlaps/CoastUpper.lean#L263) give the local changes of coordinates needed for four prescribed disks. See the [proof guide](../../papers/cut-overlaps/Coverage.md#two-histories-in-chapter-3) for the choice of comparison length and the direction of the argument.
 
+### Counting distinct interval maps
+
+[Chapter 4](../../papers/cut-overlaps/Chain.lean) compares the information carried by a word at three ranges of resolution. The [same random experiment](../../formal/CutOverlaps/ChainSplices.lean#L686) gives all three bounds, even when some target products have probability zero. The [projective argument](../../formal/CutOverlaps/ChainPlaces.lean#L870) builds a common partition for a finite list of representations by refining it one absolute value at a time.
+
 ### Holomorphic systems
 
 The [Chapter 5 checks](../../papers/cut-overlaps/Atlas.lean) start with exact products. In the complex projective case a table of [at most 135 connecting words](../../formal/CutOverlaps/AtlasMultipliers.lean#L149) can be chosen at [every sufficiently large prescribed length](../../formal/CutOverlaps/AtlasMultipliers.lean#L244). The [selection in the original chart](../../formal/CutOverlaps/AtlasWeights.lean#L740) keeps a nonreal attracting multiplier.
