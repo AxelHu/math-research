@@ -31,7 +31,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Theorem 1.4.2 | Counting restrictions to the smallest generalized sphere · [Lean](../../papers/cut-overlaps/Conformal.lean#L47) | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) |
 | Theorem 1.4.3 | Low orders under a block approximation of spelling costs · [Lean](../../papers/cut-overlaps/Conformal.lean#L53) | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) |
 | Theorem 1.4.4 | Prefix codes and low orders at a common exterior fixed point · [Lean](../../papers/cut-overlaps/Conformal.lean#L61) | [18](https://hexagonmath.org/pdf/2612.06322v1#page=18) |
-| Theorem 6.3.1 | The measure formula for a stationary source | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
+| Theorem 6.3.1 | The measure formula for a stationary source · [Lean](../../formal/CutOverlaps/ConformalTesting.lean#L674) | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
 
 ## What independence at a cut gives
 
@@ -137,9 +137,9 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Lemma 6.1.1 | Zariski density of positive words and of the attractor · [Lean](../../formal/CutOverlaps/ConformalDensity.lean#L182) | [158](https://hexagonmath.org/pdf/2612.06322v1#page=158) |
 | Proposition 6.2.1 | Entropy growth in the full derivative · [Lean](../../formal/CutOverlaps/AtlasReadings.lean#L286) | [160](https://hexagonmath.org/pdf/2612.06322v1#page=160) |
 | Corollary 6.2.2 | Exceptional cells for derivative measurements · [Lean](../../formal/CutOverlaps/AtlasReadings.lean#L263) | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
-| Lemma 6.3.2 | A finite set of directions for testing coefficients | [166](https://hexagonmath.org/pdf/2612.06322v1#page=166) |
-| Proposition 6.3.3 | An information bound at exponential accuracy | [167](https://hexagonmath.org/pdf/2612.06322v1#page=167) |
-| Lemma 6.3.4 | Localizing every difference with a single prefix | [169](https://hexagonmath.org/pdf/2612.06322v1#page=169) |
+| Lemma 6.3.2 | A finite set of directions for testing coefficients · [Lean](../../formal/CutOverlaps/SurveyPerturbation.lean#L376) | [166](https://hexagonmath.org/pdf/2612.06322v1#page=166) |
+| Proposition 6.3.3 | An information bound at exponential accuracy · [Lean](../../formal/CutOverlaps/SurveyLocalization.lean#L502) | [167](https://hexagonmath.org/pdf/2612.06322v1#page=167) |
+| Lemma 6.3.4 | Localizing every difference with a single prefix · [Lean](../../formal/CutOverlaps/SurveyLocalization.lean#L535) | [169](https://hexagonmath.org/pdf/2612.06322v1#page=169) |
 | Theorem 6.4.1 | One free code for products of all lengths · [Lean](../../formal/CutOverlaps/ConformalFreeCode.lean#L191) | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
-| Lemma 6.4.2 | A quotient estimate using partial flags | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
+| Lemma 6.4.2 | A quotient estimate using partial flags · [Lean](../../formal/CutOverlaps/SurveyFlags.lean#L718) | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
 | Lemma 6.4.3 | Avoiding a polynomial zero set at prescribed lengths · [Lean](../../formal/CutOverlaps/AtlasEscape.lean#L52) | [179](https://hexagonmath.org/pdf/2612.06322v1#page=179) |

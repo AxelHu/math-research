@@ -1,7 +1,7 @@
 <!-- 270 geometry -->
 # Exact overlaps with infinite past–future information
 
-AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Common states](Compatibility.lean) · [Equality](Boundary.lean) · [Bridges](Bridges.lean) · [Exchanges](Exchanges.lean) · [Packets](Packets.lean) · [Atlas](Atlas.lean) · [Attractors](Attractors.lean) · [Conformal systems](Conformal.lean) · [Audit](Audit.lean)
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Common states](Compatibility.lean) · [Equality](Boundary.lean) · [Bridges](Bridges.lean) · [Exchanges](Exchanges.lean) · [Packets](Packets.lean) · [Atlas](Atlas.lean) · [Survey](Survey.lean) · [Attractors](Attractors.lean) · [Conformal systems](Conformal.lean) · [Audit](Audit.lean)
 
 See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the cut estimates.
 
@@ -35,6 +35,8 @@ For similarities in any finite dimension, [Similarity.lean](Similarity.lean) che
 
 [Atlas.lean](Atlas.lean) follows the holomorphic arguments in Chapter 5 and the density, derivative and coding results in Chapter 6. The [proof guide](Coverage.md#holomorphic-products-and-observations) gives the standing hypotheses used in the argument by contradiction.
 
+[Survey.lean](Survey.lean) covers the remaining statements of Chapter 6. See the [guide to the estimates](Coverage.md#uniform-tests-in-chapter-6) for the domain of comparison and the choice of reference point.
+
 [Packets.lean](Packets.lean) gives the one-observation theorem and its combination with the exchange estimate. See [One observation](Coverage.md#one-observation) for the conditioning and the uniformity in the scale.
 
 [Exchanges.lean](Exchanges.lean) links the common typical set, the ambient-space criteria, the full-support examples with a hidden state, the common deletion lemma and the exchange estimate. The [proof guide](Coverage.md#resampling-and-exchanges) explains why no comparison of word probabilities is needed.
@@ -59,6 +61,7 @@ lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Bridges.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Exchanges.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Packets.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Atlas.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Survey.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Attractors.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Conformal.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean

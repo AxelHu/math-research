@@ -39,3 +39,5 @@ import CutOverlaps.AtlasMultipliers
 import CutOverlaps.AtlasInverse
 import CutOverlaps.AtlasScales
 import CutOverlaps.AtlasCollisions
+import CutOverlaps.SurveyFlags
+import CutOverlaps.SurveyLocalization

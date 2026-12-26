@@ -96,6 +96,8 @@ For Möbius maps with no common fixed point on the sphere, [Conformal.lean](../.
 
 The [derivative law](../../formal/CutOverlaps/AtlasReadings.lean#L286) controls the scale and orthogonal part together. The [exceptional cells](../../formal/CutOverlaps/AtlasReadings.lean#L263) are estimated under the very same law.
 
+The [Chapter 6 checks](../../papers/cut-overlaps/Survey.lean) include a [finite table of prefixes](../../formal/CutOverlaps/SurveyPerturbation.lean#L376) for detecting a small polynomial change. The [exponential reports](../../formal/CutOverlaps/SurveyLocalization.lean#L502) control the maps on a fixed neighborhood of the core without using the final entropy identity. For [simultaneous localization](../../formal/CutOverlaps/SurveyLocalization.lean#L535), one word sampled from its original marginal works for all pairs up to the prescribed length, with probability at least one half.
+
 With a [common exterior fixed point](../../papers/cut-overlaps/Conformal.lean#L61), the proof reduces to similarities. The prefix-code formula allows unequal lengths. The [formal proof](../../papers/cut-overlaps/Coverage.md#a-common-exterior-fixed-point) also gives the same supremum using only trials whose words have one letter-count vector, with any prescribed minimum length.
 
 We are continuing the formalization of supporting results and examples. The [index of results](INDEX.md) links to checked Lean statements, including all fifteen principal results. Some proofs differ from the arguments in the published text.

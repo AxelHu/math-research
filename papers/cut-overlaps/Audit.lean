@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3119 do throwError "unexpected module count {m}"
+  unless m == 3126 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -432,3 +432,28 @@ run_cmd do
 #print axioms CutOverlaps.Lorentz.Pulse.field_eq
 #print axioms CutOverlaps.Lorentz.Pulse.rank_formula
 #print axioms CutOverlaps.PlaceSelect.Flags.Escape.code_escape
+#print axioms CutOverlaps.Lorentz.Scope.table
+#print axioms CutOverlaps.Lorentz.Scope.perturbations
+#print axioms CutOverlaps.Lorentz.Scope.witness
+#print axioms CutOverlaps.Lorentz.Scope.directions
+#print axioms CutOverlaps.Lorentz.Scope.separation
+#print axioms CutOverlaps.Lorentz.Scope.adjusted
+#print axioms CutOverlaps.Lorentz.Scope.secants
+#print axioms CutOverlaps.Lorentz.Scope.dense_image
+#print axioms CutOverlaps.Lorentz.Scope.compact_frames
+#print axioms CutOverlaps.Lorentz.Scope.Normal.weights
+#print axioms CutOverlaps.Lorentz.Survey.precision
+#print axioms CutOverlaps.Lorentz.Survey.localization
+#print axioms CutOverlaps.Lorentz.Survey.reports
+#print axioms CutOverlaps.Lorentz.Survey.hidden
+#print axioms CutOverlaps.Lorentz.Survey.marginal
+#print axioms CutOverlaps.Lorentz.Survey.derivative
+#print axioms CutOverlaps.Lorentz.Survey.sweep
+#print axioms CutOverlaps.Lorentz.Survey.expand
+#print axioms CutOverlaps.Lorentz.Survey.near
+#print axioms CutOverlaps.Lorentz.Survey.ratio
+#print axioms CutOverlaps.Lorentz.Survey.screen
+#print axioms CutOverlaps.Lorentz.Survey.sandwich
+#print axioms CutOverlaps.PlaceSelect.Slopes.quotient
+#print axioms CutOverlaps.PlaceSelect.Slopes.bound
+#print axioms CutOverlaps.Lorentz.Core.full_measure
