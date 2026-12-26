@@ -2,7 +2,7 @@
 
 [Exact overlaps and dimension for stationary measures and conformal attractors](README.md) · [PDF](paper.pdf) · [Principal results and proofs](README.md#principal-results)
 
-The 85 entries follow the subject order of the printed index on pages 197–198. Page numbers open the statement in the published PDF. Lean links open the checked statements or their readers. All 85 entries now have Lean links.
+The 85 entries follow the subject order of the printed index on pages 197–198. Page numbers open the statement in the published PDF. Lean links open the checked statements or their readers. For additional examples and estimates see the [companion](../../papers/cut-overlaps/Companion.lean).
 
 1. [Measures and attractors](#measures-and-attractors)
 2. [What independence at a cut gives](#what-independence-at-a-cut-gives)

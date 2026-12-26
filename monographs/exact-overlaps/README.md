@@ -58,6 +58,10 @@ The [index](INDEX.md) links all 85 numbered results to Lean, including end-to-en
 
 [Appendix B](https://hexagonmath.org/pdf/2612.06322v1#page=192) records the coverage at the time of publication. The table above follows the current library. The [proof guide](../../papers/cut-overlaps/Coverage.md) traces the main arguments through the libraries. A formal proof of a conclusion can take a different route from the paper.
 
+### An example with two kinds of dependence
+
+Can a product reveal information about a very long past and still hide linearly many bits of its spelling? In the [four-letter example](../../formal/CutOverlaps/CompanionCopying.lean#L452), rare long blocks of copied bits give infinite information between the past and the real point. Exchanging two adjacent markers leaves a product unchanged. The [finite-length bounds](../../formal/CutOverlaps/CompanionLoss.lean#L403) show that this second effect strictly lowers the dimension. The extra generator changes the first partition sum while [preserving the pressure zero](../../formal/CutOverlaps/CompanionPressure.lean#L223) of the attractor.
+
 ### Similarities
 
 [SimilarityCheck.spanning](../../papers/cut-overlaps/Similarity.lean#L160) proves Theorem 1.3.1 for arbitrary orthogonal products. As in Chapter 2, take the affine span of the full attractor as the ambient space. For the stationary law with $q\ll p$ and every letter of positive probability, the proof gives the attained minimum on every invariant quotient, including the original space. Almost every conditional measure on a fibre of each fixed projection has exact dimension equal to the dimension drop.

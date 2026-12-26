@@ -63,3 +63,9 @@ import CutOverlaps.ChainLines
 import CutOverlaps.ChainPlaces
 import CutOverlaps.ChainPosterior
 import CutOverlaps.SmoothingUniformity
+import CutOverlaps.CompanionCopying
+import CutOverlaps.CompanionRatios
+import CutOverlaps.CompanionPressure
+import CutOverlaps.CompanionDecoder
+import CutOverlaps.CompanionTransfer
+import CutOverlaps.CompanionContinuation

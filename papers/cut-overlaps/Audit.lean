@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3162 do throwError "unexpected module count {m}"
+  unless m == 3174 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -507,3 +507,38 @@ run_cmd do
 #print axioms CutOverlaps.Dictionary.MetricCode.Port.Products.on_events
 #print axioms CutOverlaps.Dictionary.MetricCode.Port.Products.words
 #print axioms CutOverlaps.Dictionary.MetricCode.Cascade.derived_estimate
+#print axioms CutOverlaps.Renewal.Wall.stationary
+#print axioms CutOverlaps.Renewal.Wall.same_null
+#print axioms CutOverlaps.Renewal.Wall.process
+#print axioms CutOverlaps.Renewal.Wall.full_support
+#print axioms CutOverlaps.Renewal.Cubic.renewal
+#print axioms CutOverlaps.Renewal.Cubic.diagonal_bound
+#print axioms CutOverlaps.Renewal.Cubic.boundary_bound
+#print axioms CutOverlaps.Renewal.fragment_law
+#print axioms CutOverlaps.Renewal.shared
+#print axioms CutOverlaps.Renewal.flip_invariant
+#print axioms CutOverlaps.Renewal.swap_invariant
+#print axioms CutOverlaps.Renewal.isolated
+#print axioms CutOverlaps.Renewal.unlike
+#print axioms CutOverlaps.Renewal.copying_example
+#print axioms CutOverlaps.Renewal.readStream_eq
+#print axioms CutOverlaps.Renewal.readStream_measurable
+#print axioms CutOverlaps.Renewal.bits_of_positions
+#print axioms CutOverlaps.Renewal.pressure_same
+#print axioms CutOverlaps.Renewal.derivative_sums
+#print axioms CutOverlaps.Renewal.first_sum_strict
+#print axioms CutOverlaps.Renewal.zero_iff
+#print axioms CutOverlaps.Renewal.below
+#print axioms CutOverlaps.Renewal.above
+#print axioms CutOverlaps.Renewal.products_iff
+#print axioms CutOverlaps.Renewal.no_chart
+#print axioms CutOverlaps.Renewal.read_future
+#print axioms CutOverlaps.Renewal.Cubic.actual
+#print axioms CutOverlaps.Renewal.Cubic.independent
+#print axioms CutOverlaps.Renewal.example_dimension
+#print axioms CutOverlaps.Fields.report_transfer
+#print axioms CutOverlaps.Fields.of_uniformly
+#print axioms CutOverlaps.Reach.continue_once
+#print axioms CutOverlaps.Reach.propagate
+#print axioms CutOverlaps.Reach.geometry
+#print axioms CutOverlaps.Reach.blocked
