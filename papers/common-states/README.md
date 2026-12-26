@@ -3,7 +3,7 @@
 
 [Paper](paper.pdf) · [Source](paper.tex) · [Lean library](../../formal/CommonStates.lean) · [Statements](Statement.lean) · [Audit](Audit.lean)
 
-See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for quotients depending on a common state.
+See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for quotients depending on a common state. The [Lean statement](../cut-overlaps/Compatibility.lean) and [proof guide](../cut-overlaps/Coverage.md#quotients-at-a-reverse-cut) give the dimension formula, state bounds and sharp examples for similarities.
 
 Revision 2, December 2026. Let `p` be the stationary ergodic law of a finite-alphabet process, and let `q` be the independent product of its past and future marginals. Suppose `p ≪ q`. Theorem 1.1 computes the exact dimension of the point coded by an arbitrary family of contracting similarities. It also computes dimensions on quotients and in fibres. The alphabet may contain forbidden transitions and different words may induce exactly the same map.
 

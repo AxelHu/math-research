@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 2969 do throwError "unexpected module count {m}"
+  unless m == 3057 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -334,3 +334,15 @@ run_cmd do
 #print axioms CutOverlaps.Lorentz.Exterior.Report.balanced_sets
 #print axioms CutOverlaps.Lorentz.Exterior.Report.balanced_orders
 #print axioms CutOverlaps.Lorentz.Spectrum.Prefix.System.balanced_variational
+#print axioms CutOverlaps.History.Junction.SimInput.compatible
+#print axioms CutOverlaps.History.Junction.SimInput.finite_states
+#print axioms CutOverlaps.History.Junction.SimInput.connected_states
+#print axioms CutOverlaps.History.Junction.SimInput.quarter
+#print axioms CutOverlaps.History.Junction.SimInput.eventual_quarter
+#print axioms CutOverlaps.History.Junction.Sharp.optimal
+#print axioms CutOverlaps.History.Junction.Sharp.common_sequence
+#print axioms CutOverlaps.History.Junction.Sharp.bounded_examples
+#print axioms CutOverlaps.History.Junction.SimInput.critical
+#print axioms CutOverlaps.History.Junction.Touch.moment
+#print axioms CutOverlaps.History.Junction.Touch.endpoint
+#print axioms CutOverlaps.History.Junction.Touch.bounded_of_energy

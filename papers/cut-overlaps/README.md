@@ -1,7 +1,7 @@
 <!-- 270 geometry -->
 # Exact overlaps with infinite past–future information
 
-AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Attractors](Attractors.lean) · [Audit](Audit.lean)
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Common states](Compatibility.lean) · [Attractors](Attractors.lean) · [Conformal systems](Conformal.lean) · [Audit](Audit.lean)
 
 See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the cut estimates.
 
@@ -31,6 +31,8 @@ For the plane, [Domain.lean](Domain.lean) starts from holomorphic injections on 
 
 For similarities in any finite dimension, [Similarity.lean](Similarity.lean) checks Theorem 1.2 and [Theorem 1.3.1 of the monograph](../../monographs/exact-overlaps/#similarities). The minimum is attained for the original measure and for every invariant projection. Almost every conditional measure on the fibres of each fixed projection has dimension equal to the drop in dimension. The monograph takes the affine span of the full attractor as its ambient space. In these coordinates [the complete proof](Coverage.md#arbitrary-rotation-entropy) works at any rotation entropy rate. The zero-rate proof also works in a larger ambient space. Its rate hypothesis holds automatically in dimensions at most two, including systems with reflections.
 
+[Compatibility.lean](Compatibility.lean) starts instead with the law $p$ absolutely continuous with respect to the product $q$ of its two half-line marginals. Theorems 1.3.2–1.3.4 of the [monograph](../../monographs/exact-overlaps/#common-states) give the dimension formula with state-dependent kernels, the sharp cost of a single kernel and a weak second-moment threshold. The [proof guide](Coverage.md#quotients-at-a-reverse-cut) includes a route through the return-time argument and both families of examples.
+
 For Möbius maps without a common fixed point on the sphere, see [Conformal.lean](Conformal.lean) and the [proof guide](Coverage.md#products-on-the-smallest-sphere). Theorems 1.4.1–1.4.3 of the monograph use the original maps, count the products on the smallest generalized sphere and include the variational and pressure formulas for orders between zero and one. [Theorem 1.4.4](Coverage.md#a-common-exterior-fixed-point) handles a common exterior fixed point by a prefix-code formula.
 
 The guide links to the entries of these arguments. The root also collects special cases and auxiliary estimates. Use the repository's pinned Lean 4.29.0 environment. From the root run
@@ -41,6 +43,7 @@ lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Statement.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Line.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Domain.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Similarity.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Compatibility.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Attractors.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Conformal.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean

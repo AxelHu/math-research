@@ -15,7 +15,7 @@ The geometry determines what to count. In the plane one may have to examine proj
 
 ## Principal results
 
-The **Statement** and **Proof** columns open the corresponding pages of the Hexagon PDF. Twelve of the fifteen principal results now have end-to-end Lean proofs. For the other three the last column links to the current scope.
+The **Statement** and **Proof** columns open the corresponding pages of the Hexagon PDF. All fifteen principal results now have end-to-end Lean proofs. The last column links to the checked statements in this repository.
 
 | No. | Result | Statement | Proof | Lean 4 |
 |---|---|---:|---:|---|
@@ -27,9 +27,9 @@ The **Statement** and **Proof** columns open the corresponding pages of the Hexa
 | 1.2.2 | Stationary measures in the three cases | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) | [70](https://hexagonmath.org/pdf/2612.06322v1#page=70) | [Domain.lean](../../papers/cut-overlaps/Domain.lean) |
 | 1.2.3 | Attractors and the projection obstruction | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) | [132](https://hexagonmath.org/pdf/2612.06322v1#page=132) | [Attractors.lean](../../papers/cut-overlaps/Attractors.lean) |
 | 1.3.1 | Invariant quotients and fibres | [13](https://hexagonmath.org/pdf/2612.06322v1#page=13) | [22](https://hexagonmath.org/pdf/2612.06322v1#page=22) | [Similarity.lean](../../papers/cut-overlaps/Similarity.lean#L160) |
-| 1.3.2 | State-dependent quotients and fibres | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) | [Scope](#common-states) |
-| 1.3.3 | The cost of a fixed subspace | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) | [Scope](#common-states) |
-| 1.3.4 | A sharp weak second-moment threshold | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [62](https://hexagonmath.org/pdf/2612.06322v1#page=62) | [Scope](#common-states) |
+| 1.3.2 | State-dependent quotients and fibres | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) | [Compatibility.lean](../../papers/cut-overlaps/Compatibility.lean#L30) |
+| 1.3.3 | The cost of a fixed subspace | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) | [Compatibility.lean](../../papers/cut-overlaps/Compatibility.lean#L41) |
+| 1.3.4 | A sharp weak second-moment threshold | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [62](https://hexagonmath.org/pdf/2612.06322v1#page=62) | [Compatibility.lean](../../papers/cut-overlaps/Compatibility.lean#L47) |
 | 1.4.1 | Dimension for full spherical span | [15](https://hexagonmath.org/pdf/2612.06322v1#page=15) | [156](https://hexagonmath.org/pdf/2612.06322v1#page=156) | [Conformal.lean](../../papers/cut-overlaps/Conformal.lean#L43) |
 | 1.4.2 | Restrictions to the smallest sphere | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) | [181](https://hexagonmath.org/pdf/2612.06322v1#page=181) | [Conformal.lean](../../papers/cut-overlaps/Conformal.lean#L47) |
 | 1.4.3 | Dimensions of orders between zero and one | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) | [183](https://hexagonmath.org/pdf/2612.06322v1#page=183) | [Conformal.lean](../../papers/cut-overlaps/Conformal.lean#L53) |
@@ -64,7 +64,9 @@ The choice of space matters. In a larger space, rotations normal to the attracto
 
 ### Common states
 
-For a stationary ergodic source with the reverse condition $p \ll q$, the quotient can depend on a state readable from either half. The [common-state proofs](../../papers/common-states/Statement.lean) cover the countable state, conditional triviality and absolute continuity on each positive state, and several density bounds. The [rotation comparison](../../papers/dependent-rotations/Statement.lean) treats a change of law under two-sided quasi-Bernoulli bounds. The full dimension and sharpness arguments in 1.3.2–1.3.4 are in the text.
+Under the reverse condition $p\ll q$, a stationary ergodic source can carry a state readable from either half. [Theorem 1.3.2](../../papers/cut-overlaps/Compatibility.lean#L30) allows different quotient kernels in different states. The minimum is attained, and the dimension lost in each projection equals the dimension on almost every fibre. This applies even with forbidden words and countably many common states.
+
+With full support, how much can one lose by insisting on a single invariant subspace? If that minimum is the ambient dimension $d$ and there are at most $m$ common states, the [sharp infimum](../../formal/CutOverlaps/JunctionResults.lean#L63) of the true dimension is $\lceil d/m\rceil$. With a connected rotation group, a [strict tail bound](../../papers/cut-overlaps/Compatibility.lean#L47) forces the two minima to agree. The [critical examples](../../formal/CutOverlaps/JunctionResults.lean#L101) use one fixed family of similarities and achieve the threshold $1/4$. See the [proof guide](../../papers/cut-overlaps/Coverage.md#quotients-at-a-reverse-cut).
 
 ### Conformal systems
 
@@ -72,7 +74,7 @@ For Möbius maps with no common fixed point on the sphere, [Conformal.lean](../.
 
 With a [common exterior fixed point](../../papers/cut-overlaps/Conformal.lean#L61), the proof reduces to similarities. The prefix-code formula allows unequal lengths. The [formal proof](../../papers/cut-overlaps/Coverage.md#a-common-exterior-fixed-point) also gives the same supremum using only trials whose words have one letter-count vector, with any prescribed minimum length.
 
-We will continue formalizing the reverse cut and common states in Theorems 1.3.2–1.3.4 and update this guide as those proofs are checked.
+We are continuing the formalization of supporting results and examples. This guide tracks the checked proofs for the fifteen principal results. Some use different arguments from the corresponding chapters.
 
 ## Reproduction and citation
 
