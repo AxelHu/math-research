@@ -21,7 +21,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Theorem 1.1.1 | Stationary measures on the interval · [Lean](../../papers/cut-overlaps/Line.lean#L32) | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
 | Corollary 1.1.2 | Independent letters and the entropy of a product · [Lean](../../papers/cut-overlaps/Line.lean#L44) | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
 | Theorem 1.1.3 | The pressure of distinct interval maps · [Lean](../../papers/cut-overlaps/Attractors.lean#L24) | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
-| Theorem 1.2.1 | Real multipliers, curves and real homotheties · [Lean](../../papers/cut-overlaps/Domain.lean#L67) | [10](https://hexagonmath.org/pdf/2612.06322v1#page=10) |
+| Theorem 1.2.1 | Real multipliers, curves and real homotheties · [Lean](../../formal/CutOverlaps/PairOpenStatement.lean#L22) | [10](https://hexagonmath.org/pdf/2612.06322v1#page=10) |
 | Theorem 1.2.2 | Stationary measures in the three planar cases · [Lean](../../papers/cut-overlaps/Domain.lean#L46) | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
 | Theorem 1.2.3 | Holomorphic attractors and optimization over projections · [Lean](../../papers/cut-overlaps/Attractors.lean#L57) | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
 | Example 1.2.4 | A free system with seven maps and only two vertical digits · [Lean](../../formal/CutOverlaps/SevenExample.lean#L22) | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
@@ -37,7 +37,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Lemma 2.1.1 | Equivalence at the cut and ergodicity of every power · [Lean](../../papers/cut-overlaps/Coverage.md#equivalence-at-a-cut) | [19](https://hexagonmath.org/pdf/2612.06322v1#page=19) |
+| Lemma 2.1.1 | Equivalence at the cut and ergodicity of every power · [Lean](../../formal/MobiusOverlaps/Mutual.lean#L56) · [Exterior](../../formal/MobiusOverlaps/ConditionalPositive.lean#L54) · [Powers](../../formal/MobiusOverlaps/TotalErgodicity.lean#L63) | [19](https://hexagonmath.org/pdf/2612.06322v1#page=19) |
 | Lemma 2.2.1 | One exceptional set at each end, uniform in word length · [Lean](../../formal/CutOverlaps/TwoEnds.lean#L72) | [20](https://hexagonmath.org/pdf/2612.06322v1#page=20) |
 | Lemma 2.2.2 | Resampling on a single typical set · [Lean](../../formal/CutOverlaps/StepsResampling.lean#L647) | [21](https://hexagonmath.org/pdf/2612.06322v1#page=21) |
 | Proposition 2.6.1 | Testing the cut after changing finitely many letters · [Lean](../../formal/CutOverlaps/PassageEdits.lean#L45) | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) |
@@ -48,22 +48,22 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Theorem 1.3.3 | The loss from using a fixed subspace · [Lean](../../papers/cut-overlaps/Compatibility.lean#L41) | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
-| Theorem 1.3.4 | The sharp weak second-moment threshold · [Lean](../../papers/cut-overlaps/Compatibility.lean#L47) | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Theorem 1.3.3 | The loss from using a fixed subspace · [Lean](../../papers/cut-overlaps/Compatibility.lean#L41) · [Moments](../../formal/CutOverlaps/JunctionMoments.lean#L233) · [Sharpness](../../formal/CutOverlaps/JunctionResults.lean#L63) | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Theorem 1.3.4 | The sharp weak second-moment threshold · [Lean](../../papers/cut-overlaps/Compatibility.lean#L47) · [Critical examples](../../formal/CutOverlaps/JunctionResults.lean#L101) | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
 | Proposition 2.4.1 | When the ambient space gives the correct answer · [Lean](../../formal/CutOverlaps/StepsAmbient.lean#L346) | [23](https://hexagonmath.org/pdf/2612.06322v1#page=23) |
 | Corollary 2.4.2 | The ambient formula at zero rotation entropy rate · [Lean](../../formal/CutOverlaps/StepsAmbient.lean#L353) | [24](https://hexagonmath.org/pdf/2612.06322v1#page=24) |
 | Proposition 2.5.1 | A hidden common state with every finite word allowed · [Lean](../../formal/CutOverlaps/StepsPrefixes.lean#L823) | [25](https://hexagonmath.org/pdf/2612.06322v1#page=25) |
 | Lemma 2.14.1 | Orbits of subspaces for finitely many states · [Lean](../../formal/CutOverlaps/JunctionRotations.lean#L543) | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) |
-| Theorem 2.15.1 | Attainment of the integer bound and the density at the cut · [Lean](../../papers/cut-overlaps/Boundary.lean#L41) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
-| Proposition 2.15.2 | Equality of rates forces agreement on exact relations · [Lean](../../papers/cut-overlaps/Boundary.lean#L55) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
-| Proposition 2.15.3 | A criterion using intersections of sets of pasts · [Lean](../../papers/cut-overlaps/Boundary.lean#L61) | [58](https://hexagonmath.org/pdf/2612.06322v1#page=58) |
-| Lemma 2.15.4 | A record with full support and zero additional entropy rate · [Lean](../../formal/CutOverlaps/BorderRecordScale.lean#L83) | [59](https://hexagonmath.org/pdf/2612.06322v1#page=59) |
+| Theorem 2.15.1 | Attainment of the integer bound and the density at the cut · [Lean](../../papers/cut-overlaps/Boundary.lean#L42) · [Attainment](../../formal/CutOverlaps/BorderExamples.lean#L29) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
+| Proposition 2.15.2 | Equality of rates forces agreement on exact relations · [Lean](../../formal/CutOverlaps/BorderOrderBounds.lean#L270) · [All moments](../../formal/CutOverlaps/BorderOrderBounds.lean#L645) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
+| Proposition 2.15.3 | A criterion using intersections of sets of pasts · [Lean](../../formal/CutOverlaps/BorderLimit.lean#L58) · [Every state](../../formal/CutOverlaps/BorderLimit.lean#L86) | [58](https://hexagonmath.org/pdf/2612.06322v1#page=58) |
+| Lemma 2.15.4 | A record with full support and zero additional entropy rate · [Lean](../../formal/CutOverlaps/BorderRecordTails.lean#L741) · [Conclusion](../../formal/CutOverlaps/BorderRecordScale.lean#L83) | [59](https://hexagonmath.org/pdf/2612.06322v1#page=59) |
 
 ## Bridges, rotations and observation
 
 | Result | Topic | Page |
 |---|---|---:|
-| Theorem 2.7.1 | The conditional law of a bridge of prescribed length · [Lean](../../formal/CutOverlaps/PassageResults.lean#L25) | [30](https://hexagonmath.org/pdf/2612.06322v1#page=30) |
+| Theorem 2.7.1 | The conditional law of a bridge of prescribed length · [Lean](../../formal/CutOverlaps/PassageResults.lean#L67) · [Conclusion](../../formal/CutOverlaps/PassageResults.lean#L25) | [30](https://hexagonmath.org/pdf/2612.06322v1#page=30) |
 | Lemma 2.7.2 | The tail of a compact group extension · [Lean](../../formal/CutOverlaps/PassageSkewProduct.lean#L127) | [31](https://hexagonmath.org/pdf/2612.06322v1#page=31) |
 | Corollary 2.7.3 | Several gaps in one comparison · [Lean](../../formal/CutOverlaps/PassageWeights.lean#L385) | [32](https://hexagonmath.org/pdf/2612.06322v1#page=32) |
 | Corollary 2.7.4 | Prescribing rotations in a bridge · [Lean](../../formal/CutOverlaps/PassageTargets.lean#L422) | [33](https://hexagonmath.org/pdf/2612.06322v1#page=33) |
@@ -72,7 +72,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Proposition 2.11.1 | Exchanges from a stationary endpoint · [Lean](../../formal/CutOverlaps/StepsBackward.lean#L574) | [41](https://hexagonmath.org/pdf/2612.06322v1#page=41) |
 | Proposition 2.12.1 | Testing a point with the original connecting words · [Lean](../../formal/CutOverlaps/ScenePackets.lean#L181) | [48](https://hexagonmath.org/pdf/2612.06322v1#page=48) |
 | Lemma A.1 | A polynomial kernel concentrated near the identity · [Lean](../../formal/CutOverlaps/SmoothingRecovery.lean#L82) | [189](https://hexagonmath.org/pdf/2612.06322v1#page=189) |
-| Lemma A.2 | Smoothing after a bounded number of products · [Lean](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) · [Lie algebra](../../formal/CutOverlaps/ComparisonBrackets.lean#L562) | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
+| Lemma A.2 | Smoothing after a bounded number of products · [Lean](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) · [Lie algebra](../../formal/CutOverlaps/ComparisonBrackets.lean#L562) · [Bounded noise](../../formal/CutOverlaps/BandsCosets.lean#L514) | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
 
 ## Analytic coordinates and the precision of an observation
 
@@ -84,7 +84,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Example 3.2.2 | Why a common fixed point must be excluded · [Lean](../../formal/CutOverlaps/CoastCoordinates.lean#L304) | [69](https://hexagonmath.org/pdf/2612.06322v1#page=69) |
 | Proposition 3.5.1 | The entropy cost of exponential accuracy on the interval · [Lean](../../formal/CutOverlaps/CoastReports.lean#L95) | [73](https://hexagonmath.org/pdf/2612.06322v1#page=73) |
 | Lemma 3.6.1 | Doubly exponential accuracy and the projective case · [Lean](../../formal/CutOverlaps/CoastReports.lean#L106) | [75](https://hexagonmath.org/pdf/2612.06322v1#page=75) |
-| Proposition 3.7.1 | A summable estimate for refinement at remote scales · [Lean](../../formal/CutOverlaps/CoastTrees.lean#L637) | [79](https://hexagonmath.org/pdf/2612.06322v1#page=79) |
+| Proposition 3.7.1 | A summable estimate for refinement at remote scales · [Lean](../../formal/CutOverlaps/CoastTrees.lean#L637) · [Plane](../../formal/CutOverlaps/CoastTrees.lean#L408) · [Curve](../../formal/CutOverlaps/CoastTrees.lean#L579) | [79](https://hexagonmath.org/pdf/2612.06322v1#page=79) |
 
 ## From local comparisons to a bound for two histories
 
@@ -92,8 +92,8 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 |---|---|---:|
 | Theorem 3.8.1 | Local disk actions from interval comparisons · [Lean](../../formal/CutOverlaps/CoastUpper.lean#L619) | [83](https://hexagonmath.org/pdf/2612.06322v1#page=83) |
 | Theorem 3.9.1 | Local disk actions in the presence of a nonreal multiplier · [Lean](../../formal/HolomorphicOverlaps/PlanePrescribed.lean#L17) | [86](https://hexagonmath.org/pdf/2612.06322v1#page=86) |
-| Theorem 3.10.1 | Counting edges in a graph on four disks · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L443) | [91](https://hexagonmath.org/pdf/2612.06322v1#page=91) |
-| Corollary 3.10.2 | Bounding the combined mass of two couplings · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L740) | [92](https://hexagonmath.org/pdf/2612.06322v1#page=92) |
+| Theorem 3.10.1 | Counting edges in a graph on four disks · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L443) · [Additive bound](../../formal/CutOverlaps/CoastExtensions.lean#L430) | [91](https://hexagonmath.org/pdf/2612.06322v1#page=91) |
+| Corollary 3.10.2 | Bounding the combined mass of two couplings · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L740) · [Additive bound](../../formal/CutOverlaps/CoastExtensions.lean#L727) | [92](https://hexagonmath.org/pdf/2612.06322v1#page=92) |
 | Proposition 3.11.1 | Two histories with a separate threshold at each chosen step · [Lean](../../formal/CutOverlaps/ComparisonModels.lean#L531) · [Plane](../../formal/CutOverlaps/ComparisonModels.lean#L517) · [Table selection](../../formal/CutOverlaps/CoastGaps.lean#L742) | [95](https://hexagonmath.org/pdf/2612.06322v1#page=95) |
 
 ## Collisions and the pressure deficit on the interval and in the plane
@@ -136,7 +136,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 |---|---|---:|
 | Lemma 6.1.1 | Zariski density of positive words and of the attractor · [Lean](../../formal/CutOverlaps/ConformalDensity.lean#L182) | [158](https://hexagonmath.org/pdf/2612.06322v1#page=158) |
 | Proposition 6.2.1 | Entropy growth in the full derivative · [Lean](../../formal/CutOverlaps/AtlasReadings.lean#L286) | [160](https://hexagonmath.org/pdf/2612.06322v1#page=160) |
-| Corollary 6.2.2 | Exceptional cells for derivative measurements · [Lean](../../formal/CutOverlaps/AtlasReadings.lean#L263) | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
+| Corollary 6.2.2 | Exceptional cells for derivative measurements · [Lean](../../formal/CutOverlaps/AtlasReadings.lean#L286) · [Exceptional cells](../../formal/CutOverlaps/AtlasReadings.lean#L263) | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
 | Lemma 6.3.2 | A finite set of directions for testing coefficients · [Lean](../../formal/CutOverlaps/SurveyPerturbation.lean#L376) | [166](https://hexagonmath.org/pdf/2612.06322v1#page=166) |
 | Proposition 6.3.3 | An information bound at exponential accuracy · [Lean](../../formal/CutOverlaps/SurveyLocalization.lean#L502) | [167](https://hexagonmath.org/pdf/2612.06322v1#page=167) |
 | Lemma 6.3.4 | Localizing every difference with a single prefix · [Lean](../../formal/CutOverlaps/SurveyLocalization.lean#L535) | [169](https://hexagonmath.org/pdf/2612.06322v1#page=169) |

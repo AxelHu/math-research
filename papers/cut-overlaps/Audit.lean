@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3179 do throwError "unexpected module count {m}"
+  unless m == 3182 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -565,3 +565,16 @@ run_cmd do
 #print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.decomposition
 #print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.identities
 #print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.generated
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.lipschitz
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.polynomial
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.windows
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.compact
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.density
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.regular
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.blur_probability
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.short
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.double_formula
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.bound
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.dominated
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.continuum
+#print axioms CutOverlaps.Dictionary.MetricCode.Resolution.lower_cost

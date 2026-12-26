@@ -96,6 +96,12 @@ With full support, how much can one lose by insisting on a single invariant subs
 
 [The Lie algebra calculation](../../formal/CutOverlaps/ComparisonBrackets.lean#L562) identifies the bracket span with the tangent space of the derived subgroup. It also proves that this tangent space equals its own bracket span. One can follow the calculation directly from small matrix motions or use the [exponential criterion](../../formal/CutOverlaps/ComparisonExponential.lean#L123).
 
+### Smoothing on a coset
+
+The [bounded displacement estimate](../../formal/CutOverlaps/BandsCosets.lean#L514) uses a cone of radius $r$ convolved with itself. Suppose each input density after this noise is at most $5/2$. For any sufficiently large real $M$, at radii $r\le M^{-D}$, twenty independent factors give a density between $3/4$ and $5/4$ with noise at the finer radius $r/M$. This includes different cosets, inversions and fixed rotations. The [error for longer products](../../formal/CutOverlaps/BandsCosets.lean#L436) decreases with both the length and the gain.
+
+There is also a conclusion for the [product without noise](../../formal/CutOverlaps/BandsEstimates.lean#L124). At a fixed spread constant choose the initial scale threshold first. Given $C$, $P$ and a tolerance, one length then works for all real exponents $p\le P$ and all tests with Haar $L^1$ norm at most one and Frobenius Lipschitz constant at most $CR^p$ on the final coset. See [Bands.lean](../../papers/cut-overlaps/Bands.lean).
+
 ### Reading analytic products
 
 [Chapter 3](../../papers/cut-overlaps/Coast.lean) treats both the interval and the plane. The [tree estimate](../../formal/CutOverlaps/CoastShifts.lean#L861) controls the total cost of many refinements. It chooses the good words before the initial report and the target partition. In the interval case, [real polynomials on an upper half-plane compact set](../../formal/CutOverlaps/CoastUpper.lean#L263) give the local changes of coordinates needed for four prescribed disks. See the [proof guide](../../papers/cut-overlaps/Coverage.md#two-histories-in-chapter-3) for the choice of comparison length and the direction of the argument.

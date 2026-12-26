@@ -74,3 +74,5 @@ import CutOverlaps.ComparisonTables
 import CutOverlaps.ComparisonExponential
 import CutOverlaps.ComparisonBrackets
 import CutOverlaps.ComparisonDifferences
+import CutOverlaps.BandsEstimates
+import CutOverlaps.BandsCosets
