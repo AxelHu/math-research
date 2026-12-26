@@ -19,6 +19,8 @@ equal compositions on entropy and pressure from the interval to higher dimension
 The [guide to the 15 principal results](monographs/exact-overlaps/README.md#principal-results)
 links each statement to its proof and describes the Lean coverage.
 
+The [210-page revision](monographs/exact-overlaps/revision-2026-12-26/README.md) includes four additional results. A separate [paper on the ternary Cantor product](papers/ternary-projections/README.md) works out the first three isolated projection dimensions and quantitative estimates.
+
 Axel Hu sponsored the monograph. Its [Hexagon edition](https://hexagonmath.org/2612.06322v1)
 is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The Lean code retains the [MIT license](LICENSE).

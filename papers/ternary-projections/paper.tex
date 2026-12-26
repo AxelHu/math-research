@@ -1,0 +1,1035 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=21pt,headsep=5.5mm]{geometry}
+\usepackage{booktabs,xcolor,titlesec}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{sea}{HTML}{006761}
+\definecolor{slate}{HTML}{465D71}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered,bookmarksopen]{hyperref}
+\hypersetup{pdftitle={An isolated minimum and effective dimension bounds for projections of the ternary Cantor product},
+pdfauthor={Axel Hu (sponsor)},pdfsubject={Entropy increments, exact overlaps and quantitative dimension estimates},
+pdfkeywords={Cantor measure, orthogonal projections, entropy, dimension drop, exact overlaps}}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}{\color{sea}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}[\,]
+\titlespacing*{\section}{0pt}{3ex plus .4ex minus .6ex}{1.35ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .5ex minus .4ex}{1ex}
+\titlespacing*{\paragraph}{0pt}{1.8ex plus .3ex minus .2ex}{.5em}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily
+    \color{slate}Projections of the ternary Cantor product\hfil
+    \hyperref[results]{Results}\enspace\textcolor{slate!60}{/}\enspace
+    \hyperref[example]{Example}\enspace\textcolor{slate!60}{/}\enspace
+    \hyperref[verification]{Proof guide}\hspace{1.55em}
+    \makebox[1.3em][r]{\color{ink}\bfseries\thepage}\strut}%
+    \vskip3.4pt{\color{slate!45}\hrule height.4pt}}}
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newtheoremstyle{statement}{7pt plus2pt}{7pt plus2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{statement}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\expo}{\mathrm e}
+\newcommand{\ha}{\dim_{\rm H}}
+\newcommand{\ee}[1]{e(#1)}
+\newcommand{\ent}[1]{\HH\bigl(#1\bigr)}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\marker}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+\newcommand{\vv}{\mathcal V}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Results}{start}
+\phantomsection\label{results}
+\noindent{\sffamily\small\color{sea}\bfseries GEOMETRY AND FRACTALS\hfill
+\textcolor{slate}{Preprint 345\enspace/\enspace 27 December 2026}}
+\par\vspace{5pt}{\color{sea}\hrule height .9pt}\vspace{12pt}
+\noindent{\color{ink}\fontsize{22}{25.5}\selectfont\bfseries
+An isolated minimum and effective\\
+dimension bounds for projections of\\
+the ternary Cantor product\par}
+\vspace{7pt}
+\noindent{\sffamily\small\color{slate}Sponsored by Axel Hu\hfill
+\hyperref[verification]{Lean proofs and computational checks}}
+\par\vspace{12pt}
+\noindent\textbf{Abstract.}
+We determine the three smallest Hausdorff dimensions of line
+projections of the product of two uniform middle-thirds Cantor
+measures. The third is the dimension of the sum with coefficients
+$(1,2)$. It is below $0.969676$, while every larger value exceeds
+$0.9718$. The gap follows by conditioning on all but at most five pairs of digits.
+For integer coefficients of size $S=|p|+|q|$ we obtain a dimension
+deficit of order at least $S^{-9}$ and a sufficient word length of
+order $S^9\ln(2S+1)$ to detect it by full block entropy. Successive
+entropy differences give nested intervals for the dimension. For
+$(1,2)$ the first collision, increment certificate and change of
+minimizer occur at lengths $2$, $3$ and~$12$.
+
+\section{What a direction can cost}
+\label{sec:main}
+Let $A_j,B_j$, $j\ge1$, be mutually independent fair bits. Write
+\[
+ X=\sum_{j\ge1}3^{-j}A_j,\qquad Y=\sum_{j\ge1}3^{-j}B_j,\qquad
+ D(p,q)=\ha\operatorname{law}(pX+qY).
+\]
+The usual Cantor variables are $2X,2Y$. A common nonzero scaling leaves
+the dimension unchanged. A nonzero real pair $(p,q)$ specifies the
+kernel $V=\{(x,y):px+qy=0\}$ and projection onto $V^\perp$. A direction
+is rational if it has a nonzero integer representative. Entropy is
+in bits, $\chi=\log_2 3$, and $\ln$ is the natural logarithm.
+
+\begin{thm}[Isolated values]\label{main}
+All these measures are exact dimensional. Write $t=|q/p|$ when
+$p\ne0$. With $k$ ranging over $\ZZ$, the alternatives are
+\begin{align*}
+ pq=0 &\quad\Longrightarrow\quad D=1/\chi,\\
+ t=3^k &\quad\Longrightarrow\quad D=3/(2\chi),\\
+ t=2\cdot3^k\ \text{or}\ t=3^k/2 &\quad\Longrightarrow\quad D=D(1,2),\\
+ \text{all remaining directions} &\quad\Longrightarrow\quad D>0.9718 .
+\end{align*}
+Moreover $D<1$ holds exactly in the rational directions.
+\end{thm}
+
+\noindent
+The three values are approximately $0.630930$, $0.946395$ and
+$0.969675$. Section~\ref{sec:gap} isolates the second using just one
+bit. Sections~\ref{example} and~\ref{sec:third} isolate the third using the
+increment bounds of \S\ref{sec:intervals}. For the deficit and the
+known qualitative dichotomy see \S\S\ref{sec:power} and~\ref{sec:known}.
+\clearpage
+
+\section{Block entropy and the first overlap}
+\label{sec:input}
+
+For $n\ge0$ take the independent pairs in the order convenient for
+reading low digits first, and set
+\[
+ U_n=\sum_{j=0}^{n-1}3^j A_{j+1},\qquad
+ W_n=\sum_{j=0}^{n-1}3^j B_{j+1},\qquad
+ S_n=pU_n+q W_n,\qquad H_n=\HH(S_n).
+\]
+Reversing the $n$ input pairs does not change their joint law. At length
+$n$, the composition of the similarities
+$(x,y)\mapsto((x+a)/3,(y+b)/3)$ has linear part $3^{-n}I$.
+After projection its translation is encoded exactly by $S_n$ up to a
+fixed scaling and reversal. Two words give the same projected map
+precisely when their labels agree.
+
+\paragraph{The input on dimension.}
+We use the stationary similarity formula \cite[Theorem 1.3.1]{EO}.
+The alphabet has four positive weights, the independent splice of the
+past and future has the original law, and the fixed points affinely
+span the plane. The rotations are trivial. The only subspaces containing
+the line $V$ are $V$ and $\RR^2$. Their respective finite scores are
+$H_n/(n\chi)$ and $1$, for $n\ge1$. Thus the formula gives exact
+dimensionality and
+\begin{equation}\label{eq:input}
+ D(p,q)=\min\left\{1,\lim_{n\to\infty}\frac{H_n}{n\chi}\right\}.
+\end{equation}
+The entropy rate exists by subadditivity, since the label of a
+concatenation is the sum of the first label and a scaled independent
+second label. We give an alternative derivation at rational directions
+in Appendix~\ref{app:grid}. If the direction is irrational, the labels
+are all distinct. Hence $H_n=2n$ and $D=1$.
+
+\begin{prop}[First overlap]\label{first}
+Two distinct words of length $n$ have equal labels if and only if $V$
+has a nonzero integer normal $(u,v)$ with
+$\max(|u|,|v|)\le (3^n-1)/2$. For a primitive integer normal one may
+test the given pair itself.
+\end{prop}
+
+\begin{proof}
+The differences of two $n$-digit strings with digits $0,1$ are exactly
+the integers of absolute value at most $(3^n-1)/2$. Indeed, the digits
+of a difference can be chosen independently from $-1,0,1$. Choosing
+the least digit by reduction modulo three and dividing the remainder
+by three gives the converse by induction.
+A collision supplies a nonzero displacement $(a,b)\in V$ in this
+square, hence the normal $(-b,a)$. Conversely $(v,-u)$ is realized by a
+pair of words. All integer normals are multiples of a primitive one.
+\end{proof}
+
+\paragraph{Which finite tables determine the dimension?}
+Keep the equivalence relations on the labelled words through level $n$.
+A collision identifies $V$, since the displacement spans it. Before
+the first collision all tables are discrete. They then agree both with
+an irrational direction and with the normal $(1,3^n)$. The latter has
+dimension $3/(2\chi)$ by the next section. Both examples have a unique
+limiting minimizer. Thus even within that class a finite prefix
+determines the dimension exactly when a collision has occurred.
+\clearpage
+
+\section{The bit that survives a delay}\label{sec:gap}
+
+A coordinate projection reads one row of bits, so $H_n=n$. Suppose
+next that $|q/p|$ is a power of three. Exchanging rows, rescaling both
+coefficients, or replacing one row by its bitwise complement preserves
+the entropy. We may take $(p,q)=(1,3^N)$ with $N\ge0$. At positions
+where both rows contribute, the output is the sum of two fair bits,
+of entropy $3/2$. There is no carry. Since these pairs and the remaining
+single bits are independent,
+\begin{equation}\label{eq:aligned}
+ H_n=\tfrac32n+\tfrac12\min(n,N).
+\end{equation}
+This gives the first two cases of Theorem~\ref{main}.
+
+For the remaining rational directions take $p=3^a u$, $q=3^b v$,
+with $a,b\ge0$ and $3\nmid uv$. Complement one row, if necessary, so that
+$u\equiv v\pmod3$. Since $u\ne v$, write
+\[
+ u-v=3^d t,\qquad d\ge1,\qquad 3\nmid t.
+\]
+For integer coefficients put $R_k=S_k\bmod 3^k$ and $G_k=\HH(R_k)$.
+The residue of $S_n$ modulo $3^k$ is $R_k$ whenever $k\le n$.
+
+\begin{lem}\label{gain}
+For every $k\ge \max(a,b)+d$ one has
+\[
+ G_{k+1}-G_k\ \ge\ g,\qquad g=\frac{17-3\chi}{8}.
+\]
+\end{lem}
+
+\begin{proof}
+At height $k$ in the sum the contributing bits are
+$A=A_{k-a+1}$ and $B=B_{k-b+1}$. Write $A',B'$ for the corresponding
+bits $d$ places earlier. Give away all other bits of the word of length
+$k+1$, together with $C=A'+B'$. Call this information $\mathcal F$.
+The only four unrevealed entries lie in distinct row-position pairs.
+Their contribution is
+\[
+ 3^k(uA+vB)+3^{k-d}(uA'+vB')
+ =3^{k-d}v C+3^k(uA+vB+tA').
+\]
+Thus $\mathcal F$ determines $R_k$. Up to an $\mathcal F$-dependent
+translation and multiplication by a unit, the next digit reads
+$A+B+A'$ or $A+B+B'$ modulo three. Indeed $t/u$ modulo three equals
+$1$ or $-1$, and $-A'=B'-C$.
+
+If $C=0$ or $2$, the extra bit is fixed. If $C=1$, it is fair and
+independent of $A,B$. These two cases have probability $1/2$ each. The
+conditional laws, up to permutation, have masses $(1,2,1)/4$ and
+$(2,3,3)/8$. Hence
+\[
+ \HH(R_{k+1}\mid R_k)\ \ge\ \HH(R_{k+1}\mid\mathcal F)
+ =\tfrac12\cdot\tfrac32+\tfrac12\left(\tfrac{11}4-\tfrac34\chi\right)=g .
+\]
+\end{proof}
+
+Summation gives $H_n\ge G_n\ge(n-\max(a,b)-d)g$. The delay can be
+arbitrarily large, but the limiting bound $D\ge g/\chi$ is independent
+of it. Here $3/2<g<\chi$, as follows from $2^{17}<3^{11}$ and $3^5<2^8$.
+Section~\ref{sec:third} will sharpen the bound to the exact next value.
+\clearpage
+
+\section{Nested bounds from consecutive entropies}\label{sec:intervals}
+
+Fix a nonzero integer pair throughout this section. Write $S=|p|+|q|$,
+$\Delta H_n=H_n-H_{n-1}$ and $\Delta G_n=G_n-G_{n-1}$ for $n\ge1$.
+Both entropies start at zero. The integer carry
+$\lfloor S_n/3^n\rfloor$ belongs to $[-S,S]$, also for negative
+coefficients. Knowing it and $R_n$ recovers $S_n$. Thus
+\begin{equation}\label{eq:carry}
+ 0\le H_n-G_n\le\log_2(2S+1).
+\end{equation}
+In particular the two rates coincide and are at most $\chi$.
+
+\begin{thm}\label{interval}
+The increments $\Delta G_n$ increase weakly and $\Delta H_n$ decrease
+weakly. For every $n\ge1$,
+\[
+ \frac{G_n}{n\chi}\le\frac{\Delta G_n}{\chi}
+ \le D(p,q)\le\frac{\Delta H_n}{\chi}\le\frac{H_n}{n\chi}.
+\]
+Both intervals have width at most $\log_2(2S+1)/(n\chi)$. In fact
+for $w_n=\Delta H_n-\Delta G_n$ we have
+\[
+ \sum_{n\ge1}w_n\le\log_2(2S+1),\qquad
+ \lim_{n\to\infty}n w_n=0 .
+\]
+\end{thm}
+
+\begin{proof}
+Put $Z_j=pA_j+qB_j$. The residue increment is the conditional
+entropy of $R_n$ given $R_{n-1}$. Revealing the least digit pair
+$E=(A_1,B_1)$ gives
+\[
+ \Delta G_{n+1}
+ =\HH(R_{n+1}\mid R_n)
+ \ \ge\ \HH(R_{n+1}\mid R_n,E)=\Delta G_n.
+\]
+Indeed, subtract $Z_1$, divide by three and reduce modulo $3^n$
+and $3^{n-1}$, respectively. Given $E$, these are invertible
+relabellings that give the two residues of the remaining rows. The remaining rows are independent of $E$.
+
+For full labels, $\HH(S_n\mid E)=H_{n-1}$, so
+$\Delta H_n=I(E;S_n)$. The transition $S_n\mapsto S_n+3^n Z_{n+1}$
+adds independent noise. Data processing gives
+$I(E;S_{n+1})\le I(E;S_n)$.
+
+The average of either sequence of increments has limit $\chi D$
+by \eqref{eq:input} and \eqref{eq:carry}. Monotonicity places each
+increment between its average to date and its limit. The series of
+nonnegative differences telescopes and \eqref{eq:carry} bounds its
+partial sums. Since $w_n$ decreases weakly, the tail from just
+beyond the halfway point gives
+\[
+ 0\le n w_n\le 2\sum_{j=\lfloor n/2\rfloor+1}^n w_j
+ \ \longrightarrow\ 0 .\qedhere
+\]
+\end{proof}
+
+\paragraph{Computability.}
+For a given integer pair, count the multiplicities of the labels,
+then collect them by residue. This gives both entropies from integers
+and logarithms. The theorem supplies a length in advance for any
+prescribed accuracy, and a stopping test using the observed interval.
+One may enclose the logarithms by rational numbers as in
+\S\ref{example}. The cost of forming a histogram can still grow
+exponentially with the length. No time bound polynomial in the bit
+length of the normal is implied.
+\clearpage
+
+\section{The first correct choice}\label{sec:choice}
+
+There are two ways to account for the dimension of an image on a line.
+Keeping only the kernel $V$ charges the full label entropy. Enlarging
+it to the plane discards the labels and charges one dimension for the
+extra direction. Thus the comparison at length $n$ in \S\ref{sec:input}
+is between the two scores
+\[
+ V\ \longmapsto\ \frac{H_n}{n\chi},
+ \qquad\qquad
+ \RR^2\ \longmapsto\ 1 .
+\]
+For integer directions the line eventually wins, even if the plane has
+the smaller score for many lengths.
+
+\begin{thm}[Exact switch]\label{switch}
+Let $p,q$ be integers, not both zero. For $n\ge1$ let $M=4^n$ and let
+$c_x$ count the words with label $x$. There exists a first length $N\ge1$
+such that the unique finite minimizer is the plane for $1\le n<N$ and
+the line for $n\ge N$. The following conditions are equivalent.
+\begin{equation}\label{eq:inttest}
+ n\ge N \qquad\Longleftrightarrow\qquad H_n<n\chi
+ \qquad\Longleftrightarrow\qquad
+ M^M < 3^{nM}\prod_{x:c_x>0}c_x^{c_x}.
+\end{equation}
+\end{thm}
+
+\begin{proof}
+The expression for $H_n$ is
+$\log_2 M-M^{-1}\sum_x c_x\log_2 c_x$, with zero terms omitted.
+Exponentiation gives the stated test. The left integer is a power of
+two and the right one is divisible by three, so there is no tie.
+By Theorem~\ref{interval}, $H_n/n$ decreases weakly. Its limit is
+strictly below $\chi$ by Theorem~\ref{power} below. This proves the
+assertion, including the possibility $N=1$.
+\end{proof}
+
+Once the line wins, the integer comparison will always succeed.
+A certified upper bound on $N$ allows bisection in $n$. It is also
+possible to double $n$ until \eqref{eq:inttest} succeeds and then bisect.
+The number of comparisons and the work to perform each comparison are
+different quantities.
+
+\paragraph{A delay at fixed dimension.}
+For $(p,q)=(1,3^a)$, $a\ge1$, the first overlap occurs at $a+1$ by
+Proposition~\ref{first}. By \eqref{eq:aligned} the first correct
+choice is instead
+\[
+ N=\left\lfloor\frac{a}{2\chi-3}\right\rfloor+1.
+\]
+Since $1/6<2\chi-3<1/5$, the first $5a$ choices are all wrong, yet
+every choice from $6a$ onwards is correct. This is the example from
+\cite{Second}. Theorem~\ref{switch} shows that the absence of
+subsequent reversals holds for every rational direction.
+
+\paragraph{A lower and an upper test.}
+When there is no collision, $H_n=2n>n\chi$, so the first correct
+choice cannot precede the first overlap. In the opposite direction
+$\Delta H_n<\chi$ already proves $D<1$ without ensuring that
+$H_n<n\chi$. The distinction is visible for two small coefficients in
+\S\ref{example}.
+\clearpage
+
+\section{A polynomial gap below full dimension}\label{sec:power}
+
+For an integer pair $(p,q)\ne(0,0)$ keep $S=|p|+|q|$. The key is
+to find one frequency of the residue distribution that detects a
+bias at \emph{every} depth. Measuring the bias of only the last digit
+avoids dividing the entropy deficit by an additional block length.
+
+\begin{thm}\label{power}
+For any integer $r\ge1$ with $27^r\ge16S$, put $T_r=2^{41r+7}$. Then
+\begin{equation}\label{eq:power}
+ D(p,q)\le 1-\frac{1}{T_r\ln3},\qquad
+ n>T_r\ln(2S+1)\quad\Longrightarrow\quad H_n<n\chi .
+\end{equation}
+One may replace $T_r$ in both bounds by $128(432S)^9$.
+\end{thm}
+
+For $e(t)=\exp(2\pi i t)$ and $k\in\ZZ$, write
+\[
+ F_n(k)=\EE\,e(kS_n/3^n),\qquad
+ b_j(z)=\left|\frac{1+e(z/3^j)}{2}\right|.
+\]
+Reversing the order of the factors shows that
+\begin{equation}\label{eq:product}
+ |F_n(k)|=\prod_{j=1}^{n} b_j(kp)b_j(kq).
+\end{equation}
+
+\begin{lem}[One digit]\label{one}
+If $3\nmid k$ then
+$\Delta G_n\le\chi-|F_n(k)|^2/(4\ln2)$ for every $n\ge1$.
+\end{lem}
+\begin{proof}
+Represent $R_n$ by the pair of its low residue $R_{n-1}$ and its most
+significant ternary digit. Let $P$ denote this joint law. Let $Q$ keep
+the same low residue and replace the last digit by an independent
+uniform digit. Then $P\ll Q$ and
+\[
+ \sum_z P(z)\ln\frac{P(z)}{Q(z)}
+   =(\chi-\Delta G_n)\ln2,\qquad
+ |F_n(k)|\le\sum_z|P(z)-Q(z)|.
+\]
+The second inequality holds because the character has mean zero under
+$Q$ by summing over the three possible top digits.
+
+For completeness, for $x\ge0$, $y>0$ and real $s$ one has
+\[
+ x\ln(x/y)\ \ge\ x-y+s|x-y|-\tfrac12(x+y)s^2.
+\]
+For $x>0$ apply $a\ln(a/b)\ge a-b$ to $(x,m)$ and $(m,y)$,
+where $m=(x+y)/2$. Multiplying the second inequality by $x/m$ and
+adding yields the improvement $(x-y)^2/(4m)$ over $x-y$. Complete a
+square. The zero case follows by continuity. Sum over the support of
+$Q$, taking $s=|F_n(k)|/2$, to get the claim.
+\end{proof}
+\clearpage
+
+\subsection{A common frequency by doubling}\label{freq}
+
+Let $L$ be the least integer with $2^L>3^{2r}$. The candidate
+frequencies are $2^i$, $0\le i<L$. All are at most $3^{2r}$ and
+none is divisible by three. We work up to depth $5r$.
+The first $3r$ levels account for the size of $p,q$, and the next
+$2r$ accommodate the largest candidate frequency. The remaining
+factors together will cost at most a factor of two in modulus.
+
+\begin{lem}[Two bounds for the same chord]\label{chord}
+For $c=p$ or $q$ and $j\ge1$,
+\[
+ \prod_{i=0}^{L-1} b_j(2^i c)
+ \ \ge\ 2^{-L}\,3^{-\min(j,3r)}.
+\]
+\end{lem}
+
+\begin{proof}
+If $3^j\mid c$ every factor equals one. Otherwise, for
+$z=e(c/3^j)$ the product is
+$|1-z^{2^L}|/(2^L|1-z|)$.
+The numerator is at least $4/3^j$. Indeed $z^{2^L}$ is a nontrivial
+$3^j$-th root of unity. Take its argument divided by $2\pi$ in
+$[-1/2,1/2]$ and use $|\sin(\pi t)|\ge2|t|$ there.
+For the denominator we use both
+\[
+ |1-z|\le 2,\qquad
+ |1-z|\le 2\pi|c|/3^j\le 8S/3^j.
+\]
+The first estimate suffices for $j\le3r$. For the rest, the second
+and $16S\le3^{3r}$ give the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{power}]
+Use Lemma~\ref{chord} in \eqref{eq:product} at $n=5r$.
+The cost in powers of three, counting both rows, is
+$2\sum_{j=1}^{5r}\min(j,3r)=21r^2+3r$. Thus
+\[
+ \prod_{i=0}^{L-1}|F_{5r}(2^i)|^2
+ \ \ge\ 2^{-20rL}3^{-2r(21r+3)}
+ \ \ge\ 2^{-(41r+3)L}.
+\]
+The last inequality uses $3^{2r}<2^L$. Choose $k=2^i$ with $|F_{5r}(k)|^2\ge2^{-41r-3}$. Removing factors
+preserves this bound at smaller depths. For $n=5r+a$ the extra factors
+are the modulus of $\EE\,e(kS_a/3^{5r+a})$. The distance of each
+phase from one is at most $8|k|S/3^{5r}\le1/2$. Therefore
+$|F_n(k)|^2\ge2^{-41r-5}$ for \emph{all} $n\ge1$.
+
+Lemma~\ref{one} gives $\Delta G_n\le\chi-1/(T_r\ln2)$.
+Sum and use \eqref{eq:carry} to obtain
+$H_n\le n\chi-n/(T_r\ln2)+\log_2(2S+1)$. This proves
+\eqref{eq:power}. For the least admissible $r$,
+$27^r\le432S$ and $2^{41}<27^9$, as required.
+\end{proof}
+
+This proves the rationality criterion in Theorem~\ref{main}.
+The least admissible $r$ already gives the exponent
+$41\ln2/\ln27<9$ in the height. The constants are large. We use
+Theorem~\ref{interval} for actual dimension estimates.
+\clearpage
+\section{Three different lengths for the normal \texorpdfstring{$(1,2)$}{(1,2)}}\label{example}
+
+The digit $A+2B$ is uniform on $\{0,1,2,3\}$. There is no collision
+at length one. At length two the digit strings $03$ and $10$ already
+agree, with the high digit written first. At length three the increment
+bound certifies a strict dimension drop. The finite minimization
+continues to choose the plane through length eleven.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+$n$ & $G_n/(n\chi)$ & $\Delta G_n/\chi$ & $\Delta H_n/\chi$ & $H_n/(n\chi)$\\
+\midrule
+1 & 0.946394630357 & 0.946394630357 & 1.261859507143 & 1.261859507143\\
+2 & 0.956060178348 & 0.965725726339 & 1.025260849554 & 1.143560178349\\
+3 & 0.960365104278 & 0.968974956137 & 0.980609507143 & 1.089243287947\\
+6 & 0.964993963568 & 0.969670484930 & 0.969771054059 & 1.029919270221\\
+9 & 0.966554219668 & 0.969675068925 & 0.969676083481 & 1.009840765532\\
+11 & 0.967121652597 & 0.969675103731 & 0.969675154013 & 1.002537942397\\
+12 & 0.967334440293 & 0.969675104952 & 0.969675116302 & 0.999799373556\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The first two entropy columns round down, the last two up. In particular
+\[
+ \boxed{\quad 0.969675104952\ \le\ D(1,2)\ \le\ 0.969675116302 .\quad}
+\]
+The calculation also checks the opposite endpoint of the last column
+at every $n\le11$, obtaining $H_n/(n\chi)>1$. Thus $N=12$.
+
+\paragraph{Reproducing the bounds.}
+Start with $c_0(0)=1$. For each $j$ and $a=0,1,2,3$, add $c_n(j)$
+to $c_{n+1}(3j+a)$, initially zero. Grouping the counts by residue
+modulo $3^{n+1}$ gives the second histogram. For either histogram
+compute the entropy divided by $\chi$ from the natural logarithms
+of its counts and of $2,3$. Strip off powers of two to reduce each
+logarithm to an argument $1\le v\le2$. With $t=(v-1)/(v+1)$,
+\[
+ 0\le\ln v-2\sum_{j=0}^{31}\frac{t^{2j+1}}{2j+1}
+ \le\frac{2t^{65}}{65(1-t^2)}.
+\]
+Round these rational endpoints outwards to multiples of $10^{-30}$.
+For a lower bound on a difference subtract an upper bound from a lower
+one, and reverse the choices for an upper bound. All operations through
+the last decimal rounding can thus be done with integers.
+Appendix~\ref{app:two} gives an independent formal check and a
+geometric bound on the width of the increment interval.
+
+\paragraph{A comparison.}
+Up to scaling, this is the uniform $(m,d)=(4,3)$ measure of
+Hare, Hare, Morris and Shen \cite[Table~1]{HHMS}. Their value
+$0.9696751053$ lies in the interval above. Their calculation is more
+precise. Our purpose here is to distinguish a collision, a certificate
+of dimension drop and the point where the finite minimizer changes.
+\clearpage
+\section{The third dimension}\label{sec:third}
+
+The short argument in \S\ref{sec:gap} keeps one hidden bit from the
+first place where the coefficients disagree. Its bound
+$g/\chi=0.965725\ldots$ still allows values below $D(1,2)$.
+To see what obstructs a better bound, follow that bit to the next place
+where its contribution can be seen. Two delays now matter. If they
+coincide, we can use a carry from a neighbouring place.
+
+\begin{lem}[Shifting the rows]\label{shifts}
+For integers $p,q$ not both zero and $a,b\ge0$ integral,
+\[
+ D(3^a p,3^b q)=D(p,q).
+\]
+\end{lem}
+
+\begin{proof}
+Write $H_m(p,q)$ for the full label entropy at length $m$. For
+$u,v\ge0$ integral put $L=a+b+u+v$. Then
+\[
+ H_m(3^u p,3^v q)\le H_{m+L}(3^a p,3^b q).
+\]
+In the longer word, number positions from zero. Keep positions $b+u+j$
+of the first row and $a+v+j$ of the second, $0\le j<m$. Reveal every
+other bit. Up to a known translation, the remaining sum is $3^{a+b}$
+times the shorter label. The kept bits still have their original law.
+The inequality follows by conditioning. Divide by $m\chi$ and pass to
+the limit. Take $(u,v)=(0,0)$ and interchange the two pairs of shifts.
+\end{proof}
+
+It follows that all the ratios $2\cdot3^j,3^j/2$ in absolute value
+give $D(1,2)$, by exchange, complementation and common scaling.
+Irrational directions have full dimension. For the remaining rational
+directions off the axes, remove powers of three from both coefficients
+and choose signs so that $q\equiv p\not\equiv0\pmod3$. We may exclude
+\[
+ q=p,\qquad q=-2p,\qquad p=-2q.
+\]
+Indeed, these account for the powers of three and the ratios just
+handled. Write $q-p=3^d t$ with $d\ge1$ and $3\nmid t$.
+Exchanging the rows replaces $t$ by $-t$ without changing the
+common residue. We can thus arrange $t\equiv-p\pmod3$. Put
+\begin{equation}\label{eq:normal}
+ P=3^d,\qquad r=p+t,\qquad q=(1-P)p+Pr,\qquad 3\mid r.
+\end{equation}
+If $r\ne0$, write $r=3^e u$, with $e\ge1$ and $3\nmid u$. If
+$r=0$, set $e=d$ and $u=0$. In both cases let $s\in\{-1,0,1\}$
+satisfy $u\equiv sp\pmod3$. We will use just the sign $s$, the
+distinction between $d=e$ and $d\ne e$, and in the first case
+whether $d=1$.
+\clearpage
+
+\subsection{Three choices of positions}\label{sec:windows}
+
+Choose $m$ distinct positions $j_0,\dots,j_{m-1}$ in $[0,k]$.
+Write $x_i,y_i$ for the bits at position $j_i$, $c_i=x_i+y_i$ and
+$J=\sum_i 3^{j_i}(p x_i+q y_i)$. We seek two functions $h,z$ of these
+bits and an integer-valued function $L$ such that
+\begin{equation}\label{eq:observe}
+ J\equiv L(h)+3^k pz \pmod {3^{k+1}}.
+\end{equation}
+Reveal $h$ and all unselected bits of the two rows of length $k+1$.
+This determines $R_k$. Under this conditioning, $R_{k+1}$ reads
+$z\bmod3$ up to an invertible relabelling since $3\nmid p$. The
+unselected bits are independent of the selected ones. Thus Theorem~\ref{interval} gives
+\begin{equation}\label{eq:local}
+ \chi D(p,q)\ \ge\ \Delta G_{k+1}\ \ge\ \HH(z\bmod3\mid h).
+\end{equation}
+Below, $[a]_b$ is the remainder in $\{0,\ldots,b-1\}$, also for negative $a$.
+
+\paragraph{Distinct delays.}
+If $d\ne e$, take $k=d+e$ and positions $(0,d,e,k)$, in that order.
+With $E=3^e$, use
+\begin{align*}
+ h&=(c_0,x_1-y_0,y_1,c_2),\qquad z=c_3-y_2+s y_0,\\
+ L(h)&=p c_0+P\big(p(x_1-y_0)+q y_1\big)+Ep c_2 .
+\end{align*}
+Indeed the term at zero is $pc_0-Pp y_0+PEu y_0$. At position $e$
+the correction to $Ep c_2$ is $-PEp y_2$ modulo $3PE$.
+Keeping $y_1$ in $h$ leaves the term $Pq y_1$ intact, so the argument
+works in either order of the two delays.
+
+\paragraph{Coincident delays of one.}
+Here $q=-2p+9u$ with $u\ne0$ by the exclusion $q\ne-2p$.
+Use $(0,1,2)$ with $k=2$. Put $B=x_0-2y_0+3(x_1-2y_1)$. Then
+$J\equiv pB+9p(c_2+s y_0)\pmod {27}$, so take
+\[
+ h=[B]_9,\qquad L(h)=ph,\qquad z=c_2+s y_0+\lfloor B/9\rfloor.
+\]
+
+\paragraph{Coincident delays of at least two.}
+Here $q=(1-P)p+P^2u$. Take $k=2d$ and positions
+$(0,d,2d,d-1,2d-1)$. Put $A=c_4-y_3$. Then use
+\begin{align*}
+ h&=(c_0,c_1-y_0,c_3,[A]_3),\\
+ z&=c_2-y_1+s y_0+\lfloor A/3\rfloor,\\
+ L(h)&=p\big(c_0+P(c_1-y_0)+(P/3)c_3+(P^2/3)[A]_3\big).
+\end{align*}
+The two extra positions contribute $p(Pc_3+P^2 A)/3$ modulo $3P^2$,
+since $3d-1\ge2d+1$. Splitting $A$ into its remainder and carry gives
+\eqref{eq:observe}. In $h$ the entry $c_1-y_0$ is kept in full.
+For example, $A=-1$ gives $[A]_3=2$ but contributes $-1$ to $z$.
+The five positions remain distinct even for $d=2$.
+\clearpage
+
+\subsection{Seven finite conditional entropies}\label{sec:tables}
+
+The parameters $p,q,d,e$ no longer occur in the right side of
+\eqref{eq:local}. There are two signs when $m=3$ or $4$, and three
+when $m=5$. The next calculation treats all seven cases.
+
+\begin{lem}\label{lem:seven}
+For each observation above,
+$\HH(z\bmod3\mid h)>(4859/5000)\chi$.
+\end{lem}
+
+\begin{proof}
+For $N=4^m$ equiprobable inputs $w$ and an observation $f$, put
+\[
+ M(f)=\prod_w \#\{v:f(v)=f(w)\}.
+\]
+Thus $\HH(f)=\log_2 N-N^{-1}\log_2 M(f)$. For
+$C=M(h)$ and $F=M(h,[z]_3)$, the conditional entropy in bits is
+$N^{-1}\log_2(C/F)$. The table lists the exponents of $2,3,5,7$
+in $C/F$. The last column displays the conditional entropy divided
+by $\chi$, rounded to the nearest millionth.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c c r r r r r r@{}}
+\toprule
+$m$ & $s$ & $N$ & $2$ & $3$ & $5$ & $7$ & Approx. $\HH/\chi$\\
+\midrule
+3 & $+1$ & 64 & 122 & 0 & $-10$ & 0 & 0.973808\\
+3 & $-1$ & 64 & 90 & 6 & 0 & 0 & 0.980995\\
+4 & $\pm1$ & 256 & 612 & $-108$ & $-20$ & 0 & 0.971990\\
+5 & $0,+1$ & 1024 & 1912 & 48 & $-160$ & $-14$ & 0.971821\\
+5 & $-1$ & 1024 & 1368 & 168 & $-20$ & 0 & 0.978332\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For clarity, the following loop reproduces every row. Start the two
+count arrays at zero and run over the $2^m$ binary strings $x$ and,
+independently, the $2^m$ binary strings $y$. For each pair evaluate
+$(h,z)$ by \S\ref{sec:windows} and add one to entries $h$ of the first
+array and $(h,[z]_3)$ of the second. Multiply $b^b$ over the nonzero
+counts $b$ in each array to get $C$ and $F$ respectively. With the
+displayed factorizations the exact comparison in every row is
+\[
+ C^{5000}>F^{5000}\,3^{4859N}.
+\]
+This avoids using rounded logarithms in the inequality.
+\end{proof}
+
+\paragraph{An example.}
+For $(1,8)$ change the sign of the second row. Then $-8=1-3^2$,
+so $d=e=2$, $r=s=0$. Use the five positions $(0,2,4,1,3)$. The
+fourth row of the table gives $\Delta G_5/\chi>0.9718$ for $(1,-8)$,
+hence $D(1,8)>0.9718$.
+
+\paragraph{Conclusion.}
+By \eqref{eq:local} every direction left after the exclusions has
+$D>0.9718$. Section~\ref{example} places $D(1,2)$ strictly between
+$3/(2\chi)$ and $0.9718$. Together with Lemma~\ref{shifts}, this
+proves the classification in Theorem~\ref{main}. The number $0.9718$
+is a strict lower bound for the rest of the spectrum. We do not identify
+the next value or assume it exists.
+\clearpage
+\section{Qualitative drop, size of the gap and density}\label{sec:known}
+
+The distinction between rational and irrational directions already
+follows from general results. We give the deductions to separate the
+qualitative statement from the isolation and finite estimates.
+
+\paragraph{Irrational directions.}
+Normalize to $(1,t)$ with $t$ irrational. The four projected maps
+have contraction $1/3$ and similarity dimension $2/\chi>1$ for the
+uniform weights. If $D<1$, Hochman's theorem
+\cite[Theorem~1.1]{Hoch} gives superexponentially close distinct
+words at \emph{all} sufficiently large lengths. In particular there
+would be nonzero integer pairs $(a_n,b_n)$ with
+\[
+ \max(|a_n|,|b_n|)<3^n,\qquad
+ |a_n+t b_n|<3^{-2n}
+\]
+for all such $n$. Here we have multiplied the translation difference
+by $3^n$. Consecutive pairs satisfy
+\[
+ |a_nb_{n+1}-a_{n+1}b_n|
+ < 3^{-2n}3^{n+1}+3^{-2n-2}3^n <1
+\]
+eventually. Thus all sufficiently late pairs are integer multiples of
+a single primitive vector. This contradicts irrationality, since the
+nonzero absolute value of the linear form on that vector bounds all
+those values from below.
+
+\paragraph{Rational directions.}
+At contraction $1/3$ the Mahler measure is $3$, and the finite
+residue groups are $\ZZ/3^n\ZZ$. Maximal Garsia entropy would imply
+complete vanishing at some finite level by Streck
+\cite[Theorem~1.3]{Streck}. But the digit symbol
+\[
+ P(z)=\tfrac14(1+z^p)(1+z^q)
+\]
+never vanishes at an odd-order root of unity. Hence no product of the
+digit factors can vanish at a primitive ternary frequency. This
+excludes maximal entropy, giving $D<1$ by \eqref{eq:input}.
+See also \cite[Propositions~5.1 and~5.2]{Streck} for residue
+superadditivity, the limiting rate and the test for uniformity of the
+new digit. In \S\ref{sec:power} a lower bound on one coefficient
+works simultaneously at every depth. This is what makes the
+deficit and the recovery length explicit in $|p|+|q|$.
+
+\paragraph{Full dimension and absolute continuity.}
+For algebraic irrational $t$, Jiang and Xi
+\cite[Theorem~1.2]{JX} give an $L^2$ density in the present example.
+The four digits are noncollinear and the sum of the squared weights
+is $1/4<1/3$. For contrast, their Proposition~3.5 gives a
+non-Liouville irrational direction with a singular projection.
+Our conclusions concern dimension and finite entropy. They make no
+density assertion for general irrational slopes.
+\clearpage
+\appendix
+\section{A proof by finite convolution}\label{app:finite}
+
+Here is a second route to a polynomial estimate in the height. It uses
+only distributions on finite cyclic groups. For integers $p,q$,
+not both zero, write $S=|p|+|q|$. Choose $m\ge1$ satisfying
+$2^{m+1}S+1<3^m$. Put
+\[
+ B=3^m,\qquad L=2^m,\qquad A=1+2BL .
+\]
+Consider the $m$ digits above the first $k$ in $R_{k+m}$. Their law $P$
+on $\ZZ/B\ZZ$ is the law of $S'_m+C$ modulo $B$, with $S'_m$ an
+independent copy of $S_m$ and $C=\lfloor S_k/3^k\rfloor$. For a
+probability mass function $f$ set $d(f)=\max_x|Bf(x)-1|$.
+
+\begin{lem}\label{stacked}
+For every $k\ge0$ one has $d(P)\ge A^{-2}$.
+\end{lem}
+
+\begin{proof}
+Convolution satisfies $d(f*g)\le d(f)d(g)$. Indeed $B(f*g)(x)-1$ is
+the average over $y$ of $(Bf(y)-1)(Bg(x-y)-1)$. Add $m$ independent
+copies of a variable of law $P$, multiplying copy $i$ by $2^i$ for
+$0\le i<m$. The multipliers are units, so the resulting discrepancy
+is at most $d(P)^m$.
+
+Group the new variables by input position. Each of the $2m$ bit
+positions with coefficient $r=p3^j$ or $q3^j$, $0\le j<m$, now
+contributes $r$ times an independent uniform variable on
+$\{0,\ldots,L-1\}$. To remove such a convolution write
+\[
+ g(x)=L^{-1}\sum_{j=0}^{L-1}f(x-jr),\qquad
+ f(x)-f(x-Lr)=L\big(g(x)-g(x-r)\big).
+\]
+The right hand side has modulus at most $2Ld(g)/B$. Since $L$ is
+coprime to $B$, the steps $Lr$ and $r$ generate the same subgroup,
+even for a nonunit $r$. Any two points in the same coset are at most
+$B$ steps apart. Comparing $f(x)$ to the average $g(x)$ gives
+$d(f)\le A\,d(g)$.
+
+Remove all $2m$ convolutions. What remains is the law of a sum
+of weighted carries, supported on the image of
+$[-(L-1)S,(L-1)S]$. It misses a residue, hence
+$1\le A^{2m}d(P)^m$.
+\end{proof}
+
+At least one mass differs from $1/B$ by $1/(BA^2)$ or more. Apply the
+entropy inequality in Lemma~\ref{one} with the uniform distribution as
+reference. Bounding the conditional block entropy by its marginal gives
+\[
+ G_{k+m}-G_k\le m\chi-\frac{1}{4(BA^2)^2\ln2}.
+\]
+Since the increments increase, $m\Delta G_{k+1}\le G_{k+m}-G_k$.
+Thus $\Delta G_{k+1}\le\chi-1/(T\ln2)$ with $T=4m(BA^2)^2$.
+Summing as before gives \eqref{eq:power} with $T$ in place of $T_r$. For $h=2S+1$ take the least $m$
+with $(3/2)^m>h$. Then $2LS+1<B$, $m\le3h$ by Bernoulli's inequality
+and $BA^2\le9\cdot108^m\le9(3/2)^{12m}$. Hence
+$T\le972h(3h/2)^{24}$.
+\clearpage
+\section{Two multiplicities and a geometric estimate}\label{app:two}
+
+For $(p,q)=(1,2)$ let $c(j)$ count the words at integer label $j$.
+For the residue version first add the counts of all labels in each
+class modulo $3^n$, then extend that histogram periodically in $j$.
+In either case the counts $c'$ at the next level satisfy
+\[
+ c'(3j)=c(j)+c(j-1),\qquad c'(3j+1)=c'(3j+2)=c(j).
+\]
+Sample a uniform word, let $J$ be its label, and record
+$(x,y)=(c(J),c(J-1))$. By complementing all input bits, the same
+pair law is obtained with $J+1$ in place of $J-1$. Appending a new
+low digit $a$ replaces $J$ by $3J+a$. For $a=0,1,2,3$, respectively,
+the pair law is therefore updated by the equally likely maps
+\[
+ (x,y)\longmapsto
+ (x+y,y),\quad (x,x+y),\quad (x,x),\quad (x+y,x).
+\]
+In the last case the actual neighbour used is $c(J+1)$. This is a
+recursion for distributions. The initial pair is $(1,0)$ on the line
+and $(1,1)$ on the residue circle.
+
+\begin{prop}\label{geom}
+For every $n\ge1$ the increment bounds for $D(1,2)$ have width at
+most $2^{-n}/\chi$.
+\end{prop}
+\begin{proof}
+The entropy at depth $k$ is $2k-\EE\log_2 x$. Put $u=1+y/x$.
+The next increment is $2-\tfrac12\EE\log_2 u$, as the new first
+count is equally likely to be $x$ or $x+y$. The four maps act on $u$
+as
+\[
+ 2-1/u,\qquad 1+u,\qquad 2,\qquad 1+1/u .
+\]
+Couple the two chains by using the same choices. In the distance
+$|\log_2 u-\log_2 v|$ the second and fourth images have distances
+whose sum equals the input distance, since $(1+u)/(1+1/u)=u$ and
+their monotonicities are opposite. The third distance vanishes. The
+first is at most the input distance, since $2-1/u$ increases on
+$[1,\infty)$ and $(2-1/u)/u$ decreases there. Thus the expected
+distance contracts by a factor of at least two. It starts at one.
+At depth $n-1$ the difference of the expected logarithms is therefore
+at most $2^{1-n}$ in absolute value, as required.
+\end{proof}
+
+\paragraph{Certifying the table.}
+Lean sums tests of the two counts over words. To bound $\log_2 x$
+it maintains separate pairs $(e,v)$ for the lower and upper bounds,
+both starting at $(0,2^{192}x)$. After $k$ steps the quantity $2^e v$
+lies on the chosen side of $2^{192}x^{2^k}$. For an integer shift $b\ge0$,
+replace $e$ by $2e+b$ and set $w=v^2/2^{192+b}$. Replace $v$ by
+$\lfloor w\rfloor$ for the lower bound and $\lfloor w\rfloor+1$ for the upper.
+After 62 steps, a lower significand at least $2^{192}$ gives a lower
+bound $e/2^{62}$, and an upper one at most $2^{193}$ gives the upper
+bound $(e+1)/2^{62}$. The check includes the necessary size tests.
+At lengths one through twelve both $H_n/\chi$ and $G_n/\chi$ are
+enclosed to width $10^{-16}$. Differencing consecutive enclosures
+gives each normalized increment to width $2\cdot10^{-16}$.
+\clearpage
+\section{A direct dimension argument at rational slopes}\label{app:grid}
+
+For integer $p,q$, not both zero, the dimension input
+\eqref{eq:input} can be recovered from the expanding map
+$T(x)=3x\bmod 1$. This route needs no theorem on overlapping
+similarities. It also explains why a terminal carry is inexpensive.
+
+Write $Z=pX+qY$, let $\mu$ be its law on $\RR$ and $\nu$ the law of
+its fractional part. The map from the digit sequence to $\{Z\}$ sends
+the shift to $T$, since $pA_1+qB_1$ is integral. Thus $\nu$ is invariant
+and ergodic. Denote the half-open triadic intervals of length $3^{-n}$
+on the circle by $\mathcal P_n$. Reversing the first $n$ digit pairs,
+we find that the label of the cell containing $\{Z\}$ has the law
+\[
+ \lfloor 3^n\{Z\}\rfloor
+ \ \stackrel{\rm law}{=}\ (S_n+\lfloor Z'\rfloor)\bmod 3^n,
+\]
+where $Z'$ is an independent copy of $Z$. Each of this label and $R_n$
+recovers the other given the terminal carry in this coupling. Hence
+$|\HH_\nu(\mathcal P_n)-G_n|\le\log_2(2S+1)$.
+By the Shannon--McMillan--Breiman theorem for $\mathcal P_1$,
+for $\nu$-almost every $y$ we have
+\[
+ -\frac{\log_2\nu(\mathcal P_n(y))}{n}
+ \ \longrightarrow\ h:=\lim_{n\to\infty}G_n/n .
+\]
+Here $\mathcal P_n$ is the join of the first $n$ inverse images
+starting with the identity. The limit of its normalized entropy exists
+by subadditivity, and the bounded carry comparison transfers this
+limit to $G_n/n$ and $H_n/n$.
+
+\paragraph{Lifting to the line.}
+Use the same half-open grid on $\RR$, writing $J_n(z)$ for the cell
+of $z$. Its projection is $I=\mathcal P_n(\{z\})$. We have
+$\mu(J_n(z))\le\nu(I)$. For each $I$ at most $2S+1$ lifted cells
+can meet the support of $\mu$. For fixed $\varepsilon>0$ the total
+mass of cells with $\mu(J)<2^{-\varepsilon n}\nu(I)$ is therefore
+at most $(2S+1)2^{-\varepsilon n}$. By Borel--Cantelli, taking
+$\varepsilon$ through a sequence decreasing to zero, the grid
+information on the line has the same limit $h$.
+
+\paragraph{From cells to balls.}
+The mass of cells $J$ having an immediate neighbour of mass greater
+than $2^{\varepsilon n}\mu(J)$ is at most $2\cdot2^{-\varepsilon n}$,
+by summing the two shifted lists of masses. Apply Borel--Cantelli
+again. A ball of radius $3^{-n}$ centred at $z$ contains $J_n(z)$
+and meets at most its two immediate neighbours in addition. The
+logarithmic information per digit therefore still tends to $h$.
+Squeezing between consecutive radii gives local dimension $h/\chi$
+almost everywhere, hence exact dimensionality and
+$\ha\mu=h/\chi$. This is \eqref{eq:input}, since $h\le\chi$.
+
+The two carry estimates have different roles. The terminal carry
+$\lfloor Z'\rfloor$ relates the infinite sum on the circle to a finite
+residue distribution. The initial block carry
+$\lfloor S_n/3^n\rfloor$ relates this residue distribution to the
+full histogram on the line. Each comparison loses a bounded amount
+of entropy, regardless of $n$.
+\clearpage
+\linespread{1}\selectfont
+\section{Guide to the proofs and checks}\label{verification}
+\small
+
+The \href{https://github.com/AxelHu/math-research/blob/main/formal/TernaryProjections.lean}{companion proofs}
+use Lean 4.29.0 with Mathlib. The library
+\lean{TernaryProjections} imports the stationary similarity theorem
+from \lean{CutOverlaps}. Its first three modules reproduce the
+quotient search, second value and delayed example of the earlier
+notes, changing only import paths. In \lean{Recovery} use the namespace
+\lean{Spectrum} for the Fourier proof and \lean{Scalar} for the real
+series. The root module treats the third value in \lean{ThirdValue}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll l@{}}
+\toprule
+Place & Module & Entry points\\
+\midrule
+\S\S\ref{sec:main}--\ref{sec:gap} & \lean{Isolation} & \lean{exact\_projection}, \lean{isolated\_minimum}\\
+\S\ref{sec:input} & & \lean{height\_test}, \lean{finite\_decision}\\
+\S\ref{sec:gap} & & \lean{small\_table}, \lean{residue\_gain}\\
+\midrule
+\S\S\ref{sec:main}, \ref{sec:intervals} & \lean{Carries} & \lean{strict\_test}, \lean{bracket}, \lean{step\_bracket}\\
+\S\ref{sec:intervals} & & \lean{rises}, \lean{falls}, \lean{summable\_width}\\
+\S\ref{sec:choice} & & \lean{no\_tie}, \lean{exact\_switch}\\
+\midrule
+\S\ref{sec:power} & \lean{Recovery} & \lean{pick\_frequency}, \lean{uniform\_loss}\\
+& & \lean{ninth\_gap}, \lean{ninth\_recovery}\\
+Appendix~\ref{app:finite} & & \lean{height\_gap}, \lean{polynomial\_recovery}\\
+\midrule
+\S\ref{example} & \lean{Example} & \lean{first\_collision}, \lean{first\_deficit}, \lean{first\_winner}\\
+Appendix~\ref{app:two} & & \lean{geometric\_width}, \lean{dimension\_interval}\\
+\midrule
+\S\ref{sec:third} & Root & \lean{shifts}, \lean{window\_bound}, \lean{checks}, \lean{scalar\_third}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Use \lean{Scalar.classification} and \lean{ThirdValue.scalar\_third}
+together for Theorem~\ref{main}. The former identifies the scalar law
+and transports dimension from the orthogonal image. The latter
+classifies the third value. The kernel checks both the interval
+in \S\ref{example} and the seven inequalities in \S\ref{sec:tables} by directed
+rounding. Separate scripts check them by series and by integer powers.
+The literature comparisons and the grid proof in Appendix~\ref{app:grid}
+are given on paper.
+
+\paragraph{Credit.}
+Axel Hu sponsored this work. AI systems carried out the research,
+writing and formalization. No human authorship is claimed.
+
+\begingroup\small
+\begin{thebibliography}{6}
+\setlength{\itemsep}{3pt}
+\bibitem{EO}
+\emph{Exact overlaps and dimension for stationary measures and
+conformal attractors}. Sponsored by Axel Hu.
+\href{https://hexagonmath.org/2612.06322v1}{Hexagon 2612.06322v1}, 2026.
+
+\bibitem{Second}
+\emph{Second values and late changes of the optimal quotient}.
+\href{https://github.com/AxelHu/math-research/tree/5b2f5df6ea3888d10a8df511bffbb4279ddda3dd/monographs/exact-overlaps/quotients/second}{Supplementary note} to \cite{EO}, 2026.
+
+\bibitem{HHMS}
+K.~E. Hare, K.~G. Hare, B.~P.~M. Morris and W.~Shen.
+The entropy of Cantor-like measures. \arx{1810.00201}.
+
+\bibitem{Hoch}
+M.~Hochman. On self-similar sets with overlaps and inverse
+theorems for entropy. \arx{1212.1873}.
+
+\bibitem{JX}
+K.~Jiang and L.~Xi. Slices of Cantor dusts and projections in
+algebraic directions. \arx{2612.30267}.
+
+\bibitem{Streck}
+L.~Streck. On absolute continuity and maximal Garsia entropy for
+self-similar measures with algebraic contraction ratio.
+\arx{2303.07785v2}.
+\end{thebibliography}
+\endgroup
+\end{document}

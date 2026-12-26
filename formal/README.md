@@ -195,3 +195,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [342](../papers/entropy-subgroups/) | [`EntropySubgroups`](EntropySubgroups.lean) | [100 modules](EntropySubgroups/) | [EntropyIncrements](EntropyIncrements.lean) | — |
 | [343](../papers/entropy-second-order/) | [`EntropySecondOrder`](EntropySecondOrder.lean) | [92 modules](EntropySecondOrder/) | [EntropyIncrements](EntropyIncrements.lean) | — |
 | [344](../papers/prime-entropy/) | [`PrimeEntropy`](PrimeEntropy.lean) | [14 modules](PrimeEntropy/) | [EntropySubgroups](EntropySubgroups.lean) | — |
+| [345](../papers/ternary-projections/) | [`TernaryProjections`](TernaryProjections.lean) | [7 modules](TernaryProjections/) | [CutOverlaps](CutOverlaps.lean) | — |

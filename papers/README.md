@@ -162,6 +162,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 338 | [Analytic determination by the reverse law](reverse-laws/) | [PDF](reverse-laws/paper.pdf) · [TeX](reverse-laws/paper.tex) · [Lean](../formal/ReverseLaws.lean) |
 | 339 | [Localized perturbations and the dimension of self-conformal sets on the line](localized-perturbations/) | [PDF](localized-perturbations/paper.pdf) · [TeX](localized-perturbations/paper.tex) · [Lean](../formal/LocalizedPerturbations.lean) |
 | 340 | [Integer slopes in entropy growth and sharp additive energy bounds](entropy-slopes/) | [PDF](entropy-slopes/paper.pdf) · [TeX](entropy-slopes/paper.tex) · [Lean](../formal/EntropySlopes.lean) |
+| 345 | [An isolated minimum and effective dimension bounds for projections of the ternary Cantor product](ternary-projections/) | [PDF](ternary-projections/paper.pdf) · [TeX](ternary-projections/paper.tex) · [Lean](../formal/TernaryProjections.lean) |
 
 ## Probability and dynamics
 
