@@ -6,6 +6,8 @@ Supplement to [Theorem 1.3.1](https://hexagonmath.org/pdf/2612.06322v1#page=13),
 
 Follow-up on [second values and late changes of the optimal quotient](second/README.md). A larger finite list measures competition between distinct kernels. The note gives a conditional recovery bound and a fixed example with no uniform recovery length over the base lines.
 
+For the opposite direction of absolute continuity, [sparse witnesses with countably many common states](states/README.md) treats Theorem 1.3.2. The conclusion survives deletions of a small event and does not require finite state entropy.
+
 For the ternary product, [Paper 345](../../../papers/ternary-projections/README.md) gives a polynomial recovery bound in the coefficient height, nested dimension intervals and an exact integer test for the change of winner.
 
 Which subspaces can minimize the formula for dimension? At each positive word length, one can search a finite list determined by the similarities and a chosen base subspace. In the limit, a single countable list works for all admissible sources. Even for the four similarities of the dyadic square and a single Bernoulli source there are infinitely many optimal lines. When there is only one optimal subspace, every sufficiently long finite problem recovers it exactly.
