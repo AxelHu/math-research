@@ -23,3 +23,4 @@ import CutOverlaps.SevenExample
 import CutOverlaps.RotationFormula
 import CutOverlaps.ConformalExterior
 import CutOverlaps.JunctionResults
+import CutOverlaps.BorderExamples

@@ -2,7 +2,7 @@
 
 [Exact overlaps and dimension for stationary measures and conformal attractors](README.md) · [PDF](paper.pdf) · [Principal results and proofs](README.md#principal-results)
 
-The 85 entries follow the subject order of the printed index on pages 197–198. Page numbers open the statement in the published PDF.
+The 85 entries follow the subject order of the printed index on pages 197–198. Page numbers open the statement in the published PDF. Lean links open the checked statements or their readers. This index is being annotated as the supporting results are reviewed.
 
 1. [Measures and attractors](#measures-and-attractors)
 2. [What independence at a cut gives](#what-independence-at-a-cut-gives)
@@ -18,19 +18,19 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Theorem 1.1.1 | Stationary measures on the interval | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
-| Corollary 1.1.2 | Independent letters and the entropy of a product | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
-| Theorem 1.1.3 | The pressure of distinct interval maps | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
-| Theorem 1.2.1 | Real multipliers, curves and real homotheties | [10](https://hexagonmath.org/pdf/2612.06322v1#page=10) |
-| Theorem 1.2.2 | Stationary measures in the three planar cases | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
-| Theorem 1.2.3 | Holomorphic attractors and optimization over projections | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
-| Example 1.2.4 | A free system with seven maps and only two vertical digits | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
-| Theorem 1.3.1 | Invariant quotients and the dimensions of fibres | [13](https://hexagonmath.org/pdf/2612.06322v1#page=13) |
-| Theorem 1.3.2 | Quotients depending on a common state | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
-| Theorem 1.4.1 | Measures and attractors with full spherical span | [15](https://hexagonmath.org/pdf/2612.06322v1#page=15) |
-| Theorem 1.4.2 | Counting restrictions to the smallest generalized sphere | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) |
-| Theorem 1.4.3 | Low orders under a block approximation of spelling costs | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) |
-| Theorem 1.4.4 | Prefix codes and low orders at a common exterior fixed point | [18](https://hexagonmath.org/pdf/2612.06322v1#page=18) |
+| Theorem 1.1.1 | Stationary measures on the interval · [Lean](../../papers/cut-overlaps/Line.lean#L32) | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
+| Corollary 1.1.2 | Independent letters and the entropy of a product · [Lean](../../papers/cut-overlaps/Line.lean#L44) | [7](https://hexagonmath.org/pdf/2612.06322v1#page=7) |
+| Theorem 1.1.3 | The pressure of distinct interval maps · [Lean](../../papers/cut-overlaps/Attractors.lean#L24) | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
+| Theorem 1.2.1 | Real multipliers, curves and real homotheties · [Lean](../../papers/cut-overlaps/Domain.lean#L67) | [10](https://hexagonmath.org/pdf/2612.06322v1#page=10) |
+| Theorem 1.2.2 | Stationary measures in the three planar cases · [Lean](../../papers/cut-overlaps/Domain.lean#L46) | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
+| Theorem 1.2.3 | Holomorphic attractors and optimization over projections · [Lean](../../papers/cut-overlaps/Attractors.lean#L57) | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
+| Example 1.2.4 | A free system with seven maps and only two vertical digits · [Lean](../../formal/CutOverlaps/SevenExample.lean#L22) | [11](https://hexagonmath.org/pdf/2612.06322v1#page=11) |
+| Theorem 1.3.1 | Invariant quotients and the dimensions of fibres · [Lean](../../papers/cut-overlaps/Similarity.lean#L160) | [13](https://hexagonmath.org/pdf/2612.06322v1#page=13) |
+| Theorem 1.3.2 | Quotients depending on a common state · [Lean](../../papers/cut-overlaps/Compatibility.lean#L30) | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Theorem 1.4.1 | Measures and attractors with full spherical span · [Lean](../../papers/cut-overlaps/Conformal.lean#L43) | [15](https://hexagonmath.org/pdf/2612.06322v1#page=15) |
+| Theorem 1.4.2 | Counting restrictions to the smallest generalized sphere · [Lean](../../papers/cut-overlaps/Conformal.lean#L47) | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) |
+| Theorem 1.4.3 | Low orders under a block approximation of spelling costs · [Lean](../../papers/cut-overlaps/Conformal.lean#L53) | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) |
+| Theorem 1.4.4 | Prefix codes and low orders at a common exterior fixed point · [Lean](../../papers/cut-overlaps/Conformal.lean#L61) | [18](https://hexagonmath.org/pdf/2612.06322v1#page=18) |
 | Theorem 6.3.1 | The measure formula for a stationary source | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
 
 ## What independence at a cut gives
@@ -48,16 +48,16 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Theorem 1.3.3 | The loss from using a fixed subspace | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
-| Theorem 1.3.4 | The sharp weak second-moment threshold | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Theorem 1.3.3 | The loss from using a fixed subspace · [Lean](../../papers/cut-overlaps/Compatibility.lean#L41) | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
+| Theorem 1.3.4 | The sharp weak second-moment threshold · [Lean](../../papers/cut-overlaps/Compatibility.lean#L47) | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) |
 | Proposition 2.4.1 | When the ambient space gives the correct answer | [23](https://hexagonmath.org/pdf/2612.06322v1#page=23) |
 | Corollary 2.4.2 | The ambient formula at zero rotation entropy rate | [24](https://hexagonmath.org/pdf/2612.06322v1#page=24) |
 | Proposition 2.5.1 | A hidden common state with every finite word allowed | [25](https://hexagonmath.org/pdf/2612.06322v1#page=25) |
 | Lemma 2.14.1 | Orbits of subspaces for finitely many states | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) |
-| Theorem 2.15.1 | Attainment of the integer bound and the density at the cut | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
-| Proposition 2.15.2 | Equality of rates forces agreement on exact relations | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
-| Proposition 2.15.3 | A criterion using intersections of sets of pasts | [58](https://hexagonmath.org/pdf/2612.06322v1#page=58) |
-| Lemma 2.15.4 | A record with full support and zero additional entropy rate | [59](https://hexagonmath.org/pdf/2612.06322v1#page=59) |
+| Theorem 2.15.1 | Attainment of the integer bound and the density at the cut · [Lean](../../papers/cut-overlaps/Boundary.lean#L41) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
+| Proposition 2.15.2 | Equality of rates forces agreement on exact relations · [Lean](../../papers/cut-overlaps/Boundary.lean#L55) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
+| Proposition 2.15.3 | A criterion using intersections of sets of pasts · [Lean](../../papers/cut-overlaps/Boundary.lean#L61) | [58](https://hexagonmath.org/pdf/2612.06322v1#page=58) |
+| Lemma 2.15.4 | A record with full support and zero additional entropy rate · [Lean](../../formal/CutOverlaps/BorderRecordScale.lean#L83) | [59](https://hexagonmath.org/pdf/2612.06322v1#page=59) |
 
 ## Bridges, rotations and observation
 
@@ -79,7 +79,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Result | Topic | Page |
 |---|---|---:|
 | Proposition 3.1.1 | The derivative obstruction in a common similarity coordinate | [67](https://hexagonmath.org/pdf/2612.06322v1#page=67) |
-| Proposition 1.1.4 | Recognizing a common coordinate by periodic multipliers | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
+| Proposition 1.1.4 | Recognizing a common coordinate by periodic multipliers · [Lean](../../papers/cut-overlaps/Line.lean#L220) | [8](https://hexagonmath.org/pdf/2612.06322v1#page=8) |
 | Lemma 3.2.1 | Fixed points and linearization on a plane domain | [68](https://hexagonmath.org/pdf/2612.06322v1#page=68) |
 | Example 3.2.2 | Why a common fixed point must be excluded | [69](https://hexagonmath.org/pdf/2612.06322v1#page=69) |
 | Proposition 3.5.1 | The entropy cost of exponential accuracy on the interval | [73](https://hexagonmath.org/pdf/2612.06322v1#page=73) |

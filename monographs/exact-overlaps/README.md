@@ -68,13 +68,15 @@ Under the reverse condition $p\ll q$, a stationary ergodic source can carry a st
 
 With full support, how much can one lose by insisting on a single invariant subspace? If that minimum is the ambient dimension $d$ and there are at most $m$ common states, the [sharp infimum](../../formal/CutOverlaps/JunctionResults.lean#L63) of the true dimension is $\lceil d/m\rceil$. With a connected rotation group, a [strict tail bound](../../papers/cut-overlaps/Compatibility.lean#L47) forces the two minima to agree. The [critical examples](../../formal/CutOverlaps/JunctionResults.lean#L101) use one fixed family of similarities and achieve the threshold $1/4$. See the [proof guide](../../papers/cut-overlaps/Coverage.md#quotients-at-a-reverse-cut).
 
+**When can the infimum be attained?** For $m\ge2$ states and $d=mk+1$ with $k\ge1$, a bounded density rules out equality. [One example](../../formal/CutOverlaps/BorderExamples.lean#L29) attains $k+1$ with all finite power moments, uniformly over the future. Every finite collection of typical futures in the same state has a nonzero common part in its conditional past laws. Yet in each state the expected past marginal mass on which all the densities are positive tends to zero as the collection grows. See [the equality case](../../papers/cut-overlaps/Coverage.md#attaining-the-integer-bound).
+
 ### Conformal systems
 
 For Möbius maps with no common fixed point on the sphere, [Conformal.lean](../../papers/cut-overlaps/Conformal.lean) gives the full-span formula, the intrinsic formula on the smallest generalized sphere and the spectrum for orders strictly between zero and one. The [proof guide](../../papers/cut-overlaps/Coverage.md#products-on-the-smallest-sphere) explains the derivative estimates and the construction of a free code at every length. The [codimension-three example](../../papers/mobius-overlaps/Statement.lean) illustrates why restricting the products matters.
 
 With a [common exterior fixed point](../../papers/cut-overlaps/Conformal.lean#L61), the proof reduces to similarities. The prefix-code formula allows unequal lengths. The [formal proof](../../papers/cut-overlaps/Coverage.md#a-common-exterior-fixed-point) also gives the same supremum using only trials whose words have one letter-count vector, with any prescribed minimum length.
 
-We are continuing the formalization of supporting results and examples. This guide tracks the checked proofs for the fifteen principal results. Some use different arguments from the corresponding chapters.
+We are continuing the formalization of supporting results and examples. The [index of results](INDEX.md) links to checked Lean statements, including all fifteen principal results. Some proofs differ from the arguments in the published text.
 
 ## Reproduction and citation
 
