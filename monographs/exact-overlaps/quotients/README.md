@@ -4,6 +4,8 @@
 
 Supplement to [Theorem 1.3.1](https://hexagonmath.org/pdf/2612.06322v1#page=13), December 2026.
 
+Follow-up on [second values and late changes of the optimal quotient](second/README.md). A larger finite list measures competition between distinct kernels. The note gives a conditional recovery bound and a fixed example with no uniform recovery length over the base lines.
+
 Which subspaces can minimize the formula for dimension? At each positive word length, one can search a finite list determined by the similarities and a chosen base subspace. In the limit, a single countable list works for all admissible sources. Even for the four similarities of the dyadic square and a single Bernoulli source there are infinitely many optimal lines. When there is only one optimal subspace, every sufficiently long finite problem recovers it exactly.
 
 ## 1. The two optimization problems

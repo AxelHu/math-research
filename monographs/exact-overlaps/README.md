@@ -8,6 +8,8 @@
 
 The revision retains the original numbering and adds four results in Appendix A. A [separate note on optimal quotient directions](quotients/README.md) gives a finite search at each word length, exact recovery for a unique minimizer, and a dyadic example with infinitely many optimal lines. The files at the top of this page reproduce the published edition.
 
+The [second-value criterion](quotients/second/README.md) detects uniqueness in the limit. A fixed four-map system shows how a unique finite winner can stay wrong for an arbitrarily long initial interval.
+
 [Nine words give seven maps](https://hexagonmath.org/pdf/2612.06322v1#page=4). For the three contractions $f_i(x)=x/2+i/4$ with $i=0,1,2$, the words 02 and 10 give the same map, as do 12 and 20. For a measure, add the probabilities of all spellings of each map. For an attractor, count each map once in the pressure sum. Even after choosing one spelling per map, joining two blocks creates new coincidences.
 
 Can very close but distinct products cause a further drop in dimension? Consider a finite family of maps analytic on a neighbourhood of $[0,1]$ that send the interval into itself, have $0 < |f_i'| \leq \rho < 1$ there and have no common fixed point. No separation is required.
