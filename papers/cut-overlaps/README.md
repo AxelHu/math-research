@@ -1,7 +1,7 @@
 <!-- 270 geometry -->
 # Exact overlaps with infinite past–future information
 
-AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Common states](Compatibility.lean) · [Equality](Boundary.lean) · [Bridges](Bridges.lean) · [Exchanges](Exchanges.lean) · [Packets](Packets.lean) · [Atlas](Atlas.lean) · [Survey](Survey.lean) · [Coast](Coast.lean) · [Chain](Chain.lean) · [Attractors](Attractors.lean) · [Conformal systems](Conformal.lean) · [Audit](Audit.lean)
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Common states](Compatibility.lean) · [Equality](Boundary.lean) · [Bridges](Bridges.lean) · [Exchanges](Exchanges.lean) · [Packets](Packets.lean) · [Atlas](Atlas.lean) · [Survey](Survey.lean) · [Coast](Coast.lean) · [Chain](Chain.lean) · [Smoothing](Smoothing.lean) · [Attractors](Attractors.lean) · [Conformal systems](Conformal.lean) · [Audit](Audit.lean)
 
 See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the cut estimates.
 
@@ -41,6 +41,8 @@ For similarities in any finite dimension, [Similarity.lean](Similarity.lean) che
 
 [Chain.lean](Chain.lean) lists the fourteen numbered results of Chapter 4. The [guide to three scales](Coverage.md#three-scales-in-chapter-4) describes the choice of labels, subsequence and target weights.
 
+[Smoothing.lean](Smoothing.lean) gives both lemmas of Appendix A in the monograph. The [proof guide](Coverage.md#polynomial-smoothing-in-appendix-a) describes the scope of the estimates and the uniformity in the target scale.
+
 [Packets.lean](Packets.lean) gives the one-observation theorem and its combination with the exchange estimate. See [One observation](Coverage.md#one-observation) for the conditioning and the uniformity in the scale.
 
 [Exchanges.lean](Exchanges.lean) links the common typical set, the ambient-space criteria, the full-support examples with a hidden state, the common deletion lemma and the exchange estimate. The [proof guide](Coverage.md#resampling-and-exchanges) explains why no comparison of word probabilities is needed.
@@ -68,6 +70,7 @@ lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Atlas.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Survey.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Coast.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Chain.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Smoothing.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Attractors.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Conformal.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean

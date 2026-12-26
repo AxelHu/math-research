@@ -62,3 +62,4 @@ import CutOverlaps.ChainSplices
 import CutOverlaps.ChainLines
 import CutOverlaps.ChainPlaces
 import CutOverlaps.ChainPosterior
+import CutOverlaps.SmoothingUniformity

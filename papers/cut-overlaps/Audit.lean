@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3152 do throwError "unexpected module count {m}"
+  unless m == 3162 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -492,3 +492,18 @@ run_cmd do
 #print axioms CutOverlaps.PlaceSelect.Pencil.simultaneous
 #print axioms CutOverlaps.History.Posterior.Range.labels
 #print axioms CutOverlaps.History.Posterior.Range.pure
+#print axioms CutOverlaps.Dictionary.MetricCode.Appendix.smoothing
+#print axioms CutOverlaps.Dictionary.MetricCode.Appendix.normalizes
+#print axioms CutOverlaps.Dictionary.MetricCode.Appendix.tests
+#print axioms CutOverlaps.Dictionary.MetricCode.Appendix.band
+#print axioms CutOverlaps.Dictionary.MetricCode.Derived.kernel_eq
+#print axioms CutOverlaps.Dictionary.MetricCode.Derived.exact_derived
+#print axioms CutOverlaps.Dictionary.MetricCode.Derived.actual
+#print axioms CutOverlaps.Dictionary.MetricCode.Gauge.balls
+#print axioms CutOverlaps.Dictionary.MetricCode.Glow.kernel
+#print axioms CutOverlaps.Dictionary.MetricCode.Glow.polynomial_noise
+#print axioms CutOverlaps.Dictionary.MetricCode.Port.sim_ac_spread
+#print axioms CutOverlaps.Dictionary.MetricCode.Port.Products.ordered
+#print axioms CutOverlaps.Dictionary.MetricCode.Port.Products.on_events
+#print axioms CutOverlaps.Dictionary.MetricCode.Port.Products.words
+#print axioms CutOverlaps.Dictionary.MetricCode.Cascade.derived_estimate

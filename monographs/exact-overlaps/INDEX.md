@@ -2,7 +2,7 @@
 
 [Exact overlaps and dimension for stationary measures and conformal attractors](README.md) · [PDF](paper.pdf) · [Principal results and proofs](README.md#principal-results)
 
-The 85 entries follow the subject order of the printed index on pages 197–198. Page numbers open the statement in the published PDF. Lean links open the checked statements or their readers. This index is being annotated as the supporting results are reviewed.
+The 85 entries follow the subject order of the printed index on pages 197–198. Page numbers open the statement in the published PDF. Lean links open the checked statements or their readers. All 85 entries now have Lean links.
 
 1. [Measures and attractors](#measures-and-attractors)
 2. [What independence at a cut gives](#what-independence-at-a-cut-gives)
@@ -71,8 +71,8 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Lemma 2.10.1 | A single restriction for many directions · [Lean](../../formal/CutOverlaps/StepsDeletion.lean#L460) | [39](https://hexagonmath.org/pdf/2612.06322v1#page=39) |
 | Proposition 2.11.1 | Exchanges from a stationary endpoint · [Lean](../../formal/CutOverlaps/StepsBackward.lean#L574) | [41](https://hexagonmath.org/pdf/2612.06322v1#page=41) |
 | Proposition 2.12.1 | Testing a point with the original connecting words · [Lean](../../formal/CutOverlaps/ScenePackets.lean#L181) | [48](https://hexagonmath.org/pdf/2612.06322v1#page=48) |
-| Lemma A.1 | A polynomial kernel concentrated near the identity | [189](https://hexagonmath.org/pdf/2612.06322v1#page=189) |
-| Lemma A.2 | Smoothing after a bounded number of products | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
+| Lemma A.1 | A polynomial kernel concentrated near the identity · [Lean](../../formal/CutOverlaps/SmoothingRecovery.lean#L82) | [189](https://hexagonmath.org/pdf/2612.06322v1#page=189) |
+| Lemma A.2 | Smoothing after a bounded number of products · [Lean](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
 
 ## Analytic coordinates and the precision of an observation
 

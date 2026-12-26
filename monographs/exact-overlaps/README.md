@@ -54,6 +54,8 @@ For Euclidean similarities with independent letters, see the companion article [
 
 ## Lean coverage
 
+The [index](INDEX.md) links all 85 numbered results to Lean, including end-to-end proofs of the fifteen principal results. We are continuing to add worked examples and alternative arguments.
+
 [Appendix B](https://hexagonmath.org/pdf/2612.06322v1#page=192) records the coverage at the time of publication. The table above follows the current library. The [proof guide](../../papers/cut-overlaps/Coverage.md) traces the main arguments through the libraries. A formal proof of a conclusion can take a different route from the paper.
 
 ### Similarities
@@ -83,6 +85,10 @@ Under the reverse condition $p\ll q$, a stationary ergodic source can carry a st
 With full support, how much can one lose by insisting on a single invariant subspace? If that minimum is the ambient dimension $d$ and there are at most $m$ common states, the [sharp infimum](../../formal/CutOverlaps/JunctionResults.lean#L63) of the true dimension is $\lceil d/m\rceil$. With a connected rotation group, a [strict tail bound](../../papers/cut-overlaps/Compatibility.lean#L47) forces the two minima to agree. The [critical examples](../../formal/CutOverlaps/JunctionResults.lean#L101) use one fixed family of similarities and achieve the threshold $1/4$. See the [proof guide](../../papers/cut-overlaps/Coverage.md#quotients-at-a-reverse-cut).
 
 **When can the infimum be attained?** For $m\ge2$ states and $d=mk+1$ with $k\ge1$, a bounded density rules out equality. [One example](../../formal/CutOverlaps/BorderExamples.lean#L29) attains $k+1$ with all finite power moments, uniformly over the future. Every finite collection of typical futures in the same state has a nonzero common part in its conditional past laws. Yet in each state the expected past marginal mass on which all the densities are positive tends to zero as the collection grows. See [the equality case](../../papers/cut-overlaps/Coverage.md#attaining-the-integer-bound).
+
+### How many rotations suffice?
+
+[Appendix A](../../papers/cut-overlaps/Smoothing.lean) studies products of independent rotations on prescribed cosets. The [joint estimate](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) allows a bounded range of target powers. One lower bound on the number of factors works for every power in the range. The same kernel also controls the original law before smoothing. See the [proof guide](../../papers/cut-overlaps/Coverage.md#polynomial-smoothing-in-appendix-a).
 
 ### Reading analytic products
 
