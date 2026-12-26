@@ -31,6 +31,8 @@ For the plane, [Domain.lean](Domain.lean) starts from holomorphic injections on 
 
 For similarities in any finite dimension, [Similarity.lean](Similarity.lean) checks Theorem 1.2 and [Theorem 1.3.1 of the monograph](../../monographs/exact-overlaps/#similarities). The minimum is attained for the original measure and for every invariant projection. Almost every conditional measure on the fibres of each fixed projection has dimension equal to the drop in dimension. The monograph takes the affine span of the full attractor as its ambient space. In these coordinates [the complete proof](Coverage.md#arbitrary-rotation-entropy) works at any rotation entropy rate. The zero-rate proof also works in a larger ambient space. Its rate hypothesis holds automatically in dimensions at most two, including systems with reflections.
 
+For Möbius maps without a common fixed point on the sphere, see [Conformal.lean](Conformal.lean) and the [proof guide](Coverage.md#products-on-the-smallest-sphere). Theorems 1.4.1–1.4.3 of the monograph use the original maps, count the products on the smallest generalized sphere and include the variational and pressure formulas for orders between zero and one. [Theorem 1.4.4](Coverage.md#a-common-exterior-fixed-point) handles a common exterior fixed point by a prefix-code formula.
+
 The guide links to the entries of these arguments. The root also collects special cases and auxiliary estimates. Use the repository's pinned Lean 4.29.0 environment. From the root run
 
 ~~~sh
@@ -40,6 +42,7 @@ lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Line.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Domain.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Similarity.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Attractors.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Conformal.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean
 LEAN_NUM_THREADS=1 lake env leanchecker -v CutOverlaps
 lake env leanchecker -v --fresh CutOverlaps

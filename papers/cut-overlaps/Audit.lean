@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 2904 do throwError "unexpected module count {m}"
+  unless m == 2969 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -317,3 +317,20 @@ run_cmd do
 #print axioms CutOverlaps.Dictionary.MetricCode.WordTurn.span_minimum
 #print axioms CutOverlaps.Dictionary.MetricCode.WordTurn.full_minimum
 #print axioms CutOverlaps.Dictionary.MetricCode.spanning_formula
+#print axioms CutOverlaps.Lorentz.Core.marker
+#print axioms CutOverlaps.Lorentz.Core.full_measure
+#print axioms CutOverlaps.Lorentz.Core.reduce_measure
+#print axioms CutOverlaps.Lorentz.stationary_formula
+#print axioms CutOverlaps.Lorentz.OpenFamily.full_dimension
+#print axioms CutOverlaps.Lorentz.OpenFamily.intrinsic_dimension
+#print axioms CutOverlaps.Lorentz.OpenFamily.all_lengths
+#print axioms CutOverlaps.Lorentz.OpenFamily.affine_dense
+#print axioms CutOverlaps.Lorentz.OpenFamily.quadric_dense
+#print axioms CutOverlaps.Lorentz.OpenFamily.dense_representation
+#print axioms CutOverlaps.Lorentz.Spectrum.independent_ls
+#print axioms CutOverlaps.Lorentz.Spectrum.ls_of_quasi
+#print axioms CutOverlaps.Lorentz.OpenFamily.exterior
+#print axioms CutOverlaps.Lorentz.OpenFamily.common_fixed
+#print axioms CutOverlaps.Lorentz.Exterior.Report.balanced_sets
+#print axioms CutOverlaps.Lorentz.Exterior.Report.balanced_orders
+#print axioms CutOverlaps.Lorentz.Spectrum.Prefix.System.balanced_variational

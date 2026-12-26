@@ -15,7 +15,7 @@ The geometry determines what to count. In the plane one may have to examine proj
 
 ## Principal results
 
-The **Statement** and **Proof** columns open the corresponding pages of the Hexagon PDF. The first eight entries link to end-to-end Lean proofs. For the remaining seven, the last column describes the scope of the available formal results.
+The **Statement** and **Proof** columns open the corresponding pages of the Hexagon PDF. Twelve of the fifteen principal results now have end-to-end Lean proofs. For the other three the last column links to the current scope.
 
 | No. | Result | Statement | Proof | Lean 4 |
 |---|---|---:|---:|---|
@@ -30,10 +30,10 @@ The **Statement** and **Proof** columns open the corresponding pages of the Hexa
 | 1.3.2 | State-dependent quotients and fibres | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) | [Scope](#common-states) |
 | 1.3.3 | The cost of a fixed subspace | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) | [Scope](#common-states) |
 | 1.3.4 | A sharp weak second-moment threshold | [14](https://hexagonmath.org/pdf/2612.06322v1#page=14) | [62](https://hexagonmath.org/pdf/2612.06322v1#page=62) | [Scope](#common-states) |
-| 1.4.1 | Dimension for full spherical span | [15](https://hexagonmath.org/pdf/2612.06322v1#page=15) | [156](https://hexagonmath.org/pdf/2612.06322v1#page=156) | [Scope](#conformal-systems) |
-| 1.4.2 | Restrictions to the smallest sphere | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) | [181](https://hexagonmath.org/pdf/2612.06322v1#page=181) | [Scope](#conformal-systems) |
-| 1.4.3 | Dimensions of orders between zero and one | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) | [183](https://hexagonmath.org/pdf/2612.06322v1#page=183) | [Scope](#conformal-systems) |
-| 1.4.4 | An exterior fixed point and prefix codes | [18](https://hexagonmath.org/pdf/2612.06322v1#page=18) | [187](https://hexagonmath.org/pdf/2612.06322v1#page=187) | [Scope](#conformal-systems) |
+| 1.4.1 | Dimension for full spherical span | [15](https://hexagonmath.org/pdf/2612.06322v1#page=15) | [156](https://hexagonmath.org/pdf/2612.06322v1#page=156) | [Conformal.lean](../../papers/cut-overlaps/Conformal.lean#L43) |
+| 1.4.2 | Restrictions to the smallest sphere | [16](https://hexagonmath.org/pdf/2612.06322v1#page=16) | [181](https://hexagonmath.org/pdf/2612.06322v1#page=181) | [Conformal.lean](../../papers/cut-overlaps/Conformal.lean#L47) |
+| 1.4.3 | Dimensions of orders between zero and one | [17](https://hexagonmath.org/pdf/2612.06322v1#page=17) | [183](https://hexagonmath.org/pdf/2612.06322v1#page=183) | [Conformal.lean](../../papers/cut-overlaps/Conformal.lean#L53) |
+| 1.4.4 | An exterior fixed point and prefix codes | [18](https://hexagonmath.org/pdf/2612.06322v1#page=18) | [187](https://hexagonmath.org/pdf/2612.06322v1#page=187) | [Conformal.lean](../../papers/cut-overlaps/Conformal.lean#L61) |
 
 For a second proof of the planar variational formula in Theorem 1.2.3, see [Appendix C](https://hexagonmath.org/pdf/2612.06322v1#page=194). It uses two block laws and isolates the exceptional line. The [seven-map example](../../formal/CutOverlaps/SevenExample.lean) in [Example 1.2.4](https://hexagonmath.org/pdf/2612.06322v1#page=11) also has a complete formal proof.
 
@@ -68,9 +68,11 @@ For a stationary ergodic source with the reverse condition $p \ll q$, the quotie
 
 ### Conformal systems
 
-The [higher-dimensional proofs](../../papers/mobius-overlaps/Statement.lean) include estimates for restrictions in codimensions one and two, comparisons of entropy and pressure, and an explicit example. The derivative growth and free code arguments and the full conclusions of 1.4.1–1.4.4 are proved in the paper.
+For Möbius maps with no common fixed point on the sphere, [Conformal.lean](../../papers/cut-overlaps/Conformal.lean) gives the full-span formula, the intrinsic formula on the smallest generalized sphere and the spectrum for orders strictly between zero and one. The [proof guide](../../papers/cut-overlaps/Coverage.md#products-on-the-smallest-sphere) explains the derivative estimates and the construction of a free code at every length. The [codimension-three example](../../papers/mobius-overlaps/Statement.lean) illustrates why restricting the products matters.
 
-We plan to extend the formal proofs to reverse cuts and higher-dimensional conformal systems, and to revise the exposition as those proofs develop.
+With a [common exterior fixed point](../../papers/cut-overlaps/Conformal.lean#L61), the proof reduces to similarities. The prefix-code formula allows unequal lengths. The [formal proof](../../papers/cut-overlaps/Coverage.md#a-common-exterior-fixed-point) also gives the same supremum using only trials whose words have one letter-count vector, with any prescribed minimum length.
+
+We will continue formalizing the reverse cut and common states in Theorems 1.3.2–1.3.4 and update this guide as those proofs are checked.
 
 ## Reproduction and citation
 
