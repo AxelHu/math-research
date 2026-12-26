@@ -74,6 +74,8 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Lemma A.1 | A polynomial kernel concentrated near the identity · [Lean](../../formal/CutOverlaps/SmoothingRecovery.lean#L82) | [189](https://hexagonmath.org/pdf/2612.06322v1#page=189) |
 | Lemma A.2 | Smoothing after a bounded number of products · [Lean](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) · [Lie algebra](../../formal/CutOverlaps/ComparisonBrackets.lean#L562) · [Bounded noise](../../formal/CutOverlaps/BandsCosets.lean#L514) | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
 
+**Further results on smoothing.** The [linear speed estimate](../../formal/CutOverlaps/SpeedsBounds.lean#L127) and a [mean-square estimate for Hilbert space actions](../../formal/CutOverlaps/SpeedsCorrelations.lean#L146) give an [explicit exponent for bounded noise](../../formal/CutOverlaps/SpeedsSmoothing.lean#L340). These results extend Appendix A of the published edition.
+
 ## Analytic coordinates and the precision of an observation
 
 | Result | Topic | Page |

@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3182 do throwError "unexpected module count {m}"
+  unless m == 3188 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -578,3 +578,20 @@ run_cmd do
 #print axioms CutOverlaps.Dictionary.MetricCode.Resolution.dominated
 #print axioms CutOverlaps.Dictionary.MetricCode.Resolution.continuum
 #print axioms CutOverlaps.Dictionary.MetricCode.Resolution.lower_cost
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.derivative_bound
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.compatible
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.chart
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.local_bound
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.envelope
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.eventually_exact
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.lipschitz
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.global_profile
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.energy
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.local_energy
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.correlation
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.test_bound
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.ratio
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.power_price
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.sharp
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.normalizer
+#print axioms CutOverlaps.Dictionary.MetricCode.LinearSpeed.compact

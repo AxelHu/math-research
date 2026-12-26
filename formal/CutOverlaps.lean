@@ -76,3 +76,4 @@ import CutOverlaps.ComparisonBrackets
 import CutOverlaps.ComparisonDifferences
 import CutOverlaps.BandsEstimates
 import CutOverlaps.BandsCosets
+import CutOverlaps.SpeedsSmoothing

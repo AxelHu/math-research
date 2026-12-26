@@ -100,6 +100,8 @@ With full support, how much can one lose by insisting on a single invariant subs
 
 The [bounded displacement estimate](../../formal/CutOverlaps/BandsCosets.lean#L514) uses a cone of radius $r$ convolved with itself. Suppose each input density after this noise is at most $5/2$. For any sufficiently large real $M$, at radii $r\le M^{-D}$, twenty independent factors give a density between $3/4$ and $5/4$ with noise at the finer radius $r/M$. This includes different cosets, inversions and fixed rotations. The [error for longer products](../../formal/CutOverlaps/BandsCosets.lean#L436) decreases with both the length and the gain.
 
+One can [take](../../formal/CutOverlaps/SpeedsSmoothing.lean#L340) $D=2(n+4)(n+3)$ with $n=\dim H$ for the smoothing subgroup $H$. The proof uses the [speed of an orthogonal representation](../../formal/CutOverlaps/SpeedsBounds.lean#L66). Near the identity, every representation on $j\ge 1$ real coordinates increases operator distances by a factor of at most $j-1$. The neighborhood depends only on $H$. The [argument using covariance](../../papers/cut-overlaps/Coverage.md#representation-speed-and-the-smoothing-radius) explains how the trace absorbs the dimension factor.
+
 There is also a conclusion for the [product without noise](../../formal/CutOverlaps/BandsEstimates.lean#L124). At a fixed spread constant choose the initial scale threshold first. Given $C$, $P$ and a tolerance, one length then works for all real exponents $p\le P$ and all tests with Haar $L^1$ norm at most one and Frobenius Lipschitz constant at most $CR^p$ on the final coset. See [Bands.lean](../../papers/cut-overlaps/Bands.lean).
 
 ### Reading analytic products
@@ -128,7 +130,7 @@ The [Chapter 6 checks](../../papers/cut-overlaps/Survey.lean) include a [finite 
 
 With a [common exterior fixed point](../../papers/cut-overlaps/Conformal.lean#L61), the proof reduces to similarities. The prefix-code formula allows unequal lengths. The [formal proof](../../papers/cut-overlaps/Coverage.md#a-common-exterior-fixed-point) also gives the same supremum using only trials whose words have one letter-count vector, with any prescribed minimum length.
 
-We are continuing the formalization of supporting results and examples. The [index of results](INDEX.md) links to checked Lean statements, including all fifteen principal results. Some proofs differ from the arguments in the published text.
+The [index of results](INDEX.md) pairs each numbered statement in the published edition with a Lean theorem. The [proof guide](../../papers/cut-overlaps/Coverage.md) describes the choices of formulation and alternative arguments. The sources and the PDF above remain those of the published edition.
 
 ## Reproduction and citation
 
