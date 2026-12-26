@@ -69,3 +69,8 @@ import CutOverlaps.CompanionPressure
 import CutOverlaps.CompanionDecoder
 import CutOverlaps.CompanionTransfer
 import CutOverlaps.CompanionContinuation
+import CutOverlaps.ComparisonModels
+import CutOverlaps.ComparisonTables
+import CutOverlaps.ComparisonExponential
+import CutOverlaps.ComparisonBrackets
+import CutOverlaps.ComparisonDifferences

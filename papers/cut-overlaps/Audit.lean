@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3174 do throwError "unexpected module count {m}"
+  unless m == 3179 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -542,3 +542,26 @@ run_cmd do
 #print axioms CutOverlaps.Reach.propagate
 #print axioms CutOverlaps.Reach.geometry
 #print axioms CutOverlaps.Reach.blocked
+#print axioms CutOverlaps.Tandem.of_action
+#print axioms CutOverlaps.Tandem.of_local
+#print axioms CutOverlaps.Tandem.Table.longer
+#print axioms CutOverlaps.Tandem.Table.holomorphic
+#print axioms CutOverlaps.Tandem.Table.interval
+#print axioms CutOverlaps.Tandem.Table.tube
+#print axioms CutOverlaps.Tandem.Table.plane
+#print axioms CutOverlaps.Tandem.Table.many
+#print axioms CutOverlaps.Tandem.Table.many_tube
+#print axioms CutOverlaps.History.Junction.Rotor.derived_le_differences
+#print axioms CutOverlaps.History.Junction.Rotor.difference_commutator
+#print axioms CutOverlaps.Dictionary.MetricCode.CompactTurn.kernel_le_differences
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.exponential_criterion
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.logarithms
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.open_at_zero
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.regular
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.central_iff
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.fixed
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.central_of_fixed
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.component_eq
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.decomposition
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.identities
+#print axioms CutOverlaps.Dictionary.MetricCode.Infinitesimal.generated

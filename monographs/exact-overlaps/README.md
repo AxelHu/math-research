@@ -94,9 +94,13 @@ With full support, how much can one lose by insisting on a single invariant subs
 
 [Appendix A](../../papers/cut-overlaps/Smoothing.lean) studies products of independent rotations on prescribed cosets. The [joint estimate](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) allows a bounded range of target powers. One lower bound on the number of factors works for every power in the range. The same kernel also controls the original law before smoothing. See the [proof guide](../../papers/cut-overlaps/Coverage.md#polynomial-smoothing-in-appendix-a).
 
+[The Lie algebra calculation](../../formal/CutOverlaps/ComparisonBrackets.lean#L562) identifies the bracket span with the tangent space of the derived subgroup. It also proves that this tangent space equals its own bracket span. One can follow the calculation directly from small matrix motions or use the [exponential criterion](../../formal/CutOverlaps/ComparisonExponential.lean#L123).
+
 ### Reading analytic products
 
 [Chapter 3](../../papers/cut-overlaps/Coast.lean) treats both the interval and the plane. The [tree estimate](../../formal/CutOverlaps/CoastShifts.lean#L861) controls the total cost of many refinements. It chooses the good words before the initial report and the target partition. In the interval case, [real polynomials on an upper half-plane compact set](../../formal/CutOverlaps/CoastUpper.lean#L263) give the local changes of coordinates needed for four prescribed disks. See the [proof guide](../../papers/cut-overlaps/Coverage.md#two-histories-in-chapter-3) for the choice of comparison length and the direction of the argument.
+
+Given a [comparison table](../../papers/cut-overlaps/Comparison.lean) at length $m$, both the estimate for two histories and the insertion estimate apply at that very length. Prefixing both words in each local comparison by the same word extends the estimates to every length $n\ge m$.
 
 ### Counting distinct interval maps
 

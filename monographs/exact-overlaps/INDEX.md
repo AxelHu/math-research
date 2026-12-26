@@ -67,12 +67,12 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Lemma 2.7.2 | The tail of a compact group extension · [Lean](../../formal/CutOverlaps/PassageSkewProduct.lean#L127) | [31](https://hexagonmath.org/pdf/2612.06322v1#page=31) |
 | Corollary 2.7.3 | Several gaps in one comparison · [Lean](../../formal/CutOverlaps/PassageWeights.lean#L385) | [32](https://hexagonmath.org/pdf/2612.06322v1#page=32) |
 | Corollary 2.7.4 | Prescribing rotations in a bridge · [Lean](../../formal/CutOverlaps/PassageTargets.lean#L422) | [33](https://hexagonmath.org/pdf/2612.06322v1#page=33) |
-| Theorem 2.8.1 | Rotation estimates when some words are forbidden · [Lean](../../formal/CutOverlaps/PassageResults.lean#L93) | [34](https://hexagonmath.org/pdf/2612.06322v1#page=34) |
+| Theorem 2.8.1 | Rotation estimates when some words are forbidden · [Lean](../../formal/CutOverlaps/PassageResults.lean#L93) · [Subgroups](../../formal/CutOverlaps/ComparisonDifferences.lean#L73) | [34](https://hexagonmath.org/pdf/2612.06322v1#page=34) |
 | Lemma 2.10.1 | A single restriction for many directions · [Lean](../../formal/CutOverlaps/StepsDeletion.lean#L460) | [39](https://hexagonmath.org/pdf/2612.06322v1#page=39) |
 | Proposition 2.11.1 | Exchanges from a stationary endpoint · [Lean](../../formal/CutOverlaps/StepsBackward.lean#L574) | [41](https://hexagonmath.org/pdf/2612.06322v1#page=41) |
 | Proposition 2.12.1 | Testing a point with the original connecting words · [Lean](../../formal/CutOverlaps/ScenePackets.lean#L181) | [48](https://hexagonmath.org/pdf/2612.06322v1#page=48) |
 | Lemma A.1 | A polynomial kernel concentrated near the identity · [Lean](../../formal/CutOverlaps/SmoothingRecovery.lean#L82) | [189](https://hexagonmath.org/pdf/2612.06322v1#page=189) |
-| Lemma A.2 | Smoothing after a bounded number of products · [Lean](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
+| Lemma A.2 | Smoothing after a bounded number of products · [Lean](../../formal/CutOverlaps/SmoothingUniformity.lean#L198) · [Lie algebra](../../formal/CutOverlaps/ComparisonBrackets.lean#L562) | [190](https://hexagonmath.org/pdf/2612.06322v1#page=190) |
 
 ## Analytic coordinates and the precision of an observation
 
@@ -94,14 +94,14 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Theorem 3.9.1 | Local disk actions in the presence of a nonreal multiplier · [Lean](../../formal/HolomorphicOverlaps/PlanePrescribed.lean#L17) | [86](https://hexagonmath.org/pdf/2612.06322v1#page=86) |
 | Theorem 3.10.1 | Counting edges in a graph on four disks · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L443) | [91](https://hexagonmath.org/pdf/2612.06322v1#page=91) |
 | Corollary 3.10.2 | Bounding the combined mass of two couplings · [Lean](../../formal/CutOverlaps/CoastExtensions.lean#L740) | [92](https://hexagonmath.org/pdf/2612.06322v1#page=92) |
-| Proposition 3.11.1 | Two histories with a separate threshold at each chosen step · [Lean](../../formal/CutOverlaps/CoastGaps.lean#L742) | [95](https://hexagonmath.org/pdf/2612.06322v1#page=95) |
+| Proposition 3.11.1 | Two histories with a separate threshold at each chosen step · [Lean](../../formal/CutOverlaps/ComparisonModels.lean#L531) · [Plane](../../formal/CutOverlaps/ComparisonModels.lean#L517) · [Table selection](../../formal/CutOverlaps/CoastGaps.lean#L742) | [95](https://hexagonmath.org/pdf/2612.06322v1#page=95) |
 
 ## Collisions and the pressure deficit on the interval and in the plane
 
 | Result | Topic | Page |
 |---|---|---:|
 | Lemma 4.2.1 | From collision probabilities to loss of label entropy · [Lean](../../formal/DistinctPressure/CollisionSum/Hamming.lean#L39) | [101](https://hexagonmath.org/pdf/2612.06322v1#page=101) |
-| Proposition 4.2.2 | Detecting several discrepancies by independent insertions · [Lean](../../formal/CutOverlaps/ChainCollisions.lean#L413) | [102](https://hexagonmath.org/pdf/2612.06322v1#page=102) |
+| Proposition 4.2.2 | Detecting several discrepancies by independent insertions · [Lean](../../formal/CutOverlaps/ComparisonModels.lean#L628) · [Large lengths](../../formal/CutOverlaps/ChainCollisions.lean#L413) | [102](https://hexagonmath.org/pdf/2612.06322v1#page=102) |
 | Proposition 5.3.1 | Collisions with independent insertions in the plane · [Lean](../../formal/CutOverlaps/AtlasCollisions.lean#L645) | [138](https://hexagonmath.org/pdf/2612.06322v1#page=138) |
 | Lemma 4.3.1 | Independent spaces of infinitesimal coordinate changes · [Lean](../../formal/CutOverlaps/HistoryMarkerReal.lean#L36) | [103](https://hexagonmath.org/pdf/2612.06322v1#page=103) |
 | Proposition 4.4.1 | Recovering the inner map of an interval composition · [Lean](../../formal/CutOverlaps/ChainCoordinates.lean#L163) | [104](https://hexagonmath.org/pdf/2612.06322v1#page=104) |
