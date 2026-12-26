@@ -24,3 +24,4 @@ import CutOverlaps.RotationFormula
 import CutOverlaps.ConformalExterior
 import CutOverlaps.JunctionResults
 import CutOverlaps.BorderExamples
+import CutOverlaps.PassageResults

@@ -37,12 +37,12 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Lemma 2.1.1 | Equivalence at the cut and ergodicity of every power | [19](https://hexagonmath.org/pdf/2612.06322v1#page=19) |
-| Lemma 2.2.1 | One exceptional set at each end, uniform in word length | [20](https://hexagonmath.org/pdf/2612.06322v1#page=20) |
+| Lemma 2.1.1 | Equivalence at the cut and ergodicity of every power · [Lean](../../papers/cut-overlaps/Coverage.md#equivalence-at-a-cut) | [19](https://hexagonmath.org/pdf/2612.06322v1#page=19) |
+| Lemma 2.2.1 | One exceptional set at each end, uniform in word length · [Lean](../../formal/CutOverlaps/TwoEnds.lean#L72) | [20](https://hexagonmath.org/pdf/2612.06322v1#page=20) |
 | Lemma 2.2.2 | Resampling on a single typical set | [21](https://hexagonmath.org/pdf/2612.06322v1#page=21) |
-| Proposition 2.6.1 | Testing the cut after changing finitely many letters | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) |
-| Lemma 2.6.2 | The affine span of a conditional support | [28](https://hexagonmath.org/pdf/2612.06322v1#page=28) |
-| Lemma 2.6.3 | Fixed-time rates and rates at returns | [29](https://hexagonmath.org/pdf/2612.06322v1#page=29) |
+| Proposition 2.6.1 | Testing the cut after changing finitely many letters · [Lean](../../formal/CutOverlaps/PassageEdits.lean#L45) | [26](https://hexagonmath.org/pdf/2612.06322v1#page=26) |
+| Lemma 2.6.2 | The affine span of a conditional support · [Lean](../../formal/CutOverlaps/PassageSpan.lean#L377) | [28](https://hexagonmath.org/pdf/2612.06322v1#page=28) |
+| Lemma 2.6.3 | Fixed-time rates and rates at returns · [Lean](../../formal/CutOverlaps/JunctionMapRate.lean#L651) | [29](https://hexagonmath.org/pdf/2612.06322v1#page=29) |
 
 ## How much a common state can change
 
@@ -53,7 +53,7 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 | Proposition 2.4.1 | When the ambient space gives the correct answer | [23](https://hexagonmath.org/pdf/2612.06322v1#page=23) |
 | Corollary 2.4.2 | The ambient formula at zero rotation entropy rate | [24](https://hexagonmath.org/pdf/2612.06322v1#page=24) |
 | Proposition 2.5.1 | A hidden common state with every finite word allowed | [25](https://hexagonmath.org/pdf/2612.06322v1#page=25) |
-| Lemma 2.14.1 | Orbits of subspaces for finitely many states | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) |
+| Lemma 2.14.1 | Orbits of subspaces for finitely many states · [Lean](../../formal/CutOverlaps/JunctionRotations.lean#L543) | [54](https://hexagonmath.org/pdf/2612.06322v1#page=54) |
 | Theorem 2.15.1 | Attainment of the integer bound and the density at the cut · [Lean](../../papers/cut-overlaps/Boundary.lean#L41) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
 | Proposition 2.15.2 | Equality of rates forces agreement on exact relations · [Lean](../../papers/cut-overlaps/Boundary.lean#L55) | [56](https://hexagonmath.org/pdf/2612.06322v1#page=56) |
 | Proposition 2.15.3 | A criterion using intersections of sets of pasts · [Lean](../../papers/cut-overlaps/Boundary.lean#L61) | [58](https://hexagonmath.org/pdf/2612.06322v1#page=58) |
@@ -63,11 +63,11 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Theorem 2.7.1 | The conditional law of a bridge of prescribed length | [30](https://hexagonmath.org/pdf/2612.06322v1#page=30) |
-| Lemma 2.7.2 | The tail of a compact group extension | [31](https://hexagonmath.org/pdf/2612.06322v1#page=31) |
-| Corollary 2.7.3 | Several gaps in one comparison | [32](https://hexagonmath.org/pdf/2612.06322v1#page=32) |
-| Corollary 2.7.4 | Prescribing rotations in a bridge | [33](https://hexagonmath.org/pdf/2612.06322v1#page=33) |
-| Theorem 2.8.1 | Rotation estimates when some words are forbidden | [34](https://hexagonmath.org/pdf/2612.06322v1#page=34) |
+| Theorem 2.7.1 | The conditional law of a bridge of prescribed length · [Lean](../../formal/CutOverlaps/PassageResults.lean#L25) | [30](https://hexagonmath.org/pdf/2612.06322v1#page=30) |
+| Lemma 2.7.2 | The tail of a compact group extension · [Lean](../../formal/CutOverlaps/PassageSkewProduct.lean#L127) | [31](https://hexagonmath.org/pdf/2612.06322v1#page=31) |
+| Corollary 2.7.3 | Several gaps in one comparison · [Lean](../../formal/CutOverlaps/PassageWeights.lean#L385) | [32](https://hexagonmath.org/pdf/2612.06322v1#page=32) |
+| Corollary 2.7.4 | Prescribing rotations in a bridge · [Lean](../../formal/CutOverlaps/PassageTargets.lean#L422) | [33](https://hexagonmath.org/pdf/2612.06322v1#page=33) |
+| Theorem 2.8.1 | Rotation estimates when some words are forbidden · [Lean](../../formal/CutOverlaps/PassageResults.lean#L93) | [34](https://hexagonmath.org/pdf/2612.06322v1#page=34) |
 | Lemma 2.10.1 | A single restriction for many directions | [39](https://hexagonmath.org/pdf/2612.06322v1#page=39) |
 | Proposition 2.11.1 | Exchanges from a stationary endpoint | [41](https://hexagonmath.org/pdf/2612.06322v1#page=41) |
 | Proposition 2.12.1 | Testing a point with the original connecting words | [48](https://hexagonmath.org/pdf/2612.06322v1#page=48) |

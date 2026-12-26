@@ -62,6 +62,12 @@ For Euclidean similarities with independent letters, see the companion article [
 
 The choice of space matters. In a larger space, rotations normal to the attractor can contribute extra entropy. The zero entropy rate result in [Corollary 2.4.2](https://hexagonmath.org/pdf/2612.06322v1#page=24) still applies there. The [proof guide](../../papers/cut-overlaps/Coverage.md#arbitrary-rotation-entropy) explains the two arguments.
 
+### A word conditioned on both ends
+
+Suppose we can see everything before and after a missing word. What can we predict about its rotation? [Theorem 2.7.1](../../formal/CutOverlaps/PassageResults.lean#L25) identifies a moving coset. The conditional rotation approaches Haar probability on that coset, even as the right endpoint moves along a single sample. The group coordinate is tested by bounded Lipschitz functions. The two ends themselves become independent in total variation.
+
+[Theorem 2.8.1](../../formal/CutOverlaps/PassageResults.lean#L93) gives a finer estimate for orthogonal rotations after a change of law that preserves the exterior. See [the hypotheses and the two comparisons](../../papers/cut-overlaps/Coverage.md#conditioning-on-both-ends).
+
 ### Common states
 
 Under the reverse condition $p\ll q$, a stationary ergodic source can carry a state readable from either half. [Theorem 1.3.2](../../papers/cut-overlaps/Compatibility.lean#L30) allows different quotient kernels in different states. The minimum is attained, and the dimension lost in each projection equals the dimension on almost every fibre. This applies even with forbidden words and countably many common states.

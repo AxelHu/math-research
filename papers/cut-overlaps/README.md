@@ -1,7 +1,7 @@
 <!-- 270 geometry -->
 # Exact overlaps with infinite past–future information
 
-AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Common states](Compatibility.lean) · [Equality](Boundary.lean) · [Attractors](Attractors.lean) · [Conformal systems](Conformal.lean) · [Audit](Audit.lean)
+AxelHu, with Codex · Preprint 270 · [PDF](paper.pdf) · [TeX](paper.tex) · [Lean library](../../formal/CutOverlaps.lean) · [Proof guide](Coverage.md) · [Statements](Statement.lean) · [Real interval check](Line.lean) · [Plane check](Domain.lean) · [Similarities](Similarity.lean) · [Common states](Compatibility.lean) · [Equality](Boundary.lean) · [Bridges](Bridges.lean) · [Attractors](Attractors.lean) · [Conformal systems](Conformal.lean) · [Audit](Audit.lean)
 
 See [Chapter 2](https://hexagonmath.org/pdf/2612.06322v1#page=19) of the [unified monograph](../../monographs/exact-overlaps/README.md) for the cut estimates.
 
@@ -33,6 +33,8 @@ For similarities in any finite dimension, [Similarity.lean](Similarity.lean) che
 
 [Compatibility.lean](Compatibility.lean) starts instead with the law $p$ absolutely continuous with respect to the product $q$ of its two half-line marginals. Theorems 1.3.2–1.3.4 of the [monograph](../../monographs/exact-overlaps/#common-states) give the dimension formula with state-dependent kernels, the sharp cost of a single kernel and a weak second-moment threshold. The [proof guide](Coverage.md#quotients-at-a-reverse-cut) includes a route through the return-time argument and both families of examples.
 
+[Bridges.lean](Bridges.lean) starts from a stationary law on a countable alphabet. It checks the two-ends theorem and the simultaneous forward and inverse rotation comparison, including the version conditioned on the full exterior. See [the proof guide](Coverage.md#conditioning-on-both-ends).
+
 [Boundary.lean](Boundary.lean) gives the strict and attainable cases of the integer lower bound in §2.15. It includes two rigidity tests for the exact word relations and the positive finite intersections in the equality examples. See [the proof guide](Coverage.md#attaining-the-integer-bound).
 
 For Möbius maps without a common fixed point on the sphere, see [Conformal.lean](Conformal.lean) and the [proof guide](Coverage.md#products-on-the-smallest-sphere). Theorems 1.4.1–1.4.3 of the monograph use the original maps, count the products on the smallest generalized sphere and include the variational and pressure formulas for orders between zero and one. [Theorem 1.4.4](Coverage.md#a-common-exterior-fixed-point) handles a common exterior fixed point by a prefix-code formula.
@@ -47,6 +49,7 @@ lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Domain.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Similarity.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Compatibility.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Boundary.lean
+lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Bridges.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Attractors.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Conformal.lean
 lake env lean -j1 -t0 -DwarningAsError=true papers/cut-overlaps/Audit.lean

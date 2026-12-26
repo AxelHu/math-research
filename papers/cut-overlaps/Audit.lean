@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3077 do throwError "unexpected module count {m}"
+  unless m == 3097 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -362,3 +362,25 @@ run_cmd do
 #print axioms CutOverlaps.History.Junction.Touch.weak_floor
 #print axioms CutOverlaps.History.Junction.Touch.weak_floor_real
 #print axioms CutOverlaps.History.Tail.Record.build
+#print axioms CutOverlaps.History.Junction.Editing.transfer
+#print axioms CutOverlaps.History.Junction.Span.haar
+#print axioms CutOverlaps.History.Junction.Span.conditional_span
+#print axioms CutOverlaps.History.Junction.Span.similarities
+#print axioms CutOverlaps.History.Junction.Rotor.Probe.stationary
+#print axioms CutOverlaps.History.Junction.Rotor.bridge_tail
+#print axioms CutOverlaps.History.Junction.Rotor.tail_condExp
+#print axioms CutOverlaps.History.Junction.Rotor.Gaps.uniform
+#print axioms CutOverlaps.History.Junction.Rotor.Gaps.mixed
+#print axioms CutOverlaps.History.Junction.Rotor.TwoEnds.targets
+#print axioms CutOverlaps.History.Junction.Rotor.TwoEnds.indicator
+#print axioms CutOverlaps.History.Junction.Rotor.TwoEnds.prescribed
+#print axioms CutOverlaps.History.Junction.Rotor.Signs.result
+#print axioms CutOverlaps.History.Junction.Rotor.Signs.gap
+#print axioms CutOverlaps.History.Junction.Rotor.Signs.impossible
+#print axioms CutOverlaps.History.Junction.Rotor.Torus.result
+#print axioms CutOverlaps.History.Junction.Whirl.stationary_rotations
+#print axioms CutOverlaps.History.Junction.Rotor.Gaps.kept_path
+#print axioms CutOverlaps.History.Junction.Rotor.Gaps.weight_path
+#print axioms CutOverlaps.History.Junction.Whirl.product
+#print axioms CutOverlaps.History.Junction.Whirl.closed
+#print axioms CutOverlaps.Dictionary.MetricCode.Covar.polynomial_speeds
