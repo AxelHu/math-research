@@ -102,16 +102,16 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 |---|---|---:|
 | Lemma 4.2.1 | From collision probabilities to loss of label entropy | [101](https://hexagonmath.org/pdf/2612.06322v1#page=101) |
 | Proposition 4.2.2 | Detecting several discrepancies by independent insertions | [102](https://hexagonmath.org/pdf/2612.06322v1#page=102) |
-| Proposition 5.3.1 | Collisions with independent insertions in the plane | [138](https://hexagonmath.org/pdf/2612.06322v1#page=138) |
+| Proposition 5.3.1 | Collisions with independent insertions in the plane · [Lean](../../formal/CutOverlaps/AtlasCollisions.lean#L645) | [138](https://hexagonmath.org/pdf/2612.06322v1#page=138) |
 | Lemma 4.3.1 | Independent spaces of infinitesimal coordinate changes | [103](https://hexagonmath.org/pdf/2612.06322v1#page=103) |
 | Proposition 4.4.1 | Recovering the inner map of an interval composition | [104](https://hexagonmath.org/pdf/2612.06322v1#page=104) |
-| Proposition 5.4.1 | Recovering an inner holomorphic map | [139](https://hexagonmath.org/pdf/2612.06322v1#page=139) |
+| Proposition 5.4.1 | Recovering an inner holomorphic map · [Lean](../../formal/CutOverlaps/AtlasInverse.lean#L119) | [139](https://hexagonmath.org/pdf/2612.06322v1#page=139) |
 | Theorem 4.5.1 | From reverse tests to a point observation on the interval | [106](https://hexagonmath.org/pdf/2612.06322v1#page=106) |
-| Proposition 5.5.1 | From a sequence of words to a point in the holomorphic case | [141](https://hexagonmath.org/pdf/2612.06322v1#page=141) |
+| Proposition 5.5.1 | From a sequence of words to a point in the holomorphic case · [Lean](../../formal/CutOverlaps/AtlasObservation.lean#L185) | [141](https://hexagonmath.org/pdf/2612.06322v1#page=141) |
 | Proposition 4.6.1 | A random change of scale at small entropy cost | [111](https://hexagonmath.org/pdf/2612.06322v1#page=111) |
 | Lemma 4.6.2 | Entropy growth under independent addition | [112](https://hexagonmath.org/pdf/2612.06322v1#page=112) |
 | Corollary 4.9.1 | The remaining entropy at fine scales on the interval | [121](https://hexagonmath.org/pdf/2612.06322v1#page=121) |
-| Corollary 5.7.1 | The remaining entropy at fine scales in the holomorphic case | [152](https://hexagonmath.org/pdf/2612.06322v1#page=152) |
+| Corollary 5.7.1 | The remaining entropy at fine scales in the holomorphic case · [Lean](../../formal/CutOverlaps/AtlasScales.lean#L213) | [152](https://hexagonmath.org/pdf/2612.06322v1#page=152) |
 | Proposition 4.10.1 | Information visible at exponential accuracy | [122](https://hexagonmath.org/pdf/2612.06322v1#page=122) |
 | Proposition 4.11.1 | Combining the estimates at three ranges of resolution | [123](https://hexagonmath.org/pdf/2612.06322v1#page=123) |
 | Lemma 4.14.1 | Two independent samples conditional on one report | [130](https://hexagonmath.org/pdf/2612.06322v1#page=130) |
@@ -121,25 +121,25 @@ The 85 entries follow the subject order of the printed index on pages 197–198.
 
 | Result | Topic | Page |
 |---|---|---:|
-| Corollary 5.1.1 | The free case of the holomorphic set formula | [132](https://hexagonmath.org/pdf/2612.06322v1#page=132) |
+| Corollary 5.1.1 | The free case of the holomorphic set formula · [Lean](../../formal/CutOverlaps/HistorySetsFree.lean#L33) | [132](https://hexagonmath.org/pdf/2612.06322v1#page=132) |
 | Theorem 4.13.1 | Free selection at polynomial cost on the projective line | [125](https://hexagonmath.org/pdf/2612.06322v1#page=125) |
 | Lemma 4.13.2 | Simultaneous matrix bounds at several absolute values | [126](https://hexagonmath.org/pdf/2612.06322v1#page=126) |
-| Proposition 5.2.1 | Dimension in the complex projective case | [133](https://hexagonmath.org/pdf/2612.06322v1#page=133) |
-| Lemma 5.2.2 | Weighted selection for complex projective maps | [134](https://hexagonmath.org/pdf/2612.06322v1#page=134) |
-| Lemma 5.2.3 | A finite test for a nonreal multiplier | [135](https://hexagonmath.org/pdf/2612.06322v1#page=135) |
-| Lemma 5.2.4 | Choosing the test words at the same length | [136](https://hexagonmath.org/pdf/2612.06322v1#page=136) |
-| Proposition 5.2.5 | Preserving a nonreal multiplier at the original word length | [137](https://hexagonmath.org/pdf/2612.06322v1#page=137) |
+| Proposition 5.2.1 | Dimension in the complex projective case · [Lean](../../formal/CutOverlaps/HistoryVarFinal.lean#L35) | [133](https://hexagonmath.org/pdf/2612.06322v1#page=133) |
+| Lemma 5.2.2 | Weighted selection for complex projective maps · [Lean](../../formal/CutOverlaps/AtlasWeights.lean#L467) | [134](https://hexagonmath.org/pdf/2612.06322v1#page=134) |
+| Lemma 5.2.3 | A finite test for a nonreal multiplier · [Lean](../../formal/CutOverlaps/AtlasMultipliers.lean#L149) | [135](https://hexagonmath.org/pdf/2612.06322v1#page=135) |
+| Lemma 5.2.4 | Choosing the test words at the same length · [Lean](../../formal/CutOverlaps/AtlasMultipliers.lean#L244) | [136](https://hexagonmath.org/pdf/2612.06322v1#page=136) |
+| Proposition 5.2.5 | Preserving a nonreal multiplier at the original word length · [Lean](../../formal/CutOverlaps/AtlasWeights.lean#L740) | [137](https://hexagonmath.org/pdf/2612.06322v1#page=137) |
 
 ## Derivatives and codes in higher dimensions
 
 | Result | Topic | Page |
 |---|---|---:|
-| Lemma 6.1.1 | Zariski density of positive words and of the attractor | [158](https://hexagonmath.org/pdf/2612.06322v1#page=158) |
-| Proposition 6.2.1 | Entropy growth in the full derivative | [160](https://hexagonmath.org/pdf/2612.06322v1#page=160) |
-| Corollary 6.2.2 | Exceptional cells for derivative measurements | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
+| Lemma 6.1.1 | Zariski density of positive words and of the attractor · [Lean](../../formal/CutOverlaps/ConformalDensity.lean#L182) | [158](https://hexagonmath.org/pdf/2612.06322v1#page=158) |
+| Proposition 6.2.1 | Entropy growth in the full derivative · [Lean](../../formal/CutOverlaps/AtlasReadings.lean#L286) | [160](https://hexagonmath.org/pdf/2612.06322v1#page=160) |
+| Corollary 6.2.2 | Exceptional cells for derivative measurements · [Lean](../../formal/CutOverlaps/AtlasReadings.lean#L263) | [165](https://hexagonmath.org/pdf/2612.06322v1#page=165) |
 | Lemma 6.3.2 | A finite set of directions for testing coefficients | [166](https://hexagonmath.org/pdf/2612.06322v1#page=166) |
 | Proposition 6.3.3 | An information bound at exponential accuracy | [167](https://hexagonmath.org/pdf/2612.06322v1#page=167) |
 | Lemma 6.3.4 | Localizing every difference with a single prefix | [169](https://hexagonmath.org/pdf/2612.06322v1#page=169) |
-| Theorem 6.4.1 | One free code for products of all lengths | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
+| Theorem 6.4.1 | One free code for products of all lengths · [Lean](../../formal/CutOverlaps/ConformalFreeCode.lean#L191) | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
 | Lemma 6.4.2 | A quotient estimate using partial flags | [172](https://hexagonmath.org/pdf/2612.06322v1#page=172) |
-| Lemma 6.4.3 | Avoiding a polynomial zero set at prescribed lengths | [179](https://hexagonmath.org/pdf/2612.06322v1#page=179) |
+| Lemma 6.4.3 | Avoiding a polynomial zero set at prescribed lengths · [Lean](../../formal/CutOverlaps/AtlasEscape.lean#L52) | [179](https://hexagonmath.org/pdf/2612.06322v1#page=179) |

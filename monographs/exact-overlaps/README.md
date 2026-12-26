@@ -84,9 +84,17 @@ With full support, how much can one lose by insisting on a single invariant subs
 
 **When can the infimum be attained?** For $m\ge2$ states and $d=mk+1$ with $k\ge1$, a bounded density rules out equality. [One example](../../formal/CutOverlaps/BorderExamples.lean#L29) attains $k+1$ with all finite power moments, uniformly over the future. Every finite collection of typical futures in the same state has a nonzero common part in its conditional past laws. Yet in each state the expected past marginal mass on which all the densities are positive tends to zero as the collection grows. See [the equality case](../../papers/cut-overlaps/Coverage.md#attaining-the-integer-bound).
 
+### Holomorphic systems
+
+The [Chapter 5 checks](../../papers/cut-overlaps/Atlas.lean) start with exact products. In the complex projective case a table of [at most 135 connecting words](../../formal/CutOverlaps/AtlasMultipliers.lean#L149) can be chosen at [every sufficiently large prescribed length](../../formal/CutOverlaps/AtlasMultipliers.lean#L244). The [selection in the original chart](../../formal/CutOverlaps/AtlasWeights.lean#L740) keeps a nonreal attracting multiplier.
+
+For the nonprojective argument the [proof guide](../../papers/cut-overlaps/Coverage.md#holomorphic-products-and-observations) traces the passage from collisions and inner maps to the observed point and the entropy at fine scales.
+
 ### Conformal systems
 
 For Möbius maps with no common fixed point on the sphere, [Conformal.lean](../../papers/cut-overlaps/Conformal.lean) gives the full-span formula, the intrinsic formula on the smallest generalized sphere and the spectrum for orders strictly between zero and one. The [proof guide](../../papers/cut-overlaps/Coverage.md#products-on-the-smallest-sphere) explains the derivative estimates and the construction of a free code at every length. The [codimension-three example](../../papers/mobius-overlaps/Statement.lean) illustrates why restricting the products matters.
+
+The [derivative law](../../formal/CutOverlaps/AtlasReadings.lean#L286) controls the scale and orthogonal part together. The [exceptional cells](../../formal/CutOverlaps/AtlasReadings.lean#L263) are estimated under the very same law.
 
 With a [common exterior fixed point](../../papers/cut-overlaps/Conformal.lean#L61), the proof reduces to similarities. The prefix-code formula allows unequal lengths. The [formal proof](../../papers/cut-overlaps/Coverage.md#a-common-exterior-fixed-point) also gives the same supremum using only trials whose words have one letter-count vector, with any prescribed minimum length.
 

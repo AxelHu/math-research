@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3108 do throwError "unexpected module count {m}"
+  unless m == 3119 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -415,3 +415,20 @@ run_cmd do
 #print axioms CutOverlaps.History.Junction.Mission.fit
 #print axioms CutOverlaps.History.Junction.Mission.event
 #print axioms CutOverlaps.History.Junction.Mission.timing
+#print axioms CutOverlaps.PlaceSelect.Corridor.allowed
+#print axioms CutOverlaps.Connector.positive
+#print axioms CutOverlaps.Connector.prescribed
+#print axioms CutOverlaps.PlaceSelect.Projective.original_chart
+#print axioms CutOverlaps.History.Sets.Shield.Plan.guard
+#print axioms CutOverlaps.History.Disks.Reading.reverse
+#print axioms CutOverlaps.History.Sets.Scan.Sampled.actual
+#print axioms CutOverlaps.History.Sets.Scan.Sampled.applied
+#print axioms CutOverlaps.History.Sets.Scan.Sampled.constructed
+#print axioms CutOverlaps.History.Sets.Scan.Sampled.profile_eq
+#print axioms CutOverlaps.History.Sets.Scan.Sampled.profile_limit
+#print axioms CutOverlaps.History.Sets.Scan.Sampled.translated_info
+#print axioms CutOverlaps.History.Sets.Scan.Sampled.tailCost_zero
+#print axioms CutOverlaps.Lorentz.Pulse.derivative_law
+#print axioms CutOverlaps.Lorentz.Pulse.field_eq
+#print axioms CutOverlaps.Lorentz.Pulse.rank_formula
+#print axioms CutOverlaps.PlaceSelect.Flags.Escape.code_escape

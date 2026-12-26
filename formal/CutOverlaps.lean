@@ -31,3 +31,11 @@ import CutOverlaps.StepsDeletion
 import CutOverlaps.StepsBackward
 import CutOverlaps.StepsResampling
 import CutOverlaps.ScenePackets
+import CutOverlaps.AtlasObservation
+import CutOverlaps.AtlasReadings
+import CutOverlaps.AtlasEscape
+import CutOverlaps.AtlasWeights
+import CutOverlaps.AtlasMultipliers
+import CutOverlaps.AtlasInverse
+import CutOverlaps.AtlasScales
+import CutOverlaps.AtlasCollisions
