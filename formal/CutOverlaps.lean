@@ -25,3 +25,8 @@ import CutOverlaps.ConformalExterior
 import CutOverlaps.JunctionResults
 import CutOverlaps.BorderExamples
 import CutOverlaps.PassageResults
+import CutOverlaps.StepsAmbient
+import CutOverlaps.StepsPrefixes
+import CutOverlaps.StepsDeletion
+import CutOverlaps.StepsBackward
+import CutOverlaps.StepsResampling

@@ -33,7 +33,7 @@ run_cmd do
   for a in audit.axioms do
     unless [`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "extra axiom {a}"
-  unless m == 3097 do throwError "unexpected module count {m}"
+  unless m == 3105 do throwError "unexpected module count {m}"
   logInfo m!"AXIOM_AUDIT_PASS {m} modules / {k} declarations / {ts} proof constants {audit.axioms}"
 #print axioms CutOverlaps.rate_from_tests
 #print axioms CutOverlaps.Slots.outside_blocks
@@ -384,3 +384,20 @@ run_cmd do
 #print axioms CutOverlaps.History.Junction.Whirl.product
 #print axioms CutOverlaps.History.Junction.Whirl.closed
 #print axioms CutOverlaps.Dictionary.MetricCode.Covar.polynomial_speeds
+#print axioms CutOverlaps.Dictionary.MetricCode.Ambient.normal
+#print axioms CutOverlaps.Dictionary.MetricCode.Ambient.zero_rotations
+#print axioms CutOverlaps.Dictionary.MetricCode.Ambient.low_dimension
+#print axioms CutOverlaps.Dictionary.MetricCode.Ambient.Criterion.excess
+#print axioms CutOverlaps.History.Junction.Opposite.result
+#print axioms CutOverlaps.History.Junction.Opposite.planar
+#print axioms CutOverlaps.History.Junction.Delete.quotient
+#print axioms CutOverlaps.History.Junction.Delete.deletion
+#print axioms CutOverlaps.History.Junction.Exchange.backward
+#print axioms CutOverlaps.History.Junction.Exchange.annuli
+#print axioms CutOverlaps.History.Junction.Exchange.inflexible
+#print axioms CutOverlaps.History.Junction.Exchange.rigid
+#print axioms CutOverlaps.History.Junction.Exchange.axes
+#print axioms CutOverlaps.History.Junction.Exchange.share
+#print axioms CutOverlaps.History.Junction.Exchange.select_covers
+#print axioms CutOverlaps.History.Junction.Exchange.Projected.lower
+#print axioms CutOverlaps.Slots.Typical.resample

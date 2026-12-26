@@ -62,6 +62,12 @@ For Euclidean similarities with independent letters, see the companion article [
 
 The choice of space matters. In a larger space, rotations normal to the attractor can contribute extra entropy. The zero entropy rate result in [Corollary 2.4.2](https://hexagonmath.org/pdf/2612.06322v1#page=24) still applies there. The [proof guide](../../papers/cut-overlaps/Coverage.md#arbitrary-rotation-entropy) explains the two arguments.
 
+### Which distinctions matter?
+
+Even a process in which every finite word has positive probability can carry [a state visible from either half-line](../../formal/CutOverlaps/StepsPrefixes.lean#L823). In every dimension $d\ge2$, one can fix the maps and vary the source so that the dimension tends to one while the unrestricted prediction remains $d$.
+
+An [exchange estimate](../../formal/CutOverlaps/StepsBackward.lean#L574) also works without assuming that the common information is trivial. In the formal proof, words of very different probabilities can be compared. See the [six supporting results and the argument about light cells](../../papers/cut-overlaps/Coverage.md#resampling-and-exchanges).
+
 ### A word conditioned on both ends
 
 Suppose we can see everything before and after a missing word. What can we predict about its rotation? [Theorem 2.7.1](../../formal/CutOverlaps/PassageResults.lean#L25) identifies a moving coset. The conditional rotation approaches Haar probability on that coset, even as the right endpoint moves along a single sample. The group coordinate is tested by bounded Lipschitz functions. The two ends themselves become independent in total variation.
