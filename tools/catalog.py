@@ -45,21 +45,44 @@ def library(mod):
 
 def proof_dependencies():
     config = tomllib.loads((ROOT/'lakefile.toml').read_text())
-    libs = {lib['name'] for lib in config.get('lean_lib', [])}
-    check(set(config['defaultTargets']) == libs, 'library/defaultTargets mismatch')
+    targets = set(config['defaultTargets'])
+    libraries = config.get('lean_lib', [])
+    names = {lib['name'] for lib in libraries}
+    check(len(names) == len(libraries), 'duplicate library name')
+    check(targets <= names, 'unknown default target')
     check(ROOT/config.get('srcDir', '.') == FORMAL, 'unexpected source root')
-    check({p.stem for p in FORMAL.glob('*.lean')} == libs, 'entry-point mismatch')
     paths = {module(p): p for p in FORMAL.rglob('*.lean')}
+
+    # Default targets are in bijection with papers. An imported support
+    # library may have several explicitly named roots in a monograph.
+    roots = set()
+    for lib in libraries:
+        name = lib['name']
+        folder = (FORMAL/lib.get('srcDir', '.')).resolve()
+        entries = lib.get('roots', [name])
+        check(folder.is_relative_to(ROOT) and entries, f'{name}: invalid source roots')
+        if name in targets:
+            check(folder == FORMAL and entries == [name], f'{name}: unexpected paper root')
+        for root in entries:
+            check(root.isidentifier() and root not in roots, f'{name}: invalid root {root}')
+            path = folder/f'{root}.lean'
+            check(path.is_file() and path.resolve().is_relative_to(ROOT), f'missing root: {path}')
+            check(paths.get(root, path) == path, f'duplicate module: {root}')
+            paths[root] = path
+            roots.add(root)
+    check(roots == {m for m in paths if '.' not in m}, 'entry-point mismatch')
+
     graph, cross = defaultdict(set), defaultdict(set)
     for mod, path in paths.items():
         for dep in re.findall(r'^\s*(?:public\s+)?import\s+([\w.]+)', path.read_text(), re.M):
-            if library(dep) not in libs:
+            if library(dep) not in roots:
                 continue
             check(dep in paths, f'{mod}: no source for {dep}')
             graph[mod].add(dep)
-            if library(dep) != library(mod):
+            if library(mod) in targets and library(dep) != library(mod):
                 cross[library(mod)].add(library(dep))
-    pending = set(libs)
+    # A support root must itself be reached by a paper.
+    pending = set(targets)
     done = set()
     while pending:
         mod = pending.pop()
@@ -67,7 +90,7 @@ def proof_dependencies():
             done.add(mod)
             pending.update(graph[mod])
     check(done == set(paths), f'not imported: {sorted(set(paths)-done)}')
-    return libs, paths, cross
+    return targets, paths, cross
 
 
 def catalog():
@@ -121,8 +144,14 @@ def lean_index(rows, paths, cross):
             'follow a paper number.', '',
             '| No. | Entry point | Source | Imports | Cites |', '| ---: | --- | --- | --- | --- |']
     papers = {r[1]: i for i, r in rows.items()}
+
+    def dependency_link(dep):
+        path = paths[dep]
+        dest = path.name if path.parent == FORMAL else '../'+path.relative_to(ROOT).as_posix()
+        return f'[{dep}]({dest})'
+
     for n, (_, folder, _, lib, _) in rows.items():
-        deps = ', '.join(f'[{dep}]({dep}.lean)' for dep in sorted(cross[lib])) or '—'
+        deps = ', '.join(map(dependency_link, sorted(cross[lib]))) or '—'
         size = sum(library(m) == lib for m in paths)
         source_cell = f'[{size-1} modules]({lib}/)' if size > 1 else f'[single file]({lib}.lean)'
         cited = {ref.split('/')[1] for ref in LOCAL.findall((PAPERS/folder/'paper.tex').read_text())

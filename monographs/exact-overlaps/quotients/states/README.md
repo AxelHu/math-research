@@ -8,6 +8,8 @@ In fact they identify **every family whose score is less than one unit above the
 
 A second result concerns finding the family. Under uniqueness, retaining a sufficiently large **fixed** finite set of endpoint states works for all sufficiently long blocks. As both the word length and the number of retained states tend to infinity, the first two scores and their gap converge with no constraint on the relative speeds. We also give a test for the winner at a specified future length.
 
+The [one-pair theorem](../../../../papers/one-state-pair/README.md) goes further. Choose any two active states and keep just their conditional word law at each admissible length. The first two scores converge, and the deletion bound can be expressed as a fraction of that row.
+
 ## Setting
 
 Use the common states of Theorem 1.3.2 in [Exact overlaps and dimension](../../revision-2026-12-26/paper.pdf). The maps on a finite-dimensional real inner product space are $f_a(x)=b_a+r_a U_a x$, with $0<r_a<1$ and $U_a$ orthogonal. The stationary ergodic law $\mu$ on the two-sided shift over the finite alphabet $\Lambda$ satisfies $\mu\ll\mu^-\otimes\mu^+$ at the cut. Write $M=|\Lambda|$ and $\chi=\mathbb E[-\log r_{a_0}]$. We use natural logarithms. The Lean implementation measures entropy in bits and multiplies rates by $\log 2$ before dividing by $\chi$.

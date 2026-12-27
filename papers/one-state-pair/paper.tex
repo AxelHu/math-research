@@ -1,0 +1,1391 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid
+  \pdftrailerid{\pdfmdfivesum file{\jobname.tex}}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hmargin=25mm,top=24mm,bottom=24mm,headheight=21pt,headsep=5.5mm]{geometry}
+\usepackage{booktabs,xcolor,titlesec,graphicx,array}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{sea}{HTML}{006761}
+\definecolor{slate}{HTML}{465D71}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered,bookmarksopen]{hyperref}
+\hypersetup{pdftitle={Dimension and exact overlaps from one pair of common states},
+pdfauthor={Axel Hu (sponsor)},pdfsubject={Entropy of a conditioned block and dimension of stationary measures},
+pdfkeywords={exact overlaps, entropy, stationary processes, common information, Hausdorff dimension}}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}{\color{sea}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}[\,]
+\titlespacing*{\section}{0pt}{3ex plus .4ex minus .6ex}{1.35ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .5ex minus .4ex}{1ex}
+\titlespacing*{\paragraph}{0pt}{1.8ex plus .3ex minus .2ex}{.5em}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily
+    \color{slate}One pair of common states\hfil
+    \hyperref[results]{Theorems}\enspace\textcolor{slate!60}{/}\enspace
+    \hyperref[example]{Example}\enspace\textcolor{slate!60}{/}\enspace
+    \hyperref[pool]{Weights}\enspace\textcolor{slate!60}{/}\enspace
+    \hyperref[verification]{Proof guide}\hspace{1.55em}
+    \makebox[1.3em][r]{\color{ink}\bfseries\thepage}\strut}%
+    \vskip3.4pt{\color{slate!45}\hrule height.4pt}}}
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\newtheoremstyle{statement}{7pt plus2pt}{7pt plus2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{statement}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\pair}{\mathcal A}
+\newcommand{\menu}{\mathcal M}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\marker}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Introduction}{start}
+\noindent{\sffamily\small\color{sea}\bfseries GEOMETRY AND FRACTALS\hfill
+\textcolor{slate}{Preprint 346\enspace/\enspace 27 December 2026}}
+\par\vspace{5pt}{\color{sea}\hrule height .9pt}\vspace{12pt}
+\noindent{\color{ink}\fontsize{22}{25.5}\selectfont\bfseries
+Dimension and exact overlaps from\\
+one pair of common states\par}
+\vspace{7pt}
+\noindent{\sffamily\small\color{slate}Sponsored by Axel Hu\hfill
+\hyperref[verification]{Lean proofs and reading guide}}
+\par\vspace{12pt}
+\noindent\textbf{Abstract.}
+Consider a stationary ergodic source on a finite alphabet, with
+law absolutely continuous with respect to the product of its
+past and future marginals. Contracting similarities code a
+measure from this source.
+At a cut the common state records exactly the information that
+can be recovered from each half separately. The dimension formula uses the entropy
+of exact quotient maps averaged over the two endpoint states of a block.
+We show that one can prescribe \emph{both} states and use just one
+conditional word law at each admissible length. A uniform lower bound
+allows the quotient to vary with the length. It yields a finite search,
+convergence of the first two values, and eventual identification of
+a unique minimizer. Even after deletions, a bounded number of pairs
+of surviving words can force each quotient in a specified range. A
+second proof averages nearby lengths. The two finite decisions can
+be strictly opposite. For finite weighted samples at a fixed
+pair, divide total entropy by total letter mass. The minimum with
+zero base then recovers the dimension for every admissible system
+if and only if the mean length per word tends to infinity.
+
+\section{Which part of the source must one see?}
+Suppose that an observer knows the law of long words conditional
+on starting in state $s$ and ending in state $t$. The observer
+also knows the maps, the common
+states, their affine spaces and the mean contraction exponent. Can
+this one part of the word distribution give the dimension of the
+whole measure?
+
+There are two immediate difficulties. The chosen event may have
+small probability, or vanish at infinitely many lengths. Even a
+proof that it yields the correct entropy rate for each fixed
+quotient would leave a problem. A different quotient might have
+an anomalously low score at each successive length.
+
+The admissible lengths eventually
+form one arithmetic progression. Along them one has a lower bound
+\emph{simultaneously} for all quotients, and an upper bound for each
+fixed quotient. This distinction is enough for optimization. A
+separate argument with exact coincidences reduces each optimization
+to a finite list of subspace families.
+
+\paragraph{On the real line.}
+For a first view of the answer, group words of length $m$ in this
+one row whenever they give the same map on the terminal affine hull.
+Let $B_m$ be the entropy in bits after grouping and $\chi$ the mean
+negative log contraction. Then
+\[
+ \dim_{\rm H}\mu
+    =\min\left\{1,\ \frac{\ln 2}{\chi}
+       \lim_{\substack{m\to\infty\\p(S_0=s,S_m=t)>0}}
+       \frac{B_m}{m}\right\}.
+\]
+The higher-dimensional formula also tests equality modulo
+compatible subspaces. Its minimizer records the directions
+that can be removed at optimal cost.
+
+\medskip
+\noindent\marker{Reading paths}\quad
+\hyperref[results]{Statements, p.~\pageref*{results}}\quad
+\hyperref[sample]{Estimates, p.~\pageref*{sample}}\quad
+\hyperref[example]{Example, p.~\pageref*{example}}\quad
+\hyperref[pool]{Weights, p.~\pageref*{pool}}
+
+\newpage
+\subsection{Maps and states}\label{setup}
+Let $\Lambda$ be a nonempty finite alphabet. Write $p$ for the law
+of a stationary ergodic two-sided process $(A_i)_{i\in\ZZ}$ on
+$\Lambda$, and $\theta$ for the left shift. The halves at zero are
+$(A_i)_{i<0}$ and $(A_i)_{i\ge0}$. Our assumption throughout is
+\begin{equation}\label{ac}
+             p\ll p^-\otimes p^+ ,
+\end{equation}
+where the right side splices independent samples of the two
+marginals. No bound on the density is required.
+
+On a finite-dimensional real Euclidean space let
+\[
+  f_a(x)=b_a+r_a U_a x,\qquad 0<r_a<1,\qquad U_a\text{ orthogonal}.
+\]
+Write $f_u=f_{u_0}\circ\cdots\circ f_{u_{m-1}}$ for a word of length
+$m$, and $A_{[i,j)}=A_i\cdots A_{j-1}$. We study
+\[
+  Y=\lim_{m\to\infty}f_{A_{[0,m)}}(0),\qquad
+  \mu=\Law(Y),\qquad \chi=\EE[-\ln r_{A_0}].
+\]
+Entropies are in bits. We use $\sigma=\log_2|\Lambda|$ and
+$c=(\ln 2)/\chi$ to convert bit rates to dimension.
+
+In the measure algebra of $p$, intersect the images of the two
+half-line fields. Let $S_0$ generate this intersection. In other
+words, $S_0$ has both a past and a future version, equal $p$-almost
+surely, and every observation with this property is a function of
+$S_0$ modulo null sets \cite{GK,EO}. Under \eqref{ac} it has countably many values. Indeed
+one can take a countable generating sequence of events modulo null
+sets by separability of the measure algebra. Encode their bits in
+one real variable. The two versions agree almost surely. Under the
+independent splice they can agree outside the countable set of
+atoms only on a null event, and \eqref{ac} transfers this null event.
+Label the atoms by nonnegative integers.
+
+Put $S_i=S_0\circ\theta^i$ and $\pi_s=p(S_0=s)$. We use only
+\emph{active} states, with $\pi_s>0$. The conditional measure
+$\mu_s=\Law(Y\mid S_0=s)$ has affine hull
+$L_s=\aff\supp\mu_s$ with direction space $E_s$. On an edge
+$(s,a,t)$ of positive probability at $(S_0,A_0,S_1)$ one has
+$f_a L_t=L_s$ by the common-state theorem of \cite{EO}. A family
+$V=(V_s)$ is \emph{compatible} when
+\[
+         V_s\le E_s,\qquad U_a V_t=V_s\quad\text{on each edge}.
+\]
+Here $\le$ means subspace inclusion. Ergodicity gives a positive
+path from any active state to any other. Transport along such a
+path shows that $h(V)=\dim V_s$ is independent of $s$. A strict
+increase in the family strictly increases $h$.
+
+\paragraph{Two sources to keep in mind.}
+Independent letters have a single common state. In this case
+conditioning on the two endpoints changes nothing. At the other
+extreme, the letters can display the phase of a periodic orbit
+as well as fresh independent noise. Both halves then reveal the
+phase. The admissible lengths for prescribed endpoints already
+depend on their relative phase, even though the noise is
+independent across all times. Section~\ref{example} computes
+the dimension and both finite decisions for such a source.
+
+In general we make no assumption that a fixed finite word
+determines the state. Knowledge of the row means knowledge of a
+conditional distribution on words. It does not imply an
+algorithm to assign a state label from finitely many digits.
+
+\newpage
+\subsection{Quotient maps and the dimension formula}\label{input}
+Fix a compatible base family $T$. Let $\vv_T$ be the partially
+ordered set of compatible families $V\ge T$. For prescribed endpoints
+$(s,t)$ we put two words $u,v$ of length $m$ in the same class if
+\begin{equation}\label{hit}
+             f_u(z)-f_v(z)\in V_s\quad\text{for every }z\in L_t .
+\end{equation}
+On words occurring at these endpoints this is equality of the
+induced affine maps from $L_t/V_t$ to $L_s/V_s$. Testing an
+affine basis of $L_t$ suffices. Comparing translations alone can
+miss a difference between the linear parts.
+
+Choose one representative word per class, using a fixed order on
+words. The resulting report $Z_m(V)$ uses the actual endpoints of
+the block. Its output contains only a word. A representative need
+not itself occur. When we later ask for witnesses we will require
+both tested words to occur with positive probability.
+
+Write $H_m(V)=\HH(Z_m(V))$. The rate and dimension results we
+use from \cite[Theorem~1.3.2 and \S2.6]{EO} and \cite{States} are
+\begin{align}
+ R(V)&=\lim_{m\to\infty}\frac{\HH(Z_m(V)\mid S_0,S_m)}{m}
+       =\lim_{m\to\infty}\frac{H_m(V)}m
+       =\inf_{m\ge1}\frac{H_m(V)}m, \label{rate}\\
+ f(V)&=h(V)-h(T)+cR(V),\qquad
+ D=\min_{V\in\vv_T} f(V). \label{dimension}
+\end{align}
+The image of $\mu_s$ in $L_s/T_s$ is exact dimensional with
+dimension $D$, for every active $s$. When $T=0$, the full measure
+$\mu$ is exact dimensional with that dimension. A single value
+$f(V)$ is the cost of a competitor in \eqref{dimension}.
+
+\paragraph{Why the two entropy conventions agree.}
+For completeness, replacing a block by its representative preserves
+its map modulo the starting subspace on the terminal hull. A
+concatenation of these replacements is valid even when an individual
+replacement is not a positive word. Given the outer endpoints,
+one can recanonicalize it. Thus $k$ consecutive reports of length
+$m$ and a bounded remainder give an upper bound $kH_m(V)+O(m\sigma)$
+for the endpoint-conditioned entropy of their concatenation.
+Conversely, retaining both endpoint labels below a cutoff $K$ costs
+at most $\log_2(K^2+1)$ bits. On the omitted event the report costs
+at most $m\sigma$ bits. Its probability is at most $2p(S_0\ge K)$.
+Taking $K=m$ shows the difference is $o(m)$ even when
+$\HH(S_0)=\infty$. These observations give the last two equalities
+in \eqref{rate} once the first limit is known.
+
+\subsection{From all endpoints to one row}
+The results in \cite{States} retain a finite set of endpoint
+states and control the cost of omitting the others. Increasing
+that set makes the omitted mass small. This does not explain
+why it should suffice to retain a single ordered pair. Its
+mass need never be close to one.
+
+The idea here is to move the same pair along a longer sample.
+Whenever the chosen endpoints appear, their report has the
+prescribed conditional law. If the average of the indicators
+is nearly constant, the corresponding weighted entropies
+read a nearly constant fraction of the total information.
+We will arrange this twice, once by moving the two cuts
+independently and once by moving them together.
+
+\newpage
+\section{One prescribed pair}\label{results}
+For active $s,t$ (possibly equal), write
+\[
+ E_m^{st}=\{S_0=s,\ S_m=t\},\quad q_m=p(E_m^{st}),\quad
+ \pair=\{m\ge1:q_m>0\},\quad \rho=\pi_s\pi_t .
+\]
+A \emph{row} is the law of $A_{[0,m)}$ conditional on $E_m^{st}$.
+At $m\in\pair$ define
+\[
+ B_m(V)=\HH(Z_m(V)\mid E_m^{st}),\quad
+ F_m(V)=h(V)-h(T)+c\,\frac{B_m(V)}{m}.
+\]
+The bar here denotes conditioning on one event. The entropy in
+\eqref{rate} averages over all endpoint events.
+
+For a real-valued function $g$ on $\vv_T$ put
+\[
+ d_1(g)=\inf_{V\in\vv_T}g(V),\qquad
+ d_2(g)=\inf_{\substack{V,W\in\vv_T\\V\ne W}}\max\{g(V),g(W)\}.
+\]
+Use $d_2$ only when $\vv_T$ has at least two members. A tie at
+the minimum counts twice. Put $D_2=d_2(f)$.
+
+\begin{thm}[One row]\label{single}
+Statements about the second value and gap assume that $\vv_T$
+has at least two members. There is an integer $d\ge1$ common
+to all active pairs. For each
+pair there is $0\le a<d$ such that every $m\in\pair$ is congruent
+to $a$ modulo $d$, every sufficiently large member of this class
+belongs to $\pair$, and
+\[
+           q_m=d\rho\,\1_{\{m\equiv a\bmod d\}}+o(1).
+\]
+As $m\to\infty$ through $\pair$,
+\begin{align}
+ \frac{B_m(V)}m&\longrightarrow R(V)
+                    &&\text{for each fixed }V,\label{point}\\
+ \liminf_{\substack{m\to\infty\\m\in\pair}}\;
+ \inf_{V\in\vv_T}\left(\frac{B_m(V)}m-R(V)\right)&\ge0 ,
+                    \label{uniform}\\
+ d_1(F_m)&\longrightarrow D,\qquad
+ d_2(F_m)\longrightarrow D_2 .\label{two}
+\end{align}
+The limiting gap $D_2-D$ is positive precisely when the minimizer
+of $f$ is unique. If $V_*$ is that minimizer then for some
+$\eta>0$, at all sufficiently large admissible lengths,
+\[
+        F_m(V_*)+\eta<F_m(W)\qquad(W\in\vv_T,\ W\ne V_*).
+\]
+\end{thm}
+
+For $T=0$, \eqref{two} recovers $\dim_{\rm H}\mu$. At length $m$
+the conditional law suffices to evaluate the entropy term. One
+does not need $q_m$ as a separate numerical input. The two limiting
+values in \eqref{two} concern the scores. Even exact recovery of a
+minimizer need not give exact equality of its finite and limiting
+scores.
+
+\newpage
+\subsection{Finite searches and certificates}
+A \emph{test} at length $m$ is a pair of words occurring with
+positive mass in the row. A family passes it if \eqref{hit} holds.
+A set of tests \emph{forces} $V$ when $V$ is the least member of
+$\vv_T$ passing them. The empty set forces $T$.
+
+\begin{thm}[Finite search and deletions]\label{tests}
+At each admissible $m$, form the list of families $V$ forced by at
+most $h(V)-h(T)$ tests in the row. This finite list contains every
+minimizer of $F_m$. Adding at most one family per list member
+suffices to attain $d_2(F_m)$ as well.
+
+Fix $V\in\vv_T$ and $\delta\ge0$ with
+\begin{equation}\label{thin}
+                 f(V)+\delta\,\frac{\ln|\Lambda|}{\chi}<D+1 .
+\end{equation}
+At every sufficiently large $m\in\pair$, delete any measurable
+event $B$ with $p(B\cap E_m^{st})\le\delta q_m$. At most
+$h(V)-h(T)$ tests still force $V$, with both words in each test
+having positive mass in $E_m^{st}\setminus B$.
+At any given $m\in\pair$ the same conclusion follows from
+\begin{equation}\label{now}
+        F_m(V)+c(1/m+\delta\sigma)<d_1(F_m)+1 .
+\end{equation}
+\end{thm}
+
+The order of the quantifiers allows $B$ to depend on the length,
+the two-sided path and the chosen family. The scores in
+\eqref{now} use the original row. With $\delta=0$ even one
+prescribed pair supplies a countable collection of finite lists
+covering the entire open band $f<D+1$. The strict boundary in the
+general witness theorem is illustrated in \cite{States}.
+
+\paragraph{What the finite search takes as input.}
+The ambient family of compatible spaces, its order, the base,
+the exponent and the similarities are given. A row specifies
+which word pairs to test and gives their probabilities. The search
+uses the least compatible solutions of finitely many sets of
+constraints. The enlarged list also uses minimum-rank strict
+extensions when available. Arbitrary real parameters and
+countably many edges need not have effective presentations. Our
+finiteness assertion is about the number of candidates, with
+these geometric operations available.
+
+\paragraph{A case where the list is explicit.}
+Take a common contraction ratio, identity rotations and $T=0$.
+Transport then makes all the direction spaces the same and all
+members of a compatible family equal to a single subspace $W$.
+For two positive words in one row the difference $f_u-f_v$ is a
+constant vector in the common direction space. A test asks that
+this vector lie in $W$. Its least solution is the span of the
+vector. For several tests take their joint span. Thus one can
+list the spans of subsets of the finitely many difference vectors,
+merge words whose difference lies in each span and minimize the
+resulting scores. Only linearly independent subsets are needed.
+With rotations, a further requirement is that a subspace return to
+itself on going around a loop in the state graph.
+
+\newpage
+\subsection{A second reading that avoids the period}\label{triangle}
+A different observation uses nearby lengths with their
+probabilities. Set $q_m B_m=0$ for $q_m=0$. With $n,L\ge1$ take
+\[
+  m_{ij}=n+L-i+j,\qquad 0\le i,j<L.
+\]
+The lengths $n+1,\ldots,n+2L-1$ occur with multiplicities
+$1,2,\ldots,L,\ldots,2,1$. Define
+\begin{equation}\label{window}
+    M_{n,L}(V)=\frac{1}{L^2}\sum_{i,j<L}q_{m_{ij}} B_{m_{ij}}(V),
+    \quad
+    G_{n,L}(V)=h(V)-h(T)+c\,\frac{M_{n,L}(V)}{\rho n}.
+\end{equation}
+We normalize by the central length $n$. This convention matters
+in Section~\ref{example}. Section~\ref{pool} changes the normalization.
+
+\begin{thm}[Triangular averages]\label{tri}
+As $L\to\infty$ and $L/n\to0$, the conclusions
+\eqref{point}--\eqref{two} and the assertion on a unique minimizer
+hold with $M_{n,L}/(\rho n)$ and $G_{n,L}$ in place of
+$B_m/m$ and $F_m$. Furthermore, if the minimizer is unique,
+there exists $\eta>0$ such that for every sufficiently large
+\emph{fixed} $L$ and then every sufficiently large $n$,
+\[
+        G_{n,L}(V_*)+\eta<G_{n,L}(W)
+           \qquad(W\in\vv_T,\ W\ne V_*).
+\]
+The finite lists use one bound $h(V)-h(T)$ on the total number
+of tests across all sampled lengths.
+\end{thm}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{offsets.pdf}
+\caption{Two choices at $L=4$. The entries give $m_{ij}-n$,
+with $i$ indexing rows and $j$ columns from zero. The diagonal
+repeats the same row on shifted copies of the process.}
+\label{offsets}
+\end{figure}
+
+\paragraph{Plan of proof.}
+Both readings use a comparison between the entropy of a sampled
+block and those of a shorter and a longer block. For the triangle
+ordinary ergodicity gives the required coverage. For a single
+length we use the diagonal in Figure~\ref{offsets} and prove a
+uniform estimate for aligned visits. The finite search and
+deletion arguments apply to both.
+
+\newpage
+\section{Comparing a sample with the whole source}\label{sample}
+\subsection{Coverage and entropy}
+For a finite random variable $X$ and event $B$, let
+\[
+       W_B(X)=p(B)\,\HH(X\mid B),
+\]
+with value zero on null events. Consider a nonempty finite list
+of events $B_u$ with repetitions allowed. Denote the uniform
+average over the list by $\operatorname{av}_u$ and its coverage
+by $C=\operatorname{av}_u\1_{B_u}$.
+
+\begin{lem}[Coverage estimate]\label{coverage}
+If $X$ has at most $K$ values, $0\le b\le1$ and
+$\EE|C-b|\le\epsilon$, then
+\[
+     \left|\operatorname{av}_u W_{B_u}(X)-b\HH(X)\right|
+                           \le\epsilon\log_2 K+3.
+\]
+\end{lem}
+\begin{proof}
+Write $I=-\log_2 p_X(X)$ for the information of $X$. On a null
+event both $W_B(X)$ and the integral of $I$ vanish. For $p(B)>0$
+the difference
+$\int_B I\,\dd p-W_B(X)$ is the mass of $B$ times the relative
+entropy in bits of the conditional law with respect to the original
+law. It lies between zero and $p(B)\log_2(1/p(B))\le1$, since
+each likelihood ratio is at most $1/p(B)$.
+
+It remains to bound $\EE[(C-b)I]$. If $u=p_X(X)>0$, then
+\[
+     I\le\log_2 K+\frac{1}{Ku\ln2},\qquad
+     \EE\!\left[\frac{1}{Kp_X(X)}\right]\le1.
+\]
+The first term costs at most $\epsilon\log_2 K$ and the second
+at most $1/\ln2<2$, since $|C-b|\le1$. Averaging the preceding
+one-bit estimate gives the claim.
+\end{proof}
+
+The constant in this estimate is independent of the number,
+dependence and individual probabilities of the events. That
+independence permits both the repeated entries in the diagonal
+and arbitrarily small positive rows.
+
+\subsection{Putting all sampled blocks in one word}
+Fix $n,L\ge1$ and put $N=n+2L$. For each sampled offset pair
+$(i,j)$ consider the subword $[i,L+n+j)$ of the outer block
+$[0,N)$ and the event
+\[
+           B_{ij}=\{S_i=s,\ S_{L+n+j}=t\}.
+\]
+Write $X$ for the report of $[L,L+n)$, and $P_{ij}$ for the
+report of the sampled subword. Stationarity gives
+\[
+       W_{B_{ij}}(P_{ij})=q_{m_{ij}}B_{m_{ij}}(V).
+\]
+The report $U$ of the outer block has an extra tag. If both outer
+states are less than $N$, give the states and $Z_N(V)$. Otherwise
+give just one erasure symbol. Set
+\[
+   \tau_N=\log_2(N^2+1),\qquad
+   e_N=\frac{\tau_N+1}{N}+2\sigma p(S_0\ge N).
+\]
+Then
+\begin{equation}\label{outer}
+  \log_2|\operatorname{range} U|\le N\sigma+\tau_N,\qquad
+  H_N(V)\le\HH(U)+N e_N .
+\end{equation}
+Indeed the untagged word report is already known off the erasure
+event. On that event we can send the entire word report. The
+displayed bound leaves room for a tag and a binary flag.
+In particular $e_N\to0$ with no state-entropy hypothesis.
+
+\begin{lem}[Padding]\label{padding}
+For $B=B_{ij}$ one has
+\begin{align*}
+ W_B(U)&\le W_B(P_{ij})+2L\sigma+\tau_N,\\
+ W_B(P_{ij})&\le W_B(X)+2L\sigma .
+\end{align*}
+\end{lem}
+\begin{proof}
+If an inner word is replaced by one equivalent at the true inner
+endpoints, the composite word is equivalent at the outer endpoints.
+Indeed the literal suffix sends the terminal hull into the inner
+terminal hull. The difference of outputs then lies in the inner
+starting subspace by \eqref{hit}. The linear part of the literal
+prefix carries that subspace into the outer starting subspace.
+
+For the first inequality send the sampled report, the two literal
+pieces outside it and the outer tag. The pieces have total length
+$i+L-j\le2L$. On a nonerased tag one can recanonicalize the
+padded spelling at the given outer endpoints. For the second
+inequality pad the central report by the two pieces of total length
+$L-i+j\le2L$ inside the sample. The event $B$ has already fixed
+the sampled endpoints. This time no tag is necessary.
+
+In both cases the decoder needs only the padded word and the
+endpoints at which it is to be read. It has no need to reconstruct
+the inner endpoints. Conditional entropy and the bound on the
+lengths give the two estimates after multiplication by $p(B)$.
+\end{proof}
+
+\subsection{A single estimate for two sampling rules}
+Use an arbitrary list of $L^2$ offset pairs from
+$\{0,\ldots,L-1\}^2$, and write
+\[
+    M(V)=\operatorname{av}_{(i,j)} q_{m_{ij}} B_{m_{ij}}(V),\qquad
+    C=\operatorname{av}_{(i,j)}\1_{B_{ij}} .
+\]
+For the single-length rule we repeat each diagonal pair $L$ times.
+
+\begin{prop}[Sample bounds]\label{bounds}
+Suppose $0\le b\le1$ and $\EE|C-b|\le\epsilon\le1$. With
+\[
+     K(n,L,\epsilon)=2L\sigma+3+N(3e_N+\epsilon\sigma)
+\]
+we have, simultaneously for every compatible family $V$ and
+every $0\le k\le N$,
+\begin{equation}\label{sandwich}
+   bkR(V)-K(n,L,\epsilon)\ \le\ M(V)\
+               \le\ bH_n(V)+K(n,L,\epsilon).
+\end{equation}
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{coverage} to $X$ and average the second inequality
+of Lemma~\ref{padding}. This gives the upper estimate with error
+$2L\sigma+3+\epsilon n\sigma$.
+
+For the lower bound, \eqref{rate} and \eqref{outer} give
+$kR(V)\le NR(V)\le\HH(U)+Ne_N$. Apply the coverage estimate to
+$U$ and use the first padding inequality. The error is at most
+\[
+  bNe_N+3+\epsilon(N\sigma+\tau_N)+2L\sigma+\tau_N .
+\]
+Since $\tau_N\le Ne_N$, this is at most the stated budget.
+\end{proof}
+
+\paragraph{All pairs.}
+For the complete square the coverage factors as
+\[
+ C=\left(\frac1L\sum_{i<L}\1_{\{S_i=s\}}\right)
+   \left(\frac1L\sum_{j<L}\1_{\{S_{L+n+j}=t\}}\right).
+\]
+The $L^1$ error from $\rho$ is bounded by the sum of the two
+individual frequency errors. Stationarity removes $L+n$ from
+the second error, so the bound tends to zero uniformly in $n$
+by ergodicity. No independence of the two factors is needed.
+
+Take $k=n$, $b=\rho$ in \eqref{sandwich}. Along the limits of
+Theorem~\ref{tri}, the budget divided by $\rho n$ tends to zero.
+Together with \eqref{rate} this proves pointwise convergence
+and the uniform lower estimate for the triangle. More precisely,
+for every $\alpha>0$ there are $L_0$ and $\gamma>0$ such that for
+$L\ge L_0$ and $L\le\gamma n$,
+\begin{equation}\label{fixed}
+  R(V)-\alpha<\frac{M_{n,L}(V)}{\rho n}
+                         <\frac{H_n(V)}{n}+\alpha
+                         \qquad\text{for all } V .
+\end{equation}
+This form will also give the assertion for fixed large widths.
+
+\section{Aligned visits and admissible lengths}\label{diagonal}
+Set
+\[
+       C_{m,L}=\frac1L\sum_{i=0}^{L-1}
+                      \1_{\{S_i=s,\ S_{i+m}=t\}} .
+\]
+For fixed $m$, the ergodic theorem gives $C_{m,L}\to q_m$. We
+need the estimate in the opposite range $m\ge L$. In particular
+a theorem for each fixed $m$ would not permit the substitution
+$n=m-L$ into the diagonal of \eqref{sandwich}.
+
+\begin{prop}[Aligned visits]\label{aligned}
+Under \eqref{ac},
+\[
+       \lim_{L\to\infty}\sup_{m\ge L}\EE|C_{m,L}-q_m|=0.
+\]
+Moreover there is a bounded sequence $(r_m)_{m\ge0}$ with
+$q_m-r_m\to0$ such that every integer $e>0$ with
+$p(S_0=i,S_e=i)>0$ for some $i$ is a period of $(r_m)$.
+\end{prop}
+
+\subsection{First work on the product}
+Take two independent paths $x,y$ of law $p$. For the simultaneous
+shift $\Theta=(\theta,\theta)$ set
+\[
+       g(x,y)=\1_{\{S_0(x)=s,\ S_0(y)=t\}},\qquad
+       A_L^\pm=\frac1L\sum_{i=0}^{L-1}g\circ\Theta^{\pm i}.
+\]
+The shift is unitary on $L^2(p\otimes p)$. By the mean ergodic
+theorem the forward and backward averages converge to the same
+orthogonal projection $P$ onto the invariant functions. The two
+operators have the same fixed space. The product need not be
+ergodic.
+
+\begin{lem}\label{factor}
+There is a function $K$ on pairs of active states, with values
+in $[0,1]$, such that $P(x,y)=K(S_0(x),S_0(y))$ almost everywhere.
+For each $m\ge0$ there is a constant $r_m$ such that
+\begin{equation}\label{pull}
+                 K(S_0(x),S_m(x))=r_m
+                         \quad\text{for }p\text{-almost every }x.
+\end{equation}
+\end{lem}
+\begin{proof}
+Use the two future versions of the state in $A_L^+$, and the two
+past versions in $A_L^-$. Almost surely convergent subsequences
+give versions of $P$ measurable in the two futures and in the two
+pasts, respectively. By Fubini, almost every section in the first
+variable has both versions, and so is constant almost surely on
+each active state of that variable.
+
+More explicitly, for each $i$ integrate $P(x,y)$ in $x$ under
+$p(\cdot\mid S_0=i)$. The resulting function of $y$ again has
+past and future versions. It is constant on each active state
+$j$ up to null sets. Take that constant for $K(i,j)$. The first
+section argument and countability give the required equality on
+the product. Since $0\le P\le1$ there, every active entry of
+$K$ is in $[0,1]$.
+
+There is a subtlety with the graph $y=\theta^m x$. A product
+null set can contain that whole graph. Instead apply invariance
+to any two state transitions $i\to i'$ and $j\to j'$ of positive
+probability. Their product has positive probability, so
+\[
+                       K(i,j)=K(i',j').
+\]
+Along a single path almost surely all one-step transitions have
+positive probability, since the states are countable. Apply this
+identity at times zero and $m$. The left side of \eqref{pull} is
+invariant, and ergodicity of the original process makes it a
+constant.
+\end{proof}
+
+\subsection{Transferring concentration to one path}
+\begin{proof}[Proof of Proposition~\ref{aligned}]
+For $m\ge L$ consider the event
+\[
+     |C_{m,L}-K(S_0,S_m)|>\alpha,\qquad \alpha>0 .
+\]
+Read all states at $0,\ldots,L-1$ using their pasts, and all
+states at $m,\ldots,m+L-1$ using their futures. This fixes a
+specific version of the event. It is a function of the two
+halves at the cut $L$. Under their independent splice its
+probability equals
+\[
+      (p\otimes p)\big\{|A_L^+-K(S_0(x),S_0(y))|>\alpha\big\}
+                    \longrightarrow0 .
+\]
+Indeed the first path supplies all left readings and the shifted
+second path supplies all right readings. By stationarity the
+right side does not depend on $m$. The choice of versions here
+is important, since \eqref{ac} gives absolute continuity in only
+one direction.
+
+For every $\eta>0$ there is $\delta>0$ such that an event of
+splice probability below $\delta$ has true probability below
+$\eta$. The same $\delta$ works at every cut by stationarity.
+Thus the preceding convergence transfers uniformly for $m\ge L$.
+The two quantities are bounded by one. By \eqref{pull},
+\[
+    \sup_{m\ge L}\EE|C_{m,L}-r_m|\longrightarrow0 .
+\]
+Taking expectations and using $\EE C_{m,L}=q_m$ gives both the
+aligned estimate and $q_m-r_m\to0$.
+
+On a positive event $S_0=S_e=i$, apply \eqref{pull} at length
+$m+e$ and again at length $m$ starting at time $e$. The two
+quantities are equal there, hence $r_{m+e}=r_m$.
+\end{proof}
+
+\subsection{One period works for all pairs}
+Call $e\ge1$ a return if $p(S_0=i,S_e=i)>0$ for some active
+$i$. Returns exist by recurrence. Let $d$ be the gcd of all
+returns. Every sequence with these periods has period $d$.
+Indeed the positive difference of two distinct periods is a
+period, and a finite subset already has gcd $d$. This argument
+also works for one-sided sequences.
+
+For the chosen pair, any two lengths $u\le v$ with $q_u q_v>0$
+are congruent modulo $d$. To see this, start with an occurrence
+of the $u$ event on a typical path. By ergodicity there is an
+occurrence of the $v$ event starting at some $k>0$. We can
+choose the path so that every realized pair of states at any
+two integer times has positive joint probability for that time
+difference. This excludes just a countable union of null sets.
+The two visits to $s$ give the return $k$, and those to $t$
+give $k+v-u$. Thus $d$ divides $v-u$.
+
+By ergodicity the Ces\`aro mean of $q_m$ equals $\rho>0$ in the
+limit. In particular there are arbitrarily large positive rows.
+Let $a$ be their common residue. Off that residue $q_m=0$
+exactly. On it, $q_m$ tends by Proposition~\ref{aligned} to a
+constant, since $r_m$ is $d$-periodic. Taking Ces\`aro means
+identifies the constant as $d\rho$. This proves all the assertions
+on $q_m$ in Theorem~\ref{single}.
+
+\paragraph{Relation to absolute regularity.}
+Periodicity here is consistent with the classical structure theorem
+of Berbee \cite[Theorem~2.2]{Berbee}. Condition~\eqref{ac} excludes
+singularity of the joint law with respect to the product, so the
+absolute regularity coefficient is strictly below one at some lag.
+Berbee obtains a finite cyclic decomposition and absolute regularity
+within the phases. Our argument above derives exactly the aligned
+estimate and the residue law used for the quotient reports, directly
+from the common variable and \eqref{ac}.
+
+\subsection{Completing the one-row entropy estimate}
+Take the diagonal $i=j$ with $m=n+L$. Then $C=C_{m,L}$ and
+$M(V)=q_m B_m(V)$. Fix a small error tolerance. For all sufficiently
+large $m\in\pair$ we have $q_m\ge\rho/2$. Choose $L$ large using
+Proposition~\ref{aligned} and then let $m$ grow, with $n=m-L$.
+In \eqref{sandwich} take $k=m$ and $b=q_m$. We obtain
+\begin{equation}\label{rowbounds}
+   R(V)-\frac{K(n,L,\epsilon)}{q_m m}
+     \ \le\ \frac{B_m(V)}m
+     \ \le\ \frac{H_{m-L}(V)}{m-L}
+                     +\frac{K(n,L,\epsilon)}{q_m m}.
+\end{equation}
+Here $\epsilon$ can be taken to be the supremum in
+Proposition~\ref{aligned}. For fixed $L$, the limsup of the error
+term is at most $2\epsilon\sigma/\rho$. Increasing $L$ makes this
+arbitrarily small. This proves \eqref{uniform}, and then
+\eqref{rate} gives \eqref{point}.
+
+\section{Optimizing the quotient}\label{optimize}
+\subsection{Why a one-sided estimate suffices}
+Let $g$ denote the changing finite score, $F_m$ or $G_{n,L}$.
+In each of the two limits established above we have
+\begin{equation}\label{oneside}
+ g(V)\to f(V)\quad\text{for each fixed }V,\qquad
+ g(W)\ge f(W)-o(1)\quad\text{uniformly in }W .
+\end{equation}
+The second assertion bounds $d_1(g)$ and $d_2(g)$ from below
+by their respective limits up to $o(1)$. For the first upper
+bound evaluate at a fixed minimizer. For the second, given
+$\epsilon>0$ choose two distinct fixed families with maximum
+limiting score below $D_2+\epsilon$ and evaluate both. This proves
+\eqref{two} for both readings, without assuming that a second
+limiting value is attained away from a unique minimizer.
+
+\begin{lem}[Separation of near-minimizers]\label{sep}
+There are a least and a greatest minimizer $V_-,V_+$ of $f$, and
+$\beta>0$ such that
+\[
+       f(W)<D+\beta\quad\Longrightarrow\quad V_-\le W\le V_+
+                         \qquad (W\in\vv_T).
+\]
+\end{lem}
+\begin{proof}
+We give the finite-rank argument behind the separation lemma
+in \cite{States}. For the componentwise intersection and sum,
+the score satisfies
+\[
+       f(U\cap V)+f(U+V)\le f(U)+f(V).
+\]
+Indeed, conditional on the endpoints, the intersection report
+is equivalent to the pair of reports and the sum report is a
+function of each. Entropy submodularity follows by conditioning
+on this common function. Take rates and use the rank identity.
+
+Take the intersection and the sum of all $W$ with
+$f(W)<D+\epsilon$. Each operation needs at most $1+\dim E$
+members, where $E$ is the ambient Euclidean space. Starting
+with one member, add another whenever it changes the result.
+Every change moves the rank strictly. By submodularity the
+excess above $D$ of either result is at most
+$(1+\dim E)\epsilon$. As $\epsilon$ decreases to zero the
+intersections increase and the sums decrease. Both stabilize,
+again by strict rank. Their stable values are minimizers and
+bound all members of a sufficiently small band.
+\end{proof}
+
+For small enough finite errors in \eqref{oneside}, every $W$
+with $g(W)\le g(V_-)+\beta/4$ lies between $V_-$ and $V_+$.
+In particular uniqueness forces an eventual strict margin.
+In that case every pair of distinct families contains one
+of limiting cost at least $D+\beta$, so $D_2>D$ whenever it
+is defined. Two minimizers give $D_2=D$. This proves the gap
+criterion. For a fixed large width, apply \eqref{fixed} with
+$c\alpha<\beta/4$ and then take $n$ large enough at $V_-$.
+The same argument, decreasing the margin if necessary, proves
+the fixed-width assertion in Theorem~\ref{tri}.
+
+\subsection{A finite list from exact coincidences}\label{compression}
+We give the construction for a finite set of lengths at once.
+Discard the lengths of zero mass. At each remaining length
+record all tests of positive words in the prescribed row. In
+the case of repeated lengths keep the test only once. Scores
+use the stated multiplicities.
+
+For any set of tests feasible above $T$, the families passing
+them are closed under intersections and under enlarging the
+family. Choose a passing family of least rank. Intersecting
+it with any other passing family proves it is the least one.
+For a given $V\ge T$, start at $T$ and inspect all tests passed
+by $V$. Whenever the current least solution fails one, adjoin
+that test and replace the current solution by the least
+solution to the accumulated tests. It strictly increases and
+stays below $V$. At the end one obtains $W$ with
+\begin{equation}\label{compressioneq}
+   T\le W\le V,\qquad
+   W\text{ forced by at most } h(W)-h(T)\text{ tests}.
+\end{equation}
+The tests passed by $W$ and $V$ agree on all sampled rows.
+Thus they have the same entropy term, and
+\[
+                     g(W)=g(V)-h(V)+h(W).
+\]
+This also covers the case of no positive rows in a window.
+
+Let $\menu$ contain all families satisfying the forcing condition
+in \eqref{compressioneq}. There are finitely many available
+tests, each feasible list has only one least solution, and
+$T\in\menu$. Compression proves that $d_1(g)$ is attained
+and every minimizer belongs to $\menu$.
+
+\paragraph{A second value without enumerating all extensions.}
+For each $X\in\menu$ choose one strict extension $X'$ of smallest
+possible rank if one exists. Add these to form $\menu'$.
+Fix a minimizer $X$ of $g$ and take any $V\ne X$. Compress
+$V$ to $W$. If $W\ne X$ we already have a member of $\menu'$
+distinct from $X$ with cost at most $g(V)$. If $W=X$, then
+$X<V$ and $h(X')\le h(V)$. Its entropy term is at most that
+of $X$, by coarsening, and the latter equals the entropy term
+of $V$ by compression. Hence $g(X')\le g(V)$ as well.
+Minimizing in $\menu'\setminus\{X\}$ therefore gives $d_2(g)$.
+In particular $|\menu'|\le2|\menu|$.
+
+\subsection{A certificate after deleting paths}\label{deletion}
+Fix a row of positive mass. Keep only tests between words of
+positive surviving mass and compress $V$ once more, using these
+tests. The family $W$ obtained this way still satisfies
+\eqref{compressioneq}. Given the $V$ report on the original row,
+we can recover the $W$ report by sending a flag and, on the
+deleted event, the literal word. Indeed on the surviving part
+any two positive words with the same $V$ report have passed the
+corresponding test for $W$. Thus
+\[
+   q_m B_m(W)\le q_m B_m(V)+q_m
+                    +m\sigma\,p(B\cap E_m^{st}).
+\]
+If $W<V$ its rank is smaller by at least one. After division
+by $q_m m$, \eqref{now} would give $F_m(W)<d_1(F_m)$.
+Consequently $V=W$ and the surviving tests force $V$. From
+\eqref{thin}, pointwise convergence at $V$ and convergence
+of $d_1(F_m)$ yield \eqref{now} eventually. This completes
+the proof of Theorem~\ref{tests}.
+
+\begin{cor}[Deletions at several lengths]\label{loss}
+Fix $V\in\vv_T$. For each length $m$ let $B^{(m)}$ be a
+measurable event and put
+\[
+  b_{n,L}=\frac1{L^2}\sum_{i,j<L}
+        m_{ij}\,p\big(E_{m_{ij}}^{st}\cap B^{(m_{ij})}\big).
+\]
+The surviving tests force $V$ within the same total rank bound
+whenever
+\[
+    G_{n,L}(V)+c\,\frac{1+\sigma b_{n,L}}{\rho n}
+                         <d_1(G_{n,L})+1 .
+\]
+Under \eqref{thin} this holds eventually in the triangular limit
+for every deletion with $b_{n,L}\le\delta\rho n$.
+\end{cor}
+\begin{proof}
+Use a single compression for the surviving tests across the
+entire window. Average the last entropy estimate over offsets,
+bounding the average cost of the flags by one. The same rank
+contradiction and limit argument apply.
+\end{proof}
+
+\section{A source for which the finite choices differ}\label{example}
+The next example separates two questions. A single prescribed row
+may already give the correct ranking at length one or two. Yet
+a finite average of many nearby lengths can prefer the other
+family. We first record the simple form of the search when only
+one more dimension can be removed.
+
+\subsection{At most one dimension left}
+Let $\mathcal E=(E_s)_s$ be the entire family of state directions.
+The atlas identity $f_a L_t=L_s$ makes this family compatible.
+At $\mathcal E$ any two positive words in a row have the same
+report. Indeed they both send the terminal hull into the initial
+hull, so their difference lies in its direction space.
+
+\begin{prop}\label{line}
+Suppose $h(\mathcal E)-h(T)\le1$. For either finite reading $g$,
+\[
+ d_1(g)=\min\{1,g(T)\},\qquad D=\min\{1,cR(T)\}.
+\]
+If $T\ne\mathcal E$, also $d_2(g)=\max\{1,g(T)\}$.
+\end{prop}
+\begin{proof}
+When $T=\mathcal E$, the only cost is zero. Otherwise every strict
+increase raises the rank. Hence the only two families are $T$
+and $\mathcal E$, and the second of these has cost one. Passing
+to the limit gives the formula for $D$.
+\end{proof}
+
+\subsection{A visible phase and a fair bit}
+Take a phase $I$ uniform on $\ZZ/2\ZZ$ and an independent two-sided
+sequence of fair bits $(X_j)$. On the four-letter alphabet use
+\[
+          A_j=(I+j\bmod 2,X_j),\qquad
+          f_{i,b}(x)=2i+b+rx,\quad 0<r<1,\quad r\in\mathbb Q.
+\]
+The shift exchanges the two phase laws, and its square is
+ergodic on each by the Bernoulli property. Thus their equally
+weighted mixture is stationary ergodic. Splicing two independent
+paths whose phases agree reproduces the corresponding phase law.
+The product of the halves therefore dominates half the original
+law, proving \eqref{ac}.
+
+The phase can be read on either side of any cut. Given the phase,
+the two noise halves are independent. A common event has conditional
+probability zero or one in each phase, since its two versions
+are conditionally independent and agree. Hence, after relabelling,
+$S_j=I+j\bmod 2$ exactly up to null sets. In particular
+\begin{equation}\label{exmass}
+        q_m=\tfrac12\1_{\{s+m=t\bmod 2\}},\qquad\rho=\tfrac14.
+\end{equation}
+Both conditional hulls are lines, since the first fair bit
+changes the point by one with all the remaining digits fixed.
+
+\begin{prop}\label{rational}
+For $T=0$ write $\alpha=\ln2/\ln(1/r)$. At every admissible
+positive length the two scores, in order of increasing rank, are
+$\alpha$ and $1$. In particular
+\[
+                       \dim_{\rm H}\mu=\min\{1,\alpha\}.
+\]
+At width two the triangular scores in that same order are
+$(1+2/n)\alpha$ and $1$, for every pair of endpoint states.
+\end{prop}
+\begin{proof}
+All words with prescribed starting phase have the same phase
+contribution to the translation. A coincidence of two legal
+words of length $m$ with this same starting phase at $T=0$ gives
+\[
+              \sum_{j=0}^{m-1} (x_j-y_j) r^j=0 .
+\]
+Write $r=a/b$ in lowest terms, with $0<a<b$. Multiply by
+$b^{m-1}$ and reduce modulo $b$. Since $a$ is coprime to $b$,
+the final difference, in $\{-1,0,1\}$, is zero. Iterating proves
+that every bit agrees. Conditional on a reachable pair all
+$2^m$ bit strings are equiprobable, so $B_m(0)=m$. The
+one-row statement and the dimension formula follow.
+
+At $L=2$ the sampled lengths are $n+1,n+2,n+2,n+3$. One
+parity contributes the two copies of $n+2$, and the other the
+two extreme lengths. In either case \eqref{exmass} gives
+$M_{n,2}(0)=(n+2)/4$. Dividing by $\rho n$ proves the claim.
+\end{proof}
+
+\paragraph{One numerical instance.}
+For $r=1/3$ one has $\alpha=\ln2/\ln3$. At $n=2$ the window
+chooses the full direction because $2\alpha>1$. At $n=4$ it
+chooses zero because $3\alpha/2<1$. These two inequalities follow from
+$4>3$ and $8<9$. The single row chooses zero at every
+admissible length.
+
+\subsection{When the initial phases may differ}
+\begin{prop}[Exact overlaps]\label{cross}
+For rational $r$ there exist distinct positive-probability words of equal
+length inducing the same affine map on $\RR$ if and only if
+\[
+                         r\in\{1/3,1/2,2/3\}.
+\]
+Outside this set even arbitrary distinct words of equal length
+give different values at every common argument.
+\end{prop}
+\begin{proof}
+The translation digits now range over $\{0,1,2,3\}$. In the
+previous reduction modulo $b$ each difference has absolute
+value at most three. Hence $b>3$ gives injectivity on the whole
+alphabet. The only reduced fractions in $(0,1)$ left are the
+three displayed ones. For each, a two-letter word starting in
+phase zero gives exactly the same map as the word of translation
+digits $(2,0)$ starting in phase one. The digit pairs and their
+common translation are
+\[
+  1+3\cdot\tfrac13=2,\qquad
+  1+2\cdot\tfrac12=2,\qquad
+  0+3\cdot\tfrac23=2.
+\]
+All these words have positive probability and both maps in each
+comparison have linear part $r^2$.
+\end{proof}
+
+\subsection{No uniform threshold for the triangular rule}
+\begin{thm}[Strict reversal]\label{reversal}
+Given any $n,L\ge1$, take
+\[
+                     r=(2+1/n)^{-1}.
+\]
+For either starting phase there is a terminal phase for which
+$G_{n,L}$ strictly prefers the full direction and every admissible
+$F_m$ strictly prefers zero. Zero is the unique minimizer of the
+limiting score. For $n\ge2$ this happens without any
+exact overlaps, even on the full alphabet.
+\end{thm}
+\begin{proof}
+Write $M^{st}$ for the average \eqref{window} with endpoints $s,t$.
+At every length, adding the two weighted rows for a fixed start
+gives $m/2$ bits at the zero family. Since the average of the
+lengths is $n+L$,
+\[
+       \frac{M^{s0}_{n,L}(0)}{\rho n}
+       +\frac{M^{s1}_{n,L}(0)}{\rho n}
+                    =2\frac{n+L}{n}.
+\]
+For some terminal phase its contribution is at least $(n+L)/n$.
+Now $\alpha<1$ and
+\[
+   \ln(1/r)-\ln2=\ln(1+1/(2n))\le\frac1{2n}
+            <\frac{L}{n}\ln2 .
+\]
+Thus $G_{n,L}(0)\ge(1+L/n)\alpha>1$ for that pair. The
+limiting zero-family score is $\alpha<1$, while every other
+family costs at least one. For $n\ge2$ the reduced denominator
+of $r=n/(2n+1)$ is $2n+1>3$. Apply Proposition~\ref{cross}.
+\end{proof}
+
+The contraction changes with $n$, and the limiting gap tends to
+zero. This rules out a uniform threshold over the displayed family.
+It is compatible with eventual identification for each fixed system.
+The effect also depends on the normalization in \eqref{window}.
+Dividing $M_{n,L}$ by $L^{-2}\sum_{i,j<L}q_{m_{ij}}m_{ij}$ in place
+of $\rho n$ gives one bit per letter at \emph{every} width with a
+nonempty sample. The next section explains this choice.
+
+\newpage
+\section{A sharp mean length criterion}\label{pool}
+The example suggests charging each observation for the number of
+letters actually read. This permits arbitrary mixtures of lengths
+and removes the restriction on the relative sizes of the two
+parameters of a window.
+
+\subsection{Words and letters}
+Continue to prescribe the same pair $s,t$. In a finite sample,
+observation $j$ specifies the entire conditional row at some
+$m_j\in\pair$, with weight $w_j>0$. Repetitions are allowed.
+The sample is nonempty. Omit observations of weight zero.
+Write
+\[
+     W=\sum_j w_j,\qquad Z=\sum_j w_jm_j,\qquad
+     \ell=Z/W,\qquad \lambda_j=w_jm_j/Z .
+\]
+Here $\ell$ averages lengths over words, while $\lambda_j$ is the
+fraction of the letters assigned to observation $j$. Use the same
+weights for every candidate and put
+\begin{equation}\label{pooled}
+  R_w(V)=\frac{\sum_j w_j B_{m_j}(V)}{Z},\qquad
+  F_w(V)=h(V)-h(T)+cR_w(V)=\sum_j\lambda_j F_{m_j}(V).
+\end{equation}
+Keep the row labels when grouping words into classes. Use the
+union of the tests from the observed rows for the finite search.
+Each test still compares two words in the same row.
+
+\begin{thm}[Mean length]\label{mean}
+Take any sequence of such samples. If $\ell\to\infty$, the
+conclusions \eqref{point}--\eqref{two} and the uniform gap for a
+unique minimizer in Theorem~\ref{single} hold with $R_w$ and $F_w$.
+Each $V$ on the first list is forced by at most $h(V)-h(T)$ tests
+over the whole sample. At most doubling the list suffices for the
+second value.
+\end{thm}
+\begin{proof}
+The fraction of letters assigned to lengths below $N$ satisfies
+\begin{equation}\label{short}
+            \sum_{m_j<N}\lambda_j\le N W/Z=N/\ell .
+\end{equation}
+All per-letter entropies and their limits lie in $[0,\sigma]$.
+Given $\epsilon>0$, choose $N$ by \eqref{uniform}. Then for every $V$,
+\[
+                R_w(V)\ge R(V)-\epsilon-\sigma N/\ell .
+\]
+For fixed $V$ the reverse bound, with the same error, holds
+after increasing $N$ by \eqref{point}. This proves \eqref{oneside}.
+Section~\ref{optimize} now applies. In the compression argument
+the entropy is unchanged at every observed length, so the weights
+do not affect the list construction.
+\end{proof}
+
+\paragraph{Most words may be short.}
+Suppose every length is admissible. Give length one weight $1-1/k$
+and length $k^2$ weight $1/k$, for $k\ge2$. Then $\ell=k+1-1/k$.
+Almost every word has length one in the limit, yet the long words
+carry a fraction $k/\ell\to1$ of the letters. The theorem applies.
+If the longer length is only $k$, then $\ell=2-1/k$.
+Proposition~\ref{criterion} explains why this change matters.
+
+\newpage
+\subsection{One row supplies the tests after deletion}
+Allow the deleted event to depend on the observation index, even
+when two observations use the same length. Its cost is the
+proportion of letters it removes.
+\begin{cor}\label{poolloss}
+Under the assumptions of Theorem~\ref{mean}, fix $V\in\vv_T$
+and $\delta\ge0$ satisfying \eqref{thin}. For each $M$, eventually
+the following holds for all measurable deletions $C_j$ with
+\[
+      \sum_j\lambda_j\,p(C_j\mid E_{m_j}^{st})\le\delta.
+\]
+One observation of length at least $M$ supplies all the tests
+needed to force $V$, at most $h(V)-h(T)$ of them.
+\end{cor}
+\begin{proof}
+Increase $\delta$ to $\delta'>\delta$ preserving \eqref{thin},
+keeping $\delta'<1$ when $\delta<1$. Choose $N\ge M$ large
+enough for Theorem~\ref{tests} with this
+larger allowance. If every observation of length at least $N$
+loses more than $\delta'$ of its words in conditional probability,
+the total loss is at least $\delta'(1-N/\ell)$ by \eqref{short}.
+Eventually this exceeds $\delta$.
+\end{proof}
+
+The empty set forces $T$, even if every word is deleted. For
+$V>T$ one has $f(V)\ge1$ and $D\le f(T)\le c\sigma$, so
+\eqref{thin} already forces $\delta<1$. Whenever $\delta<1$, the
+choice $\delta'<1$ leaves positive mass in the selected row.
+
+\subsection{A single system tests necessity}
+\begin{prop}\label{criterion}
+Fix a sequence of finite samples of positive lengths with
+nonnegative weights of positive total mass. The following are
+equivalent.
+\begin{enumerate}
+\item The mean lengths tend to infinity.
+\item For every system of Section~\ref{setup} and every fixed active
+pair, $d_1(F_w)$ at $T=0$ converges to the Hausdorff dimension
+provided that, in every sufficiently late sample, all positive-weight
+observations are admissible.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Sufficiency is Theorem~\ref{mean}. For necessity take the lag-one
+projection of \cite{Cantor}, with independent fair bit pairs $(u,v)$
+and maps $x\mapsto(u+3v+x)/3$. Independence of the two halves
+gives a single active state. Every length is admissible.
+
+In a translation of length $m$, the two outer ternary digits
+are single bits. Each interior digit is the sum of two bits.
+These digits involve disjoint bits and there is no carry. Thus
+$B_m(0)=2+\tfrac32(m-1)=\tfrac32m+\tfrac12$.
+Put $\gamma=\log_2 3$. Since the full direction has zero entropy,
+Proposition~\ref{line} and \eqref{pooled} give
+\begin{equation}\label{delay}
+        D=\frac{3}{2\gamma}<1,\qquad
+        d_1(F_w)=\min\left\{1,\,
+                 \frac{3/2+1/(2\ell)}{\gamma}\right\}.
+\end{equation}
+Convergence to $D$ forces the second branch eventually and then
+$1/\ell\to0$.
+\end{proof}
+
+The half bit in \eqref{delay} is paid once per word. For a
+particular system, even samples of fixed length may suffice.
+
+\newpage
+\subsection{Windows with no central block}
+At each offset of Section~\ref{triangle} give the row weight
+$q_{m_{ij}}$ and omit it when this is zero. Now allow $n=0$.
+Even then $m_{ij}\ge1$. A window is nonempty when
+$W=\sum_{i,j<L}q_{m_{ij}}>0$, equivalently $Z>0$.
+The relative row masses suffice to compute
+\begin{equation}\label{ratio}
+       R_w(V)=
+       \frac{\sum_{i,j<L} q_{m_{ij}} B_{m_{ij}}(V)}
+            {\sum_{i,j<L} q_{m_{ij}} m_{ij}} .
+\end{equation}
+
+\begin{cor}\label{wide}
+Suppose $n+L\to\infty$ and the window is eventually nonempty.
+Then Theorem~\ref{mean} and Corollary~\ref{poolloss} apply. If
+$L\to\infty$ this is automatic, even for $n=0$ throughout.
+In the alternating example of Section~\ref{example} at $T=0$,
+every nonempty window gives both limiting scores exactly.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{single}, every sufficiently long admissible row
+has $q_m\ge\rho/2$. For all sufficiently large $L$ one such
+length occurs among $n+L,\ldots,n+L+d-1$ for every $n$.
+Hence $Z\to\infty$ for wide windows. For the remaining bounded
+widths, nonemptiness and $m_{ij}\ge n+1$ give the same conclusion.
+
+For any integer $K\ge1$ at most $K^2$ offsets have $m_{ij}<K$,
+since both $L-i$ and $j$ must be below $K$. As $q_m\le1$,
+\[
+             KW\le Z+K^3,\qquad
+             1/\ell\le 1/K+K^2/Z .
+\]
+First let $n+L\to\infty$ and then $K\to\infty$.
+In the alternating example $B_m(0)=m$ on every admissible row,
+so \eqref{ratio} is exactly one. Apply Proposition~\ref{line}.
+\end{proof}
+
+\paragraph{What changes in the example?}
+The two normalizations can be compared directly. For $n>0$ and a
+nonempty window, the entropy part of \eqref{window} is
+\[
+              \frac{M_{n,L}(V)}{\rho n}
+              =\frac{Z}{L^2\rho n}\,R_w(V).
+\]
+The prefactor is independent of $V$ but multiplies only the entropy
+term. The rank term stays fixed. In the alternating example each
+admissible row gives the correct entropy per letter already, yet the
+prefactor can push the cost of the zero space above one. Charging
+each row for its own letters removes exactly this discrepancy.
+
+At $n=0$, $L=2$ the four lengths are $1,2,2,3$. In the alternating
+example equal phases select the two copies of $2$, and different
+phases select $1$ and $3$. Each selected occurrence has weight
+$1/2$. Thus $W=1$, $Z=2$ in either case, and the ratio is one
+even though there are no central letters to divide by.
+
+\newpage
+\section{Guide to the formal proofs}\label{verification}
+\begingroup\small
+\subsection{Single rows and two windows}
+The \href{https://github.com/AxelHu/math-research/blob/main/formal/OneStatePair.lean}{proof package}
+uses Lean 4.29.0 and a pinned Mathlib. From the repository root run\\
+\lean{bash papers/one-state-pair/verify.sh}. Import \lean{OneStatePair} for
+the main formula. The names below are relative to the namespace\\
+\lean{CutOverlaps.History.Junction.Witness.Windows}.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}@{}}
+\toprule
+Statement & Lean entry points\\
+\midrule
+Original inputs, Theorem~\ref{single}
+  & \lean{Rows.dimension}, \lean{Rows.original}\\
+Relative dimension and rates
+  & \lean{Rows.relative}, \lean{Rows.conditional\_rate},
+    \lean{Rows.uniform}, \lean{Rows.row\_gap}\\
+Theorem~\ref{tests}
+  & \lean{Rows.search}, \lean{on\_priced\_menu},
+    \lean{scan\_priced\_second},
+    \lean{Rows.force\_now}, \lean{Rows.robust}\\
+Theorem~\ref{tri} and Corollary~\ref{loss}
+  & \lean{original}, \lean{relative}, \lean{fixed\_identification},
+    \lean{force\_finite}, \lean{robust\_window}\\
+Lemmas~\ref{coverage}, \ref{padding} and Proposition~\ref{bounds}
+  & \lean{mean\_compare}, \lean{sandwich}, \lean{sample\_bounds}\\
+Proposition~\ref{aligned} and periods
+  & \lean{Rows.factor\_mean}, \lean{Rows.transfer\_mean},
+    \lean{Rows.aligned}, \lean{Rows.cyclic}\\
+Lemma~\ref{sep} and Section~\ref{compression}
+  & \lean{Witness.ends\_gap} in the parent namespace,
+    \lean{menu\_compress}, \lean{Schedule.lock}\\
+Proposition~\ref{line}
+  & \lean{short\_first}, \lean{short\_second}, \lean{short\_value}\\
+Proposition~\ref{rational} and Theorem~\ref{reversal}
+  & In \lean{Alternating}, use \lean{dimension},
+    \lean{exact\_row}, \lean{exact\_window}, \lean{unique\_minimum}, \lean{reversal}\\
+Proposition~\ref{cross}
+  & \lean{Alternating.classification} and
+    \lean{Alternating.late\_unique}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The original-input results construct the common variable from the
+source law and use the dimension theorem of \cite{EO} within Lean.
+The proofs of the two sampling rules share the entropy comparison
+and finite search. Neither uses the other's convergence result.
+The coverage lemma uses square indexing in Lean. A list of $k$
+events can be put in that form by repeating each event $k$ times
+without changing the average. The formal alternating example
+supplies the source, its ergodicity, the cut condition and the
+identification of its states. The common-ratio span description,
+the numerical illustrations, the literature comparison and
+the diagram are explanatory.
+
+\paragraph{Scope of the checks.}
+The audit records the types and axiom dependencies of the entry
+points. It traces the proof terms of the dimension, example and
+sampling results, checking the required steps and the separation
+of the arguments. For instance, the single-row formula uses the
+aligned visits on the product system. The original triangular
+rule does not depend on that calculation. The ratio in
+\eqref{ratio} does use the single-row result.
+
+\newpage
+\subsection{Weights and normalization}
+The additional results are in the namespace
+\lean{Windows.Lengths}. Start with \lean{original} for the
+dimension and simultaneous conclusions, or \lean{criterion}
+for the equivalence in Proposition~\ref{criterion}. In the latter,
+the weights count words. Any zero weight is allowed and imposes no
+condition on that row.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}@{}}
+\toprule
+Statement & Lean entry points in \lean{Lengths}\\
+\midrule
+Theorem~\ref{mean}, entropy
+ & \lean{Sample.compare}, \lean{long\_iff},
+ \lean{Long.lower}, \lean{Long.point}\\
+Optimization and search
+ & \lean{Long.relative}, \lean{Long.gap},
+ \lean{Sample.compress}, \lean{Sample.second\_attained}\\
+Corollary~\ref{poolloss}
+ & \lean{Long.select\_row}, \lean{Long.robust}\\
+Proposition~\ref{criterion} and \eqref{delay}
+ & \lean{criterion} and, in \lean{DelayExample},
+ \lean{row\_eq}, \lean{dimension}, \lean{first\_exact}, \lean{sharp}\\
+Corollary~\ref{wide} and \eqref{ratio}
+ & \lean{ratio}, \lean{offsets\_long}, \lean{wide},
+ \lean{calibrated}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The necessity proof imports the entropy computation of
+\cite{Cantor}. The one-row estimate, the sufficiency proof and
+the window application do not need that computation.
+For Corollary~\ref{poolloss}, the positive-mass observation when
+$\delta<1$ follows in the text by choosing $\delta'<1$.
+
+\paragraph{Credit.}
+Axel Hu sponsored this work. AI systems carried out the research,
+writing and formalization. No human authorship is claimed.
+\endgroup
+
+\begingroup\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{3pt}
+\bibitem{Berbee}
+H.~Berbee. \href{https://ir.cwi.nl/pub/2487/2487D.pdf}{Periodicity
+and absolute regularity}. Israel Journal of Mathematics
+\textbf{55} (1986), 289--304.
+\bibitem{GK}
+P.~G\'acs and J.~K\"orner.
+\href{https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf}{Common
+information is far less than mutual information}. Problems of Control
+and Information Theory \textbf{2} (1973), 149--162.
+\bibitem{EO}
+\emph{Exact overlaps and dimension for stationary measures and
+conformal attractors}. Sponsored by Axel Hu.
+\href{https://hexagonmath.org/2612.06322v2}{Hexagon 2612.06322v2},
+2026. See also the
+\href{https://github.com/AxelHu/math-research/tree/5b2f5df6ea3888d10a8df511bffbb4279ddda3dd/monographs/exact-overlaps/revision-2026-12-26}{revised text and verified sources}.
+\bibitem{States}
+\emph{Sparse witnesses and exact recovery with countably many common states}.
+\href{https://github.com/AxelHu/math-research/tree/f99ede781e407b24078ec30ae72932cb18c30a2a/monographs/exact-overlaps/quotients/states}{Supplementary note} to \cite{EO}, 2026.
+\bibitem{Cantor}
+\emph{An isolated minimum and effective dimension bounds for
+projections of the ternary Cantor product}.
+\href{https://github.com/AxelHu/math-research/tree/8e6e3338aeacbf927226a5585202f7d0881cf9b1/papers/ternary-projections}{Preprint 345 and verified sources}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

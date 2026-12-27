@@ -21,6 +21,8 @@ links each statement to its proof and describes the Lean coverage.
 
 The [210-page revision](monographs/exact-overlaps/revision-2026-12-26/README.md) includes four additional results. A separate [paper on the ternary Cantor product](papers/ternary-projections/README.md) works out the first three isolated projection dimensions and quantitative estimates.
 
+A [further paper on one pair of common states](papers/one-state-pair/README.md) recovers the dimension and the two lowest quotient scores from one conditional word law at each admissible length. It includes [a finite example where two readings disagree](papers/one-state-pair/paper.pdf#page=15) and a [sharp criterion for weighted samples](papers/one-state-pair/paper.pdf#page=17).
+
 Axel Hu sponsored the monograph. Its [Hexagon edition](https://hexagonmath.org/2612.06322v1)
 is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The Lean code retains the [MIT license](LICENSE).

@@ -41,3 +41,5 @@ The checker verifies local references, the paper/library match and
 reachability from each registered library. To refresh the paper and Lean
 index pages after adding an entry, use the same command with
 `--write`. Entry numbers are stable and need not be consecutive.
+
+Each default Lake target corresponds to a numbered paper. A shared library outside the default targets must be imported by a paper, possibly transitively. The checker also follows the explicit roots of shared [common-state proofs](../monographs/exact-overlaps/quotients/states/README.md).
