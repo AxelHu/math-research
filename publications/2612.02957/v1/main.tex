@@ -1,0 +1,2119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact overlaps and full slices for self-similar sets and measures in Euclidean space},pdfauthor={Axel Hu},pdfkeywords={self-similar sets, exact overlaps, dimension, entropy, invariant slices, Lean}}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\dim_{\mathrm H}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\snap}{fcb33c468b02eb811d8cf48b82afc69eaae91d5f}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\entry}[2]{\href{\base/blob/\snap/papers/#1/Statement.lean}{#2}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Exact overlaps and full slices for self-similar sets\\and measures in Euclidean space}
+\author{Axel Hu\thanks{AI disclosure: Dot, an AI assistant, was used extensively to
+develop and check the mathematical arguments, write the Lean proofs
+and prepare the manuscript. See Section~\ref{audit} for the source,
+scope and independent statement files.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Hochman's Conjecture 1.3 on self-similar sets in arbitrary
+Euclidean dimension, including the strengthening suggested after it.
+Suppose a finite affinely irreducible system of contracting similarities
+has no exact overlaps and its attractor has Hausdorff dimension below
+both the similarity dimension and the ambient dimension. We find a
+nonzero proper invariant subspace and a compact subset of the attractor
+of the same Hausdorff dimension as the attractor such that every
+nonempty slice of this subset parallel to the subspace has the
+dimension of the subspace. We also determine the Hausdorff dimension
+of the parameter set of all full slices in that direction. For
+self-similar measures we prove a dimension formula minimizing, over
+invariant subspaces, the dimension of the subspace plus the entropy
+rate of exact quotient maps divided by the Lyapunov exponent.
+There is no separation condition or restriction on the rotation group.
+The measure formula and the slicing theorems have end-to-end Lean 4 proofs.
+\end{abstract}
+
+\begingroup
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.3em}}
+\makeatother
+\small
+\tableofcontents
+\endgroup
+\newpage
+
+
+\section{Introduction}\label{intro}
+
+A finite family of contracting similarities may have far fewer
+distinguishable compositions at its natural scale than it has words.
+On the line, a dimension drop forces an exact equality between two
+compositions. In higher dimensions there is another possibility:
+some directions can already be full while there is room for more
+dimension in the other directions. We identify the dimension in
+terms of exact coincidences on quotients and show that a drop without
+an exact overlap forces a set of points of full Hausdorff dimension
+lying on full slices in one common direction.
+
+\subsection{Main results}
+Let $E$ be a finite-dimensional real Euclidean space, $d=\dim E$, and
+$\A$ a nonempty finite alphabet. Write
+\[
+  f_a(x)=b_a+r_a U_a x,\qquad 0<r_a<1,\qquad U_a\in O(E)
+       \quad (a\in\A).
+\]
+Assume \emph{affine irreducibility}: there is no nonempty proper affine
+subspace mapped into itself by every $f_a$. Equivalently the nonempty
+compact attractor $X=\bigcup_a f_a X$ affinely spans $E$. Indeed its
+affine span is preserved, and every nonempty closed invariant affine
+subspace contains all infinite coding limits. For words we use
+$f_{uv}=f_u\circ f_v$ and $f_w=B_w+r_w U_w(\cdot)$, with $r_w$ and
+$U_w$ the corresponding products. A subspace $V$ is \emph{invariant}
+if $U_a V=V$ for every $a$. Write $\pi_V$ for the orthogonal projection
+onto $V^\perp$, so the subscript denotes the kernel. Put
+\[
+ D=\dd X,\qquad \sum_a r_a^\sigma=1,\quad \sigma\ge0,\qquad
+ G_V=\{x\in X:\dd(X\cap(x+V))=\dim V\}.
+\]
+Here and below $\dd$ denotes Hausdorff dimension. We say there is an
+\emph{exact overlap} if two distinct words of the same positive length
+give the same similarity. When $d>0$ allowing unequal lengths gives
+the same condition: from $f_u=f_v$ one gets $f_{uv}=f_{vu}$. If the
+two concatenations coincided as strings, the shorter of $u,v$ would
+be a prefix of the longer, and cancelling it would make a nonempty
+contracting word the identity.
+
+\begin{thm}[Full slices]\label{setthm}
+At least one of the following holds:
+\begin{enumerate}
+\item $D=\min(d,\sigma)$.
+\item There is an exact overlap.
+\item There exist an invariant subspace $V$ of dimension $0<k<d$
+and a compact set $F\subseteq G_V$ such that
+\begin{align}
+ \dd F=\dd G_V &=D,\label{full}\\
+ \dd\pi_V F=\dd\pi_V G_V &=D-k,\label{par}\\
+ \dd(F\cap(x+V)) &=k \qquad\text{for every }x\in F.\label{all}
+\end{align}
+\end{enumerate}
+\end{thm}
+
+This proves Hochman's Conjecture~1.3 \cite[p.~6]{H}, which asks for
+$G_V\ne\varnothing$ in the third alternative, as well as the stronger
+possibility $\dd G_V=D$ suggested just after it. The quantifiers in
+\eqref{all} are important: one compact set and one direction work
+for all its points, and the slices can be taken inside that set.
+In \eqref{par} it is the good points that are projected, not necessarily
+all of $X$. Full dimension does not imply positive volume.
+
+Now choose $p_a>0$ with $\sum_a p_a=1$ and let $\mu$ be the
+self-similar probability, so $\mu=\sum_a p_a(f_a)_*\mu$.
+Write $W_n$ for an independent $n$-letter word of law
+$p_w=\prod_i p_{w_i}$. Use natural logarithms and set
+\[
+ \ell_w=-\log r_w,\quad\chi=\sum_a p_a\ell_a,\quad
+ l_-=\min_a\ell_a>0,\quad l_+=\max_a\ell_a .
+\]
+For invariant $V$ let $f_w^V$ be the induced affine map on
+$E/V=V^\perp$, so $\pi_V f_w=f_w^V\pi_V$. Its discrete Shannon entropy
+and entropy rate are
+\begin{align}
+ H_V(n)&=H(f_{W_n}^V)=-\sum_{w\in\A^n}p_w
+          \log\sum_{\substack{v\in\A^n\\
+             f_v(x)-f_w(x)\in V\ \forall x\in E}}p_v,
+    &h_V&=\lim_{n\to\infty}H_V(n)/n .
+ \label{eq:rate}
+\end{align}
+The limit exists by subadditivity. The label is the \emph{whole map},
+not just a position. In particular rotations are not supplied for free.
+
+\begin{thm}[Exact quotient entropy]\label{main}
+The minimum
+\begin{equation}\label{eq:formula}
+ D_p=\min_{V\ \mathrm{invariant}}\left(\dim V+\frac{h_V}{\chi}\right)
+\end{equation}
+is attained. For $\mu$-almost every $x$,
+\[
+       \lim_{r\downarrow0}\frac{\log\mu(B(x,r))}{\log r}=D_p .
+\]
+Here $B(x,r)$ is an open ball. Every set of positive outer
+$\mu$-measure has Hausdorff dimension at least $D_p$, and some
+Borel set of full measure has Hausdorff dimension $D_p$.
+\end{thm}
+
+For example, if there is no nonzero proper invariant subspace, the
+answer is $\min(d,h_0/\chi)$. For a general system the minimizing
+subspaces have a geometric meaning.
+
+\begin{thm}[Almost sure slices]\label{slices}
+For each fixed invariant $V$, at $\mu$-almost every $x$,
+\begin{equation}\label{sl}
+  D_p-\frac{h_V}{\chi}\le \dd(X\cap(x+V))\le\dim V .
+\end{equation}
+In particular $\mu$-almost every point belongs to a full slice
+parallel to $V$ if $V$ attains \eqref{eq:formula}.
+\end{thm}
+
+Here is the short deduction of the original trichotomy. The number
+$\sigma$ exists and is unique by strict monotonicity. The cylinders
+$f_w X$, $|w|=n$, cover $X$ with diameters tending uniformly to zero
+and total $\sigma$-cost at most $(\diam X)^\sigma$ (count sets if
+$\sigma=0$). Thus $D\le\min(d,\sigma)$. If the first two alternatives
+fail, take $p_a=r_a^\sigma$. Since $\mu$ is supported on $X$,
+\[
+    D_p\le D<\min(d,\sigma).
+\]
+At $V=E$ the value in \eqref{eq:formula} is $d$. At $V=0$ all
+equal-length words give distinct maps, so $h_0=H(p)=\sigma\chi$.
+Consequently an attaining $V$ has $0<\dim V<d$.
+Theorem~\ref{slices} gives $G_V\ne\varnothing$.
+
+\paragraph{Why this does not yet prove Theorem~\ref{setthm}.}
+The dimension of the above probability can be strictly smaller than
+$D$. For instance consider the seven planar maps
+\[
+ (x,y)\longmapsto ((x+i)/3,(y+j)/3),\qquad
+ \begin{cases}
+ j=0,\ i\in\{0,1,2,\sqrt2\},\\
+ j=2,\ i\in\{0,1,2\}.
+ \end{cases}
+\]
+There are no exact overlaps: the coefficient of $\sqrt2$ determines
+its positions by uniqueness of finite ternary strings, and then both
+remaining digit strings are determined. Both rows cover the unit
+interval horizontally, so $X$ is the product of that interval and
+the middle-thirds Cantor set. Hence
+$D=1+\log 2/\log 3<\sigma=\log 7/\log 3$.
+For the uniform law the horizontal kernel gives
+$D_p\le1+H(4/7,3/7)/\log 3<D$.
+Even using a sequence of nearly maximizing laws would leave an
+obstruction: varying directions can give exact coincidences at
+growing word lengths without giving any useful coincidence in the
+limiting direction.
+
+\subsection{Background and strategy}
+Exact dimensionality without separation follows already from
+Feng and Hu \cite[Theorem~2.11]{FH}. Our concern is to compute
+the numerical dimension from \emph{finite exact equalities}.
+Hochman's inverse results on the line \cite{H1} and in higher
+dimension \cite[Theorem~1.4]{H} explain the role of
+super-exponentially close cylinders. The issue here is to pass
+all the way to equality. The entropy-rate formula on the line
+was obtained in \cite{O,KK}. Kittle and Kogler discuss a
+higher-dimensional extension for virtually solvable rotation groups
+\cite[pp.~3, 7]{KK}; see also Rapaport \cite{R} for diagonal
+self-affine systems. We use the idea of exchanging old blocks
+and the many-copy and scalar threshold arguments of the line
+proofs. The rotations in our problem need not have sublinear
+entropy, and revealing their products can cost a positive rate.
+
+The main estimates concern finite probability spaces.
+At the natural resolution $r_w$ the translation $B_w$ costs
+about $ns$ nats to record, where $s$ is the grid rate in
+Section~\ref{rates}, distinct from the similarity exponent $\sigma$.
+A projection that loses a full unit of dimension per deleted coordinate
+is called saturated. Passing to the quotient by the largest saturated
+subspace reduces the problem to showing $s=h_0$ when none but the
+zero subspace is saturated. We call this last case \emph{strict}.
+The proof has three steps.
+\begin{enumerate}
+\item In a strict system, exchanges that can be distinguished at a
+given scale are rare when summed over \emph{all} fine scales
+(Proposition~\ref{prop:disp}). We use a single coarse-to-fine
+information increment to test many much older blocks.
+\item The sum of the probabilities of making an atypical choice can
+be small even if the choices carry positive entropy per letter.
+Section~\ref{tree} handles this distinction. On one summand a sum of
+several independent replicas controls rare choices. On the other we
+need a single observation capable of distinguishing nearby parameters.
+\item Sections~\ref{rot} and \ref{det} construct this observation.
+Short words supply sufficiently many small rotations without hiding
+the actual contraction ratio. A short arc of rotated displacements
+is tested against projected small-ball bounds. It is essential that
+a deletion used in those bounds work for a whole list of centers.
+\end{enumerate}
+Section~\ref{measure} passes to the probability measure. A direct
+comparison of masses on projected events then proves
+Theorem~\ref{slices}, without a dimension-conservation assumption.
+For Theorem~\ref{setthm} we use grid entropy, not exact coincidence,
+to mix nearly optimal laws and select a common invariant space.
+Only then do we count exact quotient maps. One family of separated
+words supplies both the ambient dimension and all the slices.
+
+Sections~\ref{rates}--\ref{measure} prove Theorem~\ref{main};
+Sections~\ref{tool}--\ref{heavy} prove Theorem~\ref{slices};
+Sections~\ref{tworates}--\ref{compact} prove the strengthened
+Theorem~\ref{setthm}. See Section~\ref{audit} for the independently
+checkable formal statements. All constants in the estimates may
+depend on the fixed system and, when relevant, its letter law.
+
+\section{Natural readings and transverse estimates}\label{rates}
+
+If $d=0$ all labels are constant and the conclusions are immediate;
+we may take $d>0$. A zero-dimensional quotient in the reduction
+below requires no further argument. We use the grid $[x]_t=\floor{e^t x}$ in fixed orthonormal
+coordinates, with $[x]=[x]_0$. Let $R\ge1$ be a radius such that
+every map carries the closed $R$-ball at zero into itself. Write
+$P_w=B_w/r_w$ and $\pi_V$ for orthogonal projection to $V^\perp$.
+Even when $V$ is not invariant, define
+\[
+ L_V(n)=H([\pi_V P_{W_n}]\mid r_{W_n}),\qquad L(n)=L_0(n).
+\]
+The scalar itself costs at most $|\A|\log(n+1)$ by counting
+multiplicities. In entropy comparisons we repeatedly use that
+a ball of fixed radius meets only boundedly many unit boxes,
+also after a rotation or translation.
+
+\subsection{The maximal saturated kernel}
+For independent words $x,y$,
+\[
+ \pi_V P_{xy}=r_y^{-1}\big(\pi_V P_x+
+          U_x\pi_{U_x^{-1}V}B_y\big).
+\]
+On conditioning on both scalars the left hand grid determines
+$[\pi_V P_x]$ up to bounded ambiguity. Given $x$ as well, it
+determines $[\pi_{U_x^{-1}V}P_y]$ up to bounded ambiguity. Hence
+\begin{equation}\label{eq:super}
+ L_V(m+n)\ \ge\ L_V(m)+\E_{x=W_m}L_{U_x^{-1}V}(n)-C .
+\end{equation}
+At $V=0$ this gives the limit $s=\lim L(n)/n$ and
+$L(n)\le ns+C$. Put $D_*=s/\chi$.
+Throughout this proof $C$ denotes a finite constant allowed to
+change between estimates. For any $V$,
+\begin{equation}\label{eq:delete}
+ 0\le L_V(n)+n\chi\dim V+C-L(n)=:\Delta_V(n).
+\end{equation}
+Indeed conditional on $r_w$ the deleted component has diameter
+at most $2R/r_w$ in a space of dimension $\dim V$.
+
+Call $V$ saturated if $\Delta_V(n)=o(n)$. For any fixed pair
+$V,W$, submodularity gives
+\[
+ L_{V+W}(n)+L_{V\cap W}(n)
+          \le L_V(n)+L_W(n)+O_{V,W}(1).
+\]
+The coarser projection onto $(V+W)^\perp$ is recoverable
+separately from each label with bounded ambiguity. The two
+labels together recover the projection onto $(V\cap W)^\perp$
+with an error depending on the angle, which is fixed here.
+Since dimensions obey the modular identity, saturated
+subspaces are closed under sum. Also \eqref{eq:super} and
+\eqref{eq:delete}, with $m$ fixed and $n$ growing, imply
+saturation of $U_x^{-1}V$ for each $m$-word $x$ if $V$ is
+saturated: all slacks are nonnegative and all words have positive
+probability. A saturated subspace of maximal dimension therefore
+contains all the others and is invariant. 
+
+For invariant $V$, $L_V(n)$ agrees up to a bounded error with
+the natural reading in $E/V$. Changing the ambient grid to one
+in the subspace costs only a bounded amount. It follows from
+\eqref{eq:delete} and $L_V(n)\le H_V(n)$ that
+$D_*\le\dim V+h_V/\chi$. For the largest saturated $V$, the
+first inequality, comparing $D_*$ to $\dim V$ plus the natural
+dimension downstairs, is an equality. Any saturated invariant
+kernel downstairs would lift to a saturated invariant kernel
+upstairs containing $V$. The quotient therefore is strict, and
+it still has full affine span by taking preimages. It remains to
+prove
+\begin{equation}\label{eq:strict}
+                 s=h_0\quad\text{for a strict system}.
+\end{equation}
+
+\subsection{Projected words of small mass}
+Under strictness no line is saturated, even a noninvariant one.
+There are $\rho>0$ and $C$ such that for every line $V$,
+\begin{equation}\label{eq:uniform}
+          L_V(n)\ge n\chi(D_*-1+\rho)-C .
+\end{equation}
+To see this, at each direction choose a block length $m$ with
+$L_V(m)-m\chi(D_*-1)$ larger than the cost in \eqref{eq:super}
+plus the grid comparison constant and a positive margin.
+Such excess is unbounded, since otherwise $V$ would be
+saturated. For this finite block, on a neighborhood of the
+direction, the projected positions move by at most one, so
+the entropy drops by at most the grid constant. Use a finite
+cover of the sphere, take the smallest surplus per letter
+and iterate \eqref{eq:super}, choosing a block anew at the
+current direction. The leftover length is bounded.
+
+We record a consequence used at three points. For $V=0$ take
+$k<D_*$; for lines take $k<D_*-1+\rho$. For each fixed $C_0>0$
+there exists $c>0$ such that for large $t$, $t\le n l_-$,
+one can delete words of probability at most $e^{-ct}$, leaving
+\begin{equation}\label{eq:light}
+ \sup_z\pr\big\{W_n\text{ retained},
+       \ |\pi_V B_{W_n}-z|\le C_0e^{-t}\big\}
+                     \le e^{-kt}.
+\end{equation}
+Constants are uniform over the indicated kernels; the deletion
+may depend on $V$ but not on the center $z$.
+The assertion for $V=0$ does not require strictness; only the
+existence of the natural grid rate is used then.
+
+Here is the finite-block argument for $C_0=1$, $k>0$.
+Choose $\gamma>k$ still below the relevant bound. Use a common
+large block length $m$. Given the previous blocks, let $J$ be
+the surprise of the new projected label conditional on its
+scalar at the current direction, that is, minus the logarithm
+of its conditional probability. If the remaining depth is
+at least $m l_+$, fixing the target and the scalar restricts
+this label to a list of size $\le e^C$ independent of $m$.
+There is a positive $\theta$ such that
+\[
+          \E\exp\{-\theta(J-\gamma\ell_{W_m}-C)\}\le1.
+\]
+Indeed the mean of the parenthesized variable is at least
+one by increasing $m$, and the variable is bounded uniformly
+over the directions for this fixed finite alphabet of blocks.
+Apply the estimate recursively while the remaining depth is
+at least $m l_+$, subtracting the actual block duration each
+time and pulling back the kernel and center. Weighting by
+$\exp(J-C)$ cancels the label probability and pays for the
+bounded list, conditional on the scalar. Thus the weighted
+mass reaching any target is bounded, while an exponential
+moment bounds the probability of total surprise minus list
+costs below $kt$. The unused depth is bounded by $m l_+$.
+Slightly reducing the exponent accommodates $C_0$; for $k\le0$
+the inequality is trivial.
+
+\subsection{Uniform increments in absolute coordinates}
+Set $A_t(n)=H([B_{W_n}]_t)$. A useful bound, valid even without
+strictness, is
+\begin{equation}\label{eq:survey}
+             I(x;[B_{xy}]_t)\le ms+C,\qquad t\le n l_-,
+\end{equation}
+for $x=W_m$ and $y$ an independent $n$-word.
+For clarity, let $J(k)=H(r_{W_k},[P_{W_k}])$. Append another
+independent $k$-word to $xy$. Its full natural report predicts
+$[B_{xy}]_t$ up to a bounded list. Together with $x$ it also
+recovers the natural report of the $n+k$ suffix up to bounded
+ambiguity. The chain rule gives
+\[
+         I(x;[B_{xy}]_t)+J(n+k)\le J(m+n+k)+C.
+\]
+Iterate with $k=0,m,2m,\ldots$ and use $J(k)/k\to s$.
+This proves \eqref{eq:survey} uniformly at all admissible depths.
+
+For every $\eps>0$,
+\begin{equation}\label{eq:increment}
+ A_{t+b}(n)-A_t(n)\le (D_*+\eps)b+C_\eps,
+             \qquad b\ge0,\quad t+b\le n l_- .
+\end{equation}
+Prepend $m$ letters with $|m\chi-b|\le\chi$.
+At depth $t+b$ this extension changes the unconditional
+entropy by $O(1)$: couple two initial segments of the same
+sequence. Conditioning on the prepended letters costs at
+most $ms+C$ by \eqref{eq:survey}. At fixed prefix the
+conditional entropy differs from $A_t(n)$ by at most
+$C+d|\ell_{W_m}-b|$ by grid comparison. The mean absolute
+deviation is $O(1+\sqrt m)$ by independence. 
+
+Finally \eqref{eq:light} gives a projected entropy lower
+bound $kt-O(1)$ for all admissible $t\ge0$ and any translated
+or rotated grid. To obtain the same bound for an increment of
+length $b$, condition on successive letters until the remaining
+depth first falls to $b$ or below. The loss by overshoot is
+bounded by $l_+$, and at that point the coarse grid costs only
+$O(1)$. Applying this to lines and subtracting from
+\eqref{eq:increment} gives, after shrinking $\rho$,
+\begin{equation}\label{eq:vertical}
+ H([Y]_t\mid [Y]_{t-b},[\pi_V Y]_t)
+      \le(1-\rho)b+C,\quad
+       Y=B_{W_n},\quad l_+\le b\le t\le n l_- .
+\end{equation}
+Both conditioning labels can be inferred from the fine label
+with bounded ambiguity.
+
+\section{A finite exchange argument}\label{disp}
+Assume strictness. Write $F_w=(P_w,U_w)$, viewed as the affine
+map $z\mapsto P_w+U_w z$. Give pairs $(v,T)$ the norm
+$\max(|v|,\|T\|_{\mathrm{op}})$. The following estimate controls
+choices over arbitrarily long ranges of scales.
+
+\begin{prop}\label{prop:disp}
+For integer $j\ge0$ join two $n$-words of the same probability
+and scalar if
+\[
+          c e^{-j}\le \|F_x-F_y\|\le C e^{-j}
+\]
+for fixed $0<c<C$. There are vertex covers $B_j$ of these
+graphs such that, for each $\eps>0$,
+\[
+              \sum_{j\in S}\pr(W_n\in B_j)\le C_\eps+\eps n
+\]
+for every finite $S$ and all $n\ge1$.
+\end{prop}
+
+\subsection{A detectable displacement}
+Put $Z=e^t B_{W_N}$ with $t\le Nl_-$. For any fixed
+$0<c_1<C_1$, there is a
+$\delta>0$ such that for all sufficiently large admissible $t$
+and each $c_1\le|z|\le C_1$,
+the following transfer inequality \emph{fails}:
+\begin{equation}\label{eq:offer}
+ \E u(Y)\le\E v(X)+\delta
+ \quad\text{for all }0\le u,v\le1\text{ with }
+ u(y)\le v(x)\ \text{if }|Z(y)-Z(x)-z|\le\delta.
+\end{equation}
+Here $X,Y$ each have the law of $W_N$ and $Z(x)=e^t B_x$.
+For example, a coupling with the indicated displacement except
+on mass $\delta$ would give \eqref{eq:offer}. The proof does
+not require a coupling theorem.
+
+To see this take a large fixed $M$, $\delta=M^{-2}$, and
+let $k$ record $[Z/M]$ and $[\pi_{\R z}Z]$, and $f=[Z]$.
+For $i=0$ let $R_i(x,y)$ mean equality of $k,f$; for
+$1\le i<M$ allow $Z(y)$ to be within a fixed box error
+plus $i\delta$ of $Z(x)+iz$. Take the error large enough
+to include the diameter of a unit box. Set
+\[
+ u_i(x)=\min\left(1,\sum_{y:R_i(x,y)}
+             \frac{p_y}{\pr\{k(Y)=k(y)\}}\right).
+\]
+The transfer inequality implies $\E u_i\le\E u_{i+1}+\delta$.
+For fixed $x$ only boundedly many $k(y)$ occur throughout
+this list, and for fixed $x,y$ only boundedly many $i$
+occur. Thus $\sum_i u_i(x)\le C$, whence
+$\E u_0\le (C+1)/M$. This is the mean conditional
+probability of one's own fine label. By Jensen,
+$H(f\mid k)\ge\log M-O(1)$, contradicting
+\eqref{eq:vertical} with $b=\log M$.
+
+Consider now a finite random prefix $w$ with
+$a_0\le e^K r_w\le1$ for a fixed $a_0>0$, and an independent
+fresh suffix $W_N$. Observe $e^K f_w(B_{W_N})$ at depth $t$
+using a grid shifted in scaled coordinates by the same
+$i/q$ in each coordinate. Average the information about $w$
+over $0\le i<q$ and denote it by $I_t$. Put $b=\log(q^2+1)$.
+At $t-b,t,t+b$ the grids with the same shift are nested.
+
+Call a pair a jump at $t$ if it has equal scalar,
+\[
+ c_1\le e^t |P_w-P_{w'}|\le C_1,\qquad
+ e^t\sup_{|y|\le R}|U_w y-U_{w'}y|\le\delta/2 .
+\]
+For a sufficiently large fixed $q$, every coupling of two
+copies of the prefix satisfies
+\begin{equation}\label{eq:jump}
+        c_2\pr(\text{jump})\le I_{t+b}-I_{t-b}
+\end{equation}
+for a constant $c_2>0$ and all sufficiently large admissible $t$.
+In fact reveal the pair to the experimenter and choose one
+endpoint by a fair bit. The fine observation on a jump carries
+a fixed positive information about this bit. Equality of
+fine cells forces the two suffixes to satisfy the displacement
+condition in \eqref{eq:offer}, after rotating $e^t(P_w-P_{w'})$
+and allowing the angular error and the fine box error. If the
+output laws were within $\delta$ in total variation, the
+transfer inequality would follow, by comparing extrema on
+common cells. A binary entropy inequality gives the positive
+information bound. At coarse resolution, taking the same
+suffix at both ends makes the readings agree except for at
+most $d$ of the $q$ shifts: in each coordinate the difference
+is below $1/q$. Coarse information averaged over shifts is
+therefore at most $d/q$. Outside the jump event the
+information increment is nonnegative by nesting. The chain
+rule bounds the average bit increment by the prefix increment,
+since the observation depends only on the chosen endpoint.
+
+\subsection{An undisturbed block at a random stop}
+Fix a length $M_0$ of interest and take $K\ge M_0l_+$.
+For a sequence of independent letters stop with the increments
+of the function
+\[
+          u\longmapsto \min(1,\max(0,(u-K)/(2l_+)))
+\]
+along prefix durations. These weights sum to one. The stopped
+duration lies between $K$ and $K+3l_+$. Appending fresh
+letters, then truncating to any sufficiently long deterministic
+length, gives the original product law by telescoping.
+
+One can display the stopped prefix as $xwu$, where $w$ has
+length $M_0$ and $u$ is the final letter. Before weighting, sum
+over all possible lengths of $x$ with product weights.
+The extra stop weight depends only on $\ell_x+\ell_w$ and
+$\ell_u$. For each fixed $w,u$ the total weight integrated
+over $x$ is at least $l_-/(2l_+)$: along every realization
+of the earlier letters there is a first crossing of $K$
+by $\ell_x+\ell_w$, with overshoot at most $l_+$.
+Consequently a scalar-preserving exchange of two copies of $w$
+preserves the stopping weights and suffers only a constant
+loss of mass. Adding a common past $x$ just rotates the
+parameter differences; adding the terminal $u$ changes the
+jump bounds by fixed factors, provided the angular tolerance
+was chosen sufficiently small.
+
+For this stopped experiment
+\[
+              I_t=A_{K+t}(N)-A_t(N)+O(1)
+\]
+when $N$ is sufficiently large. Indeed, after appending a fresh
+$N$-word, truncate back to length $N$ for the total entropy;
+the tail error is bounded in grid units if $K+t\le Nl_-$.
+For conditional entropy use the bounded normalized scalar.
+By \eqref{eq:increment} and the ambient entropy lower bound,
+$I_t-I_T\le\eps t+C_\eps$ for $T\le t\le3T$, uniformly in
+$K,M_0$. Disjoint windows of radius $b$ in this range give
+some $t$ with arbitrarily small right hand side in
+\eqref{eq:jump}, by choosing $\eps$ small and then $T$ large.
+
+In particular, for any fixed jump bounds and $\eta>0$, choose
+the angular tolerance and $T$ independently of $M_0$.
+For every $M_0$ there exists $t\in[T,3T]$ at which the
+equal-probability jump graph on $M_0$-words has a vertex
+cover of mass at most $\eta$. Indeed exchange the endpoints
+of a maximal matching, fixing the unmatched vertices.
+The moved vertices meet every edge.
+
+\subsection{Many scales, one cover}
+Full affine span gives an integer $b_0\ge0$ and a constant $c_0>0$ with the following property: for each affine
+map $P$ there is a $b_0$-word $u$ such that
+\[
+            |P(f_u(y))|\ge c_0\|P\|\quad (|y|\le R).
+\]
+Indeed the forward orbit of a fixed point of one letter
+affinely spans $E$. Use compactness on the unit sphere of
+affine parameters and append repetitions of that letter to
+make all probes equally long and sufficiently small.
+
+Take maximal matchings at the scales of Proposition~\ref{prop:disp},
+and let $v_j$ be the total mass of the matched vertices at scale $j$.
+These vertices form a cover. In a very long $M_0$-word read from the
+right until the suffix $w$ first crosses duration $j-t$.
+Before $w$ take the next $b_0$ letters $u$, then the next
+$n$ letters $v$. Try exchanging $v$ with its matched partner
+$v'$. For every fixed $w$, with conditional probability at least
+$c_3 v_j$, the pair is matched and
+\[
+       c_4 e^{-j}\le |(F_v-F_{v'})(f_u(B_w))|\le C_4 e^{-j}
+\]
+by the probe property. This success is symmetric in the
+endpoints. The normalized translation difference after
+appending $uw$ is the displayed difference divided by $r_{uw}$,
+hence comparable to $e^{-t}$. The rotation difference is
+still $O(e^{-j})$. Thus for $j$ sufficiently large compared
+with $3T$, success makes a jump in the long-word graph.
+
+Separate the requested $j$'s by residue classes modulo
+$\lceil(n+b_0+1)l_+\rceil$. Within a class, inspect them in
+increasing order. At each trial all earlier tests have been
+decided by the suffix just read. Exchange only on the first
+success. This preserves probability and the first-success
+event, so the probability of any success is at most $2\eta$
+by the common vertex cover. On the other hand each trial
+contributes at least $(1-2\eta)c_3 v_j$ to this probability.
+Summing over the $O(n)$ classes gives the required estimate
+by making $\eta$ arbitrarily small. Any finite set of requested
+scales fits, since $M_0$ is chosen before $t$ but the range
+$[T,3T]$ is fixed independently of $M_0$.
+
+\section{The cost of rare answers}\label{tree}
+
+We describe how to turn a detection statement into
+\eqref{eq:strict}. Fix an invariant splitting $E=E_1\oplus E_0$.
+Here $E_1$ is the moving part, $E_0$ the side on which rotations
+will have sublinear entropy. The \emph{color} of a word is
+$(p_w,r_w,U_w|_{E_0})$. Denote its entropy at length $a$ by
+$C(a)$. Assume $\inf_{a\ge1}C(a)/a=0$.
+Write $F^1$ for the component of $F$ with values in $E_1$ and
+$P^0$ for the component of $P$ in $E_0$. We use fixed orthonormal
+coordinates on the ambient space, including for the columns
+of the linear part of $F^1$.
+
+\subsection{The required tests}\label{tests}
+Say $y$ is close to $x$ at $j$ if their scalars are equal and
+$4^j\|F_x-F_y\|\le(d+1)^2$. For even $L$, a packet about $x$ is
+the set of words close to $x$ at $j+L/2$. Call two packets
+apart if \emph{some} pair $u,v$, one in each packet, has
+\[
+              4^j |F_u^1-F_v^1|_\infty> e^{-128\tau L}
+\]
+in the indicated coordinates. Choose independent words
+$W_n,G,Y$ of lengths $n,g,m$. The single observation is
+\begin{equation}\label{eq:lens}
+        \cO=(G,[B_{W_n GY}]_t),\qquad n l_+\le t\le m l_-.
+\end{equation}
+We need constants $\tau>0,L_0$ with this property: for every
+$A>0$ and all sufficiently large $n$ we can take
+$g,j_0=o(n)$ so that for any finite horizon $T$ some $t,m$
+work simultaneously for
+\[
+ j_0\le j<j_0+T,\qquad L_0\le L\le A(1+\log(n+3)),\quad L\ \text{even}.
+\]
+The tests are as follows. Given $x$ and a list of at most
+$e^{16\tau L}$ centers close to it at $j$, there is an event
+of $\cO$ with probability
+\begin{enumerate}
+\item at least $1/2$ under every word of the packet about $x$;
+\item at most $e^{-32\tau L}$ under every word of a listed
+packet apart from that of $x$.
+\end{enumerate}
+Only the
+\emph{event} may change between tests, not the observation.
+
+\subsection{Alternating refinements}
+Take $n$ a multiple of $a$. Initially give the colors of all
+$a$-blocks, then a grid on the parameters at scale $4^{-j_0}$.
+This costs at most
+\begin{equation}\label{eq:start}
+                (n/a)C(a)+L(n)+O(1+j_0).
+\end{equation}
+Indeed the colors already give the full scalar, rotations range
+over a bounded set and $[P]$ is the natural reading.
+Refine each scale by a factor of four. First answer for $F^1$,
+then for $P^0$, keeping all old answers. Each coordinate
+diameter after a level is at most the scale; the arity per
+step is bounded by a constant. Equal colors and equality of
+all answers eventually determine the exact affine map.
+Only finite trees are needed since there are finitely many
+words. We may extend a tree past this point at zero entropy cost.
+
+Here is how the thresholds of the cuts are chosen.
+Proposition~\ref{prop:disp} supplies weights $w_j(x)\ge0$ with
+$\sum_j\E w_j(W_n)=o(n)$ and, whenever the probability and
+scalar agree and $4^j\|F_x-F_y\|\le (d+1)^2$,
+\begin{equation}\label{eq:ticket}
+          \sqrt{4^j\|F_x-F_y\|}\le w_j(x)+w_j(y).
+\end{equation}
+Indeed cover each annulus at level $k$ and give a covered
+endpoint a constant times $2^{j-k}$ at every $j\le k$.
+Enlarging the annuli by a bounded factor permits rounding
+between base $e$ and base four.
+
+At a moving cut sample two words independently given their
+common parent, the parent itself sampled by mass. For a
+threshold separating a coordinate pair at scaled distance
+$x>0$, charge $1+x^{-1/2}$. A uniform shift separates the pair
+with probability $O(x)$, so some shift has total mean charge
+$O(\E w_j)$ by \eqref{eq:ticket}. Use such a shift at each
+cut. Write $R_j$ for the resulting mean charge, summed over
+the bounded number of thresholds. Thus
+\begin{align}
+ \sum_j R_j&=o(n),\label{eq:receipt}\\
+ \pr(\text{different moving children, scaled moving distance}
+                \le u)&\le\sqrt u\,R_j. \label{eq:near}
+\end{align}
+Moreover $R_j$ is bounded by an absolute system constant.
+
+There may be no useful lower bound on the smallest nonzero
+parameter distance. Nevertheless only polynomially many
+levels can have a nontrivial moving cut \emph{anywhere} in
+the tree. Any separated pair has conditional pair weight at
+least $p_xp_y\ge e^{-O(n)}$, so the charge bound forces a
+witness coordinate distance between $4^{-j}e^{-O(n)}$ and
+$4^{-j}$. All these coordinate differences are integer
+combinations of polynomially many monomials of degree
+$O(n)$ in a fixed finite set of real parameters, with
+coefficients bounded by $e^{O(n)}$. This follows by writing
+the affine recurrences in coordinates, including the
+reciprocal contractions among the parameters. Select a maximal subset of the levels
+spaced by a sufficiently large constant times $n+1$ and
+take one witness difference per selected level. Their
+magnitudes decrease by at least a factor four, so all
+subset sums are distinct. Yet all subset sums have a
+polynomial number of bits of coefficient data: even the
+number of possible witness differences is at most exponential
+in $n+1$ by counting pairs of words. Taking logarithms
+bounds the number of selected levels. Maximality loses only
+a further factor $O(n+1)$. This argument needs
+no arithmetic independence.
+
+\subsection{The side translations}
+Fix a replication count $k$. Given the block colors,
+take $k$ independent words and let $\Sigma$ be the sum of
+their $P^0$ values. Then
+\begin{equation}\label{eq:sumcode}
+            H(\Sigma\mid\text{block colors})
+                    \le (n/a)|\A|^a\log(k+1).
+\end{equation}
+Indeed each block contributes its normalized translation
+multiplied by the preceding rotation and divided by the
+subsequent scalar. Both multipliers on the side are common
+to all copies. The multiplicities at each block position
+suffice. In particular the record is common to the copies,
+not another observation for each of them.
+
+Run the refinements in parallel on all copies. Giving
+$\Sigma$ reduces the sum of their conditional entropy costs
+by at most \eqref{eq:sumcode}. Before giving it, the side
+costs are exactly $k$ times the one-copy costs. With the
+sum given, bound the cost of each side threshold from the
+corresponding one-dimensional sum. We recall the following estimate of
+Kittle and Kogler \cite[Lemma~2.2]{KK}. For independent
+finitely supported real $A,B$, with independent copies denoted
+by primes,
+\begin{equation}\label{threshold}
+ \int_{\R} H(\ind_{\{A\le a\}}\mid A+B)\,da
+                \le C\sqrt{\E|A-A'|\E|B-B'|}.
+\end{equation}
+For completeness put $F_A(t)=\pr(A\le t)$ and
+$T_A(u)=\pr(A'>A+u)$. At $u>0$, $Z=F_A(A+u)$ satisfies
+$\pr(Z\le v)\le v$ and $\E(1-Z)=T_A(u)$. Hence
+$\E\sqrt{(1-Z)/Z}\le C\sqrt{T_A(u)}$ by Cauchy--Schwarz
+on $Z\ge1/2$ and integration of $v^{-1/2}$ on a bottom
+quantile of size at most $2T_A(u)$ on the complement.
+Given $s=A+B$, predict the two outcomes with weights
+\[
+ F_A(a)(1-F_B(s-a)),\qquad (1-F_A(a))F_B(s-a).
+\]
+The mean log loss bounds the conditional entropy. At $a=A+u$,
+the loss is
+\[
+    \log\left(1+\frac{1-F_A(A+u)}{F_A(A+u)}
+                   \frac{F_B(B-u)}{1-F_B(B-u)}\right).
+\]
+Except for finitely many $u$ its expectation is at most
+$C\sqrt{T_A(u)T_B(u)}$ by independence, the quantile
+estimate also for $-B$, and $\log(1+x)\le C\sqrt x$.
+Reflection handles the other side. Integration and
+$\int_0^\infty T_A(u)\,du=\E|A-A'|/2$ give \eqref{threshold}.
+
+Apply \eqref{threshold} with $X$ in place of $A$ and $Y$ in place
+of $B$, where $X$ is one coordinate and
+$Y$ the sum for the other copies, conditional on the
+previous answers but \emph{before} conditioning the law
+on $\Sigma$. The mean length of each coordinate difference
+in scaled units is bounded by \eqref{eq:ticket}. For a
+fixed $k$ one can thus select the side shifts with total
+extra cost $o_k(n)$. More explicitly, conditional on the preceding
+answers for all $k$ copies they are still independent, since the
+cuts are functions of one copy at a time. For a fixed coordinate,
+working in scaled units, the threshold integral is bounded by a constant
+times the sum of the $k$ conditional mean pair distances, by
+$\sqrt{xy}\le(x+y)/2$ and the triangle inequality for the other
+$k-1$ coordinates being added. Integrating the shift of a grid
+of mesh $1/4$ sums these bounds with a factor four. Averaging the
+parents recovers the original marginals of the words. Subadditivity
+permits charging all copies even though their answers need no longer
+be independent given $\Sigma$. The decreases in entropy caused by
+giving $\Sigma$ are the decreases of the remaining conditional entropy
+of $\Sigma$ itself, by symmetry of mutual information; intervening
+moving queries can only reduce it. If $S_0$ denotes the one-copy total side costs,
+then
+\[
+              k S_0\le(n/a)|\A|^a\log(k+1)+o_k(n).
+\]
+
+\subsection{Charging a rare moving child}
+Let $S_1$ be the moving costs and $Q_0$ the full initial
+record. We claim
+\begin{equation}\label{eq:tree}
+ S_1\le C\left(I(W_n;\cO\mid Q_0)+S_0+\sum_j R_j+1\right).
+\end{equation}
+Here $C$ is independent of $n,a,k$. We give the details since charging
+a look-ahead separately at each step could cost an extra logarithm.
+
+Count the two answers at a scale (moving, then side) as two steps,
+whatever their arities. Extend the tree with deterministic steps
+when necessary. Let $p_i$ be one minus the largest child
+probability at the current parent, let $q_i$ be the probability of
+the child selected at step $i$, and set $J_i=-\log q_i$. Then
+\[
+             \E\sum_i p_i\le S_0+\sum_j R_j=:\mathcal B .
+\]
+Indeed $p_i$ is at most the disagreement probability of two
+independent answers. On side steps this probability is at most
+the entropy, and on moving steps it is paid by the charge $R_j$.
+
+At a moving step with parent $C$ at scale $j$ consider a child
+$v$ of conditional probability $q>0$. Put $u=\lceil-\log q\rceil$.
+It suffices to deal with $u$ above a large fixed constant and below
+$C'\log(n+3)$ for a large fixed $C'$. The most probable child
+contributes at most $p_i$ to the conditional entropy and the other
+children with bounded $u$ contribute $O(p_i)$. At a single depth,
+bounded arity makes the total cost of the large-$u$ tail
+$O((n+3)^{-C'}\log(n+3))$. Only polynomially many depths have
+nontrivial moving cuts, so this tail costs $O(1)$ altogether.
+
+Take $0<\kappa<\tau$ and an even integer $A_0>16/\kappa$.
+Look ahead $L=A_0u$ steps \emph{including} the present step,
+ending at scale $j+L/2$. The range of tests in Section~\ref{tests}
+suffices by taking its constant $A$ large enough. Write $\nu$
+for the conditional word law at $C$. Keep all descendants of
+$\nu$-mass at least $e^{-\kappa L}$ at the end of the look-ahead,
+and write $T$ for the union of the others. With $\eta>0$ to be
+chosen small, discard a branch from testing if any of
+\begin{align}
+       \nu(T\mid v)&\le1/8,\label{truefreq}\\
+       \nu(T)&\le e^{-\eta L},\label{falsefreq}\\
+ \pr\{W'\notin v,\ 4^j|F_W^1-F_{W'}^1|_\infty
+                        \le e^{-128\tau L}\}
+                   &\le e^{-2\kappa L}\label{nearprob}
+\end{align}
+fails, where $W,W'$ in the last line are independent with
+respective laws $\nu(\cdot\mid v)$ and $\nu$. We show that
+all the discarded branches cost $O(\mathcal B)$.
+
+First, by bounded arity
+\[
+       \E(e^{J_i/2}\mid\text{history})\le1+C_0\sqrt{p_i}.
+\]
+Here $C_0$ is a fixed constant. For any run of at most $L$ steps,
+conditional on its initial history, this gives
+\begin{equation}\label{run}
+ \pr\left\{\sum J_i\ge\kappa L/2,\quad
+             \sum p_i<cL\right\}\le e^{-c'L}
+\end{equation}
+for some $c,c'>0$. Indeed the product of the ratios of the random
+variables $e^{J_i/2}$ to the displayed upper bounds has expectation
+at most one, and $\sum\sqrt{p_i}\le\sqrt{L\sum p_i}$.
+Also, except on mass $O(e^{-L})$, all runs from the same start
+of lengths $m\ge L-1$ have surprise at most $C_1m$, by the
+constant bound on the conditional moment and geometric summation.
+
+If \eqref{truefreq} fails, then on $T$ the surprise \emph{after}
+the specified child over the next $L-1$ steps exceeds
+$\kappa L-u\ge\kappa L/2$. By \eqref{run} after that child,
+with conditional probability at least $1/16$ given the child
+we have both
+\begin{itemize}
+\item $\sum_{r=i}^{i+L-1} p_r\ge cL$;
+\item all runs starting at $i+1$ with length $m\ge L-1$ have
+surprise at most $C_1 m$.
+\end{itemize}
+Mark this occurrence on these paths. On any one path, the union
+of the marked intervals $[i,i+L)$ has length at most
+$3c^{-1}\sum_i p_i$, by selecting disjoint intervals in decreasing
+order of length and tripling them. On a connected component of
+this union, apply the second property at its earliest marked
+start. The first surprise is at most $u$ and the rest costs at
+most $C_1$ times the component length. Hence the sum of the
+marked surprises is $O(\sum_i p_i)$ pathwise. Taking expectations
+and using the probability $1/16$ proves the claim for
+\eqref{truefreq}. The component argument avoids paying for the
+same run separately at several look-ahead lengths.
+
+Choose $0<\eta<\min(c'/2,1/(2A_0))$. If \eqref{falsefreq} fails,
+apply \eqref{run} at the parent to obtain
+\[
+       \E\left[\sum_{r=i}^{i+L-1}p_r\,\middle|\,C\right]
+                     \ge (c/2)L e^{-\eta L}.
+\]
+Since $qu\le e^{1-u}u$, the cost $qu$ is at most
+$O(e^{-u/2})$ times this conditional expectation. At fixed
+$u$ each step occurs in at most $L$ such runs per path, up to
+the bounded arity. The sum of $Le^{-u/2}$ is finite.
+Finally, for children failing \eqref{nearprob}, multiply the
+failed inequality by $q$ and sum at fixed $j,u$ with the parent
+probabilities. By \eqref{eq:near} the total entropy cost of
+those children is at most
+$u e^{(2\kappa-64\tau)L} R_j$, again summable in $u$.
+
+For a branch still to be tested, all words in the parent are
+close to one another at $j$ and each descendant lies in the
+packet of any one of its words. There are at most $e^{\kappa L}$
+kept descendants. Take a representative center from
+each kept descendant and use the union of the tests for
+kept descendants inside the child. Its probability given
+the child is at least $1/3$. Under the parent it is at most
+\[
+               q+e^{-\eta L}+ e^{-\kappa L}
+                         +e^{-(32\tau-\kappa)L}.
+\]
+Indeed charge the outside tail just once. For the kept
+alternatives one may replace the union by the sum weighted
+by the true descendant masses times $e^{\kappa L}$.
+Pairs not apart are covered by the third exception bound;
+apart pairs use the test. By binary data processing, the
+relative entropy of the observation law given the child
+against the parent is at least $c'u$ for all sufficiently
+large $u$. Summing with the child probabilities and using
+the information chain rule proves \eqref{eq:tree}.
+The tests do not enter the tree history: $G$ and $Y$ are
+fresh at every node even though the same observation is used
+for all charges.
+
+By \eqref{eq:survey}, $I(W_n;\cO)\le ns+C+g H(p)$.
+Conversely, given the scalar and the observation one can
+list the natural label with bounded ambiguity. The initial
+record knows that scalar and predicts this label up to a
+bounded list, so
+$I(Q_0;\cO)\ge L(n)-C$. Thus the conditional information
+in \eqref{eq:tree} is $o(n)$. Combine with
+\eqref{eq:start}, let $n\to\infty$ through multiples of $a$
+and then $k\to\infty$. This gives
+\[
+                     h_0-s\le C(a)/a .
+\]
+Taking the infimum proves \eqref{eq:strict} once the splitting
+and tests have been constructed.
+
+\section{Rotation estimates without a structural hypothesis}\label{rot}
+
+Let $K$ now denote the closed subgroup of $O(E)$ generated by
+the $U_a$. Invariant subspaces are exactly the $K$-invariant ones.
+We need a normal subgroup $H$ of $K$ with two features:
+on one summand of $E$ small elements of $K$ commute, while
+on the other we can produce many displacements using small
+elements of $H$ and compare the displacements by a short
+random word. We give the argument since a net in a group
+does not by itself imply the required mixing.
+
+\subsection{Tangent directions and the splitting}
+For a closed subgroup $J\subset O(E)$ let $\mathfrak j$ consist
+of limits of $(g_i-I)/t_i$ with $g_i\in J$ and $t_i\downarrow0$.
+Every such tangent $X$ is skew and for every $t\ge0$ there is
+a $g\in J$ with
+\begin{equation}\label{eq:path}
+ \|g-I-tX\|\le(t\|X\|)^2 ,
+ \qquad gY=Yg\quad\text{whenever }XY=YX .
+\end{equation}
+Take powers of the approximants, using telescoping to compare
+with the linear term. More explicitly, if $g_i=I+t_iX+o(t_i)$,
+then $g_i^{\floor{t/t_i}}\to\exp(tX)$ by the exponential limit
+and telescoping; integration of $\exp(uX)X$ and orthogonality
+give the stated error and the power series gives commutation. Products, inverses
+and scaling now give the vector space properties. Conjugation
+by any normalizer preserves this space. Normalized secants
+$(g-I)/\|g-I\|$ approach the unit ball of tangents uniformly
+as $g\to I$ in $J$, by compactness.
+
+There is an $r>0$ such that each $g\in K$ with
+$\|g-I\|\le r$ commutes with \emph{every} matrix centralizing
+$\mathfrak k$. Indeed, for such a matrix $Y$ minimize
+$\|u-I\|$ over $u\in K$ with $uYu^{-1}=gYg^{-1}$.
+If the minimum is small but positive, approximate $u$ by
+\eqref{eq:path} in the direction of a nearby tangent.
+Right multiplication by the inverse of that approximation
+preserves the conjugate of $Y$ but reduces the distance to
+the identity, a contradiction.
+
+Let $J$ be the subgroup generated by this neighborhood
+and $H=\overline{[J,J]}$. The subgroup $J$ is open, closed
+and normal in $K$; $H$ is closed and normal. We claim
+\begin{equation}\label{eq:heart}
+             Y\in\mathfrak h,\quad [Y,\mathfrak h]=0
+                      \quad\Longrightarrow\quad Y=0.
+\end{equation}
+First $Y$ centralizes $\mathfrak k$. For $X\in\mathfrak k$ and
+$g\in H$ as in \eqref{eq:path} for $Y$, the difference
+$\ad_g X-X$ belongs to $\mathfrak h$ by taking commutators
+and using normality. Hence $g$ fixes that difference under
+conjugation. Its iterates would give unbounded linear drift
+unless the difference vanishes. Taking the first-order
+limit shows $[Y,X]=0$. Thus $J$ commutes with $Y$.
+If $Y\ne0$, its complexification has a nonzero eigenvalue.
+On the corresponding nonzero eigenspace the determinant of
+the $J$-action is a character, trivial on $H$. Its derivative
+on $Y$ is the trace there, namely the eigenvalue times the
+multiplicity, a contradiction.
+
+Set $E_0=\bigcap_{X\in\mathfrak h}\ker X$ and $E_1=E_0^\perp$.
+They are $K$-invariant. Sufficiently small elements of $H$
+fix $E_0$: apply the centralizer observation within $H$ to
+rank-one matrices $vv^*$ with $v\in E_0$, and exclude the
+negative sign by proximity to the identity. The commutator
+of two sufficiently small elements of $K$ is such an element.
+Thus the small elements of $K$ commute on $E_0$. A finite
+net in $K$ now gives polynomially many possible actions of
+$n$-words on this side. To see this, at each letter round
+the new product of the current net state and letter to a
+net point, recording the small correction on the left.
+Only finitely many corrections occur. Their multiplicities
+and the last net point determine the action on $E_0$. The
+color includes two further scalar products, both determined
+by letter counts. This proves $C(n)=O(\log(n+1))$.
+
+\subsection{Arbitrarily fast geometric refinement}
+Fix $r_0>0$. The differences $\ad_g Y-Y$, $Y\in\mathfrak h$,
+$g\in H$, $\|g-I\|\le r_0$, span $\mathfrak h$. In fact
+the same span contains such differences for the subgroup
+generated by the small elements, by telescoping.
+Average $\ad_g X$ over this compact open subgroup using
+normalized Haar measure. The average lies in $\mathfrak h$
+and commutes with all small elements, hence with all
+tangents. It vanishes by \eqref{eq:heart}. Thus $X$ lies
+in the asserted span. Taking a basis shows that every
+unit tangent is a sum of at most $d^2$ such differences
+with $\|Y\|\le C_{r_0}$.
+
+Fix any factor $0<\lambda<1$. Given a sufficiently fine
+$\delta$-net in $H$ represented by words of length at most
+$B$ in a symmetric set of moves, a $\lambda\delta$-net costs
+at most $(4d^2+1)B$. Indeed an error of size $t\le\delta$
+has, to error $o(t)$, the form $I+tX$ for a tangent of norm
+at most one. For each term of the decomposition take $h$
+as in \eqref{eq:path} for $Y$ at $t$. Replace $g,h$ by
+net approximations $u,v$. Then
+\[
+   \|uvu^{-1}v^{-1}-I-t(\ad_g Y-Y)\|
+                   \le 2r_0\delta+C_{r_0}\delta^2 .
+\]
+This follows by subtracting the two products $uv$ and $vu$:
+the error linear in the approximation of $h$ is multiplied
+by the size of $g-I$. Multiplying these commutators adds
+only $O_{r_0}(\delta^2)$ further error. Choose $r_0$ first
+and then the initial mesh.
+
+We use as moves ratios $U_x^{-1}U_y$ with a common fixed
+word length $b$ and equal scalar $r_x=r_y$. They supply
+any required initial net by taking $b$ large enough.
+Indeed positive rotation words and their inverses are each
+dense in $K$ by compactness. Inverses lying in the open $J$
+are dense there, and the commutator
+$(VU)^{-1}(UV)=U^{-1}V^{-1}UV$ is a ratio of equal-scalar
+words. A common prefix pads the two lengths without changing
+the ratio. Products of these commutators are dense in $H$.
+Consequently for any $R_0,\eta>0$ one can fix $b,B$ so that
+a net of mesh $e^{-R_0 t}$ in $H$ costs at most $B e^{\eta t}$
+moves, for every $t\ge0$. Choose $\lambda$ sufficiently small
+before iteration.
+
+\subsection{Mixing with the actual scalar retained}
+For $P,C>0$
+there exists a fixed $b$ such that for all large $t$,
+$G$ a word of $b\lceil e^{t/2}\rceil$ letters, $u\in H$ and
+any $|F|\le1$ with $F(r,\cdot)$ $e^{Pt}$-Lipschitz,
+\begin{equation}\label{eq:mix}
+ \left|\E F(r_G,U_G^{-1})-\E F(r_G,U_G^{-1}u)\right|
+                         \le e^{-Ct}.
+\end{equation}
+No regularity in $r$ is required.
+
+Here are details of the energy argument. For a fixed function
+$F_0$ on $O(E)$ subtract its left $H$-average
+$\int_H F_0(hx)\,dh$ to obtain a centered function $f(x)$. On each independent $b$-block apply
+\[
+             f\mapsto \E(f(U_x^{-1}\,\cdot)\mid r_x)
+\]
+with the block scalar sampled according to its true law.
+Centering is preserved by normality along the action of $K$.
+Lipschitz constants do not increase. For energy
+$\|f\|_2^2$ with normalized Haar measure on $O(E)$,
+the expected energy drop is the integrated conditional
+variance. Hence for each move, squared $L^2$ displacement
+is at most a fixed multiple of this drop: the corresponding
+pair of words occurs with fixed positive weight. A product of
+$M$ moves has squared displacement at most $C_b M^2$ times
+the drop by telescoping. Compare all $u\in H$ using the net
+with $M\le B e^{t/8}$ and mesh $e^{-(P+C')t}$, then average
+over $H$. Centering bounds the energy by
+\[
+            C_b B^2 e^{t/4}\cdot\text{drop}+O(e^{-2C't}).
+\]
+Iterating $\lceil e^{t/2}\rceil$ blocks makes the mean
+centered energy exponentially small with any prescribed
+exponent by choosing $C'$ sufficiently large. A cover of
+$O(E)$ by $O(\delta^{-O_d(1)})$ balls and the Lipschitz
+bound convert this to a pointwise estimate: bound the
+square at a point by the energy times the covering number
+plus $O(e^{2Pt}\delta^2)$. This conversion is done with
+a new choice of precision before fixing $C'$.
+Finally one may multiply by any bounded function of
+the block scalars. To allow different tests for different
+\emph{total} scalars, sum over their polynomially many
+values, increasing the requested exponent in advance.
+This proves \eqref{eq:mix}.
+
+\section{Detecting the moving parameters}\label{det}
+
+We prove the tests of Section~\ref{tests}. Put
+\[
+             h=L(\log4)/4,\qquad s_1=e^{-h},\qquad
+                s_1^2=4^{-L/2}.
+\]
+In this section $L$ is even and sufficiently large. Let
+$G=wr$ where $w$ has length $\lceil e^{t_0/2}\rceil$ and
+$r$ has length $b\lceil e^{t_0/2}\rceil$, with
+$t_0=1+\log(n+3)$. The constant $b$ will be chosen by
+\eqref{eq:mix}. Thus $g=O(\sqrt n)$. Take
+$j_0=\lceil g l_+/\log4\rceil$; in particular
+$a=j\log4+\log r_G\ge0$ at every relevant $j$.
+For a given horizon use $t,m$ so large that
+\[
+ t\ \ge\ n l_+ + j\log4+2h,\qquad
+ m l_-\ \ge\ \max(t,a+2h+4l_+)
+\]
+throughout the finite range. The purpose of $G$ is to
+turn a small difference in moving parameters into a
+displacement that can be tested against the suffix law.
+
+\subsection{A list of likely suffix cells}
+For the moment fix $a$ and write $X=e^a B_Y$ for $Y=W_m$.
+Count fine cells of side $s_1^2$ conditional on the unit
+cell of $X$. A realization is $A$-heavy if the conditional
+mass of its fine cell is at least $e^{-A}$. Say that a
+point reaches the list if it is within $C s_1^2$ of an
+$A$-heavy realization for a fixed constant $C$. We use
+\[
+       A=(2D_*+\delta)h,\qquad B=(2D_*+2\delta)h,
+\]
+where $\delta$ is fixed sufficiently small. There are at
+most $e^A$ listed fine cells per unit cell. The following
+bounds hold uniformly in $a$:
+\begin{align}
+ \pr(X\text{ not }A\text{-heavy})&\le1/8,\label{eq:typical}\\
+ \pr(X\text{ not }B\text{-heavy},\
+       X+z\text{ reaches the }A\text{-list})
+                 &\le C' e^{A-B}\qquad(z\in E).\label{eq:rare}
+\end{align}
+The second follows by conditioning on a unit cell. Its
+translate reaches only boundedly many unit cells; each
+listed fine cell costs a bounded number of possible fine
+cells in the original unit cell.
+
+For the first, the mean conditional surprise is at most
+$(2D_*+\eps)h+C_\eps$ by \eqref{eq:increment} and grid
+comparison. For each $\eps>0$ the mass of the
+$(2D_*-\eps)h$-heavy list tends to zero. Indeed stop at
+the first crossing of duration $a$. Conditional on the
+prefix, $X$ lies in a ball of bounded radius and the remaining
+copy has scale between $e^{-l_+}$ and $1$.
+By \eqref{eq:light} at depth $2h$, apart from one
+exponentially small deletion, each listed cell costs at
+most $e^{-2h(D_*-\eps/4)}$. This beats the size of
+the list. Comparing this lower tail estimate with the
+mean, with $\eps$ small relative to $\delta$, proves
+\eqref{eq:typical}. The stopped copy may always be
+formed with another $m$ fresh letters and truncated at
+total length $m$; the discrepancy is $O(s_1^2)$ in
+magnified coordinates.
+
+\subsection{Moving a likely list off itself}
+Fix a bound $R_0$ on $|z|$. Suppose its $E_1$ component
+has norm at least $e^{-\delta h}$. There is a unit-norm
+or smaller tangent $X_0\in\mathfrak h$ with
+$|X_0 z|\gtrsim e^{-\delta h}$ by the definition of
+$E_0$ and compactness. By \eqref{eq:path} there are
+$N\ge e^{(1-2\delta)h}$ elements $g_i\in H$ with
+\[
+             g_i z=z+c_i v+O(R_0 s_1^2),
+        \quad v=X_0z,\quad 0\le c_i\le s_1 .
+\]
+Take the points $c_i v$ spaced by more than $Q s_1^2$
+with $Q$ an arbitrarily large fixed constant.
+The same arc will be used for every possible scalar of
+$r$ in the word $G$.
+
+For any fixed orthogonal $U$, take $i$ uniform and
+independent. The probability that $X+U g_i z$ reaches
+the $B$-list is $O(e^{-ch})$ for some $c>0$. We detail
+the three factors in the estimate. After the first
+stop at $a$, stop again on accumulating a further $h$.
+Conditional on the first prefix the possible unit cells
+are bounded in number. For a target ball of radius
+$C_1s_1^2$, we have:
+\begin{enumerate}
+\item The second prefix must position the scene within
+$O(s_1)$ of the target translated by $-Uz$. The entire
+remaining suffix has this diameter. Apply the ambient
+estimate \eqref{eq:light} at depth $h$. Retain only
+second prefixes for which at least half the continuations
+are good for that estimate. The loss is exponentially
+small, once for the whole list, and the mass of eligible
+retained prefixes for this ball is at most
+$2e^{-(D_*-\delta)h}$.
+\item For a fixed second prefix, project away the line
+$\R Uv$. All the $c_i$ disappear. Undoing the prefix
+similarity, a hit requires a ball of radius $O(s_1)$
+in the new transverse coordinates. By \eqref{eq:light},
+shrinking $\rho$ first to keep the exponent strictly admissible,
+the cost is at most $e^{-(D_*-1+\rho)h}$ after deleting
+an exponentially small mass. This deletion can depend on
+the prefix and direction but is common to the entire
+target list there.
+\item For each fixed suffix at most one $i$ succeeds,
+by the chosen spacing. Its cost is at most
+$e^{-(1-2\delta)h}$.
+\end{enumerate}
+Multiplying, then summing over at most $O(e^B)$ targets,
+gives $O(e^{-(\rho-5\delta)h})$. The two deletions were
+not multiplied by the list size. This is the reason for
+using one good piece for all centers in \eqref{eq:light}.
+All estimates allow a fixed enlargement of the hit radius.
+
+Now $U=U_r^{-1}$, and $a$ may depend on the scalar
+$r_r$ of the second word $r$. The comparison \eqref{eq:mix}
+allows one to replace $U_r^{-1} z$ by $U_r^{-1}g_i z$
+in bounding the probability of a hit. More explicitly,
+for fixed suffix and scalar, majorize the hit indicator
+by one decreasing linearly to zero at an additional
+$s_1^2$ of distance. This costs $O(R_0 s_1^{-2})$ in
+Lipschitz constant. Since $L\le A_0'(1+\log(n+3))$
+for a prescribed $A_0'$, one can set $P,C$ in
+\eqref{eq:mix} to absorb this and make the additive error
+$O(e^{-ch})$. Average over $i$ and use the preceding
+bound for each realized scalar and rotation. We obtain
+\begin{equation}\label{eq:confusion}
+ \pr\{X+U_r^{-1}z\text{ reaches the }B\text{-list}\}
+                           \le e^{-c' h}.
+\end{equation}
+The exponent $c'>0$ can be chosen before the bound on
+$L/\log(n+3)$; the block length $b$ may depend on that
+bound.
+
+\subsection{Returning to the actual observation}
+Fix centers $x,y$ close at $j$. With the first word $w$
+define the bounded vector
+\[
+ z=U_w^{-1}U_y^{-1}
+          \left(4^j(F_x-F_y)(B_w)\right).
+\]
+If the two packets are apart, then
+$4^j\|F_x^1-F_y^1\|\gtrsim e^{-128\tau L}$, since changing
+the centers to packet elements costs only $O(s_1^2)$
+and $\tau$ is chosen sufficiently small. By full affine span,
+for every $\gamma>0$ there are $c,C>0$ such that for any
+affine parameter $P$,
+\begin{equation}\label{eq:avoid}
+   \pr\{|P(B_w)|<e^{-\gamma h}\|P\|\}\le e^{-c h},
+                       \qquad |w|\ge C h .
+\end{equation}
+Indeed test successive fixed-length blocks with the
+uniform probes from Section~\ref{disp}. The norm of
+$P\circ f_u$ is bounded below by a fixed positive
+multiple of $\|P\|$ for the finite set of probe words,
+by invertibility. Over a sufficiently small positive
+multiple of $h$ blocks every successful probe still suffices.
+Failure throughout has exponentially small probability.
+Apply this to the moving component, with $\gamma<\delta/2$
+and sufficiently small $\tau$. Invariance of $E_1$ gives
+the active lower bound for $z$ outside an exponentially small
+event. This justifies \eqref{eq:confusion} for the random
+displacement after fixing $w$.
+
+Suppose the same observation is explained by a word in the
+$x$ packet with suffix $p$ and one in the $y$ packet with
+suffix $q$. Then
+\begin{equation}\label{eq:clash}
+       |e^a B_q-(e^a B_p+U_r^{-1}z)|\le C s_1^2.
+\end{equation}
+In fact multiply the observed positions by $4^j/r_x$.
+The grid error is $O(s_1^2)$ by the choice of $t$, as
+are both packet changes. In evaluating the difference
+$4^j(F_x-F_y)$ one may replace the input $f_G(B_p)$ by
+$B_w$ at this cost because $r_w\le s_1^2$ and the scaled
+linear difference is bounded. Cancel the common terms
+and undo $U_y U_w U_r$ to get \eqref{eq:clash}.
+
+Accept an observation if an $x$-packet word with an
+$A$-heavy suffix explains it, but no listed apart packet
+with a $B$-heavy suffix does. Under a true packet word,
+\eqref{eq:typical} and \eqref{eq:confusion} give acceptance
+at least $1/2$ by a union bound over the list. Under a
+word of a listed apart packet, acceptance requires its
+own suffix to be non-$B$-heavy but within the translated
+$A$-list as in \eqref{eq:clash}. The probability is at
+most $C'e^{-\delta h}$ by \eqref{eq:rare}, even at fixed
+$G$. Choose $\tau>0$ small compared with all the fixed
+exponents and then $L_0$ large. These are the required
+tests. Together with Section~\ref{tree}
+they finish \eqref{eq:strict}, so $D_*=D_p$ in
+\eqref{eq:formula} and the minimum is attained.
+
+\section{From finite words to a probability measure}\label{measure}
+
+On the product of countably many copies of $\A$, let
+$\Pi(\omega)=\lim_n B_{\omega|n}$. The error at prefix $w$
+is at most $Rr_w$. Independence gives the fixed-point equation
+for its law. Conversely, iterate that equation for any
+probability solution and test against a bounded continuous
+function. For every initial point $x$, $f_{\omega|n}(x)$
+converges to $\Pi(\omega)$. Bounded convergence first over
+words and then over $x$ proves uniqueness without a moment
+assumption.
+
+For $a<D_*$ choose $a<k<D_*$. By \eqref{eq:light} and the
+coding error bound, at each large depth $t$ one can keep
+all but $O(e^{-ct})$ of the coding probability so that
+each ball of radius $3e^{-t}$ has retained mass at most
+$O(e^{-kt})$. The centers where the \emph{whole} measure
+of the $e^{-t}$-ball exceeds $e^{-at}$ have mass at most
+\[
+                  O(e^{-ct}+e^{-(k-a)t}).
+\]
+For instance take a maximal disjoint family of such balls.
+Its size is bounded by $e^{at}$ and the tripled balls cover
+all bad centers. This proves the needed lower local exponent
+at square depths by summability.
+
+Conversely, for $b>D_*$ take an attaining kernel $V$.
+Choose a fixed block length $m$ so large that
+\[
+       \alpha=m\chi-1>0,\qquad
+       H_V(m)+1<(b-\dim V)\alpha .
+\]
+Among $n$ independent such blocks, except for probability
+$O_m(1/n)$, the total duration is at least $n\alpha$ and
+the tuple of their exact quotient labels has surprise at
+most $n(H_V(m)+1)$. These two finite variance estimates
+give at most $\exp(n(H_V(m)+1))$ relevant tuples.
+For a fixed tuple the resulting points lie in a tube of
+radius $O(e^{-n\alpha})$ around a translate of $V$ and in
+a fixed bounded region. It takes $O(e^{n\alpha\dim V})$
+boxes of diameter $O(e^{-n\alpha})$ to cover this part.
+A box meeting the set of centers with mass below
+$e^{-bn\alpha}$ in a sufficiently large constant multiple
+of that radius costs at most $e^{-bn\alpha}$ in mass.
+Thus the bad probability is $O_m(1/n)+O(e^{-c n})$.
+
+Take $n$ through the squares and use Borel--Cantelli.
+The ratios of consecutive square depths tend to one;
+monotonicity of ball mass now gives the bounds at all
+sufficiently small radii. A countable squeeze proves the
+almost sure limit. Finally a uniform small-ball upper bound
+on a positive part of any positive set gives the Hausdorff
+lower bound; uniform lower bounds on countably many pieces
+of full total measure give the reverse bound by packing.
+In detail, for each exponent strictly below $D_*$ divide the
+full-measure set of the local upper mass bound according to the
+integer depth from which it holds. A positive outer mass set
+meets one such piece in positive outer mass; sums over a cover
+by small balls then give the dimension lower bound. For an exponent $b$
+strictly above $D_*$ use instead the local lower mass bound. Each
+corresponding piece is covered at scale $r$ by $O(r^{-b})$
+balls of radius $2r$, by disjoint packing at radius $r$. These
+pieces can be taken Borel by testing at countably many radii.
+Take their union for each such exponent and then intersect over
+a sequence decreasing to $D_*$. This completes the proof of
+Theorem~\ref{main}.
+
+\section{A mass comparison on fibers}\label{tool}
+
+Here $\pi:E\to F$ may be any continuous map between Euclidean
+spaces. Write $\widehat\lambda=\pi_*\lambda$ for a projected measure.
+We first record an elementary substitute for disintegration.
+
+\begin{lem}\label{mass}
+Let $X\subseteq E$ be compact, $\mu$ a probability, and $\eta$
+a finite Borel measure carried by $X$. Suppose that for some
+$\beta,R>0$, for every center $z$, $0<r\le R$ and Borel $T\subseteq F$,
+\begin{equation}\label{joint}
+   \eta(B(z,r)\cap\pi^{-1}T)\ \le\ r^\beta\,\widehat\mu(T).
+\end{equation}
+Then $\dd(X\cap\pi^{-1}\{\pi x\})\ge\beta$ at $\eta$-almost every $x$.
+\end{lem}
+
+\begin{proof}
+Fix $\eps>0$. If $X\cap\pi^{-1}\{y\}$ has dimension below
+$\beta$, it has an open ball cover $(B(z_i,r_i))$ with
+$0<r_i\le R$ and $\sum_i r_i^\beta\le\eps$. Indeed, take a
+countable cover of total $\beta$-cost less than
+$\frac12\min(\eps,R^\beta)$. Enlarge each nonempty set to a ball
+about one of its points, increasing the power of its diameter by
+a strictly positive amount; the sum of these increases can be kept
+below the same budget. This also handles singletons.
+With $O$ the union of the balls,
+\[
+                 U=F\setminus\pi(X\setminus O)
+\]
+is an open neighborhood of $y$. Every $T\subseteq U$ satisfies
+$X\cap\pi^{-1}T\subseteq O$. Applying \eqref{joint} and summing
+gives $\widehat\eta(T)\le\eps\widehat\mu(T)$ for all Borel such $T$.
+
+For clarity, this local comparison gives a bound for the entire
+bad set, not just for one fiber. Put
+$\tau=\widehat\eta\wedge(\eps\widehat\mu)$, the greatest measure
+below both. It can also be obtained by taking the minimum of the
+two densities with respect to their sum. Since the restriction
+$\widehat\eta|_U$ is below both measures, the residual
+$\widehat\eta-\tau$ vanishes on $U$. Every bad $y$ therefore lies
+outside the support of the residual. The complement of this
+support is open and null for the residual by second countability;
+its $\widehat\eta$-mass is at most $\tau(F)\le\eps$.
+Let $\eps\downarrow0$ and pull back. No measurability of a
+fiber-dimension function has been assumed.
+\end{proof}
+
+The comparison will be available only for measures that depend on
+the scale. We use the following version. Put $R_i=\exp(-\alpha i^2)$
+for some $\alpha>0$.
+
+\begin{lem}\label{core}
+Suppose $\mu$ is a probability carried by compact $X$, and
+$0\le\nu_i\le\mu$ with
+$\sum_i(\mu-\nu_i)(E)<\infty$. Let $\theta>\beta>0$. Suppose that
+for $\mu$-almost every $x$ and all sufficiently large $i$, for every
+$z$ with $x\in B(z,R_i)$ and every Borel $T\subseteq F$,
+\begin{equation}\label{sq}
+   \nu_i(B(z,R_i)\cap\pi^{-1}T)\ \le\ R_i^\theta\,\widehat\mu(T).
+\end{equation}
+Then $\dd(X\cap\pi^{-1}\{\pi x\})\ge\beta$ at $\mu$-almost every $x$.
+\end{lem}
+
+\begin{proof}
+For $N\ge1$ put
+\[
+  \delta_N=\sum_{i\ge N}(\mu-\nu_i),\qquad
+  \xi_N=\mu-(\mu\wedge\delta_N).
+\]
+Then $\xi_N\le\nu_i$ for all $i\ge N$, since
+$\mu-\nu_i\le\mu\wedge\delta_N$. The mass discarded from $\mu$
+tends to zero. Work with one $\xi_N$.
+
+Let $S_j$ be the set of points $x$ where the hypothesis
+\eqref{sq} holds for every $i\ge j$. The union has full
+$\xi_N$-mass. Use the restriction $\eta=\xi_N|_{S_j}$,
+defined on Borel sets $A$ by $\xi_N^*(A\cap S_j)$ with outer mass
+$\xi_N^*$ if necessary. This is a measure by Carath\'eodory
+measurability of Borel sets.
+For every $i\ge\max(j,N)$ the estimate \eqref{sq} holds with
+$\eta$ on the left for \emph{all} centers: either the ball misses
+$S_j$ or one can pick an $x$ in their intersection. If
+$R_{i+1}<r\le R_i$, then eventually
+\[
+                    R_i^\theta \le R_{i+1}^\beta < r^\beta
+\]
+because $\theta i^2\ge\beta(i+1)^2$ for large $i$. Enlarging the
+ball to radius $R_i$ gives \eqref{joint} uniformly at small radii.
+Apply Lemma~\ref{mass}. The conclusion passes to $\xi_N$ by
+countable subadditivity and then to $\mu$ as $N\to\infty$.
+\end{proof}
+
+\section{Recovering exact labels on a slice}\label{heavy}
+
+We return to the similarities. Write $\pi=\pi_V$ and $g_u=f_u^V$.
+For Theorem~\ref{slices},
+the coding law $\mu$ is carried by $X$: start at any point of
+$X$ and apply successively longer prefixes, with the first
+letter outermost. All the images belong to $X$; their limit
+has law $\mu$, by the coding argument of Section~\ref{measure}.
+
+\subsection*{A finite test}
+
+Consider a random prefix with values $w$ in a finite set,
+probabilities $p_w$, and maps $f_w$. We will only need a fixed
+length, so that
+\begin{equation}\label{mix}
+                   \mu=\sum_w p_w(f_w)_*\mu .
+\end{equation}
+This is an identity of measures, not a disjoint decomposition of
+the support. Mark each $w$ by a label $k(w)$ so that
+$k(v)=k(w)$ implies $\pi f_v=\pi f_w$. The label may retain more
+information than the induced map. Write
+\[
+   q_w=\sum_{v:k(v)=k(w)}p_v .
+\]
+For any Borel $T\subseteq V^\perp$,
+\begin{equation}\label{key}
+           q_w\,\mu(f_w^{-1}\pi^{-1}T)\le\widehat\mu(T).
+\end{equation}
+Indeed, the left side is the contribution of the entire class of
+$w$ in \eqref{mix}. This is why the labels will be kept even
+when the projected event is much finer than the contraction scale.
+
+Retain a collection $\mathcal G$ of prefixes with
+$q_w\ge e^{-L}$ and $r_w\le R$ on $\mathcal G$, and put
+$\nu=\sum_{w\in\mathcal G}p_w(f_w)_*\mu$.
+Suppose $x\in B(z,R)$ and write $C_X=2+\diam X$. Then
+\begin{equation}\label{estimate}
+ \nu\big(B(z,R)\cap\pi^{-1}T\big)
+    \ \le\ \mu(B(x,C_XR))\,e^L\,\widehat\mu(T).
+\end{equation}
+To see this, keep only the terms with $f_w(X)$ meeting $B(z,R)$.
+Each such $f_w(X)$ lies in $B(x,C_XR)$, since its diameter is at
+most $R\diam X$. The sum of the corresponding $p_w$ is thus at most
+$\mu(B(x,C_XR))$ by \eqref{mix}, even if the images overlap.
+For each term \eqref{key} bounds the probability of the pullback
+by $e^L\widehat\mu(T)$. The two estimates multiply.
+
+\subsection*{Choice of blocks}
+
+Fix $V$ and take
+\[
+       0<\beta<\theta<D_p-h_V/\chi,\qquad
+       \theta+h_V/\chi<a<D_p .
+\]
+If the left side of \eqref{sl} is nonpositive the lower bound
+needs no argument. Otherwise, choose an integer $m$ so large that
+\begin{equation}\label{choice}
+    \alpha=m\chi-1>0,\qquad H_V(m)+1<(a-\theta)\alpha .
+\end{equation}
+This follows on division by $m$ and passage to the limit. The
+number $m$ is now fixed.
+
+Take $n$ independent blocks of length $m$ and write their
+concatenation as $w=u_1\cdots u_n$. Label it by
+\[
+                     k(w)=(g_{u_1},\ldots,g_{u_n}).
+\]
+Equal labels give equal projected actions. Under the original word
+law, both
+\[
+       -\log q_w=\sum_{j=1}^n -\log\pr(g_{W_m}=g_{u_j}),
+       \qquad \ell_w=\sum_{j=1}^n\ell_{u_j}
+\]
+are sums of bounded iid variables, with means $n H_V(m)$ and
+$nm\chi$, respectively. The first identity uses the probability of
+the \emph{tuple}, not a count of possible labels. By Chebyshev's
+inequality, after deleting total weight $O_m(1/n)$, all remaining
+words satisfy
+\[
+            -\log q_w\le n(H_V(m)+1),\qquad
+            \ell_w\ge n\alpha .
+\]
+Importantly, $q_w$ is still calculated under the original law.
+
+\begin{proof}[Proof of Theorem~\ref{slices}]
+Take $n=i^2$ and use the thinned measures above for $\nu_i$.
+Their mass losses are summable. For $R_i=e^{-\alpha i^2}$, the
+local dimension input gives
+\[
+          \mu(B(x,C_XR_i))\le R_i^a
+\]
+at almost every $x$ for all sufficiently large $i$. A fixed factor
+$C_X$ is harmless since $a<D_p$: use an exponent strictly between
+them and then absorb the constant.
+By \eqref{estimate} and \eqref{choice},
+\[
+ \nu_i(B(z,R_i)\cap\pi^{-1}T)
+ \le R_i^a e^{i^2(H_V(m)+1)}\,\widehat\mu(T)
+ \le R_i^\theta\,\widehat\mu(T)
+\]
+whenever $x\in B(z,R_i)$. Apply Lemma~\ref{core} and then take a
+countable sequence of $\beta$ increasing to $D_p-h_V/\chi$.
+Since $\pi^{-1}\{\pi x\}=x+V$, this gives the lower bound.
+The upper bound follows from inclusion in an isometric copy of $V$.
+\end{proof}
+
+\section{Two rates on a quotient}\label{tworates}
+We now assume $D<\min(d,\sigma)$ and no exact overlaps. Thus $d>0$,
+and by the short argument after Theorem~\ref{slices} we already have
+$D\ge1$. To prove Theorem~\ref{setthm} we must find a direction
+that can be held fixed as we approach dimension $D$.
+A system $P$ will consist of finitely many similarities with positive
+probabilities, possibly repeated as maps. Write
+$\chi_P=\E\ell_w$ for the expected length of one symbol, where
+$\ell_w=-\log r_w$. For an invariant $V$ there is a quotient map
+$f_{w,V}$ satisfying $\pi_V f_w=f_{w,V}\pi_V$. The label is the
+\emph{whole} map: labels of $u,v$ agree exactly when
+$f_u(z)-f_v(z)\in V$ for every $z\in E$.
+With $w$ a concatenation of $n$ independent symbols, put
+\[
+  h_P(V)=\lim_n n^{-1} H(f_{w,V}),\qquad
+  p_P(V)=\dim V + h_P(V)/\chi_P.
+\]
+Here $H$ is Shannon entropy. The limit follows from subadditivity.
+In contrast, write $[z]$ for the coordinatewise floor in a fixed
+orthonormal basis of $E$, and put
+\[
+ C_w=r_w^{-1} f_w(0),\qquad
+ R_n(P,V)=H([\pi_V C_w]\mid r_w),\qquad
+ q_P(V)=\dim V+\lim_n\frac{R_n(P,V)}{n\chi_P}.
+\]
+Set $d_P=q_P(0)$, also for reducible systems. We use the following facts.
+\begin{enumerate}
+\item For affinely irreducible $P$, its Bernoulli measure is exact
+dimensional with dimension $d_P=q_P(0)=\min_V p_P(V)$. Every set of
+positive measure has dimension at least $d_P$. These are the
+finite-word formula and its measure interpretation in Theorem~\ref{main} and its proof.
+The limits defining $q$ exist; the same grid can be used for all
+$V$, since changing between orthonormal coordinate grids on a subspace
+and the ambient grid costs only $O_d(1)$ in entropy.
+\item For invariant $V$, affine irreducibility passes to the quotient
+by inverse image. Invariant directions there correspond to invariant
+$W\supseteq V$, and the quotient map for $W$ is the same under either
+description, up to the natural isometry. Thus
+\begin{equation}\label{exact}
+        q_P(V)=\min_{W\supseteq V}p_P(W).
+\end{equation}
+In particular $q_P(V)\ge d_P$, and if $q_P(V)<q_P(W)$ for every
+strictly larger invariant $W$, then $q_P(V)=p_P(V)$. If $p_P(0)>d_P$
+some nonzero invariant $V$ satisfies $q_P(V)=d_P$.
+\item The prices satisfy
+\begin{equation}\label{sum}
+   q_P(V+W)+d_P\ \le\ q_P(V)+q_P(W).
+\end{equation}
+Indeed the two projected readings jointly determine the reading
+modulo $V\cap W$ up to bounded ambiguity, and either reading
+determines the one modulo $V+W$ up to bounded ambiguity. For the
+joint assertion invert the pair of projections on $(V\cap W)^\perp$
+on its image. The error may depend on $V,W$ but not $n$. Entropy
+submodularity conditional on $r_w$ gives the claim on taking limits,
+using the dimension identity for $V+W,V\cap W$ and $q_P(V\cap W)\ge d_P$.
+\end{enumerate}
+We need no choice of minimizer continuous in $V$.
+
+\section{Changing alphabets without changing the directions}\label{plans}
+
+Fix an integer $R\ge 1$ so large that $\|b_a\|\le (1-r_a)R$
+for every letter. Then $\|f_w(0)\|\le (1-r_w)R$ for every word.
+All systems below use words in the original alphabet $\A$; their
+infinite compositions land in $X$.
+
+A \emph{block} $P$ is a random nonempty word $w=w(i)$ specified
+by a symbol $i$ of a finite probability space, with an auxiliary
+message $m(i)$. The message determines the number of letters of
+$w$, and the pair $(m(i),w(i))$ determines $i$. The law is positive
+on its alphabet. Write
+\[
+    c_P=H(i\mid m(i)),\qquad \chi_P=\E\ell_{w(i)}.
+\]
+Independent concatenation $PQ$, with both messages retained, adds
+these quantities. The absence of exact overlaps implies
+\begin{equation}\label{credit}
+                   h_P(0)\ \ge\ c_P.
+\end{equation}
+In fact the concatenated map determines the original word. Given all
+$n$ messages, one can parse it and recover all $n$ symbols. This
+argument works even when different symbols encode the same word.
+
+Call a block a \emph{plan} if
+\[
+   c_P>D\chi_P,\qquad
+   \text{its word list contains some $u$ and every $ua$, $a\in\A$.}
+\]
+The second requirement recovers precisely the original invariant
+directions and preserves affine irreducibility. Indeed, inclusion
+under $f_u$ of an affine subspace in itself is equality by dimension;
+one may cancel $f_u$ on the left in $f_{ua}$. The same cancellation
+works for invariant linear directions. This requirement is achieved
+by appending a single independent optional letter (empty or any
+$a$, all with positive probabilities), specified by its message.
+Its entropy credit is zero and its expected length is bounded.
+
+Every plan satisfies $d_P\le D$, by support on $X$. Now
+\eqref{credit} gives $p_P(0)>D$, so some invariant $V$ of dimension
+at least one has $q_P(V)=d_P$. We will need this for every plan,
+not just for the initial similarity weights.
+
+\subsection*{Concatenating projected readings}
+For any finite random word $u$ write
+$R(u,V)=H([\pi_V C_u]\mid r_u)$. If $u,v$ are independent, then
+for a constant $C$ depending only on $d,R$ we have
+\begin{equation}\label{plus}
+          R(uv,V)\ge R(u,V)+R(v,V)-C
+\end{equation}
+for \emph{all} invariant $V$ and all alphabet sizes and word lengths.
+To see this, condition on both ratios rather than just their product.
+The identity
+\[
+   \pi_V C_{uv}=r_v^{-1}\pi_V C_u+U_u\pi_V C_v
+\]
+shows that the joint word's reading determines $[\pi_V C_u]$
+up to $O_{d,R}(1)$ possibilities: multiply by $r_v$ and use
+$\|f_v(0)\|\le R$. Given $u$ itself it determines $[\pi_V C_v]$
+up to $O_d(1)$ possibilities by turning back. Apply the chain rule,
+first recovering the reading of $u$, then further conditioning on
+$u$ for the second term. This proves \eqref{plus}, including the
+case of an optional last letter.
+
+For positive $a,b$ form $M_j$ from
+\[
+  j!\lfloor aj\rfloor\text{ independent copies of }P,\qquad
+  j!\lfloor bj\rfloor\text{ of }Q,
+\]
+in this order, followed by the optional letter. Divide lengths
+and credits by $N_j=j!\,j$. They tend to $a\chi_P+b\chi_Q$ and
+$a c_P+b c_Q$. Hence $M_j$ is a plan eventually if
+\begin{equation}\label{gain}
+       a(c_P-D\chi_P)+b(c_Q-D\chi_Q)>0.
+\end{equation}
+
+\begin{lem}[Moving directions]\label{moving}
+Suppose \eqref{gain} holds and $V_j$ are invariant with
+$\pi_{V_j}\to\pi_V$. Then $V$ is invariant and
+\[
+   \liminf_j q_{M_j}(V_j)\ \ge\
+   \frac{a\chi_P q_P(V)+b\chi_Q q_Q(V)}{a\chi_P+b\chi_Q}.
+\]
+The same assertion holds along subsequences. At $V=V_j=0$ this
+uses only the reading rates of $P,Q$; the blocks themselves need
+not be affinely irreducible.
+\end{lem}
+\begin{proof}
+Invariance is closed, and dimensions agree eventually since
+orthogonal projections at operator distance less than one have
+the same rank. Fix $m\ge1$. For the finitely many words in $P^m$
+the projected normalized centers move by less than one eventually.
+Thus $R_m(P,V_j)\ge R_m(P,V)-C'$ with $C'$ depending only on $d$,
+and likewise for $Q$. For $j\ge m$ both run lengths are divisible
+by $m$. Split each run into $m$-blocks and apply \eqref{plus}.
+Concatenating further independent copies gives
+\[
+ \chi_{M_j}(q_{M_j}(V_j)-\dim V_j)\ \ge\
+ \sum_{(B,t)=(P,a),(Q,b)}
+     \frac{j!\lfloor tj\rfloor}{m}\big(R_m(B,V)-C-C'\big)-3C .
+\]
+Indeed the single-block reading of $M_j$ minus $C$ is a lower bound
+on its asymptotic reading per copy. Divide by $N_j$, take the lower
+limit in $j$, then let $m\to\infty$. No uniform convergence of rates
+over a Grassmannian is used.
+\end{proof}
+
+\subsection*{Approximating the top dimension}
+A \emph{pack} of length $L>0$ is a finite family of original words
+of common ratio $r=e^{-L}$ whose normalized centers have mutual
+distances greater than $g=2R+d+2$. The number of original letters
+need not be constant. A nonempty pack with $M$ words, sampled
+uniformly, has reading dimension $(\log M)/L$: after $n$ choices
+the normalized center cell distinguishes the whole string. Indeed
+different first choices applied to points of norm at most $R$
+give images more than $(d+1)r$ apart. Apply this at the first
+difference and scale back. The same separation and the uniform
+product law give a set of dimension $(\log M)/L$ inside $X$ by
+the elementary mass bound on cylinders. Consequently
+\begin{equation}\label{caps}
+              M\le e^{DL},\qquad M_V\le e^{kL}
+\end{equation}
+where $M_V$ counts any one exact quotient label for an invariant
+$V$ of dimension $k$. For the second inequality use that subpack:
+all its infinite tails project to the unique fixed point of its
+one quotient map. These arguments do not require irreducibility
+of a pack.
+
+For every $\eps>0$ there is a pack of words of the same letter count
+with $(\log M)/L>D-\eps$. At word length $n$ group by letter
+counts and by the residues of the $d$ coordinates of $[C_w]$
+modulo $g+1$. There are only polynomially many classes; the
+ratio is constant within a class. Choose one representative per
+distinct cell in each class. These form packs. Every cylinder is
+covered by a ball about the representative translation with radius
+$(R+d)r_w$. If all the pack sizes were at most $e^{(D-\eps)L}$,
+the sum of diameters to the power $D-\eps/2$ would tend to zero:
+the polynomial factor is beaten by $\max_w r_w^{\eps/2}$
+over words of length $n$. This is impossible. It suffices here to
+consider $0<\eps<D$; if $D=0$ a singleton suffices.
+
+Use such a pack $P$ with a constant message, so
+$c_P/\chi_P=d_P>D-\eps$. Let $Q$ be the original letters with
+probabilities $r_a^\sigma$, also with a constant message. Then
+$c_Q=\sigma\chi_Q$. Fix a small $\theta>0$, and set $a\chi_P=1$,
+$b\chi_Q=\theta$. Taking $\eps<\theta(\sigma-D)$ ensures
+\eqref{gain}. Lemma~\ref{moving} at zero gives limiting lower bound
+$(D-\eps)/(1+\theta)$ for the dimensions of these plans. Thus
+\begin{equation}\label{near}
+                   \sup_{P\text{ a plan}} d_P=D.
+\end{equation}
+
+\section{Selecting one subspace}\label{rank}
+
+All prices in this section are for plans. Say that $k$ is
+\emph{uniform} if
+\[
+ \forall t>0\quad \exists\eta>0\quad \forall P\text{ with }d_P>D-\eta\quad
+ \exists V:\quad \dim V\ge k,\qquad q_P(V)\le d_P+t .
+\]
+Here and below subspaces in a price comparison are invariant. One
+is uniform by the strict entropy credit and \eqref{exact}. Take the
+\emph{largest} uniform $k$. As $q_P(V)\ge\dim V$, we have
+$1\le k\le D<d$. Since $k+1$ is not uniform, there is a $c>0$
+and there are plans $P$ with $d_P$ arbitrarily close to $D$ satisfying
+\begin{equation}\label{scarce}
+              q_P(V)\le d_P+c\quad\Longrightarrow\quad
+              \dim V\le k.
+\end{equation}
+For any such $P$ at most one subspace of dimension at least $k$
+has price at most $d_P+c/2$. Two such subspaces would, by
+\eqref{sum}, have sum of dimension at most $k$.
+
+\begin{lem}[Common direction]\label{pair}
+There is a $\rho>0$ such that whenever $d_P,d_Q>D-\rho$ there
+exists $W$ with
+\[
+   \dim W\ge k,\qquad
+   q_P(W)\le d_P+c/2,\qquad q_Q(W)\le d_Q+c/2.
+\]
+\end{lem}
+\begin{proof}
+Choose $\eta$ by uniformity for $t=c/8$ and take
+$\rho=\min(\eta,c/8)$. Mix $P,Q$ using $a\chi_P=b\chi_Q=1$.
+By Lemma~\ref{moving} at zero, the mixtures eventually have
+dimension greater than $D-\eta$. Choose witnesses $V_j$ to
+uniformity for them. Pass to a subsequence on which the
+projections converge; their limit is a projection with invariant
+kernel $W$ of dimension at least $k$. Lemma~\ref{moving} now gives
+\[
+       q_P(W)+q_Q(W)\le 2(D+c/8).
+\]
+The sum of the two nonnegative excesses over $d_P,d_Q$ is
+at most $c/2$, proving the result.
+\end{proof}
+
+\begin{prop}[Fixed subspace with small exact entropy]\label{locked}
+There exists one invariant $V$ of dimension $k$ such that for
+every $\eps>0$ some plan $P$ satisfies
+\begin{equation}\label{target}
+  d_P>D-\eps,\qquad k+h_P(V)/\chi_P\le D+\eps .
+\end{equation}
+\end{prop}
+\begin{proof}
+Fix a reference plan $P_*$ satisfying \eqref{scarce} with
+$d_{P_*}>D-\rho$. Apply Lemma~\ref{pair} to $P_*,P_*$ to obtain its
+unique witness $V$. For a given $\eps$, choose another plan $P$
+satisfying \eqref{scarce} with $d_P$ close enough to $D$ to apply
+both Lemma~\ref{pair} and uniformity at $\min(\eps,c/2)$, and
+with $d_P>D-\eps$. The witness shared with $P_*$ must be $V$.
+Uniqueness now at $P$ shows its uniformity witness must also
+be $V$. Hence $q_P(V)\le d_P+\eps$. Any strictly larger subspace
+would violate \eqref{scarce} if its price were no larger than
+$q_P(V)$. Thus $q_P(V)=p_P(V)$ by \eqref{exact}.
+\end{proof}
+
+The distinction between largest uniform rank and largest rank for
+a particular law matters. The argument uses just a join inequality,
+common approximate minimizers for pairs and a finite bound on rank.
+
+\section{Many words with many exact companions}
+
+For a pack and a word $w$ in it call the words of the pack with
+the same quotient map as $w$ its \emph{class}. The following
+simultaneous conclusion does not follow just by taking the most
+probable quotient label.
+
+\begin{prop}\label{rich}
+For the fixed $V$ of Proposition~\ref{locked}, and every $\eps>0$,
+there is a pack of length $L\ge 1$ with at least $e^{(D-\eps)L}$
+words in total and at least $e^{(k-\eps)L}$ words in each nonempty
+class.
+\end{prop}
+\begin{proof}
+Take a plan $P$ from \eqref{target} with error $\eps/8$. Consider a
+random string of $n$ of its symbols and flatten it to an original
+word $w$. Record
+\begin{itemize}
+\item $Q=[C_w]$, the full cell;
+\item $K$, the vector of counts of the \emph{plan} symbols
+and the color of $Q$ modulo $g+1$;
+\item $B=f_{w,V}$, the exact quotient map.
+\end{itemize}
+Within a fixed key $K$ the length $L=\ell_w$ is fixed. Any
+selection of one representative per distinct $Q$ there is a pack.
+We have $\E L=n\chi_P$, $H(K)=O_P(\log(n+1))$,
+$H(B)=n h_P(V)+o(n)$ and $H(Q\mid L)=n\chi_P d_P+o(n)$.
+By \eqref{target}, for all sufficiently large $n$,
+\begin{equation}\label{enough}
+       2H(Q\mid L)>(D+k-\eps)\E L+2H(K)+2\log 2+H(B).
+\end{equation}
+We may also ensure $L\ge1$ for every string.
+
+For each $K$ choose a largest family of representatives with
+distinct $Q$ in which every represented $B$ occurs at least
+$e^{(k-\eps)L}$ times. Allow the empty family. Flag a string
+by $J=1$ if its cell $Q$ is used in this family, even if the
+string itself was not chosen and has a different label.
+For any fixed $B$ fewer than $e^{(k-\eps)L}$ unflagged cells
+are possible: otherwise add that many distinct-cell representatives
+of this one label, contradicting maximality.
+
+Suppose no chosen family reaches $e^{(D-\eps)L}$. The following
+bounds on logarithmic support sizes now hold in each conditional
+cell:
+\[
+\begin{array}{c|cc}
+ & Q\text{ given }K,J & Q\text{ given }K,J,B\\ \hline
+ J=1 &(D-\eps)L & kL\\
+ J=0 &DL & (k-\eps)L .
+\end{array}
+\]
+For the off-diagonal estimates use \eqref{caps}, applied to
+arbitrary distinct-cell representatives, not necessarily the
+chosen ones. Averaging shows
+\[
+ H(Q\mid K,J)+H(Q\mid K,J,B)\le (D+k-\eps)\E L.
+\]
+The left side is at least $2H(Q\mid L)-2H(K)-2\log 2-H(B)$.
+This contradicts \eqref{enough}. The successful family, read as
+original words, gives the required pack.
+\end{proof}
+
+\section{A compact set and all its slices}\label{compact}
+
+Choose a pack for each error $1/(i+1)$, $i\ge0$, and denote the
+corresponding length by $L(i)$. At stage $n\ge0$ take the largest
+$i\le n$ with $(i+1)L(i)\le n$, using $i=0$ if none exists.
+Write $L_n,\eps_n$ for the selected length and error, and put
+\[
+ T_n=\sum_{j<n} L_j,\qquad E_n=\sum_{j<n}\eps_j L_j,\qquad
+ \rho_n=\exp(-T_n).
+\]
+Every fixed $i$ is eventually eligible. Hence $\eps_n\to0$,
+$T_n\ge n$, $E_n=o(T_n)$ and $L_n=o(T_n)$, the last because
+$L_n\le n\eps_n$ eventually.
+
+Take $F$ to be the image of the product of these finite packs under
+infinite composition. The coding is continuous, with a tail of
+norm at most $R$ at every stage, so $F$ is compact. It is contained
+in $X$ by starting the finite compositions at any point of $X$.
+Two coded points at distance at most $\rho_n$ must agree on their
+first $n$ symbols by separation at the first difference.
+
+Give the stages independent uniform laws. Any set of diameter
+at most $\rho_n$ has mass at most $\exp(-DT_n+E_n)$.
+For $0<b<D$, eventually this is at most $\rho_{n+1}^b$,
+because $L_n=o(T_n)$. Interpolating between $\rho_n$ and
+$\rho_{n+1}$ gives the small-set mass bound $r^b$ at all
+sufficiently small diameters $r$. Thus $\dd F=D$.
+
+Now fix any $x\in F$. At each stage independently restrict the
+choices to the exact class of the symbol coding $x$. The
+resulting compact subset lies in $F\cap(x+V)$: the quotient maps
+agree at every stage and their compositions agree on every
+projected tail input. The same mass argument applies with $k$
+instead of $D$, proving \eqref{all}. Thus $F\subseteq G_V$
+and \eqref{full} follows.
+
+For the footprint $\pi_V F$, a projected ball of radius $r$
+lifts inside the bounded coding region to a set covered by
+$O_{R,d}(r^{-k})$ sets of diameter at most $(k+2)r$, by gridding
+the $V$ coordinate. The preceding mass bound applied with
+$k<b<D$ yields $\dd\pi_V F\ge D-k$; if $D=k$ this is automatic.
+On the other hand, the number of exact classes at stage $j$ is at
+most $\exp((D-k+\eps_j)L_j)$ by \eqref{caps} and
+Proposition~\ref{rich}. Consequently the projected prefixes give
+a cover of $\pi_V F$ by at most
+$\exp((D-k)T_n+E_n)$ sets of diameter at most $2R\rho_n$.
+This also gives the matching upper bound. To pass to the possibly
+larger footprint of \emph{all} good points we include a general
+covering argument.
+
+\begin{lem}\label{slicing}
+Let $X$ be compact in a metric space, $f$ nonexpanding into
+another metric space, and $Y$ any set of parameters. For
+$a,b>0$, if $\dd X<a+b$ and
+$\dd(X\cap f^{-1}(y))>b$ for all $y\in Y$, then $\dd Y\le a$.
+\end{lem}
+\begin{proof}
+Say that a set is cheap at radius $\delta$ and exponent $b$ if
+it has a finite closed-ball cover with positive radii $r_i\le\delta$
+and $\sum r_i^b<1$. A set cheap at every positive radius has
+dimension at most $b$, by the bound $2^b$ on its Hausdorff
+$b$-measure. By a countable union over $\delta=1/m$, $m\ge1$,
+we may suppose no indicated fiber is cheap at one fixed $\delta$.
+
+Cover $X$ by finitely many closed balls of radii $r_i\le\delta$
+as small as desired with $\sum r_i^{a+b}<4^{-a}$, possible by
+compactness and the dimension hypothesis, first taking an open
+ball cover. Project centers by $f$, retain the radii and call
+the resulting closed balls $B_i$. At every $y\in Y$,
+$\sum_{i:y\in B_i}r_i^b\ge1$, since those source balls cover
+the fiber. Set $c_i=(4r_i)^a$ and $w_i=r_i^b$. Thus
+$\sum_i w_i c_i<1$.
+
+Here is the rounding argument. More generally assume the coverage
+is at least $T$ and the weighted cost less than $T$. From the
+positive-weight balls choose a disjoint subfamily whose fourfold
+enlargements cover their union, for instance by decreasing radii.
+If the sum of $c_i$ over this subfamily is less than one, we
+are done. Otherwise subtract the smallest selected weight from
+every selected weight and from $T$. Coverage drops by at most
+that amount by disjointness, and cost drops by at least that
+amount. At least one ball disappears, and the new $T$ is positive
+by the strict cost inequality. Finite induction gives the desired
+enlarged cover (the empty parameter set is immediate). Thus the
+parameter set is cheap at arbitrarily small radii for exponent $a$.
+\end{proof}
+
+Apply Lemma~\ref{slicing} with $f=\pi_V$, $Y=\pi_V G_V$,
+$a>D-k$ and $b<k$ sufficiently close to $k$. This proves
+\eqref{par} and finishes the proof of Theorem~\ref{setthm}.
+
+
+\section{Formal verification and provenance}\label{audit}
+
+The three main statements have Lean~4 proofs from the indicated
+hypotheses. Each link below points to a separate statement file
+which imports a completed proof and expresses the conclusion using
+ordinary Lean and Mathlib objects:
+\begin{itemize}
+\item \entry{similarity-dimension}{Theorem~\ref{main}: measure dimension}.
+The entropy is a sum over words with the combined probability of
+each exact quotient map inside the logarithm. The minimum is an
+\texttt{IsLeast} statement. The conclusions include the local limit
+and the two Hausdorff assertions.
+\item \entry{similarity-slices}{Theorem~\ref{slices}: almost sure slices}.
+The file also gives the unstrengthened trichotomy and the existence
+and uniqueness of the similarity exponent.
+\item \entry{fixed-slices}{Theorem~\ref{setthm}: full-dimensional
+set of points on full slices}. The quantifier for $V$ precedes the choice of
+the compact subset; the assertion for every point of $F$ is
+about slices of $F$ itself.
+\end{itemize}
+
+The source is in \href{\base/tree/\snap}{\texttt{AxelHu/entropy-and-tensors}}.
+For a stable copy use commit
+\begin{center}\texttt{\snap}\end{center}
+The online
+\href{\base/blob/\snap/papers/similarity-guide.md}{proof guide}
+links the statements and their proofs. In particular the three
+entry files above are not hypotheses in the proofs. For the
+combined check, use the pinned Lean and Mathlib versions
+(4.29.0) and run from the root of that snapshot:
+\begin{verbatim}
+lake exe cache get
+lake build FixedSlices
+for p in similarity-dimension similarity-slices fixed-slices
+do
+  lake env lean -t0 -DwarningAsError=true \
+    "papers/$p/Statement.lean" || exit 1
+done
+lake env lean -t0 -DwarningAsError=true papers/fixed-slices/Audit.lean
+lake env leanchecker --fresh -v FixedSlices
+\end{verbatim}
+The \href{\base/blob/\snap/papers/fixed-slices/Audit.lean}{audit}
+covers the 537 local modules in the import closure. It rejects local
+axioms and unsafe declarations, and checks transitive axiom use against
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Kernel checking concerns the formal statements; it does not verify
+that an informal interpretation agrees with them or replace review
+of the exposition.
+
+\paragraph{Source of this article.}
+This is a unified account of material previously posted as research
+notes in the same repository. It develops the finite-word proof of the
+\href{\base/tree/\snap/papers/similarity-dimension}{measure formula}
+and combines it with the proofs of the
+\href{\base/tree/\snap/papers/similarity-slices}{almost sure} and
+\href{\base/tree/\snap/papers/fixed-slices}{compact-set} slicing
+results. An \href{\base/tree/\snap/papers/similarity-overlap}{earlier
+analytic argument} is not required here. A
+\href{\base/tree/\snap/papers/critical-slices}{separate follow-up}
+characterizes a choice of $V$ by a property of projections after
+discarding countably many sets of smaller dimension. This additional
+characterization is not used in this article.
+
+Dot, an AI assistant, did substantial mathematical and expository work
+on this project, including the search for proofs, preparation and
+testing of the formalization, and drafting and revising this article.
+This work is not an institutional publication of OpenAI.
+
+\begin{samepage}
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{FH} D.-J. Feng and H. Hu,
+Dimension theory of iterated function systems,
+\arX{1002.2036}.
+\bibitem{H1} M. Hochman,
+On self-similar sets with overlaps and inverse theorems for entropy,
+\arX{1212.1873}.
+\bibitem{H} M. Hochman,
+On self-similar sets with overlaps and inverse theorems for entropy
+in $\R^d$, \arX{1503.09043}, v2.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\bibitem{R} A. Rapaport,
+The exact overlaps conjecture for diagonal self-affine sets,
+\arX{2612.02048}.
+\end{thebibliography}
+\end{samepage}
+\end{document}

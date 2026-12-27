@@ -2,7 +2,7 @@
 
 **Revision of 26 December 2026 · 210 pages**
 
-[PDF](paper.pdf) · [TeX](paper.tex) · [All 89 results](#results) · [Verification](#verification) · [Published edition](https://hexagonmath.org/2612.06322v1)
+[PDF](paper.pdf) · [TeX](paper.tex) · [All 89 results](#results) · [Verification](#verification) · [Published revision](https://hexagonmath.org/2612.06322v2)
 
 This repository revision retains the numbering of the 85 results in the 200-page [published edition](../README.md) and adds A.3–A.6. The two editions have different pagination. The front page lists both the statement and proof pages for the fifteen principal results. The [separate note on optimal quotient directions](../quotients/README.md) follows up on Theorem 1.3.1.
 

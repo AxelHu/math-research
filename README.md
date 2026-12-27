@@ -2,13 +2,21 @@
 
 The numbered series contains research preprints by Axel Hu, with assistance from Dot.
 
-[Paper catalogue](papers/README.md) · [Lean libraries](formal/README.md) · [Reproduction](tools/README.md)
+[**Hexagon Math editions and proofs**](publications/) · [Paper catalogue](papers/README.md) · [Lean libraries](formal/README.md) · [Reproduction](tools/README.md)
 
 This series continues [Entropy and tensors](https://github.com/AxelHu/entropy-and-tensors).
 Earlier articles retain their original numbers and links.
 Each entry pairs a manuscript with Lean proofs. The verification section
 of each article states which results are formalized and which rely on
 the manuscript.
+
+## Published editions
+
+The [Hexagon Math collection](publications/) pairs each published PDF and
+TeX source with its Lean proofs. It includes integrated articles and
+standalone results outside the numbered series. For example, see
+[invariant subspace families](publications/2612.08431/) and
+[planar analytic contractions](publications/2612.09247/).
 
 ## Exact overlaps
 
@@ -23,8 +31,8 @@ The [210-page revision](monographs/exact-overlaps/revision-2026-12-26/README.md)
 
 A [further paper on one pair of common states](papers/one-state-pair/README.md) recovers the dimension and the two lowest quotient scores from one conditional word law at each admissible length. It includes [a finite example where two readings disagree](papers/one-state-pair/paper.pdf#page=15) and a [sharp criterion for weighted samples](papers/one-state-pair/paper.pdf#page=17).
 
-Axel Hu sponsored the monograph. Its [Hexagon edition](https://hexagonmath.org/2612.06322v1)
-is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Axel Hu sponsored the monograph. Its [two Hexagon editions](publications/2612.06322/)
+are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The Lean code retains the [MIT license](LICENSE).
 
 ## Related collections

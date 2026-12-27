@@ -1,0 +1,1353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=6mm]{geometry}
+\usepackage{xcolor,booktabs,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{sea}{HTML}{006867}
+\definecolor{slate}{HTML}{526778}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Axel Hu (sponsor)},pdftitle={The Star Steiner Ratio in Every Dimension and the Planar Extremizers}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}The star Steiner ratio}
+\fancyhead[R]{\footnotesize\sffamily\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!35}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\textcolor{sea}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}[\,]
+\titlespacing*{\section}{0pt}{3ex plus .8ex minus .6ex}{1.35ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .5ex minus .35ex}{1ex}
+\titlespacing*{\paragraph}{0pt}{1.8ex plus .4ex minus .2ex}{.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\setlength{\emergencystretch}{2em}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\researchdisclosure}{The work on the three source preprints, including research, writing and formal proofs, was assisted by Dot. OpenAI Codex integrated and checked the manuscript. The final section describes the scope of the Lean proofs.}
+\newcommand{\paperopening}{%
+  \title{\vspace{-9mm}\color{ink}\bfseries The Star Steiner Ratio in Every Dimension\\[2pt]and the Planar Extremizers}
+  \author{\normalsize Sponsored by Axel Hu\thanks{\researchdisclosure}}
+  \date{\small December 2026}
+  \maketitle\vspace{-5mm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\usepackage{tikz}
+\newcommand{\lean}[1]{\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/formal/PlanarStar/#1.lean}{\texttt{#1}}}
+\newcommand{\polygonlean}[1]{\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/formal/PolygonStar/#1.lean}{\texttt{#1}}}
+\begin{document}
+\paperopening
+\begin{abstract}
+How much more does a shortest Euclidean star cost if its center
+must be one of the given sites? In dimension $d\ge2$ the sharp
+factor is the mean chord length of the unit sphere. For $n$
+equal masses in the plane we obtain the exact factor
+$(2/n)\cot(\pi/(2n))$. For $n\ge3$ only a regular polygon
+attains it. This resolves two conjectures of Dumitrescu, T\'oth
+and Xu. We give quantitative bounds for arbitrary positive masses.
+For fixed dimension the deficit from the limiting factor has
+order $n^{-1-1/(d-1)}$. The higher-dimensional proof uses a
+choice of center weighted by inverse radius. In the plane we use
+a displacement inequality, a bound for signed chord energies and
+the mass at a chosen direction.
+\end{abstract}
+
+\section{Two choices of center}
+
+Let $x_1,\ldots,x_n$ be points in $\R^d$ with positive masses
+$w_1,\ldots,w_n$. Write
+\[
+ V(y)=\sum_j w_j|x_j-y|,\qquad
+ F=\min_{y\in\R^d}V(y),\qquad S=\min_i V(x_i).
+\]
+With all masses one, $S$ is the length of a minimum star and $F$
+that of a minimum Steiner star. For $n\ge2$ let $\rho_d(n)$ be the
+supremum of $S/F$ over sets of $n$ distinct points with unit masses.
+Let $\rho_d=\sup_{n\ge2}\rho_d(n)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\hubheight/\titletext/\formula in {
+ 0/0/{Free center}/{F=6},
+ 7.1/1.43/{Center at a site}/{S=4+2\sqrt 3}} {
+ \begin{scope}[shift={(\x,0)}]
+ \coordinate (hub) at (0,\hubheight);
+ \draw[slate!55,densely dotted] (0,0) circle[radius=1.43cm];
+ \foreach \theta in {30,90,...,330} {
+  \draw[ink,very thick] (hub) -- (\theta:1.43);
+  \fill[ink] (\theta:1.43) circle (2pt);
+ }
+ \filldraw[draw=white,line width=.65pt,fill=sea] (hub) circle (3.75pt);
+ \node[font=\sffamily\small,text=slate] at (0,1.92) {\titletext};
+ \node[text=ink] at (0,-1.94) {$\formula$};
+ \end{scope}
+}
+\node[text=sea] at (3.55,0) {$\displaystyle \frac{S}{F}=\frac{2+\sqrt3}{3}$};
+\end{tikzpicture}
+\caption{Six sites of unit mass on the unit circle. At a vertex
+the five nonzero lengths are $1,1,\sqrt3,\sqrt3,2$.
+Theorem~\ref{polygon} says this is the largest possible ratio for
+six equal masses in the plane.}
+\label{hex}
+\end{figure}
+\begin{thm}[Equal masses in the plane]\label{polygon}
+For $n\ge2$ equal masses, allowing repetitions, and any $y\in\R^2$,
+\begin{equation}\label{mainbound}
+ S\le C_n V(y),\qquad C_n=\frac2n\cot\frac{\pi}{2n}=\rho_2(n).
+\end{equation}
+For $n\ge3$ and $V(y)>0$, equality holds exactly when the
+sites are the vertices of a regular $n$-gon centered at $y$.
+\end{thm}
+
+For two sites this follows from the triangle inequality.
+On a regular $n$-gon of circumradius one with equal weights, $n\ge2$,
+the center minimizes $V$ by convexity and rotation averaging. Summing
+the chords from any vertex by a geometric progression gives
+\begin{equation}\label{ngon}
+ \frac{S}{V(0)}=\frac2n\sum_{j=1}^{n-1}\sin\frac{j\pi}{n}
+ =\frac2n\cot\frac{\pi}{2n}
+ =\frac4\pi-\frac{\pi}{3n^2}+O(n^{-4}).
+\end{equation}
+In particular $\rho_2\ge4/\pi$. Figure~\ref{hex} illustrates
+the distinction between the two stars.
+
+For $d\ge2$, let $U$ be uniform on the sphere $S^{d-1}$ and
+let $u$ be a fixed unit vector. Write
+\[
+ c_d=\E|u-U|
+ =\frac{2^{d-1}\Gamma(d/2)^2}{\sqrt{\pi}\,\Gamma(d-1/2)}.
+\]
+The formula follows by integrating $2\sqrt x$ against the beta law
+of $x=(1-\langle u,U\rangle)/2$, with both parameters $(d-1)/2$.
+
+\begin{thm}[All dimensions]\label{main}
+For $d\ge2$,
+\[
+ \rho_d=c_d,\qquad
+ c_d-\rho_d(n)=\Theta_d\big(n^{-1-1/(d-1)}\big).
+\]
+The same statements hold for the suprema allowing positive
+masses and repeated points with $F>0$. In particular
+$\rho_2=4/\pi$ and $\rho_3=4/3$.
+\end{thm}
+
+On the line a weighted median can always be chosen at a site,
+so $\rho_1(n)=1$. In higher dimensions the following estimates
+control the cost for each set of weights. Write
+$W=\sum_i w_i$, $\mu_i=w_i/W$ and $Q=\sum_i\mu_i^2$.
+
+\begin{thm}[Positive masses]\label{weighted}
+For any positive weights, allowing repetitions, one has
+\begin{align}
+ S&\le\left(\frac4\pi-\frac{Q^2}{20000}\right)F
+                       &&(d=2),\label{wplan}\\
+ S&\le\left(c_d-\frac{1}{6144\,dLn}\right)F
+                       &&(d\ge3),\label{finite}
+\end{align}
+where $L$ is any positive integer with $L^{d-1}\ge2n$.
+\end{thm}
+
+The planar deficit has the claimed order by $Q\ge1/n$ and
+\eqref{ngon}. The formula for fixed $n$ in Theorem~\ref{polygon}
+assumes equal masses. We make no assertion identifying the
+extremal configuration for prescribed unequal masses.
+
+\paragraph{Background.}
+Fekete and Meijer~\cite{FM} conjectured the values in dimensions
+two and three. Dumitrescu, T\'oth and Xu~\cite{DTX} asked for
+the exact planar factor at each cardinality (Conjecture~1)
+and for the mean chord in every dimension (Conjecture~2).
+Theorems~\ref{polygon} and~\ref{main} answer these questions.
+Both networks have a single hub. There is no optimization here
+over arbitrary tree topologies.
+
+\paragraph{Proof strategy.}
+Above dimension two a suitable distribution on sites gives
+a direct estimate for the expected length of the star. Its
+angular part is a positive kernel comparison. The scalar
+inequality for the radial part becomes false in dimension two.
+There we optimize over configurations of fixed masses, and a
+separating hyperplane supplies a second distribution on the
+same directions. A single test using both distributions gives
+the weighted bound. For equal masses the proof can extract the
+full gain in \eqref{ngon} by correcting the continuous energy
+bound and using the mass at the observer. We collect the
+polynomial certificates in the appendices.
+
+\section{A random center and a radial kernel}
+
+For the next three sections fix $d\ge3$. Take any comparison point $y$ off
+the input. Translate $y$ to zero, set $x_i=r_i u_i$ with $r_i>0$
+and $|u_i|=1$, and write $Z=\sum_i w_i/r_i$.
+We will prove
+\begin{equation}\label{selector}
+ \sum_i \frac{w_i}{r_i}V(x_i)\le c_d Z V(0)
+ \qquad(d\ge3).
+\end{equation}
+The left side divided by $Z$ is the expected cost when selecting
+center $x_i$ with probability $w_i/(r_i Z)$. There is no optimality
+condition on the comparison point. A comparison point in the
+input already gives $S\le V(y)$.
+
+Write $t_{ij}=\langle u_i,u_j\rangle$, and put
+\[
+ q_{ij}=\frac{2r_i r_j}{r_i^2+r_j^2},\quad
+ g(q)=\sqrt{1+q},\quad
+ A_{ij}=\frac{(r_i^{-1}+r_j^{-1})\sqrt{r_i^2+r_j^2}}{2}
+       =\frac{g(q_{ij})}{q_{ij}}.
+\]
+Both sides of \eqref{selector} symmetrize:
+\begin{equation}\label{symm}
+ \sum_i\frac{w_i}{r_i}V(x_i)
+    =\sum_{i,j}w_iw_j A_{ij}\sqrt{1-q_{ij}t_{ij}},\qquad
+ ZV(0)=\sum_{i,j}\frac{w_iw_j}{q_{ij}}.
+\end{equation}
+
+\begin{lem}\label{kern}
+The matrices $(q_{ij})$ and $(g(q_{ij}))$ are positive semidefinite.
+Consequently so is $(A_{ij}q_{ij}^k)$ for every integer $k\ge1$.
+\end{lem}
+\begin{proof}
+The kernel $1/(a+b)$ on positive arguments is positive semidefinite:
+it is the integral of $e^{-ta}e^{-tb}$ over $t\ge0$. Equivalently,
+use the geometric series with ratio
+$(a-1)(b-1)/((a+1)(b+1))$ and prefactor $2/((a+1)(b+1))$.
+Applying this to $r_i^2,r_j^2$ gives the first assertion after
+diagonal scaling. For the second, observe that
+\[
+ g(q_{ij})=\left(1-\frac{2r_ir_j}{(r_i+r_j)^2}\right)^{-1/2}.
+\]
+The fraction in parentheses after the minus sign is an entry of
+a positive semidefinite matrix by the Schur product rule. It is
+at most $1/2$, so the power series with nonnegative coefficients
+proves the assertion. Apply the rule once more to $g(q)q^{k-1}$.
+\end{proof}
+
+Fix a unit vector $u$ and put $T=\langle u,U\rangle$,
+$m_k(d)=\E T^k$. For a continuous $f$ on $[-1,1]$ define
+\[
+ \mathcal D(f)=\sum_{i,j}w_iw_j A_{ij}
+ \big(f(q_{ij}t_{ij})-\E f(q_{ij}T)\big).
+\]
+
+\begin{lem}\label{pos}
+For every $k\ge1$, $\mathcal D(z^k)\ge0$.
+In particular $\mathcal D(H)\ge0$ for $H(z)=1-\sqrt{1-z}$.
+\end{lem}
+\begin{proof}
+The matrix $(t_{ij}^k-m_k(d))$ is the Gram matrix of the centered
+tensor powers $u_i^{\otimes k}-\E U^{\otimes k}$. Indeed the
+inner product of any uncentered power with $\E U^{\otimes k}$
+is $m_k(d)$ by rotation invariance, and so is the squared norm of
+that expectation. Take the Schur product with
+$(A_{ij}q_{ij}^k)$ from Lemma~\ref{kern} and test against $w$.
+
+For the second assertion it suffices that $H$ is a uniform limit
+of polynomials with nonnegative coefficients and no constant term.
+For example, take $P_0=0$, $P_{a+1}(z)=(z+P_a(z)^2)/2$.
+Since $H=(z+H^2)/2$ and $|P_a(z)|\le P_a(1)\le1$,
+induction gives $|H(z)-P_a(z)|\le 1-P_a(1)$.
+The latter decreases to zero.
+\end{proof}
+
+Define $B_d(q)=\E\sqrt{1-qT}$ on $0\le q\le 1$. The comparison
+now reads
+\begin{equation}\label{master}
+ \sum_i\frac{w_i}{r_i}V(x_i)+\mathcal D(H)
+    =\sum_{i,j}\frac{w_iw_j}{q_{ij}}g(q_{ij})B_d(q_{ij}).
+\end{equation}
+The inverse-radius rule is useful because the potentially large
+factor $A_{ij}$ disappears as soon as one angular power is taken.
+
+\section{Only a one-dimensional integral remains}
+
+\begin{lem}\label{rad}
+For $d\ge3$ and $0\le q\le1$, $g(q)B_d(q)\le c_d$.
+\end{lem}
+\begin{proof}
+The odd moments of $T$ vanish and
+\begin{equation}\label{mom}
+ m_0(d)=1,\qquad (k+d)m_{k+2}(d)=(k+1)m_k(d).
+\end{equation}
+For a direct derivation let $X,Z'$ be two orthogonal coordinates
+of $U$. The expectation of $(X+tZ')^{k+1}(Z'-tX)$ vanishes by
+reflection. Comparing the linear coefficient and summing over
+the $d-1$ choices for $Z'$ gives \eqref{mom}.
+In particular the even moments decrease in dimension.
+Now
+\[
+ c_d-g(q)B_d(q)
+ =\sqrt2-g(q)-\big(\sqrt2\,\E H(T)-g(q)\E H(qT)\big).
+\]
+In the parentheses each monomial $z^k$ in place of $H$ contributes
+$(\sqrt2-g(q)q^k)m_k(d)$, nonincreasing in $d$. Approximate $H$
+as in Lemma~\ref{pos}. Thus the displayed difference is smallest
+at $d=3$ among the dimensions at issue. At $d=3$ the coordinate
+$T$ is uniform on $[-1,1]$ and for $q>0$,
+\[
+ g(q)B_3(q)=\frac{(1+q)^2-(1-q)\sqrt{1-q^2}}{3q}
+ \le \frac43=c_3.
+\]
+Indeed $(1+q)^2-4q=(1-q)^2\le(1-q)\sqrt{1-q^2}$.
+Continuity covers $q=0$.
+\end{proof}
+
+Combining \eqref{symm}, \eqref{master} and Lemmas~\ref{pos}--\ref{rad}
+proves \eqref{selector}. For sharpness take $n$ unit vectors of unit mass
+maximizing the sum of pairwise distances. Such a maximizer exists
+by compactness. Replacing just the $i$th vector by an independent
+uniform point gives expected row sum $(n-1)c_d$. Maximality
+therefore gives this lower bound on \emph{every} row. Since
+$V(0)=n$ and we can make the points distinct by arbitrarily
+small radial perturbations, $\rho_d(n)\ge(1-1/n)c_d$. This proves
+the first assertion of Theorem~\ref{main} without any result on
+spherical designs.
+
+\section{The gain for finite support}
+
+We keep the notation of \eqref{master} and fix $L$ as in
+Theorem~\ref{weighted}. Set $\widetilde Q=W^2Q=\sum_i w_i^2$.
+First we estimate the contribution of the diagonal at high degrees.
+
+\begin{lem}\label{gain}
+For even $k\ge dL^2$, $\mathcal D(z^k)\ge \widetilde Q/2$.
+\end{lem}
+\begin{proof}
+For even $k\ge0$, the recurrence \eqref{mom} gives
+\[
+ (1+k/d)^{d-1}m_k(d)^2\le1.
+\]
+Indeed write $a=k+d$ and $D=d-1$. In passing from $k$ to $k+2$,
+use $1-D/a\le (a/(a+1))^D$ by Bernoulli's inequality, followed
+by $a(a+2)\le(a+1)^2$. Thus $m_k(d)\le L^{-(d-1)}\le1/(2n)$
+in the range of the lemma. Since $g(q)q^{k-1}\le\sqrt2$, with
+equality at $q=1$, keeping just the diagonal in the nonnegative
+uncentered sum yields
+\[
+ \mathcal D(z^k)\ge\sqrt2\big(\widetilde Q-m_k(d)W^2\big)\ge \widetilde Q/2.
+\]
+\end{proof}
+
+To isolate high degrees without a coefficient estimate set
+$e=1/(16dL)$, $p=1-e^2$, and write
+\[
+ \Delta_p(f)=f(1)+f(-1)-f(p)-f(-p),\qquad
+ \mathcal T(f)=\tfrac74\Delta_p(f)-\Delta_{p^2}(f).
+\]
+This test vanishes on odd monomials. For even $k$ it gives
+\[
+ \mathcal T(z^k)=2(1-p^k)(3/4-p^k)\le4,
+\]
+and the value is nonpositive when $k\le dL^2$, since
+$p^k\ge1-ke^2\ge3/4$. By Lemmas~\ref{pos} and \ref{gain} we have
+$\mathcal D(z^k)\ge (\widetilde Q/8)\mathcal T(z^k)$ for every $k\ge1$.
+The same follows for $H$. Finally
+\[
+ \Delta_p(H)=e+\sqrt{2-e^2}-\sqrt2\ge e-e^2,\qquad
+ \Delta_{p^2}(H)\le\sqrt{1-p^2}\le3e/2,
+\]
+so $\mathcal T(H)\ge e/8$ as $e\le1/16$. This proves
+\begin{equation}\label{def}
+ \mathcal D(H)\ge e\widetilde Q/64.
+\end{equation}
+
+Now take the origin at a minimizing center. If some $r_i\le F/(6W)$,
+the triangle inequality gives $S\le7F/6$, sufficient since $c_d\ge4/3$
+by Lemma~\ref{rad} and its proof (take $q=0$ in the comparison of
+dimensions). Otherwise $ZF\le6W^2\le6n\widetilde Q$, so \eqref{master} and
+\eqref{def} give $S\le(c_d-e/(384n))F$. This is \eqref{finite}.
+Choosing $L=\lceil(2n)^{1/(d-1)}\rceil$ gives the claimed lower bound
+on the deficit.
+
+\section{A configuration of the matching order}
+
+The usual energy of a spherical configuration is an average over
+its rows. Here we need a lower bound on the \emph{least} row.
+We give the argument for every sufficiently large cardinality.
+
+Fix an integer $\ell>d/2$. For $m\ge2$ let
+\[
+ K_m(x)=\left(\frac{\sin(m\theta)}{m\sin\theta}\right)^{2\ell},
+ \qquad x=\sin^2\theta,\quad 0\le\theta\le\pi/2.
+\]
+This is a polynomial in $x$ of degree $(m-1)\ell$. Before taking
+the power $2\ell$ we have a multiple of the Chebyshev polynomial
+of the second kind in $\cos\theta$, of parity $m-1$. It satisfies
+\[
+ K_m(-s)\ge1\quad(s\ge0),\qquad
+ 0\le K_m(x)\le\min\{1,(m^2 x)^{-\ell}\}\quad(0<x\le1).
+\]
+For the first assertion substitute $\theta=it$ and use
+$\sinh(mt)\ge m\sinh t$ for $t\ge0$.
+A polynomial minorant of the square root is
+\[
+ P_m(x)=\frac1\pi\int_0^\infty
+      \frac{x}{x+s}\left(1-\frac{K_m(x)}{K_m(-s)}\right)
+                \frac{ds}{\sqrt{s}}.
+\]
+Indeed the apparent pole at $x=-s$ cancels, leaving a polynomial
+of degree at most $(m-1)\ell$ for each $s>0$. Its coefficients
+are integrable against $ds/\sqrt s$ by interpolation at
+$(m-1)\ell+1$ distinct points in $(0,1]$ and the bound
+$x/(x+s)$ there. Using
+$\int_0^\infty x/(x+s)\,ds/\sqrt{s}=\pi\sqrt{x}$, we have
+\[
+ 0\le\sqrt{x}-P_m(x)\le\sqrt{x}\,K_m(x)\qquad(0\le x\le1).
+\]
+With $x=(1-\langle u,U\rangle)/2$ as in Section~1, the mean error
+is at most a constant depending only on $d,\ell$ times
+\[
+ \int_0^1 x^{(d-2)/2}\min\{1,(m^2x)^{-\ell}\}\,dx=O_d(m^{-d}),
+\]
+by splitting at $m^{-2}$ and fixing $\ell$ in terms of $d$.
+
+By Bondarenko, Radchenko and Viazovska \cite[Theorem~1]{BRV},
+for all large $n$ we can take an $n$-point spherical design of
+strength at least $(m-1)\ell$ with $m\asymp_d n^{1/(d-1)}$.
+The average of $2P_m((1-\langle u,\cdot\rangle)/2)$ on the design
+equals its spherical mean for every $u\in S^{d-1}$. Hence every
+row has average at least $c_d-O_d(n^{-d/(d-1)})$, including its
+diagonal entry. Since $F\le n$, this proves the other bound on the
+deficit in Theorem~\ref{main}.
+
+\paragraph{Why the scalar argument stops at three.}
+For $d=2$, the function $g(q)B_2(q)$ is strictly decreasing
+just to the left of $1$. In fact $T=\cos\theta$ for uniform
+$\theta$ on the circle and
+\[
+ B_2'(q)=-\frac12\,\E\frac{\cos\theta}{\sqrt{1-q\cos\theta}}
+          \longrightarrow-\infty\qquad(q\uparrow1).
+\]
+On the positive half of the cosine the integrand before the
+factor $-1/2$ increases to a function of order $1/|\theta|$
+at zero. The other half stays bounded. Thus some $q<1$ give
+$g(q)B_2(q)>g(1)B_2(1)=4/\pi$.
+The next argument changes how the center is chosen.
+
+\section{Separation at an extremum}\label{sep}
+
+From now on we work in the plane. Normalize the masses to
+$w_i=\mu_i$, so $W=1$ in the notation of Section~1. Fix them
+and maximize $S$ over all configurations with $V(0)\le1$.
+The feasible set is compact since each $\mu_i>0$. Write $c$
+for the maximum. By scaling and translation, $c$ is the least
+constant valid in $S\le c V(y)$ for all configurations and
+comparison points. The case $c\le1$ needs no estimate, so
+assume $c>1$. At any maximizer $V(0)=1$ and every $x_i$ is
+nonzero. Write $u_i=x_i/|x_i|$. We use the constants
+\[
+ C=4/\pi,\qquad L=14/11,\qquad H=51/40,\qquad
+ \Delta=Q^2/20000.
+\]
+In particular $L+1/2000<C<H$, hence $C-\Delta>L>1$.
+
+\begin{lem}\label{stress}
+There is a probability vector $\nu$ such that for all planar
+displacements $(h_i)$,
+\begin{equation}\label{test}
+ c\sum_i\mu_i\,u_i\cdot h_i
+ \ \le\ \sum_{i,j}\mu_i\nu_j\abs{h_i-h_j}.
+\end{equation}
+In particular $\sum_i\mu_i u_i=0$, and, writing
+$\ell_{ij}=\abs{u_i-u_j}$,
+\begin{equation}\label{M}
+ M:=\sum_{i,j}\mu_i\nu_j\ell_{ij}\ \ge\ c.
+\end{equation}
+\end{lem}
+\begin{proof}
+Set $r_j(h)=\sum_i\mu_i\abs{h_i-h_j}$ and
+$b(h)=\sum_i\mu_i\,u_i\cdot h_i$.
+Maximality and homogeneity give
+$\min_j r_j(v)\le c\sum_i\mu_i\abs{v_i}$ for every configuration $v$.
+For $t>0$, by the triangle inequality,
+\[
+ c-t\max_j r_j(h)\le\min_j r_j(x-th)
+ \le c\sum_i\mu_i\abs{x_i-th_i}
+ \le c(1-t b(h)+O_h(t^2)).
+\]
+Thus $\max_j r_j(h)\ge c b(h)$. The convex set of vectors $a$ with
+$a_j\ge r_j(h)-c b(h)$ for some common $h$ misses the open negative
+orthant. A separating functional is nonzero and nonnegative on the
+positive orthant. Normalize its coefficients to sum to one. This
+gives \eqref{test}. Use both signs of constant displacements for
+balance, and $h_i=u_i$ for \eqref{M}. No intersite distance was
+differentiated.
+\end{proof}
+
+\subsection{Two angular measures}
+For unit vectors $u,v$ let $\ell=\ell(u,v)=\abs{u-v}$ and put
+\begin{equation}\label{KG}
+ K(u,v)=C-\ell-\frac{2C}{3}\,u\cdot v,\qquad
+ G(u,v)=H-\ell-\frac{28}{33}\,u\cdot v .
+\end{equation}
+
+\begin{lem}\label{pd}
+$K$ and $G-K$ are positive semidefinite kernels on the circle,
+and $G$ is strictly positive definite on distinct points.
+\end{lem}
+\begin{proof}
+We give an elementary proof without invoking a Fourier expansion. Put $b=1-\ell/2=1-\sqrt{1-p}$ with
+$p=(1+u\cdot v)/2$. Both $p$ and $b$ are positive semidefinite.
+Use the binomial expansion with nonnegative coefficients for $b$,
+and the Schur product theorem. Moreover $2b-b^2=p$ entrywise.
+If a real vector has zero quadratic form under $b$, then it does
+under every positive entrywise power of $b$, since
+$2b^{k+1}-b^{k+2}=p b^k$ is positive semidefinite. On distinct
+points the powers converge to the identity, so the vector is zero.
+
+To subtract the constant and linear modes from $2b=2-\ell$, let
+$\sigma$ be uniform measure on the circle. Elementary integration of
+$2\abs{\sin(\theta/2)}$ gives
+\[
+ \int 2b(u,v)\,d\sigma(v)=2-C,\qquad
+ \int 2b(u,v)v\,d\sigma(v)=\tfrac C3 u.
+\]
+For a signed atomic measure $\eta$ of mass $m$ and first moment $w$,
+apply positivity to $\eta-(m+2w\cdot v)\,d\sigma(v)$, by continuity
+from atomic measures. Expanding gives exactly
+$\iint K\,d\eta\,d\eta\ge0$.
+
+The difference $G-K$ is a nonnegative combination of the constant
+and inner product kernels. Finally with $\lambda=7\pi/22$,
+\[
+ G=\lambda K+2(1-\lambda)b+
+ \big(H-L-2(1-\lambda)\big)\mathbf 1 ,
+\]
+where $\mathbf 1$ is the kernel identically one. The last coefficient
+is positive and $0<\lambda<1$.
+\end{proof}
+
+Write $\phi(u)$ for Gram vectors of $K$, using only finite
+linear combinations. We may enlarge them to Gram vectors $\psi(u)$
+of $G$ by appending orthogonal coordinates. Define
+\[
+ g=\sum_i(\nu_i-\mu_i)\phi(u_i),\quad
+ p=-\sum_i(\nu_i+\mu_i)\phi(u_i),\quad
+ z=-\frac{2C}{3}\sum_i\nu_i u_i.
+\]
+Set $D=\norm{g}^2$, $U=\norm{p}^2$, $Z=\abs{z}^2$.
+Use subscripts $g_i=\ip{g}{\phi(u_i)}$, $p_i=\ip{p}{\phi(u_i)}$,
+$z_i=z\cdot u_i$ and set $f_i=g_i-\tfrac23 z_i$. By balance,
+\begin{align}
+ \sum_j\mu_j\ell_{ij}&=C+(p_i+g_i)/2,\qquad
+ \sum_j\nu_j\ell_{ij}=C+(p_i-g_i)/2+z_i,\label{rows}\\
+ 4(M-C)&=D-U,\qquad
+ C\sum_i(\nu_i-\mu_i)f_i=CD+Z.\label{mass}
+\end{align}
+
+\begin{lem}\label{quant}
+One has
+\begin{equation}\label{rot}
+ Q^2\le C\big(D-2(M-C)\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $E_\mu=\norm{\sum_i\mu_i\phi(u_i)}^2$.
+Compare $\mu$ with its rotation through $2t$, for $0<t<\pi/2$.
+The mean chord between the two is at most $C+E_\mu$ by balance,
+rotation invariance of $K$ and Cauchy--Schwarz. Its unrotated
+value is $C-E_\mu$. Average over both signs of $t$. Off the diagonal,
+$\abs{\sin(a+t)}+\abs{\sin(a-t)}\ge2\abs{\sin a}\cos t$;
+the diagonal contributes $2Q\sin t$. Hence
+\[
+ C+E_\mu\ge(C-E_\mu)\cos t+2Q\sin t .
+\]
+Taking $\tan(t/2)=Q/C$ gives $Q^2\le C E_\mu$.
+The parallelogram identity gives $E_\mu\le(D+U)/2=D-2(M-C)$.
+\end{proof}
+
+\section{A radial test for positive masses}\label{radial-test}
+The following is the local inequality used in the proof. Its main
+feature is linearity in the balanced distribution for \emph{fixed}
+$g,z$ and observer $v$.
+\begin{lem}[Observer inequality]\label{observer}
+Let $u_i$ have any balanced finite probability distribution $\mu$
+on the unit circle. Fix another unit vector $v$. Let $g$ be any
+finite linear combination of the $K$-vectors, and $z\in\R^2$.
+Write $f(u)=\ip{g}{\phi(u)}-\frac23 z\cdot u$,
+$D=\norm g^2$, $Z=\abs z^2$. With
+$\ell_i=\ell(u_i,v)$, $f_i=f(u_i)$, $f_0=f(v)$, $z_i=z\cdot u_i$,
+$z_0=z\cdot v$, put
+\begin{align}
+ B_i={}&\frac45\left(\frac{(f_i-f_0)^2}{\ell_i}
+             +\frac{\ell_i f_i f_0}2-\frac L2 f_i^2\right)
+       +\frac{f_i^2-f_0^2}2
+       -2\left(\frac{f_i z_i}3+\frac{f_0 z_0}6\right) \notag\\
+     &\qquad+\frac1{10}\norm{f_i\psi(u_i)+f_0\psi(v)}^2 .
+       \label{bill}
+\end{align}
+Put $0/0=0$ here and below. If $m=\sum_i\mu_i\ell_i$, then
+\begin{equation}\label{local}
+ \sum_i\mu_i B_i
+ \le \left(L-\tfrac58-\tfrac23(m-L)\right)D+
+      \left(1-\tfrac12(m-L)\right)Z.
+\end{equation}
+\end{lem}
+
+The proof of Lemma~\ref{observer} occupies
+Appendix~\ref{chamber}, with its determinant calculation in
+Appendix~\ref{certificate}. First we prove \eqref{wplan}.
+Suppose $c>C-\Delta$. For the choices of $g,z$ associated with
+$\mu,\nu$ above use in \eqref{test} the displacements
+\[
+ a_i=1-\tfrac25 f_i,\qquad h_i=a_i^2 u_i.
+\]
+For any real $a,b$ and $\ell=\abs{u-v}>0$ one has
+\[
+ \abs{a^2u-b^2v}\le ab\ell+\frac{2(a-b)^2}{\ell}.
+\]
+The right side is nonnegative since $\ell\le2$, and the difference
+of the squared sides, right minus left, is
+$(a-b)^4(4/\ell^2-1)$. At equal directions our $a_i$ agree. With
+$\E$ denoting $i\sim\mu,\ j\sim\nu$ independently, set
+\[
+ R_{ij}=\ell_{ij}a_i a_j+2(a_i-a_j)^2/\ell_{ij},
+ \qquad W_a=\sum_i\mu_i a_i^2.
+\]
+In particular $c W_a\le \E R_{ij}$.
+
+Expanding gives
+\begin{align*}
+ \frac52(R_{ij}-Ca_i^2)
+ &=\frac52(\ell_{ij}-C)+2Cf_i-\ell_{ij}(f_i+f_j)\\
+ &\quad+\frac45\left(\frac{(f_i-f_j)^2}{\ell_{ij}}
+ +\frac{\ell_{ij} f_i f_j}2-\frac C2 f_i^2\right).
+\end{align*}
+By \eqref{rows} and \eqref{mass}, the expectation of the two
+linear terms $2Cf_i-\ell_{ij}(f_i+f_j)$ is
+\[
+ -CD-Z+\E\left[\frac{f_i^2-f_j^2}2
+ -2\left(\frac{f_i z_i}3+\frac{f_j z_j}6\right)
+ -\frac{f_i p_i+f_j p_j}2\right].
+\]
+Completing the square gives
+\[
+ -\frac{f_i p_i+f_j p_j}2\le
+ \frac58 U+\frac1{10}\norm{f_i\psi(u_i)+f_j\psi(u_j)}^2 .
+\]
+In the remaining quadratic term replace $-C$ by $-L$.
+The resulting expression has precisely the form \eqref{bill}
+with observer $v=u_j$. Applying \eqref{local} and averaging in $j$
+gives, since $\frac52(M-C)=\frac58(D-U)$,
+\begin{equation}\label{summary}
+ \frac52(\E R_{ij}-CW_a)
+ \le -(C-L)D-(M-L)\left(\tfrac23 D+\tfrac12 Z\right).
+\end{equation}
+In particular the local estimate has slack in the macroscopic
+quantity $D$, even when $M$ is slightly less than $C$.
+
+For the numerical margin, $\abs{K}\le1/2$ follows by maximizing and
+minimizing $C/3-\ell+C\ell^2/3$ on $[0,2]$. Thus
+$\abs{g_i}\le1$, $\abs{z_i}\le1$, $\abs{a_i}\le5/3$, and $W_a\le3$.
+By \eqref{rot} and $M\ge c>C-\Delta$,
+\[
+ D>\left(\frac{39}{50}-\frac2{20000}\right)Q^2.
+\]
+But \eqref{summary}, $M>L$ and $cW_a\le\E R_{ij}$ imply
+\[
+ \frac D{2000}\le(C-L)D
+ \le\frac52(C-c)W_a\le\frac{15}2\Delta.
+\]
+These inequalities are inconsistent. This gives the planar
+part of Theorem~\ref{weighted} and finishes Theorem~\ref{main}
+subject to Lemma~\ref{observer}.
+
+\paragraph{What is lost in the weighted test?}
+For equal masses the term $Q^2/20000$ is $1/(20000n^2)$.
+To recover the exact deficit $4/\pi-C_n$ we keep two terms
+discarded in the proof. The first enters the completed square
+through an estimate on signed masses. The second is local to
+each observer.
+
+\section{Signed energy on a balanced polygon}\label{signed}
+
+Let $u_i$ be unit vectors in the plane and $\ell_{ij}=|u_i-u_j|$.
+Write $\mathcal L=(\ell_{ij})$. On vectors of sum zero this matrix
+is negative semidefinite. For example, the absolute difference
+on the line is an integral of squared differences of threshold
+indicators, and averaging scalar projections gives the planar
+distance up to a positive factor.
+
+\begin{thm}\label{signedth}
+Suppose $n\ge3$ and $\sum_i u_i=0$, including multiplicities. For
+arbitrary $p_i\in\R$ put $q=\sum_i p_i$ and $w=\sum_i p_i u_i$.
+Then
+\begin{equation}\label{signedineq}
+ p^\top\mathcal L p\le C_n q^2-\tfrac23 C_n|w|^2.
+\end{equation}
+If $q=1$ and $p^\top\mathcal L p\ge C_n$, consecutive angles differ
+by $2\pi/n$ in circular order.
+\end{thm}
+
+\paragraph{Interpolation.}
+Arrange the directions cyclically. Each gap is at most $\pi$, since
+a larger gap puts all the points in an open semicircle. Write the
+gap as $4\alpha$ and use the following notation on each arc:
+\[
+ t=\tan\alpha,\qquad c=\cos(2\alpha),\qquad s=\sin(2\alpha),
+ \qquad a=\frac{\pi}{2n},\qquad T_*=\tan a.
+\]
+Thus $0\le t\le1$ and $\sum\alpha=na=\pi/2$. For a fixed vector
+$\xi$ put $X=\xi\cdot m$, $Y=\xi\cdot m^\perp$, where $m$ is the
+unit direction at the midpoint of the arc and $m^\perp$ its positive
+quarter turn. We want to reproduce $z_i=\beta+\xi\cdot u_i$ as
+a chord potential. At the two ends $i,j$ of this arc the data are
+$\beta+cX\mp sY$. Add to charges $\lambda_i,\lambda_j$, respectively,
+\begin{equation}\label{charges}
+ \frac14\left(t(\beta+cX)\ \pm\ \frac{2Y}{1+t^2}\right).
+\end{equation}
+Zero arcs are harmless: the opposite charges sit at the same point.
+The resulting charges satisfy
+\begin{equation}\label{reproduction}
+ \mathcal L\lambda=z,\qquad
+ 2\lambda^\top z=\sum_{\rm arcs}\left[
+  t(\beta+cX)^2-\frac{4t}{(1+t^2)^2}Y^2\right].
+\end{equation}
+In fact, starting at $u_k$ unwrap one turn, and let $2P,2Q$ be the
+angles swept to $i,j$. The two charges in \eqref{charges} times
+$2\sin P,2\sin Q$, respectively, add up to
+$(\cos P\,z_i-\cos Q\,z_j)/2$ by the angle addition formulas.
+This telescopes to $z_k$. The second identity is direct.
+
+The total charge is affine in $\beta$ with strictly positive slope
+$\sum t/2$. Choose $\beta$ so that the total is $q$. Negative type
+on $p-\lambda$ gives
+\begin{equation}\label{comparison}
+ p^\top\mathcal L p\le 2q\beta+2\xi\cdot w-\lambda^\top z.
+\end{equation}
+For $\xi=0$, $q=1$ this already proves
+$p^\top\mathcal L p\le 2/\sum t\le C_n$. Strict convexity of
+$\tan$ on $[0,\pi/4]$ gives the last assertion of
+Theorem~\ref{signedth}.
+
+\begin{lem}\label{arc}
+For every $\beta,\xi$ the charges satisfy
+\begin{equation}\label{estimate}
+ 2\lambda^\top z\ \ge\ nT_*\left(\beta^2-\tfrac32|\xi|^2\right).
+\end{equation}
+\end{lem}
+
+Since $nT_*=2/C_n$, taking $\xi=-2C_n w/3$ in \eqref{comparison}
+and using $2q\beta-\beta^2/C_n\le C_n q^2$ proves
+\eqref{signedineq} from Lemma~\ref{arc}.
+
+\begin{proof}[Proof of Lemma~\ref{arc}]
+In this proof only write $T=T_*$, $h=\alpha-a$ and put
+\[
+ b=\frac{9T^3}{16(1+T^2)},\qquad A=1-T^2+bT-b/T.
+\]
+Subtract the right side of \eqref{estimate} from the left.
+The difference is the sum over arcs of
+\begin{equation}\label{arcform}
+ F\beta^2+2R\beta X+G X^2+J Y^2,
+\end{equation}
+where
+\begin{align*}
+ F&=t-T-(1+T^2)h,\\
+ R&=tc-\tfrac12 A s-bc
+   =-\frac{(t-T)(t^2+(T-b)t-b/T)}{1+t^2},\\
+ G&=tc^2+\tfrac32(T+h)-\tfrac58\sin(4\alpha),\\
+ J&=-4t/(1+t^2)^2+\tfrac32(T+h)+\tfrac58\sin(4\alpha).
+\end{align*}
+Indeed $\sum h=0$, $\sum cX=\sum_i\xi\cdot u_i=0$, and the terms
+$sX$ and $\sin(4\alpha)(X^2-Y^2)$ each sum to zero by telescoping
+first and second harmonics. For the latter, the endpoints have
+coordinates of $\xi$ in their moving frames given by rotations of
+$(X,Y)$ through $\pm 2\alpha$. The difference of their coordinate
+products is $\sin(4\alpha)(X^2-Y^2)$ up to sign.
+
+It remains to check $F,G,J,FG-R^2\ge0$. Appendix~\ref{arc-check}
+proves the four inequalities on the whole square. This gives
+\eqref{arcform} nonnegative on every arc and proves the lemma.
+\end{proof}
+
+\section{The gain at a contact}\label{contact}
+
+Return to the observer inequality in Section~\ref{radial-test}.
+The local test now records the mass already present at the
+observer. Use the notation of Lemma~\ref{observer} including
+the cost $B_i$ in \eqref{bill}.
+
+\begin{lem}\label{contactlem}
+With $\omega=\mu(\{v\})$, one has
+\begin{equation}\label{rebate}
+ \sum_i\mu_i B_i
+ \le \left(L-\tfrac58-\tfrac23(m-L)\right)D+
+      \left(1-\tfrac12(m-L)\right)Z
+      -\tfrac7{10}\omega(D+Z).
+\end{equation}
+\end{lem}
+\begin{proof}
+The bound without the term involving $\omega$ is
+Lemma~\ref{observer}. Fix $v,g,z$.
+Both sides are affine in the balanced probability vector on the
+given finite list, including the mass at $v$. Extreme probabilities
+use at most three points, since balance and normalization impose only
+three equations. Thus we need only check triangles with $v$ a vertex
+and the balanced pair $v,-v$. The latter follows by splitting $-v$
+symmetrically and taking a limit with $v$ fixed. As in Appendix~\ref{chamber}, the field $f$ is
+Lipschitz and the quotient in \eqref{bill} extends continuously.
+
+For a strict triangle, label its vertices $1,2,3$ and take their
+angles to be $0,2\gamma,\pi+2\beta$ with $0<\beta<\gamma<\pi/2$
+and $v=u_1$. The balanced masses are
+\[
+ w_1=\frac{\sin(\gamma-\beta)}{2\sin\gamma\cos\beta},\qquad
+ w_2=\frac{\sin\beta}{2\sin\gamma\cos(\gamma-\beta)},\qquad
+ w_3=\frac{\cos\gamma}{2\cos\beta\cos(\gamma-\beta)}.
+\]
+This follows by taking the sines of the opposite cyclic gaps.
+In particular $\omega=w_1$. Write
+\[
+ A'=\frac{395}{264}-\frac{2m}3-\frac7{10}w_1,\qquad
+ B'=\frac{18}{11}-\frac m2-\frac7{10}w_1 .
+\]
+These are the resulting coefficients of $D,Z$, both positive
+since $m\le 2(1-w_1)$. Project $(g,0)$ orthogonally onto the span
+of the three $\psi$ vectors. This preserves all evaluations and
+can only reduce the first term $A'D$. Write $d_i$ for the
+coefficients of that projection and $G$ also for the three-by-three
+Gram matrix. It suffices to check that
+\begin{equation}\label{checktwo}
+ Q(d,z)=A'd^\top Gd+B'|z|^2-\sum_{i=1}^3 w_i B_i
+\end{equation}
+is nonnegative. Here $f_i=(Gd)_i-2z_i/3$, $f_0=f_1$, and the
+squared norm in \eqref{bill} is
+$(H-28/33)(f_i^2+f_1^2)+2G_{i1}f_i f_1$.
+
+
+Appendix~\ref{contact-check} verifies \eqref{checktwo} by
+giving the signs of the leading minors in this chamber.
+\end{proof}
+
+\section{Proof of the polygon theorem}\label{extremum}
+
+Use the maximizer of Section~\ref{sep} with $\mu_i=1/n$,
+$n\ge3$. The example \eqref{ngon} gives $c\ge C_n>1$.
+Take $\nu$ as in Lemma~\ref{stress} and use the notation
+of the weighted test. In particular $\E$ denotes expectation
+over $i\sim\mu$ and $j\sim\nu$ independently. We have
+\begin{equation}\label{balance}
+ \sum_i u_i=0,\qquad M:=\E\ell_{ij}\ge c\ge C_n.
+\end{equation}
+For $n=3$, each row mean $m_j=\sum_i\mu_i\ell_{ij}$ satisfies
+$m_j^2\le(1-1/n)\sum_i\mu_i\ell_{ij}^2=2(1-1/n)=C_n^2$ by
+Cauchy--Schwarz off the diagonal and balance. This gives $c\le C_n$.
+For $n\ge4$ we will again obtain $m_j\le C_n$ at the maximizer,
+but not from a bound on each row in isolation.
+
+For the rest of this argument suppose $n\ge4$. Recall
+$g,p,z,f,D,U,Z$ from Section~\ref{sep}. By \eqref{mass},
+\begin{equation}\label{moments}
+    \E(f_j-f_i)=D+Z/C .
+\end{equation}
+For the same test displacements $h_i=a_i^2u_i$,
+$a_i=1-2f_i/5$, Section~\ref{radial-test} gives
+$c\E a_i^2\le\E R_{ij}$. In particular
+\begin{equation}\label{nonnegative}
+ \E(R_{ij}-C_n a_i^2)\ge0 .
+\end{equation}
+
+The improvement over the continuous estimate comes from using
+Theorem~\ref{signedth} in a completed square. Put
+$\delta=C-C_n\ge0$, $d_0=3/(2C)$ and
+\[
+ \Lambda_{ij}=\left(-2+\tfrac25(f_i+f_j)\right)^2-
+ \tfrac23\left|d_0z+\tfrac25(f_i u_i+f_j u_j)\right|^2 .
+\]
+For the signed vector $-\mu-\nu+\tfrac25(f_i e_i+f_j e_j)$
+these are precisely mass squared minus two thirds of the squared
+first moment. Thus \eqref{signedineq}, in kernel notation, gives
+\[
+ \left\|p+\tfrac25\big(f_i\phi(u_i)+f_j\phi(u_j)\big)\right\|^2
+ \ge\delta\Lambda_{ij}.
+\]
+Expand and enlarge the quadratic term by replacing $\phi$ by $\psi$.
+\begin{equation}\label{young}
+ -\frac{f_i p_i+f_j p_j}2
+ \le \frac58(U-\delta\Lambda_{ij})
+     +\frac1{10}\norm{f_i\psi(u_i)+f_j\psi(u_j)}^2 .
+\end{equation}
+
+Use the expansion of $\tfrac52(R_{ij}-Ca_i^2)$ and its
+linear terms from Section~\ref{radial-test}. Now apply
+\eqref{young}, replace $-C f_i^2/2$ by $-L f_i^2/2$,
+and collect \eqref{bill} with observer $v=u_j$.
+In \eqref{rebate} we have $\omega\ge1/n$ for each $j$.
+Using $\tfrac52(M-C)=\tfrac58(D-U)$ and changing the test
+constant to $C_n$ yields
+\begin{align}
+ \tfrac52\E(R_{ij}-C_n a_i^2)+\tfrac{7}{10n}(D+Z)
+ &\le -(C-L)D-(M-L)(\tfrac23D+\tfrac12 Z)\notag\\
+ &\quad+\delta\E\left[\tfrac52 a_i^2-\tfrac58\Lambda_{ij}\right].
+ \label{account}
+\end{align}
+
+We bound the bracket explicitly. Cauchy--Schwarz gives
+$g_i^2\le (C/3)D\le4D/9$ and hence
+$f_i^2\le8(D+Z)/9$, $f_i z_i\le3g_i^2/8\le D/6$.
+Since $d_0\le6/5$,
+\begin{align*}
+ \tfrac52 a_i^2-\tfrac58\Lambda_{ij}
+ &=f_j-f_i+\tfrac5{12}d_0^2Z+\tfrac{d_0}3(f_i z_i+f_j z_j)\\
+ &\quad+\tfrac1{15}|f_i u_i+f_j u_j|^2+
+      \tfrac25 f_i^2-\tfrac1{10}(f_i+f_j)^2\\
+ &\le f_j-f_i+\tfrac34D+\tfrac65Z ,
+\end{align*}
+using $|f_i u_i+f_j u_j|^2\le2(f_i^2+f_j^2)$.
+Now $\E(f_j-f_i)\le D+4Z/5$ and $M-L\ge-\delta$.
+Therefore the right side of \eqref{account} is at most
+$\tfrac52\delta(D+Z)$.
+
+For $n\ge4$ one has $n\delta<11/40$. Indeed $a=\pi/(2n)<11/28$,
+$\sin a>(24/25)a$ and $\sin a-a\cos a\le a^3/3$ by integration.
+Consequently
+\[
+ n\delta=2\,\frac{\sin a-a\cos a}{a\sin a}
+ \le\frac{25a}{36}<\frac{11}{40}.
+\]
+In particular $\tfrac52\delta<7/(10n)$.
+Together \eqref{nonnegative} and \eqref{account} force $D+Z=0$.
+Then $g_i=z_i=0$, so the two row means in \eqref{rows} agree and
+$M=\mu^\top\mathcal L\mu$. Theorem~\ref{signedth} and
+\eqref{balance} force $M=c=C_n$ and the directions to form a
+regular polygon. In particular $m_j=C_n$ for all $j$.
+We have proved \eqref{mainbound} by homogeneity and translation.
+
+\subsection{Equality}
+
+For any equality case with $V(y)>0$, translate $y$ to zero and
+normalize $V(0)=1$. This makes the configuration itself a maximizer.
+For every $n\ge3$ we have seen that $m_j\le C_n$ at such a maximizer.
+Set $r=\min_i |x_i|>0$ and subtract $r u_i$ from each $x_i$.
+The remaining mean radius is $1-r$, and every star at a site has
+mean length at least $C_n-rm_j\ge C_n(1-r)$. But one remaining
+site is zero, so its cost is just $1-r$. As $C_n>1$ this forces
+$r=1$, hence all radii are one. Now
+$\mu^\top\mathcal L\mu\ge C_n$, and Theorem~\ref{signedth}
+also gives equal gaps when $n=3$. The converse follows from the
+polygon sum. This completes the proof of Theorem~\ref{polygon}.
+
+\appendix
+\section{The chamber of triangles}\label{chamber}
+To prove Lemma~\ref{observer}, hold $g,z,v$ fixed. The set of
+balanced probability distributions on the given list of sites is a
+polytope. An extreme distribution is supported on at most three
+sites: there are only three scalar equations including normalization.
+A two-point distribution consists of equal weights at antipodal
+points. It is a limit of strictly balanced triangles, for example
+by splitting one endpoint symmetrically and adjusting the masses.
+A three-point extreme distribution gives a triangle containing the
+origin in its interior. The field $f$ is Lipschitz in chordal distance
+by \eqref{KG} and the finite-span assumption. Thus
+$(f_i-f_0)^2/\ell_i$ tends to zero at coincident points, and we may
+perturb the observer away from all vertices and antipodes.
+
+Rotate the gap containing $v$ so that its first vertex has angle zero.
+The gap has length less than $\pi$ and contains the antipode of the
+third vertex. By reflecting and relabeling the gap endpoints if needed,
+the observer precedes this antipode. So, in order of labels
+$0,1,2,3$, the angles are
+\[
+ 2\alpha,\quad 0,\quad 2\gamma,\quad\pi+2\beta,\qquad
+ 0<\alpha<\beta<\gamma<\pi/2 .
+\]
+Here $0$ is the observer. The unique balanced masses $w_i$ at $i>0$
+are
+\begin{equation}\label{masses}
+ w_1=\frac{\sin(\gamma-\beta)}{2\sin\gamma\cos\beta},
+ \quad w_2=\frac{\sin\beta}{2\sin\gamma\cos(\gamma-\beta)},
+ \quad w_3=\frac{\cos\gamma}{2\cos\beta\cos(\gamma-\beta)}.
+\end{equation}
+Indeed they are proportional to the sines of the three opposite
+cyclic gaps, and their sum is one.
+
+Write $X$ for the $4\times2$ matrix with rows the four directions,
+and $G$ also for their Gram matrix under the kernel $G$.
+Let $m=\sum_{i>0}w_i\ell_i$, and
+\[
+ A=395/264-2m/3,\qquad B=18/11-m/2,\qquad
+ N=\operatorname{diag}(1/6,w_1/3,w_2/3,w_3/3).
+\]
+These $A,B$ are the two coefficients in \eqref{local}; both are
+positive for $0\le m\le2$. With $f=(f_0,f_1,f_2,f_3)^\top$ the
+left side of \eqref{local} becomes $f^\top Rf-2f^\top NXz$, where
+$R$ is the symmetric arrowhead matrix
+\begin{align}
+ R_{00}&=-6037/13200+\tfrac45\sum_{i>0}w_i/\ell_i,\notag\\
+ R_{ii}&=w_i\left(443/13200+4/(5\ell_i)\right),\qquad i>0,\notag\\
+ R_{0i}&=w_i\left(-4/(5\ell_i)+\ell_i/5+G_{0i}/10\right),\qquad i>0 .
+ \label{arrow}
+\end{align}
+Project $(g,0)$ orthogonally onto the span of the four $\psi$ vectors.
+This preserves all evaluations and cannot increase $D$.
+Writing $a\in\R^4$ for the coefficients of this projection, it
+therefore suffices to prove positivity of the form
+\begin{equation}\label{form}
+ \mathcal F(a,z)=A a^\top Ga+B z^\top z-f^\top Rf+2f^\top NXz,
+ \qquad f=Ga-\tfrac23 Xz .
+\end{equation}
+
+\begin{lem}\label{stationary}
+Throughout the open chamber $\mathcal F$ is positive definite if
+the following linear system in $f,z,q$ is nonsingular throughout it.
+\begin{equation}\label{system}
+ A(f+\tfrac23 Xz)-Gq=0,\quad
+ Bz+\tfrac23 X^\top q+X^\top Nf=0,\quad
+ q-Rf+NXz=0.
+\end{equation}
+\end{lem}
+\begin{proof}
+At a stationary point of \eqref{form} set $q=Rf-NXz$.
+Differentiating in $a,z$ gives the first two equations.
+If $f=z=q=0$, then $Ga=0$, so $a=0$ by Lemma~\ref{pd}.
+Nonsingularity thus prevents a zero eigenvalue of the form.
+The chamber is connected and the form varies continuously.
+It remains to check a single point.
+
+Take the point
+\[
+ (\tan(\alpha/2),\tan(\beta/2),\tan(\gamma/2))=(1/4,1/2,3/4).
+\]
+The matrix of \eqref{form} is strictly diagonally dominant with
+positive diagonal. Order the variables as the four entries of $a$
+followed by the two entries of $z$.
+Here are lower bounds for the diagonal minus the sum of the absolute
+off-diagonal entries in each row, in units of $10^{-3}$:
+\[
+ 2,\quad5,\quad1,\quad43,\quad54,\quad264 .
+\]
+These are rational calculations: for $r=\tan(\theta/2)$ substitute
+$(\cos\theta,\sin\theta)=(1-r^2,2r)/(1+r^2)$ in
+\eqref{masses}--\eqref{form}. Full fractions and the resulting
+decomposition into six squares and fifteen signed pair squares are
+given in \lean{AnchorPos}.
+\end{proof}
+
+\section{A positive determinant certificate}\label{certificate}
+
+Here are explicit instructions to reconstruct the integer check for
+\eqref{system}. This part does not require trigonometric estimates.
+The angles only determine a point in the positive octant.
+
+\subsection{Polynomial matrix}
+Write $x=\tan(\alpha/2), y=\tan(\beta/2), z_*=\tan(\gamma/2)$.
+The substitutions
+\[
+ x=\frac{tu}{(1+t)(1+u)},\qquad y=\frac{t}{1+t},\qquad
+ z_*=\frac{1+t+tv}{(1+t)(1+v)}
+\]
+parametrize $0<x<y<z_*<1$ by $u,v,t>0$:
+$x/y=u/(1+u)$ and $(1-z_*)/(1-y)=v/(1+v)$.
+For each displayed fraction $n/d$ use
+$(r,c,s)=(d^2+n^2,d^2-n^2,2nd)$, with subscripts
+$x,y,z_*$ (abbreviated to $x,y,z$ in this paragraph).
+Define row data $(r_i,C_i,S_i)$ for $i=0,1,2,3$ by
+\[
+ (r_x,c_x,s_x),\quad(1,1,0),\quad
+ (r_z,c_z,s_z),\quad(r_y,-s_y,c_y).
+\]
+The row of $X$ is $(C_i^2-S_i^2,2C_i S_i)/r_i^2$, and the chord
+between rows $i$ and $j$ is
+\[
+ \ell_{ij}=\frac{2\abs{C_i S_j-S_i C_j}}{r_i r_j}.
+\]
+Use a positive determinant in the order $1,0,2,3$, a negative
+one in the reverse order, and zero on the diagonal. Set
+\begin{align*}
+ e_i&=r_0 r_i\ell_i\quad(i>0),&
+ \mathcal H&=2s_z c_y(c_z c_y+s_z s_y),\\
+ \omega_0&=1,&\omega_1&=(s_z c_y-c_z s_y)(c_z c_y+s_z s_y),\\
+ \omega_2&=s_y c_y,&\omega_3&=s_z c_z .
+\end{align*}
+Then $w_i=\omega_i r_i^2/\mathcal H$ for $i>0$.
+In \eqref{system} make the invertible change
+\[
+ f_i=f_0+e_i d_i\quad(i>0),\qquad
+ q_i=(\omega_i r_i^2/\mathcal H)\,h_i\quad(0\le i\le3).
+\]
+Order columns as $f_0,d_1,d_2,d_3$, the two components of $z$,
+then $h_0,h_1,h_2,h_3$. In the order of equations in
+\eqref{system}, scale the rows by the following positive factors:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+equation & multiplier\\ \midrule
+first, row $i$ & $3960\,\mathcal H r_0 r_i^2$\\
+second, each component & $66\,\mathcal H r_0^2$\\
+third, row $0$ & $13200\,\mathcal H r_0^2$\\
+third, row $i>0$ & $13200\,r_0^2r_i^2/w_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is an integer polynomial matrix $P$ in $u,v,t$.
+In particular $(f_i-f_0)/\ell_i=r_0r_i d_i$ removes the only
+potential chord denominator. For a direct straight-line definition of
+every entry, see \lean{Polynomial}. The identities with the scaled
+linear system are verified in \lean{Panel}, \lean{Equations}
+and \lean{Scaling}.
+
+\subsection{Packing and sign check}
+We claim that $F=\det P$ has only nonnegative coefficients and is
+not identically zero. We include the arithmetic certificate in a
+form that can also be checked without a multivariate polynomial
+library.
+
+For a polynomial expression, bound the sum of absolute coefficients
+by replacing subtraction by addition and variables by $1$; bound
+the three degrees by componentwise maximum at sums and differences,
+and addition at products, ignoring identically zero expressions of
+size zero. For each nonzero entry of \lean{Polynomial}, the sum of
+the corresponding row and column in the following table gives the
+bounds $(m,a,b,c)$, meaning size at most $2^m$ and degree at most
+$(a,b,c)$ in $(u,v,t)$. A negative entry of a potential is allowed;
+only the sum for a nonzero cell matters.
+\begin{center}
+\begin{tabular}{r@{\quad}rrrr@{\qquad}rrrr}
+\toprule
+ &\multicolumn{4}{c}{row}&\multicolumn{4}{c}{column}\\
+$i$&$m$&$a$&$b$&$c$&$m$&$a$&$b$&$c$\\\midrule
+0&35&6&0&10&7&0&4&4\\
+1&27&2&0&6&11&2&4&6\\
+2&38&2&4&10&15&2&6&8\\
+3&33&2&0&10&13&2&4&8\\
+4&25&4&0&8&7&0&4&4\\
+5&26&4&0&8&6&0&4&4\\
+6&32&4&0&8&0&4&0&0\\
+7&15&4&-4&0&7&0&4&4\\
+8&26&4&0&4&6&0&4&4\\
+9&21&4&-4&4&6&0&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding all potentials gives $(356,46,34,114)$, so
+\[
+ \deg F\le(46,34,114),\qquad
+ \norm F_1\le10!\,2^{356}<2^{383}.
+\]
+Take $b=2^{384}$, $N=47\cdot35\cdot115$. Then
+\[
+ W=F(b,b^{47},b^{1645})=\sum_{k=0}^{N-1}a_k b^k
+\]
+uses separate slots for all monomials, with $\abs{a_k}<b/2$.
+The two integer checks in \lean{Exact} are
+\begin{equation}\label{mask}
+ W>0,\qquad
+ W\ \mathbin{\mathrm{AND}}\
+ \left(\frac b2\frac{b^N-1}{b-1}\right)=0.
+\end{equation}
+Indeed, if there were a first negative coefficient, the digit in
+that slot would be $b+a_k>b/2$, since no earlier coefficient can
+produce a carry or borrow. This contradicts the second check.
+The first excludes a zero polynomial.
+
+For reproducibility, the determinant in \eqref{mask} is computed
+by simultaneously permuting rows and columns to the order
+$(7,8,9,6,1,2,3,0,4,5)$, then using the following recursion on
+the resulting integer matrix $J$, starting with $p=1$:
+\begin{quote}
+If the matrix is $1\times1$, return its entry. Otherwise require
+$pJ_{00}\ne0$ and form the smaller matrix with entries
+$(J_{00}J_{ij}-J_{i0}J_{0j})/p$ for $i,j>0$, requiring exact
+division. Recurse with $p$ replaced by $J_{00}$. Return zero on
+any failed check.
+\end{quote}
+The determinant identity for one step follows by clearing the
+first column below the pivot: at size $m$ the new determinant is
+$J_{00}^{m-2}\det J/p^{m-1}$. The factors telescope. The trusted
+integer reduction checks the nonzero result together with all
+division tests, not a supplied value of $W$.
+
+This proves $F>0$ for positive $u,v,t$. Thus \eqref{system} is
+nonsingular on the full open chamber. Lemma~\ref{stationary}
+proves \eqref{form} positive definite, completing the proof of
+Lemma~\ref{observer}.
+
+\section{The arc estimate}\label{arc-check}
+
+Here is an exact coefficient check that \eqref{arcform} is nonnegative
+throughout the square $0\le t,T\le1$, interpreting $b/T$ by continuity.
+Put $d=(t-T)/(1+tT)$. The number $h=\arctan d$ is between
+$dP_1(d^2)/Q_1(d^2)$ and $dP_2(d^2)/Q_2(d^2)$, where
+\begin{align*}
+ P_1(z)&=31z+15, & Q_1(z)&=9z^2+36z+15,\\
+ P_2(z)&=256z^3+3171z^2+4970z+1155,
+ &Q_2(z)&=925z^3+4725z^2+5355z+1155 .
+\end{align*}
+To see this, the derivatives of $\arctan d-dP_1/Q_1$ and
+$dP_2/Q_2-\arctan d$ have denominators $(1+d^2)Q_i(d^2)^2$
+and numerators $72d^6(5d^2+3)$ and $6400d^{12}(37d^2+12)$.
+Both differences vanish at zero. It suffices by affinity in $h$
+to check the two endpoints.
+
+For clarity, the full polynomial test follows. In each order take
+$(u,v)=(x+y,x)$ or $(x,x+y)$, $r=1+x+y$ and $(t,T)=(u/r,v/r)$
+with $x,y>0$. The remaining boundary follows by continuity. Set
+$D=(u-v)r$, $E=r^2+uv$, $I=u^2+r^2$, $J_*=v^2+r^2$.
+For $i=1,2$ homogenize $P_i,Q_i$ to degree $\deg Q_i$,
+evaluate at $(D^2,E^2)$, and multiply by $D,E$, respectively,
+obtaining $W,V$. The test value for $h$ is $W/V$. Form
+\begin{align*}
+ F'&=(u-v)rV-J_*W,\\
+ G'&=2u(r^2-u^2)^2V+3(vV+rW)I^2-5ur^2(r^2-u^2)V,\\
+ J'&=3(vV+rW)I^2+5ur^2(r^2-u^2)V-8ur^4V,\\
+ R'&=(u-v)\big(16J_*u^2+(16J_*v-9v^3)u-9v^2r^2\big).
+\end{align*}
+Then $F=F'/(r^2V)$, $(G,J)=(G',J')/(2rI^2V)$ and
+$R=-R'/(16rIJ_*)$. In each of the four cases the polynomials
+\begin{equation}\label{checkone}
+ F',\qquad G',\qquad J',\qquad 256J_*^2 F'G'-2r(R'V)^2
+\end{equation}
+have only nonnegative coefficients in $x,y$. This is a finite
+integer calculation: expand by addition and convolution of
+coefficient arrays, or use \polygonlean{Margins} and \polygonlean{MarginCheck}
+for the kernel-checked calculation. Consequently $F,G,J,FG-R^2$
+are nonnegative, proving Lemma~\ref{arc}.
+
+\section{The contact matrix}\label{contact-check}
+
+We verify \eqref{checktwo} with the variables of
+Section~\ref{contact}. Take $x,y>0$, $q=1+x+y$ and
+$\tan(\beta/2)=x/q$, $\tan(\gamma/2)=(x+y)/q$. This covers the
+open chamber. Set
+\[
+ (C_b,S_b,s)=(q^2-x^2,2qx,q^2+x^2),\qquad
+ (C_g,S_g,r)=(q^2-(x+y)^2,2q(x+y),q^2+(x+y)^2).
+\]
+The cosine and sine pairs of $\beta,\gamma$ are $(C_b,S_b)/s$
+and $(C_g,S_g)/r$. With $P=C_g C_b+S_g S_b$, put
+\[
+ h=2S_g C_b P,\qquad e=2S_g,\qquad e'=2C_b .
+\]
+The three lengths $\ell_{12},\ell_{13},\ell_{23}$ are
+$e/r,e'/s,2P/(rs)$; the masses times $h$ are
+$(S_g C_b-C_g S_b)P$, $S_b C_b r^2$, $S_g C_g s^2$.
+In the order $(d_1,d_2,d_3,z_x,z_y)$ form the symmetric matrix of
+\[
+ 13200\cdot1320^2\,h(rs)^2 e e'\,
+ Q\big((d_1,r^2d_2,s^2d_3),z\big).
+\]
+The entries are integer polynomials in $x,y$. For example they
+can be read off by evaluating at the five coordinate vectors, and
+at each pair sum followed by subtraction of the two diagonals
+and division by two. Expanding the leading determinants gives
+\[
+\begin{array}{c|rrrrr}
+ \text{size}&1&2&3&4&5\\ \hline
+ \deg_x&18&44&69&87&105\\
+ \deg_y&19&46&72&91&110\\
+ \text{positive coefficients}&224&1197&2937&4648&6750\\
+ \text{negative coefficients}&0&0&0&0&0
+\end{array}
+\]
+For reproducibility, \polygonlean{Contact} constructs the matrix and
+\polygonlean{ContactCheck} verifies the coefficient signs. Equivalently
+one can expand each determinant by the permutation formula over
+$\mathbb Z[x,y]$. Every leading determinant is strictly positive on
+the open chamber. Sylvester's criterion proves \eqref{checktwo},
+and hence Lemma~\ref{contactlem}.
+
+\paragraph{Checking the algebra.}
+For reference, here are the numbers of nonzero coefficients in
+\eqref{checkone}. In the first column, $+$ means $(u,v)=(x+y,x)$
+and $-$ means the reverse order.
+\[
+\begin{array}{cc|rrrr}
+ \text{order}&i&F'&G'&J'&256J_*^2 F'G'-2r(R'V)^2\\ \hline
+ +&1&65&130&124&447\\
+ +&2&119&204&198&723\\
+ -&1&65&130&130&455\\
+ -&2&119&204&204&731
+\end{array}
+\]
+The counts in both tables are aids for independent expansion.
+Only the signs enter the proof. A short alternative to symbolic expansion is
+as follows. For an integer polynomial $P=\sum c_{ij}x^iy^j$ in
+either check, bound both partial degrees by $145$ and
+$\sum|c_{ij}|$ by $2^{510}$. These loose bounds follow by using
+maxima and sums for degrees, and sums and products for coefficient
+masses. In the matrix case the degree and mass bounds per entry
+are $29$ and $2^{100}$, so the largest determinant needs at most
+$5!\cdot 2^{500}$ for the mass.
+
+Set $B=2^{512}$ and compute the single integer $P(B,B^{1645})$.
+The exponent spacing reuses a three-variable encoding from
+Appendix~\ref{certificate} with the middle variable absent. Each monomial has a
+different slot $k=i+1645j$. For every polynomial in question the
+integer is strictly positive and its binary digits at positions
+$512k+511$ are zero for $0\le k<1645\cdot146$ (positions start at
+zero). This proves that every coefficient is nonnegative: the first
+negative coefficient in increasing slot order would give a base-$B$
+digit in $[B/2,B)$, as all lower digits would be nonnegative and
+strictly below $B/2$. The formal arithmetic and transfer argument
+are in \polygonlean{Stripes}, \polygonlean{Carry} and \polygonlean{Bounds}.
+
+\section*{Sources and formal verification}
+\pdfbookmark[1]{Sources and formal verification}{verification}
+This paper combines three preprints~\cite{high,plane,poly}.
+The following Lean statements use mathlib notation and are
+separate from the proof libraries.
+
+\begin{itemize}
+\item
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/star-ratio/Statement.lean}{\texttt{StarRatio}}.
+Theorems~\ref{main} and~\ref{weighted} in dimensions $d\ge3$,
+with the sharp constant in integral form, $c_3=4/3$ and the
+explicit bound~\eqref{finite}. The evaluation in gamma functions
+and the matching-order construction using spherical designs
+are paper arguments.
+\item
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/planar-star/Statement.lean}{\texttt{PlanarStar}}.
+The spherical integral as the sharp threshold in every dimension
+$d\ge2$, the value $c_2=4/\pi$, the weighted bound~\eqref{wplan},
+its cardinality consequence and the exact polygon sums. The proof
+of the local estimate uses a reduction to three terms and checks
+the determinant by integer arithmetic in the kernel.
+\item
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/polygon-star/Statement.lean}{\texttt{PolygonStar}}.
+Theorem~\ref{polygon}, including the characterization of equality,
+and Theorem~\ref{signedth}. The verification includes the signs
+of the polynomial coefficients in the last two appendices.
+The coefficient counts and the asymptotic expansion in
+\eqref{ngon} are outside these formal statements.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BRV} A. Bondarenko, D. Radchenko and M. Viazovska,
+\emph{Optimal asymptotic bounds for spherical designs},
+\href{https://doi.org/10.4007/annals.2013.178.2.2}{Ann. of Math.
+178 (2013), 443--452}.
+
+\bibitem{DTX} A. Dumitrescu, C. D. T\'oth and G. Xu,
+\emph{On stars and Steiner stars. II},
+\href{https://arxiv.org/abs/0806.4858}{arXiv:0806.4858},
+especially Conjectures~1 and~2 on pp.~6 and~9.
+
+\bibitem{FM} S. P. Fekete and H. Meijer,
+\emph{On minimum stars and maximum matchings},
+\href{https://doi.org/10.1007/s004540010007}{Discrete Comput. Geom.
+23 (2000), 389--407}.
+
+\bibitem{high} Axel Hu.
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/star-ratio}{\emph{The star Steiner ratio in dimensions three and higher}}.
+Preprint \#85, 2026.
+
+\bibitem{plane} Axel Hu.
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/planar-star}{\emph{The planar star Steiner ratio}}.
+Preprint \#87, 2026.
+
+\bibitem{poly} Axel Hu.
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/polygon-star}{\emph{The sharp planar star ratio at every cardinality}}.
+Preprint \#89, 2026.
+\end{thebibliography}
+\end{document}

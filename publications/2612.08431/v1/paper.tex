@@ -1,0 +1,837 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=24mm,headheight=22pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{172F44}
+\definecolor{sea}{HTML}{006867}
+\definecolor{slate}{HTML}{526778}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Axel Hu (sponsor)},pdftitle={The quadratic one-sided bound for arbitrary invariant subspace families}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}Invariant subspace families and the quadratic bound}
+\fancyhead[R]{\footnotesize\sffamily\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{slate!35}\leaders\hrule height .4pt\hfill}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\textcolor{sea}{\thesubsection}}{.55em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}[\,]
+\titlespacing*{\section}{0pt}{2.6ex plus .8ex minus .6ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{2.3ex plus .5ex minus .35ex}{1ex}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-9mm}\color{ink}\bfseries The quadratic one-sided bound for\\ arbitrary invariant subspace families}
+\author{\normalsize Sponsored by Axel Hu\thanks{Axel Hu directed this project. Dot and OpenAI Codex were used extensively for the mathematics, exposition and verification. The final section describes the scope of the Lean proofs.}}
+\date{\small December 2026}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+Let a group act linearly on a vector space over any field and
+permute a nonempty family of subspaces. Write $d(A,B)=\dim(A/(A\cap B))$.
+If $d(A,B)\le k$ for every ordered pair of members, we construct
+a single invariant subspace $H$ such that $d(H,A)\le k$ and
+$d(A,H)\le k^2$ for every member $A$.
+This improves the general $k,k(k+1)$ bound of Polishchuk and Ryan
+for vector spaces. The family, the group and the ambient dimension
+may be infinite. A finite set of tests of size bounded in terms of $k$
+determines all optimal laws of a two-stage minimax problem and yields
+a canonical choice for each fixed slope. For irreducible actions and $k\ge2$
+we determine the two possible finite dimensions at sharpness,
+derive a projective-plane obstruction, and give a sharp example
+with two different ranks. The main existence theorem has an
+end-to-end Lean proof.
+\end{abstract}
+
+\section{The asymmetric approximation problem}
+For subspaces $A,B$ put $d(A,B)=\dim(A/(A\cap B))$.
+It measures how many independent directions in $A$ are missing
+from $B$. If one insists that an invariant approximant lose at most
+$k$ directions against every member of a family, what loss is
+necessary in the opposite direction?
+
+\begin{theorem}[Arbitrary invariant families]\label{generalMultiOrbit}
+Let \(G\) act by linear automorphisms on a vector space \(V\) over an
+arbitrary field \(K\), and let \(\mathcal F\) be a nonempty invariant family
+of subspaces. Fix an integer \(k\ge0\) and suppose
+\[
+ d(A,B)=\dim_K(A/(A\cap B))\leq k
+ \qquad(A,B\in\mathcal F).
+\]
+Then there exists
+a \(G\)-invariant subspace \(H\) with
+\[
+ d(H,A)\leq k,\qquad d(A,H)\leq k^2\quad(A\in\mathcal F).
+\]
+The ambient space, group, and family may all be infinite, and reducibility and
+mixed relative heights are allowed.
+
+\end{theorem}
+
+Kazhdan and Polishchuk \cite{KP} established an invariant approximation
+theorem and asked for polynomial bounds. Polishchuk and Ryan
+\cite[Theorems 5.2 and 6.1]{PR} obtained the bounds $k,k(k+1)$
+in a modular lattice and exhibited projective-plane examples
+forcing a reverse bound of at least $k^2$ in vector spaces.
+Our upper bound meets that obstruction for every prime power $k$.
+We work in the subspace lattice and impose no finite-expression requirement on $H$.
+
+The argument has two parts. First we find a finite probability
+distribution of tests for which every optimal approximating space
+has directed losses at most $k+1$ and $k^2$. A secondary objective
+orders the relevant approximants by inclusion. The remaining unit
+of loss would force an intersecting family of annihilators to carry
+more fractional weight than its rank permits. Section~\ref{pack}
+establishes the packing estimate and its equality case.
+Section~\ref{game} proves the theorem, with an explicit finite witness
+in Section~\ref{finite}. Sections~\ref{irred} and~\ref{quotients}
+treat irreducible actions and explicit witnesses in reducible ones.
+
+\section{Fractional packing and its equality case}\label{pack}
+Let $U_1,\ldots,U_n$ be $r$-dimensional subspaces of a finite-dimensional
+space $W$, with $r\ge1$. A fractional packing assigns real weights
+$x_i\ge0$ subject to
+\begin{equation}\label{test}
+ \sum_i x_i\dim(U_i\cap J)\le\dim J\qquad(J\le W).
+\end{equation}
+All subspaces are tests. The relaxation is studied in \cite{H}.
+For coordinate spaces the intersection estimate below is related
+to the hypergraph bound of F\"uredi \cite{Fu}. The tight-chain
+argument is related to the rank arguments in \cite{LSV,CZ}.
+We include the details needed for arbitrary subspaces.
+
+\begin{lemma}[Intersecting subspaces]\label{packing}
+Suppose $\dim(U_i\cap U_j)\ge t$ for $i\ne j$, where $1\le t\le r$.
+Every fractional packing has mass
+\[
+ X=\sum_i x_i\le \frac{r-1}{t}+\frac1r.
+\]
+If $t=1$ and $r\ge3$, put $v=r^2-r+1$. If
+$X>r(v-1)/(v+r-2)$, a subfamily of $v$ members consists of the
+line spaces of a projective plane of order $r-1$ in independent
+coordinates. More precisely, there are $v$ independent one-dimensional
+subspaces such that each of the selected members is the sum of the
+$r$ points on its corresponding line.
+\end{lemma}
+\begin{proof}
+There are finitely many pairs $(a(J),\dim J)$, where
+$a(J)_i=\dim(U_i\cap J)$. Each variable is at most one by testing
+$U_i$. Maximize the mass at a vertex of this compact polytope.
+Retain only the $m$ positive coordinates and write $X$ for the new mass.
+We can assume $m>0$. The rows of the tight subspaces span
+$\mathbb R^m$, since otherwise a sufficiently small perturbation in
+both directions in their common kernel preserves all inequalities.
+
+The functions $a_i$ are supermodular by the inclusion
+$(U_i\cap A)+(U_i\cap B)\subseteq U_i\cap(A+B)$.
+If $A,B$ are tight, multiplying by the positive weights and using
+modularity of dimension forces $A\cap B,A+B$ to be tight and
+\[
+ a(A)+a(B)=a(A\cap B)+a(A+B).
+\]
+Choose a saturated chain $0=J_0<\cdots<J_l$ of tight spaces ending at
+one of maximum dimension. This last space contains every tight space
+by closure under sums. The vectors $w_j=a(J_j)-a(J_{j-1})$ span
+all tight rows. Indeed for a tight $B$, the tight space
+$(B\cap J_j)+J_{j-1}$ is either $J_{j-1}$ or $J_j$.
+The displayed identity makes the increment of $a(B\cap J_j)$
+either zero or $w_j$. Telescoping proves the assertion. Thus
+\[
+ m\le l\le \dim J_l=\sum_i x_i a(J_l)_i\le rX.
+\]
+Testing each $U_i$ gives $tX+(r-t)x_i\le r$. Summing these $m$
+inequalities gives $X\le mr/(mt+r-t)$, and $m\le rX$ gives the
+claimed bound.
+
+Suppose now that $t=1$ and the strict mass hypothesis holds.
+As $mr/(m+r-1)$ increases with $m$, we have $m\ge v$. But
+$m\le rX\le v$. Thus $m=l=\dim J_l=v$, $X=v/r$, and all the
+single-member inequalities are equalities. In particular $x_i=1/r$,
+every $U_i$ is tight and each two distinct members meet in a line.
+All are contained in $J_l$. The increments $w_j$ are zero-one rows
+with $r$ ones each. Each column has $r$ ones as well.
+For a fixed pair of columns, their common line has a first step
+$j$ at which it enters the flag, so both columns have a one there.
+For each column, the overlaps with all other columns total
+$r(r-1)=v-1$. Each pair therefore overlaps in exactly one row.
+
+For each row $j$, intersect any two members having a one in that
+row. Their line $L_j$ is tight and enters the flag at $j$.
+Testing $L_j$ shows that exactly $r$ members contain it. They
+must be precisely the $r$ columns of that row. The lines $L_j$
+are independent because they enter at distinct steps. Dimension
+now gives $U_i=\sum_{j:(w_j)_i=1}L_j$. The incidence matrix $P$
+satisfies $P^{\mathsf T}P=(r-1)I+\mathbf 1\mathbf 1^{\mathsf T}$.
+It is invertible over the reals and commutes with the all-ones
+matrix by regularity, so $PP^{\mathsf T}$ has the same form.
+These are the point and line incidences of the asserted plane.
+\end{proof}
+
+\section{An invariant choice from finite games}\label{game}
+We prove Theorem~\ref{generalMultiOrbit}. Two subspaces are
+commensurable if both directed distances are finite. The triangle
+inequality $d(A,C)\le d(A,B)+d(B,C)$ follows by first passing to
+$A\cap B$, then to $A\cap B\cap C$. In particular commensurability
+is transitive. Any finite collection in one class has its intersection
+of finite codimension in its sum, by intersecting the finitely many
+finite-codimension restrictions inside each member. This justifies
+all the finite quotient computations below.
+
+\subsection{Directional estimates}
+Assume $k\ge1$ and fix a slope
+\begin{equation}\label{window}
+ \frac{k}{k^2+1}<\lambda<\frac{k+1}{k^2+k+1}.
+\end{equation}
+The cross products differ by one. Define
+$f_B(X)=\lambda d(B,X)+(1-\lambda)d(X,B)$.
+The next estimate refines the comparison with sums and intersections
+of \cite[Lemma 5.1]{PR}. Suppose $X$ minimizes
+$\sum_i p_i f_{B_i}$ in its class for a finite probability law
+on subspaces $B_i$ in that class.
+\begin{lemma}[Directional rounding]\label{first}
+If $A$ satisfies $d(A,B_i)\le m$ and $d(B_i,A)\le n$ on the support,
+where $0\le m,n\le k$ are integers, then
+\[
+ \lambda d(A,X)\le m,\quad (1-\lambda)d(X,A)\le n,\qquad
+ d(A,X)\le km,\quad d(X,A)\le n+1 .
+\]
+\end{lemma}
+\begin{proof}
+In a common finite quotient the loss is
+$\lambda\dim B_i+(1-\lambda)\dim X-\dim(B_i\cap X)$.
+Replacing $X$ by $X+A$ changes the intersection dimension by
+at least $d(A,X)-d(A,B_i)$, since the image of $A\cap B_i$ in
+$(X+A)/X$ has at least this dimension. Replacing $X$ by $X\cap A$
+decreases the intersection dimension by at most $d(B_i,A)$.
+Nonnegativity of both average loss changes gives the first two bounds.
+For the other two, use
+\[
+ \lambda(km+1)-m=\lambda(k^2+1)-k+(k-m)(1-k\lambda)>0,
+ \qquad (n+2)\lambda\le(k+2)\lambda<2
+\]
+by \eqref{window}, and integrality.
+\end{proof}
+
+\subsection{The lowest stratum and its finite games}
+\begin{proof}[Proof of Theorem~\ref{generalMultiOrbit}]
+When $k=0$ all members coincide, so suppose $k\ge1$.
+Fix $\lambda$ as in \eqref{window}. On the commensurability
+class of $A_0\in\mathcal F$ write
+\[
+ h(X)=d(X,A_0)-d(A_0,X),\quad
+ f_B(X)=\lambda d(B,X)+(1-\lambda)d(X,B).
+\]
+Every finite tuple admits a common finite-dimensional quotient by its
+intersection within its sum. Ordinary dimension identities give
+\[
+ \begin{split}
+ h(X)-h(Y)&=d(X,Y)-d(Y,X),\\
+ h(X\cap Y)+h(X+Y)&=h(X)+h(Y),\\
+ X\subsetneq Y&\ \Longrightarrow\ h(X)<h(Y),\\
+ f_B(X\cap Y)+f_B(X+Y)&\leq f_B(X)+f_B(Y).
+ \end{split}
+\]
+For the last inequality, in a common finite quotient the loss is a modular
+term minus \(\dim(B\cap X)\), which is supermodular. No difference of infinite
+cardinal dimensions is used. The relative-height formula and distance
+invariance give \(h(gX)-h(X)=h(gA_0)\). Iterating,
+\(h(g^n A_0)=n h(gA_0)\), which is bounded in absolute value by \(k\). Hence
+\(h(gX)=h(X)\). The lowest-height stratum \(\mathcal F_0\) is nonempty and
+invariant (the heights are bounded integers). Reanchor within it. Members
+of \(\mathcal F_0\) have equal relative heights, and for
+\(B\in\mathcal F_0,A\notin\mathcal F_0\) we have
+\(d(B,A)<d(A,B)\leq k\).
+
+\smallskip
+\emph{Finite games.}
+For each finite \(E\subseteq\mathcal F_0\) containing \(A_0\), play a zero-sum
+game with maximizing player \(B\in E\), minimizing player \(X\) in the
+commensurability lattice, and payoff \(f_B(X)\). Call the minimizing law primal and the maximizing law dual.
+We consider finitely supported probability laws. There is a uniform elementary reduction to finitely many profiles, even
+when the original commensurability lattice is infinite. Choose an integer
+\(R>\lambda^{-1}k+(1-\lambda)^{-1}k+k\).
+If either \(d(X,A_0)>R\) or \(d(A_0,X)>R\), the triangle inequalities
+and the bounds between \(A_0\) and every \(B\in E\) imply, respectively,
+\[
+ (1-\lambda)d(X,B)>k
+ \quad\text{or}\quad
+ \lambda d(B,X)>k.
+\]
+Thus such an \(X\) is strictly dominated by the anchor \(A_0\),
+whose loss against each \(B\) is at most \(k\). For the remaining candidates,
+both distances to every \(B\in E\) are bounded by \(R+k\), so their
+payoff profiles on the finite set \(E\) take only finitely many values.
+Choose one actual subspace representative for each of these profiles.
+The finite matrix minimax theorem (for instance \cite{Sion} applied to the two simplices) yields a value \(\alpha_E\),
+a maximizing law \(\mu_E\) on \(E\), and a finitely supported
+minimizing law \(\nu_E\), with
+\[
+ \mathbb E_{\mu_E} f_B(X)\geq\alpha_E\quad\text{for every }X,
+ \qquad
+ \mathbb E_{\nu_E} f_B(X)\leq\alpha_E\quad(B\in E).
+\]
+Anchor dominance extends the first bound from the profile
+representatives to the full commensurability lattice.
+For \emph{every} optimal minimizing law each positive support member
+\(X\) minimizes the \(\mu_E\)-loss exactly, with value \(\alpha_E\). To see this,
+average these two inequalities and use positivity.
+
+Apply Lemma~\ref{first} to the exact minimizer \(X\)
+and any \(B\in E\). We obtain
+\[
+ \lambda d(B,X)\leq k,\quad (1-\lambda)d(X,B)\leq k,
+ \qquad d(B,X)\leq k^2,\quad d(X,B)\leq k+1.
+\]
+In particular
+\(-k^2\le h(X)\le k+1\) since \(A_0\in E\).
+
+\smallskip
+\emph{A strict secondary objective.}
+Among optimal minimizing probability laws maximize
+\[
+ P(\nu)=\mathbb E_{\nu} h(X)^2.
+\]
+The maximum \(\beta_E\) exists. By the last uniform distance bounds, all
+positive support members of any optimal law have joint payoff-and-height
+profiles in a fixed finite alphabet. Choose one actual representative of
+each such profile.
+The feasible probability vectors are a nonempty compact polytope and
+\(P\) is linear. This accounts for all optimal laws, not merely the initial
+chosen representatives. If positive support spaces \(U,W\) were incomparable,
+move a common positive amount \(\varepsilon\) of probability from \(U,W\)
+to \(U\cap W,U+W\). Every expected payoff weakly decreases by
+submodularity. Putting \(a=h(U)\le b=h(W)\), strict modularity gives
+\(h(U\cap W)=a-\delta\), \(h(U+W)=b+\delta\) for \(\delta>0\).
+Then the gain in potential is
+\[
+ \varepsilon\bigl(2\delta(b-a)+2\delta^2\bigr)>0,
+\]
+a contradiction. Thus every two-stage optimal primal law has chain support. Moreover the
+union of the positive supports of \emph{all} laws attaining \(\beta_E\) is
+a chain. Indeed, average any two laws, preserving feasibility and maximal potential,
+and apply the same argument. Such a chain \(L_E\) has at most
+\(k^2+k+2\) members by strict height.
+
+\smallskip
+\emph{Finite-profile stabilization.}
+The pairs \((\alpha_E,\beta_E)\) belong to a finite set independent of
+\(E\). Here is an exact coding argument which also avoids having to
+compute any LP optimal value. Take the support of a two-stage optimal primal law for \(E\).
+Label its positive support spaces by their distinct heights in
+\(\{-k^2,\ldots,k+1\}\), and record the set of occupied height slots.
+For every \(B\in E\), record its payoff row on these slots, filling unused
+slots with a fixed default. Every occupied payoff belongs to the finite alphabet
+\[
+ \{\lambda b+(1-\lambda)a:0\le a\le k+1,\ 0\le b\le k^2, a,b\in\mathbb Z\}.
+\]
+The set of occupied slots and the set of row vectors form a code with only
+finitely many possible values, independently of the number of tests.
+
+If two finite games \(E,F\) have the same code, transfer the primal
+law of \(F\) to the chain of \(E\) by matching occupied heights.
+Every row of \(E\) has a matching row of \(F\). The transferred law
+therefore obeys every \(E\) payoff bound at value \(\alpha_F\), and preserves
+the secondary potential exactly. Transfer in both directions. Weak
+duality gives \(\alpha_E=\alpha_F\), and secondary optimality then gives
+\(\beta_E=\beta_F\). In particular both values range over finite sets.
+
+\emph{Bounded finite witness.}
+The bounded-witness argument in Section~\ref{finite}
+uses only the finite games, first-order estimates, strict chain property
+and finite-profile transfer just proved. It supplies one finite
+\(E_*\subseteq\mathcal F_0\) and a two-stage optimal finite game on
+\(E_*\) such that every two-stage optimal minimizing law for
+\(E_*\) is feasible for all rows in \(\mathcal F_0\).
+Its dual law \(\mu\) gives the universal lower bound \(\alpha\).
+Take any of its two-stage optimal primal laws \(\nu\).
+The first-stage value \(\alpha\), secondary value \(\beta\), and
+the entire two-stage optimal law set agree for the finite game and the
+full family. All positive supports therefore belong to the same finite
+chain \(L=L_{E_*}\). In particular both laws have finite support.
+
+\smallskip
+\emph{Actual invariance.}
+For every \(g\in G\), the translate \(g\nu\) obeys all the
+\(\mathcal F_0\) payoff upper bounds, and \(P(g\nu)=\beta\) by height
+invariance. Thus all its positive support members lie in \(L\).
+If \(X\) has positive \(\nu\)-weight, both \(X,gX\) belong to this
+chain and have equal height, so \(X=gX\).
+Take \(H\) to be the least positive support member of \(\nu\).
+
+\smallskip
+\emph{The fractional contradiction.}
+Each positive support \(X\) of \(\nu\) is an exact minimizer of the
+\(\mu\)-loss with value \(\alpha\). The directed first-order inequalities
+against every \(A\in\mathcal F\) therefore give
+\(d(A,X)\leq k^2\), \(d(X,A)\leq k+1\).
+For \(A\notin\mathcal F_0\), the strict cross gap \(d(B,A)\leq k-1\) on the
+support of \(\mu\) improves the latter bound to \(k\) by Lemma~\ref{first}.
+
+Suppose instead that \(A\in\mathcal F_0\) and \(d(H,A)=k+1\).
+Since \(H\) is least in the positive support chain, all its members satisfy
+\(d(X,A)=k+1\) by monotonicity and the first-order upper bound.
+For \(B\in\mathcal F_0\), equal height gives
+\[
+ f_A(X)-f_B(X)=d(X,A)-d(X,B)\geq0.
+\]
+If \(\mu(B)>0\) and \(d(H,B)<k+1\), the difference is strictly positive
+at \(H\), which has positive \(\nu\)-weight. Averaging first over \(\nu\)
+and then over \(\mu\) would give a strict gap, whereas the
+\(\mu\)-averaged expectation is \(\alpha\) and the expectation of
+\(f_A\) is at most \(\alpha\). Consequently all positive
+\(\mu\)-support members have \(d(H,B)=k+1\).
+
+The last step takes place in a finite quotient of $H$. Index the support
+of $\mu$ by $B_i$, write $\mu_i=\mu(B_i)$ and put
+\[
+ K_i=H\cap B_i,\qquad K_*=\bigcap_i K_i,\qquad
+ W=H/K_*,\qquad U_i=(K_i/K_*)^\perp\le W^* .
+\]
+Here the perpendicular denotes the algebraic annihilator. The finite
+number of $K_i$ and their codimensions $k+1$ make $W$ finite-dimensional.
+Each $U_i$ has rank $k+1$. Since
+$d(K_i,K_j)\le d(B_i,B_j)\le k$, the sum $(K_i+K_j)/K_*$
+has codimension at least one in $W$, hence
+$\dim(U_i\cap U_j)\ge1$.
+
+For any test $J\le W^*$ let $T\le H$ be the inverse image of its
+annihilator in $W$. Then $d(H,T)=\dim J$ and restriction of the
+functionals in $J$ to $K_i/K_*$ has rank
+$\dim J-\dim(J\cap U_i)=d(K_i,K_i\cap T)$.
+The loss change in passing from $H$ to $T$ is therefore
+\[
+ f_{B_i}(T)-f_{B_i}(H)=
+ -(1-\lambda)\dim J+\dim J-\dim(J\cap U_i).
+\]
+Since $H$ minimizes the $\mu$-average loss, this gives, for every $J$,
+\[
+ \sum_i\frac{\mu_i}{\lambda}\dim(J\cap U_i)\le\dim J .
+\]
+These are exactly the tests \eqref{test}. Lemma~\ref{packing} with
+$r=k+1$ and $t=1$ now gives
+\[
+ \frac1\lambda=\sum_i\frac{\mu_i}{\lambda}\le k+\frac1{k+1}.
+\]
+This contradicts the strict upper endpoint of \eqref{window}.
+Thus $d(H,A)\le k$ also on the lowest stratum.
+\end{proof}
+
+\section{A bounded witness and a canonical choice}\label{finite}
+The argument giving a finite witness only uses the finite games of
+Section~\ref{game}. In particular, the proof of stabilization below is
+independent of the last step of Theorem~\ref{generalMultiOrbit}.
+We write $\mathcal F_0$ for the test family and require every finite
+test set to contain the anchor $A_0$. Use the same slope and the
+relative height based at $A_0$. Put
+\[
+\begin{aligned}
+ N&=k^2+k+2, & R&=(k^2+1)(k+2),\\
+ M&=\bigl((k^2+k+1)(2k+2)\bigr)^N, & C&=2^N\,2^{R^N}.
+\end{aligned}
+\]
+\begin{theorem}[Bounded witness and stabilization]
+For \(k\geq1\), let \(\mathcal F_0\) be any nonempty commensurable test family satisfying the ordered distance bound \(k\), with anchor \(A_0\in\mathcal F_0\) and slope \(\lambda\) in the strict window above. There is a finite subfamily \(E_*\subseteq\mathcal F_0\) containing \(A_0\), of cardinality at most \(1+CM\), such that the full test family \(\mathcal F_0\)
+and every intermediate finite subfamily of \(\mathcal F_0\) containing \(E_*\) have
+\emph{exactly the same set of two-stage optimal finitely supported laws}.
+In particular their two optimal values and their entire union of positive
+primal supports are identical. If the test family is the lowest-height stratum of an invariant family, as above, taking the least member of this support chain gives an invariant witness for the original asymmetric bounds, canonical for the fixed \(\lambda\), and eventually constant along any increasing exhaustion.
+\end{theorem}
+
+\begin{proof}
+For any finite \(E\ni A_0\), write \(L_E\) for the union of the positive
+supports of the minimizing laws attaining both \(\alpha_E\) and
+\(\beta_E\). The uncrossing argument makes \(L_E\) a chain of
+length at most \(N\). Every \(X\in L_E\), not just a member of one
+chosen optimal support, satisfies the first-order estimates
+\[
+ d(A_0,X)\leq k^2,\qquad d(X,A_0)\leq k+1.
+\]
+The triangle inequalities give for every external test \(B\in\mathcal F_0\)
+\[
+ d(B,X)\leq k^2+k,\qquad d(X,B)\leq 2k+1.
+\]
+Thus the external payoff rows on \(L_E\) take at most \(M\) possible
+values. Choose a representative test of each attained row and
+adjoin these representatives to \(E\), forming \(F\). If
+\((\alpha_F,\beta_F)=(\alpha_E,\beta_E)\), each two-stage optimal law
+for \(F\) is also two-stage optimal for \(E\), and therefore supported
+on \(L_E\). Its row constraints on the representatives imply every
+original constraint on the full family.
+
+Conversely, from this feasible law and the finite dual law for \(F\),
+weak duality shows that all further extensions have the same first-stage
+value. Since their minimizing-law feasible sets at that value are nested,
+their maximum secondary value is at most that of \(F\), and the globally
+feasible law attaining \(\beta_F\) gives the reverse inequality.
+Every further two-stage optimal law is also two-stage optimal for \(F\),
+hence is feasible for the entire family. The converse is immediate from
+the equal values. This proves equality of the full two-stage optimal
+law sets, not merely equality of one optimal choice.
+
+It remains to bound the number of enlargements. If the two values have not
+stabilized on \(E\subset F\), either \(\alpha\) strictly increases, or
+\(\alpha\) is unchanged and \(\beta\) strictly decreases. The explicit
+finite-code transfer argument in Section~\ref{game} bounds the number
+of possible attained pairs \((\alpha_E,\beta_E)\) by \(C\). There are
+\(N\) possible height slots, and at most \(R\) ordered-rank codes per
+occupied slot. Each game is coded by the subset of occupied slots and
+a set of payoff rows. Consequently, if no equality of both values occurred
+within \(C\) such expansions starting from \(\{A_0\}\), the resulting
+\(C+1\) attained pairs would all be distinct, a contradiction. Each
+expansion adds at most \(M\) tests, giving the asserted cardinal bound.
+
+For canonicity, let \(L_*\) be the resulting common positive-support
+union. It is a finite nonempty chain. The full-family primal constraints
+and the square potential are invariant under each automorphism preserving
+the family, so this chain, and in particular its least member \(H\),
+are fixed by every such automorphism. Some two-stage optimal law has
+positive weight at \(H\) by the definition of the union, and \(H\) is
+least in its support. The same exact dual law and the
+packing argument in Section~\ref{game}
+give the original sharp bounds for all members, including higher relative
+heights. For the equal-height stratum, neither the choice of anchor within \(\mathcal F_0\) nor the choice of a row representative changes the full optimal-law set.
+Every increasing exhaustive sequence of finite test families in
+\(\mathcal F_0\) eventually contains \(E_*\). From then on it returns
+the identical least chain member.
+\end{proof}
+\paragraph{A separate canonical statement for \(k=1\).}
+In this case no minimax input is necessary. Even for a nonempty family
+without any action, one of its full intersection or full sum is within
+ordered distance one of every member in both directions. To see this,
+choose incomparable \(A,B\) if possible and put
+\(U=A\cap B,S=A+B\), so \(d(S,U)=2\).
+The common finite quotient dimension formulas show that each member
+\(C\) either contains \(U\) with \(d(C,U)\leq1\), or lies in \(S\)
+with \(d(S,C)\leq1\). Indeed if \(U\not\subseteq C\), both
+\(C\cap A\) and \(C\cap B\) have images of rank at least one in the
+quotient by \(U\cap C\), with trivial intersection. The ordered bounds
+force these images to be distinct lines spanning the image of \(C\).
+If \(U\subseteq C\) and \(d(C,U)>1\), the two ordered bounds force
+\(A,B\subseteq C\) and \(C=S\).
+There cannot be a member belonging only to the first alternative and
+another belonging only to the second. If the former is \(U\) itself,
+relative height and \(d(S,U)=2\) give an immediate contradiction to
+the two ordered distances with the latter. Otherwise its image modulo
+\(U\) is a line not contained in \(S/U\), hence its intersection with
+\(S\) is \(U\). A member exclusive to the second alternative either
+misses \(U\), giving distance from the former at least two, or equals
+\(S\), giving distance back at least two. Thus all members share one
+alternative, and the full intersection or sum has the desired bounds.
+If the family is totally ordered, its diameter-one bound permits no
+strict chain of three distinct subspaces, so it has a least member.
+For invariant families both the full sum and the full intersection are invariant.
+
+\section{Irreducibility and sharpness}\label{irred}
+Suppose the only invariant subspaces are $0$ and $V$. The invariant
+space in Theorem~\ref{generalMultiOrbit} must then be one of these
+two. To understand when the reverse bound is sharp we need the
+following averaging fact. It will also give explicit choices inside
+a kernel in Section~\ref{quotients}.
+
+\begin{lemma}[Finite averaging]\label{average}
+Let invertible linear maps act jointly irreducibly on $V$, and let
+$\mathcal S$ be their monoid of words, including the identity.
+Let $W$ have finite rank $r>0$ and let $D$ be an integer with
+$r\le D\le\dim V$. Given $\epsilon>0$ there is a finitely supported
+probability law on $g\in\mathcal S$ such that simultaneously for
+all finite-dimensional $J\le V$,
+\[
+ F(J):=\mathbb E\dim(gW\cap J)\le (r/D)\dim J+\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Start with the identity word. Bound $F(J)$ by $h(\dim J)$, initially
+$h(j)=\min(j,r)$. Keep $h$ nondecreasing and discretely concave,
+with $h(0)=0$ and $h(j)=r$ for $j\ge D$. Fix $1\le j<D$ and put
+$b=(h(j-1)+h(j+1))/2$. At most one $j$-space has $F$-value above $b$.
+Indeed for two distinct $j$-spaces, supermodularity bounds their total
+by $h(j-u)+h(j+u)\le2b$, where $u\ge1$ is their directed distance.
+
+If there is an exceptional space, some generator $T$ moves it.
+With probability one half prepend $T$ to the word, replacing $F(J)$
+by $(F(J)+F(T^{-1}J))/2$. At dimension $j$ this is at most $b$,
+by the two-space estimate for a moved space and by nonexceptionality
+for a fixed one. All other bounds persist. If there is no exception
+we need no new word. In either case replace $h(j)$ by $b$.
+The two adjacent slopes are averaged, preserving the required shape.
+
+For $e_j=h(j)-rj/D$ on $0\le j\le D$, the endpoints are zero,
+$e_j\ge0$, and summing second differences gives
+\[
+ \sum_{j=1}^{D-1} e_j=
+ \sum_{j=1}^{D-1} j(D-j)
+ \left(e_j-\frac{e_{j-1}+e_{j+1}}2\right).
+\]
+Choosing the largest available decrease at each step reduces the sum
+by at least its current value divided by $\sum_{j=1}^{D-1}j(D-j)$.
+The sum falls below $\epsilon$ in finitely many steps. When $D=1$
+the initial bound suffices.
+\end{proof}
+
+For $0<r\le D$, divide these probabilities by $r/D+\epsilon$.
+Each nonzero test has dimension at least one, so we obtain a packing
+of word images of total mass arbitrarily close to $D/r$ from below.
+All tests may be restricted to the finite span of the sampled images.
+Any smaller positive mass is obtained by rescaling.
+
+\begin{lemma}[Cross incidences]\label{cross}
+Assume $\dim V=D<\infty$. For spaces $W,E$ of ranks $r,s$,
+if $\dim(gW\cap E)\ge t$ for every $g\in\mathcal S$, then $Dt\le rs$.
+If every pair of images of $W$ meets in dimension at least $t>0$,
+then $Dt\le r(r-1)+t$.
+\end{lemma}
+\begin{proof}
+For $r=0$ the claims are immediate. Test the estimate of
+Lemma~\ref{average} on $E$ and let $\epsilon$ decrease to zero.
+For the second assertion apply Lemma~\ref{packing} to the packings
+of mass approaching $D/r$ obtained above.
+\end{proof}
+
+\subsection{The two possible dimensions}
+Suppose the action is irreducible, $D=\dim V<\infty$ and some member
+has codimension greater than $k$. Then $V$ is inadmissible as $H$,
+so Theorem~\ref{generalMultiOrbit} gives $\dim B\le k^2$ for every
+member $B$. We will need more precise restrictions. For a member
+$A$ of codimension $a>k$ put $t=a-k$. The contragredient action
+is irreducible, since taking annihilators interchanges invariant
+subspaces of $V$ and $V^*$. Each image of $A^\perp$ meets every
+$B^\perp$ in dimension at least $t$, because
+\[
+ \dim(A^\perp\cap B^\perp)=a-d(B,A).
+\]
+For $b=\dim B$, Lemma~\ref{cross} gives
+\begin{equation}\label{crossbounds}
+ Dt\le a(a-1)+t,\qquad Dt\le a(D-b),\qquad ab\le kD.
+\end{equation}
+
+\begin{lemma}[Dimension rigidity at sharpness]
+Assume $k\ge2$, some codimension exceeds $k$, and some member has rank $k^2$. Then $D=k^2+k$ or $k^2+k+1$. In the first case all codimensions lie in $\{k,k+1\}$. In the second all are exactly $k+1$. In either case a symmetric incidence design with parameters $(k^2+k+1,k+1,1)$ exists.
+\end{lemma}
+\begin{proof}
+For each $A$ of high codimension $a>k$, \eqref{crossbounds} with $b=k^2$ give $D\ge ak$ and $Dt\le a(a-1)+t$. Consequently
+$a(k-1)(t-1)\le t$, which is impossible for $k,t\ge2$. Thus $a=k+1$, and $ak\le D\le ak+1$. This holds for every high codimension. Theorem~\ref{generalMultiOrbit} gives the upper rank bound for every member, so every codimension is at least $D-k^2$. The two claimed rank profiles follow.
+
+At the larger dimension $D=k^2+k+1$ the dual orbit of a
+codimension-$k+1$ member has pairwise intersections of dimension
+at least one. Its finite packings have masses arbitrarily close
+to $D/(k+1)=k+1/(k+1)$ by Lemma~\ref{average}.
+Lemma~\ref{packing} therefore produces the plane.
+
+For $D=k^2+k$ take two orbits in $V^*$, consisting of
+annihilators of ranks $k+1$ and $k$, respectively. Write their
+members as $U$ and $W$. Every $U$ meets all the other $U$'s
+and all the $W$'s in positive dimension. Adjoin a line $L$ to
+$V^*$, lifting the first orbit to $U\oplus0$ and the second to
+$W\oplus L$. These spaces have rank $k+1$ and meet pairwise.
+For $0<\delta<k$ take finite packings in the original orbits of
+masses $k-\delta$ and $k+1-\delta$. Multiply their weights by
+$c=k/(k+1)$ and $d=1/(k+1)$, respectively.
+For a test $J\le V^*\oplus L$, put $J_0=J\cap V^*$ and
+$e=\dim J-\dim J_0$. A lifted $U$ contributes its original
+intersection with $J_0$. The rank for a lifted $W$ increases
+by at most $e$. The combined test sum is thus bounded by
+\[
+ (c+d)\dim J_0+d(k+1-\delta)e\le \dim J .
+\]
+The mass is $k+1/(k+1)-\delta$. Choose $\delta$ small enough
+to exceed the strict threshold in Lemma~\ref{packing} with
+$r=k+1$. This proves the claim in the lower dimension as well.
+\end{proof}
+
+The lower-dimensional argument also identifies the puncture.
+The independent point spaces of the plane span $V^*\oplus L$.
+Some point lies outside $V^*$. Each of the $k+1$ selected blocks
+containing it must be a lifted $W$, so their pairwise intersection
+is exactly $L$. Thus that point is $L$. All other lifted $W$'s
+in the design must also contain $L$. A second point outside $V^*$
+would have to lie on the same $k+1$ blocks, which is impossible.
+Deleting $L$ and intersecting the blocks with $V^*$ recovers
+a punctured plane in the two original orbits.
+
+\paragraph{Consequences.}
+If no projective plane of order $k\ge2$ exists, an irreducible
+action in finite dimension admits the bounds $k,k^2-1$.
+Indeed take $H=V$ if all codimensions are at most $k$, and
+otherwise take $H=0$ and use the dimension rigidity just proved.
+Bruck and Ryser \cite{BR} exclude orders $6$ and $14$, giving
+reverse bounds $35$ and $195$. The separate nonexistence result
+for order $10$ \cite{Lam,Bright} gives $99$.
+These numbers are upper bounds.
+
+In infinite dimension the bounds improve to $k,k$ for every
+irreducible action. Theorem~\ref{generalMultiOrbit} already gives
+this if $H=V$. Otherwise every member has finite rank. If a rank
+$r$ exceeded $k$, all images of that member would meet pairwise
+in dimension at least $r-k$. Lemma~\ref{average} would yield
+finite packings of arbitrarily large mass by taking $D$ arbitrarily
+large, contrary to Lemma~\ref{packing}.
+
+\paragraph{Exact cross incidences for finite families.}
+There is also a useful exact version of the cross-product estimate. If $U_i$, $i\in I$, is any finite nonempty family in a space of finite dimension $D>0$ permuted by jointly irreducible linear operators, put $r=|I|^{-1}\sum_i\dim U_i$. Then for every actual subspace $J$,
+\[
+\frac1{|I|}\sum_i\dim(U_i\cap J)\le\frac rD\dim J.
+\]
+Indeed the left side minus $(r/D)\dim J$ is an invariant supermodular function and has a least maximizer (finite rank profiles give attainment, and intersections of maximizers remain maximizers). Irreducibility implies this maximizer is zero or the full space. Both values are zero. In particular if all ranks equal $r$ and all cross intersections with a test $E$ have rank at least $t$ where $Dt=r\dim E$, each intersection has rank exactly $t$. Apply this to the subfamily of all codimension-$k+1$ members at the lower sharp dimension $D=k^2+k$. If the indexed family is finite, every high-codimension annihilator meets every codimension-$k$ annihilator in exactly one dimension, independently of transitivity on that subfamily.
+
+\paragraph{A sharp mixed-rank family.}
+For prime-power $k$, take the point set of $\mathrm{PG}(2,k)$ with one point $p$ removed, so $D=k^2+k$. The first dual coordinate supports are the lines avoiding $p$, of size $k+1$. The others are the lines through $p$ with $p$ deleted, of size $k$. Two distinct supports of the first type intersect in one point. One from each type also intersects in one point. Supports of the second type partition the point set. Thus every directed support difference has size at most $k$. Take the primal subspaces to be the coordinate complements. Their ranks are $k^2-1$ and $k^2$. The point stabilizer acts transitively on the remaining points and permutes both types. Use its coordinate permutations together with each individual-coordinate doubling, over $\mathbb Q$. A nonzero invariant subspace contains a coordinate axis by subtracting the vector from its doubled image, and then contains every axis by transitivity, so is the full space. The full space violates the one-sided $k$ bound on the first type. Zero is the only admissible invariant subspace, and the second type realizes $k^2$. There is a fully explicit Lean certificate at $k=2$. The six points are edges of $K_4$, the first four supports are stars and the other three are perfect matchings. The certificate includes the coordinate permutations and doublings.
+
+\section{Orbits and irreducible quotients}\label{quotients}
+
+\subsection{A choice determined by one orbit}
+For $k\ge1$, apply the two-stage construction to an orbit
+$\mathcal O$ alone. Its canonical invariant $H$ minimizes the loss
+for a finite law on $\mathcal O$, since it occurs with positive
+weight in an optimal minimizing law. If $A$ is an outside member,
+put $m=\max_{B\in\mathcal O}d(A,B)$ and $n=\max_{B\in\mathcal O}d(B,A)$.
+Lemma~\ref{first} gives
+\[
+ d(A,H)\le km,\qquad d(H,A)\le n+1 .
+\]
+Thus the very same $H$ works for the entire family if every outside
+member satisfies $n<k$. In particular this holds when $\mathcal O$
+is the unique lowest orbit. A positive height difference $\delta$
+then gives $d(H,A)\le k-\delta+1$. A reverse distance bound
+$m\le k-\eta$ gives $d(A,H)\le k^2-k\eta$.
+
+\subsection{Using one word for two tests}
+In a finite-dimensional quotient we can extract a common word
+from the averaging lemma. This matters when the actions on the
+quotient and kernel have to come from the same group element.
+
+\begin{lemma}[Common saturation]\label{sat}
+Let $U_i$ be a finite fractional subspace packing with nonnegative weights $x_i$ of total $X$. Let tests $A,B$ have ranks at most $r$, and meet every $U_i$ in dimension at least $t$. If $(2t+1)X>2r$, some single $U_i$ meets \emph{both} tests in exactly dimension $t$.
+\end{lemma}
+\begin{proof}
+Otherwise each sample has the sum of its two intersection dimensions at least $2t+1$. The two packing test constraints bound the weighted sum by $\dim A+\dim B\le2r$, contrary to the weight hypothesis.
+\end{proof}
+
+For an irreducible word action on a $D$-dimensional space, Lemma~\ref{average} gives finite feasible packings of word images of any rank-$r$ starting space with $r>0$ for any positive mass strictly less than $D/r$. Consequently Lemma~\ref{sat} yields a single actual word simultaneously saturating both tests whenever $D(2t+1)>2r^2$. This statement requires no independent sampling of factor actions.
+
+In this section only, write $K$ for an invariant subspace of $V$ (the scalar field is kept implicit). For this subspace and quotient $Q=V/K$, denote the image of $A$ by $\bar A$. Ordered distance admits the genuine kernel/quotient budget
+\[
+d(A\cap K,B\cap K)+d(\bar A,\bar B)\le d(A,B).
+\]
+For example, set $C=A\cap B$, $P=A\cap K$, $S=C+P\le A$. Additivity in the comparable interval gives $d(A,B)=d(A,S)+d(S,C)$.
+Here $d(S,C)=d(A\cap K,B\cap K)$, and
+$d(A,S)\ge d(A,B+K)=d(\bar A,\bar B)$. In particular an ordered quotient distance $k$ exhausts the global budget and forces $A\cap K\subseteq B\cap K$.
+
+\begin{theorem}[Critical irreducible quotient]\label{crit}
+Suppose $Q=V/K$ is a finite-dimensional irreducible invariant quotient of dimension $D$. Let $r$ be the maximum codimension of a quotient member $\bar A$, suppose $r>k\ge1$, and set $t=r-k$. If
+\[
+D(2t+1)>2r^2,
+\]
+then for any original member $A_0$ with quotient codimension $r$, the subspace $H=A_0\cap K$ is invariant and witnesses $d(H,A)\le k$, $d(A,H)\le k^2$ for the entire original family. Both original ambient dimension and number of orbits can be infinite. Quotient ranks can vary.
+\end{theorem}
+\begin{proof}
+Dualize in the finite quotient. Its dual member spaces $U_A=\bar A^\perp$ have ranks at most $r$. Every word image of $U_{A_0}$ meets every $U_A$ in at least $t$, since
+$d(\bar A,\bar A_0)=r-\dim(U_A\cap U_{A_0})\le k$.
+The finite dual action is irreducible. Lemma~\ref{sat} with its finite word law gives, for every pair $A,B$, one word member $Z$ of maximal quotient codimension such that
+$d(\bar A,\bar Z)=d(\bar B,\bar Z)=k$.
+If $A,B$ also have maximal codimension, the reverse ordered distances are $k$ as well. The kernel/quotient budget thus identifies
+$A\cap K=Z\cap K=B\cap K$. This common intersection is invariant, because the operators permute the maximal-codimension stratum.
+For any other $A$, take a shared word with $A_0$. Then
+$A\cap K\subseteq Z\cap K=H$. Therefore $d(H,A)\le d(A_0,A)\le k$, and $d(A,H)=\dim\bar A$. Apply Theorem~\ref{generalMultiOrbit} in $Q$. Irreducibility and the member of codimension $r>k$ force the invariant approximant in $Q$ to be zero, hence $\dim\bar A\le k^2$.
+\end{proof}
+
+\begin{lemma}[Quantitative common-word budget]\label{quant}
+With an irreducible finite quotient of dimension $D>1$, choose an anchor of dual quotient rank $r>0$. For any two target dual ranks $a,b$, there is a single word image $U$ of the anchor with
+\[
+D(\dim(U\cap U_A)+\dim(U\cap U_B))\le r(a+b).
+\]
+Consequently, if $\kappa=d(A\cap K,B\cap K)$, then
+\[
+D(\kappa+r+b)\le 2kD+r(a+b).
+\]
+\end{lemma}
+\begin{proof}
+If every word's sum exceeded $r(a+b)/D$, integrality would force it to be at least $(r(a+b)+1)/D$. Choose a feasible word mass $X$ strictly between $D(a+b)/(r(a+b)+1)$ and $D/r$. Summing the two test constraints contradicts that lower bound. For the actual common word member $Z$, apply the genuine ordered kernel/quotient budget to $A,Z$ and $Z,B$ and use kernel distance's triangle inequality.
+The two quotient contributions are $r-\dim(U_A\cap U)$ and $b-\dim(U\cap U_B)$, so adding yields the displayed inequality.
+\end{proof}
+If all dual ranks lie between $s$ and $r$ and the anchor has rank $r$, Lemma~\ref{quant} gives the uniform bound
+\[
+D\,d(A\cap K,B\cap K)+(D-r)(r+s)\le 2kD.
+\]
+In particular if $K$ is itself irreducible in a finite-dimensional two-layer representation, and an integer $0\le k'\le k$ satisfies
+\[
+D(k'+1)+(D-r)(r+s)>2kD,\qquad D-s+(k')^2\le k^2,
+\]
+the kernel family has diameter at most $k'$. Apply Theorem~\ref{generalMultiOrbit} inside $K$ to find invariant $H\le K$ of forward distance at most $k'$ and reverse at most $(k')^2$ on the kernel family. For every original member $A$,
+$d(H,A)=d(H,A\cap K)$ and
+$d(A,H)=\dim\bar A+d(A\cap K,H)\le D-s+(k')^2\le k^2$.
+The argument allows correlated actions on the two factors and arbitrary extensions between them. For example the numerical values $k=2$, $r=s=3$, $D=6$, $k'=1$ meet these two-layer conditions but not the strict critical-quotient threshold.
+
+\section*{Formal verification and contributions}
+\pdfbookmark[1]{Formal verification and contributions}{formal}
+The formal proof of Theorem~\ref{generalMultiOrbit} in Lean 4.37.1
+starts from a linear group action, closure of the nonempty family
+and the finite directed quotient bounds. In particular it takes
+neither a saddle point nor a packing certificate as an extra
+hypothesis. The set version is
+\texttt{group\_multi\_orbit\_quadratic\_set} in
+\texttt{DotExplore.MultiOrbit}. The indexed versions allow repetitions.
+The finite witness statement is implemented using
+\texttt{actual\_bounded\_finite\_witness} and
+\texttt{actual\_global\_optimal\_finite\_witness}.
+The checks for these declarations use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The development also covers the case $k=1$, the irreducible design
+obstruction, the infinite-dimensional irreducible bound and the
+critical quotient criterion. The explicit mixed-rank example checked
+in Lean has $k=2$. The family for all prime powers, the geometric
+description after deleting the added point, and the applications
+of external plane nonexistence results are presented here as
+mathematical arguments. The formal proof uses relative quotient
+identities and a separate packing development. The direct flag and
+annihilator computations in this text give the corresponding
+arguments independently of access to the code.
+
+Axel Hu initiated and directed the research and sponsors the
+submission. Dot developed the proofs and their Lean formalizations.
+OpenAI Codex prepared this integrated exposition, supplied the
+intermediate arguments from the project manuscripts and checked
+the correspondence with the formal statements. No human authorship
+is claimed.
+
+\begingroup
+\small
+\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{99}
+\bibitem{Bright} C. Bright, K. K. H. Cheung, B. Stevens, I. Kotsireas and V. Ganesh,
+\emph{A SAT-based resolution of Lam's problem}, \arX{2012.04715}.
+\bibitem{BR} R. H. Bruck and H. J. Ryser, \emph{The nonexistence
+of certain finite projective planes}, Canad. J. Math. \textbf{1}
+(1949), 88--93. \href{https://doi.org/10.4153/CJM-1949-009-2}{DOI}.
+\bibitem{CZ} Y. Cong and Y. Zhao,
+\emph{Integrality-gap bounds for weighted matchoids and matroid intersection},
+\arX{2609.21477}.
+\bibitem{Fu} Z. F\H{u}redi,
+\emph{Maximum degree and fractional matchings in uniform hypergraphs},
+Combinatorica \textbf{1} (1981), 155--162.
+\bibitem{H} H. Hirai, \emph{Horospherically convex optimization
+for fractional subspace packing and its applications}, \arX{2608.13972}.
+\bibitem{KP} D. Kazhdan and A. Polishchuk,
+\emph{Almost invariant subspaces and operators}, \arX{2107.08085}.
+\bibitem{Lam} C. W. H. Lam, L. Thiel and S. Swiercz,
+\emph{The non-existence of finite projective planes of order 10},
+Canad. J. Math. \textbf{41} (1989), 1117--1123.
+\href{https://doi.org/10.4153/CJM-1989-049-4}{DOI}.
+\bibitem{LSV} J. Lee, M. Sviridenko and J. Vondr\'ak,
+\emph{Matroid matching: the power of local search}, Lemma 6.1,
+\href{https://theory.stanford.edu/~jvondrak/data/matroid-parity-SICOMP.pdf}{author's copy}.
+\bibitem{PR} A. Polishchuk and J. Ryan,
+\emph{Almost invariant elements in modular lattices and subspaces},
+\arX{2612.00906v1}.
+\bibitem{Sion} M. Sion, \emph{On general minimax theorems},
+Pacific J. Math. \textbf{8} (1958), 171--176.
+\href{https://doi.org/10.2140/pjm.1958.8.171}{DOI}.
+\end{thebibliography}
+\endgroup
+\end{document}

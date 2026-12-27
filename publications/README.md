@@ -1,0 +1,30 @@
+# Hexagon Math editions
+
+[Home](../README.md) · [Numbered preprints](../papers/) · [Earlier preprints](https://github.com/AxelHu/entropy-and-tensors/tree/main/papers)
+
+Open a title for the proof guide, earlier versions and attribution.
+Each row shows the latest edition of one work. An article may combine
+several numbered preprints.
+
+| Hexagon | Paper | Files | Proofs |
+| --- | --- | --- | --- |
+| [2612.09247v1](https://hexagonmath.org/2612.09247v1) | [Planar real-analytic contractions with an attractor of lower dimension zero](2612.09247/) | [PDF](2612.09247/v1/paper.pdf) · [TeX](2612.09247/v1/paper.tex) | [Lean](2612.09247/#lean-proofs) |
+| [2612.08958v1](https://hexagonmath.org/2612.08958v1) | [An isolated minimum and effective dimension bounds for projections of the ternary Cantor product](2612.08958/) | [PDF](2612.08958/v1/paper.pdf) · [TeX](2612.08958/v1/paper.tex) | [Lean](2612.08958/#lean-proofs) |
+| [2612.08768v1](https://hexagonmath.org/2612.08768v1) | [Exact overlaps for nonhomogeneous diagonal self-affine measures](2612.08768/) | [PDF](2612.08768/v1/paper.pdf) · [TeX](2612.08768/v1/paper.tex) | [Lean](2612.08768/#lean-proofs) |
+| [2612.08431v1](https://hexagonmath.org/2612.08431v1) | [The quadratic one-sided bound for arbitrary invariant subspace families](2612.08431/) | [PDF](2612.08431/v1/paper.pdf) · [TeX](2612.08431/v1/paper.tex) | [Lean](2612.08431/#lean-proofs) |
+| [2612.08426v1](https://hexagonmath.org/2612.08426v1) | [Fractional entropy powers and uniform bounds on discrete entropy increments](2612.08426/) | [PDF](2612.08426/v1/paper.pdf) · [TeX](2612.08426/v1/paper.tex) | [Lean](2612.08426/#lean-proofs) |
+| [2612.06322v2](https://hexagonmath.org/2612.06322v2) | [Exact overlaps and dimension for stationary measures and conformal attractors](2612.06322/) | [PDF](2612.06322/v2/paper.pdf) · [TeX](2612.06322/v2/paper.tex) | [Lean](2612.06322/#lean-proofs) |
+| [2612.06005v1](https://hexagonmath.org/2612.06005v1) | [The Star Steiner Ratio in Every Dimension and the Planar Extremizers](2612.06005/) | [PDF](2612.06005/v1/paper.pdf) · [TeX](2612.06005/v1/paper.tex) | [Lean](2612.06005/#lean-proofs) |
+| [2612.02957v1](https://hexagonmath.org/2612.02957v1) | [Exact overlaps and full slices for self-similar sets and measures in Euclidean space](2612.02957/) | [PDF](2612.02957/v1/paper.pdf) · [TeX](2612.02957/v1/main.tex) | [Lean](2612.02957/#lean-proofs) |
+
+## Versions and licenses
+
+The PDFs and TeX sources here match the files published by Hexagon Math
+byte for byte. Each version is kept in its own directory. Follow the
+versioned Hexagon links for the contributor, provenance and disclosures.
+Axel Hu sponsored these AI-assisted works. No human authorship is claimed.
+
+The articles are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+This repository's [MIT license](../LICENSE) covers the accompanying code.
+The linked proof libraries retain their own licenses. Each guide distinguishes
+the formalized statements from the other arguments in the article.

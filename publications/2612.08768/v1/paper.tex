@@ -1,0 +1,1209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.95in]{geometry}
+\usepackage[unicode,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact overlaps for nonhomogeneous diagonal self-affine measures},pdfauthor={Axel Hu}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ch}[1]{\chi(#1)}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\repo}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\lean}[2]{\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/formal/DiagonalDimension/#1.lean}{\texttt{#2}}}
+\title{\vspace{-11mm}Exact overlaps for nonhomogeneous\\diagonal self-affine measures}
+\author{\normalsize Sponsored by Axel Hu\thanks{Axel Hu directed this project.
+The original preprints were developed with Dot, an AI assistant.
+OpenAI Codex prepared this integrated version. No human authorship is claimed.}}
+\date{December 2026 \qquad\textnormal{Preprint}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the dimension formula for a diagonal self-affine Bernoulli measure
+whose signed contraction lists distinguish the coordinates. The linear
+part can depend on the letter. Exact overlaps enter through the entropy
+rates of restricted affine maps. When each coordinate is free, the
+dimension is the capped Lyapunov dimension. This removes homogeneity
+from Rapaport's theorem for measures.
+
+We give a proof using finite words up to the final passage to local
+dimension. A rectangular Fourier estimate replaces a limit theorem for
+small perturbations. A nested choice of entropy minimizers gives the
+covering bound, while a change of weights on prefixes gives the matching
+small-ball estimate. The proof is formalized in Lean, including the
+almost sure limit and Hausdorff dimension statements.
+\end{abstract}
+
+\section{The formula}
+Let $\A$ be a finite alphabet with probability vector $p$. Letters
+are independent, of common law $p$. On $\R^d$, $d\ge1$, let
+\[
+       f_a(x)_i=b_{a,i}+r_{a,i}x_i,\qquad
+       a\in\A,\quad i\in[d]:=\{1,\ldots,d\},\quad 0<|r_{a,i}|<1.
+\]
+All coordinates use the \emph{same} letter. Let $\mu$ be the probability
+measure satisfying
+\begin{equation}\label{fp}
+              \mu=\sum_{a\in\A}p_a(f_a)_*\mu .
+\end{equation}
+We recall the construction and uniqueness in \S\ref{sec:balls}.
+Use natural logarithms throughout. Write
+\[
+ h=-\sum_a p_a\log p_a,\quad
+ \chi_i=-\sum_a p_a\log|r_{a,i}|,\quad
+ \ch{S}=\sum_{i\in S}\chi_i,\qquad \chi_1\le\cdots\le\chi_d ,
+\]
+where $0\log0=0$. The coordinates have been reordered if necessary.
+
+For a word $w$, let $f_w$ be the composition with the first letter
+outermost, and write $f_w(x)=B_w+L_w x$, with multiplication coordinatewise.
+For $S\subseteq[d]$ let $f_{w,S}$ be the resulting tuple of scalar
+affine maps in the coordinates of $S$. For a random word $W_n$ of length
+$n$, define
+\[
+ R(S)=\lim_{n\to\infty}\frac{H(f_{W_n,S})}{n}.
+\]
+This is the entropy of the \emph{map}, not of a choice of word for
+that map. The limit exists by subadditivity under composition. Let
+$[0]=\varnothing$.
+
+\begin{thm}\label{main}
+Suppose $p_a>0$ and the lists of signed ratios are pairwise distinct:
+\begin{equation}\label{sep}
+           i\ne j\ \Longrightarrow\;
+           r_{a,i}\ne r_{a,j}\ \text{for some }a\in\A .
+\end{equation}
+Put
+\begin{equation}\label{cut}
+       s(S)=\min_{T\subseteq S}\{ R(T)+\ch{S\setminus T}\},
+       \qquad D=\sum_{i=1}^d\frac{s([i])-s([i-1])}{\chi_i}.
+\end{equation}
+Then for $\mu$-almost every $z$,
+\begin{equation}\label{conclusion}
+ \lim_{\rho\downarrow0}
+ \frac{\log\mu(\overline B_2(z,\rho))}{\log\rho}=D ,
+\end{equation}
+where the balls are closed Euclidean balls. Every set of positive
+$\mu$-outer measure has Hausdorff dimension at least $D$, and a Borel
+set of full measure has dimension $D$.
+\end{thm}
+
+No quantitative separation of distinct maps is needed. Neither the
+absolute ratios nor the exponents need be distinct. The sum defining
+$D$ telescopes within a group of equal exponents.
+
+\begin{cor}\label{free}
+Suppose in each individual coordinate the words of each common length
+define distinct affine maps. Under the other hypotheses of
+Theorem~\ref{main},
+\[
+        s(S)=\min\{h,\ch{S}\},\qquad D=\min\{d,\dim_L\},
+\]
+where for $m=\max\{0\le j\le d:\ch{[j]}\le h\}$,
+\[
+   \dim_L=
+   \begin{cases}
+        m+(h-\ch{[m]})/\chi_{m+1},&m<d,\\
+        d h/\ch{[d]},&m=d.
+   \end{cases}
+\]
+In particular the capped formula holds for \emph{any} probability
+vector if the $\chi_i$ are distinct and each coordinate system has
+no exact overlaps.
+\end{cor}
+
+\begin{proof}
+For nonempty $T$ one has $R(T)=h$. Compare $T=S$ and
+$T=\varnothing$ in \eqref{cut}; all other nonempty choices cost at
+least $h$. Substitution yields the displayed formula, including when
+$h$ is a partial sum of the $\chi_i$. For the last assertion discard
+the letters of probability zero. This affects neither \eqref{fp} nor
+$h$ nor the exponents. A pair of identical signed lists on the support
+would give equal exponents.
+\end{proof}
+
+\paragraph{Context.}
+The last assertion answers the question after Rapaport's
+Theorem~1.2 \cite[p.~4]{R}: the common linear part in his theorem
+for measures is unnecessary. His Theorem~1.1 for sets already
+allows varying diagonal linear parts. For earlier results with
+exponential separation see \cite{R0,Feng}. On the line, the
+entropy-rate formula was proved by OpenAI \cite{O} and by Kittle and
+Kogler \cite{KK}. We use the scalar threshold argument from the
+latter work.
+
+This article combines the diagonal theorem and examples of
+\cite[Theorem~1.1]{DO} with the finite-scale proof of \cite{DD}.
+The latter proof is tailored to diagonal maps. The more general
+product formula of \cite[Theorem~1.2]{DO} uses invariant subspaces
+in place of coordinate subsets. We make no claim of absolute
+continuity even at full dimension.
+
+\paragraph{Two coordinates.}
+Write $R_i=R(\{i\})$, $R_{12}=R(\{1,2\})$ and $s_i=s([i])$.
+For $\chi_1\le\chi_2$ and distinct signed lists, \eqref{cut} gives
+\[
+\begin{aligned}
+  s_1&=\min\{\chi_1,R_1\},\\
+  s_2&=\min\{\chi_1+\chi_2,\chi_1+R_2,\chi_2+R_1,R_{12}\},\\
+  D&=s_1/\chi_1+(s_2-s_1)/\chi_2 .
+\end{aligned}
+\]
+The term $\chi_1+R_2$ can be the unique minimum. Take
+\[
+ (x,y)\longmapsto (\tfrac23 x+a,\tfrac14 y+b),
+ \qquad (a,b)\in\{0,1\}^2
+\]
+with independent fair digits at each step. Each coordinate identifies
+two letters, but all $2^n$ digit strings in that coordinate have
+distinct translations. Indeed, a nonzero difference polynomial with
+coefficients in $\{0,\pm1\}$ cannot vanish at $2/3$ or $1/4$, by
+the rational root test. Thus $R_1=R_2=\log 2$ and $R_{12}=2\log 2$.
+As $\chi_1=\log(3/2)<\log 2<\chi_2=\log 4$, we get $s_1=\chi_1$,
+$s_2=\chi_1+\log 2$ and $D=3/2$.
+
+To see the role of signs, take the two equally likely maps
+\[
+ (x,y)\longmapsto (\tfrac23 x+a,-\tfrac23 y+a),\qquad a\in\{0,1\}.
+\]
+The same test applies at $2/3$ and $-2/3$. The absolute ratios and
+exponents agree, yet Corollary~\ref{free} gives
+$D=\log 2/\log(3/2)>1$. Change the second multiplier to $2/3$
+and the measure lies on the diagonal. Its dimension is now one
+by the one-dimensional case and the bi-Lipschitz embedding
+$x\mapsto(x,x)$. This explains why \eqref{sep} matters.
+
+\paragraph{Proof strategy.}
+At the rectangular scale of a word, the entropy per letter is at most
+the right side of the minimum in \eqref{cut}. We prove that if removal
+of any one coordinate saves \emph{less} than its full scale cost, then
+the entropy per letter is already $R(S)$. The key steps are:
+\begin{enumerate}
+\item A sum of sufficiently small independent perturbations, with
+positive variance in some coordinate, forces entropy growth in that
+case. A finite family of inverse word products allows us to test a
+whole rectangle of frequencies (\S\ref{sec:noise}).
+\item A gap to $R(S)$ would supply just such perturbations from
+unresolved pieces of the past. We first prove a variance bound on
+every path of scales (\S\ref{sec:path}), then resample disjoint
+windows of a finite history (\S\ref{sec:past}).
+\item For local dimension we stop charging each coordinate at a
+deterministic block index. The same sequence of sets yields a
+matching mass bound and covering count (\S\ref{sec:finite}).
+\end{enumerate}
+In particular we do not need a dimensionality theorem for projections
+or a normal approximation. The only use of infinite words will be
+to pass from finite affine laws to the measure itself.
+
+\section{Natural rectangles}\label{sec:rect}
+Let $\pi_S$ keep the coordinates in $S$ and set the rest to zero.
+Set
+\[
+  X_w=\pi_S B_w,\qquad P_w=X_w/L_w,\qquad Q_w=\floor{P_w},
+\]
+with componentwise division and floors, \emph{including the signs}
+of $L_w$. The set $S$ is usually fixed and suppressed. We write
+$B_n,L_n,X_n,P_n,Q_n$ for the corresponding random variables on
+a word of length $n$. Fix an integer $A\ge1$ with
+$\|B_w\|_\infty\le A$ for all words; a geometric series suffices.
+We use constants depending on the system and $d$, but independent
+of word length. Define
+\[
+       E_S(n)=H(L_n,X_n),\qquad
+       F_S(n)=H(Q_n\mid L_n).
+\]
+The entropy cost of retaining all of $L_n$ instead of the coordinates
+in $S$ is at most $|\A|\log(n+1)$: record the letter counts. The
+restricted map determines its translations and multipliers by
+evaluation at $0$ and $1$. Thus $E_S(n)/n\to R(S)$ and
+$F_S(n)\le E_S(n)\le nh$.
+
+For a finite-valued perturbation $Z$ independent of the word let
+\[
+          N_S(n,Z)=H\left(\floor{(X_n+Z)/L_n}\ \middle|\ L_n\right).
+\]
+A fixed translate changes grid entropy by at most $d\log 2$, since
+each translated cell meets at most two cells per coordinate and the
+same holds in reverse. Hence $N_S(n,Z)\ge F_S(n)-d\log2$ by giving $Z$.
+
+\begin{lem}\label{extension}
+Writing $N=N_S$, $F=F_S$, one has, uniformly in $Z,m,n$,
+\begin{align}
+        N(m+n,Z)&\ge N(m,Z)+F(n)-C ,\label{ext1}\\
+        N(m+n,Z)&\ge \sum_{|u|=m}p_u N(n,Z/L_u)-C .\label{ext2}
+\end{align}
+Here $p_u$ is the probability of the word $u$.
+\end{lem}
+\begin{proof}
+Use independent words $u,v$ of lengths $m,n$. Condition further
+on $L_u,L_v$, which together determine $L_{uv}$. The reading is
+the floor of
+\[
+           \frac{(X_u+Z)/L_u+X_v}{L_v}.
+\]
+Given the two scales this determines $\floor{(X_u+Z)/L_u}$ up to
+boundedly many choices, since $|L_{v,i}|\le1$ and $\|X_v\|_\infty\le A$.
+This prefix label has conditional entropy $N(m,Z)$. For the remaining
+entropy give $u,Z$ as well; the suffix reading is then a known
+translate on each scale and costs at least $F(n)-d\log 2$. This proves
+\eqref{ext1}. Instead, give only $u$ in addition to the two scales,
+and remove the corresponding fixed translation. This gives
+\eqref{ext2}.
+\end{proof}
+
+Consequently $F_S(n)-C$ is superadditive. There are limits
+\[
+    \sigma(S)=\lim_n F_S(n)/n,\qquad
+    F_S(n)\le n\sigma(S)+C,\qquad E_S(n)\ge nR(S).
+\]
+The last inequality follows by subadditivity of the exact labels.
+The bounded translation box has at most $(2A+3)/|L_{n,i}|$ cells
+in coordinate $i$. Thus for $T\subseteq S$,
+\begin{equation}\label{upper}
+      \sigma(S)\le R(S),\qquad
+      0\le\sigma(S)-\sigma(T)\le\ch{S\setminus T}.
+\end{equation}
+Call $S$ \emph{strict} when
+\begin{equation}\label{strict}
+   \sigma(S)<\sigma(S\setminus\{i\})+\chi_i\qquad(i\in S).
+\end{equation}
+We will show that strict sets satisfy $\sigma(S)=R(S)$.
+
+\section{A finite perturbation test}\label{sec:noise}
+
+For a real random variable $Y$ write $v(Y)=\E(Y-Y')^2$ for twice
+its variance, using an independent copy $Y'$. For vectors set
+$v_i(Y)=v(Y_i)$. All variables here have finite support.
+
+\begin{prop}\label{growth}
+Under \eqref{sep}, let $S$ be strict. There are $k\ge0$ and
+$\delta>0$ with the following property. For every $v_0>0$ and all
+sufficiently large $n$ there is $\eps>0$ such that
+\begin{equation}\label{positive}
+        N_S(n+k,Z)\ge F_S(n)+\delta n
+\end{equation}
+whenever $Z$ is a sum of independent vectors, each with support of
+diameter at most $\eps$ in the maximum norm, and $v_j(Z)\ge v_0$
+for some $j\in S$. The perturbations are independent of the word.
+There is no restriction on their number.
+\end{prop}
+
+The order of quantifiers matters: $\eps$ can be extremely small
+compared with the smallest rectangle at length $n$. We will be
+able to supply the perturbations by going as far back in the
+history as needed.
+
+\subsection{Copies at inverse word scales}
+For a deterministic vector $\ell$ with no zero coordinates let
+\[
+ H_\ell(Y)=H(\floor{Y/\ell}),\qquad
+ \Delta_{\ell,T}(Y)=H_\ell(Y)-H_\ell(\pi_T Y).
+\]
+For independent $U,V_1,\ldots,V_b$ and $V=\sum V_i$,
+\begin{align}
+ H_\ell(V+U)&\ge H_\ell(\pi_T U)+\Delta_{\ell,T}(V)-O_d(1),
+      \label{projineq}\\
+ H_\ell(U+V)-H_\ell(U)
+   &\le \sum_{i=1}^b\big(H_\ell(U+V_i)-H_\ell(U)\big)+O_{d,b}(1).
+      \label{diminish}
+\end{align}
+Indeed, with integer-valued vectors and ordinary entropy the first
+inequality follows by first reading $\pi_T(U+V)$ and then giving
+$U$ for the remaining entropy. The second follows from diminishing
+increments: $H(U+V_i)-H(U)=I(V_i;U+V_i)$, which cannot increase
+after adding independent noise to the second argument. Apply these
+integer versions to the floors of the individual vectors divided by
+$\ell$. The carry in the sum of $b+1$ floors costs at most
+$d\log(b+1)$ in either direction.
+
+For each coordinate $i$ and each $j\ne i$, choose a letter
+$a(i,j)$ separating the two signed ratios. The function on the
+coordinate indices $l$ given by
+\[
+      \prod_{j\ne i}\left(r_{a(i,j),l}^{-1}
+                              -r_{a(i,j),j}^{-1}\right)
+\]
+vanishes except at $i$, where it is nonzero. By expansion, the
+vectors $L_w^{-1}$ for a finite set $\cB$ of words, possibly
+including the empty word, span $\R^d$. In particular for some $c>0$
+\begin{equation}\label{frame}
+     \sum_{w\in\cB}\left(\sum_i x_i/L_{w,i}\right)^2
+                   \ge c\sum_i x_i^2 \qquad (x\in\R^d).
+\end{equation}
+Fix this set and put $k=\max_{w\in\cB}|w|$. For independent
+copies $Z^w$ of $Z$ define
+\[
+                   Z^*=\sum_{w\in\cB} Z^w/L_w .
+\]
+For $T\subseteq S$, conditioning on $L_n$ in
+\eqref{projineq}--\eqref{diminish} gives
+\begin{align}
+ \E_{L_n}\Delta_{L_n,T}(Z^*)
+   &\le F_S(n)-F_T(n)+O(1) \notag\\
+   &\quad+\sum_{w\in\cB}\big(N_S(n,Z/L_w)-F_S(n)\big).
+                                                     \label{total}
+\end{align}
+This sum is controlled by just one experiment with $Z$. Indeed, for
+$w$ of length $m\le k$, use \eqref{ext2} and the lower bound
+$N_S(n,Z/L_u)\ge F_S(n)-d\log2$ for the other words of length $m$.
+By \eqref{ext1} we can also append $k-m$ letters at bounded loss.
+It follows that
+\[
+   p_w\big(N_S(n,Z/L_w)-F_S(n)\big)
+       \le N_S(n+k,Z)-F_S(n)+O(1).
+\]
+Substitution into \eqref{total}, with $K=\sum_{w\in\cB}1/p_w$, yields
+\begin{equation}\label{price}
+ \E_{L_n}\Delta_{L_n,T}(Z^*)\le
+ F_S(n)-F_T(n)+K\big(N_S(n+k,Z)-F_S(n)\big)+O(1).
+\end{equation}
+Here $K$ and the bounded cost are independent of $n,Z$.
+
+\subsection{A simultaneous rectangular Fourier estimate}
+The point of the copies is that one can lower bound the entropy
+\emph{remaining after projecting}, even if the original perturbation
+is concentrated near a sloping line.
+
+\begin{lem}\label{frameentropy}
+For a fixed finite collection of scales $\ell$, all coordinates
+nonzero, choose $\eps>0$ sufficiently small in terms of the scales
+and the system. If $Z$ is a sum as in Proposition~\ref{growth} with
+this diameter bound, then at any of those scales, for $j\notin T$
+with $v_j(Z)>0$,
+\begin{equation}\label{fineq}
+   \Delta_{\ell,T}(Z^*)\ge
+      \log\sqrt{v_j(Z)}-\log|\ell_j|-C .
+\end{equation}
+The constant $C$ does not depend on the scales, $Z$ or $\eps$.
+\end{lem}
+\begin{proof}
+Write $s_i=\sqrt{v_i(Z)}$, $q_i=1+\floor{s_i/|\ell_i|}$, and
+$Q=\prod_i q_i$. These widths satisfy
+\[
+ q_i|\ell_i|>s_i,\qquad q_i|\ell_i|\le2s_i\quad\text{if }q_i>1 .
+\]
+Put $D_0=4(d+1)$ and for $m\in\Z^d$ set
+\[
+                 t_i(m)=m_i/(D_0 q_i\ell_i).
+\]
+We use the characteristic function with phase $e^{\mathrm i t\cdot x}$,
+without $2\pi$. If $|m_i|<q_i$ for all $i$, each frequency
+$|t_i(m)|$ is at most $1/(D_0|\ell_i|)$. Choose $\eps$ so small that
+every scalar phase $t(m)\cdot(Y/L_w)$ on one summand $Y$ of $Z$
+has oscillation at most one, for every $w$ and every listed scale.
+This choice is independent of the widths and of the number of summands.
+
+For a real $U$ of oscillation at most one, the independent-copy
+identity gives
+\[
+        |\E e^{\mathrm iU}|^2=\E\cos(U-U')
+                      \le 1-c_1v(U)\le e^{-c_1 v(U)}
+\]
+with an absolute $c_1>0$. Multiply over summands and copies, using
+additivity of $v$ under independent sums. By \eqref{frame} applied
+to $x_i=t_i(m)(Z_i-Z'_i)$ and averaged,
+\[
+   \sum_{w\in\cB}v\big(t(m)\cdot (Z/L_w)\big)
+          \ge c\sum_i t_i(m)^2s_i^2
+          \ge c_2\sum_i m_i^2 .
+\]
+The last inequality uses $q_i>1$ whenever $m_i\ne0$. Hence for
+some fixed $c_3>0$,
+\begin{equation}\label{gaussian}
+       |\E e^{\mathrm i t(m)\cdot Z^*}|\le e^{-c_3\sum_i m_i^2}.
+\end{equation}
+
+Let $\mathcal M=\prod_i\{0,\ldots,q_i-1\}$. For a corner $z$ of any
+grid cell use the nonnegative kernel
+\[
+       \left|\sum_{m\in\mathcal M}
+                 e^{\mathrm i t(m)\cdot(Z^*-z)}\right|^2 .
+\]
+In the cell all phases in the exponent have absolute value
+at most $d/D_0$, so the kernel is at least $Q^2/4$. Its expectation
+is at most $C Q$: expand the square, note that each difference
+occurs at most $Q$ times, and sum \eqref{gaussian} over $\Z^d$.
+Thus every grid atom has probability at most $C'/Q$, giving
+$H_\ell(Z^*)\ge\log Q-O(1)$.
+
+For the converse marginal bound, $v_i(Z^*)\le C s_i^2$ by independence
+and the fixed finite family of inverse products. Therefore
+\[
+                   H(\floor{Z_i^*/\ell_i})\le\log q_i+O(1).
+\]
+For clarity, divide by $q_i$ first and take the floor. This integer
+has bounded second moment about a suitable integer center: center
+before flooring at the mean of the real variable. The entropy is
+bounded by comparison with probabilities proportional to
+$(1+|l|)^{-2}$ about that center, by the log-loss inequality.
+The remainder modulo $q_i$ then costs at most $\log q_i$.
+Subtract the marginal bounds over $T$ from the joint lower bound.
+The result is at least $\log q_j-O(1)$, proving \eqref{fineq}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{growth}]
+Use Lemma~\ref{frameentropy} for all possible $L_n$ and
+$T=S\setminus\{j\}$. By \eqref{price},
+\[
+    F_{S\setminus\{j\}}(n)+n\chi_j-F_S(n)
+       \le K\big(N_S(n+k,Z)-F_S(n)\big)+C-\log\sqrt{v_0}.
+\]
+For nonempty $S$, the left side divided by $n$ has a strictly positive
+limit, uniformly over $j\in S$ by \eqref{strict}. This gives
+\eqref{positive} with $\delta$ independent of $v_0$. The assertion
+for the empty set is vacuous.
+\end{proof}
+
+\section{Unresolved variance along every scale path}\label{sec:path}
+
+We next find perturbations inside the original word distribution.
+The estimates in this section are deterministic in the future scales.
+
+\subsection{Reduction to a fixed entropy surplus}
+Suppose for a contradiction that $S$ is strict and
+$\sigma(S)<R(S)$. Replacing letters by words of length $l$ multiplies
+each $\chi_i$, $\sigma(T)$ and $R(T)$ by $l$, since block concatenation
+has exactly the original law at multiples of $l$. The new single-letter
+linear part has entropy at most $|\A|\log(l+1)$. For odd $l$,
+\eqref{sep} persists by taking constant words; this detail matters when
+only the signs differ. Choose $l$ sufficiently large and odd, and rename
+the resulting system. We now have
+\begin{equation}\label{surplus}
+     \gamma=R(S)-\sigma(S)-H(r_{W_1})>0,\qquad
+        1/M\le |r_{a,i}|\le 1/2
+\end{equation}
+for a fixed integer $M\ge2$. Here and below $r_{W_1}$ means the full
+vector of ratios of one letter.
+
+For a length-$n$ word $w$ call its sequence of individual linear parts
+$U(w)$ its \emph{colors}. All prefixes and suffixes have known scales
+given $U$. For $Y=P_{W_n}$ we have
+\begin{equation}\label{excess}
+       H(Y\mid U)-H(\floor{Y/\eps}\mid U)\ge n\gamma-C_\eps
+                       \qquad(\eps>0).
+\end{equation}
+Indeed $U,Y$ determine $(L_n,X_n)$, while $H(U)=nH(r_{W_1})$.
+The unit grid given $U$ costs at most $F_S(n)$, and refining it to
+the indicated mesh costs a bounded amount for fixed $\eps$.
+
+A scale path consists of vectors $\ell_j$ with $\ell_0=\mathbf1$ and
+$1/M\le|\ell_{j+1,i}/\ell_{j,i}|\le1/2$ for every $i,j$.
+Fix $\eps>0$. On each color fiber, with its conditional law $\lambda$,
+put
+\[
+                     Y_j(w)=P_w/(\eps\ell_j).
+\]
+A partition at step $j$ is admissible if in each cell every coordinate
+of $Y_j$ has diameter at most one. For such a partition $\mathcal P$ let
+\[
+ V_j(\mathcal P)=\sum_{C\in\mathcal P}\lambda(C)
+                   \sum_i v_i(Y_j\mid C),\qquad
+ V_j^*=\max_{\mathcal P} V_j(\mathcal P).
+\]
+The maximum exists because the fiber is finite. Choose an attaining
+partition as a function only of the fiber, $\eps$ and the current
+scale $\ell_j$. Define
+\[
+ Z(n,\ell_j,w)=\sum_i v_i(Y_j\mid C_w),\qquad
+             \Phi_n(\ell_j)=\E_{W_n} Z(n,\ell_j,W_n),
+\]
+where $C_w$ is the chosen cell in the color fiber of $w$. Thus
+$0\le Z\le d$ and $\Phi_n(\ell_j)=\E_U V_j^*$. The dependence on
+$\eps$ is suppressed. It is essential that the chosen partition need
+not depend on the route to the current scale.
+
+\begin{prop}\label{path}
+Under \eqref{surplus} there are constants $c,C>0$ such that for every
+$\eps>0$, every sufficiently large $n$ depending on $\eps$, every
+sufficiently large $H$ depending on $n,\eps$, and \emph{every} path,
+\begin{equation}\label{pathineq}
+                 cn\le\sum_{j=0}^{H-1}\Phi_n(\ell_j)\le Cn .
+\end{equation}
+The upper bound holds for all $n,H$.
+\end{prop}
+
+\subsection{Comparing paired distances and squares}
+For a scalar $X$ put $D_1(X)=\E|X-X'|$ for an independent copy $X'$.
+For an admissible partition $\mathcal P$ write
+\[
+    D_j(\mathcal P)=\sum_{C\in\mathcal P}\lambda(C)
+                          \sum_i D_1(Y_{j,i}\mid C).
+\]
+For \emph{any} admissible partitions $\mathcal P_j$ and $H$, on a
+single fiber we claim
+\begin{align}
+       \sum_{j<H}V_j^*&\le C_d H(\lambda),\label{Vup}\\
+       \sum_{j<H}D_j(\mathcal P_j)
+              &\le \alpha H(\lambda)+C_{d,\alpha}\sum_{j<H} V_j^*
+                      \qquad(\alpha>0).\label{trade}
+\end{align}
+Here $H(\lambda)$ is the entropy of the sampled word in the fiber.
+We give the scale argument, a version of the ball estimate in
+\cite{AO}.
+
+In a single coordinate use the pseudodistances
+$d_j(x,y)=|Y_{j,i}(x)-Y_{j,i}(y)|$. They at least double at each
+step. Sample a cell of $\mathcal P_j$ by its mass and two independent
+points in that cell. Write $D_j'$ for the resulting distance, at most
+one. Both marginals are $\lambda$. For a support point $x$, write
+$B_j(x,r)$ for a closed ball in this pseudodistance. For $0<r\le1$,
+\[
+     \sum_{j<H}\log
+        \frac{\lambda B_j(x,2)}{\lambda B_j(x,r/2)}
+           \le \lceil\log_2(4/r)\rceil\,(-\log\lambda\{x\}).
+\]
+In fact the large ball at the later time is contained in the earlier
+small ball after that many steps; telescope on residue classes. When
+$D_j'>r$ the small balls are disjoint and both are in each large
+ball. One of the log ratios is at least $\log 2$. Using the two
+marginals, we obtain
+\[
+             \sum_{j<H}\pr(D_j'>r)
+                  \le C(1+\log(1/r)) H(\lambda).
+\]
+Integration gives a bound for the sum of first moments, hence for
+second moments. Use the maximizing partitions and sum over coordinates
+to get \eqref{Vup}. For arbitrary partitions, integrate only up to
+$r_0$ and bound the part above $r_0$ by the second moment divided
+by $r_0$. Taking $r_0$ small gives \eqref{trade}. No nesting of the
+maximizers is required.
+
+\subsection{A threshold estimate}
+We include the finite scalar estimate from the argument of
+Kittle and Kogler \cite[Lemma~2.2]{KK}, as in \cite{RA}. For
+independent, finitely supported real variables $X,Y$,
+\begin{equation}\label{threshold}
+  \int_{\R} H(\ind_{\{X\le a\}}\mid X+Y)\,da
+             \le36\sqrt{D_1(X)D_1(Y)}.
+\end{equation}
+To see this, write $F_X(t)=\pr(X\le t)$ and $T_X(u)=\pr(X'> X+u)$.
+For $u>0$ let $Z=F_X(X+u)$. We have $\pr(Z\le v)\le v$ on $[0,1]$
+and $\E(1-Z)=T_X(u)$. Consequently
+\[
+                 \E\sqrt{(1-Z)/Z}\le6\sqrt{T_X(u)} .
+\]
+Indeed on $Z\ge1/2$ use Cauchy--Schwarz. On $Z<1/2$, an event of
+probability $e\le 2T_X(u)$, the integral of $Z^{-1/2}$ is at most
+$\int_0^e v^{-1/2}\,dv=2\sqrt e$ by the quantile bound.
+
+Given $s=X+Y$, predict the event $X\le a$ and its complement with
+probabilities proportional to
+\[
+          F_X(a)(1-F_Y(s-a)),\qquad (1-F_X(a))F_Y(s-a).
+\]
+Apart from finitely many thresholds, the observed event has positive
+weight. The expected log loss bounds conditional entropy from above.
+For each realization split the integral about $a=X$. On the side
+$a=X+u$ the loss is
+\[
+       \log\left(1+
+             \frac{1-F_X(X+u)}{F_X(X+u)}
+             \frac{F_Y(Y-u)}{1-F_Y(Y-u)}
+          \right).
+\]
+Using $\log(1+t)\le\sqrt t$, independence and the bound above for
+$X$ and $-Y$, its expectation is at most
+$36\sqrt{T_X(u)T_Y(u)}$ for almost all $u>0$. Reflection gives the
+same estimate for the other side. Integrate using Cauchy--Schwarz
+and $\int_0^\infty T_X(u)\,du=D_1(X)/2$ to get \eqref{threshold}.
+
+\subsection{An auxiliary sequence of refinements}
+Work on one fixed color fiber. Draw $m$ independent words there,
+and let $Y^{(1)},\ldots,Y^{(m)}$ denote the corresponding values of
+$P$. Record their exact sum $\Sigma$. Its entropy satisfies
+\begin{equation}\label{sumcode}
+             H(\Sigma)\le n|\A|\log(m+1).
+\end{equation}
+Indeed $P_w$ is a sum of contributions $\pi_S b_{w_l}$ divided by
+the product of ratios from position $l$ through the end, inclusive.
+These divisors are common to all copies. At every position record
+the multiplicity of each letter over the copies.
+
+For a partition $\mathcal P$ let $\mathcal P^{(m)}$ denote the list
+of its $m$ cell labels. Start with $\mathcal P_0$ given by
+$\floor{Y/\eps}$. Given an admissible $\mathcal P_j$, one can choose
+a refining partition $\mathcal P_{j+1}$ admissible at the next scale,
+such that
+\begin{equation}\label{refinement}
+   H(\mathcal P_{j+1}^{(m)},\Sigma)
+     \le H(\mathcal P_j^{(m)},\Sigma)+C_{m,M}D_j(\mathcal P_j).
+\end{equation}
+Here the same refinement is used on every copy. For each cell $C$
+choose a representative $x_C$ and form
+\[
+             T_i(x)=M\big(Y_{j,i}(x)-Y_{j,i}(x_C)+1\big)\in[0,2M]
+                              \quad(x\in C).
+\]
+Use all tests $T_i(x)-l\le\theta$ for $0\le l\le2M$ integral and
+all $i$, with a single common $\theta\in[0,1]$. The new cells have
+$T_i$-diameter at most one, so the next $Y_{j+1,i}$-diameter is at
+most one.
+
+To bound the cost, condition on the list of old cells, \emph{before}
+conditioning on $\Sigma$. The copies in these cells are independent.
+For a given axis $i$ and threshold index $l$, the sum of the
+$T_i-l$ across copies is known from the old cells and $\Sigma$.
+In the conditional entropy of a single test we can thus replace
+$\Sigma$ by this scalar sum for an upper bound. Apply
+\eqref{threshold} to one copy and the sum of all the others. The
+dispersion of the latter is at most the sum of their dispersions,
+and $\sqrt{uv}\le u+v$. Thus the integrated cost of this test is
+bounded by $36M$ times the sum over copies of their conditional
+dispersions in $Y_{j,i}$. Sum over tests and copies and average
+over old cell lists. By nonnegativity the integral on $[0,1]$ is
+no larger than on the line. A common choice of $\theta$ gives
+\eqref{refinement}, for instance with $C_{m,M}=36m^2 M(2M+1)$.
+
+For sufficiently large $H$ the terminal partition reads $P$ exactly:
+the finite set of distinct values separates in at least one
+coordinate after expansion by $2^H/\eps$. This choice is uniform
+over paths and over the finitely many color fibers, with no estimate
+on how large $H$ must be. Summing \eqref{refinement} and applying
+\eqref{trade} gives, in the current fiber,
+\begin{align}
+ m\big(H(Y)-H(\floor{Y/\eps})\big)
+     &\le H(\Sigma)+C_{m,M}
+           \left(\alpha H(\lambda)+C_{d,\alpha}\sum_{j<H}V_j^*\right).
+                                                        \label{ladder}
+\end{align}
+The auxiliary partitions in this proof can use the whole path;
+only the maxima on the right will be used for sampling.
+
+\begin{proof}[Proof of Proposition~\ref{path}]
+Average \eqref{ladder} over the colors. By \eqref{excess} and
+\eqref{sumcode}, since $H(\lambda)\le n\log|\A|$,
+\[
+ m(n\gamma-C_\eps)
+  \le n|\A|\log(m+1)+C_{m,M}
+        \left(\alpha n\log|\A|+C_{d,\alpha}\sum_{j<H}\Phi_n(\ell_j)\right).
+\]
+First choose $m$ large so the first term on the right is at most
+$mn\gamma/4$. Then choose $\alpha>0$ so the first term within the
+parentheses, with its coefficient, costs at most $mn\gamma/4$.
+For fixed $\eps$, take $n$ large enough to absorb $mC_\eps$ and
+then $H$ large enough to recover the exact values. This gives the
+lower bound with a constant independent of $\eps$. The upper bound
+is \eqref{Vup} averaged over colors.
+\end{proof}
+
+\section{Resampling disjoint windows of the past}\label{sec:past}
+
+Consider an ordinary word $x$ of length $t$, measuring ages backwards
+from its end. A window of length $n$ at age $j$ is the block of $n$
+letters immediately preceding the final $j$ letters. In the factorization
+$x=u v w$ with $|v|=n$, $|w|=j$, these words are still in their original
+order. Set
+\[
+      \ell_j(x)=L_w,\qquad Z_j(x)=Z(n,\ell_j(x),v).
+\]
+The final $j$ letters determine the scale; the window itself is
+independent of them. Let $\mathcal F_j$ denote the information of
+those $j$ letters. Then $Z_j$ is $\mathcal F_{j+n}$-measurable and
+\begin{equation}\label{pathmean}
+         \E(Z_j\mid\mathcal F_j)=\Phi_n(\ell_j(x)).
+\end{equation}
+The scales form an initial segment of an admissible path.
+
+\begin{lem}\label{packet}
+Under \eqref{surplus} there is an $\eta>0$ such that for every
+$\eps>0$ with $d\eps^2\le1$ and all sufficiently large $t$, there is
+a fixed family of disjoint windows of the length-$t$ word for which
+\[
+              \pr\left(\eps^2\sum_{\text{windows}} Z_j\ge1\right)
+                   \ge\eta.
+\]
+Window lengths may vary.
+\end{lem}
+\begin{proof}
+First build one band starting at a prescribed age $a$. Take $n$ large
+enough for Proposition~\ref{path} and for $da\le cn/2$. Choose $H>a$
+sufficiently large in that proposition, with $H-a$ a multiple of $n$.
+Use ages $a\le j<H$ and $t\ge H+n$. On every history,
+\[
+        cn/2\le\sum_{a\le j<H}\Phi_n(\ell_j(x))\le Cn ,
+\]
+since the omitted ages cost at most $da$. Taking expectations in
+\eqref{pathmean} gives the same bounds on the expected total score.
+In addition, for $a\le j<H$,
+\begin{equation}\label{second}
+     \sum_{j+n\le l<H}\E(Z_l\mid\mathcal F_{j+n})\le Cn .
+\end{equation}
+Indeed by the tower property the left side is the conditional
+expectation of the sum of the corresponding $\Phi_n(\ell_l(x))$,
+which is bounded on every path.
+
+Divide the ages into successive chunks of length $n$, choose one
+parity of chunks by a fair coin, and select one uniform age in each
+retained chunk independently. Make all choices independently of the
+word. The selected windows are disjoint. A given age is selected with
+probability $1/(2n)$, and distinct ages are selected jointly with
+probability at most $1/n^2$ and only at distance at least $n$.
+For the selected score $Z_*$ this gives
+\[
+       \E Z_*\ge c/4,\qquad
+       \E Z_*^2\le d C/2+2C^2=:C_0 .
+\]
+For the diagonal terms use $Z_j^2\le dZ_j$. For the others, multiply
+\eqref{second} by $Z_j$, take expectations, sum and use the upper
+bound $Cn$ on the expected total.
+
+Construct $b$ bands successively, taking the start of each beyond the
+last window of the previous bands. This remains possible because
+$n$ can be chosen anew in each band. For the sum $Z_{\rm all}$ over
+their selected windows,
+\[
+     \E Z_{\rm all}\ge bc/4,\qquad
+     \E Z_{\rm all}^2\le b^2C_0,\qquad
+     \pr(Z_{\rm all}\ge bc/8)\ge (c/8)^2/C_0=:\eta .
+\]
+Both latter bounds use Cauchy--Schwarz, not independence of the
+bands. Take $b$ with $\eps^2bc/8\ge1$. For each sufficiently large
+$t$, average out the choices to fix one schedule with at least this
+success probability.
+\end{proof}
+
+\subsection{The replacement law}
+For a scheduled window $x=u v w$, let $\widetilde v$ be a fresh
+sample of a length-$|v|$ word conditioned on the same colors and the
+same chosen cell as $v$ at scale $L_w$. The update $v\mapsto\widetilde v$
+preserves the word law: given the outside letters, it is resampling
+in a partition of the window. It also preserves \emph{all} letter
+colors and hence all scales. The other scheduled windows are
+disjoint, so their words and their partitions are unchanged. The
+current window stays in its cell, preserving its own score as well.
+
+Give each scheduled window weight $\eps^2Z_j\le1$. If the total is at
+least one, retain windows in a fixed order through the first crossing
+of one. Their total is between one and two. Otherwise retain none.
+The decision is unchanged by every update. Thus updating just the
+retained windows also preserves the law. More explicitly, for a
+single update the event on which it is enabled is a union of its
+resampling cells with outside letters given. Replacing on that event
+and doing nothing elsewhere preserves the conditional law. Compose
+these updates; since their sampling laws are unchanged by updates
+of the other windows, one may draw all proposals independently
+given the original $x$.
+
+The normalized translation satisfies $P_{uv}=P_u/L_v+P_v$.
+The increment from the displayed window is therefore exactly
+\[
+                 (P_{\widetilde v}-P_v)/L_w .
+\]
+Given $x$, let $Z_x$ be the sum of these increments for the retained
+windows. The preceding facts give the following identity in law,
+where the right side uses the additional samples:
+\begin{equation}\label{mixture}
+                   (L_t,P_t)\ \overset{\rm law}=
+                   (L_x,P_x+Z_x), \qquad x\sim W_t.
+\end{equation}
+Each summand has conditional support of diameter at most $\eps$ by
+admissibility of the partition of $P_v/(\eps L_w)$. The sum of its
+paired coordinate variances is precisely $\eps^2Z_j(x)$. It follows
+that
+\begin{equation}\label{bounds}
+   \sum_i v_i(Z_x)\le2\quad\text{for every }x,\qquad
+   \pr_x\big(\exists i\in S:\ v_i(Z_x)\ge 1/(d+1)\big)\ge\eta .
+\end{equation}
+These variances are for fixed $x$. On success their sum is at least
+one and coordinates outside $S$ are zero.
+
+\subsection{Recovering the cost of the prefix}
+We claim that for any fresh length $l$,
+\begin{equation}\label{fee}
+       F_S(t+l)\ge F_S(t)+\E_x N_S(l,Z_x)-C .
+\end{equation}
+The cost $C$ is independent even of $\eps$, $t$ and the schedule.
+In particular there is no cost proportional to the number of windows.
+
+To see this, take independent prefix and suffix words of lengths
+$t,l$. With the suffix variables denoted by $X_l,L_l$ put
+\[
+             G=\floor{(P_t+X_l)/L_l}.
+\]
+As in Lemma~\ref{extension}, condition on the two multipliers rather
+than their product. Given them, $G$ recovers $\floor{P_t}$ up to
+bounded ambiguity, whence
+\[
+     F_S(t+l)\ge F_S(t)+H(G\mid L_t,L_l,\floor{P_t})-C_1 .
+\]
+Use \eqref{mixture} in the last conditional entropy and now give
+$x$. For each $x$, the extra conditioning on $\floor{P_x+Z_x}$
+costs at most its entropy. This is bounded uniformly by
+\eqref{bounds} and the integer second-moment estimate used in
+Lemma~\ref{frameentropy}. With this label dropped and $L_l$ given,
+$P_x$ merely translates the grid, at a further bounded cost.
+This proves \eqref{fee}.
+
+\begin{prop}\label{saturation}
+Under \eqref{sep}, $\sigma(S)=R(S)$ for every strict set $S$.
+Consequently $\sigma(S)=s(S)$ for \emph{every} coordinate set.
+\end{prop}
+\begin{proof}
+Continue the contradiction under \eqref{surplus}. Apply
+Proposition~\ref{growth} with $v_0=1/(d+1)$ to any sufficiently
+large $n$. Reduce the resulting $\eps$ so $d\eps^2\le1$, then use
+Lemma~\ref{packet} for every sufficiently large $t$. On the event
+in \eqref{bounds} we have $N_S(n+k,Z_x)\ge F_S(n)+\delta n$.
+Everywhere else $N_S(n+k,Z_x)\ge F_S(n)-O(1)$ by
+\eqref{ext1} and the fixed-translate bound. Hence \eqref{fee} gives
+\[
+       F_S(t+n+k)\ge F_S(t)+F_S(n)+\eta\delta n-C_2 .
+\]
+For fixed $n$, iterate from any admissible $t$ and use the limiting
+slope of $F_S$. This yields
+$(n+k)\sigma(S)\ge F_S(n)+\eta\delta n-C_2$, impossible as
+$n\to\infty$. The possible dependence of the starting $t$ on $n$
+has disappeared. The blocking reduction therefore proves the first
+assertion for the original system.
+
+By \eqref{upper} we always have $\sigma(S)\le s(S)$. For a strict
+set equality follows by using $T=S$ in \eqref{cut}. Otherwise for
+some $i\in S$,
+$\sigma(S)=\sigma(S\setminus\{i\})+\chi_i$. An attaining choice for
+the smaller set supplies equality by induction, starting at the
+empty set.
+\end{proof}
+
+\section{Mass and covering bounds at a common radius}\label{sec:finite}
+
+We return to the original alphabet. Now that the natural rates are
+known, the local dimension proof uses two different observations of
+a large letter block. The first is a grid cell, the second a tuple
+of exact maps. We explain why their total prices match, even though
+different coordinates run for different numbers of blocks.
+
+\subsection{Nested minimizers}
+The function $R$ is submodular:
+\[
+            R(T\cap T')+R(T\cup T')\le R(T)+R(T').
+\]
+For fixed $n$ this is entropy submodularity for the tuple of
+restricted maps; divide by $n$ and take limits. Hence
+$g(T)=R(T)-\ch{T}$ is submodular too. For each $S$ choose a subset
+$J(S)$ of least cardinality among the minimizers of $g$ on subsets
+of $S$. If $S\subseteq S'$ and $Y$ minimizes on subsets of $S'$,
+then $J(S)\cap Y$ minimizes on subsets of $S$: use submodularity
+and compare $J(S)\cup Y$ with $Y$. Minimal cardinality gives
+$J(S)\subseteq Y$. In particular $J(S)$ is unique and
+\begin{equation}\label{nested}
+          J(S)\subseteq J(S')\quad(S\subseteq S'),\qquad
+          s(S)=R(J(S))+\ch{S\setminus J(S)} .
+\end{equation}
+
+\subsection{Deterministic times}
+Set $\Delta_i=s([i])-s([i-1])$, so $0\le\Delta_i\le\chi_i$.
+Fix $a<D<b$. For a large positive integer $L$ put
+\[
+    u_i=\floor{L/\chi_i},\quad U=\sum_i u_i\Delta_i,
+      \qquad V=\sum_i(2+\chi_i).
+\]
+As $LD-\sum_i\Delta_i\le U\le LD$, choose $L$ so that
+\begin{equation}\label{margin}
+      (L+1)a<U-3,\qquad U+V+2<(L+1)b .
+\end{equation}
+Choose an integer $M$ with $M\chi_i\ge L+2$ for all $i$, so
+$M\ge u_i$. Then fix a positive block length $l$ so large that
+for all $S,T\subseteq[d]$,
+\begin{equation}\label{largeblock}
+ \begin{split}
+       F_S(l)&\ge l(s(S)-1/M),\qquad E_T(l)\le l(R(T)+1/M),\\
+       l&\ge M d\log(4A+3).
+ \end{split}
+\end{equation}
+This is possible by Proposition~\ref{saturation}. The same bound $A$
+on translations works after grouping.
+
+For each $n\ge1$ read $nM$ independent blocks $w_j$ of length $l$,
+numbered from $j=0$. Use the radius and schedule
+\begin{equation}\label{schedule}
+  r=nl(L+1),\quad \rho=e^{-r},\qquad
+  S_j=\{i:j<nu_i\},\quad T_j=J(S_j),\quad
+  v_i=\#\{j:i\in T_j\}.
+\end{equation}
+Both sequences of sets are decreasing. Each $S_j$ is an initial
+segment in Lyapunov order. Telescoping within each such segment
+and then using \eqref{nested} gives
+\begin{equation}\label{match}
+       \sum_j s(S_j)=nU,\qquad
+       \sum_j R(T_j)=nU-\sum_i(nu_i-v_i)\chi_i .
+\end{equation}
+
+\subsection{A typical family}
+Write $x=w_0\cdots w_{nM-1}$. On block $j$ observe
+\[
+    Q_j=\floor{\pi_{S_j}B_{w_j}/L_{w_j}},\qquad
+                K_j=(L_{w_j},\pi_{T_j} B_{w_j}).
+\]
+Let $I_j$ be minus the log of the conditional probability of the
+observed $Q_j$ given $L_{w_j}$, and let $J_j'$ be minus the log of
+the probability of the observed $K_j$. Their means are $F_{S_j}(l)$
+and $E_{T_j}(l)$. Call the word good when
+\begin{align}
+   \sum_j I_j&\ge\sum_j F_{S_j}(l)-nl,\qquad
+   \sum_j J_j'\le\sum_j E_{T_j}(l)+nl,\label{info}\\
+ \left|\sum_{j<m} -\log|L_{w_j,i}|-ml\chi_i\right|
+            &\le nl\qquad
+                (i\in[d],\ m\in\{nu_i,v_i,nM\}).\label{scales}
+\end{align}
+The failure probability is $O(1/n)$: each test is a sum of at
+most $nM$ independent bounded variables, with bounds uniform in
+$n$ as there are only finitely many possible block observables.
+Use Chebyshev's inequality and a union bound. From now on all
+implied constants may depend on the fixed choices $L,M,l$.
+
+For a good word all final multipliers have modulus at most $\rho$.
+Moreover if $i\in S_j$, the modulus of the product in coordinate
+$i$ through block $j$, inclusive, is at least $\rho$. Indeed the
+negative log at $nu_i$ is at most $nl(u_i\chi_i+1)\le r$, and
+increments are nonnegative.
+
+\begin{prop}\label{finite}
+For any $z\in\R^d$ the good words satisfy
+\begin{equation}\label{mass}
+  \pr\big(x\text{ good},\ \|B_x-z\|_\infty\le (A+1)\rho\big)
+                          \le \exp\{-nl(U-3)\}.
+\end{equation}
+The number of occupied anchor cells satisfies
+\begin{equation}\label{count}
+   \#\{\floor{B_x/\rho}: x\text{ good}\}
+                       \le (4A+3)^d\exp\{nl(U+V+2)\}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For \eqref{mass}, at position $j$ fix a prefix $u$ of whole blocks
+and a current linear part $\lambda=L_{w_j}$. If the current block
+can be completed to a word counted on the left, then for $i\in S_j$
+\[
+   \left|\frac{B_{w_j,i}}{\lambda_i}
+               -\frac{z_i-B_{u,i}}{L_{u,i}\lambda_i}\right|
+                 \le 2A+1.
+\]
+This follows by writing the translation of the entire word and
+using the lower bound on the product through the current block.
+Thus at most $(4A+3)^d$ grid labels $Q_j$ are possible for fixed
+$u,\lambda$. There could be many more actual blocks.
+
+Give each possible block its probability multiplied by $e^{I_j}$.
+For one fixed pair $(\lambda,Q_j)$ the sum of these weights over
+\emph{all} blocks with that pair is $\pr(L_{w_j}=\lambda)$. Hence
+at every prefix the weight sum over admissible next blocks is at
+most $(4A+3)^d$, after summing over $\lambda$. The sum of the products
+of weights along the relevant words is at most $(4A+3)^{dnM}$ by
+induction. By \eqref{info}, \eqref{largeblock} and \eqref{match},
+the log of the factor introduced on a good word is at least
+$nl(U-2)$. The total log overhead is at most $nl$, giving
+\eqref{mass}.
+
+For \eqref{count}, the number of possible lists $(K_j)_j$ on good
+words is at most $\exp\{\sum_j E_{T_j}(l)+nl\}$: each such list
+has probability at least the reciprocal by independence and
+\eqref{info}. For a fixed list the first $v_i$ scalar maps in
+coordinate $i$ are known, by nesting. The remaining translations
+contribute a range of diameter at most
+\[
+                    2A\exp\{-l\chi_i v_i+nl\}
+\]
+to coordinate $i$ of the anchor $B_x$, by \eqref{scales}. Thus per
+list the number of grid cells is at most
+\[
+             (4A+3)^d\exp\left\{\sum_i(r+nl-l\chi_i v_i)\right\};
+\]
+each exponent inside the sum is nonnegative because $v_i\le nu_i$.
+Combining the two costs and using \eqref{largeblock} and
+\eqref{match}, the exponent besides the constant is at most
+\[
+ \begin{split}
+    l\sum_j R(T_j)+2nl+\sum_i(r+nl-l\chi_i v_i)
+       &= nl\left(U+2+\sum_i(L+2-u_i\chi_i)\right)\\
+       &\le nl(U+V+2).
+ \end{split}
+\]
+This is \eqref{count}. The $v_i$ have canceled: paying for the exact
+map until a coordinate exits costs precisely the amount saved in its
+final grid description.
+\end{proof}
+
+\section{The measure and its local dimension}\label{sec:balls}
+
+On the countable product with the iid letter law define
+$\Pi(\omega)=\lim_{n}B_{\omega_{[0,n)}}$. A common contraction
+factor less than one and the bound $A$ give convergence for every
+$\omega$. The limit is measurable, and for every prefix $x$ of
+$\omega$ it satisfies
+\begin{equation}\label{tube}
+                    |\Pi(\omega)_i-B_{x,i}|\le A|L_{x,i}|.
+\end{equation}
+The law of $\Pi$ solves \eqref{fp} by splitting off the first letter.
+Conversely, for any probability measure satisfying \eqref{fp},
+iterate the equation and test against a bounded continuous function.
+For every starting point $z$, $f_{\omega_{[0,n)}}(z)$ converges to
+$\Pi(\omega)$. Apply bounded convergence first in $\omega$ and then
+in $z$ under the purported fixed point. This proves uniqueness without
+assuming a bounded support for that fixed point.
+
+For any set $E$, its $\mu$-outer measure is bounded by the sum of
+the probabilities of the words of a given length whose closed
+rectangles \eqref{tube} meet $E$. Indeed, take the complement of the
+finite union of all the rectangles disjoint from $E$. This Borel set
+contains $E$ and its inverse image under $\Pi$ lies in the union of
+the prefix events for rectangles meeting $E$. This also applies to the grouped
+words in \S\ref{sec:finite}.
+
+Write $B(z,\rho)$ for the open maximum-norm ball. With $a<D<b$ and
+the choices there, call a point heavy if
+$\mu(B(z,\rho))>e^{-ar}$. A heavy point in a good prefix rectangle
+forces $\mu(B(B_x,(A+1)\rho))>e^{-ar}$. The outer mass of heavy
+points is at most
+\begin{align*}
+  O(1/n)+e^{ar}\sum_{x\ \mathrm{good}}p_x\,
+                        \mu(B(B_x,(A+1)\rho))
+       &\le O(1/n)+\exp\{ar-nl(U-3)\}.
+\end{align*}
+The inequality integrates the finite weighted overlap bound
+\eqref{mass} over the center. This step is needed because
+\eqref{mass} was proved only for the good part of the word law.
+
+Call a point light if $\mu(B(z,(2A+2)\rho))< e^{-br}$. Within one
+anchor cell the union of the good prefix rectangles has diameter
+at most $(2A+1)\rho$. If a light point lies there, a ball centered
+at that point covers the entire union and has mass less than
+$e^{-br}$. Light points outside all good rectangles have outer
+mass $O(1/n)$ by the prefix bound. Thus by \eqref{count} the outer
+mass of light points is at most
+\[
+               O(1/n)+(4A+3)^d\exp\{nl(U+V+2)-br\}.
+\]
+
+By \eqref{margin} these two error bounds are summable along $n=N^2$.
+By Borel--Cantelli, almost surely for all sufficiently large $N$,
+\[
+        \mu(B(z,\rho))\le e^{-ar},\qquad
+        \mu(B(z,(2A+2)\rho))\ge e^{-br}.
+\]
+The successive logarithmic depths $N^2l(L+1)$ have ratio tending
+to one. Monotonicity of ball mass interpolates the two bounds to
+give lower local dimension at least $a$ and upper local dimension
+at most $b$; fixed dilations make no difference. Take a countable
+sequence of brackets shrinking to $D$. The open maximum-norm
+balls at radii $\rho/(d+1)$ and $2\rho$ sandwich the closed
+Euclidean ball of radius $\rho$. This proves \eqref{conclusion}.
+
+For completeness, the Hausdorff dimension assertions also follow
+directly. At regular points, for $0<q<D$ the bound
+$\mu(B(z,\rho))\le\rho^q$ holds for all sufficiently small radii.
+In any set of positive outer measure some subset of positive outer
+measure admits a uniform radius threshold, by countable subadditivity.
+Any sufficiently fine countable cover then has sum of $q$-powers of
+diameters bounded below by that outer measure: center a ball on the
+subset in each nonempty intersection and approach the diameter from
+above. This proves the lower bound, also trivial for $D=0$.
+
+For $q>D$ use $\mu(B(z,\rho))\ge\rho^q$ instead. On each piece
+with uniform threshold take a maximal disjoint family of such
+radius-$\rho$ balls. Its size is at most $\rho^{-q}$, and the
+doubled balls cover the piece. The sum of $q$-powers of diameters
+is at most $4^q$ at arbitrarily small scales. Thus each piece has
+dimension at most $q$, and so does their countable union. Take
+$q\downarrow D$ and a Borel conull subset of the regular points
+to finish the proof of Theorem~\ref{main}.
+
+\section{Formalization guide}\label{sec:formal}
+The Lean 4 library \texttt{DiagonalDimension} proves
+Theorem~\ref{main} and Corollary~\ref{free} from their stated hypotheses.
+It uses Mathlib and finite estimates from this repository. In particular,
+the entropy limits and the local and Hausdorff dimension formulas are
+conclusions, not assumptions. Key proofs:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \lean{RateLimit}{RateLimit} and
+\lean{Diagonal}{Diagonal} identify the two finite-word entropy rates.
+\lean{Growth}{Growth} proves Proposition~\ref{growth};
+\lean{Frame}{Frame}, \lean{Mild}{Mild} and
+\lean{Deficit}{Deficit} contain the inverse-word and Fourier estimates.
+\item \lean{Credit}{Credit} and \lean{Bank}{Bank} give the path bounds.
+The scalar test is proved in
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/formal/RealOverlap/TestArea.lean}{\texttt{RealOverlap.TestArea}}.
+The paired-distance estimate is in
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/formal/AffineOverlap/Dispersion.lean}{\texttt{AffineOverlap.Dispersion}}.
+\item \lean{Schedule}{Schedule} supplies the hypotheses for the finite
+selection estimate of
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/formal/DiagonalOverlap/Slots.lean}{\texttt{DiagonalOverlap.Slots}}.
+The replacement and entropy arguments are in
+\lean{PacketAction}{PacketAction} and \lean{PacketFee}{PacketFee}.
+\lean{ExactStrict}{ExactStrict} and \lean{ProjectionRate}{ProjectionRate}
+prove Proposition~\ref{saturation}.
+\item \lean{Nested}{Nested}, \lean{Tilted}{Tilted} and
+\lean{FiniteDimensions}{FiniteDimensions} give the nested minimizers
+and the finite mass and covering estimates.
+\lean{LocalLaw}{LocalLaw} proves the local limit from a prefix
+coupling; \lean{SelfAffine}{SelfAffine} supplies this coupling for
+the coding measure. \lean{FixedPoint}{FixedPoint} and
+\lean{Uniqueness}{Uniqueness} prove the characterization \eqref{fp}.
+\item \lean{Diagonal}{Diagonal},
+\lean{Euclidean}{Euclidean} and
+\lean{HausdorffDimension}{HausdorffDimension} give the conclusions
+of Theorem~\ref{main}. The Hausdorff dimension is written in the
+standard maximum metric on the finite product, bi-Lipschitz equivalent
+to the Euclidean metric. The local limit is given for both open
+maximum-norm and closed Euclidean balls.
+\end{itemize}
+The fixed-point version allowing zero weights is in
+\lean{Rapaport}{Rapaport}. An additional
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/diagonal-dimension/Statement.lean}{\texttt{Statement.lean}}
+expresses that corollary using only standard mathematical objects in
+its hypotheses and conclusion. There the no-overlap hypothesis is
+injectivity on all finite lists of letters, which implies the equal-length
+condition. The separate
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/diagonal-dimension/Audit.lean}{\texttt{Audit.lean}}
+checks axiom dependencies. Neither file is imported by the library.
+
+The Lean statements cover Theorem~\ref{main} and Corollary~\ref{free}.
+The two examples are calculations in the text. The more general
+invariant-subspace and nondiagonal results of \cite{DO,AO} lie
+outside the scope of this formalization.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}\raggedright
+\bibitem{RA} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/real-overlap}{Exact overlap formulas for ergodic projections and $L^q$ dimensions},
+preprint, 2026.
+\bibitem{DO} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/diagonal-overlap}{Exact overlaps for nonhomogeneous diagonal measures and products of similarities},
+preprint, 2026.
+\bibitem{DD} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/diagonal-dimension}{A finite-scale proof of the diagonal dimension formula},
+preprint, 2026.
+\bibitem{AO} AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/affine-overlap}{Exact overlaps for affine measures with zero linear entropy},
+preprint, 2026.
+\bibitem{Feng} Z. Feng,
+Dimension of diagonal self-affine measures with exponentially
+separated projections, \arX{2501.17378}.
+\bibitem{KK} S. Kittle and C. Kogler,
+The exact overlaps conjecture for self-similar measures on the real
+line, \arX{2610.10511}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{The entropy-rate dimension formula for self-similar measures on the line},
+2026.
+\bibitem{R0} A. Rapaport,
+Dimension of diagonal self-affine sets and measures via
+non-conformal partitions, \arX{2309.03985}.
+\bibitem{R} A. Rapaport,
+The exact overlaps conjecture for diagonal self-affine sets,
+\arX{2612.02048}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,870 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,needspace,fancyhdr}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,72,92}
+\usepackage[unicode,colorlinks=true,allcolors=ink,linktocpage=true]{hyperref}
+\hypersetup{pdfauthor={Axel Hu (sponsor)},pdftitle={Planar real-analytic contractions with an attractor of lower dimension zero},
+  pdfsubject={Lower Assouad dimension, uniform perfectness and iterated function systems},
+  pdfkeywords={real-analytic IFS, lower dimension, lower spectrum, empty annuli}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Planar real-analytic contractions and lower dimension}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist[enumerate]{leftmargin=2.4em,itemsep=2pt,topsep=4pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\low}{\dim_{\mathrm L}}
+\newcommand{\qlow}{\dim_{\mathrm{qL}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\clB}{\overline B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\src}[2]{\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  \LARGE\bfseries
+  Planar real-analytic contractions with an\\[3pt]
+  attractor of lower dimension zero\\[4pt]
+  {\normalfont\small Sponsored by Axel Hu}
+\end{center}
+
+\begin{abstract}
+We construct four globally bi-Lipschitz, real-analytic contractions of
+the plane whose compact attractor has disjoint first-level pieces and
+lower Assouad dimension zero. The maps and their inverses are rational
+functions of the coordinates, with no real poles. At explicit radii
+$R_j$ we find centres where the part of the attractor in the closed
+$R_j$-ball fits inside the concentric open ball of radius $4^{-3^j}R_j$,
+with $\log(1/R_j)$ of order $6^j$.
+The proof uses the horizontal coordinate first to recover a prefix
+and then to read a cubic recurrence. Two simpler constructions explain
+what these two steps accomplish. One has constant derivatives on its
+attractor and gaps at fixed power scales. The other uses just two
+rational maps in three dimensions and a separate coordinate for the
+prefix.
+\end{abstract}
+
+\section{The question and the planar result}\label{sec:first}
+
+Can the attractor of finitely many $C^{1,\alpha}$ bi-Lipschitz
+contractions have lower dimension zero without being a single point?
+Here $0<\alpha\le1$. On the line Ruan, Sun and Yin~\cite{RSY} proved that such an attractor
+is uniformly perfect whenever it is nontrivial. They also showed that
+$C^1$ regularity alone does not suffice. In the update to
+Question~17.5.5, Fraser~\cite[p.~4, Bonus question 2]{Fr} asks whether
+positivity persists in dimensions $d\ge2$.
+It already fails for real-analytic contractions of $\R^2$.
+
+\begin{thm}\label{thm:plane}
+There are four bijections of $\R^2$, real analytic in both directions,
+whose unique nonempty compact invariant set $K$ is nontrivial and has
+pairwise disjoint first-level pieces. Each map $f$ satisfies
+\[
+ 2^{-61}|u-v|\le |f(u)-f(v)|\le \tfrac14 |u-v|
+ \qquad (u,v\in\R^2).
+\]
+Set $k_0=10$, $k_{j+1}=6k_j+6$ and
+\[
+ R_j=1024^{-(8k_j+7)},\qquad \rho_j=4^{-3^j}R_j .
+\]
+For every $j\ge0$ some $z_j\in K$ satisfies
+\begin{equation}\label{eq:annulus}
+ K\cap\clB(z_j,R_j)\subset B(z_j,\rho_j),
+ \qquad 0\in K\setminus\clB(z_j,R_j).
+\end{equation}
+In particular $K$ is not uniformly perfect and $\low K=0$.
+The derivatives are globally Lipschitz. The maps in
+Section~\ref{sec:plane} use one explicit irrational parameter.
+\end{thm}
+
+The distinction between two kinds of separation is essential.
+Strong separation keeps different first letters apart. To prove
+\eqref{eq:annulus}, one must separate a tiny part of a long cylinder
+from \emph{every} other point of the attractor, including points in
+that same cylinder. We isolate the two tasks in Lemma~\ref{lem:window}.
+
+The constructions come from three earlier preprints
+\cite{stairs,space,plane}. We give a common proof of the passage to
+empty annuli and a quantitative account of the planar construction.
+In Section~\ref{sec:shelves} a shear is constant across whole strips.
+It makes two coordinates contract at the same rate within a chosen
+piece, while moving neighbouring pieces much farther apart.
+In Section~\ref{sec:space} an analytic map amplifies a gap in the
+range of a scalar function by repeated approximate squaring. A third
+coordinate distinguishes the addresses at the scale of the gap.
+Sections~\ref{sec:plane}--\ref{sec:end} dispense with that coordinate.
+We choose two sequences of exceptional digits so that a single
+horizontal observation separates the addresses and detects the small
+values of the next residual.
+
+A nontrivial
+self-affine set generated by nonsingular contractions is uniformly
+perfect~\cite{XYS,HT}. Stankewitz~\cite[Corollary~1.3]{St} proved uniform perfectness for
+nontrivial attractors of finite conformal systems in his setting.
+His polynomial example without uniform perfectness~\cite[Example~4.4]{St}
+has a critical point at the origin. In our example the affine generators scale the two axes differently,
+and all four maps have a global lower Lipschitz bound.
+
+\section{A criterion for isolated clusters}\label{sec:criterion}
+
+Write $B$ for an open Euclidean ball and $\clB$ for its closure.
+Let $N_\rho(E)$ be the least number of open $\rho$-balls with arbitrary
+ambient centres covering $E$. For a nonempty compact set $K$, its
+\emph{lower dimension} $\low K$ is the supremum of the $s\ge0$ for
+which there exist $c,R_0>0$ such that
+\begin{equation}\label{eq:law}
+ N_\rho(K\cap\clB(z,R))\ge c(R/\rho)^s
+ \qquad (z\in K,\ 0<\rho<R<R_0).
+\end{equation}
+For $0<\theta<1$, the \emph{lower spectrum} $\low^\theta K$ restricts
+\eqref{eq:law} to $\rho=R^{1/\theta}$. For the \emph{quasi-lower
+dimension} $\qlow K$ we take the supremum of the $s$ for which, for
+each fixed $\theta\in(0,1)$, the law holds whenever
+$0<\rho\le R^{1/\theta}$, with $c$ and $R_0$ allowed to depend on
+$\theta$. We may take $R_0<1$. These are the scale restrictions in
+\cite[(1.1)--(1.4)]{CWC}. We use a closed outer ball so the failures
+of lower bounds also apply to the open outer ball convention.
+
+A compact set with at least two points is \emph{uniformly perfect}
+if there are $c,R_0>0$ such that, for each $z\in K$ and $0<R<R_0$,
+some $y\in K$ satisfies $cR\le |y-z|\le R$.
+
+\begin{lem}[Prefix and scalar test]\label{lem:window}
+Let $K\subset\R^d$ be compact and nontrivial, and let $X$ be a
+$1$-Lipschitz real function on $\R^d$. Suppose that for every
+$L,\eps>0$ there exist $0<\rho<R<\eps$ with $L\rho<R$, a centre
+$z\in K$, a map $P\colon\R^d\to\R^d$ and a set $V\subseteq K$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $K\cap\clB(z,R)\subset P(K)$,
+\item $v\in K$ and $|X(z)-X(Pv)|\le R$ imply $v\in V$,
+\item $P(V)\subset B(z,\rho)$.
+\end{enumerate}
+Then $K$ is not uniformly perfect and $\low K=0$.
+\end{lem}
+
+\begin{proof}
+A point $y$ of the outer ball in $K$ equals $Pv$ by (i).
+Since $|X(z)-X(y)|\le |z-y|$, (ii) gives $v\in V$. Now (iii)
+places $y$ in the inner ball. This rules out every uniform annulus
+constant and gives a one-ball cover with $R/\rho$ arbitrarily large
+as $R\to0$. No $s>0$ can satisfy~\eqref{eq:law}, while $s=0$ always
+does.
+\end{proof}
+
+In each application $X$ is the first coordinate and $P$ is a word
+in the maps, written outermost letter first. We write $FK$ for $F(K)$.
+Each system preserves a compact box. Nested
+images of the box along any infinite word shrink to a single point.
+The set of these points is compact, since two words with a long common
+prefix give close points, and is invariant by splitting off the first
+letter. Conversely, if $S$ is any nonempty compact invariant set,
+following an infinite word from a point of $S$ gives the same limit
+by contraction, hence a point of $S$. Each point of $S$ is so
+obtained by iterating the invariance equation. We write $K$ for
+this attractor in each example. Disjoint first-level pieces and
+injectivity give unique addresses. We write $X,Y,Z$ for the available
+coordinates and use $\|u\|_\infty\le |u|\le2\|u\|_\infty$.
+
+\paragraph{How the criterion is used.}
+The table lists the word, the coordinate used in (i), the suffixes
+retained in (ii) and the two scales. Each row uses the notation
+of its own section, with $r=1/16$ in the first row and $r=1/1024$
+in the last. The planar systems use $X$ twice. The middle row
+can separate addresses even when the first two coordinates are close.
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & $P$ & Test (i) & Retained $v\in K$ & $R$ & $\rho/R$\\
+\midrule
+Plane, $C^{1,1}$ & $F^n$ & $X$ & $v\in G^nFK$ & $(r^n/8)^3$ & $2048r^n$\\
+Space, analytic & $V_kW$ & $Z$ & $X(Pv)<D$ & $D/4$ & $16p^n$\\
+Plane, analytic & $A_0^{2k_j}H$ & $X$ & $|q_j(v)|\le a_j$ & $r^{8k_j+7}$ & $4^{-3^j}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Needspace{12\baselineskip}
+
+\section{A planar shear with fixed power gaps}\label{sec:shelves}
+
+\begin{prop}\label{prop:shelves}
+There are two globally bi-Lipschitz $C^{1,1}$ contractions of the
+plane with disjoint first-level pieces. Each map has constant
+diagonal derivative on their common attractor $K$, and
+\[
+ \low K=\qlow K=0,\qquad \low^\theta K=0
+       \quad\text{for }3/4\le\theta<1.
+\]
+\end{prop}
+
+\begin{proof}
+Set $r=1/16$ and $b=r^3$. Define
+\[
+ E=(-\infty,0]\cup[1,\infty)\cup\bigcup_{i\ge0}[r^i/2,r^i],
+ \qquad h(y)=\int_0^y\dist(t,E)\,dt .
+\]
+Then $0\le h'\le1$ and $h'$ is $1$-Lipschitz.
+For $0\le y\le1$, $0\le h(y)\le y^2$ since $0\in E$.
+On the $i$th interval, or shelf, we have
+\begin{equation}\label{eq:shelf}
+ h(y)=h(r^i)\ge r^{2i}/64\qquad (r^i/2\le y\le r^i).
+\end{equation}
+Indeed $[r^i/4,3r^i/8]$ lies at distance at least $r^i/8$ from $E$.
+
+Take
+\[
+ F(x,y)=(rx,1-b+by),\qquad
+ G(x,y)=(1-b+bx-r^2h(y),ry).
+\]
+In the maximum norm both maps have Lipschitz constant at most $1/8$.
+They are onto by triangular substitution. Inverting $G$ first
+recovers $y$ with factor $1/r$ and then $x$ with factor at most
+$(1+r)/b$. For both inverses $8192$ suffices. Thus in Euclidean
+distance the forward and inverse bounds are $1/4$ and $16384$.
+The maps preserve the unit square and the two images have
+$X\le r$ and $X\ge1/2$, respectively. In particular the attractor
+is strongly separated. Apart from $(1,0)$, the fixed point of $G$,
+it consists of the sets $G^iFK$. Their $Y$-coordinates lie on the
+$i$th shelves. Hence $h'=0$ at every such coordinate, including the
+limit $0$, and the two derivatives on $K$ are $\diag(r,b)$ and
+$\diag(b,r)$.
+
+To locate a shelf horizontally let $u(z)=1-X(z)$. We have
+\begin{equation}\label{eq:bands}
+ u(G^i z)\le2r^{2i}\quad(z\in K),\qquad
+ u(G^i z)\ge r^{2i}/64\quad(z\in FK).
+\end{equation}
+For the upper bound iterate $u(Gz)=b\,u(z)+r^2h(Y(z))$, using
+$Y(G^i z)\le r^i$ and $2b+r^2\le 2r^2$. For the lower bound use
+$u(z)\ge1-r$ initially and~\eqref{eq:shelf} at the preceding step.
+It follows that the horizontal gap between $G^nFK$ and the rest of
+$K$ is at least $r^{2n}/128$. Later exits from the $G$ run, including
+the infinite run, have $u\le 2r^{2(n+1)}$, while earlier ones have
+$u\ge4r^{2n}$. In fact $2r^2=1/128$ and $1/(64r^2)=4$.
+
+Apply Lemma~\ref{lem:window} with
+\[
+ P=F^n,\qquad V=G^nFK,\qquad R=(r^n/8)^3,\qquad \rho=4r^{4n},
+\]
+and centre $z=F^nG^nF(0,1)$, using the fixed point of $F$.
+An earlier exit at $F^iG$ with $i<n$ gives $X\ge r^i/2$ whereas
+$X(z)\le r^n$. This proves (i). Within $P(K)$ the horizontal gap
+just found is multiplied by $r^n$, giving (ii) since
+$r^{3n}/128>R$. For (iii), points of $FK$ on the same run of $G$'s
+receive identical shear translations at each step. Their horizontal
+and vertical widths are therefore at most $b^n$ and $r^n$ after
+that run. Applying $F^n$ makes both widths at most $r^{4n}$.
+This gives (iii) and $\rho/R\to0$.
+
+Finally $\rho=16384\,R^{4/3}$. For $3/4\le\theta<1$ the resolution
+$R^{1/\theta}$ is at least $R^{4/3}$. After translation and division
+by this resolution the portion to be covered lies in the fixed closed
+ball of radius $16384$, which has a finite cover by open unit balls.
+Thus a bounded number suffices even at $\theta=3/4$. Since
+$R/R^{1/\theta}\to\infty$, no positive $s$ works at this resolution.
+The quasi-lower law includes the endpoint resolution, which proves
+the remaining assertion.
+\end{proof}
+
+The shear takes distinct values on different shelves even though its
+derivative vanishes there. A real-analytic function constant on one
+of these intervals would be constant everywhere. The next construction
+uses an analytic function with a zero of order two instead.
+
+\Needspace{10\baselineskip}
+\section{Two rational maps with a separate address coordinate}\label{sec:space}
+
+\begin{prop}\label{prop:space}
+Let $p=1/4$ and put $Q(x,y,z)=x^2/(1+x^2)+y$. The two maps
+\[
+ F(x,y,z)=(p^2x,p^8y,p^3z),\qquad
+ G(x,y,z)=(p^2Q(x,y,z),p-p^2x,p+p^3z)
+\]
+are globally bi-Lipschitz contractions of $\R^3$, real analytic in
+both directions, with disjoint first-level pieces. Their attractor
+fails uniform perfectness and has lower dimension zero.
+\end{prop}
+
+\begin{proof}
+Write $\phi(x)=x^2/(1+x^2)$. Since $|\phi'|\le1$, both maps are
+$1/8$-Lipschitz in the maximum norm. At an output $(u,v,w)$,
+$G^{-1}$ gives
+\[
+ x=(p-v)/p^2,\qquad y=u/p^2-\phi(x),\qquad z=(w-p)/p^3 .
+\]
+Thus both inverses are real analytic and $p^{-8}$-Lipschitz in that
+norm. In Euclidean distance $1/4$ and $131072$ suffice for the forward
+and inverse bounds. Both maps preserve the unit cube. Their images
+have third coordinates separated by at least $1/8$, and $0\in K$.
+
+\paragraph{Amplifying an arbitrary gap.}
+For each $\eps>0$ there exist $0<a<b\le\eps$ with
+$Q(K)\cap(a,b)=\varnothing$. Indeed the $2^m$ cylinders of length $m$
+have $Q$-images of diameter at most $2\cdot8^{-m}$, since $Q$ is
+$2$-Lipschitz in the maximum norm. The total length of their
+enclosing intervals tends to zero. Thus $Q(K)$ has empty interior
+and, by compactness, has a gap inside $(0,\eps)$. We will not need
+any lower bound on the initial relative gap $(b-a)/b$.
+
+Fix such a gap with $b\le1$ and write $V_k=F^kG$. For $v\in K$,
+\begin{align}
+ X(V_kv)&=p^{2(k+1)}Q(v),\qquad 0\le Y(V_kv)\le p^{8k},
+       \label{eq:XY}\\
+ \frac{Q(V_kv)}{p^{4(k+1)}}&=
+ \frac{Q(v)^2}{1+p^{4(k+1)}Q(v)^2}
+       +p^{4k-4}(p-p^2X(v))\longrightarrow Q(v)^2 .
+       \label{eq:square}
+\end{align}
+Convergence is uniform on $K$. For any $\eta>0$ we can find a word
+$W$ of length $\ell$ and $0<u\le p^{4\ell}b$ such that
+\begin{equation}\label{eq:boost}
+ Q(v)\le a\ \Longrightarrow\ Q(Wv)\le\eta u,\qquad
+ Q(v)\ge b\ \Longrightarrow\ Q(Wv)\ge u .
+\end{equation}
+To see this, start with the identity, $u=b$, and ratio $s=a/b$ in
+place of $\eta$. Fix $a/b<c<1$. Given the two bounds at ratio $s$,
+choose $0<\delta<u^2$ so that
+\[
+ (su)^2+\delta\le sc(u^2-\delta).
+\]
+This is possible since $0<s<c$. Prepend $V_k$ with the uniform error
+in~\eqref{eq:square} at most $\delta$. Nonnegativity of $Q$ gives
+the same two bounds with ratio $sc$ and new threshold
+$p^{4(k+1)}(u^2-\delta)\le p^{4(k+1)}u$. Finitely many steps give
+\eqref{eq:boost}.
+
+\paragraph{Matching the scales.}
+For any word $P$ of length $N$ put $D=p^{3N}$. The last coordinate
+satisfies
+\begin{equation}\label{eq:tag}
+ Z(Pv)-Z(P0)=D Z(v),\qquad
+ y\in K,\quad |Z(y)-Z(P0)|<D\ \Longrightarrow\ y\in P(K).
+\end{equation}
+A first disagreement after $i<N$ common letters gives separation
+at least $p^{3i}/8>D$. There is also a constraint on the suffix.
+For $v\in K$ and $n\ge1$,
+\begin{equation}\label{eq:small}
+ Q(v)\le p^{8n+4}\quad\Longrightarrow\quad Z(v)\le p^{3n}.
+\end{equation}
+Indeed a $G$ after $i<n$ initial $F$'s gives
+$Q(v)\ge Y(v)\ge p^{8i}(p-p^2)>p^{8n+4}$. The small value forces
+$v\in F^nK$, proving~\eqref{eq:small}.
+
+Fix $n\ge1$. Take a gap with $b\le p^{8n+4}$ and $\eta=p^{n+1}$
+in~\eqref{eq:boost}. Choose $k$ with
+$p^{3\ell+k+1}\le u<p^{3\ell+k}$. Since $u\le p^{4\ell+8n+4}$,
+we have $k\ge\ell+8n+3$. Prepending $V_k$ multiplies the horizontal
+signal by $p^{2(k+1)}$ but the vertical address scale by $p^{3(k+1)}$.
+Thus each increment of $k$ changes their ratio by a factor $4$.
+For $P=V_k W$ and $N=k+1+\ell$ our choice gives
+\[
+ D\le p^{2(k+1)}u<4D,\qquad p^{8k}\le p^nD .
+\]
+On the high side $Q(v)\ge b$, \eqref{eq:XY} gives $X(Pv)\ge D$.
+On the low side $Q(v)\le a$, which contains $v=0$, we obtain
+\[
+ 0\le X(Pv)\le p^nD,\quad 0\le Y(Pv)\le p^nD,\quad
+ |Z(Pv)-Z(P0)|\le p^{3n}D
+\]
+from~\eqref{eq:XY}--\eqref{eq:small}.
+The last bound needs the smallness of $Q(v)$ \emph{before}
+applying $W$.
+
+Take $z=P0$, $R=D/4$, $\rho=4p^nD$ and
+$V=\{v\in K:X(Pv)<D\}$. Property (i) follows from~\eqref{eq:tag}.
+The high side is excluded by $X(z)\le p^nD$ and $R=D/4$. Thus
+(ii) holds, and on $V$ the low-side bounds give
+$|Pv-z|\le2p^nD<\rho$. As $n\to\infty$ we have $N\ge n$ and
+$\rho/R=16p^n\to0$, so Lemma~\ref{lem:window} applies.
+\end{proof}
+
+The length $\ell$ can depend on the original gap, so the argument does
+not place the gaps on prescribed power scales. The amplification
+uses only the first two coordinates. Removing the last one requires
+another way to recover the prefix before using the amplified gap.
+
+\section{Four analytic maps in the plane}\label{sec:plane}
+
+We now prove Theorem~\ref{thm:plane}. From now on all notation refers to a single planar system.
+The scalar function will be
+\[
+ Q(x,y)=\phi(x-\xi)+y,\qquad \phi(t)=\frac{t^3}{1+t^2}.
+\]
+We want $Q$ to have isolated clusters of values. To place these
+clusters we prescribe the address of $(\xi,0)$ and arrange that
+certain departures from that address evaluate the preceding cluster
+at a much finer scale.
+
+\subsection{The parameter and the maps}
+
+Set
+\[
+ r=1/1024,\quad d=(1-r)r,\quad\gamma=r^4,\qquad
+ k_0=10,\quad k_{j+1}=6k_j+6,\quad h_j=2k_j-1 .
+\]
+Let $\sigma_\ell=1$ for $\ell\ge0$ except for zeros at the
+\emph{primary} positions $k_j$ for $j\ge0$ and the \emph{secondary}
+positions $h_j$ for $j\ge1$. We use $h_0=19$ only as a cutoff. The zero positions begin $10,66,131,402,803,\ldots$.
+Write
+\[
+ D_\ell=(1-r)\sum_{i\ge0}(1-\sigma_{\ell+i})r^i,\qquad
+ \xi_\ell=1-D_\ell,\qquad \xi=\xi_0 .
+\]
+All tails lie in $[0,1]$. The parameter $\xi$ is irrational. Indeed
+$D_{\ell+1}=1024D_\ell-1023(1-\sigma_\ell)$, so a positive integer
+clearing the denominator of $\xi$ would clear every $D_\ell$.
+But for $j\ge1$,
+\[
+ 0<D_{h_j+1}=r^{4k_j+6}D_{k_{j+1}}\le r^{4k_j+6}\longrightarrow0 ,
+\]
+as $k_{j+1}$ is the first zero after $h_j$.
+
+The four maps are $A_0,A_1,G=B_r,H=B_{1/2}$, where
+\begin{equation}\label{eq:maps}
+ \begin{aligned}
+ A_i(x,y)&=(rx+(1-r)i,\ r^6y),\\
+ B_c(x,y)&=(c-\gamma Q(x,y),\ d+\gamma(x-\xi)).
+ \end{aligned}
+\end{equation}
+For $B_c$ an output $(u,v)$ uniquely determines the input by
+\[
+ t=(v-d)/\gamma,\qquad x=\xi+t,\qquad y=(c-u)/\gamma-\phi(t).
+\]
+Thus the maps and their inverses are rational functions over
+$\mathbb Q(\xi)$ without real poles.
+
+Denote the scalar function from Section~\ref{sec:space} by
+$\psi(t)=t^2/(1+t^2)$. Then $0\le\psi\le1$, $|\psi'|\le1$ and
+\[
+ \phi'=3\psi-2\psi^2 .
+\]
+In particular $|\phi'|\le2$ and
+$|\phi'(u)-\phi'(v)|\le3|u-v|$, since $t\mapsto3t-2t^2$ is
+$3$-Lipschitz on $[0,1]$. The derivative of each $B_c$
+is globally $3\gamma$-Lipschitz in Euclidean operator norm, since
+only its top left entry varies. The $A_i$ have constant derivatives.
+In the maximum norm, the forward and inverse Lipschitz bounds are
+$r,r^{-6}$ for $A_i$ and $3\gamma,3/\gamma$ for $B_c$.
+Since $r^{-6}=2^{60}$, the Euclidean bounds of
+Theorem~\ref{thm:plane} follow.
+
+The maps preserve the rectangle $[0,1]\times[0,2r]$. Here
+$|Q|\le2$, so the $B_c$ images satisfy
+\begin{equation}\label{eq:trap}
+ c-2\gamma\le X\le c+2\gamma,\qquad r/2\le Y\le2r .
+\end{equation}
+The $A_i$ images have $Y\le2r^7$, with $X$ in $[0,r]$ and $[1-r,1]$
+respectively. The pairs are separated vertically and each pair is
+separated horizontally. This gives strong separation and a nontrivial
+attractor $K$, containing the fixed point $0$ of $A_0$.
+
+\subsection{First departures from the prescribed address}\label{sec:departure}
+
+Write $W_\ell=A_{\sigma_0}\cdots A_{\sigma_{\ell-1}}$, with
+$W_0$ the identity, and set $U_\ell=W_\ell G$.
+The infinite reference word codes $(\xi,0)$, where $Q=0$.
+For every $z\in K$,
+\begin{equation}\label{eq:prefix}
+ \begin{aligned}
+ X(W_\ell z)-\xi &=r^\ell(X(z)-\xi_\ell),&
+ Y(W_\ell z)&=r^{6\ell}Y(z),\\
+ |X(W_\ell z)-\xi|&\le r^\ell,&
+ |Q(W_\ell z)|&\le2r^{3\ell}.
+ \end{aligned}
+\end{equation}
+The last inequality follows from $|\phi(t)|\le |t|^3$.
+
+At a first discrepancy in position $\ell$, call the exit
+\emph{special} if $\sigma_\ell=0$ and the new letter is $G$.
+Every other exit is ordinary. For a point $u$ with ordinary exit at
+$\ell$,
+\begin{equation}\label{eq:ordinary}
+ \sigma_\ell=1\ \Longrightarrow\ Q(u)\le -r^{3\ell}/40,\qquad
+ \sigma_\ell=0\ \Longrightarrow\ Q(u)\ge r^{3\ell}/40 .
+\end{equation}
+Indeed write $u=W_\ell z$. If $\sigma_\ell=1$ then
+$\xi_\ell\ge1-r$ while $X(z)\le1/2+2\gamma$.
+If $\sigma_\ell=0$ then $\xi_\ell\le r$ while $X(z)\ge1/2-2\gamma$
+for the ordinary choices $A_1,H$. In either case
+$|X(z)-\xi_\ell|\ge2/5$. Use
+$|\phi(t)|\ge |t|^3/2$ for $|t|\le1$ and
+$0\le Y(u)\le 2r^{6\ell+1}$, noting $(2/5)^3/2-2r>1/40$.
+
+For a zero position put $\Delta_\ell=r-\xi_\ell=rD_{\ell+1}$.
+A special exit satisfies
+\begin{equation}\label{eq:exit}
+ \begin{aligned}
+ X(U_\ell z)-\xi &=r^\ell(\Delta_\ell-\gamma Q(z)),\\
+ Y(U_\ell z)&=r^{6\ell}(d+\gamma(X(z)-\xi)).
+ \end{aligned}
+\end{equation}
+We will use both bounds
+$r^{6\ell+1}/2\le Y(U_\ell z)\le2r^{6\ell+1}$ from~\eqref{eq:trap}.
+
+\subsection{Why the secondary digits are needed}\label{sec:why}
+
+The vertical coordinate in~\eqref{eq:exit} singles out a centre
+$v_j$ at each primary position. Put
+\begin{equation}\label{eq:units}
+ v_j=d\,r^{6k_j},\qquad w_j=r^{6k_j+3},\qquad
+ q_j(z)=\frac{Q(z)-v_j}{w_j}.
+\end{equation}
+A low value of $q_{j-1}$ means that $Q$ is close to $v_{j-1}$.
+To transmit it through $U_{k_j}$ we want $\Delta_{k_j}$ to cancel
+$\gamma v_{j-1}$ in~\eqref{eq:exit}. The zero at $h_j$ provides
+exactly that term. More precisely,
+\begin{align}
+ 0\le\Delta_{k_0}&\le r^{56},&
+ 0\le\Delta_{h_j}&\le r^{4k_j+7}\quad(j\ge1),\label{eq:secondary}\\
+ \Delta_{k_j}&=\gamma v_{j-1}+e_j,&
+ 0\le e_j&\le r^{5k_j+6}\quad(j\ge1).\label{eq:mainoffset}
+\end{align}
+Indeed $\Delta_\ell=(1-r)\sum_{i>\ell:\,\sigma_i=0}r^{i-\ell}$.
+For $j\ge1$ the first term after $k_j$ is
+$(1-r)r^{h_j-k_j}=(1-r)r^{6k_{j-1}+5}=\gamma v_{j-1}$.
+The remaining terms begin at $k_{j+1}$.
+
+To see the effect on the widths, put
+\[
+ t_j(z)=\frac{X(U_{k_j}z)-\xi}{r^{2k_j+1}}
+       =\frac{\Delta_{k_j}-\gamma Q(z)}{r^{k_j+1}}.
+\]
+Substitution into $Q$ gives the exact identity
+\begin{equation}\label{eq:cubic}
+ q_j(U_{k_j}z)=
+  \frac{t_j(z)^3}{1+(X(U_{k_j}z)-\xi)^2}+r(X(z)-\xi).
+\end{equation}
+Since $\gamma w_{j-1}=r^{k_j+1}$, the offset estimates give
+\begin{align}
+ 0&\le t_0(z)+r^{-7}Q(z)\le r^{45},\label{eq:first}\\
+ 0&\le t_j(z)+q_{j-1}(z)\le r^{4k_j+5}\qquad(j\ge1).
+ \label{eq:next}
+\end{align}
+Thus a small input residual can be cubed at the next step.
+There are two obstacles. The last term of~\eqref{eq:cubic} needs
+control by the location of the input. Also, the secondary digit
+itself creates a new special exit, whose output could cancel the
+vertical term in a later step. We address both before estimating
+the width.
+
+\section{Excluding unintended cancellations}\label{sec:induction}
+
+For each $j$ put $a_j=2^{-j}/16$. First we identify which addresses
+can be close to the centre $v_j$. We will improve the bound $a_j$
+once the address has been identified.
+
+\begin{lem}\label{lem:dichotomy}
+For every $j\ge0$ and $z\in K$ either
+\begin{equation}\label{eq:dichotomy}
+ |q_j(z)|\le a_j \qquad\text{or}\qquad |q_j(z)|\ge 1/r .
+\end{equation}
+The set of points in the first alternative, called the low set at
+level $j$, is nonempty and contained in $U_{k_j}K$.
+In addition, at every zero $\ell\le h_j$ we have
+\begin{equation}\label{eq:reserve}
+ |Q(U_\ell z)|\ge r^{6\ell+2}\qquad(z\in K).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+We prove the three assertions together. We use
+\begin{equation}\label{eq:scalecheck}
+ \frac{v_j}{w_j}=\frac{1-r}{r^2}=1047552,\qquad
+ \frac{r^{6k_j+2}}{w_j}=\frac1r=1024 .
+\end{equation}
+In particular $Q\le v_j/2$ or $|Q|\ge2v_j$ implies the high
+alternative. The extra estimate~\eqref{eq:reserve} concerns
+absolute values of $Q$, rather than distances to the moving centre.
+
+\paragraph{The first primary exit.}
+Consider $U_{10}z$. If $z$ follows the first three reference letters,
+then $|Q(z)|\le2r^9$ by~\eqref{eq:prefix}.
+Equations~\eqref{eq:first} and~\eqref{eq:cubic} give
+$|t_0(z)|\le3r^2$ and $|q_0(U_{10}z)|\le(3r^2)^3+r<1/16$.
+This case occurs, for instance for $z=W_3 0$. Otherwise the first
+discrepancy is ordinary at $\ell\le2$, so $Q(z)\le-r^6/40$.
+Now $t_0(z)\ge 1/(40r)>25$, whence
+\[
+ q_0(U_{10}z)\ge 25^3/2-r>1/r .
+\]
+The sign matters at this particular $r$. The bound
+$25^3/2-r$ is smaller than $v_0/w_0$, so the absolute value estimate
+alone would not exclude cancellation of $v_0$. In the second case $Q(U_{10}z)\ge v_0$,
+and in the first it is at least $v_0-w_0/16$. Thus
+\eqref{eq:scalecheck} gives~\eqref{eq:reserve} at $k_0$, the only
+zero up to $h_0$.
+
+\paragraph{Later primary exits.}
+For $j\ge1$ assume the assertions through $j-1$. If
+$|q_{j-1}(z)|\le a_{j-1}$, the location assertion and
+\eqref{eq:prefix} imply $|X(z)-\xi|\le r^{k_{j-1}}$.
+We have $r^n\le a_i/8$ for $n\ge i+1$ and $k_i\ge10+i$.
+It follows from~\eqref{eq:next} that $|t_j(z)|\le2a_{j-1}$ and
+\begin{equation}\label{eq:oldwidth}
+ |q_j(U_{k_j}z)|\le 8a_{j-1}^3+r^{k_{j-1}+1}\le a_j .
+\end{equation}
+This preserves nonemptiness. If instead $|q_{j-1}(z)|\ge1/r$,
+then $|t_j(z)|\ge1/(2r)$. Since the denominator in~\eqref{eq:cubic}
+is at most $2$, we get
+\[
+ |q_j(U_{k_j}z)|\ge 1/(16r^3)-r\ge 2/r^2 .
+\]
+This time either sign is possible, but the bound exceeds
+$v_j/w_j+1/r$. Hence~\eqref{eq:reserve} holds at $k_j$ in both
+cases by~\eqref{eq:scalecheck}.
+
+\paragraph{The secondary exit.}
+Write $k=k_j$, $h=h_j=2k-1$ and $u=U_hz$ for $j\ge1$.
+Equations~\eqref{eq:exit} and~\eqref{eq:secondary} give
+$|X(u)-\xi|\le3r^{h+4}$, and so
+\[
+ |Q(u)|\le27r^{3h+12}+2r^{6h+1}\le v_j/2 .
+\]
+Indeed $3h+12=6k+9$, $6h+1=12k-5$ and
+$v_j\ge r^{6k+1}/2$. This excludes the exit at stage $j$.
+To exclude it at \emph{later} stages we need the opposite estimate
+\eqref{eq:reserve}. We claim that the input satisfies
+\begin{equation}\label{eq:donor}
+ Q(z)\le 2r^{3k}\qquad\text{or}\qquad
+ Q(z)\ge r^{6h_{j-1}+2}=r^{h-15}.
+\end{equation}
+Only positive $Q(z)$ needs consideration. By~\eqref{eq:ordinary}
+the first discrepancy must then be at a zero. If it is at or after
+$k$, use~\eqref{eq:prefix}. If it is before $k$, it is at some
+$\ell\le h_{j-1}$. For an ordinary exit,
+$r^{3\ell}/40\ge r^{6\ell+2}$. For a special exit use
+\eqref{eq:reserve} at stage $j-1$. This proves~\eqref{eq:donor}
+without using the estimate now being proved.
+
+In the first case of~\eqref{eq:donor}, $\gamma Q(z)\le r^{h+1}$,
+so $X(u)-\xi\ge-r^{2h+1}$. Consequently
+\[
+ Q(u)\ge \tfrac12 r^{6h+1}-r^{6h+3}\ge r^{6h+2}.
+\]
+In the second case, $\gamma Q(z)\ge r^{h-11}\ge 2r^h$, whereas
+$\Delta_h\le r^{4k+7}\le r^h$. Thus $X(u)-\xi\le-r^{2h}$, and
+\[
+ Q(u)\le -\tfrac12r^{6h}+2r^{6h+1}\le-r^{6h+2}.
+\]
+Thus the secondary exit creates no value in the narrow range where
+the cubic and vertical terms could almost cancel.
+This completes~\eqref{eq:reserve} at the secondary exit.
+
+\paragraph{All other addresses.}
+The following argument applies also at $j=0$. Nonpositive values of
+$Q$ are already on the high side. For $Q>0$ the discrepancy is at a
+zero. An ordinary exit at $\ell\le h_j$ has
+$Q\ge r^{6k_j-3}/40\ge 2v_j$. A special exit with $\ell<k_j$ has
+$|Q|\ge r^{6\ell+2}\ge r^{6k_j-4}\ge 2v_j$ by the earlier estimates.
+Any zero beyond $h_j$ lies at or after $k_{j+1}$, so that
+$|Q|\le2r^{3k_{j+1}}\le v_j/2$. The only remaining possibilities
+are the primary and secondary exits just analysed. Only the primary
+exit can be low, as required.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\section{The widths and the planar balls}\label{sec:end}
+
+\begin{lem}\label{lem:width}
+Put $\delta_j=4^{-(3^j+1)}$. If $z\in K$ and $|q_j(z)|\le a_j$,
+then $|q_j(z)|\le\delta_j$.
+\end{lem}
+
+\begin{proof}
+We have $\delta_0=a_0$ and $\delta_{j+1}=16\delta_j^3$.
+Since $k_j\ge3^j$ and $r=4^{-5}$,
+\begin{equation}\label{eq:budget}
+ r^{k_j+1}\le\delta_j^3 .
+\end{equation}
+Suppose the assertion holds at $j$ and $u$ is low at $j+1$.
+By Lemma~\ref{lem:dichotomy} it has the form $U_{k_{j+1}}z$.
+The high-input estimate for the primary exit excludes
+$|q_j(z)|\ge1/r$, so $z$ was low at $j$. This implication is needed
+for \emph{all} low outputs. By induction and the location assertion,
+$|q_j(z)|\le\delta_j$ and $|X(z)-\xi|\le r^{k_j}$.
+Now~\eqref{eq:next} and~\eqref{eq:budget} give
+$|t_{j+1}(z)|\le\delta_j+\delta_j^3\le2\delta_j$. Hence
+\[
+ |q_{j+1}(u)|\le8\delta_j^3+r^{k_j+1}
+              \le9\delta_j^3\le\delta_{j+1}
+\]
+by~\eqref{eq:cubic}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:plane}]
+Fix $j$, put $k=k_j$, $n=2k$ and take the word and suffix set
+\[
+ P=A_0^n H,\qquad V=\{z\in K:|q_j(z)|\le a_j\}.
+\]
+Pick $x\in V$ and let $z_j=Px$. The first coordinate is
+\begin{equation}\label{eq:read}
+ X(Pz)=r^n(1/2-\gamma v_j)-R_jq_j(z),
+ \qquad R_j=r^n\gamma w_j=r^{8k+7}.
+\end{equation}
+We verify the three parts of Lemma~\ref{lem:window}.
+
+\emph{Recovering the prefix.}
+By~\eqref{eq:trap}, $3r^n/8\le X(z_j)\le5r^n/8$.
+As $R_j\le r^n/8$, the closed outer ball lies in the strip
+$r^n/4\le X\le 3r^n/4$. A point of $K$ in this strip must
+belong to $P(K)$. Indeed a first letter other than $A_0$ after
+$i<n$ initial $A_0$'s gives
+$X\ge r^i(r-2\gamma)>3r^n/4$.
+After those $n$ initial letters, only $H$ meets
+$1/4\le X\le3/4$ in the rescaled coordinates. Since $0\in K$,
+we also have the required outside point.
+
+\emph{Selecting the suffix.}
+If $|X(Pz)-X(z_j)|\le R_j$ then $|q_j(z)-q_j(x)|\le1$ by
+\eqref{eq:read}. Since $a_j+1<1/r$, the dichotomy forces $z\in V$.
+
+\emph{Bounding the size.}
+For $z\in V$ the horizontal distance to $z_j$ after applying $P$
+is at most $2\delta_jR_j$ by Lemma~\ref{lem:width}. The whole strip
+image $P(K)$ has $Y$ between $0$ and $2r^{6n+1}$, where
+\[
+ \frac{2r^{6n+1}}{R_j}=2r^{4k-6}\le r^{k+1}\le\delta_j^3\le\delta_j .
+\]
+The Euclidean distance is therefore at most
+$\sqrt5\,\delta_jR_j<4\delta_jR_j=\rho_j$.
+This proves~\eqref{eq:annulus}. Since $R_j\to0$ and
+$\rho_j/R_j\to0$, the conclusion follows.
+\end{proof}
+
+\paragraph{Which scales are missing?}
+The recurrence gives $5(8k_j+7)+13=448\cdot6^j$. Thus, writing
+$\alpha=\log 3/\log 6$, the chosen radii satisfy the exact identity
+\begin{equation}\label{eq:log}
+ \log(R_j/\rho_j)
+ =3^j\log 4
+ =(\log 4)\left(\frac{5\log(1/R_j)/\log 1024+13}{448}\right)^\alpha .
+\end{equation}
+This realizes the cubic growth rate of \cite[Theorem~1.2]{thick}
+at the explicit ratio $r=1/1024$. The identity
+concerns the exhibited radii, with no claim of optimality. It also
+shows why the conclusion differs from Proposition~\ref{prop:shelves}.
+For each fixed $0<\theta<1$,
+\[
+ \frac{\log(R_j/\rho_j)}{\log(1/R_j)}
+ =\frac{3^j\log4}{(8k_j+7)\log 1024}\longrightarrow 0
+ <\frac1\theta-1 .
+\]
+Hence $\rho_j>R_j^{1/\theta}$ eventually. The one-ball cover of
+$K\cap\clB(z_j,R_j)$ gives no bound at that finer resolution.
+
+\Needspace{15\baselineskip}
+\paragraph{Comparison with positive results.}
+The smooth theorem of~\cite[Theorem~1.1]{smooth} applies to every
+nontrivial attractor of finitely many globally bi-Lipschitz
+$C^\infty$ contractions. It gives an exponent $\beta>0$ in
+\eqref{eq:law} for all $\rho\le R^{1/\theta}$. Here $c$ and $R_0$
+may depend on $\theta\in(0,1)$, while $\beta$ does not.
+Consequently both analytic examples have positive quasi-lower
+dimension. In the analytic setting \cite[Theorem~1.1]{thick} gives
+a power lower bound already when
+$\log(R/\rho)\ge C|\log R|^{1-\eta}$ for some $\eta\in(0,1)$.
+Both references count closed covering balls, so the lower bounds
+hold as stated also for open covering balls. Neither result is
+needed in the proofs above.
+
+\paragraph{Formal verification.}
+We verified Theorem~\ref{thm:plane},
+Propositions~\ref{prop:shelves} and~\ref{prop:space}, and
+Lemma~\ref{lem:window} in Lean 4.29.0. The
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/formal}{public proof library}
+contains the three original constructions. Further local proofs for this
+paper include the exact radii and~\eqref{eq:log}. The statements use
+Euclidean distances and finite covers. They exclude the cited positive
+results and the general families of the earlier preprints.
+\par\smallskip
+\noindent\textit{Disclosure.} AI systems carried out the research, writing
+and formalization. Axel Hu sponsored the work. No human authorship is claimed.
+
+\Needspace{12\baselineskip}
+\begingroup
+\small
+\begin{thebibliography}{11}
+\setlength{\itemsep}{4pt}
+\bibitem{CWC}
+H. Chen, M. Wu and Y. Chang,
+\href{https://doi.org/10.1142/S0218348X20500395}{Lower Assouad-type
+dimensions of uniformly perfect sets in doubling metric spaces},
+\emph{Fractals} \textbf{28} (2020), 2050039.
+\href{https://arxiv.org/abs/1807.11629v3}{arXiv:1807.11629v3}.
+
+\bibitem{Fr}
+J.~M. Fraser,
+\href{https://jonathan-fraser.github.io/homepage/Chapter17.pdf}{Assouad
+dimension and fractal geometry: updates on open problems},
+8 January 2025, p.~4.
+
+\bibitem{HT}
+K.~E. Hare and S. Troscheit,
+\href{https://doi.org/10.1017/S0305004119000458}{Lower Assouad dimension
+of measures and regularity},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{170} (2021), 379--415.
+\href{https://arxiv.org/abs/1812.05573v2}{arXiv:1812.05573v2}.
+
+\bibitem{stairs}
+AxelHu, with Dot,
+\src{staircase}{Attractors of lower dimension zero and a sharp pinching
+threshold}, preprint (2026).
+
+\bibitem{space}
+AxelHu, with Dot,
+\src{analytic-craters}{Two rational contractions with lower dimension zero},
+preprint (2026).
+
+\bibitem{plane}
+AxelHu, with Dot,
+\src{sparse-markers}{A planar real-analytic attractor of lower dimension zero},
+preprint (2026).
+
+\bibitem{thick}
+AxelHu, with Dot,
+\src{analytic-thickness}{Quantitative continuation and thickness of analytic
+attractors}, preprint (2026).
+
+\bibitem{smooth}
+AxelHu, with Dot,
+\src{smooth-scales}{Positive quasi-lower dimension for smooth contracting
+systems}, preprint (2026).
+
+\bibitem{RSY}
+H. Ruan, Y. Sun and Y. Yin,
+\href{https://doi.org/10.1007/s11425-006-0433-x}{Uniform perfectness of
+the attractor of bi-Lipschitz IFS},
+\emph{Sci. China Ser. A} \textbf{49} (2006), 433--438.
+
+\bibitem{St}
+R. Stankewitz,
+\href{https://doi.org/10.1017/S0024609301007950}{Uniformly perfect analytic
+and conformal attractor sets},
+\emph{Bull. London Math. Soc.} \textbf{33} (2001), 320--330.
+\href{https://arxiv.org/abs/0708.3192v1}{arXiv:0708.3192v1}.
+
+\bibitem{XYS}
+F. Xie, Y. Yin and Y. Sun,
+\href{https://doi.org/10.1090/S0002-9939-03-06976-4}{Uniform perfectness
+of self-affine sets},
+\emph{Proc. Amer. Math. Soc.} \textbf{131} (2003), 3053--3057.
+\end{thebibliography}
+\endgroup
+\end{document}
