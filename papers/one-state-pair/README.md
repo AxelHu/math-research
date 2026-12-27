@@ -59,6 +59,10 @@ The [mean length of a moving window](centre/README.md) is asymptotic to $n+L$ wh
 
 [How many rows still work?](margins/README.md) The observation after Corollary 7.2 admits a quantitative version. For any survival fraction strictly below one minus the global deletion budget, long rows exceeding that fraction and individually forcing the target carry a positive share of the original letters. The [closed endpoint can fail](margins/Endpoint.lean#L174) even with the four maps of §7.3. The same supplement proves [stability of both infima](margins/Stability.lean#L101) when changing the window denominator.
 
+### Worked examples
+
+The [translation test](examples/ObservedTests.lean#L151) replaces a sparse witness by an independent list of observed differences. The [calculations for the two phases](examples/WorkedValues.lean#L34), [rare long words](examples/WorkedValues.lean#L134) and [empty central block](examples/WorkedValues.lean#L197) also have Lean proofs. The [guide](examples/README.md) explains how a single three-phase source exhibits two wrong choices of denominator. It includes the [case of equality](examples/WorkedValues.lean#L225) for both finite error bounds.
+
 ## Verification
 
 Use Lean 4.29.0 and the repository's pinned Mathlib. From the repository root run
@@ -67,12 +71,13 @@ Use Lean 4.29.0 and the repository's pinned Mathlib. From the repository root ru
 lake exe cache get
 bash papers/one-state-pair/verify.sh
 bash papers/one-state-pair/margins/verify.sh
+bash papers/one-state-pair/examples/verify.sh
 ~~~
 
-After a build, use `--after-build` to omit the Lake build or `--index-only` to check the declarations and dependencies without the full fresh kernel replay. The script also compares the two copies of the common quotient source. [The import adapter](../../formal/Quotients.lean) lets the monograph supplements and [paper 345](../ternary-projections/README.md) share those declarations in one Lean environment.
+For the main verification script, after a build use `--after-build` to omit the Lake build or `--index-only` to check the declarations and dependencies without the full fresh kernel replay. The script also compares the two copies of the common quotient source. [The import adapter](../../formal/Quotients.lean) lets the monograph supplements and [paper 345](../ternary-projections/README.md) share those declarations in one Lean environment.
 
 The original-input results derive the dimension formulas from the similarities and the stationary law, using the previous dimension theorem in Lean. [The audit](Audit.lean) checks 17 modules, 683 declarations including 516 proof constants, 169 entry types with axiom lists and ten dependency traces. The single-length and triangular routes each exclude the other's dedicated argument. The relative [one-dimensional formula](../../formal/OneStatePair/PairLine.lean#L152), the alternating example, the rational overlap classification and the nonuniformity example are also proved in Lean. The [weighted-sample theorem](../../formal/OneStatePair/MeanLength.lean#L285) uses the single-row estimate. Only the necessity argument needs the computation from paper 345.
 
-The geometrical illustration with identity rotations, the illustrative numerical substitutions and the historical comparisons are explanatory. The vector [figure](offsets.pdf) is included. Its [source](figure.py) uses ReportLab 4.4.9 and embeds its bundled Vera fonts. Rebuilding the paper with pdfLaTeX requires only the TeX file and the figure. For a reproducible build use `TZ=UTC SOURCE_DATE_EPOCH=1798329600 FORCE_SOURCE_DATE=1` and compile three times.
+The main audit covers the original scope on pp. 19–20. The [supplementary checks](examples/AuditExamples.lean) cover the span description and the numerical illustrations separately. The historical comparisons remain explanatory. The vector [figure](offsets.pdf) is included. Its [source](figure.py) uses ReportLab 4.4.9 and embeds its bundled Vera fonts. Rebuilding the paper with pdfLaTeX requires only the TeX file and the figure. For a reproducible build use `TZ=UTC SOURCE_DATE_EPOCH=1798329600 FORCE_SOURCE_DATE=1` and compile three times.
 
 Axel Hu sponsored this work. AI systems carried out the research, writing and formalization. No human authorship is claimed.

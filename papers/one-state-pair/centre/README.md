@@ -45,7 +45,7 @@ $$
  \frac Z{K L^2}=\frac1{KL}\sum_{i<L}(n+1+2i)Q_{n+1+i}.
 $$
 
-This [identity](Centre.lean#L42) holds for any sequence $q$. The coefficients on each side [sum to one](Centre.lean#L33) and are nonnegative. This proves both bounds. The factor $1/2$ is attained for $L=1$ in the alternating source with opposite endpoints and $n=0$.
+This [identity](Centre.lean#L42) holds for any sequence $q$. The coefficients on each side [sum to one](Centre.lean#L33) and are nonnegative. This proves both bounds. The factor $1/2$ is [attained](../examples/WorkedValues.lean#L225) for $L=1$ in the alternating source with opposite endpoints and $n=0$.
 
 By the [ergodic theorem](Centre.lean#L121), $e\to0$. In wide windows the mean-length result follows by dividing the two limits. For all remaining widths below any fixed threshold, use $|Z/(KW)-1|\le L/K$ when $W>0$, since every observation is [within $L$ of $K$](Centre.lean#L277).
 
@@ -62,7 +62,7 @@ This [perturbation bound](Centre.lean#L371) follows since an $m$-letter word car
 
 ## What can fail
 
-Here is a short example on paper. Cycle through three phases with stationary initial phase, use independent fair bits, and take $f_{i,b}(x)=2i+b+(2/5)x$. Conditional on a phase the two tails of the symbol process are independent, and the common state is that phase. For the same initial and terminal phase, $q_m=1/3$ at multiples of three and zero elsewhere. Within a phase the translations distinguish the bit strings since the tail cannot cancel the first unequal bit. Thus $B_m(0)=m$ on every admissible row.
+Both failures occur for [one source and one fixed pair](../examples/ClockExample.lean#L351). Cycle through three phases with stationary initial phase, use independent fair bits, and take $f_{i,b}(x)=2i+b+(2/5)x$. Conditional on a phase the two tails of the symbol process are independent, and the common state is that phase. For the same initial and terminal phase, $q_m=1/3$ at multiples of three and zero elsewhere. Within a phase the translations distinguish the bit strings since the tail cannot cancel the first unequal bit. Thus $B_m(0)=m$ on every admissible row.
 
 * At $n=0,L=2$ the four lengths are $1,2,2,3$. Only the last contributes. Hence $Z=1$ and $KW=2/3$. The true zero-space cost $1/\log_2(5/2)$ is below one. With $KW$ the cost becomes $3/(2\log_2(5/2))>1$, reversing the decision.
 * At $L=1$ and $K$ a positive multiple of three, $W=1/3$ and $\rho=1/9$. Using $K L^2\rho$ triples the entropy term however large $K$ becomes.
@@ -77,6 +77,6 @@ Build `OneStatePair` with the locked dependencies, then run from the project roo
 bash papers/one-state-pair/centre/verify.sh
 ~~~
 
-The script compiles this one supplement with Lean 4.29.0, prints the axioms of 15 statements and replays the added module against the compiled library. The main paper has its own [full audit and fresh replay](../verify.sh). A [separate Lean proof](../margins/Stability.lean#L101) passes the estimate to both infima and to the unique minimizer. Its [verification script](../margins/verify.sh) also checks the survival theorem and its endpoint example. The short three-phase illustration above is given in prose.
+The script compiles this one supplement with Lean 4.29.0, prints the axioms of 15 statements and replays the added module against the compiled library. The main paper has its own [full audit and fresh replay](../verify.sh). A [separate Lean proof](../margins/Stability.lean#L101) passes the estimate to both infima and to the unique minimizer. Its [verification script](../margins/verify.sh) also checks the survival theorem and its endpoint example. The [worked examples](../examples/README.md) derive both reversals from the original law, including [identification of the common state](../examples/ClockSource.lean#L182) and the [row entropy](../examples/ClockExample.lean#L76). Run the [examples script](../examples/verify.sh) to check them.
 
 Axel Hu sponsored the work. AI systems carried out the research, writing and formalization. No human authorship is claimed.
