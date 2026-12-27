@@ -79,7 +79,7 @@ projections of the product of two uniform middle-thirds Cantor
 measures. The third is the dimension of the sum with coefficients
 $(1,2)$. It is below $0.969676$, while every larger value exceeds
 $0.9718$. The gap follows by conditioning on all but at most five pairs of digits.
-For integer coefficients of size $S=|p|+|q|$ we obtain a dimension
+For integer coefficients of size $S=|p|+|q|>0$ we obtain a dimension
 deficit of order at least $S^{-9}$ and a sufficient word length of
 order $S^9\ln(2S+1)$ to detect it by full block entropy. Successive
 entropy differences give nested intervals for the dimension. For
@@ -149,9 +149,9 @@ dimensionality and
 \end{equation}
 The entropy rate exists by subadditivity, since the label of a
 concatenation is the sum of the first label and a scaled independent
-second label. We give an alternative derivation at rational directions
-in Appendix~\ref{app:grid}. If the direction is irrational, the labels
-are all distinct. Hence $H_n=2n$ and $D=1$.
+second label. For rational directions Appendix~\ref{app:grid} proves
+\eqref{eq:input} directly. In an irrational direction all labels are
+distinct, so $H_n=2n$ and the general formula gives $D=1$.
 
 \begin{prop}[First overlap]\label{first}
 Two distinct words of length $n$ have equal labels if and only if $V$
@@ -542,7 +542,8 @@ geometric bound on the width of the increment interval.
 
 \paragraph{A comparison.}
 Up to scaling, this is the uniform $(m,d)=(4,3)$ measure of
-Hare, Hare, Morris and Shen \cite[Table~1]{HHMS}. Their value
+Hare, Hare, Morris and Shen \cite[Table~1, $d=3$, $r=m-d=1$]{HHMS}.
+Their value
 $0.9696751053$ lies in the interval above. Their calculation is more
 precise. Our purpose here is to distinguish a collision, a certificate
 of dimension drop and the point where the finite minimizer changes.
@@ -766,7 +767,7 @@ deficit and the recovery length explicit in $|p|+|q|$.
 For algebraic irrational $t$, Jiang and Xi
 \cite[Theorem~1.2]{JX} give an $L^2$ density in the present example.
 The four digits are noncollinear and the sum of the squared weights
-is $1/4<1/3$. For contrast, their Proposition~3.5 gives a
+is $1/4<1/3$. Their Proposition~3.5 gives a
 non-Liouville irrational direction with a singular projection.
 Our conclusions concern dimension and finite entropy. They make no
 density assertion for general irrational slopes.
@@ -891,15 +892,14 @@ gives each normalized increment to width $2\cdot10^{-16}$.
 \clearpage
 \section{A direct dimension argument at rational slopes}\label{app:grid}
 
-For integer $p,q$, not both zero, the dimension input
-\eqref{eq:input} can be recovered from the expanding map
-$T(x)=3x\bmod 1$. This route needs no theorem on overlapping
-similarities. It also explains why a terminal carry is inexpensive.
+Write a rational direction in integer coordinates $(p,q)$ and set
+$S=|p|+|q|$. Tripling modulo one removes the first projected digit.
+This gives a direct proof of \eqref{eq:input} for these directions.
 
 Write $Z=pX+qY$, let $\mu$ be its law on $\RR$ and $\nu$ the law of
 its fractional part. The map from the digit sequence to $\{Z\}$ sends
-the shift to $T$, since $pA_1+qB_1$ is integral. Thus $\nu$ is invariant
-and ergodic. Denote the half-open triadic intervals of length $3^{-n}$
+the shift to $T(y)=3y\bmod 1$ since $pA_1+qB_1$ is integral.
+Thus $\nu$ is invariant and ergodic. Denote the half-open triadic intervals of length $3^{-n}$
 on the circle by $\mathcal P_n$. Reversing the first $n$ digit pairs,
 we find that the label of the cell containing $\{Z\}$ has the law
 \[
@@ -917,8 +917,8 @@ for $\nu$-almost every $y$ we have
 \]
 Here $\mathcal P_n$ is the join of the first $n$ inverse images
 starting with the identity. The limit of its normalized entropy exists
-by subadditivity, and the bounded carry comparison transfers this
-limit to $G_n/n$ and $H_n/n$.
+by subadditivity. The terminal carry bound above and \eqref{eq:carry}
+then transfer the limit to $G_n/n$ and $H_n/n$.
 
 \paragraph{Lifting to the line.}
 Use the same half-open grid on $\RR$, writing $J_n(z)$ for the cell
@@ -941,25 +941,34 @@ Squeezing between consecutive radii gives local dimension $h/\chi$
 almost everywhere, hence exact dimensionality and
 $\ha\mu=h/\chi$. This is \eqref{eq:input}, since $h\le\chi$.
 
-The two carry estimates have different roles. The terminal carry
-$\lfloor Z'\rfloor$ relates the infinite sum on the circle to a finite
-residue distribution. The initial block carry
-$\lfloor S_n/3^n\rfloor$ relates this residue distribution to the
-full histogram on the line. Each comparison loses a bounded amount
-of entropy, regardless of $n$.
+\paragraph{A second proof by blocks.}
+Fix a reference sequence and put $C=2S+1$. Matching its first $m$
+consecutive $k$-digit block labels puts a sample in the ball of radius
+$C3^{-mk}$. Conversely, inside this ball the difference $d_i$ of the
+integer prefixes at position $ik$ satisfies $|d_i|\le2C$ for $i\le m$
+since $|Z|\le S$. The block labels differ by $d_{i+1}-3^k d_i$.
+Allow a separate choice of the two carries for each block.
+Each sample label can then match at most $N=(4C+1)^2$ reference
+labels. For a random reference label let $a,b$ be its exact and
+relaxed match probabilities. Summing over reference labels cancels
+their masses $a$, giving $\EE(b/a)\le N$ and $\EE\log_2(b/a)\le\log_2 N$.
+Conditional on the reference, both tests multiply over blocks.
+As $\EE[-\log_2 a]=H_k$, the strong law bounds the lower and upper
+local dimensions between $(H_k-\log_2 N)/(k\chi)$ and $H_k/(k\chi)$
+almost surely for every $k$. Let $k\to\infty$.
+See the \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/papers/ternary-projections/direct/README.md\#proof-by-independent-block-tests}{block proof} and \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/papers/ternary-projections/direct/BlockTests.lean\#L451}{\lean{Direct.direct\_input}}.
 \clearpage
 \linespread{1}\selectfont
 \section{Guide to the proofs and checks}\label{verification}
 \small
 
-The \href{https://github.com/AxelHu/math-research/blob/main/formal/TernaryProjections.lean}{companion proofs}
-use Lean 4.29.0 with Mathlib. The library
-\lean{TernaryProjections} imports the stationary similarity theorem
-from \lean{CutOverlaps}. Its first three modules reproduce the
-quotient search, second value and delayed example of the earlier
-notes, changing only import paths. In \lean{Recovery} use the namespace
-\lean{Spectrum} for the Fourier proof and \lean{Scalar} for the real
-series. The root module treats the third value in \lean{ThirdValue}.
+The \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/papers/ternary-projections/README.md}{proof guide} and \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/papers/ternary-projections/Audit.lean}{checklist} use
+Lean 4.29.0 with Mathlib. For all real directions apply
+\href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/formal/TernaryProjections/Recovery.lean\#L1350}{\lean{Scalar.classification}} and \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/formal/TernaryProjections.lean\#L737}{\lean{ThirdValue.scalar\_third}}
+together. The former identifies the scalar law and transfers dimension
+from the orthogonal image using the stationary similarity formula.
+The latter classifies the third value. The root module below is
+\lean{TernaryProjections}.
 
 \begin{center}
 \small
@@ -989,14 +998,13 @@ Appendix~\ref{app:two} & & \lean{geometric\_width}, \lean{dimension\_interval}\\
 \end{center}
 
 \noindent
-Use \lean{Scalar.classification} and \lean{ThirdValue.scalar\_third}
-together for Theorem~\ref{main}. The former identifies the scalar law
-and transports dimension from the orthogonal image. The latter
-classifies the third value. The kernel checks both the interval
-in \S\ref{example} and the seven inequalities in \S\ref{sec:tables} by directed
-rounding. Separate scripts check them by series and by integer powers.
-The literature comparisons and the grid proof in Appendix~\ref{app:grid}
-are given on paper.
+For integer coefficients \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/papers/ternary-projections/direct/GridLift.lean\#L329}{\lean{Triadic.grid\_input}}
+(Appendix~\ref{app:grid}) and \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/papers/ternary-projections/direct/BlockTests.lean\#L451}{\lean{Direct.direct\_input}} each prove exact
+dimensionality and both entropy limits. The \href{https://github.com/AxelHu/math-research/blob/cfd859a2120a639f04265f06352c979d73520202/papers/ternary-projections/direct/AuditRoutes.lean\#L64}{dependency check}
+rules out the stationary formula and any use of one direct proof by
+the other. The kernel checks the interval in \S\ref{example} and the seven
+inequalities in \S\ref{sec:tables}. Separate scripts use series and integer
+powers. The literature comparisons in \S\ref{sec:known} are on paper.
 
 \paragraph{Credit.}
 Axel Hu sponsored this work. AI systems carried out the research,
@@ -1008,7 +1016,7 @@ writing and formalization. No human authorship is claimed.
 \bibitem{EO}
 \emph{Exact overlaps and dimension for stationary measures and
 conformal attractors}. Sponsored by Axel Hu.
-\href{https://hexagonmath.org/2612.06322v1}{Hexagon 2612.06322v1}, 2026.
+\href{https://hexagonmath.org/2612.06322v2}{Hexagon 2612.06322v2}, 2026.
 
 \bibitem{Second}
 \emph{Second values and late changes of the optimal quotient}.
