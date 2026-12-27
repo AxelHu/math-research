@@ -77,6 +77,6 @@ Build `OneStatePair` with the locked dependencies, then run from the project roo
 bash papers/one-state-pair/centre/verify.sh
 ~~~
 
-The script compiles this one supplement with Lean 4.29.0, prints the axioms of 15 statements and replays the added module against the compiled library. The main paper has its own [full audit and fresh replay](../verify.sh). The final inference about the two infima and the short numerical examples above are given in prose.
+The script compiles this one supplement with Lean 4.29.0, prints the axioms of 15 statements and replays the added module against the compiled library. The main paper has its own [full audit and fresh replay](../verify.sh). A [separate Lean proof](../margins/Stability.lean#L101) passes the estimate to both infima and to the unique minimizer. Its [verification script](../margins/verify.sh) also checks the survival theorem and its endpoint example. The short three-phase illustration above is given in prose.
 
 Axel Hu sponsored the work. AI systems carried out the research, writing and formalization. No human authorship is claimed.
