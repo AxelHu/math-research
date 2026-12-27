@@ -1,7 +1,7 @@
 <!-- 345 geometry -->
 # An isolated minimum and effective dimension bounds for projections of the ternary Cantor product
 
-[PDF](paper.pdf) · [TeX](paper.tex) · [Lean](../../formal/TernaryProjections.lean) · [Theorem audit](Audit.lean) · [Verification](#verification)
+[PDF](paper.pdf) · [TeX](paper.tex) · [Lean](../../formal/TernaryProjections.lean) · [Theorem audit](Audit.lean) · [Two direct proofs](direct/README.md) · [Verification](#verification)
 
 Let $X,Y$ be independent copies of a random variable with independent fair binary digits in base three. Write $D(p,q)$ for the Hausdorff dimension of the law of $pX+qY$ for a nonzero real pair $(p,q)$. The usual middle-thirds Cantor variables are $2X$ and $2Y$. Put $\chi=\log_2 3$.
 
@@ -37,6 +37,7 @@ The [stationary similarity formula](../../monographs/exact-overlaps/README.md) i
 | §8 | What separates the third value from the rest? | [Seven inequalities](../../formal/TernaryProjections.lean#L170) · [Integer reduction](../../formal/TernaryProjections.lean#L572) · [All lines](../../formal/TernaryProjections.lean#L678) · [Real series](../../formal/TernaryProjections.lean#L737) |
 | Appendix A | Can the proof avoid Fourier analysis? | [Finite convolution](../../formal/TernaryProjections/Recovery.lean#L346) · [A second polynomial bound](../../formal/TernaryProjections/Recovery.lean#L521) |
 | Appendix B | What can two multiplicities certify? | [Recursion](../../formal/TernaryProjections/Example.lean#L160) · [Geometric width](../../formal/TernaryProjections/Example.lean#L336) · [Both entropy columns](../../formal/TernaryProjections/Example.lean#L549) |
+| Appendix C | How does the dimension follow directly from the scalar series? | [Triadic grid](direct/GridLift.lean#L329) · [Independent block tests](direct/BlockTests.lean#L451) |
 
 The first three modules reuse the [quotient search](../../monographs/exact-overlaps/quotients/README.md) and the [second-value criterion and delayed example](../../monographs/exact-overlaps/quotients/second/README.md). Only their imports change to put them in the Lake library. The new proofs are in `Isolation`, `Carries`, `Example`, `Recovery` and the root module. The namespace below `CutOverlaps.Dictionary.MetricCode.Orient.Competition.Delayed` is `Isolation`. Its subnamespaces `Spectrum`, `FourDigits`, `Scalar` and `ThirdValue` contain the Fourier proof, the four-digit recursion, the real-coordinate statement and the third-value proof, respectively. Use [integer_dimension](../../formal/TernaryProjections/Recovery.lean#L1370) to convert any of the bounds on integer kernels.
 
@@ -51,7 +52,7 @@ bash papers/ternary-projections/verify.sh
 
 The [script](verify.sh) builds the library with its dependencies, audits the declarations, performs a fresh kernel replay and runs the three Python checks. After an existing build, use `--after-build` to omit the build step, or `--index-only` to omit both the build and the fresh replay. The upstream dimension formula has a substantial import graph.
 
-[Audit.lean](Audit.lean) inspects all eight modules (1,305 declarations, including 1,053 proof constants), prints the types and axiom dependencies of 86 entries and checks the recursive axiom set against `propext`, `Quot.sound` and `Classical.choice`. The example uses integer comparisons checked by the Lean kernel. Repeated squaring with directed rounding encloses both normalized block entropies to width $10^{-16}$ at each length from 1 to 12. The literature comparisons and the alternative proof using a triadic grid in Appendix C are given on paper.
+[Audit.lean](Audit.lean) inspects all eight modules (1,305 declarations, including 1,053 proof constants), prints the types and axiom dependencies of 86 entries and checks the recursive axiom set against `propext`, `Quot.sound` and `Classical.choice`. The example uses integer comparisons checked by the Lean kernel. Repeated squaring with directed rounding encloses both normalized block entropies to width $10^{-16}$ at each length from 1 to 12. The literature comparisons are in the paper. A separate [Lean supplement](direct/README.md) gives two direct proofs of the scalar dimension formula for integer coefficients. One uses independent block tests and the other formalizes the grid argument of Appendix C. After the library build, run `bash papers/ternary-projections/direct/verify.sh` to check both.
 
 * [Independent interval computation](../../tools/check_ternary_interval.py) uses the histogram recurrence and rational series bounds for logarithms.
 * [Seven conditional entropies](../../tools/check_ternary_third.py) recomputes each frequency table with tuple keys and checks the strict gap by integer powers. Its last column is for display only.
