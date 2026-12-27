@@ -1,12 +1,12 @@
 # Sparse witnesses and exact recovery with countably many common states
 
-[Dimension theorem](../../revision-2026-12-26/README.md) · [Lean from the original inputs](Retained.lean#L1158) · [Deletion theorem](Retained.lean#L394) · [Finite recovery](Retained.lean#L967) · [Certificate](Retained.lean#L1114) · [Verification](#verification)
+[Dimension theorem](../../revision-2026-12-26/README.md) · [Lean from the original inputs](Retained.lean#L1158) · [Deletion theorem](Retained.lean#L394) · [Finite recovery](Unbounded.lean#L174) · [Both scores](Unbounded.lean#L127) · [Certificate](Seams.lean#L542) · [Verification](#verification)
 
 A common state is visible from either side of a cut in a stationary process. There may be countably many states and their entropy may be infinite. Can finitely many exact word coincidences still identify an optimal family of quotient kernels?
 
 In fact they identify **every family whose score is less than one unit above the minimum**. Every sufficiently long word length works. Even after discarding a small event that depends on the entire path, the two words in each test can be required to occur with positive mass among the remaining paths. In particular the open band contains at most countably many families. The strict endpoint matters.
 
-A second result concerns finding the family. Under uniqueness, retaining a sufficiently large **fixed** finite set of endpoint states works for all sufficiently long blocks. We also give an explicit test for the winner at a specified future length.
+A second result concerns finding the family. Under uniqueness, retaining a sufficiently large **fixed** finite set of endpoint states works for all sufficiently long blocks. As both the word length and the number of retained states tend to infinity, the first two scores and their gap converge with no constraint on the relative speeds. We also give a test for the winner at a specified future length.
 
 ## Setting
 
@@ -67,7 +67,7 @@ Take $b=D+1$. A strict inclusion would cost at least one whole dimension while $
 
 With $\delta=0$, each family in the open band is the least solution to some finite list of tests. There are countably many such lists, which gives [countability](Retained.lean#L411). For an optimal family the deletion condition reduces to $\delta\log M<\chi$.
 
-**Why the endpoint is strict.** Consider the four maps $x\mapsto(x+a)/5$ on the plane with $a\in\{0,1\}^2$, taken independently with equal probabilities. There is one common state and $T=0$. The length-$n$ translations are distinct by base-five uniqueness, so $f(0)=\log 4/\log 5<1$. Every nonzero subspace costs at least one, hence $D=f(0)$. Each line of irrational slope avoids every nonzero difference of word translations, since these have rational coordinates. Its rate is still $\log 4$, so its score is exactly $D+1$. All these lines are compatible, and none can be forced by coincidences. This sharpness example is a direct argument on paper.
+**Why the endpoint is strict.** Consider the four maps $x\mapsto(x+a)/5$ on the plane with $a\in\{0,1\}^2$, taken independently with equal probabilities. There is one common state and $T=0$. The length-$n$ translations are distinct by base-five uniqueness, so $f(0)=\log 4/\log 5<1$. Every nonzero subspace costs at least one, hence $D=f(0)$. Each line of irrational slope avoids every nonzero difference of word translations, since these have rational coordinates. Its rate is still $\log 4$, so its score is exactly $D+1$. All these lines are compatible, and none can be forced by coincidences. The [formal example](Sharp.lean#L369) proves the Hausdorff dimension statement for this fixed source and system. Its [uncountable subfamily](Sharp.lean#L398) admits only diagonal tests on realizable endpoint pairs, even after deletion of an arbitrary event. This shows sharpness at zero deletion cost.
 
 ## A finite search with a fixed endpoint box
 
@@ -81,13 +81,13 @@ $$
 
 Skip zero-mass terms and keep the original weights. In the [finite table](Retained.lean#L443) record the pair of labels and the representative on the retained rows, with one null symbol outside. Subtract the entropy of the pair tag, which is also null outside. This implements exactly the weighted sum above.
 
-Apply the greedy construction with the discarded event that an endpoint lies outside the box. It [compresses any family](Retained.lean#L935) to a subfamily with the same retained entropy. Thus the [finite list](Retained.lean#L895) of least solutions to the sparse tests suffices for [exact minimization](Retained.lean#L952). Every finite minimizer belongs to that list, since a proper subfamily with the same entropy would cost strictly less. With $N=k^2 M^{2n}$ and $d=\dim E_s-h(T)$, counting lists gives at most $\sum_{a=0}^{\min(d,N)}\binom Na$ candidates.
+Apply the greedy construction with the discarded event that an endpoint lies outside the box. It [compresses any family](Retained.lean#L935) to a subfamily with the same retained entropy. Thus the [finite list](Retained.lean#L895) of least solutions to the sparse tests suffices for [exact minimization](Retained.lean#L952). [Every finite minimizer](Census.lean#L116) belongs to that list, since a proper subfamily with the same entropy would cost strictly less. With $N=k^2 M^{2n}$ and $d=\dim E_s-h(T)$, [counting lists](Census.lean#L50) gives at most $\sum_{a=0}^{\min(d,N)}\binom Na$ candidates. The [test count](Census.lean#L38) includes impossible endpoints and diagonal pairs.
 
-To exclude any one specified family, add for each candidate one compatible strict extension of smallest possible rank, if one exists. Suppose the compressed family is the excluded one. The original competitor is then a strict extension. The added extension has rank at most that of the competitor, and its entropy is at most that of the compressed family. Thus [at most twice the list](Retained.lean#L1020) suffices [after an exclusion](Retained.lean#L1029). Excluding a first winner gives the second value, counting ties, whenever there are two families.
+To exclude any one specified family, add for each candidate one compatible strict extension of smallest possible rank, if one exists. Suppose the compressed family is the excluded one. The original competitor is then a strict extension. The added extension has rank at most that of the competitor, and its entropy is at most that of the compressed family. Thus [at most twice the list](Census.lean#L76) suffices [after an exclusion](Retained.lean#L1029). Excluding a first winner gives the second value, counting ties, whenever there are two families.
 
 This is a finiteness statement. To run the search one needs the supports, compatibility relations, their least extensions, exact tests and the finite joint probabilities. For a finite state graph one can transport the test displacements to the root along fixed paths. Close their span and the base space under the edge maps transported back to that root. Each strict enlargement increases rank, so this process stops. With an infinite graph one needs a way to compute the corresponding invariant spans. Neither the finite list nor the use of finitely many endpoint labels implies that a common state is readable from a finite window of letters.
 
-### Why a fixed box suffices
+### Comparing one block with its retained table
 
 Let
 
@@ -107,38 +107,103 @@ Indeed the table and the erased report recover $Y_n(V)$. There are $k^2+1$ tags.
 
 The two tables for $U,V$ together determine the table for $U\cap V$, and either determines the one for $U+V$. Entropy submodularity and the rank identity imply [submodularity at finite length](Retained.lean#L743) and [in the limit](Retained.lean#L803). Apply the finite-height gap lemma from [Optimal quotient directions](../README.md). There are a least and a greatest minimizer $L,U$ and a positive gap outside the order interval $[L,U]$. Families between them need not all be minimizers.
 
-Choose $K$ so that the tail term is less than a quarter of this gap for $k\ge K$. For large $n$ the tag term is uniformly small for $k\le n$, and the unconditional upper estimate at $L$ is close to $D$. Hence [all sufficiently close finite competitors](Retained.lean#L849) lie in $[L,U]$. In particular, if the minimizer $V$ is unique, then [for some $\epsilon>0$](Retained.lean#L967), for every large $n$ and every $K\le k\le n$,
+### Paying once for a shared endpoint
+
+The unconditional comparison above prices a single word in isolation. To bound the limiting score or another finite layer we can join adjacent blocks first. Write $M_i=S_i$ when $S_i<k$ and $M_i=\star$ otherwise. Let $B$ be the event that at least one of $M_0,M_n$ is $\star$. Define
 
 $$
- V\text{ is on the finite list},\qquad
+ a_{n,k}=\frac{H(M_n\mid M_0)}{n\chi}+\frac{\Pr(B)\log M}{\chi}.
+$$
+
+This uses the **joint law of the two separately clipped endpoints** under the original stationary measure. There is no Markov hypothesis. If that law is unavailable, the tail mass and the number of labels give the [comparison](Seams.lean#L519)
+
+$$
+ a_{n,k}\le \frac{\log(k+1)}{n\chi}+\frac{2\rho_k\log M}{\chi}
+ \le e_{n,k}.
+$$
+
+Here is why the smaller allowance works. For any valid spelling $X$ of a block of length $n$, use the price $P(X)=H(M_n,X\mid M_0)$. In a concatenation the two records share the clipped state at their common boundary. Entropy submodularity subtracts its entropy once. Stationarity then gives [subadditivity of the price](Seams.lean#L276), even though adjacent blocks may be dependent.
+
+For the canonical spelling, on retained rows the two marks give the true endpoints. On $B$ the word costs at most $n\log M$. The flag of $B$ is determined by the marks, so its entropy cancels in the [masked-word estimate](Seams.lean#L24). In particular,
+
+$$
+ P(Y_n(V))\le
+ H(M_n\mid M_0)+n\chi\big(C_{n,k}(V)-h(V)+h(T)\big)+\Pr(B)n\log M .
+$$
+
+The [proof](Seams.lean#L336) works also at $\Pr(B)=0$ or $1$. At the output, any finite report determined by the true endpoints has [the same residual entropy](Seams.lean#L100) given the table as given its tag. On retained rows the tag already tells us the report. On omitted rows both table and tag are null. Thus, when bounding the output cost by [any valid spelling](Seams.lean#L141), we can condition its entropy on the initial mark without sending that mark. This also works when the output cutoff differs from $k$.
+
+For $m=qn+r$, $0\le r<n$, concatenate $q$ canonical spellings and $r$ literal letters. The [finite bound](Seams.lean#L429) gives
+
+$$
+ m\chi\big(C_{m,j}(V)-h(V)+h(T)\big)
+ \le qP(Y_n(V))+r\log M.
+$$
+
+Taking multiples of $n$ and passing to the limit yields the [first inequality](Seams.lean#L526) below. The [second](Seams.lean#L534) holds at every $m\ge1$ and every $j$.
+
+$$
+ \begin{aligned}
+ f(V)&\le C_{n,k}(V)+a_{n,k},\\
+ C_{m,j}(V)&\le C_{n,k}(V)+a_{n,k}+\frac{(m\bmod n)\log M}{m\chi}.
+ \end{aligned}
+$$
+
+These inequalities use conditional prices. The previous bound for the unconditional entropy of a single spelling still uses $e_{n,k}$.
+
+## Recovering both scores with unrestricted cutoffs
+
+Write $D_{n,k}$ for the minimum of $C_{n,k}$ and $B_{n,k}$ for the [best score after removing a first winner](Census.lean#L161). For the second score assume at least two distinct families contain $T$. A tie between distinct families counts twice. The [two-family minimum](Census.lean#L187) is exact over the enlarged finite list. Its limiting counterpart is
+
+$$
+ B_*=\inf_{\substack{V,W\ge T\\ V\ne W}}\max\{f(V),f(W)\}.
+$$
+
+This definition does not require the infimum to be attained. It gives the [largest admissible lower bound](Census.lean#L215) for the certificate below.
+
+[Enlarging the box](Seams.lean#L180) adds nonnegative weighted rows to the conditional cost. In particular, for every $\ell\le k$ the [first](Unbounded.lean#L44) and [second](Unbounded.lean#L51) estimates give
+
+$$
+ D\le D_{n,k}+a_{n,\ell},\qquad
+ B_*\le B_{n,k}+a_{n,\ell}.
+$$
+
+So the cutoff used to price the error can be smaller than the one used to compute the scores. One may minimize this allowance over the smaller cutoffs. In particular, choose $\ell$ once so that the tail error is small and then take $n$ large. This bounds [the deficit uniformly over all competitors](Unbounded.lean#L59) for every $k\ge\ell$, with no upper restriction on $k$. For a fixed family the unconditional bound supplies the other side. Applying it to one minimizing family and one near-optimal pair proves
+
+$$
+ D_{n,k}\longrightarrow D,\qquad B_{n,k}\longrightarrow B_*,\qquad
+ B_{n,k}-D_{n,k}\longrightarrow B_*-D
+ \quad(n,k\to\infty).
+$$
+
+The [first](Unbounded.lean#L90), [second](Unbounded.lean#L107) and [gap](Unbounded.lean#L127) limits use the product order. No growth or monotonicity constraint links the two parameters. The numerical conclusion requires both parameters to tend to infinity. For example, the estimate at $\ell=k$ alone could be poor for a very rapidly growing cutoff.
+
+By the [limiting gap criterion](Census.lean#L320), uniqueness is equivalent to $D<B_*$. Equivalently, the finite gaps have [one strictly positive lower bound](Unbounded.lean#L134) throughout some quadrant $n\ge N,\ k\ge K$. Merely seeing strict gaps at individual lengths does not give such a lower bound.
+
+The [interval trapping result](Unbounded.lean#L154) also holds throughout a quadrant. In particular, if the limiting minimizer $V$ is unique, there are $\epsilon>0$ and $N,K$ such that for **every** $n\ge N$ and $k\ge K$,
+
+$$
+ V\text{ belongs to the finite list},\qquad
  C_{n,k}(V)+\epsilon<C_{n,k}(W) \quad(W\ge T,\ W\ne V).
 $$
 
-One can fix $k=K$ for good. This identifies the winning family. It does not assert that truncating to a fixed box preserves its limiting numerical score.
+This [identification](Unbounded.lean#L174) holds even against competitors outside the list. One can fix $k=K$ for good if the aim is to identify the family. The limiting numerical value for a fixed cutoff may differ. With the original similarity inputs, [the relative theorem](Census.lean#L405) supplies the minimum required to apply the gap criterion.
 
 ## A certificate for future lengths
 
-Suppose $b$ is a known lower bound on the larger score of any two distinct families above $T$. One may [always take $b=1$](Retained.lean#L1096) since at least one of the two has rank strictly above the base. Compute a candidate $V$ with
+Suppose $b$ is a known lower bound on the larger limiting score of any two distinct families above $T$. One may [always take $b=1$](Retained.lean#L1096) since at least one of the two has rank strictly above the base. Compute a candidate $V\ge T$ with
 
 $$
- A=C_{n,k}(V)+e_{n,k}<b.
+ A=C_{n,k}(V)+a_{n,k}<b.
 $$
 
-Then $V$ is the unique limiting minimizer. Furthermore, at **any** length $m\ge1$ and box size $j$ satisfying
+The limiting score of $V$ is below $b$, forcing every competitor to score at least $b$. Thus $V$ is the unique limiting minimizer. Furthermore, at **any** length $m\ge1$ and box size $j$ satisfying
 
 $$
- A + \frac{(m\bmod n)\log M}{m\chi} + e_{m,j}< b,
+ A + \frac{(m\bmod n)\log M}{m\chi} + a_{m,j}< b,
 $$
 
-the same family wins strictly. At multiples of $n$ the middle term vanishes. This [certificate](Retained.lean#L1114) needs a bound on the limiting competition. A gap in a single finite list does not supply that bound.
-
-For the proof, write $m=qn+r$ with $0\le r<n$. Concatenate $q$ canonical spellings of length $n$ and $r$ literal letters. The substitution lemma of the monograph ensures that this is a spelling of the whole block on its endpoint quotient. The retained pair tag and [any valid spelling](Retained.lean#L503) determine the retained table. Stationarity and the entropy bound for a tuple [give](Retained.lean#L540)
-
-$$
-  m\chi(C_{m,j}(V)-h(V)+h(T))\le q H(Y_n(V))+r\log M .
-$$
-
-Thus $C_{m,j}(V)\le A+r\log M/(m\chi)$ [at every length](Retained.lean#L1084). For each competitor $W\ne V$, its score is at least $b$ and at most $C_{m,j}(W)+e_{m,j}$. This proves the test.
+the [same family wins strictly](Seams.lean#L542) by the two bounds above. At multiples of $n$ the middle term vanishes. One may use the explicit upper estimates for the allowances throughout. The [earlier version](Retained.lean#L1114) uses $e$ instead of $a$. A finite gap on its own does not supply a lower bound on $B_*$ or an effective threshold for permanent recovery.
 
 ## Verification
 
@@ -149,8 +214,8 @@ lake build CutOverlaps
 bash monographs/exact-overlaps/quotients/states/verify.sh
 ```
 
-[The script](verify.sh) compiles the parent quotient module and [the extension](Retained.lean) in a fresh directory, checks [36 statements and their axioms](AuditRetained.lean) and replays the import closure with Lean's kernel. The declaration audit covers 366 declarations including 273 proof constants across those two modules. The extension contributes 117 declarations including 81 proof constants. The only allowed axioms are `propext`, `Quot.sound` and `Classical.choice`.
+[The script](verify.sh) compiles the parent quotient module and five common-state modules in a fresh directory, checks [110 statements and their axioms](AuditRetained.lean) and replays the audit module with its import closure. The declaration audit covers 538 declarations including 413 proof constants. The only allowed axioms are `propext`, `Quot.sound` and `Classical.choice`.
 
-The Lean results include the sparse deletion theorem, countability, finite search, exclusion, trapping, strict recovery and the future-length test. The sharpness example, the binomial count and the discussion of how to compute invariant spans are explanatory arguments outside the formalization.
+The formalization includes the fixed four-map sharpness example, the binomial count, second-score recovery, the improved allowance and independent limits in length and cutoff. The discussion of computing invariant spans explains what extra data an implementation would require.
 
 Axel Hu sponsored the work. AI systems carried out the research, writing and formalization. No human authorship is claimed.
