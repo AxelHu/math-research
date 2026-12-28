@@ -1,0 +1,89 @@
+\section{Verification and examples}\label{s:tests}
+
+\subsection{Proof coverage}
+
+The accompanying Lean development takes the spline route
+of Section~\ref{s:bridge} for the LLT results. It constructs
+the free images from the original diagrams and works over
+the diagram variables until all required divisions and
+matrix identities have been proved. It includes the
+coefficient rule with repeated letters, the finite readout,
+the alphabet bound for the numerical tests, reconstruction and
+the two comparisons on matched tuples, the forest theorem,
+the rectangular and row calculations, and the counterexamples.
+For Corollary~\ref{c:placed} it starts with the separated
+representations in a common module, extending the given
+isomorphisms and constructing the whole cube.
+The Schur expansions use Young fixed dimensions and alternating
+determinants as in \cite{Splines}. The results are polynomial
+identities in arbitrary finite alphabets, including the empty
+alphabet. The equivalence with the power-sum definition of the
+Frobenius characteristic is used in the text.
+
+The independent geometric construction has different coverage.
+The formal calculations include echelon coordinates, spectral
+elimination, the cube argument for compatible cell data,
+the matrix and grading tests in Section~\ref{s:pairs}, the
+passage from these data to a positive expansion, and the
+verification of the two systems of affine equations in
+Sections~\ref{s:tableaux} and~\ref{s:orders}.
+The geometric implication in Lean starts with explicit data
+from cohomology. These include the cell exact sequences and
+closed maps, the Thom squares, the grading, an action on the
+separated space preserving the two-piece images, and the
+comparison with partial flags. The proofs use the given cell
+maps to construct triangular bases and to compare lifts.
+The change of torus coordinates and the block product
+description give the extra inputs used for the weighted
+tests. In particular, the numerical reconstruction, comparisons
+and forest argument for the weighted case can start with
+one system of shuffle coordinates per tuple as in
+Section~\ref{s:weighted}. The identifications between
+different tuples and the commutation of the squares are then
+derived. The existence of the geometric input data, including
+the sheaf operations, the Springer action and the product
+description, is proved here on paper. None is a premise of
+the spline proof for diagrams. The explicit four-position
+calculation in Section~\ref{s:orders} also has a direct
+formal proof independent of cohomology.
+
+\subsection{Finite computations}
+
+Three programs use different parts of the argument.
+They are independent of the proofs over $\C$.
+\begin{itemize}
+\item \texttt{collision\_slices.py} enumerates actual
+matrices, including the square carrying two vertical
+entries and examples with the disjunction of
+Section~\ref{s:orders}. The computations over
+$\mathbb F_2,\mathbb F_3,\mathbb F_5$ use respectively
+$712$, $14\,625$, $23\,675$ matrices. At $5$ the two
+largest spaces of dimension eight are omitted. They
+check $1\,388\,880$ elementary conjugations and $39\,302$
+splittings with explicit inverses. In $269$ comparisons
+the alternating flag counts in the cube of fibers
+are computed by the Jordan types of these matrices
+and agree with the direct admissible-word answer
+including its dimensional shift.
+\item \texttt{collision\_filtrations.py} starts from the
+pair weights of eleven tuples of rows of total size at
+most eight. For the invariants of a Young subgroup,
+a subset in the construction in Section~\ref{s:examples}
+is recorded by counts $u_i$ of letters. The orbit sums
+of the inclusion indicators of size $j$ take the values
+$\prod_i\binom{u_i}{v_i}$ for $\sum_i v_i=j$.
+Solving the pair congruences on these orbits over each
+of the primes $101$ and $1009$ gives $776$ systems per
+prime with at most $6480$ unknowns per system. After
+removing the polynomial ring factor, the answers agree
+with direct tableau enumeration.
+\item \texttt{collision\_differences.py} checks both
+four-box examples and the failure on a cycle in Section~\ref{s:examples}.
+Using rows of lengths $(2,2,2)$, $(3,2,1)$,
+$(1,1,1,1)$ and $(2,1,1,1)$ with bounded offsets
+in all orders, it tests $1233$ comparable graph pairs.
+For the colorings and changes in that sample there
+are $4593$, $1575$ and $57$ realized forest comparisons
+of sizes one, two and three, respectively. Both mixed
+differences in Theorem~\ref{t:forest} are checked.
+\end{itemize}

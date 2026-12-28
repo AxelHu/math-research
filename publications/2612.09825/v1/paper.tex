@@ -1,0 +1,1871 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=156mm,top=26mm,bottom=26mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{array,enumitem,xcolor,fancyhdr,needspace}
+\definecolor{ink}{HTML}{193450}
+\definecolor{link}{HTML}{085864}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Schur positivity of LLT and Macdonald cumulants},pdfauthor={},
+pdfsubject={Symmetric functions, graded representations and the partition lattice},
+pdfkeywords={LLT polynomials, Macdonald polynomials, cumulants, splines, Schur positivity}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.15em}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{main}{%
+\fancyhf{}\fancyhead[L]{\small\sffamily\color{ink}Schur positivity of LLT and Macdonald cumulants}%
+\fancyhead[R]{\small\sffamily\color{ink}\thepage}}
+\pagestyle{main}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{exm}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\bnu}{\boldsymbol\nu}
+\newcommand{\fS}{\mathfrak S}
+\newcommand{\Frob}{\operatorname{Frob}_q}
+\newcommand{\LLT}{\operatorname{LLT}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\maj}{\operatorname{maj}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\one}{\widehat 1}
+\newcommand{\zero}{\widehat 0}
+\newcommand{\Ht}{\widetilde H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cospin}{\mathrm{cospin}}
+\newcommand{\Mac}{\mathrm{Mac}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ch}{\operatorname{ch}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{2.5mm}
+\begin{center}
+{\LARGE\bfseries\color{ink} Schur positivity of LLT and Macdonald cumulants\par}
+\end{center}
+\medskip
+\begin{abstract}
+We prove Schur positivity of LLT cumulants for arbitrary colored
+tuples of skew diagrams and of Macdonald cumulants for arbitrary
+partitions. These results establish conjectures of Do\l\k{e}ga
+and Kowalski, and of Do\l\k{e}ga, respectively. In particular, for
+two partitions $\lambda,\mu$ the symmetric function
+\[
+ \frac{\Ht_{\lambda+\mu}[X;q,t]
+              -\Ht_\lambda[X;q,t]\,\Ht_\mu[X;q,t]}{q-1}
+\]
+has Schur coefficients in $\N[q,t]$. The Macdonald result allows
+a separate variable for every possible labeled descent.
+
+For LLT cumulants we construct a finite graded symmetric group
+module. Each pair of diagrams admits an independent shift between
+zero and its minimum inversion number.
+
+We first interpolate polynomial splines on words, resolving a
+double root by a calculation on three positions. Alternation within
+columns and two successive specializations give free modules with
+tableau bases. A complex on the partition lattice of the colors
+realizes the cumulant in its top cohomology. We obtain integral
+forms, compute the cohomology of cubes of shift changes, and
+present the dual using only two-block cuts. An appendix proves
+positivity for Young invariant dimensions directly by a
+sign-reversing involution on integer matrices.
+\end{abstract}
+\medskip
+{\small\noindent\textit{Keywords.}
+LLT polynomials, Macdonald polynomials, cumulants, Schur positivity,
+splines, partition lattices.\par
+\smallskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+05E05, 05E10, 20C30.\par}
+\medskip
+{\small
+\makeatletter
+\renewcommand*\l@section{\addvspace{.29em}\@dottedtocline{1}{0em}{2.1em}}
+\makeatother
+\tableofcontents}
+\newpage
+
+% --- section intro
+\section{Results and conventions}\label{s:intro}
+
+The difficulty in higher-order Macdonald positivity is already
+visible for two partitions. The modified Macdonald polynomial for
+their componentwise sum and the product of the two individual
+polynomials are both Schur positive. One has to subtract the
+second from the first, divide by $q-1$, and prove positivity again.
+For several partitions every way of grouping the inputs enters, with
+a sign and a factorial. We realize these cancellations by the
+differential of a graded complex.
+
+Let $\N$ include zero. Fix $r\ge1$. For a family of symmetric
+functions $F(B)$ indexed by
+nonempty subsets of $[r]=\{1,\ldots,r\}$ put
+\begin{equation}\label{e:cum}
+ \kappa_r(F)=(q-1)^{1-r}\sum_{\pi\in\Pi_r}
+        (-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}F(B),
+\end{equation}
+where $\Pi_r$ denotes set partitions, ordered with
+the finer partition smaller. Write $\zero$ for
+singletons and $\one$ for the one-block partition.
+
+\begin{thm}\label{t:Mac}
+Let $\lambda^1,\ldots,\lambda^r$ be partitions, and
+let $\lambda^B$ denote their componentwise sum for
+indices in $B$. For the modified Macdonald polynomials,
+\[
+      [s_\mu]\kappa_r\big(B\mapsto
+                    \Ht_{\lambda^B}[X;q,t]\big)\in\N[q,t]
+\]
+for every partition $\mu$.
+\end{thm}
+
+This proves the higher-order Macdonald positivity conjecture of
+Do\l\k{e}ga \cite[Conjecture 1.2]{D2}, see also
+\cite[Conjecture 1.6]{D} and \cite[Conjecture 6]{DK}.
+The two normalizations in the first two references are compared
+in Section~\ref{s:mac}. We prove the LLT cumulant conjecture of
+Do\l\k{e}ga and Kowalski \cite[Conjecture 7]{DK} in a form that
+allows independent shifts. We then use the ribbon
+decomposition of \cite[Theorem 10]{DK} with the HHL major index.
+Our pairwise bound supplies the implication in \cite[Theorem 11]{DK}
+directly for the required shifts.
+We use the numbering of the journal version of \cite{DK}.
+
+\subsection{Skew diagrams and pairwise shifts}
+
+Take an ordered tuple $\bnu=(\nu^1,\ldots,\nu^k)$ of
+nonempty skew diagrams with $n$ boxes altogether.
+Use French coordinates, content $c=x-y$ in column $x$
+and row $y$, rows counted from the bottom. The adjusted
+content of a box $u\in\nu^i$ is $c(u)+i/(k+1)$.
+An attack $u\to v$ means that the adjusted content
+of $v$ exceeds that of $u$ by strictly less than one.
+For $i<j$ this means an arrow from $i$ to $j$ at equal content,
+or from $j$ to $i$ when the box in $i$ has content one higher.
+Thus these offsets give the attacks of \cite[(1)]{DK}.
+There are no attacks within one diagram.
+
+A semistandard filling has positive integer entries
+weakly increasing to the right and strictly increasing
+upward. An inversion is an attack in strict decrease.
+Write $\inv_{ij}(T)$ for the number of inversions between
+diagrams $i$ and $j$, and $\inv(T)$ for the total.
+Choose a surjection $\col:[k]\to[r]$. On a subtuple
+keep the induced order, which retains its attacks.
+For each $i<j$ choose an integer
+\begin{equation}\label{e:shift}
+     0\le b_{ij}\le m_{ij},\qquad
+      m_{ij}=\min_{T\text{ on }(\nu^i,\nu^j)}\inv(T).
+\end{equation}
+For a nonempty color set $B$ put
+\begin{equation}\label{e:F}
+      F_b(B)=\sum_T q^{\sum_{i<j}(\inv_{ij}(T)-b_{ij})}X^T .
+\end{equation}
+Use only the diagrams with colors in $B$ throughout
+the sum. Here $T$ ranges over semistandard fillings,
+and $X^T$ denotes the product of the variables indexed
+by all their entries.
+
+\begin{thm}\label{t:llt}
+For every choice in \eqref{e:shift}, $\kappa_r(F_b)$
+is the graded Frobenius characteristic of a finite-dimensional
+nonnegatively graded $\C\fS_n$-module. In particular
+$[s_\mu]\kappa_r(F_b)\in\N[q]$ for every $\mu$.
+\end{thm}
+
+Taking $b=0$ gives unshifted LLT polynomials.
+At $b_{ij}=m_{ij}$ each input is divided by
+$q^{\min\inv}$ on its own subtuple, giving the cospin
+normalization of \cite[(2)]{DK}. The fact that the minima add over
+diagram pairs follows from Lemma~\ref{l:path}.
+In Section~\ref{s:mac} we treat the Macdonald shifts
+as well. Empty components may be deleted. If a color
+is thereby lost the cumulant is zero for $r>1$ by
+the cancellation at the end of Section~\ref{s:mac}.
+
+All identities can be read on an arbitrary finite alphabet, using
+the same representation for all alphabet sizes. Specializing the last
+letter to zero discards precisely the fillings using that letter.
+Compatibility survives division by $(q-1)^{r-1}$ by cancellation.
+Thus the polynomial identities prove the symmetric function statements.
+
+\subsection{Relation to earlier work}
+
+For $r=1$ the classical positivity results are due to Haiman
+\cite[Theorem 3.2]{Ha} and to Grojnowski and Haiman
+\cite[Corollary 6.9 and Proposition 6.17]{GH}. For recent work on
+combinatorial formulas for individual polynomials see
+\cite{GGQZ,JJL,Haw}. For higher orders, Do\l\k{e}ga proved polynomiality
+and gave a formula involving graph inversion polynomials
+\cite{D,D2}. Do\l\k{e}ga and Kowalski developed the corresponding
+graph expansions and proved several special cases for LLT cumulants
+\cite{DK}. Kowalski obtained spanning-tree formulas for unicellular
+tuples corresponding to complete graphs and melting lollipops
+\cite{K1,K2}. For vertical strips, Alexandersson and Dai
+\cite[Corollary 7.2]{AD} refine the elementary expansion after the
+substitution $q\mapsto q+1$ using flip classes.
+For single-row Macdonald inputs, Haglund and
+Tewari give an explicit positive expansion into vertical-strip
+LLT polynomials \cite[Corollary 1.4]{HT}. Our construction concerns
+general shapes. It realizes each Schur coefficient as a graded
+multiplicity. We do not give a tableau rule for these multiplicities.
+
+\subsection{Three parts of the construction}
+
+A spline on permutations assigns a polynomial to each
+permutation, with divisibility conditions on certain pairs.
+The character formula for unit interval graphs comes from
+twins of regular semisimple Hessenberg varieties \cite{MS,KL}.
+Our proof starts by extending arbitrary partial splines on words.
+It gives integral lifts and leads to the following construction.
+\begin{enumerate}
+ \item A common filtration by words works for all graphs
+       that occur. Splitting diagrams into columns gives
+       such graphs. Alternating within columns, dividing
+       by internal factors and identifying the column
+       variables of each diagram leaves precisely the
+       semistandard words as leading entries.
+ \item Forgetting attacks between different blocks of a
+       color partition gives inclusions. We divide these
+       maps by products of differences. A determinant on
+       the semistandard rows ensures divisibility in the
+       target module itself.
+ \item A complex over chains of partitions implements
+       the alternating sum in \eqref{e:cum}. The complex
+       contracts away from the origin, and its length is
+       exactly the number of remaining polynomial variables.
+       Top cohomology accounts for the sign and the
+       denominator in \eqref{e:cum}.
+\end{enumerate}
+The word filtration need not be invariant under
+$\fS_n$. We use it to prove freeness and compute
+invariants. The representations are formed on the
+original modules and complexes.
+
+In Sections~\ref{s:integral} and~\ref{s:cut} we prove
+that the construction gives integral lattices, that
+increasing a shift gives an equivariant quotient with a
+kernel for merged colors, and that the dual has a
+presentation involving only bipartitions. Its filtration
+has pieces given by polynomial rings modulo products of
+differences across graph cuts.
+
+% --- section splines
+\section{A common filtration on splines}\label{s:spline}
+
+\subsection{Young coefficients}
+Let $V$ be a finite-dimensional representation of $\fS_n$ over a
+field of characteristic zero. For a weak composition $\mu$ of $n$ let
+$\fS_\mu$ permute consecutive blocks of sizes $\mu_i$, allowing empty
+blocks. In $l$ letters write
+\begin{equation}\label{e:young}
+ \Ch_l V=\sum_{\mu_1+\cdots+\mu_l=n}
+                   \dim V^{\fS_\mu}\, X_1^{\mu_1}\cdots X_l^{\mu_l}.
+\end{equation}
+The subgroups for rearranged blocks are conjugate, and appending a zero
+part does not change the subgroup. These are therefore the specializations
+of a symmetric function $\Ch V$. Over $\C$ this is the ordinary
+Frobenius characteristic. Indeed in
+$n!^{-1}\sum_{g\in\fS_n}\operatorname{tr}(g\mid V)p_{\lambda(g)}$,
+with $p_{\lambda(g)}$ the power-sum product of the cycle lengths,
+the coefficient of $X^\mu$ counts fixed words of content $\mu$ inside
+the sum. Interchanging the word and group sums averages the trace over
+a word stabilizer, giving \eqref{e:young}. Use
+$\Frob V=\sum_d q^d\Ch V_d$ for a graded representation with finite
+dimensional pieces. The usual Frobenius theorem gives Schur positivity.
+Appendix~\ref{s:determinant} supplies a direct proof from
+\eqref{e:young}.
+
+\subsection{Splines on positions}
+Let $R=K[t_1,\ldots,t_n]$, with each variable of degree one.
+Here $K$ can be $\Z$ or any field. For a graph $\Gamma$ on $[n]$ put
+$\alpha_{ij}=t_i-t_j$ for $i<j$ and
+\[
+  M(\Gamma)=\{f:\fS_n\longrightarrow R:
+         f(w)-f(w(i\,j))\in(\alpha_{ij})
+                    \text{ for }\{i,j\}\in E(\Gamma)\}.
+\]
+The transpositions on the right act on positions.
+The left action $(\sigma f)(w)=f(\sigma^{-1}w)$ fixes $R$ pointwise.
+
+We use the following local condition. For $i<j<k$,
+\begin{equation}\label{e:triangle}
+       ik\in E,\quad \{ij,jk\}\cap E\ne\varnothing
+       \quad\Longrightarrow\quad ij,jk\in E ,
+\end{equation}
+where $E=E(\Gamma)$ and $ij$ denotes an unordered edge.
+It holds for a unit interval graph in its given order, where $ik\in E$
+alone forces both shorter edges. It also holds for a disjoint union of
+such graphs on interleaved subsets. Put
+\[
+ G_\Gamma=\sum_{w:[n]\to\Z_{>0}}q^{\inv_\Gamma(w)}X^w,
+ \qquad
+ \inv_\Gamma(w)=\#\{ij\in E:i<j,\ w(i)>w(j)\}.
+\]
+
+\begin{prop}[Spline character]\label{p:input}
+Under \eqref{e:triangle} the module $M(\Gamma)$ is free over $R$.
+In characteristic zero,
+\begin{equation}\label{e:input}
+              \Frob M(\Gamma)=G_\Gamma/(1-q)^n .
+\end{equation}
+\end{prop}
+
+For unit interval graphs the character formula is known from
+work on regular semisimple Hessenberg varieties and their twins
+\cite[(1.3)]{MS}, \cite[Corollary 7.9(2)]{PS},
+\cite[Theorem 5.4]{KL}. In the given order
+the Hessenberg function sends $i$ to its largest neighbor on the right,
+or to $i$ if there is none. The GKM description and action in
+\cite[Theorem 3.3, Proposition 3.4, Definition 3.7]{KL} give the
+congruences and the left action above. Passing from equivariant
+cohomology to the quotient by the variables removes the free polynomial
+factor. Ascents and inversions give the same symmetric function by
+reversal of a finite alphabet. We need control over individual
+evaluations simultaneously for several graphs. The proof below
+constructs these lifts directly.
+
+\subsection{Extending a word at a time}
+
+Over any of our rings, invariants under the left Young subgroup
+identify with functions satisfying the same congruences on words of
+content $\mu$. Indeed, replace the values in successive blocks of
+sizes $\mu_i$ by the letter $i$. The fibers are exactly the left
+orbits, and right multiplication exchanges positions.
+
+Order these words lexicographically. A partial spline on an initial
+segment satisfies every congruence for which both words are present.
+For a word $w$ put
+\begin{equation}\label{e:eval}
+ d_\Gamma(w)=
+     \prod_{\substack{ij\in E,\ i<j\\ w(i)>w(j)}}\alpha_{ij}.
+\end{equation}
+
+\begin{lem}[Extension]\label{l:diag}
+Under \eqref{e:triangle}, every partial spline on words earlier
+than $w$ extends to $w$. The possible values at $w$ differ from a
+fixed one by the ideal $d_\Gamma(w)R$. In particular there is a
+homogeneous spline of degree $\inv_\Gamma(w)$ on all words with
+value $d_\Gamma(w)$ at $w$ and zero at earlier words.
+\end{lem}
+
+Only inversion edges give a different, earlier word. For any two
+extensions, their difference at $w$ is divisible by each such
+$\alpha_{ij}$, hence by the product since these are nonassociate
+primes. Conversely one can add any multiple of the product at $w$.
+It remains to prove existence. The interpolation below needs at most
+a double root.
+
+% --- section reduce
+\begin{proof}[Proof of Lemma~\ref{l:diag}]
+Write $s_{ij}=(i\,j)$. Process the inversion edges $ab$, $a<b$,
+in increasing lexicographic order of $(b,a)$. Suppose $q_0\in R$
+already matches the required residues on earlier edges in this list,
+starting with $q_0=0$. Write $F(v)=f(v)-q_0$ for words $v<w$, and
+let $P$ be the product of the differences for the processed edges.
+For the next edge $ab$ write $\rho:R\to R/(\alpha_{ab})$,
+identifying $t_b$ with $t_a$. We claim
+\begin{equation}\label{e:fit}
+                \rho(P)\ \mid\ \rho(F(ws_{ab})).
+\end{equation}
+Then lift the quotient to $y\in R$ and replace $q_0$ by $q_0+Py$.
+This preserves all previous congruences and solves the next.
+
+Each processed edge $ij$ has $j<b$ or $j=b$ and $i<a$.
+Thus every factor of $\rho(P)$ is still an ordered difference of
+distinct variables. Two factors can coincide only for the edges
+$ia,ib$ with $i<a$. Indeed, an earlier edge ending at $b$ starts strictly before $a$.
+No other pair of distinct factors can acquire a common prime.
+
+\smallskip
+\noindent\emph{One factor.}
+For an earlier edge $ij$, $F(ws_{ij})$ is a multiple of $\alpha_{ij}$.
+We connect $ws_{ij}$ to $ws_{ab}$ through earlier words using edges
+whose differences belong to $(\alpha_{ij},\alpha_{ab})$. This gives
+the required divisibility by $\rho(\alpha_{ij})$.
+For disjoint edges use $ws_{ij}s_{ab}$ as intermediate word.
+For incident edges rename the positions $i<j<k$ and
+write $x,y,z$ for their original letters. The following are paths
+of triples of letters, with other positions unchanged.
+\[
+\begin{array}{ccl}
+ \text{old, new}& \text{conditions}&\text{path}\\[2pt]
+ ij,ik & x>y,\ x>z & yxz\ \to\ yzx\ \to\ zyx\\
+ ik,jk & x>z,\ y>z & zyx\ \to\ zxy\ \to\ xzy\\
+ ij,jk & x>y>z & yxz\ \to\ yzx\ \to\ zyx\ \to\ zxy\ \to\ xzy .
+\end{array}
+\]
+The first two rows use \eqref{e:triangle}. In the third row the
+edge $ik$ need not be present. Each displayed word is earlier than
+$xyz$, and every step exchanges adjacent positions in the triple.
+The first two rows allow equality of the two letters whose order
+is unspecified.
+
+\smallskip
+\noindent\emph{A double factor.}
+Now $i<j<k$, the new edge is $jk$, and both $ij,ik$ are processed.
+All three are inversions, so $x>y>z$. Use $F$ also for the values
+at the five earlier triples above, and set
+\[
+ H=F(yxz)+F(xzy)+F(zyx)-F(yzx)-F(zxy).
+\]
+The earlier edge congruences give
+\[
+ H\equiv F(yxz)\pmod{\alpha_{ij}},\qquad
+ H\equiv F(zyx)\pmod{\alpha_{ik}},\qquad
+ H\equiv F(xzy)\pmod{\alpha_{jk}}.
+\]
+Indeed, after removing the indicated term, the other four pair off
+by the corresponding transposition. The first two residues vanish,
+so $\alpha_{ij}\alpha_{ik}$ divides $H$. Setting $t_k=t_j$ proves
+divisibility of $\rho(F(xzy))$ by $(t_i-t_j)^2$. This accounts for the
+full multiplicity in \eqref{e:fit}.
+
+The factors for distinct contracted edges are nonassociate primes
+in the quotient polynomial ring, proving \eqref{e:fit}. After all
+edges have been processed $q_0$ supplies the desired extension. For
+the last assertion start with zero on the earlier words, prescribe
+$d_\Gamma(w)$ at $w$, and extend to the remaining words in succession.
+Take the homogeneous component of the prescribed degree, since
+all congruence ideals are homogeneous.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:input}]
+Choose a lift as in Lemma~\ref{l:diag} at each word of a fixed
+content. Successively subtract multiples of these lifts in word order.
+The leading ideal calculation guarantees that each multiple is
+polynomial. This gives a homogeneous basis by triangularity.
+The content $(1,\ldots,1)$ gives freeness on permutations. For
+arbitrary content, summing the basis degrees and including the
+polynomial factor gives the coefficient in \eqref{e:input}
+by \eqref{e:young}.
+\end{proof}
+
+\begin{rem}
+The local condition is necessary for extension on all word contents.
+Suppose $ik$ is present and just one of $ij,jk$ is present.
+Take the triple $211$ if $ij$ is present, and $221$ otherwise,
+and fix all other letters. The two earlier neighbors obtained by
+the two edges cannot be joined inside the earlier words using just
+these edges. Assign the product of all edge differences outside
+this triple (including edges meeting it at one vertex) to one
+earlier neighbor and zero everywhere else below the chosen word.
+This is a partial spline. Identifying the three variables leaves
+the product nonzero, contradicting simultaneous extension.
+\end{rem}
+
+% --- section columns
+\section{Separating the columns}\label{s:cols}
+
+List the nonempty columns of $\bnu$ first by diagram
+index, and within each diagram from \emph{right to left}.
+If there are $p$ columns altogether, replace the offset
+of every box in the $i$th column in this list by
+$i/(p+1)$, leaving its integer content unchanged.
+Use increasing order of these new positions to number
+the boxes by $1,\ldots,n$. All positions are distinct.
+We use capital letters $A,B$ for individual columns
+when discussing this order.
+
+For $\pi\in\Pi_r$ define $\Gamma_\pi$ as follows.
+Two positions are joined if their distance is less
+than one and the colors of their diagrams belong
+to the same block of $\pi$. An external edge joins
+different diagrams and is precisely a retained original
+attack. The new internal edges are between different
+columns of the same diagram. They will be removed
+by normalization.
+
+Each of the following graphs satisfies \eqref{e:triangle}.
+Within a single block it suffices to check that every nontrivial
+subinterval of an edge with both endpoints in that block is an edge.
+\begin{enumerate}
+ \item The graph $\Gamma_\pi$ itself.
+ \item $\Gamma_\pi+v$ for any one vertical adjacency
+       $v$ of the original diagrams. This has distance
+       exactly one, and all proper subintervals between
+       boxes in that block are edges.
+ \item $\Gamma_\pi-h$ for any one horizontal adjacency
+       $h$. Indeed the two columns are consecutive in
+       the offset list, the right one first. Thus the
+       distance is $1-1/(p+1)$, the largest possible
+       distance of an edge. No edge in that block
+       properly contains this interval.
+\end{enumerate}
+Only one edge at a time will be changed.
+
+\subsection{The paths on two columns}
+
+For two distinct columns $A,B$ with the edges of
+$\Gamma_\pi$ between them retained, consider just those
+edges, ignoring all other boxes. Define
+\begin{equation}\label{e:mAB}
+      m(A,B)=\sum_P \left\lfloor\frac{|P|-1}{2}\right\rfloor,
+\end{equation}
+where $P$ runs through the connected components on the
+two columns and $|P|$ counts vertices. This number is
+computed for the pair with edges present, independently
+of $\pi$.
+
+\begin{lem}\label{l:path}
+The components are paths, including single vertices.
+Every column-strict filling has at least $m(A,B)$
+inversions on the pair. The bounds for
+all pairs are attained simultaneously by a semistandard
+filling of the original diagrams. In particular
+\begin{equation}\label{e:min}
+       m_{ij}=\sum_{A\subset\nu^i,\, B\subset\nu^j}m(A,B),
+\end{equation}
+and minima on any subtuple add over diagram pairs.
+\end{lem}
+\begin{proof}
+Each column occupies an interval of integer contents.
+If $A$ has smaller offset than $B$, the edges occur
+between consecutive occupied slots of
+\[
+            \ldots,A_c,B_c,A_{c+1},B_{c+1},\ldots
+\]
+with a missing slot breaking the path. Within a path
+the vertex two steps later is the box immediately
+below in the same column. Thus every two consecutive
+edges include a strict decrease, proving the lower bound.
+
+In every column put $1$ in the bottom box and increase
+by one at each step up. This is semistandard since the
+bottom row indices of nonempty columns of a skew diagram
+are weakly decreasing to the right. In any path of
+$N\ge2$ vertices, the penultimate vertex must be the
+bottom box of its column, since otherwise the path
+would continue. Its value is one and the last value
+is at least one. Reading back by two steps adds one
+to the value. Hence the strict decreases are on the
+edges with initial indices $N-2,N-4,\ldots$ down to
+a positive index. This gives exactly \eqref{e:mAB}.
+All attacks between different diagrams are unchanged
+by the offset replacement, proving \eqref{e:min}
+and the asserted additivity.
+\end{proof}
+
+\begin{lem}\label{l:hdel}
+Within one diagram, every semistandard filling has
+exactly $m(A,B)$ inversions between any two distinct
+columns. Deleting one horizontal adjacency leaves
+the sum in \eqref{e:mAB} unchanged on its pair.
+\end{lem}
+\begin{proof}
+Let $A$ be the left column, $B$ the right one at
+horizontal distance $h>0$. Denote boxes now by row
+indices. The edges in increasing order of position
+are of the following two kinds.
+\[
+          A_y\longrightarrow B_{y+h-1},
+        \qquad
+          B_{y+h-1}\longrightarrow A_{y-1}.
+\]
+A second-kind edge is flanked by two first-kind
+edges. Indeed, if $B_{y+h-1}$ and $A_{y-1}$ exist,
+then $A_y$ and $B_{y+h-2}$ exist by the weak decrease
+of both top and bottom row indices from left to right.
+Each nontrivial path consequently has an even number
+of vertices, with the two kinds alternating starting
+and ending with the first kind.
+
+In a semistandard filling the first kind is weakly
+increasing. The second is strictly decreasing because
+the box on the right is also strictly higher. These
+comparisons follow by moving right and then up inside
+the diagram, using the same endpoint inequalities.
+This proves the first claim. An actual horizontal
+adjacency is of the first kind with $h=1$, so deleting
+it splits a path with $2s$ vertices into two odd paths,
+say of sizes $2a+1,2b+1$. The old contribution was
+$s-1=a+b$, exactly the new sum.
+\end{proof}
+
+% --- section paths
+\section{A divisibility lemma on paths}\label{s:path}
+
+Let $R_{\rm col}=\C[u_A:A\text{ a column}]$.
+Write $s_{\rm col}$ for the substitution $t_i=u_A$
+for every position $i$ in column $A$.
+For a function on permutations define
+\[
+     (\Alt f)(w)=\sum_{\tau\in\prod_A\fS_A}
+                   \operatorname{sgn}(\tau) f(w\tau),
+\]
+where $\fS_A$ permutes the positions in $A$ on the
+right. The variables are untouched. This operation
+commutes with the left $\fS_n$-action. It is defined
+on the ambient function space. We do not require
+alternation to preserve the spline congruences.
+
+\begin{lem}\label{l:pathdiv}
+Suppose that among specified positions in two columns
+$A,B$ the congruences satisfied by $f$ include the
+edges of a disjoint union of paths alternating
+between $A$ and $B$. Then all coordinates of
+$s_{\rm col}\Alt f$ are divisible by
+\[
+      (u_A-u_B)^{\sum_P\lfloor (|P|-1)/2\rfloor}.
+\]
+\end{lem}
+\begin{proof}
+The differences $t_i-t_j$ of the path edges are
+linearly independent, as one sees by removing leaves.
+Complete them to linear coordinates on the space of
+the $t_i$. Expand $f$ as a polynomial in those
+coordinates with coefficients that are functions
+on permutations.
+
+For a fixed monomial, retain every path edge whose
+difference does not occur in the monomial. The coefficient
+function is invariant under the right transposition
+of each retained edge, by looking modulo that difference.
+It is therefore invariant under all permutations in
+each remaining connected component. If such a component
+has at least three vertices, two belong to the same
+column. Their transposition kills the coefficient
+under $\Alt$. Thus a surviving monomial must cut
+each original path into pieces of size at most two.
+A path on $N$ vertices needs at least
+$\lceil N/2\rceil-1=\lfloor(N-1)/2\rfloor$ cuts.
+After substitution each occurring edge difference is
+$\pm(u_A-u_B)$. Adding the required counts over the
+paths proves the lemma.
+\end{proof}
+
+Let
+\[
+  D_{\rm int}=\prod_{\substack{A<B\\\text{same diagram}}}
+                    (u_A-u_B)^{m(A,B)},
+\]
+with columns ordered by their offsets. The lemma gives
+divisibility by $D_{\rm int}$ for every spline on
+$\Gamma_\pi$. Indeed different unordered column
+pairs give nonassociate primes in $R_{\rm col}$.
+The same divisibility holds for $\Gamma_\pi-h$
+for any one horizontal adjacency by Lemma~\ref{l:hdel}.
+
+Let $S=\C[z_1,\ldots,z_k]$ and let $s_{\rm diag}$ send
+$u_A$ to $z_i$ for $A$ in diagram $i$. We have now
+defined a polynomial map on splines, linear over $R$
+with the indicated scalar substitutions,
+\begin{equation}\label{e:rho}
+    \Psi(f)=s_{\rm diag}\left(
+               D_{\rm int}^{-1}s_{\rm col}\Alt f\right)
+                   \in\operatorname{Map}(\fS_n,S).
+\end{equation}
+It lowers degree by $\deg D_{\rm int}$. It is crucial
+to divide after the first substitution and before
+the second. The formula is the same for every $\pi$.
+
+There is also an external divisibility. For each pair
+of diagrams $i<j$ whose colors lie in a common block
+of $\pi$, the coordinates of $\Psi(f)$ are divisible
+by $(z_i-z_j)^{m_{ij}}$. In fact, before the second
+substitution, the factors for all column pairs
+in distinct diagrams whose colors lie in a common block
+of $\pi$ share no prime factor with $D_{\rm int}$ or with
+one another, so their full product divides the quotient. Now
+apply \eqref{e:min}.
+
+% --- section image
+\section{A free module indexed by tableaux}\label{s:image}
+
+Put $L_\pi=\Psi(M(\Gamma_\pi))$. This is a graded
+$\fS_n$-stable $S$-submodule because the two scalar
+substitutions are surjective. Here we use that each diagram is
+nonempty. We retain every permutation row in the ambient module,
+including those that are invalid as tableaux. For a word $w$ write
+$\inv_{ij}(w)$ for its inversion number on the original
+attacks between the two diagrams. A word is valid if
+it gives a semistandard filling of the original tuple.
+
+\begin{thm}\label{t:image}
+For every weak composition $\mu$, the invariants
+$L_\pi^{\fS_\mu}$ have a free $S$-basis indexed by
+valid words of content $\mu$. On the rows given by
+these words, in lexicographic order, one can take a
+triangular basis with diagonal entries up to sign
+\begin{equation}\label{e:good}
+          d_\pi(w)=\prod_{\substack{i<j\\
+                       \col(i),\col(j)\ \mathrm{together\ in}\ \pi}}
+                           (z_i-z_j)^{\inv_{ij}(w)}.
+\end{equation}
+In particular $L_\pi$ itself is free, with
+\begin{equation}\label{e:L}
+             \Frob L_\pi=
+             \frac{\prod_{B\in\pi} F_0(B)}{(1-q)^k}.
+\end{equation}
+\end{thm}
+\begin{proof}
+Taking invariants commutes with the image in
+\eqref{e:rho} by averaging. Thus we may work with
+functions on words of content $\mu$ throughout.
+Use Lemma~\ref{l:diag} and choose homogeneous
+triangular generators for the source. We show
+that at \emph{each invalid word} one can choose
+a generator mapping to zero.
+
+If a column inequality fails, let $v$ be an offending
+vertical adjacency with positions $i<j$. The earlier
+box is above, so $w(i)\le w(j)$. Choose a leading
+generator at $w$ for the graph $\Gamma_\pi+v$ and
+include it in the original module. The added edge
+is a noninversion, so \eqref{e:eval} is unchanged.
+Its congruence becomes equality after $s_{\rm col}$.
+Alternating within the column gives zero by pairing
+terms differing by that transposition. Thus the
+generator has zero image.
+
+If a row inequality fails, choose an offending
+horizontal adjacency $h=\{i,j\}$ with $i<j$.
+Now $w(i)>w(j)$. Take a leading generator for
+$\Gamma_\pi-h$ and multiply by $\alpha_{ij}$.
+This imposes the missing congruence and gives
+precisely the required leading product for $\Gamma_\pi$.
+By the deletion assertion after Lemma~\ref{l:pathdiv},
+the generator \emph{before} multiplication already
+admits division by $D_{\rm int}$ after specialization
+and alternation. The extra factor $u_A-u_B$ between
+the two columns of the same diagram is therefore
+still present and becomes zero under $s_{\rm diag}$.
+This proves the claim in all invalid cases.
+
+For a valid word $w$ choose any leading generator.
+Each column has distinct entries in strictly decreasing
+order in the word, so $w$ is the unique largest
+word in its column orbit and the stabilizer is trivial.
+At any earlier valid row, all words reached by column
+permutations are earlier than $w$. Thus the entry
+there is still zero after alternation. At $w$ itself
+only the identity contributes. Its value before the
+scalar operations is exactly $d_{\Gamma_\pi}(w)$.
+After $s_{\rm col}$ its internal factors are
+$\pm D_{\rm int}$ by Lemma~\ref{l:hdel}. Division
+and $s_{\rm diag}$ leave \eqref{e:good}, which is
+nonzero. This argument does not prescribe values on
+invalid rows.
+
+All choices of source generators made above can be used together.
+They span by successive subtraction of leading entries. Their images at valid
+words span over $S$, and triangularity on the valid
+rows proves independence. This proves the basis
+assertion, including the full module by taking
+$\mu=(1^n)$. Finally the degrees in \eqref{e:good}
+give the coefficient of $X^\mu$ in the right hand
+side of \eqref{e:L}, after division by $(1-q)^k$
+for the free variables. The invariant formula for
+Frobenius characteristics proves \eqref{e:L}.
+\end{proof}
+
+% --- section division
+\section{Normalized restriction maps}\label{s:division}
+
+For $\pi\in\Pi_r$ write
+\[
+       B_\pi=\prod_{\substack{i<j\\
+              \col(i),\col(j)\ \mathrm{together\ in}\ \pi}}
+                         (z_i-z_j)^{b_{ij}}.
+\]
+By the external divisibility from Section~\ref{s:path},
+$\calM_\pi=B_\pi^{-1}L_\pi$ still consists of
+polynomial-valued functions. It is free and satisfies
+\begin{equation}\label{e:shifted}
+               \Frob\calM_\pi=
+        \frac{\prod_{B\in\pi}F_b(B)}{(1-q)^k}.
+\end{equation}
+For $\sigma\le\pi$, forgetting edges gives
+$M(\Gamma_\pi)\subseteq M(\Gamma_\sigma)$, so
+$L_\pi\subseteq L_\sigma$. The next lemma checks
+that this inclusion survives division by different
+factors in the two modules.
+
+\begin{lem}\label{l:division}
+For $\sigma\le\pi$ one has
+$\calM_\pi\subseteq\calM_\sigma$ as graded submodules
+of $\operatorname{Map}(\fS_n,S)$. In the ordered bases
+from Theorem~\ref{t:image} divided by their respective
+factors, the inclusion has triangular matrix with
+diagonal entries, up to signs,
+\begin{equation}\label{e:matrix}
+        \prod_{(i,j)\in D_{\pi\sigma}}
+                      (z_i-z_j)^{\inv_{ij}(w)-b_{ij}},
+\end{equation}
+where $D_{\pi\sigma}$ consists of pairs $i<j$ whose
+colors are together in $\pi$ and separated in $\sigma$.
+\end{lem}
+\begin{proof}
+Put $P=B_\pi/B_\sigma$. Take $v\in L_\pi$ and write
+it in the basis of $L_\sigma$ indexed by valid
+permutations. Its vector of polynomial entries
+is divisible by $P$ in the ambient function space.
+To see this in the target basis, restrict to the
+valid rows. The square matrix of that basis has
+determinant $\pm\prod_w d_\sigma(w)$ over those rows.
+Its prime factors come only from pairs together in $\sigma$.
+Those of $P$ come only from pairs separated in $\sigma$.
+Multiplying by the adjugate shows that each basis coefficient of $v$
+times the determinant is divisible by $P$. Unique factorization
+therefore gives divisibility of each coefficient by $P$ itself. Thus
+$L_\pi\subseteq P L_\sigma$, proving the claim.
+
+Taking Young invariants of the inclusions is legitimate since
+the divisors are fixed scalars. Triangularity and the diagonal
+formula follow by comparing leading entries on the valid rows,
+for permutations or for words of a fixed content.
+All exponents in \eqref{e:matrix} are nonnegative
+by \eqref{e:shift}. The inclusions commute with the
+left action and compose as ordinary inclusions.
+\end{proof}
+
+The determinant argument is made over $S$, with a
+variable per diagram. Distinct factors here can
+become equal, or even zero, after the later
+specialization to a variable per color. We will
+specialize the maps on the free modules.
+We make no assumption that the embeddings into the ambient function
+space remain injective.
+
+% --- section poset
+\section{An exactness criterion over partitions}\label{s:poset}
+
+Here we give a general criterion independent of the
+tableau construction. It avoids any assumptions of
+exactness under a nonflat change of variables.
+
+Let $A=K[y_1,\ldots,y_s]$, $s=r-1$, $y_r=0$, with
+variables of degree one and $K$ any commutative ring.
+Suppose $N_\pi$ are finite graded free $A$-modules
+indexed by $\pi\in\Pi_r$, with degree-zero maps
+$u_{\pi\sigma}:N_\pi\to N_\sigma$ for $\sigma\le\pi$,
+including identities and satisfying composition.
+For a two-block partition $\eta$ put
+\[
+      P_\eta=\prod_{i<j\text{ separated by }\eta}(y_i-y_j).
+\]
+Use the following condition, where $\wedge$ denotes
+common refinement.
+\begin{quote}
+For every two-block $\eta$ and every $\pi$, the map
+$u_{\pi,\pi\wedge\eta}$ is an isomorphism after inverting
+$P_\eta$.
+\end{quote}
+Thus we only test those separations that come from
+one cut.
+
+Form the cochain complex
+\begin{equation}\label{e:chain}
+       C^i=\bigoplus_{\pi_0<\cdots<\pi_i=\one}N_{\pi_0},
+                   \qquad 0\le i\le r-1 .
+\end{equation}
+Extend cochains by zero to weak chains with repetitions
+or with last term not equal to $\one$. Use
+\begin{equation}\label{e:diff}
+ (dc)(\pi_0,\ldots,\pi_{i+1})
+    =u_{\pi_1\pi_0}c(\pi_1,\ldots,\pi_{i+1})
+       +\sum_{j=1}^{i+1}(-1)^j
+                     c(\pi_0,\ldots,\widehat{\pi_j},\ldots,\pi_{i+1}).
+\end{equation}
+This is the relative cochain complex for chains ending
+at the top, with coefficients at the first element.
+The composition rule gives $d^2=0$. The formula
+respects the zero conventions by cancellation.
+
+\begin{thm}\label{t:criterion}
+Under the condition above $C^\bullet$ has cohomology
+only in degree $r-1$, where it is finitely generated over $K$.
+If $K=\C$ and a finite group acts compatibly and fixes
+the variables, and $N_\pi$ has graded character
+$f_\pi/(1-q)^{r-1}$,
+then top cohomology has graded character
+\begin{equation}\label{e:general}
+      \frac{1}{(q-1)^{r-1}}\sum_{\pi\in\Pi_r}
+                  (-1)^{|\pi|-1}(|\pi|-1)!\, f_\pi.
+\end{equation}
+\end{thm}
+\begin{proof}
+Fix a cut $\eta$ and put $m(\pi)=\pi\wedge\eta$.
+Then $m$ is monotone, $m(\pi)\le\pi$ and
+$m(\one)=\eta<\one$. Over $A[1/P_\eta]$ a contracting
+homotopy is
+\begin{align*}
+ (Tc)(\pi_0,\ldots,\pi_{i-1})
+   =u_{\pi_0,m(\pi_0)}^{-1}
+           \sum_{j=0}^{i-1}(-1)^j c\big(&m(\pi_0),\ldots,m(\pi_j),\\
+                                       &\pi_j,\ldots,\pi_{i-1}\big).
+\end{align*}
+Indeed, on expanding $dT+Td$ the faces outside
+the two entries $m(\pi_j),\pi_j$ cancel by the
+alternating signs and naturality. The remaining
+sum telescopes to the original cochain minus its
+pullback along $m$, transported by
+$u_{\pi_0,m(\pi_0)}^{-1}$. This last term is zero
+by the endpoint convention. The formula also holds
+in degree zero, with $T=0$ there.
+
+Hence a power of $P_\eta$ kills all cohomology. Indeed
+there are only finitely many matrices in the homotopy,
+so we may clear denominators in its identity. The
+common annihilator $I$ of the cohomology thus contains
+a product of differences across each cut. Every
+prime containing $I$ contains all the $y_i$. Otherwise
+cut the colors into those for which $y_i$ belongs to
+the prime (including $r$) and the others. None of
+the cross differences lies in the prime, a contradiction.
+Thus for each $i$ a power of $y_i$ lies in $I$.
+
+Here is an elementary exactness argument also valid
+over nonfields. Let $C_k$ denote the complex with its
+first $k$ variables set to zero. In each term the
+coordinates are independent indeterminates, so we
+have exact sequences of complexes, ignoring grading,
+\[
+     0\longrightarrow C_k\xrightarrow{y_{k+1}}C_k
+                \longrightarrow C_{k+1}\longrightarrow0
+                       \qquad(0\le k<s).
+\]
+A scalar annihilating $H^*(C_k)$ has its square
+annihilating $H^*(C_{k+1})$, by the long exact sequence.
+Consequently powers of the remaining variables annihilate
+cohomology at every stage. Now prove by descending
+induction on $k$ that $H^i(C_k)=0$ for $i<s-k$.
+This is vacuous for $k=s$. In that range of $i$ we
+have $H^{i-1}(C_{k+1})=0$ by induction. Hence
+$y_{k+1}$ acts injectively on $H^i(C_k)$. Since a
+power acts as zero, $H^i(C_k)=0$ as desired.
+The top group of $C_0$ is finitely generated over $A$
+as a quotient of the last term. The annihilators just
+proved make it finitely generated over $K$.
+
+Take graded characters degree by degree. In the alternating sum, a module
+$N_\pi$ occurs with the alternating sum over strict
+chains from $\pi$ to $\one$, the M\"obius number of
+this interval. To see the value, on $h$ blocks
+these numbers have exponential generating function
+$\log(1+x)$, since substitution of $e^x-1$ gives $x$
+by the defining recurrence over set partitions. Indeed the
+coefficient of $x^h/h!$ in the composition sums the interval numbers
+over all partitions of $[h]$ and equals $[h=1]$.
+The number is therefore $(-1)^{h-1}(h-1)!$.
+Multiplying the alternating character by $(-1)^{r-1}$
+gives \eqref{e:general}.
+\end{proof}
+
+% --- section proof
+\section{Construction of the cumulant representation}\label{s:proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:llt}]
+Make a single substitution in the normalized diagram of
+Section~\ref{s:division} by taking
+\begin{equation}\label{e:special}
+      S\longrightarrow A,\qquad z_a\longmapsto y_{\col(a)},
+  \qquad N_\pi=\calM_\pi\otimes_S A .
+\end{equation}
+Each module is free over $A$. The group fixes the
+variables, and \eqref{e:shifted} gives
+\[
+                  \Frob N_\pi=
+             \frac{\prod_{B\in\pi}F_b(B)}{(1-q)^{r-1}} .
+\]
+Indeed, average a graded linear section of
+$\calM_\pi\to\calM_\pi/(z_1,\ldots,z_k)\calM_\pi$ over
+$\fS_n$. Its image freely generates, by graded Nakayama and the
+Hilbert series of the free module. Thus tensoring replaces only
+the polynomial factor, and the same statement holds after taking
+Young invariants.
+This calculation uses no exactness of a specialized
+complex.
+
+The free bases remain bases of the tensor products.
+Thus the triangular matrices of Lemma~\ref{l:division}
+retain their diagonal formula after substitution.
+For a two-block partition $\eta$ take
+$\sigma=\pi\wedge\eta$ as in Section~\ref{s:poset}.
+Every newly separated pair has colors on opposite sides
+of the cut. Thus the products in \eqref{e:matrix} are
+units over $A[1/P_\eta]$.
+The map is an isomorphism there by the finite filtration.
+Theorem~\ref{t:criterion} applies and gives exactly
+\eqref{e:cum} as the characteristic of $H^{r-1}$.
+This representation is nonnegatively graded since
+every term of the complex is.
+\end{proof}
+
+For $r=2$ the construction is the cokernel of a
+single map over $\C[y_1]$. On the filtration piece of a valid permutation the
+graded map is, up to sign, multiplication by $y_1$
+to the number of inversions between different colors
+after the pairwise subtractions. Thus the factor
+$(q^h-1)/(q-1)$ for such a count $h$ is a quotient
+of a one-variable polynomial module. The higher
+partition complex retains equivariance without
+choosing a splitting indexed by the permutations.
+
+% --- section mac
+\section{Macdonald cumulants}\label{s:mac}
+
+For $b_{ij}=m_{ij}$, Lemma~\ref{l:path} identifies
+Theorem~\ref{t:llt} with the cospin-normalized result.
+For the Macdonald application we use another choice
+of exponents and only ribbon diagrams. A ribbon is a
+connected skew shape without a $2$ by $2$ square.
+It has one box on each of an interval of diagonals.
+
+\subsection{The ribbon shift}
+
+For $a<b$ let $b_{ab}$ count pairs $(x,z)$ with
+$x$ in ribbon $a$ directly above a box $y$, and $z$
+in ribbon $b$ of the same content as $x$.
+The sum of these shifts is the statistic in
+\cite[(4)]{DK}. In the original adjusted order we have
+$x<z<y$. The pairs $(x,z)$ and $(z,y)$ are attacks.
+Because $T(x)>T(y)$, at least one of them is an
+inversion. Within this ribbon pair all such tests
+use disjoint sets of attacks. Indeed an attack used
+in the first position begins in ribbon $a$, one used
+in the second begins in $b$, and either reconstructs
+the test uniquely. Thus $b_{ab}\le m_{ab}$.
+The rule is unchanged upon deletion of other ribbons,
+so Theorem~\ref{t:llt} applies to the Macdonald shift.
+
+\subsection{The filling statistic and the cumulant}
+
+Use French coordinates for a partition $\lambda$. An ordinary filling
+$T$ of its boxes is unrestricted. Read attacks from left to right in
+the same row, and from an upper box to every box strictly to its left
+one row below. Let $I(T)$ count strict decreases on these attacks.
+A descent is a box $u$ with a box directly below it whose entry is
+strictly smaller. Let $\operatorname{arm}(u)$ count boxes to its right in
+the same row and $\operatorname{leg}(u)$ boxes above it in its column.
+By the theorem of Haglund, Haiman and Loehr
+\cite[(13)--(14), Theorem 2.2]{HHL},
+\begin{equation}\label{e:hhl}
+ \Ht_\lambda[X;q,t]=
+ \sum_T q^{I(T)-\sum_{u\in\operatorname{Des}(T)}\operatorname{arm}(u)}
+        t^{\sum_{u\in\operatorname{Des}(T)}(\operatorname{leg}(u)+1)}
+        X^T.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:Mac}]
+We use the ribbon bijection \cite[Proposition 3.4]{HHL} and
+the rearrangement of \cite[Theorem 10]{DK}. We spell out the
+weights because of the two content conventions.
+Take the columns of the partitions $\lambda^c$, colored
+by $c$, sorted together in decreasing height, breaking
+ties by color. Their union in this order is the diagram
+for the componentwise sum. Restricting to a set of
+colors gives the diagram for the corresponding partial
+sum, with column order preserved.
+
+For each column of height $h$ choose a ribbon
+of $h$ boxes with bottom right box of content zero.
+Its contents are $1-h,\ldots,0$. The box of
+content $1-j$ corresponds to row $j$ in the column,
+so the ribbon content in \cite{HHL} is $j=1-c(x)$.
+Given an ordinary filling, take a step up exactly at a descent
+and a step left otherwise. The resulting ribbon filling is
+semistandard. Conversely, a vertical step forces a strict increase
+on reading up the original column and a step to the left forces a
+weak decrease. Thus the vertical steps record
+exactly the descents of the ordinary filling. For
+different columns the equal-content attacks have the same $j$
+and go from left to right. A unit increase of content decreases
+$j$ by one and is an attack precisely from a later to an earlier
+column. These are exactly the attacks in \eqref{e:hhl}.
+
+For a vertical step ending at $x$, row $j$ in a column of height
+$h$, the contribution to the major index is
+\begin{equation}\label{e:leg}
+ h-j+1=h+c(x)=\#\{x'\text{ in this ribbon}:c(x')\le c(x)\}.
+\end{equation}
+In particular the count includes $x$ itself. A vertical ribbon
+of size two has major index one. The strict inequality printed
+in \cite[(6)]{DK} would give zero in this example. We use the
+inclusive endpoint forced by \eqref{e:hhl} throughout. The arm counts exactly the later columns having a box
+of this content. Thus the arm subtraction gives the shifts just
+checked, computed afresh in each subtuple.
+
+Thus the ribbon expansion takes one $F_{b(\Mac)}$
+per tuple, multiplied by $t^{\maj(\bnu)}$. The major
+statistic is additive over ribbons. For every set
+partition $\pi$ the product of the Macdonald polynomials
+for its blocks is a sum over the same full tuples, with
+the same power of $t$ and the product of the $F_{b(\Mac)}$
+on the restricted tuples. Inserting in \eqref{e:cum}
+gives
+\begin{equation}\label{e:ribs}
+        \kappa_r(B\mapsto \Ht_{\lambda^B})
+              =\sum_{\bnu}t^{\maj(\bnu)}
+                            \kappa_r(F_{b(\Mac)}).
+\end{equation}
+Each summand is a graded character by
+Theorem~\ref{t:llt}. This gives the claimed nonnegative
+Schur coefficients in both variables. If an input
+partition is empty and $r>1$, the cumulant is zero.
+For a fixed partition of the other inputs into $j$
+blocks, insertion into one of the $j$ blocks and insertion as a
+singleton have total coefficient
+$j(-1)^{j-1}(j-1)!+(-1)^j j!=0$, with unchanged product.
+For $r=1$ the empty partition gives $1$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{cor}[Individual descents]\label{c:des}
+Permanently label the columns in the common order, and
+in the HHL filling sum for each block replace the
+factor $t^{\maj}$ by
+\[
+       \prod_{(a,j)\in\operatorname{Des}}t_{a,j}.
+\]
+Here $(a,j)$ denotes a descent at row $j\ge2$ of
+labeled column $a$, using the same variable on every
+subtuple containing it. Keep the ordinary HHL
+$q$-weight, including the arm subtraction for the
+block under consideration. The cumulant is Schur
+positive coefficientwise in $q$ and all $t_{a,j}$.
+\end{cor}
+\begin{proof}
+A monomial in these variables fixes the vertical steps
+in each ribbon, hence the entire tuple. Its coefficient
+is exactly the corresponding shifted LLT cumulant,
+or zero if the monomial is unavailable. The corresponding representation has an integral form by
+Proposition~\ref{p:flat} below. The argument works for any ordered
+list of column heights if one defines the input by the right hand
+side of \eqref{e:hhl}, with the same rules for attacks and arms.
+Here the columns are bottom aligned and the labels retain their
+order on every sublist. No identification with a Macdonald
+polynomial is needed for this extension.
+\end{proof}
+
+\subsection{The integral form normalization}
+
+Put $n(\lambda)=\sum_{j\ge1}(j-1)\lambda_j$ and
+$N=\sum_c n(\lambda^c)$. For the integral form $J_\lambda$,
+the standard change of normalization \cite[(59)--(60)]{HHL} is
+\[
+      J_\lambda[X;q,t]=t^{n(\lambda)}
+                           \Ht_\lambda[X(1-t);q,t^{-1}],
+\]
+where $X(1-t)$ denotes plethysm, so $p_j$ goes to $(1-t^j)p_j$.
+If $K_\mu(q,t)$ denotes the coefficient in Theorem~\ref{t:Mac},
+additivity of $n$ under componentwise sums gives
+\begin{equation}\label{e:original}
+ \kappa_r(B\mapsto J_{\lambda^B})=
+        \sum_\mu t^N K_\mu(q,t^{-1})s_\mu[X(1-t)].
+\end{equation}
+In a column of height $h$ the maximum possible sum in
+\eqref{e:leg} over descents is $\binom h2$. Summing over columns
+gives $N$, by counting boxes below each box. Thus $\deg_t K_\mu\le N$
+by \eqref{e:ribs}, since the ribbon cumulants have no $t$.
+The coefficients in \eqref{e:original} therefore lie in $\N[q,t]$.
+This proves the formulation in \cite[Conjecture 1.6]{D}, whose
+unscaled cumulant has the additional factor $(q-1)^{r-1}$.
+
+% --- section integral
+\section{Integral forms and changes of shifts}\label{s:integral}
+
+\subsection{An integral lattice}
+
+\begin{prop}\label{p:flat}
+The complex realizing Theorem~\ref{t:llt} can be defined
+over $\Z$. Its only cohomology is in degree $s=r-1$.
+It is a graded $\Z\fS_n$-module, free of finite rank over $\Z$.
+Its formation commutes with change of coefficient ring.
+\end{prop}
+\begin{proof}
+Use permutation splines and the integral lifts of
+Lemma~\ref{l:diag}. The path differences of a forest
+extend to integral linear coordinates by retaining
+one variable per component. Cancellation in an alternating
+sum works by pairing terms, also in characteristic two.
+The column and diagram substitutions, and division
+by the indicated products of primitive differences,
+therefore work over $\Z$. The triangular basis proof for
+permutations uses no averaging. The determinants in
+Lemma~\ref{l:division} give the same divisibility over the
+unique factorization domain $\Z[z_1,\ldots,z_k]$.
+
+The integral spline generators reduce to generators over any
+field. Their leading products still generate the same leading ideals
+over that field. After projection the same is true on the valid rows.
+Thus the bases and all restriction and action matrices reduce to
+those for the construction over the field. In this assertion we
+use all permutation rows and take no Young invariants. In particular
+the integral matrices after \eqref{e:special} give a model of the
+complex in Theorem~\ref{t:llt}.
+
+For every commutative coefficient ring the base-changed matrices
+still satisfy the cut condition, since their triangular diagonals
+become units upon localization. Apply Theorem~\ref{t:criterion}.
+To see freeness, take any nonzero integer $m$. Multiplication by $m$
+is injective on the integral cochain terms. In the long exact
+sequence for reduction modulo $m$, the kernel of $m$ on $H^s$
+comes from $H^{s-1}$ of the reduced complex, which vanishes.
+Thus $H^s$ is a finitely generated torsion-free abelian group.
+As the cokernel of the last differential it commutes with scalar
+extension. This also covers $s=0$, with zero incoming term.
+Equivalently, in each polynomial degree the complex splits
+over $\Z$ as a complex of abelian groups, since all images
+and the final quotient are free. No equivariant splitting is needed.
+\end{proof}
+
+\subsection{One change of shift}
+
+Write $U_b(\col)$ for this top cohomology.
+A single change of shift between different colors gives
+an exact sequence. This statement retains the symmetric
+group action, including over $\Z$.
+
+\begin{thm}\label{t:shift}
+Let $a<d$ be two diagrams of different colors $i,j$.
+Increase the shift on this pair by one, from $b$ to $b'$,
+within \eqref{e:shift}. Write $\overline\col$ for the
+coloring obtained by merging $i,j$ and retaining the
+other colors. Then
+\[
+     0\longrightarrow U_{b'}(\overline\col)
+       \longrightarrow U_b(\col)
+       \longrightarrow U_{b'}(\col)\longrightarrow 0
+\]
+is a graded equivariant exact sequence of $A$-modules over $\Z$.
+The first term is viewed as an $A$-module through
+$A\to A/(y_i-y_j)$. The sequence stays exact after change of
+coefficient ring.
+\end{thm}
+\begin{proof}
+Before specializing the variables, include
+$\calM_\pi^b\subseteq\calM_\pi^{b'}$ in the common space
+of polynomial-valued functions. If $i,j$ are separated,
+this is the identity. If they are together, it is
+multiplication by $z_a-z_d$ in bases obtained by dividing
+the same basis of $L_\pi$ by the two shift products. These maps commute with restriction.
+They are still injective after color substitution,
+since $y_i-y_j$ is a nonzero divisor. Their cokernel
+is zero on separated partitions and is the new module
+restricted to $y_i=y_j$ otherwise.
+
+In the quotient complex only chains whose first
+partition joins $i,j$ contribute. Every term of
+such a chain still joins them. This is precisely the
+partition complex for $\overline\col$ with shifts $b'$,
+by applying the very same specialization to the
+free modules and their maps. Choose the merged base
+color if the original zero coordinate is involved.
+The new complex has cohomology only in degree $s-1$,
+so the connecting map and the map of top cohomology give the
+claimed sequence. They are graded, $A$-linear and equivariant by
+construction. The last term is free over $\Z$.
+\end{proof}
+
+If instead $i=j$, the normalized bases change in every partition
+by the same factor. Multiplication by $z_a-z_d$ identifies the new
+modules with the old ones, increasing degree by one and commuting
+with all actions and restrictions. This identification specializes
+as an isomorphism of regraded free modules. The \emph{inclusion} in
+the other direction specializes to zero, since its matrix is
+$(y_i-y_i)\id$.
+
+It follows that iterated differences of cumulants are Schur
+positive whenever the edges of change form a forest on the colors. Count one edge for each change, so
+loops and parallel pairs are excluded from a forest.
+In each step take the value before
+the increase minus the value after it. The result is
+the cumulant with those shifts increased and the
+forest contracted. This follows by successive use of
+Theorem~\ref{t:shift}, as each remaining edge still
+joins different colors. For a multigraph of changes,
+including loops, the answer is the contracted cumulant
+with the increased shifts, multiplied by $(q-1)^\beta$,
+where $\beta$ is the number of edges outside a spanning forest. Indeed first contract
+a spanning forest, then each remaining change is
+within a single color. In this case the old characteristic
+is $q$ times the new, giving one factor of $q-1$.
+
+\subsection{The whole cube of shifts}
+
+There is a version before taking alternating characters.
+Take a finite index set $E$ of unit increases. Pairs may repeat,
+and the two diagrams may have the same color. Require the combined
+shift to satisfy \eqref{e:shift}. Write $b+J$ for the shifts increased
+on $J\subseteq E$, counting each index once. For the color
+multigraph on all $r$ vertices, let $d$ be the size of a spanning
+forest and $\beta=|E|-d$. Write $\col_E$ for contraction of all its
+connected components. Use the cube cochain complex
+\[
+        Q^p=\bigoplus_{\substack{J\subseteq E\\ |J|=p}}
+                                  U_{b+J}(\col).
+\]
+For $e\notin J$ the map adding $e$ is induced by the
+same inclusion over separate diagram variables as in
+Theorem~\ref{t:shift}. It is zero after specialization if
+the colors already agree. Give it the sign
+$(-1)^{|\{a\in J:a<e\}|}$ for a fixed edge order.
+The maps commute before inserting signs.
+
+\begin{thm}\label{t:cube}
+With $M(t)_j=M_{j+t}$, a choice of spanning forest and edge
+order gives a graded equivariant isomorphism
+\[
+       H^p(Q^\bullet)\simeq
+         U_{b+E}(\col_E)(p-\beta)^{\oplus\binom{\beta}{p}} .
+\]
+In particular the cube for a forest augmented on the
+left by the fully contracted module is exact over $\Z$.
+\end{thm}
+\begin{proof}
+We may order the forest directions first. Swapping adjacent
+directions changes the complex by a sign on exactly the vertices
+containing both directions, as follows at once from the sign rule.
+Take one forest direction first. Its two-term complexes
+have cohomology only in degree zero, identified by
+Theorem~\ref{t:shift} with the modules on the contracted
+colors and with that shift increased. These identifications
+are natural in all other directions. Indeed the maps
+arise from commuting inclusions before specialization.
+On the cokernel complex used in the proof of
+Theorem~\ref{t:shift}, each of the other maps is the same
+map restricted to the equality of the two coordinates.
+The connecting morphisms are natural, even if this
+restriction gives zero. Include the resulting complex
+of kernels in the cube, ordering the forest edge first.
+In the quotient complex the map between the two layers is an
+isomorphism, with opposite signs on their internal differentials.
+Its inverse back from the second layer contracts the quotient.
+Thus the inclusion is a quasi-isomorphism.
+
+Repeat until all forest edges have been contracted.
+The $\beta$ remaining directions are loops and their
+maps vanish. In degree $p$ each summand differs from
+the fully increased module by exactly $\beta-p$ missing
+increases within colors. It has the displayed shift,
+by the regraded isomorphism for each loop. This gives one copy
+per $p$-element subset of the remaining indices and zero for $p>\beta$.
+\end{proof}
+
+% --- section cut
+\section{A presentation by cuts}\label{s:cut}
+
+The dual of the representation has a short presentation.
+It involves only the one-block module and its restrictions
+to partitions with two blocks. Write $A=\Z[y_1,\ldots,
+y_s]$, where $s=r-1$, $y_r=0$. For a finite free graded
+$A$-module $P$, use $P^*=\Hom_A(P,A)$ with its
+internal grading. For a finite graded free abelian
+group $U$ use $U^\vee=\Hom_\Z(U,\Z)$, with degrees
+negated and the transposed action of the variables.
+Our shift is $P(d)_j=P_{d+j}$.
+
+\begin{prop}\label{p:cuts}
+There is a graded equivariant isomorphism
+\[
+ U_b(\col)^\vee(s)
+       \simeq N_{\one}^*\Big/
+           \sum_{|\pi|=2} u_{\one\pi}^* N_\pi^* .
+\]
+\end{prop}
+\begin{proof}
+Write $C$ for \eqref{e:chain} and $U=H^s(C)$. In
+$\Hom_A(C,A)$ use homological indices, with $(C^i)^*$ in
+degree $i$. Its zeroth homology is the displayed quotient.
+Indeed the differential into $N_{\one}^*$ uses every proper
+refinement, and each map factors through a two-block partition.
+For $r=1$ the sum is empty. We give a direct duality argument
+to identify the quotient, including its grading.
+
+Choose $L\ge1$ large enough that $y_j^L U=0$ for each $j$.
+Multiplication by $y_j^L$ is null-homotopic on $C$. At $C^s$
+its image is in the previous image, so lift it across the last
+differential by freeness. Subtract the corresponding homotopy
+boundary. The remaining chain map vanishes in degree $s$, so in
+degree $s-1$ it takes values in cycles. Repeat using exactness
+below $s$. The lifts may be taken homogeneous of degree $L$.
+In particular $y_j^L$ kills the homology of $\Hom_A(C,B)$
+for any $A$-module $B$.
+
+Set $B_k=A/(y_1^L,\ldots,y_k^L)$ and write
+$D_i(k)=H_i\Hom_A(C,B_k)$. For $0\le k<s$ use
+\[
+       0\longrightarrow B_k\xrightarrow{\,y_{k+1}^L\,}B_k
+                       \longrightarrow B_{k+1}\longrightarrow0 ,
+\]
+exact since $y_{k+1}$ is a fresh variable. Applying $\Hom_A(C,-)$
+and using the preceding annihilation gives short exact sequences
+with internal grading temporarily suppressed,
+\[
+    0\longrightarrow D_{i+1}(k)\longrightarrow D_{i+1}(k+1)
+       \xrightarrow{\partial} D_i(k)\longrightarrow0 .
+\]
+Descending induction on $i$ gives $D_i(k)=0$ for $i>k$,
+starting above $s$. At $i=k$ the connecting map is therefore an
+isomorphism. It lowers internal degree by $L$ since it divides a
+boundary by $y_{k+1}^L$. Inverting these maps gives a natural
+isomorphism of degree $sL$,
+\[
+      D_0(0)\longrightarrow D_s(s)=\Hom_A(U,B_s).
+\]
+
+Finally let $\omega=(L-1,\ldots,L-1)$. Taking the coefficient of
+$y^\omega$ identifies $\Hom_A(U,B_s)$ with $\Hom_\Z(U,\Z)$.
+For a functional $f$ the inverse sends $v\in U$ to
+\[
+       \sum_{0\le a\le\omega} y^a f(y^{\omega-a}v).
+\]
+This is $A$-linear since $y_j^L U=0$. Testing the top coefficient
+after multiplication by $y^{\omega-a}$ proves uniqueness. Taking
+that coefficient lowers degree by $s(L-1)$. The total change is
+$s$, giving precisely the stated shift. The coefficient pairing
+intertwines multiplication with its transpose. All maps on homology
+commute with the contragredient group actions, since the connecting
+maps and the coefficient pairing are natural.
+\end{proof}
+
+\subsection{The graded pieces at tableaux}
+
+For a standard filling $w$ (a valid permutation) put
+$h_{ad}=\inv_{ad}(w)-b_{ad}$ for $a<d$ and
+$H=\sum_{a<d}h_{ad}$. On $[r]$ draw $h_{ad}$ edges
+between the colors of $a,d$, allowing parallel edges
+and loops. Denote the result by $G_w$. For a nontrivial
+cut $D|D^c$ write
+\[
+       p_D=\prod_{\substack{e=ij\text{ in }G_w\\
+                               e\text{ crosses }D|D^c}}
+                          (y_i-y_j),
+               \qquad I_w=(p_D:\varnothing\ne D\subsetneq[r]).
+\]
+An empty product is $1$. Orientations affect only signs.
+For a connected graph on at least two vertices this is the
+central cut ideal of the nonloop edge vectors in reduced
+coordinates, as in \cite[Section 3]{HR}. Indeed a set of edges
+whose removal lowers rank contains a full cut. Conversely removing
+any full cut lowers rank. We use the integral ideal displayed
+above throughout.
+
+\begin{thm}\label{t:cutwords}
+As a graded $A$-module, $U_b(\col)^\vee$ has a finite filtration
+with pieces
+\[
+                       (A/I_w)(H-s)
+\]
+indexed by standard fillings. Each nonzero piece is
+finite free over $\Z$. Over $\C$, for any weak composition $\mu$, the dual of the
+Young invariants has the analogous filtration over $A\otimes_\Z\C$,
+with valid words of content $\mu$ in place of permutations.
+\end{thm}
+\begin{proof}
+Filter the diagram by the spans of tails of the ordered
+bases of Lemma~\ref{l:division}. These are preserved because
+all restriction matrices are lower triangular. Each successive
+quotient has one generator at every partition, of
+degree the total number of edges of $G_w$ internal
+to the blocks of that partition. Its restriction
+maps are multiplication, up to signs, by the differences
+for newly separated edges. This one-generator diagram
+itself satisfies the exactness criterion and the argument
+of Proposition~\ref{p:flat} over $\Z$. Thus the associated
+complexes have cohomology only at the top.
+The long exact sequences give a filtration on
+cohomology with these top groups as quotients.
+Dualize and apply Proposition~\ref{p:cuts} to each
+quotient. At $\one$ the generator has degree $H$, and
+the two-block maps give precisely the products $p_D$.
+The shift of $N_{\one}^*$ is $H$, from which
+one subtracts $s$ by Proposition~\ref{p:cuts}. In characteristic
+zero, the averaging idempotent splits the Young invariants before
+base change. They can thus be computed by the word bases of
+Theorem~\ref{t:image} and their triangular maps after base change.
+Taking these invariants also commutes with cohomology by exactness.
+The filtration need not respect the full group.
+\end{proof}
+
+\begin{rem}
+One can read this filtration directly in the presentation. Suppose a
+relation $(d^0)^*b$ is supported on rows through $i$. Restricted to
+the tail of rows after $i$, $b$ is a cycle in homological degree one
+of the dual complex. The same duality proof for this tail gives
+$D_1(0)=0$ there. Lift a preimage from the tail, extending its
+coordinates by zero, and subtract its boundary from $b$. The result
+has no tail coordinates. Thus in row $i$ the relation lies in the
+ideal generated by the diagonal restriction entries, exactly $I_w$.
+Conversely each two-block row gives the corresponding generator
+of $I_w$ modulo earlier rows.
+\end{rem}
+
+\subsection{Graph enumeration}
+The Hilbert series of the corresponding
+piece of $U_b(\col)$ is
+\begin{equation}\label{e:tree}
+         \sum_{\substack{J\subseteq E(G_w)\\
+                  ([r],J)\text{ connected}}} (q-1)^{|J|-s}.
+\end{equation}
+Indeed, in the alternating numerator for that piece
+expand each internal edge weight as $1+(q-1)$.
+For a fixed $J$ the sum of M\"obius numbers over partitions
+coarser than its component partition vanishes unless
+$J$ is connected, when it equals one. Formula~\eqref{e:tree}
+is the evaluation $T_{G_w}(1,q)$ for connected $G_w$.
+Thus for $d\ge0$ the coefficient of $q^d$ is the rank of
+$(A/I_w)_{H-s-d}$, with negative degrees understood as zero.
+For the corresponding choices of shifts this realizes the graph
+counts in \cite[Theorem 1.3]{D2} and \cite[Theorem 23]{DK}. The polynomial vanishes on a disconnected
+graph. At $q=1$ it counts spanning trees, since those are exactly the
+connected spanning subgraphs with $s$ edges. For a connected graph
+the full edge set contributes the unique term of degree $H-s$,
+with leading coefficient one. These statements include the one-vertex
+case with loops.
+
+% --- section checks
+\Needspace{14\baselineskip}
+\section{Examples and checks}\label{s:checks}
+
+\subsection{Three colors}
+
+Consider three single boxes of different colors with
+all pairs attacking. Here the polynomial ring after
+\eqref{e:special} has two variables. The terms of
+\eqref{e:chain} have ranks $6,24,18$. Each summand has rank six.
+There are four chains of length one ending at the top, including
+the direct step from the discrete partition, and three of length
+two.
+If $G_j$ denotes the complete graph function on $j$
+boxes, the characteristic is
+\[
+       \frac{G_3-3G_2G_1+2G_1^3}{(q-1)^2}
+                   =(q+2)s_{111}+s_{21}.
+\]
+Indeed $G_2=s_2+qs_{11}$ and
+$G_3=s_3+(q+q^2)s_{21}+q^3s_{111}$.
+The three chains of length two and the direct step together
+produce the coefficient $3-1=2$ of $G_1^3$.
+
+\subsection{A square and a single box}
+
+Let the two diagrams be the ordinary square $(2,2)$
+and a single box, with different colors. Write the
+square with bottom row $a,b$ and top row $c,d$.
+Write $x$ for the last box. The external inversion
+number is
+\[
+   [a>x]+[d>x]+[x>b]=1+[x<a]+[b<x<d].
+\]
+Here $b<d$ and $a\le b$. In the split graph the
+two columns of the square have a path on four vertices,
+so we first divide by one internal difference. The
+maximum external shift is also one.
+
+At this shift, the full two-diagram polynomial is
+$s_{32}+q s_{221}$. Indeed it is Schur positive by
+the one-color case and at $q=1$ it is
+$s_{22}s_1=s_{32}+s_{221}$. The two inequalities $x<a$ and $b<x<d$ are exclusive. Either
+one requires three distinct letters, using $a<c$ in the first
+case. It occurs, for example,
+at $a=b=1,c=x=2,d=3$. This determines the two
+coefficients. With different colors the cumulants are
+therefore
+\[
+       \kappa_2(F_1)=s_{221},\qquad
+       \kappa_2(F_0)=s_{32}+(1+q)s_{221}.
+\]
+The difference is the one-color answer, in agreement
+with Theorem~\ref{t:shift}. This example requires both
+the internal and external divisions.
+
+\subsection{A Macdonald example}
+
+For $\lambda^1=(1,1)$ and $\lambda^2=\lambda^3=(1)$
+the result is
+\[
+       s_{31}+s_{22}+(2+q+t)s_{211}
+                                  + t(2+q)s_{1111}.
+\]
+To check this directly, denote the entries in the bottom row
+by $a,b,c$ and the entry above $a$ by $u$. All attacks are in the
+bottom row. The graph of strict inversions of $abc$ contributes
+zero for fewer than two inversions, one for two, and $q+2$ for
+three by \eqref{e:tree}. Multiply this by $t^{[u>a]}$.
+Summing over the distinct arrangements of each multiset gives
+\[
+\begin{array}{c|ccccc}
+  \text{content}&4&31&22&211&1111\\ \hline
+  {[t^0]}&0&1&2&5+q&11+3q\\
+  {[t^1]}&0&0&0&1&5+q
+\end{array}
+\]
+and \eqref{e:bialt} gives the displayed answer. The two rows
+correspond to the two ribbon tuples.
+
+\subsection{Finite checks}
+
+The spline check imposes the congruences by setting $t_i=t_j$
+and computes the alternating image by elimination. Substituting
+$t_i=z_a+k_A h$ in column $A$ of diagram $a$, with distinct small
+integers $k_A$, recovers the divided value up to a nonzero scalar
+as the coefficient of $h^{\deg D_{\rm int}}$. For two diagrams
+one can thus test inclusions after the external division.
+
+We also compared the HHL filling and ribbon sums, checked the two
+triangularities after the plethystic substitutions $X(1-q)$ and
+$X(1-t)$, and compared ranks for the one-generator complexes with
+the cut ideals and \eqref{e:tree}. The HHL
+comparison covered 108 tuples of partitions of total size at
+most seven and 468 ribbon choices. The graph comparisons used
+88 multigraphs over each of $\mathbb F_2,\mathbb F_3,\mathbb F_{101}$.
+
+\subsection{Formal verification}
+
+A Lean formalization uses finite alphabets and identifies the
+monomial coefficients in each degree with Young invariant dimensions.
+It proves the polynomial identities before and after division by
+$(q-1)^{r-1}$, the bialternant expansion and nonnegativity, and
+compatibility on setting the last letter to zero. It also treats the
+integral model, the shift sequence, the cube with forest directions
+first, and the cut presentation and its graded pieces.
+For Macdonald polynomials the formal input is the filling side
+of \eqref{e:hhl}. Its identification with the classical polynomials,
+the plethystic change of normalization and the standard interpretation
+of \eqref{e:young} as the Frobenius characteristic are separate
+from the formal verification.
+
+% --- section determinant
+\appendix
+\section{From Young invariants to Schur coefficients}\label{s:determinant}
+
+We give a direct argument for the representation-theoretic step.
+The signed sum of Young permutation characters is classical. We check
+its norm and sign together, by an involution that changes just two
+entries of a matrix. All dimensions in this appendix are over a field
+$K$ of characteristic zero.
+
+\subsection{The determinant convention}
+Use $l$ variables, put $\delta_i=l-i$ for $1\le i\le l$, and take
+\[
+   \Delta=\det(X_j^{\delta_i})_{i,j=1}^l,\qquad
+   A_\lambda=\det(X_j^{\lambda_i+\delta_i})_{i,j=1}^l,\qquad
+   s_\lambda=A_\lambda/\Delta .
+\]
+A partition is padded by final zero parts. Both determinants use
+descending exponents, so the coefficient of $X^\delta$ in $\Delta$
+is $+1$. The quotient is an integral polynomial. Indeed, identifying
+any two variables kills $A_\lambda$, and the corresponding prime
+differences are pairwise nonassociate and have product $\Delta$
+with the orientations $X_i-X_j$ for $i<j$.
+
+For a symmetric polynomial $F$ over a characteristic-zero domain,
+\begin{equation}\label{e:bialt}
+        [s_\lambda]F=[X^{\lambda+\delta}]\Delta F .
+\end{equation}
+In fact, in an alternating polynomial the monomials with a repeated
+exponent have zero coefficient and each remaining orbit has a unique
+strictly decreasing exponent vector. Such a vector is $\lambda+\delta$.
+The signed orbit sum is $A_\lambda$, proving reconstruction and
+uniqueness. For stability set $X_{l+1}=0$. Expanding the larger
+$\Delta$ down its last column gives $X_1\cdots X_l$ times the
+smaller $\Delta$. This cancels the extra one in each of the first
+$l$ shifted exponents for $(\lambda,0)$ in \eqref{e:bialt}.
+This works also for $l=0$.
+
+\subsection{The signed permutation modules}
+Fix $\lambda\vdash n$ of length at most $l$. For $\sigma\in\fS_l$ use
+the inventory
+\[
+      r_i(\sigma)=\lambda_i+\sigma(i)-i .
+\]
+Let $Y_\sigma$ be the permutation module on words of this inventory,
+zero if any entry is negative. Positions carry the $\fS_n$-action.
+Let $Y_+$ and $Y_-$ be their direct sums over even and odd $\sigma$,
+respectively. Write
+$\langle U,V\rangle=\dim_K\Hom_{\fS_n}(U,V)$ and extend by
+additivity to differences. An equivariant map from a transitive
+permutation module is determined by the image of one basis element,
+which can be any vector fixed by its stabilizer. Since the term indexed
+by $\sigma$ in $\Delta$ is
+$\sgn(\sigma)\prod_i X_i^{\delta_{\sigma(i)}}$, we obtain
+\begin{equation}\label{e:virtual}
+ [s_\lambda]\Ch_l V=\langle Y_+-Y_-,V\rangle .
+\end{equation}
+Here the permutation assigns a row of the determinant to each column.
+In particular the shifted multiplicities in this formula involve
+$\sigma(i)-i$.
+
+\begin{lem}\label{l:matrixcancel}
+For each $\tau\in\fS_l$ one has
+$\langle Y_+-Y_-,Y_\tau\rangle=[\tau=\id]$.
+\end{lem}
+\begin{proof}
+A matrix intertwining two permutation modules is constant on
+simultaneous orbits of pairs of words. The orbits correspond exactly
+to nonnegative integer matrices $M=(m_{ij})$ with row sums
+$r_i(\sigma)$ and column sums $r_j(\tau)$. Indeed $m_{ij}$ counts the
+positions with respective letters $i,j$, and the positions can be
+matched separately for each pair. Thus we must sum $\sgn(\sigma)$
+over the pairs $(\sigma,M)$ for this fixed $\tau$.
+
+Label row $i$ by $\sigma(i)$. Find the first column $j$ containing
+a positive entry in a row with label greater than $j$. Take the
+largest label $k$ of a row meeting this column, say row $i$, and let
+$u$ have label $k-1$. Move one unit in column $j$ from row $i$ to
+row $u$, then exchange the two labels. Column sums are unchanged
+and the row sums change by precisely the amounts required by the new
+permutation. Both old labels were at least $j$, so neither row met an
+earlier column. The largest label meeting column $j$ is still $k$,
+now in row $u$. The operation therefore repeats in reverse and
+changes the sign.
+
+Suppose no such column exists. Proceed from left to right. Assume
+that both permutations fix every index less than $j$ and the earlier
+rows have their full mass on the diagonal. Only the row
+$i=\sigma^{-1}(j)$ can now contribute in column $j$. We have $i\ge j$
+and $\tau(j)\ge j$, so
+\[
+   \lambda_j
+      \le \lambda_j+\tau(j)-j=m_{ij}
+      \le \lambda_i+j-i\le \lambda_j .
+\]
+Equality forces $i=j$ and $\tau(j)=j$ and exhausts row $j$, even
+when $\lambda_j=0$. Hence the sole possible survivor is the
+diagonal matrix with both permutations equal to the identity.
+It occurs for $\tau=\id$ and contributes one. The empty matrix
+has the same interpretation when $l=0$.
+\end{proof}
+
+\subsection{Choosing the positive sign}
+Put $Y=Y_+-Y_-$. Lemma~\ref{l:matrixcancel} gives
+$\langle Y,Y_+\rangle=1$, $\langle Y,Y_-\rangle=0$ and
+$\langle Y,Y\rangle=1$. To see the sign consequence without a
+classification of simple modules, cancel common summands from
+the two sides. Whenever an equivariant map $f:U\to W$ between
+the current sides is nonzero, its image is a common nonzero summand.
+Indeed, choose a linear generalized inverse $g$ with $fgf=f$ and
+average $g$ over $\fS_n$. This preserves the identity and makes $g$
+equivariant. The idempotents $gf$ and $fg$ now exhibit the two copies
+of the image.
+
+After finitely many cancellations write $Y=U-W$ with no maps in
+either direction. The test $\langle Y,Y_+\rangle=1$ with the
+\emph{original} $Y_+$ implies $U\ne0$. But
+\[
+          1=\dim\operatorname{End}_{\fS_n}(U)
+             +\dim\operatorname{End}_{\fS_n}(W),
+\]
+so $W=0$. Equation~\eqref{e:virtual} is therefore a nonnegative
+integer, as claimed. This applies degree by degree.
+
+% --- section end
+\bigskip
+{\small
+\begin{thebibliography}{GGQZ}
+\setlength\itemsep{4pt}
+\raggedright
+
+\bibitem[AD]{AD}
+P. Alexandersson and L. Dai, \emph{Flip classes and elementary
+expansions of vertical-strip LLT polynomials}.
+\href{https://arxiv.org/abs/2610.26294}{arXiv:2610.26294}.
+
+\bibitem[D1]{D}
+M. Do\l\k{e}ga, \emph{Strong factorization property of Macdonald
+polynomials and higher-order Macdonald's positivity conjecture}.
+\href{https://arxiv.org/abs/1609.09686}{arXiv:1609.09686}.
+
+\bibitem[D2]{D2}
+M. Do\l\k{e}ga, \emph{Macdonald cumulants, $G$-inversion
+polynomials and $G$-parking functions}.
+\href{https://arxiv.org/abs/1707.02656}{arXiv:1707.02656}.
+
+\bibitem[DK]{DK}
+M. Do\l\k{e}ga and M. Kowalski, \emph{LLT cumulants and graph
+coloring}, Electron.\ J.\ Combin.\ \textbf{29} (2022), no.~4, P4.5.
+\href{https://doi.org/10.37236/10977}{doi:10.37236/10977}.
+
+\bibitem[GH]{GH}
+I. Grojnowski and M. Haiman,
+\href{https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf}{%
+\emph{Affine Hecke algebras and positivity of LLT and Macdonald
+polynomials}}, manuscript.
+
+\bibitem[GGQZ]{GGQZ}
+F. Gu, P. L. Guo, D. Qiu and M. Zhang,
+\emph{A combinatorial formula for modified $(q,t)$-Kostka polynomials}.
+\href{https://arxiv.org/abs/2612.31157}{arXiv:2612.31157}.
+
+\bibitem[HHL]{HHL}
+J. Haglund, M. Haiman and N. Loehr,
+\emph{A combinatorial formula for Macdonald polynomials},
+J.\ Amer.\ Math.\ Soc.\ \textbf{18} (2005), 735--761.
+\href{https://arxiv.org/abs/math/0409538}{arXiv:math/0409538}.
+
+\bibitem[HT]{HT}
+J. Haglund and V. Tewari, \emph{Theta operators at $t=1$,
+Macdonald cumulants, and LLT positivity}.
+\href{https://arxiv.org/abs/2609.29957}{arXiv:2609.29957}.
+
+\bibitem[Ha]{Ha}
+M. Haiman,
+\href{https://math.berkeley.edu/~mhaiman/ftp/nfact/polygraph-jams.pdf}{%
+\emph{Hilbert schemes, polygraphs and the Macdonald positivity conjecture}},
+J.\ Amer.\ Math.\ Soc.\ \textbf{14} (2001), 941--1006.
+
+\bibitem[Haw]{Haw}
+G. Hawkes, \emph{A rule for the Schur expansion of LLT polynomials}.
+\href{https://hexagonmath.org/2612.06485v2}{Hexagon 2612.06485v2}.
+
+\bibitem[HR]{HR}
+O. Holtz and A. Ron, \emph{Zonotopal algebra}.
+\href{https://arxiv.org/abs/0708.2632}{arXiv:0708.2632}.
+
+\bibitem[JJL]{JJL}
+Z. Jiang, N. Jing and N. Liu, \emph{Positive tableau formulas for the
+Schur coefficients of modified Macdonald and vertical-strip LLT polynomials}.
+\href{https://arxiv.org/abs/2612.32112v2}{arXiv:2612.32112v2}.
+
+\bibitem[KL]{KL}
+Y.-H. Kiem and D. Lee, \emph{Geometry of the twin manifolds
+of regular semisimple Hessenberg varieties and unicellular
+LLT polynomials}.
+\href{https://arxiv.org/abs/2307.01130}{arXiv:2307.01130}.
+
+\bibitem[K1]{K1}
+M. Kowalski, \emph{LLT cumulants of unicellular Young diagrams,
+parking functions and Schur positivity}.
+\href{https://arxiv.org/abs/2011.15080}{arXiv:2011.15080}.
+
+\bibitem[K2]{K2}
+M. Kowalski, \emph{A combinatorial formula for LLT cumulants of
+melting lollipops in terms of spanning trees}.
+\href{https://arxiv.org/abs/2301.08933}{arXiv:2301.08933}.
+
+\bibitem[MS]{MS}
+M. Masuda and T. Sato, \emph{Unicellular LLT polynomials
+and twin of regular semisimple Hessenberg varieties}.
+\href{https://arxiv.org/abs/2205.15526}{arXiv:2205.15526}.
+
+\bibitem[PS]{PS}
+M. Precup and E. Sommers, \emph{Perverse sheaves, nilpotent
+Hessenberg varieties, and the modular law}.
+\href{https://arxiv.org/abs/2201.13346}{arXiv:2201.13346}.
+
+\end{thebibliography}}
+\end{document}

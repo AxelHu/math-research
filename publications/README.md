@@ -8,6 +8,8 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2612.09835v1](https://hexagonmath.org/2612.09835v1) | [Pairwise filtrations and Schur-positive cumulants from collisions of eigenvalues](2612.09835/) | [PDF](2612.09835/v1/paper.pdf) · [TeX](2612.09835/v1/collisions.tex) · [Sections](2612.09835/v1/collisions/) | [Lean](2612.09835/#lean-proofs) |
+| [2612.09825v1](https://hexagonmath.org/2612.09825v1) | [Schur positivity of LLT and Macdonald cumulants](2612.09825/) | [PDF](2612.09825/v1/paper.pdf) · [TeX](2612.09825/v1/paper.tex) | [Lean](2612.09825/#lean-proofs) |
 | [2612.09247v1](https://hexagonmath.org/2612.09247v1) | [Planar real-analytic contractions with an attractor of lower dimension zero](2612.09247/) | [PDF](2612.09247/v1/paper.pdf) · [TeX](2612.09247/v1/paper.tex) | [Lean](2612.09247/#lean-proofs) |
 | [2612.08958v1](https://hexagonmath.org/2612.08958v1) | [An isolated minimum and effective dimension bounds for projections of the ternary Cantor product](2612.08958/) | [PDF](2612.08958/v1/paper.pdf) · [TeX](2612.08958/v1/paper.tex) | [Lean](2612.08958/#lean-proofs) |
 | [2612.08768v1](https://hexagonmath.org/2612.08768v1) | [Exact overlaps for nonhomogeneous diagonal self-affine measures](2612.08768/) | [PDF](2612.08768/v1/paper.pdf) · [TeX](2612.08768/v1/paper.tex) | [Lean](2612.08768/#lean-proofs) |
