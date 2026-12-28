@@ -197,3 +197,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [344](../papers/prime-entropy/) | [`PrimeEntropy`](PrimeEntropy.lean) | [14 modules](PrimeEntropy/) | [EntropySubgroups](EntropySubgroups.lean) | — |
 | [345](../papers/ternary-projections/) | [`TernaryProjections`](TernaryProjections.lean) | [7 modules](TernaryProjections/) | [CutOverlaps](CutOverlaps.lean) | — |
 | [346](../papers/one-state-pair/) | [`OneStatePair`](OneStatePair.lean) | [16 modules](OneStatePair/) | [CutOverlaps](CutOverlaps.lean), [TernaryProjections](TernaryProjections.lean), [Unbounded](../monographs/exact-overlaps/quotients/states/Unbounded.lean) | — |
+| [347](../papers/common-graphs/) | [CommonGraphsTwoRows](../standalone/llt-graphs/formal/CommutingLifts/CommonGraphsTwoRows.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [348](../papers/modular-defect/) | [ModularDefectMelting](../standalone/llt-graphs/formal/CommutingLifts/ModularDefectMelting.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

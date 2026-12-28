@@ -10,7 +10,7 @@ are pinned. Fetch the cached dependencies once:
 lake exe cache get
 ~~~
 
-Follow the verification section of the desired paper. To build every
+Follow the verification section of the desired paper. To build every root-project
 library and replay its local declarations, use:
 
 ~~~sh
@@ -41,5 +41,11 @@ The checker verifies local references, the paper/library match and
 reachability from each registered library. To refresh the paper and Lean
 index pages after adding an entry, use the same command with
 `--write`. Entry numbers are stable and need not be consecutive.
+
+Papers with a separate toolchain link directly to their project under
+[standalone](../standalone/llt-graphs/). The catalogue checks each entry file
+and its project metadata. Build and replay these proofs from the project
+directory using its own instructions. Integrated [collections](../collections/)
+list their pinned base revisions beside the additional proofs.
 
 Each default Lake target corresponds to a numbered paper. A shared library outside the default targets must be imported by a paper, possibly transitively. The checker also follows the explicit roots of shared [common-state proofs](../monographs/exact-overlaps/quotients/states/README.md).

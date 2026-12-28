@@ -1,0 +1,1425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=157mm,top=26mm,bottom=26mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Collapse and Leray bounds for tolerance complexes},pdfauthor={},pdfsubject={Weighted tolerance, convex nerves, interval presentations and one deletion}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.15em}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{main}{%
+\fancyhf{}\fancyhead[L]{\small\sffamily\color{ink}Collapse and Leray bounds for tolerance complexes}%
+\fancyhead[R]{\small\sffamily\color{ink}\thepage}}
+\pagestyle{main}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\pinned}{718c7450b1c71325da75f55ed386fa8d35541c4d}
+\newcommand{\repo}[2]{\href{\base/tree/\pinned/#1}{#2}}
+\newcommand{\proofsrc}[2]{\href{\base/blob/\pinned/#1}{#2}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\paperhead}[1]{%
+  \thispagestyle{plain}
+  \begingroup\centering
+  \vspace*{2mm}{\LARGE\bfseries\color{ink}#1\par}
+  \endgroup\vskip 4mm}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\F}{\mathcal F}
+\renewcommand{\E}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\paperlink}[2]{\proofsrc{papers/#1/paper.pdf}{\emph{#2}}}
+\newcommand{\go}[2]{\hyperref[#1]{#2}}
+\begin{document}
+\paperhead{Collapse and Leray bounds\\[2pt] for tolerance complexes}
+\begin{abstract}
+If one label may be deleted, how much does it matter which labels
+are eligible? For each $d\ge0$ and each number $m$ of eligible labels,
+we determine two worst-case quantities. The first is the collapse
+bound for nerves of convex sets in $\R^d$. The second is the Leray
+number for $d$-Leray inputs over any field. They agree. For $m\le1$
+the answer is $d$, and for $m\ge2$ it is
+$\max_{1\le r\le m}r(d+3-r)-1$. A single family of affine inequalities
+attains both bounds. In particular the unrestricted Leray bound
+is $\lfloor(d+3)^2/4\rfloor-1$. We also prove the sharp simultaneous
+link bound and give a direct $5$-collapse for $2$-collapsible inputs.
+
+For arbitrary nonnegative integer costs and budget $t$, we prove
+that the tolerant nerve of a finite convex family in $\R^d$ is
+$(\eta(d+1,t+1)-1)$-collapsible, where $\eta$ is the Erd\H os--Gallai
+number. We order all subfamilies into Boolean intervals. This gives
+a colourful Helly theorem with a shared budget. The same method
+applies to every $1$-collapsible complex and gives the sharp bound $2t+1$.
+\end{abstract}
+
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+\medskip
+\noindent\textbf{Two routes through the paper.}
+For all budgets, start with the transfer in
+\go{clocks}{Section~\ref*{clocks}}. For one deletion, compare
+\go{charge}{the count of witnesses} with
+\go{marked}{the cochain estimate}. They give the same quadratic
+and meet in \go{grid}{one geometric construction}.
+\clearpage
+
+\section{How much does tolerance cost?}\label{results}
+
+If finitely many convex sets in $\R^d$ fail to intersect, some
+subfamily of at most $d+1$ sets already fails. If we may discard
+$t$ sets, the relevant Helly number is bounded by an extremal
+hypergraph parameter. A small witness to failure, however, says
+little by itself about how to remove \emph{all} feasible subfamilies
+by elementary collapses. We address this stronger question and its
+homological counterpart.
+
+\subsection{The three input conditions}
+Let $V$ be a finite set of labels and $K\subseteq 2^V$ a down-set.
+We allow the void family and unused labels. Write $K[X]=K\cap 2^X$.
+For nonnegative integer costs $w_i$ write $w(D)=\sum_{i\in D}w_i$ and for a budget $t\in\N$, including zero, put
+\begin{equation}\label{defT}
+ \T_t^w(K)=\left\{S\subseteq V:
+    \exists D\subseteq S,\quad S\setminus D\in K,\quad
+                 w(D)\le t\right\}.
+\end{equation}
+At unit costs write $\T_t(K)$.
+For a set of authorized labels $D$ we use the special notation
+\[
+ K^D=K\cup\{S\subseteq V: \exists i\in D\cap S,\ S\setminus\{i\}\in K\}.
+\]
+Thus $K^V=\T_1(K)$. Costs $1$ on $D$ and $2$ elsewhere at budget one
+give $K^D$.
+
+A complex is \emph{$d$-representable} if it is the nerve of a finite
+family of convex sets in $\R^d$. A face is a subfamily with nonempty
+intersection, including the empty subfamily. In this case
+\eqref{defT} means that some point misses sets of total cost at most
+$t$ among the labels tested.
+
+An elementary \emph{$d$-collapse} removes a face $A$ with $\abs A\le d$
+contained in a unique maximal face $B$, together with all its cofaces.
+It removes the Boolean interval $[A,B]=\{S:A\subseteq S\subseteq B\}$.
+The empty free face is allowed. If these steps reduce $K$ to the void
+family, $K$ is \emph{$d$-collapsible}.
+
+Fix any field $k$. A complex is \emph{$d$-Leray} over $k$ if
+$\widetilde H_j(K[X];k)=0$ for every $X\subseteq V$ and every $j\ge d$.
+Its Leray number $L(K)$ is the least such nonnegative $d$.
+Each condition above implies the next. The first implication is
+Wegner's theorem \cite{W}. We recover it below, and prove the second
+in Lemma~\ref{implies}.
+
+Let $\eta(r,k')$ denote the greatest number of vertices in the union
+of the edges of an $r$-uniform hypergraph whose transversal number is
+$k'$ and falls upon removal of any edge. We use
+\[
+ h=\eta(d+1,t+1),\qquad q_d=\left\lfloor\frac{(d+3)^2}{4}\right\rfloor-1.
+\]
+In particular $\eta(2,t+1)=2t+2$ and $\eta(d+1,2)=q_d+1$
+\cite[\S1]{KL}. We include a proof of the graph formula.
+
+\subsection{Bounds and questions}
+Montejano and Oliveros \cite{MO} obtained the tolerant Helly bound
+$h$. Kim and Lew \cite[Conjectures 1.3 and 1.4]{KL} ask whether
+$\T_t(K)$ is $(h-1)$-Leray for every $d$-Leray $K$ and whether it is
+$(h-1)$-collapsible for every $d$-collapsible $K$. We prove the
+following cases, allowing costs as in \eqref{defT}.
+
+We first state the conclusion in which the two questions have
+the same exact answer. For $d,m\ge0$ put
+\begin{equation}\label{profile}
+ p_d(m)=
+ \begin{cases}
+ d,&m\le1,\\
+ u(d+3-u)-1,\quad u=\min\{m,\lfloor(d+3)/2\rfloor\},&m\ge2 .
+ \end{cases}
+\end{equation}
+For $m\ge2$ this is the maximum of $r(d+3-r)-1$ for $1\le r\le m$.
+Indeed the first difference, from $r$ to $r+1$, is $d+2-2r$.
+For example, $p_5(m)$ takes the values $5,5,11,14,15,15,\ldots$ for
+$m=0,1,2,3,4,5,\ldots$.
+
+\begin{thm}[Prescribed deletions]\label{allowed}
+Fix $d,m\ge0$. Let $D\subseteq V$ have size $m$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item If $K$ is $d$-representable, or more generally has a presentation
+at $d$, then $K^D$ has a presentation at $p_d(m)$ and is
+$p_d(m)$-collapsible.
+\item If $K$ is $d$-Leray over a field, then $K^D$ is $p_d(m)$-Leray
+over the same field.
+\end{enumerate}
+For every $d,m$, a single $d$-representable example attains both
+bounds simultaneously over all fields. Its output contains an induced
+simplex boundary on $p_d(m)+1$ labels.
+\end{thm}
+
+The finite label set may vary in the sharpness assertion.
+Both upper bounds also apply to $\T_1^w(K)$ when exactly $m$ labels
+cost one, regardless of how many labels cost zero.
+Section~\ref{budgetone} proves the combinatorial bound,
+Section~\ref{square} the cohomological bound, and
+Section~\ref{examples} gives the common examples.
+
+\begin{thm}[Convex nerves]\label{convex}
+If $K$ is $d$-representable then $\T_t^w(K)$ is $(h-1)$-collapsible
+for every $t$. More precisely, it has an interval presentation at
+$h-1$ in the sense of Section~\ref{clocks}.
+\end{thm}
+
+\begin{thm}[Free vertices]\label{tree}
+If $K$ is $1$-collapsible then $\T_t^w(K)$ has an interval presentation
+at $2t+1$ and is $(2t+1)$-collapsible. For each $t$ the collapse
+bound is best possible already at unit costs.
+\end{thm}
+
+\begin{cor}[One shared budget]\label{rainbow}
+Colour the labels in Theorem~\ref{convex} or~\ref{tree}, with
+$h=2t+2$ in the latter case. Suppose every subfamily of at most $h$ labels
+of pairwise distinct colours belongs to $\T_t^w(K)$. There is a set
+of at most $h-1$ colours such that \emph{all} labels of all remaining
+colours together form a face of $\T_t^w(K)$.
+For Theorem~\ref{allowed}\textup{(i)} the same conclusion holds
+with $K^D$ in place of $\T_t^w(K)$ and $h=p_d(m)+1$.
+\end{cor}
+
+For convex sets this gives a single point and one budget for the
+remaining family. With $d=2$, $t=1$ and six nonempty colour classes
+the test reduces to full rainbow choices, since every partial choice
+extends to one. At unit costs this gives the direct proof suggested
+after \cite[Corollary 6.6]{KL}.
+
+\begin{thm}[Free pairs]\label{pairs}
+If $K$ is $2$-collapsible then $\T_1^w(K)$ is $5$-collapsible.
+Even for $K^D$ with $\abs D=2$, four does not suffice.
+\end{thm}
+
+\begin{thm}[One unit of budget]\label{leray}
+If $L(K)\le d$, then $L(\T_1^w(K))\le q_d$. For every $d\ge0$
+equality can be attained over every field, with unit costs.
+\end{thm}
+
+\begin{thm}[Simultaneous links]\label{links}
+Let $K$ be $d$-Leray on $T\sqcup U$, where $T\notin K$ and
+$r=\abs T\ge1$. If the complex
+\[
+ R=\bigcap_{i\in T}\lk_K(T\setminus\{i\})[U]
+   =\{Z\subseteq U: Z\cup(T\setminus\{i\})\in K
+                                      \text{ for every }i\in T\}
+\]
+is nonvoid, then $r\le d+1$ and $L(R)\le r(d+1-r)$.
+For every $1\le r\le d+1$ this bound is sharp.
+\end{thm}
+
+For $d=1$ Kim and Lew \cite[Theorem 1.5]{KL} proved the Leray
+bound on collapsible inputs. Selvaraja \cite[Theorems 5.9 and 5.11]{S}
+proved collapsibility when $t\le3$ or $\dim K\le4$, and for every $t$
+for clique complexes of subtree graphs of spiders. Theorem~\ref{tree}
+gives all tolerances for every $1$-collapsible input.
+In the case $d=2$, Kim and Lew \cite[Theorem 1.6]{KL} obtained $5$-Lerayness
+after one deletion from a $2$-collapsible complex.
+Theorem~\ref{pairs} gives the corresponding collapses, while
+Theorem~\ref{leray} starts with only the Leray assumption and
+treats all $d$. Theorem~\ref{links} answers
+\cite[Question 6.2]{S}. The sharp lower bound for one deletion on
+convex nerves was already known for $d\ge1$ \cite[Theorem 3.2]{MO}.
+
+\paragraph{Scope and organization.}
+Theorems~\ref{convex} and~\ref{tree} follow from one transfer on the
+entire Boolean lattice. Theorem~\ref{pairs} lifts collapses individually.
+In Theorem~\ref{allowed} the same quadratic comes from two counts,
+one of private deletion witnesses and one of marked labels.
+Its Leray part and Theorems~\ref{leray} and~\ref{links} share a relative cohomology estimate
+that keeps track of which labels can be deleted. For general
+$d$-collapsible inputs our results do not give the conjectured bound
+for $d\ge3,\ t\ge1$ or for $d=2,\ t\ge2$. The Leray assertion at
+larger budgets is also left open in general.
+
+\section{Interval presentations and the transfer theorem}\label{clocks}
+\subsection{Ordering every subset}
+
+An \emph{interval clock} on $V$ is a monotone map $g$ on $2^V$
+into a linearly ordered set such that each attained value $i$
+has a fibre
+\begin{equation}\label{clock}
+              g(S)=i\quad\Longleftrightarrow\quad
+                      B_i\subseteq S\subseteq M_i.
+\end{equation}
+We call $B_i$ its basis. A \emph{presentation at $d$} of $K$
+is a clock such that membership in $K$ is constant on fibres,
+all bases have size at most $d+1$, and bases belonging to $K$
+have size at most $d$. Only finitely many scores occur, so they
+can always be replaced by their ranks.
+
+Removing the face fibres in descending order gives a $d$-collapse. When processing $i$, every
+remaining face containing $B_i$ has score $i$ by monotonicity,
+so $M_i$ is its unique possible maximal face. The point of a
+presentation is that it also orders the \emph{nonfaces} into
+intervals with small bases. A given collapse sequence specifies an order on the faces alone.
+
+\begin{thm}\label{transfer}
+If $K$ has a presentation at $d$, then $\T_t^w(K)$ has a
+presentation at $\eta(d+1,t+1)-1$.
+\end{thm}
+
+We prove the unit-cost case first. We will use the following
+elementary facts about critical hypergraphs.
+
+\begin{lem}\label{padding}
+Let $(E_i)_{i\in I}$ be a finite family of nonempty sets of
+size at most $r$. Assume that no set of size at most $t$ meets
+every $E_i$, but for each $i$ there is a set $D_i$ of size at
+most $t$ missing $E_i$ and meeting all other $E_j$.
+Then, writing $P=\bigcup_i E_i$,
+\[
+ D_i\subseteq P,\qquad \abs P\le\eta(r,t+1).
+\]
+The inequality is strict if any $\abs{E_i}<r$.
+\end{lem}
+
+\begin{proof}
+Adding an element of $E_i$ to $D_i\cap P$ gives a transversal,
+so $D_i$ already uses all $t$ places in $P$. The hypotheses
+for uniform edges are precisely criticality at $t+1$. For
+nonuniform edges pad each edge privately to size $r$. The same
+witnesses work. A transversal of the enlarged family projects
+to one no larger by replacing each new vertex by a fixed old
+vertex of its edge. Thus the padded family is critical, and
+padding any short edge increases the support.
+
+For completeness, the extremum defining $\eta(r,t+1)$ is finite.
+Even just requiring the witnesses $D_i$ bounds the number of edges
+by $N_t$, where $N_0=1$ and $N_{s+1}=1+rN_s$. Indeed, fix one
+edge. Group all others according to a chosen vertex of this edge
+in their witness. Within one group all edges miss that vertex, so
+it can be removed from the witnesses. This gives the recursion,
+and the support has size at most $rN_t$. Conversely $t+1$
+disjoint $r$-sets show that $\eta(r,t+1)\ge t+1$ for $r\ge1$.
+\end{proof}
+
+\subsection{Selecting a critical family of scores}
+
+Fix a clock $g$ as in \eqref{clock}. Given $S\subseteq V$, start
+with no marks. Among all $D\subseteq V$ of size at most $t$
+meeting every basis marked so far, choose one minimizing
+$g(S\setminus D)$. Mark this score $i$, with basis $B_i$, and
+keep the witness $D_i=D$. Repeat until there is no eligible $D$.
+Allowing labels outside $S$ in $D$ is harmless.
+
+The first step is always possible. Each new mark eliminates its entire old score from the shrinking pool of eligible deletions. Indeed a deletion yielding score $i$ must miss $B_i$. The scores thus increase strictly. Hence the procedure terminates. Write
+$I$ for the nonempty set of marks. Its stopping rule and its witnesses give
+\begin{align}
+ &\text{no set of size at most $t$ meets every $B_i$ for $i\in I$,}
+                                                         \label{cover}\\
+ &\forall i\in I\ \ \exists D_i,\quad \abs{D_i}\le t,\quad 
+   B_i\subseteq S\setminus D_i\subseteq M_i,\quad
+   D_i\cap B_j\ne\varnothing\quad(j\in I\setminus\{i\}).
+                                                         \label{private}
+\end{align}
+Indeed the stopping rule gives \eqref{cover}. Earlier bases
+are hit by construction. A later basis $B_j$ lies in $S$ and
+cannot be contained in $S\setminus D_i$, since otherwise
+$j=g(B_j)\le i$.
+
+\begin{lem}\label{unique}
+Conditions \eqref{cover}--\eqref{private} uniquely determine the
+set of marks $I(S)$. If $S\subseteq T$ and $I(S)\ne I(T)$, the
+first score in their symmetric difference belongs to $I(S)$.
+\end{lem}
+
+\begin{proof}
+Let $I,J$ satisfy the conditions for $S,T$ respectively.
+For $j\in J\setminus I$ the corresponding witness $D'_j$
+misses some $B_i$, $i\in I$, by \eqref{cover}. Now
+$B_i\subseteq S\subseteq T$, so $B_i\subseteq T\setminus D'_j$
+and $i\le j$. Equality is excluded by $j\notin I$. Moreover
+$i\notin J$, since $D'_j$ hits every other basis indexed by $J$.
+Thus every element of $J\setminus I$ has a smaller element of
+$I\setminus J$. This proves the comparison. Taking $S=T$ and
+interchanging the roles proves uniqueness.
+\end{proof}
+
+For $I=I(S)$ record
+\[
+   P_I=\bigcup_{i\in I}B_i,\qquad Q_I=\bigcap_{i\in I}M_i,\qquad
+   A(S)=P_I\cup(S\setminus Q_I).
+\]
+Our new score is the pair $(I(S),A(S))$. Compare marks at their
+first difference, presence preceding absence. For equal marks
+order the second components by any linear extension of inclusion.
+The score is monotone by Lemma~\ref{unique}.
+
+\begin{lem}\label{fibre}
+The fibre of the new score of $S$ is the interval
+\[
+                         [A(S),\,S\cup Q_I].
+\]
+\end{lem}
+
+\begin{proof}
+Any $T$ with the same score contains $A(S)$ and has
+$T\setminus Q_I\subseteq A(S)\subseteq S$. Conversely let $T$
+be in the displayed interval. Every old witness $D_i$ still
+works since $B_i$ lies in $T$ and misses $D_i$, while
+$T\setminus D_i\subseteq(S\setminus D_i)\cup Q_I\subseteq M_i$.
+Condition \eqref{cover} is unchanged, so $I(T)=I$.
+Finally $T\setminus Q_I=S\setminus Q_I$, giving the same second
+component as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{transfer}, unit costs]
+Let $g$ present $K$ at $d$. A subfamily $S$ is in $\T_t(K)$
+if and only if $B_i\in K$ for some $i\in I(S)$. Indeed any
+successful deletion misses some marked basis by \eqref{cover},
+and conversely $D_i$ works by \eqref{private} and constancy
+of membership on the old fibre. Membership is therefore constant
+on each new fibre.
+
+If every marked basis is nonempty, Lemma~\ref{padding} gives
+$D_i\subseteq P_I$ for all $i$. Since $S\setminus M_i\subseteq D_i$,
+this implies $A(S)=P_I$. The same lemma bounds its size by
+$h=\eta(d+1,t+1)$, strictly if $S\in\T_t(K)$ because at least
+one marked basis then has size at most $d$.
+
+If a marked basis is empty, a witness for any other mark would have to hit that empty basis. Thus $I=\{i\}$ and
+$A(S)=S\setminus M_i\subseteq D_i$ has size at most $t<h$.
+This is the reason for the second component of the new score.
+Lemma~\ref{fibre} now gives a presentation at $h-1$.
+\end{proof}
+
+The second component cannot simply be dropped. On two labels give
+the empty set score zero, the singletons scores one and two, and the
+pair score three. At budget one the empty set and both singletons
+all have just the empty basis marked. These three sets together are
+not an interval. In this example $A(S)=S$ on all three.
+
+\subsection{Nonnegative integer costs}
+
+Let $f:W\to V$ be any map of finite sets. We need two operations
+which do not increase the presentation parameter.
+
+\begin{lem}\label{copies}
+If $K$ on $V$ has a presentation at $d$, then so does
+$\{S\subseteq W:f(S)\in K\}$. If $L$ on $W$ has a presentation
+at $d$, then so does $\{S\subseteq V:f^{-1}(S)\in L\}$.
+\end{lem}
+
+\begin{proof}
+For the first operation start with the score $i=g(f(S))$.
+Fix an order on each fibre of $f$. For each $v\in B_i$ record
+the first representative $s_v\in S$ over $v$. Refine equal
+scores by these tuples, with earlier representatives giving
+higher scores, using any linear extension of the componentwise
+order. This is monotone. The resulting fibre has bottom
+$\{s_v:v\in B_i\}$ and top $f^{-1}(M_i)$ minus all representatives
+strictly preceding $s_v$ over each $v\in B_i$. Thus basis size
+is unchanged.
+
+For the second operation use $i=g(f^{-1}(S))$ with the clock of
+$L$. The new bottom and top are
+\[
+           f(B_i),\qquad \{v:f^{-1}(\{v\})\subseteq M_i\}.
+\]
+This time the basis can shrink. In both cases membership is
+constant on each fibre.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{transfer}]
+Replace label $i$ by $w_i$ copies, apply the unit-cost theorem
+on the copies and then group them back using inverse images.
+This gives the weighted complex. Indeed one may delete every copy
+of each label paid for. Conversely, from a deletion of copies,
+keep the labels with a surviving copy. All other labels in the
+tested set have been fully paid for, including labels of cost
+zero. The two operations of Lemma~\ref{copies} prove the result.
+\end{proof}
+
+\subsection{One common face}\label{colour}
+
+\begin{lem}\label{hereditary}
+Let $L$ have a presentation at $D$ on $V$. Suppose $\mathcal M$
+is a nonempty hereditary family on $V$ and each of its members
+of size at most $D+1$ is in $L$. Then there are $B\in\mathcal M$
+of size at most $D$ and $T\in L$ with $B\subseteq T$ such that
+\[
+                 B\cup\{x\}\in\mathcal M\quad\Longrightarrow\quad x\in T.
+\]
+In particular if $\mathcal M$ is a matroid with rank function
+$\rho$, then $\rho(V\setminus T)\le D$.
+\end{lem}
+
+\begin{proof}
+Every $S\in\mathcal M$ lies in $L$. Its basis belongs to
+$\mathcal M$, has size at most $D+1$, and has the same membership
+in $L$. Choose a highest score attained on $\mathcal M$,
+and let $B,T$ be the bottom and top of its fibre. The bottom
+belongs to $\mathcal M$ and is a face of $L$, hence $\abs B\le D$.
+Any permitted one-element extension of $B$ has the same score
+and so lies in $T$. For a matroid an independent set of size
+greater than $\abs B$ outside $T$ would augment $B$, a contradiction.
+\end{proof}
+
+Apply this lemma to the family of sets of pairwise distinct colours.
+Every label of a colour absent from $B$ can be added to $B$, hence
+belongs to $T$. By downward closure, dropping the colours present on
+$B$ leaves a face. This gives Corollary~\ref{rainbow} once the
+respective presentations are constructed in Sections~3 and~4.
+
+\section{Two sources of interval presentations}
+\subsection{Choosing a witness for a convex nerve}
+
+\begin{thm}\label{geometry}
+The nerve of any finite family of convex sets in $\mathbb R^d$
+has a presentation at $d$.
+\end{thm}
+
+\begin{proof}
+We give the construction also for empty, unbounded or nonclosed
+sets. Choose one witness for each nonempty intersection, including
+one for the empty subfamily. Let $X$ be the convex hull of all
+these points. Replace $C_i$ by the convex hull $P_i$ of the
+chosen points belonging to $C_i$. This is contained in $C_i$
+and preserves every required witness, hence the nerve. The set
+$X$ is nonempty compact convex, and every $P_i$ is compact.
+
+Write $\Delta_i(x)$ for distance to $P_i$ if $P_i\ne\varnothing$,
+and for the constant $1$ otherwise. These functions are continuous
+and convex. For every nonface $S$ the maximum of $\Delta_i$ over
+$i\in S$ has positive minimum on $X$. Choose a common $L>0$ so
+that all these minima multiplied by $L$ exceed $3$. Take
+$q(x)=\epsilon\lVert x\rVert^2$, with $\epsilon>0$ small enough
+that $0\le q<1$ on $X$. For offsets $1<r_i<2$ let
+\[
+ f_i(x)=q(x)+L\Delta_i(x)-r_i,\qquad
+ g(S)=\min_{x\in X}\max\bigl(\{q(x)\}\cup\{f_i(x):i\in S\}\bigr).
+\]
+Every objective in the minimum is continuous and strictly convex,
+so its minimizer is unique. The score is monotone and nonnegative.
+For a face, a common witness makes every ordinary term $f_i$
+negative, so $g(S)<1$. For a nonface $g(S)>1$.
+
+\smallskip
+\noindent\emph{Breaking ties.}
+Choose the offsets to minimize the number of ordered pairs
+$(S,T)$ with equal scores. This is a minimum of a nonempty set
+of nonnegative integers. We claim that
+\begin{equation}\label{ties}
+ g(S)=g(T),\quad i\in S\setminus T\quad\Longrightarrow\quad
+                       g(S\setminus\{i\})=g(S).
+\end{equation}
+Suppose instead that omission of $i$ decreases the value.
+Increase $r_i$ by a sufficiently small positive amount $\delta$
+to remain below $2$ and preserve every strict comparison.
+This is possible because all scores change by at most $\delta$.
+The score of $T$ stays fixed. At the old minimizer of $S$ the
+changed term is now strictly below $g(S)$. Move a sufficiently
+small positive fraction of the way towards the old minimizer
+of $S\setminus\{i\}$. The changed term stays strictly below
+$g(S)$ by continuity, and every other term, including $q$, is
+strictly below $g(S)$ by convexity. Hence the score of $S$
+decreases strictly, contradicting the minimal number of ties.
+
+\smallskip
+\noindent\emph{Intervals.}
+For an attained value $u$ take an inclusion-minimal subfamily
+$B$ with that score. By \eqref{ties} it lies in every subfamily
+with score $u$. Let $x_B$ be its unique minimizer. Any such
+subfamily has the same minimizer, since its minimizer also
+attains the minimum for $B$. Consequently the fibre is precisely
+\[
+                   [B,\{i:f_i(x_B)\le u\}].
+\]
+
+\smallskip
+\noindent\emph{Basis sizes.}
+The strict sublevels on $X$ at height $u$ for the terms $q$
+and $f_i$, $i\in B$, have empty intersection. By Helly's theorem,
+at most $d+1$ of them already have empty intersection. Every
+ordinary term must occur in this certificate, since removing it
+strictly decreases the minimum by minimality of $B$. Hence
+$\abs B\le d+1$. When $B$ is a face, all ordinary terms are
+simultaneously negative at a witness, while $u\ge0$. Therefore
+the certificate must include $q$ too, giving $\abs B\le d$.
+\end{proof}
+
+Theorems~\ref{geometry} and~\ref{transfer} give a presentation
+of the weighted tolerant nerve at $h-1$. Removing the face
+fibres in descending order proves Theorem~\ref{convex}.
+
+\subsection{How to restore a free vertex}
+
+The geometric construction orders nonfaces using a value of an
+optimization problem. For a free vertex there is a purely combinatorial
+way to fill in precisely the missing intervals.
+
+\begin{prop}\label{oneclock}
+A complex admits a presentation at $1$ if and only if it is
+$1$-collapsible.
+\end{prop}
+
+\begin{proof}
+Descending removal proves one direction. For the other, use induction
+on the length of a collapse. The void family has the constant score
+zero on $2^V$, all of whose members are nonfaces. Suppose the first
+step deletes $[A,B]$ where $\abs A\le1$. Use a presentation $g$ of
+the remaining complex, with integer scores at most $M$. On all sets
+$S$ with $A\nsubseteq S$ keep their old scores. If $A=\{v\}$ this
+amounts to removing $v$ from each old top and discarding intervals
+whose bottom contains $v$. If $A=\varnothing$ no old score survives.
+
+Give the elements of $V\setminus B$ distinct positive ranks $p(x)$.
+For $S\supseteq A$ set
+\[
+ g'(S)=M+1+\max\bigl(\{0\}\cup\{p(x):x\in S\setminus B\}\bigr).
+\]
+This is monotone, also across the two parts. Score $M+1$ has fibre
+$[A,B]$, the restored faces. At a positive maximum $p(x)$ the fibre
+has bottom $A\cup\{x\}$ and top
+$B\cup\{y\in V\setminus B:p(y)\le p(x)\}$. These sets are nonfaces
+since $B$ was the unique maximal face through $A$. Their bottom has
+size at most two.
+\end{proof}
+
+The restriction of old fibres is the step special to one vertex.
+Already on $2^{\{x,y\}}$, forbidding sets that contain the pair
+leaves two incomparable maxima. Section~\ref{budgetone} deals with
+a free pair by examining a link.
+
+\begin{lem}\label{graphbound}
+For $k\ge1$ one has $\eta(2,k)=2k$.
+\end{lem}
+
+\begin{proof}
+Take a critical graph with cover number $k$ on its support. Every
+vertex $x$ belongs to some minimum cover. Indeed, remove an edge
+incident with $x$, take a cover of size $k-1$ and put $x$ back in.
+
+For any nonempty list of minimum covers write $A$ for their union
+and $B$ for their intersection. We show $\abs A+\abs B\le2k$, the
+cover form of Hajnal's inequality \cite[Lemma~6]{King}. Start with
+one cover. On appending a cover $C$, observe that
+$H=B\cup(A\cap C)$ is a cover. An edge contained in $A$ meets
+$A\cap C$, and an edge leaving $A$ has its other end in $B$.
+As $B\subseteq A$,
+\[
+ \abs{A\cup C}+\abs{B\cap C}+\abs H=\abs A+\abs B+\abs C.
+\]
+Now $\abs H\ge k=\abs C$, proving the claim by induction.
+Using all minimum covers bounds the support by $2k$. The disjoint
+union of $k$ edges attains the bound.
+\end{proof}
+
+Proposition~\ref{oneclock}, Lemma~\ref{graphbound} and
+Theorem~\ref{transfer} give the upper bound and the asserted
+presentation in Theorem~\ref{tree}.
+
+\paragraph{Sharpness.}
+In the example of Kim and Lew \cite[Section~1]{KL}, let
+$V=A\sqcup B$ with $\abs A=\abs B=t+1$ and
+$K=2^A\cup2^B$. This is $1$-collapsible, by removing vertices
+of $A$ one at a time and then the simplex on $B$. With unit costs,
+\eqref{defT} gives all proper subsets of $V$ and not $V$ itself.
+Every face with at most $2t$ labels lies in two or more maximal
+faces of this boundary. No elementary $2t$-collapse can start.
+
+This completes the proof of Theorem~\ref{tree}. Appendix~\ref{scan}
+gives a second proof of the collapse bound directly on a tree.
+
+\section{Prescribed deletions and free pairs}\label{budgetone}
+\subsection{Removing the zero costs}
+
+For budget one we can work with authorized deletions throughout.
+
+\begin{lem}\label{ignore}
+Let $Z=\{i:w_i=0\}$, $D=\{i:w_i=1\}$, and
+$K_Z=\{S\subseteq V:S\setminus Z\in K\}$. Then
+\[
+                    \T_1^w(K)=(K_Z)^D .
+\]
+If $K$ is $d$-collapsible then $K_Z$ is $d$-collapsible.
+If $K$ is $d$-Leray then $K_Z$ is $d$-Leray. A presentation
+at $d$ is also preserved.
+\end{lem}
+\begin{proof}
+Delete the zero-cost labels first. Downward closure allows this for
+every feasible set, leaving room for at most one deletion from $D$.
+Conversely any such deletion together with all zero-cost labels costs
+at most one.
+
+In a collapse, a step $[A,B]$ with $A\cap Z\ne\varnothing$ disappears.
+Otherwise it lifts to $[A,B\cup Z]$ since the test for membership
+ignores $Z$. On a set disjoint from $Z$ the induced complex is
+unchanged. On a set meeting $Z$ it is void or a cone, so all its
+reduced homology vanishes. Given a presentation $g$, use
+$S\mapsto g(S\setminus Z)$. Each surviving interval $[A,B]$ has
+$A\cap Z=\varnothing$ and lifts to $[A,B\cup Z]$.
+\end{proof}
+
+\subsection{Counting the authorized witnesses}\label{charge}
+
+\begin{proof}[Proof of Theorem~\ref{allowed}\textup{(i)}]
+Take a presentation at $d$, available by Theorem~\ref{geometry} for
+convex nerves. If $m=\abs D\le1$ then $K^D=K_D$, so
+Lemma~\ref{ignore} suffices. Let $m\ge2$.
+
+Repeat the selection in Section~\ref{clocks}, using only deletions
+$D_i\subseteq D$ with $\abs{D_i}\le1$. In \eqref{cover} test only
+subsets of $D$ of size at most one. The proofs of
+Lemmas~\ref{unique} and~\ref{fibre} still apply. In the comparison
+of two families, each witness for the second is an eligible test
+for the first, and when we move within an interval the same
+witnesses remain authorized. As before, $S\in K^D$ precisely when
+some marked basis belongs to $K$. It remains to count the labels
+in the new bottom $A(S)$.
+
+Write $r=\abs I$ and $U=\bigcup_{i\in I}D_i$. If $r\ge2$, each
+$D_i$ must hit every other basis and miss its own. They are distinct
+singletons, so $\abs U=r\le m$. For every $i$,
+\[
+ U\subseteq B_i\cup D_i,\qquad
+ A(S)\subseteq U\cup\bigcup_{i\in I}(B_i\setminus U).
+\]
+The second inclusion uses $S\setminus M_i\subseteq D_i$.
+Consequently
+\begin{align*}
+ \abs{A(S)}
+ &\le\abs U+\sum_{i\in I}\bigl(\abs{B_i}+1-\abs U\bigr)\\
+ &\le r(d+2)-(r-1)\abs U = r(d+3-r).
+\end{align*}
+The last equality also holds for $r=1$, even when $U$ is empty.
+For $S\in K^D$ some $\abs{B_i}\le d$, saving at least one in the
+second line. Thus the bottom has size at most $p_d(m)+1$ in
+general and at most $p_d(m)$ on faces. This proves the presentation
+bound. The collapse follows by descending removal and the colour
+statement by Lemma~\ref{hereditary}.
+\end{proof}
+
+\subsection{From intervals to an outside link}
+
+We now show that $K^D$ is $5$-collapsible whenever $K$ is
+$2$-collapsible. We will lift one interval
+at a time. A label outside its top can appear only as a deleted
+label. Its link controls when a different deletion would work as well.
+
+
+Let $B\in K$ and $x\notin B$. On $B$ put
+\[
+       J=\{S\subseteq B:S\cup\{x\}\in K\}.
+\]
+Write $ij$ for an edge if $\{i,j\}\in J$, allowing $i=j$.
+Thus loops distinguish actual vertices from unused labels.
+A clique is a set on which all pairs, including loops, are edges.
+In particular the empty set is a clique.
+
+\begin{lem}\label{structure}
+Suppose $K$ is $2$-collapsible.
+Every nonempty clique is in $J$. Moreover on every $W\subseteq B$,
+an integer function $w(i,j)$ of ordered pairs which is a difference
+of potentials on each face of $J[W]$ is a difference of a single
+potential on all the edges of $J[W]$.
+\end{lem}
+
+Here $J[W]=J\cap 2^W$. Being a difference on $S$ means
+$w(i,j)=g(j)-g(i)$ for all $i,j\in S$, with $g$ possibly depending
+on $S$. The edge assertion also follows from the usual Leray
+bound by writing $K[W\cup\{x\}]$ as a simplex and a cone glued
+along $J[W]$. We give an elementary proof.
+
+\begin{proof}
+Any nonface $R$ of a $2$-collapsible complex contains a nonface of
+size at most three. Indeed, consider the first collapse $[A,C]$.
+If $A\subseteq R$, adjoin to $A$ any label of $R\setminus C$.
+Otherwise continue on the remaining complex, which agrees on $R$.
+The void family has the empty nonface. A nonface $S\cup\{x\}$
+with $S\subseteq B$ therefore contains an obstruction involving
+$x$ and at most two other labels, proving the clique assertion.
+
+Fix $W$ and $w$. In the whole collapse sequence we work backwards.
+At each stage $H$ we construct a function $f$ on ordered pairs in
+$W$, a difference on every face of $H[W]$, and with $f(i,j)=w(i,j)$
+if $\{x,i,j\}\in H$. At the void family take zero. On restoring an
+interval $[A,C]$, put $P=C\cap W$.
+
+If $x\notin A$, we need only change pairs containing $A$.
+If $x\in C$, use $w$ on $P$, which is a difference there and
+already agrees with $f$ on all old pairs there. If $x\notin C$,
+no link edges are added. Extend the old values on $P$ to a
+difference on $P$. For $p\in P\setminus A$ take the potential
+$i\mapsto f(p,i)$. Every old pair in $P$ forms an old face with $p$.
+If $P\subseteq A$, only old loops can occur when a new pair is
+present, since $\abs A\le2$. Zero then suffices. If no new pairs
+are present, no change is required. Any new face on $W$ would
+contain $A$ and hence a new pair unless it is empty.
+
+If $x\in A$, no face on $W$ is added. Both $f$ and $w$ are
+differences on $P$. Let $t$ be a potential there for $w-f$.
+The labels in $P$ previously joined to $x$ form a clique in
+the old link, since $A$ consists of $x$ and at most one other
+label. Hence $t$ is constant there. Normalize it to vanish there,
+extend it by zero outside $P$, and add its difference to $f$.
+This preserves all old link values and gives the required new ones.
+
+At the end $W$ itself is a face of $K$, so the resulting potential
+on $W$ gives the conclusion.
+\end{proof}
+
+\paragraph{Elimination.}
+
+Call $i$ \emph{simplicial} in $Y$ if all its neighbours in $Y$
+form a clique, with the convention above for loops.
+
+\begin{lem}\label{peo}
+In $J[Y]$, for every clique $C$ not containing $Y$, there
+is a simplicial label in $Y\setminus C$. Also, the common
+neighbours of any two nonadjacent distinct labels form a clique.
+\end{lem}
+
+\begin{proof}
+Say $W$ separates $a,b\in W$ if an integer function $p$ on $W$
+is constant across every edge there but $p(a)\ne p(b)$. If
+distinct labels $u,v$ outside $W$ each destroy separation when
+added individually, they must be adjacent. Otherwise extend $p$
+arbitrarily to $u$. On $W\cup\{u\}$ take the difference of $p$,
+and on $W\cup\{v\}$ take zero. These prescriptions agree on
+edges of $W$ and every face lies in one side. By
+Lemma~\ref{structure} they have a common potential $g$. Thus $g$
+is constant across edges on the $v$-side and $g-p$ on the $u$-side.
+Both take equal values at $a,b$, a contradiction. Taking
+$W=\{a,b\}$ for a nonedge gives the common-neighbour assertion.
+
+For the first assertion induct on $\abs Y$. An unused label works
+immediately. So does any label outside $C$ if $Y$ is a clique.
+Otherwise take a nonedge $a,b$ and a maximal $W\subseteq Y$
+separating $a,b$. By the preceding paragraph $Y\setminus W$ is
+a clique. Some nonempty level set of $p$ on $W$ misses $C$,
+since $p$ is constant on $W\cap C$. Apply induction on this
+level set together with $Y\setminus W$, prescribing the latter
+clique. The resulting label has no neighbours in any other
+level set, so it works in $Y$ as well.
+\end{proof}
+
+\subsection{Lifting a collapse}
+
+An ordered interval removal of a family means a partition into
+intervals such that no member of an earlier interval lies inside
+a member of a later interval. Its cost is bounded by $k$ if
+all bottom sets have size at most $k$. In a down-set this
+gives a $k$-collapse, and we can also start with any upward-closed part of a down-set
+that admits such a partition. Its remaining cofaces always lie
+in that part.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{pairs}]
+Lift each collapse $[A,B]$ of the current $K$ to a removal of
+$K^D\setminus (K\setminus[A,B])^D$. Every member contains $A$
+and uses at most one label outside $B$. Inside $B$ the difference
+is $[A,B]$ if $A\cap D=\varnothing$ and empty otherwise.
+Process this inside part last.
+
+Fix $x\in D\setminus B$. The corresponding outside part consists of
+\[
+    A\cup\{x\}\cup Z,\qquad Z\subseteq B\setminus A,\quad
+    Z\notin U,\qquad
+    U=\bigcup_{i\in A\cap D}
+       \{Z\subseteq B\setminus A:(A\setminus\{i\})\cup Z\in J\}.
+\]
+Indeed deleting $x$ works in $K$, and a deletion working after
+the collapse must remove a label of $A$. Different outside parts
+are incomparable. The outside link lemmas apply at this stage,
+because the unused suffix of the collapse sequence is still a
+$2$-collapse.
+
+On every nonempty $Y\subseteq B\setminus A$ there exist $v\in Y$
+and a set $N$ such that for $v\in Z\subseteq Y$,
+\begin{equation}\label{test}
+                      Z\in U\iff Z\subseteq N .
+\end{equation}
+If $U$ is void, take any $v$ and $N=\varnothing$. This includes
+$A\cap D=\varnothing$, in particular $A=\varnothing$. For a singleton $A$
+with its deletion allowed, use a simplicial label in $J[Y]$
+and take its neighbours as $N$ by Lemmas~\ref{structure}
+and~\ref{peo}. For $A=\{a,b\}$ we have $ab$ a nonedge in $J$
+since $A\cup\{x\}\notin K$. Let $P$ be the neighbours of $a$
+in $Y$ if $b\in D$, and empty otherwise. Define $Q$ symmetrically.
+A nonempty $Z\subseteq Y$ lies in $U$ precisely when it is a
+clique contained in $P$ or in $Q$. Their intersection is a clique.
+If $P\setminus Q$ is nonempty, use Lemma~\ref{peo} to find a
+simplicial label of $P$ outside $Q$. Take as $N$ its neighbours
+in $P$. The symmetric choice works for $Q\setminus P$. If $P=Q$,
+take a label outside $P$ with $N=\varnothing$, or any label with
+$N=Y$ when $P=Y$.
+
+Now remove the $Z$ containing $v$ and failing \eqref{test} on
+the right. Order $Y\setminus N$ and split by its first label $u$
+present in $Z$. These are intervals with bottom $\{u,v\}$
+(discard empty intervals) and top $Y$ minus the preceding labels.
+Process them in that order, then recurse without $v$. For $Y$
+empty there is at most the empty set to remove. Restoring the
+mandatory $A\cup\{x\}$ costs at most $2+1+2=5$ in all.
+Iterating until the void family proves the bound for $K^D$.
+Apply this to $K_Z$ using Lemma~\ref{ignore}. The sharp example is
+given in Section~\ref{six}.
+\end{proof}
+
+\section{Cochains counted by cardinality}
+
+A family $\A\subseteq 2^V$ is \emph{order-convex} if it contains
+every set between any two of its members. Its cochain space
+$C^j(\A)$ has basis the members of size $j$. The differential
+adds one label with the usual incidence sign, retaining only
+members of $\A$. The two orders of adding distinct labels cancel
+by order-convexity. This is the relative augmented simplicial
+cochain complex of the down-closure modulo its difference with
+$\A$, graded by cardinality. In particular, on a simplicial
+complex, $H^j(C^\bullet(\A))=\widetilde H^{j-1}(\A;k)$.
+Over a field vanishing is equivalent to the corresponding
+homology vanishing.
+
+Write $\A\preceq a$ if this cohomology vanishes in degrees $j>a$,
+and $\A\preceq_* a$ if every restriction $\A\cap 2^X$ satisfies
+that bound. Thus $K\preceq_* d$ means $L(K)\le d$ for $d\ge0$.
+The shifts below refer to this grading.
+An initial subfamily, closed under passing to smaller members
+within $\A$, gives a quotient by restriction. The complementary
+final subfamily gives a subcomplex by extension by zero.
+If $\A$ is invariant under toggling a label then it is acyclic.
+The terms not using that label pair with the terms using it,
+with the identity up to signs across the two copies.
+
+\begin{lem}\label{implies}
+A $d$-collapsible complex is $d$-Leray over every field.
+\end{lem}
+\begin{proof}
+On restricting a step $[A,B]$ to $X$, either $A\nsubseteq X$ and
+nothing happens or the removed final family is $[A,B\cap X]$.
+The latter is acyclic by a free toggle unless $A=B\cap X$,
+when it has just one term in degree $\abs A\le d$. The exact
+sequence of the step therefore propagates the bound $d$ backwards
+from the void family.
+\end{proof}
+
+\subsection{Passing to nonfaces}
+
+We recall two basic facts. First, the nonfaces
+$\mathcal I(K)=2^V\setminus K$ satisfy
+\begin{equation}\label{complement}
+ K\preceq_* d \ \Longleftrightarrow\quad
+ \mathcal I(K)\preceq_* d+1 \qquad(d\ge0).
+\end{equation}
+Use the exact sequence in a simplex, which is augmented acyclic on
+a nonempty ground set. On the empty ground set both bounds hold.
+Second, the following is the up-set form of the Kalai--Meshulam
+union bound \cite[Theorem~1.2]{KM}. We include an elementary
+proof to specify the version we use.
+
+\begin{lem}\label{union}
+For up-sets $\A,\B$ on $V$ with $\A\preceq_* a$,
+$\B\preceq_* b$, $a,b\ge0$, we have $\A\cap\B\preceq_* a+b$.
+\end{lem}
+
+\begin{proof}
+Say a family uses a set of labels if membership depends only on
+the intersection with that set. Induct on the number of labels
+used in common. When there are none, on any restriction the
+cochains of the intersection are a tensor product, allocating
+unused labels arbitrarily to a side. The two factors have bounds
+$a,b$ by restriction to their respective blocks. Apply the
+K\"unneth formula over $k$.
+
+For a common label $x$ write
+$\A_0=\{S:S\setminus\{x\}\in\A\}$ and
+$\A_1=\{S:S\cup\{x\}\in\A\}$, so neither uses $x$. Both have the
+same bound $a$. For $\A_0$ this is restriction. For $\A_1$
+on $X$ omitting $x$, use the exact sequence for $\A$ on
+$X\cup\{x\}$ and its initial piece on $X$. The complementary
+piece has bound $a+1$ and equals $\A_1$ on $X$ shifted up by one.
+On any restriction using $x$ both frozen families are acyclic.
+
+Work on an arbitrary restriction containing $x$. If $x$ is
+absent simply use $\B_0$. Split $\A\cap\B$ into a final piece
+$\A\cap\B_0$ and the remainder. The final piece has the desired
+bound by induction. The remainder is
+\[
+  (\A_1\cap\B)\setminus(\A_1\cap\B_0),
+\]
+since any member must contain $x$. Its cochains are the quotient
+of those of $\A_1\cap\B$ by the acyclic subcomplex from
+$\A_1\cap\B_0$. Apply induction to $\A_1\cap\B$ and then the
+exact sequence of the split.
+\end{proof}
+
+\section{A square of marked labels}\label{square}
+
+The key is to estimate \emph{relative} intersections, without
+requiring the marked set itself to be a nonface.
+
+\begin{lem}\label{marked}
+Suppose $K$ is $d$-Leray, $T\subseteq X\subseteq V$,
+$r=\abs T\ge1$. Set
+\[
+ \M_T(X)=\{S\subseteq X:S\notin K,\quad
+                  S\setminus\{i\}\in K\text{ for every }i\in T\}.
+\]
+Then $\M_T(X)\preceq r(d+2-r)$.
+\end{lem}
+
+\begin{proof}
+Put $W=X\setminus T$. Every member of $\M_T(X)$ contains $T$.
+Replace $T$ by $r$ rows of copies, using the ground set
+$W\sqcup(T\times T)$. If $A$ is a subset of this ground set, put
+\[
+  U=A\cap W,\qquad A_i=U\cup\{j\in T:(i,j)\in A\},
+       \qquad S=U\cup T .
+\]
+The row $A_i$ is read with the original label names. Define
+\[
+  \F=\{A:A_i\notin K\text{ for all }i\in T\}.
+\]
+By \eqref{complement} each row test has bound $d+1$ on every
+restriction. Labels it ignores are cone points whenever present
+in a restriction. Lemma~\ref{union} therefore gives
+$\F\preceq r(d+1)$.
+
+Let $\G$ be the part of $\F$ for which
+$S\setminus\{j\}\in K$ for every $j\in T$. This is initial in
+$\F$, by downward closure of $K$. Every cell must be present in
+a member of $\G$, since omitting $(i,j)$ gives
+$A_i\subseteq S\setminus\{j\}$, contradicting $A_i\notin K$.
+Thus $\G$ consists precisely of $U\cup(T\times T)$ with
+$U\cup T\in\M_T(X)$. Its cochain complex is that of $\M_T(X)$
+shifted up by $r^2-r$, since these are the extra mandatory labels.
+For example, order the labels of $W$ first in both complexes.
+
+We claim that restriction to $\G$ induces a surjection
+\begin{equation}\label{surj}
+ H^*(C^\bullet(\F))\longrightarrow H^*(C^\bullet(\G)).
+\end{equation}
+Surjectivity on cochains alone would leave a connecting map to
+control. Let $\E$ consist of the members of $\F$ containing
+every off-diagonal cell. Then $\E$ is final in $\F$, and
+$\G\subseteq \E$. The composite
+\[
+  C^\bullet(\E)\ \lhook\joinrel\longrightarrow\ C^\bullet(\F)
+        \ \longrightarrow\ C^\bullet(\G)
+\]
+is restriction from $\E$ to $\G$. We show that its kernel,
+$C^\bullet(\E\setminus\G)$, is acyclic.
+
+Fix $U\subseteq W$. There is nothing to check if $S=U\cup T$
+lies in $K$. Otherwise define
+\[
+  J(U)=\{j\in T:S\setminus\{j\}\notin K\}.
+\]
+In $\E$ the only cell possibly omitted in row $j$ is $(j,j)$.
+It may be omitted exactly when $j\in J(U)$, and these choices
+are independent. If $J(U)$ is empty, this fibre contributes
+nothing to the kernel. Otherwise any one of those diagonal
+cells can be toggled freely in the whole fibre, which then
+lies in $\E\setminus\G$. The kernel has a finite filtration by
+$\abs U$ since adding labels never decreases it. The successive
+quotients are direct sums of these acyclic fibres. This proves
+\eqref{surj}.
+
+Consequently $\G\preceq r(d+1)$, and undoing the shift gives
+\[
+     \M_T(X)\preceq r(d+1)-(r^2-r)=r(d+2-r).
+\]
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{links}]
+When $R$ is nonvoid, $K[T]$ is the boundary of the simplex on
+$T$, so $r\le d+1$. For $Y\subseteq U$ the family $\M_T(T\cup Y)$
+is $R[Y]$ with all labels of $T$ adjoined. Nonmembership in $K$
+is automatic. Undo this further shift by $r$ in Lemma~\ref{marked}.
+\end{proof}
+
+\subsection{From intersections to one deletion}
+
+\begin{proof}[Proof of Theorem~\ref{allowed}\textup{(ii)} and the upper bound in Theorem~\ref{leray}]
+Fix $X\subseteq V$. In the nonface up-set on $X$ the families
+$\M_{\{i\}}(X)$ are initial. Their union for $i\in D\cap X$ is
+$(K^D)[X]\setminus K[X]$. Their nonempty-index intersections are
+$\M_T(X)$ for $\varnothing\ne T\subseteq D\cap X$.
+
+For a finite union of initial families, an intersection of $r$
+terms with cohomology vanishing above $b_r$ contributes at most
+$b_r+r-1$ to the upper bound for the union. To see this, for two
+families $\A,\B$ the exact sequence is
+\[
+  0\to C^\bullet(\A\cup\B)\to
+  C^\bullet(\A)\oplus C^\bullet(\B)\to C^\bullet(\A\cap\B)\to0,
+\]
+using restrictions and their difference. Induct by adding one
+family at a time, applying the same rule to its intersections
+with the preceding families.
+
+By Lemma~\ref{marked} and the exact sequence adding back $K[X]$,
+\begin{equation}\label{quadratic}
+ L(K^D)\le
+ \max\bigl(\{d\}\cup\{r(d+3-r)-1:1\le r\le\abs D\}\bigr).
+\end{equation}
+If $m=\abs D\ge2$ the right side equals $p_d(m)$, since the
+term at $r=1$ exceeds $d$. If $m\le1$, use $K^D=K_D$ from
+Lemma~\ref{ignore} to get the better bound $d$. In all cases
+$p_d(m)\le q_d$. Apply this result to $K_Z$ to include free labels.
+\end{proof}
+
+Compare the two counts. For a presentation with $r\ge2$ marks, $r$ distinct witnesses
+occur in every enlarged basis and leave at most $d+2-r$ places
+apiece. In cohomology, $r$ marked labels force a full square of
+$r^2$ cells and leave relative degree at most $r(d+2-r)$.
+The union adds $r-1$ further degrees. The two arguments arrive at
+the same $r(d+3-r)-1$ by different routes.
+
+\section{Extremal examples}\label{examples}
+\subsection{Two blocks of coordinates}\label{grid}
+Choose $1\le r\le d+1$ and put $b=d+2-r\ge1$.
+Take $T=\{1,\dots,r\}$ and disjoint sets $B_i$, also disjoint
+from $T$, each of size $b$. On $V=T\sqcup\bigsqcup_i B_i$
+let the nonfaces of $K$ be generated upwards by
+\[
+             T,\qquad E_i=(T\setminus\{i\})\cup B_i
+                    \quad (i\in T).
+\]
+
+The two blocks of indices are suggested by the product of simplices
+in the sharpness construction of Montejano and Oliveros
+\cite[Theorem~3.2]{MO}. We use one affine inequality per label.
+This identifies the entire nerve, including the cases $r=1$ and
+$b=1$, so we can also prescribe exactly which labels may be deleted.
+
+\begin{prop}\label{real}
+The complex $K$ is $d$-representable. More precisely, on the affine
+space
+\[
+ \left\{(x,y)\in\R^r\times\R^b:
+     \sum_{i=1}^{r}x_i=\sum_{j=1}^{b}y_j=1\right\}
+\]
+take the following sets, allowing constant affine inequalities.
+\begin{align*}
+ \text{centre $i$} &\qquad x_i\le0,\\
+ \text{label $j$ of $B_i$} &\qquad 2x_i+y_j\le2.
+\end{align*}
+Their nerve is exactly $K$.
+\end{prop}
+
+\begin{proof}
+The ambient dimension is $r+b-2=d$. The centres cannot all be
+present, since the row coordinates sum to one. Requiring every
+centre except $i$ forces $x_i\ge1$, so imposing all of $B_i$ as
+well would give $y_j\le0$ for every $j$.
+
+Conversely, if two or more centres are absent, split the unit row
+mass equally between two absent centres and put all column mass at
+any one column. Every private inequality holds. If just centre $i$
+is absent, a set avoiding the forbidden sets must omit some private
+label $j$ of $B_i$. Use $x_i=y_j=1$ with all other coordinates
+zero. The only failed private inequality is the omitted one.
+\end{proof}
+
+\subsection{One deletion with any prescribed number of eligible labels}
+The full ground set cannot be made a face by one deletion. Deleting a private label leaves $T$, and deleting $i\in T$
+leaves $E_i$. But every proper subset works. If a private
+label of $B_i$ is missing, delete $i$ if necessary. If $i$
+is missing, delete a private label of $B_i$ if necessary.
+Thus $\T_1(K)$ is a simplex boundary on $r(b+1)=r(d+3-r)$
+labels. Taking $r=\lfloor(d+3)/2\rfloor$ proves sharpness
+in Theorem~\ref{leray}.
+
+For $r\ge2$ even $K^T$ gives this boundary. When the missing
+label is $i\in T$, a different central label can be deleted
+instead. For $d\ge1$ and $m\ge2$, take $r=u$ from
+\eqref{profile}, which lies between $2$ and $d+1$. This gives a
+boundary on $p_d(m)+1$ labels. For $d=0$ use $r=b=1$ and
+authorize both labels, giving a boundary on two labels. In either
+case, if fewer than $m$ labels have been authorized, add the
+missing number of labels carrying the entire ambient space and
+authorize them. The old induced boundary is unchanged.
+
+When $m\le1$, take $r=d+1$ and $b=1$. On the centres alone the
+input induces the boundary on $d+1$ labels. Authorize only $m$
+new labels carrying the whole space. This proves the remaining case.
+
+A simplex boundary on $N$ labels has Leray number $N-1$ over
+every field, with the case $N=1$ following from the convention
+$L\ge0$. Lemma~\ref{implies} makes the same lower bound
+necessary for collapsibility and hence for presentations.
+This proves sharpness throughout Theorem~\ref{allowed}.
+
+\subsection{A top class for the simultaneous links}
+
+The common link in Theorem~\ref{links} on the private labels
+$X=\bigsqcup_i B_i$ consists exactly of sets omitting at least one
+label from every $B_i$. It is the join of the boundaries on the
+blocks. Here is a direct cochain proof of sharpness.
+
+For $A\subseteq T$ let $\mathcal P_A$ be the family of $S\subseteq X$
+for which $B_i\subseteq S$ holds exactly at the indices $i\in A$.
+The common link is $\mathcal P_{\varnothing}$. If $i\notin A$,
+dropping the condition on $B_i$ gives the order-convex family
+$\mathcal P_A\sqcup\mathcal P_{A\cup\{i\}}$. Every label of $B_i$
+is a free toggle there. The first family is initial and the second
+is final. Hence the exact sequence gives
+\[
+ H^j(C^\bullet(\mathcal P_A))\ \cong\
+ H^{j+1}(C^\bullet(\mathcal P_{A\cup\{i\}})).
+\]
+After $r$ steps the only remaining set is $X$, with a single
+cochain in degree $rb$. Thus the common link has a nonzero class
+in degree $r(b-1)=r(d+1-r)$. No face has more labels than this.
+The same proof covers $b=1$, when the common link consists solely
+of the empty face. This proves sharpness in Theorem~\ref{links}.
+
+\subsection{The common obstruction on six labels}\label{six}
+
+Set $d=r=b=2$. The minimal nonfaces are the pair of centres
+$\{a,b'\}$ and two disjoint triples, each formed by a centre and
+its private pair. In the notation above the pair attached to $a$
+is $B_{b'}$ and the one attached to $b'$ is $B_a$.
+
+This input is $2$-collapsible. For either centre $c$ with private
+labels $u,v$, remove $\{c,u\}$ and all its cofaces. Among the
+remaining labels the only exclusions from the largest such coface
+are $v$ and the other centre, if still present. Next remove $c$,
+whose remaining cofaces exclude $u$ and the other centre. Repeat
+for the second centre and remove the remaining simplex.
+
+Authorize just the two centres. The output is the boundary of the
+simplex on six labels by the preceding argument. Its Leray number
+is five over every field. Directly, any face with at most four
+labels lies in at least two facets. This proves the sharpness
+assertion in Theorem~\ref{pairs}.
+
+\appendix
+\section{A direct tree proof for free vertices}\label{scan}
+
+This second route to the collapse bound in Theorem~\ref{tree}
+tracks exactly how many positive answers can be forced along a
+branch of a decision tree. It uses neither the hypergraph parameter
+nor an ordering of nonfaces.
+
+\subsection{Bags and intervals}
+
+Write $2^X$ for the simplex on a set $X\subseteq V$. A \emph{tree
+of bags} is a tree whose nodes carry sets $X\subseteq V$, with a
+running intersection condition. The bags containing any given
+label induce a connected subtree if there are any such bags. We
+identify nodes with their bags when this causes no confusion.
+
+\begin{lem}\label{bags}
+Every nonvoid $1$-collapsible complex is a union $\bigcup_{X\in\B}2^X$
+over a tree of bags.
+\end{lem}
+
+\begin{proof}
+Induct on a collapse sequence. If its first free face is empty the
+complex is a simplex. Otherwise it is $\{v\}$ with unique maximal
+coface $X$. The rest of the complex, after removing all faces
+containing $v$, contains $X\setminus\{v\}$. By induction it has a
+tree of bags. Choose a bag $P$ containing $X\setminus\{v\}$.
+Attach $X$ to $P$ as a leaf. No old bag contains $v$, and every
+label shared with any old bag belongs to $P$, proving the condition.
+\end{proof}
+
+Assume first that $w:V\to\mathbb Z_{>0}$. For a union of simplices
+\eqref{defT} gives the equivalence
+\begin{equation}\label{witness}
+ S\in\T^w_t(K)
+   \quad\Longleftrightarrow\quad
+   w(S\setminus X)\le t\ \text{ for some bag }X .
+\end{equation}
+Indeed, if $X$ is fixed, the best face it supplies is $S\cap X$.
+
+\paragraph{Ordering the deletions.}
+We use a simple rule for constructing collapses. Partition a
+complex into a list of intervals $[L,U]$ such that no member of
+an earlier interval is contained in a member of a later one.
+If $\abs L\le D$ throughout, the list is a $D$-collapse sequence. At its turn the only remaining cofaces of $L$ are precisely
+$[L,U]$. In particular intermediate pieces of a partition need not
+themselves be complexes.
+
+One way to produce such a list is to ask whether $v\in S$, and put
+the yes branch before the no branch, recursively. For two different
+leaves of the decision tree the first separating question supplies
+a label present in the earlier face and absent from the later one.
+At any stage the positive answers enlarge the mandatory set $L$ and
+the negative answers shrink the allowed set $U$. An interval is
+output when all remaining choices between $L$ and $U$ work. Branches
+with no possible face are discarded.
+
+\subsection{Scanning the remaining tree}
+
+We prove the weighted conclusion with the same bound. There is
+nothing to do for the void family. Given a tree as in
+Lemma~\ref{bags}, remove a leaf $X$, writing $\B'$ for the remaining
+tree. With one bag, remove that bag and take $\B'$ empty. We process
+first the faces $S$ of the tolerance complex for which
+\begin{equation}\label{new}
+ w(S\setminus X)\le t,\qquad w(S\setminus Y)\ge t+1
+                  \quad\text{for every }Y\in\B'.
+\end{equation}
+No such face is contained in a face witnessed by an old bag
+$Y\in\B'$. The latter faces can therefore be left for induction
+on the number of bags.
+
+Group the faces in \eqref{new} by $A=S\setminus X$ in order of
+decreasing $\abs A$, breaking ties arbitrarily. This respects
+the required order since inclusion of faces implies inclusion of
+their outside sets. For a fixed $A$, start with
+\[
+                         L=A,\qquad U=A\cup X .
+\]
+Every choice $L\subseteq S\subseteq U$ already satisfies the first
+condition of \eqref{new}. We will force the other conditions by
+asking membership questions, maintaining the interval of possible
+choices. If there are no old bags we output this interval directly.
+
+\paragraph{Forcing a single failure.}
+For the current bag $Y$, ask about as-yet undecided labels in
+$U\setminus Y$ until $w(L\setminus Y)\ge t+1$. If
+$w(U\setminus Y)\le t$, discard the branch. Thus the surviving
+intervals are exactly the choices making $Y$ fail, and once a
+failure has been forced it cannot be undone by later questions.
+Each positive answer adds at least one to the weight outside $Y$,
+so the number of new mandatory labels on a branch at this step
+is at most
+\begin{equation}\label{cost}
+                       \max\{0,t+1-w(L\setminus Y)\},
+\end{equation}
+using $L$ just before the step.
+
+\paragraph{The first bag.}
+Root $\B'$ at the neighbour $P$ of the removed leaf and scan in
+any order with parents before children. At $P$ the bound
+\eqref{cost} is $t+1-w(A\setminus P)$.
+
+\paragraph{All other bags.}
+Suppose $Y$ has parent $Z$ in this rooted tree. We know
+$w(L\setminus Z)\ge t+1$, so the number of new mandatory labels at
+$Y$ is at most
+\[
+                   w\bigl(L\cap(Y\setminus Z)\bigr).
+\]
+Indeed these are the only labels whose contribution to failure at
+$Z$ can be lost at $Y$. Running intersection gives
+$X\cap Y\subseteq Z$, so all these labels belong to $A$.
+Moreover, any label in $Y\setminus Z$ appears in no earlier bag
+of the scan, since the path from $Y$ to such a bag passes through $Z$.
+The sets $A\cap(Y\setminus Z)$ are therefore pairwise disjoint
+and all contained in $A\setminus P$.
+
+Consequently the final mandatory set on every branch satisfies
+\[
+ \abs L
+ \le \abs A + \bigl(t+1-w(A\setminus P)\bigr)+ w(A\setminus P)
+ \le 2t+1 .
+\]
+At this point the entire remaining interval satisfies \eqref{new}.
+Ordering the yes branches first gives the required interval list
+inside each outside set $A$. The order on the outside sets and
+then the leaf induction complete the collapse. For zero costs
+pass to $K_Z$ as in Lemma~\ref{ignore} and replace each zero cost
+by one. Membership in $K_Z$ ignores those labels, so no optimal
+deletion needs to pay for them. This gives exactly the original
+$\T_t^w(K)$ for every $t$.
+
+\section*{Proof sources}
+\phantomsection\addcontentsline{toc}{section}{Proof sources}
+
+The four earlier notes and their Lean libraries are linked here at
+one fixed revision. Each link in the right column points to the
+corresponding library entry.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.66\linewidth}l@{}}
+\toprule
+Earlier note & Lean library \\
+\midrule
+\paperlink{tolerance-trees}{All tolerances for one-collapsible complexes} & \proofsrc{formal/ToleranceTrees.lean}{\texttt{ToleranceTrees}} \\
+\addlinespace[3pt]
+\paperlink{leray-colours}{One deletion in a Leray complex} & \proofsrc{formal/LerayColours.lean}{\texttt{LerayColours}} \\
+\addlinespace[3pt]
+\paperlink{tolerance-pairs}{Five labels suffice for one deletion in a two-collapsible complex} & \proofsrc{formal/TolerancePairs.lean}{\texttt{TolerancePairs}} \\
+\addlinespace[3pt]
+\paperlink{tolerance-clocks}{Interval clocks and convex tolerance in all dimensions} & \proofsrc{formal/ToleranceClocks.lean}{\texttt{ToleranceClocks}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The supplement gives Lean proofs of the exact prescribed-deletion
+bound for presentations and for Leray complexes, including the
+maximization and the extra labels in the sharp examples. It proves
+Proposition~\ref{real} by eliminating one coordinate in each block,
+and proves both assertions on simultaneous links using augmented
+incidence cochains. The free-vertex construction, the graph bound,
+the zero-cost reduction and the six-label obstructions are also
+included. The graph lower bound in Lean uses the two-simplex
+example and the transfer theorem. The direct tree argument is
+formalized for unit costs. Its weighted conclusion follows in Lean
+via the interval presentation.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KM}
+G.~Kalai and R.~Meshulam,
+\emph{Intersections of Leray complexes and regularity of monomial ideals},
+J. Combin. Theory Ser. A \textbf{113} (2006), 1586--1592,
+\arX{math/0601745}.
+\bibitem{KL}
+M.~Kim and A.~Lew,
+\emph{Leray numbers of tolerance complexes},
+Combinatorica \textbf{43} (2023), 985--1006,
+\arX{2109.03030}.
+
+\bibitem{King}
+A.~D. King, \emph{Hitting all maximum cliques with a stable set
+using lopsided independent transversals}, \arX{0911.1741}.
+\bibitem{MO}
+L.~Montejano and D.~Oliveros,
+\href{https://doi.org/10.1007/s00454-010-9296-6}{\emph{Tolerance in Helly-type theorems}},
+Discrete Comput. Geom. \textbf{45} (2011), 348--357.
+\bibitem{S}
+S.~Selvaraja,
+\emph{Tolerance complexes of chordal graphs and squarefree symbolic powers},
+\arX{2611.14384}.
+\bibitem{W}
+G.~Wegner, \href{https://doi.org/10.1007/BF01229745}{\emph{$d$-collapsing and nerves of families of convex sets}},
+Arch. Math. (Basel) \textbf{26} (1975), 317--321.
+\end{thebibliography}
+\end{document}

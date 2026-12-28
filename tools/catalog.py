@@ -27,6 +27,7 @@ LINK = re.compile(r'\]\(([^)\s]+)\)')
 LOCAL = re.compile(r'https://github\.com/AxelHu/math-research/(?:tree|blob)/main/([^}\s)#]+)')
 ENTRY = re.compile(r'<!-- (\d+) ([a-z]+) -->\s*# (.+?)\n')
 LIB = re.compile(r'\]\(\.\./\.\./formal/(\w+)\.lean\)')
+STANDALONE = re.compile(r'\]\(\.\./\.\./(standalone/[\w-]+/formal/[\w/]+\.lean)\)')
 SCRIPT = re.compile(r'\]\(\.\./\.\./tools/(check_\w+\.py)\)')
 
 
@@ -53,7 +54,7 @@ def proof_dependencies():
     check(ROOT/config.get('srcDir', '.') == FORMAL, 'unexpected source root')
     paths = {module(p): p for p in FORMAL.rglob('*.lean')}
 
-    # Default targets are in bijection with papers. An imported support
+    # Default targets are in bijection with papers built by this Lake project. An imported support
     # library may have several explicitly named roots in a monograph.
     roots = set()
     for lib in libraries:
@@ -93,6 +94,20 @@ def proof_dependencies():
     return targets, paths, cross
 
 
+def paper_proof(folder, info):
+    bundled = LIB.search(info)
+    separate = STANDALONE.search(info)
+    check(bool(bundled) != bool(separate), f'{folder}: expected one kind of Lean entry')
+    if bundled:
+        return bundled[1]
+    entry = Path(separate[1])
+    project = ROOT / entry.parts[0] / entry.parts[1]
+    for path in (ROOT / entry, project / 'lean-toolchain', project / 'lakefile.toml',
+                 project / 'lake-manifest.json', project / 'README.md'):
+        check(path.is_file(), f'{folder}: missing {path}')
+    return entry.as_posix()
+
+
 def catalog():
     rows, scripts = {}, set()
     for folder in sorted(p for p in PAPERS.iterdir() if p.is_dir() and not p.name.startswith('.')):
@@ -100,10 +115,9 @@ def catalog():
         check(ENTRY.match(info), f'{folder}: missing paper number or subject')
         num, topic, title = ENTRY.match(info).groups()
         check('## Verification' in info, f'{folder}: missing verification scope')
-        check(LIB.search(info), f'{folder}: missing library link')
         num = int(num)
         check(num >= 129 and num not in rows and topic in TOPICS, f'{folder}: invalid number or topic')
-        lib = LIB.search(info)[1]
+        lib = paper_proof(folder, info)
         for ext in ('pdf', 'tex'):
             check((folder/f'paper.{ext}').is_file(), f'{folder}: missing {ext}')
         files = SCRIPT.findall(info)
@@ -127,8 +141,9 @@ def paper_index(rows):
                  '| ---: | --- | --- |']
         for n, (tag, folder, title, lib, _) in rows.items():
             if key == tag:
+                entry = lib if lib.startswith('standalone/') else f'formal/{lib}.lean'
                 page.append(f'| {n:02} | [{title}]({folder}/) | [PDF]({folder}/paper.pdf) · '
-                            f'[TeX]({folder}/paper.tex) · [Lean](../formal/{lib}.lean) |')
+                            f'[TeX]({folder}/paper.tex) · [Lean](../{entry}) |')
         page.append('')
     return '\n'.join(page)
 
@@ -151,6 +166,11 @@ def lean_index(rows, paths, cross):
         return f'[{dep}]({dest})'
 
     for n, (_, folder, _, lib, _) in rows.items():
+        if lib.startswith('standalone/'):
+            project = Path(lib).parts[1]
+            page.append(f'| [{n:02}](../papers/{folder}/) | [{Path(lib).stem}](../{lib}) | '
+                        f'[Separate project](../standalone/{project}/) | See project | — |')
+            continue
         deps = ', '.join(map(dependency_link, sorted(cross[lib]))) or '—'
         size = sum(library(m) == lib for m in paths)
         source_cell = f'[{size-1} modules]({lib}/)' if size > 1 else f'[single file]({lib}.lean)'
@@ -165,6 +185,7 @@ def lean_index(rows, paths, cross):
 def validate_links():
     checks = 0
     paths = [ROOT/'README.md', FORMAL/'README.md', ROOT/'tools/README.md',
+             *(ROOT/'collections').rglob('*.md'), *(ROOT/'standalone').rglob('README.md'),
              *PAPERS.rglob('*.md'), *PAPERS.rglob('paper.tex')]
     for path in paths:
         s = path.read_text()
@@ -189,7 +210,8 @@ def main():
     parser.add_argument('--write', action='store_true', help='regenerate both indexes first')
     rows = catalog()
     libs, paths, cross = proof_dependencies()
-    check(len(libs) == len(rows) and libs == {row[3] for row in rows.values()},
+    bundled = [row[3] for row in rows.values() if not row[3].startswith('standalone/')]
+    check(len(libs) == len(bundled) and libs == set(bundled),
           'paper/library mismatch')
     write = parser.parse_args().write
     for target, expected in ((PAPERS/'README.md', paper_index(rows)),
@@ -197,7 +219,7 @@ def main():
         if write:
             target.write_text(expected)
         check(target.read_text() == expected, f'out of date: {target} (use --write)')
-    print(f'{len(rows)} papers, {len(paths)} Lean files, {sum(map(len, cross.values()))} '
+    print(f'{len(rows)} papers, {len(paths)} root-project Lean files, {sum(map(len, cross.values()))} '
           f'direct library imports, {validate_links()} local references OK')
 
 

@@ -1,0 +1,1612 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=157mm,top=26mm,bottom=26mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Finite models and ranks for multilinear biases and polynomial laws},pdfauthor={},pdfsubject={Cantor-Bendixson derivatives, translation stabilizers and collision probabilities}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.15em}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{main}{%
+\fancyhf{}\fancyhead[L]{\small\sffamily\color{ink}Multilinear biases and polynomial laws}%
+\fancyhead[R]{\small\sffamily\color{ink}\thepage}}
+\pagestyle{main}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Laws}{\mathcal L}
+\newcommand{\Spec}{\mathcal B}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\CB}{\operatorname{CB}}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Law}{\mathcal P}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ol}{\Omega}
+\newcommand{\cyc}{C_N}
+\newcommand{\om}{\omega}
+\newcommand{\base}{https://github.com/AxelHu/entropy-and-tensors}
+\newcommand{\pinned}{718c7450b1c71325da75f55ed386fa8d35541c4d}
+\newcommand{\repo}[2]{\href{\base/tree/\pinned/#1}{#2}}
+\newcommand{\proofsrc}[2]{\href{\base/blob/\pinned/#1}{#2}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\paperhead}[1]{%
+  \thispagestyle{plain}
+  \begingroup\centering
+  \vspace*{2mm}{\LARGE\bfseries\color{ink}#1\par}
+  \endgroup\vskip 4mm}
+
+\newcommand{\Bal}{\mathcal S}
+\newcommand{\paperlink}[2]{\proofsrc{papers/#1/paper.pdf}{\emph{#2}}}
+\begin{document}
+\paperhead{Finite models and ranks for multilinear biases\\[2pt] and polynomial laws}
+
+\begin{abstract}
+Which limits of distributions on finite abelian groups still have finite
+models? For $k$-linear maps we describe all limits by independent
+variables indexed by the nonempty subsets of the $k$ positions.
+Translations preserving a law determine exactly how many blocks of
+$\omega^{k-2}$ Cantor--Bendixson derivatives it survives. This gives
+rationality, sharp rank and reverse well-ordering for multilinear
+biases, answering Eberhard's Problem~4.3. Fixing a positive bias also
+bounds every input group after removal of its radical.
+
+At fixed target every limit of polynomial laws of bounded additive
+degree is an actual polynomial law of the same degree bound. Passing
+from multilinear laws to this larger space preserves every whole
+derivative block on the original subspace. We compute the resulting
+ranks for the probability that two independent sums agree, including
+when the target varies. In the latter setting the spectrum of zero
+probabilities is closed, whereas the spectrum of collision probabilities
+omits zero. For multilinear maps we also bound the number of
+samples giving a prescribed probability strictly between zero and one.
+\end{abstract}
+
+\tableofcontents
+
+\clearpage
+\section{Three spectra and their last points}\label{intro}
+
+The dot product of two uniform vectors in $\F_p^n$ converges in law
+to a uniform scalar as $n$ grows. Its nontrivial Fourier coefficients
+are $p^{-n}$, so no bilinear map on finite groups has this limiting
+law. A single linear coordinate realizes it exactly. This example
+raises two questions. How much must we enlarge the class of maps to
+capture every limit? What happens to the accumulation structure when
+we do so?
+
+\subsection{Biases}
+
+Throughout the paper the groups are finite abelian unless indicated
+otherwise. Inputs are uniform and separate samples are independent. Write $\T=\R/\Z$, $e(t)=\exp(2\pi i t)$,
+and let
+\[
+ \Spec_k=\left\{\E e(T(x_1,\ldots,x_k)):
+     T:X_1\times\cdots\times X_k\to\T\ \text{multilinear}\right\}.
+\]
+Here and throughout, multilinear means additive in each argument.
+Averaging in the last argument shows that the bias $\bias(T)$ is the
+probability that $T(x_1,\ldots,x_{k-1},-)$ vanishes. In
+particular $\Spec_k\subset\mathbb Q\cap[0,1]$. For $k\ge2$
+the probability is positive, since $x_1=0$ suffices.
+
+For a compact metric space $C$, let $C^{(0)}=C$, let $C^{(\xi+1)}$
+be the set of accumulation points of $C^{(\xi)}$, and take
+intersections at limit ordinals. We use $\CB(C)=\xi$ when
+$C^{(\xi)}$ is finite and nonempty and $C^{(\xi+1)}$ is empty.
+For a nonclosed subset of a compact metric space we take the
+rank of its closure.
+
+\begin{thm}\label{t:scalar}
+For $k\ge2$ put $\alpha_k=\omega^{k-2}$. Then
+\begin{enumerate}
+\item $\overline{\Spec_k}\subset\mathbb Q$.
+\item $(\overline{\Spec_k})^{(\alpha_k)}=\{0\}$.
+\item $\Spec_k$ is well ordered by $>$, with order type
+      $\omega^{\alpha_k}$.
+\end{enumerate}
+\end{thm}
+
+For example $\CB(\Spec_4)=\omega^2$. For $k=1$ the spectrum
+is $\{0,1\}$. Eberhard \cite[Theorem 4.2 and Problem 4.3]{E}
+obtained algebraicity and the upper bound $\omega^{k-2}$.
+His argument works also for multiaffine phases with zero
+constant term. For bilinear maps and commuting probabilities
+see \cite{C}. In Section~\ref{prim} we prove the qualitative
+partition-rank inverse theorem needed in the argument. Only prime
+fields enter its application.
+
+\subsection{Finite targets}
+
+Write $\Laws_k(A)$ for the closure of the laws of $k$-linear maps
+into a fixed group $A$, with the input groups free to vary. We
+write $\Law_d(A)$ for the laws of maps $P:X\to A$ whose $(d+1)$-fold
+differences vanish, allowing arbitrary $X$ and taking
+$\Delta_hP(x)=P(x+h)-P(x)$. This is additive degree at most $d$.
+Here we take the set itself, before any closure. Let $\Omega(n)$
+count prime factors with multiplicity, with $\Omega(1)=0$, and put
+\[
+ \Stab(\mu)=\{h\in A: \mu(x+h)=\mu(x)\ \text{for all }x\in A\},
+ \qquad b(\mu)=\Omega(|\Stab(\mu)|).
+\]
+
+\begin{thm}[Comparison at every whole block]\label{t:compare}
+The space $\Law_d(A)$ is compact for every $d\ge0$.
+For $k\ge2$, $\Laws_k(A)\subseteq\Law_k(A)$ and, for every integer
+$j\ge0$,
+\begin{align}
+ \Laws_k(A)\cap\Law_k(A)^{(\alpha_k\cdot j)}
+   &=\Laws_k(A)^{(\alpha_k\cdot j)} \label{compare}\\
+   &=\{\mu\in\Laws_k(A):b(\mu)\ge j\}. \label{eq:stab}
+\end{align}
+Both spaces have last derivative $\{U_A\}$, the uniform law,
+at $\gamma_k(A)=\alpha_k\cdot\Omega(|A|)$.
+\end{thm}
+
+For example, a limit of four-linear laws into $\Z/p^2\Z$ survives
+$\omega^2$ derivatives exactly when it is invariant under translation
+by $p$. This holds in either ambient space. Among all polynomial laws
+$b(\mu)\ge j$ remains necessary. We do not use its sufficiency for
+arbitrary polynomial laws.
+
+\subsection{Sums, collisions and systems}
+
+Let $a,b$ be nonnegative integers with $a+b>0$. For a map $P:X\to A$
+write
+\begin{equation}\label{balanced}
+ s_{a,b}(P)=\Pr\Big[\sum_{i=1}^a P(x_i)=\sum_{j=1}^b P(y_j)\Big].
+\end{equation}
+All samples are independent and the empty sum is zero. The \emph{same}
+map is used at each occurrence. Denote the set of values for degree
+at most $d$ by $\Bal_{d;a,b}(A)$, and its union over all finite abelian
+$A$ by $\Bal_{d;a,b}$. The special case $\Zer_d=\Bal_{d;1,0}$ includes
+the probability that any finite system of degree-$\le d$ equations in
+a common input holds, by taking the product of the targets.
+
+\begin{thm}[Two independent sums]\label{t:tests}
+Each $\Bal_{d;a,b}(A)$ is compact. For $d\ge2$,
+\[
+ \Bal_{d;a,b}(A)^{(\gamma_d(A))}=\{1/|A|\}.
+\]
+For $d\ge1$,
+\[
+ \overline{\Bal_{d;a,b}}^{\,(\omega^{d-1})}=\{0\}.
+\]
+Every point of this closure is rational. The set $\Zer_d$ is compact,
+but for $d\ge1$ and $a=b\ge1$ the last point of the closure is missing
+from $\Bal_{d;a,b}$.
+\end{thm}
+
+Two distinctions are important. The event in \eqref{balanced} is
+a single polynomial equation on a larger group. A finite model for
+its probability need not preserve the repeated copies of $P$.
+Also, the reverse well-order in Theorem~\ref{t:scalar} depends on
+multilinearity. Over $\F_p$ the probabilities of $x\cdot y=1$ for
+$x,y\in\F_p^n$ increase strictly to $1/p$, since they are
+$(1-p^{-n})/p$.
+
+Sections~\ref{partitions}--\ref{rigidity} develop the multilinear
+theory, including the rigidity of exact positive values.
+Sections~\ref{inverse-sec}--\ref{systems} prove finite realization for
+polynomial maps. Sections~\ref{rank-sec} and~\ref{tests} compare the
+two spaces and compute the ranks in Theorem~\ref{t:tests}.
+
+\section{Partition forms and the effect of replacement}\label{partitions}
+
+Fix $k\ge2$ and $A$. Call a law of a $k$-linear map \emph{actual}
+to distinguish it from an arbitrary point of $\Laws_k(A)$. For a law
+$\mu$ put
+\[
+ \widehat\mu(\chi)=\sum_{x\in A}\mu(x)e(\chi(x)),
+ \qquad \chi\in\widehat A=\operatorname{Hom}(A,\T).
+\]
+All these coefficients are nonnegative on $\Laws_k(A)$, by averaging
+one input and then passing to limits.
+
+To describe the limits, assign to each nonempty $S\subseteq[k]$
+a finite abelian group $H_S$. Any of these groups may be trivial.
+A \emph{partition form} is a map
+\begin{equation}\label{eq:partition}
+ P((y_S)_S)=\sum_{\pi}P_\pi((y_S)_{S\in\pi})
+   :\prod_{\emptyset\ne S\subseteq[k]}H_S\longrightarrow A,
+\end{equation}
+where $\pi$ runs over set partitions of $[k]$ and each $P_\pi$
+is multilinear. Its \emph{independent law} is the law when
+all $y_S$ are independent and uniform. For example, when $k=3$
+one can have a trilinear term in $y_1,y_2,y_3$, three bilinear
+terms such as $P_{12|3}(y_{12},y_3)$, and a linear term in
+$y_{123}$. The pair variable $y_{12}$ need not be a function
+of $y_1,y_2$.
+
+There is an equivalent formulation not requiring explicit partitions.
+For each $i$, keep all variables $y_S$ with $i\notin S$ fixed.
+Then $P$ must be additive in the \emph{joint} block
+$(y_S:i\in S)$. Each summand of \eqref{eq:partition} has this
+property. Conversely, the property makes $P$ affine in each
+individual slot. Expand it by successively writing the dependence
+on a slot as its value at zero plus the difference from that value.
+The term indexed by a collection of slots $D$ is multilinear in
+those slots, with the remaining slots set to zero. It vanishes if
+some $i$ is in no member of $D$, by additivity at the zero block.
+It also vanishes if $i$ is in two members, since a mixed difference in
+two coordinates of an additive block is zero. The remaining
+collections $D$ are exactly the partitions.
+
+\begin{thm}[Finite description and local minima]\label{t:law}
+The space $\Laws_k(A)$ consists exactly of the independent laws
+of partition forms. Groups $H_S$ killed by the exponent of $A$
+suffice. In particular all point probabilities are rational.
+For each $\mu\in\Laws_k(A)$ there is a neighborhood on which every
+$\nu\in\Laws_k(A)$ satisfies
+$\widehat\nu(\chi)\ge\widehat\mu(\chi)$ for every $\chi$.
+\end{thm}
+
+\subsection{One-sided replacement}
+
+Choose multilinear maps $F_S: \prod_{i\in S}X_i\to H_S$.
+We call them \emph{atoms}. Substituting $y_S=F_S(x_S)$
+in \eqref{eq:partition} gives a genuine $k$-linear map, since
+every argument occurs just once in each partition. Write
+$\mu_P$ for the independent law.
+
+\begin{lem}[One-sided replacement]\label{l:replace}
+If $\nu$ is the law after substitution, then
+$\widehat\nu(\chi)\ge\widehat\mu_P(\chi)$ for every $\chi$.
+\end{lem}
+\begin{proof}
+Replace the atoms one at a time by independent uniform
+variables. Suppose $F_S(x_S)$ is next. Choose $i\in S$.
+Hold fixed everything except $x_i$, the already independent
+variables $y_D$ with $i\in D$, and the fresh $y_S$.
+After applying $\chi$, all terms involving the slot $S$
+sum to a fixed character of that slot because the other blocks in
+such terms are disjoint from $S$.
+
+If this character is trivial, replacement changes nothing.
+Otherwise the fresh variable gives average zero. Before
+replacement the conditional average was nonnegative, since the phase
+was a homomorphism in the joint variable formed by $x_i$
+and all the free $y_D$ with $i\in D$. In fact each partition
+has exactly one block containing $i$. Thus the old conditional
+average was either zero or one.
+\end{proof}
+
+\begin{lem}[Realizing the independent law]\label{l:approx}
+Every $\mu_P$ belongs to $\Laws_k(A)$. If all the $H_S$
+are killed by $N$, one may take the $X_i$ free of finite
+rank over $R=\Z/N$.
+\end{lem}
+\begin{proof}
+Use disjoint input coordinates for different $S$.
+For a singleton take a surjective homomorphism onto $H_S$.
+For $|S|>1$ take independent copies of the multilinear map
+\[
+ (h,a_2,\ldots,a_{|S|})\longmapsto
+     (a_2\cdots a_{|S|})h
+     \quad\text{on }H_S\times R^{|S|-1},
+\]
+where $N$ is a common exponent. The law has full support,
+so every nontrivial Fourier coefficient has modulus strictly
+less than one. Adding $n$ copies raises these coefficients to
+the $n$-th power. Thus the sums converge jointly in law to
+the required independent variables. Precompose each $H_S$
+input with a surjection from a free $R$-module if needed.
+\end{proof}
+
+\begin{lem}[A maximal support]\label{l:joint}
+Let $H=\prod_S H_S$. If every nontrivial character of every
+atom has bias at most $\delta$, the joint law of the atoms
+differs from uniform on $H$ by at most $(|H|-1)\delta$ in
+$\ell^1$ distance. The same bound holds after applying $P$.
+\end{lem}
+\begin{proof}
+A nonzero character of $H$ gives a phase
+$\sum_S \chi_S(F_S(x_S))$. Take an inclusion-maximal $S$
+with $\chi_S\ne0$. For $i\in S$ delete the terms not containing
+$i$. This can only increase the modulus of the average.
+Averaging the other terms in $x_i$ gives an indicator, so the
+triangle inequality applies. Do this successively for all
+$i\in S$. Only the chosen character remains. Thus every
+nontrivial joint Fourier coefficient has modulus at most
+$\delta$. Fourier inversion gives the assertion, and
+pushforward does not increase $\ell^1$ distance.
+\end{proof}
+
+\subsection{When replacement costs nothing}
+
+Write $P(F)$ for the substitution and
+$c=\widehat\mu_P(\chi)$ for the independent average.
+
+\begin{lem}\label{l:equality}
+One has $\bias(\chi P(F))\ge c$. Equality implies that
+$\chi P$ is independent of every slot $S$ with $|S|\ge2$,
+as a function on the entire product of slot groups.
+If each singleton atom is surjective, the converse holds.
+\end{lem}
+\begin{proof}
+Use Lemma~\ref{l:replace}, referring to each replacement as a
+release. At equality no conditional average can drop, for any release
+order or any fixed assignment. Indeed each such assignment has
+positive probability.
+
+Now let $|S|\ge2$. First release \emph{all slots not containing
+the set $S$}, then release $S$. For the latter step, fix arbitrary
+values of the disjoint slots, set all original inputs other than
+$x_i$ to zero, and set every other fixed released variable to zero.
+Before the step all unreleased slots vanish because their supports contain
+$S$ and hence an index of $S$ other than $i$. Any surviving partition
+term would have to cover all of $S$ using just the disjoint slots
+and the varying released slots containing $i$. At most one of the
+latter occurs, and it misses some index of $S$. Thus every term
+vanishes and the conditional average is one. Equality forces the
+coefficient of $y_S$ to be trivial. The disjoint slots were arbitrary,
+so $\chi P$ ignores $S$ everywhere. This works for every nonsingleton.
+Conversely, surjective singleton atoms are jointly uniform, proving
+equality whenever all other slots are ignored.
+\end{proof}
+
+\section{Primitive coordinates and partition rank}\label{prim}
+
+Fix a finite field $\F$ and a nontrivial additive character
+$\chi:\F\to\mathbb C^\times$. All input spaces are finite-dimensional
+over $\F$, with independent uniform inputs. For a multilinear form
+$T:X_1\times\cdots\times X_k\to\F$ write
+\[
+ \bias(T)=\E_x\chi(T(x))
+  =\Pr_{x_2,\ldots,x_k}[T(-,x_2,\ldots,x_k)=0].
+\]
+The last equality holds since a nonzero linear functional is onto.
+For $k\ge2$ the partition rank $\pr(T)$ is the least number of
+summands needed to write $T$ as a sum of products of multilinear
+forms on two nonempty complementary sets of positions. The split
+may vary from summand to summand.
+
+\begin{thm}[Qualitative inverse theorem]\label{t:inverse}
+For fixed $\F$, $k\ge2$ and $\epsilon>0$, all $T$ with
+$\bias(T)\ge\epsilon$ have bounded partition rank, independently
+of the dimensions.
+\end{thm}
+
+Janzer \cite[Theorem~1.10]{J} and Mili\'cevi\'c \cite[Theorem~3]{M}
+proved polynomial bounds in analytic rank, and Chen and Ye \cite[Theorem~1.1]{CY}
+report a linear bound uniform over finite fields. The following
+qualitative argument proceeds by
+a single induction on the number of positions, using finite Fourier
+analysis and elementary linear algebra in spaces of sequences.
+
+\subsection{Coordinates for sequences}
+
+Fix a nonprincipal ultrafilter $\U$ on the positive integers. Say
+that a property holds \emph{eventually} if the set of indices where
+it holds belongs to $\U$. Limits below are along $\U$.
+Only finite intersections of large sets are used at any one step.
+In particular, no measure on an infinite product is needed.
+
+Let $X_{i,n}$ be any sequence of input spaces at each position $i$
+of a fixed finite set. For a nonempty subset $S$ let $\V_S$ be the
+space of sequences of multilinear forms on the positions in $S$,
+modulo eventual equality. Put $\V_\emptyset=\F$. Multiplication is
+used only on disjoint supports. Let
+\[
+ D_S=\sum_{S=A\sqcup B,\ A,B\ne\emptyset}\V_A\V_B
+\]
+denote the linear span of such products. For each $S$ choose a
+basis of $\V_S/D_S$ and fix representatives $b_j$ in $\V_S$.
+Call these representatives \emph{primitive coordinates}, with
+$\supp j=S$.
+
+Every $f\in\V_S$ is a finite polynomial $P(b)$ in these coordinates.
+Indeed, subtract the linear combination representing its class
+and recurse on both factors of each product. Each monomial has
+supports partitioning $S$. In particular it is squarefree.
+The formal expression uses only finitely many $b_j$ even if
+the basis is uncountable. A finite list of identities in the
+spaces $\V_S$ holds simultaneously as an identity of functions
+for all $n$ in one large set.
+
+\begin{lem}\label{l:primitivejoint}
+Suppose for every nonempty $S\subseteq I$ we know
+\begin{equation}\label{eq:decay}
+ f\in\V_S\setminus D_S \quad\Longrightarrow\quad
+       \bias(f_n)\longrightarrow 0.
+\end{equation}
+Then every finite list of distinct primitive coordinates with
+supports in $I$ tends jointly in law to independent uniforms on $\F$.
+\end{lem}
+\begin{proof}
+Test a nontrivial Fourier coefficient. Its phase is
+$\chi(\sum_j c_j b_{j,n})$ for scalars $c_j$ not all zero.
+Pick an inclusion-maximal support $S$ among the active terms.
+For $i\in S$, delete terms not containing $i$. This can only
+increase the modulus of the average. Condition on all inputs but
+$i$, use that the remaining average in $i$ is zero or one,
+and apply the triangle inequality. Repeat for every $i\in S$.
+Only terms on $S$ remain. Their combination is nonzero modulo
+$D_S$ by the basis property, so \eqref{eq:decay} applies. Now use
+finite Fourier inversion.
+\end{proof}
+
+\subsection{An ideal detected by density}
+
+Let $I$ be nonempty, with $d=|I|$. If $J$ is a finite set of
+primitive coordinates supported in $I$, write
+\[
+ \mathcal I_I(J)=\sum_{j\in J} b_j\V_{I\setminus\supp j}.
+\]
+This is the component on $I$ of the ideal generated by $J$.
+Let $K_n\subseteq\prod_{i\in I}X_{i,n}$ be any sets, and put
+\[
+ \mathcal Z(K)=\{f\in\V_I : f_n|_{K_n}=0\ \text{eventually}\}.
+\]
+The large set in this definition can depend on $f$.
+
+\begin{lem}\label{l:ideal}
+Assume \eqref{eq:decay} on all nonempty subsets of $I$.
+If the densities of $K_n$ have positive limit, then
+$\mathcal Z(K)\subseteq\mathcal I_I(J)$ for some finite $J$.
+\end{lem}
+\begin{proof}
+If this fails, start with $J=\emptyset$. Choose
+$f=P(b)\in\mathcal Z(K)\setminus\mathcal I_I(J)$. Setting all
+coordinates in $J$ to zero cannot give the zero polynomial since
+each discarded monomial lies in $\mathcal I_I(J)$ after evaluation.
+Since the polynomial is squarefree in its variables, it cannot
+vanish at every point unless it is zero. Thus there is a vector
+$v$ zero on $J$ with $P(v)\ne0$.
+
+For $R\subseteq I$ let $v_R$ keep only coordinates with support
+contained in $R$, setting the rest to zero. For every $y$,
+\begin{equation}\label{eq:diff}
+ \sum_{R\subseteq I}(-1)^{d-|R|}P(y+v_R)=P(v).
+\end{equation}
+Indeed, in each expanded monomial the chosen $v$-factors must
+cover all of $I$ to survive inclusion--exclusion, so every
+factor must be chosen. At least one of these $2^d$ translates
+gives a nonzero value, and none changes a coordinate of $J$.
+
+Enlarge $J$ by all coordinates used in $P$ and repeat. Under
+independent uniform sampling, the probability of satisfying the
+first $m$ equations is at most $(1-2^{-d})^m$: conditional on
+the old coordinates, the translates in \eqref{eq:diff} preserve
+the uniform law on the new ones. For each fixed $m$ this probability
+is the limiting density of their common zero set by
+Lemma~\ref{l:primitivejoint}. That set contains $K_n$ eventually.
+Letting $m$ grow contradicts the positive limit.
+\end{proof}
+
+\subsection{Closing the induction}
+
+We prove \eqref{eq:decay} on all supports. For a singleton,
+$D_S=0$ and a nonzero class is represented eventually by nonzero
+linear forms, of bias zero. Suppose it holds through size $d\ge1$.
+Take $T$ on $I\sqcup\{*\}$ with $|I|=d$. If its bias does not
+tend to zero, then
+\[
+ K_n=\{x:T_n(-,x)=0\}
+\]
+has positive limiting density. Every sequence $h_n\in X_{*,n}$
+gives a row $T_n(h_n,-)$ in $\mathcal Z(K)$. Apply
+Lemma~\ref{l:ideal}. For its fixed finite $J$, eventually
+\emph{every} row belongs to
+\[
+ \sum_{j\in J}b_{j,n}\{\text{forms on }I\setminus\supp j\}.
+\]
+Otherwise, on a large set choose a bad row at each index, giving
+a sequence contradicting that lemma.
+
+For such $n$ express the rows of a basis of $X_{*,n}$ and extend
+the coefficients linearly to obtain
+\[
+ T_n(h,x)=\sum_{j\in J} b_{j,n}(x_{\supp j})\,
+       g_{j,n}(h,x_{I\setminus\supp j}).
+\]
+Here each $g_{j,n}$ is multilinear. Thus $T\in D_{I\sqcup\{*\}}$,
+proving \eqref{eq:decay} by induction. If
+Theorem~\ref{t:inverse} failed, take $T_n$ of bias at least
+$\epsilon$ and partition rank greater than $n$. Membership in
+$D_{[k]}$ would give an eventual fixed bound, a contradiction.
+
+\section{Finite refinement and ordinal descent}\label{descent}
+
+Fix $N$ killing $A$ and use $R=\Z/N$. All the groups in a
+partition form in this section are killed by $N$. A
+\emph{realization} of $P$ is an atom substitution with inputs
+free of finite rank over $R$ and all singleton atoms surjective.
+Let $C(P)$ be the closure of its laws. By
+Lemma~\ref{l:approx}, $\mu_P\in C(P)$.
+Both restrictions are useful. Freeness permits lifts from
+prime fields. Surjectivity makes a nonuniform character
+impossible at degree one.
+
+For the partition form with $H_{[k]}=A$, the identity as its
+only nonzero coefficient and all other groups trivial, we have
+$C(P)=\Laws_k(A)$. Indeed a $k$-linear map to $A$ factors
+through $X_i/NX_i$ in each variable. Surjections onto these
+quotients from free $R$-modules preserve the input distributions.
+Define the ordinal, with terms in descending order,
+\[
+ \wt(P)=\sum_{s=k,k-1,\ldots,2}
+        \omega^{s-2}\cdot\sum_{|S|=s}\Omega(|H_S|).
+\]
+For the identity form its value is $\alpha_k\cdot\Omega(|A|)$.
+
+\begin{lem}[Prime step]\label{l:prime}
+Fix $P$, a support $S$ with $|S|\ge2$, a nonzero character
+$\eta$ of $H_S$, and $\delta>0$. All realizations satisfying
+$\bias(\eta F_S)\ge\delta$ are realizations of a finite list
+of forms $P'$ of strictly smaller weight. The new form with its corresponding substitution agrees pointwise
+on the original inputs. Each step replaces
+$H_S$ by a subgroup of prime index containing $\ker\eta$.
+All other changes of groups occur on proper subsets of $S$.
+\end{lem}
+\begin{proof}
+Take a prime $p$ dividing the order $m$ of $\eta$, and put
+$\lambda=(m/p)\eta$. We have
+$\bias(\lambda F_S)\ge\bias(\eta F_S)$: in one argument,
+every zero character remains zero after multiplication.
+Identify the image of $\lambda$ with $\F_p$ via $1/p\mapsto1$.
+The form $\lambda F_S$ factors through reduction modulo $p$
+in each input. By the partition-rank inverse theorem over
+$\F_p$ (Theorem~\ref{t:inverse}),
+\[
+ \lambda F_S=\sum_{\ell=1}^{r} a_\ell(x_{U_\ell})
+                                  b_\ell(x_{V_\ell}),
+ \qquad S=U_\ell\sqcup V_\ell ,
+\]
+where both parts are nonempty, the factors are multilinear
+over $\F_p$, and $r$ is bounded in terms of $|S|,p,\delta$
+only. The dimensions of the inputs do not enter the bound.
+
+Choose $h\in H_S$ with $\lambda(h)=1$ in $\F_p$.
+Since $p\mid N$ and the inputs are free, lift each factor to
+an $R$-valued multilinear map by lifting its coefficients in
+the coordinate bases. Then
+\begin{equation}\label{eq:residual}
+ F'_S=F_S-\sum_{\ell=1}^r
+       (\widetilde a_\ell\widetilde b_\ell)h
+   \quad\text{takes values in }\ker\lambda.
+\end{equation}
+This is a strict decrease even when $\ker\lambda$ has no
+complement in $H_S$.
+
+Keep $F'_S$ and append the lifted factors to the atoms on
+the indicated proper supports by direct products. In the
+outer form substitute \eqref{eq:residual} solved for $F_S$.
+The term $(a,b)\mapsto(ab)h$ is biadditive on $R\times R$,
+so the expansion refines a block into two blocks and is again
+a partition form. Terms on the same partition can be added.
+Restrict any enlarged singleton group to the image of its
+singleton map. There are only finitely many possible children. Only the number
+of factors, their supports, $h$, and the singleton image
+subgroups need to be specified. The lifted coefficients
+belong to the varying atoms, not to the outer form. The
+coefficient of $\omega^{|S|-2}$ drops by one, while only
+lower coefficients can increase.
+\end{proof}
+
+\begin{prop}\label{p:descent}
+Every point of $C(P)$ is an independent law of a partition
+form with groups killed by $N$. At every point of $C(P)$,
+all Fourier coefficients have a simultaneous local minimum
+relative to $C(P)$. Moreover,
+\[
+ C(P)^{(\wt(P))}\subseteq\{\mu_P\}.
+\]
+\end{prop}
+\begin{proof}
+We use transfinite induction on $\wt(P)$. At weight zero
+the singleton atoms are independent and uniform, and the
+other groups are trivial. In general $\mu_P$ is a simultaneous
+global minimum by Lemma~\ref{l:replace} and continuity.
+
+Consider $\nu\ne\mu_P$ in $C(P)$. A neighborhood of $\nu$
+lies a positive distance from $\mu_P$. For realizations there,
+Lemma~\ref{l:joint} forces a character of some atom to have
+bias bounded away from zero. Its support cannot be a singleton.
+There are only finitely many such character choices.
+Lemma~\ref{l:prime} therefore covers all these laws by a finite
+list of lower-weight families. After taking closures the union
+of their $C(P')$ still contains a relative neighborhood of
+$\nu$. Discard the closed sets not containing $\nu$ by
+shrinking that neighborhood. The induction hypothesis now
+gives the representation and the simultaneous minimum at $\nu$.
+
+Derivatives are local and commute with finite unions of closed
+sets, including at limit ordinals by nestedness. Since
+$\wt(P')+1\le\wt(P)$, this neighborhood contributes no point
+at derivative $\wt(P)$. This proves the assertion.
+\end{proof}
+
+Taking the identity form and using Lemma~\ref{l:approx} proves
+Theorem~\ref{t:law}. Countability follows by listing the finite
+forms up to relabeling.
+It is important here that a refinement away from $\mu_P$
+uses a \emph{finite} list. No uniform bound on the total number
+of refinements over all neighborhoods is required.
+
+\section{Lower bounds and translation stabilizers}\label{blocks}
+
+We record the topological rules in use. Derivatives are monotone in
+the underlying compact set, commute with finite unions and satisfy
+$(C^{(\xi)})^{(\zeta)}=C^{(\xi+\zeta)}$. Local inclusion on an open
+set persists there under derivatives. If $T$ is continuous on a
+compact metric space then
+\begin{equation}\label{image}
+ (T(C))^{(\xi)}\subseteq T(C^{(\xi)}),
+\end{equation}
+with equality for an injection. For the successor step lift a sequence
+of distinct image points and take a convergent subsequence. At limits
+use nested compact fibres. The other assertions follow directly by
+induction, using finiteness of the union at limit stages.
+
+\subsection{A prime-field source of accumulation}
+
+For the prime-field lower bound let $D_{k,p}$ be the closure
+of the biases of $k$-linear forms over $\F_p$, evaluated by
+$a\mapsto e(a/p)$. By direct sums this is a compact
+multiplicatively closed set. For $k=2$ it contains
+$p^{-n}$ for every $n\ge1$, by the dot product in dimension $n$.
+For $k>2$ we need only that $0$ is approached by positive
+points, which follows by taking powers of the bias of the
+product of $k$ scalars.
+
+\begin{lem}\label{l:prime-lower}
+For every $k\ge2$, $0\in D_{k,p}^{(\alpha_k)}$.
+\end{lem}
+\begin{proof}
+For $k=2$ use the dot products. Adjoining an independent
+scalar argument $\lambda$ and sending $T$ to $\lambda T$ maps
+the old bias $r$ to
+\[
+ f(r)=p^{-1}+(1-p^{-1})r .
+\]
+This embeds $D_{k,p}$ into $D_{k+1,p}$. In particular
+$p^{-1}\in D_{k+1,p}^{(\alpha_k)}$.
+
+In a compact multiplicatively closed subset $D$ of $[0,1]$,
+if $a,b>0$ belong to $D^{(\xi)}$ and $D^{(\eta)}$ respectively,
+then $ab\in D^{(\xi+\eta)}$. For $\eta=0$ use the embedding
+$x\mapsto bx$, and then induct on $\eta$, using positive
+points approaching $b$ at successor steps. Consequently
+$p^{-n}\in D_{k+1,p}^{(\alpha_k\cdot n)}$ for every $n\ge1$.
+Taking the limit gives the assertion at $\alpha_k\cdot\omega
+=\alpha_{k+1}$.
+\end{proof}
+
+Every actual law in $\Laws_k(\F_p)$ is invariant under nonzero
+scalar multiplication, by rescaling the first input. It is
+therefore determined by one nontrivial Fourier coefficient.
+Conversely every input to a map into $\F_p$ factors through
+its reduction modulo $p$. Hence $\Laws_k(\F_p)$ is homeomorphic
+to $D_{k,p}$, with the uniform law corresponding to zero.
+
+\subsection{Lifting across a subgroup}
+
+Put $\alpha=\alpha_k$. For a subgroup $K\le A$ write
+$\iota_K$ for uniform lifting of a law on $A/K$ to $A$:
+\[
+ (\iota_K\rho)(a)=|K|^{-1}\rho(a+K).
+\]
+This is a homeomorphism onto the laws invariant under $K$.
+
+\begin{lem}\label{l:subgroup}
+For a subgroup $K\le A$ of prime order $p$,
+\[
+ \iota_K\Laws_k(A/K)\subseteq\Laws_k(A)^{(\alpha)} .
+\]
+\end{lem}
+\begin{proof}
+Take an actual law $\rho$ on $A/K$. Realize it on free
+modules over $\Z/N$ with $N$ the exponent of $A$. Lift
+the coefficients of the multilinear map in coordinate bases
+to $A$. This gives an actual law $\sigma$ on $A$ projecting
+to $\rho$. No splitting of $A\to A/K$ is needed.
+
+Convolution by $\sigma$ embeds $\Laws_k(K)$ into $\Laws_k(A)$.
+Indeed one can add maps on independent input coordinates,
+then take limits. The convolution is injective because every
+Fourier coefficient of the \emph{actual} law $\sigma$ is
+strictly positive for $k\ge2$. Its image of the uniform law
+on $K$ is $\iota_K\rho$. Now use Lemma~\ref{l:prime-lower}
+and the prime-field identification. Finally the derivative
+is closed, so the result holds for all $\rho$.
+\end{proof}
+
+Iterating along a chain with prime-order factors gives
+\begin{equation}\label{eq:lift}
+ \iota_K\Laws_k(A/K)
+   \subseteq \Laws_k(A)^{(\alpha\cdot\Omega(|K|))}.
+\end{equation}
+Here $(C^{(\xi)})^{(\eta)}=C^{(\xi+\eta)}$, and uniform
+lifts compose along subgroup chains. A law $\mu\in\Laws_k(A)$
+invariant under $K$ is the uniform lift of its projection,
+which lies in $\Laws_k(A/K)$. This proves one inclusion
+of \eqref{eq:stab}.
+
+For the reverse inclusion, call a partition form \emph{faithful}
+if the coefficient $H_{[k]}\to A$ of the one-block partition is
+injective. The identity form is faithful. All refinements in
+Lemma~\ref{l:prime} preserve faithfulness. A refinement at a proper
+slot leaves the full-slot coefficient untouched, whereas a
+refinement at the full slot restricts it to a subgroup. New correction terms
+use only proper slots.
+
+If $P$ is faithful and $\mu\in C(P)^{(\eta)}$, then there is
+a faithful form $Q$ with
+\[
+ \mu=\mu_Q,\qquad \eta\le\wt(Q).
+\]
+To see this, induct on $\wt(P)$. If $\mu=\mu_P$ take $Q=P$,
+since Proposition~\ref{p:descent} implies that
+$C(P)^{(\wt(P)+1)}$ is empty. Otherwise, the local finite cover
+in that proof puts $\mu$ in $C(P')^{(\eta)}$ for some
+lower-weight faithful form $P'$. Apply induction.
+
+Start with the identity form. The image of the full slot of $Q$
+is contained in $\Stab(\mu)$, since this slot is independent
+and uniform. By injectivity its order divides $|\Stab(\mu)|$.
+Thus, with $l=\Omega(|\Stab(\mu)|)$, the leading coefficient
+of $\wt(Q)$ is at most $l$ and $\eta<\alpha\cdot(l+1)$.
+Together with \eqref{eq:lift} this proves \eqref{eq:stab}.
+Taking $j=\Omega(|A|)$ leaves precisely the uniform law.
+
+\section{Scalar spectra and exact positive fibres}\label{rigidity}
+
+\subsection{A common denominator on positive windows}\label{window}
+
+We first give an elementary common denominator bound.
+For $\epsilon>0$ put $D_1(\epsilon)=1$ and, for $k\ge2$,
+\[
+ D_k(\epsilon)=D_{k-1}(\epsilon/2)\,\lfloor 2/\epsilon\rfloor ! .
+\]
+If $\bias(T)\ge\epsilon$ then $D_k(\epsilon)T=0$.
+Indeed, for $k=1$ positive bias forces the phase to vanish.
+For the induction let $T_x=T(x,-)$, $D=D_{k-1}(\epsilon/2)$,
+and consider the subgroup
+\[
+ H=\{x\in X_1:D T_x=0\}.
+\]
+By induction, $\bias(T_x)<\epsilon/2$ outside $H$. Hence
+\[
+ \epsilon\le \E_x\bias(T_x)\le [X_1:H]^{-1}+\epsilon/2.
+\]
+The order of $X_1/H$ is at most $2/\epsilon$, so its exponent
+divides the factorial above. This proves the bound without
+separating the prime divisors of the values of $T$.
+
+For a positive point $r\in\overline{\Spec_k}$ take
+$\epsilon<r$. In a neighborhood of $r$ the closed spectrum
+lies in the image of $\Laws_k(A)$ under
+$\mu\mapsto\widehat\mu(\chi)$ for one finite cyclic $A$ and
+one faithful character $\chi$. Each point of this image is
+rational. The corresponding independent partition average
+is a probability, by averaging jointly in all variables
+whose supports contain $1$. Moreover the simultaneous local
+minimum property passes to this scalar image. Indeed the fiber
+over a point is compact, and the complement of a union of
+the neighborhoods of local minimum covering that fiber has
+compact image missing the point. Thus every point of the
+closed spectrum has a gap immediately to its left. There is no
+strictly increasing infinite sequence.
+
+\subsection{The rank and order of the bias spectrum}\label{scalar-end}
+
+Near a positive scalar bias, use the fixed cyclic group $A$
+and faithful $\chi$ of Section~\ref{window}. After $\alpha_k$ derivatives
+of $\Laws_k(A)$ only laws with nontrivial translation
+stabilizer can remain, by \eqref{eq:stab}. All have
+$\widehat\mu(\chi)=0$. By locality and the continuous-image
+observation no positive point survives in the scalar spectrum.
+Lemma~\ref{l:prime-lower} gives the lower bound already over
+a single prime field. Thus the last derivative is exactly
+$\{0\}$, as claimed in Theorem~\ref{t:scalar}.
+
+For completeness, enumerate the compact closed spectrum in
+decreasing order, indexed by an ordinal interval $[0,\gamma]$,
+with zero at $\gamma$. This is a homeomorphism. At a limit
+index the value is the infimum of the preceding values by
+closedness. For $\xi>0$ the $\xi$-th derivative of such an
+interval consists of the nonzero multiples of $\omega^\xi$
+up to $\gamma$. This follows by induction, taking limit
+multiples at a successor and using Cantor normal form at a
+limit. Since the derivative at $\alpha_k$ consists only of
+the last point, $\gamma=\omega^{\alpha_k}$. The actual
+spectrum omits zero and contains every isolated point, hence
+every successor index below $\gamma$. As $\gamma$ is a limit
+ordinal these indices alone have order type $\gamma$. This
+finishes the proof.
+
+\subsection{Rigidity at a single value}
+
+For a $k$-linear phase $T$ write
+\[
+ \bias(T)=\E_x e(T(x)),\qquad
+ \rad_i T=\{u\in X_i:T(x_1,\ldots,u,\ldots,x_k)=0
+                        \text{ for all other inputs}\}.
+\]
+Averaging one argument gives an indicator. Thus the bias is rational
+and nonnegative, and is positive for $k\ge2$. The \emph{reduction}
+of $T$ has groups $X_i/\rad_i T$. For a multilinear map to a finite
+abelian group $A$, take the same quotients and also replace $A$ by the
+subgroup generated by the values. Isomorphisms respect each input
+position and, for vector-valued maps, may identify the reduced outputs.
+The phase target $\T$ is fixed.
+
+\begin{thm}\label{t:main}
+For $k\ge2$ and $a>0$ there is a bound $B(k,a)$ such that
+\[
+       \bias(T)=a\quad\Longrightarrow\quad
+       [X_i:\rad_i T]\le B(k,a)\qquad(1\le i\le k).
+\]
+For $k\ge1$ and a multilinear map $f$ with $\Pr(f=0)=a$, every
+group in its reduction, including the output, has order at most
+$B(k+1,a)$. In either case there are only finitely many reduced
+isomorphism types.
+\end{thm}
+
+Here equality is essential. For example
+$T(x,y,z)=z(x\cdot y)/p$ on
+$\F_p^n\times\F_p^n\times\F_p$ has trivial radicals but bias
+$p^{-1}+(1-p^{-1})p^{-n}$. Even a single product of two forms
+can therefore have unbounded essential input sizes. In the other
+direction, a bias value may admit different reductions. Perfect pairings of a group of order four with its dual have bias
+$1/4$, both for $\Z/4$ and for $(\Z/2)^2$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By Section~\ref{window} we may take $N=D_k(a/2)$, $A=\Z/N\Z$
+and $\chi(t)=t/N$, and represent each such phase as $\chi$ of an
+$A$-valued map. We can assume $0<a\le1$.
+Pass from each input $X_i$ to $X_i/NX_i$, through which the map
+factors, then pull back along a free cover. Neither operation changes
+the number of distinct slices in any input since surjections preserve
+equalities and inequalities of slices. This number is precisely
+the index of the corresponding radical.
+
+Start with the identity on $H_{[k]}=A$, all other groups trivial.
+At a node $P$ let $H=\prod_S H_S$ and $c=\widehat\mu_P(\chi)$.
+If $c=a$, stop. Otherwise any realization of bias $a$ has a
+nonsingleton atom with a nontrivial character of bias at least
+$|a-c|/(2|H|)$, by Lemma~\ref{l:joint} and singleton surjectivity.
+Take the finite lists of children from Lemma~\ref{l:prime} for all
+these tests.
+The tree is finite by finite branching and strict descent. Every
+phase of bias $a$ reaches a stopping node by pointwise recoding.
+There Lemma~\ref{l:equality} leaves only the singleton groups,
+so the slice counts are bounded by their orders. Taking a maximum
+proves the first assertion.
+
+For a map $f$ add a dual input, obtaining the phase
+$(x,\psi)\mapsto\psi(f(x))$ on the original groups and
+$\widehat A$. Its bias is $\Pr(f=0)$. Characters separate points,
+so the original radicals are unchanged. After restricting the
+output to the subgroup generated by the values, the new radical
+is trivial. The bound follows by duality. Finally, bounded groups
+have finitely many possible operation tables, and phase values also
+belong to a fixed finite cyclic group.
+\end{proof}
+
+\section{Polynomial inversion with marked directions}\label{inverse-sec}
+
+We turn to $\Law_d(A)$. A joint condition on the auxiliary coordinates
+will allow us to treat unbounded targets in Section~\ref{systems}.
+From now on we identify each character $\chi:A\to\T$ with the
+complex character $e\circ\chi$ when writing a Fourier mean. Thus
+$\widehat\mu(\chi)=\int\chi\,d\mu$.
+
+The degree calculus belongs to the theory of functional degrees
+\cite{AM,CS}. For polynomial bias and lower-degree structure over
+fields see Green--Tao \cite[Theorem~1.7]{GT}, Kaufman--Lovett
+\cite[Theorem~2]{KL} and Tao--Ziegler \cite[Proposition~7.2]{TZ}.
+We need the exact readout on a prescribed cyclic alphabet, with a
+linearity condition retained along a subgroup. We only invert phases
+already known to be polynomials. For inverse Gowers theory on groups
+of bounded exponent see \cite[Theorem~1.11]{JST}.
+
+A subgroup $D\le X$ can be marked. We call $P$ marked if
+$\Delta_v\Delta_wP=0$ for $v,w\in D$. Thus $P$ is affine along
+cosets of $D$. Differences preserve this condition, as do pullbacks by
+affine maps whose linear parts send marked directions to marked
+directions. On a product we mark the product of the given subgroups.
+The unmarked case uses $D=0$.
+
+\subsection{Two bounds for finite differences}
+
+\begin{lem}\label{period}
+For $\deg P\le d$ we have the following two implications.
+\begin{enumerate}
+\item If $NA=0$, then $N^d X$ consists of periods of $P$.
+\item If $kX$ consists of periods of $P$, then $k^dP$ is constant.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Both conclusions hold for constants. In positive degree apply the
+respective induction hypotheses to all first differences. In the first
+case $\Delta_{N^{d-1}h}P$ is constant, so $N$ such steps give zero
+total difference. In the second, $k^{d-1}P$ is affine and its linear
+part kills $kX$.
+\end{proof}
+
+\begin{lem}[Support]\label{support}
+Write $A$ as a direct sum of cyclic groups of prime-power orders $q_j$.
+Every nonempty fibre of a polynomial of degree at most $d$ into $A$
+has probability at least
+\[
+ \gamma(A,d)=2^{-d\sum_j(q_j-1)}.
+\]
+\end{lem}
+\begin{proof}
+By Lemma~\ref{period}, the component in each $p$-primary target
+depends only on the $p$-primary input. The probabilities multiply.
+For $A$ a $p$-group, every function $A\to\F_p$ has degree at most
+$D=\sum_j(q_j-1)$. Indeed, over $\F_p$ the difference operator in a
+cyclic generator has $q_j$-th power zero. All differences belong to
+the ideal generated by these commuting operators, whose $(D+1)$-st
+power is zero.
+
+Thus the indicator of a fibre, viewed over $\F_p$, has degree at most
+$dD$ by the composition bound \cite[Theorem~4.2]{AM}. To see this
+directly, on a Boolean cube of input increments the value of $P$ is
+a sum of terms indexed by subsets of size at most $d$, each turned on
+when all its indicated increments are present. This is the expansion
+of a product of translations as a product of $1+\Delta$. Expanding
+the outer function in those terms uses at most $D$ increments per
+summand, hence at most $dD$ original coordinates. Finally a nonzero
+function of degree at most $s$ has support of density at least $2^{-s}$.
+Unless constant, a nonzero first difference is supported on the union
+of two translates of the support, and induction applies.
+\end{proof}
+
+\subsection{Coding conditional means}
+
+Put $\cyc=\Z/N\Z$ and $e_N(t)=\exp(2\pi i t/N)$. We take $N\ge2$ since
+the trivial alphabet requires no argument. A code of degree $d$ and
+length $s$ is a tuple of $s$ marked polynomials of degree at most $d$
+with values in $\cyc$. A readout is any function of the tuple, with
+no degree condition on the function.
+
+\begin{thm}[Marked inversion]\label{inverse}
+For $l\ge1$ and $\delta>0$ there is a bound
+$K(N,l,\delta)$ with this property. If $P:X\to\cyc$ is marked,
+$\deg P\le l$ and $|\E e_N(P)|\ge\delta$, then $P$ is exactly a
+readout of a code of degree $l-1$ and length at most $K(N,l,\delta)$.
+There is no restriction on the input exponent.
+\end{thm}
+
+\begin{lem}[Conditional coding]\label{conditional}
+Assume Theorem~\ref{inverse} through degree $l$. Let $Q$ be a length
+$r$ code of degree $l$ on $X\times Y$ and $|\theta|\le1$ a complex
+readout. For any positive function $\eta(s)$ one can approximate
+\[
+ F(x)=\E_y\theta(Q(x,y))
+\]
+by a complex readout of a degree-$l$ code on $X$ of length $s$,
+with mean absolute error at most $\eta(s)$. The length is bounded in terms of $N,l,r,\eta$.
+\end{lem}
+\begin{proof}
+Expand $\theta$ in characters of $\cyc^r$. Keep a sum of resolved
+terms $c\,e_N(S(x))$ and pending terms
+\[
+ c\,e_N(S(x))\,\E_y e_N(T(x,y)),\qquad |c|\le1,
+\]
+where $S,T$ are marked of degree at most $l$. Initially $S=0$ and
+there are at most $N^r$ terms. A pending term of degree zero in $T$
+is resolved at once. If there are $s$ resolved and $b$ pending terms
+and all pending conditional phases have mean absolute value at most
+$\tau=\min(1,\eta(s)/(b+1))$, discard the latter. The resolved
+phases give the required readout.
+
+Otherwise for some pending $T$ of degree bound $j\ge1$ we have
+\[
+ \E_{x,y,y'} e_N(T(x,y)-T(x,y'))
+     =\E_x|\E_y e_N(T(x,y))|^2\ \ge\ \tau^2.
+\]
+The polynomial in the exponent has degree at most $j$ and is marked
+on $X\times Y\times Y$. Apply inversion at degree $j$, then set
+$y'=0$. This writes $T(x,y)-T(x,0)$ as an exact readout of a code
+of degree $j-1$ of length at most $K(N,j,\tau^2)$. Expand the phase
+of this readout in characters of the code alphabet. Replace the
+pending term by at most $N^{K(N,j,\tau^2)}$ terms with $S$ replaced
+by $S+T(\cdot,0)$ and new $T$ of degree at most $j-1$.
+Every Fourier coefficient has modulus at most one.
+
+The vector of pending counts in degrees $l,l-1,\ldots,1$ strictly
+decreases lexicographically. The possible counts at the next step
+are bounded in terms of the present counts, including the number of
+resolved terms. Finite branching gives a uniform finite bound,
+since an infinite tree would have an infinite branch. The argument
+includes $l=0$, where all terms resolve immediately.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inverse}]
+We induct on $l$, using Lemma~\ref{conditional} at $l-1$. Let
+$\rho>0$ be a rational lower bound on the separation of distinct
+$N$-th roots of unity. We first predict $P(x)$ with any fixed small
+error probability $\eps$ from boundedly many $\Delta_hP(x)$. Indeed,
+writing $a=\E e_N(P)$, the mean of $e_N(\Delta_hP(x))$ over $h$
+is $a\,e_N(-P(x))$. The average of $r$ independent samples has
+mean squared error at most $1/r$. Decode to the nearest of the
+possible means, separated by at least $\delta\rho$, and then fix
+the samples by averaging over $x$. It suffices to use
+$r\ge4/(\eps\delta^2\rho^2)$. Call the resulting prediction $b(x)$.
+
+On a cube of $l+1$ increments $y=(h_1,\ldots,h_{l+1})$, the
+alternating sum is zero. Thus the values of $P$ at
+$x+\sum_{i\in I}h_i$ for $I\ne\varnothing$ recover $P(x)$ by a fixed
+signed sum. Substitute the predictions $b$ at these vertices, apply
+$e_N$ to this sum and average over $y$, obtaining $F(x)$. For each
+fixed $x$, every one of these vertices is uniform. A union bound gives
+\[
+ |F(x)-e_N(P(x))|\le 2(2^{l+1}-1)\eps\le\rho/4
+\]
+on taking $\eps$ sufficiently small. This is a uniform estimate.
+The predicted expression before averaging is a readout of a code of
+degree $l-1$ because the coordinates are first differences of $P$ at the
+indicated vertices. Mark each increment by the original subgroup.
+
+Use Lemma~\ref{conditional} with
+$\eta(s)=\rho\,\gamma(\cyc^{\,s+1},l)/8$. If the approximating
+readout of length $s$ is rounded to the nearest root of unity, the
+probability of decoding $P$ incorrectly is at most
+$4\eta(s)/\rho$. An error anywhere would contain a whole nonempty
+fibre of the joint map consisting of $P$ and the final code, contrary
+to Lemma~\ref{support}. Thus the rounded readout is exact.
+\end{proof}
+
+\section{Approximation at the size of the model}\label{models}
+
+Fix an integer $M\ge2$ annihilating $X,Y$ and $A$.
+Let $P:X\times Y\to A$ have degree at most $d$ and be affine in
+$y$ for each $x$. This is the marked condition with vertical subgroup
+$0\times Y$. A restriction has the form
+\begin{equation}\label{row}
+ R(u,v)=P(a+h(u),k(v)),\qquad (u,v)\in U\times V,
+\end{equation}
+where $h:U\to X$ and $k:V\to Y$ are homomorphisms and $a\in X$.
+We take $U,V$ to be finite powers of $C_M$, including the trivial
+group. Write $s=|U\times V|$ for the size of the restriction.
+
+\begin{thm}[Adaptive restriction]\label{adaptive}
+Given any $\eta:\N_{\ge1}\to(0,\infty)$, there is a bound
+$K=K(M,A,d,\eta)$ such that every $P$ as above has a restriction
+of size $s\le K$ satisfying
+\[
+ \|\law(R)-\law(P)\|_1\le\eta(s).
+\]
+\end{thm}
+
+The error depends on the size actually used. One may ask for an
+accuracy much finer than the mesh of the probability grid at that
+size. The shift $a$ in \eqref{row} matters here. For an odd prime
+$p$, the sum of $n$ squares over $\F_p$ tends in law to uniform.
+Yet a homogeneous quadratic form $Q$ on any finite vector space
+over $\F_p$ has nonzero mean against each nontrivial character.
+Indeed $|\E\chi(Q)|^2$ is the density of the radical of the polar
+form, by averaging $\chi(Q(x+h)-Q(x))$ first in $x$ and using
+that $Q$ vanishes on that radical. For the sum of squares this
+density is $p^{-n}$. Linear restrictions would therefore fail the
+theorem with $\eta(s)$ less than half the distance from the uniform
+law to the nearest nonuniform point of the denominator-$s$ grid.
+
+\subsection{Separating the two blocks}
+
+We argue by induction on $d$. A constant map needs only one point.
+For $d\ge1$ put
+\[
+ P_0(x)=P(x,0),\qquad P_1(x,y)=P(x,y)-P_0(x).
+\]
+The second summand is additive in $y$. We keep two sets
+$S_0,S_1\subseteq\widehat A$ of characters, initially empty.
+For each $\lambda\in S_i$ we have a readout of $\lambda(P_i)$
+from a marked code of degree at most $d-1$ with cyclic alphabet
+$C_M$. Let $Q$ be the concatenation of all current codes, and put
+\[
+ K_i=\bigcap_{\lambda\in S_i}\ker\lambda,\qquad H=K_0+K_1.
+\]
+Call a character protected if it is trivial on $H$. Equal code values
+give differences of the two summands in $K_0$ and $K_1$ respectively.
+Thus every protected phase is a function of $Q$.
+
+By induction restrict $Q$ at some bounded size $s_0$ with tolerance
+\[
+ \eta_0(s_0)=\frac{1}{2|A|}\min_{1\le r\le s_0 M^{|A|}}\eta(r).
+\]
+The target of $Q$ is a power of $C_M$, so the same $M$ works.
+Apply the same restriction to $P$. Its protected Fourier means
+have error at most $\eta_0(s_0)$. We can afford to add $|A|$
+independent cyclic axes. Each time we enlarge a list we restart with
+the larger code.
+
+Suppose some unprotected $\chi$ has
+$|\E\chi(P)|>\eta_0(s_0)$. Write $\chi=e_M\circ\phi$ with $\phi$
+additive. Theorem~\ref{inverse} applied to $\phi P$ provides a
+lower-degree marked code. Setting $y=0$, then dividing the original
+phase by this specialization, gives codes for both $\chi(P_0)$ and
+$\chi(P_1)$. We may enlarge whichever $S_i$ has $\chi$ nontrivial
+on $K_i$. We may henceforth assume all unprotected means are small.
+
+\subsection{Which shifts are possible?}
+
+On a fixed grid $D=U\times V$, sample the entire table
+$T=(R(u,v))_{(u,v)\in D}$ by sampling the row
+$(a,h,k)$ uniformly in
+\[
+ W=X\times\operatorname{Hom}(U,X)\times\operatorname{Hom}(V,Y).
+\]
+As a function of this row, $T$ has degree at most $d$ and is marked
+in the last factor. Each evaluation is a pullback by an additive
+map respecting the marks. A shift $L\in A^D$ is allowed if addition
+of $L$ preserves the set of occurring tables. Such shifts form a
+subgroup. We only ask for preservation of the support.
+
+\begin{lem}\label{obstruction}
+If $L$ is not allowed, some character $\tau$ of $A^D$ with
+$\tau(L)\ne1$ has $\tau(T)$ readable by a marked code of degree
+at most $d-1$ and length bounded in terms of $M,A,d,|D|$.
+\end{lem}
+\begin{proof}
+Some occurring table has a nonoccurring translate. Their probabilities
+differ by at least $\gamma(A^D,d)$ by Lemma~\ref{support}.
+Fourier inversion bounds this difference by
+$2\max_{\tau(L)\ne1}|\E\tau(T)|$. Apply Theorem~\ref{inverse}
+since $M$ annihilates $A^D$.
+\end{proof}
+
+For each unprotected $\chi$ choose $i$ and $w\in K_i$ with
+$\chi(w)\ne1$. Add an axis $t\in C_M$ to $U$ if $i=0$, and to
+$V$ if $i=1$. The old table extended constantly in $t$ occurs
+on the larger grid by using direction zero.
+
+\paragraph{Horizontal axis.}
+Try the shifts $(t+b)^d w$, constant on the old grid, for every
+$b\in C_M$. If one is forbidden, specialize the row of the lemma
+to $a=bz$, $h(u,t)=tz$, $k=0$. This produces a lower-degree
+readout of $\tau((P_0((t+b)z))_D)$. For each scalar $c$,
+\begin{equation}\label{homogeneous}
+ z\longmapsto P_0(cz)-c^dP_0(z)
+ \quad\text{has degree at most }d-1 .
+\end{equation}
+Indeed the $d$-fold difference of $P_0$ is independent of its
+base point and additive in each increment, by the vanishing of the
+next difference. The two terms in \eqref{homogeneous} therefore
+have matching $d$-fold differences. Scalar products and powers
+are well defined modulo $M$.
+
+Removing these lower-degree factors from the phase leaves the
+character $\lambda(v)=\tau(((t+b)^d v)_D)$ evaluated on $P_0(z)$.
+The removed factors need only one extra cyclic coordinate, by
+composing the tuple of differences with the additive map defining
+$\tau$. Since $\lambda(w)\ne1$, this enlarges $S_0$.
+
+\paragraph{Vertical axis.}
+Try the shift $tw$. If forbidden, specialize instead to $a=z$,
+$h=0$, $k(v,t)=ty$, then divide the phase by the one with $k=0$.
+We obtain a lower-degree readout of $\lambda(P_1(z,y))$ with
+$\lambda(v)=\tau((tv)_D)$ and $\lambda(w)\ne1$. This enlarges
+$S_1$. Both specializations respect the marks, since dependence
+on $y$ occurs only in the last row factor.
+
+\paragraph{Eliminating a character.}
+If the shifts were all allowed, the vertical choice $g(t)=tw$
+has $\E\chi(g(t))=0$. Horizontally, take an iterated difference
+$g$ of $t^d w$ of maximal order with $\chi(g(t))$ nonconstant.
+Order zero is possible by comparing $t=0,1$, and the degree bound
+ensures a maximum. Every translate of $\chi(g(t))$ is a constant
+multiple of itself, with at least one multiplier different from one.
+Its average is zero. The shift $g$ is allowed since it is an integer
+combination of the shifts already tested.
+
+In either case the new table occurs and adds the independent value
+$g(t)\in H$ to the old law. This kills the chosen Fourier mean
+without changing the protected means or reviving any zero mean.
+After at most $|A|$ axes all means are within $\eta_0(s_0)$ of
+the original ones. Fourier inversion bounds the $\ell^1$ error by
+$|A|\eta_0(s_0)\le\eta(s)$.
+
+There are at most $2|A|$ restarts. At each step a bound for the
+current code length gives a bound for $s_0$ by induction, hence
+for the enlarged grids. The two thresholds for inversion now have
+positive lower bounds since only finitely many sizes can occur.
+This bounds the lengths of newly adjoined codes, completing the
+induction and the proof of Theorem~\ref{adaptive}.
+
+\section{Finite realization for laws and systems}\label{systems}
+
+\subsection{Why the size-dependent tolerance gives an exact limit}
+
+Consider a sequence of maps satisfying Theorem~\ref{adaptive} for
+the same $M,A,d$, with laws tending to $\mu$. Let $\eta(s)$ be less
+than half the smallest positive $\ell^1$ distance from $\mu$ to a
+probability vector on $A$ with denominator dividing $s$, or any
+positive number if there is no such distance. Every term has a
+restriction satisfying the theorem at some $s\le K$. Once its law
+is within $\min_{s\le K}\eta(s)$ of $\mu$, the restriction must have
+law exactly $\mu$, by the triangle inequality. Thus any class closed
+under these restrictions has a compact set of laws.
+
+For fixed $A$ and degree $d\ge1$, factor every input by $|A|^dX$
+using Lemma~\ref{period}. The induced map has the same degree bound
+because increments can be lifted, and the same distribution by
+uniformity on fibres. Apply the preceding argument with $Y=0$ and
+$M=|A|^d$, treating trivial targets separately. This proves compactness
+of $\Law_d(A)$. More precisely all point probabilities have denominators
+dividing some power of $|A|$, by the free cyclic grids in the proof.
+The claim for constants is immediate.
+
+\subsection{Positive probabilities bound the exponent}
+
+\begin{lem}\label{exponent}
+For $0<\eps\le1$ and $\Pr[P=0]\ge\eps$, a polynomial $P:X\to A$
+of degree at most $d$ satisfies $M_d(\eps)P=0$, where
+\[
+ M_0(\eps)=1,\qquad
+ M_d(\eps)=\big(\lfloor 2/\eps^2\rfloor!\big)^d
+             M_{d-1}(\eps^2/2)\quad(d\ge1).
+\]
+\end{lem}
+\begin{proof}
+The constant case is immediate. We have
+$\E_h\Pr_x[\Delta_hP(x)=0]\ge\eps^2$ by requiring both values
+to vanish. Thus at least an $\eps^2/2$ fraction of directions have
+this probability at least $\eps^2/2$. By induction they are periods
+of $Q=M_{d-1}(\eps^2/2)P$. Its period subgroup has index at most
+$2/\eps^2$. Put $k=\lfloor 2/\eps^2\rfloor!$. All of $kX$ consists
+of periods, so $k^dQ$ is constant by Lemma~\ref{period}. The
+constant is zero since $P$ has a zero.
+\end{proof}
+
+\subsection{Keeping a whole system as one test}
+
+Fix $d\ge1$. Suppose a sequence of zero probabilities tends to
+$r>0$. After removing finitely many terms they exceed some
+$\eps>0$. By Lemma~\ref{exponent} we can take all the targets
+annihilated by a common $N\ge2$, replacing each target by its
+$N$-torsion subgroup. The orders of these groups may still be
+unbounded. For each map $P:X\to A$ take $Y=\widehat A$ and define
+$F:X\times Y\to C_N$ by
+\begin{equation}\label{phase}
+ e_N(F(x,y))=y(P(x)).
+\end{equation}
+This map is additive in $y$ and has degree at most $d+1$ in the joint
+variable. Its first difference in $(h,\psi)$ pairs $y$ with
+$\Delta_hP(x)$ and adds the evaluation of $\psi$ at $P(x+h)$.
+This proves the assertion by induction starting with constant $P$.
+Orthogonality gives
+\begin{equation}\label{mass}
+ \E e_N(F)=\Pr[P=0].
+\end{equation}
+
+Factor the horizontal group by $N^{d+1}X$. The marked maps now
+satisfy Theorem~\ref{adaptive} with $M=N^{d+1}$, fixed target $C_N$
+and degree bound $d+1$. Pass to a convergent subsequence of their
+laws. The exact-limit argument gives a restriction $F'$ on
+$U\times V$ with this limiting law. Since the vertical origin was
+preserved, $F'$ is still additive in $v$. Define
+\[
+ P'(u)=[v\mapsto e_N(F'(u,v))]\in\widehat V.
+\]
+Its degree is at most $d$. For any fixed $v$, $F'(u,v)$ is a
+vertical difference evaluated at $(u,0)$, and evaluation at all
+$v$ separates the elements of $\widehat V$. By \eqref{mass} the
+zero probability of $P'$ is $r$. The limit zero is realized by a
+nonzero constant. This proves compactness and rationality of
+$\Zer_d$, also clear for $d=0$.
+
+For the rank argument we will use only the local consequence of
+\eqref{phase}--\eqref{mass}. Around any $r>0$ the set $\Zer_d$ is
+locally contained in the image of $\Law_{d+1}(C_N)$ under the
+real part of a single faithful Fourier coefficient, for one fixed
+$N$.
+
+\section{Comparing the derivative blocks}\label{rank-sec}
+
+Write $\widehat\mu(\chi)=\int\chi\,d\mu$. For a probability vector
+on $A$ put
+\[
+ H_\mu=\Stab\mu=\bigcap_{\widehat\mu(\chi)\ne0}\ker\chi,
+ \qquad b(\mu)=\Ol(|H_\mu|).
+\]
+The equality follows by Fourier inversion.
+
+\begin{lem}[Local degree drop]\label{drop}
+For $d\ge2$, near each $\mu\in\Law_d(A)$ all laws
+$\nu\in\Law_d(A)$ with $b(\nu)\ge b(\mu)$ belong to the union of
+finitely many continuous images of $\Law_{d-1}(B)$ for a fixed
+finite $B$.
+\end{lem}
+\begin{proof}
+Choose a neighborhood where the Fourier coefficients nonzero at
+$\mu$ stay bounded away from zero. Then $H_\nu\le H_\mu$ and the
+height condition forces equality. Write $\nu=\law P$. Invert each
+of those significant phases by Theorem~\ref{inverse}, using
+$N=|A|$ (the trivial group is immediate). Their bounded joint code
+$Q$ of degree at most $d-1$ determines $P$ modulo $H_\mu$. Choose
+any lift of this readout and add an independent uniform element of
+$H_\mu$. The law is exactly $\nu$ by its invariance. Thus $\nu$ is
+a pushforward by one of finitely many functions $B\to A$, where
+$B$ is the code alphabet times $H_\mu$ and the extra input has
+degree one.
+\end{proof}
+
+We prove by induction that $\Law_d(A)^{(\om^{d-1})}$ is empty
+for every fixed $A$ and $d\ge1$. In degree one the laws are uniform
+on cosets and form a finite set. Suppose $d\ge2$ and put
+$\beta=\om^{d-2}$. A second induction on $j$ gives
+\begin{equation}\label{height}
+ \mu\in\Law_d(A)^{(\beta\cdot j)}\quad\Longrightarrow\quad b(\mu)\ge j.
+\end{equation}
+Indeed, at a point of the indicated derivative with height exactly
+$j$, all its neighbors in that derivative have height at least $j$.
+By Lemma~\ref{drop}, \eqref{image} and the degree induction, this
+neighborhood is exhausted by another $\beta$ derivatives.
+This proves the step. Since $b(\mu)\le\Ol(|A|)$ it proves the first
+induction as well. At $\beta\cdot\Ol(|A|)$ only the uniform law can
+remain.
+
+\begin{proof}[Completion of Theorem~\ref{t:compare}]
+Every $k$-linear map on a product has additive degree at most $k$.
+Indeed, expansion of a $(k+1)$-fold difference uses at most $k$
+increments in any term, so cancellation is complete. Compactness
+proved in Section~\ref{systems} now gives
+$\Laws_k(A)\subseteq\Law_k(A)$. Derivatives are monotone.
+Conversely, at each stage $\alpha_k\cdot j$ any survivor in the
+polynomial space has $b(\mu)\ge j$ by \eqref{height}. For members
+of $\Laws_k(A)$ this is sufficient by \eqref{eq:stab}. This proves
+\eqref{compare} and the two assertions about the last derivative.
+\end{proof}
+
+\begin{rem}
+When $H_\mu$ is a direct summand the bound \eqref{height} is
+attained even for an arbitrary polynomial law. Project to a
+complement and independently vary the polynomial law on $H_\mu$.
+Addition gives an injective continuous family passing through $\mu$
+at the uniform law on $H_\mu$. Apply Theorem~\ref{t:compare}
+with target $H_\mu$. This covers all elementary abelian targets.
+For a general nonsplit subgroup the multilinear proof lifts actual
+coefficients in free bases, an operation whose preservation of
+additive degree for general polynomials cannot be taken for granted.
+\end{rem}
+
+\subsection{An upper bound for systems}
+
+For $d\ge1$ we claim
+\begin{equation}\label{upperzero}
+ \Zer_d^{(\omega^{d-1})}\subseteq\{0\}.
+\end{equation}
+Use the local reduction at the end of Section~\ref{systems}.
+At stage $\omega^{d-1}=\alpha_{d+1}$ every surviving law on $C_N$
+has nontrivial stabilizer, by \eqref{height}. A faithful Fourier
+coefficient then vanishes. By \eqref{image} and locality no positive
+point can remain. We will prove sharpness below even for tests
+required to use several independent copies of a single map.
+
+\section{Sums of independent evaluations}\label{tests}
+
+\subsection{One functional on two spaces}
+
+For fixed $A$ define the continuous real functional
+\[
+ F_{a,b}(\mu)=\operatorname{Re}\frac1{|A|}
+     \sum_{\chi\in\widehat A}\widehat\mu(\chi)^a
+                               \overline{\widehat\mu(\chi)}^{\,b}.
+\]
+By independence and character orthogonality this is precisely
+$s_{a,b}(P)$ when $\mu=\law(P)$. On $\Laws_k(A)$ all Fourier
+coefficients are real and nonnegative, so $F_{a,b}$ reduces to
+\[
+ f_m(\mu)=\frac1{|A|}\sum_\chi|\widehat\mu(\chi)|^m,
+ \qquad m=a+b.
+\]
+This reduction need not hold outside the multilinear space.
+
+\begin{lem}\label{stat}
+Put $C=\Laws_k(A)$, $k\ge2$. For every $m\ge1$ and ordinal $\xi$,
+\[
+       f_m(C)^{(\xi)}=f_m(C^{(\xi)}).
+\]
+\end{lem}
+\begin{proof}
+By Theorem~\ref{t:law} each $\mu\in C$ has a neighborhood on which
+every other law in $C$ has strictly larger $f_m$. Indeed no Fourier
+coefficient decreases and at least one increases by Fourier
+inversion. Thus each fibre is discrete and compact, hence finite.
+One inclusion follows from \eqref{image}. For the opposite inclusion
+use induction on $\xi$. At a successor, a sequence of distinct laws
+tending to $\mu$ can eventually avoid all other points in its fibre,
+so its images witness accumulation at $f_m(\mu)$. At limits the
+inclusion follows by monotonicity.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:tests}]
+The image $F_{a,b}(\Law_d(A))$ is exactly $\Bal_{d;a,b}(A)$, hence
+compact. When $d\ge2$, apply \eqref{image} to this space at stage
+$\gamma_d(A)$. By Theorem~\ref{t:compare} only $F_{a,b}(U_A)=1/|A|$
+can remain. Lemma~\ref{stat} and the inclusion of $\Laws_d(A)$ show
+that it does remain, already using the closure of the multilinear
+values. For a nontrivial $A$ no actual $d$-linear map attains that
+last value, since all its Fourier coefficients are positive.
+
+Now vary $A$. On the product of $a+b$ copies of the original domain,
+the difference of the two sums is a map of additive degree at most
+$d$. Hence
+$\overline{\Bal_{d;a,b}}\subseteq\Zer_d$ by Section~\ref{systems}.
+This gives rationality and, by \eqref{upperzero}, the required upper
+bound. For $d=1$ the identity map on $\Z/2^n\Z$ gives the value
+$2^{-n}$, so zero is an accumulation point. For $d\ge2$ the fixed
+target formula on these same cyclic groups puts $2^{-n}$ at stage
+$\alpha_d\cdot n$ of the closure. These stages are cofinal in
+$\omega^{d-1}$. At every earlier stage a tail of this sequence is
+present, so zero survives the limit stage.
+
+Finally, when $a=b\ge1$ the two input tuples coincide with positive
+probability on every finite domain. Hence no finite example attains
+zero in that family.
+\end{proof}
+
+\subsection{A bound on the number of samples}
+
+With no prescribed target, the same scalar measurement can have a
+much stronger consequence for actual multilinear maps. Even the
+number of independent evaluations can be left unspecified.
+
+\begin{thm}[Rigidity with variable sample count]\label{repeat}
+Fix $k\ge2$ and $0<r<1$. Suppose $T$ is a $k$-linear map to a finite
+abelian group, $a+b=m>0$ and $s_{a,b}(T)=r$. With the bound of
+Theorem~\ref{t:main} we have
+\[
+ 2^m\le B(k+1,r),\qquad
+ [X_i:\rad_i T]^m\le B(k+1,r)\quad(1\le i\le k),\qquad
+ |\langle\operatorname{im}T\rangle|\le B(k+1,r).
+\]
+Only finitely many triples consisting of $a,b$ and a reduced map
+up to isomorphism are possible.
+\end{thm}
+\begin{proof}
+Each sample has a symmetric law, by negating its first input.
+Consequently $s_{a,b}(T)$ is the zero probability of the $k$-linear
+map
+\[
+ T_m:\prod_i X_i^m\longrightarrow A,\qquad
+ T_m((x_{ij})_{i,j})=\sum_{j=1}^m T(x_{1j},\ldots,x_{kj}).
+\]
+Its values generate the same subgroup as those of $T$, by taking
+all but one column zero. Moreover
+$\rad_i T_m=(\rad_i T)^m$. Inclusion from right to left is
+immediate. For the other inclusion, fix one column and set all
+other columns to zero outside row $i$. Since another row exists,
+all terms except the chosen one vanish. Varying the remaining
+entries shows that the selected coordinate must lie in $\rad_i T$.
+Theorem~\ref{t:main} applied to $T_m$ now gives the bounds, since
+$T$ is nonzero and each radical is proper.
+\end{proof}
+
+Both restrictions matter. At $r=1$ a zero map allows any sample
+counts. At arity one the identity on a group of order two gives
+$r=1/2$ for every $a+b>0$.
+
+\section{Sources and scope of verification}\label{provenance}
+
+The four earlier manuscripts below contain the individual theories
+combined here. Each link points to the same fixed revision.
+\begin{itemize}
+\item \repo{papers/bias-spectrum}{\emph{The bias spectrum of multilinear
+maps of finite abelian groups}} develops the partition forms and
+the stabilizer calculation.
+\item \repo{papers/primitive-inverse}{\emph{Primitive coordinates and the
+partition-rank inverse theorem}} supplies the qualitative inverse input.
+\item \repo{papers/bias-rigidity}{\emph{Rigidity at a fixed multilinear
+bias}} treats exact positive values.
+\item \repo{papers/polynomial-spectrum}{\emph{Exact finite models for
+polynomial laws and systems of equations}} studies polynomial laws
+and includes further results on joint tests.
+\end{itemize}
+The comparison in \eqref{compare}, the two-sum formulation and the
+bound with variable sample count connect these arguments.
+
+The Lean proofs use Fourier coordinates. In
+\repo{formal/BiasSpectrum}{\texttt{BiasSpectrum}} the scalar theorem
+takes a prime-field inverse hypothesis. The theorem
+\texttt{inverse} in \repo{formal/PrimitiveInverse}{\texttt{PrimitiveInverse}}
+discharges it, and \texttt{eberhard} gives rationality, the last
+derivative and reverse well-ordering. The ordinal enumeration
+giving the order type is a paper argument.
+\repo{formal/BiasRigidity}{\texttt{BiasRigidity}} bounds radical
+indices and the order of the generated output. Finiteness of the
+list of isomorphism types then follows by counting tables.
+
+The library \repo{formal/PolynomialSpectrum}{\texttt{PolynomialSpectrum}}
+proves finite attainment, the stabilizer upper bound and the stated
+terminal ranks for laws and systems. Its proof of finite realization
+uses ultrafilters. The marked argument there uses images of
+endomorphisms, including the vertical projections needed here.
+Section~\ref{models} uses the same cyclic-axis construction with a
+direct finite support estimate. We need no numerical inverse bounds.
+The direct-summand remark following \eqref{height} is a paper
+observation. The accompanying supplement proves the inclusion and
+comparison in \texttt{LawComparison}, the fixed and varying target
+results in \texttt{Balance} and \texttt{VaryingBalance}, and the
+bounds in Theorem~\ref{repeat} in \texttt{RepeatRigidity}.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{AM}
+E.~Aichinger and J.~Moosbauer,
+Chevalley Warning type results on abelian groups,
+\href{https://arxiv.org/abs/1912.08448}{arXiv:1912.08448}.
+\bibitem{CY} Q. Chen and K. Ye,
+\emph{Partition rank and analytic rank over finite field},
+\href{https://arxiv.org/abs/2611.30721}{arXiv:2611.30721} (2026).
+\bibitem{CS}
+P.~L.~Clark and U.~Schauz,
+Functional degrees and arithmetic applications, I. The set of functional degrees,
+\href{https://arxiv.org/abs/2201.02763}{arXiv:2201.02763}.
+\bibitem{E}
+S. Eberhard, \emph{Biased multilinear maps of abelian groups},
+\href{https://arxiv.org/abs/2108.01580}{arXiv:2108.01580} (2021).
+\bibitem{C}
+S. Eberhard, \emph{Commuting probabilities of finite groups},
+Bull. Lond. Math. Soc. \textbf{47} (2015), 796--808,
+\href{https://arxiv.org/abs/1411.0848}{arXiv:1411.0848}.
+\bibitem{GT}
+B.~Green and T.~Tao, The distribution of polynomials over finite fields,
+with applications to the Gowers norms,
+\href{https://arxiv.org/abs/0711.3191}{arXiv:0711.3191}.
+\bibitem{JST}
+A.~Jamneshan, O.~Shalom and T.~Tao,
+Polynomial towers and inverse Gowers theory for bounded-exponent groups,
+\href{https://arxiv.org/abs/2601.00961}{arXiv:2601.00961}.
+\bibitem{J}
+O. Janzer, \emph{Polynomial bound for the partition rank vs
+the analytic rank of tensors}, Discrete Anal. (2020),
+Paper No.\ 7, 18 pp.,
+\href{https://arxiv.org/abs/1902.11207}{arXiv:1902.11207}.
+\bibitem{KL}
+T.~Kaufman and S.~Lovett, Worst case to average case reductions
+for polynomials,
+\href{https://arxiv.org/abs/0806.4535}{arXiv:0806.4535}.
+\bibitem{M}
+L. Mili\'cevi\'c, \emph{Polynomial bound for partition rank
+in terms of analytic rank}, Geom. Funct. Anal. \textbf{29}
+(2019), 1503--1530,
+\href{https://arxiv.org/abs/1902.09830}{arXiv:1902.09830}.
+\bibitem{TZ}
+T.~Tao and T.~Ziegler, The inverse conjecture for the Gowers norm
+over finite fields in low characteristic,
+\href{https://arxiv.org/abs/1101.1469}{arXiv:1101.1469}.
+\end{thebibliography}
+\endgroup
+\end{document}

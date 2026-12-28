@@ -224,3 +224,5 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 211 | [Optimality regions and uniform margins for weighted chains](tangent-chains/) | [PDF](tangent-chains/paper.pdf) · [TeX](tangent-chains/paper.tex) · [Lean](../formal/TangentChains.lean) |
 | 217 | [The first failure of domination and the two-form test](exposure-length/) | [PDF](exposure-length/paper.pdf) · [TeX](exposure-length/paper.tex) · [Lean](../formal/ExposureLength.lean) |
 | 219 | [Contacts and domination on cones](cone-contacts/) | [PDF](cone-contacts/paper.pdf) · [TeX](cone-contacts/paper.tex) · [Lean](../formal/ContactProfiles.lean) |
+| 347 | [Common graph expansions of LLT polynomials](common-graphs/) | [PDF](common-graphs/paper.pdf) · [TeX](common-graphs/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/CommonGraphsTwoRows.lean) |
+| 348 | [A Schur-positive defect in the LLT modular law](modular-defect/) | [PDF](modular-defect/paper.pdf) · [TeX](modular-defect/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/ModularDefectMelting.lean) |

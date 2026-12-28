@@ -10,6 +10,16 @@ Each entry pairs a manuscript with Lean proofs. The verification section
 of each article states which results are formalized and which rely on
 the manuscript.
 
+## Integrated preprints
+
+[Four integrated manuscripts](collections/) cover affine embeddings,
+four-corner projections and arithmetic products, tolerance complexes,
+and multilinear biases. They retain the original paper numbers.
+
+The numbered series now includes [common graph expansions](papers/common-graphs/)
+and [the modular law](papers/modular-defect/) for LLT polynomials.
+Their [shared Lean project](standalone/llt-graphs/) uses Lean 4.37.1.
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and
