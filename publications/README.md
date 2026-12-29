@@ -8,6 +8,7 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2612.10963v1](https://hexagonmath.org/2612.10963v1) | [One contracting word and critical Hausdorff gauges](2612.10963/) | [PDF](2612.10963/v1/paper.pdf) · [TeX](2612.10963/v1/paper.tex) | [Lean](2612.10963/#lean-proofs) |
 | [2612.09835v1](https://hexagonmath.org/2612.09835v1) | [Pairwise filtrations and Schur-positive cumulants from collisions of eigenvalues](2612.09835/) | [PDF](2612.09835/v1/paper.pdf) · [TeX](2612.09835/v1/collisions.tex) · [Sections](2612.09835/v1/collisions/) | [Lean](2612.09835/#lean-proofs) |
 | [2612.09825v1](https://hexagonmath.org/2612.09825v1) | [Schur positivity of LLT and Macdonald cumulants](2612.09825/) | [PDF](2612.09825/v1/paper.pdf) · [TeX](2612.09825/v1/paper.tex) | [Lean](2612.09825/#lean-proofs) |
 | [2612.09247v1](https://hexagonmath.org/2612.09247v1) | [Planar real-analytic contractions with an attractor of lower dimension zero](2612.09247/) | [PDF](2612.09247/v1/paper.pdf) · [TeX](2612.09247/v1/paper.tex) | [Lean](2612.09247/#lean-proofs) |
