@@ -25,3 +25,33 @@ See the [sampler and integer tests](../../standalone/four-xor/examples/).
 They check evaluation, without certifying the rank of a sampled game.
 
 Run `pdflatex -halt-on-error paper.tex` three times in this directory.
+
+## Supplement on three cyclic orders
+
+[PDF](three-orders.pdf) · [TeX](three-orders.tex) · [Lean](../../standalone/four-xor/ThreeOrders.lean) · [Axiom queries](../../standalone/four-xor/ThreeOrdersAudit.lean) · [Example](../../standalone/four-xor/examples/three_orders.py)
+
+The supplement uses one matrix over the field of four elements
+and three cyclic orders, 4, 16 and 64. For even n at least 62
+the questions have 24n bits and the commutator rank exceeds
+3n/55. An explicit example at n = 2 has no perfect classical
+strategy.
+
+`ThreeOrders.constrained` bounds the dimension of an intertwiner
+space using only eigenspaces defined over the ground field.
+`ThreeOrders.dimensions` proves both dimension estimates used
+in counting. The remainder of this variant is proved in the text.
+The main theorem in the original Lean project uses four orders.
+
+Typeset three-orders.tex three times with pdfLaTeX. From the
+[Lean project](../../standalone/four-xor/) with dependencies
+available, run the following commands in a POSIX shell.
+
+~~~sh
+lake env lean -o ThreeOrders.olean ThreeOrders.lean
+lake env sh -c 'export LEAN_PATH="$PWD:$LEAN_PATH" && lean ThreeOrdersAudit.lean && leanchecker -v ThreeOrders'
+python3 examples/three_orders.py
+~~~
+
+The last check uses standard-library Python 3.10+ with assertions
+enabled. It tests the 48-bit example and a fixed sample of integral
+maps. The general proof does not rely on this sample.

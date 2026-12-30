@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={Four-player XOR games with three cyclic orders},
+ pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)}}
+\title{\vspace{-9mm}\textcolor{blue!40!black}{Four-player XOR games with three cyclic orders}\\[4pt]
+\large Supplement to Math Research 399}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The four-player construction in \cite{main} uses four cyclic orders
+and groups of exponent $1024$. We give a variant of exponent $64$,
+using the orders $4,16,64$ and just one random matrix over the field
+of four elements. For even $n\ge62$ each question takes $24n$ bits.
+We prove a commutator rank bound greater than $3n/55$ and a related
+separation between two spaces of block diagonal maps. The counting
+argument uses two dimension estimates that can both be proved over
+the ground field.
+\end{abstract}
+
+\section{The variant}
+Write $\ell(F)=\log_2|\operatorname{im} F|$ for a homomorphism of finite
+abelian groups. Precomposition or postcomposition cannot increase
+$\ell$, and $\ell(F+G)\le\ell(F)+\ell(G)$. For a perfect pairing the
+adjoint $F^*$ has $\ell(F^*)=\ell(F)$, since its kernel is precisely
+the annihilator of the image of $F$. We measure the size of a biadditive form by applying
+$\ell$ to its associated map to the character group. Pairings here
+take values in $\mathbb Q/\mathbb Z$.
+
+\begin{theorem}\label{thm:three-orders}
+For even $n\ge62$, put
+\[
+ W=(\mathbb Z/4)^{2n}\oplus(\mathbb Z/16)^{2n}\oplus(\mathbb Z/64)^{2n}.
+\]
+There are perfect alternating pairings $J,K$ on $W$ such that
+$J+K$ is perfect and the following holds. Write $K(u,v)=J(Mu,v)$,
+put $V=W\oplus W$ with pairing $\Omega=J\oplus K$, and consider
+the orthogonal decompositions
+\[
+ V=A\oplus B=R\oplus S,\qquad
+ R=\{(u,u):u\in W\},\quad S=\{(-Mv,v):v\in W\},
+\]
+where $A,B$ are the two coordinate summands. For every pair $T,D$
+of endomorphisms block diagonal for the first and second decompositions,
+respectively, with $T+T^{*\Omega}=1$, one has
+\[
+ \ell(T-D)>3n/110 .
+\]
+There is no constraint on the adjoint of $D$. Moreover, on $W$ alone,
+\[
+ \rho:=\min_{A+A^*=I} \ell(AM-MA)>3n/55 ,
+\]
+where $*$ uses $J$ and all endomorphisms range over additive maps.
+\end{theorem}
+
+In particular the same obstruction holds for a difference of forms
+$\Omega(T\cdot,\cdot)-\Omega(D\cdot,\cdot)$. The equation on $T$ says
+exactly that the skew part of the first form is $\Omega$, without
+a condition on its diagonal values.
+
+\begin{corollary}\label{cor:game}
+In the four-player construction of \cite{main} one may use questions
+of $24n$ bits over a group of exponent $64$, with any two questions
+independent and determining the full tuple. For even $n\ge62$ the
+classical bias is at most $2^{-3c_{64}n/55}$, with $c_{64}$ as in
+\cite[Theorem~3.1]{main}. A perfect strategy uses at most $12n+1$
+qubits per player. In every perfect tensor-product strategy each
+positive eigenvalue of each one-player reduced state has multiplicity
+at least $2^{3n/110}$.
+\end{corollary}
+\begin{proof}
+Take the four questions $(u-Mv,u+v,u,v)$ for independent uniform
+$u,v$ in $W$. Both $M$ and $I+M$ are invertible by the perfectness
+of $K$ and $J+K$. This proves the assertion about pairs of questions.
+The rank convention in \cite{main} is $\ell$, so its commutator
+formula at the beginning of Section~4 gives precisely the $\rho$
+above for the sign constructed from $J$. Theorem~3.1 there gives
+the bias bound. For the smallest rank $r_*$ in that sign class
+we have $\rho\le r_*\le\log_2 |W|=24n$. Apply Theorem~2.1 there
+for both dimension claims.
+\end{proof}
+
+\section{One random matrix over the residue field}
+
+Let $q=4$. For even $n$, use the standard symplectic matrix
+$H=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$ and
+write $C^\dagger=H^{-1}C^{\mathsf t}H$. Here the transpose is the ordinary matrix transpose.
+
+\begin{lemma}\label{lem:single-random}
+For even $n\ge62$, there exists a matrix
+$U\in\operatorname{Mat}_n(\mathbb F_4)$ for which
+\[
+ C+C^\dagger=1\quad\Longrightarrow\quad
+ \operatorname{rank}_{\mathbb F_4}(CU-UC)>n/10 .
+\]
+In fact the probability of failure for uniform $U$ is at most
+$\tfrac32\,4^{-n^2/20+3n}$.
+\end{lemma}
+\begin{proof}
+Fix a similarity type with representative $C_0$, and let $d$ be
+the dimension of its centralizer algebra. Its class has size at most
+$q^{n^2-d+n}$. Indeed at least a fraction $q^{-n}$ of the
+centralizer algebra is invertible. The determinant is a nonzero
+polynomial function on this algebra since it is nonzero at $1$.
+Reduce the individual exponents using $X^q=X$, then choose a
+nonzero monomial of largest total degree. For each assignment of
+variables outside its support, its coefficient is unchanged and the
+restricted polynomial has degree $<q$ in every variable. It therefore
+takes a nonzero value at some assignment of the at most $n$ remaining
+variables.
+
+Only consider classes meeting $C+C^\dagger=1$ and take the
+representative $C$ to satisfy that equation. Write $d$ for the
+centralizer dimension, unchanged by conjugation. We prove two
+facts about this class.
+
+\paragraph{The centralizer has dimension at most $n^2/2$.}
+Here is a general observation. If every eigenspace of an operator
+$A$ on $Y$ has dimension at most $\dim Y/2$, then for any operator
+$B$ on $X$ the space of intertwiners $f:X\to Y$ with $Af=fB$
+has dimension at most $\dim X\dim Y/2$. Only eigenvalues in the
+ground field need to be checked.
+
+Indeed, start with $D=0$ and work at each step with the remaining
+intertwiners that vanish on $D$. For $x\notin D$ evaluate them
+at $x$, then replace the space of maps by the kernel and enlarge
+$D$ to $D+\langle x,Bx\rangle$. The new kernel does vanish on
+this larger space. If two dimensions are added, evaluation costs
+at most $\dim Y$ dimensions. If only one is added, then
+$Bx\equiv cx\bmod D$ for some scalar $c$, so $f(x)$ is in the
+$c$-eigenspace and evaluation costs at most $\dim Y/2$. Summation
+proves the observation.
+
+For each $c$ put $A=C-cI$. In characteristic two,
+$A^{\mathsf t}H+HA=H$. Hence $A$ and $I-A$ have the same rank.
+Their kernels intersect trivially, so either kernel has dimension
+at most $n/2$. Apply the observation with both operators equal to $C$.
+
+\paragraph{The alternating solutions have dimension $d/2$.}
+The equation
+\[
+ C^{\mathsf t}F+FC=F
+\]
+without any symmetry condition defines a space $E$ of dimension $d$.
+Indeed $F=HX$ is a solution exactly when $X$ commutes with $C$.
+Both transpose and right multiplication by $C$ preserve $E$.
+Consider $F\mapsto F+F^{\mathsf t}$ on $E$. Its image consists
+of alternating solutions and its kernel consists of symmetric solutions.
+For any symmetric solution $S$,
+\[
+    SC+(SC)^{\mathsf t}=SC+C^{\mathsf t}S=S.
+\]
+Thus the kernel equals the image and both are exactly the alternating
+solutions. This proves the dimension assertion.
+
+\paragraph{Counting the bad matrices.}
+For uniform $P\in\operatorname{GL}_n(\mathbb F_q)$, the matrix
+$PCP^{-1}$ is uniform on the similarity class. It satisfies the
+adjoint condition precisely when $P^{\mathsf t}HP$ is a solution
+of the displayed equation for $F$. This last matrix is uniform over
+the nonsingular alternating forms, by the symplectic basis theorem.
+There are at least $\tfrac23 q^{n(n-1)/2}$ such forms. Indeed
+$|\operatorname{GL}_n(\mathbb F_q)|\ge\tfrac23 q^{n^2}$ by
+$\prod_{j=1}^n(1-q^{-j})\ge1-\sum_{j\ge1}q^{-j}$, and a
+symplectic basis can be chosen in at most
+$\prod_{j=1}^{n/2}q^{2j}q^{2j-1}$ ways.
+Consequently the number of $C$ in the class satisfying the adjoint
+condition is at most
+\[
+ q^{n^2-d+n}\tfrac32 q^{d/2-n(n-1)/2}
+ =\tfrac32 q^{(n^2-d)/2+3n/2}.
+\]
+For fixed $C$, the random commutator $CU-UC$ is uniform in a space
+of dimension $n^2-d$. There are at most $q^{2ns}$ matrices of rank
+at most $s$ by factorization. The union bound for this class is at
+most $\tfrac32 q^{-(n^2-d)/2+2ns+3n/2}$. There are at most
+$q^n 2^n=q^{3n/2}$ types by rational canonical form. Choose a
+monic characteristic polynomial and a partition of each irreducible
+multiplicity, bounding the number of partitions of $j$ by $2^j$.
+Set $s=\lfloor n/10\rfloor$ and use $d\le n^2/2$. The resulting
+bound $\tfrac32 q^{-n^2/20+3n}$ is less than one for $n\ge62$.
+\end{proof}
+
+\section{Mixed orders and the projection onto linear maps}
+
+For $a\ge1$ let
+\[
+ \mathcal O_a=(\mathbb Z/2^a)[\omega]/(\omega^2+\omega+1).
+\]
+Use the trace $\operatorname{Tr}(x)=x+\bar x$, where
+$\bar\omega=\omega^2$. Its product pairing has matrix
+$\left(\begin{smallmatrix}2&-1\\-1&-1\end{smallmatrix}\right)$
+in the basis $1,\omega$, of odd determinant. Put
+$(a_1,a_2,a_3)=(2,4,6)$ and identify $W_i=\mathcal O_{a_i}^n$.
+On their sum use the perfect alternating pairing
+\[
+ J_i(x,y)=2^{-a_i}\operatorname{Tr}(x^{\mathsf t}Hy)\pmod1,\qquad
+ J=\bigoplus_i J_i .
+\]
+Scalar multiplication by $\lambda=\omega$ on each summand is
+self-adjoint for $J$. The pairing inside the trace is bilinear in both variables.
+
+Take $U$ from Lemma~\ref{lem:single-random}. Let
+$U_{12}=U_{13}=1,\ U_{23}=U$, and choose arbitrary lifts to the
+appropriate rings, denoted by tildes. Set
+\[
+ M_{ii}=\lambda,\qquad
+ M_{ij}=2^{e_{ij}}\widetilde U_{ij}\ (i<j),\qquad
+ (e_{12},e_{13},e_{23})=(1,0,1).
+\]
+An upper block first reduces its input to the smaller exponent.
+The reverse block is
+\[
+ M_{ji}=2^{a_j-a_i+e_{ij}}\widetilde U_{ij}^{\dagger}.
+\]
+First lift the input from the smaller exponent. The
+answer is independent of the lift. The formula for $J$ shows that
+these blocks are adjoints. Thus $M=M^*$ for $J$, and
+$K(x,y)=J(Mx,y)$ is alternating. On the diagonal the off-diagonal
+block contributions cancel in pairs and
+$x^{\mathsf t}Hx=0$ handles the scalar terms. Both $M$ and $1+M$
+are invertible. Modulo $2W$ they are upper triangular with nonzero
+diagonal over $\mathbb F_4$, and surjectivity lifts by iteration since
+$2^6W=0$. This also proves the orthogonal direct sum description in
+Theorem~\ref{thm:three-orders}.
+
+For arbitrary additive $F:W\to W$ let
+\[
+ \Pi F=\tfrac13\big(F+\lambda^{-1}F\lambda+
+                   \lambda^{-2}F\lambda^2\big)
+      =(\lambda-\lambda^2)^{-1}(F\lambda-\lambda^2F).
+\]
+Both denominators are units and the second expression follows from
+$\lambda^2+\lambda+1=0$. The first expression shows that $\Pi F$
+commutes with $\lambda$, that $\Pi$ commutes with adjoints (the
+two nontrivial conjugations exchange places), and that
+$[\Pi F,M]=\Pi[F,M]$. The second gives $\ell(\Pi F)\le2\ell(F)$.
+
+\section{Proof of Theorem~\ref{thm:three-orders}}
+
+Write $T=T_A\oplus T_B$ and $r=\ell(T-D)$. Testing the form
+$\Omega((T-D)\cdot,\cdot)$ on $R\times S$ gives
+\[
+ \Omega\big((T-D)(u,u),(-Mv,v)\big)=J(M(T_B-T_A)u,v).
+\]
+Thus $\ell(T_A-T_B)\le r$. Here the minus sign in $S$ is needed
+over cyclic groups of exponent greater than two. In what follows
+all adjoints use $J$. Since $T_A+T_A^*=1$ and $MT_B+T_B^*M=M$,
+\[
+ MT_A-T_AM=M(T_A-T_B)+(T_A-T_B)^*M ,
+ \qquad t:=\ell([T_A,M])\le 2r .
+\]
+For the stronger one-space conclusion, the rest of the argument uses only
+$T_A+T_A^*=1$, with $t$ the image length of its commutator.
+Put $F=\Pi T_A$. We have $F+F^*=1$ and
+$\ell([F,M])\le2t$. The diagonal blocks $F_{ii}$ reduce to
+$\mathbb F_4$-linear $C_i$ with $C_i+C_i^\dagger=1$.
+
+For $i<j$ one has
+\[
+ [F,M]_{ij}\equiv
+ 2^{e_{ij}}(F_{ii}\widetilde U_{ij}-
+                 \widetilde U_{ij}F_{jj})
+ \pmod {2^{e_{ij}+1}W_i}.
+\]
+The terms involving $\lambda$ cancel by linearity over $\mathcal O_6$.
+For $i<k<j$ both $e_{ik},e_{kj}$ are strictly larger than $e_{ij}$.
+For $k<i$ or $k>j$ each term uses a map from a smaller exponent to
+a larger exponent with gap at least two, and hence has image divisible
+by $4$. This uses only additivity for the corresponding blocks of $F$.
+
+Let $b_{ij}=\operatorname{rank}_{\mathbb F_4}(C_iU_{ij}-U_{ij}C_j)$.
+A nonzero minor of this size modulo two is invertible in the
+corresponding ring of length $a_i-e_{ij}$. Restricting inputs and
+projecting outputs to the rows and columns of this minor shows
+\[
+ 2(a_i-e_{ij})b_{ij}\le \ell([F,M]_{ij})\le 2t .
+\]
+Indeed the selected outputs cover the whole submodule of tuples
+divisible by $2^{e_{ij}}$ in these coordinates. In particular
+$\operatorname{rank}(C_1-C_2)\le t$,
+$\operatorname{rank}(C_1-C_3)\le t/2$, and
+$\operatorname{rank}(C_2U-UC_3)\le t/3$. Hence
+\[
+ \operatorname{rank}(C_1U-UC_1)
+ \le (1+1/2+1/3)t=11t/6.
+\]
+By Lemma~\ref{lem:single-random} this implies $t>3n/55$. Every
+admissible endomorphism of $W$ satisfies this estimate. In the two
+decompositions we have $2r\ge t$, so $r>3n/110$ as claimed.
+\hfill$\square$
+
+\paragraph{A smaller example.}
+The same construction works for $n=2$ with
+$U=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$.
+In dimension two the adjoint condition gives $\operatorname{tr} C=1$.
+A matrix commuting with $U$ has equal diagonal entries and hence trace
+zero. The desired residue rank is therefore at least $1>n/10$.
+The rest of the proof applies verbatim. This gives questions of
+$48$ bits and excludes perfect classical play without a random choice.
+
+\paragraph{Verification.}
+The file \texttt{ThreeOrders.lean} proves the intertwiner bound and
+the two centralizer dimension calculations in Section~2 over arbitrary
+fields of characteristic two. The counting argument, mixed cyclic
+construction, rank estimates and application to the game are proved
+in this note. The Lean files of \cite{main} use the original
+four-order construction. The accompanying \texttt{three\_orders.py}
+checks the alternating perfect pairings in the $n=2$ example and
+tests the projection and leading congruences on $100$ integral
+endomorphisms. The universal quantifier in the theorem is proved by
+the argument above.
+\begin{thebibliography}{1}
+\bibitem{main}
+OpenAI Codex, sponsored by Axel Hu,
+\emph{The four-player threshold for perfect XOR games with vanishing
+classical bias}, preprint, 2026.
+\href{https://github.com/AxelHu/math-research/tree/4af08c88a7ec53cb294cd68a0ff3d766108dbe3e/papers/four-xor}{Math Research 399}.
+\end{thebibliography}
+\end{document}
