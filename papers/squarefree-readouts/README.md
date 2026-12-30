@@ -1,7 +1,7 @@
 <!-- 407 additive -->
 # Ordered cancellation for finite group readouts and the prime-square obstruction
 
-[PDF, 14 pages](paper.pdf) · [TeX](paper.tex) · [Lean](../../standalone/tensor-prices/extension/)
+[PDF, 14 pages](paper.pdf) · [TeX](paper.tex) · [Lean](../../standalone/tensor-prices/extension/formal/ScalarCriterion.lean) · [Lean dependencies](../../standalone/tensor-prices/comparison/)
 
 Sponsored by Axel Hu. Research, writing and Lean formalization by OpenAI Codex.
 
@@ -17,7 +17,7 @@ computes the integral images for all column selections. It also
 gives sum games with a perfect tensor-product strategy and a
 quantitative gap for all Schmidt states.
 
-## Reproduction
+## Verification and reproduction
 
 See [the extension](../../standalone/tensor-prices/extension/) for the exact formal
 statements, their scope, the fixed comparison library and replay commands.

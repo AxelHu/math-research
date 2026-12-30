@@ -56,7 +56,6 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 407 | [Ordered cancellation for finite group readouts and the prime-square obstruction](squarefree-readouts/) | [PDF](squarefree-readouts/paper.pdf) · [TeX](squarefree-readouts/paper.tex) · [Lean](../standalone/tensor-prices/extension/formal/ScalarCriterion.lean) |
 | 408 | [Cancelling words for cyclic readouts on finite abelian p-groups](cyclic-readouts/) | [PDF](cyclic-readouts/paper.pdf) · [TeX](cyclic-readouts/paper.tex) · [Examples](cyclic-readouts/tools/examples.py) |
 
-
 ## Algebra, tensors and finite fields
 
 | No. | Paper and verification notes | Files |
@@ -86,6 +85,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 318 | [Completely split rational maps in small characteristic](small-characteristic/) | [PDF](small-characteristic/paper.pdf) · [TeX](small-characteristic/paper.tex) · [Lean](../formal/SmallCharacteristic.lean) |
 | 319 | [Four-question XOR games and the Klein obstruction to exponential decay](klein-correlations/) | [PDF](klein-correlations/paper.pdf) · [TeX](klein-correlations/paper.tex) · [Lean](../formal/KleinCorrelations.lean) |
 | 321 | [Ordered refutations and perfect strategies for Cayley XOR games](cayley-game/) | [PDF](cayley-game/paper.pdf) · [TeX](cayley-game/paper.tex) · [Lean](../formal/CayleyGame.lean) |
+| 322 | [Sharp prime-degree obstructions to ordered cancellation in permutation tables](prime-obstruction/) | [PDF](prime-obstruction/paper.pdf) · [TeX](prime-obstruction/paper.tex) · [Lean](../formal/PrimeObstruction.lean) |
 | 351 | [Balanced fusion products and LLT polynomials](fusion/) | [PDF](fusion/paper.pdf) · [TeX](fusion/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/BalancedFusionSeparation.lean) |
 | 352 | [A positive rule for graded Littlewood–Richardson coefficients in two-factor fusion](fusion-characters/) | [PDF](fusion-characters/paper.pdf) · [TeX](fusion-characters/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionCharactersMinimum.lean) |
 | 353 | [The first two truncations of local Weyl modules in type A](truncated-flags/) | [PDF](truncated-flags/paper.pdf) · [TeX](truncated-flags/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/TruncatedFlagsDetector.lean) |
@@ -140,7 +140,6 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 403 | [Sharp information bounds for ranks of linear observations](observation-rank/) | [PDF](observation-rank/paper.pdf) · [TeX](observation-rank/paper.tex) · [Lean](../standalone/tensor-prices/formal/RankTransport/Extremum.lean) |
 | 404 | [Simultaneous coordinates for tests of hidden phases](simultaneous-coordinates/) | [PDF](simultaneous-coordinates/paper.pdf) · [TeX](simultaneous-coordinates/paper.tex) · [Lean](../standalone/tensor-prices/formal/Splitting/Strings.lean) |
 | 405 | [Changing the coefficient ring for chains of submodules](submodule-chains/) | [PDF](submodule-chains/paper.pdf) · [TeX](submodule-chains/paper.tex) · [Lean](../standalone/tensor-prices/formal/ChainComparison/ChainAction.lean) |
-
 
 ## Geometry and fractals
 

@@ -6,7 +6,7 @@ The numbered series contains research preprints by Axel Hu, with assistance from
 
 This series continues [Entropy and tensors](https://github.com/AxelHu/entropy-and-tensors).
 Earlier articles retain their original numbers and links.
-Each entry pairs a manuscript with Lean proofs. The verification section
+Entries with Lean proofs link their sources. The verification section
 of each article states which results are formalized and which rely on
 the manuscript.
 

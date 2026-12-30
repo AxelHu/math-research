@@ -27,6 +27,12 @@ For the prime-field case see [Ordered cancellation](../ordered-cancellation/).
 For the general obstruction at a prime square see
 [Finite group readouts](../squarefree-readouts/).
 
+## Verification
+<!-- proof: manuscript -->
+
+The theorems are proved in the manuscript. The examples are
+independent finite checks.
+
 ## Reproduction
 
 Compile paper.tex with pdfLaTeX three times. Run the following

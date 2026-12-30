@@ -1,0 +1,759 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Sharp prime-degree obstructions to ordered cancellation in permutation tables},pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ad}{\op{ad}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rrep}[1]{\langle #1\rangle_p}
+\title{\vspace{-10mm}\textcolor{ink}{Sharp prime-degree obstructions to ordered\\cancellation in permutation tables}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-10mm}
+\begin{abstract}
+An integer relation among the rows of a table balances every
+letter in each column. We ask which multiples can be arranged in
+one word that freely cancels in all columns. Through Magnus degree
+$c$ the least universal multiplier is $\operatorname{lcm}(1,\ldots,c)$.
+One family witnesses sharpness in every degree below its alphabet
+size $m$. For the same family the exact lifting index has prime
+divisors precisely the primes less than $m$. Each prime $p$ in this
+range is first detected in degree $p$, already over the prime field.
+The degree-$p$ obstruction survives for just the translations of
+the plane over an odd prime field. On this smaller table even
+multiplicity one is possible through degree $p-1$ over the integers.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+
+\section{What can be ordered?}\label{sec:intro}
+
+Let $I$ be a finite set of rows. A column (or player) is a map
+$\pi:I\to Q$ into a finite alphabet. Take a nonempty family of
+columns, with alphabets allowed to vary. A vector $r\in\Z^I$ is an
+\emph{incidence relation} when for every column and every letter
+$u$ we have
+\[
+                \sum_{\pi(i)=u}r_i=0 .
+\]
+For example, take rows $E_x$ and $O_y$ on two copies of a set
+with $m$ letters. Each player matches the two copies by a permutation
+and reads the same question on each matched pair. The difference
+of the two row sums balances every player. Can one order this
+difference, allowing extra positive and negative copies of the
+same row, so that all players can cancel it by adjacent pairs?
+
+A signed word in the rows has vector of exponent sums
+$\sum_j\epsilon_j i_j$ for signs $\epsilon_j\in\{1,-1\}$, identifying
+a row with its unit vector. It is an \emph{ordered lift} of its
+vector if its image under each column is the identity in the free
+group on that column's letters. Thus only adjacent inverse pairs
+need to be deleted. Each player may choose the deletions separately.
+Following the word formulation of XOR refutations in \cite{WHKN},
+one can instead use unsigned lists of even length, test adjacent
+equal letters, and count positions with alternating signs starting
+with a plus. We prescribe the entire vector and impose no parity
+condition on a payoff.
+
+A weaker test uses the Magnus series in noncommuting variables,
+over $\Z$ or a specified field. Send a question $u$ to
+$1+X_u$ and its inverse to $1-X_u+X_u^2-\cdots$. A word
+\emph{passes through degree $c$} if the terms of positive degree
+at most $c$ vanish in every column. Exact cancellation implies
+every such test. Degree one just tests the incidence equations
+over the coefficient ring.
+
+The signed and alternating conventions have identical existence
+criteria at each degree and for exact lifting. Indeed, for a
+word of total exponent zero fix a row $B$ and replace each
+positive $i$ by $i,B$ and each inverse $i^{-1}$ by $B,i$,
+using alternating signs in the new word. The vector is unchanged.
+In a player projection the substitution sends
+$x_u\mapsto x_u x_{\pi(B)}^{-1}$, where $x_u$ is the free
+generator. It preserves the degree filtration, since the new
+increments have zero constant term. On an alternating list,
+deleting adjacent equal questions preserves alternation and is
+exactly free reduction. If there are no rows the empty list works.
+
+For a fixed relation $r$, the multiplicities $k\in\Z$ admitting
+a lift of $kr$ form a subgroup by concatenation and inversion.
+Call its nonnegative generator the \emph{lifting index}, specifying
+the degree and ring for a truncated test. For the table of all
+$m!$ matchings above, we obtain the following results.
+\begin{itemize}
+\item Through integral degree $c<m$ the index is
+$\operatorname{lcm}(1,\ldots,c)$. The upper bound works for
+all tables, even with $c$ unrestricted.
+\item For exact lifts the index is positive and has precisely
+the prime divisors $p<m$. We determine the first degree detecting
+each prime. We do not assert a formula for all its valuations.
+\item At the boundary $m=c=4$, degree four detects a second
+factor of two. The integral index is twelve.
+\end{itemize}
+For the smaller table of translations on the prime plane we use
+the action of transverse translations on polynomials of degree
+$p$. The reduction of $z^p$ to $z$ as a function over $\F_p$ is
+essential in the summation argument.
+
+\section{The universal integral multiplier}\label{sec:univ}
+
+Write $L_c=\operatorname{lcm}(1,\ldots,c)$, $c\ge1$.
+There is a simultaneous bound over all finite alphabets and all
+numbers of columns.
+
+\begin{thm}\label{thm:univ}
+On every finite table, every integer incidence relation $r$ admits
+a word of vector $L_c r$ whose projections have zero Magnus terms
+over $\Z$ in degrees $1,\ldots,c$.
+The integer $L_c$ is the smallest positive multiplier with this
+property, already for one relation on the full permutation table of
+size $c+1$.
+\end{thm}
+
+We prove the upper bound here. The lower bound is given in
+Section~\ref{sec:perm-lower}. We include the integral arguments
+behind the use of exponential and logarithm.
+
+\subsection{From series to words}
+
+Use the noncommuting formal variables $X_i$ of the row alphabet.
+Write $\Delta$ for the multiplicative coproduct
+\[
+ \Delta(1+X_i)=(1+X_i)\otimes(1+X_i),
+\]
+with total degree in the completed tensor product.
+The Magnus expansion of every word has constant term one and is
+group-like, meaning $\Delta U=U\otimes U$.
+
+\begin{lem}\label{lem:integral}
+If a group-like rational series with constant term one has integral
+coefficients through degree $c$, it agrees through that degree
+with the Magnus expansion of a word.
+\end{lem}
+\begin{proof}
+Suppose a word has been found through degree $d-1$, starting with
+the empty word. Multiply the series on the left by the inverse
+word series. The new series is group-like, integral through
+degree $c$ and of the form $1+P_d+\cdots$. In total degree $d$,
+$P_d$ is primitive for the ordinary coproduct
+$\Delta_0 X_i=X_i\otimes 1+1\otimes X_i$, since this is the
+linear part of $\Delta$ on generators. Thus $P_d$ is an integral
+linear combination of Lie brackets in the letters.
+
+Here is a direct proof of this last standard fact. Separate by
+multidegree, so each component is still primitive. Induct on the
+number of letters counted with multiplicity. A polynomial supported
+on one letter reduces to the binomial theorem. Otherwise choose a
+letter $x$ that occurs and put $z_{j,y}=(\operatorname{ad}x)^j y$
+for $j\ge0$ and each other letter $y$. The words
+\[
+ z_{j_1,y_1}\cdots z_{j_s,y_s} x^t
+\]
+are an integral basis of the associative algebra. Their leading
+words in lexicographic order with $x$ largest are
+$x^{j_1}y_1\cdots x^{j_s}y_s x^t$, giving a unitriangular matrix
+in each multidegree. Apply the coproduct and set every $y$ in
+the right tensor factor to zero. Each $z_{j,y}$ is primitive,
+so in this specialization it becomes $z_{j,y}\otimes 1$.
+Primitivity of the original component forces all terms with $t>0$
+to be absent, by taking the largest possible right power of $x$.
+The component is now primitive in the free associative algebra
+on the $z_{j,y}$, with strictly fewer letters in every word.
+Induction proves the assertion.
+
+Replace a Lie bracket by the corresponding group commutator
+$[u,v]=uvu^{-1}v^{-1}$. Its first possible nonconstant term
+is that bracket in the sum of the input degrees. Products and
+integer powers add and scale these leading terms. Thus one can
+append a word correcting $P_d$ without changing any lower degree.
+\end{proof}
+
+\subsection{Controlling the denominators}
+
+\begin{lem}\label{lem:denom}
+For positive integers $j_1,\ldots,j_s$ of sum at most $c$,
+\[
+ s!\prod_{\nu=1}^s j_\nu\quad\text{divides}\quad L_c^s .
+\]
+\end{lem}
+\begin{proof}
+Fix a prime $p$ and put $a=\lfloor\log_p c\rfloor$.
+At most $p-1$ of the $j_\nu$ can have $p$-valuation $a$,
+since $c<p^{a+1}$. Hence $\sum_\nu (a-v_p(j_\nu))$
+is at least $s-(p-1)$. This pays for $v_p(s!)$.
+Indeed for $s<p$ the factorial is a unit at $p$. For $s\ge p$,
+Legendre's formula gives
+\[
+ v_p(s!)\le (s-1)/(p-1)\le s-(p-1).
+\]
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:univ}]
+Consider the single series
+\[
+ U=\exp\left(L_c\sum_i r_i\log(1+X_i)\right).
+\]
+The logarithms are primitive for $\Delta$, since the two tensor
+factors commute. Thus $U$ is group-like. Every term in degree at
+most $c$ is integral by Lemma~\ref{lem:denom}, applied to the
+degrees chosen from the $s$ logarithms in the exponential expansion.
+Under each question projection the sum inside the exponential
+is identically zero by the incidence equations. By
+Lemma~\ref{lem:integral} one word agrees with $U$ through degree
+$c$. The linear coefficients give its exact vector $L_c r$, and
+all the projected coefficients in those degrees vanish. Converting
+to alternating positions preserves both conclusions.
+\end{proof}
+
+The multiplier does not depend on the table. For instance $L_4=12$,
+so the first four degrees never exclude the twelfth multiple of
+any relation.
+
+\section{The upper bound for the full permutation table}
+\label{sec:perm-upper}
+
+Let $X,Y$ be two sets of size $m\ge2$. For each bijection
+$\sigma:X\to Y$ there is one player, reading $\sigma(x)$ at $E_x$
+and $y$ at $O_y$. Put $r=\sum_x E_x-\sum_y O_y$.
+
+\begin{thm}\label{thm:perm-upper}
+In the full permutation table, some power of $(m-1)!$ times $r$
+admits an ordered lift.
+\end{thm}
+
+We distinguish one $E$ letter. This removes a factor $m$ from the
+group over which we average. The group now permutes the projections,
+and we arrange for their values to agree after labelling the
+outputs by the $O$ side. The final step extends a compatible
+family of words under deletion of letters.
+
+\begin{proof}
+Fix $0\in X$ and work in the free group $F$ on all $O_y$ and
+all $E_x$ other than $E_0$, with $E_0=1$. A configuration consists of
+\begin{itemize}
+\item a partition $\beta$ of $Y$ with one marked block $B_0$,
+\item a map $\alpha:X\to\beta$ with $\alpha(0)=B_0$ and
+$|\alpha^{-1}(B)|=|B|$ for each block.
+\end{itemize}
+The projection $\pi_{\beta,\alpha}:F\to F_\beta$ uses the free
+group on blocks other than $B_0$, with $B_0$ interpreted as the
+identity. Send $E_x$ to $\alpha(x)$ and $O_y$ to its block.
+Its rank is $\ell=|\beta|-1$. At the top rank $m-1$ these are
+the based projections of our players. Merging any two blocks,
+keeping the mark on the image of $B_0$, gives a new configuration.
+
+We construct a word $W$ whose projections at every fixed marked
+partition $\beta$ are independent of $\alpha$. Each $E_x$ for
+$x\ne0$ will have the same exponent sum, a power of $(m-1)!$.
+Start with any listing of these $E_x$ once each. The rank-zero
+condition is automatic. Increase $\ell$ one unit at a time.
+
+Suppose independence is known below rank $\ell$. For each marked
+partition of rank $\ell$ put
+\[
+ U_\beta=\bigcap_\rho\ker(F_\beta\to F_\rho),
+\]
+over all single mergers. Then projected values are independent
+of $\alpha$ modulo $U_\beta$. Write $U^{(h)}$ for the derived
+series starting at $U^{(0)}=U$. We first arrange independence
+modulo $U_\beta^{(d)}$ for all such $\beta$ and any prescribed $d$.
+
+Let $D$ permute $X$ fixing $0$, acting on $F$ by permuting the
+$E$ letters. This group acts transitively on the assignments
+$\alpha$ at fixed $\beta$. For a bijection $\tau:X\to Y$ let
+$R_\tau$ replace $E_x$ for $x\ne0$ by $O_{\tau(x)}$, keeping
+the $O$ letters fixed. Use the operation
+\begin{equation}\label{eq:perm-avg}
+ W\ \longleftarrow\ \prod_{g\in D}\big((gW)R_\tau(W)^{-1}\big)
+\end{equation}
+in any fixed order, using the old word throughout the right side.
+This multiplies the common $E$ count by $|D|$. Any independence
+already obtained, exact or modulo a normal subgroup of $F_\beta$,
+persists. Indeed $\pi_{\beta,\alpha}(gW)$ uses a permuted assignment
+and $\pi_{\beta,\alpha} R_\tau(W)$ is independent of $\alpha$.
+
+For a chosen $\beta$ take $\tau(0)\in B_0$. Now the latter common
+value is itself a projection of $W$ at $\beta$. If independence
+holds modulo $U_\beta^{(h)}$, every factor in \eqref{eq:perm-avg}
+projects into this subgroup. As $\alpha$ varies the multiset of
+projected factors is unchanged by transitivity. Their products
+are equal modulo $U_\beta^{(h+1)}$. Visiting each marked partition
+of rank $\ell$ in turn, and repeating, gives the desired depth.
+
+Choose $d\ge1$ with $2^d$ at least the total number of configurations.
+Fix a configuration $c=(\beta,\alpha)$ of rank $\ell$.
+For every other configuration $b$ of rank at most $\ell$ we have
+\[
+ U_\beta\ \subseteq\ \pi_c(\ker\pi_b).
+\]
+In fact, on the full row set including $E_0$, some two rows in
+different blocks of $c$ have the same block at $b$. Otherwise
+$b$ would refine $c$, and the rank constraint would force equality.
+The quotient of those two generators belongs to $\ker\pi_b$, and
+the normal closure of its projection is the kernel of a single
+merger at $\beta$. This also applies when one generator is the
+identity. All projections are onto.
+
+Thus every element of $U_\beta^{(d)}$ lifts to a word in $[F,F]$
+projecting to the identity at every such $b$. Indeed this derived
+subgroup is generated by balanced commutators in $2^d$ entries from
+$U_\beta$. This follows inductively by expanding commutators of
+products, since conjugation in $U_\beta$ preserves the set of
+such values. Assign a different input to each $b$ and lift it
+through $\ker\pi_b$. Each resulting commutator vanishes at all
+those projections. Append such a correction to set the projection
+at $c$ to the chosen common target, namely the value of $W$ at
+one fixed assignment for $\beta$. Its ratio to the current value
+lies in $U_\beta^{(d)}$. Correct all configurations of rank $\ell$
+in turn. Counts remain unchanged, completing the induction.
+
+At the top rank let $f_y$ be the common projected word on
+$Y\setminus\{y\}$ for the mark $\{y\}$. These words agree under
+double deletion. Indeed deleting $z$ from $f_y$ and $y$ from $f_z$
+gives two projections with marked block $\{y,z\}$ and all other
+blocks singleton, which agree by construction. Hence there is a
+word $V$ on the $O$ letters whose deletion of each $O_y$ is $f_y$.
+Start from the empty word and treat the indices in order. To fix
+$y$, append the inverse of the current deletion followed by $f_y$,
+using only the remaining letters. This correction vanishes on each
+earlier deletion by compatibility.
+
+The word $WV^{-1}$ vanishes at every based projection. Its $E_x$
+counts for $x\ne0$ are still the same number $k$, and every $O_y$
+has count $-k$ by projecting at a player with $\sigma(0)\ne y$.
+Replace each positive row $x$ by the two rows $x,E_0$, and each
+inverse row $x^{-1}$ by $E_0,x$. The inserted $E_0$ count is $k$.
+At each player the substitution sends every question generator $u$
+to the product of the involutions at $u$ and at $\sigma(0)$, so
+the new alternating word cancels.
+\end{proof}
+
+\section{An alternating form from one word}\label{sec:form}
+
+We give a common test for permutation tables and their subfamilies.
+Identify the two index sets, write $\eta_i=1$ on the $E$ rows
+and $-1$ on the $O$ rows, and fix a word of vector $k\eta$.
+Work over a ring $R$ equal to $\Z$ or a prime field. Use commuting
+variables $Z_i$ indexed by the $2m$ rows. For a fixed integer
+$d\ge2$, evaluate the word on triangular matrices
+\[
+             i\longmapsto
+             \begin{pmatrix}1+Z_i&b_i\\0&1\end{pmatrix}
+\]
+where the $b_i$ form a basis of a free module over $R[[Z]]$.
+The diagonal acts by scalar multiplication. Let $F_i(Z)$ be
+the degree $d-1$ part of the coefficient of $b_i$ in the upper
+entry. The full diagonal product $D=\prod_i(1+Z_i)^{k\eta_i}$
+satisfies
+\[
+                    \sum_i Z_i F_i(Z)=[D]_d .
+\]
+Indeed, replacing $b_i$ by $Z_i$ turns the upper entry into the
+diagonal minus one, also for inverse letters.
+
+For a column $\pi$ let $G_\pi$ be the graph of the matching in
+row coordinates, i.e.\ the space of vectors constant on the
+fibres of $\pi$. Assume that the word passes through degree $d$.
+The polynomial one-form $\sum_i F_i(Z)\,dZ_i$ pulls back to zero
+on $G_\pi$. To see this, identify both the variables and the
+basis vectors on each fibre. A product of $d$ generator increments
+has upper entry consisting of $d-1$ variables followed by one
+basis vector. Only Magnus degree $d$ contributes. This vanishing
+is a formal polynomial identity even over a finite field.
+
+Take the negative exterior derivative
+\[
+ A_Z(Y,W)=\sum_{i,j} Y_i W_j
+               (\partial_j F_i-\partial_i F_j)(Z).
+\]
+It has degree $d-2$ in $Z$. It vanishes whenever $Z,Y,W$ are
+in the same graph. For the paired variables $Z=P(u)=(u,u)$,
+Euler's identity gives
+\begin{equation}\label{eq:prime-euler}
+ A_Z(Z,W)=(-1)^{d-1}k\sum_i\eta_i Z_i^{d-1} W_i
+                         -d\sum_i F_i(Z)W_i .
+\end{equation}
+In fact the coefficient of $W_j$ on the left is
+$\partial_j[D]_d-dF_j$. Differentiate $D$ before specializing.
+Then $D(P(u))=1$ and $\partial_j D$ specializes to
+$k\eta_j/(1+Z_j)$. Taking degree $d-1$ gives the first term.
+
+\section{Sharpness on the full permutation table}
+\label{sec:perm-lower}
+
+\begin{thm}\label{thm:perm-lower}
+On the full permutation table of size $m\ge2$, for $1\le c<m$,
+the realizable multiplicities through integral Magnus degree $c$
+form precisely $L_c\Z$. The primes dividing the exact ordered
+lifting index are precisely the primes $p<m$. For each such prime
+the obstruction to multiplicity prime to $p$ first occurs in
+degree $p$, already modulo $p$.
+\end{thm}
+
+\begin{proof}
+Identify $X,Y$ with the same index set. Suppose that a word of
+vector $kr$ passes through degree $d$, $2\le d<m$. Use
+\eqref{eq:prime-euler} at $Z=P(u)=(u,u)$ with formal variables
+$u_i$ over $\Z$ or over a field of odd characteristic, with
+the integer $d$ as the degree parameter. Write $e_i,o_i$ for
+the two coordinate vectors at $i$, $P_i=e_i+o_i$, and put
+\[
+ B_{hi}= A_{P(u)}(P_h,o_i).
+\]
+We claim that
+\begin{equation}\label{eq:perm-dif}
+ (u_i-u_j)\mid B_{hi}-B_{hj}\qquad(i\ne j).
+\end{equation}
+Here $R$ is $\Z$ or the chosen field. For $h\notin\{i,j\}$ specialize to $u_i=u_j$. The graph of the
+transposition contains $P_h$ and $e_i+o_j$, while the identity
+graph contains $P_h$ and $P_i$. Both contain $P(u)$, proving
+the claim in this case.
+
+Fix any third label $l$ and specialize further to $u_i=u_j=u_l$.
+For all six permutations of this triple the form vanishes on the
+corresponding graphs. Write $D_{ij}=A_{P(u)}(o_i,o_j)$.
+Evaluate at the two graph vectors $e_i+o_{\sigma i}$ and
+$e_j+o_{\sigma j}$ and take the alternating sum over $\sigma$.
+Terms involving at most one permuted label cancel. The result is
+\[
+ 2(D_{ij}+D_{jl}+D_{li})=0.
+\]
+For $h=i$ or $j$, choose another input label in the triple.
+Compare the two permutations sending $h$ to $l$ and the other
+input to $i$ or $j$. Subtraction gives
+$A_{P(u)}(e_h+o_l,o_i-o_j)=0$. By the triangle identity,
+$A_{P(u)}(o_h-o_l,o_i-o_j)=0$ as well. Thus
+$B_{hi}-B_{hj}$ vanishes on every such triple diagonal.
+After setting $u_i=u_j$, it is therefore divisible by
+$\prod_{l\ne i,j}(u_i-u_l)$, of degree $m-2>d-2$.
+Since the form has degree $d-2$, this proves \eqref{eq:perm-dif}.
+
+For each $h$ there is consequently a polynomial $Q_h(T)$ of
+degree at most $d-2$ in $T$ with coefficients in $R[u]$
+such that $Q_h(u_i)=B_{hi}$ for all $i$. Indeed, interpolate
+in order, keeping the total degree at most $d-2$. Each residual
+at the next $u_i$ is divisible by $u_i-u_j$ for every earlier $j$,
+hence by their product since these are distinct prime factors.
+Multiply the quotient by the corresponding product of $T-u_j$
+and add it to the interpolant. This keeps the degree bound.
+
+By \eqref{eq:prime-euler} the polynomial
+\[
+ Q(T)=(-1)^{d-1}kT^{d-1}+\sum_h u_h Q_h(T)
+\]
+has $Q(u_i)=-d F_{O_i}(P(u))$ for every $i$. Over $\Z$ this
+implies $d\mid k$. Indeed take any $d$ of the $u_i$ and multiply
+the evaluation system by the adjugate Vandermonde matrix.
+Every coefficient of $k\prod_{i<j}(u_j-u_i)$ on these variables
+is divisible by $d$, and the Vandermonde determinant has a
+coefficient one. Over $\F_p$ for odd $d=p$ the same argument
+gives $k=0$ in the field.
+
+For $p=2$ and $m\ge3$,
+let $A_{ij},D_{uv},C_{iv}$ denote the signed counts of ordered
+pairs $(E_i,E_j),(O_u,O_v),(E_i,O_v)$ in the word. Each pair
+of positions is weighted by the product of its signs. For distinct
+letters these are Magnus coefficients. The reverse count for
+$(O_u,E_j)$ is $-k^2-C_{ju}$. Vanishing at
+every permutation yields, for all $i\ne j$ and $u\ne v$,
+\[
+ A_{ij}+D_{uv}+C_{iv}-C_{ju}=k^2
+\]
+by taking a player matching $i,j$ to $u,v$. Using any third
+index $i$ and subtracting the equations at $j,j'$ with the same
+$u,v$ shows that
+$C_{ju}-C_{j'u}$ is independent of $u$ (choose any $v\ne u$). Hence $C_{iu}=a_i+b_u$.
+It follows that $A_{ij}+a_i-a_j$ is constant for $i\ne j$.
+Adding the two orders gives $k^2=0$ modulo two.
+
+Taking $2\le d\le c$ proves $L_c\mid k$ in the integral test.
+Together with the upper bound in Theorem~\ref{thm:univ} this
+proves both the exact test and sharpness of the universal multiplier.
+The exact lifting index has no prime divisor $\ge m$ by
+Theorem~\ref{thm:perm-upper}. Every $p<m$ divides it by the
+degree-$p$ test, and the multiplier $L_{p-1}$ proves the necessity
+of going that far.
+\end{proof}
+
+\section{The first four-letter endpoint}\label{sec:four}
+
+\begin{prop}\label{prop:four}
+For the full permutation table with $m=4$, passing through degree
+four modulo two forces $4\mid k$. The lifting index through
+degree four over $\Z$ is $12$.
+\end{prop}
+\begin{proof}
+We give a small finite identity to check the extra factor of two.
+Index the letters by $0,1,2,3$. Use $\F_2$ and write $[s]$ for the
+Magnus coefficient of a row string $s$. We know $k=2h$ by the
+pair argument, so $[i]=0$ and
+$[O_iO_i]=\binom{-2h}{2}=h\bmod 2$.
+Write $C_{iu}=[E_iO_u]$. By the same pair argument
+$C_{iu}=a_i+b_u$. Put
+\[
+ T_{uv}=\sum_{1\le i<j\le 3} C_{iu}C_{jv}.
+\]
+Then $T_{uv}+T_{vu}=0$, since each $a_i$ occurs twice in
+$\sum_{i<j}(a_i+a_j)(b_u+b_v)$ on these three indices.
+
+We claim that the following sum is zero:
+\begin{equation}\label{eq:four}
+   \sum_{1\le u<v\le3}
+   \big([O_uO_u][O_vO_v]+T_{uv}+T_{vu}\big).
+\end{equation}
+Here is the certificate. Products of coefficients expand by
+interleaving the strings, allowing two equal letters from
+different strings to merge into one. This follows from the
+multiplicative coproduct in Section~\ref{sec:univ}, in which
+$\Delta X_i$ has the third term $X_i\otimes X_i$.
+For each ordered pair $u,v$ used in $T_{uv}$, abbreviate
+$E_1,E_2,E_3,O_u,O_v$ by $x,y,z,a,b$. Add to $T_{uv}$ the zero
+\[
+\begin{split}
+ &[x][yab]+[x][zab]+[y][zab]+[b][azy]+[a][yab]\\
+ &\qquad{}+[y][aab]+[y][ab]+[b][zaa]+[a][abb].
+\end{split}
+\]
+After expansion, the resulting sum in \eqref{eq:four} is the
+sum of the following projected coefficients over all six
+permutations $(a,b,c)$ of $(1,2,3)$, now using letters for
+indices. A matching $\sigma$ is listed by its four values.
+A digit $i$ in a string means the common question at
+$E_i,O_{\sigma(i)}$.
+\[
+\begin{array}{c|l}
+ \sigma & \text{strings}\\ \hline
+ (a,0,b,c)&1223,\ 1332,\ 322,\ 3322\\
+ (a,b,0,c)&2131,\ 2331\\
+ (a,b,c,0)&3121,\ 3221
+\end{array}
+\]
+For reproducibility the parity comparison is implemented in
+\texttt{FourIdentity.lean} and independently in \texttt{four.py}.
+One may check it by toggling strings in an initially empty set.
+For each product, recursively remove the first letter on either
+side, or on both sides if equal, prefixing the removed letter.
+When one side is empty, append the other and toggle the result.
+Then for each table entry toggle the $2^{\text{length}}$ strings
+of row choices. The set is empty. All the displayed probes vanish
+by hypothesis. Thus \eqref{eq:four} gives $3h^2=0$ in $\F_2$.
+
+Over $\Z$, degree three also forces $3\mid k$, and
+Theorem~\ref{thm:univ} supplies the upper bound.
+\end{proof}
+
+\section{Just the translations of the prime plane}\label{sec:prime-degree}
+
+Let $p$ be an odd prime and $V$ the functions on $\F_p^2$ with
+values in $\F_p$. For the column indexed by $a\in\F_p^2$, the
+questions at $E_x$ and $O_x$ are $x$ and $x+a$ respectively.
+The matching therefore pairs $E_x$ with $O_{x-a}$.
+Write $R_a u(x)=u(x+a)$. The graph in Section~\ref{sec:form}
+is $G_a=\{(u,R_a u):u\in V\}$. Use the same difference $r$
+of row sums.
+
+\begin{thm}\label{thm:oddprime}
+If a word of vector $kr$ passes through degree $p$ modulo $p$
+at every translation, then $p\mid k$.
+\end{thm}
+
+The same conclusion holds when, for every translation, the
+identity question is first set equal to the identity of the
+free group. Indeed the conversion to alternating positions with
+$B=E_0$ sends $x_s\mapsto x_s x_0^{-1}$ for each remaining
+generator. This preserves the filtration and gives a word on all
+letters with the same row vector.
+
+\subsection{A value forced by the diagonal}
+Use $d=p$ in \eqref{eq:prime-euler} over $\F_p$. The entire
+second sum vanishes.
+Write $\ell_t(x)=t_1 x_1+t_2 x_2$,
+$[t,s]=t_1s_2-t_2s_1$. For a parameter $\alpha=(\alpha_1,\alpha_2)$ put
+\[
+ w=(\alpha_2,-\alpha_1),\qquad w_t=\ell_t(w)=[t,\alpha],\qquad
+ P(u)=(u,u),\qquad M(u)=(-u,u).
+\]
+Define the bilinear form
+\[
+ B(u,v)=A_{P(\ell_\alpha)}(P(u),M(v)).
+\]
+Its coefficients are homogeneous of degree $p-2$ in $\alpha$.
+Equation~\eqref{eq:prime-euler} implies the polynomial identity
+\begin{equation}\label{eq:prime-value}
+ B(\ell_\alpha,\ell_s^{p-1})=\kappa w_s^{p-1},
+ \qquad \kappa=-2k\pmod p .
+\end{equation}
+In fact $\sum_{x\in\F_p^2}\ell_\alpha(x)^{p-1}\ell_s(x)^{p-1}$
+picks out the coefficient of $x_1^{p-1}x_2^{p-1}$, which is
+$[s,\alpha]^{p-1}$ by $\binom{p-1}{j}=(-1)^j$ in $\F_p$.
+We will show that $\kappa$ must vanish.
+\subsection{A transverse translation}
+
+Fix $w=(a,b)\ne0$ with $\alpha=(-b,a)$. For $z\in\F_p$ put
+$R=R_{zw}$. Since $R^p=1$, $R+1$ is invertible. The graph $G_{zw}$
+contains $P(\ell_\alpha)$ and can be written
+\[
+ \{P(u)+M(J_z u): u\in V\},\qquad J_z=(R-1)(R+1)^{-1}.
+\]
+Subtract the vanishing of $A$ on the graphs for $z$ and $-z$.
+Since $J_{-z}=-J_z$, we obtain $B(u,J_zv)=B(v,J_zu)$.
+
+Define $D_*v$ as the coefficient of $z$ in the unique polynomial
+of degree less than $p$ representing $v(x+zw)$ as a function of
+$z\in\F_p$. Since
+\[
+ J_z=\sum_{i=1}^{p-1}(-1)^{i+1}R_{izw},\qquad
+ \sum_{i=1}^{p-1}(-1)^{i+1}i=\tfrac12\quad\text{in }\F_p,
+\]
+comparison of linear coefficients yields
+\begin{equation}\label{eq:linear-transverse}
+ B(u,D_*v)=B(v,D_*u).
+\end{equation}
+Writing $D=w\cdot\nabla_x$ on polynomials in $x$, we have
+$D_*v=Dv$ for $\deg v<p$. For homogeneous $v$ of degree $p$,
+\[
+ D_*v=Dv+v(w)\mathbf1,
+\]
+because $z^p$ reduces to $z$.
+
+\subsection{Summing over directions}
+
+Use the representatives $w=(1,b)$ for $b\in\F_p$, together with
+$w_\infty=(0,1)$. Write
+\[
+ m_i(x)=x_1^i x_2^{p-1-i}\quad(0\le i\le p-1),\qquad
+ u_j(x)=x_1^j x_2^{p-j}\quad(1\le j\le p-1).
+\]
+Apply \eqref{eq:linear-transverse} to $u_j,u_{p-j}$, divide by $j$
+and sum over $j$ and over the directions $w$. The terms involving
+$B(u_j,Du_{p-j})$ and $B(u_{p-j},Du_j)$ sum to zero: each is
+homogeneous of degree $p-1$ in $w$, and for every such polynomial
+$H$ one has
+\[
+ \sum_{b\in\F_p}H(1,b)+H(0,1)=0.
+\]
+The remaining terms agree in pairs under $j\leftrightarrow p-j$
+and vanish at $w_\infty$. Dividing by two gives
+\[
+ 0=\sum_{b\in\F_p}\sum_{j=1}^{p-1}\frac{b^j}{j}B(u_j,\mathbf1)
+ \quad (w=(1,b)).
+\]
+
+At $w=(1,b)$ apply \eqref{eq:linear-transverse} again with
+$x_1,u_j$. Since $Du_j=j(m_{j-1}-b m_j)$, this gives
+\[
+ B(u_j,\mathbf1)=j B(x_1,m_{j-1}-b m_j)
+                      + b^{p-j}B(x_1,\mathbf1).
+\]
+The final terms drop out of the preceding sum since
+$\sum_{j=1}^{p-1}1/j=0$. The others telescope, yielding
+\[
+ 0=\sum_{b\in\F_p}B(x_1,bm_0-b^p m_{p-1})
+   =\sum_{b\in\F_p} b B(x_1,m_0-m_{p-1}).
+\]
+By the same homogeneous summation rule, the right side equals
+$-B(x_1,m_0-m_{p-1})$ at $w_\infty$. Here $\ell_\alpha=-x_1$,
+so \eqref{eq:prime-value} with $s=(0,1)$ and $(1,0)$ identifies it
+with $\kappa$. This proves Theorem~\ref{thm:oddprime}.
+
+\subsection{Sharpness of the degree}
+
+\begin{prop}\label{prop:lowdegrees}
+On the prime plane the vector $r$ itself passes through integral
+degree $c$ for some alternating word if and only if $c<p$.
+\end{prop}
+\begin{proof}
+The necessity follows by reduction modulo $p$. For sufficiency,
+Theorem~\ref{thm:univ} gives a word with multiplicity $L_{p-1}$
+through degree $p-1$. A second word has exact cancellation and
+multiplicity a power of $p$. Indeed translate both row families
+simultaneously. This group of order $p^2$ preserves the equivalence
+relation of questions in each column. In the quotient the two rows
+match at every column, and their difference lifts by the orbit
+lifting theorem of \cite[\S4]{Cayley} to an exact word with vector
+$(p^2)^j r$ for some $j\ge0$. The orbit sums have no stabilizer
+multiplicities here. Take integral powers and concatenate, using
+B\'ezout's identity for these two coprime multiplicities.
+\end{proof}
+
+\clearpage
+\section*{Verification}
+
+The accompanying Lean project \texttt{PrimeObstruction} proves
+the upper multiplier and the full-table equivalence, constructs the
+factorial-power lift, and proves the exact prime spectrum. It also
+checks the four-letter endpoint by the integral theorem and a
+finite parity identity. On the plane it proves the obstruction
+for signed words and the exact degree cutoff for alternating lists.
+The file \texttt{Audit.lean} gives theorem statements and axiom
+queries. The proof of existence at low degrees imports the orbit
+lifting construction from \href{https://github.com/AxelHu/math-research/tree/main/papers/cayley-game}{\texttt{CayleyGame}}. The extra observation
+about setting the identity question to one is a manuscript argument.
+
+The following table locates the principal declarations inside the
+namespace \texttt{PrimeObstruction}. Use the prefix
+\texttt{Integral.} for entries marked with an asterisk.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration\\
+\midrule
+Theorem~\ref{thm:univ}, upper bound & $\ast$ \texttt{alternating\_universal}\\
+Lemma~\ref{lem:integral}, construction & \texttt{Series.Word.realization}\\
+Theorem~\ref{thm:perm-upper} & \texttt{Symmetric.factorial\_lift}\\
+Theorem~\ref{thm:perm-lower}, integral test & $\ast$ \texttt{alternating\_full\_iff}\\
+Exact prime divisors & $\ast$ \texttt{exact\_spectrum}\\
+Detection over the prime field & $\ast$ \texttt{prime\_dvd}\\
+Avoidance below the prime & $\ast$ \texttt{avoids\_at\_lower\_degree}\\
+Proposition~\ref{prop:four} & $\ast$ \texttt{Four.four\_dvd}, $\ast$ \texttt{Four.four\_iff}\\
+Theorem~\ref{thm:oddprime} & \texttt{prime\_dvd\_of\_through}\\
+Proposition~\ref{prop:lowdegrees} & \texttt{plane\_cutoff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formalization works with finite coefficient tests, allowing
+linear combinations of letters at each position. Evaluating on
+coordinate vectors recovers the individual Magnus coefficients.
+Conversely, vanishing on all those vectors implies vanishing for
+arbitrary inputs by multilinearity. This also explains the use of
+an arbitrary linear functional in place of an exponent vector in
+several of the statements.
+
+\begin{thebibliography}{9}
+\bibitem{WHKN}
+A.~Bene Watts, A.~W.~Harrow, G.~Kanwar and A.~Natarajan,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2019.10}{\emph{Algorithms,
+bounds, and strategies for entangled XOR games}},
+ITCS 2019, LIPIcs \textbf{124}, article 10.
+\bibitem{Cayley}
+\href{https://github.com/AxelHu/math-research/tree/c840a48afdc69e1d8289f0241b9d39f08005ec23/papers/cayley-game}{\emph{Ordered refutations and perfect strategies for Cayley XOR games}},
+Mathematics research, no.~321 (2026).
+\end{thebibliography}
+\end{document}

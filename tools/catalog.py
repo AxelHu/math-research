@@ -27,7 +27,7 @@ LINK = re.compile(r'\]\(([^)\s]+)\)')
 LOCAL = re.compile(r'https://github\.com/AxelHu/math-research/(?:tree|blob)/main/([^}\s)#]+)')
 ENTRY = re.compile(r'<!-- (\d+) ([a-z]+) -->\s*# (.+?)\n')
 LIB = re.compile(r'\]\(\.\./\.\./formal/(\w+)\.lean\)')
-STANDALONE = re.compile(r'\]\(\.\./\.\./(standalone/[\w-]+/formal/[\w/]+\.lean)\)')
+STANDALONE = re.compile(r'\]\(\.\./\.\./(standalone/[\w/-]+\.lean)\)')
 SCRIPT = re.compile(r'\]\(\.\./\.\./tools/(check_\w+\.py)\)')
 
 
@@ -94,17 +94,40 @@ def proof_dependencies():
     return targets, paths, cross
 
 
+def standalone_project(entry):
+    for parent in (ROOT/entry).parents:
+        if parent == ROOT/'standalone':
+            break
+        if (parent/'lean-toolchain').is_file():
+            return parent
+    raise ValueError(f'{entry}: no project toolchain')
+
+
 def paper_proof(folder, info):
     bundled = LIB.search(info)
     separate = STANDALONE.search(info)
-    check(bool(bundled) != bool(separate), f'{folder}: expected one kind of Lean entry')
+    manuscript = '<!-- proof: manuscript -->' in info
+    check(sum(map(bool, (bundled, separate, manuscript))) == 1,
+          f'{folder}: specify one proof format')
+    if manuscript:
+        examples = re.search(r'\[Examples\]\(([\w/-]+\.py)\)', info)
+        check(examples and (folder/examples[1]).is_file(), f'{folder}: missing examples')
+        return 'papers/' + folder.name + '/' + examples[1]
     if bundled:
         return bundled[1]
     entry = Path(separate[1])
-    project = ROOT / entry.parts[0] / entry.parts[1]
-    for path in (ROOT / entry, project / 'lean-toolchain', project / 'lakefile.toml',
-                 project / 'lake-manifest.json', project / 'README.md'):
+    project = standalone_project(entry)
+    dependency = re.search(r'\[Lean dependencies\]\(\.\./\.\./(standalone/[\w/-]+)\)', info)
+    owner = ROOT/dependency[1] if dependency else project
+    files = (ROOT/entry, project/'lean-toolchain', project/'README.md',
+             owner/'lean-toolchain', owner/'lakefile.toml', owner/'lake-manifest.json',
+             owner/'README.md')
+    for path in files:
         check(path.is_file(), f'{folder}: missing {path}')
+    if dependency:
+        check((project/'check.sh').is_file(), f'{folder}: missing extension check')
+        check((owner/'lean-toolchain').read_text().strip() ==
+              (project/'lean-toolchain').read_text().strip(), f'{folder}: toolchain mismatch')
     return entry.as_posix()
 
 
@@ -141,9 +164,13 @@ def paper_index(rows):
                  '| ---: | --- | --- |']
         for n, (tag, folder, title, lib, _) in rows.items():
             if key == tag:
-                entry = lib if lib.startswith('standalone/') else f'formal/{lib}.lean'
+                if lib.startswith('papers/'):
+                    proof = f'[Examples]({lib.removeprefix("papers/")})'
+                else:
+                    entry = lib if lib.startswith('standalone/') else f'formal/{lib}.lean'
+                    proof = f'[Lean](../{entry})'
                 page.append(f'| {n:02} | [{title}]({folder}/) | [PDF]({folder}/paper.pdf) · '
-                            f'[TeX]({folder}/paper.tex) · [Lean](../{entry}) |')
+                            f'[TeX]({folder}/paper.tex) · {proof} |')
         page.append('')
     return '\n'.join(page)
 
@@ -166,10 +193,12 @@ def lean_index(rows, paths, cross):
         return f'[{dep}]({dest})'
 
     for n, (_, folder, _, lib, _) in rows.items():
+        if lib.startswith('papers/'):
+            continue
         if lib.startswith('standalone/'):
-            project = Path(lib).parts[1]
+            project = standalone_project(lib).relative_to(ROOT)
             page.append(f'| [{n:02}](../papers/{folder}/) | [{Path(lib).stem}](../{lib}) | '
-                        f'[Separate project](../standalone/{project}/) | See project | — |')
+                        f'[Separate project](../{project}/) | See project | — |')
             continue
         deps = ', '.join(map(dependency_link, sorted(cross[lib]))) or '—'
         size = sum(library(m) == lib for m in paths)
@@ -210,7 +239,7 @@ def main():
     parser.add_argument('--write', action='store_true', help='regenerate both indexes first')
     rows = catalog()
     libs, paths, cross = proof_dependencies()
-    bundled = [row[3] for row in rows.values() if not row[3].startswith('standalone/')]
+    bundled = [row[3] for row in rows.values() if not row[3].startswith(('standalone/', 'papers/'))]
     check(len(libs) == len(bundled) and libs == set(bundled),
           'paper/library mismatch')
     write = parser.parse_args().write

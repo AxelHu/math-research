@@ -44,7 +44,11 @@ index pages after adding an entry, use the same command with
 
 Papers with a separate toolchain link directly to their project under
 [standalone](../standalone/llt-graphs/). The catalogue checks each entry file
-and its project metadata. Build and replay these proofs from the project
+and its project metadata. For an extension with a sibling dependency
+the entry explicitly links its Lake project as Lean dependencies.
+A manuscript-only article marks its verification section with
+<code>&lt;!-- proof: manuscript --&gt;</code> and links its finite
+checks as Examples. It has no entry in the Lean index. Build and replay these proofs from the project
 directory using its own instructions. Integrated [collections](../collections/)
 list their pinned base revisions beside the additional proofs.
 

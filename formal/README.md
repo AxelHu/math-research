@@ -173,6 +173,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [319](../papers/klein-correlations/) | [`KleinCorrelations`](KleinCorrelations.lean) | [22 modules](KleinCorrelations/) | — | [313](../papers/klein-game/) |
 | [320](../papers/finite-contacts/) | [`FiniteContacts`](FiniteContacts.lean) | [5 modules](FiniteContacts/) | — | — |
 | [321](../papers/cayley-game/) | [`CayleyGame`](CayleyGame.lean) | [43 modules](CayleyGame/) | — | [313](../papers/klein-game/), [319](../papers/klein-correlations/) |
+| [322](../papers/prime-obstruction/) | [`PrimeObstruction`](PrimeObstruction.lean) | [73 modules](PrimeObstruction/) | [CayleyGame](CayleyGame.lean) | [321](../papers/cayley-game/) |
 | [323](../papers/local-pollard/) | [`LocalPollard`](LocalPollard.lean) | [79 modules](LocalPollard/) | [TerminalDensity](TerminalDensity.lean) | — |
 | [324](../papers/pinned-fourier/) | [`PinnedFourier`](PinnedFourier.lean) | [21 modules](PinnedFourier/) | — | — |
 | [325](../papers/trigonometric-gaps/) | [`TrigonometricGaps`](TrigonometricGaps.lean) | [42 modules](TrigonometricGaps/) | — | — |
@@ -249,12 +250,12 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [396](../papers/rectangles/) | [RectanglesOptimizer](../standalone/curve-flags/formal/CommutingLifts/RectanglesOptimizer.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [397](../papers/meridian/) | [BranchTransfer](../standalone/curve-flags/formal/CommutingLifts/BranchTransfer.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [398](../papers/blowdown/) | [BlowdownBoundary](../standalone/curve-flags/formal/CommutingLifts/BlowdownBoundary.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
-| [399](../papers/four-xor/) | [Statement.lean](../standalone/four-xor/Statement.lean) | [Separate project](../standalone/four-xor/) | See project | — |
-| [400](../papers/tensor-prices/) | [Statement.lean](../standalone/tensor-prices/Statement.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
-| [401](../papers/square-repair/) | [formal/SquareRepair/Experiment.lean](../standalone/tensor-prices/formal/SquareRepair/Experiment.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
-| [402](../papers/overlap-periods/) | [formal/SquareRepair/Period.lean](../standalone/tensor-prices/formal/SquareRepair/Period.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
-| [403](../papers/observation-rank/) | [formal/RankTransport/Extremum.lean](../standalone/tensor-prices/formal/RankTransport/Extremum.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
-| [404](../papers/simultaneous-coordinates/) | [formal/Splitting/Strings.lean](../standalone/tensor-prices/formal/Splitting/Strings.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
-| [405](../papers/submodule-chains/) | [formal/ChainComparison/ChainAction.lean](../standalone/tensor-prices/formal/ChainComparison/ChainAction.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
-| [406](../papers/ordered-cancellation/) | [comparison/OrderedChecks.lean](../standalone/tensor-prices/comparison/OrderedChecks.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
-| [407](../papers/squarefree-readouts/) | [extension/formal/ScalarCriterion.lean](../standalone/tensor-prices/extension/formal/ScalarCriterion.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [399](../papers/four-xor/) | [Statement](../standalone/four-xor/Statement.lean) | [Separate project](../standalone/four-xor/) | See project | — |
+| [400](../papers/tensor-prices/) | [Statement](../standalone/tensor-prices/Statement.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [401](../papers/square-repair/) | [Experiment](../standalone/tensor-prices/formal/SquareRepair/Experiment.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [402](../papers/overlap-periods/) | [Period](../standalone/tensor-prices/formal/SquareRepair/Period.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [403](../papers/observation-rank/) | [Extremum](../standalone/tensor-prices/formal/RankTransport/Extremum.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [404](../papers/simultaneous-coordinates/) | [Strings](../standalone/tensor-prices/formal/Splitting/Strings.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [405](../papers/submodule-chains/) | [ChainAction](../standalone/tensor-prices/formal/ChainComparison/ChainAction.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [406](../papers/ordered-cancellation/) | [OrderedChecks](../standalone/tensor-prices/comparison/OrderedChecks.lean) | [Separate project](../standalone/tensor-prices/comparison/) | See project | — |
+| [407](../papers/squarefree-readouts/) | [ScalarCriterion](../standalone/tensor-prices/extension/formal/ScalarCriterion.lean) | [Separate project](../standalone/tensor-prices/extension/) | See project | — |
