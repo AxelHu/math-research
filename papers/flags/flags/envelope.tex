@@ -1,0 +1,111 @@
+\section{A closed formula for the maximum}\label{s:envelope}
+
+The maximization in \eqref{e:dimension} can be carried out in
+all lengths. One can always take an optimal profile with at
+most two rows after the initial staircase.
+
+\begin{thm}\label{t:dimension}
+For $m\ge1$ set $s=\lfloor\sqrt{2m+1}\rfloor$. Then
+\begin{equation}\label{e:closed}
+   \boxed{\displaystyle f_m=
+     \left\lfloor\frac{12sm-(s^2-1)(2s+3)}{24}\right\rfloor.}
+\end{equation}
+For $m\ge2$ a maximizing Hilbert function has the form
+\[
+     (1,2,\ldots,d,v-r,r),\qquad
+     d=s-1,\quad v=m-\binom{d+1}{2},\quad
+              r=\left\lfloor\frac{2v-d+2}{4}\right\rfloor ,
+\]
+omitting a final zero.
+\end{thm}
+
+\begin{proof}
+Given a nonincreasing positive tail $t$ following a part $a$,
+write $v$ for its sum. Let $C(a,t)$ be the contribution of the
+pairs in the tail minus the penalties for all drops, starting
+with the drop from $a$ and including the final drop to zero.
+Thus
+\[
+ C(a,\varnothing)=-\binom a2,\qquad
+ C(a,(b,u))=\binom b2-\binom{a-b}2+C(b,u),
+\]
+where $(b,u)$ denotes a first part and the remaining list.
+Number the drops from zero. Let $B(t)$ be the sum of the
+odd-numbered drops. It is the alternating sum of the parts
+of $t$, so $B(b,u)=b-B(u)$.
+
+The key inequality is
+\begin{equation}\label{e:drops}
+        2C(a,t)\le(a-1)(v-a)+B(t)(a-B(t)).
+\end{equation}
+Indeed for the empty tail this is equality. If $t=(b,u)$, the
+slack on the right minus the left equals the slack for the shorter tail $u$
+with preceding part $b$, plus
+\[
+                         (a-b)\big(v-b-B(u)\big).
+\]
+This is nonnegative since $B(u)$ is at most the sum of $u$.
+In particular \eqref{e:drops} is exact whenever the tail has
+at most two parts.
+
+For fixed $m$ define
+\[
+                  P(j)=12m(j+1)-j(j+2)(2j+5).
+\]
+For a profile of order $j$, write $t$ for the tail after
+$1,\ldots,j$. Its score in \eqref{e:dimension} is
+$m-j+\binom{j+1}3+C(j,t)$. Substituting
+$v=m-\binom{j+1}2$ in \eqref{e:drops} gives
+\begin{equation}\label{e:cubicbound}
+      24\left(m-j+\binom{j+1}3+C(j,t)\right)
+                         \le P(j)-3\big(j-2B(t)\big)^2.
+\end{equation}
+Take $d=s-1$. Since
+\[
+              P(j+1)-P(j)=12m+3-6(j+2)^2,
+\]
+the sequence increases up to $d-1$ and decreases from $d$
+onward. Also $P(d-1)\le P(d)+3$ when $d\ge1$.
+Thus $P(j)\le P(d)+3$ for all $j\ge0$.
+
+The case $m=1$ is immediate. Otherwise $d\ge1$ and
+$(d+1)^2\le 2m+1<(d+2)^2$ gives $d\le 2v\le 3d+2$ at
+this $d$. With $r$ as in the theorem we have
+\[
+              d\ge v-r\ge r\ge0,\quad v-r>0,\qquad
+                     -1\le d-2(v-2r)\le2 .
+\]
+The tail $(v-r,r)$ therefore works in \eqref{e:cubicbound}
+with equality and $B=v-2r$. Its score times $24$ is at least
+$P(d)-12$, while no score times $24$ exceeds $P(d)+3$.
+These bounds differ by less than $24$. Integrality proves
+optimality, and equality in \eqref{e:cubicbound} gives
+$\lfloor P(d)/24\rfloor$ for this score. This is \eqref{e:closed}.
+\end{proof}
+
+\begin{cor}\label{c:thresholds}
+The dimension comparisons used below hold in the following
+exact ranges:
+\[
+\begin{array}{rcll}
+ f_m+1\le m    &\Longleftrightarrow&m\le5 & (m\ge1),\\
+ f_m+2\le2m-2  &\Longleftrightarrow&m\le18&(m\ge3),\\
+ f_m+2<2m      &\Longleftrightarrow&m\le19&(m\ge2),\\
+ f_m+2\le2m    &\Longleftrightarrow&m\le20&(m\ge1).
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+Using $P(3)$ and $P(5)$ in $P(j)\le P(d)+3$ gives
+$f_m\ge2m-7$ and $f_m\ge3m-22$. The table in
+Section~\ref{s:dimension} suffices for the remaining cases.
+\end{proof}
+
+The maximization from \eqref{e:dimension} to \eqref{e:closed}
+and the four ranges are also proved in Lean in
+\texttt{FlagProfiles} through \texttt{FlagThresholds}.
+An independent kernel computation enumerates all admissible
+profiles through length $22$, including uniqueness of the two
+maximizers at lengths six and nineteen. The input connecting
+the score with the dimension is the geometric proof in
+Section~\ref{s:dimension}.

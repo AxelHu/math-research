@@ -1,0 +1,93 @@
+\section{An independent obstruction by division}\label{s:certificate}
+
+We give a second argument for failure of both the product
+and the ideal series, with an extra conclusion: an element
+occurs \emph{below} the first degree allowed by either
+prediction. This argument is independent of the geometry of
+the flag scheme.
+
+\begin{prop}\label{p:division}
+For $n=22$ take any strictly decreasing list of positive
+integers $\wt$ and put $D=d(\wt)$. For every sufficiently
+large $k$, $K(k\wt)$ contains a nonzero element of degree
+$kD-1$. One sufficient bound is $k\ge42(D+1)^{40}$.
+For $\wt=(22,21,\ldots,1)$ one has $D=664$.
+\end{prop}
+
+\begin{proof}
+Order the plane monomials first by degree and then by increasing
+$x$-exponent, numbering them from zero. Let $M_j$ be the
+evaluation determinant of the first $j$ monomials on the first
+$j$ points, and let $g=g_j$ and $h=g(g+1)/2$. For
+$j\le b<h+g+1$ replace column $h$ in $M_j$ by monomial $b$
+to obtain $M_{j,b}$. These are replacements within the same
+degree. Consider
+\[
+                P=\prod_j M_j^{b_j},\qquad
+                     P_{j,b}=P\,M_{j,b}/M_j .
+\]
+These are polynomials since all $b_j$ are positive. They are
+translation invariant, since lower degrees are filled at each
+prefix, and all have degree $D$. They lie in $\Ja$.
+
+There are $41$ ratios $M_{j,b}/M_j$. Their differentials
+are independent, as checked below. The differential of $P$
+is independent of these since scaling gives derivative $DP$
+and kills the ratios. Consequently the $42$ polynomials
+$P,P_{j,b}$ are algebraically independent in characteristic
+zero. Regard them as polynomials in $42$ coordinates by
+translating the first point to zero.
+
+Impose the single equation $\ell=x_2+x_3-2x_1=0$.
+On this hyperplane the $\binom{k+41}{41}$ degree $k$
+products of the $42$ polynomials belong to a space of
+dimension at most $\binom{kD+40}{40}$. The former is larger
+at the stated bound, since
+$k^{41}/41!>((D+1)k)^{40}/40!$ and $k\ge40$.
+There is a nontrivial linear combination $G$ vanishing on
+the hyperplane. By algebraic independence $G\ne0$ before
+restriction. Each $I_{ij}$ avoids $\ell$, and its powers
+are primary. Thus
+\[
+             0\ne G/\ell\in K(k\wt),\qquad
+                           \deg(G/\ell)=kD-1 .
+\]
+Every product in $J(k\wt)$ has degree at least $kD$,
+and Proposition~\ref{p:lowest} gives the same lower bound
+for the proposed series.
+\end{proof}
+
+\subsection{The rank check}
+
+Take the $44$ coordinates in order $x_1,y_1,x_2,y_2,\ldots$
+to be the reductions modulo $1009$ of
+\[
+     u_1,\ldots,u_{44},\qquad u_0=123,\qquad
+             u_{i+1}=16807u_i\bmod 2147483647
+\]
+with least nonnegative residues at both steps.
+The determinants $M_1,\ldots,M_{22}$ modulo $1009$ are
+\[
+ \begin{gathered}
+       1,\ 497,\ 151,\ 225,\ 954,\ 360,\ 378,\ 229,\ 785,\ 215,\ 21,\\
+       942,\ 1002,\ 335,\ 179,\ 456,\ 53,\ 395,\ 508,\ 436,\ 500,\ 504 .
+ \end{gathered}
+\]
+In increasing order of $(j,b)$ the first $41$ columns of the
+Jacobian of the ratios have determinant $889$ modulo $1009$.
+Clearing each row by $M_j^2$ gives determinant $599$ modulo
+$1009$. Either test certifies the nonzero minor over $\Q$.
+Here are reproducible instructions for the first test.
+
+Let $E$ be the square evaluation matrix at prefix $j$ and
+$w$ the evaluation column of monomial $b$. Solve $Ec=w$.
+The ratio is $c_h$ with columns indexed from zero. For each
+coordinate compute
+\[
+         \partial c_h=(E^{-1}(\partial w-(\partial E)c))_h.
+\]
+Only the row of the corresponding point can contribute.
+Use ordinary elimination over $\F_{1009}$ for all solves
+and the final determinant. The implementation in
+\texttt{examples/flags.py} also offers a check using the two
+integer determinants and their cofactors for each row.

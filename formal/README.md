@@ -238,3 +238,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [385](../papers/ribbon-filtration/) | [RibbonFiltrationDiagram](../standalone/llt-graphs/formal/CommutingLifts/RibbonFiltrationDiagram.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [386](../papers/smooth/) | [SmoothLocusCut](../standalone/commuting-matrices/formal/CommutingLifts/SmoothLocusCut.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |
 | [387](../papers/jets/) | [RamifiedTest](../standalone/commuting-matrices/formal/CommutingLifts/RamifiedTest.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |
+| [388](../papers/nested/) | [NestedIdealsAppend](../standalone/curve-flags/formal/CommutingLifts/NestedIdealsAppend.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
+| [389](../papers/flags/) | [FlagThresholds](../standalone/curve-flags/formal/CommutingLifts/FlagThresholds.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
+| [390](../papers/defect/) | [FlagNormal](../standalone/curve-flags/formal/CommutingLifts/FlagNormal.lean) | [Separate project](../standalone/curve-flags/) | See project | — |

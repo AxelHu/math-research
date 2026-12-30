@@ -118,6 +118,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 385 | [The LLT filtration of a ribbon square and divisors of cumulants](ribbon-filtration/) | [PDF](ribbon-filtration/paper.pdf) · [TeX](ribbon-filtration/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/RibbonFiltrationDiagram.lean) |
 | 386 | [A smoothness criterion for commuting triples and points on threefolds](smooth/) | [PDF](smooth/paper.pdf) · [TeX](smooth/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/SmoothLocusCut.lean) |
 | 387 | [First jets of points on a threefold in characteristic two](jets/) | [PDF](jets/paper.pdf) · [TeX](jets/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/RamifiedTest.lean) |
+| 388 | [Generalized Haiman ideals with one smaller multiplicity](nested/) | [PDF](nested/paper.pdf) · [TeX](nested/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/NestedIdealsAppend.lean) |
+| 389 | [Flags of points and the purity of affine Springer fibers](flags/) | [PDF](flags/paper.pdf) · [TeX](flags/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/FlagThresholds.lean) |
+| 390 | [Weights on affine Springer fibers and punctual Hilbert schemes](defect/) | [PDF](defect/paper.pdf) · [TeX](defect/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/FlagNormal.lean) |
 
 
 ## Geometry and fractals

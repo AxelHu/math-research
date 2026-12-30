@@ -1,0 +1,124 @@
+\section{Negative coefficients within three degrees}\label{s:signs}
+
+The bottom-layer argument has a refinement locating a negative
+layer at distance at most three from the first one. Write
+\[
+   n=r(r+1)/2+m,\qquad 1\le m\le r+1 ,
+\]
+so the last layer has degree $r$ and uses $m$ boxes.
+Let $v(\wt)>0$ be the leading coefficient in
+\eqref{e:dimensionfirst}. Denote by $[D]P$ the sum of
+coefficients of total degree $D$ in a polynomial $P$.
+
+\begin{thm}\label{t:layers}
+Fix a strictly decreasing positive list $\wt$ and an integer
+$j\ge0$. For $k>j$, $[kd(\wt)+j]\Ff(k\wt)$ is a polynomial
+in $k$ of degree at most $B_n$. Its coefficient of $k^{B_n}$ is
+$v(\wt)[s^j]R_n(s)$, where
+\begin{equation}\label{e:R}
+       R_n(s)=(1-s)^{(m-1)(r-m)}
+                    (1-s^2)^{\binom r3+\binom{m-1}2}.
+\end{equation}
+For $n\ge7$, take $j=1$ when $2\le m\le r-1$, $j=2$ when
+$m=1$ or $m=r$, and $j=3$ when $m=r+1$. In each case the
+indicated leading coefficient is negative.
+\end{thm}
+
+\begin{proof}
+A tableau with a nonminimal degree sequence has an additional
+cost of at least $k$ in the weight monomial, by the prefix
+identity in the proof of Proposition~\ref{p:lowest}. For the
+remaining tableaux separate the constant-term factors used
+there. Regard the letters $Z_i=u^{\mathrm{row}(i)-1}$ as
+formal variables temporarily. If box $i$ is in layer $g\ge1$,
+let $P_i$ be the indices of the earlier boxes of that layer.
+The remaining factors at that step are
+\begin{equation}\label{e:Rstep}
+ \frac{\displaystyle
+    \prod_{h=1}^{g}(1-su^h/Z_i)
+         \prod_{l\in P_i}(1-s^2uZ_l/Z_i)}
+      {\displaystyle
+       \prod_{l\in P_i}(1-sZ_l/Z_i)(1-suZ_l/Z_i)}
+           \ \frac{1}{1-s^{2+g_{i-1}-g}uZ_{i-1}/Z_i}.
+\end{equation}
+Indeed for the completed layers below $g$ the character
+in \eqref{e:boundary} is $D_g-qt D_{g-1}$ with
+$D_g=\sum_{h=0}^g q^{g-h}t^h$. Subtract
+$M\sum_{l\in P_i}z_l$ and separate the remaining letters in
+$D_g$. This gives \eqref{e:Rstep}.
+
+The product of \eqref{e:Rstep} through fixed order $j$ in
+$s$ has coefficients which are finite Laurent polynomials
+in $u$ and the $Z_i$, independent of the assignment of letters.
+For a term $c\,u^e\prod Z_i^{\delta_i}$ apply the same Weyl
+sum as before, with the exponents shifted by $\delta_i$.
+For arbitrary integral shifts the determinant quotient
+remains a symmetric Laurent polynomial, possibly with a sign
+or zero: add the staircase, straighten by alternation and
+remove a common monomial if necessary. At $u=1$ its value is
+obtained by replacing each $k\mu_i^{(g)}$ in
+\eqref{e:dimensionfirst} by $k\mu_i^{(g)}+\delta_i$ with the
+corresponding local index and leaving the padded zeros
+unchanged. Its leading term in $k$ is unchanged. This argument
+also explains why substituting $u=1$ in individual tableau
+denominators would be invalid.
+
+It follows that the requested top coefficient is obtained
+by setting $u=Z_i=1$ in the \emph{remaining} product.
+For a layer with $p$ letters of degree $g\ge1$, this gives
+\[
+           (1-s)^{p(g+1-p)-1}
+                     (1-s^2)^{(p-1)(p-2)/2}.
+\]
+Multiplication over the layers yields \eqref{e:R}. In the
+first two cases of the theorem negativity is immediate.
+In the last case the coefficient at $s^3$ is
+$\binom{r+2}3-r\binom{r+1}3<0$ for $r\ge3$.
+\end{proof}
+
+\subsection{An explicit seven-box calculation}
+
+Put $\wt=(7,6,5,4,3,2,1)$. For $k\ge3$ the result at offset
+two is
+\begin{align}
+ [32k+2]\Ff(k\wt)
+   =-\frac{(k+1)(k+2)}{6}
+      (k^5-7k^4-182k^3-639k^2-751k-273). \label{e:k7}
+\end{align}
+Here are details for verifying the arithmetic. In the product
+of \eqref{e:Rstep} replace $u$ by $1$ while keeping the $Z_i$
+formal, and work modulo $s^3$. For each term
+$c\,s^2\prod_i Z_i^{\delta_i}$ use $A_i=k a_i+\delta_i$
+and sum $c$ times
+\[
+ (A_2-A_3+1)
+     \prod_{4\le i<j\le6}\frac{A_i-A_j+j-i}{j-i}
+                                     \binom{A_7+3}{3}.
+\]
+For $k=3,\ldots,10$ this gives successively
+\[
+ 45050,\ 129585,\ 308021,\ 638316,\ 1191204,\ 2043975,\
+           3269695,\ 4921026 .
+\]
+The degree bound seven gives \eqref{e:k7}. At $k=19$
+the sum is $-4\,920\,510$.
+
+For the individual coefficient in Theorem~\ref{t:negative}
+one can retain $u$ and use the $2\cdot6\cdot4=48$ assignments
+of the letters. The following pseudocode uses only multiplication
+and geometric series. In each layer use all ordered choices
+without repetition, with local letters $1,u,\ldots,u^g$.
+\begin{quote}\small
+For each assignment take the $s^2$ coefficient of the product
+of \eqref{e:Rstep}, times $\prod_i Z_i^{19a_i}$.
+At every step divide by $1-W/Z_i$ for each other still
+available letter $W$ in the same layer.
+Expand at $u=0$, rewriting
+$(1-u^{-h})^{-1}=-u^h/(1-u^h)$ for $h>0$.
+Sum the coefficients of $u^{305}$.
+\end{quote}
+This gives $-1\,215\,068$. At $k=15$ the same procedure at
+$u^{241}$ gives $-1860$. The script \texttt{examples/flags.py}
+also checks these numbers by going back to all $232$ tableaux
+in the original formula, using integer Laurent expansions.
+We turn next to the six-box assertion of Theorem~\ref{t:negative}.

@@ -42,6 +42,10 @@ The [matrix series](standalone/commuting-matrices/) treats lifting on
 [finite graphs](papers/graphs/), [representation degrees over local rings](papers/comparison/)
 and [interpolation on plane polygraphs](papers/incidence/).
 
+The [curve and flag project](standalone/curve-flags/) includes
+[one smaller multiplicity](papers/nested/), [flags of points](papers/flags/)
+and [weight defects](papers/defect/).
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and
