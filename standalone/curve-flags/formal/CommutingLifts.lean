@@ -2,3 +2,13 @@ module
 public import CommutingLifts.FlagNormal
 public import CommutingLifts.FlagThresholds
 public import CommutingLifts.NestedIdealsAppend
+public import CommutingLifts.BidualSupport
+public import CommutingLifts.DiagonalMoments
+public import CommutingLifts.LengthResidue
+public import CommutingLifts.MarkedJets
+public import CommutingLifts.MarkedTraces
+public import CommutingLifts.Opposite
+public import CommutingLifts.PivotOrbits
+public import CommutingLifts.PowerTransfer
+public import CommutingLifts.ShearFiltration
+public import CommutingLifts.SlopeSum

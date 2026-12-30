@@ -121,6 +121,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 388 | [Generalized Haiman ideals with one smaller multiplicity](nested/) | [PDF](nested/paper.pdf) · [TeX](nested/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/NestedIdealsAppend.lean) |
 | 389 | [Flags of points and the purity of affine Springer fibers](flags/) | [PDF](flags/paper.pdf) · [TeX](flags/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/FlagThresholds.lean) |
 | 390 | [Weights on affine Springer fibers and punctual Hilbert schemes](defect/) | [PDF](defect/paper.pdf) · [TeX](defect/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/FlagNormal.lean) |
+| 391 | [Hilb versus Quot for curves with smooth branches](shift/) | [PDF](shift/paper.pdf) · [TeX](shift/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/ShearFiltration.lean) |
+| 392 | [Parabolic Hilb versus Quot and torus links](parabolic/) | [PDF](parabolic/paper.pdf) · [TeX](parabolic/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/MarkedJets.lean) |
+| 393 | [Hilb versus Quot and the ORS formula for torus links](torus/) | [PDF](torus/paper.pdf) · [TeX](torus/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/PowerTransfer.lean) |
 
 
 ## Geometry and fractals

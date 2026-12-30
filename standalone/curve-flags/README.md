@@ -32,3 +32,23 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Hilb versus Quot and the ORS formula for torus links
+
+- [391 · Hilb versus Quot for curves with smooth branches](../../papers/shift/)
+- [392 · Parabolic Hilb versus Quot and torus links](../../papers/parabolic/)
+- [393 · Hilb versus Quot and the ORS formula for torus links](../../papers/torus/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in shift parabolic torus; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

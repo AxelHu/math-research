@@ -241,3 +241,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [388](../papers/nested/) | [NestedIdealsAppend](../standalone/curve-flags/formal/CommutingLifts/NestedIdealsAppend.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [389](../papers/flags/) | [FlagThresholds](../standalone/curve-flags/formal/CommutingLifts/FlagThresholds.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [390](../papers/defect/) | [FlagNormal](../standalone/curve-flags/formal/CommutingLifts/FlagNormal.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
+| [391](../papers/shift/) | [ShearFiltration](../standalone/curve-flags/formal/CommutingLifts/ShearFiltration.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
+| [392](../papers/parabolic/) | [MarkedJets](../standalone/curve-flags/formal/CommutingLifts/MarkedJets.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
+| [393](../papers/torus/) | [PowerTransfer](../standalone/curve-flags/formal/CommutingLifts/PowerTransfer.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
