@@ -1,0 +1,225 @@
+\section{The local first jet equations}\label{s:local}
+
+We next examine a point \emph{of the jet scheme}.
+Let $R=k[\ep]/(\ep^2)$ and write $J=T+\ep V$ for a commuting
+triple over $R$. Pair triples over $R$ by
+\[
+     (u,v)=[\ep]\ip{u}{v},\qquad
+     (U+\ep Z,P+\ep Q)=\ip{U}{Q}+\ip{Z}{P}.
+\]
+This is a perfect pairing over $k$. Use
+\[
+  H_J=\ker D_J/\{[b,J]: b\in\Mat_n(R)\}.
+\]
+It records changes of the point and vector together, after
+forgetting generators and dividing by infinitesimal change of
+basis. For a cyclic module this is exactly the tangent space of
+the Hilbert jet: a generator of any lift can be changed into any
+other by multiplication by a unit reducing to the identity when
+their reductions agree. For several generators the map to $H_J$
+is still surjective. Generating columns always lift once the
+operators do.
+
+\subsection{Two classes in the same dual}
+
+Lift the entries of $J$ arbitrarily to $\W(k)[\ep]/(\ep^2)$.
+Define classes in $H_J^\vee$ by pairing with the following triples:
+\begin{equation}\label{e:classes}
+    \rho=\left[K(\hc J)/2\bmod 2\right],\qquad
+    \kappa(h)=[K(h)],\quad h\in H_J .
+\end{equation}
+Here and below a bracket in this notation means the resulting
+functional. Changing the lift of $J$ adds an image of $D_J$.
+Both triples are orthogonal to simultaneous commutators with $J$:
+use the Jacobi identity on $\hc J$ and the degree-two term of
+Jacobi on $J+sh$. In the latter calculation $D_J h=0$.
+Changing $h$ by $[b,J]$ changes $K(h)$ by an image of $D_J$,
+as follows by conjugating $J+sh$ by $1+sb$ modulo $s^3$.
+The pairing on the full space identifies $\im D_J$ with the
+annihilator of $\ker D_J$. Thus vanishing of these classes tests
+the corresponding equations without any omitted conjugation
+conditions.
+
+As in Section~\ref{s:transfer}, $H_J$ is the degree-one
+self-extension module over $A_R$. Using the contraction
+representative, $K(h)$ is the cochain of the Yoneda square,
+and $(p,K(h))$ is the coefficient of $\ep$ in the top trace of
+the product with $p$. In particular
+\begin{equation}\label{e:squareclass}
+ \kappa(bh)=b^2\kappa(h)\quad (b\in A_R),\qquad
+ \kappa(h+h')-\kappa(h)-\kappa(h')=[D_h h'] .
+\end{equation}
+The module structure on the dual is by precomposition. To evaluate
+$b^2\kappa(h)$ one may multiply the cochain on the left by $b^2$,
+by cyclicity and the agreement of left and right actions on
+extensions. For the latter, the coordinate action on the free
+resolution is homotopic to its action on the coefficient module
+by exterior multiplication. We call $(p,D_h h')$ the polar
+trilinear form on $H_J$. It is alternating in characteristic two.
+
+\subsection{Small matrix calculations}
+
+We give the finite calculations needed below. In the two cases
+of Section~\ref{s:examples}, work first over $\F_2$ and put
+$v=V+\ep\,0\in H_J$. This is a tangent class since $D_V V=0$
+in characteristic two.
+\begin{lem}\label{l:small}
+In both cases the polar trilinear form on $H_J$ vanishes and
+$\rho(v)=1$. Put $P=\kappa(v)$, and use $x^\alpha$ to denote
+the eight monomials in $x,y,z$ with exponents zero or one.
+\begin{enumerate}
+\item In length twelve, $\dim H_J=58$ and
+\[
+            \kappa(h)=\rho(h)^2 P+\sigma(h)^2 Q
+\]
+for a linear form $\sigma$ independent of $\rho$ and a class
+$Q$. The eight $x^\alpha P$ and the four $x^\alpha Q$ with
+$|\alpha|\le1$ are jointly independent, and $xyzP=\rho$.
+All remaining $x^\alpha Q$ are zero. The constant parts of the
+cochains for $P,Q$ are independent modulo $\im D_T$.
+\item In length eight, $\dim H_J=44$ and
+$\kappa(h)=\rho(h)^2 P$. The eight $x^\alpha P$ together with
+$\rho$ are independent.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Use $\hc J$ from the integral tables. The first cochain of
+\eqref{e:classes} is $\ep D_T V/2$, giving $\rho(v)=1$ by
+\eqref{e:q}. We detail the elimination so the calculation can
+be reproduced over the two-element field. The implementation
+is \texttt{examples/jet\_local.py}. The ranks are
+\[
+\begin{array}{crrrrrr}
+\toprule
+ n &\rank D_T&\dim H&\rank D_J&
+  \dim [\Mat_n(R),J]&\dim H_J&\dim\Span\kappa(H_J)\\
+\midrule
+ 12&254&46&542&264&58&2\\
+ 8 &106&35&232&108&44&1\\
+\bottomrule
+\end{array}
+\]
+All columns are flattened in the order of the constant triple
+followed by the $\ep$ triple, matrix entries in row order.
+Use binary column elimination with last nonzero position as pivot.
+First insert the infinitesimal conjugations of matrix units and
+their $\ep$ multiples into one array. In a separate array insert
+the columns
+\[
+              (U,Z)\longmapsto(D_T U,D_T Z+D_V U)
+\]
+on the successive unit vectors, retaining the source combination
+for each column. For every dependence insert that source combination
+in the first array, retaining it as a tangent basis vector if
+independent. Use the first three slots alone for the ordinary
+calculation. This exhausts each kernel by rank-nullity.
+
+For distinct basis vectors $u_i,u_j$, each $D_{u_i}u_j$ reduces
+to zero in the second array. Hence the polar vanishes as a
+multilinear form, also after field extension. Evaluate cochains
+by the column of pairings with the $u_j$. Subtracting
+$\rho(u_i)P$ from each $K(u_i)$ leaves rank one in length twelve
+and zero in length eight. Take the first nonzero residual class
+for $Q$ when present. Its coefficients give $\sigma$, with
+$\sigma(v)=0$. The constant parts of the chosen cochains add one
+pivot each to the ordinary image array. Finally insert the columns
+of pairings for the monomial multiples, multiplying by
+$T_i+\ep V_i$ in each selected variable. For $P$ they contribute
+eight pivots, and for $Q$ one pivot each in degrees zero and one
+per monomial, with the other columns zero. Comparing $\rho$
+gives precisely the two assertions in the lemma.
+\end{proof}
+
+\subsection{A component of generic length four}
+
+\begin{thm}\label{t:56}
+At the indicated jet of the length twelve ideal the completed local
+ring of the relative first jet scheme of the integral Hilbert scheme
+is
+\[
+                 \F_2[[s_1,\ldots,s_{56},u,v]]/(u^2,v^2).
+\]
+In particular the first jet scheme has a component of generic
+length four.
+\end{thm}
+\begin{proof}
+The local ring is killed by two by Proposition~\ref{p:q}, so work
+in characteristic two. The ordinary tangent space $H$ has dimension
+$46$. For a varying vector $W\in H$ at the same point, projection
+of the tangent space at $T+\ep W$ to $H$ has image
+\[
+          R_W=\operatorname{rad}\tau(W,-,-)\subset H .
+\]
+Indeed one must solve $D_T Z=D_W U$, and conjugations pair with
+zero. Its kernel is the $46$-dimensional vertical space: a
+centralizer of $T$ is a polynomial in $T$ by cyclicity and lifts
+to the same polynomial in $T+\ep W$. Thus it induces no additional
+quotient of vertical directions.
+
+The following ten infinitesimal changes of the three coordinate
+actions are independent in $H$ and remain independent on adjoining
+the vector $V$:
+\[
+ \delta x=1,y,z,x,y^2,yz,z^2,\qquad
+ \delta y=1,\qquad \delta z=1,y .
+\]
+This is checked by inserting these eleven vectors after the
+ordinary conjugation columns in the elimination above. All ten
+belong to $R_W$ for every $W$, since the substitutions act on
+the whole jet. Also $W\in R_W$ by alternation. Near $V$ this
+gives dimension at least eleven, hence at least twelve by parity.
+At $V$ there is equality by Lemma~\ref{l:small}. It follows that
+the jet tangent dimension is constantly $58$ in a neighbourhood
+of $V$ in the vector fibre.
+
+Take the family given by varying all $46$ vector coordinates
+and applying the ten substitutions with independent parameters.
+The latter are invertible near the identity (one may use formal
+parameters). For example apply the changes of $y,z$ first and
+the affine change in $x$ last. The family has injective tangent
+map of rank $56$ and the jet tangent dimension stays constant
+along it. Work on the chart of the Hilbert scheme obtained by
+requiring the twelve monomials to be a basis, and its jet chart.
+Equivalently one can work first in the space of commuting
+matrices with generator and then remove the frame factor.
+
+We explain why the polar of the jet equations vanishes all along
+this family. At its generic point, tangent vectors extend to
+sections of the tangent kernel along the family, by constant
+rank. Differentiating their equations in a family direction
+shows that the polar with one family argument belongs to the
+image of the linearization. This argument may be made before
+dividing by the frame group: the conjugation and generator
+directions lift, and we can use the given matrix family and a
+local basis of $\ker D_J$. The trilinear form therefore descends
+to the quotient by the $56$ family directions. This quotient has
+dimension two and an alternating three-form there vanishes.
+The same vanishing holds over the formal family by constant rank
+and injectivity into its fraction field.
+
+Eliminate the independent linear equations in a smooth formal
+ambient space and straighten the family to $u=v=0$ in $58$
+coordinates. The remaining equations have no linear terms in
+$u,v$ along the family by the tangent dimension, and no $uv$
+term by the polar calculation. These claims are unchanged by
+elimination: the second coefficient of a substituted arc changes
+the quadratic error by an image of the linearization. The same
+applies to the mixed coefficient of a two-parameter arc. Choose
+the eliminated equations by projection isomorphic on that image.
+The resulting mixed coefficient belongs to the image and projects
+to zero, so it vanishes.
+Thus the remaining ideal is contained in $(u^2,v^2)$.
+At the closed point the two independent quadratic errors in
+Lemma~\ref{l:small} already remain independent on forgetting the
+$\ep$ part. Since every family direction extends to second order, these
+errors vanish on the family tangent space. Hence they give both
+normal squares modulo the maximal ideal times
+$(u^2,v^2)$. Nakayama gives equality.
+
+The unique reduced formal component is smooth. Equivalently,
+the local reduction is regular since completion of the reduced
+local ring is reduced by excellence. Its generic multiplicity
+is four, as can be read after completion by flatness and the
+reduced generic formal fibre (or by the multiplicity formula
+for this single regular component).
+\end{proof}

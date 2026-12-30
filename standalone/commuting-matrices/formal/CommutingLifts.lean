@@ -5,3 +5,7 @@ public import CommutingLifts.Forest
 public import CommutingLifts.JordanBoundary
 public import CommutingLifts.ModFour
 public import CommutingLifts.Triangle
+public import CommutingLifts.Framed
+public import CommutingLifts.JetExamples
+public import CommutingLifts.RamifiedTest
+public import CommutingLifts.SmoothLocusCut

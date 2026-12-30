@@ -116,6 +116,8 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 383 | [Interpolation on plane polygraphs and the three-matrix theorem over rings](incidence/) | [PDF](incidence/paper.pdf) · [TeX](incidence/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/CommutingTriple.lean) |
 | 384 | [Triangle tests and common graph expansions for LLT polynomials](filtered-triangles/) | [PDF](filtered-triangles/paper.pdf) · [TeX](filtered-triangles/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FilteredTrianglesLift.lean) |
 | 385 | [The LLT filtration of a ribbon square and divisors of cumulants](ribbon-filtration/) | [PDF](ribbon-filtration/paper.pdf) · [TeX](ribbon-filtration/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/RibbonFiltrationDiagram.lean) |
+| 386 | [A smoothness criterion for commuting triples and points on threefolds](smooth/) | [PDF](smooth/paper.pdf) · [TeX](smooth/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/SmoothLocusCut.lean) |
+| 387 | [First jets of points on a threefold in characteristic two](jets/) | [PDF](jets/paper.pdf) · [TeX](jets/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/RamifiedTest.lean) |
 
 
 ## Geometry and fractals

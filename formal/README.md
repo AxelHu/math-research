@@ -236,3 +236,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [383](../papers/incidence/) | [CommutingTriple](../standalone/commuting-matrices/formal/CommutingLifts/CommutingTriple.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |
 | [384](../papers/filtered-triangles/) | [FilteredTrianglesLift](../standalone/llt-graphs/formal/CommutingLifts/FilteredTrianglesLift.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [385](../papers/ribbon-filtration/) | [RibbonFiltrationDiagram](../standalone/llt-graphs/formal/CommutingLifts/RibbonFiltrationDiagram.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [386](../papers/smooth/) | [SmoothLocusCut](../standalone/commuting-matrices/formal/CommutingLifts/SmoothLocusCut.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |
+| [387](../papers/jets/) | [RamifiedTest](../standalone/commuting-matrices/formal/CommutingLifts/RamifiedTest.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |
