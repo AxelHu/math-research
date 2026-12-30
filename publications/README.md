@@ -8,6 +8,7 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2612.12099v1](https://hexagonmath.org/2612.12099v1) | [Lie modules, affine flags and the Dynkin operator](2612.12099/) | [PDF](2612.12099/v1/paper.pdf) · [TeX](2612.12099/v1/paper.tex) | [Lean](2612.12099/#lean-proofs) |
 | [2612.11887v1](https://hexagonmath.org/2612.11887v1) | [Arithmetic products and the critical measure of planar projections](2612.11887/) | [PDF](2612.11887/v1/paper.pdf) · [TeX](2612.11887/v1/paper.tex) | [Lean](2612.11887/#lean-proofs) |
 | [2612.11885v1](https://hexagonmath.org/2612.11885v1) | [Common inputs and exact dimension for stationary similarity systems](2612.11885/) | [PDF](2612.11885/v1/paper.pdf) · [TeX](2612.11885/v1/paper.tex) | [Lean](2612.11885/#lean-proofs) |
 | [2612.11884v1](https://hexagonmath.org/2612.11884v1) | [A countable rank formula for smooth images and sharp exceptional sets for Assouad projections](2612.11884/) | [PDF](2612.11884/v1/paper.pdf) · [TeX](2612.11884/v1/paper.tex) | [Lean](2612.11884/#lean-proofs) |
