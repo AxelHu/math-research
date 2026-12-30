@@ -104,6 +104,10 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 371 | [Three-colour deletion and a basis at colliding roots](three-lane/) | [PDF](three-lane/paper.pdf) · [TeX](three-lane/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/ThreeLaneLex.lean) |
 | 372 | [Powers of differences and Cox rings of intersection points](graphic-cuts/) | [PDF](graphic-cuts/paper.pdf) · [TeX](graphic-cuts/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/GraphicCutsCycles.lean) |
 | 373 | [Deletion words, collision determinants and balanced fusion](word-boards/) | [PDF](word-boards/paper.pdf) · [TeX](word-boards/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/WordBoardsCollision.lean) |
+| 374 | [Three-colourings of prisms and nonfree modules on reduced arc spaces](prism-arcs/) | [PDF](prism-arcs/paper.pdf) · [TeX](prism-arcs/paper.tex) · [Lean](../standalone/chromatic-homology/formal/CommutingLifts/PrismArcsTorsion.lean) |
+| 375 | [The top degrees of first chromatic cohomology](chromatic-slice/) | [PDF](chromatic-slice/paper.pdf) · [TeX](chromatic-slice/paper.tex) · [Lean](../standalone/chromatic-homology/formal/CommutingLifts/ChromaticSliceHigher.lean) |
+| 376 | [Chromatic cohomology and current Lie algebras](chromatic-tail/) | [PDF](chromatic-tail/paper.pdf) · [TeX](chromatic-tail/paper.tex) · [Lean](../standalone/chromatic-homology/formal/CommutingLifts/ChromaticTailTruncatedForms.lean) |
+| 377 | [Integral adjoint homology of partially commutative Lie algebras](graph-adjoint/) | [PDF](graph-adjoint/paper.pdf) · [TeX](graph-adjoint/paper.tex) · [Lean](../standalone/chromatic-homology/formal/CommutingLifts/CommutingLeavesOnset.lean) |
 
 
 ## Geometry and fractals

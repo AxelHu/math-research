@@ -1,0 +1,139 @@
+\section{Reconstructing the graph from torsion}\label{sec:recover}
+The ranks in \eqref{eq:answer} have a converse use. Fix just one
+prime. We consider a given vertex set $V$, $v=|V|$, and call
+\[
+          t_{p,j}(\lambda)=\dim_{\F_p}\TorP H_j(\lambda)
+\]
+a reading. Coordinate permutations of the data correspond to
+relabelling the graph.
+
+\begin{thm}\label{th:recover}
+For connected graphs fix $p$ and $j\ge1$. On the class where
+some reading is nonzero, the readings determine the graph.
+At most $\binom{v}{j+2}+v^3$ queries suffice, all of length at
+most $j+2+2pv$.
+For arbitrary graphs the readings in degree $3$ alone determine
+the graph whenever some degree-$3$ reading is nonzero.
+Together, degrees $1$ and $3$ determine every graph having any
+adjoint torsion. In the last two assertions lengths up to $5+2pv$
+suffice.
+\end{thm}
+
+\begin{lem}[Counting along an axis]\label{lem:axis}
+Let $G$ be connected. Fix $x\in V$ and give every other vertex
+a positive weight $\beta_y$, with at least one $\beta_w=1$.
+Set $\mu_x=m\ge1$, $\mu_y=\beta_y$ for $y\ne x$. Then
+\begin{equation}\label{eq:axis}
+            r(\mu)=\sum_{s=1}^{d} c_s\binom{m-1}{s-1},
+       \qquad d=\sum_{y\sim x}\beta_y,\quad
+       c_s\in\N,\quad c_d>0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Eliminate $x$ by \eqref{eq:elim}. A word in the free ideal uses
+$m$ generating letters, each an admissible trace followed by $x$.
+Precisely one letter contains $w$. For a fixed such letter, use it
+as the root of a right-nested free Lie word. The remaining $m-1$
+letters form an arbitrary ordered list with the required counts.
+These words form an integral basis: apply the one-occurrence case
+of \eqref{eq:elim} to that distinguished free generator, now with
+no commutations among the generators of the ideal.
+
+Delete the empty traces. What remains is an ordered list of $s$
+nonempty admissible traces using all of $\beta$, the last trace
+containing $w$. This is counted by $c_s$. Restoring the empty
+traces chooses $s-1$ of the first $m-1$ positions. Each nonempty
+trace has at least one occurrence of a neighbour of $x$, giving
+$s\le d$.
+
+For equality, give each occurrence of a neighbour its own slot.
+For each more distant occurrence, choose a next occurrence along
+a shortest path to $x$, consistently in the sense of choosing a
+single successor for each occurrence. This is possible by positivity
+of the outside weights. Follow the successors to a neighbour and
+put the occurrence in that slot. Inside each slot order by decreasing
+distance to $x$. Every nonneighbour has a later adjacent letter
+and so cannot move to the end. Putting the slot containing $w$
+last proves $c_d>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:recover}]
+For a connected graph try each set $E$ of size $j+2$ in
+$\lambda=\one_E+p\one_V$. The reading is positive precisely for
+independent $E$ by Theorem~\ref{th:adj} and Lemma~\ref{lem:rooted}.
+One exists by Corollary~\ref{cor:dichotomy}. Fix it. With $\mu$
+as in Lemma~\ref{lem:axis},
+\begin{equation}\label{eq:read}
+                t_{p,j}(\one_E+p\mu)=r(\mu)
+\end{equation}
+since $\mu_w=1$ excludes all higher powers.
+Start with all $\beta_y=1$. The degree in $m$ is $\deg(x)-1$.
+Double just one $\beta_y$ and the degree goes up by one if and
+only if $xy$ is an edge. There remains a weight-one vertex in
+both experiments. The degree is at most $v-1$, so $m=1,\ldots,v$
+suffice. Concretely take successive forward differences and find
+the last nonzero initial value: by \eqref{eq:axis} they are
+$c_1,c_2,\ldots$. One reference list and $v-1$ doubled lists for
+each $x$ give the query and length bounds.
+
+Now allow disconnected graphs. Call a component visible if it has
+an independent triple. For every nonzero reading the repeated
+positions $\{u:\lambda_u>1\}$ form a nonempty connected subset of
+a visible component. Indeed by the disconnected rule there is one
+coefficient component contributing torsion. There the unused
+weight in \eqref{eq:answer} is $p^k\nu$ with $r(\nu)>0$, so
+$\supp\nu$ is nonempty and connected. It is precisely the set of
+repeated positions.
+
+In a degree $j$ with some nonzero reading, every visible component
+$C$ occurs as such a set. Choose $E$ independent of size $j+2$ in
+the whole graph with at least three vertices in $C$. This is
+possible by taking maximum independent sets in the components and
+then trimming. Use $\lambda=\one_E+p\one_C$. There are
+$b=|E\setminus C|\le j-1$ singleton marks outside $C$, and
+$|E\cap C|=(j-b)+2$. The reading on $C$ in degree $j-b$ is
+positive. Thus the maximal repeated sets of positive readings
+give exactly the visible components. They can be found by the
+bounded tests $\one_E+p\one_S$ over subsets $S$. For each such
+component use a successful $E$, keep the outside marks fixed,
+and apply the connected procedure inside $C$. Success forces
+$E$ independent by the residue rule and $b<j$. These tests use
+lengths at most $j+2+2pv$.
+
+To recover the edges on the remaining vertices, take one recovered
+component $C$, choose an independent triple $F\subset C$, and use
+$\lambda_0=\one_F+p\one_C$. For any two remaining distinct
+vertices $u,w$, the degree-three reading at
+$\lambda_0+\mathbf e_u+\mathbf e_w$ is positive exactly when
+$uw$ is a nonedge. For a nonedge these are two singleton marks
+outside $C$, while an edge makes the outside part impossible.
+This proves the assertion using degree three alone. If there is
+torsion in any degree then degree one already detects all visible
+components, and we use degree three just for the final pair tests.
+\end{proof}
+
+In particular for connected graphs the torsion of the Killing
+module at a single prime suffices as soon as it is nonzero. For
+disconnected graphs the last pair test is essential to this
+strategy: adjoining an edge on two new vertices or two isolated
+vertices gives identical degree-one torsion data.
+
+\paragraph{Example.}
+Take the tree with edges $xa,xb,xc,ad$, use $E=\{a,b,c\}$,
+$j=1$, any $p$ and vary $\mu_x=m$ in \eqref{eq:read}.
+All other coordinates start at one.
+\[
+\begin{array}{c|rrrrr|c}
+   & m=1 & 2 & 3 & 4 & 5 & \text{polynomial}\\ \hline
+   \text{original} &1&4&9&16&25&m^2\\
+   \text{double }d &1&4&9&16&25&m^2\\
+   \text{double }a &2&12&36&80&150&m^2(m+1)
+\end{array}
+\]
+Indeed fix the block containing $b$ last. The slot of $c$ is
+arbitrary. With one $a$, all copies of $d$ must lie in its slot
+before it. With two $a$'s and one $d$, there are $2m$ choices
+with both $a$'s in a single slot, counting the two possible
+positions of $d$ there, and $2\binom m2$ with distinct slots.
+The increase in degree distinguishes a neighbour from a vertex
+at distance two.

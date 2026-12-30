@@ -27,6 +27,12 @@ to the collision of two representations. For arbitrary polynomial factors,
 the [graded Littlewood–Richardson rule](papers/fusion-characters/) assigns
 one minimum forest cost to each tableau.
 
+The [chromatic cohomology series](standalone/chromatic-homology/) includes
+an application to [reduced arc spaces](papers/prism-arcs/), integral
+cohomology in [high internal degrees](papers/chromatic-slice/) and
+[at the tail](papers/chromatic-tail/), and a [torsion formula](papers/graph-adjoint/)
+for partially commutative Lie algebras.
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and

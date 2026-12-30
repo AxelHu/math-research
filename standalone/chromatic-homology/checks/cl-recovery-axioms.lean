@@ -1,0 +1,52 @@
+import CommutingLifts.CommutingLeavesOnset
+open CommutingLifts.CommutingLeaves
+#check CommutingLifts.CommutingLeaves.Reconstruction.first_step
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.first_step
+#check CommutingLifts.CommutingLeaves.Reconstruction.basin_at
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.basin_at
+#check CommutingLifts.CommutingLeaves.Reconstruction.basin_step
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.basin_step
+#check CommutingLifts.CommutingLeaves.Reconstruction.orderByDist_injective
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.orderByDist_injective
+#check CommutingLifts.CommutingLeaves.Reconstruction.count_positive
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.count_positive
+#check CommutingLifts.CommutingLeaves.Reconstruction.hitsAnchor
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.hitsAnchor
+#check CommutingLifts.CommutingLeaves.Reconstruction.block_bound
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.block_bound
+#check CommutingLifts.CommutingLeaves.Reconstruction.block_attained
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.block_attained
+#check CommutingLifts.CommutingLeaves.Reconstruction.transform_step
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.transform_step
+#check CommutingLifts.CommutingLeaves.Reconstruction.diff_transform
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.diff_transform
+#check CommutingLifts.CommutingLeaves.Reconstruction.diff_local
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.diff_local
+#check CommutingLifts.CommutingLeaves.Reconstruction.padded_count
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.padded_count
+#check CommutingLifts.CommutingLeaves.Reconstruction.finite_coefficients
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.finite_coefficients
+#check CommutingLifts.CommutingLeaves.Reconstruction.recover_degree
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.recover_degree
+#check CommutingLifts.CommutingLeaves.Reconstruction.detects_edge
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.detects_edge
+#check CommutingLifts.CommutingLeaves.Reconstruction.graph_from_counts
+#print axioms CommutingLifts.CommutingLeaves.Reconstruction.graph_from_counts
+#check CommutingLifts.CommutingLeaves.Lengths.reduce_geometric
+#print axioms CommutingLifts.CommutingLeaves.Lengths.reduce_geometric
+#check CommutingLifts.CommutingLeaves.Lengths.reduce_single
+#print axioms CommutingLifts.CommutingLeaves.Lengths.reduce_single
+#check CommutingLifts.CommutingLeaves.Lengths.reduce_pair
+#print axioms CommutingLifts.CommutingLeaves.Lengths.reduce_pair
+#check CommutingLifts.CommutingLeaves.Lengths.shortForm.den
+#print axioms CommutingLifts.CommutingLeaves.Lengths.shortForm.den
+#check CommutingLifts.CommutingLeaves.Lengths.shortForm.num
+#print axioms CommutingLifts.CommutingLeaves.Lengths.shortForm.num
+#check CommutingLifts.CommutingLeaves.Lengths.compressed
+#print axioms CommutingLifts.CommutingLeaves.Lengths.compressed
+#check CommutingLifts.CommutingLeaves.Lengths.fits.mono
+#print axioms CommutingLifts.CommutingLeaves.Lengths.fits.mono
+#check CommutingLifts.CommutingLeaves.Lengths.lift_two
+#print axioms CommutingLifts.CommutingLeaves.Lengths.lift_two
+#check CommutingLifts.CommutingLeaves.Lengths.two_scales
+#print axioms CommutingLifts.CommutingLeaves.Lengths.two_scales

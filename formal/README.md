@@ -224,3 +224,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [371](../papers/three-lane/) | [ThreeLaneLex](../standalone/llt-graphs/formal/CommutingLifts/ThreeLaneLex.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [372](../papers/graphic-cuts/) | [GraphicCutsCycles](../standalone/llt-graphs/formal/CommutingLifts/GraphicCutsCycles.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [373](../papers/word-boards/) | [WordBoardsCollision](../standalone/llt-graphs/formal/CommutingLifts/WordBoardsCollision.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [374](../papers/prism-arcs/) | [PrismArcsTorsion](../standalone/chromatic-homology/formal/CommutingLifts/PrismArcsTorsion.lean) | [Separate project](../standalone/chromatic-homology/) | See project | — |
+| [375](../papers/chromatic-slice/) | [ChromaticSliceHigher](../standalone/chromatic-homology/formal/CommutingLifts/ChromaticSliceHigher.lean) | [Separate project](../standalone/chromatic-homology/) | See project | — |
+| [376](../papers/chromatic-tail/) | [ChromaticTailTruncatedForms](../standalone/chromatic-homology/formal/CommutingLifts/ChromaticTailTruncatedForms.lean) | [Separate project](../standalone/chromatic-homology/) | See project | — |
+| [377](../papers/graph-adjoint/) | [CommutingLeavesOnset](../standalone/chromatic-homology/formal/CommutingLifts/CommutingLeavesOnset.lean) | [Separate project](../standalone/chromatic-homology/) | See project | — |
