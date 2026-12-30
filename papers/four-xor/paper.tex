@@ -1,0 +1,1248 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ph}{\mathcal P}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\renewcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Dec}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\impl}{\Longrightarrow}
+\newcommand{\cx}{\beta_{\C}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hdr}[1]{\textcolor{blue!40!black}{#1}}
+\newcommand{\proofstep}[1]{\smallskip\noindent\textbf{#1}\enspace}
+\hypersetup{pdftitle={The four-player threshold for perfect XOR games with vanishing classical bias},
+  pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)}}
+\title{\vspace{-10mm}\hdr{The four-player threshold for perfect XOR games\\
+  with vanishing classical bias}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-10mm}
+\begin{abstract}
+We construct four-player binary XOR games with perfect finite-dimensional
+quantum strategies and classical bias exponentially small in the question length.
+Four is the least possible number of players. Each pair of questions is
+independent and determines the other two questions. The construction uses
+two decompositions of the same finite abelian group, with cyclic factors
+of four different orders.
+
+For this class of question maps we classify all signs admitting perfect
+commuting-operator play, up to products of local phases. Every such sign admits
+a finite-dimensional strategy. A rank parameter determines the classical bias
+up to constant factors in the exponent for groups of bounded exponent.
+A second rank parameter determines the necessary local dimension at every
+player up to a factor of two. In our games every one-player reduced state
+in a perfect tensor-product strategy has min-entropy $\Omega(n)$. For
+pure states this also lower-bounds the entanglement entropy across each
+one-player cut.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+
+\section{Introduction}
+
+In a binary XOR game the referee samples a tuple of questions
+and sends each player only the corresponding coordinate. Each player
+returns a sign, without communicating. They win when the product of the
+answers is the prescribed sign of the tuple. The bias is the expectation
+of the product of the answers times the prescribed sign, equivalently
+twice the winning probability minus one. Write $\beta_{\cl}$ for the best
+classical bias with shared randomness. A deterministic strategy attains it.
+Quantum players may instead share a state and perform local measurements.
+Perfect play means winning with probability one.
+
+Bannink, Bri\"et, Buhrman, Labib and Lee \cite[Question~1.1]{BBBL}
+ask whether a fixed number of players can win perfectly with entanglement
+while the classical bias tends to zero. The recent six-player construction
+of liqsweep \cite{six} gives an affirmative answer with exponential decay.
+We determine the player threshold.
+
+\begin{theorem}\label{thm:main}
+There is an absolute $c>0$ such that for every positive multiple
+$n$ of $1024$ there is a four-player binary XOR game with the following properties.
+\begin{enumerate}
+\item Each question is a uniform string of $56n$ bits. Any two questions
+are independent and determine the full tuple.
+\item The game has a perfect quantum strategy using $28n+1$ qubits at
+each player. Its classical bias is at most $2^{-cn}$.
+\item In any perfect tensor-product strategy, the reduced state of
+each player has largest eigenvalue at most $2^{-n/1024}$.
+\end{enumerate}
+The family can be sampled with failure probability at most
+$2^{-n^2/16+n/2}$. The sampling and the evaluation of the predicate
+take polynomial time in $n$.
+\end{theorem}
+
+\begin{corollary}\label{cor:min}
+For a fixed positive number $t$ of players there are binary XOR games
+with quantum bias one and classical bias tending to zero if and only if
+$t\ge4$. The same threshold holds for commuting-operator bias one.
+\end{corollary}
+\begin{proof}
+A player with one fixed question can be added without changing either
+optimum for the task at hand. In a classical strategy the extra answer
+is a fixed sign that one other player can absorb. In the perfect quantum
+strategy give the extra player the identity observable. In particular
+it suffices to exclude three players. A supremum of one yields a perfect
+commuting-operator strategy by compactness, as recalled below.
+By Bene Watts and Helton \cite{WH}, a three-player game with this property
+has a perfect strategy on a three-qubit GHZ state. Its bias is bounded
+by a constant times the classical bias \cite{BBLV}. Indeed, expanding
+the state in its two product terms expresses the bias as one half of
+a sum of four correlations of bounded complex local functions. Expanding
+each of the three functions into real and imaginary parts costs at most
+another factor of eight. A real function taking values in $[-1,1]$ is
+a convex combination of sign functions. Thus even the elementary bound
+$\beta_{\cl}\ge1/16$ suffices.
+\end{proof}
+
+\proofstep{Question maps.}
+Let $W$ be a finite abelian group and $M\in\End W$ such that $M$ and
+$\id+M$ are automorphisms. Put $V=W\oplus W$. We use the four questions
+\begin{equation}\label{eq:labels}
+ (P_1z,P_2z,P_3z,P_4z)=(a,b,u,v)=(u-Mv,u+v,u,v),
+ \qquad z=(u,v)\in V .
+\end{equation}
+Every pair of projections is an isomorphism $V\to W^2$.
+For $(a,b)$ this follows from $b-a=(\id+M)v$.
+We call the $a,b$ players the left pair and the $u,v$ players the right pair.
+Both pairs see the same random vector in different coordinates.
+The distribution in Theorem~\ref{thm:main} is uniform on $V$.
+The predicate depends on the vector itself. Thus the maps and target
+differ from the scalar linear-forms setting of \cite{BBBL}.
+
+\proofstep{Where the obstruction lives.}
+A sign can have a perfect strategy even when it cannot be written as
+a product of four local complex phases. For example, Tang et al.\ \cite{Tang}
+show this with four questions per player. To force small correlation
+with \emph{every} product of local functions we need a quantitative obstruction.
+We first classify the signs on \eqref{eq:labels} that admit a perfect strategy.
+An alternating pairing $A$ on $W$ gives one such sign whenever
+$A(Mx,y)$ is alternating as well. It prescribes commutation phases
+for the players. A converse recovers the pairing from an arbitrary
+perfect strategy, including a commuting-operator one.
+
+The relevant measure is the least rank of the failure of a polarization
+$P-P^\top=A$ to satisfy $P(Mx,y)=P(x,My)$. Here rank means the logarithm
+of the order of the image of the associated homomorphism. This measure
+gives an exact optimum after two of the four local functions are restricted
+to quadratic phases, in a normalization specified in Section~\ref{sec:rank}.
+To remove the restriction we adapt the conditional-expectation argument
+of \cite{six} and give a polynomial $U^3$ inverse bound for bounded
+exponent using the Marton theorem of Gowers, Green, Manners and Tao
+\cite{GGMT}. The remaining two functions are handled together by Fourier
+orthogonality.
+
+On vector spaces over prime fields the obstruction always vanishes for
+\eqref{eq:labels}. We use cyclic factors of orders $16,64,256,1024$.
+An endomorphism from a smaller to a larger cyclic factor has a forced
+power of two in its matrix. These divisibilities isolate the leading
+bits of six off-diagonal blocks of a commutator. Three blocks identify
+the local choices of polarization up to low rank. The other three would
+then require one matrix to nearly commute with three independent uniform
+binary matrices. A counting argument rules this out.
+
+
+\section{Classification on the support \texorpdfstring{\eqref{eq:labels}}{(1)}}\label{sec:classification}
+
+Write $\T$ for the additive circle and $\ee(t)=\exp(2\pi\mathrm i t)$.
+A pairing is biadditive with values in $\T$. It is alternating when
+$A(x,x)=0$ for all $x$, hence $A^\top=-A$ where $A^\top(x,y)=A(y,x)$.
+Set
+\[
+ \rad A=\{x:A(x,\cdot)=0\},\qquad
+ \rank A=\log_2|W/\rad A|.
+\]
+For a nonsymmetric pairing this convention uses the left radical.
+The rank is unchanged on transposing by finite duality. It is subadditive,
+since the image of a sum lies in the sum of the images. A pairing is
+perfect when the homomorphism $x\mapsto A(x,\cdot)$ is an isomorphism
+to the dual. An alternating pairing descends to a perfect alternating
+pairing on the quotient by its radical.
+
+Two phase functions on $V$ are locally equivalent if their ratio has
+the form $\prod_i f_i(P_i z)$ with all $|f_i|=1$. In particular we
+allow complex factors when comparing two signs. Define groups
+\begin{align*}
+ \A_M&=\{A:A\text{ and }(x,y)\mapsto A(Mx,y)\text{ are alternating pairings}\},\\
+ \B_M&=\{P:P\text{ is a pairing and }P(Mx,y)=P(x,My)\},\\
+ \Dec_M&=\A_M/\{P-P^\top:P\in\B_M\}.
+\end{align*}
+For $A\in\A_M$ the two alternation identities imply
+$A(Mx,y)=A(x,My)$. For $P\in\B_M$, $(P-P^\top)(Mx,x)=0$.
+Thus the quotient is well defined and killed by two, since
+$2A=A-A^\top$.
+
+A tensor-product strategy uses a state and one Hermitian contraction per
+question on each of the local spaces. In the commuting model these are
+operators on a common Hilbert space, commuting between different players.
+We take a vector state, using purification if needed. A perfect correlation
+on a tuple means the product of its observables sends the state vector
+to the prescribed signed vector. We can use self-adjoint unitaries.
+Indeed each contraction $X$ has the self-adjoint unitary dilation
+$\left(\begin{smallmatrix}X&\sqrt{I-X^2}\\\sqrt{I-X^2}&-X\end{smallmatrix}\right)$
+with one extra two-dimensional register per player initialized at zero.
+The product expectations are unchanged, as are the nonzero local density
+eigenvalues in the tensor model. In the commuting model a supremum of one
+is attained. For a sequence approaching one take a diagonal subsequence
+on all word expectations in the finitely many observables. The limiting
+functional is positive on squares and respects the involution and commutation
+relations. The completion of the words modulo its null space, with left
+multiplication and the empty word vector, realizes all the limits.
+Full support gives perfection on every tuple.
+
+\begin{theorem}\label{thm:classification}
+For \eqref{eq:labels} with any full-support distribution on $V$, local
+equivalence classes of signs admitting a perfect commuting-operator strategy
+are in bijection with $\Dec_M$. Each such sign admits a perfect
+finite-dimensional tensor-product strategy. If $[A]$ corresponds to the sign,
+put
+\[
+ r_*=\min_{A'\in[A]}\rank A'.
+\]
+Local dimension $2^{1+r_*/2}$ suffices at all four players simultaneously.
+In every perfect tensor-product strategy each positive eigenvalue of
+each one-player reduced state has multiplicity at least $2^{r_*/2}$.
+\end{theorem}
+
+\subsection{Pairings, multipliers and local phases}
+For any circle-valued function $\lambda$ with $\lambda(0)=1$, set
+\[
+ \partial\lambda(x,y)=\frac{\lambda(x)\lambda(y)}{\lambda(x+y)}.
+\]
+We call $\lambda$ quadratic if $\partial\lambda$ is a bicharacter.
+Equivalently its third multiplicative differences are one. Indeed,
+the second differences are then independent of their base point and
+are multiplicative in each increment by the difference identity.
+Evaluating at the origin gives the reciprocal of $\partial\lambda$.
+We also allow constant multiples of these phases.
+
+\begin{lemma}\label{lem:polarize}
+Every perfect alternating pairing $A$ on a finite abelian group $B$
+can be written $A=L-L^\top$ for a pairing $L$ with
+$|\im (x\mapsto L(x,\cdot))|=\sqrt{|B|}$. There are unitaries
+$U_x$ of dimension $\sqrt{|B|}$ with $U_0=I$ and
+\[
+ U_xU_y=\ee(L(x,y))U_{x+y}.
+\]
+For every symmetric pairing $F$ on any finite abelian group, there is
+a quadratic phase $\lambda$ with $\partial\lambda=\ee(F)$.
+\end{lemma}
+
+\begin{proof}
+For the first part, decompose $B$ into orthogonal hyperbolic planes.
+Choose an element $e$ of maximal order $d$. Its character $A(e,\cdot)$
+has order $d$ by perfection, so one can choose $f$ with
+$A(e,f)=1/d$. Then $f$ also has order $d$ and the two elements
+span a copy of $(\mathbb Z/d)^2$ with perfect restriction. This plane
+splits off orthogonally since each linear character of it is represented
+by pairing with a unique element of the plane. Iterate on the complement.
+On a plane with coordinates $x=(a,b)$, $y=(a',b')$ use
+\[
+ L(x,y)=-ba'/d,\qquad U_{a,b}|t\rangle=\ee(-bt/d)|t+a\rangle.
+\]
+Then $L-L^\top=A$ and the product identity follows directly.
+Sum the pairings and take tensor products of the unitaries.
+
+For the final assertion use the unitaries
+$D_x|y\rangle=\ee(F(x,y))|x+y\rangle$ on the regular basis.
+They satisfy $D_xD_y=\ee(F(x,y))D_{x+y}$ and commute by symmetry.
+Their eigenvalues on any common eigenvector give $\lambda$.
+\end{proof}
+
+We call $L$ a polarization of $A$. Pulling back from the radical quotient
+gives one of rank $\rank A/2$ for any alternating $A$, together with
+unitaries of dimension $2^{\rank A/2}$. It has minimum rank since
+$\rank(L-L^\top)\le 2\rank L$. Every polarization is obtained by adding
+a symmetric pairing, which just rephases the unitaries.
+
+We also use the following extension to multipliers. A normalized
+multiplier $m(x,y)$ with values in the unit circle satisfies
+\[
+ m(x,0)=m(0,x)=1,\qquad m(x,y)m(x+y,z)=m(y,z)m(x,y+z).
+\]
+If it is symmetric then $m=\partial\lambda$ for some phase $\lambda$.
+Indeed the operators $|y\rangle\mapsto m(x,y)|x+y\rangle$ commute and
+satisfy the product law with multiplier $m$. Use a common eigenvector
+as above. In particular two multipliers with the same ratios
+$m(x,y)/m(y,x)$ differ by a coboundary.
+
+\subsection{From a compatible alternating pairing to a game}\label{sec:forward}
+
+An element $A\in\A_M$ prescribes four alternating pairings on $W$ by
+\begin{align}\label{eq:forms}
+ A_1(x,y)&=A(x,y),& A_2(x,y)&=A(Mx,y),\nonumber\\
+ A_3(x,y)&=-A((\id+M)x,y),&
+ A_4(x,y)&=-A(M(\id+M)x,y).
+\end{align}
+They have the same rank. In left coordinates the pairing
+$A_1\oplus A_2$ makes the two right summands
+$R=\{(u,u)\}$ and $S=\{(-Mv,v)\}$ orthogonal. Its restrictions there
+are $-A_3,-A_4$ respectively. Thus
+\begin{equation}\label{eq:cancel}
+ \sum_{i=1}^4 P_i^* A_i=0,\qquad
+ P_i^* A_i(z,w)=A_i(P_i z,P_i w).
+\end{equation}
+Conversely every quadruple of alternating pairings satisfying
+\eqref{eq:cancel} has this form. Substituting one vector from $R$ and
+one from $S$ forces $A_2(x,y)=A_1(x,My)$. Transposing shows this is
+$A_1(Mx,y)$ as well, and restriction determines the other two.
+
+Choose polarizations $L_i$ of $A_i$ and the corresponding unitaries,
+of dimension $2^{\rank A/2}$ each. For their tensor product $U(z)$,
+\[
+ U(z)U(w)=\ee(B(z,w))U(z+w),\qquad B=\sum_i P_i^* L_i .
+\]
+The pairing $B$ is symmetric by \eqref{eq:cancel}. The unitaries commute,
+so a common unit eigenvector $\psi$ gives eigenvalues $q(z)$ with
+$\partial q=\ee(B)$. Any other such $q$ differs by a character of $V$,
+a product of characters of $a,b$. Changing the polarizations multiplies
+$q$ by local phases up to this character, by Lemma~\ref{lem:polarize}.
+Hence $A$ defines a local equivalence class, and the class for $A+A'$
+is the product of those for $A$ and $A'$.
+
+
+The class contains a sign. Indeed
+\[
+ c(z)=q(z)^2\ee(B(z,z))
+\]
+is a character, since the diagonal factor has coboundary $\ee(-2B)$.
+The diagonal factor is local and so is $c$, hence $q^{-2}$ is local.
+Taking arbitrary square roots of its four factors produces phases
+$\alpha_i$ with $q(z)\prod_i\alpha_i(P_i z)\in\{1,-1\}$.
+
+For \emph{any} sign $s$ in this class choose such factors with product
+$s/q$ and multiply the local unitaries by them, obtaining $V_i$.
+Their tensor product has eigenvalue $s(z)$ on $\psi$.
+Share the additional GHZ state $(|0000\rangle+|1111\rangle)/\sqrt2$.
+Player $i$ uses the self-adjoint involution
+\[
+ |1\rangle\langle0|\otimes V_i+|0\rangle\langle1|\otimes V_i^\dagger .
+\]
+The two branches are exchanged, with equal factors $s(z)$ and
+$\overline{s(z)}=s(z)$. This proves the asserted upper bound on dimension
+after minimizing over representatives.
+
+\subsection{The kernel of the assignment}\label{sec:kernel}
+
+If a quadratic phase on $V$ factors into local phases, each factor
+is quadratic. To see this, put $\Delta_h f(x)=f(x+h)\overline{f(x)}$.
+For player $i$ take one difference along each of the three subgroups
+$\ker P_j$ with $j\ne i$. Each other player's factor disappears and
+the third difference of the quadratic phase is one. Each
+$P_i:\ker P_j\to W$ is onto, so the three increments in the $i$-th
+factor are arbitrary.
+
+A left quadratic phase on each of $a,b$ changes $L_1,L_2$ to arbitrary
+polarizations $P,Q$ of $A_1,A_2$. The mixed part of the new coboundary
+in the $R,S$ variables is
+\begin{equation}\label{eq:cross}
+ F(u,v)=Q(u,v)-P(u,Mv).
+\end{equation}
+The terms from $L_3,L_4$ vanish there. The resulting quadratic phase
+splits into a factor of $u$ and a factor of $v$ exactly when $F=0$.
+For fixed $P$, the choice $Q(u,v)=P(u,Mv)$ polarizes $A_2$ if and only
+if $P(Mu,v)=P(u,Mv)$, by comparison with
+$A_2(u,v)=P(Mu,v)-P(v,Mu)$.
+Thus $q$ is local if and only if $A=P-P^\top$ with $P\in\B_M$.
+This proves injectivity of the assignment from $\Dec_M$.
+
+
+\subsection{Recovering the pairing from perfect play}\label{sec:reverse}
+
+Let the self-adjoint unitaries $O_i(x)$ act in the commuting model
+on a unit vector $\psi$. Put $V_i(x)=O_i(x)O_i(0)$ and $s_0(z)=s(z)s(0)$.
+We have
+\begin{equation}\label{eq:normalized}
+ V_i(0)=I,\qquad U(z)\psi=s_0(z)\psi,\qquad U(z)=\prod_i V_i(P_i z).
+\end{equation}
+Only these normalized relations are needed in this subsection.
+Pass to the closed cyclic space generated from $\psi$ by all the $V_i(x)$
+and their inverses. Let $\Gamma_i$ be the group at one player, and $\Gamma$
+the group generated by all four and scalar phases on this space.
+We use $[g,h]=ghg^{-1}h^{-1}$ for group commutators.
+
+\proofstep{Local multipliers.}
+An element $g\in\Gamma_i$ fixing $\psi$ is the identity.
+Indeed, by \eqref{eq:normalized} each generator of $\Gamma_i$ or its
+inverse can be moved off $\psi$ and replaced there by a scalar times
+elements of the other three groups. Replacing the rightmost letter first
+and commuting its replacement past the remaining local letters, we can
+do this for a whole word. Thus the orbit under the other three groups
+already has dense linear span. The claim follows by commutation.
+
+For any $x,y\in W$ define
+\[
+ Z_i(x,y)=V_i(x)V_i(y)V_i(x+y)^{-1}.
+\]
+These are central on the cyclic space. To see this, fix $i$ and name
+the other three players $j,k,\ell$. Given arbitrary $x,y,t\in W$,
+choose three tuples with
+\[
+ \begin{array}{c|cc}
+   &\text{at }i&\text{one further constraint}\\ \hline
+ z & x & P_j z=0\\
+ w & y & P_k w=0\\
+ r & t & P_\ell r=0
+ \end{array}
+\]
+using pairwise surjectivity. In $U(z)U(w)U(z+w)^{-1}$ the contributions
+from $j,k$ are identities by additivity. In $U(r)$ the contribution
+from $\ell$ is identity. Therefore
+\[
+ [U(z)U(w)U(z+w)^{-1},U(r)]=[Z_i(x,y),V_i(t)] .
+\]
+The left side fixes $\psi$, as both entries have $\psi$ as an eigenvector.
+The right side acts at just one site, so the preceding paragraph makes
+it the identity. This proves centrality.
+
+In particular the commutators $D_i(x,y)=[V_i(x),V_i(y)]$ equal
+$Z_i(x,y)Z_i(y,x)^{-1}$ and are central. For the first argument,
+$V_i(x+y)$ differs from $V_i(x)V_i(y)$ by a central multiplier, and
+commutators with a fixed element are multiplicative when central.
+The second argument is analogous. Thus each $D_i$ is biadditive in
+multiplicative notation. The product $\prod_i D_i(P_i z,P_i w)$
+is central and fixes $\psi$, so
+\begin{equation}\label{eq:center}
+ \prod_i D_i(P_i z,P_i w)=I .
+\end{equation}
+
+
+\proofstep{Returning to scalar phases.}
+On the abelian subgroup generated by scalar phases and the finitely
+many $Z_i(x,y)$ choose a character $\chi$ extending $\lambda I\mapsto\lambda$.
+To adjoin a generator, take a root of the prescribed value of its first
+positive power in the old subgroup, or any phase if no such power exists.
+This works without spectral assumptions on an infinite-dimensional space.
+By associativity $m_i=\chi(Z_i)$ is a normalized multiplier with
+\[
+ \frac{m_i(x,y)}{m_i(y,x)}=\chi(D_i(x,y))=\ee(A_i(x,y))
+\]
+for an alternating pairing $A_i$. By \eqref{eq:center} the four pairings
+satisfy \eqref{eq:cancel}. Also $\prod_i Z_i(P_i z,P_i z')$ is central
+and acts on $\psi$ by $\partial s_0(z,z')$. It must be this scalar on
+the whole cyclic space. Hence
+\[
+ \partial s_0(z,z')=\prod_i m_i(P_i z,P_i z').
+\]
+Choose polarizations $L_i$ of $A_i$. Each $m_i/\ee(L_i)$ is a symmetric
+multiplier, hence a coboundary. Removing the corresponding local functions
+leaves a phase with coboundary $\ee(\sum_i P_i^* L_i)$, determined up
+to a character. This proves surjectivity.
+
+The argument for centrality and the scalar multipliers used only additive
+maps with pairwise surjective projections. In that generality it shows
+that every perfect sign is locally equivalent to a quadratic phase with
+coboundary $\ee(\sum_i P_i^*L_i)$. The description by a single pairing
+$A$ uses the particular two decompositions in \eqref{eq:labels}.
+
+\subsection{The cost at each player}\label{sec:cost}
+
+For a tensor-product strategy let $\rho_i$ be the reduced state at player
+$i$. A mixed strategy may be purified by adjoining a register to another
+player, leaving $\rho_i$ unchanged. Each $V_i(x)$ preserves $\rho_i$ by
+\eqref{eq:normalized}. Its support is therefore invariant under these
+unitaries and their inverses. Every local operator identity proved on
+the cyclic space holds on this local support, since $X\psi=0$ for a
+local operator implies $\tr(X^*X\rho_i)=0$.
+
+Choose a positive eigenvalue of $\rho_i$ and its finite-dimensional
+eigenspace $E$. The $D_i(x,y)$ commute on $E$ and commute there with
+all the $V_i(w)$. Choose a nonzero common eigenspace $E_0\subset E$
+for these commutators. Projecting $\psi$ to $E_0$ at player $i$ gives a
+nonzero vector still satisfying \eqref{eq:normalized}, since the projection
+commutes with each $V_i(w)$ on the support. Apply the preceding subsection
+to the normalized projected vector. The pairing $A_i$ it produces at
+this player is prescribed by the scalar commutators on $E_0$, and its
+rank is at least $r_*$ by \eqref{eq:forms} and injectivity.
+
+Now take one $V_i(x)|_{E_0}$ for each coset of $\rad A_i$.
+These matrices are pairwise Hilbert--Schmidt orthogonal. Conjugation by
+$V_i(w)$ multiplies them by the respective characters $\ee(A_i(w,x))$,
+which are distinct. We obtain
+\[
+ (\dim E)^2\ge(\dim E_0)^2\ge |W/\rad A_i|\ge 2^{r_*}.
+\]
+This finishes the proof of Theorem~\ref{thm:classification}. In particular,
+$-\log_2\|\rho_i\|_{\rm op}\ge r_*/2$, and for a pure joint state the
+entropy of entanglement across the corresponding cut is at least $r_*/2$.
+
+
+\subsection{Why mixed orders matter}\label{sec:module}
+
+There is a useful description of the quotient in Theorem~\ref{thm:classification}.
+Regard $W$ as a module over $R=\Z[t]$ with $t$ acting by $M$.
+A balanced pairing in $\B_M$ is a character of $W\otimes_R W$.
+For $A\in\A_M$, balance and the two alternation identities imply
+$A(p(M)x,x)=0$ for all $p\in R$. Indeed one can split an even power
+of $M$ equally between the two arguments, and an odd power leaves one
+additional $M$ in the first argument. Thus $\A_M$ is the character
+group of $\bigwedge^2_R W$. In more detail, the latter exterior square
+kills the entire $R$-span of the diagonal tensors, which explains the
+additional alternation condition. Restricting characters to a subgroup
+is onto by the extension argument above. Consequently
+\begin{equation}\label{eq:module}
+ \Dec_M \simeq \widehat{\ker\!\left(
+ \bigwedge\nolimits_R^2 W \longrightarrow W\otimes_R W,\quad
+ x\wedge y\longmapsto x\otimes y-y\otimes x\right)} .
+\end{equation}
+Indeed the dual of the displayed map is $P\mapsto P-P^\top$.
+This also gives a finite test. One can enumerate compatible pairings,
+construct a representative sign for each, and test whether the ratio
+with the given sign is local by solving a finite integer matrix equation
+over $\T$, for instance by Smith normal form.
+
+If $W$ is a direct sum of cyclic $R$-modules the kernel in
+\eqref{eq:module} vanishes. Each cyclic summand has zero exterior square,
+and on the cross terms projection onto the ordered summand pairs $i<j$
+is a left inverse. In particular this holds for $W$ a vector space
+over a prime field, by the structure theorem over $\mathbb F_p[t]$.
+
+The entire obstruction is already detected on the two-primary part.
+More generally, if $rmW=0$ with $m$ odd, restrict to $W[r]=\ker r$.
+Both this inclusion and $x\mapsto mx$ from $W$ to $W[r]$ intertwine
+the actions of $M$. Pullback preserves balance and cannot increase rank.
+The two maps composed pull $A$ back to $m^2A$, which represents the same
+class since $\Dec_M$ is killed by two. Thus restriction detects the class
+and preserves $r_*$ as well as the second rank $\rho$ defined below.
+In particular, there is no obstruction whenever the exponent of $W$ is
+not divisible by four. In all these vanishing cases every perfect sign
+on \eqref{eq:labels} is a product of local complex phases. Its classical
+bias is at least $1/8$ under every distribution by the rounding argument
+in the next section.
+
+
+\section{A rank formula for correlation}\label{sec:rank}
+
+Let $s$ be a perfect sign as in Theorem~\ref{thm:classification}, with
+associated class $[A]$. For a polarization $P$ of $A$ define
+\[
+ D_P(x,y)=P(Mx,y)-P(x,My),\qquad
+ \rho=\min_{P-P^\top=A}\rank D_P .
+\]
+Changing $A$ by the alternating part of a balanced pairing just translates
+the set of polarizations by that pairing, without changing any $D_P$.
+Thus $\rho$ is defined on $\Dec_M$. It vanishes exactly on the zero class.
+For a least-rank representative choose a half-rank polarization. Both
+terms of $D_P$ have rank $r_*/2$, whence $\rho\le r_*$.
+
+With uniform questions as in \eqref{eq:labels} set
+\[
+ \cx(s)=\sup_{|f_i|\le1}
+ \left|\E_z s(z)\prod_{i=1}^4 f_i(P_i z)\right|,
+\]
+where the functions can be complex. We have
+$\beta_{\cl}(s)\le\cx(s)\le8\beta_{\cl}(s)$. Indeed, for a real target
+and any input law, expand just the first three functions into real and
+imaginary parts. In each resulting term the coefficients of the fourth
+function are real, so taking their signs maximizes the absolute value.
+The first three real functions are convex combinations of signs.
+The complex optimum is invariant under local phases,
+so we work with $q$ of Section~\ref{sec:forward} in place of $s$.
+
+\begin{theorem}\label{thm:game}
+For each $m\ge2$ there is a constant $c_m>0$ such that if $mW=0$ then
+\[
+ 2^{-3-\rho/4}\le \beta_{\cl}(s)\le\cx(s)\le 2^{-c_m\rho}.
+\]
+If $s$ is replaced by $q$ and the left two functions in the complex
+optimum are required to be quadratic phases, the exact optimum is
+$2^{-\rho/4}$. The same value is attained with all four functions
+quadratic phases. These equalities and the lower bounds need no
+exponent bound.
+\end{theorem}
+
+\subsection{The exact optimum with two quadratic tests}
+\begin{lemma}\label{lem:bilinear}
+For any pairing $F$ on a finite abelian group $W$ of rank $r$ one has
+\[
+ \sup_{|g|,|h|\le1}\left|\E_{u,v\in W}g(u)h(v)\ee(F(u,v))\right|
+ =2^{-r/2}.
+\]
+Both optimizers can be chosen to be quadratic phases.
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz in $v$ followed by orthogonality bounds the square
+by the probability that $u-u'$ lies in the left radical, namely $2^{-r}$.
+For equality let $H$ be the image of $\alpha:u\mapsto-F(u,\cdot)$ in
+the dual of $W$. Choose a perfect symmetric pairing $D$ on $H$, using
+the orthogonal sum of $xy/d$ on cyclic factors of order $d$. Evaluation
+at $v$ is a character of $H$, so there is a unique $\gamma(v)\in H$
+with $D(w,\gamma(v))=w(v)$ for all $w\in H$. This defines a homomorphism.
+Take a quadratic phase $h_0$ with $\partial h_0=\ee(D)$. Then
+\[
+ h_0(\alpha(u))h_0(\gamma(v))\ee(F(u,v))=h_0(\alpha(u)+\gamma(v)).
+\]
+The argument on the right is uniform on $H$. Every nonzero shift
+has zero autocorrelation by perfection of $D$, so
+$|\E h_0|^2=1/|H|$. This proves the lemma.
+\end{proof}
+
+
+With the left phases absorbed into $P,Q$ as in \eqref{eq:cross}, splitting
+the modified phase along the right summands gives a product of two
+one-variable quadratic phases and $\ee(-F(u,v))$. For fixed $P,Q$ the best
+correlation is therefore $2^{-\rank F/2}$ by Lemma~\ref{lem:bilinear}.
+The two one-variable factors can be cancelled by quadratic phases, so the
+lemma gives quadratic optimizers on the right as well.
+For fixed $P$ the possible $F$ are exactly the polarizations of $D_P$.
+Indeed
+\begin{align*}
+ F(u,v)-F(v,u)
+ &= A(Mu,v)-P(u,Mv)+P(v,Mu)\\
+ &= P(Mu,v)-P(u,Mv)=D_P(u,v),
+\end{align*}
+and any symmetric change can be made in $Q$. In particular $D_P$ is
+alternating. The least possible rank of $F$ is $\rank D_P/2$ by
+Lemma~\ref{lem:polarize} on the radical quotient. Minimizing in $P$
+proves the exact formula and the lower bounds of Theorem~\ref{thm:game}.
+
+\subsection{Unrestricted functions}\label{sec:replacement}
+For $f:W\to\C$ put $\Delta_h f(t)=f(t+h)\overline{f(t)}$ and
+$\|f\|_{U^3}^8=\E_{t,h_1,h_2,h_3}\Delta_{h_3}\Delta_{h_2}\Delta_{h_1}f(t)$.
+We will prove the following quantitative statement in
+Section~\ref{sec:inverse}.
+
+\begin{theorem}\label{thm:inverse}
+For $m\ge2$ set $e_m=\max_{p\mid m}v_p(m)$ over primes $p$, and put
+\[
+ A_m=808\big((2597+442368m^3)(2e_m+1)+1\big).
+\]
+On a finite abelian group $W$ with $mW=0$ let $|f|\le1$ and
+$0\le\delta\le\|f\|_{U^3}$. There is a quadratic phase $\lambda$
+with $\lambda(0)=1$ and
+$|\E_t f(t)\overline{\lambda(t)}|\ge\delta^{A_m}$.
+It takes values in the $2m$-th roots of unity, and in the $m$-th roots
+when $m$ is odd.
+\end{theorem}
+
+Use the three-step argument and conditional-expectation replacement
+of \cite[Lemma~6.2 and Section~7]{six}. For a left player $i$ each of
+the three other functions is invariant under a subgroup $\ker P_j$
+mapping onto the entire $i$-th question space, by pairwise independence.
+If $|G|\le1$ is invariant under $H$, then
+\[
+ |\E_x G(x)A(x)|^2\le\E_{x\in V,\,h\in H}\Delta_h A(x),
+\]
+where the two variables are independent and uniform.
+This follows by averaging $A$ over cosets before Cauchy--Schwarz.
+Apply this inequality three times, using Cauchy--Schwarz over the
+previous shifts before each further application. Earlier differences
+preserve the invariance of the remaining functions. Since the third
+differences of $q$ are one, independent uniform shifts in the three
+kernels give
+\[
+ \left|\E_x q(x)\prod_{j=1}^4 f_j(P_jx)\right|\le\|f_i\|_{U^3}.
+\]
+If the left side is $b$, set
+$h_i(u)=\E[q(x)\prod_{j\ne i} f_j(P_j x)\mid P_i x=u]$.
+Using $\overline{h_i}$ in slot $i$ gives
+$\|h_i\|_{U^3}\ge\E|h_i|^2\ge b^2$.
+By Theorem~\ref{thm:inverse}, we may replace $f_i$ by a quadratic phase
+retaining correlation at least $b^{2A_m}$. Replacing just the two
+left tests and using the exact formula gives
+\[
+ b^{4A_m^2}\le 2^{-\rho/4}.
+\]
+This proves the remaining estimate with $c_m=1/(16A_m^2)$.
+
+
+\subsection{Taking the XOR of repeated games}\label{sec:repeat}
+
+Increasing the size of the module and repeating a fixed instance behave
+differently. For $k\ge1$ give each player its $k$ questions and ask for
+one sign, with target $s^{\otimes k}(z_1,\ldots,z_k)=\prod_j s(z_j)$.
+
+\begin{proposition}\label{prop:repeat}
+For a perfect sign on \eqref{eq:labels}, both $\rho$ and $r_*$ are
+unchanged by this operation, as is the uniform complex bias $\cx$.
+For any joint distribution of the $k$ tuples the classical bias is at
+least $\cx(s)/8$ and a perfect strategy still uses at most
+$2^{1+r_*/2}$ dimensions per player.
+\end{proposition}
+\begin{proof}
+The repeated support is of the same form on $W^k$, with $M$ acting
+coordinatewise. The class is represented by the orthogonal sum of $k$
+copies of $A$. Its phase is locally equivalent to
+\[
+ q(z_1+\cdots+z_k),
+\]
+since $\prod_j q(z_j)/q(\sum_j z_j)=\prod_{j<\ell}\ee(B(z_j,z_\ell))$
+is local by the definition of $B$. Equivalently the class can be represented
+by pulling $A$ back along the sum map $W^k\to W$. This is also seen by
+using the balanced pairing with blocks $A$ strictly above the diagonal
+and zero elsewhere, whose alternating part supplies all off-diagonal
+blocks of the pullback. Pulling back minimizing forms and polarizations
+along the sum map shows neither rank can increase. Restriction to the
+first coordinate gives the reverse inequalities, since balance is preserved
+and restriction cannot increase rank.
+
+The sum is uniform for independent uniform tuples. Applying any tests to
+the local sums gives the lower bound $\cx(s)$. For the upper bound fix
+$z_2,\ldots,z_k$ and use the definition on the first tuple, absorbing
+the fixed local questions into the tests. This proves equality.
+Finally, under any distribution use translated tests $f_i(P_i(z+h))$
+for uniform $h$ and insert the local correction $q(z+h)/q(z)$.
+This ratio is local in $z$ for fixed $h$ by the quadratic identity.
+The resulting correlation averaged over $h$ is the uniform correlation.
+Apply this observation on $V^k$ and use the factor-eight rounding above.
+The dimension bound follows from Theorem~\ref{thm:classification}.
+\end{proof}
+
+
+\section{A family with large rank}\label{sec:mixed}
+
+For a perfect compatible pairing $A=J$, write $J(Tx,y)=J(x,T^*y)$
+to define the adjoint. Every polarization is uniquely $P(x,y)=J(Tx,y)$
+with $T+T^*=\id$. Since $M^*=M$ we obtain
+\begin{equation}\label{eq:defect}
+ \rho=\min_{T+T^*=\id}\log_2|\im(TM-MT)|.
+\end{equation}
+Here $\im$ denotes the image on the finite abelian group. We first
+isolate a finite-field counting estimate and then realize it inside
+\eqref{eq:defect}.
+
+\subsection{Three matrices over the binary field}\label{sec:count}
+
+\begin{lemma}\label{lem:triple}
+Let $n$ be a positive multiple of $32$ and $H\in\GL_n(\F)$ symmetric.
+For three independent uniform $n$ by $n$ matrices $U,V,W'$ over $\F$,
+the probability that some $C$ satisfies
+\begin{equation}\label{eq:binary}
+ C^\top H+HC=H,\qquad
+ \max_{X\in\{U,V,W'\}}\rank(CX-XC)\le n/32
+\end{equation}
+is at most $2^{-n^2/16+n/2}$. Ranks here are ordinary matrix ranks.
+\end{lemma}
+\begin{proof}
+The lower triangle including the diagonal of $HC$ determines the rest,
+so there are at most $2^{n(n+1)/2}$ candidates. Fix one. The equality
+$H(I-C)=C^\top H$ shows that $C$ and $I-C$ have equal rank. Their sum
+is invertible, so their kernels each have dimension at most $n/2$.
+
+Choose a subspace $D$ of dimension $n/4$ such that $C$ is injective on
+$D$ and $D\cap CD=0$. To see it exists, start with the zero subspace.
+At dimension $s<n/4$, put $B=D+CD$, of dimension $2s$. Each of
+$B,C^{-1}B,(I-C)^{-1}B$ has dimension at most $2s+n/2\le n-2$,
+where inverse images are meant. Their union has size at most
+$3\cdot 2^{n-2}$. Adjoin a vector $x$ outside the union to $D$.
+The two new vectors $x,Cx$ are independent modulo $B$, since the three
+nonzero binary combinations all lie outside $B$.
+
+Fix a complement $Q$ of $D+CD$. A map $X$ commuting with $C$ is
+determined by its restrictions to $D$ and $Q$, because $XCy=CXy$ on
+$D$. Hence the kernel of $X\mapsto CX-XC$ has dimension at most
+$3n^2/4$. There are at most $2^{2nd}$ matrices of rank at most $d$,
+by factoring them through $\F^d$. With $d=n/32$ the probability that
+one uniform $X$ has commutator rank at most $d$ is at most
+$2^{3n^2/4+2nd-n^2}=2^{-3n^2/16}$. Take the cube and sum over $C$.
+\end{proof}
+
+
+\subsection{Two decompositions at four different orders}
+
+For the rest of the construction let $n$ be a positive multiple of $1024$.
+Take the integral symplectic matrix
+$H=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$ of size $n$.
+Its reduction modulo two meets the hypotheses of Lemma~\ref{lem:triple}.
+Choose integer lifts $U_{23},U_{24},U_{34}$ of a triple for which
+\eqref{eq:binary} is impossible, and set $U_{12}=U_{13}=U_{14}=I$.
+For $i<j$ set $U_{ji}=H^{-1}U_{ij}^\top H$.
+
+Let $1\le i\le4$, and define
+\[
+ a_i=2i+2,\qquad E_i=(\Z/2^{a_i}\Z)^n,\qquad
+ W_i=E_i\oplus E_i,\qquad W=\bigoplus_{i=1}^4 W_i .
+\]
+Define a perfect alternating pairing $J$ by
+\[
+ G=\begin{pmatrix}H&0\\0&-H\end{pmatrix},\qquad
+ J(x,y)=\sum_{i=1}^4 2^{-a_i} x_i^\top G y_i\pmod1 .
+\]
+Take $M$ with the following integer blocks, read modulo the modulus of
+the output block,
+\begin{equation}\label{eq:M}
+ M_{ii}=\Lambda=\begin{pmatrix}0&-I\\I&-I\end{pmatrix},\qquad
+ M_{ij}=2^{e_{ij}}\begin{pmatrix}U_{ij}&0\\0&U_{ij}\end{pmatrix},
+ \quad e_{ij}=4+i-j\quad(i\ne j).
+\end{equation}
+
+\begin{lemma}\label{lem:valid}
+The endomorphism $M$ is well defined, $M$ and $\id+M$ are invertible,
+and $J\in\A_M$.
+\end{lemma}
+\begin{proof}
+For any endomorphism the $ij$ block must be divisible by
+$2^{\max(a_i-a_j,0)}$, and this is sufficient. Here
+$e_{ij}\ge\max(2i-2j,0)$. Every off-diagonal block vanishes modulo
+two. On $W/2W$ both $\Lambda$ and $I+\Lambda$ are invertible
+since $\Lambda^2+\Lambda+I=0$. Surjectivity modulo two implies
+surjectivity on $W$ by iterating $W=MW+2W$ until $2^{10}W=0$,
+and similarly for $\id+M$. Finiteness gives invertibility.
+
+On a diagonal block $G\Lambda$ is skew-symmetric with zero diagonal.
+Off the diagonal,
+\[
+ 2^{-a_i}2^{e_{ij}}=2^{2-i-j}=2^{-a_j}2^{e_{ji}}.
+\]
+Together with $HU_{ji}=U_{ij}^\top H$ this makes the rational matrix
+for $J(x,My)$ skew-symmetric with zero diagonal, before reduction
+modulo one. Hence $J(x,My)=J(Mx,y)$ is alternating.
+\end{proof}
+
+
+\subsection{Reading the leading bits}\label{sec:leading}
+
+\begin{proposition}\label{prop:large}
+For this $J,M$ one has $\rho>n/512$.
+\end{proposition}
+\begin{proof}
+Take any $T$ with $T+T^*=\id$ and lift all its blocks to integer
+matrices with the divisibilities in Lemma~\ref{lem:valid}. Write
+$Z=TM-MT$ and $r=\log_2|\im Z|$.
+For a two by two block matrix $X$ with $n$ by $n$ entries set
+\[
+ \pi(X)=X_{21}-X_{12}+X_{22}.
+\]
+This is the negative of the sum of the two diagonal blocks of $\Lambda X$.
+Direct multiplication gives
+\[
+ \pi(I)=I,\qquad \pi(X\Lambda-\Lambda X)=0,\qquad
+ \pi(G^{-1}X^\top G)=H^{-1}\pi(X)^\top H .
+\]
+In addition, multiplication on either side by $\operatorname{diag}(U,U)$
+passes through $\pi$ as multiplication on that side by $U$.
+Putting $C_i=\pi(T_{ii})\bmod2$, we therefore have
+\begin{equation}\label{eq:Cstar}
+ C_i^\top H+H C_i=H\pmod2 .
+\end{equation}
+Here the diagonal block of $T^*$ is the adjoint of $T_{ii}$ for the
+restricted pairing, since the summands are orthogonal.
+
+For $i<j$ we claim
+\begin{equation}\label{eq:lead}
+ \pi(Z_{ij})\equiv
+ 2^{e_{ij}}(C_i U_{ij}-U_{ij}C_j)\pmod{2^{e_{ij}+1}} .
+\end{equation}
+One can use any lifts of $C_i,C_j$, and $e_{ij}+1\le a_i$.
+The terms $T_{ij}\Lambda-\Lambda T_{ij}$ disappear under $\pi$.
+The direct terms $T_{ii}M_{ij}-M_{ij}T_{jj}$ give the right side.
+For $k\ne i,j$ the valuations of all entries of $T_{ik}M_{kj}$ and
+$M_{ik}T_{kj}$ are bounded below, respectively, by
+\begin{align*}
+ \max(2i-2k,0)+4+k-j&=e_{ij}+|i-k|,\\
+ 4+i-k+\max(2k-2j,0)&=e_{ij}+|j-k|.
+\end{align*}
+Both exceed $e_{ij}$. This proves \eqref{eq:lead}.
+
+
+As a homomorphism $E_j\to E_i$, $\pi(Z_{ij})$ is a signed sum of three
+restrictions followed by projections of $Z$. Its image thus has size at
+most $2^{3r}$. After reducing modulo $2^{e_{ij}+1}$ this image has size
+$2^{\rank(C_i U_{ij}-U_{ij}C_j)}$ by \eqref{eq:lead}, as the input
+ranges over all binary vectors on reduction. We conclude
+\[
+ \rank(C_i U_{ij}-U_{ij}C_j)\le 3r
+ \qquad(1\le i<j\le4)
+\]
+over the binary field. The three identity matrices give
+$\rank(C_1-C_j)\le3r$ for $j>1$. Consequently each of the other three
+matrices satisfies
+\[
+ \rank(C_1 U_{ij}-U_{ij}C_1)
+ \le \rank(C_1-C_i)+\rank(C_iU_{ij}-U_{ij}C_j)+\rank(C_j-C_1)
+ \le9r .
+\]
+If $r\le n/512$ then $9r\le n/32$, contradicting \eqref{eq:Cstar}
+and the choice of the triple. This holds for every admissible $T$,
+as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the sign of Section~\ref{sec:forward} with $A=J$. We have
+$\log_2|W|=2(4+6+8+10)n=56n$ and $1024W=0$.
+Theorem~\ref{thm:classification} gives the strategy and, since
+$r_*\ge\rho>n/512$, the claimed bound on each eigenvalue by the
+unit trace. Theorem~\ref{thm:game} at the fixed exponent bound $1024$
+and Proposition~\ref{prop:large} give the exponential upper bound with
+$c=1/(8192A_{1024}^2)$ for every positive multiple of $1024$.
+The exponent is explicit but very small. Lemma~\ref{lem:triple}
+gives the failure probability.
+
+
+Here is a direct formula for the payoff. It uses only the two carries in
+the left questions. Take canonical integer representatives $\widetilde u,
+\widetilde v,\widetilde a,\widetilde b$ and write $N$ for the diagonal
+integer matrix of coordinate orders, with $N_{ii}=2^{a_i}I$ on $W_i$.
+Use the integer lift $\widetilde M$ in \eqref{eq:M}. Compute
+\begin{equation}\label{eq:carry}
+ c_a=N^{-1}(\widetilde u-\widetilde M\widetilde v-\widetilde a),\qquad
+ c_b=N^{-1}(\widetilde u+\widetilde v-\widetilde b).
+\end{equation}
+The two carry vectors are integral, with negative entries allowed.
+With $G$ and $\Lambda$ as above, take
+\begin{equation}\label{eq:payoff}
+ s(z)=(-1)^{\sum_i \left(c_{a,i}^\top G\widetilde a_i+
+                   c_{b,i}^\top G\Lambda\widetilde b_i\right)} .
+\end{equation}
+Only the parity of each carry matters.
+
+To verify the formula, lift $A_1,A_2$ to the rational skew matrices
+$\widetilde J=\operatorname{diag}_i(2^{-a_i}G)$ and
+$\widetilde K=\widetilde J\widetilde M$.
+The two right matrices are the negative restrictions of their orthogonal
+sum, taken over the rationals. For $\widetilde L_i$ take the strictly
+upper triangular part of each of these four matrices. Reduction modulo
+one gives polarizations on $W$. Off-diagonal denominators divide both
+coordinate orders, and the same property for the right restrictions
+follows since the coordinate maps respect the periods. For $\widetilde z=(\widetilde u,\widetilde v)$ use the four integer
+maps $\widetilde P_i$ with matrices $[I,-\widetilde M]$, $[I,I]$,
+$[I,0]$, $[0,I]$ in that order. The rational sum
+$\widetilde B=\sum_i \widetilde P_i^\top\widetilde L_i\widetilde P_i$
+is symmetric by the exact cancellation of alternating parts.
+Consequently
+\[
+ q(z)=\ee(-\widetilde z^\top\widetilde B\widetilde z/2),\qquad
+ \alpha_i(w)=\ee(\widetilde w^\top\widetilde L_i\widetilde w/2)
+\]
+give a quadratic phase and local corrections. For $q$, changing a
+coordinate by its order $d$ changes the exponent by an integer since $d$
+clears the row and $d$ is even. Thus $\partial q=\ee(B)$.
+The local corrections use canonical representatives.
+
+For $L=\widetilde L_1$ or $\widetilde L_2$, replacing a canonical
+representative $w$ by the raw question $w+Nc$ adds
+\[
+ c^\top N(L+L^\top)w+c^\top NLNc
+ \equiv c^\top N(L-L^\top)w\pmod2
+\]
+to $w^\top Lw$. Indeed $NL$ and $NL^\top$ are integral and $N$ has
+even entries. The two right questions already use canonical
+representatives. Reducing $N\widetilde J$ and $N\widetilde K$ modulo two
+gives diagonal blocks $G$ and $G\Lambda$, respectively, since all
+off-diagonal blocks of $\widetilde M$ are even. This proves
+\eqref{eq:payoff} for $s(z)=q(z)\prod_i\alpha_i(P_i z)$.
+With binary lifts of the three random blocks, sampling takes $3n^2$
+random bits. Evaluating the questions and the sign takes $O(n^2)$
+arithmetic operations on $O(\log n)$-bit integers. No certification of
+the sampled triple is needed.
+\end{proof}
+
+\section{Communication consequences}\label{sec:comm}
+
+As in \cite{BBBL,six}, consider four parties with one input each and
+a designated output party. On tuples satisfying \eqref{eq:labels}
+let the function equal the target sign. The parties can evaluate it
+exactly with shared entanglement by sending the other three answer
+bits to the output party. In a deterministic classical protocol of
+cost $d$, each transcript gives a rectangle. Within a rectangle the
+output can depend on the designated party's input. Its signed
+contribution to the correlation under the game distribution is bounded
+by $\beta_{\cl}$, by taking three indicators and the output times the
+fourth indicator as local functions. Summing over at most $2^d$
+transcripts and averaging over public coins gives an upper bound
+$2^d\beta_{\cl}$. Error at most $1/3$ thus requires $\Omega(n)$ bits,
+which is tight by sending the inputs.
+
+A total function with the same classical lower bound is obtained by
+outputting $+1$ outside the support. Test the residual
+$(a-u+Mv,b-u-v)\in W^2$ using two independent public uniform characters
+of $W^2$. Each party's contribution to each test is a $1024$-th root
+of unity, representable in ten bits. The designated party combines the
+contributions, outputting $+1$ if either test is nontrivial and using the
+game answer otherwise. A nonzero residual passes each test with probability
+at most $1/2$ by character duality. The total cost is at most $63$ bits
+with entanglement and worst-case error at most $1/4$.
+
+
+\appendix
+\section{A polynomial \texorpdfstring{$U^3$}{U3} inverse bound at bounded exponent}\label{sec:inverse}
+
+The qualitative degree-two statement is known \cite[Theorem~1.9]{CGS}.
+For higher uniformity see \cite[Theorem~1.11]{JST}. Here polynomial
+dependence on the correlation parameter is essential. We give a proof
+using the Marton theorem \cite{GGMT}. It uses Weyl operators, as in
+the qubit inverse argument of \cite{ABD}. The subgroup produced by
+additive combinatorics need not be the graph of a map.
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse}]
+Write $G=W$, $e=e_m$, $N=|G|$, $P=G\times\widehat G$ with additive notation on the dual,
+and use normalized inner products linear in the first argument. Set
+\[
+ V_{t,\xi}f(x)=f(x+t)\overline{\xi(x)},\qquad
+ c_u=\langle V_u f,f\rangle,\qquad
+ w(t)=\max_\xi |c_{t,\xi}|^2.
+\]
+Parseval, first on $f(x+t)\overline{f(x)}$, then on its autocorrelation,
+gives
+\[
+ \sum_\xi |c_{t,\xi}|^2\le 1,\qquad
+ U:=\|f\|_{U^3}^8=\E_t\sum_\xi |c_{t,\xi}|^4
+ \le \E_t w(t).
+\]
+Two elementary estimates will be used. For $A\subset P$, its additive
+energy $E(A)$ counts equal ordered differences. Choosing unimodular
+$z_u$ aligning the coefficients and using $|\langle V_u f,V_v f\rangle|
+=|c_{u-v}|$, we obtain
+\[
+ \left(\sum_{u\in A}|c_u|^2\right)^2
+ \le\bigg\|\sum_{u\in A}z_u V_u f\bigg\|_2^2
+ \le\sum_{u,v\in A}|c_{u-v}|\le (N E(A))^{1/2}.
+\]
+The last step uses Cauchy--Schwarz by difference and
+$\sum_u|c_u|^2\le N$ by Parseval.
+Next, $V_hV_k=\omega(h,k)V_kV_h$ for an alternating bicharacter $\omega$.
+For $H\le P$, let $R$ be the radical of $\omega$ on $H$, and put
+$D_h=V_h\otimes V_h^*$, $T=\E_{h\in H}D_h$.
+The product law $V_{t,\xi}V_{s,\chi}=\overline{\chi(t)}V_{t+s,\xi+\chi}$
+implies $D_h^*=D_{-h}$ and $D_hD_k=\omega(h,k)D_{h+k}$. Thus $T=T^*$ and
+$T^2=\E_{\ell\in H}\mathbf1_R(\ell)D_\ell$ by character orthogonality.
+For $\|g\|_2\le1$ it follows that
+\begin{equation}\label{eq:weyl}
+ \left(\E_{h\in H}|\langle V_h f,g\rangle|^2\right)^2
+ =|\langle T(f\otimes g),g\otimes f\rangle|^2
+ \le\|T(f\otimes g)\|_2^2\le[H:R]^{-1}.
+ \end{equation}
+
+\proofstep{The large graph.}
+The case $\delta=0$ is immediate. Put $\eta=\delta^8/2$. For each $t$ with
+$w(t)\ge\eta$ select one maximizing frequency. The resulting graph $A$
+has $\eta N\le|A|\le N$ and $\sum_{u\in A}|c_u|^2\ge\eta N$, so
+$E(A)\ge\eta^4 N^3$.
+
+We include the following elementary form of the
+Balog--Szemer\'edi--Gowers lemma to track the constants used in the
+formalization. For sharper bounds see \cite[Theorem~1.1]{RS}.
+Suppose $n=|A|>0$, $E(A)\ge\epsilon n^3$ and $0<\epsilon\le1/2$.
+Write $P_s(B)$ for the differences with at least $s$ ordered representations
+from $B$. Put
+\[
+ D=P_{\epsilon^2 n}(A),\qquad
+ D'=P_{\epsilon^{10}n}(D),\qquad
+ D''=P_{\epsilon^4 n}(D').
+\]
+As $|P_s(B)|\le |B|^2/s$, the three sizes are at most
+$\epsilon^{-2}n,\epsilon^{-14}n,\epsilon^{-32}n$ respectively.
+Let $S_y=\{x\in A:x-y\in D\}$ for $y\in A$ and let $b_y$ count pairs
+$(x,z)\in S_y^2$ with $x-z\notin D'$. Differences outside $D$ contribute
+at most $\epsilon^2 n^3$ to the energy, so
+$\sum_y |S_y|\ge\epsilon^2 n^2$. Each bad pair occurs for at most
+$\epsilon^{10}n$ choices of $y$, so $\sum_y b_y\le\epsilon^{10}n^3$.
+Hence some $y$ satisfies
+$\epsilon^6 n|S_y|-b_y\ge\epsilon^9 n^2$.
+Then $|S_y|\ge\epsilon^3 n$ and $b_y\le|S_y|^2/8$. Retain the vertices
+$B\subset S_y$ with at most $|S_y|/4$ bad partners. We have
+$|B|\ge|S_y|/2\ge\epsilon^4 n$. Every two retained vertices have at
+least $|S_y|/2$ common good partners, so $B-B\subset D''$.
+Ruzsa's sum--difference inequality gives $|B+B|\le|B-B|^2/|B|
+\le\epsilon^{-72}|B|$. In particular $|B|\ge\epsilon^{72}n$.
+
+Apply this with $\epsilon=\eta^4$. The bounded-torsion covering theorem
+of Gowers, Green, Manners and Tao \cite{GGMT}, in the explicit form
+of the PFR formalization \cite{PFR}, covers $B$ by at most
+$mK^{256m^3+1}$ cosets of a subgroup $H\le P$ of size at most $|B|$
+when $|B+B|\le K|B|$. Taking $a=256m^3+1$, $K=\epsilon^{-72}\ge2$,
+we have $mK^a\le K^{2a}$. Consequently some $u+H$ contains at least
+$\eta^kN$ graph points, where $k=1+4(72+144a)$. Applying \eqref{eq:weyl} with
+$g=V_{-u}f$ gives $[H:R]\le\eta^{-2(k+1)}$, since the translated
+coefficients have squared modulus at least $\eta$ on these points
+and $|H|\le N$. Pigeonholing the $R$-cosets, then translating again,
+gives $T_0\subset R$ with distinct first coordinates and a $1$-bounded
+$g$ satisfying
+\[
+ |T_0|\ge\eta^dN,\qquad d=3k+2=2597+442368m^3,\qquad
+ |\langle V_r f,g\rangle|^2\ge\eta\quad(r\in T_0).
+\]
+
+\proofstep{Integrating on the original group.}
+For the use of a complemented subgroup and the globalization of a local
+phase compare \cite[Corollary~4.8 and Remark~4.9]{CGS}. Here we keep track
+of the loss from the index.
+Write $L=\mathrm{pr}_1 R$, so $[G:L]\le\eta^{-d}$.
+There are homomorphisms $p:G\to L$, $b:G\to C\le G$ such that
+$x=p(x)+b(x)$ and $|C|\le[G:L]^e$.
+Indeed, list the cyclic generators of a primary decomposition of $G$ in
+increasing order of their prime-power orders. Retain a generator when
+its image in $G/L$ enlarges the subgroup of retained images.
+Retaining one of order $\ell^i$ increases the size of the image by at
+least $\ell$, and the size of the retained subgroup $C$ by at most
+$\ell^e$. For each generator of order $\ell^i$, its image is a
+combination of earlier or current retained images of the same prime,
+since other primary parts contribute zero. Lift that combination to $C$.
+It is killed by $\ell^i$ and defines $b$ on this summand. Take $p=1-b$.
+
+Choose $\xi_s\in\widehat G$ with $(s,\xi_s)\in R$ for $s\in L$.
+The restriction $\xi_s|_L$ is independent of the choice, since vertical
+elements annihilate $L$. Commutativity gives $\xi_s(t)=\xi_t(s)$ on $L$.
+Consequently $B(x,y)=\xi_{p(x)}(p(y))$ is a symmetric bicharacter.
+Take $Q:G\to S^1$ with $Q(x+y)=Q(x)Q(y)\overline{B(x,y)}$.
+For example, the abelian extension with group law
+$(x,z)(y,w)=(x+y,zwB(x,y))$ admits a retraction to its central circle
+by divisibility. Evaluate this retraction at $(x,1)$.
+
+For $r=(t,\chi)\in T_0$,
+\[
+ \chi(x)=\xi_{p(x)}(t)\chi(b(x))
+ = B(x,t)\,\xi_{p(x)}(b(t))\,\chi(b(x)).
+\]
+The last two factors together depend only on $x$ and the label
+$(b(t),\chi|_C)$. Fix a common label on at least
+$\eta^{d(2e+1)}N$ elements and denote the resulting product by $M(x)$.
+Put $F=fQ$, $J=gQM$. For their distinct shifts $t$ we have
+$|\E_x F(x+t)\overline{J(x)}|^2=|\langle V_r f,g\rangle|^2
+\ge\eta$. Thus
+\[
+ \eta^{d(2e+1)+1}\le\sum_\xi|\widehat F(\xi)|^2|\widehat J(\xi)|^2
+ \le\max_\xi |\widehat F(\xi)|^2.
+\]
+A maximizing frequency gives the quadratic phase $\overline Q\xi$.
+If $U\le99/100$, then
+$\delta^{800}\le(99/100)^{100}<1/2$, so $\delta^{808}\le\eta$.
+This proves the asserted lower bound even for the squared correlation.
+
+\proofstep{The endpoint.}
+For $U\ge99/100$ choose a maximizing frequency $\sigma_t$ for every $t$.
+The rank-one kernels $K_v(x,y)=v(x)\overline{v(y)}$ satisfy
+$\|K_v-K_w\|_2^2=\|v\|_2^4+\|w\|_2^4-2|\langle v,w\rangle|^2$.
+Applying the squared triangle inequality to the kernels for
+$V_u f,f,V_v f$ gives
+$|c_{u-v}|^2\ge2|c_u|^2+2|c_v|^2-3$.
+Take $u=(h+t,\sigma_{h+t})$, $v=(h,\sigma_h)$ and average in $h$.
+Then $w(t)\ge4U-3\ge24/25$ for every $t$. Applying the same inequality
+pointwise gives $|c_{t,\sigma_{h+t}-\sigma_h}|^2>1/2$.
+Parseval makes this frequency unique, so $\sigma$ is additive.
+Apply \eqref{eq:weyl} to its graph with $g=f$. The index is at most $U^{-2}<2$,
+so the graph commutes. Now take $B(x,y)=\sigma_x(y)$ and integrate
+as above. With $F=fQ$, Parseval gives
+$\max_\xi|\widehat F(\xi)|^2\ge\sum_\xi|\widehat F(\xi)|^4
+=\E_t w(t)\ge U$, which suffices.
+
+Finally normalize the constant phase at zero without changing any modulus.
+For a normalized quadratic phase $q$ the definition of $\partial$ gives
+$q(nx)=q(x)^n (\partial q(x,x))^{-\binom n2}$ by induction.
+Since $(\partial q(x,x))^m=1$, setting $n=m$ and squaring proves $q(x)^{2m}=1$.
+For odd $m$ the binomial coefficient is divisible by $m$, giving the
+stronger conclusion.
+\end{proof}
+
+\section*{Scope of the formalization}
+
+The accompanying Lean 4.37.1 development proves the finite construction
+and its decay bound in \texttt{FourXor.separation}.
+The theorem \texttt{FourXor.arbitrarily\_small} quantifies over every
+positive bias threshold. The formal coordinates are $(a,b)$, with
+$(u,v)$ obtained by inversion. Image orders are used directly, so
+the parameters corresponding to $r_*$ and $\rho$ are $2^{r_*}$ and
+$2^\rho$. The proof of the inverse theorem imports the covering theorem
+from \cite{PFR}.
+
+The reverse classification starts with commuting involutions satisfying
+the state equations. The spectral bound is formalized for finite pure
+tensor strategies with a common register size. Arbitrary finite register
+sizes can be padded with unused dimensions. Purification, dilation,
+compactness, the infinite-dimensional spectral argument, the exclusion of
+three players via \cite{WH}, the specific carry formula and the communication
+consequences are supplied in the text. The formal construction chooses
+a sign in the prescribed class and does not depend on the implementation
+of the sampler.
+
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BBBL}
+T.~Bannink, J.~Bri\"et, H.~Buhrman, F.~Labib and T.~Lee,
+\emph{Bounding quantum-classical separations for classes of nonlocal games},
+\arX{1811.11068}.
+
+\bibitem{BBLV}
+J.~Bri\"et, H.~Buhrman, T.~Lee and T.~Vidick,
+\emph{Multiplayer XOR games and quantum communication complexity with
+clique-wise entanglement}, \arX{0911.4007}.
+
+\bibitem{WH}
+A.~Bene Watts and J.~W.~Helton,
+\emph{3XOR games with perfect commuting operator strategies have perfect
+tensor product strategies and are decidable in polynomial time},
+\arX{2010.16290}.
+
+\bibitem{Tang}
+Z.~Tang, C.~Zhu, G.~Bai, X.~Wang and R.~Chen,
+\emph{A sharp local-question threshold for GHZ-equatorial completeness
+in four-player XOR games}, \arX{2608.11139}.
+
+\bibitem{ABD}
+S.~Arunachalam, S.~Bravyi and A.~Dutt,
+\emph{A note on polynomial-time tolerant testing stabilizer states},
+\href{https://arxiv.org/abs/2410.22220}{arXiv:2410.22220}.
+
+\bibitem{CGS}
+P.~Candela, D.~Gonz\'alez-S\'anchez and B.~Szegedy,
+\emph{On the inverse theorem for Gowers norms in abelian groups of bounded
+torsion}, Discrete Analysis 2026:5.
+\href{https://arxiv.org/abs/2311.13899}{arXiv:2311.13899}.
+
+\bibitem{GGMT}
+W.~T.~Gowers, B.~Green, F.~Manners and T.~Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+Annales de la Facult\'e des sciences de Toulouse 35 (2026), 1--33.
+\href{https://doi.org/10.5802/afst.1839}{doi:10.5802/afst.1839}.
+
+\bibitem{JST}
+A.~Jamneshan, O.~Shalom and T.~Tao,
+\emph{Polynomial towers and inverse Gowers theory for bounded-exponent groups},
+\href{https://arxiv.org/abs/2601.00961}{arXiv:2601.00961}.
+
+\bibitem{six}
+liqsweep, \emph{Perfect quantum XOR games for six players with exponentially
+small classical bias}, Hexagon, contributed by Sayed Barez, 2026.
+\href{https://hexagonmath.org/pdf/2612.00042v1}{hexagon:2612.00042v1}.
+
+\bibitem{PFR}
+The PFR contributors,
+\emph{Polynomial Freiman--Ruzsa formalization}, Lean theorem
+\href{https://github.com/teorth/pfr/blob/f494b1178185ae80757f60a08276e1b2fbdbc66f/PFR/TorsionEndgame.lean#L974-L978}{\texttt{torsion\_PFR}}
+in \texttt{PFR/TorsionEndgame.lean}, revision \texttt{f494b1178185}.
+
+\bibitem{RS}
+C.~Reiher and T.~Schoen, \emph{Note on the theorem of Balog, Szemer\'edi, and Gowers},
+\arX{2308.10245}.
+
+\end{thebibliography}
+\end{document}

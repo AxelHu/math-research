@@ -51,6 +51,8 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 158 | [Common differences of filtered semifield graphs](semifield-markers/) | [PDF](semifield-markers/paper.pdf) · [TeX](semifield-markers/paper.tex) · [Lean](../formal/SemifieldMarkers.lean) |
 | 160 | [Trace directions and parabola differences](trace-directions/) | [PDF](trace-directions/paper.pdf) · [TeX](trace-directions/paper.tex) · [Lean](../formal/TraceDirections.lean) |
 | 323 | [A local Pollard inequality with a sharp mesh error](local-pollard/) | [PDF](local-pollard/paper.pdf) · [TeX](local-pollard/paper.tex) · [Lean](../formal/LocalPollard.lean) |
+| 399 | [The four-player threshold for perfect XOR games with vanishing classical bias](four-xor/) | [PDF](four-xor/paper.pdf) · [TeX](four-xor/paper.tex) · [Lean](../standalone/four-xor/Statement.lean) |
+
 
 ## Algebra, tensors and finite fields
 
