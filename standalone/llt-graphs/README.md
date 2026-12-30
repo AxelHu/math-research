@@ -149,3 +149,24 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Matrix powers, wheel polynomials and two crossings
+
+- [365 · A wheel polynomial for balanced LLT coefficients and matrix powers](../../papers/wheel-bound/)
+- [366 · Multiplicities of matrix-power schemes from planar matchings](../../papers/orbital-web/)
+- [367 · Two open paths in matrix-power quotients and balanced fusion](../../papers/double-pass/)
+- [368 · Balanced fusion through two crossings with arbitrary gaps](../../papers/tied-blocks/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in wh-grid wh-poles nw-moves nw-rank tw-count tw-map tw-pres tw-shift tb-flag tb-rest; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

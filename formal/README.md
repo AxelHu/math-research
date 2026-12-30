@@ -215,3 +215,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [362](../papers/springer-cuts/) | [SpringerCutsSwaps](../standalone/llt-graphs/formal/CommutingLifts/SpringerCutsSwaps.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [363](../papers/unit-cuts/) | [UnitCutsProduct](../standalone/llt-graphs/formal/CommutingLifts/UnitCutsProduct.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [364](../papers/cut-walls/) | [CutWallsWeyl](../standalone/llt-graphs/formal/CommutingLifts/CutWallsWeyl.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [365](../papers/wheel-bound/) | [WheelBoundTransport](../standalone/llt-graphs/formal/CommutingLifts/WheelBoundTransport.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [366](../papers/orbital-web/) | [OrbitalWebRank](../standalone/llt-graphs/formal/CommutingLifts/OrbitalWebRank.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [367](../papers/double-pass/) | [DoublePassRuns](../standalone/llt-graphs/formal/CommutingLifts/DoublePassRuns.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [368](../papers/tied-blocks/) | [TiedBlocksLong](../standalone/llt-graphs/formal/CommutingLifts/TiedBlocksLong.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

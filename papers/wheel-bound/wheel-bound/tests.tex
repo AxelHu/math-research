@@ -1,0 +1,89 @@
+\section{Finite certificates and independent checks}\label{s:tests}
+
+\begin{prop}\label{p:finite}
+All four conditions of Theorem~\ref{t:poles} hold in the following cases.
+\[
+\begin{array}{cc|r|rr|r}
+ p&r& \text{pair cap}&\text{minimal monomials}&\text{states}&\deg_t\\\hline
+ 7&3&9 &30&51&18\\
+ 8&3&10&99&290&27\\
+ 9&3&13&309&1274&36\\
+ 9&4&20&256&701&28
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+Specialize the ungraded series by $x_i/x_j\mapsto t^{j-i}$.
+Each coefficient is finite. By \eqref{eq:surj},
+\eqref{eq:stable} and \eqref{eq:target} the matrix series
+dominates the target coefficient by coefficient, even before
+specialization. It suffices to bound the specialized matrix
+series from above by the same target. Equality after grouping
+forces equality in every individual weight by nonnegativity.
+
+Here is the finite calculation. Use \texttt{examples/wheel\_leads.py}
+with Python 3.10 or later, with assertions enabled. Passing the
+integer equations to $\mathbb F_{10007}$ can only increase
+each quotient dimension by the minor test on relation matrices.
+List variables by increasing row, then decreasing column.
+Among monomials of equal ordinary degree, the smaller exponent
+at the first difference leads. Start with the path sums for
+the entries of $X^r$ and use monic row reductions, also reducing
+differences at common multiples of two leads. Only selected
+pairs with least common multiple of ordinary degree at most
+the indicated cap are used. Packed exponents occupy eight bits
+each. Even the degrees of the products of two leads are below
+$128$, so the high bit of a digit detects a borrow at the
+first negative exponent difference. Each new row remains in
+the ideal, with both gradings preserved. Thus its lead can
+be added to the monomial ideal used for an upper bound.
+No completeness test for a Gr\"obner basis is needed.
+
+For the resulting monomial ideal $I$ compute its quotient
+numerator $A(I)$ over the integers. If a variable $v$ of
+height $a$ occurs in several generators use
+\[
+       A(I)=(1-t^a)A(I|_{v=0})+t^a A(I:v).
+\]
+The first numerator uses the smaller polynomial ring.
+The formula splits monomials according to divisibility by $v$.
+Use zero for the unit ideal and $\prod_g(1-t^{\deg_t g})$
+when the minimal generators $g$ are pairwise coprime.
+The table records the number of distinct recursion states.
+The output in all four cases is exactly
+\[
+           \prod_{\substack{1\le d<p\\ r\mid d}}
+                        (1-t^d)^{p-d}
+\]
+of the indicated degree. The common denominator is
+$\prod_{1\le d<p}(1-t^d)^{p-d}$. This proves the upper bound
+and hence the proposition for arbitrary column heights in the
+stated stable range.
+\end{proof}
+
+In particular the stable comparison holds for every $p\le9$.
+By interval factorization \cite[Sections~4 and 6]{SC}, it also
+holds when all the blocks between zero cuts have certified
+widths and satisfy the stability inequalities internally.
+The finite calculation is only used in Proposition~\ref{p:finite}
+and its consequences.
+
+\paragraph{Separate checks.}
+The program \texttt{examples/wheel\_readout.py} constructs the sorted
+polynomials over the integers. It tests first deletion on 41
+numerators and evaluates 799 wheels. A direct tableau computation
+by descent distributions on 428 tuples checks 7004 Schur
+coefficients of \eqref{eq:read} ($n\le10$, $p\le6$, $r\le p$).
+A separate comparison with the ranks of the restricted matrix
+relations over the rationals checks $13049$ graded multiplicities
+with three through six cuts. These comparisons do not prove
+\eqref{eq:weyl} in general.
+
+The six \texttt{WheelBound} Lean modules check the ordinary
+degree obstruction and uniqueness for multivariate polynomials,
+the two-position Hecke calculation with denominators cleared,
+cancellation in the least-common-multiple sum, the block indexing
+and root count, and the coefficient and grouping arguments
+under their support hypotheses. The character formula,
+identification of the two input series, fusion arguments and
+modular computations are outside these formalizations.

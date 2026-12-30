@@ -30,3 +30,6 @@ public import CommutingLifts.JetNextGaps
 public import CommutingLifts.JetTopDetection
 public import CommutingLifts.JetTopRun
 public import CommutingLifts.UnitCutsProduct
+public import CommutingLifts.OrbitalWebRank
+public import CommutingLifts.TiedBlocksLong
+public import CommutingLifts.WheelBoundTransport

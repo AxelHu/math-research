@@ -95,6 +95,10 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 362 | [A Springer quotient and cut formulas for truncated Weyl modules](springer-cuts/) | [PDF](springer-cuts/paper.pdf) · [TeX](springer-cuts/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/SpringerCutsSwaps.lean) |
 | 363 | [Propagation through unit cuts in the balanced fusion problem](unit-cuts/) | [PDF](unit-cuts/paper.pdf) · [TeX](unit-cuts/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/UnitCutsProduct.lean) |
 | 364 | [A wall exact sequence for truncated Weyl modules](cut-walls/) | [PDF](cut-walls/paper.pdf) · [TeX](cut-walls/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/CutWallsWeyl.lean) |
+| 365 | [A wheel polynomial for balanced LLT coefficients and matrix powers](wheel-bound/) | [PDF](wheel-bound/paper.pdf) · [TeX](wheel-bound/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/WheelBoundTransport.lean) |
+| 366 | [Multiplicities of matrix-power schemes from planar matchings](orbital-web/) | [PDF](orbital-web/paper.pdf) · [TeX](orbital-web/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/OrbitalWebRank.lean) |
+| 367 | [Two open paths in matrix-power quotients and balanced fusion](double-pass/) | [PDF](double-pass/paper.pdf) · [TeX](double-pass/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/DoublePassRuns.lean) |
+| 368 | [Balanced fusion through two crossings with arbitrary gaps](tied-blocks/) | [PDF](tied-blocks/paper.pdf) · [TeX](tied-blocks/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/TiedBlocksLong.lean) |
 
 
 ## Geometry and fractals
