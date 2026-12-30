@@ -231,3 +231,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [378](../papers/witt-layers/) | [WittLayersIdentify](../standalone/block-invariants/formal/CommutingLifts/WittLayersIdentify.lean) | [Separate project](../standalone/block-invariants/) | See project | — |
 | [379](../papers/marked-layers/) | [MarkedLayersCounts](../standalone/block-invariants/formal/CommutingLifts/MarkedLayersCounts.lean) | [Separate project](../standalone/block-invariants/) | See project | — |
 | [380](../papers/pointed-blocks/) | [PointedBlocksCutoff](../standalone/block-invariants/formal/CommutingLifts/PointedBlocksCutoff.lean) | [Separate project](../standalone/block-invariants/) | See project | — |
+| [381](../papers/graphs/) | [Forest](../standalone/commuting-matrices/formal/CommutingLifts/Forest.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |
+| [382](../papers/comparison/) | [JordanBoundary](../standalone/commuting-matrices/formal/CommutingLifts/JordanBoundary.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |
+| [383](../papers/incidence/) | [CommutingTriple](../standalone/commuting-matrices/formal/CommutingLifts/CommutingTriple.lean) | [Separate project](../standalone/commuting-matrices/) | See project | — |

@@ -111,6 +111,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 378 | [Witt lengths in the K-theory of truncated polynomial algebras](witt-layers/) | [PDF](witt-layers/paper.pdf) · [TeX](witt-layers/paper.tex) · [Lean](../standalone/block-invariants/formal/CommutingLifts/WittLayersIdentify.lean) |
 | 379 | [Cyclic marks and functorial equivalence of blocks](marked-layers/) | [PDF](marked-layers/paper.pdf) · [TeX](marked-layers/paper.tex) · [Lean](../standalone/block-invariants/formal/CommutingLifts/MarkedLayersCounts.lean) |
 | 380 | [Abelian defect groups from odd algebraic K-groups](pointed-blocks/) | [PDF](pointed-blocks/paper.pdf) · [TeX](pointed-blocks/paper.tex) · [Lean](../standalone/block-invariants/formal/CommutingLifts/PointedBlocksCutoff.lean) |
+| 381 | [Lifting partially commuting matrices modulo the square of a prime](graphs/) | [PDF](graphs/paper.pdf) · [TeX](graphs/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/Forest.lean) |
+| 382 | [Character degrees and class sizes over local rings of residue characteristic two](comparison/) | [PDF](comparison/paper.pdf) · [TeX](comparison/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/JordanBoundary.lean) |
+| 383 | [Interpolation on plane polygraphs and the three-matrix theorem over rings](incidence/) | [PDF](incidence/paper.pdf) · [TeX](incidence/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/CommutingTriple.lean) |
 
 
 ## Geometry and fractals

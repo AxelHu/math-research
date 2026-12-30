@@ -1,0 +1,108 @@
+\section{Counting endpoints}\label{s:count}
+
+Write $[z]_q=1+q+\cdots+q^{z-1}$ for $z\ge1$ and $[0]_q=0$.
+
+\begin{prop}\label{p:count}
+In either selection model, whenever another selection is allowed,
+\begin{equation}\label{e:count}
+ (1-t)P_{l+1,h}=\sum_{\lambda\in\Nat^n,\ w\in\Words_l}
+              t^{|\lambda|}q^{g_h(\lambda,w)}[z(\lambda,w)]_q.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Fix $(\lambda,w)$ at length $l$.
+Among the available letters, call $i,j$ adjacent if
+\begin{equation}\label{e:active}
+                  h+N_{ij}\ge r_{ij},
+\end{equation}
+including equality. With replacement let $U_i$ be the final
+height of letter $i$. Without replacement let $U_i=L_i$ on
+the available letters.
+
+\smallskip
+\noindent\emph{The first sum.}
+For $P_{l+1,h}$ append an available letter $i$ to $w$, keeping
+$\lambda$ fixed. The increase in $g_h$ is
+\[
+              d_i^+=\#\{j\text{ adjacent to }i: U_i<U_j\}.
+\]
+Indeed the added comparison contributes to the positive part
+in \eqref{e:weights} precisely under \eqref{e:active}.
+Without replacement, an already used $j$ has already decided the
+comparison for the pair $i,j$.
+
+\smallskip
+\noindent\emph{The subtracted sum.}
+For $tP_{l+1,h}$ prepend $i$ to $w$ and decrease $\lambda_i$ by
+one, requiring $\lambda_i>0$. The factor $t$ restores the old
+weight in the first degree. This is again a bijective accounting
+of all terms, now by the first letter. The increase in $g_h$ is
+\[
+                d_i^-=\#\{j\text{ adjacent to }i: L_j<L_i\}.
+\]
+To check this, after the prepended step the heights agree with
+the old starting heights. For a pair with $j$ available, the
+change in $N_{ij}-r_{ij}$ is given by the table
+\[
+\begin{array}{c|rr|r}
+  \text{old positions} &\Delta N_{ij}&\Delta r_{ij}
+                                   &\Delta(N_{ij}-r_{ij})\\
+\hline
+ L_i<L_j       &1& 1&0\\
+ L_j+1<L_i     &0&-1&1\\
+ L_j<L_i<L_j+1 &1& 0&1
+\end{array}
+\]
+with no equality of two heights or of their difference to one.
+In the injective case, if $j$ was already used, the prepended
+step replaces the old first comparison. Its old value was
+$\mathbf 1_{L_j<L_i}$. Subtracting this from the last column
+gives zero for that pair. This proves the formula for $d_i^-$.
+
+\smallskip
+\noindent\emph{The intervals.}
+The adjacency graph is the intersection graph of
+\begin{equation}\label{e:interval}
+                         [L_i,U_i+h+1]\qquad (i\in U(w)).
+\end{equation}
+For the injective model this is immediate since both letters of
+an available pair are unused. With replacement suppose $L_i<L_j$.
+If $r_{ij}\le h$ the intervals intersect already at the start.
+Otherwise the first $r_{ij}-h$ visits to $i$, if made, all count
+against $j$, since $i$ is still lower just before each.
+If fewer are made, $j$ is always higher and cannot score against
+$i$. Thus adjacency is equivalent to at least $r_{ij}-h$ visits
+to $i$, exactly $U_i+h+1>L_j$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.42cm,font=\small]
+\foreach \a/\b/\c in {0.1/3.1/1,0.6/1.6/2,1.4/4.4/3,2.8/3.8/4}{
+    \draw[gray!40,densely dotted] (\a,0)--(\a,8-\c);
+    \draw[gray!40,densely dotted] (\b,0)--(\b,8-\c);
+    \draw[colp,very thick] (\a,8-\c)--(\b,8-\c);
+    \fill[colp] (\a,8-\c) circle(1.5pt);
+    \fill[coll] (\b,8-\c) circle(1.5pt);
+}
+\draw[gray!65,->] (-.25,0)--(4.9,0);
+\draw[colp,thick] (-.2,0)--(.1,0)--(.1,1)--(.6,1)--(.6,2)
+ --(1.4,2)--(1.4,3)--(1.6,3)--(1.6,2)--(2.8,2)--(2.8,3)
+ --(3.1,3)--(3.1,2)--(3.8,2)--(3.8,1)--(4.4,1)--(4.4,0);
+\node[right,align=left] at (5.15,6.5) {\textcolor{colp}{Left endpoint}\\height before rise $=d_i^-$};
+\node[right,align=left] at (5.15,3.9) {\textcolor{coll}{Right endpoint}\\height after fall $=d_i^+$};
+\node[right] at (5.15,1) {Number of intervals present};
+\end{tikzpicture}
+\end{center}
+
+Sweep the endpoints from left to right, recording the number of
+intervals present. All endpoints are distinct. At a left endpoint
+the count rises from $d_i^-$ and at a right endpoint falls to
+$d_i^+$. Since the count starts and ends at zero,
+\[
+                    \sum_i q^{d_i^+}=\sum_i q^{d_i^-}.
+\]
+In the subtracted sum we omit precisely the letters with
+$\lambda_i=0$. Their left endpoints are negative, preceding
+all other endpoints, so their contributions are
+$1,q,\ldots,q^{z-1}$. This gives \eqref{e:count}.
+\end{proof}

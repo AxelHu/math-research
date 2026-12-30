@@ -38,6 +38,10 @@ the [Witt group calculation](papers/witt-layers/), a [test for functorial
 equivalence](papers/marked-layers/) and [recovery from a finite segment
 of odd K-groups](papers/pointed-blocks/).
 
+The [matrix series](standalone/commuting-matrices/) treats lifting on
+[finite graphs](papers/graphs/), [representation degrees over local rings](papers/comparison/)
+and [interpolation on plane polygraphs](papers/incidence/).
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and
