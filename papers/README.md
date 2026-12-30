@@ -124,6 +124,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 391 | [Hilb versus Quot for curves with smooth branches](shift/) | [PDF](shift/paper.pdf) · [TeX](shift/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/ShearFiltration.lean) |
 | 392 | [Parabolic Hilb versus Quot and torus links](parabolic/) | [PDF](parabolic/paper.pdf) · [TeX](parabolic/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/MarkedJets.lean) |
 | 393 | [Hilb versus Quot and the ORS formula for torus links](torus/) | [PDF](torus/paper.pdf) · [TeX](torus/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/PowerTransfer.lean) |
+| 394 | [Cyclic vectors and the Hilb-vs-Quot comparison for plane branches](cyclic/) | [PDF](cyclic/paper.pdf) · [TeX](cyclic/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/CyclicLifting.lean) |
+| 395 | [The Hilb-vs-Quot comparison and the ordered product of Newton slopes](slopes/) | [PDF](slopes/paper.pdf) · [TeX](slopes/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/SlopesCut.lean) |
+| 396 | [Top components of generating lattices and rectangular Kostka polynomials](rectangles/) | [PDF](rectangles/paper.pdf) · [TeX](rectangles/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/RectanglesOptimizer.lean) |
 
 
 ## Geometry and fractals

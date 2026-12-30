@@ -52,3 +52,23 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Cyclic vectors, ordered slopes and rectangular Kostka polynomials
+
+- [394 · Cyclic vectors and the Hilb-vs-Quot comparison for plane branches](../../papers/cyclic/)
+- [395 · The Hilb-vs-Quot comparison and the ordered product of Newton slopes](../../papers/slopes/)
+- [396 · Top components of generating lattices and rectangular Kostka polynomials](../../papers/rectangles/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in cyclic slopes rectangles; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

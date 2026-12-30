@@ -12,3 +12,11 @@ public import CommutingLifts.PivotOrbits
 public import CommutingLifts.PowerTransfer
 public import CommutingLifts.ShearFiltration
 public import CommutingLifts.SlopeSum
+public import CommutingLifts.CyclicLifting
+public import CommutingLifts.CyclicOrbit
+public import CommutingLifts.RectanglesKernel
+public import CommutingLifts.RectanglesOrder
+public import CommutingLifts.SlopesCokernel
+public import CommutingLifts.SlopesCut
+public import CommutingLifts.SlopesList
+public import CommutingLifts.SlopesRotation
