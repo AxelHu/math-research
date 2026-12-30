@@ -6,3 +6,5 @@ public import CommutingLifts.MatroidTestsOrder
 public import CommutingLifts.MatroidTestsCriterion
 public import CommutingLifts.MatroidTestsTails
 public import CommutingLifts.MatroidTestsForestPower
+public import CommutingLifts.BalancedFusionSeparation
+public import CommutingLifts.FusionCharactersMinimum

@@ -22,6 +22,11 @@ and [the modular law](papers/modular-defect/) for LLT polynomials,
 [LLT statistics from matroid quotients](papers/matroid-tests/).
 Their [shared Lean project](standalone/llt-graphs/) uses Lean 4.37.1.
 
+The [balanced fusion theorem](papers/fusion/) relates the LLT filtration
+to the collision of two representations. For arbitrary polynomial factors,
+the [graded Littlewood–Richardson rule](papers/fusion-characters/) assigns
+one minimum forest cost to each tableau.
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and

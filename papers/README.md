@@ -81,6 +81,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 318 | [Completely split rational maps in small characteristic](small-characteristic/) | [PDF](small-characteristic/paper.pdf) · [TeX](small-characteristic/paper.tex) · [Lean](../formal/SmallCharacteristic.lean) |
 | 319 | [Four-question XOR games and the Klein obstruction to exponential decay](klein-correlations/) | [PDF](klein-correlations/paper.pdf) · [TeX](klein-correlations/paper.tex) · [Lean](../formal/KleinCorrelations.lean) |
 | 321 | [Ordered refutations and perfect strategies for Cayley XOR games](cayley-game/) | [PDF](cayley-game/paper.pdf) · [TeX](cayley-game/paper.tex) · [Lean](../formal/CayleyGame.lean) |
+| 351 | [Balanced fusion products and LLT polynomials](fusion/) | [PDF](fusion/paper.pdf) · [TeX](fusion/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/BalancedFusionSeparation.lean) |
+| 352 | [A positive rule for graded Littlewood–Richardson coefficients in two-factor fusion](fusion-characters/) | [PDF](fusion-characters/paper.pdf) · [TeX](fusion-characters/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionCharactersMinimum.lean) |
+
 
 ## Geometry and fractals
 

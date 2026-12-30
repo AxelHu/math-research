@@ -1,4 +1,4 @@
-# LLT and Macdonald polynomials · Lean proofs for papers 347–350
+# LLT polynomials, Macdonald cumulants and fusion products
 
 [Common graph expansions](../../papers/common-graphs/) · [The modular defect](../../papers/modular-defect/)
 
@@ -67,3 +67,22 @@ python3 examples/matroid_relative.py
 
 To typeset either manuscript, run `pdflatex paper.tex` three times in its
 paper directory. Keep the adjacent directory of sections in place.
+
+## Balanced fusion and the two-factor rule
+
+- [351 · Balanced fusion products and LLT polynomials](../../papers/fusion/)
+- [352 · A positive rule for graded Littlewood–Richardson coefficients in two-factor fusion](../../papers/fusion-characters/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in bf-strip fc-shuffle fc-heights fc-delete fc-forestrec; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

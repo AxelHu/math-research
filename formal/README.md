@@ -201,3 +201,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [348](../papers/modular-defect/) | [ModularDefectMelting](../standalone/llt-graphs/formal/CommutingLifts/ModularDefectMelting.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [349](../papers/bicumulants/) | [BicumulantsStatement](../standalone/llt-graphs/formal/CommutingLifts/BicumulantsStatement.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [350](../papers/matroid-tests/) | [MatroidTestsOrder](../standalone/llt-graphs/formal/CommutingLifts/MatroidTestsOrder.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [351](../papers/fusion/) | [BalancedFusionSeparation](../standalone/llt-graphs/formal/CommutingLifts/BalancedFusionSeparation.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [352](../papers/fusion-characters/) | [FusionCharactersMinimum](../standalone/llt-graphs/formal/CommutingLifts/FusionCharactersMinimum.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
