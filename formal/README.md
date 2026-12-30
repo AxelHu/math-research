@@ -247,3 +247,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [394](../papers/cyclic/) | [CyclicLifting](../standalone/curve-flags/formal/CommutingLifts/CyclicLifting.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [395](../papers/slopes/) | [SlopesCut](../standalone/curve-flags/formal/CommutingLifts/SlopesCut.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [396](../papers/rectangles/) | [RectanglesOptimizer](../standalone/curve-flags/formal/CommutingLifts/RectanglesOptimizer.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
+| [397](../papers/meridian/) | [BranchTransfer](../standalone/curve-flags/formal/CommutingLifts/BranchTransfer.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
+| [398](../papers/blowdown/) | [BlowdownBoundary](../standalone/curve-flags/formal/CommutingLifts/BlowdownBoundary.lean) | [Separate project](../standalone/curve-flags/) | See project | — |

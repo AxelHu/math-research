@@ -20,3 +20,8 @@ public import CommutingLifts.SlopesCokernel
 public import CommutingLifts.SlopesCut
 public import CommutingLifts.SlopesList
 public import CommutingLifts.SlopesRotation
+public import CommutingLifts.BlowdownBoundary
+public import CommutingLifts.BlowdownFlags
+public import CommutingLifts.BlowdownSeries
+public import CommutingLifts.BlowdownWindows
+public import CommutingLifts.BranchTransfer

@@ -127,6 +127,8 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 394 | [Cyclic vectors and the Hilb-vs-Quot comparison for plane branches](cyclic/) | [PDF](cyclic/paper.pdf) · [TeX](cyclic/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/CyclicLifting.lean) |
 | 395 | [The Hilb-vs-Quot comparison and the ordered product of Newton slopes](slopes/) | [PDF](slopes/paper.pdf) · [TeX](slopes/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/SlopesCut.lean) |
 | 396 | [Top components of generating lattices and rectangular Kostka polynomials](rectangles/) | [PDF](rectangles/paper.pdf) · [TeX](rectangles/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/RectanglesOptimizer.lean) |
+| 397 | [Adjoining a smooth branch and the homology of torus links with an axis](meridian/) | [PDF](meridian/paper.pdf) · [TeX](meridian/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/BranchTransfer.lean) |
+| 398 | [A blowdown identity for flags and the homology of links of weighted homogeneous curves](blowdown/) | [PDF](blowdown/paper.pdf) · [TeX](blowdown/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/BlowdownBoundary.lean) |
 
 
 ## Geometry and fractals

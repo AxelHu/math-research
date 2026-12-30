@@ -72,3 +72,22 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Smooth branches, blowdown and torus links with axes
+
+- [397 · Adjoining a smooth branch and the homology of torus links with an axis](../../papers/meridian/)
+- [398 · A blowdown identity for flags and the homology of links of weighted homogeneous curves](../../papers/blowdown/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in meridian blowdown; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.
