@@ -170,3 +170,22 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Triangular matrix powers and two marked eigenlines
+
+- [369 · Triangular matrix powers and balanced fusion through width 2r+1](../../papers/power-bridge/)
+- [370 · Two marked eigenlines and balanced fusion through width 2r+2](../../papers/double-mark/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in qm-corner qm-lines dm-core dm-rel; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

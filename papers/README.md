@@ -99,6 +99,8 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 366 | [Multiplicities of matrix-power schemes from planar matchings](orbital-web/) | [PDF](orbital-web/paper.pdf) · [TeX](orbital-web/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/OrbitalWebRank.lean) |
 | 367 | [Two open paths in matrix-power quotients and balanced fusion](double-pass/) | [PDF](double-pass/paper.pdf) · [TeX](double-pass/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/DoublePassRuns.lean) |
 | 368 | [Balanced fusion through two crossings with arbitrary gaps](tied-blocks/) | [PDF](tied-blocks/paper.pdf) · [TeX](tied-blocks/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/TiedBlocksLong.lean) |
+| 369 | [Triangular matrix powers and balanced fusion through width 2r+1](power-bridge/) | [PDF](power-bridge/paper.pdf) · [TeX](power-bridge/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/PowerBridgeIntersection.lean) |
+| 370 | [Two marked eigenlines and balanced fusion through width 2r+2](double-mark/) | [PDF](double-mark/paper.pdf) · [TeX](double-mark/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/DoubleMarkMixedBox.lean) |
 
 
 ## Geometry and fractals

@@ -219,3 +219,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [366](../papers/orbital-web/) | [OrbitalWebRank](../standalone/llt-graphs/formal/CommutingLifts/OrbitalWebRank.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [367](../papers/double-pass/) | [DoublePassRuns](../standalone/llt-graphs/formal/CommutingLifts/DoublePassRuns.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [368](../papers/tied-blocks/) | [TiedBlocksLong](../standalone/llt-graphs/formal/CommutingLifts/TiedBlocksLong.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [369](../papers/power-bridge/) | [PowerBridgeIntersection](../standalone/llt-graphs/formal/CommutingLifts/PowerBridgeIntersection.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [370](../papers/double-mark/) | [DoubleMarkMixedBox](../standalone/llt-graphs/formal/CommutingLifts/DoubleMarkMixedBox.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

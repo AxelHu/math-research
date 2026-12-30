@@ -33,3 +33,6 @@ public import CommutingLifts.UnitCutsProduct
 public import CommutingLifts.OrbitalWebRank
 public import CommutingLifts.TiedBlocksLong
 public import CommutingLifts.WheelBoundTransport
+public import CommutingLifts.DoubleMarkMixedBox
+public import CommutingLifts.PowerBridgeAlternants
+public import CommutingLifts.PowerBridgeIntersection
