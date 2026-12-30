@@ -53,6 +53,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 323 | [A local Pollard inequality with a sharp mesh error](local-pollard/) | [PDF](local-pollard/paper.pdf) · [TeX](local-pollard/paper.tex) · [Lean](../formal/LocalPollard.lean) |
 | 399 | [The four-player threshold for perfect XOR games with vanishing classical bias](four-xor/) | [PDF](four-xor/paper.pdf) · [TeX](four-xor/paper.tex) · [Lean](../standalone/four-xor/Statement.lean) |
 | 406 | [Ordered cancellation and phase correlations on linear codes over prime fields](ordered-cancellation/) | [PDF](ordered-cancellation/paper.pdf) · [TeX](ordered-cancellation/paper.tex) · [Lean](../standalone/tensor-prices/comparison/OrderedChecks.lean) |
+| 407 | [Ordered cancellation for finite group readouts and the prime-square obstruction](squarefree-readouts/) | [PDF](squarefree-readouts/paper.pdf) · [TeX](squarefree-readouts/paper.tex) · [Lean](../standalone/tensor-prices/extension/formal/ScalarCriterion.lean) |
 
 
 ## Algebra, tensors and finite fields

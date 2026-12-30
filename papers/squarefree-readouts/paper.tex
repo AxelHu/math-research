@@ -1,0 +1,1119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Ordered cancellation for finite group readouts and the prime-square obstruction},pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ad}{\op{ad}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rrep}[1]{\langle #1\rangle_p}
+\title{\vspace{-10mm}\textcolor{ink}{Ordered cancellation for finite group readouts\\and the prime-square obstruction}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{December 2026}
+
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Ww}{\mathcal W}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\adg}{\operatorname{Ad}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\maketitle
+\vspace{-10mm}
+\begin{abstract}
+For homomorphisms from a finite group to a fixed finite group $K$,
+we ask when every balance of the letter counts lifts to a single
+word cancelling freely in every column. The universal criterion is
+squarefreeness of $|K|$. It is also the criterion for a uniform power
+bound on scalar correlations of independent inputs. For abelian $K$
+it suffices to test surjections from $K^3$. At each prime square we
+construct a table on which the obstruction has order $p$ and vanishes
+after deletion of any one column. We compute two integral images in
+the cyclic group ring for every selection of columns. A single carry
+identity both forbids cancellation and gives correlations bounded
+away from zero for all powers. It also gives perfect tensor-product
+strategies for sum games with a quantitative gap for Schmidt states.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+
+\section{Which targets allow ordered cancellation?}\label{sec:intro}
+
+Consider a nonempty finite set $X$ of rows and a nonempty finite
+family of maps $L_i:X\to Y_i$ to finite alphabets. A signed list of
+rows is balanced if each letter appears equally often with both signs
+in each column. It cancels if, separately in each column, one can
+successively erase adjacent identical letters bearing opposite signs
+until nothing remains. Different columns can make different erasures.
+The order of the rows must be the same in every column.
+
+For a signed list $w$ write $n_x(w)$ for the number of positive
+occurrences of $x$ minus its number of negative occurrences. Put
+\[
+ \Rr=\left\{n\in\Z^X:\sum_{x:L_i x=y}n_x=0
+         \quad(i\in I,\ y\in Y_i)\right\},\qquad
+ \Ww=\{n(w):w\text{ cancels}\},\qquad
+ \Tt=\Rr/\Ww.
+\]
+In free group notation a word in the rows cancels when its image in
+each free group on $Y_i$ is trivial. Concatenation and inversion show
+that $\Ww$ is a subgroup of $\Rr$. The equality $\Ww=\Rr$ lets one
+insert arbitrary pairs of identical rows with opposite signs before
+ordering a balanced list. We can always require the resulting signs
+to alternate starting with a plus. Fix a reference row $o$ and replace
+$x$ by $xo^{-1}$ and its inverse by $ox^{-1}$. On every alphabet this
+is a free group substitution. Since $\sum n_x=0$, the count vector
+is unchanged. In particular all statements concern integral counts,
+even for tables defined over fields.
+
+To state the analytic question, let $\mu$ be a law on $X$, let
+$q:X\to\T$ take values in the unit circle, and define
+\[
+ b(\mu,q)=\max_{|u_i|\le1}
+       \left|\E_{x\sim\mu} q(x)\prod_i u_i(L_i x)\right|.
+\]
+For a law $\nu$ on $X^N$ and phases $q_1,\ldots,q_N$, let
+\[
+ B(\nu;\bs q)=
+ \max_{|U_i|\le1}
+ \left|\E_{\bs x\sim\nu}\left(\prod_{j=1}^N q_j(x_j)\right)
+                     \prod_i U_i(L_i x_1,\ldots,L_i x_N)\right|.
+\]
+Functions in both maxima are complex and can be taken circle-valued
+by linearity in each value separately. Say the table has a
+\emph{uniform power bound} at $\delta>0$ if there exists
+$0<\theta\le1$ such that for every $N\ge1$, every $\bs q$ and
+all laws satisfying $\mu_j(x)\ge\delta$ for every $j,x$,
+\begin{equation}\label{eq:power}
+ \prod_j b(\mu_j,q_j)
+ \ \le\ B\left(\bigotimes_j\mu_j;\bs q\right)
+ \ \le\ \left(\prod_j b(\mu_j,q_j)\right)^\theta .
+\end{equation}
+The lower bound follows by multiplying single-input optimizers.
+
+\begin{thm}[Universal criterion]\label{thm:main}
+For a finite group $K$ the following are equivalent.
+\begin{enumerate}
+\item The order of $K$ is squarefree.
+\item For every finite group $G$ and every nonempty finite family
+of homomorphisms $L_i:G\to K$ on the full row set $G$, one has
+$\Ww=\Rr$.
+\item Every such table has a uniform power bound at every $\delta>0$.
+\end{enumerate}
+For abelian $K$ it suffices in both tests to take $G=K^3$ and
+surjective homomorphisms. In the third test it also suffices to use
+the uniform law and a single phase repeated in every input.
+In the positive direction, the targets may differ across columns if
+each actual image has squarefree order.
+\end{thm}
+
+This theorem concerns all tables with a given target. A particular
+table with a square divisor in the order of an image may still admit
+all lifts. For instance, this is immediate when one column is injective.
+The obstruction for the negative direction comes from a table with
+$3p$ columns. We will compute it even for arbitrary subfamilies of
+the $dp$ columns in a generalization with $d\ge3$.
+
+\subsection{Inputs and related questions}
+
+We use two results of \cite{OC}. The first is Theorem 1.1 there.
+For a family of linear forms on a vector space over a prime field,
+every balance lifts. The version for nonzero forms spanning the dual
+suffices. One quotients out the common kernel, restores repeated rows
+by two-letter differences, and ignores zero forms, which impose only
+total balance. If all forms are zero, equal numbers of plus and minus
+signs suffice. The second result is the implication from ordered
+lifting to \eqref{eq:power} used in the proof of \cite[Theorem 1.3]{OC}.
+That part of the proof works on an arbitrary finite table, including
+repeated question tuples. It chooses a finite set of generating
+balances with fixed cancelling words and uses the lower bound for
+the probability of every row. The corresponding general statement is
+\texttt{Power.Fibers.uniform\_any} in the accompanying library of
+\cite{OC}. These are the only two lifting and correlation results we
+use as inputs.
+
+For games, the distinction between integer balances and ordered words
+is related to the distinction between permuted and ordered
+refutations in XOR games \cite{WHKN}. The power bound here is a
+statement about scalar products of functions. Its use of independent
+samples does not assert a bound on the probability of winning every
+coordinate of a repeated game, a question studied for example in
+\cite{BM}. The games in Section~\ref{sec:games} separate unrestricted
+tensor-product play from play with a Schmidt state. For the perfect
+Schmidt case compare the angle and GHZ reductions of
+\cite[Lemmas 3.2--3.3]{BBBL}. A different separation with four
+players and four local questions is studied in \cite{Tang}. We give
+an all-prime family, an integral calculation and a quantitative
+Schmidt bound for arbitrary abelian answers.
+
+\section{Splitting off a group coordinate}\label{sec:product}
+
+For $J\subseteq I$ let $\Rr_J,\Ww_J,\Tt_J$ use only the indicated
+columns. With no columns take $\Rr_\varnothing=\Ww_\varnothing=\Z^X$.
+In this convention use arbitrary signs for words on the empty family.
+A subscript $A$ denotes extension of scalars to a localization $A$ of
+$\Z$.
+
+\begin{prop}[Product formula]\label{prop:product}
+Let $B$ be a finite group and $K_i\lhd B$. On $X\times B$ read
+$(L_i x,bK_i)$ in column $i$. Suppose $|B|$ is invertible in $A$.
+Let $E_i$ be the average of left translations by $K_i$ on $A[B]$,
+and put
+\[
+ P_J=\prod_{i\in J}E_i\prod_{i\notin J}(1-E_i),
+ \qquad M_J=P_J A[B].
+\]
+For $\mathcal D=\Rr,\Ww$ there is an equality of submodules of
+$A^X\otimes_A A[B]$,
+\[
+ \mathcal D_A(X\times B)=
+ \bigoplus_{J\subseteq I}\mathcal D_{J,A}(X)\otimes_A M_J.
+\]
+The same decomposition holds up to canonical isomorphism for $\Tt_A$.
+\end{prop}
+
+\begin{proof}
+By normality the averages are commuting idempotents. The $P_J$ are
+pairwise orthogonal and sum to the identity. Every left translation
+preserves both lattices since it only relabels the second part of each
+letter. Thus each projected component lies in the localized lattice.
+
+For the inclusion from left to right let $K_J=\prod_{i\in J}K_i$.
+In a cancelling word keep the rows with second coordinate in one
+fixed coset of $K_J$ and then forget that coordinate. In a column of
+$J$, membership in this coset is determined by the second part of
+the letter. Killing the discarded letters and mapping the others to
+their first parts is a free group homomorphism. The resulting word
+therefore cancels in $J$. The argument for counts is the additive
+version. On the $P_J$ component the slices are constant within each
+coset, so every individual slice belongs to $\mathcal D_{J,A}(X)$
+by division by $|K_J|$. Now apply $P_J$ again to put the second
+factor in $M_J$.
+
+Conversely, lift a word cancelling on $J$ at a fixed element of $B$.
+Apply the averages for $i\in J$ to the count vector, working with
+linear combinations of lifted words. To add column $i\notin J$, for
+each $u\in K_i$ replace a current word $w$ by
+$w(uw)^{-1}$, where $uw$ translates the second coordinate throughout.
+Previously treated columns still cancel, and the two parts in the
+new column are inverse words by normality. Averaging these count
+vectors realizes $1-E_i$. Repeat over all remaining columns.
+Differences of translated counts work identically for balance.
+This gives the reverse inclusions. Each $M_J$ is a direct summand
+of a free module, so the assertion for quotients follows.
+\end{proof}
+
+\begin{cor}\label{cor:torsion}
+For homomorphisms on a finite group $G$ with kernels $H_i$, the
+obstruction is finite and supported at primes dividing $|G|$.
+In fact for any $i_0$,
+\[
+ \left(\prod_{i\ne i_0}|H_i|\right)\Rr\ \subseteq\ \Ww.
+\]
+\end{cor}
+\begin{proof}
+Start with a balance, ordered to cancel in column $i_0$ by pairing
+letters. For every other column use the unnormalized sum of
+differences $\sum_{u\in H_i}(1-u)$ from the proof. Since the vector
+sums to zero along every such coset, this multiplies it by $|H_i|$.
+The claim follows by finite generation.
+\end{proof}
+
+For example, if $G=P\times B$ with $P$ a $p$-group and $p\nmid|B|$,
+then each kernel is the product of its intersections with the two
+groups. Powers with exponents chosen by the Chinese remainder
+theorem isolate the factors. The table is thus a product in the
+sense of Proposition~\ref{prop:product}. Over $\Z_{(p)}$ this gives
+\[
+ \Tt(G)_{(p)}\simeq\bigoplus_{J\subseteq I}
+   \Tt_J(P)^{\,m_J},\qquad
+ m_J=\sum_{S\subseteq I\setminus J}(-1)^{|S|}[B:K_{J\cup S}],
+ \quad K_i=H_i\cap B.
+\]
+Indeed the multiplicities are ranks of projections, evaluated by
+expanding their traces. Here $\Tt_J(P)$ already has $p$-power
+order by Corollary~\ref{cor:torsion}. Thus one can treat nilpotent
+input groups one prime at a time. A cyclic Sylow factor contributes
+nothing, since its kernels form a chain and cancellation in the
+finest column suffices.
+
+\subsection{Squarefree images}
+
+Replace each target by the actual image and the rows by their joint
+image $H\le\prod_i K_i$. If two rows have the same tuple of letters,
+their difference is the count of a cancelling two-letter word.
+This proves that the replacement preserves the obstruction.
+
+Suppose $H$ is nontrivial. Let $p$ be the smallest prime dividing
+any $|K_i|$. For $p\mid |K_i|$ a Sylow $p$-subgroup $P_i$ has
+order $p$. Its normalizer centralizes it since the conjugation image
+has order dividing both $p-1$ and $|K_i|$. For clarity, choose
+representatives $t_c$ for the cosets $c\in K_i/P_i$. The map
+\[
+ g\longmapsto\prod_c t_{gc}^{-1} g t_c
+\]
+is a homomorphism into the abelian group $P_i$ by inserting the
+representatives for the intermediate cosets. For $1\ne u\in P_i$,
+the factors along a length-$p$ orbit multiply to one. Each fixed
+coset contributes $u$, since its representative normalizes $P_i$.
+The number of fixed cosets is congruent to $[K_i:P_i]$ modulo $p$.
+The homomorphism thus restricts to an automorphism of $P_i$. Its
+kernel $N_i$ is a normal $p$-complement. For $p\nmid |K_i|$ take
+$N_i=K_i$.
+
+Set $N=H\cap\prod_iN_i$ and take a Sylow $p$-subgroup $P$ of $H$.
+Then $N$ has order prime to $p$ and $H/N$ embeds in a product of
+groups of order $p$. Hence $P\cong H/N$ is elementary abelian and
+each row has a unique expression $nu$ for $n\in N,u\in P$.
+Most importantly,
+\[
+ L_i(nu)=L_i(n'u')\ \Longleftrightarrow\
+ L_i(n)=L_i(n')\ \text{and}\ L_i(u)=L_i(u'),
+\]
+since the two image subgroups intersect trivially. This is a
+product decomposition of the table as a set of rows with prescribed
+fibers, valid even if $N$ and $P$ do not commute.
+
+The restrictions to $P$ are linear forms after choosing coordinates,
+possibly with constant outputs. Their every subfamily admits all
+lifts by \cite[Theorem 1.1]{OC}. The same holds on $N$ by induction
+on the number of distinct prime divisors, starting from the trivial
+group. Apply Proposition~\ref{prop:product} in the two orders over
+$\Z[1/|N|]$ and $\Z[1/|P|]$. Since the denominators are coprime,
+the integral obstruction vanishes. The implication from lifting
+recalled in Section~\ref{sec:intro} gives \eqref{eq:power}, finishing
+the positive direction of Theorem~\ref{thm:main}.
+
+\section{A common carry for all columns}\label{sec:digits}
+
+Fix a prime $p$, let $F=\F$ and let $d\ge1$. On a row $x$ suppose
+we have values $f_i(x),g_i(x)\in F$ for $1\le i\le d$. Set
+\[
+ \tau(x)=\sum_i f_i(x),\qquad h_{i,a}(x)=g_i(x)+a\tau(x).
+\]
+There is a column for each $(i,a)\in\{1,\ldots,d\}\times F$. We
+assume only that it recovers $(f_i,h_{i,a})$. Call the columns with
+index $i$ a block. The table in which the rows are all pairs of
+vectors $(f,g)\in F^d\times F^d$ and the columns read exactly the
+displayed pairs will be called the \emph{digit table}.
+
+\subsection{A digit test for the square-divisor obstruction}
+
+The same finite-field identity detects the obstruction and supplies the
+local correction for every tensor power. Let $p$ be any prime and write
+$[y]\in\{0,\ldots,p-1\}$ for the standard lift of $y\in\mathbb F_p$.
+Put
+\[
+ (y)_{n,a}=\prod_{j=0}^{n-1}(y-aj),\qquad
+ K_a(y,z)=\sum_{k=0}^{p-2}
+ \frac{(y-a)_{k,a}(z)_{p-1-k,a}}{(k+1)!(p-1-k)!}.
+\]
+All denominators are units. For the integer carry
+$c(y,z)=\lfloor([y]+[z])/p\rfloor$ we have, in $\mathbb F_p$,
+\begin{equation}\label{eq:digit-polarization}
+ c(y,z)=yK_1(y,z),\qquad
+ K_1(y,z)=-\sum_{a\in\mathbb F_p}K_a(u+ay,v+az)
+\end{equation}
+for arbitrary $u,v$. Indeed $c(y,z)=\binom{[y]+[z]}p$ modulo $p$
+by $(1+T)^p=1+T^p$. In the Vandermonde expansion the two endpoints
+vanish and extracting $y$ gives the first identity. For the second,
+each summand of $K_a(u+ay,v+az)$ is a product of $p-1$ affine factors
+divided by a constant. Its coefficient of $a^{p-1}$ comes from the
+product of the slopes. Summing over $a$ annihilates the lower powers
+and multiplies that coefficient by $-1$.
+
+Use an alternating cancelling word as in Section~\ref{sec:intro}.
+Evaluate each projected word by mapping each
+letter, with recovered values $f,h$, to the permutation
+\[
+ (z,t)\longmapsto (z+h,t+fK_a(h,z))
+ \quad\text{of }\mathbb F_p^2.
+\]
+When reading a pair $(x,y)$ from right to left, first undo the action
+of $y$, then apply that of $x$. The common point at which their two
+increments are evaluated is the first coordinate after undoing $y$.
+Starting from $(0,0)$, this point has the form $v_i+az$, where $v_i$
+and $z$ are the running signed sums of $g_i$ and $\tau$ at that step.
+In particular $z$ is common to every column. By
+\eqref{eq:digit-polarization}, the negative sum over all columns of
+the second-coordinate changes is
+$c(\tau(x),z)-c(\tau(y),z)$ modulo $p$. Free cancellation makes every
+total change zero. Hence the integer sum of the carry differences
+is divisible by $p$. The final first digit is zero because all $f_i$
+are visible. The identity
+$[y]+[z]=[y+z]+p\,c(y,z)$ telescopes along the path, giving
+\[
+ p^2\mid\sum_xn_x(w)[\tau(x)] .
+\]
+
+For a positive list $x_1,\ldots,x_N$ and offset $b\in\mathbb F_p$,
+start column $(i,a)$ at first coordinate $ab$. At each step
+$z=b+\sum_{s<t}\tau(x_s)$ and $v_i=\sum_{s<t}g_i(x_s)$, so the
+negative sum of the second-coordinate increments is the next carry.
+Thus, in $\mathbb F_p$,
+\[
+ \left\lfloor\frac{[b]+\sum_{t=1}^N[\tau(x_t)]}{p}\right\rfloor
+ =
+ -\sum_{i,a}\sum_{t=1}^N f_i(x_t)
+ K_a\left(h_{i,a}(x_t),ab+\sum_{s<t}h_{i,a}(x_s)\right).
+\]
+Each inner sum uses just the observations of one column.
+
+
+\subsection{Realization as homomorphisms}
+
+Suppose $p^2$ divides the order of a finite abelian group $Y$,
+written additively. Choose a surjection $l:Y\to F$ and an injection
+$\sigma:F\to\ker l$. These exist by the structure theorem and
+Cauchy's theorem. Choose a transversal of $\sigma(F)$ in $Y$
+containing $0$. Writing $y$ as its representative plus $\sigma(u)$,
+define the high digit $b(y)=u$. For each $f\in F$ designate one
+representative of low digit $f$, using zero for $f=0$. Denote that
+representative plus $\sigma(g)$ by $P(f,g)$.
+
+On the full cube $Y^d$, take $f_i=l(x_i)$ and $g_i=b(x_i)$.
+Each map
+\[
+ L_{i,a}(x)=x_i+\sigma(a\tau(x))
+\]
+is a homomorphism and gives the required digits. It is surjective. Indeed,
+to obtain $y$, set all other coordinates equal to zero and take
+$x_i=y-\sigma(a l(y))$. On the designated section this column
+reads precisely $P(f_i,h_{i,a})$. When $|Y|=p^2$, the section
+exhausts the alphabet and the table is the digit table, both for
+$C_p\times C_p$ and for $C_{p^2}$. In the latter case use
+$P(f,g)=[f]+p[g]$ modulo $p^2$.
+For a general finite group $K$ with $p^2\mid |K|$, choose a subgroup
+$Y$ of order $p^2$ inside a Sylow subgroup. Such a group is abelian.
+Compose the maps just constructed with the inclusion $Y\hookrightarrow K$.
+
+\begin{prop}[Witness]\label{prop:witness}
+If $d\ge3$, these homomorphisms have an integral balance $n$ with
+$\sum_x n_x[\tau(x)]=p$. In particular $kn\in\Ww$ implies $p\mid k$.
+\end{prop}
+\begin{proof}
+Each pair in the following table denotes a section value $P(f,g)$.
+Take the signed sum of the rows for every $t\in F$.
+\[
+ \begin{array}{c|ccc|c|c}
+   &1&2&3&i>3&\tau\\\hline
+ + &(1,t)&(0,t)&(0,t)&(0,t)&1\\
+ + &(0,0)&(t,0)&(-t,0)&(0,0)&0\\
+ - &(1,t)&(t,0)&(-1-t,0)&(0,0)&0\\
+ - &(0,0)&(0,t)&(0,t)&(0,t)&0
+ \end{array}
+\]
+The shift in the first family just permutes $t$ in each column.
+In the third coordinate use the fact that $-t$ and $-1-t$ both run
+through the field. Thus the counts balance and the last column of
+the display gives the asserted mass. The digit test proves the
+divisibility.
+\end{proof}
+
+For $p=2$ there is a witness of minimum possible length six. In
+cyclic digits modulo four its positive list is $000,111,333$ and
+its negative list is $130,301,013$. In each coordinate the
+unshifted list has entries $0,1,3$ on either side. The positive
+entries $1,3$ are interchanged by the shift and the negative list
+is unchanged. The mass is two. Any balanced list with two rows of
+each sign cancels in an alternating order, since both possible
+pairings of opposite signs are noncrossing. The shorter cases are
+immediate.
+
+\subsection{Failure of power decay}
+
+Put $\zeta=\exp(2\pi\mathrm i/p^2)$ and $\omega=\zeta^p$.
+Take $q(x)=\zeta^{[\tau(x)]}$. Under any full-support law the
+single-input optimum is strictly smaller than one for the witness
+table. Indeed attainment of one requires the product of the phase
+and all local factors to be constant on every row, with all these
+factors of modulus one. Taking signed products along $n$ would then
+give $1=\prod_x q(x)^{n_x}=\omega$.
+
+Now take an arbitrary law $\nu$ on $N$ rows, and write
+$S=\sum_j[\tau(x_j)]$. For any fixed $b\in F$, the local carry
+formula supplies local factors with product
+$\omega^{-\lfloor([b]+S)/p\rfloor}$. Also assign the constant
+$\zeta^{[b]}$ to one column. After multiplication by the target
+phases, the residual value is $\zeta^{([b]+S)\bmod p}$.
+Averaging over $b$ makes the residue uniform for each input tuple.
+Some choice therefore gives
+\begin{equation}\label{eq:nondecay}
+ B(\nu;q,\ldots,q)\ \ge\
+ \left|\frac1p\sum_{t=0}^{p-1}\zeta^t\right|
+ =\frac{\sin(\pi/p)}{p\sin(\pi/p^2)}.
+\end{equation}
+This lower bound is independent of $N$ and tends to one as $p$
+grows. Taking the uniform product law and letting $N$ grow proves
+the remaining direction of Theorem~\ref{thm:main}. The arbitrary law
+in \eqref{eq:nondecay} can have dependence across all coordinates.
+
+\section{The integral image after deleting columns}\label{sec:projection}
+
+For the remainder of this section use the full digit table, with
+$d\ge3$. Write $(\mu,t)$ for its two vectors of digits. In block
+$i$ retain slopes $A_i\subseteq F$, possibly none. Require at least
+one column in total and compute $\Rr,\Ww$ for the retained columns.
+Let
+\[
+ k_i=|A_i|,\qquad k=\min_i k_i,\qquad K=\max_i k_i,\qquad
+ h=\max(K,k+1).
+\]
+In $B=\Z[C_p]$ use symbols $e_r$ with $e_r e_s=e_{r+s}$ and
+$e_0=1$. Write $J=(e_1-1)B$ and project counts by
+\[
+ \tau_* n=\sum_x n_x e_{\tau(x)}=\sum_r M_r e_r=M.
+\]
+
+\begin{thm}[Integral projection]\label{thm:proj}
+The two projected lattices and the kernel on balances satisfy
+\[
+ \tau_*\Ww=J^h,\qquad \tau_*\Rr=J^{\min(h,p)},\qquad
+ \ker(\tau_*|_{\Rr})\subseteq\Ww .
+\]
+Consequently every nonempty proper subfamily admits all lifts.
+For the full family the map
+\[
+ n\longmapsto\sum_r r(M_r/p)\quad\text{in } F
+\]
+induces an isomorphism $\Tt\cong C_p$.
+\end{thm}
+
+Thus the obstruction needs every slope in every block. Even when
+the obstruction is zero, the integral image can change with the
+largest and smallest block sizes. We prove the theorem in stages.
+
+\subsection{Integral bounds from moments}
+
+Put $u=e_1-1$. We have $J^p=pJ$. Indeed $(1+u)^p=1$ gives
+$J^p\subseteq pJ$ and $pJ\subseteq pJ^2+J^p$. Iterating the latter
+inclusion after multiplying by powers of $u$ gives the reverse
+inclusion. For $1\le m\le p$ and $\sum_r c_r=0$ over $\Z$,
+\begin{equation}\label{eq:mom}
+ \sum_r c_r e_r\in J^m\quad\Longleftrightarrow\quad
+ \sum_r c_r r^j=0\ \text{in }F\quad(0\le j<m).
+\end{equation}
+Modulo $p$, the ring is $F[u]/(u^p)$, and the first $m$ binomial
+moments are equivalent by a triangular change to the power moments.
+After lifting from $J^m$ modulo $p$, the difference has augmentation
+zero and belongs to $pB$, hence to $pJ=J^p$.
+
+For $n\in\Rr$ write $m_\mu=\sum_t n_{\mu,t}$ and for each nonempty
+block put
+\[
+ N_{i,b}(r,s)=\sum_{\mu_i=b,\ \tau=r,\ t_i=s} n_{\mu,t},
+ \qquad M_{i,b,r}=\sum_s N_{i,b}(r,s).
+\]
+The sum over $r$ of $M_{i,b,r}$ is zero over the integers. For
+$0\le j<k_i$ the polynomial
+$\sum_{r,s}N_{i,b}(r,s)(s+a r)^j$ vanishes on $A_i$ by balance.
+Its leading coefficient is zero. Hence
+$\sum_r M_{i,b,r} e_r\in J^{k_i}$ by \eqref{eq:mom}. Summing over
+$b$ for a largest block gives $M\in J^K$. When $0<k<p$, also
+\[
+ \sum_r r^k M_r=\sum_{i,b} b\sum_r r^{k-1}M_{i,b,r}=0
+       \qquad\text{in }F.
+\]
+This gives $M\in J^{\min(h,p)}$ in all cases, including $k=0$.
+
+In the full case $M\in pJ$. If $n\in\Ww$, the digit test gives
+$\sum_r [r] M_r\equiv0\bmod p^2$. Thus $M/p\in J^2$, or
+$M\in J^{p+1}$. Meanwhile Proposition~\ref{prop:witness} realizes
+$p(e_1-1)$ in $\tau_*\Rr$. Translating the low vector by a fixed
+vector just relabels each column. We get all cyclic translates,
+hence $\tau_*\Rr=pJ$ for the full family.
+
+\subsection{Two corrections to a row word}\label{sec:correct}
+
+For each retained column use the free group on its letters with the
+letter $(0,0)$ set equal to the identity. Write $u_{b,s}$ for its
+generators with this convention. Keep all row generators in the
+free group on rows, including the zero row. A word of total exponent
+zero cancelling under the new convention gives the required counts
+under the original convention. Replace each row generator $x$ by
+$x0^{-1}$ as before. In each column the substitution of the original
+letter times the inverse of the original zero letter respects the
+identity imposed on $(0,0)$.
+
+For a block put
+\[
+ E_{b,r,s}=(u_{b,s+ar})_{a\in A_i},\qquad
+ P_i=\langle E_{b,r,s}\rangle,\qquad
+ Q_i=P_i/\langle\!\langle E_{b,r,s} E_{b,r,0}^{-1}\rangle\!\rangle ,
+\]
+where all parameters range over $F$ and the double brackets denote
+normal closure. All these triples are realized by rows. Denote the
+image by $E_{b,r}$. An empty block contributes the trivial group.
+The row word map into $\prod_i Q_i$ depends only on low vectors on
+generators. Let $H$ be its image and let
+\[
+ I_i=\{q\in Q_i:(1,\ldots,q,\ldots,1)\in H'\},\qquad D_i=Q_i/I_i,
+\]
+where $H'$ is the derived subgroup. Surjectivity onto $Q_i$ gives
+normality of $I_i$.
+
+\begin{lem}\label{lem:correct}
+If a row word of total exponent zero is trivial in each $D_i$, it
+can be corrected to a cancelling word preserving every $m_\mu$.
+\end{lem}
+\begin{proof}
+First correct each coordinate in $Q_i$ by an element of $H'$ supported
+on that coordinate, possible by the definition of $I_i$. Lift it to
+the derived group of the free row group. This preserves all row counts.
+
+The remaining value in each $P_i$ lies in the defining normal closure
+for $Q_i$. Each generating difference is realized by two rows with
+the same low vector, differing only in their $i$th high digit. It is
+invisible in every other block. Conjugating words in $P_i$ lift to
+row words by surjectivity. The conjugates of these differences still
+preserve each low count. Correct all the blocks this way and undo the
+zero-letter convention as above.
+\end{proof}
+
+\begin{lem}[Zero low counts]\label{lem:zero}
+If $n\in\Rr$ and all $m_\mu=0$, then $n\in\Ww$.
+\end{lem}
+\begin{proof}
+Fix $i,b$ in a nonempty block. On $F^2$ with coordinates $r,s$,
+the counts $N_{i,b}(r,s)$ balance the forms $r$ and $s+ar$ for
+$a\in A_i$. Indeed the first balance follows from $m_\mu=0$.
+Use the prime-field lifting theorem \cite{OC}. For each $r$ fix a low
+vector of total $r$ with $\mu_i=b$. Lift $(r,s)$ to it with $t_i=s$
+and other high digits zero. Every other block reads functions of
+$r$ alone, hence the lifted word cancels in all columns. It has zero
+low counts, and all its arrays $N_{j,c}$ outside the chosen block
+are zero because the total for each $r$ is zero. It affects no
+other $b$ in the chosen block.
+
+Subtracting such lifts leaves all the arrays zero. Write each
+remaining row relative to the row with the same low vector and zero
+high vector, using the vanishing low counts. Split each such
+difference along a path changing high digits one at a time from zero.
+A step changing the $i$th digit to $s\ne0$ is trivial elsewhere and
+in that block depends only on $i,b,r,s$. Group steps by type and
+use inverse steps for negative counts. Their signed multiplicity is
+$N_{i,b}(r,s)=0$ for every visible type. Steps in empty blocks
+are already invisible. This gives the required word.
+\end{proof}
+
+\subsection{Differences with fixed low letters}
+
+Work in a nonempty block, and in $D_i$ put
+$d_r=E_{0,r}$, $\ell_{b,r}=E_{b,r}d_r^{-1}$. Let $V$ be the normal
+closure of the $\ell_{b,r}$. This subgroup is abelian. Indeed for
+any $j\ne i$ a difference of two rows of the same total can realize
+$\ell_{b,r}$ supported on $\{i,j\}$, by compensating the low change
+at $j$. The same holds after any conjugation, using lifts to $H$.
+For two such conjugates choose two different auxiliary indices, since
+$d\ge3$. Their commutator in $H$ is supported on $i$ and belongs
+to $H'$. It vanishes in $D_i$. Write $V$ additively below.
+
+For a group-valued function set
+$\partial_v F(x)=F(x+v)F(x)^{-1}$, and use $\Delta_v$ for the
+ordinary additive difference.
+\begin{lem}\label{lem:fixed}
+Let $\rho_j$ be affine functions from an integer lattice or a vector
+space over $F$ to $F$. For a fixed group word in the letters
+$E_{b_j,\rho_j(x)}$ with constant $b_j$, every iterated difference
+of order $k_i$ is trivial in $Q_i$. If the image lies in $V$ in
+$D_i$, all its ordinary differences of order $k_i$ vanish.
+\end{lem}
+\begin{proof}
+Lift the letters to $E_{b_j,\rho_j(x),s_j}$ in $P_i$ with independent
+additional parameters $s_j$. Pair the given steps bijectively with
+the slopes $a\in A_i$. For the step $v$ paired with $a$, also
+increase each $s_j$ by $-a(\rho_j(x+v)-\rho_j(x))$, a constant.
+In that column the whole word is invariant under this translation.
+The translations commute, so other differences preserve this
+invariance until the assigned difference kills the column. It stays
+trivial thereafter. Projection to $Q_i$ forgets all $s_j$.
+We have used no commutation of the difference operators themselves.
+\end{proof}
+
+In particular $r\mapsto\ell_{b,r}$ kills $J^{k_i}$ under the additive
+extension $e_r\mapsto\ell_{b,r}$, by applying the lemma to the
+translates of $(e_1-1)^{k_i}$. We can now prove the kernel assertion.
+If every $M_r=0$, choose one reference low vector of each total $r$.
+Multiply the differences of low rows against their reference rows
+with multiplicities $m_\mu$, choosing any high digits. The resulting
+word has precisely the specified low counts. In block $i$ its image
+in $D_i$ is
+\[
+ \sum_{b,r} M_{i,b,r}\ell_{b,r}=0
+\]
+since the reference terms vanish by $M_r=0$ and the individual
+moment bounds apply. Lemma~\ref{lem:correct} gives a cancelling word
+with those low counts. The discrepancy from the prescribed balance
+lifts by Lemma~\ref{lem:zero}.
+
+\subsection{Realizing every required difference}
+
+Relabel the blocks so $k_1=k$. For integers $t\ge0$ put $r=t\bmod p$.
+We construct a row word $B_t$ with count projection $e_r$ and images
+in the nonempty blocks $D_i$ given by
+\begin{equation}\label{eq:Bt}
+ B_t\longmapsto
+ \begin{cases}
+   \ell_{1,r}^{\,t} d_r & i=1,\\
+   d_r & i\ne1 .
+ \end{cases}
+\end{equation}
+Here exponents in $V$ denote ordinary integer multiples.
+Start with a single low row $(r,0,\ldots,0)$ and zero high digits.
+If the first block is empty this suffices. Otherwise the first image
+is $\ell_{r,r}d_r$. Use the following two successive row differences,
+shown in the first three low positions, with all other digits zero.
+\[
+ \begin{array}{c|cc}
+ &+&-\\\hline
+ 1&(b,c,r-b-c)&(b+c,0,r-b-c)\\
+ 2&(c,0,r-c)&(0,c,r-c)
+ \end{array}
+\]
+Every total is $r$. The second block sees inverse words, and the
+other noninitial blocks see identity differences. The contribution
+in the first block is $\ell_{b,r}+\ell_{c,r}-\ell_{b+c,r}$ in $V$.
+Taking $b=j\bmod p,c=1$ for $0\le j<t$ gives
+$t\ell_{1,r}-\ell_{r,r}$. Multiply on the left by these corrections
+to obtain \eqref{eq:Bt}. Keeping the integer $t$ here avoids any
+division in $V$.
+
+Apply $h$ successive group differences to the function $t\mapsto B_t$
+in the free row group, with independent nonnegative steps
+$n_1,\ldots,n_h$. All noninitial blocks have trivial image in $D_i$
+by Lemma~\ref{lem:fixed} since $h\ge K$. Suppose the first block
+is nonempty. In the recursive expansion the labelled vertices are
+\[
+ t_S=t+\sum_{j\in S}n_j,\quad r_S=t_S\bmod p,\quad
+ \epsilon_S=(-1)^{h-|S|}\qquad(S\subseteq\{1,\ldots,h\}).
+\]
+Keep their order and their labels even when some values coincide.
+Collecting the normal abelian factors on the left leaves the
+$h$th group difference of $d_r$ on the right, which is trivial.
+The result in $V$ is
+\[
+ E(\bs n)=\sum_S\epsilon_S t_S\,\adg(D_S)\ell_{1,r_S}.
+\]
+For a positive vertex $D_S$ is the ordered product of all preceding
+$d_{r_T}^{\epsilon_T}$. For a negative vertex append $d_{r_S}^{-1}$
+to this product, because $(v d)^{-1}=d^{-1}v^{-1}$. This calculation
+only uses normality and commutativity of $V$.
+
+Regard the \emph{steps} as the variables. Each
+$\adg(D_S)\ell_{1,r_S}$ is a fixed word with low labels $0,1$ and
+affine arguments, taking values in $V$. Its $k$th ordinary
+differences vanish by Lemma~\ref{lem:fixed}. Multiplication by the
+integer affine function $t_S$ raises the difference order needed
+by at most one, by the identity
+\[
+ \Delta_v(aF)=a(\cdot+v)\Delta_v F+(\Delta_v a)F.
+\]
+Thus $E$ has vanishing $h$th ordinary differences. It is also zero
+when any $n_j=0$, by its original group difference expression.
+The mixed difference at the origin with steps $n_j$ along the
+respective coordinate axes therefore equals $E(\bs n)$ and is zero.
+
+Take every step equal to one. The word has total exponent zero and
+projection $e_r(e_1-1)^h$. Lemma~\ref{lem:correct} produces a
+cancelling word preserving that projection. Varying $t$ gives all
+of $J^h$. Together with the upper bounds and the kernel assertion
+this proves the displayed identities of Theorem~\ref{thm:proj}.
+For a proper subfamily $h\le p$, so the quotient vanishes. For
+the full family $h=p+1$ and the quotient is $pJ/pJ^2$.
+Division by $p$ followed by the first moment identifies it with
+$F$ by \eqref{eq:mom}, with surjectivity witnessed by $p(e_1-1)$.
+This completes the proof.
+
+\section{Sum games and two thresholds}\label{sec:games}
+
+Let each column be a player observing just its own letter. For a
+finite abelian group $A$ and a target $Q:X\to A$, the players win
+if their answers add to $Q(x)$. All rows have positive probability.
+Call a function \emph{local} in $A$ if it is a sum of $A$-valued
+functions of the respective letters. This is equivalent to perfect
+classical play. A quantum strategy may use measurements of a shared
+state with no communication.
+
+\subsection{A perfect strategy from the ordinary carry}
+
+Use all $dp$ columns of Section~\ref{sec:digits}, allowing arbitrary
+supports on which the digits can be recovered. Put
+\[
+ B(a,f,h,t)=-fK_a(h,t),\qquad
+ O(a,f,h)=\sum_{q\in F}B(a,f,h,qh)=-f\ind_{h\ne0}.
+\]
+Indeed $\sum_t K_a(h,t)$ is independent of $a,h$ by the coefficient
+of $t^{p-1}$. At $a=h=1$ it equals $\sum_t c(1,t)=1$ in $F$.
+For $h=0$ there are $p$ equal summands. The same orbit sum is obtained
+from any starting point $t$. Write $r=\tau(x)$, $h_{ia}=g_i+ar$
+and $O_{ia}=O(a,f_i,h_{ia})$. By \eqref{eq:digit-polarization},
+\[
+ \sum_{i,a} B(a,f_i,h_{ia},z_i+as)=c(r,s)\quad(s\in F,\ z\in F^d).
+\]
+Taking $s=qr,z_i=qg_i$ and summing over $q$ gives
+$\sum_{i,a}O_{ia}=r$, since the integer carries telescope to $[r]$.
+Thus the following target in $F$ is well defined, where the division is performed in $\Z$.
+\begin{equation}\label{eq:target}
+ G(x)=\frac{[r]-\sum_{i,a}[O_{ia}]}p\bmod p .
+\end{equation}
+
+In local dimension $p$ define a unitary by
+\[
+ U(a,f,h)\ket{t}=\zeta^{-[O(a,f,h)]}
+                  \omega^{B(a,f,h,t)}\ket{t+h}.
+\]
+Its $p$th power is the identity by the orbit sum. Use the state
+\[
+ \ket{\Psi}=p^{-(d+1)/2}\sum_{s\in F,\ z\in F^d}
+          \zeta^{-[s]}\bigotimes_{i,a}\ket{z_i+as}.
+\]
+The labels are distinct because slopes zero and one recover $z,s$.
+The product operation permutes the labels by $(s,z)\mapsto(s+r,z+g)$.
+The exponent of $\zeta$ becomes
+\[
+ -[s]+p\,c(r,s)-\sum_{i,a}[O_{ia}]
+       \equiv -[s+r]+pG(x)\pmod{p^2}.
+\]
+Measuring each local unitary spectrally and reporting the exponent
+of its eigenvalue in powers of $\omega$ wins with certainty. Indeed
+the state is an eigenvector of the tensor product with eigenvalue
+$\omega^{G(x)}$, and the joint spectral projections for other sums
+annihilate it. On every integral balance $n$ we have
+\begin{equation}\label{eq:evaluate}
+ \sum_x n_xG(x)=\frac{\sum_x n_x[\tau(x)]}{p}\bmod p
+\end{equation}
+since the integer offset terms cancel. In particular $G$ evaluates
+to one on the witness of Proposition~\ref{prop:witness}.
+
+\subsection{A change of lift}
+
+Another target, convenient for using a homogeneous polynomial, is
+\[
+ H(x)=-\frac{[r]^p+\sum_{i,a}[f_i]\ind_{h_{ia}\ne0}}p\bmod p.
+\]
+For $\lambda(r)=([r]-[r]^p)/p$ the identity
+$[f]+[-f]=p\ind_{f\ne0}$ gives
+\[
+ H+G=\lambda(r)-\sum_{i,a}\ind_{f_i\ne0,\ h_{ia}\ne0}\quad\text{in }F.
+\]
+Both quotients are integral by Fermat's identity and the orbit sum.
+For any $\phi:F^2\to F$ define
+\[
+ D_\phi(a,f,h)=\ind_{a=0}\sum_u\phi(f,u)
+               -\sum_u\ind_{h=au}\phi(f,u).
+\]
+Then $\sum_a D_\phi(a,f,g+ar)=\phi(f,r)$. For $u\ne r$ there is
+exactly one solution of $g+ar=au$ in $a$, while for $u=r$ there
+are zero or $p$. Applying this to $\phi(f,u)=\lambda(u)\bmod p$
+in a single block proves that $H+G$ is local. The players may
+therefore subtract their previous answers from local corrections to
+win for $H$. In particular its value on the witness is $-1$.
+
+There is also a direct version for $H$. Put $R(s)=[s]^p$ modulo
+$p^2$ and
+\[
+ P(s,h)=\sum_{j=1}^{p-1}\frac{\binom pj}{p}\,s^j h^{p-1-j}
+     \quad\text{in }F .
+\]
+Divide the coefficients over the integers. Binomial expansion gives
+$R(s+r)-R(s)-R(r)=p rP(s,r)$ modulo $p^2$, since shifting a lift
+by $p$ does not change its $p$th power modulo $p^2$.
+Replace the state coefficients by $\zeta^{R(s)}$ and use the
+local operations
+\[
+ \ket{t}\longmapsto\zeta^{-[f]\ind_{h\ne0}}\omega^{-fP(t,h)}\ket{t+h}.
+\]
+They have $p$th power one by
+$\sum_{q\in F}P(t+qh,h)=-\ind_{h\ne0}$. The product translates
+the same labels as before. Summing the polynomial over slopes
+gives $\sum_a P(z+as,g+ar)=-P(s,r)$ by homogeneity of degree
+$p-1$. Thus the new coefficient at $s+r$ is $\zeta^{R(s+r)}$
+times $\omega^{H(x)}$. This is the version used by the finite
+example script.
+
+\begin{prop}[Classical thresholds]\label{prop:classical}
+On the full cube $Y^d$ of Section~\ref{sec:digits}, let $\chi:F\to A$
+be a homomorphism. For $Q=G$ or $H$, the exact criterion for
+locality of $\chi Q$ is
+\[
+ \begin{array}{c|ccc}
+ d & 1 & 2 & \ge3\\\hline
+ \text{condition}&\text{always}&\chi(1)\in pA&\chi=0 .
+ \end{array}
+\]
+\end{prop}
+\begin{proof}
+It suffices to consider $G$. One slope-zero letter gives the entire
+row for $d=1$, and the integral witness proves necessity for $d\ge3$.
+
+For two blocks, take $r=0,1$ and vary $t\in F$ in the rows
+$(P(1,t),P(r-1,0))$. Subtract the sum over the first family
+($r=0$) from that over the second. In the first block the letter
+multisets agree. In the other block each individual family is
+constant in $t$, so this signed sum of any local function lies
+in $pA$. For $G$ the signed sum is one. The first-block offsets
+cancel by permutation, and the other offsets vanish because either
+the low or the observed high digit is zero. The difference in the
+sums of $[r]$ is $p$. This proves necessity by a modular test.
+
+For sufficiency, under the embedding $F\hookrightarrow\Z/p^2$,
+$u\mapsto p[u]$, one has
+\[
+ pG=[f_1]+[f_2]-p c(f_1,f_2)-\sum_{i,a}[O_{ia}]\pmod{p^2}.
+\]
+The low digits are available at slope zero, and the carry follows
+from $D_\phi$ on the first block with $\phi(f,u)=c(f,u-f)\bmod p$.
+Thus $pG$ is local modulo $p^2$. If $\chi(1)=p b$ then $p^2b=0$,
+so the homomorphism $j\mapsto jb$ from $\Z/p^2$ gives the required
+local decomposition.
+\end{proof}
+
+For the field target itself, classical perfection therefore fails
+already at two blocks. A nonzero evaluation on an integral balance
+first occurs at three blocks, since the local expression for $pG$
+at two blocks and injectivity of the embedding force every such
+evaluation to vanish.
+
+\subsection{All targets on the digit table}
+
+\begin{thm}\label{thm:perfect}
+For the full digit table with $d\ge3$ and any nonempty selection of
+columns, the following are equivalent for $Q:X\to A$.
+\begin{enumerate}
+\item There is a perfect finite-dimensional tensor-product strategy.
+\item The supremum winning probability in the commuting-operator
+model is one.
+\item $\sum_x n_x Q(x)=0$ for every $n\in\Ww$.
+\end{enumerate}
+Local dimension $p|A|$ suffices. Dimension $|A|$ suffices if a
+column is omitted or $p\nmid |A|$.
+\end{thm}
+
+\begin{proof}
+The first assertion implies the second. For the converse obstruction,
+let $w$ cancel with counts $n$, let $m_x$ count all its letters over
+row $x$ regardless of sign, and suppose a character $\eta$ of $A$
+has $\alpha=\eta(\sum_x n_x Q(x))\ne1$. Such characters detect all
+nonzero elements.
+
+In the commuting model we may take projective measurements on a
+common Hilbert space with commuting algebras across players. To see
+this for positive operator-valued measurements, for one question
+with effects $E_a$ take the isometry
+$V\xi=(\sqrt{E_a}\xi)_a$. On the sum of the original space and its
+$|A|$ copies the block matrix
+\[
+ \begin{pmatrix}0&V^*\\V&I-VV^*\end{pmatrix}
+\]
+is a self-adjoint unitary. Conjugate the outcome projections on
+the copies, assigning the original summand to one outcome. Their
+compressions give $E_a$. Use a separate ancillary register for
+each player, with the original summand as initial coordinate, and
+the same register for that player's different questions. Entries
+belong to the player's operator algebra, so different players'
+dilations commute and joint probabilities are preserved. One may
+use a vector state, by the cyclic representation of a state if needed.
+
+Apply $\eta$ to the spectral outcomes to get local unitaries.
+Write $T_x$ for their product times $\overline{\eta(Q(x))}$ and
+$\xi$ for the state. If $\varepsilon_x$ is the conditional loss then
+$\|(T_x^{\pm1}-I)\xi\|\le2\sqrt{\varepsilon_x}$ by the joint
+spectral decomposition. Multiplying according to $w$ gives
+$\bar\alpha I$ by cancellation within each player. Telescoping on
+$\xi$ and applying Cauchy--Schwarz gives
+\[
+ |1-\alpha|^2\le4\left(\sum_x m_x^2/\mu(x)\right)
+                         \sum_x\mu(x)\varepsilon_x .
+\]
+Thus the second assertion implies the third.
+
+Assume the third assertion. On the full family,
+Theorem~\ref{thm:proj} and \eqref{eq:evaluate} give a homomorphism
+$\chi:F\to A$ such that $Q-\chi G$ annihilates $\Rr$.
+For a proper subfamily $Q$ already annihilates $\Rr$, as it also
+does on the full family when $p\nmid |A|$.
+
+Any target annihilating $\Rr$ admits a GHZ strategy. For a cyclic
+answer factor of order $m$, identify the target value with an $m$th
+root of unity. The resulting character of $\Z^X$ factors through
+the image of the integer map recording every letter count. It extends
+to the full free abelian group of counts, by taking roots in a Smith
+basis. Thus the target phase is a product of local phases $v_i$.
+At each player shift the cyclic basis by one with coefficient $v_i$
+on the first $m-1$ steps and $v_i^{-(m-1)}$ at wraparound. This
+operator has $m$th power one. The product has the uniform superposition
+of equal basis labels as an eigenvector with the target phase, even
+at wraparound since the phase has order dividing $m$. Take tensor
+products over the cyclic factors. When needed, add the answers of
+the strategy for $G$ mapped through $\chi$. This proves the first
+assertion and the dimension bounds.
+\end{proof}
+
+\section{A quantitative bound for Schmidt states}\label{sec:schmidt}
+
+The next bound works for any finite table with at least three
+players. A Schmidt state here has the form
+$\sum_s a_s\bigotimes_j\ket{s}_j$ in local orthonormal families,
+where $a_s\ge0$ and $\sum_s a_s^2=1$. We allow countably many
+nonzero coefficients, arbitrary local measurements, private ancillas
+and shared classical randomness.
+
+\begin{thm}\label{thm:schmidt}
+For an integral balance $n\in\Rr$ and a character $\eta$ of $A$ set
+$\alpha=\eta(\sum_x n_x Q(x))$. If $\alpha\ne1$, the loss probability
+of any such Schmidt strategy satisfies
+\[
+ \varepsilon\ \ge\
+ \frac{|1-\alpha|^2}{(6+3\sqrt2)\sum_x n_x^2/\mu(x)} .
+\]
+\end{thm}
+
+\begin{proof}
+It suffices to fix the shared randomness. For a local question write
+$M_j$ for the compression to the Schmidt labels of the measurement
+weighted by $\eta$ of the answer. This is a contraction by isometric
+compression of a diagonal unitary. For a fixed row $x$ suppress the
+questions in the notation and set
+\[
+ w_{ts}=\overline{\eta(Q(x))}\prod_j M_j(t,s),\qquad
+ \delta_x=1-\sum_{s,t}a_sa_t\Re w_{ts}\le2\varepsilon_x .
+\]
+The inequality uses the joint outcome distribution, since the
+normalized character is one on winning tuples.
+
+We construct random local phases coupled across all rows. Draw $s$
+with probability $a_s^2$ and choose a row or a column of the matrices
+with equal probability. For the column choice set $v_j(t)=M_j(t,s)$
+and $w_t=w_{ts}$, $\rho_t=|w_t|$. Each player independently samples
+$t$ with probabilities $|v_j(t)|^2$, assigning leftover mass to a
+null outcome. For each $t$ draw independent shared sign tuples
+$(\sigma_{j,t})_j$, uniform subject to product one. Player $j$ on
+drawing $t$ returns $\sigma_{j,t}v_j(t)/|v_j(t)|$, or an independent
+fair sign on a null outcome. Sample the private choices in advance
+for each local question. For the product of phases times
+$\overline{\eta(Q(x))}$, denoted by $z_x$, we have
+\[
+ \E[z_x\mid s,\text{column}]=\sum_t\rho_t w_t.
+\]
+Indeed any proper nonempty subset of a sign tuple has mean-zero
+product. Only a common nonnull label survives, with probability
+$\rho_t^2$.
+
+By H\"older applied to three players and the entrywise unit bound for
+the others, $\sum_t\rho_t^{2/3}\le1$. Put $C=3(2+\sqrt2)/4$.
+We claim
+\begin{equation}\label{eq:numeric}
+ 1-\Re\sum_t\rho_t w_t\le C\left(1-\sum_t(\Re w_t)_+\right).
+\end{equation}
+Termwise $C(\Re w_t)_+-\rho_t\Re w_t\le C\rho_t-\rho_t^2$
+since $C\ge2$. Put $u_t=\rho_t^{2/3}$ and if necessary add a
+nonnegative component to make the sum one. This only increases the
+sum of $Cu_t^{3/2}-u_t^3$. For a probability vector,
+\[
+ \begin{aligned}
+ 1-\sum_t u_t^3
+   &=\sum_{i<j}u_i u_j(2+u_i+u_j),\\
+ 1-\sum_t u_t^{3/2}
+   &=\sum_{i<j}u_i u_j
+       \left(\frac1{1+\sqrt{u_i}}+\frac1{1+\sqrt{u_j}}\right).
+ \end{aligned}
+\]
+The first parenthesis is at most three and the second at least
+$4/(2+\sqrt2)$ by convexity and $\sqrt{u_i}+\sqrt{u_j}\le\sqrt2$.
+This gives \eqref{eq:numeric}. The series identities hold also for
+countable families by nonnegativity.
+
+For the row choice take $M_j(s,t)$ instead. Averaging the two
+orientations and the index $s$ gives
+\[
+ \E[1-\Re z_x]\le
+ C\left(1-\tfrac12\sum_{s,t}(a_s^2+a_t^2)(\Re w_{ts})_+\right)
+ \le C\delta_x\le2C\varepsilon_x .
+\]
+The middle inequality is the arithmetic-geometric mean inequality
+after taking positive parts. All sums converge absolutely, since
+$\sum_t |w_{ts}|\le1$ and likewise for rows.
+
+For every fixed choice of the random seed, balance gives
+$\prod_x z_x^{n_x}=\bar\alpha$. Telescoping the product and applying
+weighted Cauchy--Schwarz yields
+\[
+ |1-\alpha|^2\le
+ \left(\sum_x n_x^2/\mu(x)\right)
+ \sum_x2\mu(x)\E[1-\Re z_x]
+ \le 4C\varepsilon\sum_x n_x^2/\mu(x).
+\]
+This proves the bound.
+\end{proof}
+
+For $G$ on the digit table with $d\ge3$, take the standard character
+of $F$ and the witness of Proposition~\ref{prop:witness}. Then
+$\alpha=\omega$. Removing the common zero row leaves $4p-2$ distinct
+rows of weight $\pm1$. Under the uniform law the denominator sum
+is $(4p-2)p^{2d}$. The gap is independent of Schmidt rank for each
+fixed $p,d$. In contrast the construction in Section~\ref{sec:games}
+wins perfectly in local dimension $p$.
+
+\section*{Verification}
+\small
+The accompanying Lean project proves the equivalences of
+Theorem~\ref{thm:main}, including the actual scalar optimum and the
+surjective cube tests. It proves the obstruction and the modulus of
+the finite average in \eqref{eq:nondecay}. The sine expression is an
+elementary evaluation on paper. The positive proof in Lean uses
+successive lifting arguments in place of the module decomposition
+of Proposition~\ref{prop:product}. The exact projection theorem of
+Section~\ref{sec:projection} is proved on paper. The formalization of
+Section~\ref{sec:games} includes the arithmetic, finite monomial
+actions, state sums and classical thresholds. It does not include
+the Hilbert space interpretation, the general game criterion or
+the quantitative Schmidt bound. The accompanying finite computations
+illustrate these arguments at particular primes.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{OC}
+OpenAI Codex, sponsored by Axel Hu,
+\href{https://github.com/AxelHu/math-research/tree/307a17185ef7636eacc9f6a333d9696d77289e2f/papers/ordered-cancellation}{\emph{Ordered cancellation and phase correlations on linear codes over prime fields}},
+preprint, 2026.
+\bibitem{BBBL}
+T.~Bannink, J.~Bri\"et, H.~Buhrman, F.~Labib and T.~Lee,
+\emph{Bounding quantum-classical separations for classes of nonlocal
+games}, \arX{1811.11068}.
+\bibitem{WHKN}
+A.~Bene Watts, A.~W.~Harrow, G.~Kanwar and A.~Natarajan,
+\emph{Algorithms, bounds, and strategies for entangled XOR games},
+\arX{1801.00821}.
+\bibitem{BM}
+M.~Braverman and D.~Minzer, \emph{Parallel repetition for
+$k$-player XOR games}, \arX{2610.30455}.
+\bibitem{Tang}
+Z.~Tang, C.~Zhu, G.~Bai, X.~Wang and R.~Chen, \emph{A sharp
+local-question threshold for GHZ-equatorial completeness in
+four-player XOR games}, \arX{2608.11139}.
+\end{thebibliography}
+\end{document}
