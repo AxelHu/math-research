@@ -1,0 +1,1047 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Cancelling words for cyclic readouts on finite abelian p-groups},pdfauthor={Axel Hu (sponsor), OpenAI Codex (research and writing)}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ad}{\op{ad}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rrep}[1]{\langle #1\rangle_p}
+\title{\vspace{-10mm}\textcolor{ink}{Cancelling words for cyclic readouts\\on finite abelian \texorpdfstring{$p$}{p}-groups}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research and writing by OpenAI Codex}
+\date{December 2026}
+
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Ww}{\mathcal W}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\adg}{\operatorname{Ad}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\maketitle
+\vspace{-10mm}
+\begin{abstract}
+Consider a table of homomorphisms from a finite abelian $p$-group
+to cyclic $p$-groups. We prove that with at most four nonredundant
+columns, every integer balance of the letters is realized by one
+alternating word that cancels freely in every column, allowing
+insertion of opposite pairs of rows. The orders of the columns
+may differ. On groups with at most two generators we also prove
+the assertion for pairwise jointly surjective columns. We obtain
+unrestricted lifting on $(\Z/4)^2$ and $(\Z/4)^2\times\Z/2$.
+For $(\Z/4)^3$ we prove it for a table with all four lifts of
+each of six nonzero parity directions, and give a sufficient
+condition for subfamilies.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+
+\section{Balanced counts and cancelling words}\label{sec:pos-setup}
+
+Give each row of a table a signed integer count. Suppose that in
+each column the counts sum to zero on the rows showing any given
+letter. In that column we can match equal letters of opposite signs.
+Can we order the signed occurrences so that in \emph{every} column
+one can erase adjacent equal letters of opposite signs until the
+word is empty? We may insert pairs of opposite occurrences of any
+row. This freedom preserves the prescribed net count at each row.
+
+For nonzero forms spanning the dual of a finite-dimensional vector
+space over a prime field, every balance has such a lift
+\cite[Theorem~1.1]{OC}. Already for a cyclic alphabet of order $p^2$
+there are families for which lifting fails \cite[Theorem~1.1]{SQ}.
+We give positive results for finite abelian $p$-groups with
+restrictions on the number of columns, on their kernels, or on
+the counts in certain fibres. In particular we allow four arbitrary
+cyclic readouts, with no bound on their orders. The proof
+reduces a possible obstruction in a free group to one cyclic
+commutator and evaluates it by a bilinear sum over the word.
+
+\subsection{A reference row}
+
+Throughout, $X$ is a finite abelian $p$-group, written additively.
+On the full set of rows $X$ take a finite nonempty family of
+homomorphisms $L_i$ to cyclic $p$-groups. Replace each alphabet by
+the actual image and identify it with $A_{q_i}=\Z/q_i\Z$,
+allowing $q_i=1$. Write $D_i=\ker L_i$. Throughout $\F$ is the field with $p$ elements. The relation lattice is
+\[
+ \Rr=\left\{n\in\Z^X:
+     \sum_{x:L_i x=s} n_x=0
+     \quad\text{for every }i\text{ and }s\in A_{q_i}\right\}.
+\]
+A signed word on the rows \emph{cancels} if in each column its
+image is trivial in the free group on all the letters of that
+column, including zero. A minus sign means inversion. Put $\Ww$
+equal to the lattice of net counts of cancelling words, and
+$\Tt=\Rr/\Ww$. Concatenation and inversion give addition and
+negation of counts. In particular $\Ww\subseteq\Rr$.
+
+For the proofs use the free group $G$ on $h_x$ for $x\ne0$ in $X$,
+with $h_0=1$. Define $F(q)$ similarly on $u_s$ for $s\ne0$ in $A_q$,
+with $u_0=1$. Put
+\[
+ \pi_i:G\longrightarrow F(q_i),\quad h_x\longmapsto u_{L_i x},
+ \qquad K_i=\ker\pi_i,\qquad H=\op{im}\big((\pi_i)_i\big).
+\]
+For $w\in G$ let $n(w)$ record the exponent sums at the nonzero
+rows, with the entry at zero chosen to make the total sum zero.
+Thus $G_{\rm ab}$ is identified with the lattice of vectors of
+total sum zero. We use primes for derived groups and the convention
+$[a,b]=aba^{-1}b^{-1}$.
+
+\begin{lem}\label{lem:pos-reference}
+A vector $n$ of total sum zero belongs to $\Ww$ if and only if
+it is $n(w)$ for some $w\in\bigcap_i K_i$. It suffices to find
+$w\in G$ with $n(w)=n$ and image in $H'$. A lift can always be
+chosen with alternating signs, starting with a plus unless it is empty.
+\end{lem}
+\begin{proof}
+Killing the zero letter in each column takes a cancelling word
+to the indicated kernels, with the prescribed counts off zero.
+Conversely, replace $h_x$ by $+x,-0$ and $h_x^{-1}$ by $+0,-x$.
+In each column this substitutes the positive letter $s$ followed by
+the inverse of the zero letter for $u_s$, consistently with $u_0=1$.
+The signs alternate and the count at zero is forced by the total.
+Finally $G'$ maps onto $H'$. If the image of $w$ belongs to $H'$,
+append a lift in $G'$ of its inverse. This leaves all counts unchanged.
+\end{proof}
+
+A column determined by another may be dropped, since substitution
+of letters preserves both balance and cancellation. This covers
+repeated columns and bijective relabellings. Keep one constant
+column if all columns are constant. For a \emph{given} $n\in\Rr$,
+one may also ignore any columns of order two during the construction.
+Their based free group has a single generator and its exponent sum
+is already zero. If only binary and constant columns occur, any
+based word for $n$ works.
+
+\subsection{Common quotients}
+
+Write $\widehat X=\op{Hom}(X,\mathbb Q/\Z)$ and
+$C_i=D_i^\perp=\langle L_i/q_i\rangle$ in $\widehat X$.
+Here a character $L_i/q_i$ sends a residue to its representative
+divided by $q_i$, taken modulo $\Z$. We use the elementary identities
+\[
+ (D_i+D_j)^\perp=C_i\cap C_j,\qquad
+ (D_i\cap D_j)^\perp=C_i+C_j.
+\]
+The first follows from the definition, and the second follows by
+inclusion and counting orders using $|D^\perp|=[X:D]$.
+If $d=|C_i\cap C_j|$, the two characters obtained by reducing the
+readouts modulo $d$ and dividing by $d$ generate the same subgroup.
+A unit modulo $d$ lifts to a unit modulo either nontrivial target
+order. After relabelling, we therefore have
+\begin{equation}\label{eq:pos-quot}
+ L_i\equiv L_j\pmod d,\qquad L_i(D_j)=d A_{q_i}.
+\end{equation}
+The second assertion holds because this image has index
+$[X:D_i+D_j]=d$. In particular the joint map onto the product
+of the two alphabets is surjective exactly when $C_i\cap C_j=0$.
+
+For each nonconstant column, the cyclic group $C_i$ has a unique
+subgroup of order $p$. Group columns by this subgroup. Two columns
+in different groups are jointly surjective. If all columns share
+one such subgroup, a common nonzero map $X\to A_p$ is determined
+by every column. A balance then restricts to a balance in each
+fibre of this map. Translate each fibre to its kernel and translate
+the output letters accordingly. This gives homomorphisms on a
+strictly smaller group. Lifts on the fibres concatenate to give
+the desired lift on $X$. This reduction works for any number of
+columns.
+
+\section{Four cyclic columns}\label{sec:pos-four}
+
+\begin{thm}[A. Four columns]\label{thm:pos-A}
+If at most four columns remain after deleting columns determined
+by others, then $\Rr=\Ww$.
+\end{thm}
+
+\subsection{Reduction to one commutator subgroup}
+
+Fix $n\in\Rr$. We induct first on $|X|$ and then on the number
+of columns. The constant case is immediate.
+Section~\ref{sec:pos-setup} handles the case of a common order-$p$
+subgroup. We can suppose all remaining columns are nonconstant.
+
+For a single column, pair opposite occurrences of the same letter.
+For two columns, draw a bipartite multigraph on the two alphabets.
+Each occurrence of a row gives an edge from the first alphabet
+to the second for a plus, and in reverse for a minus. A balance
+gives equal indegree and outdegree at every vertex. Decompose the
+edges into directed closed walks. Along each walk the signs alternate.
+In one column all the pairs are adjacent, and in the other the
+first and last occurrences cancel after the interior pairs.
+This gives a lift.
+
+For three columns in at least two groups, take a singleton group
+as the first column. Choose $w\in K_2\cap K_3$ with
+$n(w)=n$. Then $\pi_1w\in F(q_1)'$ by balance. Joint surjectivity
+gives $\pi_1 K_2=\pi_1 K_3=F(q_1)$, since either kernel contains
+rows giving every letter in column one. Consequently
+$\pi_1[K_2,K_3]=F(q_1)'$. We may correct $w$ by an element of
+$[K_2,K_3]\subseteq G'\cap K_2\cap K_3$.
+
+For four columns again take a singleton group as column one if
+there is one. Otherwise there are two groups of size two. Order
+them, and then order the first pair, so that
+\begin{equation}\label{eq:pos-order}
+ d=|C_1\cap C_2|\le |C_3\cap C_4|,\qquad q_1\le q_2
+              \quad\text{in the two-pair case}.
+\end{equation}
+With a singleton first, just put $d=|C_1\cap C_2|=1$.
+In either case $C_1\cap C_3=C_1\cap C_4=0$. Normalize
+$L_1,L_2$ as in \eqref{eq:pos-quot}. Write
+\[
+ q=q_1,\qquad F=F(q),\qquad T=\pi_1 K_2 .
+\]
+We have
+\[
+ T=\ker\big(F\longrightarrow F(d),\quad
+                  u_s\longmapsto u_{s\bmod d}\big).
+\]
+Indeed $K_2$ is normally generated by $h_x h_y^{-1}$ with
+$L_2x=L_2y$. Their images identify all pairs of letters of the
+first alphabet congruent modulo $d$, by \eqref{eq:pos-quot}.
+
+The three-column result gives $w\in K_2\cap K_3\cap K_4$ with
+$n(w)=n$. Thus
+\[
+                         \pi_1 w\in F'\cap T=[T,F].
+\]
+For the equality, $F/T$ is free, so the quotient map splits.
+Modulo $[T,F]$ the kernel is central and the split extension is
+a direct product. Its derived subgroup meets the kernel trivially.
+
+Define normal subgroups of $F$ by
+\[
+ B=\pi_1(G'\cap K_2\cap K_3\cap K_4),\qquad
+ V_{ij}=\pi_1(K_i\cap K_j)\quad (2\le i<j\le4).
+\]
+It suffices to show $\pi_1 w\in B$. Since
+$\pi_1 K_3=\pi_1 K_4=F$, we have
+\begin{align}
+ [V_{23},F],\ [V_{24},F],\ [T,V_{34}]&\ \le B,
+                                           \label{eq:pos-lifts}\\
+ [T,F]&\ \le V_{23}\cap V_{24},\qquad F'\le V_{34}.
+                                           \label{eq:pos-centre}
+\end{align}
+For example, in $[V_{23},F]$ lift the second entry from $K_4$.
+For $[T,F]$ lift the first entry from $K_2$ and the second
+separately from $K_3$ and $K_4$. In particular $[T,F]$ has
+central image in $F/B$, so $[t,f]\bmod B$ is multiplicative in
+each of $t\in T$ and $f\in F$.
+
+\subsection{The size of the remaining ambiguity}
+
+Put $\sigma:F\to A_q$, $u_s\mapsto s$, and define
+$\tau:T\to A_{q/d}$ by $\tau(t)=\sigma(t)/d$. The latter division
+uses the isomorphism $dA_q\simeq A_{q/d}$.
+
+\begin{lem}\label{lem:pos-cycle}
+Put $\delta=[u_d,u_1]\bmod B$, with $u_d$ read modulo $q$.
+Its order $r$ divides both $q/d$ and $d$, and
+\begin{equation}\label{eq:pos-cycle}
+                   [t,f]\equiv\delta^{\tau(t)\sigma(f)}
+                    \pmod B\qquad(t\in T,\ f\in F).
+\end{equation}
+\end{lem}
+\begin{proof}
+The elements $z_s=u_{s+d}u_s^{-1}$ normally generate $T$.
+In $T/V_{23}$ they are central under conjugation by $F$, by
+\eqref{eq:pos-centre}, and are all equal. To see equality,
+take $L_1x=s$, $y\in D_2$ with $L_1y=d$, and $z\in D_3$ with
+$L_1z=1$. Then
+\[
+ h_{x+y+z}h_{x+z}^{-1}h_x h_{x+y}^{-1}\ \in K_2\cap K_3
+\]
+projects to $z_{s+1}z_s^{-1}$. The product of the $q/d$ increments
+around a cycle, taken in reverse order, telescopes to $1$.
+Thus the common image $u_d$ has order dividing $q/d$ and
+$t\equiv u_d^{\tau(t)}\pmod{V_{23}}$. Replacing $D_3$ by $D_4$
+gives the same congruence modulo $V_{24}$.
+Using increments of size one from both $D_3$ and $D_4$ gives
+the same argument in $F/V_{34}$, which is abelian. It gives
+$f\equiv u_1^{\sigma(f)}\pmod{V_{34}}$ and $u_1^q\in V_{34}$.
+
+By \eqref{eq:pos-lifts} we may make these replacements in the
+two entries of the commutator. This proves \eqref{eq:pos-cycle}
+and $r\mid q/d$. If $q=d$ then $r=1$. Otherwise $\tau(u_d)=1$,
+so taking both entries equal to $u_d$ gives $\delta^d=1$.
+\end{proof}
+
+The result follows at once when $r=1$, in particular when $d=1$.
+For the rest of the proof assume $r>1$. We are in the two-pair
+case of \eqref{eq:pos-order}. Since all orders are powers of $p$,
+we have $dr\mid q$ and $dr\mid q_2$.
+
+\subsection{Two characters and an ordered sum}
+
+Define homomorphisms to $A_r$ by
+\[
+ \kappa=L_1\bmod r=L_2\bmod r,\qquad
+ v=(L_1-L_2)/d\bmod r .
+\]
+For the second one reduce both readouts modulo $dr$ before
+dividing their difference by $d$. The commutator calculation implies
+\[
+ \kappa(D_3\cap D_4)=0,\qquad v(D_2\cap D_i)=0\quad (i=3,4).
+\]
+Indeed, for $x\in D_3\cap D_4$ take $[u_d,\pi_1 h_x]$ in
+\eqref{eq:pos-cycle}. For $x\in D_2\cap D_i$ with $i=3,4$ take
+$[\pi_1 h_x,u_1]$. All these commutators are trivial modulo $B$.
+In particular, in the character group we have
+\[
+                 \kappa/r\in C_3+C_4,\qquad v/r\in C_2+C_3.
+\]
+The second sum is direct. Since $r(v/r)=0$, each component
+belongs to the corresponding $r$-torsion subgroup. In $C_2$ that
+subgroup is generated by $\kappa/r$. Moreover
+$C_3[r]=C_4[r]$ because $r\mid d$ and $d\mid |C_3\cap C_4|$.
+We obtain
+\begin{equation}\label{eq:pos-chars}
+ v=a\kappa+v_0,\qquad \kappa/r=\eta_3+\eta_4,\quad\eta_i\in C_i,
+\end{equation}
+where $a$ is an integer and $v_0:X\to A_r$ is determined by
+column three alone and also by column four alone. The two characters
+$\eta_3,\eta_4$ are allowed to have order greater than $r$.
+
+For functions $f,g:X\to A_r$ vanishing at zero, let $A_w(f,g)$ be
+the upper right entry under the homomorphism
+\[
+ h_x\longmapsto
+ \begin{pmatrix}1&f(x)&0\\0&1&g(x)\\0&0&1\end{pmatrix}.
+\]
+For $w=\prod_j h_{x_j}^{\epsilon_j}$, with $\epsilon_j=\pm1$,
+this reads
+\begin{equation}\label{eq:pos-area}
+ A_w(f,g)=
+   \sum_{i<j}\epsilon_i\epsilon_j f(x_i)g(x_j)
+       +\sum_{i:\epsilon_i=-1} f(x_i)g(x_i).
+\end{equation}
+It is biadditive in $f,g$. If both functions factor through one
+column in which $w$ cancels, the value is zero. The same formula
+and vanishing apply to $f$ with values in $\mathbb Q/\Z$ and $g$
+with values in $\Z$, using the pairing by integer multiplication.
+Indeed a neighbouring inverse pair leaves \eqref{eq:pos-area}
+unchanged on deletion. Zero letters may also be deleted.
+
+For a residue $s$ write $[s]_m$ for its representative in
+$\{0,\ldots,m-1\}$ modulo $m$. Put
+\[
+             \ell_i(x)=
+      \left\lfloor\frac{[L_i x]_{q_i}}{d}\right\rfloor\bmod r
+                         \qquad(i=1,2).
+\]
+Then $\ell_1-\ell_2=v$ because the two residues agree modulo $d$.
+On $F$ perform the same matrix calculation with the functions
+$s\mapsto s\bmod r$ and $s\mapsto\lfloor [s]_q/d\rfloor\bmod r$.
+The first additive entry vanishes on $T$. The second restricts
+there to $\tau\bmod r$, since on each $z_s$ it is one, also
+across the wrap modulo $q$. On $[t,f]$ the upper right entry
+is therefore $-\tau(t)\sigma(f)$ modulo $r$. On $F'$ that entry
+is additive under multiplication. By \eqref{eq:pos-cycle}, for
+every word in $[T,F]$ it is the negative of the exponent of
+$\delta$ in its image modulo $B$.
+
+Apply this to $\pi_1 w$. We have
+\[
+ A_w(\kappa,\ell_1)=A_w(\kappa,v)=A_w(\kappa,v_0),
+\]
+since $w\in K_2$ kills the terms involving $(\kappa,\ell_2)$
+and $(\kappa,\kappa)$. Take the integer representative
+$\widetilde v_0=[v_0]_r$ pointwise. It still factors separately
+through columns three and four. By \eqref{eq:pos-chars} and
+\eqref{eq:pos-area},
+\[
+ \frac{A_w(\kappa,v_0)}r=
+       A_w(\eta_3,\widetilde v_0)+A_w(\eta_4,\widetilde v_0)
+       =0\quad\text{in }\mathbb Q/\Z ,
+\]
+because $w\in K_3\cap K_4$. The map $A_r\to\mathbb Q/\Z$ used
+on the left is injective. Thus the exponent vanishes and
+$\pi_1 w\in B$. Append an element of $G'\cap K_2\cap K_3\cap K_4$
+mapping to $(\pi_1w)^{-1}$. Lemma~\ref{lem:pos-reference} now
+proves Theorem~\ref{thm:pos-A}.
+
+\section{Differences and groups on two generators}\label{sec:pos-two}
+
+The preceding proof corrects a given word. A different approach
+constructs enough words to fill the relation lattice after reduction
+modulo $p$. We first record the integral step in that argument.
+
+\subsection{Products and reduction}
+
+Identify $\Z^X$ with $\Z[X]$, with basis $[x]$ and $1=[0]$.
+For a subset $S$ of the columns write $\Rr_S,\Ww_S$ for the two
+lattices using just $S$, with both equal to $\Z[X]$ if $S$ is
+empty. Translations only relabel letters, so these are ideals. In
+fact,
+\begin{equation}\label{eq:pos-conv}
+                        \Ww_S\Ww_{S'}\subseteq\Ww_{S\cup S'}.
+\end{equation}
+Given cancelling words for $S$ and $S'$, replace a positive row
+$x$ of the first word by the second word translated by $x$, and a
+negative row by the inverse of that translate. Each inserted block
+cancels in $S'$. For a column in $S$, equal letters in the first
+word give the same substituted word, so the cancellations there
+survive the substitution. The new count is the convolution. In
+particular a difference $[x]-1$ covers every column killing $x$.
+
+\begin{lem}\label{lem:pos-mod}
+Let $\mathcal C=\bigcup_i C_i$ and let $\overline{\Ww}$ be the
+image of $\Ww$ in $\F[X]$. Then
+\[
+ \op{rank}_{\Z}\Rr=|X|-|\mathcal C|,\qquad
+ \Rr=\Ww\quad\Longleftrightarrow\quad
+       \dim_{\F}\big(\F[X]/\overline{\Ww}\big)=|\mathcal C|.
+\]
+\end{lem}
+\begin{proof}
+Identify a character $\chi\in\widehat X$ with the complex function
+$x\mapsto\exp(2\pi\mathrm{i}\chi(x))$. The space of functions
+of column $i$ has the characters in $C_i$ as a basis. Balance is
+orthogonality to the sum of these spaces. This proves the rank
+formula.
+
+The obstruction $\Tt$ is a finite $p$-group by
+\cite[Corollary~2.2]{SQ}. In the present notation, for any one
+column $i_0$ the integer $\prod_{i\ne i_0}|D_i|$ kills $\Tt$.
+Indeed $n\in\Rr$ lifts for column $i_0$ alone. For $i\ne i_0$ use
+\eqref{eq:pos-conv} with $\sum_{d\in D_i}(1-[d])$, whose product
+with $n$ is $|D_i|n$ by balance. The lattice $\Rr$ is saturated,
+being the kernel of an integer matrix with free target. Thus
+$\Rr/p\Rr$ embeds in $\F[X]$. Equality of the dimensions of its
+image and $\overline{\Ww}$ means $\Tt=p\Tt$, and hence $\Tt=0$.
+The converse follows from the rank formula.
+\end{proof}
+
+\subsection{A filtration by kernel directions}
+
+\begin{thm}[B. Pairwise surjective columns]\label{thm:pos-B}
+Suppose $X$ has at most two generators. If, after deleting
+redundancies, every two columns map jointly onto the product of
+their images, then $\Ww=\Rr$. There is no additional restriction
+on the number of columns or on the orders of the cyclic images.
+\end{thm}
+\begin{proof}
+We can take $m\ge2$ nonconstant columns. Let $Q$ be the exponent
+of $X$. Pull the columns back along a surjection $A_Q^2\to X$.
+The joint surjectivities are unchanged. Place the entire count at
+each original row on one chosen preimage of that row. A cancelling
+word for this new balance projects to the required word. It
+therefore suffices to treat $X=A_Q^2$.
+
+Arrange $q_1\ge\cdots\ge q_m$. For each $i$ choose $v_i\in D_i$
+whose reduction modulo $p$ spans the kernel of the reduced form.
+For a readout with coefficients $a,b$ we may take $(b,-a)$ using
+any lifts of the coefficients. The reductions of the $v_i$ span
+distinct lines by pairwise surjectivity. The augmentation filtration
+on the group ring has the presentation
+\[
+ \F[X]=\F[\xi,\eta]/(\xi^Q,\eta^Q),\qquad
+       \xi=[(1,0)]-1,\quad\eta=[(0,1)]-1.
+\]
+Indeed the $Q$th powers vanish, the two elements generate, and
+the dimensions agree. The degree-one part of $[v_i]-1$ is the
+linear form $\ell_i$ with coefficients $v_i\bmod p$.
+Write $P_0=1$ and $P_j=\ell_1\cdots\ell_j$.
+
+Let $J$ be the homogeneous ideal in $\F[\xi,\eta]$ defining
+the associated graded ring of $\F[X]/\overline{\Ww}$ for powers
+of the augmentation ideal. In particular $J$ includes the two
+truncation relations. We claim that it contains
+\begin{equation}\label{eq:pos-initial}
+ \xi^{q_1},\quad\eta^{q_1},\quad P_m,\quad
+ P_{i-1}\ell_{i-1}^{\,q_i-1}\quad (2\le i\le m).
+\end{equation}
+The first two powers come from increments $q_1(1,0)$ and
+$q_1(0,1)$, killed by every column. The product of all the
+differences $[v_j]-1$ gives $P_m$ by \eqref{eq:pos-conv}.
+For the last relations take the first $i-2$ differences and
+multiply by
+\[
+                  [q_i v_{i-1}]-1=([v_{i-1}]-1)^{q_i}
+                                      \quad\text{in }\F[X].
+\]
+This increment lies in $D_{i-1}$ because $v_{i-1}$ does, and in
+every $D_j$ with $j\ge i$ because $q_j\mid q_i$. The indicated
+homogeneous part of the product gives the claimed relation,
+including when it already vanishes by truncation.
+
+In $\F[\xi,\eta]/J$ filter by the successive ideals $(P_j)$,
+ending at zero. The first quotient by $(P_1)$ has dimension at
+most $q_1$ by \eqref{eq:pos-initial}. For $i\ge2$ the quotient
+$(P_{i-1})/(P_i)$ is generated by $P_{i-1}$ and is annihilated
+by $\ell_i$ and $\ell_{i-1}^{q_i-1}$. Independence of the two
+linear forms bounds its dimension by $q_i-1$. Passing to the
+associated graded has preserved the dimension, so
+\[
+ \dim_{\F}\big(\F[X]/\overline{\Ww}\big)
+       \le q_1+\sum_{i=2}^m(q_i-1)=1+\sum_{i=1}^m(q_i-1)
+       =|\mathcal C|.
+\]
+For the last equality, the $C_i$ meet pairwise in zero. The
+opposite inequality follows from $\Ww\subseteq\Rr$ and
+Lemma~\ref{lem:pos-mod}, which now gives the result.
+\end{proof}
+
+\section{Readouts of order at most four}\label{sec:pos-four-letters}
+
+\subsection{Two reflections}
+
+\begin{lem}\label{lem:pos-reflect}
+Let $U=\langle a\rangle$ be a cyclic subgroup of $X$. For any
+set $S$ of columns and $v\in\bigcap_{i\in S}(U+D_i)$ one has
+\[
+                      \sum_{x\in U}[x](1-[v])\in\Ww_S.
+\]
+\end{lem}
+\begin{proof}
+Write the consecutive pairs $+ja,-(v-ja)$ for $0\le j<|U|$,
+where the signs specify occurrences of rows. In column $i$ write
+$L_i v=L_i(t_i a)$. Number the positions from zero, so that $+ja$
+is at $2j$. Reflection
+\[
+             k\longmapsto 2t_i+1-k\pmod{2|U|}
+\]
+pairs the positive row $ja$ with the negative occurrence of
+$v-(t_i-j)a$, with equal letters. The chords of this reflection
+on a regular polygon are parallel, hence noncrossing. Such a
+matching cancels in the linear word, by erasing innermost pairs
+first. The formula also holds for $|U|=1$.
+\end{proof}
+
+There is a second reflection for columns of orders $1,2,4$.
+Suppose $L_i v$ is even in every column of order four and
+$n\in\Rr$ satisfies $n_{v-x}=-n_x$. Write its counts as a sum
+of pairs $+x,-(v-x)$ and concatenate them in any order. The
+involution $s\mapsto L_i v-s$ on each alphabet has at most one
+transposition. The projected pairs are therefore trivial or
+powers with exponent $\pm1$ of a single two-letter word.
+Balance forces exponent sum zero. Thus $n\in\Ww$.
+Reflection relabels each alphabet, so preserves both lattices.
+Applying the argument to the difference of any balance and its
+reflection shows that $x\mapsto v-x$ acts trivially on $\Tt$. Taking also
+$v=0$ gives the same conclusion for negation, and hence for
+translation by any such $v$.
+
+\begin{cor}[C. The square of the cyclic group of order four]
+\label{cor:pos-C}
+Every family of cyclic readouts on $A_4^2$ satisfies $\Ww=\Rr$.
+\end{cor}
+\begin{proof}
+Fix a balance and ignore the constant and binary columns as in
+Section~\ref{sec:pos-setup}. If no columns remain, we are done.
+There are six possible columns of order four up to relabelling,
+since there are twelve characters of order four, paired by inversion.
+Theorem~\ref{thm:pos-A} handles up to four columns. All six together
+cover the entire character group, so the only balance is zero.
+
+For five columns, every nonzero character of order two is still
+covered, since each is the double of characters from two different
+cyclic subgroups of order four. Write $L$ for the missing readout
+and $U=\ker L$, cyclic of order four. The only possible Fourier
+support is the pair $\pm L/4$. Thus a balance is constant on
+the $U$-cosets and its four values in the order of the letters
+of $L$ are $(a,b,-a,-b)$ for integers $a,b$.
+Choose $y$ with $L y=1$ and put $v=2y$. For every retained column
+$L_i U$ is nontrivial, since otherwise $L_i$ would have kernel
+$U$. Consequently $L_i U$ contains the even residue $L_i v$.
+Lemma~\ref{lem:pos-reflect} gives the balance with values
+$(1,0,-1,0)$, and translation by $y$ gives $(0,1,0,-1)$.
+These generate the entire lattice for the five columns.
+\end{proof}
+
+\subsection{Separating changes within a fibre}
+
+For the rest of this section let $X$ have exponent dividing four.
+Write $T=X[2]$, $B=X/T$, and $\bar x=x+T$. Both $T$ and $B$ are
+vector spaces over $\mathbb F_2$. For an order-four column set
+\[
+ \lambda_i:B\to\mathbb F_2,\quad \lambda_i(\bar x)=L_i x\bmod 2,
+ \qquad
+ l_i:T\to\mathbb F_2,\quad l_i(t)=L_i t/2 .
+\]
+Here $l_i(2x)=\lambda_i(\bar x)$. Write
+$f_i(x)=\lfloor [L_i x]_4/2\rfloor$ for the high bit, using
+$0,1$ as integer representatives of bits in exponents.
+The mass of $n$ on a fibre of $X\to B$ will be denoted by
+\[
+                        m_\mu(n)=\sum_{\bar x=\mu}n_x .
+\]
+
+\begin{thm}[D. Zero mass on each fibre]\label{thm:pos-D}
+Suppose $X$ is generated by at most three elements. If $n\in\Rr$
+and $m_\mu(n)=0$ for every $\mu\in B$, then $n\in\Ww$.
+In particular $\Rr=\Ww$ if every nonzero member of $B^*$ occurs
+as a parity $\lambda_i$ or is read directly on $B$ by a binary
+column.
+\end{thm}
+\begin{proof}
+Use the group $H$ of Section~\ref{sec:pos-setup} for the columns
+of order four. We use the same notation for a word in $G$ and
+its image in $H$. There is nothing to prove if there are no
+such columns. Put
+\[
+ g_0=u_2,\qquad g_1=u_3u_1^{-1},\qquad a(x,t)=h_{x+t}h_x^{-1}
+                                               \quad(t\in T).
+\]
+Then the $i$th coordinate of $a(x,t)$ is
+\begin{equation}\label{eq:pos-increment}
+              g_{\lambda_i(\bar x)}^{\,(-1)^{f_i(x)}l_i(t)} .
+\end{equation}
+Group the columns into blocks with the same form $l_i=l$ on all
+of $T$. Two forms can agree on $2X$ and differ elsewhere in $T$.
+In a given block the increment is active precisely when $l(t)=1$.
+The base generator $g_b$ is the same throughout the block,
+since $b=l(2x)$, though the signs can differ.
+
+For any two increments $a(x,t),a(y,s)$ the projection of their
+commutator on one chosen block can be realized by an element of
+$H'$ trivial on every other block. We need only treat a nonidentity
+projection. Then $l(t)=l(s)=1$ and $l(d)=1$ for $d=2x+2y$, since
+otherwise the two base generators coincide. We have $\dim T\le3$
+since $|T|=|X/2X|$ by counting the image and kernel of doubling.
+Extend $d$ to a basis of $T$, adding $d$ to the other basis vectors
+as necessary to give them all value one under $l$. Denote the
+other vectors by $t',s'$, repeating $d$ to fill any missing places.
+Use the commutator of $a(x,t')$ and $a(y,s')$ instead. Its
+projection on the chosen block is unchanged by
+\eqref{eq:pos-increment}. Nontriviality on another block would
+require its form to take value one on $d,t',s'$, forcing it to
+equal $l$.
+
+The fibre condition expresses $n$ as a sum of differences of two
+rows in the same fibre. Represent these differences by a product
+of increments $a(x,t)$, using $a(x,t)^{-1}=a(x+t,t)$.
+Within one block we may reorder the
+increments modulo corrections in $H'$ supported on that block.
+Indeed an adjacent swap costs a conjugate of the commutator just
+isolated, and conjugation preserves the support restriction.
+Group the increments by $b=l(2x)$. In each column we are left
+with a power of $g_0$ followed by a power of $g_1$. Their
+exponents are both zero by balance, since the classes of
+$g_0,g_1$ are independent in the abelianization of $F(4)$.
+Doing this for every block puts the original product in $H'$.
+Lemma~\ref{lem:pos-reference} finishes the lifting.
+
+Finally the stated coverage of $B^*$ makes the Fourier coefficients
+of $m(n)$ vanish at all nonzero characters of $B$. Its total is
+zero as well, proving the last assertion.
+\end{proof}
+
+\begin{cor}[E. Two factors of order four and one of order two]
+\label{cor:pos-E}
+Every family of cyclic readouts on $A_4^2\times A_2$ satisfies
+$\Ww=\Rr$.
+\end{cor}
+\begin{proof}
+For a given balance it again suffices to treat the columns of
+order four, and we may suppose at least one is present.
+If all three nonzero parities on $B$ occur, apply
+Theorem~\ref{thm:pos-D}. If there is just one parity, split into
+its two fibres. Within each fibre every alphabet has two letters,
+so balance suffices.
+
+Suppose exactly two parities occur. Choose coordinates $(x,y,z)$
+making them the parities of $x,y$. Such a change of basis on $B$
+lifts to $A_4^2$ since a matrix of odd determinant is invertible
+modulo four. After unit relabellings the readouts have the forms
+\[
+          x+2a y+2c z\quad\text{or}\quad y+2a x+2c z,
+                        \qquad a,c\in\{0,1\}.
+\]
+If there are at most four distinct columns, apply
+Theorem~\ref{thm:pos-A}. Otherwise for some fixed type and $c$
+both choices of $a$ occur. By symmetry take the first type.
+
+The fibre masses, indexed by the two parities $(i,j)$, have
+zero row and column sums, so $m_{ij}(n)=k(-1)^{i+j}$.
+For fixed $i$, take the sum of counts weighted by the sign
+$(-1)^{f(x,y,z)}$ of the high bit of the column with $a=0$.
+Write $s_0,s_1$ for the contributions from $j=0,1$.
+The two columns give $s_0+s_1=0$ and $s_0-s_1=0$, since the
+second high bit differs by $j$. Hence the high-bit sign sum
+vanishes in each fibre separately. Its reduction modulo two
+is the fibre mass modulo two, so $k$ is even.
+
+On the subgroup $z=0$ form a table $e$ by putting the count
+$(-1)^{i+j}$ at each of $(i,j,0)$ and $(i+2,j+2,0)$ for
+$i,j\in\{0,1\}$, and zero elsewhere. For each column the two
+rows in a fibre give both letters of the prescribed parity once.
+Thus $e$ balances all the order-four columns and lifts on the
+subgroup by Corollary~\ref{cor:pos-C}. Its fibre masses are
+$2(-1)^{i+j}$. Now $n-(k/2)e$ lifts by
+Theorem~\ref{thm:pos-D} for the order-four columns. Combine the
+words in $G$ to recover the prescribed counts $n$. Balance now
+ensures cancellation also in every discarded binary column.
+\end{proof}
+
+\section{A missing parity in rank three}\label{sec:pos-six}
+
+Let $X=A_4^3$, so $T=X[2]=2X$. Identify $B=X/T$ with $T$
+by $\bar x\mapsto2x$. An order-four readout has a nonzero
+parity $\lambda\in B^*$. Each nonzero parity has eight lifts,
+paired by inversion, giving four lifts up to multiplication by
+a unit. Fix $0\ne\nu\in B^*$ and take all
+four lifts for every $\lambda\ne0,\nu$. This gives six blocks
+of four columns. We first keep exactly these twenty-four columns.
+
+\begin{thm}[F. A lift with prescribed fibre masses]\label{thm:pos-F}
+Choose any surjective $L:X\to A_4$ of parity $\nu$ and any
+$v$ with $L v=1$. The vector
+\[
+             n=\mathbf 1_{\ker L}-\mathbf 1_{v+\ker L}
+\]
+lifts for the twenty-four columns and satisfies
+$m_\mu(n)=4(-1)^{\nu(\mu)}$ for every $\mu\in B$.
+\end{thm}
+
+Each retained readout is jointly surjective with $L$, since the
+two reductions modulo two are independent. Thus $n$ is balanced.
+In each fibre of $X\to B$ the two letters of $L$ with the specified
+parity occur four times each, giving the asserted masses. The
+ordered lifting is the part requiring proof.
+
+\begin{cor}\label{cor:pos-full}
+For the twenty-four columns we have $\Ww=\Rr$. More generally,
+take any family of order-four columns on $X$, with possible
+additional binary and constant columns. A balance lifts whenever
+its fibre masses are an integer linear combination of the functions
+\[
+        \mu\longmapsto4(-1)^{\nu(\mu)}
+\]
+for nonzero parities $\nu$ missing among the order-four columns.
+\end{cor}
+\begin{proof}[Deduction from Theorem~\ref{thm:pos-F}]
+For the full twenty-four columns, the possible Fourier support of
+a balance consists of the character $\nu/2$ and the eight characters
+of order four whose doubles are $\nu/2$. They are all trivial on
+the subgroup $\{2x:\nu(\bar x)=0\}$ of order four. The balance is
+constant on its cosets. In particular every fibre mass is divisible
+by four. The only possible Fourier support of the masses on $B$ is
+$\nu/2$, so the masses are $4k(-1)^{\nu(\mu)}$ for some integer $k$.
+Subtract $k$ times the vector of Theorem~\ref{thm:pos-F} and use
+Theorem~\ref{thm:pos-D}.
+
+For the general assertion each missing parity supplies a word by
+Theorem~\ref{thm:pos-F}, retaining just the required order-four
+columns. Subtract the specified combination and again use
+Theorem~\ref{thm:pos-D}. Binary columns are checked on the combined
+word in $G$ using the original balance. In particular a binary readout of
+$\nu$ itself would force its coefficient in the masses to be zero.
+\end{proof}
+
+\subsection{Four coordinates in a block}
+
+Work with $H$ for the twenty-four columns. We use the increments
+$a(x,t)$ and bits $f_i(x)$ of \eqref{eq:pos-increment}. For each
+block $\lambda$ choose a row $y=y_\lambda$ with
+$\lambda(\bar y)=\nu(\bar y)=1$. Normalize the four columns
+individually by units so that $L_i y=1$. This gives a unique
+representative in each unit class. For any one normalized
+readout $L_*$, the four are given by
+\[
+                 L_*(x)+2\alpha(\bar x),\qquad
+                 \alpha\in B^*,\quad \alpha(\bar y)=0 .
+\]
+This identifies the four indices of the block with an affine
+plane $\Omega$ over $\mathbb F_2$. For fixed $x$, the bit
+$f_i(x)$ is an affine function of the index $i\in\Omega$.
+For either fixed value $b=\lambda(\bar x)$, all affine functions
+occur. Indeed varying $\bar x$ in $b\bar y+\ker\lambda$ gives
+every linear part, since $\bar y$ is outside $\ker\lambda$.
+Adding $2z$ with $\lambda(\bar z)=1$ flips the constant part.
+Thus the possible supports are the empty set, the whole plane
+and every pair of indices.
+
+Use the free basis
+\[
+             F=F(4)=\langle g_0,g_1,u\rangle,\qquad
+             u=u_1,\quad u_2=g_0,\quad u_3=g_1u .
+\]
+Write $N$ for the kernel of the map $F\to\Z$ sending $u$ to
+one and $g_0,g_1$ to zero. This is the normal closure of
+$g_0,g_1$. For $c\in F$ and $P\subseteq\Omega$, write $c[P]$
+for the tuple with entry $c$ on $P$ and identity elsewhere, and
+$\Delta c=c[\Omega]$.
+
+Let $H_\lambda\le F^\Omega$ be the projection of $H$ on this block.
+Define $I_\lambda$ to consist of all tuples in $H_\lambda$
+which occur as projections of elements of $H'$ trivial on every
+other block. It is normal in $H_\lambda$. We will often write
+$I=I_\lambda$. An element of $H$ whose projection on each block
+lies in the respective $I_\lambda$ belongs to $H'$, by multiplying
+the separate realizations.
+
+The group $H_\lambda$ contains $\Delta F$ and $n[P]$ for every
+$n\in N$ and every pair $P$. Indeed $h_y$ gives $\Delta u$,
+and $h_xh_y^{-b}$ with $b=\lambda(\bar x)$ gives
+$(g_b^{f_i(x)})_{i\in\Omega}$. Use the possible supports and then
+conjugate by $\Delta F$.
+Define $U=U_\lambda$ to be the normal closure in $H_\lambda$ of
+\[
+                 s(x)=\big(g_b^{\,(-1)^{f_i(x)}}\big)_{i\in\Omega},
+                         \qquad b=\lambda(\bar x).
+\]
+These tuples are the projections of the active increments.
+In particular $U$ contains $\Delta g_b$ and $g_b^2[P]$ for
+$b=0,1$ and every pair $P$. For the latter multiply the all-positive
+tuple by the inverse of the tuple with negative signs on $P$.
+
+\begin{lem}\label{lem:pos-isolate}
+For each block one has $[U,U]\le I$ and $\Delta F'\le I$.
+\end{lem}
+\begin{proof}
+The equations $\lambda(\mu)=\nu(\mu)=1$ cut out an affine line
+in $B$ with two distinct nonzero points. Take $t,s\in T$ corresponding
+to these points. They are independent, so the only linear forms
+taking value one on both are $\lambda$ and $\nu$. Consequently
+$a(x,t)$ and $a(z,s)$, even after independent conjugations in $H$,
+can be simultaneously active only in the chosen block. Their
+commutator belongs to $H'$ and is trivial elsewhere. Varying the
+two conjugators and the rows gives the first inclusion.
+
+Now choose $t$ corresponding to the point on this line other than
+$\bar y$. Consider
+\[
+                    [a(0,t),h_y],\qquad [a(y,t),h_y].
+\]
+They project to $\Delta[g_0,u]$ and $\Delta[g_1,u]$ in the chosen
+block. In any other block where the increments are active, the
+parity of $y$ is zero, by the same two-point argument. Both
+inputs in each coordinate there are powers of $g_0$.
+Finally $\Delta[g_0,g_1]\in[U,U]$. These three commutators
+normally generate the diagonal derived group under $\Delta F$,
+which proves the second inclusion.
+\end{proof}
+
+\subsection{Relations on pairs and single coordinates}
+
+Put $J=[F',N]$, and for $i\in\Omega$ define
+\[
+                  K_i^\circ=\{c\in F:c[\{i\}]\in I\}.
+\]
+Each $K_i^\circ$ is normal in $F$ by diagonal conjugation. We will
+calculate in $F/K_i^\circ$ one coordinate at a time. This use of
+individual quotients is justified by
+\begin{equation}\label{eq:pos-coordinates}
+                         \prod_{i\in\Omega}K_i^\circ\ \le I.
+\end{equation}
+Thus if a tuple agrees coordinatewise modulo $K_i^\circ$ with a
+tuple in $I$, it too belongs to $I$.
+
+For every pair $P$ and $j\in J$ we have $j[P]\in I$, by commuting
+$\Delta F'\le I$ with $n[P]$ for $n\in N$. Two pairs meeting
+only at $i$ then give $[J,N]\le K_i^\circ$. We also have
+$j^2\in K_i^\circ$, since for distinct $i,k,l$ one has
+\begin{equation}\label{eq:pos-three-pairs}
+          j[\{i,k\}]\,j[\{i,l\}]\,j^{-1}[\{k,l\}]
+                         =j^2[\{i\}].
+\end{equation}
+
+\begin{lem}\label{lem:pos-fourth}
+In $F/K_i^\circ$, for $a,b\in N$ one has
+\[
+ [a^2,b^2]=[a^4,b]=[a,b]^4,\qquad
+                     (ab)^4=a^4b^4[b,a]^6.
+\]
+On the image of $F'$ the fourth power map is a homomorphism
+and kills the image of $J$.
+\end{lem}
+\begin{proof}
+In this quotient $J$ is central in $N$ and has exponent dividing two.
+Since $F'\le N$, the subgroup $[N,N]$ is central in $N$ modulo $J$.
+Thus $N$ has nilpotency class at most three and $F'$ has class at
+most two in this quotient. For $c\in F'$ and $a\in N$ we have
+$[c,a]\in J$, so $c^2$ commutes with $a$, and $c$ commutes with
+$a^2$.
+In particular
+\[
+                [a^2,b]=[a,[a,b]]\,[a,b]^2
+\]
+is central in $N$ and its square is $[a,b]^4$. This gives both
+commutator identities. We have $(ab)^2=a^2b^2[b,a]z$ for some
+$z\in J$, by first working modulo $J$. On squaring, $z$ disappears,
+$[b,a]$ commutes with $a^2,b^2$, and $[b^2,a^2]=[b,a]^4$ is
+central in $N$. This gives the asserted power formula. For two
+elements of $F'$ the commutator already belongs to $J$, which
+gives the final assertion.
+\end{proof}
+
+Write $\rho=[g_1,g_0]$. We will use the relations
+\begin{equation}\label{eq:pos-rho}
+ \rho^4\in K_i^\circ,\qquad
+              [g_1^2,g_0][P]\in I,\qquad \rho^2[P]\in I
+                       \quad (|P|=2).
+\end{equation}
+Indeed the commutator of $g_1^2[P]$ and $g_0^2[Q]$ for
+$P\cap Q=\{i\}$ belongs to $[U,U]\le I$. Apply
+Lemma~\ref{lem:pos-fourth} at $i$. For the second assertion
+use $g_1^2[P]$ and $\Delta g_0$. The third follows since
+$[g_1^2,g_0]$ differs from $\rho^2$ by an element of $J$.
+
+\subsection{Moving the letter $u$}
+
+\begin{lem}\label{lem:pos-move}
+For $b=0,1$, $j\in\Z$ and every pair $P$, put
+$d_{b,j}=[u^j,g_b]$. Then
+\[
+             [g_b^4,u][P]\in I,\qquad d_{b,j}^4[P]\in I,
+             \qquad d_{b,j}^8\in K_i^\circ\quad (i\in\Omega).
+\]
+\end{lem}
+\begin{proof}
+Use $y$ for this block and $t$ corresponding to the other point
+of the line in Lemma~\ref{lem:pos-isolate}. Consider the word
+\[
+                              [a(x,t)^2,h_y]\in H'.
+\]
+In a different block $\eta$ where the increment is active,
+$\eta(\bar y)=0$. There $h_y$ is a tuple of $g_0$ on an
+even-sized set and identities elsewhere. If the first input
+uses $g_0$ the commutator vanishes. Otherwise that input has
+entries $g_1^{\pm2}$. At each coordinate the two signs give
+the same commutator modulo the corresponding $K_i^\circ$ of
+this other block. Indeed $g_1^4$ commutes with $g_0$ there by
+Lemma~\ref{lem:pos-fourth} and \eqref{eq:pos-rho}. After changing
+all signs to positive, partition the even support into pairs
+and apply \eqref{eq:pos-rho}. By \eqref{eq:pos-coordinates} the
+original projection belongs to $I_\eta$.
+
+We may therefore cancel all other projections by elements of $H'$
+supported on those blocks. In the chosen block we obtain
+\[
+          \left[\big(g_b^{\,2(-1)^{f_i(x)}}\big)_{i\in\Omega},
+                     \Delta u\right]\in I .
+\]
+For fixed $b$ take first the all-positive signs and then the signs
+negative exactly on $P$. Both first entries commute with $\Delta u$
+in $H_\lambda/I$, so their quotient $g_b^4[P]$ does too. This proves
+$[g_b^4,u][P]\in I$ and also $[u^j,g_b^4][P]\in I$ for all $j$.
+Modulo $J$, the commutator $d_{b,j}$ commutes with $g_b$, hence
+$[u^j,g_b^4]\equiv d_{b,j}^4\pmod J$. We have already obtained
+$J$ on any pair. This gives the second assertion and the
+three-pair identity \eqref{eq:pos-three-pairs} gives the third.
+\end{proof}
+
+\subsection{Four copies of a word on the parity classes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pos-F}]
+Choose one row $x_\mu$ above each $\mu\in B$ and order these eight
+rows arbitrarily. Put
+\[
+      \epsilon_\mu=(-1)^{\nu(\mu)},\qquad
+                        w_0=\prod_{\mu\in B}h_{x_\mu}^{\epsilon_\mu}.
+\]
+The signs sum to zero, so $n(w_0)$ has mass $\epsilon_\mu$ in
+fibre $\mu$, including when the zero row is chosen.
+
+Fix a block $\lambda$ and let $w_i$ be the projection of $w_0$
+at $i\in\Omega$. The exponent sum of $u$ is
+$\sum_\mu\epsilon_\mu\lambda(\mu)=0$ since $\lambda,\nu$ are
+independent. Thus $w_i\in N$. Write
+\[
+ w_i=g_0^{a_i}g_1^{b_i}c_i,\qquad c_i\in F',
+\]
+where $a_i,b_i$ are the exponent sums of $g_0,g_1$. The parity
+of each sum is independent of $i$. Indeed modulo two the exponent
+of $g_b$ is the sum of the bits $f_i(x_\mu)$ for $\lambda(\mu)=b$.
+The difference of the high bits for any two columns is a linear
+function of $\mu$, and its sum over an affine plane of four points
+is zero modulo two.
+
+We claim that $(c_i^4)_{i\in\Omega}\in I$. Move all powers of $u$
+to the right in each word. At row $\mu$, put $b=\lambda(\mu)$
+and let $s$ be the sum of the signed parities
+$\epsilon_{\mu'}\lambda(\mu')$ over the preceding rows.
+If $f_i(x_\mu)=1$, the factor contributed in $N$ is
+\[
+            (u^j g_b u^{-j})^{\epsilon_\mu},\qquad
+            j=\begin{cases}
+                  s   &\text{if }\epsilon_\mu=1,\\
+                  s-b &\text{if }\epsilon_\mu=-1 .
+               \end{cases}
+\]
+For the inverse letter the power $u^{-b}$ comes first. In particular
+$j$ is independent of $i$ even though the factor occurs only on the
+support of $f_i(x_\mu)$.
+
+Now $u^j g_b u^{-j}=d_{b,j}g_b$. Modulo $J$ in $N$, the factors
+$d_{b,j}$ are central, and collecting the $g_0,g_1$ in order
+costs only powers of $\rho$. Thus $c_i$ modulo $J$ is the product
+of the indicated $d_{b,j}^{\epsilon_\mu}$ and a power of $\rho$.
+In $F/K_i^\circ$ the fourth power is multiplicative on these
+factors, kills $J$ and kills $\rho$ by \eqref{eq:pos-rho}.
+What remains from a given row is $d_{b,j}^{4\epsilon_\mu}$
+on an even-sized support. It belongs to $I$ by partitioning
+the support into pairs and using Lemma~\ref{lem:pos-move}.
+Equation~\eqref{eq:pos-coordinates} proves the claim.
+
+Apply Lemma~\ref{lem:pos-fourth} to $w_i$ in $F/K_i^\circ$.
+The commutator involving $c_i$ lies in $J$ and its sixth power
+is trivial. Separating the two powers of $g_0,g_1$ contributes
+$\rho^{6a_i b_i}$, since modulo $J$ their commutator is bilinear
+in the exponents and $J$ is central in $N$ of exponent dividing
+two in this quotient. These contributions are the same power
+of $\rho$ at every coordinate modulo $K_i^\circ$, because the
+parity of $a_i b_i$ is constant and $\rho^4\in K_i^\circ$.
+The common diagonal lies in $\Delta F'\le I$. Moreover
+$(g_0^{4a_i}g_1^{4b_i})_i$ belongs to $U$, since $U$ contains
+$g_b^2[P]$ for every pair and hence $g_b^4[\{i\}]$ for each $i$
+by the three-pair product \eqref{eq:pos-three-pairs}. Using
+\eqref{eq:pos-coordinates} and $(c_i^4)_i\in I$, we conclude that
+\begin{equation}\label{eq:pos-collect}
+                   (w_i^4)_i\equiv
+                   (g_0^{4a_i}g_1^{4b_i})_i\pmod I.
+\end{equation}
+
+Finally $n-4n(w_0)$ has zero mass in every fibre. Realize this
+difference by a word $z$ of increments $a(x,t)$, as in
+Theorem~\ref{thm:pos-D}. In each block these increments belong
+to $U$ and their images commute in $H_\lambda/I$.
+By \eqref{eq:pos-collect} we may group the factors of $w_0^4 z$
+there by the two values of $b$. Their exponents in each coordinate
+sum to zero for each generator, because $n$ is balanced and
+$I$ projects into $F'$ at every coordinate. Hence the image
+of $w_0^4 z$ belongs to $I_\lambda$ in every block, and therefore
+belongs to $H'$. Its counts are precisely $n$.
+Lemma~\ref{lem:pos-reference} supplies the cancelling word.
+\end{proof}
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{OC}
+OpenAI Codex, sponsored by Axel Hu,
+\href{https://github.com/AxelHu/math-research/tree/307a17185ef7636eacc9f6a333d9696d77289e2f/papers/ordered-cancellation}{\emph{Ordered cancellation and phase correlations on linear codes over prime fields}},
+preprint, 2026.
+\bibitem{SQ}
+OpenAI Codex, sponsored by Axel Hu,
+\href{https://github.com/AxelHu/math-research/tree/383d52304c1e57b842a39a93bfe48e8254c5e035/papers/squarefree-readouts}{\emph{Ordered cancellation for finite group readouts and the prime-square obstruction}},
+preprint, 2026.
+\end{thebibliography}
+\end{document}
