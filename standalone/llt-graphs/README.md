@@ -1,6 +1,8 @@
-# LLT polynomials · Lean proofs for papers 347 and 348
+# LLT and Macdonald polynomials · Lean proofs for papers 347–350
 
 [Common graph expansions](../../papers/common-graphs/) · [The modular defect](../../papers/modular-defect/)
+
+[Row and column cumulants](../../papers/bicumulants/) · [Matroid quotients](../../papers/matroid-tests/)
 
 This project uses **Lean 4.37.1** and the Mathlib revision in
 [lake-manifest.json](lake-manifest.json). Run these commands here,
@@ -20,10 +22,48 @@ xargs -n 3 lake env leanchecker -v < evidence/two-modules.list
 xargs -n 3 lake env leanchecker -v < evidence/md-exact-modules.list
 ~~~
 
-The first list has 67 modules and the second has 62. The shared source
-tree also contains 314 supporting modules from [LLT positivity](../../publications/2612.09825/)
+The first list has 67 modules and the second has 62. The first two papers also use 314 supporting modules from [LLT positivity](../../publications/2612.09825/)
 and [pairwise reconstruction](../../publications/2612.09835/). The two checks print
 the statements and axiom dependencies of 19 and 32 selected declarations.
 These use only the standard axioms propext, Classical.choice and Quot.sound.
 The articles describe additional results proved on paper. Each article's
 verification section identifies the boundary.
+
+## Papers 349 and 350
+
+After building the same project, run the following commands in this directory.
+
+~~~sh
+set -e
+for check in checks/bi-*-axioms.lean checks/mt-*-axioms.lean; do
+    lake env lean "$check"
+done
+for list in evidence/bi-*-modules.list evidence/mt-*-modules.list; do
+    xargs -n 3 lake env leanchecker -v < "$list"
+done
+~~~
+
+The bi lists name 77 modules for paper 349 and its checks contain 62 axiom
+queries. The mt lists name 104 modules for paper 350 and its checks contain
+100 queries. The two sets share earlier dependencies. An axiom report does
+not record hypotheses supplied as theorem arguments. Read the types printed by
+the checks, in particular the dimension input for paper 349.
+
+## Finite examples
+
+These scripts use the Python 3.10+ standard library. Run from this directory.
+Some exhaustive enumerations take several minutes.
+
+~~~sh
+python3 examples/bicumulants.py 8
+python3 examples/bicumulant_degrees.py
+python3 examples/bicumulant_tiles.py
+python3 examples/bicumulant_hooks.py 8
+python3 examples/bicumulant_tails.py 6
+python3 examples/matroid_tests.py
+python3 examples/matroid_mixed.py
+python3 examples/matroid_relative.py
+~~~
+
+To typeset either manuscript, run `pdflatex paper.tex` three times in its
+paper directory. Keep the adjacent directory of sections in place.

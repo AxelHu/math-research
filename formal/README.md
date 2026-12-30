@@ -199,3 +199,5 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [346](../papers/one-state-pair/) | [`OneStatePair`](OneStatePair.lean) | [16 modules](OneStatePair/) | [CutOverlaps](CutOverlaps.lean), [TernaryProjections](TernaryProjections.lean), [Unbounded](../monographs/exact-overlaps/quotients/states/Unbounded.lean) | — |
 | [347](../papers/common-graphs/) | [CommonGraphsTwoRows](../standalone/llt-graphs/formal/CommutingLifts/CommonGraphsTwoRows.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [348](../papers/modular-defect/) | [ModularDefectMelting](../standalone/llt-graphs/formal/CommutingLifts/ModularDefectMelting.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [349](../papers/bicumulants/) | [BicumulantsStatement](../standalone/llt-graphs/formal/CommutingLifts/BicumulantsStatement.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [350](../papers/matroid-tests/) | [MatroidTestsOrder](../standalone/llt-graphs/formal/CommutingLifts/MatroidTestsOrder.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

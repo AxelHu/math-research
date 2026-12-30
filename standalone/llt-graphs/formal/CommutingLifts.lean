@@ -1,3 +1,8 @@
 module
 public import CommutingLifts.CommonGraphsTwoRows
 public import CommutingLifts.ModularDefectMelting
+public import CommutingLifts.BicumulantsStatement
+public import CommutingLifts.MatroidTestsOrder
+public import CommutingLifts.MatroidTestsCriterion
+public import CommutingLifts.MatroidTestsTails
+public import CommutingLifts.MatroidTestsForestPower

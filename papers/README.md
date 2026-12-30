@@ -226,3 +226,5 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 219 | [Contacts and domination on cones](cone-contacts/) | [PDF](cone-contacts/paper.pdf) · [TeX](cone-contacts/paper.tex) · [Lean](../formal/ContactProfiles.lean) |
 | 347 | [Common graph expansions of LLT polynomials](common-graphs/) | [PDF](common-graphs/paper.pdf) · [TeX](common-graphs/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/CommonGraphsTwoRows.lean) |
 | 348 | [A Schur-positive defect in the LLT modular law](modular-defect/) | [PDF](modular-defect/paper.pdf) · [TeX](modular-defect/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/ModularDefectMelting.lean) |
+| 349 | [Schur positivity and support of Macdonald cumulants on rows and columns](bicumulants/) | [PDF](bicumulants/paper.pdf) · [TeX](bicumulants/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/BicumulantsStatement.lean) |
+| 350 | [Symmetric statistics of LLT inversions and matroid quotients](matroid-tests/) | [PDF](matroid-tests/paper.pdf) · [TeX](matroid-tests/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/MatroidTestsOrder.lean) |

@@ -17,7 +17,9 @@ four-corner projections and arithmetic products, tolerance complexes,
 and multilinear biases. They retain the original paper numbers.
 
 The numbered series now includes [common graph expansions](papers/common-graphs/)
-and [the modular law](papers/modular-defect/) for LLT polynomials.
+and [the modular law](papers/modular-defect/) for LLT polynomials,
+[Macdonald cumulants on both axes](papers/bicumulants/) and
+[LLT statistics from matroid quotients](papers/matroid-tests/).
 Their [shared Lean project](standalone/llt-graphs/) uses Lean 4.37.1.
 
 ## Published editions
