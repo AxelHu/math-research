@@ -189,3 +189,23 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Deletion bases, graph powers and collision determinants
+
+- [371 · Three-colour deletion and a basis at colliding roots](../../papers/three-lane/)
+- [372 · Powers of differences and Cox rings of intersection points](../../papers/graphic-cuts/)
+- [373 · Deletion words, collision determinants and balanced fusion](../../papers/word-boards/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in tl-all gc-all gc-grid gc-packs wb-quadratic; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

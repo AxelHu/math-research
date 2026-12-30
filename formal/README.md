@@ -221,3 +221,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [368](../papers/tied-blocks/) | [TiedBlocksLong](../standalone/llt-graphs/formal/CommutingLifts/TiedBlocksLong.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [369](../papers/power-bridge/) | [PowerBridgeIntersection](../standalone/llt-graphs/formal/CommutingLifts/PowerBridgeIntersection.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [370](../papers/double-mark/) | [DoubleMarkMixedBox](../standalone/llt-graphs/formal/CommutingLifts/DoubleMarkMixedBox.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [371](../papers/three-lane/) | [ThreeLaneLex](../standalone/llt-graphs/formal/CommutingLifts/ThreeLaneLex.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [372](../papers/graphic-cuts/) | [GraphicCutsCycles](../standalone/llt-graphs/formal/CommutingLifts/GraphicCutsCycles.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [373](../papers/word-boards/) | [WordBoardsCollision](../standalone/llt-graphs/formal/CommutingLifts/WordBoardsCollision.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

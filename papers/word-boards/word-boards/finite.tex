@@ -1,0 +1,146 @@
+\section{A finite character theorem}\label{s:finite}
+
+We give details of the exact computation in Theorem~\ref{t:range}.
+The program \texttt{word\_character.py} is self-contained and
+uses integer arithmetic. The certificate in
+Section~\ref{s:witness} treated a single word. Here the calculation
+includes every word in each shape.
+
+\subsection*{Restriction and opposition}
+
+Restricting from stable rank to the first $b\ge\ell(P)$ letters
+commutes with the cyclic family and its hull, by taking the weights
+supported on these letters. Indeed in the cyclic family, commute
+currents into triangular order. Upper currents kill the cyclic
+vector and diagonal currents act on it by scalars in $S$.
+A product of lower currents of a supported weight uses only
+the first $b$ indices, since letters can only move toward
+larger indices. The same proof works on evaluation in each
+filtration degree. The weight summands are direct summands, so
+taking the double dual commutes with this restriction as well.
+The multiplicity of a partition of length at most $b$ is
+preserved by the ordinary Schur character restriction. This
+also proves the assertions on small alphabets once stable
+equality is known.
+
+Suppose there is a missing $\lambda$, and restrict to
+$b=\ell(\lambda)$, which is at least $\ell(P)$ by dominance.
+In this rank take
+\begin{equation}\label{e:dual}
+                P^*_i=P_1-P_{b+1-i}.
+\end{equation}
+Duality followed by a determinant twist in each factor
+identifies this problem with that for $P^*$, up to permuting
+the parameters. More explicitly, take the Lie algebra
+automorphism $Z\mapsto -JZ^{\mathsf T}J^{-1}$ with $J$ the
+reversal matrix. It preserves the upper triangular subalgebra
+and twists the action on the same vector space, keeping the
+highest vector. Add the scalar action for the determinant
+power $P_1^{(c)}$ on factor $c$. On currents this adds only
+scalars homogeneous of the current degree, and the operation
+is reversible. Thus it preserves the cyclic lattices, their
+hulls and the comparison of levels. Reversal of the columns
+$j\mapsto P_1+1-j$ permutes the residues and complementation
+of their heights in $b$ gives exactly \eqref{e:dual}.
+The missing summand remains nonzero in rank $b$ and becomes
+one of highest weight $\lambda^*_i=P_1-\lambda_{b+1-i}$.
+If $|P^*|=bP_1-n<n$, stable equality for that smaller size
+would force equality in rank $b$ by restriction. Thus in an
+induction on $n$, a first failure requires
+\begin{equation}\label{e:opp}
+                           bP_1\ge2n .
+\end{equation}
+No assertion that an arbitrary reordering preserves an LLT
+polynomial is used.
+
+\subsection*{Collecting all words by suffix}
+
+For each ordinary shape $A$ encountered during deletion
+keep the multisets $s$ of $r$ remaining partitions, of sum
+$A$, reachable from at least one target. Include all children
+of any state retained. Permuting the colours merely permutes
+branches, so acceptance of an exponent suffix on a given row
+suffix depends only on $s$. The two suffixes together give a
+subset $T$ of states accepting them. Keep the polynomial
+recording such suffix pairs by total exponent at each $T$.
+Discard $T=\varnothing$. At the empty shape initialize
+the unique nonempty subset with $1$.
+
+To go from $A-\epsilon_i$ to $A$, and from a subset $T$
+there, compute for every $s$ at $A$ the number $n_s$ of
+its row-$i$ deletions landing in $T$. Count colours with
+multiplicity even when the resulting multisets coincide.
+For each $0\le k<r$ add the polynomial at $T$, multiplied
+by $q^k$, to the entry
+\[
+                         \{s:n_s>k\}.
+\]
+Sum over removable rows. This is precisely
+\eqref{e:branches} after grouping equal subsets. Thus at $P$
+the sum of the entries containing its initial multiset is
+$L_P$. In the program subsets use bits, and the counts $n_s$
+use disjoint fields of $\lfloor\log_2 r\rfloor+1$ bits.
+Every field is at most $r$, so addition has no carries
+between fields.
+
+\subsection*{An independent LLT computation}
+
+Compute $G_{P,\ml}$ by removing the box with the largest letter.
+For each removable box of content $z$ in the tuple, multiply
+the remaining raw enumerator by $q$ to the number of remaining
+boxes with contents strictly between $z$ and $z+r$. These are
+exactly the inversions involving the removed box. Sum over
+choices and normalize once at the end by the row-number
+filling. To avoid computing the full enumerator when unnecessary,
+one can first use
+\[
+ G'_{P,\ml}(1)=
+ \sum_{c<d}
+       \frac{n!}{(n_c+n_d)!\prod_{j\ne c,d} H(P^{(j)})}
+       G'_{cd,\ml}(1),
+\]
+where $n_j=|P^{(j)}|$, $H(\nu)$ here denotes the product of
+the hook lengths of $\nu$, and $G_{cd}$ is the corresponding
+pair polynomial. The factor counts spectator fillings with
+their actual labels. If this derivative equals $L_P'(1)$,
+nonnegativity in \eqref{e:bound} proves $D_P=0$.
+In all cases the size check is
+$L_P(1)=n!/\prod_j H(P^{(j)})$.
+
+\begin{proof}[Proof of Theorem~\ref{t:range}]
+The empty shape is immediate. The calculation takes all
+$3505$ nonempty partitions through size $21$. The number
+with $D_P\ne0$ is
+\[
+\begin{array}{c|rrrrr}
+ n&1\text{--}17&18&19&20&21\\ \hline
+ \#&0&2&6&15&35.
+\end{array}
+\]
+The first two exceptions are $(10,8)$ and $(11,7)$.
+At $(10,8)$ both enumerators count $5145940800$ tuples
+and their cumulative difference is as stated in the introduction.
+
+For each of the $58$ nonzero cases enumerate the partitions
+$\lambda$ satisfying the shape tests of Theorem~\ref{t:ranktest}
+and \eqref{e:opp}. There are $18642$ candidate tests in all.
+Let $e_\lambda$ be the right endpoint in \eqref{e:test}.
+For every candidate the calculation gives
+\[
+          \max\big(\{[q^j]D_P:0\le j<e_\lambda\}
+                         \cup\{0\}\big)
+                        <\frac{n!}{H(\lambda)} .
+\]
+For example the largest left hand side tested is $5217764$,
+attained for $P=(11,7,3)$, $\lambda=(11,4,3,3)$ with
+endpoint $12$ and right hand side $29845200$.
+Thus a first failure would contradict \eqref{e:test}.
+The criterion and restriction prove all the assertions.
+\end{proof}
+
+Through size $17$ the computation and Theorem~\ref{t:minors}
+also give the integral evaluation-image basis for \emph{every}
+full word at three colours. Indeed every $\delta_w$ is zero
+and the lexicographic determinant has leading scalar $\pm1$.
+This last conclusion only uses the full words without additional
+tests.

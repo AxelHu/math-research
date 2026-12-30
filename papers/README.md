@@ -101,6 +101,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 368 | [Balanced fusion through two crossings with arbitrary gaps](tied-blocks/) | [PDF](tied-blocks/paper.pdf) · [TeX](tied-blocks/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/TiedBlocksLong.lean) |
 | 369 | [Triangular matrix powers and balanced fusion through width 2r+1](power-bridge/) | [PDF](power-bridge/paper.pdf) · [TeX](power-bridge/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/PowerBridgeIntersection.lean) |
 | 370 | [Two marked eigenlines and balanced fusion through width 2r+2](double-mark/) | [PDF](double-mark/paper.pdf) · [TeX](double-mark/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/DoubleMarkMixedBox.lean) |
+| 371 | [Three-colour deletion and a basis at colliding roots](three-lane/) | [PDF](three-lane/paper.pdf) · [TeX](three-lane/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/ThreeLaneLex.lean) |
+| 372 | [Powers of differences and Cox rings of intersection points](graphic-cuts/) | [PDF](graphic-cuts/paper.pdf) · [TeX](graphic-cuts/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/GraphicCutsCycles.lean) |
+| 373 | [Deletion words, collision determinants and balanced fusion](word-boards/) | [PDF](word-boards/paper.pdf) · [TeX](word-boards/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/WordBoardsCollision.lean) |
 
 
 ## Geometry and fractals

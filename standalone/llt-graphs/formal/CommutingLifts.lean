@@ -36,3 +36,7 @@ public import CommutingLifts.WheelBoundTransport
 public import CommutingLifts.DoubleMarkMixedBox
 public import CommutingLifts.PowerBridgeAlternants
 public import CommutingLifts.PowerBridgeIntersection
+public import CommutingLifts.GraphicCutsCycles
+public import CommutingLifts.GraphicCutsProjection
+public import CommutingLifts.ThreeLaneLex
+public import CommutingLifts.WordBoardsCollision
