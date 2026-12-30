@@ -1,0 +1,1495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=25mm,vmargin=23mm]{geometry}
+\usepackage{booktabs,xcolor}
+\definecolor{ink}{HTML}{153D63}
+\definecolor{link}{HTML}{105E65}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Ordered cancellation and phase correlations on linear codes over prime fields},pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\ad}{\op{ad}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rrep}[1]{\langle #1\rangle_p}
+\title{\vspace{-10mm}\textcolor{ink}{Ordered cancellation and phase correlations\\on linear codes over prime fields}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-10mm}
+\begin{abstract}
+Take two multisets of words in a linear code over a prime field,
+with the same symbol counts in every column. We prove that after
+adding a common multiset one can interleave the two lists, with
+alternating signs, so that every column freely reduces to the empty
+word. A new pair can be necessary with just six initial rows. The proof computes
+an abelianization inside a direct product of free groups, using
+polynomial maps into nilpotent quotients to correct one lower central
+layer at a time. For arbitrary circle-valued phases on independent
+codewords, let $b_i$ be the individual optimal correlations against
+products of bounded functions of the separate symbols. Even with
+each function allowed its whole column, the joint correlation is at
+most $(\prod_i b_i)^\theta$, for a positive $\theta$ depending only
+on the code and a lower bound for input probabilities. We also
+characterize perfect commuting-operator strategies for finite abelian
+sum games on these supports. A perfect strategy can always use a GHZ
+state, and can be classical if the output group order is prime to
+the field characteristic.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+
+\section{From counts to words}\label{sec:intro}
+
+Two rows bearing the same letter and opposite signs cancel in a
+column if they are adjacent. After such a cancellation one may use
+the new adjacencies. Can one put the rows in a single order that
+allows every column to cancel, with each column choosing its own
+pairs? A necessary condition is equality of the positive and negative
+letter counts in each column. We show how to make it sufficient on
+a linear code by adding pairs of identical rows with opposite signs.
+
+\subsection{The lifting theorem}
+
+Let $p$ be a prime, $V$ a finite-dimensional vector space over $\F$,
+and $L_1,\ldots,L_m$ nonzero members of $V^*$ spanning the dual,
+where $m\ge1$. The map
+\[
+ x\longmapsto (L_1x,\ldots,L_mx)
+\]
+identifies $V$ with a labelled linear code. Its \emph{relation lattice}
+is
+\begin{equation}\label{eq:lattice}
+ \mathcal R=\left\{n\in\Z^V:
+     \sum_{x:L_jx=s} n_x=0
+     \quad\text{for all }j,\ s\in\F\right\}.
+\end{equation}
+Thus $\sum_x n_x=0$. The letters $[s]$ for $s\in\F$, including $[0]$, are free generators.
+
+\begin{thm}[Ordered lifting]\label{thm:lift}
+For every $n\in\mathcal R$ there are rows $x_1,\ldots,x_N\in V$
+of even total length $N$ such that, with $\epsilon_i=(-1)^{i-1}$,
+\begin{equation}\label{eq:lift}
+ \sum_{i:x_i=x}\epsilon_i=n_x\quad(x\in V),
+ \qquad
+ \prod_{i=1}^N[L_jx_i]^{\epsilon_i}=1\quad(1\le j\le m).
+\end{equation}
+The products are in the indicated order. Conversely, every such
+word gives an element of $\mathcal R$.
+\end{thm}
+
+The extra rows in this statement are unrestricted codewords.
+The lifting preserves the integer vector itself, including its
+coordinate at zero. For two prescribed multisets one first cancels
+their common part to obtain $n$. Any common rows missing from
+\eqref{eq:lift} can then be restored as adjacent positive-negative
+pairs.
+
+\begin{ex}[Six rows can require eight]\label{ex:six}
+In $V=\mathbb F_3^3$ take the six readouts
+$L_{a,b}x=x_0+a x_1+b x_2$ for $a\ne b$ in $\mathbb F_3$.
+Use the following lists, with triples written without commas.
+\[
+ \begin{array}{c|ccc}
+  + & 000&100&200\\
+  - & 010&001&022
+ \end{array}
+\]
+Each column reads $0,1,2$ on the positive list and $a,b,-a-b$
+on the negative one. The latter triples give all six permutations.
+Each column therefore forces a different perfect matching of the
+same six rows. Cancellation in a line requires a noncrossing
+matching, since deleting an adjacent pair cannot cross any later
+pair. There are just five noncrossing perfect matchings on six
+positions, as is seen by pairing the first position with the second,
+fourth or sixth. No ordering works, even without requiring alternating
+signs.
+
+Add one copy of $012$ to each list. The following table displays an
+alternating lift. The column words in the last row are listed in the
+order of the pairs $(a,b)$ in the middle row.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\multicolumn{6}{c}{$+000,\ -010,\ +100,\ -012,\ +200,\ -022,\ +012,\ -001$}\\
+\midrule
+$(0,1)$&$(0,2)$&$(1,0)$&$(1,2)$&$(2,0)$&$(2,1)$\\
+\texttt{00122221}&\texttt{00112112}&\texttt{01112210}&\texttt{01122022}&\texttt{02122120}&\texttt{02112011}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each string reduces to the empty word by successively deleting
+adjacent equal letters, since the remaining signs still alternate.
+The length is minimal. Moreover, a balanced table of length two or
+four always has an alternating lift without additions. With four
+positions both possible positive-negative matchings are noncrossing.
+Thus six is the least initial length at which the issue arises.
+\end{ex}
+
+\subsection{Two consequences}
+
+Write $\T=\{z\in\C:|z|=1\}$. Call a phase $q:V\to\T$ \emph{local}
+if $q(x)=\prod_j h_j(L_jx)$ for some $h_j:\F\to\T$.
+For $n$ independent inputs $X_i$ with respective laws $\mu_i$ and
+phases $q_i:V\to\T$, put
+\begin{equation}\label{eq:beta}
+ B=\sup_{|f_j|\le1}\left|
+  \E\prod_{i=1}^n q_i(X_i)
+       \prod_{j=1}^m f_j(L_jX_1,\ldots,L_jX_n)\right|.
+\end{equation}
+The functions $f_j:\F^n\to\C$ need not factor across inputs.
+Let $b_i$ be the one-input supremum for $(q_i,\mu_i)$.
+
+\begin{thm}[Uniform power bound]\label{thm:power}
+If $\mu_i(x)\ge\tau>0$ for all $i,x$, there is a constant
+$0<\theta\le1$ depending only on the readouts and $\tau$ such that
+\[
+ \prod_i b_i\ \le\ B\ \le\ \left(\prod_i b_i\right)^\theta .
+\]
+For repetition of a single phase and a fixed full-support distribution,
+the correlations are identically one for a local phase and decay
+exponentially for every other phase.
+\end{thm}
+
+For the second application give player $j$ the question $L_jx$
+and require the sum of the answers in a finite abelian group $A$
+to equal a prescribed $g(x)\in A$. Every $x$ has positive probability.
+An input tuple need only lie on the code. A commuting-operator
+strategy uses measurements on a common Hilbert space, with different
+players' measurements commuting.
+
+\begin{thm}[Perfect sum games]\label{thm:game}
+The supremum winning probability in the commuting-operator model
+is one if and only if
+\begin{equation}\label{eq:annihilate}
+ \sum_{x\in V} n_x g(x)=0\quad\text{in }A
+ \qquad\text{for every } n\in\mathcal R .
+\end{equation}
+Whenever this holds, there is a perfect strategy on a GHZ state of
+local dimension $|A|$. If $p\nmid |A|$, there is also a perfect
+deterministic classical strategy. If $p\mid |A|$, already three
+players can exhibit perfect quantum play without perfect classical play.
+\end{thm}
+
+\subsection{Related work and proof outline}
+
+The question about counts arose for us from phase detection on
+doubled codes. Balanced tables in \cite{PD} compare two lists via
+separate column permutations. Here every column must cancel in a
+common order. The earlier qualitative correlation theorem
+\cite[\S\S3--4]{SR} concerns quadratic phases and uniform inputs.
+Its explicit estimate for certain codes in general linear position
+\cite[\S5]{SR} has a much better rate than the argument below gives.
+
+In the language of binary XOR games, the distinction between integer
+obstructions and ordered refutations is central to the work of
+Bene Watts, Harrow, Kanwar and Natarajan \cite{WHKN}. They study
+parity-permuted refutations, the corresponding GHZ strategies, and
+the case of symmetric games. Bene Watts and Helton \cite{WH}
+prove completeness of the GHZ strategy for three players with
+arbitrary question alphabets. For four players and at most three
+questions per player, Tang, Zhu, Bai, Wang and Chen
+\cite[Theorem 3.1 and Proposition 3.4]{Tang} lift every primitive
+support-minimal integer relation with no extra occurrences and show
+that these relations generate the lattice. Their words in involutions
+also give free cancellation with alternating signs, since every
+noncrossing perfect matching pairs opposite parities. They allow
+arbitrary supports in that range. They also show that for four
+players with four questions each, the equivalence between perfect
+commuting play and a perfect equatorial GHZ strategy can fail
+\cite[Theorem 1.1]{Tang}. We require the support to be a linear code over a prime field. Both the number of players
+and the alphabet size can grow. Example~\ref{ex:six} explains the
+allowance for extra occurrences.
+
+Braverman and Minzer \cite[\S\S2--3]{BM} use ordered contradictions
+and a gluing argument to prove a tensorized correlation bound for a
+fixed generalized XOR game with an ordered contradiction. We use
+their gluing argument, including the order on cancellation paths.
+Theorem~\ref{thm:lift} provides the ordered words from integer data.
+An integral right inverse then allows a finite list of words to
+control all phases, even when they vary continuously and independently
+from one input to the next. The quantity \eqref{eq:beta} tests a
+single product of phases. A bound on the probability of satisfying
+all repeated constraints, as in classical parallel repetition
+\cite{BM,Mittal}, addresses a different quantity.
+
+For sum games, Murta, Ramanathan, M\'oller and Terra Cunha
+\cite[Theorem 4]{Murta} prove equivalence of perfect quantum and
+classical play for uniform inputs on the full Cartesian product in
+the cyclic-output setting. On a proper linear subspace of that
+product the characteristic matters. We give a three-player example
+closely related to the arithmetic GHZ games of Boyer \cite{Boyer}.
+Theorem~\ref{thm:game} concerns perfect play. The functions in
+Theorem~\ref{thm:power} are scalar valued.
+
+\paragraph{Proof idea.}
+Choose zero as the reference letter and replace $[s]$ by
+$[s][0]^{-1}$. A row now determines an element of a direct product
+of free groups. Let $H$ be the subgroup generated by these elements.
+The difficult point is to show that a row word which is a product
+of commutators in each individual coordinate is already a product
+of commutators in $H$. This would allow us to close up the word
+without changing any signed row count.
+
+We place the free group in a free product $P$ of two cyclic groups
+of order $p$. This makes simultaneous translations of the letters
+available as conjugations. In Section~\ref{sec:groups} we separate
+one coordinate at a time deep in the lower central series of $P$.
+The remaining problem lies in finitely many shallow layers. We
+evaluate a row word at \emph{all} linear forms on $V$. An integer
+correction restores the commutator condition off the prescribed
+columns while leaving the word unchanged on them. The key
+calculation, in Section~\ref{sec:calculus}, is that carries in the
+integer representatives of field elements respect the lower central
+filtration. In Section~\ref{sec:lift} the error in each layer becomes
+a homogeneous polynomial and can be removed by commutators in $H$.
+Sections~\ref{sec:phases} and~\ref{sec:games} derive the applications.
+
+\section{A free group and its coordinate subgroups}\label{sec:groups}
+
+Proportional readouts give the same words up to a bijective change
+of alphabet. They impose the same conditions in \eqref{eq:lattice}.
+For the proof of Theorem~\ref{thm:lift} retain one representative
+of each proportionality class, and let $m$ count these representatives.
+All projections onto a pair of the remaining columns are surjective.
+
+\subsection{A reference letter and a translation}
+
+Let
+\[
+ P=\langle a,b\mid a^p=b^p=1\rangle,\qquad
+ N=\ker\bigl(P\longrightarrow(\F,+),\ a,b\mapsto1\bigr),
+ \qquad u_s=b^sa^{-s}.
+\]
+Exponents of $a,b$ may be read modulo $p$. We have $u_0=1$.
+
+\begin{lem}\label{lem:free}
+The elements $u_s$, $s\ne0$, freely generate $N$. If
+$\Lambda=N/[N,N]$ has basis $e_s$ given by these elements, with
+$e_0=0$, conjugation by $a$ acts by
+\[
+ R e_s=e_{s+1}-e_1 .
+\]
+The endomorphism $D=R-1$ of the free abelian group $\Lambda$ is
+injective, with cokernel of order $p$. The only relations among
+$R^t e_1$ for $0\le t<p$ are the multiples of their sum.
+\end{lem}
+
+\begin{proof}
+In the free group on $z_s$ for $s\ne0$ put $z_0=1$. The substitutions
+$z_s\mapsto z_t^{-1}z_{t+s}$ define an action of $(\F,+)$, as direct
+composition shows. In its semidirect product with the free group,
+send $a$ to $(1,1)$ and $b$ to $(z_1,1)$. The $s$th power of the
+second element is $(z_s,s)$, including at $s=p$ with indices reduced
+modulo $p$. Thus $u_s$ maps to $(z_s,0)$. The inverse map exists
+by the identity
+\[
+ a^t u_s a^{-t}=u_t^{-1}u_{t+s}
+\]
+in $P$. This proves freeness and the formula for $R$.
+
+Modulo $D\Lambda$ one has $e_s=s e_1$ and $p e_1=0$. The map
+$e_s\mapsto s$ onto $\F$ kills $D\Lambda$, so the index is exactly
+$p$. Finite index implies injectivity of $D$ over this finite-rank
+free abelian group. Finally $R^t e_1=e_{t+1}-e_t$. A relation among
+these differences has all coefficients equal.
+\end{proof}
+
+In the direct product $P^m$ put
+\begin{equation}\label{eq:AH}
+ A(x)=(a^{L_jx})_j,\qquad h(x)=(u_{L_jx})_j,\qquad
+ H=\langle h(V)\rangle,\qquad K=\langle H,A(V)\rangle .
+\end{equation}
+Write $G'=[G,G]$ for a derived group, with commutator convention
+$[g,h]=ghg^{-1}h^{-1}$. The reference-letter convention is used
+inside $P$. In the free words in \eqref{eq:lift}, $[0]$ remains
+a letter. The identity
+\[
+ A(x)h(y)A(-x)=h(x)^{-1}h(x+y)
+\]
+shows that $H$ is normal in $K$. In particular $H'$ is normal there
+as well. Since $K/H$ is abelian, $K'\subseteq H$.
+
+\begin{prop}\label{prop:inject}
+The inclusion $H\le N^m$ induces an injection
+\[
+ H/H'\ \longrightarrow\ \Lambda^m .
+\]
+Equivalently, $H\cap (N')^m=H'$.
+\end{prop}
+
+We prove Proposition~\ref{prop:inject} in Section~\ref{sec:lift}.
+First we deduce the lifting theorem from it. A product
+$w=\prod_x h(x)^{n_x}$ with $n\in\mathcal R$ has zero image in
+$\Lambda^m$, so the proposition gives $w\in H'$. Express $w$ as a
+product of commutators in $H$. Expand their entries in the generators
+$h(x)$ and append the inverse of this product to the original word.
+The result is a relation in $H$, and the appended part has zero
+signed count for each $x$. By Lemma~\ref{lem:free}, in each
+coordinate we may replace $u_s$ by $[s][0]^{-1}$. At the level of
+rows make the substitutions
+\[
+ h(x)\ \rightsquigarrow\ (+x,-0),\qquad
+ h(x)^{-1}\ \rightsquigarrow\ (+0,-x).
+\]
+The word now alternates, and the additional zero rows have net
+count $-\sum_x n_x=0$. This proves the forward direction of
+Theorem~\ref{thm:lift} from the proposition. The converse follows
+by counting letters in the freely trivial words.
+
+For $p=2$ the free group $N$ is cyclic. Then $N'=1$ and the
+proposition is immediate. In particular the two-letter case needs
+only the reference-letter substitution. The argument below works
+uniformly in $p$.
+
+\subsection{One distinguished commutator in each layer}
+
+Let $P_1=P$, $P_{r+1}=[P,P_r]$, and set $P_0=P_1$.
+We use the standard lower central series facts
+\[
+ [P_r,P_s]\subseteq P_{r+s},\qquad
+ E_r=P_r/P_{r+1}\quad(r\ge1),
+ \qquad [\,\cdot\,,\,\cdot\,]: E_r\times E_s\to E_{r+s}
+ \ \text{is biadditive}.
+\]
+For the inclusion one inducts on $r$, starting with $r=1$. Modulo
+$P_{r+s}$, both $[P,[P_{r-1},P_s]]$ and
+$[P_{r-1},[P_s,P]]$ vanish by induction. The three-subgroups
+lemma gives the next step. The commutator product identities then
+give biadditivity, since conjugating the output does not change its
+class. We use the same facts for quotients. In particular a bracket
+of length $r$ in elements of $P$ is multilinear in their images in
+$E_1$ when taken modulo $P_{r+1}$.
+
+Write $u=u_1$, so $a,u$ generate $P$. Starting with
+$\mathcal C_2=\{[a,u]\}$, set
+\[
+ \mathcal C_{r+1}=\{[a,c]:c\in\mathcal C_r\}\cup
+                    \{[u,c]:c\in\mathcal C_r\}.
+\]
+Regard these as bracket expressions, with their displayed inputs.
+The distinguished one is
+$c_r=\ad_a^{r-1}u$, where $\ad_a g=[a,g]$.
+All the other expressions have at least two occurrences of $u$.
+
+\begin{lem}\label{lem:layers}
+For $r\ge2$ the set $\mathcal C_r$ normally generates $P_r$ in $P$.
+The group $E_r$ is an $\F$-vector space, and the image of
+$P_r\cap N'$ in $E_r$ is spanned by the brackets in $\mathcal C_r$
+with at least two occurrences of $u$.
+\end{lem}
+
+\begin{proof}
+Killing $[a,u]$ makes $P$ abelian. Inductively, killing
+$\mathcal C_{r+1}$ makes all elements of $\mathcal C_r$ central,
+hence makes their normal closure central. This proves normal
+generation. Conjugation is trivial on $E_r$, so the same brackets
+span it additively. By multilinearity and the exponent $p$ of
+$E_1$, they are killed by $p$.
+
+In $P/N'=\Lambda\rtimes\langle a\rangle$ the image of $P_r$ is
+$D^{r-1}\Lambda$ for $r\ge2$, by direct commutation. All the
+brackets with two or more occurrences of $u$ vanish there. The
+image of $c_r$ is $D^{r-1}e_1$. By Lemma~\ref{lem:free},
+\[
+ D^{r-1}\Lambda/D^r\Lambda\cong\Lambda/D\Lambda\cong\F
+\]
+with this image as a generator. Hence the kernel of the induced
+map on the $r$th layer is exactly the span claimed. It is the
+image of $P_r\cap N'$, since $P_{r+1}$ maps onto $D^r\Lambda$.
+\end{proof}
+
+\subsection{The deep layers can be separated by coordinates}
+
+Say that a column $j$ can be \emph{isolated in $k$ positions} if
+the other columns can be partitioned into at most $k$ sets, none
+spanning $L_j$. We can always use
+\begin{equation}\label{eq:k}
+ k=\max(2,m-1)
+\end{equation}
+by taking singletons. We allow any $k\ge2$ that works for every
+column. For $g\in P$, denote by $\iota_j(g)$ the element of $P^m$
+equal to $g$ at $j$ and the identity elsewhere.
+
+\begin{prop}[Separation at depth $k$]\label{prop:deep}
+For $k$ as above,
+\[
+ P_k^m\subseteq H,\qquad (P_k\cap N')^m\subseteq H'.
+\]
+\end{prop}
+
+\begin{proof}
+Fix $j$. For each of the $k$ positions choose $x\in V$ satisfying
+$L_jx=1$ and killing all forms in the set assigned to that position.
+This is possible by the span condition. At unused positions impose
+only $L_jx=1$. For a bracket $c\in\mathcal C_k$, substitute $A(x)$
+for the letter $a$ and $h(x)$ for $u$ at each position, using its
+own choice of $x$. The output is $\iota_j(c)$, since every other
+coordinate has an identity input somewhere in the bracket. This is
+the coordinate separation argument for subdirect products, as in
+\cite[proof of Proposition 3.2]{BHMS}. Here the substitutions also
+control which subgroup contains the result.
+
+All these outputs lie in $K'\subseteq H$. If $u$ occurs at least
+twice, the output lies in $H'$. Indeed, for any normal subgroup
+$U$ of a group $G$, a bracket with two inputs from $U$ lies in
+$U'$. At the first node joining two such inputs, both branches
+evaluate in $U$. The result lies in $U'$ and stays there by
+normality in $G$. The projection of $K$ at $j$ is
+$P$ and $H,H'$ are normal in $K$. Thus all $P$-conjugates
+of the brackets can also be lifted in the indicated subgroups.
+Normal generation gives $\iota_j(P_k)\subseteq H$.
+
+To obtain the stronger inclusion consider the homomorphism
+\[
+ \phi:P_k\longrightarrow H/H',\qquad
+ g\longmapsto\iota_j(g)H'.
+\]
+Every element of $N$ lifts at $j$ to an element of $H$, since the
+$u_s$ generate $N$ and $L_j$ is onto. It follows that conjugating
+$g$ by an element of $N$ leaves $\phi(g)$ unchanged. By normal
+generation and the vanishing just proved, the image of $\phi$ is
+generated by
+\[
+ v_t=\phi(a^tc_k a^{-t}),\quad 0\le t<p .
+\]
+These elements satisfy $\sum_t v_t=0$. Indeed $c_k=[a,c_{k-1}]$
+with $c_1=u$, and the product of the conjugates $a^tc_k a^{-t}$
+in \emph{decreasing} order of $t$ telescopes to
+$a^p c_{k-1}a^{-p}c_{k-1}^{-1}=1$.
+
+Projection at $j$ to $\Lambda$ sends $v_t$ to $D^{k-1}R^t e_1$.
+By injectivity of $D$ and Lemma~\ref{lem:free}, all integer
+relations among these images have constant coefficients. We have
+just proved that the sum relation already holds among the $v_t$.
+Thus projection to $\Lambda$ is injective on $\phi(P_k)$. For
+$g\in P_k\cap N'$ this projection is zero, so $\iota_j(g)\in H'$.
+Multiplying the individual coordinate lifts proves the proposition.
+\end{proof}
+
+\section{Differences, powers and carries}\label{sec:calculus}
+
+To reach Proposition~\ref{prop:deep} we will change a row word
+without changing its class modulo $H'$. The changes come from
+polynomial functions on $V^*$. We give the difference calculus
+in detail because the group can have elements of order greater
+than $p$ even though its generators have order $p$.
+
+\subsection{Filtered differences}
+
+Let $G=G_0\supseteq G_1\supseteq\cdots$ be a group filtration with
+$[G_i,G_j]\subseteq G_{i+j}$. For a function $f$ from an additive
+abelian group to $G$ put
+\[
+ \partial_h f(x)=f(x+h)f(x)^{-1}.
+\]
+We say that $f$ has \emph{weight at least $b$}, for an integer
+$b\ge0$, if every $s$-fold iterated difference takes values in
+$G_{b+s}$, including $s=0$.
+
+\begin{lem}[Difference rules]\label{lem:diff}
+Functions of weight at least $b$ form a group under pointwise
+multiplication. The commutator of functions of weights at least
+$b,c$ has weight at least $b+c$.
+\end{lem}
+
+\begin{proof}
+We recall a filtered version of the polynomial mapping argument
+of Lazard and Leibman, cf.\ \cite[Proposition 6.2]{GT}. Take the
+given functions and all their differences as letters, assigning
+each original function its stated weight and increasing this
+assignment by one for each difference. Include the inverse of
+each letter with the same assignment. Let $\mathcal F_i$ be the
+subgroup of the function group generated by all bracket expressions
+of total assigned weight at least $i$, including individual letters.
+Each such function takes values in $G_i$.
+
+Conjugation of a bracket by a letter multiplies it by a bracket
+of at least the original weight. Thus $\mathcal F_i$ is normal in
+$\mathcal F_0$. In the quotient by $\mathcal F_{i+j}$, generators
+of $\mathcal F_i$ commute with generators of $\mathcal F_j$, so
+$[\mathcal F_i,\mathcal F_j]\subseteq\mathcal F_{i+j}$.
+Translation of a letter of weight $i$ changes it by an element of
+$\mathcal F_{i+1}$, by the definition of a difference and, for
+inverses, by normality. The same statement holds for each bracket
+expression with $i$ its total assigned weight. Indeed, changing
+the two inputs of weights $r,s$ by elements of
+$\mathcal F_{r+1},\mathcal F_{s+1}$ leaves the bracket unchanged
+modulo $\mathcal F_{r+s+1}$ by the commutator inclusion. Induction
+on brackets and multiplication now give
+$\partial_h\mathcal F_i\subseteq\mathcal F_{i+1}$. Iterating this
+inclusion proves both claims. The argument allows weight zero and
+does not require termination of the filtration.
+\end{proof}
+
+\begin{lem}[A finite expansion]\label{lem:newton}
+Let $f\colon\Z\to G$ have weight at least $b$ and $f(0)=1$. For every
+positive integer $n$ there exist $d_i\in G_{b+i}$ such that
+\[
+ f(t)=d_1^{\binom t1}d_2^{\binom t2}\cdots d_n^{\binom tn}
+ \qquad(0\le t\le n).
+\]
+\end{lem}
+
+\begin{proof}
+After removing the first $i-1$ terms from the left, the remaining
+function $g$ has weight at least $b$ and is the identity at
+$0,\ldots,i-1$. Its $i$th unit-step difference at zero is $g(i)$,
+as follows by successively shortening this initial string of
+identities. Take $d_i=g(i)\in G_{b+i}$. The function
+$t\mapsto d_i^{\binom ti}$, using the integer-valued binomial
+polynomial also for negative $t$, has weight at least $b$.
+Differences of its powers just take ordinary differences of the
+exponent, which vanish after order $i$. Lemma~\ref{lem:diff}
+therefore permits the next removal.
+\end{proof}
+
+\subsection{Raising to the characteristic}
+
+\begin{lem}\label{lem:power}
+If $g\in P_r$ and $r\ge1$, then $g^p\in P_{r+p-1}$.
+\end{lem}
+
+\begin{proof}
+It suffices to prove the assertion in every nilpotent quotient
+$P/P_{M+1}$ with the induced lower central series. For a fixed $r$
+we may then take $M+1\ge r+p-1$. In such a quotient write $G_s$
+for the image of $P_s$ and argue by descending induction on $r$,
+starting with the trivial layers.
+
+First consider $x=[a,v]$ with $r\ge2$ and $v\in G_{r-1}$. The
+function $t\mapsto [a^t,v]$ has weight at least $r-1$. Indeed
+$t\mapsto a^t$ has weight at least zero, and $v$ is a constant
+function of weight at least $r-1$. Apply Lemma~\ref{lem:newton}
+through $t=p$. We have $d_1=x$ and $d_i\in G_{r-1+i}$. At $t=p$
+the product is the identity. For $2\le i<p$, the index $r-1+i$
+is strictly greater than $r$ and $p$ divides $\binom pi$.
+The induction hypothesis puts each of these factors in $G_{r+p-1}$.
+The last factor $d_p$ is already there. Thus $x^p\in G_{r+p-1}$.
+The same holds with $b$ in place of $a$. For $r=1$ use $a^p=b^p=1$.
+
+To pass from these elements to products take $x,y\in G_r$ and
+apply the expansion to
+\[
+ f(t)=(xy)^t y^{-t}x^{-t}
+\]
+with the filtration $s\mapsto G_{rs}$. The three factors have
+weight at least zero for this filtration. Here $f(0)=f(1)=1$,
+so $d_1=1$ and $d_i\in G_{ri}$. For $2\le i<p$ use the induction
+hypothesis as before. The last factor belongs to $G_{rp}$ and
+$rp\ge r+p-1$. Hence $f(p)\in G_{r+p-1}$, proving closure under
+multiplication of the elements satisfying the desired assertion.
+Inversion also preserves it. For $r\ge2$, the listed commutators
+generate $G_r$ modulo $G_{r+1}$ by biadditivity, and all of
+$G_{r+1}$ satisfies the assertion by induction. This completes
+the proof, including $p=2$ when there are no intermediate factors.
+\end{proof}
+
+\subsection{Integer representatives}
+
+Write $\rrep{s}\in\{0,\ldots,p-1\}$ for the representative of
+$s\in\F$. For $1\le i<p$ put
+\[
+ B_i(s)=\binom{\rrep{s}}{i}.
+\]
+We keep these values in $\Z$.
+
+\begin{lem}[Carries]\label{lem:carry}
+Every $j$-fold ordinary additive difference of $B_i$ on $\F$ is
+divisible by
+\begin{equation}\label{eq:carry}
+ p^{\max(0,\lceil (j-i)/(p-1)\rceil)}.
+\end{equation}
+If $d_i\in P_i$ and $\lambda$ is a linear functional on a vector
+space over $\F$, the function $d_i^{B_i(\lambda(\cdot))}$ has
+weight at least zero for $P_\bullet$.
+\end{lem}
+
+\begin{proof}
+Let $\Delta$ be translation by one minus the identity on
+integer-valued functions. Modulo $p$ the function $B_i$ agrees
+with a polynomial of degree $i$, so $i<j\le p$ gives at least
+one factor of $p$. For $j>p$, the identity $(1+\Delta)^p=1$
+gives
+\[
+ \Delta^j=-\sum_{a=1}^{p-1}\binom pa\Delta^{j-p+a}.
+\]
+The order on the right decreases by at most $p-1$ and each
+coefficient gains a factor of $p$. Induction proves
+\eqref{eq:carry} for unit steps. Every step difference factors
+as $\Delta$ times an integer polynomial in the translation by
+one. These operators commute, giving all step sizes. Pullback
+by $\lambda$ just changes the steps. For powers of a fixed
+group element, differences again act on the exponent. Applying
+Lemma~\ref{lem:power} once per factor of $p$ takes the $j$th
+difference into $P_j$, as claimed.
+\end{proof}
+
+\section{Lifting through the lower central series}\label{sec:lift}
+
+We prove Proposition~\ref{prop:inject}. Take $w\in H\cap(N')^m$
+and fix an expression as a word in $h(x)^{\pm1}$. Let $n_x$ be
+its signed multiplicities. Projection to $\Lambda^m$ gives
+\eqref{eq:lattice} for every nonzero letter. Since $h(0)=1$,
+we can change $n_0$ by inserting factors of $h(0)^{\pm1}$ until
+$\sum n_x=0$. This gives \eqref{eq:lattice} also at the zero letter.
+
+\subsection{A correction on the whole dual space}
+
+Treat an expression in $A(x),h(x)$ as a formal word. For
+$\ell\in V^*$ evaluate its letters by
+\begin{equation}\label{eq:eval}
+ A(x)(\ell)=a^{\ell(x)},\qquad h(x)(\ell)=u_{\ell(x)} .
+\end{equation}
+This makes sense for a specified expression. Two expressions
+agreeing on the chosen columns need not agree elsewhere.
+The functions in \eqref{eq:eval} have weight at least zero for
+$P_\bullet$, since $\ell\mapsto a^{\ell(x)},b^{\ell(x)}$ are
+homomorphisms. By Lemma~\ref{lem:diff} so does every word function.
+At $\ell=L_j$ the evaluation is exactly projection at $j$.
+
+The word $w(\ell)$ need not lie in $N'$ off the chosen columns.
+We will correct it there, preserving it on the cone
+\[
+ \Omega=\{0\}\cup\{tL_j:t\in\F^\times,\ 1\le j\le m\}.
+\]
+Apply Lemma~\ref{lem:newton} to $t\mapsto b^ta^{-t}$, of weight at
+least zero. This gives
+\[
+ u_s=\prod_{i=1}^{p-1}d_i^{B_i(s)},\qquad d_i\in P_i\cap N ,
+\]
+where the product is in increasing index order. The construction of
+$d_i$ uses only products and inverses of elements in $N$, which
+explains the intersection. Define
+\begin{equation}\label{eq:correct}
+ F_i(\ell)=\sum_x n_x B_i(\ell(x)),\qquad
+ W_2(\ell)=w(\ell)\left(\prod_{i=1}^{p-1}d_i^{F_i(\ell)}\right)^{-1}.
+\end{equation}
+Modulo $N'$ all these factors commute. The product in parentheses
+therefore has exactly the image of $w(\ell)$ in $\Lambda$, for every
+$\ell$. Consequently $W_2$ takes values in $N'\subseteq P_2$ on
+\emph{all} of $V^*$. It has weight at least zero by
+Lemmas~\ref{lem:carry} and~\ref{lem:diff}. On $\Omega$ each $F_i$
+is zero as an integer by \eqref{eq:lattice}, so $W_2=w$ there.
+Equality only modulo $p$ in this last step would not suffice.
+
+\subsection{Correction of a homogeneous layer}
+
+For $t\in\F^\times$ let $\sigma_t$ be the automorphism of $P$
+sending $a,b$ to $a^t,b^t$. The inverse is $\sigma_{t^{-1}}$.
+It preserves $N'$ and all $P_r$, and acts on $E_r$ by $t^r$,
+by multilinearity on the successive layers. Every word in
+\eqref{eq:eval} satisfies
+\begin{equation}\label{eq:scale}
+ w(t\ell)=\sigma_t(w(\ell)).
+\end{equation}
+We do not require this identity of the corrected functions $W_r$.
+
+\begin{lem}\label{lem:step}
+Suppose $r\ge2$ and $W_r:V^*\to P_r\cap N'$ has weight at least
+zero. Suppose on $\Omega$ it agrees with a formal word $w_r$
+in $A(x),h(x)$ representing an element of $H$. Then there is a
+pair $W_{r+1},w_{r+1}$ with the analogous properties at the next
+layer, with $w_{r+1}H'=w_rH'$.
+\end{lem}
+
+\begin{proof}
+Form the product in any fixed order
+\[
+ Z_r(\ell)=\prod_{t\in\F^\times}\sigma_t^{-1}(W_r(t\ell)).
+\]
+It takes values in $P_r\cap N'$ and has weight at least zero.
+By \eqref{eq:scale}, on $\Omega$ every factor equals $w_r(\ell)$.
+In particular
+\begin{equation}\label{eq:cone}
+ Z_r(\ell)=w_r(\ell)^{p-1}\qquad(\ell\in\Omega).
+\end{equation}
+Write $z_r$ for its image in $E_r$, using addition on that layer.
+It takes values in the span from Lemma~\ref{lem:layers}. We have
+\[
+ z_r(0)=0,\qquad z_r(t\ell)=t^r z_r(\ell)\quad(t\ne0),
+ \qquad \partial_{v_1}\cdots\partial_{v_{r+1}}z_r=0.
+\]
+The first identity uses $0\in\Omega$. The second follows by changing
+the summation variable in
+$\sum_{s\ne0}s^{-r}\overline W_r(s\ell)$, where the bar denotes
+passage to $E_r$. For the third, differences of $Z_r$ remain in
+$P_r$, and at order $r+1$ the weight condition puts them in
+$P_{r+1}$.
+
+Choose coordinates on $V^*$ and a basis of the indicated span.
+Each component of $z_r$ is represented by a unique polynomial
+whose degree in each variable is less than $p$, by interpolation.
+It has total degree at most $r$. Indeed, if a monomial of maximal
+total degree had larger degree, take unit coordinate differences
+in the multiplicities of its exponents. All other monomials
+disappear, and its coefficient is multiplied by the product of
+the exponent factorials, which is nonzero in $\F$.
+The scaling law and uniqueness of this reduced polynomial force
+the degrees of its monomials to be congruent to $r$ modulo $p-1$.
+There is no constant term. In each monomial, increase one positive
+exponent by the required multiple of $p-1$ to reach total degree
+$r$. This does not change the function, even where the variable
+is zero. Thus $z_r$ is a sum of terms
+\begin{equation}\label{eq:monomial}
+ \ell(x_1)\cdots\ell(x_r)\,\bar c
+\end{equation}
+with coefficients given by images of brackets $c$ in $\mathcal C_r$
+containing at least two letters $u$. Scalar multiplicities can be
+taken as integers modulo $p$.
+
+To realize \eqref{eq:monomial}, replace each letter $a$ of $c$
+in position $i$ by $A(x_i)$ and each $u$ by $h(x_i)$. Since
+$u_s\equiv u^s\bmod P_2$, multilinearity gives the required
+function on $E_r$. Take the product of these words with their
+multiplicities and call it $C_r$. The two occurrences of $u$
+have two uses. As an element of $K$ the word lies in $H'$,
+and at every $\ell$ its evaluation lies in $N'$. These follow
+by applying the normal subgroup observation in the proof of
+Proposition~\ref{prop:deep} first to $H\lhd K$ and then to
+$N\lhd P$.
+
+Finally set
+\begin{equation}\label{eq:step}
+ W_{r+1}=W_r^p Z_r^{-1} C_r,\qquad w_{r+1}=w_r C_r .
+\end{equation}
+The first expression is a function and the second a word.
+The factor $W_r^p$ takes values in $P_{r+1}$ because $E_r$
+has exponent dividing $p$. The product $Z_r^{-1}C_r$ does too
+by construction. All factors have weight at least zero and
+take values in $N'$. On the cone, \eqref{eq:cone} gives
+$w_r^p(w_r^{p-1})^{-1}C_r=w_r C_r$ in the indicated order.
+This compensates for the number of factors in the scaling product
+without multiplying the class of the word in $H/H'$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:inject} and Theorem~\ref{thm:lift}]
+Start with \eqref{eq:correct} and $w_2=w$. Iterate
+Lemma~\ref{lem:step} for $2\le r<k$, with $k$ from \eqref{eq:k}.
+No iteration is needed if $k=2$. Evaluating at the $m$ given
+columns yields
+\[
+ w_k\in(P_k\cap N')^m\subseteq H'
+\]
+by Proposition~\ref{prop:deep}. Since $w_kH'=wH'$, this proves
+injectivity. The reference-letter substitution following the
+statement of Proposition~\ref{prop:inject} now gives the required
+alternating word.
+\end{proof}
+
+\begin{rem}\label{rem:extend}
+The lifting statement alone also holds without the spanning
+assumption. Pass to the quotient of $V$ by the common kernel,
+summing the given counts on each fibre. Lift the resulting word
+using one representative per fibre. Any discrepancy in the
+individual counts now has sum zero on each fibre, and can be
+realized by adjacent positive-negative pairs within that fibre.
+Adding constants to the readouts only relabels their alphabets.
+The bound \eqref{eq:k} controls the number of layers in the
+proof. We obtain no comparable bound on the length of the word.
+\end{rem}
+
+\section{Products of circle-valued phases}\label{sec:phases}
+
+We now use the original readouts, allowing proportional columns.
+For a phase $q$ and an integer vector $a$ write
+$q^a=\prod_x q(x)^{a_x}$. Throughout this section $\mu$ has full
+support and $b(q,\mu)$ denotes the one-input value in \eqref{eq:beta}.
+
+\subsection{A finite list of obstructions}
+
+\begin{lem}\label{lem:circle}
+A phase $q$ is local exactly when $q^a=1$ for all $a\in\mathcal R$,
+and exactly when $b(q,\mu)=1$.
+\end{lem}
+
+\begin{proof}
+Let $J:\Z^V\to\Z^{\{1,\ldots,m\}\times\F}$ send each basis
+element at $x$ to the sum of the basis elements at $(j,L_jx)$.
+Its kernel is $\mathcal R$. If $q^a=1$ on $\mathcal R$, the
+character $a\mapsto q^a$ descends to the image of $J$. It extends
+to the entire target lattice. Indeed, in Smith coordinates the
+image is generated by multiples of distinct basis vectors, and
+one may choose the corresponding roots on $\T$ independently.
+The values on the original target basis give the required $h_j$.
+Locality conversely gives all the relations by counting.
+
+For a local phase, take the conjugate local factors as tests.
+Conversely, the supremum over the tests is attained by compactness.
+If the modulus of the average is one, the integrand is a constant
+of modulus one at every input. Each test therefore has modulus one
+on its alphabet. Solving for $q$ and absorbing the constant into
+one factor gives locality.
+\end{proof}
+
+Choose an integer basis $a_1,\ldots,a_s$ of $\mathcal R$ and let
+$Q$ have these vectors as rows. If $s=0$, Theorem~\ref{thm:power}
+holds with $\theta=1$ by Lemma~\ref{lem:circle}. Suppose $s>0$.
+The quotient $\Z^V/\mathcal R$ is free abelian, since it is
+isomorphic to the image of $J$. Thus the basis of $\mathcal R$
+extends to an integer basis of $\Z^V$. In particular $Q$ has an
+integer right inverse $C$. Set
+\[
+ D_0=\max_x\sum_{j=1}^s|C_{xj}|,\qquad
+ d(q)=\max_{1\le j\le s}|1-q^{a_j}|.
+\]
+
+\begin{lem}\label{lem:distance}
+For $\mu(x)\ge\tau>0$ and $b=b(q,\mu)$ one has
+\[
+ b\ge\tau,\qquad d(q)^2\ \ge\ \frac{2\tau}{D_0^2}\log(1/b).
+\]
+\end{lem}
+
+\begin{proof}
+Each column can test equality to its letter at one fixed input.
+The spanning assumption then isolates that input and gives $b\ge\tau$.
+The phase
+\[
+ q_0(x)=q(x)\prod_{j=1}^s(q^{a_j})^{-C_{xj}}
+\]
+has $q_0^{a_j}=1$ for all $j$ by $QC=I_s$, so is local.
+Telescoping the unit factors gives $|q(x)-q_0(x)|\le D_0d(q)$.
+Using $\overline q_0$ as a product test gives
+\[
+ 2(1-b)\le 2-2\operatorname{Re}\E q(X)\overline{q_0(X)}
+     =\E|q(X)-q_0(X)|^2\le D_0^2d(q)^2 .
+\]
+Finish with $\log(1/b)\le (1-b)/\tau$.
+\end{proof}
+
+\subsection{Gluing a prescribed word}
+
+We give the gluing argument of Braverman and Minzer
+\cite[Lemmas 3.1, 3.3--3.5]{BM} in the form we need. We separate
+the combinatorial operation on a word from the choice of the
+phases. This allows a single sequence of operations to control
+different input distributions and different circle values.
+
+A finite challenge space carries a distribution, questions $Q_j$
+for a finite set of players, and a phase $Z\in\T$, all defined on
+its support. Distinct challenges can have the same questions. Its
+correlation is the supremum of
+$|\E Z\prod_j f_j(Q_j)|$ over scalar tests of modulus at most one.
+With no players it is $|\E Z|$.
+
+Given a nonempty set of players $I$, condition on their common
+question tuple $Q_I$ and draw two conditionally independent
+challenges $c,c'$ with that tuple. Delete the players in $I$.
+For each remaining player make two players with the questions
+from $c$ and $c'$ respectively. Give this new challenge phase
+$Z(c)\overline{Z(c')}$. We call this operation gluing along $I$.
+If $F_I$ and $F_{I^c}$ are the corresponding products of tests,
+\begin{equation}\label{eq:glue}
+ \big|\E F_I\,\E(Z F_{I^c}\mid Q_I)\big|^2
+   \ \le\ \E\big|\E(Z F_{I^c}\mid Q_I)\big|^2 .
+\end{equation}
+The right side is a correlation expression for the glued challenge
+with the second tests conjugated. Thus the old optimum squared
+is bounded by the new optimum. When the input is a product of
+independent challenges with the same player labels, conditioning
+on the tuple in all coordinates factors over the coordinates.
+The resulting law is a product of the separately glued laws, with
+phase the product of the new phases. The tests on these tuples
+can be arbitrary.
+
+\begin{lem}[Following a word through gluing]\label{lem:glue}
+Suppose $c_1,\ldots,c_N$ are positive-probability challenges with
+signs $\epsilon_i=\pm1$ of sum zero, and every player's question
+word with these signs freely cancels. There is a finite sequence of
+gluings ending with no players, depending only on these words and
+signs. The terminal support contains a list of $N$ challenges with
+the same signs, whose signed phase product equals
+$\prod_i Z(c_i)^{\epsilon_i}$. If every initial atom has probability
+at least $\tau$ and there are $T$ steps, each terminal atom has
+probability at least $\tau^{2^T}$.
+\end{lem}
+
+\begin{proof}
+For each player read the word from left to right, pushing a letter
+onto a stack unless it is inverse to the top letter, in which case
+pop the top. The stack finishes empty. The trajectory is the list
+of stack heights after successive letters. Its up and down steps
+determine a noncrossing pairing, by matching each pop to the push
+it removes. Take the lexicographically largest trajectory $h$ and
+let $I$ consist of all players attaining it. They have the same
+pairing. Let $a(i)$ be the earlier position of the pair containing
+$i$.
+
+Glue along $I$ and take the new list to be
+$(c_i,c_{a(i)})$ in order. These pairs are in the support because
+the $I$-questions agree. The second phases cancel in pairs in the
+signed product. The first copy of every remaining player keeps its
+word. In the second copy, the two members of each pair for $h$
+have the same question and opposite signs. This noncrossing
+pairing suffices to reduce the word, even if greedy cancellation
+uses a different pairing.
+
+Consider a remaining player with original trajectory $g<h$, and
+let $b$ be the first position of disagreement. Through position
+$b-1$ the up and down steps agree. At any earlier pop the player's
+question therefore equals its question at the matching push, and
+at any push $a(i)=i$. At $b$ the trajectory $h$ rises, so again
+$a(b)=b$. It follows that the two copies see identical words up to
+and including $b$. The second copy's greedy trajectory, like $g$,
+is strictly smaller than $h$. Thus at every step the maximum
+trajectory strictly decreases if any players remain. There are
+only finitely many possible trajectories of length $N$.
+
+Finally, a pair of challenges sharing a question tuple of probability
+$r$ has probability $\Pr(c)\Pr(c')/r$ under the glued law.
+Each new positive atom is thus at least the square of the old
+minimum. This proves the probability bound.
+\end{proof}
+
+\subsection{Uniformity over phases and distributions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+The lower bound follows by multiplying optimizing one-input tests.
+For the upper bound, take the lattice basis of
+Lemma~\ref{lem:distance}. Fix, for each $a_j$, an alternating
+word of length $N_j$ from Theorem~\ref{thm:lift}. Apply
+Lemma~\ref{lem:glue} to its questions and record the $T_j$ gluings.
+For input $i$ choose a maximizing index $j$ in $d(q_i)$, breaking
+ties arbitrarily. Among the resulting $s$ classes choose one,
+denoted by $J_0$ with index $j$, such that
+\[
+ \sum_{i\in J_0}\log(1/b_i)\ \ge\ s^{-1}\sum_{i=1}^n\log(1/b_i).
+\]
+If the total is zero the claim is immediate. Condition on all
+inputs outside $J_0$. The tests restrict to bounded functions of
+the remaining column data, and the outside phases contribute just
+a constant of modulus one.
+
+Apply the chosen gluings simultaneously to all $i\in J_0$.
+Write $Z_i$ for the terminal phase of input $i$ and
+$\rho_i=|\E Z_i|$. By \eqref{eq:glue} and independence the bound
+on the conditional correlation, hence also on $B$, is
+\[
+ B\le\left(\prod_{i\in J_0}\rho_i\right)^{1/2^{T_j}} .
+\]
+To estimate $\rho_i$, choose $\zeta_i\in\T$ with
+$\E|Z_i-\zeta_i|^2=2(1-\rho_i)$. Every terminal phase value lies
+within $\sqrt{2(1-\rho_i)/\nu_j}$ of $\zeta_i$, where
+$\nu_j=\tau^{2^{T_j}}$. The list given by Lemma~\ref{lem:glue}
+has signed phase product $q_i^{a_j}$ and sign sum zero. Comparing
+its factors with $\zeta_i$ gives
+\[
+ d(q_i)=|1-q_i^{a_j}|\le
+ N_j\sqrt{2(1-\rho_i)/\nu_j}.
+\]
+Using $1-x\le e^{-x}$ and Lemma~\ref{lem:distance} now yields
+\[
+ B\le\exp\left(-\frac{\nu_j}{2N_j^2\,2^{T_j}}
+                  \sum_{i\in J_0} d(q_i)^2\right)
+ \le \left(\prod_{i=1}^n b_i\right)^\theta,\qquad
+ \theta=\min_{1\le j\le s}
+ \frac{\tau^{2^{T_j}+1}}{sD_0^2N_j^2\,2^{T_j}}.
+\]
+This is positive and independent of the phases. The dichotomy for
+repetition follows from Lemma~\ref{lem:circle}.
+\end{proof}
+
+\begin{cor}\label{cor:series}
+For an infinite sequence as in Theorem~\ref{thm:power} with a common
+$\tau>0$, the correlations of the initial segments tend to zero
+exactly when $\sum_i(1-b_i)$ diverges.
+\end{cor}
+\begin{proof}
+Apply the theorem and $1-b_i\le-\log b_i\le(1-b_i)/\tau$.
+\end{proof}
+
+\begin{ex}[A continuously varying phase]\label{ex:phase}
+For the six columns in Example~\ref{ex:six}, let
+$q_i(x)=\lambda_i^{\rrep{x_0}}$ with arbitrary $\lambda_i\in\T$.
+The signed product on the eight-row lift is $\lambda_i^3$.
+Thus $q_i$ is local only if $\lambda_i^3=1$. Conversely, in that
+case $q_i$ is an additive character and is local because the readouts
+span. For instance, $\lambda_i=\sqrt{-1}$ gives a nonquadratic
+phase. Its polarization on the first coordinate at $2,1$ is
+$\lambda_i^{-3}$, which is not a cube root of unity.
+
+Here one can use the same word on every input. Its greedy trajectories
+are paths of eight steps up or down, never negative and returning
+to zero. There are $\binom84-\binom83=14$ such paths by reflection
+at the first visit to $-1$ for a bad path. Hence the number of
+gluings is at most 14. The estimate before applying
+Lemma~\ref{lem:distance} gives
+\[
+ B\le \exp\left(-\frac{\tau^{2^{14}}}{128\cdot 2^{14}}
+             \sum_{i=1}^n |1-\lambda_i^3|^2\right).
+\]
+This illustrates how a single word detects continuously varying
+deviations from locality.
+\end{ex}
+
+The constant in Theorem~\ref{thm:power} is effective in principle.
+Integer linear algebra gives
+the basis and its right inverse. Enumerating alternating words
+until a lift is found terminates for each basis vector by
+Theorem~\ref{thm:lift}. No useful running time for that enumeration
+is asserted. Full support matters. A distribution on one point
+has correlation one for every phase, whatever its values off that
+point.
+
+\subsection{A four-letter test and a sharp two-block bound}
+
+The shortest lift of a prescribed integer relation and the shortest
+test for a prescribed phase may have different lengths. For the six
+readouts $L_{a,b}x=x_0+a x_1+b x_2$, $a\ne b$ over $\mathbb F_3$,
+put $x=(1,0,0)$, $h=(1,1,-1)$ and $k=(1,-1,1)$. Every readout
+kills $h$ or $k$. Consequently
+\[
+ +(x+h),\quad -x,\quad +(x+k),\quad -(x+h+k)
+\]
+cancels in every column, by adjacent or nested pairs. For
+$q(x)=\lambda^{\langle x_0\rangle_3}$ its phase product is
+$\lambda^{2-1+2-0}=\lambda^3$. It detects every nonlocal phase
+in this family. A single pair would have equal rows since the
+readouts separate points. This uses a different relation from the
+specified six-letter relation. The two trajectories on four letters
+give at most two gluings, and the word estimate gives
+\[
+ B\le\exp\left(-\frac{\tau^4}{128}
+            \sum_i |1-\lambda_i^3|^2\right).
+\]
+The same two directions also give a much stronger estimate.
+
+\begin{prop}[Two blocks of readouts]\label{prop:two-blocks}
+Let $V$ be a finite vector space over $\F$, let the linear readouts
+span $V^*$ and write $M=|V|$. Suppose $\ell\in V^*$ and $h,k\in V$
+satisfy
+\[
+ \ell(h)=\ell(k)=1,\qquad L_j(h)L_j(k)=0\quad\hbox{for every }j .
+\]
+For phases $q_i(x)=g_i(\ell(x))$ with $g_i:\F\to\T$ put
+\[
+ a_i=\max_{s\in\F}\left|p^{-1}\sum_{u\in\F}
+            g_i(u)\exp(-2\pi\mathrm i su/p)\right|.
+\]
+For independent inputs with $\min_x\mu_i(x)\ge\tau_i\ge0$,
+\[
+ B\le\prod_i\big(1-M\tau_i(1-a_i)\big).
+\]
+For uniform inputs there is equality $B=\prod_i a_i$. In particular,
+for $g_i(u)=\lambda_i^{\rrep{u}}$ one has
+\[
+ B\le\prod_i(1-M\tau_i c_p|1-\lambda_i^p|^2)
+   \le\exp\left(-M c_p\sum_i \tau_i |1-\lambda_i^p|^2\right),
+ \qquad c_p=\frac{p^2-1}{24p^2}.
+\]
+The coefficient $c_p$ in either bound is best possible.
+\end{prop}
+
+\begin{proof}
+Write the $i$th law as a uniform component of mass $M\tau_i$
+and residual masses $\mu_i(x)-\tau_i$. First choose independently
+which inputs use the uniform component, giving a set $A$. Freeze
+the remaining inputs. For $i\in A$ sample independent uniform base
+points $x_i$ and then replace them by
+$x_i+t_i h+u_i k$ with all $t_i,u_i$ independent uniform scalars.
+This preserves the law. Conditional on the base points, the test
+product splits as $F(t)G(u)$, with both moduli at most one. Indeed
+each player is blind to at least one of the two tuples, even if its
+test uses all of its questions jointly.
+
+Fourier expansion of
+$\prod_{i\in A}g_i(\ell(x_i)+t_i+u_i)$ gives terms indexed by
+$s\in\F^A$ with coefficient moduli at most $\prod_{i\in A}a_i$.
+Averaging a term against $F(t)G(u)$ contributes the product of
+two Fourier coefficients at $-s$. The sum of their absolute
+products is at most one by Cauchy--Schwarz and Parseval. Averaging
+over the choices of $A$ proves the first inequality. For uniform
+inputs choose a maximizing frequency per coordinate. The character
+of $\ell$ at this frequency factors into characters of the individual
+readouts since these span $V^*$. Product tests realize the upper bound.
+
+For a power phase, the maximizing frequency reduces $\lambda$ to
+$e^{\mathrm i\theta}$ with $|\theta|\le\pi/p$, by the geometric
+sum formula, including the case of a $p$th root of unity.
+After centering the powers, the sum is real and nonnegative and
+\[
+ 1-a=\frac2p\sum_{j=0}^{p-1}
+      \sin^2\!\left(\frac{(j-(p-1)/2)\theta}{2}\right)
+ \ \ge\ \frac{2\sin^2(p\theta/2)}{p^3}
+       \sum_{j=0}^{p-1}(j-(p-1)/2)^2
+ =c_p|1-\lambda^p|^2.
+\]
+Here concavity of sine on $[0,\pi/2]$ gives each inequality.
+The exponential estimate follows from $1-z\le e^{-z}$.
+For one uniform input and $\theta\to0$, the ratio of $1-a$ to
+$|1-\lambda^p|^2$ tends to $c_p$ by the same identity, as does
+the ratio with $-\log a$ in the numerator. This proves sharpness.
+\end{proof}
+
+For the six readouts above, $M=27$ and $c_3=1/27$. Thus the optimal
+coefficient of $\tau\sum_i|1-\lambda_i^3|^2$ in the negative
+exponent is one.
+
+\begin{rem}[A direct inner product proof]
+For the power phases the bound with $c_p$ also follows without
+Fourier expansion. With the same conditioning write the phase
+matrix as $D(t,u)$. Cauchy--Schwarz in $t$, followed by expansion
+of the square and the triangle inequality, gives
+\[
+ |\E_{t,u}F(t)G(u)D(t,u)|^2
+ \le \E_{u,v}|\E_t D(t,u)\overline{D(t,v)}|.
+\]
+This quantity factors over the active inputs. For a single input
+and a column difference $r\in\{0,\ldots,p-1\}$, the inner product
+is $((p-r)\lambda^r+r\lambda^{r-p})/p$, of squared modulus
+$1-r(p-r)|1-\lambda^p|^2/p^2$. Use $\sqrt{1-z}\le1-z/2$,
+average over $r$, and use the same inequality once more, noting
+$\sum_r r(p-r)=p(p^2-1)/6$. This gives the same constant $c_p$.
+The formal proof of the exponential coefficient follows this
+inner product argument, using a tangent bound for optimality.
+\end{rem}
+
+\subsection{Coincident answer tuples}
+
+The scalar theorem extends to a nonempty finite challenge set $X$ with a nonempty finite
+family of readouts, on which
+different challenges may have identical answers to every player.
+Write $Lx=(L_jx)_j$, with no injectivity assumption. Assume that
+every integer relation preserving the answer counts in each column
+has an ordered lift. The inputs remain independent and all laws have atom floor $\tau>0$. Define
+\[
+ m=|L(X)|,\qquad R=\sqrt m,\qquad
+ C(R)=\begin{cases}R\log R/(R-1)&R>1,\\1&R=1.\end{cases}
+\]
+We first give a choice of words for the estimate. Let $J$ send
+$e_x$ to the incidence vector of $Lx$. Its image is free abelian,
+so the surjection onto its image splits. This gives an integral
+projection $P$ onto $\ker J$. Choose for each $x$ an ordered lift
+$W_x$ of $Pe_x$, using the empty word if $Pe_x=0$. Write $N_x$ for its number of letters and $T_x$
+for the number of gluings. Set
+\[
+ K=\sum_x N_x^2\,2^{T_x}\tau^{-2^{T_x}}.
+\]
+Then, with $b_i$ the individual optima and $B$ the joint optimum,
+\[
+ \prod_i b_i\ \le\ B\ \le\
+   \left(\prod_i b_i\right)^{1/(1+C(R)K)}.
+\]
+A word of $2k$ letters allows the common budget
+$T_x=\binom{2k}k-\binom{2k}{k+1}$ by counting stack paths.
+
+\begin{proof}
+For a single input write
+$A(u)=\sum_{x:Lx=u}\mu(x)q(x)$ and $s=\sum_u|A(u)|$.
+Then $b\le s\le1$, and the joint optimum satisfies $B\le\prod_i s_i$.
+Indeed, summation over all challenges with fixed answer tuples
+produces $\prod_i A_i(u_i)$, while every test still has modulus
+at most one. Also
+\[
+ s^2\le m\sum_u|A(u)|^2\le mb^2 .
+\]
+For the last inequality choose independent random signs for every
+player and every letter. The expected squared modulus of the
+resulting correlation is $\sum_u|A(u)|^2$, because distinct tuples
+differ in at least one coordinate. In particular a single zero
+optimum forces $B=0$.
+
+Assume now $B>0$. All $s_i,b_i$ are positive. For $1\le t\le R$,
+\[
+ \log t\le C(R)(1-1/t).
+\]
+When $R>1$ this follows by applying the chord bound for the convex
+function $-\log x$ on $[1/R,1]$ at $x=1/t$. For $R=1$ it is
+immediate. Taking $t=s_i/b_i$ gives
+\[
+ -\log b_i\le -\log s_i + C(R)(1-b_i).
+\]
+
+Let $w_i(x)$ be the signed phase product on $W_x$ for $q_i$.
+The phase $q_i(x)/w_i(x)$ is local since its character vanishes
+on $\ker J$. Testing against its inverse therefore gives
+\[
+ 1-b_i\le\sum_x\mu_i(x)|1-w_i(x)|^2/2
+         \le\sum_x |1-w_i(x)|^2/2 .
+\]
+The empty word has phase one and contributes nothing.
+Follow each nonempty word on \emph{all} inputs. The terminal means have
+moduli $\rho_i$ with $B^{2^{T_x}}\le\prod_i\rho_i$. All terminal
+atoms have mass at least $\tau^{2^{T_x}}$. Comparing their phase
+values to the direction of the mean, and using the balanced signs,
+gives $|1-w_i(x)|^2/2\le N_x^2(1-\rho_i)/\tau^{2^{T_x}}$.
+Summing first over the inputs and then over $x$ gives
+$\sum_i(1-b_i)\le K(-\log B)$. Since
+$\sum_i(-\log s_i)\le-\log B$, the logarithmic comparison proves
+the upper bound. Product tests give the lower bound.
+\end{proof}
+
+For a sequence of inputs, the joint optima of the initial segments
+tend to zero exactly when some $b_i=0$ or
+$\sum_i(1-b_i)=\infty$. Indeed, in the absence of zeros, convergence
+of this sum implies $b_i\ge1/2$ eventually and hence convergence of
+$\sum_i(-\log b_i)$. The zero alternative is necessary. Two
+equiprobable challenges with the same answers and opposite phases
+give $b_1=0$, even if all later phases are constant.
+
+\section{Perfect strategies for sums in finite abelian groups}\label{sec:games}
+
+We prove Theorem~\ref{thm:game}. A deterministic classical
+strategy consists of one function $\F\to A$ for each player.
+For a quantum strategy we first take projective measurements
+$P_{j,s,a}$, with $j$ the player, $s$ the question and $a\in A$
+the output. For fixed $j,s$ these are orthogonal projections summing
+to the identity. Measurements of different players commute. In a
+unit vector $\xi$ the probability of the output tuple $(a_j)_j$
+at $x$ is
+\[
+ \left\langle \xi,\left(\prod_j P_{j,L_jx,a_j}\right)\xi\right\rangle .
+\]
+We allow any Hilbert space dimension. A tensor-product strategy
+with one factor per player is a special case.
+
+\subsection{An ordered obstruction bounds the value away from one}
+
+Characters $\chi:A\to\T$ separate points. Consequently, by
+Lemma~\ref{lem:circle}, \eqref{eq:annihilate} is equivalent to the
+locality of all the phases $\chi\circ g$. It suffices to test a
+generating set of characters, since local phases form a group.
+
+Suppose \eqref{eq:annihilate} fails. Choose $n\in\mathcal R$
+and $\chi$ with
+\[
+ \zeta=\chi\left(\sum_x n_xg(x)\right)\ne1.
+\]
+Fix an ordered lift $(x_i,\epsilon_i)$ from
+Theorem~\ref{thm:lift} and let $m_x$ count \emph{all} occurrences
+of $x$ in this lift. For a strategy as above set
+\[
+ U_j(s)=\sum_{a\in A}\chi(a)P_{j,s,a},
+ \qquad W_x=\overline{\chi(g(x))}\prod_j U_j(L_jx).
+\]
+These operators are unitary. If $e_x$ is the conditional probability
+of losing at $x$, the joint measurement decomposition gives
+\[
+ \|(W_x^{\pm1}-\Id)\xi\|\le2\sqrt{e_x},
+\]
+because $W_x$ acts as the identity on every winning summand. On
+the other hand
+\[
+ \prod_i W_{x_i}^{\epsilon_i}=\overline\zeta\,\Id .
+\]
+Indeed, commutation across players brings each player's letters
+together in their original order, and each of these words cancels.
+Telescoping the product minus the identity using unitary prefixes
+and applying Cauchy--Schwarz, we find
+\[
+ |1-\zeta|\le2\sum_x m_x\sqrt{e_x}
+ \le 2\left(\sum_x\frac{m_x^2}{\mu(x)}\right)^{1/2}
+       \left(\sum_x\mu(x)e_x\right)^{1/2}.
+\]
+Thus all such strategies have failure probability at least
+\begin{equation}\label{eq:failure}
+ \frac{|1-\zeta|^2}{4\sum_x m_x^2/\mu(x)}>0 .
+\end{equation}
+No attainment assumption on the supremum is needed.
+
+For example, take uniform inputs in Example~\ref{ex:six} and use
+the binary target which is one only at $100$. The sign character
+gives $\zeta=-1$ on the eight-row lift. Six inputs occur once
+and $012$ occurs twice, so $\sum_x m_x^2=10$. The failure bound
+\eqref{eq:failure} is $1/270$.
+
+\begin{rem}[General measurements]\label{rem:povm}
+The same bound holds for positive operator-valued measurements.
+Here is the dilation in the commuting model. Give each player a
+separate ancillary space $\C\oplus\C^A$, initially in the first
+summand. For one measurement $(E_a)_{a\in A}$ on the original
+Hilbert space $\mathcal H$ let
+$V_0:\mathcal H\to\mathcal H\otimes\C^A$ be the isometry
+$\xi\mapsto(\sqrt{E_a}\xi)_a$. The operator
+\[
+ \begin{pmatrix}
+  0&V_0^*\\ V_0&\Id-V_0V_0^*
+ \end{pmatrix}
+\]
+on the two summands is a self-adjoint unitary. Conjugate by it
+the coordinate projections on the second summand, assigning the
+whole first summand to one fixed output before conjugation. Their
+compressions to the initial space are the $E_a$. Use this construction
+for every question, with a single ancillary space per player.
+Matrix entries from different players commute by functional calculus.
+Since each player uses a distinct ancillary space, a product with
+one factor per player compresses to the product of the compressions.
+This preserves all joint probabilities.
+\end{rem}
+
+\subsection{A GHZ realization}
+
+Assume \eqref{eq:annihilate} and first take $A=\Z/t\Z$, $t\ge2$.
+For $\omega=\exp(2\pi i/t)$ choose a local decomposition
+\[
+ \omega^{g(x)}=\prod_j h_j(L_jx).
+\]
+On the local space $\C^t$, player $j$ measures the spectral
+projections of the unitary
+\begin{equation}\label{eq:shift}
+ M_j(s)\ket{v}=
+ \begin{cases}
+  h_j(s)\ket{v+1}, & 0\le v<t-1,\\
+  h_j(s)^{-(t-1)}\ket{0}, & v=t-1 .
+ \end{cases}
+\end{equation}
+The output is $a$ for eigenvalue $\omega^a$. The wraparound factor
+ensures $M_j(s)^t=\Id$ for arbitrary circle-valued $h_j$.
+On the GHZ state
+\[
+ \ket{\mathrm{GHZ}_t}=t^{-1/2}\sum_{v=0}^{t-1}\ket{v}^{\otimes m}
+\]
+the tensor product of the $M_j(L_jx)$ cyclically permutes the
+summands with a common multiplier. It is $\omega^{g(x)}$ for
+$v<t-1$ and $(\omega^{g(x)})^{-(t-1)}=\omega^{g(x)}$ for the last
+summand. The state is therefore in the eigenspace for the desired
+sum. For $t=2$ these are the equatorial GHZ measurements of the
+relative phase strategy \cite{WHKN}.
+
+For general $A$, use its decomposition as a product of cyclic
+groups, and play the component games in parallel. Their tensor
+product of GHZ states is a single GHZ state of local dimension $|A|$
+after a local change of labels. The trivial group needs only
+dimension one. This gives a perfect strategy, proving the equivalence
+in Theorem~\ref{thm:game}.
+
+\subsection{Coprime outputs and the carry example}
+
+Suppose $p\nmid |A|$. We again treat one cyclic factor of order
+$t$. Combine proportional columns in the local decomposition,
+retaining one representative per class. A deterministic strategy
+on the reduced system extends to all original players by giving
+the other players zero output. If $\dim V=1$, a single nonzero
+question determines the input. Otherwise write $d=\dim V\ge2$,
+$M=p^{d-1}$ and $q(x)=\omega^{g(x)}$. Define
+\[
+ F_j(s)=\prod_{y:L_jy=s}q(y).
+\]
+All $F_j(s)$ are $t$th roots of unity. Each other readout takes
+each value exactly $p^{d-2}$ times in this product, by pairwise
+surjectivity. Hence
+\[
+ F_j(s)=c_j h_j(s)^M,\qquad
+ \prod_j F_j(L_jx)=c\,q(x)^M
+\]
+for constants $c_j$ and $c=\prod_j c_j$. In particular $c$ is a
+$t$th root of unity. Absorb $c^{-1}$ into one $F_j$ and raise all
+the factors to a power inverse to $M$ modulo $t$. This expresses
+$q$ as a product of local $t$th roots. Their exponents give a
+perfect classical strategy.
+
+Finally let $p\mid |A|$, so $A/pA$ is nontrivial. Choose $a\notin pA$.
+On $\F^2$ take the three readouts $x,y,x+y$ and the target
+\begin{equation}\label{eq:GHZcarry}
+ g(x,y)=
+ \frac{\rrep{x}+\rrep{y}-\rrep{x+y}}{p}\,a .
+\end{equation}
+For any $\chi$ take $z\in\T$ with $z^p=\chi(a)$.
+Then $\chi(g(x,y))=z^{\rrep{x}}z^{\rrep{y}}z^{-\rrep{x+y}}$
+is local, so the GHZ realization applies. A perfect classical
+strategy would give $f(x)+h(y)+l(x+y)=g(x,y)$.
+Subtract the equation at $y=0$ from that at $y=1$ and sum over $x$.
+The translates of $l$ cancel, and exactly one value of $x$ causes
+a carry. We get $p(h(1)-h(0))=a$, a contradiction. This proves
+the last assertion of Theorem~\ref{thm:game}.
+
+For cyclic outputs with $a=1$, relabelling the third question as
+$-x-y$ identifies \eqref{eq:GHZcarry} with the target in Boyer's
+arithmetic game \cite{Boyer}, up to a function of the third
+question alone. Indeed $\rrep{s}+\rrep{-s}=p$ for $s\ne0$.
+The summation argument above works with three players for every
+prime $p$.
+
+\paragraph{Scope.}
+The ordered word gives a gap for a single commuting-operator game.
+The scalar gluing in Section~\ref{sec:phases} would split a remaining
+player into two players, whose operators need not commute in a
+quantum strategy. We draw no quantum repetition bound from it.
+The lifting theorem uses scalar readouts over a prime field.
+Determining which more general supports admit an ordered lift of
+every integer relation remains a separate question.
+
+\paragraph{Finite checks.}
+The accompanying script \texttt{tools/check\_examples.py} checks
+all orders in Example~\ref{ex:six} and the displayed eight-row lift.
+It counts 12 gluings for this lift, within the bound of 14 used in
+Example~\ref{ex:phase}. It also checks small instances of the
+free-product identities, the carry divisibilities and the games in
+this section. The proofs are independent of these computations.
+
+\paragraph{Formal results.}
+The accompanying
+\href{https://github.com/AxelHu/math-research/blob/main/standalone/tensor-prices/comparison/OrderedChecks.lean}{Lean statements}
+include ordered lifting, the uniform power bound with coincident
+question tuples allowed, and sharp exponential coefficients for the
+two-block tests. The formal proofs use an integral lifting argument
+for possibly different primes and do not follow every step of
+Sections~\ref{sec:groups}--\ref{sec:lift}. The statements about
+commuting measurements, dilation and perfect strategies in
+Section~\ref{sec:games} are proved on paper.
+
+\begin{thebibliography}{99}
+\bibitem{PD}
+AxelHu, with Codex,
+\href{https://github.com/AxelHu/math-research/tree/9c7be60e0c2b177d67a3ec2232af1a5a82657858/papers/phase-detection}{\emph{Detecting and comparing quadratic phases by permutation moments}},
+preprint, 2026.
+\bibitem{SR}
+AxelHu, with Dot,
+\href{https://github.com/AxelHu/entropy-and-tensors/tree/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/spectral-residue}{\emph{Spectral reduction and hidden phases in doubled codes}},
+preprint, 2026.
+\bibitem{WHKN}
+A.~Bene Watts, A.~W.~Harrow, G.~Kanwar and A.~Natarajan,
+\emph{Algorithms, bounds, and strategies for entangled XOR games},
+\arX{1801.00821}.
+\bibitem{WH}
+A.~Bene Watts and J.~W.~Helton,
+\emph{3XOR games with perfect commuting operator strategies have
+perfect tensor product strategies and are decidable in polynomial
+time}, \arX{2010.16290}.
+\bibitem{Boyer}
+M.~Boyer, \emph{Extended GHZ $n$-player games with classical
+probability of winning tending to 0}, \arX{quant-ph/0408090}.
+\bibitem{BM}
+M.~Braverman and D.~Minzer, \emph{Parallel repetition for
+$k$-player XOR games}, \arX{2610.30455}.
+\bibitem{BHMS}
+M.~R.~Bridson, J.~Howie, C.~F.~Miller III and H.~Short,
+\emph{On the finite presentation of subdirect products and the
+nature of residually free groups}, \arX{1205.6175}.
+\bibitem{GT}
+B.~Green and T.~Tao, \emph{The quantitative behaviour of polynomial
+orbits on nilmanifolds}, \arX{0709.3562}.
+\bibitem{Mittal}
+K.~Mittal, \emph{Exponential parallel repetition for all multiplayer
+games: an exposition}, \arX{2612.19512}.
+\bibitem{Murta}
+G.~Murta, R.~Ramanathan, N.~M\'oller and M.~Terra Cunha,
+\emph{Quantum bounds on multiplayer linear games and device-independent
+witness of genuine tripartite entanglement}, \arX{1510.09210}.
+\bibitem{Tang}
+Z.~Tang, C.~Zhu, G.~Bai, X.~Wang and R.~Chen, \emph{A sharp
+local-question threshold for GHZ-equatorial completeness in
+four-player XOR games}, \arX{2608.11139}.
+\end{thebibliography}
+\end{document}

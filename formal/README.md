@@ -256,3 +256,4 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [403](../papers/observation-rank/) | [formal/RankTransport/Extremum.lean](../standalone/tensor-prices/formal/RankTransport/Extremum.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
 | [404](../papers/simultaneous-coordinates/) | [formal/Splitting/Strings.lean](../standalone/tensor-prices/formal/Splitting/Strings.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
 | [405](../papers/submodule-chains/) | [formal/ChainComparison/ChainAction.lean](../standalone/tensor-prices/formal/ChainComparison/ChainAction.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [406](../papers/ordered-cancellation/) | [comparison/OrderedChecks.lean](../standalone/tensor-prices/comparison/OrderedChecks.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |

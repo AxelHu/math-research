@@ -150,3 +150,10 @@ The original project uses Lean 4.29.0. This package includes those modules
 under the same MIT license, with the import lists, divisibility interface
 and proofs adapted for Lean 4.37.1. It does not require a checkout of
 the original project.
+
+## Ordered cancellation
+
+[Paper](../../../papers/ordered-cancellation/) · [Statements](OrderedChecks.lean)
+
+After building this package, run
+`lake env lean -j1 -t0 -DwarningAsError=true OrderedChecks.lean`.
