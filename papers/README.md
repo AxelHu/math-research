@@ -90,6 +90,11 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 357 | [Simultaneous bases for two-point fusion and powers of differences on an annulus](fusion-bases/) | [PDF](fusion-bases/paper.pdf) · [TeX](fusion-bases/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionBasesLifting.lean) |
 | 358 | [Extreme minors and simultaneous bases in two-point fusion](fusion-minors/) | [PDF](fusion-minors/paper.pdf) · [TeX](fusion-minors/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionMinorsEliminate.lean) |
 | 359 | [Simultaneous bases for two-point fusion in types A and C](fusion-cartier/) | [PDF](fusion-cartier/paper.pdf) · [TeX](fusion-cartier/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionCartierTransfer.lean) |
+| 360 | [Extremal degrees in truncated Weyl modules, fusion and LLT polynomials](jet-top/) | [PDF](jet-top/paper.pdf) · [TeX](jet-top/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/JetTopDetection.lean) |
+| 361 | [One degree below the fusion bound](jet-next/) | [PDF](jet-next/paper.pdf) · [TeX](jet-next/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/JetNextAssembly.lean) |
+| 362 | [A Springer quotient and cut formulas for truncated Weyl modules](springer-cuts/) | [PDF](springer-cuts/paper.pdf) · [TeX](springer-cuts/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/SpringerCutsSwaps.lean) |
+| 363 | [Propagation through unit cuts in the balanced fusion problem](unit-cuts/) | [PDF](unit-cuts/paper.pdf) · [TeX](unit-cuts/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/UnitCutsProduct.lean) |
+| 364 | [A wall exact sequence for truncated Weyl modules](cut-walls/) | [PDF](cut-walls/paper.pdf) · [TeX](cut-walls/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/CutWallsWeyl.lean) |
 
 
 ## Geometry and fractals

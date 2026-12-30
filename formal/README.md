@@ -210,3 +210,8 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [357](../papers/fusion-bases/) | [FusionBasesLifting](../standalone/llt-graphs/formal/CommutingLifts/FusionBasesLifting.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [358](../papers/fusion-minors/) | [FusionMinorsEliminate](../standalone/llt-graphs/formal/CommutingLifts/FusionMinorsEliminate.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [359](../papers/fusion-cartier/) | [FusionCartierTransfer](../standalone/llt-graphs/formal/CommutingLifts/FusionCartierTransfer.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [360](../papers/jet-top/) | [JetTopDetection](../standalone/llt-graphs/formal/CommutingLifts/JetTopDetection.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [361](../papers/jet-next/) | [JetNextAssembly](../standalone/llt-graphs/formal/CommutingLifts/JetNextAssembly.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [362](../papers/springer-cuts/) | [SpringerCutsSwaps](../standalone/llt-graphs/formal/CommutingLifts/SpringerCutsSwaps.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [363](../papers/unit-cuts/) | [UnitCutsProduct](../standalone/llt-graphs/formal/CommutingLifts/UnitCutsProduct.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [364](../papers/cut-walls/) | [CutWallsWeyl](../standalone/llt-graphs/formal/CommutingLifts/CutWallsWeyl.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

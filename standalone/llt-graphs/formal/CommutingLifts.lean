@@ -23,3 +23,10 @@ public import CommutingLifts.FusionCartierTransfer
 public import CommutingLifts.FusionMinorsEliminate
 public import CommutingLifts.FusionMinorsSeam
 public import CommutingLifts.FusionMinorsUncross
+public import CommutingLifts.CutWallsWeyl
+public import CommutingLifts.JetNextAffine
+public import CommutingLifts.JetNextAssembly
+public import CommutingLifts.JetNextGaps
+public import CommutingLifts.JetTopDetection
+public import CommutingLifts.JetTopRun
+public import CommutingLifts.UnitCutsProduct

@@ -127,3 +127,25 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Extremal degrees, Springer quotients and cuts
+
+- [360 · Extremal degrees in truncated Weyl modules, fusion and LLT polynomials](../../papers/jet-top/)
+- [361 · One degree below the fusion bound](../../papers/jet-next/)
+- [362 · A Springer quotient and cut formulas for truncated Weyl modules](../../papers/springer-cuts/)
+- [363 · Propagation through unit cuts in the balanced fusion problem](../../papers/unit-cuts/)
+- [364 · A wall exact sequence for truncated Weyl modules](../../papers/cut-walls/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in jt-detection jt-matching jt-newton nt-lift nt-pieri nt-triple sp-packing sp-prefix sp-select uc-artin uc-grid uc-readout wl-basis wl-shear; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.
