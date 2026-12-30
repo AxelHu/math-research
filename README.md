@@ -33,6 +33,11 @@ cohomology in [high internal degrees](papers/chromatic-slice/) and
 [at the tail](papers/chromatic-tail/), and a [torsion formula](papers/graph-adjoint/)
 for partially commutative Lie algebras.
 
+The [block invariants project](standalone/block-invariants/) contains
+the [Witt group calculation](papers/witt-layers/), a [test for functorial
+equivalence](papers/marked-layers/) and [recovery from a finite segment
+of odd K-groups](papers/pointed-blocks/).
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and

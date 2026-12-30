@@ -1,0 +1,86 @@
+\section{Independent checks and scope}\label{sec:checks}
+
+\subsection{A count on the original morphism spaces}
+The obstruction in Proposition~\ref{prop:gap} also occurs without
+passing to the quotient. Here is a computation with small orbit data.
+For $s,t\in E$ regard \eqref{eq:binary} as a representation of the
+parameter group $C_3^2$, whose two generators act by $s,t$.
+Over $\F_2$ the simple types consist of the trivial type and the
+four inverse pairs of nontrivial linear characters. Their endomorphism
+fields have sizes $q_i=2,4,4,4,4$. Write $m_i(s,t)$ for their
+multiplicities. Each of the three characters in \eqref{eq:binary}
+contributes its displayed multiplicity to the corresponding inverse
+pair, or twice that multiplicity to the trivial type if it restricts
+trivially. For a submodule type $d=(d_i)$ let
+\[
+ A_d=\sum_{s,t\in E}\lambda(\det(s,t))
+                    \prod_i \genfrac{[}{]}{0pt}{}{m_i(s,t)}{d_i}_{q_i},
+ \qquad
+ h_d=\prod_i|\GL_{d_i}(q_i)|.
+\]
+The brackets are Gaussian coefficients, zero outside their range.
+The two ranks in order $2^j$ are
+\[
+ \frac1{81}\sum_{d_0+2\sum_{i>0}d_i=j} h_d |A_d|^2,\qquad
+ \frac1{81}\sum_{d_0+2\sum_{i>0}d_i=j} h_d A_d^2.
+\]
+Indeed one chooses an invariant subspace for each pair on each side,
+then an intertwining isomorphism. This is \eqref{eq:all} before
+grouping into simultaneous conjugacy classes. Here the second formula
+uses $\lambda^2=\bar\lambda$.
+
+For $j<12$ each $A_d$ is real. Dependent pairs contribute weight one.
+For independent pairs the subspace is $E$-invariant. On the
+subspace the four multiplicities of nontrivial types sum to less
+than six, so two coincide. A transposition of those two lines is
+realized by an element of $\GL_2(3)$ with determinant $-1$:
+the projective action is $S_4$, with determinant inducing the sign.
+The restricted representation is unchanged up to isomorphism
+after that transposition. Pairing the choices of independent $s,t$
+for this subspace by the transposition conjugates the root of unity
+and preserves $d$. This proves the claim. Hence the full difference
+comes from $j=12$.
+
+The script \texttt{tools/cyclic\_marks.py} uses both the Heisenberg
+product and the submodule calculation above, with integer arithmetic
+in $\Z[\zeta_3]$. The total ranks it gives are
+\[
+\begin{array}{lr}
+ d(X_\lambda,X_\lambda)&275317841957168186934405821064412833604528\\
+ d(X_\lambda,X_{\lambda^2})&275317841957168186934405821064412659422128 .
+\end{array}
+\]
+
+\subsection{Formal verification}
+The accompanying Lean 4 files whose module names begin with
+\texttt{CommutingLifts.MarkedLayers} verify the following parts. We specify inputs as well as outputs.
+\begin{itemize}
+\item \texttt{Twist} and \texttt{Profile} prove the centre calculation
+for twisted convolution, the strict inequality of sums for
+area-preserving partial matches, the implication from the four
+fixed dimensions and the $9$ versus $1$ dimensions over the ternary
+plane. The passage from bimodules to the twisted algebras is on paper.
+\item \texttt{Fourier} proves the zero-or-one multiplicity for
+character translation on a subgroup, assuming enough roots of unity.
+\texttt{Cyclic} constructs the right inverse for the restriction
+matrix from matrix-unit lifts and the cyclic trace decomposition.
+\texttt{Power} proves the two power identities and period-two
+calculation for permutations with the specified intertwiners.
+\item \texttt{Frobenius}, \texttt{TwoGroups}, \texttt{Binary},
+\texttt{Collision} and \texttt{Counts} give the commuting-pair
+parametrization, the two explicit groups of order $147$, their
+nonisomorphism and faithful actions, a bijection with simultaneous
+conjugators for every commuting pair, and equality of the joint
+fixed-point counts for any set acted on by the product of the two
+ambient automorphism groups. In particular the conjugators in
+the binary example are constructed inside the automorphism group
+of the additive space.
+\item \texttt{Lattice} proves the triangular determinant and
+cancellation statements and the sharp denominator implication
+from a scaled factorization and a primitive detecting functional.
+The stabilizer and divisibility bounds furnishing this factorization
+are proved in Section~\ref{sec:lattice}.
+\end{itemize}
+The vertex and block theory, categorical arguments, character
+interpretations and external numerical theorem have not been
+formalized here.

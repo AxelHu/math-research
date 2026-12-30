@@ -108,6 +108,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 375 | [The top degrees of first chromatic cohomology](chromatic-slice/) | [PDF](chromatic-slice/paper.pdf) · [TeX](chromatic-slice/paper.tex) · [Lean](../standalone/chromatic-homology/formal/CommutingLifts/ChromaticSliceHigher.lean) |
 | 376 | [Chromatic cohomology and current Lie algebras](chromatic-tail/) | [PDF](chromatic-tail/paper.pdf) · [TeX](chromatic-tail/paper.tex) · [Lean](../standalone/chromatic-homology/formal/CommutingLifts/ChromaticTailTruncatedForms.lean) |
 | 377 | [Integral adjoint homology of partially commutative Lie algebras](graph-adjoint/) | [PDF](graph-adjoint/paper.pdf) · [TeX](graph-adjoint/paper.tex) · [Lean](../standalone/chromatic-homology/formal/CommutingLifts/CommutingLeavesOnset.lean) |
+| 378 | [Witt lengths in the K-theory of truncated polynomial algebras](witt-layers/) | [PDF](witt-layers/paper.pdf) · [TeX](witt-layers/paper.tex) · [Lean](../standalone/block-invariants/formal/CommutingLifts/WittLayersIdentify.lean) |
+| 379 | [Cyclic marks and functorial equivalence of blocks](marked-layers/) | [PDF](marked-layers/paper.pdf) · [TeX](marked-layers/paper.tex) · [Lean](../standalone/block-invariants/formal/CommutingLifts/MarkedLayersCounts.lean) |
+| 380 | [Abelian defect groups from odd algebraic K-groups](pointed-blocks/) | [PDF](pointed-blocks/paper.pdf) · [TeX](pointed-blocks/paper.tex) · [Lean](../standalone/block-invariants/formal/CommutingLifts/PointedBlocksCutoff.lean) |
 
 
 ## Geometry and fractals
