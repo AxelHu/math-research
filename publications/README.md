@@ -8,6 +8,7 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2612.11881v1](https://hexagonmath.org/2612.11881v1) | [Exact products, dimension and recovery for real flags and self-affine measures](2612.11881/) | [PDF](2612.11881/v1/paper.pdf) · [TeX](2612.11881/v1/paper.tex) | [Lean](2612.11881/#lean-proofs) |
 | [2612.10963v1](https://hexagonmath.org/2612.10963v1) | [One contracting word and critical Hausdorff gauges](2612.10963/) | [PDF](2612.10963/v1/paper.pdf) · [TeX](2612.10963/v1/paper.tex) | [Lean](2612.10963/#lean-proofs) |
 | [2612.09835v1](https://hexagonmath.org/2612.09835v1) | [Pairwise filtrations and Schur-positive cumulants from collisions of eigenvalues](2612.09835/) | [PDF](2612.09835/v1/paper.pdf) · [TeX](2612.09835/v1/collisions.tex) · [Sections](2612.09835/v1/collisions/) | [Lean](2612.09835/#lean-proofs) |
 | [2612.09825v1](https://hexagonmath.org/2612.09825v1) | [Schur positivity of LLT and Macdonald cumulants](2612.09825/) | [PDF](2612.09825/v1/paper.pdf) · [TeX](2612.09825/v1/paper.tex) | [Lean](2612.09825/#lean-proofs) |
