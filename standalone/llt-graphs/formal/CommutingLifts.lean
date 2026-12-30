@@ -13,3 +13,13 @@ public import CommutingLifts.EndpointFusionEuler
 public import CommutingLifts.PairedFlagsMatching
 public import CommutingLifts.PetersonJetsFive
 public import CommutingLifts.TruncatedFlagsDetector
+public import CommutingLifts.FusionBasesAnnularSigns
+public import CommutingLifts.FusionBasesLifting
+public import CommutingLifts.FusionBasesSignedBox
+public import CommutingLifts.FusionBasesStrings
+public import CommutingLifts.FusionCartierDrop
+public import CommutingLifts.FusionCartierPolarization
+public import CommutingLifts.FusionCartierTransfer
+public import CommutingLifts.FusionMinorsEliminate
+public import CommutingLifts.FusionMinorsSeam
+public import CommutingLifts.FusionMinorsUncross

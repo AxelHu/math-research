@@ -1,0 +1,97 @@
+\section{Changing the shortening along a branch}
+
+In the grid construction, regard $b$ as a preliminary shortening
+at the vertices. Increasing one $b_w$ by $r$ shortens every
+edge incident to $w$ by $r$. If the new lengths are
+nonnegative, this changes the shortest path distances by
+\begin{equation}\label{e:shrink}
+\begin{split}
+             A_{wi}&\longmapsto A_{wi}-r,\qquad i\ne w,\\
+             A_{ij}&\longmapsto
+                 \min(A_{ij}, A_{iw}+A_{wj}-2r),
+                              \qquad i,j\ne w,\quad i\ne j .
+\end{split}
+\end{equation}
+Indeed a shortest simple path meets $w$ at most once.
+The concatenation through $w$ gives the upper bound even
+if a walk repeats a vertex. Write $S_w(r)$ for this operation.
+Deleting $w$ with choice $r$ is $S_w(r)$ followed by
+forgetting $w$.
+
+\begin{lem}\label{l:contract}
+If $A_{vw}\ge r+s$ for $v\ne w$ and both shortenings are
+feasible, $S_v(s)$ and $S_w(r)$ commute. The assertion is
+valid if either or both centers are forgotten after their
+own shortening.
+\end{lem}
+\begin{proof}
+For $i,j$ away from the centers the two orders give the minimum
+over the direct distance and the four paths through $v$, through
+$w$, through $v,w$ and through $w,v$, with reductions $2s,2r$
+for the respective visits. The extra candidate through $v,w,v$
+exceeds the single-$v$ candidate by $2(A_{vw}-r-s)$, and
+likewise in the other order. With $w$ an endpoint the distance
+to $j\notin\{v,w\}$ in both orders is
+\[
+                     \min(A_{wj},A_{wv}+A_{vj}-2s)-r .
+\]
+The analogous formula holds at $v$ and the new distance of the
+centers is $A_{vw}-r-s$. The updates on surviving vertices do
+not read a forgotten center.
+\end{proof}
+
+\begin{prop}\label{p:independence}
+Suppose a branch is feasible with preliminary shortening $b$
+and total choices $e=b+k$. Replace $b$ by any smaller
+nonnegative list $\tilde b$, with the same unshortened
+lengths. Then the branch with choices $\tilde k=e-\tilde b$
+is feasible and has exactly the same terminal distances.
+\end{prop}
+\begin{proof}
+It suffices to lower $b_w$ by $r$ at one vertex. The old initial
+distances are obtained from the new ones by $S_w(r)$. Move
+this operation forward through the list of eliminations until
+it sits immediately before the deletion of $w$.
+At a step eliminating $v$ with choice $s$, if $A$ is the
+distance array before this pending $S_w(r)$,
+feasibility in the original list gives
+$s\le A_{vw}-r$. The other distances from $v$ can only have
+decreased under $S_w(r)$, so eliminating $v$ first is feasible.
+The remaining distance from $w$ to any $j$ before $S_w(r)$
+is still at least $r$, by \eqref{e:jump} and $A_{vj}\ge s$.
+Thus Lemma~\ref{l:contract} applies at each step. Finally
+$S_w(r)$ followed by deletion with choice $k_w$ is deletion
+with choice $r+k_w$, directly by \eqref{e:shrink}.
+\end{proof}
+
+\begin{lem}\label{l:edge}
+For every feasible chain,
+\[
+ c_{ai}=0\quad (a>2i), \qquad b_{2i-1,i}=c_{2i,i}
+                               \quad (2i\le m).
+\]
+All diagonal edges
+$(a,i)\,--\,(a+1,i+1)$ with $2i\le a<m$
+can be dropped without changing the shortest path distances.
+\end{lem}
+\begin{proof}
+Induct on $i$. The earlier columns contribute nothing to
+$C_{2i-1,i-1}$ or to $C_{2i,i-1}$. This gives the second
+equality. The edge from $(2i-1,i)$ to $(2i,i)$ then forces
+$b_{2i,i}=0$, hence $c_{2i+1,i}=0$ if present. Proceed along
+column $i$. A zero increment forces the next $b$ to vanish
+and the same formula forces the next increment to vanish.
+This proves the first assertion, including $i=1$, where the
+earlier sum is empty.
+
+To omit the indicated diagonal, go instead through
+$(a-1,i)$ and $(a,i+1)$. The difference between this detour
+length and the original length is
+\[
+         2\big(c_{a+1,i+1}-b_{a-1,i}-b_{a,i+1}\big)\le0 .
+\]
+Indeed the sum of the two $b$'s is at least
+$C_{a+1,i+1}-C_{a-1,i-1}$, with the second term zero by
+$a\ge 2i$. The only diagonal in the detour has an earlier
+level, so induction removes all the indicated edges.
+\end{proof}

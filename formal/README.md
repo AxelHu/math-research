@@ -207,3 +207,6 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [354](../papers/paired-flags/) | [PairedFlagsMatching](../standalone/llt-graphs/formal/CommutingLifts/PairedFlagsMatching.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [355](../papers/peterson-jets/) | [PetersonJetsFive](../standalone/llt-graphs/formal/CommutingLifts/PetersonJetsFive.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [356](../papers/endpoint-fusion/) | [EndpointFusionEuler](../standalone/llt-graphs/formal/CommutingLifts/EndpointFusionEuler.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [357](../papers/fusion-bases/) | [FusionBasesLifting](../standalone/llt-graphs/formal/CommutingLifts/FusionBasesLifting.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [358](../papers/fusion-minors/) | [FusionMinorsEliminate](../standalone/llt-graphs/formal/CommutingLifts/FusionMinorsEliminate.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [359](../papers/fusion-cartier/) | [FusionCartierTransfer](../standalone/llt-graphs/formal/CommutingLifts/FusionCartierTransfer.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

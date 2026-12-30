@@ -107,3 +107,23 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Simultaneous bases for two-point fusion
+
+- [357 · Simultaneous bases for two-point fusion and powers of differences on an annulus](../../papers/fusion-bases/)
+- [358 · Extreme minors and simultaneous bases in two-point fusion](../../papers/fusion-minors/)
+- [359 · Simultaneous bases for two-point fusion in types A and C](../../papers/fusion-cartier/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in sb-evaluation sb-fibers sb-strings sb-winding mp-balls mp-band mp-uncross ct-newton ct-polar ct-trace ct-transfer; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

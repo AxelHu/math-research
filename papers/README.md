@@ -87,6 +87,9 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 354 | [Truncated Weyl modules and ordered matchings in type A](paired-flags/) | [PDF](paired-flags/paper.pdf) · [TeX](paired-flags/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/PairedFlagsMatching.lean) |
 | 355 | [Three colours and the PBW filtration for truncated Weyl modules of type A₂](peterson-jets/) | [PDF](peterson-jets/paper.pdf) · [TeX](peterson-jets/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/PetersonJetsFive.lean) |
 | 356 | [Balanced fusion at the two ends of type A](endpoint-fusion/) | [PDF](endpoint-fusion/paper.pdf) · [TeX](endpoint-fusion/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/EndpointFusionEuler.lean) |
+| 357 | [Simultaneous bases for two-point fusion and powers of differences on an annulus](fusion-bases/) | [PDF](fusion-bases/paper.pdf) · [TeX](fusion-bases/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionBasesLifting.lean) |
+| 358 | [Extreme minors and simultaneous bases in two-point fusion](fusion-minors/) | [PDF](fusion-minors/paper.pdf) · [TeX](fusion-minors/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionMinorsEliminate.lean) |
+| 359 | [Simultaneous bases for two-point fusion in types A and C](fusion-cartier/) | [PDF](fusion-cartier/paper.pdf) · [TeX](fusion-cartier/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionCartierTransfer.lean) |
 
 
 ## Geometry and fractals
