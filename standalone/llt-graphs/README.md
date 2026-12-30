@@ -209,3 +209,22 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Pair filtrations and ribbon squares
+
+- [384 · Triangle tests and common graph expansions for LLT polynomials](../../papers/filtered-triangles/)
+- [385 · The LLT filtration of a ribbon square and divisors of cumulants](../../papers/ribbon-filtration/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in ft-local rf-swap; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

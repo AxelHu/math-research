@@ -40,3 +40,5 @@ public import CommutingLifts.GraphicCutsCycles
 public import CommutingLifts.GraphicCutsProjection
 public import CommutingLifts.ThreeLaneLex
 public import CommutingLifts.WordBoardsCollision
+public import CommutingLifts.FilteredTrianglesLift
+public import CommutingLifts.RibbonFiltrationDiagram

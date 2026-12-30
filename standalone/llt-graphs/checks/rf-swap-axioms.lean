@@ -1,0 +1,32 @@
+import CommutingLifts.RibbonFiltrationDiagram
+open CommutingLifts.RibbonFiltration
+#check CommutingLifts.RibbonFiltration.fiber_divisibility
+#print axioms CommutingLifts.RibbonFiltration.fiber_divisibility
+#check CommutingLifts.RibbonFiltration.pair_sign
+#print axioms CommutingLifts.RibbonFiltration.pair_sign
+#check CommutingLifts.RibbonFiltration.swap_stable
+#print axioms CommutingLifts.RibbonFiltration.swap_stable
+#check CommutingLifts.RibbonFiltration.sign_mod
+#print axioms CommutingLifts.RibbonFiltration.sign_mod
+#check CommutingLifts.RibbonFiltration.graded_sign
+#print axioms CommutingLifts.RibbonFiltration.graded_sign
+#check CommutingLifts.RibbonFiltration.exhaustive
+#print axioms CommutingLifts.RibbonFiltration.exhaustive
+#check CommutingLifts.RibbonFiltration.row_generated_sign
+#print axioms CommutingLifts.RibbonFiltration.row_generated_sign
+#check CommutingLifts.RibbonFiltration.row_sum_mem
+#print axioms CommutingLifts.RibbonFiltration.row_sum_mem
+#check CommutingLifts.RibbonFiltration.generated_invariants
+#print axioms CommutingLifts.RibbonFiltration.generated_invariants
+#check CommutingLifts.RibbonFiltration.generated_image_charZero
+#print axioms CommutingLifts.RibbonFiltration.generated_image_charZero
+#check CommutingLifts.RibbonFiltration.diagram_image
+#print axioms CommutingLifts.RibbonFiltration.diagram_image
+#check CommutingLifts.RibbonFiltration.diagram_initial
+#print axioms CommutingLifts.RibbonFiltration.diagram_initial
+#check CommutingLifts.RibbonFiltration.diagram_exhaustive
+#print axioms CommutingLifts.RibbonFiltration.diagram_exhaustive
+#check CommutingLifts.RibbonFiltration.diagram_stable
+#print axioms CommutingLifts.RibbonFiltration.diagram_stable
+#check CommutingLifts.RibbonFiltration.diagram_sign
+#print axioms CommutingLifts.RibbonFiltration.diagram_sign

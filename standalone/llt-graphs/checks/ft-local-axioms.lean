@@ -1,0 +1,16 @@
+import CommutingLifts.FilteredTrianglesLift
+open CommutingLifts.FilteredTriangles
+#check CommutingLifts.FilteredTriangles.mem_origin_power
+#print axioms CommutingLifts.FilteredTriangles.mem_origin_power
+#check CommutingLifts.FilteredTriangles.leading
+#print axioms CommutingLifts.FilteredTriangles.leading
+#check CommutingLifts.FilteredTriangles.cancel_jet
+#print axioms CommutingLifts.FilteredTriangles.cancel_jet
+#check CommutingLifts.FilteredTriangles.product_dvd_of_dvd
+#print axioms CommutingLifts.FilteredTriangles.product_dvd_of_dvd
+#check CommutingLifts.FilteredTriangles.simultaneous_lift
+#print axioms CommutingLifts.FilteredTriangles.simultaneous_lift
+#check CommutingLifts.FilteredTriangles.product_dvd_iff
+#print axioms CommutingLifts.FilteredTriangles.product_dvd_iff
+#check CommutingLifts.FilteredTriangles.lift_powers
+#print axioms CommutingLifts.FilteredTriangles.lift_powers

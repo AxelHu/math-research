@@ -114,6 +114,8 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 381 | [Lifting partially commuting matrices modulo the square of a prime](graphs/) | [PDF](graphs/paper.pdf) · [TeX](graphs/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/Forest.lean) |
 | 382 | [Character degrees and class sizes over local rings of residue characteristic two](comparison/) | [PDF](comparison/paper.pdf) · [TeX](comparison/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/JordanBoundary.lean) |
 | 383 | [Interpolation on plane polygraphs and the three-matrix theorem over rings](incidence/) | [PDF](incidence/paper.pdf) · [TeX](incidence/paper.tex) · [Lean](../standalone/commuting-matrices/formal/CommutingLifts/CommutingTriple.lean) |
+| 384 | [Triangle tests and common graph expansions for LLT polynomials](filtered-triangles/) | [PDF](filtered-triangles/paper.pdf) · [TeX](filtered-triangles/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FilteredTrianglesLift.lean) |
+| 385 | [The LLT filtration of a ribbon square and divisors of cumulants](ribbon-filtration/) | [PDF](ribbon-filtration/paper.pdf) · [TeX](ribbon-filtration/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/RibbonFiltrationDiagram.lean) |
 
 
 ## Geometry and fractals
