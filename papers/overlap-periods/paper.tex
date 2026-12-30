@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{booktabs,xcolor}
+\usepackage[unicode,colorlinks,allcolors=blue!40!black,bookmarksnumbered]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{exm}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Dp}{\mathcal D}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\LU}{\simeq_{\mathrm{LU}}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\gcut}{H_{\mathrm{cut}}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lead}[1]{\smallskip\noindent\textbf{#1}\enspace}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\soft}{soft}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\rad}{rad}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={A gcd theorem and arbitrary periods for local unitary overlap},
+ pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)}}
+\title{\vspace{-10mm}\textcolor{blue!40!black}{A gcd theorem and arbitrary periods\\ for local unitary overlap}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{December 2026}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Agroup}{\mathsf A}
+\begin{document}
+\maketitle
+\vspace{-10mm}
+\begin{abstract}
+For products of phase tensors with bounded register dimensions
+in odd characteristic we prove a subtraction theorem. The losses in
+local unitary overlap at powers $a>b$ control the loss at $a-b$,
+uniformly in the number of registers. Thus along a sequence,
+the set of powers whose overlaps tend to one is empty or consists
+of all positive multiples of one integer. For two-record states
+the result holds in every characteristic.
+We construct six-party pure states for which the tensor powers
+approaching local unitary equivalence are exactly the multiples of
+an arbitrary prescribed positive integer. The field, readouts and
+maximum register dimension are fixed, and the Schmidt spectra on
+every cut agree and are flat. More generally, any finite abelian
+group can govern the comparison of products. The negative logarithm
+of the optimal overlap is comparable to a scaled difference of
+multiplicities plus the indicator of unequal group sums. This holds
+uniformly in the product length. The construction uses continuous
+paths of indecomposable two-dimensional phases between different
+splittings into scalar factors. The lower bound uses square repair
+and a local additive invariant stable under every possible exact
+refactorization.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+
+\section{A power law depending on a residue}
+
+For unit pure states write $\alpha(S,T)$ for the maximum absolute
+inner product after independent unitaries at the labelled parties.
+On powers each party may act jointly on all its copies.
+Write $L(S,T)=-\log\alpha(S,T)$, using natural logarithms.
+We use a common tensor factor on the two sides and compare the
+whole products, including that factor. Thus any approximation
+error includes the error on the common factor.
+
+\begin{thm}[Arbitrary periods]\label{t:period}
+For every $q\ge2$ there are fixed six-party states $A,B$ and a
+sequence $C_n$ such that, uniformly for $n,m\ge1$,
+\begin{equation}\label{e:period}
+ L\big((C_n\otimes A)^{\otimes m},(C_n\otimes B)^{\otimes m}\big)
+       \asymp_q \frac{m}{n}+\ind_{\{q\nmid m\}} .
+\end{equation}
+The two products have identical flat nonzero Schmidt spectra on
+every cut. Each is a product of states with local dimensions three
+or nine. The unitaries in the maximum are unrestricted within each
+party.
+\end{thm}
+
+Here the limit for testing a fixed power is $n\to\infty$.
+For instance at period three, the overlap for powers three and six
+tends to one. The overlaps for powers one, two, four and five stay
+bounded away from one. At any finite $n$ no power gives exact
+equivalence. Even in the class of states used here, exact
+equivalence of an odd power forces exact equivalence at one copy
+\cite{prices}. The corresponding uniform approximate statement
+fails for every fixed power greater than one.
+
+The common factor has logarithmic local dimension $O_q(n)$. It
+consists entirely of independent bounded registers. In the language
+of approximate catalysis the choice of the shared state matters.
+Van Dam and Hayden \cite{vdh} give bipartite universal transformations
+without communication. Leung, Toner and Watrous \cite{ltw} study
+coherent exchange of multipartite pure states with prior shared
+entanglement. Here we specify a restricted product family of shared
+states and derive both an achievable overlap and a bound against
+\emph{all} local unitaries for that family. Replacing $C_n$ by a
+different resource can change the answer.
+
+\subsection{The simultaneous statement}
+
+Let $\Agroup$ be a finite abelian group, written additively. For two
+lists $\mathbf g,\mathbf h\in\Agroup^m$ put
+\[
+ d(\mathbf g,\mathbf h)=\frac12\sum_{a\in\Agroup}
+           |\#\{i:g_i=a\}-\#\{i:h_i=a\}|,\qquad
+                     s(\mathbf g)=\sum_i g_i .
+\]
+Thus $d$ is the least number of unequal pairs after a permutation.
+\begin{thm}[Finite group comparison]\label{t:group}
+There are fixed states $A_g$ for $g\in\Agroup$ and one family $C_n$
+common to all the labels, with the format of Theorem~\ref{t:period}.
+Writing
+\[
+ T_n(\mathbf g)=\bigotimes_{i=1}^m (C_n\otimes A_{g_i}),
+\]
+we have, uniformly in $m,n$ and the lists,
+\begin{equation}\label{e:group}
+ L(T_n(\mathbf g),T_n(\mathbf h))
+ \asymp_{\Agroup}
+ \frac{d(\mathbf g,\mathbf h)}{n}+
+               \ind_{\{s(\mathbf g)\ne s(\mathbf h)\}} .
+\end{equation}
+The same comparison holds for the minimum square repair cost on
+the original registers and for the logarithmic overlap with any
+fixed number of word records at least two. Constants for the latter
+may also depend on the number of records.
+\end{thm}
+
+Use constant labels $1,0$ in $\Z/q\Z$ for
+Theorem~\ref{t:period}. More generally, for fixed length, equality
+in the large-$n$ limit is exactly equality of the two group sums.
+This realizes the group addition law using lists of equal length,
+with the zero label available for padding. For lengths growing with
+$n$ the overlaps tend to one exactly when the sums eventually agree
+and $d=o(n)$.
+
+\subsection{Why there is a single period}
+
+Section~\ref{sec:sub} proves the converse in the bounded-register
+model of \cite{prices}. In odd characteristic, write $L_j$ for
+the loss at $j$ copies of two products in this model. Then
+\[
+           L_{\gcd(a,b)}\asymp_{a,b} L_a+L_b .
+\]
+The field, readouts and maximum register dimension are fixed,
+and $a,b$ are positive integers. This applies to ordinary states
+and to each fixed number of records at least two. With two records
+the field may also have characteristic two. The proof first solves
+a problem about joining edges in a directed graph with unequal
+incoming and outgoing degrees. It then reduces the maximum dimension
+of a repeated register by one. This step allows different powers to
+use incompatible splittings of a given register.
+
+\section{The states and the comparison input}
+
+For an alphabet $W=\F_3^r$ use words $(x,y)\in W^2$ and the readouts
+$x,y,x+y$, each duplicated. For a real phase $f$ put
+\[
+ X_f=\frac1{|W|}\sum_{x,y\in W}\ee(f(x,y))
+             \ket{x,x,y,y,x+y,x+y},\qquad
+                 \ee(v)=\exp(2\pi\ii v).
+\]
+All coefficients on this fixed support have the same modulus.
+On any cut at least one side sees two different readouts and thus
+identifies the word. The reduced state on the opposite side is
+diagonal and uniform on its support, since the readouts are linear.
+This proves the assertion on the cut spectra, also for products.
+The version with $a$ records uses $a$ independent words, one
+additional party recording each word, with the phase evaluated on
+their sum and the original parties receiving tuples of letters.
+
+We use the square repair theorem of \cite{repair}, with the exact
+classification and record inequalities of \cite{prices}. Here are
+the precise consequences. A local phase is a sum modulo one of
+functions of $x$, $y$ and $x+y$. Products of registers correspond
+to adding their phases on direct sums. An exact repair changes the
+phase arrays on the given registers until the two products have the
+same stable invariant $\Xi$. Its cost is the sum on both sides of
+the squared normalized Hilbert distances between old and new arrays
+of complex units. Write $\mathfrak D_2$ for the minimum. For $r\le2$
+on each register,
+\begin{equation}\label{e:input}
+          \mathfrak D_2\ll -\log\alpha(R_f^{(2)},R_g^{(2)})
+                   \ll L(X_f,X_g).
+\end{equation}
+The same lower bound on $L$ holds with $a\ge2$ fixed records. The
+two-record loss is also bounded by a constant times $\mathfrak D_2$.
+
+A register splits if, after an invertible linear change on $W$,
+its phase is a sum of phases on proper nonzero summands modulo
+local functions. For a phase $f$ the radical $N_f$ is the largest
+subspace of $W$ whose directions in the first argument of the
+third difference give zero modulo joint local functions, with
+arbitrary other directions and base point. For the joint variables
+a local function of a readout can depend jointly on that readout
+of all the variables. Write $Q_f=W/N_f$.
+This quotient is additive over splittings. An indecomposable
+factor with $Q_f\ne0$ is counted in $\Xi$ with its bilateral type.
+Thus on two totals with equal $\Xi$ these factors match bijectively.
+When $N_f=0$ the matched factor also has zero radical and the two
+phases agree modulo local functions after an invertible linear
+alphabet change and a translation of the word. This is the
+full-quotient case of the exact classification. We need no
+description of the remaining quadratic part of $\Xi$.
+
+\section{Two-dimensional paths}
+
+Use the harmonic
+\[
+       \phi_\lambda(x,y)=\cos(2\pi\lambda(x-y)/3),
+                           \quad 0\ne\lambda\in W^* .
+\]
+The two characters in this cosine have frequencies
+$(\lambda,-\lambda)$ and $(-\lambda,\lambda)$. A word frequency is
+called local if it factors through one readout. The nonzero
+frequencies just displayed are nonlocal. Denote the scalar harmonic
+by $\phi$.
+
+\subsection{Working with small real representatives}
+
+We will use a fixed small open neighborhood of zero in the space of
+real phase arrays. The following elementary observation makes it
+possible to work there with real Fourier coefficients. For every
+one of the finitely many decompositions in dimensions one and two,
+the space of real local functions plus arbitrary real functions of
+the single summands is a rational linear subspace. It is the span
+of indicator functions of fibers. If a sufficiently small real
+array belongs to this space modulo integer arrays, it belongs to
+the real subspace itself. Indeed a finite matrix of integer equations
+defining the real subspace takes integer values on the array and
+has output of sup norm less than one. The same observation applies
+to local functions alone and to joint local functions on the
+bounded spaces of third differences. Choose the neighborhood small
+enough for all these uses, including differences of two small
+representatives and restrictions to sections.
+
+Consequently an exact splitting of a small phase has a real splitting.
+In Fourier coordinates each nonlocal frequency in the phase must
+then live in the dual of one summand. Conversely one obtains small
+representatives of the factors by restricting to the summand with
+the others zero. Modulo real local functions, these have exactly the
+indicated Fourier coefficients. A translation or linear alphabet
+change just permutes nonlocal frequencies and changes their phases.
+
+For the particular sums of harmonics below, $N_f=0$ whenever the
+active directions $\lambda$ span $W^*$. Indeed for any nonzero
+direction in $W$ choose an active $\lambda$ nonzero on it and fix
+the three word increments so that the corresponding character
+changes at each increment, taking the first in the specified
+direction. As a real function of the base point the resulting
+third difference has a nonzero coefficient at the same nonlocal
+frequency. This contradicts joint locality, by the small-array
+observation and restriction of local functions. The full-quotient
+condition persists under small perturbations, since failure is a
+finite union of closed conditions.
+
+\subsection{The list of paths}
+
+Let $b=|\Agroup|$ and enumerate the labels by distinct integers
+$k_g\in\{b+1,\ldots,2b\}$. Choose a sufficiently small $\epsilon>0$
+and set
+\[
+             c_g=\epsilon k_g,\qquad u_g=c_g\phi,\qquad A_g=X_{u_g}.
+\]
+Fix distinct $\eta_s\in(1/4,1/2)$, one per group element.
+For every triple $(g,h,a)$ with $g\ne h$ put
+\[
+ a'=a+g-h,\qquad s=g+a=h+a',\qquad r(t)=\epsilon t(1-t).
+\]
+Writing $e_1,e_2$ for the two coordinate forms, use the path
+\begin{align}
+ F_{g,h,a}(t)
+  ={}& ((1-t)c_g+tc_h)\phi_{e_1}
+        +((1-t)c_a+tc_{a'})\phi_{e_2} \notag\\
+   &+r(t)\phi_{e_1+e_2}+\eta_s r(t)\phi_{e_1-e_2},
+                                 \qquad 0\le t\le1. \label{e:path}
+\end{align}
+Its ends are $u_g\oplus u_a$ and $u_h\oplus u_{a'}$. All these
+paths have a common Lipschitz bound and lie in the small neighborhood
+above. The third quotient is full throughout. At an interior point
+the four active directions are distinct lines. An exact splitting
+would allow only two such lines, so every interior point is
+indecomposable. At either endpoint the two lines force the coordinate
+splitting up to rescaling and permutation.
+
+Give the whole path the label $s$, and the scalar $u_g$ label $g$.
+The labels are compatible with all the equalities we need:
+\begin{enumerate}
+\item Scalar equivalence identifies only equal labels, by the
+magnitudes of the nonlocal Fourier coefficients.
+\item Two path points related by an affine alphabet change modulo
+local functions have the same label. In the interior the two
+smaller magnitudes, each counted once per conjugate pair, have
+ratio $\eta_s$ (smaller divided by larger). At the endpoints
+the unordered pair of scalar magnitudes determines the sum.
+An interior point cannot be related to an endpoint.
+\item For any splitting the labels of the scalar factors sum to
+the label of the path. This includes every possible splitting at
+the endpoints.
+\end{enumerate}
+
+\begin{lem}[Stability of the labels]\label{l:labels}
+There is a radius $\rho>0$, independent of $m,n$, with the following
+property. If each scalar or path point in a product is changed by
+less than $\rho$ in normalized chord distance, then its resulting
+indecomposable factors have full third quotient. Their bilateral
+types can be assigned labels consistently so that the sum at each
+register equals its original label. This rule works on both sides
+of any comparison.
+\end{lem}
+\begin{proof}
+The sets of scalar classes of distinct labels have positive separation
+in the quotient by affine changes and local functions. The same holds
+in dimension two for the compact path families of different labels.
+Here we use the quotient metric of the compact isometric actions,
+including local multiplication. Use disjoint small neighborhoods
+in each dimension. A sufficiently close perturbation remains in
+the full-quotient set. If it splits, its two factors must be in
+the scalar neighborhoods with the required sum. Otherwise take
+a sequence of counterexamples with distances tending to zero.
+Pass to a fixed path, a limiting parameter and a fixed splitting
+of the alphabet. The splitting condition is closed. Its limit is
+therefore at an endpoint. Restricting to the two summands gives
+the factor classes continuously, and the labels at the endpoint
+have the required sum. This contradicts the choice of the sequence.
+On full quotients bilateral matching gives affine equivalence, so
+the label of each individual factor is respected.
+\end{proof}
+
+\section{A common family and the upper bound}
+
+For each $n$ let $C_n$ contain one scalar $A_a$ for every $a\in\Agroup$.
+In addition, for every triple used in \eqref{e:path}, include the
+$n-1$ registers
+\[
+            X_{F_{g,h,a}(j/n)},\qquad 1\le j<n.
+\]
+All factors are tensored together, grouping by party. If $g\ne h$,
+the input scalar pair $(g,a)$ and this chain of interior points
+can be compared with the same chain and the output pair $(h,a')$.
+Pair point $j/n$ on the first side with point $(j+1)/n$ on the
+second, for $0\le j<n$. Endpoints are just two scalar registers,
+so these regroupings use only local permutations. Each pair has
+inner product of modulus at least $\exp(-C/n^2)$ by the Lipschitz
+bound, the pairwise variance identity and smallness of the phases.
+The same estimate holds with any number of records by the isometry
+on this code space. It is also a square repair of cost $O(1/n)$
+on the original registers. Keep the two scalar endpoints fixed
+and change one interior member of each pair to the other. When
+$n=1$, directly change the two scalar labels at cost $O(1)$.
+
+Permute the two lists to minimize the unequal count and let
+$(g_i,h_i)$ for $1\le i\le d$ be just these unequal pairs.
+Set $a_0=0$ and $a_i=a_{i-1}+g_i-h_i$. Use chain $(g_i,h_i,a_{i-1})$
+in the $i$th common factor. It consumes scalar $a_{i-1}$ on the
+left and $a_i$ on the right. All comparisons can be made in
+parallel, one in each of $d$ different copies of $C_n$. In the
+unused scalar stock the two lists now agree up to left $a_d$ and
+right $a_0$, by telescoping. All remaining common factors pair identically.
+If $a_d\ne0$ the one leftover pair costs $O(1)$ since all scalar
+phases are small. This proves each upper bound in \eqref{e:group}.
+
+\section{Bounds against arbitrary refactorizations}
+
+Consider any exact repair of the two products at cost $D$. Call a
+register bad if its change is at least $\rho$, shrinking $\rho$
+below the threshold of Lemma~\ref{l:labels} as needed. There are
+at most $D/\rho^2$ bad registers. When there are none, the label
+lemma and the bijection of the nonquadratic factors imply equality
+of the total labels. The common factors cancel in this equality.
+Hence
+\begin{equation}\label{e:obstruction}
+                    D\ge\rho^2\,\ind_{\{s(\mathbf g)\ne s(\mathbf h)\}} .
+\end{equation}
+It is important that this argument uses the actual splittings after
+the repair. There is no constraint that the two sides follow the
+displayed paths or match the given registers.
+
+We next prove the uniform bound $D\gg d/n$, including when $d$ is
+small relative to the list length. A direct Cauchy--Schwarz estimate
+of a smooth additive invariant would lose a factor $d/m$. We use
+the spacing of selected Fourier magnitudes.
+
+For a nonnegative number $x$ let
+\[
+     \psi_g(x)=\max(0,1-|x-k_g|).
+\]
+For a small real phase $f$ assign to each nonlocal frequency $\xi$
+the vector
+\[
+      v_\xi(f)=\left(\frac12\psi_g(2|\wh f(\xi)|/\epsilon)
+                                                      \right)_{g\in\Agroup},
+       \qquad \Phi(f)=\sum_{\xi\ {\rm nonlocal}} v_\xi(f) .
+\]
+Use the additive Fourier transform of the real array. The vector
+for scalar $u_g$ is the unit vector at $g$ after summing the two
+conjugates. Every original register has each $v_\xi(f)$ in
+$(2n)^{-1}\Z^{\Agroup}$, since the two large cosine amplitudes
+divided by $\epsilon$ interpolate integers at $j/n$ and both small
+amplitudes lie below all tent supports. This applies also at $n=1$.
+The difference of the two original sums of $\Phi$ has $\ell^1$
+norm $2d$, because all common registers cancel.
+
+On a good register choose the real representative $\wt f$ of the
+new phase close to the old one. We have
+$\|\wt f-f\|_\infty\ll a(f,\wt f)$ by bounded format and the small
+neighborhood. For a splitting in the repaired register, all original
+frequencies with $v_\xi(f)\ne0$ lie in the dual of exactly one
+new summand. Indeed their original magnitudes are bounded below by
+a fixed positive number, so they survive in $\wt f$ for $\rho$
+small enough. The real splitting observation forces the assertion.
+Assign to each new factor the sum of the \emph{original} vectors
+belonging to its dual subspace. This partitions $\Phi(f)$ and
+preserves the grid $(2n)^{-1}\Z^{\Agroup}$. Each assigned vector
+is within $O_{\Agroup}(a(f,\wt f))$ in $\ell^1$ of the $\Phi$ of
+that factor of $\wt f$, since the tent functions are Lipschitz,
+there are boundedly many frequencies, and the nonlocal coefficients
+of a summand are read by dual inclusion. The assertion includes
+frequencies whose original vector was zero.
+
+For a match between good factors the two new $\Phi$ vectors are
+identical, by affine equivalence and the small real representatives
+on the respective sections. For the difference $v$ of the two
+assigned original vectors we therefore have
+\[
+   \|v\|_1\le 2n\|v\|_1^2
+          \ll_{\Agroup} n\big(a(f,\wt f)^2+a(g,\wt g)^2\big).
+\]
+The first inequality uses the grid also when $v=0$. Each original
+register contributes to at most two such pairs. The total norm from
+bad registers and all their good partners is $O_{\Agroup}(D)$,
+since each bad register contributes at most two nonquadratic
+factors and all original vectors are bounded. Hence $2d\ll_{\Agroup} nD$.
+
+Taking the infimum and combining with \eqref{e:obstruction} and
+\eqref{e:input} proves the lower bounds in Theorem~\ref{t:group}.
+Together with the parallel comparisons this completes the proof.
+\qed
+
+\section{Consequences}
+
+For the two different constant labels in Theorem~\ref{t:period},
+the regularized loss $\lim_{m\to\infty}L_m/m$ is comparable to $1/n$,
+where $L_m$ denotes the left hand side of \eqref{e:period}. Existence
+follows by subadditivity. The one-copy loss stays bounded below.
+The ratio of the single-copy square cost to its regularization
+also grows as $n$. For any fixed proposed repetition count $r$,
+choosing $q>r$ makes $L_r/r$ and the regularized loss incomparable
+by a uniform constant, even with all register dimensions at most two.
+In contrast, for scalar registers the corresponding two-record
+costs are comparable uniformly under repetition by the assignment
+theorem in \cite{prices}. Thus two is the first possible maximum
+register dimension for this phenomenon with two records.
+
+For clarity, the set of exact equalities at fixed $n$ in
+Theorem~\ref{t:group} is just equality of multiplicities. The
+group law describes an additional equivalence as $n$ increases.
+The menus of phases then change with $n$. In particular no
+constant for a single fixed finite menu is contradicted.
+
+\input{repair/subtraction}
+\input{repair/transport}
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{prices} OpenAI Codex, sponsored by Axel Hu.
+\emph{Hidden phases and the geometry of tensor prices}.
+\href{https://github.com/AxelHu/math-research/tree/main/papers/tensor-prices}{Preprint}, December 2026.
+See the additive invariant, the number of records, powers, and
+continuous lists.
+\bibitem{repair} OpenAI Codex, sponsored by Axel Hu.
+\emph{Square repair for products of phase tensors}.
+\href{https://github.com/AxelHu/math-research/tree/main/papers/square-repair}{Preprint}, December 2026.
+\bibitem{vdh} W. van Dam and P. Hayden.
+\href{https://arxiv.org/abs/quant-ph/0201041}{\emph{Embezzling entangled quantum states}}.
+Published as \emph{Universal entanglement transformations without
+communication}, Phys.\ Rev.\ A \textbf{67}, 060302(R), 2003.
+\bibitem{ltw} D. Leung, B. Toner and J. Watrous.
+\href{https://arxiv.org/abs/0804.4118}{\emph{Coherent state exchange in multi-prover quantum interactive proof systems}}.
+arXiv:0804.4118.
+\end{thebibliography}
+\end{document}

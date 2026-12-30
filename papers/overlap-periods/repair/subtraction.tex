@@ -1,0 +1,400 @@
+\section{Subtraction of two powers}\label{sec:sub}
+
+We now consider the full bounded-register model of \cite{prices,repair}
+over any finite field. The spanning readouts, connected incidence
+graph and normalization generating the field are as in those papers.
+Fix a bound $d$ on the individual alphabet dimensions. For equal
+total dimensions write
+\[
+ D_m=\mathfrak D_2(\mathbf f^{(m)},\mathbf g^{(m)}),\qquad
+ \ell_m=-\log\alpha((R_f^{(2)})^{\otimes m},(R_g^{(2)})^{\otimes m}).
+\]
+All the original register positions are retained on taking powers.
+The two-record condition is important here because the repair
+uses stable equivalence.
+
+\begin{thm}[Subtraction]\label{t:sub}
+For fixed integers $a>b\ge1$ one has
+\[
+                  D_{a-b}\ll_{a,b}D_a+D_b .
+\]
+The same estimate holds with $\ell$ in place of $D$. Besides $a,b$,
+the constants may depend only on the field, readouts and $d$.
+\end{thm}
+
+\begin{cor}[Gcd and the possible limiting sets]\label{c:gcd}
+For positive $a,b$ and $r=\gcd(a,b)$,
+\[
+      \ell_r\asymp_{a,b} \ell_a+\ell_b,\qquad
+      D_r\asymp_{a,b}D_a+D_b .
+\]
+For any sequence of pairs in this fixed model, the set of positive
+integers $m$ at which the two-record overlap of the $m$-th powers
+tends to one is empty or $q\N_{>0}$ for some $q\ge1$. All the
+nonempty sets occur already in the three-readout system over
+$\F_3$ with register dimensions at most two.
+\end{cor}
+\begin{proof}
+Apply subtraction along the Euclidean algorithm and use
+subadditivity in the other direction. If the set is nonempty
+its least member divides every member, and all its multiples
+belong to the set. Use Theorem~\ref{t:group}, or identical
+states for $q=1$.
+\end{proof}
+
+The main issue is that two good repairs at different powers can
+split copies of the same register in different ways. We first
+prove a routing estimate with no phase assumptions. We then
+eliminate the highest-dimensional repeated registers, retaining
+a signed collection of smaller repeated registers. New single
+registers can have the old dimension.
+
+\subsection{A bound for paths in a directed graph}
+
+Consider a finite directed multigraph with boundary ends, allowing
+loops and edges directly between boundary ends. At each internal
+vertex there are $a$ incoming and $b$ outgoing ends, or $b$ incoming
+and $a$ outgoing ends. Pair each end on the smaller side to a
+different end on the larger side, so traversal continues from an
+incoming end to its paired outgoing end. Each unpaired end becomes
+a new boundary end. This partitions the edges into open paths and
+closed circuits, with no edge used twice.
+
+\begin{lem}[Routing]\label{l:route}
+For edge lengths $l_e\ge0$ the pairings can be chosen so that
+\[
+           \sum_{\text{open paths }P}\left(\sum_{e\in P}l_e\right)^2
+                      \le C_{a,b}\sum_e l_e^2 .
+\]
+\end{lem}
+\begin{proof}
+Minimize the displayed left hand side over pairings. Put $g=a-b$,
+let $M$ denote the minimum, and let $B=\sum_e l_e^2$. At an internal
+transition of an open path let $p,s$ be the lengths before and after
+the transition, respectively, and let $z=\min(p,s)$.
+
+At a vertex of outdegree $a$, compare this transition with any one
+of the $g$ open paths starting there. Let its length be $u$.
+If it is a different path, switch their two outgoing ends. The
+old lengths $p+s,u$ become $p+u,s$. By minimality
+$2p(s-u)\le0$, so $z\le u$, also when $p=0$. If it is the same
+path, $z\le u$ directly. At a vertex of indegree $a$, the reversed
+argument gives $z\le u$ for every open path ending there. This
+argument allows repeated visits to a vertex. There are at most $b$
+open transitions there. Averaging the squared bounds over the $g$
+choices and summing over vertices gives
+\begin{equation}\label{e:middle}
+                     \sum z^2\le(2b/g) M ,
+\end{equation}
+because each open path has only one start and one end.
+
+On a path of length $L$, put
+\[
+ H(t)=\begin{cases}t^2&t\le L/2,\\
+              L^2/2-(L-t)^2&t\ge L/2.\end{cases}
+\]
+For an edge of length $x$ starting at distance $t$ along this path,
+\[
+ H(t+x)-H(t)\le 2x\min(t,L-t)+x^2
+             \le (1+\lambda^{-1})x^2+\lambda\min(t,L-t)^2
+\]
+for every $\lambda>0$. The first inequality follows from the
+$2$-Lipschitz derivative $2\min(t,L-t)$, or by the two quadratic
+formulas. At the first edge the minimum is zero. At every other
+edge it is exactly $z$ at the preceding transition. Telescope over
+each path and use \eqref{e:middle} to get
+\[
+               M/2\le (1+\lambda^{-1})B+\lambda(2b/g)M .
+\]
+Taking $\lambda=g/(8b)$ proves the claim with
+$C_{a,b}=4+32b/g$.
+\end{proof}
+
+The argument controls the total cost even if some individual paths
+pass through many vertices.
+
+\subsection{A local metric and simultaneous linear conditions}
+
+We give the bounded-dimensional facts needed for passing along a
+path. For equal alphabets use the four-corner function
+\[
+ C_f(x,x',y,y')=f(x+y)-f(x'+y)-f(x+y')+f(x'+y').
+\]
+In this subsection $C_f$ denotes this array, not a third difference.
+Take the sup chord distance on these arrays modulo joint local
+functions and modulo independent affine alphabet changes on the two
+pairs $(x,x')$ and $(y,y')$, the same map on both members of a pair.
+This compact group acts isometrically. The resulting distance
+$\rho_r$ is a metric on stable classes in dimension $r$. Indeed
+setting $x'=y'=0$ gives exactly the comparison of mixed second
+differences in the two-record criterion of \cite{prices}, with
+the translation the sum of the two shifts. Conversely taking four
+corners of that comparison restores this one. In particular we
+can use the triangle inequality through arbitrarily many classes
+of one dimension. On a single register the distance is at most
+a constant times normalized chord distance when $r\le d$.
+
+We will repeatedly use the following fact. A fixed finite system
+of integer character equations on a product of phase tori with
+fixed right hand sides, if soluble, can be solved at distance
+$O(\eta)$ from any point with maximum chord violation $\eta$.
+This follows by Smith coordinates, translating by one solution.
+An insoluble system has violation bounded below by compactness.
+Only finitely many systems occur in each use below, up to ordering
+and choices of coordinates. Constraints modulo local functions
+use the character equations of the quotient torus.
+
+In particular, in any pair of lists with total dimension at most $d$
+on each side, allow a selection of the registers to be frozen at
+specified quadratic classes. These classes come from finite sets.
+If the two totals have distance $\eta$ in $\rho_r$, the remaining
+registers can be changed at total square cost $O(\eta^2)$ to give
+equal $\Xi$, provided $\eta$ is sufficiently small. Use the minimizing
+affine maps and the mixed corner equations on the joint variables.
+They are fixed character equations on the remaining registers, and
+the right hand sides use only the frozen classes. If $\eta$ exceeds
+the threshold we can instead leave the lists unchanged with
+$\ell^1$ discrepancy of $\Xi$ at most $O(\eta^2)$ by bounded dimension.
+Freezing a quadratic representative and freezing its class have the
+same effect on these equations.
+
+\subsection{A signed version with arbitrary unrepeated registers}
+
+There are two kinds of vertices, each with a reference phase $p_v$
+on an alphabet of dimension at most $d$.
+\begin{itemize}
+\item At a repeated vertex there are $a$ occurrences of a specified
+sign and $b$ occurrences of the other sign.
+\item A single vertex has only one signed occurrence. A single
+vertex may be frozen at a quadratic phase.
+\end{itemize}
+To each occurrence $u$ at $v$ assign a provisional phase $p_u$,
+using the reference phase on frozen vertices. Define the error
+\begin{equation}\label{e:signed}
+ E=\sum_v\sum_{u\text{ at }v} a(p_u,p_v)^2+
+                 \left\|\sum_u\operatorname{sgn}(u)\Xi(p_u)\right\|_1 .
+\end{equation}
+Here $a(\cdot,\cdot)$ is normalized chord distance and the integer
+$a$ is a multiplicity.
+
+\begin{prop}\label{p:signed}
+Replace the occurrences at every repeated vertex by $a-b$
+occurrences of its majority sign, keeping all single vertices.
+The new occurrences can be assigned phases, respecting the frozen
+vertices, with error at most $C E$. The constant is uniform in
+the number of vertices.
+\end{prop}
+
+\begin{proof}
+Induct on the maximum dimension $r$ at a repeated vertex.
+If there are none, keep all assignments. At the induction step
+we first arrange that all splittings used at one repeated vertex
+are available at a common reference there.
+
+\lead{One common phase at a vertex.}
+Split every provisional phase into indecomposable factors, choosing
+coordinates for the splitting. Translation of a sum on a direct sum
+can be absorbed into the individual summands. A phase splits in
+given coordinates precisely when it agrees modulo local functions
+with the sum of its restrictions to the specified summands. Constants
+are local. At each repeated vertex impose on a single unknown phase
+all the indicated splittings from all its occurrences. For each
+factor of a provisional splitting that is quadratic, impose in
+addition that the corresponding restriction have exactly its given
+class modulo local functions.
+
+These are finite systems of the kind just discussed. There are
+only boundedly many coordinates, splittings and quadratic classes.
+The reference $p_v$ has violation bounded by a constant times
+$(\sum_{u\text{ at }v}a(p_u,p_v)^2)^{1/2}$. If the system is
+soluble, choose a common phase $p_v^0$ within this bound up to
+a constant. The sum of these squared changes over vertices is
+$O(E)$. If it is insoluble, the vertex used at least a fixed positive
+amount of error. Detach it by treating every occurrence as a separate
+single vertex, with its provisional phase as reference. There are
+$O(E)$ detached occurrences. At the end discard their resulting
+single occurrences and restore the required $a-b$ copies of the
+old reference at each such vertex. This changes the signed invariant
+by $O(E)$ in norm and needs no additional perturbation on them.
+
+At ordinary single vertices use the provisional phase as $p_v^0$,
+retaining their original freezing requirements. Thus at each
+occurrence $p_v^0$ admits the provisional splitting. Each part in
+this splitting is close to the corresponding provisional factor by
+restriction to its section, using actual representatives there.
+Over all parts the sum of squared distances is $O(E)$ by bounded
+format, and each originally quadratic part has retained its class.
+
+\lead{Which pieces recur.}
+Fix one indecomposable decomposition of each $p_v^0$. Its
+nonquadratic factors are a multiset determined up to bilateral
+type. Call these the chosen factors at $v$ and keep its remaining
+quadratic portion as well. For each occurrence further decompose the
+parts of $p_v^0$ in that occurrence's splitting. By additivity and
+uniqueness in $\Xi$, the resulting nonquadratic factors can be
+bijected with the chosen ones at $v$, preserving bilateral types,
+separately at every occurrence. The sum of the quadratic vectors
+is also the same at each occurrence. We do not require the individual
+quadratic summands to agree.
+
+Consequently each part corresponding to an originally nonquadratic
+factor can now be represented by a list consisting of some chosen
+factors and possibly a quadratic remainder. The latter is retained
+as a frozen single occurrence of the same sign. Represent the
+originally quadratic parts by frozen single occurrences too.
+The list representing any part has exactly its dimension and
+stable class. Each chosen factor occurs exactly once per occurrence
+of $v$, with the sign of that occurrence. A frozen vertex present
+at the outset can be kept as a whole, since all its contributions
+are quadratic. Keeping the quadratic pieces separately in this step
+is necessary because they can be distributed differently among the
+parts from one occurrence to another.
+
+\lead{Edges and routing.}
+Pair the positive and negative \emph{provisional} nonquadratic factors
+by bilateral type as far as possible. The number left over and the
+norm of the signed sum of the originally quadratic vectors are
+bounded by $E$. Draw an edge from each positive part so paired to
+the corresponding negative part. An unpaired part has a single
+edge ending or starting at a dummy boundary. Give each paired edge
+length equal to the stable distance between the two representing
+lists just constructed. The sum of squared lengths is $O(E)$, by
+the triangle inequality through the equal provisional types and
+the bound for the changes at the sections. Give dummy edges length
+zero.
+
+Use as internal vertices of this graph exactly those repeated
+vertices for which $p_v^0$ is a single nonquadratic indecomposable
+of dimension $r$. Each occurrence there has one part, and that
+part is originally nonquadratic. Indeed a nontrivial splitting
+would split $p_v^0$ and an originally quadratic part would have
+remained quadratic. Hence the two degrees are exactly $a,b$ in
+one order. The other ends of edges are separate boundary ends,
+each carrying its whole representing list. At an internal vertex
+all lists are the same single chosen factor.
+
+Apply Lemma~\ref{l:route}. A vertex used for routing leaves precisely
+$a-b$ unpaired ends of its majority sign. Make these single vertices
+with the common reference $p_v^0$. Along every open path without a
+dummy the two boundary lists have the same dimension, at most $d$,
+opposite signs and distance at most the sum of the edge lengths.
+At each internal transition both ends represent the same class.
+Closed circuits have no remaining ports. There are $O(E)$ paths
+touching a dummy and their real boundary lists have total dimension
+$O(E)$.
+
+\lead{The smaller problem.}
+For each chosen factor at a repeated vertex not used for routing,
+form a repeated vertex with that reference, keeping its given
+multiplicities. Its dimension is strictly less than $r$. Each
+chosen factor at a single vertex stays single. All occurrences are
+now accounted for by the path ends, the unpaired ends of the internal
+vertices described above being included among those path ends.
+Keep all the frozen single occurrences, including the originally
+quadratic parts outside the paths.
+
+On each open path without a dummy, use the bounded-dimensional
+repair for the two boundary lists, respecting the frozen quadratic
+pieces. The sum of its costs and possible invariant discrepancies
+is $O(E)$ by Lemma~\ref{l:route}. Leave all ends on dummy paths
+unchanged at a total discrepancy $O(E)$. The originally quadratic
+parts outside the paths contribute their original signed sum, also
+of norm $O(E)$. Thus the smaller problem has provisional assignments
+with error $O(E)$. The estimates hold also when some boundary lists
+contain only frozen vertices. The induction hypothesis applies since
+only the dimension at repeated vertices is measured.
+
+\lead{Reassembly.}
+For each original common phase, reassemble the resulting chosen
+factors in its fixed decomposition. At a remaining repeated vertex
+take the $a-b$ returned copies of each chosen factor in any order,
+one per required copy. Keep the quadratic portion of the fixed
+decomposition in each copy. At a single vertex do the same with one
+copy. In the signed invariant this exactly replaces all the frozen
+quadratic pieces, because their sum per original occurrence was
+the quadratic vector of the common phase and their signs have
+net multiplicity $a-b$ or one. Explicitly, if $Q_u$ includes
+both the original quadratic parts and the newly split quadratic
+remainders at an occurrence, then at a repeated vertex
+\[
+  \sum_{u\text{ at }v}\operatorname{sgn}(u)Q_u
+      =(a-b)\operatorname{sgn}_{\rm maj}(v)Q_v ,
+\]
+where $Q_v$ is the quadratic vector of the fixed decomposition.
+No identification of quadratic
+representatives between occurrences is needed. At vertices used
+for routing the $a-b$ new singles give the required copies directly.
+An originally frozen vertex is restored unchanged. The detachment
+operation costs only the discrepancy already specified.
+
+The changes within one decomposition cost at most a constant times
+the sum of the individual square costs, by telescoping a product
+of at most $d$ unit factors and Cauchy--Schwarz. Keep the local
+representative of the common phase in this reassembly. Adding
+back its distance to the original reference also costs $O(E)$
+in total. This completes the induction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:sub}}
+
+Use each original input as a repeated vertex with positive majority,
+and each output with negative majority. Take the two optimal repairs
+for powers $a$ and $b$, reversing the signs of the latter. Their
+signed discrepancy is zero. Apply Proposition~\ref{p:signed} with
+$E=D_a+D_b$. The two surviving lists have equal total dimension
+and signed discrepancy $O(E)$.
+
+For completeness such a discrepancy can be cleared by changing
+$O(E)$ original registers. Cancel equal nonquadratic factors.
+For the quadratic contributions the vectors of the possible
+bounded-dimensional factors form a finite set of nonzero
+nonnegative integer vectors. Remove equal-sum sublists across the
+two sides until none are left. The number of remaining terms is
+bounded by a constant times the norm of their discrepancy. Indeed
+otherwise normalize by their combined number and take a convergent
+subsequence of the two multiplicity vectors. A nonzero nonnegative
+solution of equality is obtained in the limit. On its positive
+support there is a positive rational solution by rational linear
+algebra. Clearing denominators produces a fixed equal-sum pair
+contained in the sublists eventually, a contradiction. The removed
+pairs all have equal dimension since dimension is determined by the
+invariant. Replace every residual factor on both sides by a zero phase
+of its own dimension. This restores exact equality at extra square
+cost $O(E)$, retaining the original register locations.
+
+This proves the assertion for $D$. Square repair \cite{repair} gives
+the assertion for $\ell$.
+\qed
+
+\subsection{The ordinary and higher-record cases}
+
+In odd characteristic all the conclusions of
+Theorem~\ref{t:sub} and Corollary~\ref{c:gcd} hold for ordinary
+overlap, for the corresponding square repair with exact LU as
+constraint, and for each fixed number of records at least three.
+
+Indeed use the odd-characteristic theorem in \cite{repair}.
+In Proposition~\ref{p:signed} augment $\Xi$ by the signs of the
+quadratic remainder, written additively in copies of $\Z/2\Z$
+with fixed reference forms. Use the Hamming norm on these
+coordinates together with the old norm. The norm of a sum is
+subadditive. Equality of the augmented invariant is exactly
+ordinary LU equivalence, and nonquadratic bilateral matches are
+ordinary affine matches by \cite{prices}. For the bounded-dimensional
+metric use the original phase array modulo local functions and a
+single affine change. Its zero relation is precisely this augmented
+equality. The same finite character argument gives repair with
+frozen quadratic pieces. Each decomposition at a common phase has
+the same augmented quadratic vector, so the signed proof applies
+verbatim, including the return from the frozen occurrences to the
+chosen quadratic portion.
+
+When the final discrepancy is zero, the ordinary comparison is
+already exact. Otherwise the initial error is bounded below by
+a positive constant by integrality of the discrepancy and the
+proved bound. Clear the $\Xi$ discrepancy first, then the remaining
+signs by changing a bounded number of quadratic batches as in
+\cite{repair}. This gives subtraction also in the augmented case.
+The comparison between costs and overlaps transfers the result to
+the stated losses. The two-record argument in arbitrary characteristic
+requires no cancellation assertion for ordinary LU equivalence.

@@ -131,6 +131,12 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 396 | [Top components of generating lattices and rectangular Kostka polynomials](rectangles/) | [PDF](rectangles/paper.pdf) · [TeX](rectangles/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/RectanglesOptimizer.lean) |
 | 397 | [Adjoining a smooth branch and the homology of torus links with an axis](meridian/) | [PDF](meridian/paper.pdf) · [TeX](meridian/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/BranchTransfer.lean) |
 | 398 | [A blowdown identity for flags and the homology of links of weighted homogeneous curves](blowdown/) | [PDF](blowdown/paper.pdf) · [TeX](blowdown/paper.tex) · [Lean](../standalone/curve-flags/formal/CommutingLifts/BlowdownBoundary.lean) |
+| 400 | [Hidden phases and the geometry of tensor prices](tensor-prices/) | [PDF](tensor-prices/paper.pdf) · [TeX](tensor-prices/paper.tex) · [Lean](../standalone/tensor-prices/Statement.lean) |
+| 401 | [Square repair for products of phase tensors](square-repair/) | [PDF](square-repair/paper.pdf) · [TeX](square-repair/paper.tex) · [Lean](../standalone/tensor-prices/formal/SquareRepair/Experiment.lean) |
+| 402 | [A gcd theorem and arbitrary periods for local unitary overlap](overlap-periods/) | [PDF](overlap-periods/paper.pdf) · [TeX](overlap-periods/paper.tex) · [Lean](../standalone/tensor-prices/formal/SquareRepair/Period.lean) |
+| 403 | [Sharp information bounds for ranks of linear observations](observation-rank/) | [PDF](observation-rank/paper.pdf) · [TeX](observation-rank/paper.tex) · [Lean](../standalone/tensor-prices/formal/RankTransport/Extremum.lean) |
+| 404 | [Simultaneous coordinates for tests of hidden phases](simultaneous-coordinates/) | [PDF](simultaneous-coordinates/paper.pdf) · [TeX](simultaneous-coordinates/paper.tex) · [Lean](../standalone/tensor-prices/formal/Splitting/Strings.lean) |
+| 405 | [Changing the coefficient ring for chains of submodules](submodule-chains/) | [PDF](submodule-chains/paper.pdf) · [TeX](submodule-chains/paper.tex) · [Lean](../standalone/tensor-prices/formal/ChainComparison/ChainAction.lean) |
 
 
 ## Geometry and fractals

@@ -1,0 +1,240 @@
+\part{A price for the cost of changing a phase}
+\section{Contractions, exact return and multiplicative norms}\label{s:duality}
+
+Fix $m\ge1$ labelled parties with arbitrary finite-dimensional
+complex Hilbert spaces. Let $A$ range over products of local contractions,
+allowing changes of dimension. For $X,Y\ne0$ define
+\[
+ C(X,Y)=\min_{Y=\sum_j a_j A_jX}\sum_j|a_j|,\qquad
+ \mathcal R(X,Y)=\lim_{n\to\infty} C(X^n,Y^n)^{1/n}.
+\]
+This is a cost for linear combinations. It has no assumed interpretation
+as a success probability under local operations and classical communication.
+One nonzero product coordinate of $X$ suffices to generate every basis
+vector with a scalar cost. The convex hull of the orbit of $X$ in the
+target format is compact and balanced, so the minimum exists.
+The cost dominates $\|Y\|_2/\|X\|_2$. Serial and parallel composition
+are submultiplicative, so the limit exists and is an infimum.
+
+A multiplicative norm means a family of complex norms $N$ on all formats,
+nonincreasing under the $A$ above, with $N(XY)=N(X)N(Y)$. In particular
+$N(1)=1$. We impose no placement or direct sums yet.
+
+\begin{thm}[Exact return formula]\label{t:duality}
+\begin{equation}\label{e:dual}
+ \mathcal R(X,Y)=\inf_{D\ne0}C(XD,YD)=\max_N\frac{N(Y)}{N(X)} .
+\end{equation}
+For each bound on the dimensions and each $\eta>0$, one finite
+auxiliary state $D$ achieves the middle bound within a factor $1+\eta$
+simultaneously for all $X,Y$ in the given formats. Convergence to
+$\mathcal R$ in the definition is uniform in relative error there.
+\end{thm}
+
+Cancellation, regularization and separation appear in much more general
+settings, see e.g.\ \cite{F,BV}. Closely related bipartite results on
+majorization include \cite{AN,FFHT}. We give the argument to identify
+the operational cost, the return requirement and the exact class of
+dual functions in this comparison.
+
+\begin{proof}
+First $\mathcal R(XD,YD)=\mathcal R(X,Y)$. Carrying $D$ along is free.
+Conversely, prepare $D^n$ once from a scalar. Use a conversion of
+$X^nD^n$ to $Y^nD^n$ successively on $l$ fresh blocks, and at the end
+convert $D^n$ back to a scalar. The overhead depends on $D,n$, so
+taking $nl$-th roots and sending $l$ to infinity proves the reverse
+bound after infimizing over $n$.
+
+For $c>\mathcal R(X,Y)$ choose $C(X^n,Y^n)<c^n$ and take a direct sum
+at all parties
+\[
+ D=\bigoplus_{i=0}^{n-1}c^i X^i Y^{n-1-i}.
+\]
+To map $XD$ to $c^{-1}YD$ by a convex combination, reorder block
+$i<n-1$ into block $i+1$. On the last block use the given expansion
+of $Y^n$ with probabilities $|a_j|/c^n$, absorbing complex phases
+locally. Put the remaining probability on zero on this block.
+The first $n-1$ block maps are unchanged in every branch and all the
+local block maps are contractions. This proves the first equality
+in \eqref{e:dual}. It also makes $\mathcal R(U,\cdot)$ a norm, with
+value zero at zero. For the triangle inequality, take the product of
+two near-optimal auxiliaries and use the one-step triangle inequality.
+
+Every proposed ratio is a lower bound by the norm axioms. To attain
+the optimal ratio, put $r=\mathcal R(X,Y)$ and
+\[
+ p(T)=\lim_n r^{-n}\mathcal R(X^n,Y^nT).
+\]
+The sequence is decreasing by parallel composition. It is bounded
+below by the modulus of every product coordinate of $T$, by projecting
+to the coordinate and using $\mathcal R(X^n,Y^n)=r^n$. Thus $p$ is a
+monotone norm and $p(1)=1$. Splitting $2n$ copies into two groups
+gives $p(TU)\le p(T)p(U)$, and taking the subsequence $kn$ shows
+$p(T^k)=p(T)^k$. Cancellation of $X$ in the expression for $p(TX)$
+at $n+1$ gives
+\begin{equation}\label{e:relation}
+ p(TY)=r p(TX)\quad\text{for all }T.
+\end{equation}
+
+Take a pointwise minimal family with these properties below $p$.
+This is an application of Zorn's lemma. One can work on coordinate
+spaces, and the infimum along any chain preserves all the properties,
+using one member to approximate any finitely many infima. The product
+coordinate bound ensures nondegeneracy. Denote the minimal family by $g$.
+For fixed $A\ne0$ form
+\begin{equation}\label{e:peel}
+ g_A(T)=\lim_n g(A^nT)/g(A)^n .
+\end{equation}
+Again the limit is decreasing and has all the required properties
+including \eqref{e:relation}. Hence $g_A=g$ and $g(AT)=g(A)g(T)$,
+as follows by shifting $n$. This proves attainment.
+
+Normalize both arguments in Hilbert norm. On these compact spheres
+$\mathcal R$ is lower semicontinuous as a supremum of continuous
+ratios. For fixed $D$ the one-step cost is continuous. Locally the
+same nonzero coordinate allows conversion to any error vector $E$
+at cost $O(\|E\|_2)$ with a uniform constant. Replacing the input in
+an optimal expansion incurs an error bounded by its cost times the
+input error, giving continuity in both directions. A strict
+$(1+\eta)$-approximation therefore persists on a neighborhood.
+Multiply the auxiliaries from a finite subcover. Finally one can
+prepare and erase this fixed $D$ once while converting $n$ blocks.
+The resulting factor outside the $n$-th power is independent of the
+inputs, proving the uniform limit.
+\end{proof}
+
+\subsection{Attaining bounds on a whole family}\label{s:extension}
+Allow all finite formats at sites in a fixed domain. A circuit is a
+sequence of local contractions and moves of a $d$-dimensional factor
+between sites, charged distance times $\log d$. For the fixed-party
+version allow only local contractions. Write $L$ for the resulting
+linear map and $c(L)$ for the cost of the specified circuit. A norm
+is compatible at scale $\lambda$ if $N(LT)\le e^{c(L)/\lambda}N(T)$.
+Circuits can be tensored with identities at the same sites.
+
+\begin{prop}[One-sided extension]\label{p:extension}
+Use a multiplicative list of unit inputs $U$ with additive budgets
+$a(U)$, and a sublist of targets $V$ containing the scalar unit
+of budget zero and closed under products. The input expressions may
+have formal labels. Suppose for every circuit
+\begin{equation}\label{e:gate}
+ |\langle V,LU\rangle|\le \exp((a(U)-a(V)+c(L))/\lambda).
+\end{equation}
+There exists a compatible multiplicative norm such that
+$P=\lambda\log N$ satisfies $P(U)\le a(U)$ on all inputs, with
+equality on every target.
+\end{prop}
+\begin{proof}
+Use the norm
+\[
+ G(T)=\inf_{T=\sum_j a_j L_j U_j}
+       \sum_j |a_j|\exp((a(U_j)+c(L_j))/\lambda).
+\]
+The scalar input makes it finite, and testing against the scalar
+target after a product projection gives the product coordinate lower
+bound. It is compatible and submultiplicative. Every input gives its
+own upper bound. Testing against $V$ gives the matching lower bound
+there by \eqref{e:gate}.
+
+Take a minimal compatible submultiplicative norm $g\le G$ with these
+target values, using the chain argument above. Then
+$g_\infty(T)=\lim_n g(T^n)^{1/n}\le g(T)$ is another such norm.
+For the triangle inequality use
+$g(T^k)\le C_{T,\epsilon}(g_\infty(T)+\epsilon)^k$ uniformly in $k$,
+and the corresponding bound for $U$, in the binomial expansion of
+$(T+U)^n$. Take roots before sending $\epsilon$ to zero. Compatibility
+uses the $n$ parallel circuits. Products of targets are targets, so
+their values are preserved. Minimality gives $g_\infty=g$.
+Now \eqref{e:peel} with $A$ a target preserves all target values,
+so $g(AT)=g(A)g(T)$ for these $A$ and all $T$. This in turn means
+\eqref{e:peel} preserves the target values for \emph{every} $A\ne0$,
+which proves multiplicativity. All upper bounds were retained by
+decreasing the norm.
+\end{proof}
+
+For unit vectors set
+$\alpha(X,Y)=\max_A|\langle Y,AX\rangle|$, using only local
+contractions. Say $Y$ has property (P) if its rank-one projection
+belongs to the convex hull of product unitaries. The property is
+preserved by tensor products and merging parties. It holds for uniform
+abelian code states with quadratic phases. First average over product
+characters trivial on the code, then average the translations by code
+elements $h$, twisted by the ratio $\phi(c+h)/\phi(c)$. This ratio
+is a constant times a character on $C$ and extends to a constant
+times a product character on the ambient register group. Thus the
+second average on the code projects onto the desired line.
+In particular the normalized shared labels have (P).
+
+If $Y$ has (P), then $C(X,Y)=1/\alpha(X,Y)$ by applying its projection
+after the optimal local contraction. The lower bound follows by taking
+the inner product with $Y$. On states with (P),
+\begin{equation}\label{e:metric}
+ d(X,Y)=\log\mathcal R(X,Y)=-\lim_n n^{-1}\log\alpha(X^n,Y^n)
+\end{equation}
+is a symmetric pseudometric, by taking adjoints. It is homogeneous
+in powers and invariant under multiplication by a common factor
+with (P). Consequently on a monoid of unit states with (P), including
+the unit, the restrictions of $\log N$ are precisely the additive
+$1$-Lipschitz functions for $d$. Necessity follows from
+Theorem~\ref{t:duality}. For sufficiency use Proposition~\ref{p:extension}
+with all inputs as targets, no moves and $\lambda=1$. In the presence
+of moves, \eqref{e:gate} is also necessary for a list of targets with
+(P) and prescribed exact values, by the triangle inequality applied
+to the output projection.
+
+\subsection{Direct sums and normalization}\label{s:flag}
+For any multiplicative norm and nonempty $S$,
+\[
+ N(D_S(q))=q^{u_S},\qquad 0\le u_S\le1 .
+\]
+Indeed the left side is nondecreasing by projections, completely
+multiplicative by regrouping, and between $1$ and $q$. Compare each
+power of $q$ with consecutive powers of $2$. For one site $u_S=1/2$.
+The shared direct sum then satisfies
+\begin{equation}\label{e:sum}
+ N(X\oplus_S Y)=
+ \big(N(X)^{1/u_S}+N(Y)^{1/u_S}\big)^{u_S},
+\end{equation}
+with maximum at $u_S=0$. In the $n$-th power the layer of $j$ copies
+of $X$ is locally isometric to $D_S(\binom nj)X^jY^{n-j}$ since every
+active party sees the layer label. Projections give a lower bound by
+the largest layer, the triangle inequality an upper bound by $n+1$
+times that layer. Taking $n$-th roots proves \eqref{e:sum} by the
+binomial formula. See also \cite[Section 2]{EG} for the use of shared
+block labels. If $P(\gamma_{S,q})=W(S)\log q$, then
+$u_S=1/2+W(S)/\lambda$ and $P$ has the required soft sum.
+The exponential of $P$ is continuous, including at zero, and $P$ is
+plurisubharmonic by testing against supporting linear functionals on
+complex lines. This verifies all the local regularity axioms.
+
+Even without geometry one can impose all the Euclidean sums
+$u_S=1/2$ and keep separations. Suppose $X,Y$ have (P), are supported
+on equal symbols within each of $m/2$ specified pairs, and have
+entrywise equal moduli. Then some multiplicative norm satisfies
+\begin{equation}\label{e:calib}
+ N(\gamma_{S,q})=1\quad\text{for all } S,q,\qquad
+ \log N(Y)-\log N(X)=\frac{d(X,Y)}{3^m-2^{m+1}+1}.
+\end{equation}
+Indeed merge the parties of $B$ together and take $h_B$ equal to the
+negative log of the largest product overlap after this merge. For
+paired states the overlap is the square root of the largest probability
+of a word on the sites outside $B$. To see the upper bound, make a
+cut with $B$ and one member of every entirely external pair on the
+first side. This side recovers the whole word and the second sees
+exactly the outside word without redundant copies. A basis choice
+outside $B$ attains the bound. The formula is multiplicative in
+the overlap. Tensoring any array by a nonnegative array also multiplies
+this overlap by that of the nonnegative array. Slice the local test
+vectors at fixed symbols of the latter, apply the triangle inequality
+and use the vectors of slice norms as a product test.
+
+Consequently $h_B$ is additive on the monoid generated by $X,Y$ and
+all labels, with $h_B(X)=h_B(Y)$. It is $1$-Lipschitz by applying a
+product test to a conversion and passing to powers. Also
+$h_B(\gamma_{S,q})=\tfrac12\one_{S\not\subseteq B}\log q$. Set
+$H_S=-\sum_{B\subseteq S}(-1)^{|S|-|B|}h_B$ for $|S|\ge2$. These
+pick out the individual labels with value $\tfrac12\log q$ and vanish
+on the other labels. Start from $f=\log N$ attaining $d(X,Y)$, and
+subtract $\sum_S(2u_S-1)H_S$. The Lipschitz bound including $f$ is
+at most $1+\sum_{s\ge2}\binom ms(2^s-2)-1=3^m-2^{m+1}+1$. Here
+$h_\varnothing=h_{\{i\}}$ and $h_{[m]}=0$. Divide by this bound and
+extend the resulting additive function, proving \eqref{e:calib}.

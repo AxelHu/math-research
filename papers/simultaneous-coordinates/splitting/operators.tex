@@ -1,0 +1,270 @@
+\section{Five orders, six orders and linear operators}\label{sec:operators}
+
+The number of flags comes from the precision. Their lengths
+measure a different resource, the number of orders one has to
+inspect. We give constant bounds on this second resource.
+
+\subsection{Three flags made from paths of length three}
+
+Let $Y$ have basis indexed by $i$ in a finite set $I$. Take
+a rooted tree with paths $*\!-\!a_i\!-\!b_i\!-\!c_i$ disjoint
+except at the root. In its zero-sum space over $\F_p$ use the
+three groups of oriented edge vectors
+\[
+         u_i=e_{a_i}-e_*,\quad v_i=e_{b_i}-e_{a_i},\quad
+                            w_i=e_{c_i}-e_{b_i}.
+\]
+These identify the space with $Y\oplus Y\oplus Y$, whose
+summands we call $U,V,W$. The first two partition flags are
+\begin{equation}\label{eq:opposite}
+                       U\subset U+V,\qquad W\subset V+W.
+\end{equation}
+A matrix preserving both acts separately on $U,V,W$, since
+$V$ is the intersection of the two planes of summands.
+
+Let $J$ send each basis vector of $Y$ to a basis vector or
+to zero, with $a_{J i}=*$ in the zero case. Use as third flag
+\begin{align}
+ D_1 &= \langle e_{c_i}-e_*: i\in I\rangle,\notag\\
+ D_2 &= D_1+\langle e_{b_i}-e_{a_{J i}}:i\in I\rangle,\label{eq:third}\\
+ D_3 &= D_2+S_U \qquad\text{(optional)},\notag
+\end{align}
+where $S_U$ is any partition subspace in the $u_i$ coordinates.
+Every step is a partition subspace. In the three summands
+$D_1$ is the diagonal, so the three block maps must be identical.
+Modulo $D_1$, use $(x,y,z)\mapsto(x-z,y-z)$. The second step
+then adds exactly the vectors $((1-J)y,y)$. It follows that
+the common map must commute with $J$. Finally $U$ is a complement
+to $D_2$, so the last step asks for preservation of $S_U$.
+These arguments apply unchanged to maps between two systems:
+they are precisely triples of a single map intertwining the
+two $J$'s and respecting the indicated subspaces.
+
+We implement this by taking $D_0$ to consist of the root and
+all $a_i,b_i$ in Proposition~\ref{prop:twoheight}. Its low space
+$X=U+V$ supplies the second step of the first flag, and $Y=W$
+is the first step of the second. Thus only $U$ need be prescribed
+at layer zero. Prescribe $W,V+W$ at layer one and the $D_i$ at
+layer two. Lemma~\ref{lem:middle} applies, making the three-flag
+calculation valid on the original summand. We need one order
+per prescribed step.
+
+\begin{thm}[Unbounded blocks at precision three]\label{thm:five}
+For each $p$ and $d\ge1$ there are connected plane subgroup
+readouts generating their field such that already five $P_b$
+modulo $p^3$ have an indecomposable common direct summand of
+rank $3d$. Every compatible block decomposition has a block
+of rank at least $3d$. The five orders can be chosen in an
+interval of length bounded in terms of $p$ alone.
+\end{thm}
+\begin{proof}
+Use a single nilpotent shift of length $d$ for $J$, omitting
+$D_3$. The commutant is $\F_p[J]\simeq\F_p[t]/t^d$ since the
+map is determined by the image of a cyclic vector. It is local:
+a polynomial is invertible precisely when its constant term is
+nonzero. By Lemma~\ref{lem:middle} the endomorphism ring of the
+displayed summand for the five orders maps onto this local ring
+with nilpotent kernel, and is itself local.
+Indeed an inverse modulo a nilpotent ideal lifts by a finite
+geometric series, and the nonunits are the preimage of the
+nonunits. The summand is indecomposable since there are no
+nontrivial idempotents.
+
+For any other compatible decomposition, compose inclusion of
+our summand with projection to a block and then projection back
+to our summand. These endomorphisms sum to the identity, so at
+least one is a unit. Its factorization through the block forces
+the rank lower bound by reduction modulo $p$. With consecutive
+times $1,\ldots,9$ for the five steps and four full spaces,
+\eqref{eq:sample} gives an interval of length at most $10c$.
+\end{proof}
+
+\subsection{Storing an arbitrary list of partition subspaces}
+
+Let $S_1,\ldots,S_m$ be any nonempty ordered list of partition subspaces
+of a based zero-sum space $X$. Take $Y=X^{\oplus m}$, with $J$
+the forward shift from one copy to the next, killing the last,
+and take $S_U=\bigoplus_i S_i$. By \eqref{eq:opposite}--\eqref{eq:third}
+this uses just six orders. Every intertwiner is lower block
+triangular on $Y$ with equal diagonal maps, by commutation with
+the shift. On $Y/JY$ the induced map therefore respects all
+$S_i$. Conversely any such map lifts by repeating it on each
+diagonal block. The kernel on endomorphisms is nilpotent, since
+a product of $m$ strictly lower block triangular maps vanishes.
+For the composite from the original summand to these diagonal
+maps, the kernel has vanishing $4m$th power by Lemma~\ref{lem:middle}.
+This gives a surjection on all spaces of morphisms and detects
+isomorphisms. The number $m$ affects the size of $Y$, not the
+number of steps. The same argument as in Theorem~\ref{thm:five}
+puts the six orders in an interval of length at most $11c$.
+
+\subsection{An arbitrary subspace using partition subspaces}
+\label{sec:circuits}
+
+Here we need an encoding that controls the kernel on maps,
+including for large vector spaces. Write $k=\F_p$. We first
+describe a construction with one marked subspace $H\subset X$,
+where $X$ has a fixed basis. Set $B=X/H$ with quotient map
+$\pi:X\to B$.
+
+Form a list of symbols starting with one for each basis vector
+of $X$. Construct each vector of a chosen basis of $H$ by a
+sequence of additions of earlier symbols, introducing a fresh
+symbol for each sum. Repeated summands are allowed. This is
+possible over the prime field, and uses at most
+$O(p\dim X\dim H)$ new symbols by expanding each coefficient
+as repeated addition. Retain each final symbol. For a vector
+already a basis symbol no addition is necessary. Let $F$ be
+free on all the symbols, and $a:F\to B$ send each to its
+value modulo $H$. Inside $X\oplus F^{\oplus3}$ take
+\[
+       E_H=\{(x,y_1,y_2,y_3):\pi x=ay_1+ay_2-ay_3\}.
+\]
+
+\begin{lem}\label{lem:partial}
+There is a basis of $E_H$ on which each of the four
+projections takes each basis vector to a basis vector or
+zero.
+\end{lem}
+\begin{proof}
+With $e_i$ denoting a basis symbol, use the following columns:
+\[
+\begin{array}{ll}
+ (e_i,e_i,0,0) & i\text{ an original symbol},\\
+ (0,e_j,0,e_j),\ (0,0,e_j,e_j) & j\text{ any symbol},\\
+ (0,e_s,e_t,e_u) & s+t=u\text{ a recorded addition},\\
+ (0,e_f,0,0) & f\text{ a final symbol}.
+\end{array}
+\]
+They satisfy the equation. Modulo these columns the three
+copies of each symbol are identified up to sign, and the
+original symbols are identified with the basis of $X$ up to
+sign. Each addition then eliminates its new symbol with
+unit coefficient. The final relations impose the chosen
+basis of $H$, leaving dimension $\dim B$. The column count
+is $3\dim F+\dim H$, exactly the dimension of $E_H$.
+\end{proof}
+
+For a list $H_1,\ldots,H_b$ in $X$ use a separate construction
+for each one and form $Z=X\oplus\bigoplus_i E_{H_i}$ with
+these bases. Mark $X$ and each $E_{H_i}$ as coordinate
+subspaces. For each $E_H$ mark the three kernels of its
+$F$ projections as subspaces of that summand. Also mark
+the negative graph in $X\oplus E_H$ of its $X$ projection
+$g$, that is, the vectors $(-gv,v)$. These markings are
+partition subspaces by Lemma~\ref{lem:partial}: kernels of
+partial maps on a basis are generated by the killed basis
+vectors and differences along the fibers. Any additional
+partition subspaces of $X$ may be kept as markings.
+
+Choose a linear section $s:B\to F$ of $a$. The following
+operator, together with the identity on $X$, is an
+idempotent respecting all the markings:
+\[
+        (x,y_1,y_2,y_3)\longmapsto
+                 (x,sa y_1,sa y_2,sa y_3).
+\]
+In its image each $E_H$ is replaced by
+\[
+       E_H^0=\{(x,b_1,b_2,b_3):\pi x=b_1+b_2-b_3\}
+                              \subseteq X\oplus B^{\oplus3}.
+\]
+All markings restrict to the corresponding subspaces there.
+In particular the kernels restrict to the coordinate kernels
+and the graph to the new negative graph.
+
+\begin{prop}\label{prop:compression}
+On these summands, maps respecting the markings correspond
+bijectively, additively and compatibly with composition to
+maps $L:X\to X'$ preserving the subspace lists and any
+additional markings. The summand has dimension
+$\dim X+\sum_i(\dim X+2\dim(X/H_i))$.
+\end{prop}
+\begin{proof}
+The coordinate markings give separate maps on $X$ and each
+$E_H^0$. The graph and the three kernels force the latter to
+be given by $(L,D_1,D_2,D_3)$ on the four projections, each
+of which is surjective. Setting $b_1=b_2=b_3=0$ forces
+$LH\subseteq H'$. Varying each $b_i$ separately, with $x$
+chosen to satisfy the equation, forces each $D_i$ to be the
+induced quotient map. These formulas also give the extension
+of any admissible $L$. The dimension follows from the equation.
+\end{proof}
+
+The image here need not itself have a partition basis.
+It is a summand of an object that does, so we take this
+idempotent only after using the full list in the arithmetic
+realization.
+
+\subsection{Encoding arbitrary operators}
+
+We state the scope of the encoding precisely. The objects to
+be compared are the indicated direct summands with the chosen
+orders. Other summands of the original tables may carry more
+information.
+
+\begin{thm}[Transfer of intertwiners]\label{thm:six}
+Fix $p$ and a finite number $r$ of operators. Given a finite
+collection of finite-dimensional $\F_p$-spaces $A$ with
+operators $T_1,\ldots,T_r$, one can put corresponding direct
+summands inside the tests of a single plane subgroup system
+at precision three. Six orders suffice. Between any two
+displayed summands there is a map from test-preserving
+homomorphisms onto the space of simultaneous intertwiners of
+the two tuples. It preserves addition, composition and identities.
+The kernel ideal has
+$56$th power zero. The summand for $A$ has rank
+$420(r+1)\dim A$. Isomorphism and indecomposability are
+preserved and reflected. In particular every finite
+dimensional unital $\F_p$-algebra occurs as a quotient of an
+endomorphism ring of such a summand.
+\end{thm}
+\begin{proof}
+First use only two operators by putting $N=A^{\oplus(r+1)}$.
+Take the forward shift $P$ and the matrix $Q$ whose first
+block row is $(1,T_1,\ldots,T_r)$ and all other rows are
+zero. An intertwiner has to take the image of $Q$, the first
+copy, to the first copy. Commuting with the shifts makes it
+a repetition on the diagonal of one map on $A$. The rest of
+the condition on $Q$ gives precisely the $r$ equations.
+
+In $X=N\oplus N$ mark both coordinates and the negative
+diagonal, already partition subspaces. A map then uses the
+same matrix on the two copies. Mark also the two graphs of
+$P,Q$ by Proposition~\ref{prop:compression}. Counting the
+marking of $X$ gives $4+2\cdot5=14$ partition subspaces
+before taking the idempotent. After taking it the dimension
+is $2\dim N+2\cdot4\dim N=10\dim N$ and the maps are exactly
+the prescribed intertwiners.
+
+Use the fourteen partition subspaces before taking the
+idempotent in the six-order construction, with common times
+for all objects. The idempotent is lifted by repeating it on
+each copy along the shift and on the three edge groups.
+For an actual integral matrix choose a basis of its image
+and kernel, lift the basis and use the projection in that
+basis at every copy. This is an idempotent in the test ring
+by Lemma~\ref{lem:middle}. Taking its image gives rank
+$3\cdot14\cdot10\dim N$. Arbitrary maps between the smaller
+marked summands extend by the chosen projections and inclusions
+to maps on the full marked spaces. Lift by the six-order
+construction and sandwich between the lifted idempotents.
+This proves surjectivity with the same bound $4\cdot14$
+on the kernel, including composites through different objects.
+
+Isomorphisms lift by lifting both directions and inverting the
+two composites by finite geometric series. A nonzero idempotent
+cannot vanish in a nilpotent kernel; conversely idempotents
+lift by the polynomial $3x^2-2x^3$ which squares the error
+ideal. This gives the indecomposability assertion. Finally
+use right multiplications by a basis on the regular space of
+a unital algebra. Its simultaneous commutant consists exactly
+of left multiplications.
+\end{proof}
+
+The linear rank bound is on the extracted summand. The larger
+partition space before projection uses $O(p(\dim N)^2+\dim N)$
+coordinates. Neither bound estimates the extension field size
+or the size of the full balanced table. The conclusion does
+not identify isomorphisms of whole readout lists with similarity
+of tuples.

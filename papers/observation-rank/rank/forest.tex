@@ -1,0 +1,110 @@
+\section{Independent differences and simultaneous successes}\label{sec:pivot}
+
+\begin{lem}[A concentration inequality for differences]\label{l:forest}
+Let independent finite-valued random vectors $D_j$ take values in a
+common vector space. In the support of each $D_j$ choose some pairs
+$(u_e,v_e)$ and numbers $w_e$ bounded above by both endpoint
+probabilities. Suppose $w_e\ge0$ and all the vectors $v_e-u_e$ are
+linearly independent, including across different $j$. Then for every $z$,
+\begin{equation}\label{e:forest}
+ \Pr\left\{\sum_j D_j=z\right\}\le
+       \prod_j\left(1-\sum_{e\text{ in }j} w_e\right)
+       \le\prod_e(1-w_e).
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $H_j$ be the span of the chosen differences in slot $j$.
+These spaces form a direct sum. Condition on the coset of $H_j$
+containing each $D_j$. The sum then determines all the $D_j$
+uniquely whenever it is attainable. Conditional independence and
+averaging give as a bound the product, over $j$, of
+\[
+       \sum_{C\text{ coset of }H_j}
+                     \max_{x\in C}\Pr\{D_j=x\}.
+\]
+In each occupied coset select one maximizing point. The chosen
+edges form a forest in that coset, since any cycle would give a
+linear dependence with coefficients $\pm1$. Root the component of
+the maximizing point there, root the other components arbitrarily,
+and orient away from the roots. Charge every edge to its child.
+No point is charged twice and the maximizing point is never charged.
+The sum of edge weights is therefore at most the mass outside the
+selected points. This proves the first inequality, with nonnegative
+factors. The second follows by expanding two factors at a time.
+\end{proof}
+
+Equivalently, on subtracting a maximizing point from each value in
+its coset, every independent edge of weight at least $t$ lies in
+the span of the nonmaximizing values of mass at least $t$ after these
+subtractions. Counting dimensions and integrating gives the same
+charge bound. Ties are resolved by designating just one point per
+coset.
+
+\begin{lem}[All subcollections of tests]\label{l:subsets}
+Suppose rows $r_1,\ldots,r_n$ and columns $e_1,\ldots,e_n$ are ordered
+so that $s_i=s(e_i)$ are nonincreasing and all the leading square
+minors of $(r_i(v_{e_j}))$ are nonsingular. For any subset $I$ and
+any targets $c_i$,
+\begin{equation}\label{e:subset}
+  \lambda\{x:r_i(x)=c_i\ (i\in I)\}\le\prod_{i\in I}(1-s_i).
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $I=\{i_1<\cdots<i_l\}$. On restricting to these rows, the
+first $i_k$ columns have rank at least $k$, by the leading minor of
+order $i_k$. Select columns from left to right whenever the rank
+increases. The $k$th column selected has mass parameter at least
+$s_{i_k}$. Project each $f_j(Y_j)$ to the vector of observations
+in $I$. The selected differences are independent there. Endpoint
+masses can only increase upon projection, and none of the selected
+pairs collapse or duplicate another pair within a slot. Apply
+Lemma~\ref{l:forest} and absorb $h$ into the targets.
+\end{proof}
+
+\begin{lem}[Ordered pivots]\label{l:ordered}
+There are rows and columns as in Lemma~\ref{l:subsets} with
+$b_i=b(r_i)<s_i$ and \eqref{e:profile} for all $p<s$.
+\end{lem}
+\begin{proof}
+Order all rows by increasing $b(r)$ and all positive-mass columns
+by decreasing $s(e)$, breaking ties arbitrarily. Scan columns in
+this order. Subtract multiples of previously retained residual
+columns, in order of retention, to make zeros at all their pivot
+rows. If this residual column has a nonzero entry in a row with
+$b(r)<s(e)$, retain it with its first nonzero row as pivot.
+Otherwise skip it. An empty list is allowed.
+
+Every retained column vanishes at earlier pivot rows after these
+operations. Its pivot entry is nonzero. The column operations among
+the retained columns are unit triangular in the order of retention.
+This proves the leading-minor assertion for the original entries.
+
+Fix $p<s$. In the prefix with $s(e)\ge s$, every skipped residual
+vanishes on all rows with $b(r)\le p$. So does every retained
+residual whose pivot has $b_i>p$. The remaining residuals are
+independent there by their triangular evaluation on their own pivot
+rows. They span the restricted prefix, proving \eqref{e:profile}.
+\end{proof}
+
+The multiplicities of the points $(b_i,s_i)$ in the open half-plane
+$b_i<s_i$ are determined by rectangular differences of \eqref{e:profile}.
+For $b_i=0$ or $s_i=1/2$ use zero counts beyond the outside boundary.
+This proves uniqueness even when some thresholds coincide.
+
+Fix a most likely target for each of these rows under $\mu$ and write
+$X_i(x)=\one_{\{r_i(x)\ne c_i\}}$. Then $\E_\mu X_i=b_i$. If $B_i$
+are independent $\Ber(s_i)$ variables, Lemma~\ref{l:subsets} gives
+\begin{equation}\label{e:tilt}
+ \E_\lambda\prod_i t_i^{X_i}
+ \ \le\ \prod_i(1-s_i+s_it_i)
+ \ =\ \E\prod_i t_i^{B_i},\qquad 0\le t_i\le1 .
+\end{equation}
+Indeed $t_i^{X_i}=t_i+(1-t_i)(1-X_i)$ with the convention $0^0=1$.
+All coefficients of products of the success indicators are
+nonnegative. In particular, for $c,r>0$ and $w_i\ge0$,
+\begin{equation}\label{e:recip}
+ \E_\lambda(c+w\cdot X)^{-r}\le\E(c+w\cdot B)^{-r}.
+\end{equation}
+Integrate \eqref{e:tilt} at $t_i=\exp(-u w_i)$ against
+$u^{r-1}e^{-cu}\dd u/\Gamma(r)$. Full stochastic independence of
+the $X_i$ under $\lambda$ is unnecessary.

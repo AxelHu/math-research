@@ -1,0 +1,191 @@
+\section{The exact extremal experiment}\label{sec:law}
+
+\subsection{One formula for all positive orders}
+
+For $-1<r<\infty$ put $\beta=1/(1+r)$ and set
+\[
+  \rho_r=\exp(-D_\beta(\lambda\|\mu)),\qquad
+  J_r(W;\lambda)=
+  \begin{cases}
+     (\E_\lambda W^{-r})^{1/r}&r\ne0,\\
+     \exp(-\E_\lambda\log W)&r=0 .
+  \end{cases}
+\]
+Here $D_\beta(P\|Q)=(\beta-1)^{-1}\log\sum P^\beta Q^{1-\beta}$
+is R\'enyi divergence, with relative entropy at $\beta=1$
+and the usual support conventions \cite{eh}.
+The order of the laws matters. We have $\rho_1=q$,
+$\rho_0=\exp(-\KL(\lambda\|\mu))$, and, for $r>0$,
+\[
+ \rho_r=\left(\sum_x\mu(x)^\alpha\lambda(x)^{1-\alpha}\right)^{1/\alpha},
+ \quad \alpha=\frac r{1+r}.
+\]
+For a strictly positive weight $W$ on the sample space, let
+$\mu_W$ denote the probability law proportional to $W\mu$.
+Direct substitution gives the identity
+\begin{equation}\label{e:change}
+  \rho_r(\mu,\lambda)=
+  \E_\mu W\,J_r(W;\lambda)\,
+       \rho_r(\mu_W,\lambda_{W^{-r}}).
+\end{equation}
+The last factor is at most one, with equality exactly when the
+two tilted laws agree. This follows from strict Jensen applied to
+the power or the logarithm, also accounting for any missing mass
+outside the support of the denominator.
+
+\begin{lem}\label{l:mean}
+For $c>0$, $w_i\ge0$, the failures $X$ of Section~\ref{sec:pivot} and
+the independent bits $B$ with law $Q=\bigotimes_i\Ber(s_i)$,
+\[
+          J_r(c+w\cdot X;\lambda)\le J_r(c+w\cdot B;Q).
+\]
+The assertion holds for any two nonnegative random variables
+in place of $w\cdot X,w\cdot B$ if the first Laplace transform is
+pointwise at most the second and both means are finite.
+\end{lem}
+\begin{proof}
+Define a decreasing strictly convex function on $(0,\infty)$ by
+\[
+ \Phi_r(x)=\int_x^1 u^{-1-r}\dd u
+  =\begin{cases}(x^{-r}-1)/r&r\ne0,\\-\log x&r=0.\end{cases}
+\]
+The quantity $J_r$ is strictly increasing in $\E\Phi_r(W)$.
+Integrating the gamma integral for $u^{-1-r}$ gives
+\begin{equation}\label{e:powerkernel}
+ \Phi_r(x)-\Phi_r(z)
+  =\frac1{\Gamma(1+r)}\int_0^\infty
+          (e^{-ux}-e^{-uz})u^{r-1}\dd u .
+\end{equation}
+Take expectations with $z=c$ and use \eqref{e:tilt}. The
+difference inside the integral is essential at $r\le0$.
+Near zero its expected absolute value is $O(u)$, and at infinity
+the shift $c$ gives exponential decay.
+\end{proof}
+
+\begin{thm}\label{t:renyi}
+At the rank function \eqref{e:profile}, the largest $\rho_r$ equals
+\begin{equation}\label{e:renyi}
+     M_r=\inf_{w\ge0} (1+w\cdot b)\,J_r(1+w\cdot B;Q).
+\end{equation}
+The minimum forward relative entropy is
+\begin{equation}\label{e:kl}
+   \inf \KL(\mu\|\lambda)=
+    \sum_i\left(b_i\log\frac{b_i}{s_i}
+       +(1-b_i)\log\frac{1-b_i}{1-s_i}\right).
+\end{equation}
+Both extrema are attained with $f_j$ the single-coordinate
+inclusions into a vector space over any prescribed finite field.
+The optimizing law $\mu$ may depend on the divergence.
+\end{thm}
+\begin{proof}
+The upper bound follows by taking $W=1+w\cdot X$ in
+\eqref{e:change} and applying Lemma~\ref{l:mean}. For the forward
+relative entropy apply the variational inequality
+$\KL(\mu\|\lambda)\ge\E_\mu F-\log\E_\lambda e^F$, obtained by
+tilting $\lambda$ by $e^F$ and using nonnegativity of relative
+entropy. Take $F=-w\cdot X$ and optimize each $w_i\ge0$ in
+\eqref{e:tilt}. For $b_i>0$ the optimizer satisfies
+$e^{-w_i}=b_i(1-s_i)/(s_i(1-b_i))$. For $b_i=0$ take the limit.
+
+Suppose first all $b_i>0$. By homogeneity we may optimize over
+$W=c+w\cdot B$ with $c+w\cdot b=1$, $w\ge0$, $c>0$.
+The closure is compact. For $r\ge0$ the objective diverges at
+$c=0$ since $Q\{0\}>0$. For $-1<r<0$ we maximize
+$\E_Q W^\gamma$, $\gamma=-r\in(0,1)$. At $c=0$ replacing $W$
+by $(1-\epsilon)W+\epsilon$ gains at least
+$Q\{0\}\epsilon^\gamma-O(\epsilon)$, a strict improvement.
+There is therefore a minimizer with $c>0$ in every case.
+
+Rescale so $c=1$. Put
+\[
+      A=1+w\cdot b,\qquad H=\E_Q W^{-r},\qquad H'=\E_Q W^{-r-1}.
+\]
+For every positive coordinate of $w$, differentiation of the
+logarithm of the objective gives
+$\E_Q B_iW^{-r-1}=b_iH/A$, including at $r=0$ where $H=1$.
+Multiply by $w_i$ and sum to get $H'=H/A$. If $w_i=0$ then
+$B_i$ and $W$ are independent under $Q$, so the right derivative
+of the logarithm is $(b_i-s_i)/A<0$, a contradiction. Thus the law
+\begin{equation}\label{e:optimizer}
+         P(B)=Q(B)\,W(B)^{-r-1}/H'
+\end{equation}
+has means $b_i$ and gives equality in \eqref{e:change}.
+
+If $b_i=0$ on a nonempty set $J$, let those weights tend to infinity.
+For $r>0$ this decreases the objective to the reduced objective
+times $\prod_{i\in J}(1-s_i)^{1/r}$. Use $P$ fixed at zero on $J$
+and \eqref{e:optimizer} on its complement. For $r\le0$ the infimum
+is zero, as is the achievable similarity. For \eqref{e:kl} simply
+use $P=\bigotimes_i\Ber(b_i)$. This last choice also works whenever
+the largest similarity vanishes. Empty products have value one.
+
+\emph{Preservation of all linear observations.}
+Embed the words in $K^n$ by the two letters $0,1$ and use
+$\lambda=Q$, $\mu=P$. The input directions of mass at least $s$
+span exactly the axes with $s_i\ge s$. For every $i$ and every
+value of the other letters $x$, all the laws $P$ above satisfy
+\begin{equation}\label{e:edge}
+                      P(x,1)\le P(x,0).
+\end{equation}
+Indeed $s_i\le1/2$ and the additional density factors decrease
+with each bit. A linear combination with nonzero coefficient at
+$i$ takes different values at these two words. For every target,
+at least $P(x,1)$ of the mass misses it. Sum over $x$ to obtain
+error at least $b_i$. Each coordinate itself attains this error
+at target zero. Thus the rows of error at most $p$ span exactly
+the axes in the dual with $b_i\le p$. This proves \eqref{e:profile}
+and attains the bounds.
+\end{proof}
+
+Together with Lemma~\ref{l:ordered}, this proves Theorem~\ref{t:intro}.
+The power tilt in \eqref{e:optimizer} is a scalar mixture of product laws
+by the gamma integral for $W^{-1-r}$. Only the pointwise edge
+inequality \eqref{e:edge} was needed to control all rows.
+
+At the infinite order $\beta=\infty$, $\exp(-D_\infty(\lambda\|\mu))$
+has maximum $t=\min_i b_i/s_i$ with empty minimum one. Indeed
+$\mu\ge t'\lambda$ implies $b_i\ge t's_i$. For a nonempty profile
+use $P=tQ+(1-t)\bigotimes_i\Ber((b_i-ts_i)/(1-t))$. The remaining
+means are in $[0,s_i]$, so \eqref{e:edge} still applies.
+
+\subsection{What equality forces}
+
+The conditional structure also has a converse. Suppose all $b_i>0$
+and fix a minimizing $w$ for $r=1$. Let
+$W=1+w\cdot X$, $A=1+w\cdot b$, $H_\lambda=\E_\lambda W^{-1}$, and
+$H=\E_Q(1+w\cdot B)^{-1}$. Write
+\[
+       \mu^+(x)=\mu(x) W(x)/A,\qquad
+       \lambda^-(x)=\lambda(x)/(W(x)H_\lambda).
+\]
+Let $G_I$ denote simultaneous success on $I$. For $I$ a subset of
+the pivots put
+\[
+ k_I=\int_0^\infty e^{-u}\prod_{i\notin I}e^{-uw_i}
+                      \prod_{i\in I}(1-e^{-uw_i})\dd u .
+\]
+These numbers are positive and sum to one. Expanding as in
+\eqref{e:tilt} gives an exact decomposition of the deficit,
+\begin{align}
+ M_1-q
+   &= A\sum_I k_I
+        \left(\prod_{i\in I}(1-s_i)-\lambda(G_I)\right)
+           +A H_\lambda\big(1-q(\mu^+,\lambda^-)\big).
+   \label{e:defect}
+\end{align}
+Here $q(\cdot,\cdot)$ denotes squared affinity. Every summand is
+nonnegative. In particular, equality forces the selected failure
+indicators under $\lambda$ to be independent with law $Q$ by
+inclusion-exclusion. It also forces $\mu$ to have density proportional
+to $W^{-2}$ relative to $\lambda$ on the whole space. Conversely
+these two conditions suffice. At equality no two selected columns
+can belong to one input slot, because for the full set of rows the
+second inequality in \eqref{e:forest} would then be strict.
+
+When $s_i<1/2$, row $i$ is even more constrained. It detects some
+column among the first $i$, so the corresponding input summand
+in that row has maximal atom at most $1-s_i$. To reach equality
+in its convolution with the other inputs, this summand must have
+an atom of mass $1-s_i>1/2$, which is unique. The sum of the other
+inputs on this row must therefore be constant. Independence forces
+each of them to be constant there.

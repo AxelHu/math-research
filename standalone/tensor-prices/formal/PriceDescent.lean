@@ -1,0 +1,31 @@
+module
+
+public import PriceDescent.Approx
+public import PriceDescent.Bridge
+public import PriceDescent.Classes
+public import PriceDescent.ColorDifference
+public import PriceDescent.Colors
+public import PriceDescent.Columns
+public import PriceDescent.Degree
+public import PriceDescent.Detection
+public import PriceDescent.Exact
+public import PriceDescent.Finiteness
+public import PriceDescent.FullRows
+public import PriceDescent.Gap
+public import PriceDescent.Integral
+public import PriceDescent.Joint
+public import PriceDescent.Monomial
+public import PriceDescent.Order
+public import PriceDescent.Path
+public import PriceDescent.PathSlots
+public import PriceDescent.Placement
+public import PriceDescent.Polarization
+public import PriceDescent.Products
+public import PriceDescent.Profile
+public import PriceDescent.Refinement
+public import PriceDescent.Residue
+public import PriceDescent.SlotProducts
+public import PriceDescent.Split
+public import PriceDescent.Terminal
+public import PriceDescent.TwoColor
+public import PriceDescent.Uniform

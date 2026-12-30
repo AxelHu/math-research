@@ -1,0 +1,601 @@
+\section{Continuous lists with bounded register dimensions}\label{s:block-flow}
+
+We return to Section~\ref{s:blocks}. Entries need not be
+scalar, need not have the same dimensions and need not come
+from a finite set. Assume
+\[
+  1\le\dim_K W_i,\dim_K W'_j\le d,\qquad
+  \sum_i\dim_K W_i=\sum_j\dim_K W'_j=n .
+\]
+All constants below may depend on $d$, the field and readouts.
+Within one format let $a(f,h)$ be the normalized Hilbert
+distance between the two arrays of unit complex numbers.
+We use additive notation for their arguments in $\R/\Z$.
+For $b>0$ set
+\begin{equation}\label{e:repair}
+ \mathfrak D_b(\mathbf f,\mathbf g)=
+ \min_{\Xi(\mathbf F)=\Xi(\mathbf G)}
+      \left(\sum_i a(f_i,F_i)^b+\sum_j a(g_j,G_j)^b\right).
+\end{equation}
+Here the replacements occupy the original registers.
+The condition concerns the \emph{two totals}. It permits a
+register on one side to split across several on the other.
+The minimum exists by Theorem~\ref{t:record-lu} and compactness
+of the unitary groups. The same minimum with cost one per changed
+register is denoted by $\mathfrak D_0$.
+
+\begin{thm}[Cost of restoring exact equality]\label{t:repair}
+With $L,L_\infty,L_a^{\rm rec}$ as in Theorem~\ref{t:continuous}
+for the two products, put $l=L_2^{\rm rec}$. Then
+\begin{align}
+ L_\infty+l&\ll \mathfrak D_2
+     \ll l\left(1+\log^+(n/l)\right),\label{e:repair-square}\\
+ \mathfrak D_b&\ll_b n^{1-b/2}l^{b/2}\qquad(0<b<2).\label{e:repair-small}
+\end{align}
+Use zero on the right at $l=0$. For lists taking values
+among $M$-th roots of unity we also have
+\begin{equation}\label{e:repair-grid}
+                  \mathfrak D_b\ll_b M^{2-b}l\qquad(0\le b<2).
+\end{equation}
+The replacements witnessing these bounds need not be on the grid.
+In each upper bound on $\mathfrak D_b$ one can replace $l$ by
+$L$ or by $L_a^{\rm rec}$ for any fixed $a\ge2$, changing constants.
+\end{thm}
+
+The last assertion follows from Section~\ref{s:arity}.
+In particular the same bounds hold for the infimum of the
+cost per repetition with $l$ replaced by the corresponding
+regularized exponent. We do not know from this argument if
+the logarithm in \eqref{e:repair-square} is needed in general.
+For $d=1$ it can be omitted, by Theorem~\ref{t:continuous}
+and the triangle inequality for $d_*$, using the direct
+or quadratic replacements in the assignment defining $D$.
+
+\subsection{Small independent perturbations of a comparison}
+
+We first establish the left inequality of \eqref{e:repair-square}.
+We include the uniformity argument because an exact comparison
+of the replacements need not respect the original registers.
+
+\begin{lem}\label{l:small-product}
+Let $U_i$ be functions of independent variables, with $|U_i|=1$.
+Join two indices if their sets of variables intersect, and suppose
+the maximum degree is at most $D$. For
+$\epsilon_i=\|U_i-1\|_\infty\le\epsilon(D)$ one has
+\[
+                  \left|\E\prod_i U_i\right|
+                            \ge\exp\left(-C_D\sum_i\epsilon_i^2\right).
+\]
+\end{lem}
+\begin{proof}
+Put $z_i=U_i-1$ and $Z(S)=\E\prod_{i\in S}U_i$.
+We claim $Z(S)\ne0$ and
+$|Z(S)/Z(S\setminus\{i\})-1|\le2\epsilon_i$ for every $i\in S$.
+Induct on the size. Expand in the $z$'s and collect the connected
+component $A$ containing $i$ when $i$ is used. With $N[A]$ the
+closed neighborhood in $S$, the ratio minus one is
+\[
+   \sum_{\substack{i\in A\subseteq S\\ A\ {\rm connected}}}
+       \E\left[\prod_{j\in A} z_j\right]\,
+                   \frac{Z(S\setminus N[A])}{Z(S\setminus\{i\})} .
+\]
+The last ratio is bounded by $2^{(D+1)|A|}$ by successive
+removals. For $A=\{i\}$ it is $1+O_D(\epsilon)$, with
+$\epsilon=\max_{j\in S}\epsilon_j$. There are at most
+$(D+1)^{2k}$ connected sets of size $k$ at $i$, by walks
+around spanning trees. The sum for $k\ge2$ is
+$O_D(\epsilon_i\epsilon)$ by geometric summation.
+This proves the claim. Now remove a maximizing $i$ first.
+The real part of the ratio is at least $1-C_D\epsilon_i^2$,
+since $\Re z_i=-|z_i|^2/2$. Iterate this choice to conclude.
+\end{proof}
+
+Split an optimal pair in \eqref{e:repair} into indecomposables.
+Match nonquadratic pieces individually and batch quadratic
+pieces with equal total quiver vectors in bounded groups.
+Indeed there are finitely many quadratic types for dimensions
+at most $d$. The nonzero pairs of multiplicity lists with equal
+sum have finitely many coordinatewise minimal elements. In an
+infinite sequence one could pass to a nondecreasing subsequence
+in each of the finitely many coordinates successively.
+Remove minimal pairs until done.
+
+On each match or batch use the monomial comparison of the two
+records, or, for the ordinary comparison, the construction of
+Lemma~\ref{l:bilat-real} on two copies in odd characteristic and
+with a common quadratic auxiliary state in characteristic two.
+All these maps act on bounded groups of pieces.
+Internal splittings and regroupings act within individual registers
+or by permutations. In particular the output word of one original
+register uses a bounded number of independent input registers and
+each input is used a bounded number of times. This holds also with
+the auxiliary words included. All phases of the exact comparison
+cancel pointwise on the uniform code.
+
+Restore the actual phases. The overlap now averages unit errors
+over these independent inputs, one error per original register
+on either side per copy. The maximum error is at most a constant
+times $a$ there by bounded format. For errors exceeding the
+threshold of Lemma~\ref{l:small-product} use Fourier expansion
+of their inverses on the individual words. Each costs bounded
+$\ell^1$ norm and each character is a product of local phases,
+also on the sum of the records. There are $O(\mathfrak D_2)$
+such errors. The lemma on the other errors and the triangle
+inequality for the expansion therefore give an attainable
+overlap of at least $\exp(-O(\mathfrak D_2))$.
+
+The quadratic auxiliary state has (P) even for the relative
+notion of quadratic used here. Indeed every fixed first
+difference is local by the third difference identity and
+Lemma~\ref{l:block-inj}. Average the twisted translations after
+the code projection as in Section~\ref{s:duality}.
+Reuse the state between repetitions as in Remark~\ref{r:reuse}.
+This proves the desired upper estimates for the two exponents.
+
+\subsection{A Fourier bound with small errors on the other side}
+
+\begin{lem}[Two coordinate systems on a slice]\label{l:tilt-slice}
+Let an affine bijection between two finite $\F_p$-spaces carry
+a nonempty affine slice $C$ of codimension $r$ to the corresponding
+output slice. Group input and output variables into slots $x_i$
+and $y_j$ of dimensions bounded by a fixed $D$. Suppose
+\[
+ \left|\E_C\prod_i u_i(x_i)\prod_j\overline{v_j(y_j)}\right|
+      \ge e^{-h},\qquad |u_i|=|v_j|=1,\quad
+                      \|v_j-1\|_\infty\le t .
+\]
+For $0<t<t_0(p,D)$, outside $O_{p,D}(r+h/t^2)$ input slots,
+\[
+                         1-\|\wh u_i\|_\infty^2\ll_{p,D}t^2.
+\]
+\end{lem}
+
+\begin{proof}
+Choose at most $r$ pivot slots on each side by solving the
+constraints for scalar coordinates. The other slots on each
+side are jointly uniform under the slice measure. Identify
+the slice with its direction space by choosing an origin. In
+the dual of that space quotient by the span of all restricted
+characters of the pivot slots on both sides. Call the result $E$.
+The two nonpivot dual spaces map onto $E$ with kernel dimensions
+$O_D(r)$. Indeed the full restriction maps are onto and the
+additional quotient has dimension loss at most $2Dr$.
+
+For the product on either side take squared absolute Fourier
+coefficients on the slice and push the resulting probability
+law to $E$. Multiplication by the omitted pivot factors is
+unitary within the Fourier subspace of each coset, since those
+factors have Fourier support in the kernel. The other variables
+are free. The two laws on $E$ are therefore the images of
+independent frequencies with slot laws $|\wh u_i|^2$ and
+$|\wh v_j|^2$ on the respective nonpivot slots. By Parseval
+and Cauchy--Schwarz in the cosets their affinity
+$\sum_z\sqrt{\mu_z\nu_z}$ is at least $e^{-h}$.
+Further projections can only increase the affinity.
+
+Omit $O_D(r)$ additional input slots so the remaining
+coordinate spaces inject jointly into $E$, by taking pivots
+for the kernel. This omission only specifies the slots to be
+tested. Their complementary frequencies remain in the law.
+Let $I$ consist of remaining slots with
+$\|\wh u_i\|_\infty^2\le1-Bt^2$, for a large fixed $B$.
+Take a basis of $E$ from the output scalar coordinates.
+In this basis project onto at most $D|I|$ coordinates that
+preserve injectivity on the input spaces in $I$.
+The projected output is a function of at most $D|I|+O_D(r)$
+independent slots, since only $O_D(r)$ of the output scalar
+coordinates are outside the basis.
+
+Write $\mu,\nu$ now for the projected laws and
+$\sigma_z=\sqrt{\mu_z\nu_z}/\sum_w\sqrt{\mu_w\nu_w}$.
+The sum of its two relative entropies is
+\[
+             D(\sigma\|\mu)+D(\sigma\|\nu)
+                  =-2\log\sum_z\sqrt{\mu_z\nu_z}\le2h .
+\]
+Lift $\sigma$ to each source by using the original conditional
+laws on the fibers. This preserves the respective relative
+entropies by direct cancellation of the conditional probabilities.
+
+For the output let $m\le D|I|+O_D(r)$ be the number of relevant
+slots and $J$ the number of their nonzero frequencies. Each
+original probability of being nonzero is at most $t^2$ by
+Parseval. Under the lift we have
+$\E J\le2h+O(mt^2)$, by comparing to the original law tilted
+by $e^J$, whose normalizing factor is at most
+$(1+(e-1)t^2)^m$. Bound entropy by cross entropy against
+independent slots of nonzero probability $t^2$ and uniform
+nonzero value. As projection cannot increase entropy, this gives
+\[
+                H(\sigma)\ll_{p,D}
+                 \big(h+(|I|+r)t^2\big)\log(1/t).
+\]
+
+On the input side condition first on all frequencies outside
+$I$ and then expose $I$ in order. Given the outside, the
+projection is injective in $I$. Thus $H(\sigma)$ is at least
+the sum of the expected conditional entropies for $I$. The
+sum of the corresponding expected relative entropies from the
+original slot laws is at most $2h$ by the chain rule and
+independence in the original law. A conditional law having
+an atom greater than $1-Bt^2/2$ costs at least
+$(1-1/\sqrt2)^2Bt^2$ in relative entropy. Indeed relative
+entropy dominates the sum of squared differences of square
+roots by Jensen, and one may group the complement of that atom.
+All other conditional laws have entropy at least
+$cBt^2\log(1/t)$ for an absolute $c>0$ and $t$ sufficiently
+small depending on $B$. Use binary entropy at the largest atom
+when it exceeds $1/2$, and $\log 2$ otherwise. Consequently
+\[
+ H(\sigma)\ge
+       c\left(|I|-O(h/(Bt^2))\right)Bt^2\log(1/t).
+\]
+Choose $B$ large, then $t_0$ small. Comparison gives
+$|I|\ll_{p,D}r+h/t^2$, as claimed.
+\end{proof}
+
+\subsection{Comparisons on nested slices}
+
+We now prove the upper bounds on the costs in Theorem~\ref{t:repair}.
+The case $l=0$ follows from exact equivalence. Use the affine
+comparison of Corollary~\ref{c:rect-uniform}. Its ordinary
+two arguments are denoted by $x,y$ and its two invertible
+linear maps by $P,Q$. Throughout this proof its modulus
+is at least $e^{-Cl}$, including when we pass to conditional
+averages on suitably chosen slices. Fix finitely many scales
+$t=t_0,t_0/R,\ldots,t_*$, with $R$ a sufficiently large fixed
+constant and $t_0$ small. Write $r_t=l/t^2$.
+Distances $O(t)$ on any single register mean either maximum
+or normalized Hilbert distance, equivalent in bounded format.
+
+Choose the tests of Section~\ref{s:block-rate}, large enough
+also for the joint third differences with variable base point.
+For an output $g_j$ and a pair of subspaces $U,D$ of its
+alphabet consider the identities
+\[
+ \ee\big(C_{F(g_j)}(u,v,w;z)\big)=1
+ \quad(u\in Z_U,\ v\in Z_D,\ w,z\in Z_{W'_j})
+\]
+over all the fixed tests, here written additively inside $\ee$.
+These are finite lists of character equations in $g_j$.
+Their conjunction is $U\perp_{g_j} D$.
+At scale $t$ impose every such list with maximum violation
+in chord distance at most $t$. By Smith coordinates as in
+\eqref{e:test-continuity} one can choose $G_j^t$ satisfying
+all the imposed equations at distance $O(t)$ from $g_j$.
+There are only finitely many possible sets of equations.
+Keep $g_j$ itself when it already solves them. If $s=Rt$,
+any perpendicularity true for $G_j^t$ was imposed at scale
+$s$ by the Lipschitz bound on the characters. Thus there are
+natural projections
+\[
+           J_j:Q_{G_j^t}\longrightarrow Q_{G_j^s}.
+\]
+The conditions and distances are unaffected by translating
+the original and replacement phases together.
+
+Write $\pi'_t$ for the total projection on these output
+quotients. We claim that at each scale there is a block map
+$M_t:\bigoplus_iW_i\to\bigoplus_j Q_{G_j^t}$ with
+\begin{equation}\label{e:rough-both}
+        \rank(\pi'_t P-M_t)+\rank(\pi'_t Q-M_t)\ll r_t.
+\end{equation}
+At each output the nonzero images of its blocks form part of
+a perpendicular direct sum, completed by omitted pieces of
+total dimension $O(r_t)$ over all outputs. Each input maps
+onto the sum of its corresponding pieces. In particular at most
+$d$ blocks are nonzero in each row and column.
+
+Here are the quantitative details. First use the selection of
+Lemma~\ref{l:block-rect} on $P$, with perpendicularity tested
+on $G_j^t$. Use the box functions $H$ in \eqref{e:flow-test}
+of the actual $g_j$, taking both increments on the first axis
+$(x,x')$. In a selected row with spaces $U,D$ some test on
+$g_j$ has a violation greater than $t$. The conditional mean
+of the corresponding absolute second difference average of
+$H$ is at most $1-c t^2$, uniformly on the two increment cosets.
+Indeed if the deficit is $\eta$, each pair of increments in
+the cosets has second difference values at any two base points
+within $O(\sqrt\eta)$, by averaging squared differences on
+bounded sets. Subtracting increments successively by the
+difference rule gives the same estimate for increments in the
+two subspaces. Set $y=y'$ and then vary $y,y'$ with only $x$
+incremented, as in \eqref{e:test-continuity}. This bounds every
+stated third difference violation for this test by $O(\sqrt\eta)$.
+There are finitely many tests, so multiplying the selection
+bounds gives length $O(r_t)$. All the subsequent linear
+corrections of Lemma~\ref{l:block-rect} apply unchanged.
+
+Likewise use Lemma~\ref{l:rect-common} for $P-Q$ with radicals
+of $G_j^t$. For each selected image the comparison on a coset
+has deficit at least $ct^2$ for some test. In fact a small
+deficit again makes every third difference within $O(\sqrt\eta)$
+of one, using the zero second increment, and taking differences
+between first increments gives the subspace estimate.
+This proves $\rank\pi'_t(P-Q)\ll r_t$. Project the corrected
+matrix for $P$ to the output quotients. As in the proof of
+\eqref{e:quotient-match}, the sum of deficiencies at the input
+blocks relative to their indicated targets is $O(r_t)$ by
+surjectivity of $\pi'_t P$. Erase those deficient columns,
+retaining their former pieces as omitted pieces at the outputs.
+Their total target size is $O(r_t)$ by bounded input dimension.
+This gives all the assertions about $M_t$.
+
+Successively impose fixed values of
+\[
+                   (\pi'_tP-M_t)x,\qquad(\pi'_tQ-M_t)y
+\]
+at each scale from coarse to fine, keeping all preceding
+conditions. At each step take a pair of values for which
+the conditional modulus is at least its previous value.
+The codimension at scale $t$ is $O(r_t)$ by geometric
+summation. Choose an origin on the final slice, and translate
+the two arguments by it, absorbing the resulting word shifts
+into $f_i,g_j$ and all the $G_j^t$. These translations are
+common across scales. Write $\mathcal C_t$ for each resulting
+linear slice. The axes have separate restrictions, with
+\[
+                 \pi'_t(Px+Qy)=M_t(x+y)\quad\text{on }\mathcal C_t .
+\]
+All constraints are on alphabet maps tensored with the identity
+on $V$. Thus the free parameters are still alphabets of the
+kind in Section~\ref{s:blocks}.
+
+\subsection{Lifting a comparison at one scale}
+
+Suppress $t$ for now. Use \eqref{e:nonlinear-parts} to write
+each $G_j$ as the sum of restrictions $h_{ji}$ on its pieces,
+including the omitted ones, plus a quadratic $q'_j$ modulo
+local phases. Include zero-dimensional pieces by taking zero.
+On $\mathcal C_t$ the omitted arguments vanish. Put
+\[
+            u_i=f_i-\sum_j h_{ji}(M_{ji}\,\cdot),\qquad
+            v_j=g_j-G_j .
+\]
+In $u_i$ only the pieces supplied by the input $i$ occur.
+We claim that except on $O(r_t)$ inputs there is a quadratic
+$q_i$ with $a(u_i,q_i)\ll t$, choosing representatives
+including any needed local phases.
+
+Apply each ordered test to the comparison on the free
+parameters of the slice. The local phases disappear. The
+terms are now $F(u_i)$ on the sum of the two input axes,
+$F(q'_j+v_j)$ on the output sums with maps $P,Q$, and
+one-argument functions. Apply three Cauchy--Schwarz steps
+on the free parameters, with independent increments on
+the first, second and first axes in that order. As in
+Section~\ref{s:rectangle}, this kills the one-argument
+functions and the tested quadratics. The remaining comparison
+has modulus at least $e^{-O(l)}$. Each new slot consists of
+the two tested base points and the three tested increments
+in one register. These variables range uniformly over a
+slice of codimension $O(r_t)$ in the full space of such
+variables. The output variables are related by the full
+invertible maps $P,Q$ on the corresponding axes. This
+description follows by extending the free alphabet inclusions
+by the identity on the test space for each of the five variables.
+
+Apply Lemma~\ref{l:tilt-slice} to these products of third
+differences. The output factors coming from $v_j$ are
+$O(t)$ from one. Hence except on $O(r_t)$ slots each input
+factor is $O(t)$ from a constant times a character on its
+\emph{full} slot by Parseval and bounded format. It is one
+whenever any of the three increments is zero, so the character
+must be trivial for sufficiently small $t$. Indeed these three
+subspaces generate the slot and there are only finitely many
+characters. Thus all the full third differences of $F(u_i)$
+are $O(t)$ from zero in additive distance. Use the common
+kernel and Smith argument again, over the fixed family of tests,
+to obtain the claim.
+
+On exceptional inputs use $q_i=0$. Define
+\begin{equation}\label{e:source-replace}
+               F_i^t=\sum_j h_{ji}(M_{ji}\,\cdot)+q_i .
+\end{equation}
+Here $F_i^t$ denotes a replacement, distinct from the test $F$.
+The third quotient of this phase is exactly the target of the
+combined $M_{ji}$ at $i$. This follows from surjectivity there
+and the perpendicular splitting on each output. In particular
+$M_t$ induces an isomorphism of input quotients onto the sum
+of the supplied output pieces, identifying their full third
+differences. Write $\pi$ for the projection to the input
+quotients, $\bar M$ for the induced map and $\bar M'$ for its
+inverse on that sum extended by zero. In addition to
+\eqref{e:rough-both} we have
+$\rank(\pi Q^{-1}-\bar M'\pi'_t)\ll r_t$ by left inversion.
+
+We record the remaining conclusions at this scale.
+\begin{enumerate}
+\item After splitting $F_i^t,G_j^t$ into indecomposables,
+all but $O(r_t)$ nonquadratic pieces admit pairwise bilateral
+matches. The quotient maps in these matches are precisely the
+restrictions of $\bar M$ and $\bar M'$.
+\item The discrepancy of the two remaining quadratic quiver
+vectors in $\ell^1$ is $O(r_t)$.
+\end{enumerate}
+
+To see this, compare the quadratic parts $q_i,q'_j$ on the
+slice, retaining all errors $f_i-F_i^t,g_j-G_j^t$. The
+nonquadratic parts cancel there. Restore the full domain with
+the indicator of the slice, costing $O(r_t)$ in negative log
+correlation. The indicator is a product of constraints on the
+basis letters and can be incorporated in the local functions.
+Local factors on the slice also extend to the full letters.
+The large errors on $O(r_t)$ inputs cost a further $O(r_t)$
+by Fourier expansion and absorption of characters. Thus the
+resulting comparison has modulus at least $e^{-O(r_t)}$ and
+only uniformly small errors remain. For each box test use the
+Fourier pivot argument of Lemma~\ref{l:continuous-quadratic}.
+It uses only bounded slot dimensions and the two invertible
+maps. The tested errors have Fourier $\ell^1$ norm
+$1+O(t)$ or less. Consequently the polar ranks are $O(r_t)$
+and the coordinate arrows satisfy
+\[
+                  \rank_{\F_p}(B'P-(Q^{-1})^\vee B)\ll r_t .
+\]
+
+Apply Lemma~\ref{l:small-blocks}(2) to the quadratic and
+quotient maps exactly as after \eqref{e:arrow-small}, using
+$\bar M,\bar M'$ as prescribed entries. Their row and column
+degrees are bounded and the types of the quadratic parts and
+the linear maps at individual registers range over finite sets.
+All but $O(r_t)$ position pairs have transfers $S,T$ inducing
+these entries and satisfying
+\[
+                   B_{G_j^t}(Sx,y)\equiv B_{F_i^t}(x,Ty).
+\]
+Indeed the terms from the common $h_{ji}$ agree by construction
+and every other term has a zero argument.
+
+For clarity, the registers before applying this linear argument
+may themselves be decomposable. On the full output quotient
+take the input projections transported by $\bar M$, completed
+by the projections on the omitted pieces. These projections
+and the output projections after splitting into indecomposables
+commute by the third difference argument in the proof of
+Theorem~\ref{t:signature}. Both decompositions are perpendicular
+for the same third differences, including on the complementary
+pieces. Restrict each transfer by inclusion and projection to
+individual factors on both sides. The transfer identity survives
+because the phases split, and the induced products are the
+intersection projections. Lemma~\ref{l:paired} now matches the
+two full factors whenever this intersection is nonzero. Such
+matches cannot conflict. The failed pairs and omitted pieces
+touch $O(r_t)$ registers, so only $O(r_t)$ nonquadratic factors
+are left on either side.
+
+For the quadratic conclusion subtract a section phase on the
+quotient of each matched output factor and its pullback on the
+matching input factor. These subtractions cancel on the same
+slice by the quotient identities. They make each matched
+factor quadratic and preserve its transfer. The remaining
+unmatched nonquadratic factors can be erased at cost $O(r_t)$
+by Fourier expansion on their bounded total dimension per
+exceptional register. Repeat the polar rank argument for this
+new pair of quadratic lists, retaining the small errors on the
+\emph{original} registers. The quiver discrepancy is $O(r_t)$
+by Lemma~\ref{l:small-blocks}(1) and the Fitting argument in
+Section~\ref{s:block-rate}, splitting registers only after
+the rank bound. Cancel the matched quadratic contributions,
+which are isomorphic by the individual transfers. This proves
+both conclusions.
+
+\subsection{Compatibility of the changes at successive scales}
+
+At the coarsest scale change $O(r_{t_0})$ more registers
+so the two totals have equal $\Xi$. Indeed remove the matched
+nonquadratic factors and repeatedly remove quadratic batches
+of equal quiver vector. The residual quadratic lists have size
+$O(r_{t_0})$ by the finite-type argument at the end of
+Section~\ref{s:block-rate}. Replace all residual factors on
+both sides by zero phases of their respective dimensions.
+The total dimensions replaced are equal.
+
+Take two adjacent scales $s=Rt$ and $t$, now with their
+original replacements before the last repair. With $J$ the
+sum of the natural projections $J_j$, the matrix
+\[
+                              J M_t-M_s
+\]
+has rank $O(r_t)$ by \eqref{e:rough-both} and bounded block
+degree. It has only $O(r_t)$ nonzero blocks as in
+Lemma~\ref{l:small-blocks}. For an output $j$ set
+$\Delta_j=G_j^s-G_j^t$. It is $O(s)$ from zero. It preserves
+all the perpendicularities of the finer phase in the following
+sense. Every pair perpendicular for $G_j^t$ is perpendicular
+also for $\Delta_j$, and $N_{G_j^t}\subseteq N_{\Delta_j}$.
+Both facts follow by linearity of third differences and the
+choice of $R$.
+
+Split the fine replacement into its indecomposables. On the
+quotient of each nonquadratic piece take the restriction of
+$\Delta_j$ to a section. The sum of these small restrictions
+pulled back to the register equals $\Delta_j$ modulo local
+phases. Indeed the remaining class is quadratic by the argument
+of \eqref{e:nonlinear-parts}, and is $O(s)$ from zero. It
+vanishes since the quadratic classes in bounded dimension
+form a fixed finite subgroup. This works also when the
+third quotient of $\Delta_j$ is smaller than that of $G_j^t$.
+
+At every input $i$ where $JM_t=M_s$ on that column,
+\begin{equation}\label{e:across-levels}
+         F_i^s-F_i^t\equiv
+            \sum_j \Delta_j(\sigma_j M_{t,ji}\,\cdot)
+\end{equation}
+provided both input replacements are within their stated
+distances, with $\sigma_j$ any section of the fine quotient.
+In fact \eqref{e:source-replace} identifies the third
+differences of $F_i^t$ with the sum of the third differences
+of the $G_j^t$ pulled back by these sections and maps.
+The same sections and maps work at $s$ after projecting by
+$J$. Thus the difference in \eqref{e:across-levels} is
+quadratic. Its size is $O(s)$ by the bounded degrees, so it
+vanishes as a class for small enough $t_0$.
+
+Regard the fine matches as edges between original registers,
+one per matched pair of nonquadratic pieces. Outside
+$O(r_t)$ registers, the change from coarse to fine on either
+side is the sum of changes on its incident edges. Moreover
+each edge can be changed separately at its two ends while
+preserving equality of their contributions to $\Xi$. To check
+this, work throughout in the fine decompositions. In the coarse
+state a matched output factor has its fine phase plus the section
+term of $\Delta_j$ on its quotient. The matching input factor
+has its fine phase plus the pullback of that very term by the
+induced isomorphism, by \eqref{e:across-levels}. The transfer
+identity still holds with the same invertible maps. Equivalently
+in \eqref{e:bilateral}, the change is the same on both sides
+and $T$ acts identically on its quotient arguments. Also
+$N_f$ can only increase when adding that term, since the term
+factors through $Q_f$. Hence the two new factors still have the
+same total invariant even if they split further. The quadratic
+pieces of the fine decomposition are unchanged. For this
+description exclude registers touching unmatched pieces, the
+exceptional columns and any failure of the distance estimates
+at either scale. All exceptional counts are $O(r_t)$.
+
+\lead{Maintaining exact equality.}
+Start with the repaired pair at $t_0$. Mark every changed
+or exceptional register; these $O(r_{t_0})$ registers will
+never change again. At a refinement first mark all the new
+exceptional registers. On every edge with both ends still
+unmarked apply the simultaneous change to the fine phases.
+Mark also every unmarked register at which an incident edge
+was skipped, after completing all these simultaneous changes.
+Equality of the two totals persists, since each used edge
+replaces equal contributions by equal contributions. Local
+phases have no cost in the invariant. On a partially updated
+register subtract the corresponding small terms directly from
+the old representative. At every register fully updated use
+the exact fine representative, legitimate modulo local phases.
+Thus all still unmarked registers are at the fine replacement
+and every register newly marked at this step is within $O(s)$
+of its original phase. This last assertion uses the previous
+coarse distance bound and the bounded degree, including for
+a register where only some of the changes were made.
+
+If $m_t$ is the total marked at scale $t$, we obtain
+$m_t\le C r_t+C_d m_s$, with $C_d$ determined by the degree
+bound. Choose $R^2>2C_d$ in addition to the earlier requirement.
+Induction gives $m_t=O(r_t)$. Undo the original common
+translations at the end. Summing at the scale where each
+register was first marked gives, for $0<b\le2$,
+\[
+               \mathfrak D_b\ll_b
+                  l\sum_{t\ge t_*}t^{b-2}+n t_*^b .
+\]
+For $l/n$ small stop at $t_*\asymp\sqrt{l/n}$. Otherwise
+use zero replacements. This proves \eqref{e:repair-square}
+and \eqref{e:repair-small}.
+
+On the $M$-th root grid stop at $t_*\asymp 1/M$, taking the
+implicit upper constant sufficiently small. At this scale the
+output phases themselves satisfy every imposed identity, since
+each test value is on the grid. Keep them. The section phases
+and the $u_i$ are then on the grid. For good inputs every
+tested third difference of $u_i$ is within $O(t_*)$ of zero,
+hence is zero. One can take $q_i=u_i$ there. Thus every final
+unmarked register is unchanged from the original list.
+There is no last term $n t_*^b$ and the same argument counts
+changed registers at $b=0$. Geometric summation proves
+\eqref{e:repair-grid}.

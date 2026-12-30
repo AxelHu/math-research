@@ -1,0 +1,433 @@
+\appendix
+\section{Costs of a shared control operation}\label{s:extra-control}
+The proof of Lemma~\ref{l:control} can be adapted to a small
+set of controls. We also give limits on protocols with one fixed
+middle operation. These limits do not constrain general circuits
+acting on a particular state.
+
+\begin{lem}[Few controls]\label{l:few-controls}
+If there are only $h$ distinct unitaries in Lemma~\ref{l:control}, the increase
+is also at most $\tfrac12\lambda\log h$.
+\end{lem}
+\begin{proof}
+For $h=1$ the operation is local. Otherwise take $F=\bigwedge\C^h$,
+of dimension $f=2^h$, and put $M=\sum_{j=1}^h L_j\otimes U_j$.
+For every positive integer $p$,
+\[
+ \tr(M^*M)^p\le fd\,p!\,h^p .
+\]
+In a summand with nonzero exterior trace, the creation and annihilation
+lists must have the same multiplicity for every letter since the
+exterior basis is indexed by subsets. There are $h^p$ choices of the
+creation list and at most $p!$ of the other list. Each summand has
+operator norm at most one.
+
+Take $p=\lceil\log_2(4d^2)\rceil$. Fewer than $f/(4d)$ right
+singular vectors have squared singular value greater than $2ph$.
+Discard from $F$ the span of all their components in a target basis.
+The remaining subspace $H$ has dimension at least $3f/4$ and
+$\|M|_{H\otimes\C^d}\|\le\sqrt{2ph}$. Each $H\cap\ker D_j$ has
+dimension at least $f/4$. Encode there as in Lemma~\ref{l:control}
+with $k=f/4$ and use $J_j^*D_j$ for decoding. The common middle
+map is now $M$ preceded by projection onto $H\otimes\C^d$.
+Thus the movement overhead is $|L-R|\log4$ and the operator cost at
+most $\frac\lambda2\log(2ph)$. Taking powers replaces $h,d$ by
+$h^n,d^n$ and gives $p=O_d(n)$. Divide by $n$ and take the limit.
+\end{proof}
+
+\begin{prop}[A converse for one shared middle map]\label{p:single-gate}
+Let $M=(M_{ij})$ be a contraction from $\C^d\otimes\C^{k_0}$
+to $\C^d\otimes\C^{k_1}$. Indices range over $\Z/d\Z$.
+Suppose that for every shift $r$ and every sign vector $\sigma$
+there are contractions $E:\C^k\to\C^{k_0}$ and
+$D:\C^{k_1}\to\C^k$, depending on both choices, with
+\[
+ D M_{r+j,j} E=\sigma_j\alpha I_k \qquad\text{for every } j ,
+\]
+where $k\ge1$ and $\alpha\ne0$ is fixed. Then
+\[
+ k d^2|\alpha|^2\le\min(k_0,k_1).
+\]
+For transmission lengths $a,b\ge0$ this implies
+\[
+ a\log(k_0/k)+b\log(k_1/k)-\lambda\log|\alpha|
+ \ \ge\ \min\{\lambda,2(a+b)\}\log d .
+\]
+\end{prop}
+\begin{proof}
+For fixed $r$ choose signs with
+$\|\sum_j\sigma_j M_{r+j,j}\|_{\rm HS}^2
+\le\sum_j\|M_{r+j,j}\|_{\rm HS}^2$ by averaging.
+Multiplication on the left by $D$ and on the right by $E$ produces
+$d\alpha I_k$ and does not increase the Hilbert--Schmidt norm.
+Summing the resulting lower bound over $r$ gives
+\[
+ d^3k|\alpha|^2\le\|M\|_{\rm HS}^2\le d\min(k_0,k_1).
+\]
+Both $k_i$ are at least $k$ by rank and $|\alpha|\le1$.
+Writing $u=-\log|\alpha|$, the cost is at least
+$2(a+b)\max(0,\log d-u)+\lambda u$, which gives the claim.
+\end{proof}
+
+This tests just the prescribed entries of signed cyclic shifts.
+On long segments it matches the coefficient $\lambda$ for
+simultaneous programming of arbitrary unitaries with one such
+middle map. It gives no lower bound for unrestricted protocols.
+
+
+\subsection{Simultaneous programming by a single middle map}
+\label{s:program-rate}
+
+Here we keep the communication pattern fixed, while allowing arbitrary
+dimensions and endpoint contractions. For a nonempty finite family
+$\mathcal U=(U_x)$ of unitaries on $\C^d$ let $C_{a,b}(\mathcal U)$
+be the infimum of
+\[
+ a\log(k_0/k)+b\log(k_1/k)-\lambda\log|\alpha|
+\]
+over all common contractions $M:\C^d\otimes\C^{k_0}\to
+\C^d\otimes\C^{k_1}$ and endpoint contractions
+$E_x:\C^k\to\C^{k_0}$, $D_x:\C^{k_1}\to\C^k$ realizing
+\[
+ (I\otimes D_x) M (I\otimes E_x)=\alpha U_x\otimes I_k
+\]
+with $k\ge1$ and $\alpha\ne0$. Write $\mathcal U^{\otimes n}$ for
+the family indexed by all words of length $n$.
+
+Define $\Gamma(\mathcal U)$ by minimizing the larger of
+$\|\sum_j B_j^* B_j\|$ and $\|\sum_j B_j B_j^*\|$ subject to
+\[
+ U_x=\sum_j c_{xj}B_j,\qquad \sum_j |c_{xj}|^2\le1
+ \quad\text{for every }x .
+\]
+Equivalently minimize $g$ over positive operators $Y$ on
+$\C^d\otimes\C^d$ with
+\[
+ Y\ge\ket{\operatorname{vec}U_x}\bra{\operatorname{vec}U_x}
+ \quad\text{for every }x,\qquad
+ \tr_1Y\le gI,\quad\tr_2Y\le gI .
+\]
+Indeed, factor $Y=BB^*$ with columns $\operatorname{vec}B_j$.
+The first constraint says precisely that each $\operatorname{vec}U_x$
+is in the image of the unit ball under $B$, by singular value
+decomposition. One partial trace is transposed under vectorization,
+which does not change the bound. Thus $1\le\Gamma\le\min(d^2,|\mathcal
+U|)$, by tracing the inequalities and using either $Y=dI$ or the sum
+of the rank-one operators.
+
+\begin{prop}\label{p:program-rate}
+For lengths $a,b\ge\lambda/2$ one has
+\[
+ \lim_{n\to\infty}\frac{C_{a,b}(\mathcal U^{\otimes n})}{n}
+ =\frac{\lambda}{2}\lim_{n\to\infty}
+             \frac{\log\Gamma(\mathcal U^{\otimes n})}{n}.
+\]
+For arbitrary nonnegative lengths the right side is still an upper
+bound. The two limits exist by tensoring feasible solutions and
+subadditivity.
+\end{prop}
+\begin{proof}
+Write $M_{st}$ for the $d$-by-$d$ blocks indexed by the auxiliary
+output and input. Taking a trace over the retained register gives
+the feasible factorization
+\[
+ B_{st}=\frac{M_{st}}{\alpha\sqrt{k}},\qquad
+ c_{x,st}=\frac{(E_x D_x)_{ts}}{\sqrt{k}} .
+\]
+Indeed $\|E_xD_x\|_{\rm HS}^2\le k$, and partial traces of $M^*M\le I$
+and $MM^*\le I$ give $\Gamma\le\max(k_0,k_1)/(k|\alpha|^2)$.
+As $k_0,k_1\ge k$ this proves the lower bound.
+
+For the reverse inequality take a minimizing factorization with
+$r\ge2$ matrices, adding a zero matrix if needed. On
+$F=\bigwedge\C^r$, of dimension $f=2^r$, use the common map
+$A=\sum_j L_j\otimes B_j$. We claim
+\begin{equation}\label{e:program-moment}
+ \tr(A^*A)^p\le fd(2p\Gamma)^p\qquad(p=1,2,\ldots).
+\end{equation}
+Use Hermitian dilations $H_j$ of $L_j\otimes B_j$ and independent
+uniform signs $\varepsilon_j$. The matrix $X=\sum_j\varepsilon_j H_j$
+is unitarily equivalent to the dilation of $A$, by applying the
+exterior power of the diagonal sign matrix in both blocks.
+Also $\sum H_j^2\le\Gamma I$. For completeness, the elementary
+matrix Khintchine moment argument is given here following
+\href{https://arxiv.org/abs/1506.04711}{Tropp, Section~4}. Put
+$X_\pm=X|_{\varepsilon_j=\pm1}$. For $p>1$, expand
+$\E\tr X^{2p}=\sum_j\E\varepsilon_j\tr(H_j X^{2p-1})$
+by conditioning on all other signs and telescoping the difference
+of powers. For each $j$ the resulting terms are
+\[
+ \E\tr H_j X_+^s H_j X_-^{m-s},\qquad
+ m=2p-2,\quad 0\le s\le m .
+\]
+Using eigenbases of $X_+$ and $X_-$ gives the upper bound
+\[
+ \E\tr H_j^2\left(\frac{s}{m}X_+^m+
+                            \frac{m-s}{m}X_-^m\right)
+\]
+by the scalar weighted arithmetic-geometric mean inequality, since
+each coefficient is an absolute square. Summing over $s$ and $j$
+gives at most $(2p-1)\Gamma\,\E\tr X^{2p-2}$. The case $p=1$ follows
+by independence. Since $\tr X^{2p}=2\tr(A^*A)^p$, this proves
+\eqref{e:program-moment}.
+
+Take $p=\lceil\log_2(4d^2)\rceil$. At most $f/(4d)$ singular values
+of $A$ have square larger than $4p\Gamma$. Remove from $F$ the span
+of the $d$ target components of each corresponding right singular
+vector. On the remaining $H$, of dimension at least $3f/4$,
+the restriction of $A$ to $H\otimes\C^d$ has norm at most
+$\sqrt{4p\Gamma}$. For each $x$ encode isometrically into
+$H\cap\ker D_{c_x}$ using $k=f/4$, then decode with the adjoint
+encoding after $D_{c_x}$. As $\|c_x\|_2\le1$ the decoder is
+contractive. Projecting the input of $A$ onto $H\otimes\C^d$ and
+dividing by $\sqrt{4p\Gamma}$ gives a common contraction, in the
+order of tensor factors used above after a fixed interchange.
+By the exterior identity this proves
+\[
+ C_{a,b}(\mathcal U)\le (a+b)\log4+
+       \tfrac12\lambda\log(4p\Gamma(\mathcal U)).
+\]
+Replacing $d$ by $d^n$ makes $p=O_d(n)$, proving the result.
+\end{proof}
+
+\begin{cor}[Worst families of a fixed size]\label{c:worst-controls}
+For $a+b\ge\lambda/2$ the largest asymptotic single-map rate among
+families of $h$ unitaries in dimension $d$ equals
+\[
+ \frac{\lambda}{2}\log\min\{h,d^2\}.
+\]
+\end{cor}
+\begin{proof}
+The upper bound follows from the two feasible choices of $Y$.
+Let $r=\min(h,d^2)$ and select $r$ orthogonal Weyl matrices,
+among the shifts and modulations
+$\ket j\mapsto\exp(2\pi\ii sj/d)\ket{j+t}$ with indices modulo $d$.
+Complete the family arbitrarily. For a common implementation,
+test the $r$ selected matrices $U_x$ against the target indices of
+$M$ by forming $B_x=\sum_{ij}\overline{(U_x)_{ij}}M_{ij}/\sqrt d$
+in the block convention of Proposition~\ref{p:single-gate}.
+Orthogonality gives $\sum_x\|B_x\|_{\rm HS}^2\le\|M\|_{\rm HS}^2$
+where the sum runs over the selected matrices, while
+$D_x B_x E_x=\sqrt d\,\alpha I_k$. Thus
+$kr|\alpha|^2\le\min(k_0,k_1)$.
+For $n$ copies the selected tensor products remain orthogonal, with
+$r^n$ in place of $r$. Repeat the final cost calculation of
+Proposition~\ref{p:single-gate} with
+$\log d$ replaced by $\frac n2\log r$.
+\end{proof}
+\subsection{Sorting repeated letters}\label{s:sorting}
+
+The signed shifts in Proposition~\ref{p:single-gate} need not occur in
+a sorting circuit. We give a separate converse for the latter, allowing
+any way of resolving ties. We use natural logarithms for Shannon and
+von Neumann entropy, both denoted by $H$. For strong subadditivity
+and data processing see
+\href{https://arxiv.org/abs/1106.1445}{Wilde, Chapters~11--12}.
+
+Let $v$ be a fixed word of length $n$ on $q\ge2$ letters. Let $W$
+be any random rearrangement of $v$. For each $w$ in its support choose
+a permutation $\pi_w$ satisfying $v_{\pi_w(i)}=w_i$ for all $i$.
+The corresponding unitary $U_w$ permutes $n$ registers of dimension
+$d\ge2$, moving site $i$ to site $\pi_w(i)$. Set
+\[
+ \delta=\log q-H(W)/n,\qquad
+ c=\frac{(d^2-1)(\delta+2\log(2d))}{\log q},\qquad
+ \eta(c)=(1+c)\log(1+c)-c\log c .
+\]
+
+\begin{prop}[Sorting with arbitrary ties]\label{p:sorting}
+In the setting of Proposition~\ref{p:single-gate}, let the common
+contraction now act on the $d^n$-dimensional target. Require
+$D_w M_{ij} E_w=\alpha (U_w)_{ij} I_k$ for all entries and all
+$w$ in the support, with $D_w,E_w$ contractions. Then
+\[
+ \frac{a\log(k_0/k)+b\log(k_1/k)-\lambda\log|\alpha|}{n}
+ \ \ge\ \min\{\lambda,2(a+b)\}\bigl(\log d-\tfrac12\eta(c)\bigr).
+\]
+In particular the coefficient $\lambda$ on long segments cannot be
+decreased uniformly in the fixed alphabet size $q$, even for these
+reorderings alone.
+\end{prop}
+
+\begin{proof}
+We first give a bound for any ensemble of unitaries in dimension $D$.
+Write $\psi_w=D^{-1/2}\operatorname{vec}(U_w)$,
+$\rho=\E\ket{\psi_W}\bra{\psi_W}$ and $\xi_w=\rho^{-1/2}\psi_w$,
+with the inverse on the support. Put
+$B_w=\sum_{ij}\overline{(\xi_w)_{ij}} M_{ij}$.
+Since $\E\ket{\xi_W}\bra{\xi_W}$ is a projection,
+$\E\|B_W\|_{\rm HS}^2\le\|M\|_{\rm HS}^2$, by applying this projection
+bound to each matrix entry of the blocks. On the other hand,
+$D_w B_w E_w=\alpha\sqrt D\langle\xi_w,\psi_w\rangle I_k$. Hence
+\begin{equation}\label{e:program-entropy}
+ k|\alpha|^2\exp H(\rho)
+ \le k|\alpha|^2(\tr\sqrt\rho)^2
+ \le D^{-1}\E\|B_W\|_{\rm HS}^2
+ \le\min(k_0,k_1).
+\end{equation}
+The first inequality is Jensen's inequality with the eigenvalues as
+weights, and the second uses
+$\E\langle\xi_W,\psi_W\rangle=\tr\sqrt\rho$.
+
+For the permutation ensemble, $D=d^n$ and $\psi_w$ consists of
+normalized maximally entangled pairs joining $A_i$ to $B_{\pi_w(i)}$.
+We prove
+\begin{equation}\label{e:matching-entropy}
+ H(\rho)\ge 2n\log d-n\eta(c).
+\end{equation}
+Use the chain rule starting with all $B$, of entropy $n\log d$,
+then reveal the $A$ systems in uniformly random order independent of
+$W$. Fix a prefix set $S$ of size $s<n$. Write $T=\pi_W(S)$,
+$U=T^c$, $Z=A_S B_T$. We may condition additionally on the classical
+set $T$ when lower bounding $H(A_i\mid A_S B)$ for $i\notin S$,
+by strong subadditivity. All registers indexed by a set are listed
+in their original order.
+
+Fix a value of $T$ of positive probability. For $j\in U$ let $\tau_j$
+be the subnormalized state of $Z$ on the event $\pi_W(i)=j$,
+weighted by its conditional probability. Put $\tau=\sum_j\tau_j$.
+Tracing out all other unrevealed $A$ systems gives the state
+\[
+ \omega_{A_iB_U Z}=\sum_{j\in U}
+   \Phi_{A_i B_j}\otimes u_{B_{U\setminus\{j\}}}\otimes\tau_j ,
+\]
+where $\Phi$ is the normalized pair projector and $u$ denotes a
+maximally mixed state. Its $B_U Z$ marginal is $u_{B_U}\otimes\tau$.
+For $\sigma=u_{A_iB_U}\otimes\tau$ this gives
+\begin{align*}
+ \log d-H(A_i\mid B_U Z)_\omega
+ &=\tr\omega(\log\omega-\log\sigma)\\
+ &\le\log\tr(\omega\sigma^{-1/2}\omega\sigma^{-1/2})\\
+ &=\log\left(1+(d^2-1)\sum_{j\in U}
+      \tr(\tau_j\tau^{-1/2}\tau_j\tau^{-1/2})\right).
+\end{align*}
+The inequality is the order-one to order-two comparison for
+sandwiched R\'enyi divergence, see
+\href{https://arxiv.org/abs/1306.3142}{M\"uller-Lennert et al.,
+Theorems 5 and 7}. For a direct proof, in an eigenbasis of $\omega$ with positive
+eigenvalues $p_l$, use
+$-\langle l|\log\sigma|l\rangle
+\le2\log\langle l|\sigma^{-1/2}|l\rangle$ and Jensen's inequality.
+The result inside the logarithm is at most the displayed trace since
+its off-diagonal contributions are nonnegative.
+For the last equality,
+the normalized Hilbert--Schmidt products of the pair states on
+$A_iB_U$ against the maximally mixed reference are $d^2$ on the
+diagonal and $1$ off it. Indeed for distinct indices one can trace
+out all but the common factor $A_i$, whose marginal is uniform.
+This is a collision calculation related to the convex-split
+identities of \href{https://arxiv.org/abs/2502.06526}{Gour} and
+\href{https://arxiv.org/abs/2612.23159}{Shteyner, Gangwar and Gour}.
+Here the side state $\tau_j$ can depend on the selected index.
+
+The sum in the last display is the success probability of the
+measurement $\{\tau^{-1/2}\tau_j\tau^{-1/2}\}_j$ on the support of
+$\tau$ for guessing $\pi_W(i)$. Its answer $j$ also gives a guess
+$v_j$ for $W_i$. Let $p_i$ be the success probability for the index,
+now averaged over $T$. Data processing and the binary error flag give
+\[
+ H(W_i\mid T Z)\le \log2+(1-p_i)\log q .
+\]
+All of these conditional entropies refer to the same classical-quantum
+state of $W,T,Z$ before the choice of the next index. By conditional
+subadditivity and the dimension bound on the information in $Z$,
+\[
+ \sum_{i\notin S}H(W_i\mid TZ)
+ \ge H(W_{S^c}\mid TZ)
+ \ge H(W)-s\log q-n\log2-2s\log d .
+\]
+Here $T$ has at most $2^n$ values, and conditioned on $T$ the
+information about a classical register in $Z$ is bounded by
+$\log\dim Z=2s\log d$. Consequently the mean of $(d^2-1)p_i$
+over the next uniformly chosen $i\notin S$ is at most $cn/(n-s)$.
+Concavity of the logarithm, first over $T$ and then over $i$, bounds
+the mean entropy loss at this step by $\log(1+cn/(n-s))$.
+Summing and using
+\[
+ n^{-1}\sum_{j=1}^n\log(1+cn/j)
+ \le\int_0^1\log(1+c/x)\,\dd x=\eta(c)
+\]
+proves \eqref{e:matching-entropy}. Combining with
+\eqref{e:program-entropy} and optimizing over $-\log|\alpha|$ as
+before gives the proposition.
+
+For balanced words, the uniform law on the full type, or on any
+subset of relative size $\exp(-o(n))$, has $\delta=o(1)$ at every
+fixed $q$. First let $n$ grow through multiples of $q$, and then
+let $q$ grow at fixed $d$. This proves the assertion on the coefficient.
+\end{proof}
+
+The converse concerns exact implementation on the entire target space
+by a single common middle map. It does not constrain protocols that
+only have to work on one state or use different communication patterns.
+
+\begin{prop}[A block saving for fixed alphabets]\label{p:sorting-upper}
+Fix the local target dimension $d$ and alphabet size $q$. Let
+$g_{d,q}=\sum_\nu r_\nu^2$, where $\nu$ ranges over the distinct
+irreducible constituents of the $S_q$ action on $(\C^d)^{\otimes q}$
+and $r_\nu$ denotes the corresponding irreducible dimension.
+For every $n=qm$ there is a choice of sorting permutation for each
+balanced word such that the common-map cost per register is at most
+\[
+ \frac{\lambda}{2}\left(\log q+
+                 \frac1q\log\frac{g_{d,q}}{q!}\right)+o(1)
+ \qquad (m\to\infty)
+\]
+at fixed lengths. In particular if $d<q\le d^2$ this is strictly
+better than both $\frac{\lambda}{2}\log q$ and $\lambda\log d$.
+\end{prop}
+\begin{proof}
+In the decomposition into summands $V_\nu\otimes\C^{m_\nu}$,
+take as dictionary the matrix units on $V_\nu$ tensored with the
+multiplicity identity, multiplied by $\sqrt{g_{d,q}/r_\nu}$.
+Both sums of squares in the definition of $\Gamma$ equal $g_{d,q}I$.
+Since each representation matrix is unitary the squared coefficient
+norm is $\sum_\nu r_\nu^2/g_{d,q}=1$. Thus
+$\Gamma\le g_{d,q}$ on all within-block permutations.
+
+A template partitions the $n$ slots into $m$ ordered blocks of size
+$q$. It accepts words containing all symbols in each block. For a
+fixed template, sorting accepted words uses $m$ independent block
+permutations and fixed input and output reorderings. The resulting
+family has $\Gamma\le g_{d,q}^m$ by tensoring the dictionaries.
+If $h$ is the size of the balanced type, a uniformly random template
+accepts each such word with probability $(q!)^m/h$. Hence at most
+$\lceil h(1+\log h)/(q!)^m\rceil$ templates suffice by the union
+bound. Select one accepting template per word. The parameter $\Gamma$
+is subadditive under unions by concatenating dictionaries. Since
+$h\le q^n$, the finite bound in the proof of
+Proposition~\ref{p:program-rate} yields the assertion. Finally
+$g_{d,q}<q!$ if $q>d$ since the alternating representation is then
+absent and the sum of squared dimensions of all irreducibles is $q!$.
+\end{proof}
+
+For instance $g_{2,4}=1^2+3^2+2^2=14$, from the partitions $(4)$,
+$(3,1)$ and $(2,2)$. Thus the coefficient at $q=d^2=4$ is at most
+$\lambda(\log2+\tfrac18\log(14/24))$ per register.
+Here the statement is about the reordering operation with the
+whole balanced type retained. Projecting directly to the words
+accepted by a single fixed template can lose a positive fraction
+of the logarithmic record dimension. Such a loss cannot be ignored
+in the distant-pair accounting for uniform records.
+
+\begin{cor}[Uniform records with a finite alphabet]\label{c:finite-records}
+In Proposition~\ref{p:uniform}, for $q\ge2$ the output loss can be
+taken to be
+\[
+ \frac{\lambda}{2}\min\left\{\log q,\quad
+ \sum_i\min\left(2\log d_i,\quad
+            \log q+\frac1q\log\frac{g_{d_i,q}}{q!}\right)\right\}.
+\]
+\end{cor}
+\begin{proof}
+For the first term, at each record site project onto the component
+of a prescribed word $\sigma$. This gives $q^{-1/2}V_\sigma$.
+Use the price inequality for each word and average. For the second
+term, the same template cover and the same choice of template for
+each word work at every output station. In the moving-record proof,
+use the cheaper of Lemma~\ref{l:control} and
+Proposition~\ref{p:sorting-upper} for this common choice of sorting
+permutations at each station. At fixed radius the overhead divided
+by the copy number tends to zero. The retained record dimension and
+the cancellation at the final pair are unchanged.
+\end{proof}

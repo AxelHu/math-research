@@ -1,0 +1,383 @@
+\section{What the whole plane adds}\label{s:plane}
+
+The grid leaves only $O(M/R)$ log dimension on its boundary. This
+permits losses proportional to the remaining dimension in logarithmic
+units. First we remove (4). Then we replace the product inequality by
+a geometric argument at infinity.
+
+\subsection{A controlled operation between two distant records}
+
+\begin{lem}\label{l:control}
+At points $L,t,R$ on a line, in that order, let the same basis label
+$a$ be readable at $L$ and $R$. The rest of the state may depend
+arbitrarily on $a$. Applying a unitary $U_a$ at $t$ on a register of
+dimension $d$ increases any plane price by at most
+\[
+ \min\{\lambda,2|L-t|,2|t-R|\}\log d .
+\]
+\end{lem}
+\begin{proof}
+Moving to either control and back gives the last two bounds.
+For the first, work on the full exterior algebra
+$F=\bigwedge\C^{d^2}$ with its orthonormal subset basis. Write
+$L_{ij}$ for exterior multiplication by $e_{ij}$, $D_{ij}=L_{ij}^*$
+and $D_x=\sum x(e_{ij})D_{ij}$ for a linear functional $x$.
+We use the exterior identity of \cite[Section 3.2]{EG},
+\[
+ D_xL_{ij}+L_{ij}D_x=x(e_{ij})I.
+\]
+Since $D_x^2=0$ and $D_xD_x^*+D_x^*D_x=\|x\|_2^2 I$, for $x\ne0$
+we have $\operatorname{im}D_x=\ker D_x$, of dimension
+$k=2^{d^2-1}$, and $\|D_x\|\le\|x\|_2$.
+
+We first compute the exact norm of the common middle operation
+\[
+ M=\sum_{i,j=1}^d L_{ij}\otimes\ket i\bra j,
+ \qquad \|M\|^2=2d-1 .
+\]
+Put $E_{ab}=\sum_i L_{ia}D_{ib}$ on $F$ and
+$F_{ab}=E_{ab}\otimes I+I\otimes\ket a\bra b$ on $F\otimes\C^d$.
+The exterior relations give
+\[
+ [E_{ab},L_{ij}]=\one_{b=j}L_{ia},\quad
+ [E_{ab},D_{ij}]=-\one_{a=j}D_{ib},\quad
+ (M^*M)_{jk}=d\one_{j=k}I-E_{kj}.
+\]
+In particular $MF_{ab}=(E_{ab}\otimes I)M$. Taking adjoints with
+$a,b$ interchanged shows that $F_{ab}$ commutes with $M^*M$.
+
+In any eigenspace of $M^*M$ take a nonzero vector $v=(v_j)$
+minimizing the largest weight in its support. The weight of the
+basis element $(S,j)$ is $j+\sum_{(i,k)\in S}k$. If $a<b$, every
+nonzero term of $F_{ab}$ decreases this weight, so $F_{ab}v=0$.
+For the largest $j$ with $v_j\ne0$ this gives $E_{kj}v_k=-v_j$
+for $k<j$. Thus an eigenvalue $\rho$ satisfies
+\[
+ \rho v_j=(d+j-1)v_j-E_{jj}v_j .
+\]
+Since $E_{jj}\ge0$, we have $\rho\le 2d-1$. For equality let $u$
+be the wedge of all $d$ entries of one row $r$ and take
+$v_j=D_{rj}u$. Then $E_{kj}u=\one_{k=j}u$, whence
+$E_{kj}v_k=\one_{k=j}v_k-v_j$. The Gram formula gives the asserted
+eigenvalue.
+
+For label $a$ set $x_a(e_{ij})=(U_a)_{ij}$ and choose an isometry
+$J_a:\C^k\to\ker D_{x_a}$. At $L$ prepare a normalized pair of
+dimension $k$ and apply $J_a$ to one half. Send it to $t$, apply $M$,
+send the exterior register to $R$ and apply $J_a^*D_{x_a}$. The
+identity $J_a^*D_{x_a}L_{ij}J_a=(U_a)_{ij}I$ gives the desired map
+together with a restored independent pair between $L$ and $R$.
+The travelling dimensions are both $2k$, so the pair cancels all
+but $|L-R|\log2$ of the movement cost. The decoder has norm at most
+$\sqrt d$ on every control block. The total increase is therefore
+at most
+\[
+ |L-R|\log 2+\lambda\log d+\tfrac12\lambda\log 2.
+\]
+Apply the construction once to $n$ copies, treating a word of labels
+as one control and the tensor product of its unitaries as a single
+unitary of dimension $d^n$. Divide by $n$ and let $n$ tend to infinity.
+\end{proof}
+
+\begin{prop}[Uniform records]\label{p:uniform}
+Suppose local isometries take a unit vector $X$ to
+\[
+ q^{-1/2}\sum_{\sigma}
+       \bigotimes_z\ket{\sigma_z}\otimes V_\sigma
+ \quad\text{with}\quad \|V_\sigma\|_2=1 ,
+\]
+where $\sigma$ ranges over the full product of record alphabets of
+sizes $q_z$ and $q=\prod_z q_z$. Write $d_i$ for the dimensions
+of the output registers of $V_\sigma$. Then every plane price satisfies
+\begin{equation}\label{e:uniform}
+ P(X)\ge q^{-1}\sum_\sigma P(V_\sigma)
+                    -\lambda\sum_i\log d_i .
+\end{equation}
+\end{prop}
+\begin{proof}
+Use $n$ copies, with $q\mid n$. Replace each record at its site by
+two equal basis records by an isometry, retaining no third copy.
+Send the two strings to $L_0=(-a,0)$ and $R_0=(a,0)$ respectively.
+At fixed measurement and placement, for large $a$ the cost is
+$2an\log q+O(n/a)$. Project at one end to the strings in which each
+joint record occurs $n/q$ times. Their number is
+\[
+ h=n!/((n/q)!)^q,\qquad n\log q-\log h=O_q(\log(n+1)).
+\]
+Both ends now have the same record of dimension $h$. The retained
+vector has norm $\sqrt{h/q^n}$.
+
+Write $t_i=(u_i,v_i)$ for output sites, $1\le i\le m$, and $v_0=0$.
+For each $i$ move the two records from their previous locations to
+$L_i=(-(i+1)a,v_i)$ and $R_i=((i+1)a,v_i)$. The sum of the two distances
+is $2a+O(1/a)$. At $t_i$, reorder the $n$ registers to the common
+standard order of the records. This is a controlled permutation on
+dimension $d_i^n$. Lemma~\ref{l:control} applies with exact collinearity.
+The later moves use the compressed dimension $h$.
+After the last step the record is a normalized pair of value
+$2(m+1)a\log h$, independent of the reordered factors. Accounting for
+normalization gives
+\[
+ \frac n q\sum_\sigma P(V_\sigma)
+ \le nP(X)+n\lambda\sum_i\log d_i
+ +O(n/a)+(2a+\lambda/2)\log(q^n/h).
+\]
+First let $n$ tend to infinity at fixed $a$, then send $a$ to infinity.
+This order matters because the travelling exterior dimensions can be
+very large.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:sat} without (4)]
+Apply \eqref{e:uniform} to \eqref{e:prob}. The remaining registers have
+total log dimension $(N-M)\log |A|$. Thus the right hand side of
+\eqref{e:gap} increases by at most
+$\lambda(N-M)\log |A|/M$, which still tends to zero.
+\end{proof}
+
+\subsection{Approximate joint convexity with unrestricted dimensions}
+We turn to the purely local lower bound. No number field is involved.
+The dimensions of the boundary registers grow with the scale. For
+this reason a limit theorem for a fixed format would be insufficient.
+
+\begin{lem}\label{l:joint}
+Mark indices of dimensions $d_i$, with endpoints $a_i,b_i$, and
+$z_i=(1-t_i)a_i+t_i b_i$. Let $\mu$ be any coupling of endpoint
+choices with probabilities $t_i$ of $b_i$. Other legs can be arbitrary
+and remain fixed. Put $D=\sum_i\log d_i$ and
+$L=\max_i|a_i-b_i|$. Every plane price satisfies, for integers $s\ge0$,
+\begin{equation}\label{e:joint}
+ P(X;z)\le \E_\mu P(X;x)
+                   +[L\,2^{-s-1}+(s+1)\lambda]D.
+\end{equation}
+\end{lem}
+\begin{proof}
+We track operator norms in the splitting argument of
+\cite[Section 3.3]{EG}. At fixed sites $S$, folding two shared blocks
+by $[I\ I]$ gives
+\begin{equation}\label{e:fold}
+ P(Y+Z)\le\max(P(Y),P(Z))+
+    \bigl[W(S)+(1+|S|)\lambda/2\bigr]\log 2.
+\end{equation}
+For a fixed finite tree of splittings in the $n$th power the addition
+cost per copy vanishes. Only the sites, and not the dimensions at
+them, need to stay fixed as $n$ grows.
+
+For a nonconstant move of dimension $d\ge2$ and length $l$, put
+$Q=d^n$. For any $|c|\le l\log d$ choose exterior degree $j$ so that
+with $k=\binom Qj$ and $k_\pm=\binom Q{j\pm1}$ we have
+\[
+ \frac l n\log(k_\pm/k)\le \pm c .
+\]
+Indeed $v=\exp(nc/l)$ belongs to $[1/Q,Q]$ and the intervals
+$[(Q-j)/(j+1),(Q+1-j)/j]$ for $1\le j<Q$ cover this range.
+For the old letter $h$ and new letter $i$
+insert
+\[
+ D_hL_i+L_iD_h=\one_{\{h=i\}}I
+\]
+on a normalized pair between the endpoints, with scalar $k^{-1/2}$.
+These are the creation and contraction for the standard basis and its
+dual. In the first term send a half from $a$ to $z$, create $i$,
+and contract against the old index at $b$. The two travelling
+dimensions are $k,k_+$. In the second term contract at $a$, create at
+$z$, and use dimensions $k_-,k$. Each operation stacks a row or column
+of $Q$ contractions, so has norm at most $\sqrt Q$. The cost per
+copy for both operations is at most $\lambda\log d$.
+
+After subtracting the pair price $l\log k$ and dividing by $n$, the
+bounds for the two terms with endpoint prices $N_0,N_1$ are
+\[
+ N_1+(1-t)c,\qquad N_0-tc
+\]
+up to $\lambda\log d$ each. Choose $c=N_0-N_1$, permitted by the
+movement bound. Use \eqref{e:fold} and let $n$ grow to obtain one-index
+interpolation up to $\lambda\log d$. Applying this one index at a
+time gives independent interpolation with error $\lambda D$.
+
+For a general coupling keep a table $N$ on the endpoint cube, initially
+the actual prices. Split on the same $n$th power, retaining all auxiliary
+legs. Record separately the costs of the pairs and the accumulated
+errors. In slices at a marked index the child upper bounds are
+\[
+ (\min(N_0,N_1+c),N_1),\qquad (N_0,\min(N_1,N_0-c)).
+\]
+Indeed both operations can take place at the current endpoint,
+or one can use the alternative travelling dimensions. Either child
+costs an additional $\lambda\log d$ per copy. Any upper bound
+is valid for a zero child. Take $c$ midway between the extreme values
+of $N_0-N_1$. These differences are truncated from above or below
+at $c$ in the two children. Each range shrinks by half. Every interval
+bounding differences in another coordinate is preserved, since minima
+are monotone and commute with a common translation. In particular
+subsequent choices of $c$ remain admissible.
+
+Split $s$ times in every coordinate, omitting constant moves. At a leaf each
+difference range has length at most $2|a_i-b_i|2^{-s}\log d_i$.
+Change the coupled law into the independent law by refreshing
+each coordinate with its own marginal. The change in the mean
+at one refresh is the covariance of that bit with the corresponding
+difference (up to sign). It is bounded by $t_i(1-t_i)$ times the
+range of the difference, hence by a quarter of that range.
+Apply independent interpolation to each leaf, with its auxiliary legs fixed. Each leaf
+table is bounded by the original table before the separate error
+charges. Reassemble the tree, using \eqref{e:fold} and subtracting
+the new pair price at each parent. Let $n\to\infty$ with $s$ fixed.
+The change of coupling costs at most $L2^{-s-1}D$
+and all the norm charges total at most $(s+1)\lambda D$.
+\end{proof}
+
+\subsection{Copying with a bounded loss}
+\begin{lem}\label{l:two}
+If a $q$-letter label is readable at $A,B$, appending a copy at $Y$
+costs at most
+\begin{equation}\label{e:two}
+ \left(\frac{|AY|+|BY|-|AB|}{2}+\frac{\lambda}{2}\right)\log q.
+\end{equation}
+Other registers need not be independent of this label.
+\end{lem}
+\begin{proof}
+Take $n$ copies and set $Q=q^n$. Use a set
+$D_n\subset\{0,\ldots,Q-1\}$ without nonconstant three-term arithmetic
+progressions and with $\log |D_n|=\log Q-o(n)$. For completeness,
+if $q>1$ take $k=\lfloor\sqrt n\rfloor$ digits, each less than
+$b=\lfloor Q^{1/k}/2\rfloor$, in base $2b$, retaining a largest level
+of the sum of squares of the digits. There are at most $kb^2+1$
+levels. Absence of carries and strict convexity prove the assertion.
+For $q=1$ no operation is needed.
+
+For the label string $a\in[0,Q)$ take two normalized pairs of
+dimension $4Q$, on $AY,BY$, with letters $s,t$ starting at zero.
+Project at $A,B,Y$ respectively to
+\[
+ s-a\in D_n,\qquad (t-a)/2\in D_n,\qquad t-s\in D_n .
+\]
+The three quantities form an arithmetic progression. Thus
+$s=a+i,t=a+2i$ for $i\in D_n$, and every such pair occurs.
+The site $Y$ recovers $a=2s-t$, and all three sites recover $i$.
+After local relabeling we have the desired copies times an independent
+normalized three-site label of size $|D_n|$, with scalar
+$\sqrt{|D_n|}/(4Q)$. Subtract the price of the three-site label,
+divide by $n$ and take the limit.
+\end{proof}
+
+For a polygon on whose vertices the label is already readable, suppose
+$Y$ sees only one edge $AB$ from outside. The geometric part of
+\eqref{e:two} is the increase in half-perimeter times $\log q$.
+For two consecutive visible edges $AB,BC$, intersect $AY$ with
+the line $BC$ at $D$. The point $B$ lies on $DC$ because it belongs
+to the triangle $AYC$. Append at $D$ from $A,B$, then at $Y$ from
+$D,C$. The two geometric terms add to
+\[
+ \tfrac12(|AY|+|YC|-|AB|-|BC|)\log q.
+\]
+Erase the temporary copy by an all-ones row at cost at most
+$(\lambda/2)\log q$. Degenerate positions follow by the movement
+bound. In both cases we pay at most the half-perimeter increase
+times $\log q$ plus $(3\lambda/2)\log q$.
+
+\subsection{A large-scale estimate and the spatial mean}
+\begin{lem}\label{l:large}
+In Lemma~\ref{l:read} allow even the number of letters and coordinates
+to vary, subject only to $|u_i|\le K$ and a fixed finite cone partition. For a
+normalized vector $Y$ of constant modulus on the word set, put
+$D=\sum_i\log d_i$ with $d_i$ the alphabet sizes. Uniformly over
+phases, $R>0$, $\lambda>0$ and plane prices,
+\begin{equation}\label{e:large}
+ P(Y;Ru)\ge R\sqrt{2\pi}\,\E_g\sum_i
+     \langle g,u_i\rangle\log m_i(g)-O(\lambda\log(2+R/\lambda))D .
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $\rho=2+R/\lambda$. Fix the zonotope $Z$ of Lemma~\ref{l:read}
+using $K$ for the position bound, with $h_Z(g)>(K+1)\|g\|$ off zero.
+Take $t=c_Z\rho$ with a sufficiently large constant $c_Z$ and
+$\eta=\rho^{-2}$. We verify the cost of making all copies at
+$R(u_i+tV)$.
+
+Consider one generating segment $[a,b]$ of $Z$. The current copies
+lie at points $w$ with $|w|=O(Rt)$, and every word is recoverable from
+their full tuple. Duplicate locally and use the following two endpoint
+choices for each corresponding pair of legs:
+\[
+ (1-\eta)\left(\frac w{1-\eta},\frac w{1-\eta}\right)
+   +\eta\left(\frac{Rt a}{\eta},\frac{Rt b}{\eta}\right)
+           =(w+Rt a,w+Rt b).
+\]
+Couple the choices for all letters. At the first endpoint the price
+is at most the current price plus $O(\eta Rt)D$ by movement. At the
+second it is precisely $(Rt/\eta)|a-b|\log|B|$, since both layers
+read the word and its phase can be removed at one. The current price
+has absolute value $O(Rt)D$ by moving the whole unit vector to one
+point and back. In Lemma~\ref{l:joint} take
+$s=\lceil4\log_2\rho\rceil$. We have $L=O(R\rho^3)$ and the total log
+dimension at each step is at most a fixed multiple of $D$, because
+the number of generating segments is fixed. Thus the increase in price
+is at most $Rt|a-b|\log|B|+O(\lambda\log\rho)D$. Iterate and erase
+redundant copies at cost $O(\lambda)D$. The result costs at most
+\[
+ P(Y;Ru)+RtW(Z)\log|B|+O(\lambda\log\rho)D .
+\]
+This argument does not move the origin by translation invariance.
+
+For each vertex $v$ gather its digits at $R(t+1)v$ as in
+Lemma~\ref{l:read}. The point $(t+1)v-u_i$ is outside $tZ$ since
+$h_Z(g)>\langle g,u_i\rangle$ on $\Gamma_v$, and for large $c_Z$ it
+can see only edges incident to $tv$. Indeed the other edge inequalities
+have slack bounded below by a positive multiple of $t$ at $tv$.
+By Lemma~\ref{l:two} and the two-edge construction the cost is bounded
+by the same sum of width increments as before, now multiplied by $R$,
+plus $O(\lambda)D$. This error, and the cost of erasing the old letters,
+depend on the number of vertices but involve only the sum of the log
+dimensions. No uniform bound on the number of coordinates is needed.
+
+In the formula for $D_{iv}(t)$ the angular integrand at unit radius
+agrees with its limit on $\Gamma_v$. Outside this cone the positive
+part can remain nonzero only within $O(1/t)$ of one of its two boundary
+rays. To see this, $h_Z(g)-\langle g,v\rangle$ grows at least linearly
+in the angular distance from the cone near each ray, by the incident
+edge, and is bounded below away from them outside the cone.
+The integrand is uniformly bounded at unit radius and the Gaussian
+radius has finite mean. Each width error is therefore $O(1/t)$
+uniformly in the $u_i$. The total error from using the limits is
+$O(R/t)D=O(\lambda)D$. At each vertex the digits recover the full
+word. Remove the phase locally at one vertex. Subtract the value
+$R(t+1)W(Z)\log |B|$ of the resulting normalized shared label as in
+Lemma~\ref{l:read}.
+\end{proof}
+
+\begin{thm}[Spatial lower bound]\label{t:mean}
+Let $C$ admit complementary readings for the orders at $x$. For every
+plane price and every unit phase $\phi$ on the words,
+\begin{equation}\label{e:spatial}
+ \frac1M\sum_{o\in\Omega}P(X_\phi;x+\bar o)
+ \ge G(C;x)-O_{r,x}\left(\frac{\lambda\log(2+R/\lambda)}{R}\right)\log |A|.
+\end{equation}
+In particular $\E P(X_\phi;x)\ge G(C;x)$ under every stationary law.
+If, in addition, $P(X_\phi;x)\le G(C;x)$ on its support, equality
+holds at every support point.
+\end{thm}
+\begin{proof}
+The boundary states $V_\sigma$ have $D=(N-M)\log |A|$ and positions
+$\bar z/R$ bounded independently of $R$ before rescaling. Their digits
+are given by Lemma~\ref{l:sweep}. The order cones depend only on $x$.
+Apply Lemma~\ref{l:large} to every output. By
+\eqref{e:telescope}, the main term is $M G(C;x)$, even for arbitrary
+phases in the original copies. Apply Proposition~\ref{p:uniform},
+using \eqref{e:prob}, and divide by $M$. If $D=0$ the boundary is
+a scalar and the same estimate is immediate. The expectation of
+each translate exists since absolute prices are bounded by the
+cost of moving all legs to the first site. Stationarity and the
+continuous-evaluation argument in Theorem~\ref{t:sat} finish the proof.
+\end{proof}
+
+Thus, at infinity the conclusion about abelian codes and stabilizer
+states needs only (2), stationarity and the upper bound on unphased
+abelian codes. No product inequality, finite places or uniform increase
+postulate is needed for that assertion. There is also a consequence
+for a single possibly nonstationary price satisfying the upper bound
+at every translate. Among the $R^r$ translates, the proportion where
+the deficit exceeds $\epsilon$ is at most the error term in
+\eqref{e:spatial} divided by $\epsilon$. The same estimate holds after
+any common shift, since we can apply it to the shifted price.
+This density statement by itself does not give pointwise equality
+at a prescribed exceptional translate.

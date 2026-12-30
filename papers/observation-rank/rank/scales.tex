@@ -1,0 +1,120 @@
+\section{One exceptional set for all thresholds}\label{sec:all}
+
+Continue to assume that the output law $\mu$ is a product.
+For a set $E$ of output slots, let $d_{\bar E}(p,s)$ denote the
+rank using all \emph{individual} observations of error at most $p$
+supported on any one slot outside $E$. This includes, as a lower
+bound, the rank in any of the prescribed joint quotients after
+ignoring those exceptional slots.
+
+\begin{thm}[Uniform deletion]\label{t:delete}
+Let $q>0$ and $a>1$. There is a set $E$ of output slots with
+$|E|\ll_a\Delta$ for which, simultaneously for every sequence
+$p_{k+1}\le p_k/4$ in $(0,p_*]$,
+\[
+ \int_0^{p_*}d_{\bar E}(p,ap)\dd p
+       +\sum_k p_k d_{\bar E}(p_k,ap_k)\ll_a\Delta.
+\]
+There is no restriction on input or output dimensions. In particular,
+if all output dimensions are at most $D\ge1$, the same bound before
+deletion holds with $O_a(D\Delta)$.
+\end{thm}
+\begin{proof}
+Set $\delta=(a-1)/(2a^2)$. Order the positive-mass columns by
+decreasing $s$. Perform the elimination of Lemma~\ref{l:ordered},
+but retain a column of mass parameter $s$ only if its residual
+is nonzero on some available one-slot row of error at most $s/a$.
+Use any such row as pivot. Give the pivot weight $s/a$ and add it
+to the cumulative weight $W_i$ of its output slot. Once $W_i\ge\delta$,
+freeze this slot for all further choices of pivot rows. All the
+old pivots are still used in elimination. Let $E$ consist of the
+frozen slots.
+
+The retained matrix has all leading minors nonsingular. For a
+represented slot $i$ take $G_i$ to be success of all its pivot tests
+at their most likely values. We have $\mu(G_i)\ge1-W_i$. Also
+$W_i<1$. Indeed, the weights are nonincreasing, so a slot either
+has just one weight at most $p_*<1/2$ or has total weight at most
+$2\delta$. By Lemma~\ref{l:subsets}, the joint bounds of
+Lemma~\ref{l:binary} hold with
+\[
+           u_i=W_i,\qquad v_i=1-\prod_{j\text{ in }i}(1-s_j).
+\]
+For a singleton $v_i=aW_i$. Otherwise
+\[
+       v_i\ge1-e^{-aW_i}
+          \ge aW_i-a^2W_i^2/2\ge\tfrac{a+1}{2}W_i.
+\]
+Thus
+\[
+       \Delta\ge\big(\sqrt{(a+1)/2}-1\big)^2\sum_i W_i.
+\]
+Every frozen slot costs at least $\delta$.
+
+For any $p$, inspect the columns with $s\ge ap$. Every skipped
+residual in this prefix vanishes on the rows used to define
+$d_{\bar E}(p,ap)$, since they were available and had error at
+most $s/a$. Hence the rank is at most the number of retained
+columns in this prefix. Such a column contributes at most $s/a$
+to the integral and $4s/(3a)$ to the discrete sum. This proves
+both assertions. Restoring a slot of dimension at most $D$ costs
+at most $D$ in each rank, and the weights have bounded total.
+\end{proof}
+
+\begin{thm}[Sharp joint threshold]\label{t:jointscales}
+Under the joint accuracy assumptions of Section~1, for
+$p_{k+1}\le p_k/4$ in $(0,p_*]$ we have
+\begin{align}
+   \sum_k p_k d_U(p_k,ap_k)
+    &\ll_a\Delta\left(1+\log\frac1{q-p_*}\right) && (q>p_*),\label{e:jdisc}\\
+   \int_0^{p_*}d_U(p,ap)\dd p
+    &\ll_a\Delta && (q\ge p_*).\label{e:jcont}
+\end{align}
+For arbitrary choices of spaces as functions of $p$, the second
+bound holds even for the upper integral. The critical values and
+the logarithmic growth in \eqref{e:jdisc} are sharp.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{t:delete} it suffices to restore one exceptional
+slot at a time. Rank is subadditive on unions of rows. Write $m(p)$
+for the rank from this slot alone. If $G$ is the prescribed coset,
+$n=m(p)$ independent columns are distinguished by its quotient.
+Thus $\lambda(G)\le(1-ap)^n$ by Lemma~\ref{l:forest}. Splitting
+affinity on $G$ and its complement gives
+\begin{equation}\label{e:split}
+        \sqrt q\le\sqrt p+\exp(-ap\,m(p)/2).
+\end{equation}
+Consequently $p\,m(p)\le(2/a)\log(1/(\sqrt q-\sqrt p))$
+when $p<q$. This controls the largest discrete term. The same
+estimate integrated on $[p_*/4,p_*]$ is bounded in terms of $a$
+even at $q=p_*$, since the endpoint logarithm is integrable.
+
+Here is the estimate for all the small thresholds at once.
+Take a finite list $t_j$ with $t_{j+1}\le t_j/2$ and
+$\sum_j t_j\le p_*/2$. Intersect the prescribed cosets in this
+slot. The intersection $G$ has $\mu$-mass at least $1-p_*/2$.
+Use all observations from all these quotients as rows, and
+choose independent positive-mass columns on them by descending
+mass, retaining each column that increases the rank. If $S$
+is the sum of their mass parameters, then
+\[
+       \lambda(G)\le e^{-S},\qquad
+       \sqrt{p_*}\le\sqrt q\le\sqrt{p_*/2}+e^{-S/2}.
+\]
+Indeed the intersection fixes all the chosen observations.
+It follows that $S=O_a(1)$. The prefix count at mass $at_j$
+dominates $m(t_j)$ for every $j$, and hence
+$\sum_j t_jm(t_j)\le 2S/a$.
+
+For the discrete estimate discard the first term, already bounded
+by \eqref{e:split}. The remaining thresholds have sum at most
+$p_*/3$. For the integral partition $(0,p_*/4]$ into intervals
+$(b/2,b]$ with $b=p_*2^{-k}/4$ for $k\ge0$.
+In each interval choose a point of maximal rank, possible because
+the ranks take finitely many values. Split these points according
+to the parity of $k$. Both lists meet the preceding hypotheses,
+and each interval contributes at most its selected point times
+its maximal rank. Finite truncation followed by summation bounds
+the upper integral. The examples after Theorem~\ref{t:joint}
+prove sharpness.
+\end{proof}

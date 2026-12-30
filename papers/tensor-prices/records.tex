@@ -1,0 +1,212 @@
+\section{What an auxiliary record can accomplish}\label{s:records}
+We allow all the original word registers to be retained while
+adding quantum records of arbitrary dimension at arbitrary sites.
+First we derive a lower bound for a general tensor. Then we use
+it to characterize common records and to quantify the cost of two
+different readouts from the same extension.
+
+\subsection{A support entropy bound}
+Write $H$ and $I$ for Shannon entropy and mutual information in nats.
+The following version needs no exact system of independent digits.
+
+\begin{thm}\label{t:support-entropy}
+Let $T=\sum_{c\in B}b_c\ket c$ have finite nonempty support $B$,
+with all $b_c$ nonzero. Positions are $x_j$. For any functions
+$w_j:A_j\to[0,\infty)$ with $Z=\sum_{c\in B}\prod_j w_j(c_j)>0$,
+let $X$ have law
+\[
+          \Pr(X=c)=Z^{-1}\prod_j w_j(c_j)\quad(c\in B).
+\]
+Every ordinary geometric functional satisfies
+\begin{equation}\label{e:support-entropy}
+ \Hh(T;x)\ \ge\
+ \int I(X_S;X_{S^c})\,\dd\nu
+ =\sqrt{2\pi}\,\E_g\sum_j\langle g,x_j\rangle
+                         H(X_j\mid X_{I_j}).
+\end{equation}
+Here $S$ denotes one side of the line and $I_j$ is the preceding
+set in decreasing projection order. The estimate applies in every
+product basis and over every field.
+\end{thm}
+
+\begin{proof}
+First use the uniform law on $B$. We describe the separate encoders
+and joint decoder for a fixed order. Put $a_j=H(X_j\mid X_{I_j})$.
+For $n$ independent copies hash the string in coordinate $j$ into
+$\lceil\exp(n(a_j+2\epsilon))\rceil$ bins by an independent uniform
+random function. Decode in order. Given a correct prefix, search
+for a unique string in the reported bin with conditional probability
+at least $\exp(-n(a_j+\epsilon))$. The true string passes this
+threshold with probability tending to one by the law of large numbers
+for conditional information. There are at most
+$\exp(n(a_j+\epsilon))$ candidates, so the probability of collision
+with another candidate is at most $\exp(-n\epsilon)$. Summing the
+first-error probabilities gives deterministic local encoders with
+decoding error $o(1)$.
+
+The uniform input law is useful here. A tuple of bins with $l\ge2$
+preimages causes at least $l-1$ errors and has at most $2(l-1)$
+preimages. Hence all but $o(|B|^n)$ words have singleton fibres in
+the \emph{entire} set $B^n$. Intersect the good sets for the finitely
+many orders to get $G_n$ of size $(1-o(1))|B|^n$.
+
+Use the polygon $Z_0$ and the copying construction of
+Lemma~\ref{l:read}, with $Z_0$ in place of its polygon $Z$.
+First copy \emph{all} words of $T^{\otimes n}$ to the layers
+$x_j+tV$ at cost at most $nt W(Z_0)\log|B|$. Send the bin indices
+for each order to its vertex $(t+1)v$ at the additional cost
+\[
+   \sum_{j,v} D_{jv}(t)
+       \log\lceil\exp(n(a_j^v+2\epsilon))\rceil .
+\]
+At each vertex project onto the tuples of bins belonging to $G_n$
+and relabel them by their unique words. No word outside $G_n$ can
+survive. There has been no joint selection of words at the original
+sites. As before, erase the old registers and invert the nonzero
+coefficients at one vertex. The result has price
+$(t+1)W(Z_0)\log|G_n|$. Divide by $n$, let $n\to\infty$, then
+$\epsilon\downarrow0$, and finally $t\to\infty$. The width terms
+cancel by $\sum_j a_j^v=H(X)=\log|B|$. The equality of the two
+right sides in \eqref{e:support-entropy} follows by the chain rule
+and pairing opposite directions, exactly as in \eqref{e:greedy}.
+
+For nonnegative integer weights replace each local basis letter $a$
+by the sum of $w_j(a)$ distinct new letters, with disjoint sets for
+different $a$. An empty sum deletes the letter. This is a tensor
+restriction over any field. The new support with its uniform law
+projects to the stated law, with independent uniform local indices
+conditional on the original letters. These indices do not change
+mutual information across any cut. Clear denominators for rational
+weights and use continuity for real weights.
+\end{proof}
+
+\subsection{Rigidity of auxiliary records}
+Let $C$ be an abelian subgroup code with separating readings at
+$x_j$, and write $K_c=\conv\{x_j:c_j\ne0\}$ for $c\ne0$.
+Consider any extension retaining the original letters,
+\[
+                 Y=\sum_{c\in C}\ket c\otimes u_c ,
+ \qquad 0\ne u_c\in\bigotimes_{i=1}^s E_i ,
+\]
+where $E_i$ is placed at $z_i$. Group all auxiliary registers at the
+same point. The vectors $u_c$ need not be orthogonal, normalized or
+initially assumed to be products.
+
+\begin{thm}\label{t:records}
+Over an infinite field, $\Hh(Y)\ge\gcut(T_C)$. Equality implies the following properties.
+\begin{enumerate}
+\item Every $u_c$ is a product of nonzero vectors $u_{i,c}$.
+\item At each site the projective value $[u_{i,c}]$ is unchanged by
+$c\mapsto c+h$ whenever $z_i\notin K_h$.
+\end{enumerate}
+Suppose in addition that a product of local functionals on the
+records evaluates to $1$ on every $u_c$. Then the two conditions are
+also sufficient.
+\end{thm}
+
+\begin{proof}
+A generic product of functionals evaluates nontrivially on all
+$u_c$ simultaneously, by avoidance of finitely many nonzero
+polynomials. Apply Theorem~\ref{t:support-entropy} to the resulting
+weighted code. For a uniform subgroup word $X$ the mutual
+information of its two projections is the log cut rank.
+
+First suppose some $u_{c_0}$ is not a product. We can contract all
+but two auxiliary sites by product functionals so that $u_{c_0}$
+gives a matrix of rank at least two and every other word gives a
+nonzero matrix. To see existence for $u_{c_0}$, choose bases with
+nonzero all-zero entry and eliminate all entries with just one
+nonzero index by local row operations. Among the other nonzero
+entries choose one with smallest nonempty support. Retain two of
+its sites. Outside the support use the zero-index covectors and at
+the other sites of the support sum the zero-index covector and the
+one for the chosen entry. The indicated two-by-two minor is diagonal
+with nonzero entries by minimality. A generic choice now preserves a
+nonzero minor and avoids zero on every word. Generic further maps
+give two-by-two matrices $M_c$, with $M_{c_0}$ invertible and all
+$M_c$ nonzero.
+
+Choose a row $a$ and column $b$ with $aM_{c_0}b=0$ and
+$aM_c,M_cb\ne0$ for every $c$. Indeed, the first equation pairs
+projective rows and columns bijectively, so only finitely many
+choices need be excluded. With a second generic row and column the
+three other entries are all nonzero for every $c$. Repeat each
+second index $d-1$ times. The conditional support over word $c$
+is now a $d$ by $d$ square, either full or missing just its first
+corner. At least one word is of the second kind.
+
+Use the uniform law on this support. Its word marginal $P$ differs
+from the uniform law $U$ on $C$ by a likelihood ratio satisfying
+$|P(c)/U(c)-1|\le1/(d^2-1)$. On every cut the mutual information
+of the old letters is at least their old value minus $2/(d^2-1)^2$.
+Indeed the entropy loss on any projection equals its relative
+entropy from the uniform projection, bounded by the mean squared
+deviation of the likelihood ratio, using $\log t\le t-1$.
+The total word entropy does not increase.
+
+Across a line separating the two retained sites, write $A,B$ for
+the old letters on the two sides and $U_1,U_2$ for the new ones.
+The chain rule gives
+\[
+ I(AU_1;BU_2)\ \ge\ I(A;B)+I(U_1;U_2\mid A,B).
+\]
+Conditional on $c_0$, the product of the two marginal laws assigns
+probability $1/(d+1)^2$ to the absent corner. The mutual information
+is therefore at least $-\log(1-1/(d+1)^2)$, by restricting the product
+law to the allowed support and renormalizing. This gain, weighted by
+$P(c_0)$, is of order $d^{-2}$ on a set of lines of positive measure.
+On all other cuts the new letters cannot decrease mutual information.
+The possible loss is only $O(d^{-4})$ on the finite measure set of
+lines cutting the fixed configuration. For large $d$ this contradicts
+equality by Theorem~\ref{t:support-entropy} and restriction
+monotonicity. Thus every $u_c$ is a product.
+
+Fix one site and contract the others without zeros. If its vectors
+represent $l\ge2$ distinct rays, apply a linear map with $l$ rows,
+one for each ray, vanishing on just that ray among this finite list.
+Each word now has exactly $l-1$ extensions. Under the uniform support
+law the old word is uniform and the conditional distribution of the
+new letter determines the ray. If $z_i\notin K_h$ and words $c,c+h$
+give different rays, every line strictly separating $z_i$ from $K_h$
+has a strict increase in mutual information. Indeed the old letters
+on the new site's side agree for those two words, whereas the
+conditional laws given the full word differ. No line has a decrease,
+again contradicting equality.
+
+For sufficiency normalize each local vector by the given functional.
+Their tensor product is unchanged. Each vector is constant on the
+cosets of
+\[
+          N_i=\langle h\ne0:z_i\notin K_h\rangle\le C .
+\]
+Append the quotient $C/N_i$ at $z_i$ for all $i$. The subgroup-code
+cut formula gives zero increment. If a word vanishes on the side
+containing $z_i$ it is in $N_i$, except on a null set of lines.
+Local maps from the quotient labels now produce $Y$.
+\end{proof}
+
+\begin{cor}\label{c:two-readings}
+Over $\C$, a unit phase $\phi$ has a zero certificate in the sense
+of \eqref{e:cert} if and only if there exists such a common extension
+of price $\gcut(T_C)$ from which two products of local record
+functionals give $T_C$ and $\sum_{c\in C}\phi(c)\ket c$,
+respectively. The same equivalence holds if the local functionals
+may depend on the original letters at their own site.
+\end{cor}
+\begin{proof}
+A zero certificate gives the required extension by adjoining its
+readings. In the other direction the first contraction normalizes
+the product vectors in Theorem~\ref{t:records}. The second contraction
+then writes $\phi$ as a product of functions of the quotients
+$C/N_i$. Take their pointwise phases. For the controlled version,
+the original letters at a site already factor through its quotient,
+since each generator of $N_i$ vanishes there. Include original sites
+with trivial auxiliary spaces if needed.
+\end{proof}
+
+\begin{rem}
+The restriction on the comparison is that both contractions retain
+the original word registers. The conclusion is not a converse for
+arbitrary tensor restrictions or for equality of the two prices by
+itself.
+\end{rem}

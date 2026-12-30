@@ -250,3 +250,9 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [397](../papers/meridian/) | [BranchTransfer](../standalone/curve-flags/formal/CommutingLifts/BranchTransfer.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [398](../papers/blowdown/) | [BlowdownBoundary](../standalone/curve-flags/formal/CommutingLifts/BlowdownBoundary.lean) | [Separate project](../standalone/curve-flags/) | See project | — |
 | [399](../papers/four-xor/) | [Statement.lean](../standalone/four-xor/Statement.lean) | [Separate project](../standalone/four-xor/) | See project | — |
+| [400](../papers/tensor-prices/) | [Statement.lean](../standalone/tensor-prices/Statement.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [401](../papers/square-repair/) | [formal/SquareRepair/Experiment.lean](../standalone/tensor-prices/formal/SquareRepair/Experiment.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [402](../papers/overlap-periods/) | [formal/SquareRepair/Period.lean](../standalone/tensor-prices/formal/SquareRepair/Period.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [403](../papers/observation-rank/) | [formal/RankTransport/Extremum.lean](../standalone/tensor-prices/formal/RankTransport/Extremum.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [404](../papers/simultaneous-coordinates/) | [formal/Splitting/Strings.lean](../standalone/tensor-prices/formal/Splitting/Strings.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |
+| [405](../papers/submodule-chains/) | [formal/ChainComparison/ChainAction.lean](../standalone/tensor-prices/formal/ChainComparison/ChainAction.lean) | [Separate project](../standalone/tensor-prices/) | See project | — |

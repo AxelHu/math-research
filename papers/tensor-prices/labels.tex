@@ -1,0 +1,140 @@
+\section{Upper bounds from independent labels}\label{s:label-upper}
+
+In this section we assume only the plane rules (2). A coherent
+correction can be paid for exactly if its whole path is a segment.
+
+\begin{lem}[Deleting a redundant letter]\label{l:erase-label}
+Suppose a basis letter $a$ of size $q$ occurs at $Y$ in
+$\sum_a\ket a_Y V_a$. Suppose also that at one point $A$ the local
+registers of the $V_a$ are supported on pairwise orthogonal subspaces
+indexed by $a$. Then
+\[
+ P\left(\sum_a V_a\right)\le P\left(\sum_a\ket a_Y V_a\right).
+\]
+The remaining registers, phases and norms can depend on $a$.
+\end{lem}
+\begin{proof}
+Use $\Z/q$ as the alphabet. At $Y$ apply
+\[
+ \ket a\longmapsto q^{-1/2}\sum_k\exp(2\pi\ii ka/q)\ket{k,k}.
+\]
+Retain one register there and send the other to $A$.
+At $A$ cancel the phase by a unitary controlled by the two readable
+letters $a,k$. The resulting independent normalized pair has price
+$|Y-A|\log q$, exactly the cost of the move. If $A=Y$, one can erase
+the letter by a local isometry on the support.
+\end{proof}
+
+More generally the phase can be cancelled by a product of unitaries
+at successive points on a ray from $Y$, each controlled by the same
+travelling $k$. The movement costs then telescope to the price of
+the final pair. In particular this is a deterministic price comparison,
+with no postselection factor depending on $\lambda$.
+
+\begin{thm}[Independent labels]\label{t:label-upper}
+Let a code $C$ be parametrized bijectively by independent letters
+$a_i\in[q_i]$. For each $i$ choose a nonempty set $S_i$ of original
+locations. The entire output letter at a site $x$ is a function only
+of the $a_i$ with $x\in S_i$. Group co-located registers here.
+Assume every open half-plane $H$ satisfies
+\begin{equation}\label{e:label-prefix}
+ |\pi_H C|=\prod_{i:S_i\cap H\ne\varnothing}q_i .
+\end{equation}
+Let the unit phase be a product of functions, each depending on some
+subtuple $(a_i)_{i\in I}$ with
+$\bigcap_{i\in I}\conv S_i\ne\varnothing$. Then every plane price
+satisfies
+\begin{equation}\label{e:label-upper}
+ P(X_\phi;x)\le \sum_i W(S_i)\log q_i.
+\end{equation}
+If $C$ admits complementary readings, the right hand side equals
+$G(C;x)$, and equality holds at every support point of every
+stationary law of plane prices. No adelic assumption is needed.
+\end{thm}
+
+\begin{proof}
+For each phase factor choose a point in the indicated intersection.
+Start with independent normalized shared labels, one on each $S_i$
+with additional copies at the chosen points using $i$. Adding these
+points does not change the convex hull or the price. Apply the phases
+locally, then delete the additional copies by Lemma~\ref{l:erase-label}.
+Compute all the required output letters locally, retaining the old
+labels for the moment.
+
+Fix a direction giving distinct heights at distinct sites. At each
+site call the labels encountered there for the first time in descending
+order the new batch. Given the older labels incident to that site,
+the output letter there determines this whole batch. Indeed, two
+different assignments of the batch with the same output would extend
+with identical older labels to a collision on the prefix ending at
+that site, contrary to \eqref{e:label-prefix}.
+
+Process the batches in reverse order. For each new batch its site
+still holds all the older copies needed for this decoding. Use that
+site to delete every other occurrence of each label in the batch
+by Lemma~\ref{l:erase-label}, then erase the batch at the site itself
+using the local decoding. This leaves exactly $X_\phi$. Only the
+prefix condition for the one chosen order was used for the upper
+bound.
+
+For every direction, the log projection increments at a site sum to
+the log size of its new batch by \eqref{e:label-prefix}. In the
+definition of $G$ each label therefore contributes its maximal
+projected height times $\log q_i$ before Gaussian averaging. This
+proves the formula for $G$. Theorem~\ref{t:mean} now yields equality
+on the support.
+\end{proof}
+
+\begin{cor}\label{c:label-certificate}
+For an abelian code with \eqref{e:label-prefix}, the conclusion for
+stationary laws holds for every phase with $\J_x(\phi)=0$, even when
+the independent-letter parametrization is nonlinear.
+\end{cor}
+\begin{proof}
+Use the argument and character readings of \eqref{e:cert}.
+If a character varies when only $a_i$ changes, take the difference
+$c$ of the two resulting codewords. Then $\chi(c)\ne1$ and
+$K_c\subseteq\conv S_i$. The position assigned to the character
+by a zero certificate belongs to all these hulls by
+Proposition~\ref{p:augment}. The corresponding phase factor thus
+satisfies the preceding theorem.
+\end{proof}
+
+Independent repeated symbols satisfy \eqref{e:label-prefix} at every
+placement. As a less direct example take five letters $a,a,b,b,a+b$
+over a finite abelian group. If the mixed site lies in the convex hull
+of the other four, use the two triples consisting of a repeated pair
+and the mixed site. Any open half-plane containing the mixed site
+contains one of the four pure sites and so recovers both letters.
+The two triples meet at the mixed site, giving equality for arbitrary
+phases, even if that site lies on neither segment of the repeated
+pairs. Another example uses the three letters $a,a,a\bmod p$ with
+$a\in\Z/p^2$. The low digit is shared among all three, and the high
+digit between the two full readings.
+
+\begin{prop}[Preparation at a point]\label{p:hub}
+Let a code with complementary readings have a point $z$ such that
+for every half-plane $H$ whose closure misses $z$ the projection
+onto $H$ is the full product of the letter alphabets there, and the
+complementary projection is injective. Then any unit phase satisfies
+\[
+ P(X_\phi;x)\le \sum_j |x_j-z|\log|A_j|=G(C;x).
+\]
+Consequently equality holds on the support of every stationary law
+of plane prices.
+\end{prop}
+\begin{proof}
+Prepare the full unit state at $z$ and send its registers directly
+to their destinations. For a line missing $z$, the log projection
+counts on the two sides minus $\log|C|$ equal the sum of the log
+alphabet sizes on the far side. Integrating the two prefix counts
+as in \eqref{e:greedy} proves the displayed equality. Apply
+Theorem~\ref{t:mean}.
+\end{proof}
+
+This includes any array of $2k$ letters of equal alphabet size in
+which every $k$ letters determine the word and range freely, if
+the sites occur on $k$ segments through a common interior point, two
+endpoints per segment. In particular it covers all four-letter,
+two-free-letter arrays placed on a convex quadrilateral, by taking
+the diagonal intersection.
