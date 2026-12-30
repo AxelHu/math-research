@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{enumitem}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Common inputs and exact dimension for stationary similarity systems}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\Gau}{\mathcal N}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle_M}
+\newcommand{\wh}{\widehat}
+\newcommand{\vol}{\operatorname{covol}}
+
+
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dir}{\operatorname{dir}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\pr}{\operatorname{pr}}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\newtheorem{definition}[theorem]{Definition}
+
+\hypersetup{pdfauthor={Axel Hu (sponsor)}}
+\newcommand{\paperhead}[1]{%
+  \thispagestyle{plain}
+  \begingroup\centering
+  {\LARGE\bfseries #1\par}
+  \vskip 7pt
+  {\normalsize Sponsored by \textbf{Axel Hu}\enspace\textperiodcentered\enspace
+    30 December 2026\par}
+  \vskip 3pt
+  {\small\sffamily Research, writing and Lean formalization by OpenAI Codex\par}
+  \endgroup\vskip 1.5mm}
+\begin{document}
+\paperhead{Common inputs and exact dimension for stationary similarity systems}
+\begin{abstract}
+Let a finite system of similarities of $\R^d$ be coded by any
+stationary ergodic process. Suppose only the linear parts are
+algebraic. Partition the words of one length into classes, each
+admitting a common bounded input whose images lie in a single
+affine $j$-plane. The dimension is the limit of the least class
+entropy divided by the mean logarithmic contraction, plus $j$,
+optimized over $j$. For arbitrary real coefficients we have the
+same formula at the natural precision and at every fixed finer
+exponential precision.
+
+A second formula uses exact equality of projected maps. Within
+the direction of the conditional affine span, discard the largest
+subspace whose removal costs its full dimension. The dimension
+equals this cost plus the entropy rate of the remaining maps
+divided by the Lyapunov exponent. The two subspaces are shared
+by past and future and are countably valued. The arithmetic step
+uses a family of conserved quadratic polynomials and a single
+exceptional set for all their conditional small-value tests.
+
+In dimension three positive rotation entropy gives the ordinary
+map-entropy formula unless the law of the point is purely atomic.
+We give full-support examples of the obstruction, and in higher
+dimensions even a non-atomic version.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{0pt}
+\small
+\pdfbookmark[0]{Contents}{contents}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{The common-input rule}\label{sec:intro}
+
+Let $(W_i)_{i\in\Z}$ be any stationary ergodic process on a finite
+alphabet $\cA$, with law $p$. Give each letter a map
+\[
+ F_a(x)=b_a+2^{-\tau_a}O_a x,\qquad x\in\R^d,\quad
+ 0<\tau_a<\infty,\quad O_a\in\OO(d).
+\]
+Write $F_{uv}=F_u F_v$ in order of composition, $T_w=\sum_{a\text{
+ in }w}\tau_a$ with multiplicities, and $O_w$ for the corresponding
+orthogonal product. Put
+\[
+ A=W_{[0,n)},\qquad \chi=\E\tau_{W_0},\qquad
+ Y_i=\lim_{m\to\infty} F_{W_{[i,i+m)}}(0),\qquad
+ \mu=\Law(Y_0),\quad s=\dim\mu .
+\]
+We use base two for logarithms and information. By Feng and
+Hu~\cite[Theorem 2.8]{FH}, $\mu$ is exact dimensional. The quantity
+$s$ is the common almost sure local dimension. We impose no
+independence, mixing or separation assumption.
+
+Fix a real number $M$ strictly greater than
+$\max_a|b_a|/(1-\max_a 2^{-\tau_a})$, with $M\ge1$, and put
+$K=[-M,M]^d$. Thus the points $Y_i$ lie in the Euclidean ball of
+radius $M$. For $0\le j\le d$ an integer, call a set $C$ of
+length-$n$ words \emph{admissible at rank $j$} if
+\begin{equation}\label{eq:common}
+ \exists x\in K\qquad \dim\aff\{F_w(x):w\in C\}\le j .
+\end{equation}
+Both the input and the plane may depend on $C$. Define
+$H_{n,j}(0)$ to be the minimum of $H(\cC(A))$ over partitions
+$\cC$ of the positive-probability words into admissible classes.
+Here $\cC(A)$ denotes the class containing $A$. For $\epsilon>0$,
+define $H_{n,j}(\epsilon)$ by allowing the images of the common
+input to have distance at most $\epsilon$ to an affine $j$-plane.
+All these are finite optimization problems given the word law and
+the maps. Equal maps may always be combined first. Indeed, random
+assignment of a single map to the classes that use it can be made
+deterministic without increasing entropy, by concavity and the
+hereditary nature of the constraint.
+
+\begin{theorem}[Finite-word dimension formula]\label{th:main}
+Suppose the linear parts have real algebraic entries. Translations
+may be arbitrary. Then
+\begin{equation}\label{eq:answer}
+ s=\lim_{n\to\infty}\ \min_{0\le j\le d}
+        \left(j+\frac{H_{n,j}(0)}{n\chi}\right).
+\end{equation}
+For arbitrary real entries the same formula holds with
+$H_{n,j}(2^{-Dn})$ in place of $H_{n,j}(0)$ for every fixed
+$D\ge\chi$. In both assertions a single rank $v$, independent
+of $D$ and $M$, gives an ordinary limit equal to $s$. The answer is
+unchanged if the rank is chosen separately for each class and $j$
+in the objective is replaced by its expectation.
+\end{theorem}
+
+There is also a version using counts at any fixed success probability.
+For $0<\alpha<1$, let $N_{n,j}(\epsilon,\alpha)$ be the least number
+of admissible classes at tolerance $\epsilon$ whose union has
+probability at least $\alpha$. Overlapping classes can be disjointified.
+\begin{corollary}[Covering a fraction of the word law]\label{cor:cover}
+In each assertion of \cref{th:main} with fixed rank per partition
+one may replace $H_{n,j}(\epsilon)$ by $\log N_{n,j}(\epsilon,\alpha)$.
+The same optimizing rank $v$ works for every $\alpha$.
+\end{corollary}
+
+The entropy rates
+\[
+ R=\lim_n n^{-1}H(F_A),\qquad R_O=\lim_n n^{-1}H(O_A),\qquad
+ h=\lim_n n^{-1}H(A)
+\]
+exist by subadditivity. Equality in the first entropy means equality
+of the maps on the entire space. Always $R_O\le R\le h$ and
+$s\le\min(d,R/\chi)$. In dimension one the derivative of $F_A$
+takes only polynomially many values. Within each fixed derivative,
+agreement at one point is equality of maps. Thus for algebraic
+linear parts on the line \cref{th:main} gives
+$s=\min(1,R/\chi)$. For arbitrary real similarities it gives the
+reduction to agreement at \emph{each fixed exponential precision}.
+It leaves open the passage to exact equality on the line in this
+generality.
+
+\subsection{Which part of a map has to be read?}
+
+Put $\cP_i=W_{(-\infty,i)}$, $\cP=\cP_0$ and
+\[
+ L_i=\aff\supp\Law(Y_i\mid\cP_i),\qquad U_i=\dir L_i .
+\]
+Here $\dir L$ is the linear subspace parallel to the affine
+space $L$. Write $\Pi_B$ for orthogonal projection onto a
+linear subspace $B$, and $\pi_B=I-\Pi_B$ for projection off it.
+We work with stationary lifts, which attach a subspace $B_i$
+of constant dimension to the letters so that
+$B_i=O_{W_i}B_{i+1}$ and the joint law is stationary. Random
+choices are allowed. Set $B=B_0$, $U=U_0$. Define
+\begin{equation}\label{eq:rho}
+ \rho(B)=\lim_n\frac1n H(\Pi_B F_A\mid B).
+\end{equation}
+The labels are the actual affine maps, with the plane given.
+The limit exists by subadditivity. The projected map of a prefix
+of length $n$ specifies $B_n$ as the orthogonal complement of
+the kernel of its linear part. Thus the full projected product
+is determined by this map and the next product projected onto
+$B_n$. Use the chain rule, discard other information when
+bounding the second entropy and use stationarity.
+
+A lift $J$ is \emph{saturated} if
+$\chi^{-1}I(W_0;\pi_JY_0\mid\cP,J)=s-\dim J$.
+There is a unique largest such lift $V$ in the sense of
+{\hyperref[prop:maximal]{Proposition~\ref*{prop:maximal}}}, and $V\subseteq U$. We write
+\[
+    u=\dim U,\quad v=\dim V,\quad B_* = U\ominus V=U\cap V^\perp.
+\]
+The data $U,V$ are functions of the past, and also of the future.
+
+\begin{theorem}[Exact projected maps]\label{th:visible}
+For algebraic linear parts and arbitrary translations, $U,V$
+are countably valued, and
+\begin{equation}\label{eq:visible}
+ s=v+\frac{\rho(B_*)}{\chi}
+  =\min_{B\subseteq U}\left(u-\dim B+\frac{\rho(B)}{\chi}\right).
+\end{equation}
+The minimum is over stationary lifts. If $d-u\le2$ or $R_O=0$,
+we also have
+\begin{equation}\label{eq:whole}
+ s=v+\frac{\rho(V^\perp)}{\chi}
+    =\min_B\left(d-\dim B+\frac{\rho(B)}{\chi}\right)
+\end{equation}
+with unrestricted stationary lifts in the last minimum.
+In particular the additional hypothesis for \eqref{eq:whole}
+holds if $s>d-3$.
+
+For general real coefficients, \eqref{eq:visible} holds with
+$\rho(B)$ replaced by
+$\liminf_n n^{-1}H([\Pi_B F_A]_{\ceil{Dn}}\mid B)$ for any
+fixed $D\ge\chi$, using the dyadic cell of the coefficient
+vector. At $B_*$ this is an ordinary limit.
+\end{theorem}
+
+Thus \eqref{eq:answer} uses no stationary subspaces in the test,
+whereas \eqref{eq:visible} identifies a specific part of the
+actual maps. These formulas permit dependence even when the
+information shared across a cut is infinite. The distinction
+between \eqref{eq:visible} and \eqref{eq:whole} is necessary in
+general, as shown below.
+
+\begin{theorem}[Three dimensions]\label{th:three}
+In $\R^3$, for algebraic linear parts, arbitrary translations
+and $R_O>0$, either $\mu$ is
+purely atomic or
+\[
+                         s=\min(3,R/\chi).
+\]
+The atomic alternative has $s=0$. In that alternative the points belong almost
+surely to the countable vector space over the coefficient number
+field generated coordinatewise by the translations.
+\end{theorem}
+
+\begin{theorem}[Invisible rotation entropy]\label{th:examples}
+For every $d\ge3$ there is a finite rational system, with all ratios
+$1/5$ and rotations generating a dense subgroup of $\SO(d)$, and
+a stationary ergodic source positive on all cylinders, such that
+\[
+          R_O=R=h>d\log 5,\qquad s=0 .
+\]
+The attractor contains an open set. One may take $\mu$ purely
+atomic and arrange arbitrarily fast exponential absolute regularity,
+arbitrarily small mutual information between the halves, and a density
+of their joint law relative to the independent product in every
+$L^q$, $1\le q<2$. The exponent $2$ is impossible in this setting.
+For $d\ge4$ there are also non-atomic examples with the displayed
+rates and dimension, without the absolute continuity requirement.
+\end{theorem}
+
+\subsection{Background and the route to the formula}
+
+Feng and Hu express dimension through information in an exact
+point. Our aim is to use only the maps and the probabilities at a
+single word length, with no conditional laws of the limiting point
+in the formula. For the line, Jordan and Rapaport~\cite{JR} treat
+ergodic measures under exponential separation. The real
+self-similar measure theorem of Kittle and Kogler~\cite{KK} treats
+independent digits without this separation. For stationary scalar
+systems the formula in~\cite{Real} already permits arbitrary
+translations for algebraic ratios or absolute ratios that are
+powers of one base. See also~\cite{Slices}
+for the higher-dimensional self-similar problem, and
+\cite[Theorems 1.3.1 and 1.3.2]{Stationary} for stationary results
+using one direction or the other of absolute continuity at a cut.
+With an actual joint law dominated by the independent product, the
+two halves may already have countably many common states. Here the
+halves may have a continuous common variable, or be singular for
+other reasons. In particular the argument cannot charge the full
+mutual information across a cut.
+
+Our companion manuscript~\cite{Rank} gives a countable rank
+formula for smooth readings. Here we only need some of its
+information estimates and the conditional nonconcentration
+argument. We include proofs of the necessary facts, with special
+attention to the version under a fixed history. A key object is
+a kernel $J$ that is strict in both directions. Shrinking it must
+increase the observed rate, and enlarging it cannot lose a full
+dimension per added dimension. We show that in the fully algebraic
+system \emph{every} such kernel is defined over the coefficient
+field. The proof has two steps.
+
+First, a rectangular affine map from the terminal affine span
+to the initial quotient can be recorded to any fixed exponential
+precision at the cost of the point in the quotient. Two samples
+from one parameter cell would otherwise give a local translation
+of the same output law. A one-step crossing estimate forces a
+full dimension there, incompatible with strictness. We use an
+additional original trajectory at a later cut. The rectangular
+map need not be injective.
+
+Second, close maps give relative isometries satisfying a common
+approximate linear system. Each exact solution conserves a
+quadratic expression on the orbit. Relative to the observed point,
+the original parameter label now has only sublinear entropy.
+We can therefore test all these expressions on a common large
+set and identify the missing kernel arithmetically. Applying the
+argument in a system of algebraic copies handles arbitrary real
+translations. The final step recovers a common input by linear
+elimination and exact projected maps by orthogonality.
+
+\input{information.tex}
+\input{directions.tex}
+\input{testing.tex}
+\input{translation.tex}
+\input{arithmetic.tex}
+\input{incidence.tex}
+\input{three.tex}
+\input{examples.tex}
+\input{references.tex}
+\end{document}

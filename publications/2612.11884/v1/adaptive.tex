@@ -1,0 +1,127 @@
+\section{Two bounds for directions chosen from the data}\label{sec:adaptive}
+
+We specify the sampling estimate since the choices of directions
+in the proof will depend on both the observed coarse cells and
+independent conditional samples. Let $\lambda$ be a fixed ergodic
+lift with subspace $J$ and let $t=s_J$. Consider a resolution
+$m\to\infty$ and a law $q_m$ of $(\omega,J,E)$, where $E$ is
+extra data. We transport $J$ along the path by the same rotations.
+We use two versions of the available history $\cB_i$:
+\[
+\begin{array}{c|c|c}
+ & \cB_i & \text{mean one-letter entropy }h_* \text{ under }\lambda\\ \hline
+ \text{ordinary}&(\cP_i,J_i)& h\\
+ \text{relative}&(\cP_i,J_i,\pi_{J_i}Y_i)& h-\chi t .
+\end{array}
+\]
+In either row, $\cB_i$ and $W_i$ together give exactly the data
+$\cB_{i+1}$. This follows from \eqref{eq:state},
+\eqref{eq:transport} and invertibility of the rotations. Let $K_i$ be the original conditional probability
+vector for $W_i$ given $\cB_i$. Use consistent versions on the
+sampled paths. Write $\sigma^i(\omega,J)$ for the transported pair.
+
+\begin{lemma}[Adaptive estimate]\label{lem:adaptive}
+Suppose the $(\omega,J)$ marginal of $q_m$ is bounded by
+$C\lambda$ with $C$ independent of $m$ and for each fixed $b>0$
+\begin{equation}\label{eq:KL}
+ \sum_{0\le i<bm}\E_{q_m}
+    \KL\big(q_m(W_i\mid\cB_i,E)\,\big\|\,K_i\big)=o(m).
+\end{equation}
+Let $H_0$ of fixed rank be determined by $\cB_0,E$ and put
+$H_i=O_{A_i}^{-1}H_0$. Take a weak limit $\gamma$ of the laws
+of $(\sigma^i(\omega,J),H_i)$ averaged over
+$0\le i<\floor{m/\chi}$. It is stationary with $(\omega,J)$
+marginal $\lambda$. Along the corresponding subsequence
+\begin{equation}\label{eq:adaptive}
+ \liminf_m\frac{H_{q_m}([\pi_{H_0}Y]_m\mid\cB_0,E)}m
+ \ \ge\
+ \begin{cases}
+   s_H(\gamma)&\text{in the ordinary case},\\
+   s_H(\gamma)-t&\text{in the relative case}.
+ \end{cases}
+\end{equation}
+Here $s_H(\gamma)$ is \eqref{eq:rate} for the $H$ marginal of
+$\gamma$. Either containment $H_0\subseteq J$ or $H_0\supseteq J$
+passes to the limit. In the relative case we will take $H_0\subset J$.
+\end{lemma}
+
+\begin{proof}
+Write $a_m=\floor{m/\chi}$ and $D=[\pi_{H_0}Y]_m$. Invariance is
+a telescoping identity for continuous tests, and the marginal
+conclusion follows from ergodicity and the bounded density.
+Containments are closed. Bound the entropy by its mutual
+information with $A_{a_m}$ from below. In the chain expansion,
+\[
+ \frac1{a_m}\sum_{i<a_m}H_{q_m}(W_i\mid\cB_i,E)=h_*+o(1)
+\]
+by Pinsker's inequality, uniform continuity of finite entropy,
+\eqref{eq:KL}, and the ergodic theorem under the density bound
+applied to the entropy of $K_i$.
+
+For the subtracted terms $H_{q_m}(W_i\mid\cB_i,E,D)$ run a
+continuous predictor for the $H$-observation with a finite base
+history as in \cref{sec:base}. The supplied history and $E$ give
+$H_i$, and \eqref{eq:transport} for $H$ gives the projected point
+up to $O(2^{-\eta m/2})$ whenever $T_i\le(1-\eta/2)m$. For
+$i<(1-\eta)a_m$ the probability of failure is $o(1)$ uniformly,
+by the time limit and monotonicity. Use uniform probabilities
+on failure and the last fraction $\eta$ of terms. Since
+predictors have bounded log loss, the limiting upper bound on
+the average subtracted entropy is the expected loss of the
+exact-input predictor under $\gamma$ plus $O(\eta)$. Send
+$\eta$ to zero for each predictor and take the infimum. This
+gives $h-\chi s_H(\gamma)$ in either row. In the relative row
+we used the exact $J$-observation for the first term but need
+not use it to improve this last upper bound. Subtract and use
+$a_m/m\to1/\chi$.
+\end{proof}
+
+\begin{remark}[Empirical version]\label{rem:empirical}
+The density bound in {\hyperref[lem:adaptive]{Lemma~\ref*{lem:adaptive}}} is used only for three
+conclusions:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item the averaged $(\omega,J)$ marginals converge weakly to
+$\lambda$,
+\item the mean of the entropies of $K_i$ along that average
+converges to $h_*$,
+\item $q_m\{T_{\floor{(1-\eta)a_m}}>(1-\eta/2)m\}\to0$ for
+fixed $0<\eta<1$.
+\end{enumerate}
+These three conditions suffice in its place, provided the
+history updates hold along the sampled paths. This form
+also treats sampling under a fixed typical initial history.
+\end{remark}
+
+\subsection{Accounting at a cut}\label{subsec:account}
+
+The sum in \eqref{eq:KL} through a finite length is the mean
+relative entropy of the corresponding conditional word law
+given $\cB_0,E$ from the original kernel given $\cB_0$.
+Equivalently one can work one letter at a time using
+\eqref{eq:state} and~\eqref{eq:transport}. We spell out the following rules.
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item A tuple of other subspaces from a joint stationary lift,
+given at time zero, has zero cost in either row. This follows
+from {\hyperref[lem:kernel]{Lemma~\ref*{lem:kernel}}}, also after conditioning the same future
+kernel on the exact $J$-observation.
+\item Giving a label with at most $C_0$ choices after the
+current data adds at most $\log C_0$ bits to the sum, by the
+chain rule. Further samples drawn independently of the trajectory
+conditional on the data already given add no cost. Independent
+random offsets may always be supplied.
+\item Revealing an event costs at most one bit in the sum.
+Retaining just that event gives a bound obtained by dividing
+the total so far, including the one bit, by its probability.
+Indeed the average of the two conditional divergences equals
+the original one plus conditional information in the event.
+In particular \eqref{eq:KL} survives retention of a fraction
+bounded away from zero. When branches use the same reference
+kernel, the branch may be given and the costs averaged.
+\end{enumerate}
+For a stopping length $b$ determined by first crossing a
+specified time, the branch $b=j$ is known from $\cP_j$ and
+the time specification. At that deterministic shifted origin,
+conditioning on this branch preserves the true conditional
+future rule. This observation will be used before adding the
+bounded lists in (b). Domination of the shifted marginal is a
+separate issue, checked by a multiplicity bound below.

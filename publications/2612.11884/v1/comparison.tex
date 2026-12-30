@@ -1,0 +1,148 @@
+\section{A local translation test}\label{sec:couple}
+
+We record the part of the proof which converts a near equality
+of two observations into a dimension cost. All auxiliary
+directions in this section are actual Euclidean directions.
+
+\subsection{Changing conditioning in total variation}
+
+Let $\Delta(D,U\mid C)$ denote the mean distance in total
+variation between the conditional joint law and the product of
+the two conditional marginals. Equivalently this is the distance
+of the full law of $(C,D,U)$ from the law obtained by resampling
+$D,U$ independently given $C$, leaving the $C$ marginal unchanged.
+We use the supremum over events convention.
+\begin{lemma}\label{lem:tv}
+If two full laws have distance at most $\epsilon$, their
+$\Delta$ values differ by at most $4\epsilon$. Adjoining to $C$
+a function of $C,U$ increases $\Delta$ by at most a factor two.
+\end{lemma}
+\begin{proof}
+The two laws after conditional independent resampling have
+distance at most $3\epsilon$. First change the joint $(C,D)$
+law keeping the old $U$ kernel at cost at most $\epsilon$.
+The mean change in the $U$ kernel against the new $C$ marginal
+is at most $2\epsilon$, by comparing the two $(C,U)$ marginals
+and first aligning their $C$ laws. The first assertion follows
+by the triangle inequality. For the second write $\Delta$ as the mean total variation
+distance from $\Law(D\mid C,U)$ to $\Law(D\mid C)$. After
+adjoining a function $g(C,U)$ the first kernel is unchanged.
+The mean distance from $\Law(D\mid C,g)$ to $\Law(D\mid C)$
+is at most the original $\Delta$, by conditional averaging.
+Apply the triangle inequality.
+\end{proof}
+All applications of coupling may use ordinary maximal couplings
+of discrete labels, followed by sampling from regular conditional
+laws. In particular these choices can be made measurably in the
+conditioning variables. We retain linear dependence on the
+error probability in {\hyperref[lem:tv]{Lemma~\ref*{lem:tv}}}.
+
+\subsection{The mass in a maximal bin}
+
+\begin{lemma}\label{lem:bin}
+Let $(P,I)$ and $(P',I')$ have the same discrete law, with $I,I'$
+integer valued. If $P=P'$ and $I'>I$ except on an event of
+probability at most $\rho$, then
+\begin{equation}\label{eq:bin}
+             \sum_p\max_j\PP(P=p,I=j)\le\rho,\qquad
+                        H(I\mid P)\ge-\log\rho .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $p$ choose a maximizing height $a(p)$. Pointwise
+\[
+ \id_{\{I=a(P)\}}\le
+ \id_{\{I'>a(P')\}}-\id_{\{I>a(P)\}}
+                         +\id_{\{P\ne P'\text{ or }I'\le I\}} .
+\]
+Indeed on a good step the threshold indicator cannot drop and
+it rises from the chosen bin. A drop on a bad step requires a
+start strictly above the chosen bin. Take expectations. Bound
+each conditional entropy below by the negative log of the
+largest conditional mass and use Jensen's inequality. A uniform
+interval of consecutive integers with a cyclic increment and
+constant $P$ attains both bounds.
+\end{proof}
+
+\subsection{A criterion using a new cut}\label{subsec:criterion}
+
+Consider a sequence of experiments indexed by an integer
+$K\to\infty$. There is an observed vector $z\in\R^d$ and data
+$C$ specifying a nonnegative integer level $a$, a grid offset and a linear
+space $D$. Write $\nu=\Law(z\mid C)$. There are auxiliary labels
+$R$ sampled independently of the original trajectory conditional
+on $C$. Let $u=u(C,R)$ take values in $D$. We may use further
+independent grid offsets. A retained fraction is an event of
+probability bounded below, determined by $C,R$ and these offsets.
+Write $\E_*$ for the normalized expectation on such a fraction.
+
+\begin{lemma}[Translation cost]\label{lem:motion}
+Suppose for a fixed $t\ge0$ and $\delta>0$ that
+\begin{align}
+ \E H_\nu([z]_a)&\le tK+o(K),\label{eq:allmass}\\
+ \E_* H_\nu([z]_a)&\ge tK-o(K),\label{eq:keptmass}\\
+ \E_* H_\nu([\pi_{\R e}z]_a)&\ge(t-1+\delta)K-o(K)
+                                                      \label{eq:othermass}
+\end{align}
+where the lower bounds hold along every subsequence and retained
+fraction, and the last one for unit vectors $e\in D$ determined
+by the retained data. The transverse grid in
+\eqref{eq:othermass} may have a fresh independent uniform offset.
+Given $C,R$ suppose there is a coupling of $z_1,z_2$, both of
+law $\nu$, with
+\begin{equation}\label{eq:success}
+ |z_2-z_1-u|\le C_0\,2^{-a-2K}
+\end{equation}
+except with failure probability of mean at most $C_0\,2^{-K}$.
+Then for every fixed $c>0$,
+$\PP\{|u|\ge c\,2^{-a}\}\to0$.
+\end{lemma}
+\begin{proof}
+Suppose the event has probability at least $\theta>0$ along a
+subsequence and retain it. Put $e=u/|u|$, let $P$ be the
+level-$a$ cell of $\pi_{\R e}z_1$ with fresh independent uniform
+offset, and let $I$ be the bin of $\langle e,z_1\rangle$ of
+width $c\,2^{-a}/4$. Use the same grids for $z_2$ to give
+$P',I'$. For large $K$, \eqref{eq:success} implies $I'>I$
+and gives a transverse displacement at most $C_0\,2^{-a-2K}$.
+Thus the additional probability of changing the transverse cell
+on success, averaged over the offset independent of the coupling,
+is $O(2^{-2K})$. Applying {\hyperref[lem:bin]{Lemma~\ref*{lem:bin}}} at each fixed choice of
+data and offset and then Jensen gives
+\[
+                   \E_* H_\nu(I\mid P)\ge K-O_\theta(1).
+\]
+The joint labels are determined by $[z_1]_a$ up to a list of
+bounded size depending on $d,c$. By \eqref{eq:othermass},
+$\E_* H_\nu([z]_a)\ge(t+\delta)K-o(K)$. If the complementary
+fraction is bounded away from zero use \eqref{eq:keptmass}
+there. If it tends to zero, nonnegativity suffices. Passing
+to a subsequence for its mass yields a contradiction to
+\eqref{eq:allmass} in either case.
+\end{proof}
+
+Here is the way we verify the two lower bounds. Recenter the
+original trajectory, rather than either artificially coupled
+sample, at a cut where
+\begin{equation}\label{eq:restart}
+          z=b+2^{-a+K+\xi}O\pi_{J_*}Y_*,
+       \qquad D=O J_*^\perp,\qquad |\xi|\le C_1 .
+\end{equation}
+The star denotes the new time, and $O$ is orthogonal. Give the
+new past and new kernel together with all the labels and offsets,
+including the position of the cut. Suppose $b,\xi,O$ are known
+from these data, and the ordinary row of {\hyperref[lem:adaptive]{Lemma~\ref*{lem:adaptive}}}
+applies at resolution $K$ after retention, with limiting
+$(\omega,J)$ law a fixed ergodic lift satisfying the second
+margin of \eqref{eq:margins}. Then
+\eqref{eq:keptmass} and \eqref{eq:othermass} hold with
+$t=s_J$ and $\delta=\delta_+$. In fact, before supplying the
+additional past and kernel, the original observation still has
+law $\nu$ given $C,R$ and the offsets. Additional data only
+reduce entropy. The cell in \eqref{eq:keptmass} now corresponds
+up to bounded lists to $[\pi_{J_*}Y_*]_K$. The transverse cell
+corresponds to $[\pi_{H_*}Y_*]_K$, where
+$H_*=J_*\oplus\R O^{-1}e$. Containment passes to every limiting
+lift, so the adaptive bounds give the two claims. The use of the
+original trajectory in this verification allows the direction to
+depend on both auxiliary samples.

@@ -8,6 +8,10 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2612.11887v1](https://hexagonmath.org/2612.11887v1) | [Arithmetic products and the critical measure of planar projections](2612.11887/) | [PDF](2612.11887/v1/paper.pdf) · [TeX](2612.11887/v1/paper.tex) | [Lean](2612.11887/#lean-proofs) |
+| [2612.11885v1](https://hexagonmath.org/2612.11885v1) | [Common inputs and exact dimension for stationary similarity systems](2612.11885/) | [PDF](2612.11885/v1/paper.pdf) · [TeX](2612.11885/v1/paper.tex) | [Lean](2612.11885/#lean-proofs) |
+| [2612.11884v1](https://hexagonmath.org/2612.11884v1) | [A countable rank formula for smooth images and sharp exceptional sets for Assouad projections](2612.11884/) | [PDF](2612.11884/v1/paper.pdf) · [TeX](2612.11884/v1/paper.tex) | [Lean](2612.11884/#lean-proofs) |
+| [2612.11882v1](https://hexagonmath.org/2612.11882v1) | [Self-affine projections and their fibres](2612.11882/) | [PDF](2612.11882/v1/paper.pdf) · [TeX](2612.11882/v1/paper.tex) | [Lean](2612.11882/#lean-proofs) |
 | [2612.11881v1](https://hexagonmath.org/2612.11881v1) | [Exact products, dimension and recovery for real flags and self-affine measures](2612.11881/) | [PDF](2612.11881/v1/paper.pdf) · [TeX](2612.11881/v1/paper.tex) | [Lean](2612.11881/#lean-proofs) |
 | [2612.10963v1](https://hexagonmath.org/2612.10963v1) | [One contracting word and critical Hausdorff gauges](2612.10963/) | [PDF](2612.10963/v1/paper.pdf) · [TeX](2612.10963/v1/paper.tex) | [Lean](2612.10963/#lean-proofs) |
 | [2612.09835v1](https://hexagonmath.org/2612.09835v1) | [Pairwise filtrations and Schur-positive cumulants from collisions of eigenvalues](2612.09835/) | [PDF](2612.09835/v1/paper.pdf) · [TeX](2612.09835/v1/collisions.tex) · [Sections](2612.09835/v1/collisions/) | [Lean](2612.09835/#lean-proofs) |
