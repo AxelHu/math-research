@@ -1,0 +1,677 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ph}{\mathcal P}
+\hypersetup{pdftitle={Perfect XOR games on two binary coordinate systems},
+ pdfauthor={Axel Hu (sponsor), OpenAI Codex (research and writing)}}
+\title{\vspace{-10mm}\textcolor{blue!40!black}{Perfect XOR games on two\\binary coordinate systems}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research and writing by OpenAI Codex}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose that each side in a binary XOR game sees a complete set of
+linear coordinates of one uniform binary vector, and that every two
+individual questions are independent. We construct such games for five
+players with a perfect stabilizer strategy and classical bias
+exponentially small in the question length. With four players, a
+previous classification instead gives classical bias at least $1/8$
+whenever perfect quantum play is possible.
+The questions are the coordinates of a uniform binary symplectic vector
+in two orthogonal decompositions, one into three spaces and one into two.
+A counting argument rules out approximate invariance of a random half-dimensional
+symplectic subspace under an entire family of block diagonal operators.
+We apply the polynomial inverse theorem for the $U^3$ norm only to the
+three players on the first side. A bilinear estimate treats the other two
+players together.
+\end{abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\small\tableofcontents
+\endgroup
+
+\section{Introduction}
+
+In a binary XOR game each player, given only a local question, returns
+a sign. They win if the product of their signs equals a prescribed sign
+of the question tuple. The bias is the probability of winning minus
+the probability of losing. Bannink, Bri\"et, Buhrman, Labib and Lee
+\cite[Question~1.1]{BBBL} ask for families with a fixed number of players,
+quantum bias one and classical bias tending to zero.
+The six-player construction of liqsweep \cite{six} gives exponential
+decay. The four-player threshold in the unrestricted problem is
+established in \cite{four}, using abelian groups of mixed orders.
+Here we ask how far one can go with two coordinate systems over
+the binary field.
+
+\begin{theorem}\label{thm:main}
+For some absolute $c>0$ and every sufficiently large integer $k$ there
+is a five-player binary XOR game with the following properties.
+The referee samples $x$ uniformly from $\F^{12k}$. The question maps
+$P_i$ are linear and the five question lengths are $4k,4k,4k,6k,6k$.
+Any two individual questions are independent.
+The players can win with certainty using Pauli measurements on a pure
+stabilizer state with $2k,2k,2k,3k,3k$ qubits at the respective sites.
+For the target sign $s(x)$, all complex functions $f_i$ bounded by one satisfy
+\[
+ \left|\E_x s(x)\prod_{i=1}^5 f_i(P_i x)\right|\le 2^{-ck}.
+\]
+This bounds the classical bias, including strategies with shared randomness.
+\end{theorem}
+
+More precisely, let $V$ be a nonzero finite-dimensional binary vector
+space. Split the players into two nonempty sides. Each question is a
+linear map $P_i$ evaluated on a uniform vector in $V$. We require that on
+each side the simultaneous map be an isomorphism from $V$ to the direct sum
+of the question spaces on that side. We also require independence of
+every pair of questions. We refer to these hypotheses as the two
+coordinate systems condition.
+
+\begin{corollary}\label{cor:four}
+Five is the least number of players for which the two coordinate systems
+condition allows perfect quantum play and vanishing classical bias along
+a sequence of games. With four players, any sign admitting perfect
+commuting-operator play has classical bias at least $1/8$.
+\end{corollary}
+
+\begin{proof}
+The construction in Theorem~\ref{thm:main} has the required form, as
+will be seen in Section~\ref{sec:setup}. A singleton side determines the
+entire sample, contradicting independence from a positive-dimensional
+question on the other side. Thus for four players there are two on
+each side. Put $N=\dim V$. The largest question dimension on each
+side is at least $N/2$, and those two dimensions sum to at most $N$.
+All four dimensions therefore equal $N/2$ and every pair of questions
+gives an isomorphism.
+
+After linear relabelling the four questions have the form
+\[
+   (a,b,u,v)=(u-Mv,u+v,u,v)
+\]
+on $W\oplus W$ with $W=\F^{N/2}$ and $M,\,\id+M$ invertible. Indeed,
+express $a,b$ as functions of the right coordinates. Each of the four
+coefficient maps is invertible by the cross-pair condition. Absorb the
+two coefficients of $b$ into the right coordinates and identify the
+target of $a$ using its first coefficient. Invertibility of the left
+pair gives the last condition.
+
+By the classification in \cite[Theorem~2.1 and the discussion on
+p.~7]{four}, all perfect signs here are locally equivalent to the
+constant sign. In that classification the obstruction group is dual
+to the kernel of
+\[
+ \bigwedge\nolimits^2_{\mathbb Z[t]}W
+ \longrightarrow W\otimes_{\mathbb Z[t]} W,\qquad
+ x\wedge y\longmapsto x\otimes y-y\otimes x
+\]
+with $t$ acting by $M$. In the present case $W$ splits into cyclic
+modules by the structure theorem over $\F[t]$. Each cyclic summand
+has zero exterior square, and on cross terms projection to one
+orientation of each pair is a left inverse. This argument also works
+in characteristic two.
+
+Thus the sign is a product of four local unit complex functions. Multiply
+by their conjugates and expand the real part. Only the eight choices
+with an even number of imaginary parts remain. Each is a product of
+local real functions bounded by one, up to sign. Its absolute correlation
+is at most the classical bias by convexity. The eight correlations sum
+with signs to one.
+\end{proof}
+
+The proof of Theorem~\ref{thm:main} uses the Cauchy--Schwarz and conditional-expectation replacements
+of \cite[Lemmas~6.1--6.2 and Section~7]{six}, based on the polynomial
+inverse theorem of Gowers, Green, Manners and Tao \cite[Corollary~1.6]{GGMT}.
+The change in geometry is important. We let the three left questions be
+independent coordinates, and likewise for the two right questions.
+To treat one left player, group the other two left players together and
+keep the two right players separate. These three groups suffice for
+$U^3$ control. After replacing the left strategies by quadratic phases,
+the right side sees a bilinear form whose rank controls the entire
+remaining optimization.
+
+The main linear algebra question is therefore asymmetric. For a fixed
+symplectic space $V$ with three orthogonal blocks, choose a nondegenerate
+half-dimensional subspace $R$. We require
+\[
+ \dim(R+KR)-\dim R \gg \dim V
+\]
+simultaneously for every block diagonal $K$ with $K+K^*=\id$,
+where $*$ denotes the symplectic adjoint.
+The key counting estimate uses the centralizer dimension twice,
+first to count such operators and then to bound the number of
+approximately invariant subspaces for each operator.
+
+\section{Two orthogonal decompositions}\label{sec:setup}
+
+Put $N=12k$, $n=N/3$ and $m=N/2$. Let $(V,\Omega)$ be a symplectic space
+over $\F$ of dimension $N$. Thus $\Omega$ is a nondegenerate alternating
+bilinear form, symmetric in characteristic two. Fix a symplectic orthogonal
+direct sum
+\[
+ V=V_1\perp V_2\perp V_3,\qquad \dim V_i=n.
+\]
+Given a nondegenerate $m$-space $R$, set $V_4=R$, $V_5=R^\perp$, so
+$V=V_4\perp V_5$. Write $P_i$ for orthogonal projection onto $V_i$.
+We identify $V_i$ with its own image in $V$. The adjoint is defined by
+$\Omega(Kx,y)=\Omega(x,K^*y)$.
+
+\begin{proposition}\label{prop:geometry}
+For all sufficiently large $N$ as above there is a nondegenerate
+$m$-space $R$ such that
+\begin{enumerate}
+\item $V_i\cap V_j=0$ for $1\le i\le 3$ and $4\le j\le5$,
+\item for every $K=K_1\oplus K_2\oplus K_3$ with $K+K^*=\id$ one has
+\begin{equation}\label{eq:leak}
+ \rank(P_5 K|_R)=\dim(R+KR)-m>N/72.
+\end{equation}
+\end{enumerate}
+In fact a uniformly random nondegenerate $m$-space satisfies both conditions
+with probability tending to one.
+\end{proposition}
+
+We first derive the game and its bias bound from this proposition.
+Section~\ref{sec:count} proves the proposition independently.
+The two simultaneous maps are isomorphisms by construction.
+Questions on the same side are independent. For a cross pair the
+dual of the joint map is addition from $V_i\oplus V_j$ into $V$
+under the symplectic identifications with the duals. Its kernel is
+zero by the first condition of Proposition~\ref{prop:geometry}, so
+the two questions are independent and uniform.
+
+\subsection{The common eigenstate}
+
+In symplectic coordinates on $V_i$ write $P_i x=(a_i(x),b_i(x))$,
+where each half has length $d_i=\frac12\dim V_i$. Define the bilinear forms
+\[
+ B_i(x,y)=b_i(x)\cdot a_i(y),\qquad
+ B_L=\sum_{i=1}^3 B_i,\qquad B_R=B_4+B_5,\qquad B=B_L+B_R .
+\]
+Both $B_L+B_L^\top$ and $B_R+B_R^\top$ equal $\Omega$, since each
+decomposition is symplectic orthogonal. Thus $B$ is symmetric.
+It need not be alternating.
+
+For a binary string $a$ let $X(a)$ translate computational basis labels
+by $a$, and let $Z(b)|t\rangle=(-1)^{b\cdot t}|t\rangle$.
+On $N=\sum_i d_i$ qubits set
+\[
+ T(x)=\bigotimes_{i=1}^5 X(a_i(x))Z(b_i(x)).
+\]
+Moving the $Z$ operators past the $X$ operators gives
+\[
+ T(x)T(y)=(-1)^{B(x,y)}T(x+y).
+\]
+In any fixed basis $(e_u)$ of $V$, put $B_{uv}=B(e_u,e_v)$ and take
+\[
+ \eta(x)=\ii^{\sum_u B_{uu}x_u}
+       (-1)^{\sum_{u<v}B_{uv}x_ux_v}.
+\]
+The exponent of $\ii$ uses integer representatives. Since
+$[a]+[b]-[a+b]=2[a][b]$ for bits, symmetry gives
+\begin{equation}\label{eq:cocycle}
+ \eta(x)\eta(y)=(-1)^{B(x,y)}\eta(x+y).
+\end{equation}
+Consequently $U(x)=\eta(x)^{-1}T(x)$ is a unitary representation of the
+additive group of $V$. Its average is the orthogonal projector onto
+the fixed vectors. For $x\ne0$, some left label is nonzero, so the corresponding
+Pauli tensor has trace zero. Since $|V|=2^N$ is the dimension of the
+tensor product, the average has trace one. Its range is a stabilizer line.
+A unit vector $\psi$ on this line satisfies $T(x)\psi=\eta(x)\psi$ for all $x$.
+
+The observable for question $(a,b)$ is
+$\ii^{w(a,b)}X(a)Z(b)$, where $w$ counts positions at which both bits
+are one. It is a tensor product of Hermitian Pauli matrices and identities.
+The target is
+\begin{equation}\label{eq:sign}
+ s(x)=\eta(x)\prod_{i=1}^5\ii^{w(a_i(x),b_i(x))}.
+\end{equation}
+This is a sign since it is an eigenvalue of the product observable.
+It is determined by the question tuple because the first three questions
+determine $x$. The joint measurement wins with certainty.
+
+\section{A one-sided classical bound}\label{sec:analysis}
+
+The local factors in \eqref{eq:sign} can be absorbed into the bounded
+functions. We therefore study
+\[
+ \Lambda(f_1,\ldots,f_5)=
+ \left|\E_{x\in V}\eta(x)\prod_{j=1}^5 f_j(P_jx)\right|.
+\]
+All expectations below are uniform unless specified otherwise.
+
+\subsection{Replacing the three left players}
+
+Use the convention $\Delta_h f(x)=f(x+h)\overline{f(x)}$, and define
+\[
+ \|f\|_{U^3}^8=\E_{x,h_1,h_2,h_3}
+   \Delta_{h_3}\Delta_{h_2}\Delta_{h_1}f(x).
+\]
+Identity \eqref{eq:cocycle} shows that every third difference of $\eta$
+is one. Indeed its first difference is a constant times a linear character.
+
+\begin{lemma}\label{lem:cs}
+If $i\in\{1,2,3\}$ and all other functions are bounded by one, then
+$\Lambda(f_1,\ldots,f_5)\le\|f_i\|_{U^3(V_i)}$.
+\end{lemma}
+
+\begin{proof}
+We give the three-step argument of \cite[Lemma~6.2]{six} in this geometry.
+Let $F(x)=\eta(x)f_i(P_i x)$. Let $G_1$ be the product of the two
+remaining left functions evaluated at their questions, and let $G_2,G_3$
+be the functions at players $4,5$ evaluated at theirs. The three functions
+are invariant under translation by the respective subspaces
+\[
+ H_1=V_i,\qquad H_2=R^\perp,\qquad H_3=R.
+\]
+All three subspaces project onto $V_i$. For $H_2,H_3$ this is because
+the annihilator of $P_iH_j$ inside $V_i$ is $V_i\cap H_j^\perp$,
+which vanishes by Proposition~\ref{prop:geometry}.
+
+For a function $G$ invariant under a subgroup $H$ with $|G|\le1$,
+averaging over cosets followed by Cauchy--Schwarz gives
+\[
+ |\E_x G(x)A(x)|^2 \le
+ \E_x|\E_{h\in H} A(x+h)|^2
+ =\E_{h\in H,x\in V}\Delta_h A(x).
+\]
+Apply this successively with $H_1,H_2,H_3$, using Cauchy--Schwarz
+over the earlier increments before each new application. The earlier
+differences preserve the required translation invariances and bounds of
+the remaining $G_j$. We obtain
+\[
+ \Lambda^8\le \E_{x\in V,\,h_j\in H_j}
+      \Delta_{h_3}\Delta_{h_2}\Delta_{h_1} F(x).
+\]
+The third difference removes $\eta$, and the four projected variables
+are independent and uniform on $V_i$. This gives the claim.
+\end{proof}
+
+We use the following inverse theorem in exactly its binary form
+\cite[Corollary~1.6]{GGMT}. For absolute constants $A\ge1$ and $a>0$,
+if $h:\F^b\to\C$ is bounded by one and $\|h\|_{U^3}\ge\delta>0$,
+then for some polynomial $\phi:\F^b\to\F$ of degree at most two,
+\[
+ \left|\E_u h(u)(-1)^{\phi(u)}\right|\ge a\delta^A .
+\]
+The version with a strict threshold gives this statement by halving $\delta$.
+
+Suppose $\Lambda=b>0$ for functions bounded by one. Following
+\cite[Section~7]{six}, for a left player $i$ take
+\[
+ h_i(u)=\E\left[\eta(x)\prod_{j\ne i} f_j(P_jx)\,\middle|\,P_i x=u\right].
+\]
+Then $|h_i|\le1$, $b\le\E|h_i|$ and
+$\E|h_i|^2\ge b^2$. Using $\overline{h_i}$ in the $i$-th slot of
+Lemma~\ref{lem:cs} gives $\|h_i\|_{U^3}\ge b^2$.
+Replacing $f_i$ by $(-1)^{\phi_i}$ from the inverse theorem retains
+correlation at least $a b^{2A}$. Make these replacements just for
+$i=1,2,3$. The final correlation is at least
+\begin{equation}\label{eq:replaced}
+ a^{1+2A+(2A)^2} b^{(2A)^3}.
+\end{equation}
+
+\subsection{The two right players}
+
+Subtract the constant terms of the three polynomials, which does not change
+the absolute correlation. Write $\phi=\sum_{i\le3}\phi_i\circ P_i$,
+and denote its polar form by $D(x,y)=\phi(x+y)+\phi(x)+\phi(y)$.
+It is alternating, symmetric and block diagonal on the left. The form
+$B_L+D$ is block diagonal as well, so it defines a block diagonal operator
+$K$ by
+\[
+ \Omega(Kx,y)=B_L(x,y)+D(x,y).
+\]
+Adding the transposed identity gives $K+K^*=\id$. In particular the
+operator meets the hypotheses of Proposition~\ref{prop:geometry}.
+
+Write $x=u+v$ with $u\in R$, $v\in R^\perp$. Then $B_R(u,v)=0$.
+For $F_0(x)=\eta(x)(-1)^{\phi(x)}$, identity \eqref{eq:cocycle} gives
+\[
+ F_0(u+v)=F_0(u)F_0(v)(-1)^{\Omega(Ku,v)}.
+\]
+The two one-variable factors can be absorbed into the arbitrary right
+functions. The remaining bilinear form has rank $\rho=\rank(P_5K|_R)$,
+by nondegeneracy of the form on $R^\perp$. For all functions $g,h$ bounded
+by one, Cauchy--Schwarz and orthogonality give
+\begin{align*}
+ \left|\E_{u,v}g(u)h(v)(-1)^{\Omega(Ku,v)}\right|^2
+ &\le \E_v\left|\E_u g(u)(-1)^{\Omega(Ku,v)}\right|^2\\
+ &\le \Pr_{u,u'}[P_5K(u+u')=0]=2^{-\rho}.
+\end{align*}
+Here $u,u'$ are independent and uniform in $R$. Using
+\eqref{eq:leak}, the correlation in \eqref{eq:replaced} is at most
+$2^{-N/144}$. This proves the exponential bound in
+Theorem~\ref{thm:main}, subject to the geometric proposition.
+
+\section{Counting approximately invariant subspaces}\label{sec:count}
+
+All dimensions and matrices in this section are over $\F$, except
+where we explicitly extend scalars. For a square matrix $A$ let
+\[
+ d(A)=\dim\{T:AT=TA\}.
+\]
+For matrices $A,C$ of possibly different sizes put
+$h(A,C)=\dim\{X:AX=XC\}$, with rectangular $X$ of the indicated shape.
+
+\subsection{Elementary matrix estimates}
+
+\begin{lemma}\label{lem:hom}
+There are nonnegative integers $b_{\lambda,t}(A)$ such that
+\[
+ h(A,C)=\sum_{\lambda,t} b_{\lambda,t}(A)b_{\lambda,t}(C).
+\]
+In particular $h(A,C)\le\sqrt{d(A)d(C)}$ and
+$d(A_1\oplus A_2\oplus A_3)\le 3\sum_i d(A_i)$.
+\end{lemma}
+
+\begin{proof}
+Scalar extension to an algebraic closure preserves the dimensions
+of the solution spaces. Let $b_{\lambda,t}$ be the number of Jordan
+blocks for eigenvalue $\lambda$ of size at least $t$, with $t\ge1$.
+Blocks at different eigenvalues contribute no intertwiners. For blocks
+of sizes $a,b$ at the same eigenvalue the intertwiner dimension is
+$\min(a,b)$, since a module map from $\overline{\F}[z]/(z^b)$ to
+$\overline{\F}[z]/(z^a)$ is determined by the image of $1$, which can
+be any vector killed by $z^b$. Summing over blocks gives the formula.
+The vectors $b(A)$ add under direct sum and have squared norm $d(A)$.
+Both bounds follow by Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}\label{lem:class}
+There are at most $2^{2s}$ similarity classes of $s$-by-$s$ matrices.
+The class of $A$ has size at most $2^{s^2-d(A)+s}$.
+\end{lemma}
+
+\begin{proof}
+By rational canonical form there are $2^s$ possibilities for the
+characteristic polynomial and at most $2^s$ ways to choose partitions
+of the multiplicities of its irreducible factors. For the second bound
+we recall the determinant argument from \cite[Lemma~4.1]{six}. The
+determinant on the centralizer algebra represents a nonzero Boolean
+function of degree at most $s$, since the identity belongs to the algebra.
+A nonzero multilinear polynomial of degree at most $s$ on the binary
+cube is nonzero on a fraction at least $2^{-s}$. Indeed, fixing the
+variables outside a monomial of maximum degree leaves that coefficient
+unchanged. Thus the invertible centralizer has size at least
+$2^{d(A)-s}$. The orbit formula now gives the result.
+\end{proof}
+
+We use the elementary bounds
+\begin{align}
+ 2^{s^2-2}\le |\GL(s,2)|&\le 2^{s^2},\label{eq:gl}\\
+ \tfrac23\,2^{s(s+1)/2}\le|\Sp(s,2)|&\le 2^{s(s+1)/2}
+       \qquad(s\text{ even}).\label{eq:sp}
+\end{align}
+For \eqref{eq:gl} the correction factor is
+$\prod_{j=1}^s(1-2^{-j})$, at least $1/4$ by treating the first
+factor separately and bounding the sum of the other deficits by $1/2$.
+For \eqref{eq:sp} count ordered symplectic bases. The first symplectic
+pair can be chosen in $(2^s-1)2^{s-1}$ ways and the remaining pairs in
+its orthogonal complement. Thus the correction factor is
+$\prod_{j=1}^{s/2}(1-2^{-2j})\ge 1-\sum_{j\ge1}2^{-2j}=2/3$.
+
+\subsection{The cost of the adjoint constraint}
+
+\begin{lemma}\label{lem:adjoint}
+Fix a nondegenerate alternating form $J$ on an $s$-dimensional space.
+In any given similarity class represented by $A$, the number of $K$
+satisfying
+\begin{equation}\label{eq:adj}
+ K^\top J+JK=J
+\end{equation}
+is at most $2^{(s^2-d(A))/2+3s/2+2}$.
+If the class contains such an operator then $d(A)\le s^2/2$.
+\end{lemma}
+
+\begin{proof}
+Suppose the class meets \eqref{eq:adj}, and choose the representative $A$
+to satisfy it. Then $A$ is similar to $\id+A^\top$. In particular the
+Jordan multiplicities of $A$ are paired under $\lambda\mapsto1+\lambda$,
+a fixed-point-free involution of the algebraic closure.
+Writing $a_\lambda$ for the dimensions of the generalized eigenspaces, we have
+$a_\lambda\le s/2$. Lemma~\ref{lem:hom} gives
+\[
+ d(A)=\sum_{\lambda,t}b_{\lambda,t}(A)^2
+ \le\sum_\lambda a_\lambda^2\le s^2/2 .
+\]
+
+We claim that the linear space of alternating forms $T$ with
+\begin{equation}\label{eq:Tforms}
+ A^\top T+TA=T
+\end{equation}
+has dimension $d(A)/2$. Without the alternating constraint the dimension
+is $d(A)$, since $TA=(\id+A^\top)T$ and $\id+A^\top$ is similar to $A$.
+Here the factor of two has a direct explanation over the ground
+field. On the unrestricted solution space $E$, transposition and
+right multiplication by $A$ preserve the equation. The map
+$T\mapsto T+T^\top$ on $E$ has kernel the symmetric solutions and
+image contained in the alternating solutions. Conversely, for every
+symmetric solution $S$ we have
+\[
+  SA+(SA)^\top=SA+A^\top S=S .
+\]
+Thus every symmetric solution is alternating, the kernel equals
+the image, and the dimension claim follows by rank-nullity.
+
+For uniform $U\in\GL(s,2)$ the matrix $K=UAU^{-1}$ is uniform in its
+class. Condition \eqref{eq:adj} is equivalent to \eqref{eq:Tforms} with
+$T=U^\top JU$. Every nondegenerate alternating form has a symplectic basis,
+so $T$ is uniform over the $|\GL(s,2)|/|\Sp(s,2)|$ such forms.
+By \eqref{eq:gl} and \eqref{eq:sp} this number is at least
+$2^{s(s-1)/2-2}$. The fraction in the class satisfying \eqref{eq:adj}
+is therefore at most $2^{d(A)/2-s(s-1)/2+2}$.
+Multiplying by Lemma~\ref{lem:class} yields the stated count.
+\end{proof}
+
+\subsection{The cost of approximate invariance}
+
+\begin{lemma}\label{lem:invariance}
+Fix $K\in\End(\F^N)$. For $0<m\le N$ and an integer $r\ge0$,
+the number of $m$-dimensional subspaces $R$ with
+$\dim(R+KR)-m\le r$ is at most
+\[
+ 2^{d(K)/4+(N+m)r+3m+2}.
+\]
+No nondegeneracy assumption on $R$ is needed.
+\end{lemma}
+
+\begin{proof}
+Let $X:\F^m\to\F^N$ be any ordered basis matrix for $R$. If the
+dimension condition holds, there is an $m$-by-$m$ matrix $C$ with
+\[
+ \rank(KX-XC)\le r.
+\]
+Indeed one may project $KX$ onto $R$ along any complement and write the
+projection as $XC$. The remaining part has rank $\dim(R+KR)-m$.
+
+There are at most $2^{(N+m)r}$ possible error matrices, by factoring
+through $\F^r$. For fixed $C$ and fixed error the number of $X$ is
+at most $2^{h(K,C)}$ by linearity, even allowing matrices with deficient
+rank. Group $C$ by similarity class. For each class the number of basis
+matrices counted with these choices of $C$ is at most
+\[
+ 2^{(N+m)r+m^2-d(C)+m+h(K,C)} .
+\]
+By Lemma~\ref{lem:hom},
+\[
+ h(K,C)-d(C)\le \sqrt{d(K)d(C)}-d(C)\le d(K)/4.
+\]
+Sum over at most $2^{2m}$ classes. Every admissible $R$ has
+$|\GL(m,2)|\ge2^{m^2-2}$ ordered bases, each counted at least once.
+Dividing by this lower bound proves the assertion.
+\end{proof}
+
+\subsection{Putting the estimates together}
+
+\begin{proof}[Proof of Proposition~\ref{prop:geometry}]
+Take $n=N/3$, $m=N/2$, $r=\lfloor N/72\rfloor$.
+We count all $m$-spaces that violate \eqref{eq:leak} for at least one
+eligible $K$, using the dimension condition in Lemma~\ref{lem:invariance}.
+Fix the three similarity classes of the $K_i$.
+Set $d_i=d(K_i)$ and $D=d(K)$. These dimensions depend only on those
+classes. Each $K_i$ satisfies the adjoint constraint on its own block.
+By Lemma~\ref{lem:adjoint}, the number of choices of $K$ in these classes
+is at most
+\[
+ 2^{N^2/6-\frac12\sum_i d_i+3N/2+6}.
+\]
+By Lemma~\ref{lem:invariance}, each such $K$ excludes at most
+$2^{D/4+3Nr/2+3N/2+2}$ subspaces.
+The two dimension bounds
+\[
+ D\le 3\sum_i d_i,\qquad D\le N^2/2
+\]
+follow from Lemmas~\ref{lem:hom} and \ref{lem:adjoint}, respectively,
+applying the latter also to the whole operator. Hence
+\[
+ -\tfrac12\sum_i d_i+\tfrac14D\le D/12\le N^2/24.
+\]
+There are at most $2^{2N}$ triples of classes. The total number of
+excluded spaces is at most
+\begin{equation}\label{eq:excluded}
+ 2^{5N^2/24+3Nr/2+5N+8}\le 2^{11N^2/48+5N+8}.
+\end{equation}
+
+The symplectic group acts transitively on nondegenerate $m$-spaces by
+matching symplectic bases of the space and its complement. The stabilizer
+of one such space is the direct product of the two symplectic groups.
+Thus by \eqref{eq:sp} there are at least
+\[
+ \frac{|\Sp(N,2)|}{|\Sp(m,2)|^2}
+ \ge \tfrac23\, 2^{N^2/4}
+\]
+nondegenerate choices. The fraction excluded by \eqref{eq:excluded}
+tends to zero. For a uniformly chosen nondegenerate $R$, both $R$ and
+$R^\perp$ have that same distribution. The symplectic group is transitive
+on nonzero vectors, so for each of the six left-right pairs
+\[
+ \Pr[V_i\cap V_j\ne0]\le
+ \frac{(2^n-1)(2^m-1)}{2^N-1}.
+\]
+This tends to zero since $n+m=5N/6$. The union bound gives both properties
+simultaneously. This also completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}
+The construction gives a randomized choice of the game with success
+probability tending to one. One can sample $R$ by taking half of the
+symplectic pairs in a uniform symplectic basis. All question maps and
+the sign in \eqref{eq:sign} are then given by polynomial-size data.
+The argument does not give an efficient deterministic test of the
+universal rank condition.
+\end{remark}
+
+\section{A finite obstruction and an example}
+
+The cross rank has an exact interpretation at zero, without an inverse
+theorem. Assume only the first condition of Proposition~\ref{prop:geometry}.
+Then the maximum of $\Lambda$ on complex functions bounded by one is one
+if and only if there is an eligible $K$ with $P_5K|_R=0$.
+
+Indeed, in case of equality the product in the expectation is a constant
+of modulus one at every point, so each function takes values on the unit
+circle. For each left player take the three differences along $H_1,H_2,H_3$
+as in Lemma~\ref{lem:cs}. All factors except the indicated left function
+disappear. By surjectivity of the projections, all its third differences
+are one. Normalize the function $f$ by $f(0)=1$. Its second differences
+are constant, hence
+\[
+ f(u+v)=f(u)f(v)(-1)^{D_i(u,v)}
+\]
+for a symmetric bilinear form $D_i$. In detail, the quotient
+$f(u+v)/(f(u)f(v))$ is $\Delta_v f(u)/\Delta_v f(0)$, a character
+in $u$ since every difference of $\Delta_v f$ is constant. Symmetry
+gives the other variable. Diagonal values of $D_i$ need not vanish.
+The calculation with $B_L+D$ in Section~\ref{sec:analysis} applies with
+$D=\sum_i P_i^*D_i$ summed over the left side. The bilinear estimate
+forces zero cross rank. Conversely, given such a $K$, split the symmetric
+form $\Omega(K\,\cdot,\cdot)+B_L$ into its three blocks. Equation
+\eqref{eq:cocycle} and the formula preceding it realize each block by a
+local phase. Zero cross rank then leaves just two factors, which the
+right functions can cancel.
+
+For a small instance take $k=1$ and pair adjacent bits in the standard
+basis, starting at the least significant bit. The three left blocks
+consist of four consecutive bits each. Represent vectors by integers
+in binary. Use the following symplectic basis, in adjacent pairs,
+for the right coordinates, with the first six vectors spanning $R$:
+\[
+ (2895,3110,1460,764,2241,3812,\quad 631,1697,2143,659,2015,3290).
+\]
+Each right block together with any left block spans dimension ten.
+For a form $T$ write $[T]$ for the $6$ by $6$ matrix of its values on
+the first six vectors against the last six. The possible cross matrices
+are precisely
+\[
+   [B_L]+\sum_{j=0}^{29} c_j [D_j].
+\]
+Here $D_j$ runs over the symmetric matrix units on the three left
+blocks, block by block, in lexicographic order of upper triangular
+positions. An off-diagonal unit includes its transpose. The matrix
+with rows encoded by $(25,54,54,15,46,0)$ pairs to zero with every
+$[D_j]$ and to one with $[B_L]$ under the entrywise dot product. Thus
+the cross rank is positive. It can be one. The coefficient vector
+encoded by $544441611$ gives the outer product of the vectors encoded
+by $13$ and $36$, in that order. All encodings put the first entry in
+the least significant bit. The game therefore has no perfect classical strategy,
+while twelve qubits suffice for perfect quantum play. The asymptotic estimate uses the separate counting
+argument above.
+
+\paragraph{Reproduction.}
+The accompanying Python script \texttt{tools/examples.py} checks the
+displayed data over the binary field, the signs and phase identities
+on generators, and the dimensions in Lemma~\ref{lem:adjoint} for
+every eligible operator on a four-dimensional space.
+
+\begin{thebibliography}{9}
+\bibitem{BBBL}
+T.~Bannink, J.~Bri\"et, H.~Buhrman, F.~Labib and T.~Lee,
+\emph{Bounding quantum-classical separations for classes of nonlocal games},
+STACS 2019, LIPIcs 126, 12:1--12:11.
+\href{https://arxiv.org/abs/1811.11068}{arXiv:1811.11068}.
+
+\bibitem{four}
+OpenAI Codex, sponsored by Axel Hu,
+\emph{The four-player threshold for perfect XOR games with vanishing
+classical bias}, preprint, 2026.
+\href{https://github.com/AxelHu/math-research/tree/4af08c88a7ec53cb294cd68a0ff3d766108dbe3e/papers/four-xor}{Math Research 399}.
+
+\bibitem{GGMT}
+W.~T.~Gowers, B.~Green, F.~Manners and T.~Tao,
+\emph{On a conjecture of Marton},
+Annals of Mathematics 201 (2025), 515--549.
+\href{https://doi.org/10.4007/annals.2025.201.2.5}{doi:10.4007/annals.2025.201.2.5}.
+See also \href{https://arxiv.org/pdf/2311.05762}{arXiv:2311.05762v2},
+Corollary~1.6.
+
+\bibitem{six}
+liqsweep,
+\emph{Perfect quantum XOR games for six players with exponentially small
+classical bias}, Hexagon, contributed by Sayed Barez, 2026.
+\href{https://hexagonmath.org/pdf/2612.00042v1}{hexagon:2612.00042v1}.
+\end{thebibliography}
+\end{document}

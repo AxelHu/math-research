@@ -55,6 +55,7 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 406 | [Ordered cancellation and phase correlations on linear codes over prime fields](ordered-cancellation/) | [PDF](ordered-cancellation/paper.pdf) · [TeX](ordered-cancellation/paper.tex) · [Lean](../standalone/tensor-prices/comparison/OrderedChecks.lean) |
 | 407 | [Ordered cancellation for finite group readouts and the prime-square obstruction](squarefree-readouts/) | [PDF](squarefree-readouts/paper.pdf) · [TeX](squarefree-readouts/paper.tex) · [Lean](../standalone/tensor-prices/extension/formal/ScalarCriterion.lean) |
 | 408 | [Cancelling words for cyclic readouts on finite abelian p-groups](cyclic-readouts/) | [PDF](cyclic-readouts/paper.pdf) · [TeX](cyclic-readouts/paper.tex) · [Examples](cyclic-readouts/tools/examples.py) |
+| 409 | [Perfect XOR games on two binary coordinate systems](five-xor/) | [PDF](five-xor/paper.pdf) · [TeX](five-xor/paper.tex) · [Examples](five-xor/tools/examples.py) |
 
 ## Algebra, tensors and finite fields
 
