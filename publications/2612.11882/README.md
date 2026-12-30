@@ -2,9 +2,9 @@
 
 [PDF](v1/paper.pdf) · [TeX](v1/paper.tex) · [Source directory](v1/) · 141 pages
 
-Hexagon Math submission [**2612.11882v1**](https://hexagonmath.org/2612.11882v1).
-The platform link becomes available upon publication. This directory
-contains the submitted TeX and the PDF compiled by Hexagon Math.
+[Hexagon Math 2612.11882v1](https://hexagonmath.org/2612.11882v1) · [Official PDF](https://hexagonmath.org/pdf/2612.11882v1)
+
+The PDF and TeX files match the published Hexagon Math version.
 
 See also the [companion paper on exact products](../2612.11881/).
 
