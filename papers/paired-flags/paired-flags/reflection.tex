@@ -1,0 +1,152 @@
+\section{Straightening the path sum}\label{s:straight}
+
+\begin{thm}\label{t:Euler}
+For the full range of Theorem~\ref{t:main}, the
+multilinear part of $\sum_k(-1)^k E_k$ is the normalized
+multilinear LLT polynomial.
+\end{thm}
+\begin{proof}
+Start with $0^d1^r$ and use $\mathcal B$ to interleave it
+into $(01)^d1^s$, swapping a zero with the one on its right.
+Next apply $\mathcal B-1$ on each of the $d$ consecutive pairs. By
+commutation we can instead operate on the endpoint in
+reverse order by the transpose. This transpose is
+\begin{equation}\label{e:R}
+   R(xy)=
+   \begin{cases}
+     qyx & x<y,\\
+     xy & x=y,\\
+     yx+(1-q)xy & x>y .
+   \end{cases}
+\end{equation}
+Put $a_i=L_i+1$, $b_i=R_i$, so every $a_i$ exceeds every
+$b_j$. Each pair is first replaced by
+$b_i a_i-q a_i b_i$. Now undo the interleaving by crossings
+$R$, moving the second slot of each pair past the first slots
+of all later pairs. Sort each of the two output blocks of lengths $d,r$ into
+decreasing order, at cost $q$ per strict rise. By
+Lemma~\ref{l:free}, for sorted output $x,y$ the term remaining
+is $l(x,y-\mathbf1)$. Thus the $a_i$ in the first block are
+exactly the increments of left heights and the $b_j$ in the
+second are the decrements of right heights.
+
+\paragraph{Sorting during the calculation.}
+Write $[X]$ for a list sorted into decreasing order, and
+$\mu_X(c)$ for a multiplicity. Sorting an output block
+uses $xy=qyx$ for $x<y$. These relations span precisely
+$\im(R-1)$. They can already be applied to a suffix of
+pairs before adding a new pair on the left. Indeed the
+braid relation moves $\im(R-1)$ through a crossing with
+a whole block. For \eqref{e:R} it follows on three letters
+by expanding both sides on the six permutations of $123$,
+the six nonconstant words using $1,2$, and $111$.
+For now leave the $s$ single columns off the right.
+They have no crossings before the final sorting.
+
+Here is a useful calculation. Move a letter $a$ through
+a decreasing word $W$ of letters at most $a$. Sort the
+letters output along the way, leaving the moving letter
+on the right. The result is
+\begin{equation}\label{e:cross}
+ (W,a)+\sum_{x<a:\,\mu_W(x)>0}
+        (1-q^{\mu_W(x)})([a(W-x)],x),
+\end{equation}
+where $-x$ removes one copy. To prove this append $c$
+to $W$ with $c\le\min W$. For $c<a$ the old moving $c$
+keeps its coefficient. Each moving $x>c$ can become $c$
+with factor $(1-q)q^{\#\{w\in W:w<x\}}$, including $x=a$,
+because of sorting the output $x$. Summing these factors
+with their coefficients telescopes to
+$(1-q)q^{\mu_W(c)}$. Thus the new coefficient of $c$ is
+$1-q^{\mu_W(c)+1}$, as required. If $c=a$ all entries
+agree. This proves \eqref{e:cross} by induction.
+
+\paragraph{Prepending a pair.}
+Suppose $n$ pairs have been processed. Write the sorted
+blocks as $X C,Y D$, with $X,Y$ high letters, $C,D$ low
+letters, and $|X|=|D|=k$. Prepend $ba-qab$ where $a,b$
+are at least the preceding letters of their respective
+kinds. Move its second letter through $XC$ and sort both
+blocks. The result is
+\begin{align}
+ &q^k (X b C,\ a Y D) \nonumber\\
+ &+\sum_{x<a:\,\mu_X(x)>0}
+       q^{k+\#\{y\in Y:y>x\}}(1-q^{\mu_X(x)})
+       \big(a(X-x)b C,\ [xY]D\big)                 \label{e:prepend}\\
+ &-q^{n+1+\mu_C(b)}(a X C,\ Y b D). \nonumber
+\end{align}
+Indeed the $ba$ part uses \eqref{e:cross} on $XC$.
+Whenever a high letter continues, the initial $b$ sorts
+past $k$ high letters. If a low letter $c<b$ continues,
+its term cancels the one from $-qab$. In the first part
+$b$ sorts past $k+1$ high letters. In the second the
+moving $b$ first crosses the $k$ high letters at cost $q^k$
+and then uses \eqref{e:cross} on $C$. Both terms for $c<b$
+therefore have the same sorting costs in the second block
+and opposite coefficients. For a moving $b$ the coefficients
+combine as $q^{k+1}(1-q^{\mu_C(b)})-q^{k+1}$ before the
+cost $q^{n-k}$ in the second block. This proves the formula.
+
+\paragraph{The matching recurrence.}
+Use positions $1,\ldots,n+1$, with $1$ newly prepended.
+If $1\in I\setminus J$, $|I|=|J|=k$, $I\le J$, put
+$I_h=(I-\{1\})\cup\{h\}$ for $h>1$ outside $I$, and
+$u_h=|[2,h)\setminus I|$. Then
+\begin{equation}\label{e:tel}
+ B(I,J)=\sum_{h>1,\ h\notin I}(1-q)q^{u_h}B(I_h,J).
+\end{equation}
+To see this start with the product defining $B(I,J)$
+and pass from left to right. On passing an index $h\notin I$
+multiply the running expression by $q$. Additionally
+if $h\in J\setminus I$ replace $1-q^{m_h}$ by
+$1-q^{m_h-1}$. Stop when the prefix excess of $I$ over
+$J$ first returns to zero, so the expression is zero.
+The drop at $h$ is the indicated summand. At a closing
+index this uses $(1-q^{m_h})-q(1-q^{m_h-1})=1-q$.
+Earlier closing indices have their exponents reduced by
+one, precisely as for $I_h$. After the stopping point all
+$I_h$ are inadmissible. This proves \eqref{e:tel}.
+
+\paragraph{Tracking ties.}
+We verify inductively that the pair outputs have the
+coefficients in $(-1)^k$ times \eqref{e:char} with $r=d$
+before applying $l$. The output high letters in the first
+block have indices $I$, and the low letters in the second
+have indices $J$. Add coefficients when the two selected
+multisets agree. For zero pairs the claim holds.
+If both $I,J$ contain $1$ the matching product is unchanged
+on removing $1$ from both, the exponent $kd-\binom k2$
+increases from the previous one by $n+1$, and $\tau_R$
+increases by $\mu_C(b)$. This is the last line of
+\eqref{e:prepend}, including the new sign.
+
+For choices omitting $1$ in both sets, the first line
+of \eqref{e:prepend} is needed with an extra
+$q^{\mu_X(a)}$ from $\tau_L$. The remaining choices have
+$1\in I\setminus J$. Expand them by \eqref{e:tel}, and
+group by the old selection $I_h,J$ in the suffix.
+This moves one selected high letter $x=a_h$ to $a$.
+Relative to the old left tie statistic the change is
+\[
+ -\#\{2\le i<h:i\notin I_h,\ a_i=x\}
+ +\#\{i>h:i\in I_h,\ a_i=x\}.
+\]
+Adding $u_h$ leaves the number of letters of $Y$ strictly
+larger than $x$ plus the number of later selected copies
+of $x$. Thus summing $(1-q)$ times these powers over
+all selected copies gives
+$q^{\#\{y\in Y:y>x\}}(1-q^{\mu_X(x)})$.
+The common extra exponent from $kd-\binom k2$ is $k$.
+For $x<a$ this is the middle line of \eqref{e:prepend}.
+For $x=a$ it adds $1-q^{\mu_X(a)}$ to the tie factor
+$q^{\mu_X(a)}$ of the first line, giving exactly one.
+All ways of moving a selected suffix position to the front
+are allowed since moving it earlier preserves $I\le J$.
+This proves the induction.
+
+Finally each of the $s$ single letters in $H$ is no larger
+than any high letter and strictly larger than every low one.
+Appending them to the second block costs $q^{ks}$ on sorting.
+This changes $kd$ to $kr$. Lemmas~\ref{l:free} and
+\ref{l:reflection} now give the asserted equality.
+\end{proof}

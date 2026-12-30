@@ -86,3 +86,24 @@ done
 Each paper links to its own check files, its example commands and a description
 of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
 three times in its directory.
+
+## Truncated Weyl modules and balanced fusion
+
+- [353 · The first two truncations of local Weyl modules in type A](../../papers/truncated-flags/)
+- [354 · Truncated Weyl modules and ordered matchings in type A](../../papers/paired-flags/)
+- [355 · Three colours and the PBW filtration for truncated Weyl modules of type A₂](../../papers/peterson-jets/)
+- [356 · Balanced fusion at the two ends of type A](../../papers/endpoint-fusion/)
+
+From this project directory, after `lake build CommutingLifts`, run
+
+~~~sh
+set -e
+for name in truncated-detection paired-match column-endpoint peterson-bounds endpoint-loss endpoint-marked endpoint-polar endpoint-euler orthogonal-core orthogonal-period; do
+    lake env lean "checks/$name-axioms.lean"
+    xargs -r -n 3 lake env leanchecker -v < "evidence/$name-modules.list"
+done
+~~~
+
+Each paper links to its own check files, its example commands and a description
+of which arguments are formalized. To typeset a paper, run `pdflatex paper.tex`
+three times in its directory.

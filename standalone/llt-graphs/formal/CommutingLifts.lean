@@ -8,3 +8,8 @@ public import CommutingLifts.MatroidTestsTails
 public import CommutingLifts.MatroidTestsForestPower
 public import CommutingLifts.BalancedFusionSeparation
 public import CommutingLifts.FusionCharactersMinimum
+public import CommutingLifts.ColumnComplexAdjacent
+public import CommutingLifts.EndpointFusionEuler
+public import CommutingLifts.PairedFlagsMatching
+public import CommutingLifts.PetersonJetsFive
+public import CommutingLifts.TruncatedFlagsDetector

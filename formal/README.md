@@ -203,3 +203,7 @@ For the exact boundary between machine proofs, manuscript arguments and examples
 | [350](../papers/matroid-tests/) | [MatroidTestsOrder](../standalone/llt-graphs/formal/CommutingLifts/MatroidTestsOrder.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [351](../papers/fusion/) | [BalancedFusionSeparation](../standalone/llt-graphs/formal/CommutingLifts/BalancedFusionSeparation.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
 | [352](../papers/fusion-characters/) | [FusionCharactersMinimum](../standalone/llt-graphs/formal/CommutingLifts/FusionCharactersMinimum.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [353](../papers/truncated-flags/) | [TruncatedFlagsDetector](../standalone/llt-graphs/formal/CommutingLifts/TruncatedFlagsDetector.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [354](../papers/paired-flags/) | [PairedFlagsMatching](../standalone/llt-graphs/formal/CommutingLifts/PairedFlagsMatching.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [355](../papers/peterson-jets/) | [PetersonJetsFive](../standalone/llt-graphs/formal/CommutingLifts/PetersonJetsFive.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |
+| [356](../papers/endpoint-fusion/) | [EndpointFusionEuler](../standalone/llt-graphs/formal/CommutingLifts/EndpointFusionEuler.lean) | [Separate project](../standalone/llt-graphs/) | See project | — |

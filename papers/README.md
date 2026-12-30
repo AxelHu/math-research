@@ -83,6 +83,10 @@ Select a title for the result and its formal scope. Numbers are stable identifie
 | 321 | [Ordered refutations and perfect strategies for Cayley XOR games](cayley-game/) | [PDF](cayley-game/paper.pdf) · [TeX](cayley-game/paper.tex) · [Lean](../formal/CayleyGame.lean) |
 | 351 | [Balanced fusion products and LLT polynomials](fusion/) | [PDF](fusion/paper.pdf) · [TeX](fusion/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/BalancedFusionSeparation.lean) |
 | 352 | [A positive rule for graded Littlewood–Richardson coefficients in two-factor fusion](fusion-characters/) | [PDF](fusion-characters/paper.pdf) · [TeX](fusion-characters/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/FusionCharactersMinimum.lean) |
+| 353 | [The first two truncations of local Weyl modules in type A](truncated-flags/) | [PDF](truncated-flags/paper.pdf) · [TeX](truncated-flags/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/TruncatedFlagsDetector.lean) |
+| 354 | [Truncated Weyl modules and ordered matchings in type A](paired-flags/) | [PDF](paired-flags/paper.pdf) · [TeX](paired-flags/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/PairedFlagsMatching.lean) |
+| 355 | [Three colours and the PBW filtration for truncated Weyl modules of type A₂](peterson-jets/) | [PDF](peterson-jets/paper.pdf) · [TeX](peterson-jets/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/PetersonJetsFive.lean) |
+| 356 | [Balanced fusion at the two ends of type A](endpoint-fusion/) | [PDF](endpoint-fusion/paper.pdf) · [TeX](endpoint-fusion/paper.tex) · [Lean](../standalone/llt-graphs/formal/CommutingLifts/EndpointFusionEuler.lean) |
 
 
 ## Geometry and fractals
