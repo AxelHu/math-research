@@ -1,0 +1,177 @@
+\section{One word equation versus two}\label{sec:whole}
+
+Consider the four maps $x\mapsto\lambda x\pm1\pm\tau$ with equal
+weights, as in \cite[Section~4, equation~(5)]{V25}. The parameter
+domain here is $(0,1)\times\R$. We can equivalently observe
+\[
+ U(X)+YV(X),\qquad U,V\in\{0,1\}[X],
+\]
+where the notation means that the coefficients are binary.
+At any given length the linear part, the change of scale by two
+and the translation used to pass between the two readings are the
+same for all words. Thus a nontrivial word equation has the form
+\begin{equation}\label{eq:four-words}
+ A(X)+YB(X)=0,\qquad A,B\in\{-1,0,1\}[X],\qquad (A,B)\ne(0,0).
+\end{equation}
+Every such pair is realized by two words of equal length.
+
+For $k\ge1$ write $\mathcal Z_k$ for the family of common
+solution sets of one to $k$ such equations. We use the whole
+solution set in the parameter domain, including every vertical
+line contributed by a common zero. This makes precise one reading
+of the terminology following Definition~10 of \cite{V25}.
+That paper also describes the solution set as a finite union
+of curves. The distinction matters even for connected sets.
+
+\begin{theorem}\label{thm:whole}
+Put $a_\lambda=\min(\log4,\log(1/\lambda))$ in this section.
+The following assertion holds exactly when $k\ge2$. For every
+$\eps>0$ there are $\delta>0$ and $C<\infty$ such that if
+$\eps<\lambda<1-\eps$, $M(\lambda)\ge C$ and
+$h(\lambda,\tau)\le a_\lambda-\eps$, then some
+$Z\in\mathcal Z_k$ through the point satisfies
+$h(Z)\le a_\lambda-\delta$.
+
+In fact, for $k=1$ there are a polynomial $Q\in\Z[X]$, an open
+interval $J\subset(1/4,1/2)$ of positive length and an $\eps>0$
+such that, for every transcendental $\lambda\in J$ and every
+rational $\lambda\in J$ of reduced denominator greater than $10$,
+\begin{equation}\label{eq:whole-counter}
+ h(\lambda,Q(\lambda))\le a_\lambda-\eps,\qquad
+ h(Z)\ge a_\lambda+\eps
+ \quad((\lambda,Q(\lambda))\in Z\in\mathcal Z_1).
+\end{equation}
+\end{theorem}
+
+\subsection{Two equations realize the graph partition}
+
+Suppose a graph $G$ is contained in a nontrivial word equation.
+Let $\mathcal{E}$ be the set of all word equations vanishing on
+$G$. Assume that $G$ is defined over infinitely many first
+coordinates. The determinant $AB'-A'B$ of any two rows from
+$\mathcal{E}$ vanishes identically. Fix a first row $(A_0,B_0)$.
+Outside the finite set $S$ of common roots of $A_0,B_0$ in $(0,1)$
+the first equation implies all the others.
+
+At each $x\in S$ the evaluated rows span a space of dimension at
+most one. Whenever this dimension is one, choose a row nonzero at
+$x$, giving a finite list $E_1,\ldots,E_l$. If the list is empty
+we are done. Otherwise form the second equation
+\[
+                  E_*=\sum_{j=1}^l X^{(j-1)N}E_j.
+\]
+For large $N$ the words occupy disjoint blocks, so this is still
+a word equation. At each of the selected $x$ the first nonzero
+evaluated row dominates all the later ones for large $N$, since
+$0<x<1$. Take one $N$ for the finite list. The two equations now
+cut out exactly the common zero set of $\mathcal{E}$, which has
+the same word partition as $G$ at \emph{every} length. This
+combines with \namedref{Remark}{rem:four} to give the positive assertion, even
+with $\delta=\eps/2$ and without the restriction of $\lambda$ to a
+compact interval. Only concatenation and padding of differences of
+words were needed in this reduction.
+
+\subsection{A forced extra line}
+
+Take
+\[
+       Q=1-X-X^2+2X^3-X^4+X^5+X^6-X^7,\qquad
+       G=\{(x,Q(x)):0<x<1\},\qquad g=h(G).
+\]
+The coefficients of $A+QB$ have absolute value at most
+$1+\|Q\|_1=10$. At the parameters in \eqref{eq:whole-counter},
+transcendence or the rational root theorem implies that a word
+equation through the point vanishes identically on $G$. In
+particular the point entropy rate is $g$. Every such equation is
+\begin{equation}\label{eq:BQ}
+               B(X)(Y-Q(X))=0,\qquad B\ne0,
+       \qquad B,QB\in\{-1,0,1\}[X].
+\end{equation}
+
+We claim that $B$ has a root in $(0,4/5)$. Divide out the initial
+power of $X$ and adjust the sign to obtain $T=\sum_i t_iX^i$
+with $t_0=1$. The two coefficient constraints still hold. Use
+zeros for indices outside the polynomial. From each prefix
+$(t_0,\ldots,t_{i-1})$ form its extensions by $t_i\in\{-1,0,1\}$
+subject to
+\[
+ |t_i-t_{i-1}-t_{i-2}+2t_{i-3}-t_{i-4}+t_{i-5}+t_{i-6}-t_{i-7}|\le1 .
+\]
+There are $136$ surviving prefixes at length $21$, including any
+extendible ones. On them
+\begin{equation}\label{eq:enumeration}
+ \max\left(4^{21}+\sum_{i=0}^{20}t_i4^i5^{20-i}\right)
+              =-1264349011727 .
+\end{equation}
+Here is the complete integer computation, in Python.
+\begin{quote}\begin{minipage}{\linewidth}\small
+\begin{verbatim}
+q = [1,-1,-1,2,-1,1,1,-1]
+S = [(1,)]
+for i in range(1,21):
+    S = [t+(a,) for t in S for a in (-1,0,1)
+         if abs(a+sum(q[j]*t[i-j] for j in range(1,min(i,7)+1))) <= 1]
+assert len(S) == 136
+assert max(4**21 + sum(t[i]*4**i*5**(20-i) for i in range(21))
+           for t in S) == -1264349011727
+\end{verbatim}
+\end{minipage}\end{quote}
+The term $4^{21}/5^{20}$ bounds the entire remaining tail at
+$4/5$. Hence $T(4/5)<0<T(0)$. Let $\alpha\in(0,4/5)$ be a root.
+The full solution set $Z$ contains $G$ and the line $X=\alpha$.
+All extra vertical lines meet $G$.
+
+\subsection{Uniform information recovered on the extra line}
+
+Consider the polynomials
+\[
+ T_0=1-X^3-X^5-X^6-X^7,\qquad T_1=T_0+X^{12}+X^{13}+X^{17}.
+\]
+Both $T_j$ and $QT_j$ have coefficients in $\{-1,0,1\}$, by
+multiplication. Since $T_1-T_0$ is positive on the positive axis,
+choose $j$ with $T_j(\alpha)\ne0$. The pair $(-QT_j,T_j)$ gives
+a substitution of two words of length $25$, padding with zeros.
+It preserves the entire graph reading, but changes $V(\alpha)$
+by $T_j(\alpha)$. Two values on the extra line determine
+$V(\alpha)$.
+
+Divide the random word into disjoint $25$-letter blocks and a
+remainder. Reveal the remainder and the bits outside the support
+of the prescribed pair of differences. In each block there are
+$d_j$ bits in this support, where $d_0=18$ and $d_1=30$.
+Reveal them all unless they form one of the two prescribed
+patterns, in which case reveal just that fact. Each such marked
+block retains one independent fair bit and has probability
+$2^{1-d_j}$. The revealed data determine the graph reading.
+Together with $V(\alpha)$ they determine the entire word. Indeed,
+in the difference of two completions the first differing block
+dominates the rest since $\alpha^{25}<1/2$. No lower bound on
+$|T_j(\alpha)|$ is required. Thus
+\[
+ H_n(Z)-H_n(G)
+ \ge \lfloor n/25\rfloor\,2^{-29}\log2.
+\]
+The same reveal shows that the graph itself loses at least this
+amount of word information. Conditioning on $V$ leaves $U$
+recoverable from the graph. With $\eta=2^{-29}(\log2)/25$ we have
+\[
+       \log2\le g\le\log4-\eta,\qquad h(Z)\ge g+\eta .
+\]
+In these bounds one may also use the simpler reveal which merges
+just two complete $25$-letter words, replacing $\eta$ throughout
+by $2\cdot 4^{-25}(\log2)/25$.
+
+Take $\eps=\eta/4$ and
+$J=(\exp(-g-2\eta/3),\exp(-g-\eta/3))$.
+This gives \eqref{eq:whole-counter}. On this interval
+$0<Q(\lambda)<1$ by direct estimation, so the four translations
+are distinct. Rational numbers of arbitrarily large reduced
+denominator in $J$ have arbitrarily large Mahler measure.
+This proves \namedref{Theorem}{thm:whole}. In the example the two equations
+$T_j(X)(Y-Q(X))=0$ already cut out $G$ exactly.
+
+Notice that the extra line is far from the parameter point.
+On a parameter domain restricted to $0<X\le1/2$, no nonzero
+polynomial with coefficients in $\{-1,0,1\}$ has a zero, by the
+finite geometric sum. The example concerns entropy on the full
+solution set in the original domain.

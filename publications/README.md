@@ -8,6 +8,7 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2612.13343v1](https://hexagonmath.org/2612.13343v1) | [Entropy on curves and Mahler measure](2612.13343/) | [PDF](2612.13343/v1/paper.pdf) · [TeX](2612.13343/v1/paper.tex) | [Lean](2612.13343/#lean-proofs) |
 | [2612.12817v1](https://hexagonmath.org/2612.12817v1) | [Critical densities and the information in a self-affine point](2612.12817/) | [PDF](2612.12817/v1/paper.pdf) · [TeX](2612.12817/v1/paper.tex) | [Lean](2612.12817/#lean-proofs) |
 | [2612.12809v1](https://hexagonmath.org/2612.12809v1) | [Points, flags and analytic observations](2612.12809/) | [PDF](2612.12809/v1/paper.pdf) · [TeX](2612.12809/v1/paper.tex) | [Lean](2612.12809/#lean-proofs) |
 | [2612.12170v1](https://hexagonmath.org/2612.12170v1) | [Tensor summands of Lie powers and hook multiplicities](2612.12170/) | [PDF](2612.12170/v1/paper.pdf) · [TeX](2612.12170/v1/paper.tex) | [Lean](2612.12170/#lean-proofs) |
