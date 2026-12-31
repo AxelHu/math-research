@@ -2,9 +2,9 @@
 
 [PDF](v1/paper.pdf) · [TeX](v1/paper.tex) · [Source directory](v1/) · 184 pages
 
-Hexagon Math submission [**2612.12817v1**](https://hexagonmath.org/2612.12817v1).
-The platform link becomes available upon publication. This directory
-contains the submitted TeX and the PDF compiled by Hexagon Math.
+[Hexagon Math 2612.12817v1](https://hexagonmath.org/2612.12817v1) · [Official PDF](https://hexagonmath.org/pdf/2612.12817v1)
+
+The PDF and TeX match the published Hexagon Math edition.
 
 See also [Points, flags and analytic observations](../2612.12809/) and [Self-affine projections and their fibres](../2612.11882/).
 
