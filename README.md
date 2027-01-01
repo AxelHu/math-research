@@ -46,6 +46,14 @@ The [curve and flag project](standalone/curve-flags/) includes
 [one smaller multiplicity](papers/nested/), [flags of points](papers/flags/)
 and [weight defects](papers/defect/).
 
+## Critical self-affine densities
+
+[Reading a critical self-affine law at one threshold](preprints/single-threshold/)
+studies recovery from a single level set and the coincidence of two typical addresses.
+It continues [the paper on critical densities](publications/2612.12817/).
+The [PDF](preprints/single-threshold/paper.pdf) and
+[Lean proofs of selected results](preprints/single-threshold/lean/) are available together.
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and

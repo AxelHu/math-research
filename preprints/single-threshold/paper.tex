@@ -1,0 +1,2706 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Reading a critical self-affine law at one threshold},pdfsubject={Uniform recovery, exceptional phases and pairs of typical addresses}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{One threshold and pairs of typical addresses}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat}
+\newcommand{\dd}{\,d}
+\newcommand{\sfloor}[1]{\lfloor #1\rfloor}
+\newcommand{\len}{\ell}
+\newcommand{\ind}{\mathbf{1}}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\BL}{\mathrm{BL}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\TV}{\operatorname{Var}}
+\newcommand{\first}{\nabla}
+\newcommand{\sch}{\mathcal S}
+\newcommand{\err}{\mathcal E}
+\newcommand{\prj}{\mathsf P}
+\newcommand{\fl}{\lfloor}
+\newcommand{\fr}{\rfloor}
+\newcommand{\Nrm}[1]{\left\|#1\right\|_*}
+\newcommand{\Hdim}{\dim_{\rm H}}
+\newcommand{\nuu}{{\nu}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Reading a critical self-affine law at one threshold\par}
+\medskip
+{\large Uniform recovery, exceptional phases and pairs of typical addresses\par}
+\smallskip
+{\small Sponsored by \textbf{Axel Hu} \quad Research, writing and formalization by OpenAI Codex\par}
+{\small 1 January 2027 \quad
+\href{https://github.com/AxelHu/math-research/tree/main/preprints/single-threshold/lean}{Lean proofs of selected results and verification guide}\par}
+\end{center}
+
+\begin{abstract}
+We study a critical self-affine density $G$ for almost every
+translation. For centered lattice increments the capped mass may have
+a periodic term. Normalized Lebesgue measure on $\{G>R\}$ recovers
+the singular Bernoulli image with error $O(1/\log R)$ in bounded
+Lipschitz tests, uniformly in the logarithmic phase. One threshold
+suffices, with no knowledge of the lattice span. On each progression
+the errors are summable. Before normalization the limit is the right
+derivative of the cap profile times the Bernoulli image, including at
+corners. For an explicit range of $\alpha>0$ the phases where the error
+fails to be $o(R^{-\alpha})$ have Hausdorff dimension at most $\alpha$.
+A test using complex moments of branch interactions decides whether
+slower modes are present. If they are, even the first coordinate of
+the measured barycentre detects them on a set of positive length.
+A family on the line gives arbitrarily small single-threshold
+exponents. Three adjacent levels restore exponent one up to
+logarithmic factors. For a class of common matrices in every dimension
+we prove a quadratic law for the accumulated loss at exponent one.
+The spatial coefficient comes from the coincidence measure of two
+ordinary addresses. Fix any joint almost sure condition on the pair
+before excluding a null set of translations. The points with two
+addresses satisfying this condition have full Hausdorff dimension,
+although almost every point of the singular law has only one address
+with the usual large fluctuations. The exceptional-set dimension and the uniform logarithmic rate are
+sharp for the positive recursions used here.
+\end{abstract}
+
+\tableofcontents
+
+\section{Recovery from a level set}\label{sec:main}
+
+Consider the affine maps $L_i y=A_i y+b_i$ of $\R^d$ on a finite
+alphabet with probabilities $p_i>0$. Assume that the $A_i$ are invertible,
+that $\lambda=\max_i\|A_i\|<1/2$ and that
+\begin{equation}\label{assumptions}
+ \Delta_i=\log(|\det A_i|/p_i)=h m_i,\qquad
+ \sum_i p_i m_i=0,\qquad \langle m_i\rangle_{\Z}=\Z ,
+ \qquad h>0,\quad m_i\in\Z.
+\end{equation}
+Write $\rho$ for the image of the Bernoulli law under the coding map
+$\pi_b$. For fixed linear parts and weights, the conclusions below hold
+for Lebesgue almost every translation vector $b=(b_i)_i$. In
+Theorem~\ref{addresses} the exceptional set may depend on the prescribed
+full-measure set of address pairs.
+
+The observation is the critical density $G$ of \cite[\S13.1]{D}.
+It comes from a measure on addresses of infinite mass.
+The law $\rho$ is singular. Given only
+the set $\{G>R\}$, a natural experiment is to choose a point uniformly
+in it. This experiment does not need the values of $G$ on the set.
+Our first result quantifies the law of the point at \emph{every} large
+threshold, even when the phase depends on the threshold. A second
+question is whether the error decays at a power rate in $R$.
+Theorems~\ref{detect} and~\ref{rare} locate a genuine obstruction
+already for the mean position on the line.
+
+The same density also detects coincidences. For a common matrix
+under \eqref{many}, a set of full Hausdorff dimension has two
+jointly typical addresses in the sense of Theorem~\ref{addresses}.
+The measure on these coincidences gives the leading spatial coefficient
+of the accumulated cap loss in Theorem~\ref{quadratic}.
+
+Use $t=\log R$ and the notation
+\begin{align}\label{observations}
+ C(t;f)&=\int f\min(G,e^t)\dd y,\qquad
+ B(t;f)=\int_{\{G\le e^t\}} fG\dd y,\\
+ T(t;f)&=e^t\int_{\{G>e^t\}} f\dd y=C(t;f)-B(t;f).\nonumber
+\end{align}
+We write $F(t)$ for total mass and $F(t;\cdot)$ for the functional.
+For $t=nh+\theta$ write $F_n=F(t;\cdot)$ and $F_n(1)=F(t)$.
+The norm $\|\cdot\|_*$ is the supremum of the absolute value over
+$\|f\|_\infty\le1$ and $\Lip f\le1$ on a closed invariant ball containing
+the attractor. Changing the ball gives the same norm by Lipschitz extension
+and clipping. Dependence on the data and on the good translation is
+implicit in estimates.
+
+\begin{theorem}[A single threshold]\label{main}
+For $t\ge h$ the mass $T(t)$ is bounded above and bounded
+away from zero, and
+\begin{equation}\label{single}
+ \Nrm{\frac{T(t;\cdot)}{T(t)}-\rho}=O(1/t).
+\end{equation}
+On each fixed phase the error is $o(1/n)$ as $n\to\infty$. In fact,
+writing $W_n=T_n-T_n(1)\rho$, one has
+\begin{equation}\label{aggregate}
+ \sup_{0\le\theta<h}\ \sum_{n\ge1}\left(
+ \|W_n\|_*+
+ n\left\| W_n-\frac{T_{n+1}(1)-T_n(1)}h J\right\|_*
+ \right)<\infty.
+\end{equation}
+Here $J$ is the bounded Lipschitz functional
+\begin{equation}\label{word}
+ J(f)=\lim_{j\to\infty}\E\left[
+       (\Delta_{\omega_1}+\cdots+\Delta_{\omega_j})f(\pi_b\omega)\right].
+\end{equation}
+\end{theorem}
+
+The second estimate locates a specific source of the error in
+\eqref{single}. The coefficient of $J$ is a measured difference of
+two total masses. It is allowed to have either sign. The supremum in
+\eqref{aggregate} is outside the sum. In particular the result does
+not assume that taking a supremum in the phase preserves summability.
+
+\subsection{The phase spectrum of the error}
+Use the Laurent polynomial and the spatial contraction factor
+\begin{equation}\label{polynomials}
+ Q(z)=\frac{\sum_i p_i z^{m_i}-1}{(z-1)^2},\qquad
+ l(s)=\sum_i p_i\|A_i\| e^{-s\Delta_i}.
+\end{equation}
+The singularity at $1$ is removable. Define
+\begin{equation}\label{range}
+ \gamma=\sup\{0<s\le1:\ l(s)<1,\quad
+  Q(z)\ne0\ \text{for }e^{-sh}\le|z|\le1\}.
+\end{equation}
+One has $\gamma>0$ by \eqref{assumptions} and $l(0)<1$.
+Convexity of $l$ shows that every $0<s<\gamma$ satisfies the two
+conditions.
+
+\begin{theorem}[Unnormalized readings]\label{phases}
+There is a Lipschitz $h$-periodic function $c$ such that for every
+$0<\alpha<\gamma$,
+\begin{equation}\label{capexp}
+ \Nrm{C(t;\cdot)-(t+c(t))\rho-J}=O_\alpha(e^{-\alpha t})
+ \quad(t\to\infty).
+\end{equation}
+Write $U(\theta)=\theta+c(\theta)$. The right derivative
+$k=U'_+$ exists everywhere, is periodic and right continuous, and
+\[
+ \frac h{e^h-1}\le k\le\frac h{1-e^{-h}} .
+\]
+Put $D_n(\theta)=\|T_n-k(\theta)\rho\|_*$. Then
+\begin{align}
+ & D_n(\theta)\longrightarrow0\quad\text{for every }\theta, \label{point}\\
+ & \int_0^h D_n(\theta)\dd\theta=O_\alpha(e^{-\alpha nh}),\label{integral}\\
+ & \Hdim\{\theta\in[0,h):D_n(\theta)\ne o(e^{-\alpha nh})\}\le\alpha .
+ \label{exception}
+\end{align}
+The last two bounds apply to the error in \eqref{single} as well.
+Off a set of Hausdorff dimension zero, every phase has some positive
+exponent. At almost every phase all exponents below $\gamma$ work.
+\end{theorem}
+
+In dimension one, $l(1)=\sum_i p_i^2<1$. If in addition
+$m_i\in\{-1,0,1\}$ for all $i$, then $Q$ is a positive multiple
+of $z^{-1}$ and $\gamma=1$. For instance take probabilities
+$(1/2,1/6,1/6,1/6)$ and absolute contraction ratios
+$(1/4,1/3,1/3,1/3)$. The span is $\log 2$.
+For scalar readings alone one can omit $l(s)<1$ throughout.
+
+\subsection{When the endpoint is attained}
+Section~\ref{sec:end} gives an endpoint bound in terms of the mixed
+second moments of distinct branches. Theorems~\ref{addresses},
+\ref{quadratic} and~\ref{endpointsharp} show what happens for a
+common matrix with sufficiently small spectral radius and critical
+nonconstant probabilities. Under the spatial contraction condition $l(1)<1$ the accumulated
+weighted error for the positive average of Section~\ref{sec:poles}
+has order $t^2$ even after normalization. The same holds for a
+single reading when $Q$ has no root in the closed band down to
+$e^{-h}$. The proof uses a second
+description of the leading coefficient, obtained by imposing equality
+of the projected points on two independent ordinary addresses.
+The resulting measure on coincident pairs also yields a full-dimensional
+set of points with two addresses satisfying any prescribed joint
+almost sure condition. Sections~\ref{sec:incidence} and~\ref{sec:quadratic}
+can be read from Section~\ref{sec:inputs} alone up to the proof of the
+quadratic law.
+
+\subsection{What the two estimates use}
+The arithmetic cap expansion with some positive rate is in
+\cite[Proposition 15.6 and pp.~98--99]{D}. That proposition gives the
+strict level law at differentiability points. Our argument also works
+at corners. Taking two ordinary secants of the cap can give different
+one-sided limits. The missing information comes from keeping the equality
+level in $B$.
+
+A related distinction occurs for scalar tails in arithmetic implicit
+renewal. Kevei \cite[Theorem 1]{Kevei} uses a positive-drift tilted
+renewal law and gives an extra summability condition for all points
+in place of just continuity points. Our walk has zero drift. This
+produces a double zero in \eqref{polynomials}. We obtain summability
+with one power of the index directly from two positive losses, and
+use it for the spatial law.
+
+The rate for exceptional phases uses an earlier input of \cite{D},
+the first moment of the cap loss. We cover large values of the
+\emph{loss} before solving the difference equation. Solving first
+and then covering the final error can put an unnecessary factor
+$1/\gamma$ in the dimension estimate. Section~\ref{sec:example}
+gives scalar examples satisfying both positive inequalities. It
+remains open here whether the geometry of the affine branches further
+reduces the exceptional set.
+
+\section{Two positive losses}\label{sec:inputs}
+
+\subsection{Inputs from the density construction}
+Here is the precise use of \cite{D}. For a word $v$ set
+$Z_v=\sum_{j\le |v|}\Delta_{v_j}$ and $p_v=\prod_{j\le |v|}p_{v_j}$.
+For reference, the address measure at height $a>0$ gives the
+cylinder $[v]$ mass
+\[
+ p_v\ind_{\{a+Z_{v|j}>0\ (1\le j\le |v|)\}}\,
+                H(a+Z_v).
+\]
+Here $H$ is the positive harmonic height for the walk killed at
+nonpositive heights, with $H(x)=x+O(1)$ at positive infinity and
+$H=0$ on the killing set. In full rank the row space is constant.
+The increasing limit of the projected densities at positive integer
+starting heights gives $G$.
+
+Use \cite[\S13.1, Lemma 15.2 and Proposition 15.6]{D} for the
+following three facts.
+\begin{enumerate}
+\item $G\ge0$ is finite almost everywhere, vanishes off a common
+compact ball and satisfies
+\begin{equation}\label{branch}
+ G=\sum_i g_i\quad\text{a.e.},\qquad
+ g_i=e^{-\Delta_i} G\circ L_i^{-1}.
+\end{equation}
+\item $C(t)=t+O_b(1)$ for $t\ge0$.
+\item On each fixed bounded translation window, integrating with
+respect to $b$, the first-moment bound in the proof of Lemma 15.2 is
+\begin{equation}\label{firstmoment}
+ \int d^C(t)\dd b\ \ll\ (1+t)^2 e^{-t}\qquad (t\ge0),
+ \qquad
+ d^C(t)=\sum_i p_i C(t+\Delta_i)-C(t).
+\end{equation}
+\end{enumerate}
+The first two inputs suffice for Theorem~\ref{main} and for the
+every-phase qualitative limit. We recall the source of the scale
+in \eqref{firstmoment}. Replace all child densities by their layers
+at $a=\lceil2t\rceil+1$. The exceptional volumes cost $O(e^{t-a})$.
+When the sum exceeds $e^t$, the largest summand is at least $e^t$
+divided by the number of letters. The loss is then at most a constant
+times $e^{-t}$ times the sum of products over pairs of distinct letters.
+The mixed estimate in \cite[Lemma 6.5]{D} bounds the integrals of those
+products by $O((1+a)^2)$ using the distinct first letters. This gives
+\eqref{firstmoment} before any interpolation in the translation variable.
+
+\subsection{The equality level and the walk}
+For $F=C,B$ define measures and their masses by
+\begin{equation}\label{losses}
+ D^F(t)=\sum_i p_i (L_i)_*F(t+\Delta_i;\cdot)-F(t;\cdot),
+ \qquad d^F(t)=D^F(t)(1).
+\end{equation}
+Both are positive measures. For $C$ this follows by subadditivity of
+the cap in \eqref{branch}, followed by change of variables. For $B$ use
+\begin{equation}\label{lowside}
+ G\ind_{\{G\le e^t\}}\le \sum_i g_i\ind_{\{g_i\le e^t\}} .
+\end{equation}
+If $G=e^t$, the two sides agree. We shall use $D^F_n=D^F(nh+\theta)$
+and $d^F_n=D^F_n(1)$, and put $d_n=d^C_n+d^B_n$.
+
+We have, also for signed tests,
+\begin{equation}\label{strictderivative}
+ C'_+(t;f)=T(t;f),\qquad
+ C(t+u;f)-C(t;f)=\int_0^u T(t+v;f)\dd v .
+\end{equation}
+Indeed the right derivative of the integrand at equality is zero.
+Bounds on compact height intervals allow dominated convergence and
+Fubini. The scalar $T$ is uniformly bounded since
+\[
+ (1-e^{-u})T(t+u)\le C(t+u)-C(t)\le(e^u-1)T(t)
+ \quad (u>0)
+\]
+and $C(t)=O(e^t)$ for $t\le0$. Thus $B(t)=t+O(1)$ at the positive end.
+
+Let $E$ be forward shift on two-sided sequences, $\first=E-1$,
+and $P=\sum_i p_i E^{m_i}$. For an integer $j$ write
+$I(j)=[\min(j,0),\max(j,0))\cap\Z$. Telescoping twice gives
+\begin{equation}\label{factor}
+ P-I=\first^2 Q(E),\qquad
+ Q(z)=\sum_i p_i\sum_{j\in I(m_i)}\sum_{r\in I(j)}z^r .
+\end{equation}
+In fact multiplying the inner double sum by $(z-1)^2$ gives
+$z^{m_i}-1-m_i(z-1)$. The mean vanishes.
+The coefficients $q_r$ of $Q$ are nonnegative, $q_{-1}>0$ from
+any negative step, and $Q(1)=\sum_i p_i m_i^2/2$.
+On the unit circle, $\sum p_i z^{m_i}=1$ forces every
+$z^{m_i}=1$ and hence $z=1$.
+
+\begin{lemma}[Inverting the finite average]\label{inversion}
+There is a sequence $(b_j)_{j\in\Z}$ decaying exponentially at both
+ends such that, for any polynomially bounded sequence $a$,
+\begin{equation}\label{inverse}
+ a_n=\sum_{j\in\Z} b_j (Q(E)a)_{n+j}.
+\end{equation}
+If $Q$ has no zero on $e^{-sh}\le|z|\le1$ for $s>0$, then
+$\sum |b_j|e^{-shj}<\infty$.
+\end{lemma}
+
+\begin{proof}
+Expand $1/Q(z)$ in a Laurent series on an open annulus containing the
+unit circle. In the second assertion take this annulus to contain
+the entire closed band. Cauchy estimates give the claimed summability.
+All rearrangements involve one finite factor and exponential decay.
+\end{proof}
+
+There is also a real proof of the first assertion. The semigroup of
+steps is $\Z$. Indeed, for $u>0>v$ the relation $(-v)u+u v=0$ with
+positive multiplicities makes the negatives of both steps reachable.
+Consequently a sufficiently high power of $S=(I+P)/2$ has positive
+coefficients on every shift in $Q$. Write
+\[
+ S^N=\eps Q(E)+R,\qquad
+ S^N-I=H_0(P-I),\qquad H_0=\tfrac12\sum_{j=0}^{N-1}S^j,
+\]
+with $\eps>0$ and $R$ nonnegative of mass $r=1-\eps Q(1)<1$.
+Then $a=Ra+(\eps I-H_0\first^2)Q(E)a$. The powers $R^k$ have
+mass $r^k$ and reach only $O(1+k)$ shifts of size $O(1+k)$.
+The resulting geometric series proves \eqref{inverse} without any
+information about roots away from the circle.
+
+\subsection{The profile selected at a jump}
+Fix $0\le\theta\le h$. For each of $F=C,B$ put
+$a_n^F=F_n(1)-nh$ and $y^F=Q(E)a^F$. By \eqref{factor},
+\[
+ \first^2 y_n^F=d^F_n\ge0 .
+\]
+Since $y^F$ is bounded on the positive half-line, all first
+differences of the sequence are nonpositive and tend to zero. Its finite limit
+$y^F_\infty$ satisfies the identity
+\begin{equation}\label{moment}
+ y_n^F-y^F_\infty=\sum_{j\ge n}(j-n+1)d_j^F .
+\end{equation}
+This follows by summing twice with nonnegative terms. In particular,
+\begin{equation}\label{summableloss}
+ \sup_{0\le\theta\le h}\sum_{n\ge0}(1+n)d_n<\infty .
+\end{equation}
+Indeed $a_n^F$ is uniformly bounded for $n\ge0$ and has at most linear
+growth at the other end, uniformly over this phase interval.
+
+By Lemma~\ref{inversion} and dominated convergence the scalar limits
+\[
+ U(\theta)=\lim_{n\to\infty}a_n^C,\qquad
+ V(\theta)=\lim_{n\to\infty}a_n^B
+\]
+exist and equal $y_\infty^F/Q(1)$ for the respective choices of $F$.
+We extend them by $U(\theta+h)=U(\theta)+h$ and the same rule for $V$.
+They are nondecreasing and right continuous. For right continuity,
+each limit is the infimum over $n$ of the nondecreasing, right-continuous
+functions $y_n^F/Q(1)$ of the phase. Use one term within any prescribed
+error at the point in question. Right continuity of $B$ uses the
+equality convention in \eqref{observations}.
+
+Writing $k=U-V$ gives $T_n(1)\to k(\theta)$. Passing to the limit
+in the scalar secant inequalities,
+\begin{equation}\label{secants}
+ (1-e^{-u})k(\theta+u)\le U(\theta+u)-U(\theta)
+                              \le(e^u-1)k(\theta).
+\end{equation}
+At $u=h$ this gives the asserted bounds on $k$, and hence a uniform
+Lipschitz bound for $U$ by subdivision. Now $c(\theta)=U(\theta)-\theta$.
+Letting $u\downarrow0$ proves $U'_+=k$ everywhere by right continuity.
+In particular $U$ is continuous. The scalar convergence for $C$ is
+uniform on a period by monotonicity and a finite mesh. Thus
+$C(t+h)-C(t)=h+o(1)$ at all heights, giving a uniform positive lower
+bound for $T(t)$ at large $t$.
+
+\section{Single-threshold recovery and the first correction}\label{sec:spatial}
+
+\subsection{Three bounds preserved by the recursions}
+Here we record the elementary iteration used below.
+For a nonnegative sequence $v_n$ indexed by $\Z$ consider the bounds
+\begin{align}
+ &\sum_{n\ge0}(1+n)v_n<\infty, \label{weight}\\
+ &v_n=O(e^{-snh})\quad(n\ge0). \label{exponential}
+\end{align}
+Assume polynomial growth on the negative half-line. Convolution as
+in \eqref{inverse}, with absolute coefficients, preserves
+\eqref{weight}, and also \eqref{exponential} under the band condition
+of Lemma~\ref{inversion}. Indeed
+$\sum_{n\ge0}(1+n)v_{n+j}$ grows at most polynomially in $|j|$
+in the first case. In the second case the exponential majorant extends
+to all integers by increasing the constant.
+
+If $a_n$ is nonnegative of at most polynomial growth at both ends
+and
+\begin{equation}\label{iteration}
+ a_n\le\sum_i p_i\|A_i\|a_{n+m_i}+v_n ,
+\end{equation}
+then $a$ inherits \eqref{weight} from $v$. The $j$-fold iteration
+has total weight $l(0)^j$ and displacements of size at most
+$j\max_i|m_i|$. The final term tends to zero and the sum of all
+shifted costs with weight $1+n$ converges by the preceding polynomial
+bound. The same proof for \eqref{exponential} sums the geometric
+series with ratio $l(s)$ when $l(s)<1$. Finally, for bounded $v$
+tending to zero at positive infinity, the output tends to zero by
+first cutting the geometric series at a fixed depth. These arguments
+apply with uniform constants to families, and to phase integrals
+after taking norms and using positivity.
+
+\subsection{The scalar increments}
+Write $x_n=T_n(1)$ and $a_n=\first x_n$. The difference of the two
+loss equations gives
+\[
+ Q(E)\first^2x_n=d^C_n-d^B_n .
+\]
+Lemma~\ref{inversion} and \eqref{summableloss} imply
+\begin{equation}\label{secondmoment}
+ \sup_\theta\sum_{n\ge0}(1+n)|\first^2 x_n|<\infty .
+\end{equation}
+Here and below suprema over phases range over $[0,h]$.
+Since $x_n$ converges for each phase,
+$|a_n|\le\sum_{j\ge n}|\first^2x_j|$. Thus
+\begin{equation}\label{firstorder}
+ \sup_\theta\sum_{n\ge0}|a_n|<\infty,\qquad
+ |a_n|\ll(1+n)^{-1},\qquad n a_n\to0
+       \quad\text{on each phase}.
+\end{equation}
+For any of the finitely many $m_i$, both
+\begin{equation}\label{short}
+ |x_{n+m_i}-x_n-m_i a_n|,\qquad |a_{n+m_i}-a_n|
+\end{equation}
+are bounded by a fixed finite sum of translates of $|\first^2x|$
+with constant coefficients. This includes negative steps, by
+telescoping backwards.
+
+\subsection{Cancellation against the word functional}
+Let $K$ be the ball used for testing, of diameter $D$. For
+functionals of mass zero we may also take the supremum over
+$\Lip f\le1$ alone, denoting the resulting norm by $\|\cdot\|_0$.
+Subtracting the value at a fixed point gives
+$\|\cdot\|_*\le\|\cdot\|_0\le\max(1,D)\|\cdot\|_*$.
+In the latter norm the pushforward under $L_i$ costs at most $\|A_i\|$.
+
+The word expectations in \eqref{word} have zero mass. Their successive
+differences are bounded in this norm by
+$D\lambda^j\sum_i p_i|\Delta_i|$ since we can subtract the value of
+the test at a point determined by the first $j$ letters. Splitting off
+the first letter gives
+\begin{equation}\label{Jfixed}
+ J=\sum_i p_i(L_i)_*J+\sum_i p_i\Delta_i(L_i)_*\rho .
+\end{equation}
+For a measure $M$ write $M^\circ=M-M(1)\rho$ and set
+$R_i=(L_i)_*\rho-\rho$. In particular $\|R_i\|_0\le D$ and
+$\sum_i p_i R_i=0$. Subtracting and centering \eqref{losses} yields
+\begin{equation}\label{Wrec}
+ W_n=\sum_i p_i(L_i)_*W_{n+m_i}
+       +\sum_i p_i(x_{n+m_i}-x_n)R_i
+       +(D^B_n-D^C_n)^\circ .
+\end{equation}
+The last term costs at most $D d_n$. This is where a positive
+measure inequality for each of the two truncations is essential.
+
+Set $Z_n^*=W_n-a_nJ/h$. Using \eqref{Jfixed} in \eqref{Wrec} gives
+\begin{align*}
+ Z_n^*={}&\sum_i p_i(L_i)_*Z^*_{n+m_i}+(D^B_n-D^C_n)^\circ\\
+ &+\sum_i p_i(x_{n+m_i}-x_n-m_i a_n)R_i
+       +\sum_i p_i\frac{a_{n+m_i}-a_n}{h}(L_i)_*J .
+\end{align*}
+The forcing terms satisfy \eqref{weight} by
+\eqref{summableloss}, \eqref{secondmoment} and \eqref{short}.
+The norms $\|Z_n^*\|_0$ are bounded on both half-lines. Hence
+\eqref{iteration} gives
+$\sup_\theta\sum_{n\ge0}(1+n)\|Z_n^*\|_0<\infty$.
+In combination with \eqref{firstorder} this proves
+\eqref{aggregate}. It gives $\|W_n\|_*=O(1/n)$ uniformly and
+$o(1/n)$ on each phase. Division by the positive mass bound proves
+Theorem~\ref{main}. Together with the scalar limit it also proves
+\eqref{point}.
+
+In particular the limit on the strict set follows here without
+an estimate in the translation variable for small phase intervals.
+A threshold chosen after seeing the system is covered by
+\eqref{single}, even if it approaches a corner from the left.
+
+\subsection{A proof of the uniform bound by a finite maximum argument}
+We give an alternative for \eqref{single} that needs no inverse
+series and makes the uniformity in the phase explicit.
+This argument arose in proving the bound for the original matrices
+in Lean.
+
+First suppose $v$ is any bounded real sequence and $|Q(E)v|\le C$.
+Let $M=\sup v$ and choose $n$ with $v_n\ge M-1$.
+Since $|(P-I)v|\le4C$ by \eqref{factor},
+\[
+ p_i(M-v_{r+m_i})\le\sum_j p_j(M-v_{r+m_j})
+                              \le M-v_r+4C.
+\]
+Choose paths from $0$ to each shift in the support of $Q$. The
+preceding inequality bounds $M-v_{n+j}$ by constants depending
+only on the chosen paths and $C$. Since $Q(1)>0$ and the coefficients
+are nonnegative, $(Q(E)v)_n\le C$ bounds $M$ in terms of the same
+data. Repeat with $-v$. The bound is independent of the initial
+supremum of $|v|$.
+
+Apply this argument to $v_n=w_n\first a_n^F$ with
+$w_n=\min(N,\max(0,n))$. Here $a^F$ is as in
+Section~\ref{sec:inputs}. We have $F(t)=\max(0,t)+O(1)$ on the
+whole line, so its first differences at span $h$ are bounded.
+As $y^F=Q(E)a^F$ decreases convexly,
+\[
+ n|\first y_n^F|\le y_0^F-y_n^F=O(1)\qquad(n\ge0).
+\]
+Consequently
+\[
+ \big|(Q(E)v)_n-w_n\first y_n^F\big|
+ \le\|\first a^F\|_\infty\sum_j q_j|j|.
+\]
+The bound for $v$ is independent of $N$. Taking $N\ge n$ proves
+$\first a_n^F=O(1/n)$ uniformly. Every fixed shift has the same
+estimate. In particular the mass of each loss is $O(1/n)$, by
+centering of the walk. In \eqref{Wrec} iterate for
+$\lfloor n/(2\max_i |m_i|)\rfloor$ steps. All costs are $O(1/n)$,
+with a geometric multiplier at each further step. This proves the
+uniform centered estimate directly. For a lower bound on $T(t)$,
+if $|C(t)-t|\le A$ for $t\ge0$, take $u=2A+1$ in the forward secant.
+Then $T(t)\ge1/(e^u-1)$ for \emph{every} $t\ge0$.
+
+\section{Covering the losses before inversion}\label{sec:rates}
+
+\subsection{One fixed-height estimate per period}
+The identity $C(t;\cdot)=\int_0^\infty e^{-u}B(t+u;\cdot)\dd u$
+follows pointwise by integrating from the first height that includes
+a given value of $G$. Apply it to the losses in \eqref{losses}.
+\begin{equation}\label{lap}
+ e^{-t}d^C(t)=\int_t^\infty e^{-v}d^B(v)\dd v .
+\end{equation}
+Positivity therefore gives
+\begin{equation}\label{periodbudget}
+ \sup_{0\le\theta\le h}d^C_n\le e^h d^C(nh),\qquad
+ \int_0^h d^B_n\dd\theta\le e^h d^C(nh).
+\end{equation}
+By \eqref{firstmoment}, integrating the nonnegative sum
+$\sum_{n\ge1}(1+n)^{-4}e^{nh} d^C(nh)$ gives a finite answer on
+each bounded translation window. On a single full-measure event
+we consequently have
+\begin{equation}\label{fixedheight}
+ d^C(nh)\ll_b(1+n)^4e^{-nh}
+\end{equation}
+for all $n\ge1$. No choice of phase or exponent has yet been made.
+
+\begin{lemma}[Cover at the original scale]\label{cover}
+For each $0<s<1$, outside a set of phases of Hausdorff dimension
+at most $s$ one has $d_n=O_{\theta,s}(e^{-snh})$.
+\end{lemma}
+
+\begin{proof}
+The phase variation of $d^B_n$ on $[0,h]$ is bounded uniformly in
+$n\ge1$. Indeed each $B(nh+\theta)$ is nondecreasing with oscillation
+bounded by $h+O(1)$, and only finitely many shifts occur. Divide
+$[0,h]$ into $\lceil e^{nh}\rceil$ equal intervals $I$.
+For a nonnegative function the supremum on a closed interval is
+at most its mean there plus its variation. Thus
+\begin{equation}\label{covercount}
+ \sum_I\sup_I d^B_n
+ \le \frac{\lceil e^{nh}\rceil}{h}\int_0^h d^B_n\dd\theta
+                          +\TV_{[0,h]}(d^B_n)
+ \ll_b(1+n)^4 .
+\end{equation}
+This controls the values at the endpoints as well. At most
+$O_b((1+n)^4e^{snh})$ intervals meet $\{d^B_n\ge e^{-snh}\}$.
+The sums of their diameters to any power greater than $s$ converge
+over $n$. Use \eqref{periodbudget}--\eqref{fixedheight} for $d^C_n$.
+\end{proof}
+
+\subsection{Propagation at a fixed phase}
+Suppose first that for some $0<s<\gamma$ we have
+$d_n=O(e^{-snh})$ at a particular phase. Then
+\eqref{moment} and Lemma~\ref{inversion} give
+\begin{equation}\label{scalarprop}
+ |C_n(1)-nh-U(\theta)|+|B_n(1)-nh-V(\theta)|
+                    =O(e^{-snh}).
+\end{equation}
+Indeed each of the nonnegative sums in \eqref{moment} is bounded by
+a geometric series with a linear weight. In particular $x_n-k(\theta)$
+has the same bound, as do $x_{n+m_i}-x_n$. Apply \eqref{iteration}
+to \eqref{Wrec} to obtain $D_n(\theta)=O(e^{-snh})$.
+For $0<\alpha<s<\gamma$ this is $o(e^{-\alpha nh})$.
+Taking the infimum over such $s$ in Lemma~\ref{cover} gives
+\eqref{exception}.
+
+For the phase integral work with the integrals of the absolute
+errors in the same argument, using \eqref{periodbudget} and
+\eqref{fixedheight}. This proves \eqref{integral}. All these norms
+are measurable. For measures use a countable dense subset of the
+compact test ball in the uniform topology. The functional $J$ is
+continuous there as a uniform limit on this ball by \eqref{word}.
+For the normalized law use
+$\|W_n\|_*\le2D_n(\theta)$ and the uniform positive lower bound.
+Taking countably many exponents tending down to zero or up to
+$\gamma$ gives the last assertions of Theorem~\ref{phases}.
+
+There is also an estimate on thin sets of phases. If a finite
+measure $\xi$ on $[0,h]$ satisfies $\xi(I)\le A|I|^s$ for every
+interval with some $0<s\le1$, then \eqref{covercount} gives
+$\int d_n\dd\xi\ll_{A,b}(1+n)^4e^{-snh}$. The identical propagation
+yields
+\begin{equation}\label{trace}
+ \int D_n\dd\xi=O_{\beta,A,b}(e^{-\beta nh})
+ \qquad(0<\beta<\min(s,\gamma)).
+\end{equation}
+
+\subsection{A uniform cap estimate}
+For total cap mass alone we may use the supremum over all phases
+instead of a phase integral, by the first inequality of
+\eqref{periodbudget}. Write $Y_n=C_n-C_n(1)\rho-J$. Equations
+\eqref{losses} and \eqref{Jfixed} give
+\[
+ Y_n=\sum_i p_i(L_i)_*Y_{n+m_i}-(D^C_n)^\circ
+      +\sum_i p_i(C_{n+m_i}(1)-C_n(1)-\Delta_i)R_i .
+\]
+Its norm grows at most linearly. The scalar cap estimate supplies the
+exponential bound for the forcing term, uniformly in $\theta$.
+Equation~\eqref{iteration} proves \eqref{capexp} and completes the
+proof of Theorem~\ref{phases}.
+The scalar claims used only \eqref{inverse} and the scalar part of
+the argument, which explains the omission of $l(s)<1$ for them.
+
+\subsection{A bound from the right at every phase}
+One can instead start with \emph{any} uniform estimate
+\eqref{capexp} of exponent $\delta_0>0$. The following bound keeps
+that exponent even if the roots used in \eqref{range} have not
+been estimated.
+\begin{proposition}\label{oneside}
+Uniformly on $[0,h]$ for large $n$ and $0<r\le1$,
+\begin{equation}\label{right}
+ D_n(\theta)\ll e^{-\delta_0 nh}/r+
+                       V(\theta+r)-V(\theta).
+\end{equation}
+In particular the right-hand side does not charge a jump at $\theta$.
+\end{proposition}
+
+\begin{proof}
+Let $0\le f\le1$ be $1$-Lipschitz. By the forward secant inequality,
+\[
+ T_n(f)\ge
+ \frac{U(\theta+r)-U(\theta)}{e^r-1}\rho(f)
+       -O(e^{-\delta_0 nh}/r).
+\]
+As measures on the phase line, $dU=k\dd\theta$ and
+$d(e^{-\theta}k)=-e^{-\theta}dV$. Thus the quotient is the
+average of $e^{-v}k(\theta+v)$ with weight $e^v/(e^r-1)$ on
+$[0,r]$. Its difference below $k(\theta)$ is at most
+$V(\theta+r)-V(\theta)$. This proves the lower estimate including
+for $f=1$.
+
+Let $z_n=x_n-k(\theta)$. By \eqref{moment} for $B$,
+\[
+ (Q(E)z)_n
+ \le \big[Q(E)(C_n(1)-nh-U(\theta))\big]_n
+ = O(e^{-\delta_0 nh}),
+\]
+where the shift acts on the full sequence inside the parentheses.
+At $n+1$ isolate the term $q_{-1}z_n$. All remaining terms have
+nonnegative coefficients and the lower estimate just proved at
+finitely many neighbouring indices. This gives the upper estimate
+for total mass. Subtract the lower estimate for $1-f$ to get the
+upper estimate for $f$. For a signed test split into positive and
+negative parts.
+\end{proof}
+
+For example, if $V(\theta+r)-V(\theta)=O_\theta(r^\beta)$ with
+$\beta>0$, the exponent at this phase is at least
+$\delta_0\beta/(1+\beta)$ in the big-$O$ sense. A right gap gives
+the full exponent. If $V$ is continuous the convergence in
+\eqref{point} is uniform, by first fixing $r$ and then decreasing it.
+Even without continuity, integration of \eqref{right} with
+$r=e^{-\delta_0 nh/2}$ gives an $L^1$ bound of order
+$e^{-\delta_0 nh/2}$. The same bound holds pointwise almost everywhere
+by differentiation of the measure $dV$.
+
+For $0<\alpha<\delta_0/2$ set $s=\alpha/(\delta_0-\alpha)$.
+Failure of the big-$O$ bound at exponent $\alpha$ implies infinite
+upper $s$-density of $dV$, by taking $r=e^{-(\delta_0-\alpha)nh}$
+in \eqref{right}. These phases have zero $s$-dimensional Hausdorff
+measure. Indeed take arbitrarily small balls with mass at least
+$M$ times their radius to the power $s$, extract disjoint balls
+whose fivefold enlargements cover, and let $M\to\infty$.
+When $\delta_0\le1$, Lemma~\ref{cover} gives a smaller dimension
+bound for exponents also in the range \eqref{range}.
+
+\subsection{Counting without variation estimates}
+The following finite inequality is useful if only sampled values
+are available. It gives another proof of the packing estimate in
+Lemma~\ref{cover}, using only the increase of $B$ on the parent
+interval. The proof also applies when one starts directly with
+the scalar secant inequalities, $C=B+T$, monotonicity of $B$ and
+the two positive losses.
+
+\begin{proposition}\label{packing}
+For real $a\le b$, $r>0$, and a finite $r$-separated
+set $S\subset[a,b]$,
+\begin{equation}\label{packingbound}
+ \sum_{t\in S}d^B(t)
+ \le B(b+r)-B(a)+\frac{e^{b-a}}{1-e^{-r}}\,d^C(a).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $v(t)=e^{-t}d^C(t)$. The two secants give
+\[
+ (e^r-1) B(t)\le e^r C(t)-C(t+r)\le(e^r-1)B(t+r).
+\]
+Apply the lower bound to all children and the upper bound to the
+parent. Multiplication by $e^{-t-r}$ gives
+\begin{equation}\label{charge}
+ e^{-t}(1-e^{-r})\big(d^B(t)-B(t+r)+B(t)\big)
+                         \le v(t)-v(t+r).
+\end{equation}
+The function $v$ is nonincreasing by \eqref{lap}. This also follows
+just from \eqref{charge}. Subdivide any $[x,y]$ into intervals of
+length $s=(y-x)/N$, drop the nonnegative $d^B$ term and sum to get
+$v(y)-v(x)\le e^{-x}s(B(y)-B(x))$. Now let $N\to\infty$.
+
+Put $z=e^{-b}(1-e^{-r})$. On $t\le b$ we can decrease the coefficient
+on the left of \eqref{charge} to $z$. When the bracket is negative,
+monotonicity of $v$ gives the resulting inequality. Thus
+\[
+ z d^B(t)\le (zB-v)(t+r)-(zB-v)(t).
+\]
+The right side is an increment of one nondecreasing function.
+Sum over $S$ and discard the nonnegative $v(b+r)$.
+\end{proof}
+
+Taking $a=nh$, $b=(n+1)h$ and $r=e^{-nh}$ bounds the sum by
+$O_b((1+n)^4)$. A maximal $r$-separated subset of a large-loss
+set now gives the required cover directly. This proof allows
+arbitrary placements of the samples, even at discontinuities.
+
+\section{Which roots slow down a single reading?}\label{sec:poles}
+
+The polynomial $Q$ enters \eqref{range} because we invert a finite
+average. We now separate two issues. First, if the steps are known,
+one can retain the average and remove this restriction altogether.
+Second, for the original single threshold, cancellation is an exact
+condition on interactions between branches. The first coordinate of
+the normalized barycentre suffices to detect its failure.
+
+Write
+\[
+ \Gamma=\sup\{0<s\le1:l(s)<1\},\qquad
+ \bar T(t;\cdot)=\frac1{Q(1)}\sum_j q_j T(t+jh;\cdot).
+\]
+This average uses nonnegative weights of sum one. Define $\bar C$
+the same way. In dimension one $\Gamma=1$ even when $Q$ has roots
+near the unit circle.
+
+\begin{proposition}[A positive filter]\label{filter}
+For $\bar T$ the conclusions \eqref{point}--\eqref{exception}
+and their normalized versions hold with $\Gamma$ in place of
+$\gamma$, and with the same $k$. For $\bar C$, the corresponding
+uniform cap expansion at any exponent below $\Gamma$ uses the
+additional scalar constant $hQ'(1)/Q(1)$ multiplying $\rho$.
+\end{proposition}
+
+\begin{proof}
+After applying $Q(E)$ the scalar estimates follow directly from
+\eqref{moment}. The centered recursions commute with the filter,
+which uses only fixed shifts. Thus \eqref{iteration} applies as soon
+as $l(s)<1$. The scalar coefficient of the cap changes by
+$h\sum_j j q_j/Q(1)$, and the spatial constant stays the same.
+\end{proof}
+
+For $0<\Re s<1$ put
+\begin{equation}\label{interaction}
+ \mathcal I(s)=\int
+   \left(G(y)^{1+s}-\sum_i g_i(y)^{1+s}\right)\dd y .
+\end{equation}
+Here $0^{1+s}=0$ and positive numbers use the real logarithm.
+Take the difference before integrating. Its absolute integrability
+will follow below. Put $\bar y=\int y\dd\rho(y)$ and let
+\[
+ m(t)=\frac{\int_{\{G>e^t\}} y_1\dd y}{|\{G>e^t\}|}-\bar y_1.
+\]
+
+\begin{theorem}[An interaction test]\label{detect}
+On a single full-measure event in the translations, for every
+$0<\alpha<\Gamma$ the following are equivalent.
+\begin{enumerate}
+\item\label{zero} For each zero $\zeta$ of $Q$ with
+$e^{-\alpha h}\le|\zeta|<1$, the function $\mathcal I$ vanishes
+to at least the multiplicity of $\zeta$ at \emph{every} $s$ with
+$e^{-sh}=\zeta$.
+\item\label{better} The uniform cap estimate \eqref{capexp}
+holds at some exponent strictly larger than $\alpha$.
+\item\label{few} The bound \eqref{exception} holds at $\alpha$.
+\item\label{mean} For almost every phase,
+$m(nh+\theta)=o(e^{-\alpha nh})$.
+\end{enumerate}
+When these conditions fail, there is a set of phases of positive
+Lebesgue measure on which the scalar strict mass error and the
+normalized first-coordinate error both fail to be $o(e^{-\alpha nh})$.
+\end{theorem}
+
+In particular, in this range there is a dichotomy for the dimension
+of the bad phases of a single reading. It is at most $\alpha$ or
+it is one with positive length. The condition in \ref{zero} is an
+identity test. We make no assumption that the individual complex
+moments in \eqref{interaction} are nonzero.
+
+\subsection{The interaction integral and the scalar equation}
+For $F=C,B$ define
+\[
+ \mathcal A_F(z,\theta)=\sum_{n\in\Z} z^{-n}d^F(nh+\theta),
+ \qquad \mathcal A_T=\mathcal A_C-\mathcal A_B .
+\]
+On $e^{-h}<|z|<1$ the series for $C$ is analytic with values in
+$C[0,h]$, and the series for $B$ is analytic with values in
+$L^1[0,h]$, by \eqref{periodbudget}--\eqref{fixedheight}.
+Both series have geometric control at the negative end since the
+losses are bounded there. For $z=e^{-sh}$,
+\begin{align}
+ \int_0^h e^{s\theta}\mathcal A_C(z,\theta)\dd\theta
+     &=\int_\R e^{st}d^C(t)\dd t=\frac{\mathcal I(s)}{s(1+s)},
+                       \label{MellinC}\\
+ \int_0^h e^{s\theta}\mathcal A_T(z,\theta)\dd\theta
+     &=-\frac{\mathcal I(s)}{1+s}.\label{MellinT}
+\end{align}
+Indeed the pointwise low loss is
+$\sum_i g_i\ind_{\{g_i\le e^t<G\}}$ by \eqref{branch}.
+Its integral against $e^{st}$ in $t$ gives
+$\sum_i g_i(G^s-g_i^s)/s$. For real $s$ use Tonelli, with finiteness
+from the phase bounds. For complex $s$ absolute convergence follows
+by majorization using the real part in this integral representation.
+This proves the assertion about \eqref{interaction}. Formula
+\eqref{lap} supplies the multiplier $1/(1+s)$ for the cap, giving
+both identities and analyticity.
+
+Fix a root $\zeta$ in the annulus, of multiplicity $j$. Vanishing
+in \ref{zero} for this root is equivalent to
+\begin{equation}\label{jets}
+ \partial_z^r\mathcal A_C(\zeta,\theta)=0
+       \quad(0\le r<j,\ 0\le\theta\le h).
+\end{equation}
+It is also equivalent to the corresponding vanishing for
+$\mathcal A_T$ in $L^1$. Indeed the solutions of $e^{-sh}=\zeta$
+are $s_0+2\pi i k/h$ for $k\in\Z$. At order zero the corresponding
+integrals give all Fourier coefficients after multiplication by
+$e^{s_0\theta}$. Use uniqueness of Fourier coefficients in $L^1$,
+and continuity in the case of $C$. On differentiating $r$ times,
+all lower derivatives of $\mathcal A_F$ have already vanished by
+induction. The top derivative carries the nonzero factor
+$(-h\zeta)^r$. This proves both equivalences.
+
+For total cap mass put $u_n=C_n(1)-nh-U(\theta)$ and write
+$P(z)=\sum_i p_i z^{m_i}$. In an annulus just inside the unit
+circle, \eqref{capexp} and the loss equation give
+\begin{equation}\label{transform}
+ \sum_{n\in\Z}z^{-n}u_n=\frac{\mathcal A_C(z,\theta)}{P(z)-1}.
+\end{equation}
+The negative half is harmless by linear growth. If \ref{better}
+holds then the left side is analytic on a band containing all the
+roots under consideration, proving \eqref{jets}. Conversely,
+assuming \ref{zero}, choose $\beta>\alpha$ so close to $\alpha$
+that $\beta<\Gamma$ and no further root is encountered down to
+$|z|=e^{-\beta h}$. The right side extends analytically across the
+selected roots as a continuous-function-valued transform. Laurent
+coefficient extraction on this smaller circle gives
+$|u_n|\ll e^{-\beta nh}$ uniformly in the phase. Apply
+\eqref{iteration} as for $Y_n$ in Section~\ref{sec:rates}.
+This proves \ref{better}.
+
+\subsection{Passing a cancellation through the strict inequality}
+
+An $L^1$ identity alone does not give the exceptional-set dimension.
+We use a one-sided maximal estimate to recover the values at individual
+phases.
+
+\begin{lemma}\label{maximal}
+For each $0<s<1$, outside a set of Hausdorff dimension at most $s$
+one has
+\[
+ \sup_{0<r\le h}\frac1r\int_\theta^{\theta+r}d^B(nh+v)\dd v
+                           =O_{\theta,s}(e^{-snh}).
+\]
+\end{lemma}
+
+\begin{proof}
+Use cells of length $u=h/\lceil e^{nh}\rceil$ on $[0,2h]$.
+The total integral is $O((1+n)^4e^{-nh})$, and the sum of suprema
+on the cells is $O((1+n)^4)$, by applying \eqref{covercount} twice.
+If a witnessing interval has length below $u$, one of at most three
+adjacent cells has supremum at least $e^{-snh}$. This accounts for
+$O((1+n)^4e^{snh})$ initial cells. For intervals of length at least
+$u$, choose one witness from each remaining initial cell.
+Select disjoint intervals in order of decreasing length, retaining
+one if it meets none already selected. The fivefold enlargements
+cover every initial cell represented, since each cell has length at
+most its witness length. The disjoint intervals have total length
+at most $e^{snh}$ times the total integral. The same bound on
+the number of initial cells follows. Now sum costs as in
+Lemma~\ref{cover}.
+\end{proof}
+
+Take $\alpha<s<\Gamma$ sufficiently close to $\alpha$ so that no
+new root occurs. Outside the exceptional sets of Lemmas~\ref{cover}
+and~\ref{maximal}, the series for $\mathcal A_T(z,\theta)$ at this
+phase converges absolutely on $e^{-sh}<|z|<1$. Moreover
+\begin{equation}\label{rightA}
+ \partial_{\theta,+}\partial_z^r\mathcal A_C(z,\theta)
+                      =\partial_z^r\mathcal A_T(z,\theta)
+\end{equation}
+at every interior phase and at zero for each nonnegative integer $r$.
+Indeed $\partial_+d^C=d^C-d^B$ by \eqref{strictderivative}. Its
+forward difference quotients are bounded in absolute value by the
+forward averages of $d^C+d^B$. For positive indices the preceding lemma
+and \eqref{periodbudget} bound these by a constant times $e^{-snh}$.
+For negative indices a constant suffices. All polynomial factors
+from $z$ derivatives are absorbed on compact subannuli. This justifies
+taking the right derivative through the series, including at atoms.
+
+If \ref{zero} holds, \eqref{jets} and \eqref{rightA} make all the
+selected singularities removable in
+\[
+ \sum_{n\in\Z} z^{-n}(x_n-k(\theta))
+              =\frac{\mathcal A_T(z,\theta)}{P(z)-1}.
+\]
+The initial identity near the unit circle follows by the propagation
+argument of Section~\ref{sec:rates} with a small positive exponent.
+Choose $\alpha<\beta<s$ and recover $x_n-k(\theta)=O_\theta(e^{-\beta nh})$
+by a contour of radius $e^{-\beta h}$. Now apply \eqref{Wrec} and
+\eqref{iteration}. Letting $s$ decrease to $\alpha$ gives \ref{few}.
+The implication from \ref{few} to \ref{mean} follows from
+Theorem~\ref{main}, since a coordinate is bounded Lipschitz on the ball.
+
+\subsection{The first coordinate cannot hide a pole}
+
+Suppose \ref{zero} fails at $\zeta$. By \eqref{MellinT} and Fourier
+uniqueness, on a positive-measure set of phases the quotient for
+$x_n-k$ has a genuine pole at $\zeta$. Here we take phases where
+the loss series converge absolutely at all radii in the open annulus,
+including with any fixed polynomial factor in the index. This is a
+full-measure condition by \eqref{periodbudget} and countably many
+radii. The series then represent the $L^1$ derivatives used above.
+
+Write $w_n=\int y\dd W_n(y)$ and, near the unit circle, set
+$X(z)=\sum z^{-n}(x_n-k)$ and $w(z)=\sum z^{-n}w_n$.
+By \eqref{Wrec},
+\begin{equation}\label{firstcoord}
+ (I-A(z))w(z)=r(z,b)X(z)+g(z),\qquad
+ A(z)=\sum_i p_i z^{m_i} A_i ,
+\end{equation}
+where
+\[
+ r(z,b)=\sum_i p_i z^{m_i}(A_i\bar y+b_i-\bar y)
+\]
+and $g$ is analytic at $\zeta$. Indeed $g$ is the transform of the
+first moment of the centered loss difference, bounded termwise by a
+constant times $d_n$. Since $|\zeta|=e^{-\sigma h}$ with
+$\sigma\le\alpha<\Gamma$, $\|A(\zeta)\|\le l(\sigma)<1$.
+The inverse exists throughout the band up to the unit circle.
+
+For almost every translation vector the first component of
+$(I-A(\zeta))^{-1}r(\zeta,b)$ is nonzero. This is a linear function
+of $b$ since
+$\bar y=(I-A(1))^{-1}\sum_i p_i b_i$. Choose two letters with
+different steps and vary their translations by $v/p_i$ and
+$-v/p_j$. The barycentre stays fixed and $r$ changes by
+$(\zeta^{m_i}-\zeta^{m_j})v$. This coefficient is nonzero since
+$|\zeta|<1$, and the first row of the inverse cannot vanish on all
+real vectors. Remove the resulting null sets for the finitely many
+roots, independently of $\alpha$. Equation~\eqref{firstcoord}
+therefore transfers the pole to the first component of $w(z)$.
+
+Finally, a two-sided series with bounded negative coefficients and
+positive-index coefficients $o(r^n)$ is analytic on $r<|z|<1$
+and cannot have a pole on $|z|=r$. For the latter assertion approach
+radially from outside and multiply by $1-r/|z|$. Splitting off a
+finite initial string and bounding the remaining scaled coefficients
+by an arbitrary $\eps$ shows that the product tends to zero.
+Apply this observation at $r=e^{-\alpha h}$ to both transforms.
+Since $w_{n,1}=x_n m(nh+\theta)$ and the $x_n$ are bounded,
+\ref{mean} fails on the same positive-measure set. This completes
+the proof of Theorem~\ref{detect}.
+
+\section{The endpoint and pair interactions}\label{sec:end}
+
+At exponent one, the loss integrated over cap heights has a simple
+geometric interpretation. We first give a bound that does not assume
+any finite mixed moment for the full density. Write
+\[
+ E_n^C=\sup_{0\le\theta<h}\Nrm{C_n-(nh+U(\theta))\rho-J}.
+\]
+Use bars for the corresponding filtered errors with their respective
+limiting terms as in Proposition~\ref{filter}.
+
+\begin{theorem}[An endpoint estimate]\label{endpoint}
+If $l(1)<1$, for every $q>1$ almost surely
+\begin{equation}\label{weighted}
+ \sum_{n\ge2}\frac{e^{nh}}{n^2(\log n)^q}
+       \left(\bar E^C_n+\int_0^h\bar D_n(\theta)\dd\theta\right)<\infty .
+\end{equation}
+This holds without bars as well if $Q$ has no zero on
+$e^{-h}\le|z|\le1$. In particular, for the nearest-neighbour walk on
+the line, at almost every phase the strict error, before or after
+normalization, is
+\[
+ o\left(\frac{(\log R)^2(\log\log R)^q}{R}\right),
+ \qquad R=\exp(nh+\theta).
+\]
+\end{theorem}
+
+\begin{proof}
+For nonnegative numbers $a_i$, $A=\sum_i a_i$, the area under
+the pointwise cap loss is
+\begin{equation}\label{area}
+ \int_0^\infty\left(\sum_i\min(a_i,R)-\min(A,R)\right)\dd R
+   =\tfrac12\left(A^2-\sum_i a_i^2\right)=\sum_{i<j}a_i a_j .
+\end{equation}
+Indeed the integrand vanishes beyond $A$ and the formula follows
+by integrating the linear pieces.
+
+To bound $\int_{-\infty}^T e^t d^C(t)\dd t$ for $T\ge0$, replace
+all child densities by layers at the \emph{same} starting height
+$L=\lceil2T\rceil+1$. As in \eqref{firstmoment}, the error at height
+$t\le T$ is $O(e^{t-L})$. Its weighted integral is $O(1)$.
+For the layered terms apply \eqref{area} with $R=e^t$ and integrate
+over space and the translation window. The mixed estimate used for
+\eqref{firstmoment} now gives
+\[
+ \int\int_{-\infty}^T e^t d^C(t)\dd t\dd b\ll(1+T)^2 .
+\]
+Since $e^{-t}d^C(t)$ decreases, each interval $[(n-1)h,nh]$
+pays at least $(1-e^{-2h})e^{nh}d^C(nh)/2$. Hence
+\begin{equation}\label{block}
+ \int\sum_{1\le n\le N}e^{nh}d^C(nh)\dd b\ll(1+N)^2 .
+\end{equation}
+Summing the one-height estimate \eqref{firstmoment} directly
+would cost one more power of $N$. Divide into dyadic blocks
+$2^j\le n<2^{j+1}$ and apply \eqref{block} on each block to get
+almost sure finiteness of the series in \eqref{weighted} for the
+losses, using \eqref{periodbudget}. A countable sequence decreasing
+to $1$ covers all $q>1$.
+
+We spell out the transfer at this endpoint. Extend the weight to
+all indices by
+$w_n=e^{nh}(2+|n|)^{-2}(\log(2+|n|))^{-q}$.
+Then $w_n/w_{n+j}\ll_q e^{-hj}(1+|j|)^{2+q}$.
+The forward kernel $j+1$ for $j\ge0$ in \eqref{moment} is summable
+with this majorant. So are the absolute Laurent coefficients, when
+used, since the zero-free band extends slightly past its closed
+inner boundary. For the geometric series in \eqref{iteration},
+the $k$th term has weighted mass bounded by a constant times
+$(1+k)^{2+q}l(1)^k$. Negative input indices cost a finite amount
+by polynomial growth. The same argument therefore transfers the
+sum to the cap in the uniform norm and to strict readings in the
+phase integral. The last conclusion follows by Tonelli.
+\end{proof}
+
+\begin{proposition}[An exact integrability criterion]\label{criterion}
+Assume $l(1)<1$ and no zero of $Q$ on $e^{-h}\le|z|\le1$.
+For each good translation we have four equivalent conditions.
+\begin{enumerate}
+\item $\sum_{i<j}\int g_i g_j\dd y<\infty$.
+\item $\sum_{n\ge1} e^{nh} E_n^C<\infty$.
+\item $\int_0^\infty e^t\Nrm{T(t;\cdot)-k(t)\rho}\dd t<\infty$.
+\item $\int_0^\infty e^t |T(t)-k(t)|\dd t<\infty$.
+\end{enumerate}
+For the filtered analogues of the last three conditions only
+$l(1)<1$ is required.
+\end{proposition}
+
+\begin{proof}
+By \eqref{area} and Tonelli the first quantity is
+$\int_\R e^t d^C(t)\dd t$. The negative end is finite. Repeat the
+positive convolution bounds from Theorem~\ref{endpoint} with weight
+$e^{nh}$ to obtain the second and third conditions. The third implies
+the fourth by testing with one. The fourth implies integrability of
+$e^t |C(t)-U(t)|$ on the positive half-line since the cap error
+tends to zero and equals
+\[
+        -\int_t^\infty (T(v)-k(v))\dd v .
+\]
+Use Fubini. Scalar weighted integrability of the cap error, which
+also follows from the second condition, implies that of its finite
+difference $(P-I)(C-U)=d^C$. For filtered readings the same reasoning
+applies to the corrected limiting cap and gives weighted integrability
+of $Q(E)d^C$. Its coefficients are nonnegative with at least one
+positive coefficient. Shifting by that index gives integrability
+of $d^C$ with the same exponential weight.
+\end{proof}
+
+\section{Collisions of typical addresses in every dimension}\label{sec:incidence}
+
+We next identify the leading term in the accumulated loss in
+\eqref{block} for a class of systems with a common matrix. The
+coefficient comes from two \emph{ordinary} Bernoulli addresses
+constrained to give the same point. We first study this constraint.
+It also gives points with two jointly typical addresses.
+
+Use a common matrix $A_i=A$ with spectral radius $r$, and put
+$D=|\det A|$, using $D$ locally for the volume ratio. Assume
+\begin{equation}\label{many}
+ 0<D<1/5,\qquad \|A\|<1/2,\qquad r<1/4 .
+\end{equation}
+In dimensions $d\ge2$ the determinant bound follows from $r<1/4$.
+Here and in the first part of Section~\ref{sec:quadratic} we need
+only that $\Delta_i=\log(D/p_i)$ have mean zero and nonzero variance.
+The increments need not lie in a lattice. The singularity of $\rho$
+can also be seen directly. Almost every address has arbitrarily
+negative $Z_n$. At first passage below $-a$, the covering cylinders
+have total volume at most $C_b\sum_v p_v e^{-a}\le C_b e^{-a}$.
+
+Write $\mathbb P_p$ for the Bernoulli law. Call an address $x$ a
+member of $\mathcal H$ if
+\begin{equation}\label{highpaths}
+   \sup_{n\ge1} \frac{p_{x|n}}{n^3 D^n}=\infty .
+\end{equation}
+This is a full-measure property by the law of the iterated logarithm,
+and is unaffected by the addition of a finite prefix.
+
+\begin{theorem}[Two addresses]\label{addresses}
+Under \eqref{many}, for almost every $b$ the set of points having an
+address in $\mathcal H$ is Lebesgue null, and $\rho$-almost every
+point has exactly one address in $\mathcal H$.
+
+Fix any Borel $\mathcal G$ of full $\mathbb P_p\times\mathbb P_p$
+measure. For almost every $b$, the points of the form
+\[
+ \pi_b x=\pi_b y,\qquad (x,y)\in\mathcal G,\quad
+ x_1\ne y_1,\quad x,y\in\mathcal H
+\]
+have Hausdorff dimension $d$.
+\end{theorem}
+
+For example one can require that every pair of words of the same
+length occur at matching positions with the product frequency.
+One can also require any prescribed countable list of almost sure
+properties for the pair. The full-measure condition is chosen
+\emph{before} removing a null set of parameters. The theorem does
+not restrict the number of further addresses outside $\mathcal H$.
+
+For related coding questions, Baker \cite{Baker} gives continuum
+multiplicity under additional assumptions and existence of a
+universal coding at Lebesgue almost every point of a positive-volume
+self-similar set. For common ratios close to one, Baker and Kong \cite{BK} construct
+codings with uniform block frequencies of a fixed order for all
+interior points. Here the target set is Lebesgue
+null and the two codes obey a joint condition at a critical
+nonuniform law.
+
+\subsection{Two linear constraints on the translations}
+
+Denote by $U(x)$ the linear map of $b$ into $\R^d$ given by
+$U(x)b=\pi_b x=\sum_{m\ge0} A^m b_{x_{m+1}}$.
+For two maps $F,H$ let $\mathfrak j(F,H)$ be the $2d$-dimensional Jacobian of
+$b\mapsto(Fb,Hb)$, the square root of the Gram determinant of its rows.
+We always take
+\[
+ F=U(iX)-U(jY),\qquad i\ne j,
+\]
+with $X,Y$ denoting tails. The Jacobian of $F$ alone is bounded
+away from zero. In the $i$th block its matrix differs from the
+identity by at most $\sum_{m\ge1}\|A\|^m<1$.
+
+Set $H_p=\log(1/D)=-\sum_i p_i\log p_i$.
+Since $D<1/5$, choose $\epsilon>0$ so small that
+\begin{equation}\label{margin}
+ \tau:=5\exp(-2(H_p-\epsilon))<D .
+\end{equation}
+For $K\ge0$ use the following condition on a free tail $x$,
+\begin{equation}\label{goodpath}
+ x\in\mathcal U_K\quad\Longleftrightarrow\quad
+ p_{x|m}\le e^{K-(H_p-\epsilon)m}\quad(m\ge1).
+\end{equation}
+Under any law bounded on length $m$ cylinders by $C_0(1+m)^c$
+times the Bernoulli probabilities, the complement costs at most
+$C e^{-c'K}$. Indeed apply the exponential moment bound to
+$-Z_m$ with a small positive parameter. Its log moment per step
+is quadratic at zero. The extra polynomial is summable against the
+resulting exponential decay in $m$.
+
+\begin{lemma}[A restricted moment]\label{angles}
+Use independent free tails with the preceding polynomial cylinder
+bound. Write $\E_K$ for integration restricted to each free tail
+belonging to $\mathcal U_K$, without renormalization. For some
+$\delta>0$ one has
+\begin{equation}\label{anglebound}
+ \E_K\,\mathfrak j(F,H)^{-1-\delta}\le C e^{C K}
+\end{equation}
+in each of the following experiments.
+\begin{enumerate}
+\item $H$ is an independent copy of $F$ with the same first letters.
+\item The first address $iX$ begins with a fixed word $w$, $|w|\ge1$.
+Compare it to another address $wX'$ with the same prefix, conditioning
+on two prescribed distinct letters immediately after $w$. With $iX=wX''$
+put $H=U(X'')-U(X')$.
+\item Fix the initial $n\ge1$ letters of both addresses, say
+$iX=uX_1,\ jY=vY_1$. Take two more tails $X_2,Y_2$ and set
+\[
+ H=U(X_1)-U(Y_1)-U(X_2)+U(Y_2).
+\]
+\end{enumerate}
+Here only the parts of the tails after all prescribed letters are
+free. The constants are uniform in the specified words and their
+lengths for fixed $C_0,c$.
+\end{lemma}
+
+\begin{proof}
+In complex Schur coordinates for $A$,
+all blocks of $F,H$ are upper triangular. At a diagonal entry
+$\lambda$ of the Schur form let $f,g$ be the two vectors of diagonal
+coefficients across the alphabet. They are the same expressions
+as $F,H$ with each $U(x)$ replaced by
+$\sum_{m\ge0}\lambda^m e_{x_{m+1}}$, in the coordinate basis $e_i$.
+Denote by $V_\lambda$ the Hermitian area spanned by these two vectors.
+Then
+\begin{equation}\label{schur}
+ \mathfrak j(F,H)\ge\prod_{\lambda} V_\lambda ,
+\end{equation}
+counting multiplicities. Indeed the unitary changes in source and
+target preserve the Gram determinant. Orthogonalize the row pairs
+from the last diagonal position to the first. Projection away from
+previous pairs leaves the current diagonal coordinates unchanged, so
+the area of each residual pair is at least the area there.
+
+Here is the decoding argument for one diagonal entry. Let $s=|\lambda|$
+and $u=s/(1-s)<1/3$. Write $V(x)=\sum_{k\ge0}\lambda^k e_{x_{k+1}}$.
+Read coordinate $i$ by the functional $L$. Every coordinate of a
+difference of two $V$'s is within $u$ of its constant term. In
+particular $L(f)$ is in the disk $B(1,u)$, using closed disks here.
+The vector
+\[
+        B=L(f)g-L(g)f
+\]
+has sup norm at most $V_\lambda$, by the two-column minors.
+
+In experiment (ii) the leading unordered pair after $w$ must be
+$\{i,j\}$ if $V_\lambda$ is small. Otherwise choose one coordinate
+belonging only to each of the two leading pairs. The minor has modulus
+at least $(1-u)^2-u^2$. Interchange the two addresses with prefix $w$
+if needed, so the prescribed letters after $w$ are $i,j$ in that order.
+This amounts to subtracting $\lambda^{|w|}g$ from $f$ and changing
+the sign of $g$, which preserves the area.
+
+Specify the positions occupied by the letter $i$ in the free streams.
+This fixes $L(f),L(g)$ and their linear combinations. In each experiment,
+after fixing all but two free streams $x,y$, the part of $B$ involving
+these streams is
+\[
+        \lambda^a\big(c V(x)+c' V(y)\big),
+        \qquad c,c'\in B(1,u),\quad a\in\{0,1\}.
+\]
+For clarity the table lists the streams and coefficients. In (i) use
+$g=V(iX')-V(jY')$, and in (ii) write $X''=ix$.
+\[
+\begin{array}{c|cc|c|cc}
+      &x& y &a &c&c'\\ \hline
+ {\rm (i)}   & X' &Y&1& L(f)&L(g)\\
+ {\rm (ii)}  & x  &Y&1& L(f-\lambda^{|w|}g)&L(g)\\
+ {\rm (iii)} & X_1&Y_2&0& L(f-\lambda^n g)&L(f)
+\end{array}
+\]
+Indeed each displayed coefficient reads the $i$ coordinate of a
+difference with first letters $i,j$. Grouping the delayed occurrence
+of a stream with its first occurrence is useful even when the delay
+is only one.
+
+At every position of $x,y$ record one of five symbols. Three specify
+the patterns $(i,i),(i,*),(*,i)$ with $*\ne i$. For the remaining
+pattern $(*,*)$, use two symbols according to the order of the two
+letters in a fixed ordering. We claim that among pairs with
+$V_\lambda\le s^m$ these $m$ symbols determine the two length $m$
+prefixes except for a bounded final segment.
+
+Indeed compare two candidates with the same symbols. All coefficients
+depending on $L$ agree to $O(s^m)$, so they may be frozen at the first
+candidate's values with this error. At the first different position
+$l+1$ the unordered pairs differ, because the symbol would resolve
+their order. In a coordinate with different multiplicities the
+difference of the two current digit vectors has modulus at least
+$\min(|c|,|c'|)$. It is one of $\pm c,\pm c',\pm(c+c')$ there,
+and $\Re(c\overline{c'})>0$. After division by $\lambda^{a+l}$ the
+later letters in this coordinate cost at most
+\[
+ (|c|+|c'|)\frac{s}{1-s}
+ \le \min(|c|,|c'|)\frac{2s}{1-2s}<\min(|c|,|c'|).
+\]
+We used $\max(|c|,|c'|)/\min(|c|,|c'|)\le(1+u)/(1-u)$.
+Thus $s^{m-a-l}$ is bounded below by a positive constant. This proves
+the claim. For fixed other streams there are at most $C\,5^m$ possible
+prefix pairs, where the constant pays for the final segment.
+
+By \eqref{goodpath} each such pair of prefixes on the restricted
+event costs at most $C(1+m)^{2c} e^{2K-2m(H_p-\epsilon)}$.
+Independence is used before the restrictions. In particular the
+argument has not conditioned the letter probabilities on their membership bits.
+It follows that
+\[
+ \Prob_K\{V_\lambda\le s^m\}\le C(1+m)^{2c} e^{2K}\tau^m,
+\]
+where $\Prob_K$ denotes restricted mass.
+Since $\tau<D$, the restricted moment of the inverse area of order
+$(1+\delta)\log(1/D)/\log(1/s)$ is at most $C e^{2K}$ for some
+common $\delta>0$.
+Apply H\"older's inequality to \eqref{schur} with exponents
+$\log(1/D)/\log(1/s)$, whose reciprocals sum to one.
+\end{proof}
+
+\subsection{The density of coincidences}
+
+Let $\phi$ be a smooth nonnegative probability density on $\R^d$,
+compactly supported and positive on the closed unit ball. For a
+nonsingular matrix $B$ use
+$\phi_B(y)=|\det B|^{-1}\phi(B^{-1}y)$. With $F$ as before, put
+\[
+    f_B(b)=\E\,\phi_B(Fb).
+\]
+The tails in $F$ are independent, with either of the laws permitted
+by Lemma~\ref{angles}. The limit below can depend on those laws.
+
+\begin{lemma}\label{smoothcontact}
+There is a nonnegative $f_0\in L^1_{\rm loc}$ such that on each compact
+parameter box $B_0$, for some $\eta>0$,
+\begin{equation}\label{densityrate}
+ \|f_B-f_0\|_{L^1(B_0)}\le C\|B\|^\eta\qquad(\|B\|\le1).
+\end{equation}
+The constants are uniform under the stated cylinder bound.
+If the two addresses are conditioned on prescribed Bernoulli
+prefixes of length $n$ each with distinct first letters, their
+limiting density decomposes, for every $K\ge0$, as $f_0=g_K+h_K$
+with nonnegative terms and
+\begin{equation}\label{densityparts}
+  \int_{B_0}g_K^2\dd b\le C e^{C K}D^{-n},\qquad
+  \int_{B_0}h_K\dd b\le C e^{-c K}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a smooth nonnegative compactly supported weight $\chi$ equal
+to one on $B_0$. First restrict both tails to $\mathcal U_K$.
+In the scalar product of the two restricted densities at $B,B'$ with
+this weight, fix two independent copies $F,F'$. With
+$M=(F,F')$ denoting the stacked map and $j_*=\mathfrak j(F,F')$, the integral
+over $b$ becomes
+\[
+ \frac1{j_*}\int\!\!\int\phi(u)\phi(v)\!
+ \int_{\ker M} \chi\big(w+M^\dagger(Bu,B'v)\big)\dd w\dd u\dd v ,
+\]
+where $M^\dagger$ inverts $M$ on $(\ker M)^\perp$. This is just linear
+change of variables. The inner integral is bounded independently of
+the shift. Since the singular values of $M$ are bounded above,
+$\|M^\dagger\|\le C/j_*$. Thus replacing both shifts by zero costs at
+most $C(\|B\|+\|B'\|)^\delta j_*^{-1-\delta}$, decreasing $\delta$
+to at most one. Lemma~\ref{angles}(i) therefore gives $L^2$ convergence for the
+restricted densities, with error $\le C e^{C K}\|B\|^{\delta/2}$
+and squared limiting norm $\le C e^{C K}$.
+
+The omitted nonnegative part has integral at most $C e^{-c K}$,
+uniformly in $B$, by the one-constraint bound on the Jacobian and
+\eqref{goodpath}. The unrestricted limit now exists in local $L^1$.
+Take $K$ a small fixed multiple of $\log(1/\|B\|)$ to get
+\eqref{densityrate}. For fixed prefixes restrict only the free tails
+after the prefixes. We have $F-F'=A^n H$ in
+Lemma~\ref{angles}(iii), so the Jacobian is
+$D^n\mathfrak j(F,H)$. This gives \eqref{densityparts} by the same
+argument. In particular the constant for the discarded mass is
+independent of the prefixes.
+\end{proof}
+
+For ordinary Bernoulli tails call this $f_0$ the function $f_{ij}$
+and set
+\begin{equation}\label{coefficient}
+ \Lambda_b=\sum_{i<j}p_i p_j f_{ij}(b).
+\end{equation}
+We may take $f_{ji}=f_{ij}$ by the same calculation. For almost
+every $b$,
+\begin{equation}\label{allpairs}
+  \E\,\phi_{A^n}(Fb)=f_{ij}(b)+O_b(e^{-c n}),\qquad
+  \Prob\{Fb\in A^n B(0,R_0)\}\ll_{b,R_0} D^n
+\end{equation}
+for every fixed $R_0>0$. Indeed apply \eqref{densityrate} and sum
+the exceptional probabilities, also using countably many dilates
+of the kernel. The limits agree for different kernels by the proof
+of the lemma. If $\Lambda_b=0$ the last bound gains $e^{-cn}$.
+
+\begin{proposition}\label{strictcontact}
+For almost every $b$, $\Lambda_b>0$.
+\end{proposition}
+
+\begin{proof}
+Fix $b$ satisfying \eqref{allpairs}. Suppose $\Lambda_b=0$. Let $\sigma>0$ denote the standard deviation of a step. For
+$n=2m^2$ restrict the ordinary Bernoulli law to
+\[
+  Z_k\ge-Cm\quad(0\le k\le n),\qquad
+  Z_k\ge \sigma m\quad(m^2\le k\le n).
+\]
+The restricted mass is bounded below for all large $m$. Indeed the
+central limit theorem gives positive limiting probability to
+$Z_{m^2}\ge3\sigma m$. For large $C$ we may require also that the first
+$m^2$ steps stay above $-Cm$, by Kolmogorov's maximum inequality.
+On the independent second half the maximum absolute displacement is
+at most $2\sigma m$ with probability at least $3/4$ by the same
+inequality.
+
+Count pairs of restricted points at difference in $A^n B(0,1)$ and
+divide by $D^n$. This is bounded below by a positive constant. Indeed
+the compact support is covered by $O_b(D^{-n})$ translates of the
+image by $A^n$ of a small cube of diameter one. Use the transformed
+grid, whose meeting cells lie in a fixed bounded set, and sum squares.
+
+For a first split following a common prefix $w$ of length $k<n$,
+remove the restriction on the two tails. The resulting contribution
+is at most
+\[
+ C_b\,p_w \frac{p_w}{D^k}\,e^{-c(n-k)}
+\]
+by \eqref{allpairs}. The prefixes of length $n$ shared by both
+addresses contribute at most $\sum_w p_w(p_w/D^n)$ over retained
+prefixes. For $k<m^2$ use $p_w/D^k\le e^{Cm}$
+and $n-k\ge m^2$. For $k\ge m^2$ use $p_w/D^k\le e^{-\sigma m}$.
+Summing first over the prefixes and then over the lengths gives
+$O_b(n e^{-\sigma m})$ for large $m$, a contradiction.
+\end{proof}
+
+The first assertion of Theorem~\ref{addresses} now has a short proof.
+For Lebesgue measure, the images of cylinders with
+$p_w>n^3D^n$ have total volume at most $C_b/n^3$ at depth $n$.
+For a random first address beginning with $i$, \eqref{allpairs} and
+Markov's inequality imply that the Bernoulli probability of a second
+address beginning with any given $j\ne i$ and projecting into
+$\pi_b x+A^n B(0,R_0)$ is at most $n^2 D^n$ eventually, almost surely.
+Take $R_0$ larger than the attractor diameter. Any second coding in
+$\mathcal H$ with this first letter would violate the bound by entire
+cylinders infinitely often. Removing a common prefix reduces the
+general case to this one, simultaneously for all finite prefixes.
+In particular the probability measures $(L_i)_*\rho$ are mutually
+singular.
+
+\subsection{A full-dimensional set of coincidences}
+
+Fix $i\ne j$. Form a measure on the parameters and the two addresses
+by first taking the independent Bernoulli tails, then using on
+$\ker F$ its Euclidean volume divided by the Jacobian of $F$.
+On bounded parameter boxes its address marginal is bounded by a
+constant times the original product law, by the uniform lower bound
+on the Jacobian. Its parameter marginal is $f_{ij}(b)\dd b$ by
+the one-constraint change of variables in Lemma~\ref{smoothcontact}.
+Disintegrate this locally finite measure as $\dd b\,\nu_b$,
+so $\nu_b$ has mass $f_{ij}(b)$ and is supported on coinciding pairs.
+Denote their common point by $y$. For each prescribed full-measure
+$\mathcal G$, almost every such pair belongs to
+$\mathcal G\cap(\mathcal H\times\mathcal H)$.
+
+We prove two bounds for almost every pair with respect to
+$\dd b\,\nu_b$, for every $\xi>0$ and positive integer $R_0$.
+First, writing $u,v$ for the two prefixes of length $n$,
+\begin{equation}\label{doublecylinder}
+   \nu_b([u]\times[v])\ll p_u p_v D^{-n}e^{\xi n}.
+\end{equation}
+Indeed its density as a function of $b$ is $p_u p_v/(p_i p_j)$
+times the conditioned density in \eqref{densityparts}. Use $K=\beta n$,
+where $\beta>0$ is small enough that $C\beta<\xi/2$. The integrated
+mass of the second part is exponentially small after summation over
+$u,v$. For the first part use
+$\int g_K\ind_{\{g_K>M\}}\le M^{-1}\int g_K^2$ with
+$M=p_i p_j D^{-n}e^{\xi n}/2$. These estimates control the entire
+mass on the exceptional set since $g_K+h_K\le
+2g_K\ind_{\{g_K>M\}}+2h_K$ when $g_K+h_K>2M$.
+The exceptional probabilities are summable.
+
+We need the ordinary mass of addresses extending certain words, not
+necessarily of a full ball. Fix small $\beta>0$. At depth $n$ call
+a word $w$ admissible if for every contiguous subword $w'$,
+\[
+     p_{w'}\le e^{\beta n-(H_p-\epsilon)|w'|}.
+\]
+Almost surely both addresses have admissible prefixes at all sufficiently
+large depths. This follows from \eqref{goodpath} at the $n$ starting
+positions and the address marginal bound. Let $\rho_{b,n}$ be the
+projection of the ordinary law restricted to addresses whose shifts
+by $0,\ldots,n$ all belong to $\mathcal U_{2\beta n}$.
+Each admissible word keeps at least half its mass for large $n$.
+Indeed it suffices to continue it with a tail in $\mathcal U_{\beta n}$.
+The second bound we need is
+\begin{equation}\label{thirdaddress}
+   \rho_{b,n}(y+A^n B(0,R_0))\ll D^n e^{\xi n}.
+\end{equation}
+
+Require first that the two given addresses and their shifts by up
+to $n$ letters lie in $\mathcal U_{\beta n}$. This holds eventually
+almost surely. Also restrict their prefix weights at all depths to
+$p_w\le C_0 D^{|w|}e^{\xi |w|/4}$, exhausting a full-measure set
+as $C_0$ grows by the strong law. Introduce a third independent
+Bernoulli address with the restriction defining $\rho_{b,n}$.
+If its first letter differs from $i,j$, the two constraints have
+Jacobian bounded below. At each Schur diagonal entry the leading
+vectors are $e_i-e_j,e_i-e_s$ for a third letter $s$. Their minor
+on coordinates $j,s$ is bounded away from zero since the tails in
+each coordinate have modulus at most $r/(1-r)$. The integral of this
+case on a bounded parameter box is $O(D^n)$.
+
+Otherwise the third address follows one of the two addresses for
+exactly $k$ letters, $1\le k<n$, say with prefix $w$. After this
+prefix the additional constraint on the parameter is
+$Hb\in A^{n-k}B(0,R_0)$, with $H$ as in Lemma~\ref{angles}(ii).
+On $\ker F$, with the Jacobian factor already included, the volume
+is at most $C D^{n-k}/\mathfrak j(F,H)$ by the same linear change
+of variables. All three free tails satisfy \eqref{goodpath} with
+$K=2\beta n$, since the two prescribed next letters require a shift
+of $k+1\le n$. Retain just this condition and the bound on $p_w$.
+Averaging and summing over $w$ costs at most
+\[
+ C e^{2C\beta n}D^{n-k}\sum_w p_w^2
+   \le C' e^{2C\beta n} D^n e^{\xi k/4}.
+\]
+The case of a common prefix of length at least $n$ uses just $p_w$
+for the third address. Take $\beta$ so small that $2C\beta<\xi/4$.
+After summing, Markov's inequality and summability give
+\eqref{thirdaddress}.
+
+For almost every $b$ choose $i,j$ with $f_{ij}(b)>0$ by
+Proposition~\ref{strictcontact}. For fixed $\xi>0$, restrict
+$\nu_b$ to a subset of positive mass with a uniform onset of admissibility
+and uniform constants in
+\eqref{doublecylinder} and \eqref{thirdaddress}, choosing $R_0$
+larger than twice the attractor diameter plus four.
+The image of this restriction gives every translate of
+$A^n B(0,1)$ mass at most $C D^n e^{3\xi n}$. Indeed choose a
+retained point in the translate, if any. Sum \eqref{doublecylinder}
+over the product cylinders meeting the restriction there. In each
+factor the sum of the distinct cylinder weights is at most twice the
+left side of \eqref{thirdaddress} at the chosen point, using the
+retained half of each admissible word. This uses
+the common matrix for the entire cylinder.
+
+For a Euclidean radius $s$ take $n=O(1+|\log s|)$ with
+$\|A^n\|\le s$. The transformed grid covers a ball of radius $s$
+by $O(s^d/D^n)$ such translates. The restricted image thus gives
+it mass $O(s^{d-C\xi})$. Let $\xi$ decrease to zero. The mass
+distribution principle proves the second assertion of
+Theorem~\ref{addresses}. Since the restrictions with uniform
+constants can exhaust the measure, every Borel set of positive
+image mass has dimension $d$.
+
+\subsection{Conditioning on a small difference}
+Write $\nu_{ij,b}$ for $\nu_b$ with first letters fixed at $i,j$.
+Define a measure on space by
+\[
+ \Xi_b=\sum_{i<j}p_i p_j (\pi_b\circ{\rm pr}_1)_*\nu_{ij,b}.
+\]
+Its mass is $\Lambda_b$. It gives full mass to a set null for both
+Lebesgue measure and $\rho$, and every set of positive $\Xi_b$-mass
+has full dimension. These conclusions hold simultaneously for almost
+every $b$ by taking $\mathcal G$ to be the whole product in the proof.
+
+There is a direct way to obtain $\Xi_b$ from ordinary addresses.
+For independent $x,y$ with law $\mathbb P_p$,
+\begin{equation}\label{readXi}
+ \lim_{s\downarrow0}
+ \frac{\E[\ind_{\{x_1<y_1,\ |\pi_b x-\pi_b y|<s\}}
+                             \delta_{\pi_b x}]}{|B(0,s)|}
+    =\Xi_b
+\end{equation}
+weakly, almost surely in $b$. Indeed impose any two fixed initial
+cylinders refining the distinct first letters. Lemma~\ref{smoothcontact}
+applies to these restrictions with constants depending on the
+cylinders, since their tail laws still satisfy the polynomial bound.
+Approximate the unit ball indicator above and below by smooth compactly
+supported functions with integrals tending to its volume. The
+one-constraint change of variables identifies the limits at each
+cylinder pair. The power rate in \eqref{densityrate} gives almost
+sure convergence on geometric sequences with ratios $1+1/l$ for all
+integers $l\ge1$. Monotonicity in the radius before normalization
+and passage to $l\to\infty$ give the unrestricted limit. Convergence
+on the countable family of cylinders gives weak convergence on
+addresses and hence on projecting the first point.
+
+\section{A quadratic law at the endpoint}\label{sec:quadratic}
+
+We return to the area in \eqref{area}. Its leading coefficient will
+be exactly \eqref{coefficient}, with no factor from the overshoot law.
+
+\begin{theorem}[Accumulated loss]\label{quadratic}
+Under the hypotheses of Theorem~\ref{addresses}, for almost every $b$,
+\begin{equation}\label{areaasympt}
+ \mathcal A(t):=\int_{-\infty}^t e^v d^C(v)\dd v
+       =\Lambda_b t^2+O_b(t\log t),\qquad 0<\Lambda_b<\infty .
+\end{equation}
+More precisely, in the bounded Lipschitz norm,
+\begin{equation}\label{vectorarea}
+ \Nrm{\int_{-\infty}^t e^v D^C(v)\dd v-t^2\Xi_b}=O_b(t\log t).
+\end{equation}
+This includes nonarithmetic increments.
+\end{theorem}
+
+This implies a limit for interaction moments. In the same norm,
+with the difference taken before integrating,
+\begin{equation}\label{interactionlimit}
+ \lim_{\sigma\uparrow1}(1-\sigma)^2
+   \left(G^{1+\sigma}-\sum_i g_i^{1+\sigma}\right)\dd y
+       =4\Xi_b .
+\end{equation}
+Indeed the pointwise calculation for \eqref{MellinC}, which uses no
+lattice, writes the measure in parentheses times $\dd y$ as
+$\sigma(1+\sigma)\int e^{\sigma t} D^C(t)\dd t$ for $0<\sigma<1$.
+Integrate by parts using \eqref{vectorarea} and
+$\int_0^\infty v^2 e^{-v}\dd v=2$. The negative end contributes
+a bounded amount before multiplication by $(1-\sigma)^2$.
+
+\subsection{Comparing two finite layers}
+
+Use the address measure at positive integer height $L$ from
+Section~\ref{sec:inputs}, with mass $H(L)=L+O(1)$, and let $G_L$ be
+its projected density. These layers and their exceptional sets are
+available also without the lattice assumption by \cite[\S13.1]{D}.
+Put $g_{i,L}=e^{-\Delta_i}G_L\circ L_i^{-1}$, so $g_{i,L}\le g_i$.
+Here $L$ in a subscript denotes a height, while $L_i$ denotes an
+affine map.
+
+Write $\Xi_{ij,b}$ for the image of $\nu_{ij,b}$ by projection
+of its first point, without the factor $p_i p_j$.
+For almost every $b$, for all $i\ne j$,
+\begin{equation}\label{layerasympt}
+ \Nrm{g_{i,L}g_{j,L}\dd y-p_i p_j L^2\Xi_{ij,b}}=O_b(L\log L).
+\end{equation}
+To prove it, normalize each layer to mass one and use
+Lemma~\ref{smoothcontact}. Each normalized prefix probability of
+length $m$ is at most $C(1+m)$ times the Bernoulli probability by
+the formula for the height. The limiting coincidence density is
+the integral of the two normalized child densities multiplied
+together. Indeed smoothing the difference by $\phi_{sI}$ and
+letting $s\downarrow0$ gives this integral by $L^2$ translation approximation,
+using the square-integrable densities for each finite layer in
+\cite[\S13.1]{D}.
+
+To keep the location of coincidences, partition the first tail
+into cylinders of depth $k=\lceil C_0\log L\rceil$ with
+$\|A\|^k\le L^{-2}$. A summand on the left then uses the projected
+sublayer of that cylinder times the entire other density. Its spatial
+support and that of the corresponding summand from $\Xi_{ij,b}$
+are in the same set of diameter $O_b(L^{-2})$. For the latter
+summand use the restriction of $\nu_{ij,b}$ before projecting. Thus it
+suffices to compare masses in the sum of absolute differences.
+
+Take $s=L^{-C_1}$ with $C_1$ large. Lemma~\ref{smoothcontact} still
+has uniform constants for an unnormalized restriction to a cylinder
+because every bound in its proof applies to subprobabilities dominated by
+the given laws. There are only polynomially many cells in $L$.
+Choosing $C_1$ after $C_0$, the local $L^1$ estimates and summability
+therefore bound the total smoothing error for both normalized layers
+and ordinary addresses by $O_b(L^{-2})$ almost surely, in the sum
+of absolute differences.
+
+To compare the smoothed masses, keep the first
+$m=\lceil C_2\log L\rceil\ge k$ letters of each tail, fixing the
+continuation. The sum of the errors is at most
+$C_b\|A\|^m s^{-d-1}=O_b(L^{-2})$ for large enough $C_2$.
+At these depths no path can be killed for large $L$. All normalized
+weights are the ordinary weights times $1+O(m/L)$. Since the kernel
+is nonnegative and the total ordinary smoothed mass stays bounded,
+the sum of absolute differences is $O_b((\log L)/L)$. This also
+bounds the total masses uniformly. Restoring the factors $p_i H(L)$
+and $p_j H(L)$ gives \eqref{layerasympt}.
+
+\subsection{Passing from layers to a finite threshold}
+
+Write $\E_b$ for integration over a fixed bounded translation box.
+To obtain a lower bound from a layer, we will keep a submeasure of
+the address measure. Its retention rule is allowed to depend on the
+current height.
+Let $E_{i,L}=\{g_i\ne g_{i,L}\}$. Write $g'_{i,L}\le g_{i,L}$ for the projected child densities with
+the retention rule below. We claim that, for some fixed $C_3$ and all
+$i\ne j$,
+\begin{align}
+ \E_b\int \ind_{E_{i,L}} g_{j,L}\dd y &\ll L e^{-L},
+ &\E_b|E_{i,L}\cap E_{j,L}| &\ll e^{-2L},\label{costupper}\\
+ \E_b\int (g_{i,L}g_{j,L}-g'_{i,L}g'_{j,L})\dd y &\ll L^{-3},
+ &\E_b\int (g'_{i,L})^2 g'_{j,L}\dd y &\ll (1+L)^{C_3} e^L .
+ \label{costlower}
+\end{align}
+
+By the first-failure argument in \cite[\S13.1]{D}, $E_{i,L}$ lies,
+up to null sets, in the images of the cylinders $iw$ for first
+failures $w$ at height $L$. Their volume scales satisfy
+$\sum_w D^{1+|w|}\le D e^{-L}\sum_w p_w\le D e^{-L}$.
+Choose a center in each such cylinder using a fixed continuation.
+Its points lie in the translate of $A^{1+|w|}B(0,C)$ about that center.
+For a point coded from $j$, the parameter volume of membership in
+this ellipsoid is at most $C' D^{1+|w|}$ by the one-constraint
+Jacobian bound. This proves the first inequality in \eqref{costupper}.
+For two such cylinders from different first letters their intersection
+has volume at most a constant times the smaller volume scale.
+The probability of intersection is bounded by a constant times the
+larger scale by the same Jacobian bound, since the centered ellipsoids
+are nested. Summing proves the second inequality.
+
+We give the retention rule for \eqref{costlower}. Write $Y_w=L+Z_w$
+at a surviving prefix $w$ of the tail. For any fixed $c>0$,
+\begin{equation}\label{greensum}
+ \sum_{w\ {\rm surviving}}p_w(1+Y_w)^2 e^{-cY_w}\ll_c 1
+\end{equation}
+uniformly in $L$. To see this, take a negative jump $-u$ of positive
+probability. Use intervals $[v,v+u/2)$ partitioning the nonnegative
+axis. At a visit there is probability at least $c_1/(1+v)$ of killing
+before the next visit. First take the jump $-u$. If still alive,
+stop on reaching $(-\infty,0]$ or $[v,\infty)$. The starting height
+is at most $v-u/2$ and the lower overshoot is bounded. The stopped
+walk is bounded and exits almost surely by runs of one sign. Its
+mean at exit equals the starting height, giving the asserted
+probability. Thus each interval receives at most $C(1+v)$ expected
+visits from any starting point, proving \eqref{greensum}.
+
+Choose $\eta>0$ small and put $K_0=C_4\log(2+L)$ with $C_4$ large.
+Require the entire tail to be in $\mathcal U_{K_0}$ and the
+continuation after every surviving prefix $w$ to be in
+$\mathcal U_{K_0+\eta Y_w}$. At any positive height $a$, the normalized
+law has the uniform polynomial cylinder bound of Lemma~\ref{angles}
+because $H(a)\asymp 1+a$. The lower bound near zero follows from
+monotonicity and a run of positive steps. Hence by \eqref{goodpath}
+the total discarded \emph{unnormalized} mass is at most
+\[
+ C e^{-c_2 K_0}\left(1+L+\sum_{w\ {\rm surviving}}
+             p_w(1+Y_w)e^{-c_2\eta Y_w}\right)\ll (1+L)^{-5}
+\]
+by \eqref{greensum} and the choice of $C_4$. The first inequality
+in \eqref{costlower} follows from the single-difference Jacobian
+bound applied to one discarded and one full child. Concretely,
+smooth the difference by a probability kernel, integrate over
+parameters and pass to the limit by $L^2$ approximation for each
+parameter and Fatou. All submeasures have densities dominated by
+the layer densities.
+
+For the last inequality take two addresses in branch $i$ and one in
+branch $j$, using the unnormalized layer on each tail. Bound the
+integral by counting approximate coincidences with two kernels
+$\phi_{sI}$ and passing to the lower limit by Fatou. This is valid
+by differentiation of the densities at almost every point, using
+one of the three densities as the integrating measure. Split the
+two $i$-tails at their maximal common prefix $w$, which is finite
+almost surely. The Jacobian for the two differences is
+$D^{1+|w|} \mathfrak j(F,H)$ in Lemma~\ref{angles}(ii). The parameter integral
+of the product of kernels is at most a constant divided by this
+Jacobian, uniformly in $s$. Given the prefix, the two surviving tails
+use the address measure at $Y_w=L+Z_w$. After prescribing distinct next letters, all three free tails
+are restricted to $\mathcal U_K$ with
+$K=K_0+\eta(Y_w+\max_i|\Delta_i|)$. Here we use the separate initial
+condition on the third tail so it costs only $K_0$, even for a late
+split near the killing level. Drop the other restrictions.
+Lemma~\ref{angles}(ii) bounds the integral in question by
+\begin{align*}
+ C L e^{C K_0}\!\!\sum_{w\ {\rm surviving}}\!
+     D^{-|w|}p_w^2(1+Y_w)^2 e^{C\eta Y_w}
+   &\le C L e^{C K_0+L}\!\!\sum_{w\ {\rm surviving}}\!
+         p_w(1+Y_w)^2 e^{-Y_w/2}\\
+   &\ll (1+L)^{C_3}e^L .
+\end{align*}
+Indeed $D^{-|w|}p_w=e^{L-Y_w}$, and we choose $\eta$ so small
+that $C\eta\le 1/2$ before choosing $C_4$.
+This proves \eqref{costlower}.
+
+For nonnegative inputs define
+$\mathcal L_R(a)=\sum_i\min(a_i,R)-\min(\sum_i a_i,R)$.
+This is $(\sum_i\min(a_i,R)-R)_+$ and increases in each input.
+If one input changes, its possible effect is bounded by the sum of
+all the other clipped inputs. Therefore
+\[
+ 0\le\mathcal L_R(g)-\mathcal L_R(g_L)
+   \le\sum_{i\ne j}\ind_{E_{i,L}}\min(g_j,R),
+ \qquad g_L=(g_{i,L})_i .
+\]
+By change of variables in the first-generation maps, $D^C(v)$ has
+density $\mathcal L_{e^v}(g)$. The area in \eqref{areaasympt} uses $0<R\le e^t$.
+For its upper bound replace the inputs by the layers and extend
+the layered area to infinity. By \eqref{costupper}, using
+$\min(g_j,R)\le g_{j,L}+R\ind_{E_{j,L}}$, the expected cost is at
+most $C(L e^{t-L}+e^{2t-2L})$. For the lower bound use the area to infinity for the retained layers
+minus its part above $e^t$. This latter part vanishes unless
+$\sum_i g'_{i,L}>e^t$. By \eqref{area} it is bounded by
+\[
+ e^{-t}\left(\sum_i g'_{i,L}\right)
+                  \sum_{i<j}g'_{i,L}g'_{j,L}
+ \ \le\ C e^{-t}\sum_{i\ne j}(g'_{i,L})^2 g'_{j,L}
+\]
+pointwise in space. Thus the total expected cost relative to the
+full layered area is $O(L^{-3}+(1+L)^{C_3} e^{L-t})$.
+
+At large integers $t$ use $L=\lceil t+4\log t\rceil$ for the upper
+bound and $L=\lfloor t-(C_3+4)\log t\rfloor$ for the lower. Both
+costs are summable. Applying \eqref{area} and \eqref{layerasympt} at these
+two heights bounds the integral against every nonnegative unit
+test between $t^2\Xi_b(f)\pm O_b(t\log t)$. All comparison costs
+are total masses, independent of the test. Monotonicity gives the
+same bounds for real heights and splitting signed tests into two
+parts proves \eqref{vectorarea}.
+
+\subsection{The obstruction survives normalization}
+
+Return to the lattice case \eqref{assumptions} and assume \eqref{many}.
+Use the finite average $\bar T$ from
+Proposition~\ref{filter}. In the next statement $T^\diamond$ denotes
+this average. If $Q$ has no zero on $e^{-h}\le|z|\le1$ we can
+also take $T^\diamond=T$. Put
+\begin{equation}\label{filtercost}
+ P(z)=\sum_i p_i z^{m_i},\quad
+ q^\diamond(z)=
+ \begin{cases}Q(z)/Q(1)&\text{for the average},\\
+               1&\text{for the single reading},\end{cases}
+ \qquad
+ a^\diamond=\frac{q^\diamond(e^{-h})}{P(e^{-h})-1}>0.
+\end{equation}
+Positivity follows from strict convexity and the nonnegative
+coefficients of the filter.
+
+\begin{theorem}[Sharp endpoint weights]\label{endpointsharp}
+For almost every translation,
+\begin{equation}\label{signed}
+ \int_0^t e^v(T^\diamond(v)-k(v))\dd v
+       =-a^\diamond\Lambda_b t^2+O_b(t\log t).
+\end{equation}
+Assume further $l(1)=\|A\|\sum p_i^2/D<1$. For each of
+\[
+  d(v)=\Nrm{T^\diamond(v;\cdot)-k(v)\rho}
+ \qquad\text{and}\qquad
+  d(v)=\Nrm{T^\diamond(v;\cdot)/T^\diamond(v)-\rho}
+\]
+we have
+\begin{equation}\label{unsigned}
+ \int_0^t e^v d(v)\dd v\asymp_b t^2,\qquad
+ \int_3^\infty\frac{e^v d(v)}{v^2(\log v)^q}\dd v<\infty
+                     \quad\Longleftrightarrow\quad q>1 .
+\end{equation}
+A single fixed bounded Lipschitz test suffices for the lower bound
+for the normalized error. In fact, writing
+$\mathcal P=\sum_i p_i e^{-\Delta_i}(L_i)_*$ and
+$\kappa=q^\diamond(e^{-h})$, one has
+\begin{align}
+ \Nrm{\int_0^t e^v(T^\diamond(v;\cdot)-k(v)\rho)\dd v-t^2 Z_b}
+       &=O_b(t\log t),\label{spatialXi}\\
+  (I-\mathcal P)Z_b&=\kappa\Xi_b.\label{resolvent}
+\end{align}
+Equation~\eqref{resolvent} determines $Z_b$ uniquely in the bounded
+Lipschitz dual. We make no assumption that $Z_b$ is a measure.
+\end{theorem}
+
+For example, in dimension $d$ take $A=M^{-1}I$ for an integer
+$M\ge 6$ with $4\mid M^d$. Give $M^d/4$ letters weight $2D$ each and $M^d$ letters
+weight $D/2$ each. The two steps are $\pm\log 2$ with probabilities
+$1/2$. Then $a^\diamond=4$ for a single reading, and the exponent in
+Theorem~\ref{phases} reaches every $\alpha<1$. Equations
+\eqref{signed}--\eqref{unsigned} concern the accumulated errors
+over heights. They do not give a divergence assertion for almost
+every fixed phase.
+
+\begin{proof}
+Put $A_F(t)=\int_{-\infty}^t e^v d^F(v)\dd v$ for $F=C,B$.
+We have $A_C=\mathcal A$. By \eqref{lap}, $e^{-t}d^C(t)$ is
+nonincreasing, so
+\[
+ e^t d^C(t)\ll A_C(t)-A_C(t-1)=O_b(t\log t).
+\]
+Since $(d^C)'=d^C-d^B$ almost everywhere,
+$A_B(t)=2A_C(t)-e^t d^C(t)$. Both $A_F$ are bounded on the negative
+half-line, are $O_b((1+t)^2)$ on the positive half-line and have
+increments $O_b(t\log t)$ on intervals of fixed length there.
+
+Use $F^\diamond=q^\diamond(E)F$ and center the scalar readings at their
+limits, so $Y_C=C^\diamond-q^\diamond(E)U$ and
+$Y_B=B^\diamond-q^\diamond(E)V$. By \eqref{moment},
+\begin{equation}\label{scalartransfer}
+ Y_F(t)=\sum_{\ell\in\Z}\sum_{j\ge0} b^\diamond_\ell(j+1)
+                      d^F(t+(\ell+j)h),
+ \qquad
+ \sum_\ell b^\diamond_\ell z^\ell=\frac{q^\diamond(z)}{Q(z)} .
+\end{equation}
+For the average the quotient is simply $1/Q(1)$. Otherwise use
+Lemma~\ref{inversion}. With weights $e^{-(\ell+j)h}$ the coefficients
+in \eqref{scalartransfer} are absolutely summable with every polynomial
+factor. Their signed weighted sum is $a^\diamond$.
+
+Integrate $e^v Y_F(v)$ up to $t$ from $-\infty$. Each shifted term
+contributes the weighted coefficient times $A_F(t+(\ell+j)h)$.
+Replacing this last argument by $t$ costs a total $O_b(t\log t)$.
+Indeed for any integer $m$ the cost before weighting is
+$O_b((1+|m|)^2 t\log t)$ for $t\ge3$, by the increment and growth
+bounds. Now $Y_C-Y_B=T^\diamond-k$, giving \eqref{signed}. Using
+absolute coefficients also gives cumulative bounds $O_b(t^2)$
+for the absolute errors, and $O_b(t\log t)$ on any interval of
+fixed length about $t$.
+
+Write $W(v)=T^\diamond(v;\cdot)-T^\diamond(v)\rho$. The centered recursion
+\eqref{Wrec} bounds its dual Lipschitz norm on mass-zero measures by the iteration \eqref{iteration}
+with forcing bounded by a constant times the finitely many shifts
+of $|T^\diamond-k|$ and $d^C+d^B$. Thus the same two integral bounds
+apply to $\Nrm{W(v)}$. Indeed in the $m$th iterate the shifts are
+of size $O(1+m)$ and the sum of the weights after change of variables
+is $l(1)^m$. The polynomial costs are summable. This proves the
+upper bounds since the masses are bounded away from zero for large
+heights and on compact intervals.
+
+To see the full spatial term put
+\[
+ R_t=\int_0^t e^v W(v)\dd v,\quad
+ S_t=\int_0^t e^v(T^\diamond(v)-k(v))\dd v .
+\]
+Let $D^{F,\diamond}=q^\diamond(E)D^F$ for the losses. The equation for
+$T^\diamond$ follows by subtraction of the two loss equations.
+The term $k\rho$ is a solution of the homogeneous equation. Change
+variables in every shifted integral to obtain in bounded Lipschitz norm
+\begin{align*}
+ (\mathcal P-I)(R_t+S_t\rho)
+   &=\int_0^t e^v(D^{C,\diamond}-D^{B,\diamond})(v)\dd v+O_b(t\log t)\\
+   &=-\int_0^t e^v D^{C,\diamond}(v)\dd v+O_b(t\log t).
+\end{align*}
+The first error uses the fixed-length integral bounds at the ends.
+The second equality integrates the derivative of $D^{C,\diamond}$.
+Its endpoint term is controlled by positivity and the pointwise
+estimate on $e^t d^C(t)$.
+
+By \eqref{vectorarea} and the finite shifts, the integral of the
+positive loss in the last line is $\kappa t^2\Xi_b+O_b(t\log t)$.
+The operator $I-\mathcal P$ has a bounded inverse. On functionals of
+mass zero, use the norm dual to the Lipschitz seminorm, equivalent
+there to $\|\cdot\|_*$. Then $\mathcal P$ contracts by $l(1)<1$.
+On the quotient by mass zero, $\mathcal P$ multiplies by
+$P(e^{-h})>1$. Explicitly, the mass of the solution is determined
+first. Subtract a multiple of $\rho$ of that mass and solve the
+remaining equation by a geometric series. This proves
+\eqref{spatialXi}--\eqref{resolvent}.
+
+There exists a bounded nonnegative Lipschitz $f$ with
+$((\mathcal P-I)\rho)(f)<0$. Indeed the measures $(L_i)_*\rho$
+are mutually singular, and in the signed combination
+$\sum_i p_i(e^{-\Delta_i}-1)(L_i)_*\rho$ some coefficient is
+negative. Use regularity and Lipschitz approximation on the compact
+ball. Positivity of $D^{C,\diamond}$ and the negative leading term in
+\eqref{signed} now give
+\[
+ R_t(f-\mathcal P^* f)
+   \ge S_t\,((\mathcal P-I)\rho)(f)-O_b(t\log t)\gg_b t^2 .
+\]
+Equivalently, $Z_b-Z_b(1)\rho$ is nonzero. This proves the
+normalized lower bound after taking absolute values
+inside the integral and using the uniform upper bound on the mass.
+The unnormalized bound also follows directly from \eqref{signed}.
+Finally integrate by parts against $v^{-2}(\log v)^{-q}$. Its negative
+derivative is comparable at infinity to $v^{-3}(\log v)^{-q}$.
+The two-sided cumulative estimate gives precisely \eqref{unsigned}.
+\end{proof}
+
+\section{An arbitrarily slow mode in affine systems on the line}
+\label{sec:actual}
+
+Here the polynomial obstruction is present in the density constructed
+from addresses. We keep the alphabet fixed while allowing the probability
+of an odd step to tend to zero. A single strict level and an average
+of three levels then have very different rates.
+
+\begin{theorem}[Rare odd steps]\label{rare}
+Fix a sufficiently large $h$ and put $N=\lceil 2e^{2h}\rceil$.
+For $0<\eps\le e^{-2h}$ use $N+3$ letters on the line with
+positive contractions $a_i=p_i e^{hm_i}$, as follows.
+\[
+\begin{array}{c|rrrr}
+ m_i & 2 & -2 & 1 & -1\\ \hline
+ \text{number of letters} & N &1 &1 &1\\
+ \text{probability per letter} & (1-\eps)/(2N)&(1-\eps)/2&\eps/2&\eps/2
+\end{array}
+\]
+Define $-1<\zeta<0$ and $\sigma>0$ by
+\begin{equation}\label{oddroot}
+ \zeta+\zeta^{-1}=-2-\frac{\eps}{1-\eps},\qquad
+ \sigma=-\frac{\log|\zeta|}{h}.
+\end{equation}
+For each such $\eps$, a subset of the unit translation cube of
+probability at least $1-O(h e^{-h/2})$ has the following property.
+On a subset of $[0,h)$ of length at least $1/32$ both limits
+\begin{equation}\label{actualrate}
+ \lim_{n\to\infty}\frac{T(nh+\theta)-k(\theta)}{\zeta^n},
+ \qquad
+ \lim_{n\to\infty}\frac{m(nh+\theta)}{\zeta^n}
+\end{equation}
+exist, with absolute values at least $1/4$ and
+$(1+\zeta)e^{-h}/(8h)$, respectively. Thus the exponent $\gamma=\sigma$ for
+single readings is attained as a barrier, even after normalization
+and testing only the mean position. For fixed $h$ this exponent
+is asymptotic to $\sqrt{\eps}/h$ as $\eps\downarrow0$.
+The positive average in Proposition~\ref{filter} uses three
+thresholds and admits every exponent below one almost everywhere.
+The probability constant is absolute.
+\end{theorem}
+
+\subsection{The two possible overshoots}
+All contractions are at most $1/4$ for $h\ge4$. The step probabilities
+are symmetric and the span is $h$. With $c_*=(1-\eps)/2$,
+\begin{equation}\label{nearlyeven}
+ P(z)-1=c_*z^{-2}(1-z)^2(1-\zeta z)(1-z/\zeta).
+\end{equation}
+In particular $Q$ has three consecutive positive coefficients.
+The formula for $\sigma$ follows from
+$\cosh(\sigma h)=1+\eps/(2(1-\eps))$.
+
+Run the integer walk $S_j=\sum_{l=1}^j m_{\omega_l}$ from zero until
+$\tau$, its first visit below zero. Here is an elementary estimate uniform in $\eps$.
+For $0<u<1$ put $\lambda_u=(1+(1-u)^2/2)^{-1}$.
+We have $P(u)\ge (u+u^{-1})/2\ge1/\lambda_u$.
+Consequently $\lambda_u^{j\wedge\tau}u^{2+S_{j\wedge\tau}}$
+is a bounded submartingale. Comparing its expectation with its
+bounds on the two events $\tau\le j$ and $\tau>j$ gives
+\[
+ (1-\lambda_u^j)\Prob(\tau>j)\le 1-u^2 .
+\]
+Taking $u=1-j^{-1/2}$ for $j\ge2$ gives $\Prob(\tau>j)\le6/\sqrt j$.
+In particular $\tau$ is finite almost surely.
+The stopped martingale $\zeta^{S_{j\wedge\tau}}$
+is bounded by $|\zeta|^{-2}$. If $q=\Prob(S_\tau=-1)$, then
+\begin{equation}\label{overshoot}
+ 1=q\zeta^{-1}+(1-q)\zeta^{-2},\qquad
+ q=1+\zeta,\qquad q^2=\frac{\eps|\zeta|}{1-\eps}.
+\end{equation}
+In particular $q\le2e^{-h}$ and $|\zeta|\ge1/2$.
+
+Throughout this section translations are independent and uniform
+in $[0,1]$. The attractor is in $[0,4/3]$. Write $G_L$ for the layer
+of starting height $L$. On first failure the image of the remaining
+addresses lies in the union of the corresponding cylinders, as in
+\cite[\S13.1]{D}. A cylinder $v$ has length at most
+$(4/3)p_v e^{Z_v}$. At $L=1$ the failure step takes the integer
+walk to $-1$ or $-2$. Consequently
+\begin{equation}\label{exceptionone}
+ |\{G\ne G_1\}|\le\tfrac43(q e^{-h}+(1-q)e^{-2h})
+                  \le4 e^{-2h}.
+\end{equation}
+For general $L>0$ the same argument gives $(4/3)e^{-L}$.
+The distinction between the two overshoots saves an entire
+exponential factor in \eqref{exceptionone}.
+
+\subsection{Bounds independent of the number of letters}
+We claim that
+\begin{equation}\label{uniformmix}
+ \E_b\int G_1^2\dd y\ll h^2,\qquad
+ \E_b\,d^C(s)\ll (s+h)^2e^{-s}\quad(s\ge0).
+\end{equation}
+We include the uniformity argument since allowing arbitrary
+constants in \eqref{firstmoment} would not suffice here.
+
+For two addresses with different first letters, vary the translation
+of the first letter of the first address. The slope of the difference
+of coded points in that coordinate is at least
+$1-\sum_{j\ge1}4^{-j}=2/3$, since contractions are positive.
+For common prefix $v$ the lower bound is multiplied by
+$a_v=p_v e^{Z_v}$. Thus the probability of distance below $r$
+is at most $3r/a_v$. Split pairs by their maximal common prefix,
+divide by $2r$ and use Fatou as $r\downarrow0$. For the layer at
+height one this bounds the first integral in \eqref{uniformmix} by
+\[
+ \tfrac32\sum_{j\ge0}\E\big[
+   \ind_{\{\tau>j\}}e^{-hS_j}H(1+hS_j)^2\big].
+\]
+Indeed the address mass of a surviving prefix is
+$p_v H(1+Z_v)$, and diagonal pairs have zero mass. The limit of
+the normalized pair counts is the squared density integral by
+$L^2$ approximation for each fixed layer. The harmonic height
+satisfies $H(x)\le x+2h$ since its excess above $x$ is the mean
+overshoot of the centered walk on leaving the positive half-line.
+
+For any integer step law with $p_+=\Prob(S_1>0)>0$ the expected
+number of visits to each site before $\tau$, starting at zero,
+is at most $1/p_+$. Indeed the expected counts $v_n(j)$ at
+times $0,\ldots,n-1$ vanish at negative sites and satisfy
+\[
+ v_{n+1}(j)=\ind_{\{j=0\}}+\sum_i p_i v_n(j-m_i)
+ \qquad(j\ge0).
+\]
+Induct on $n$. At zero only nonpositive steps contribute to the
+sum, leaving room for the initial visit. Here $p_+=1/2$.
+Thus the expected squared density integral is at most
+$3h^2\sum_{j\ge0} e^{-jh}(j+3)^2$, as required.
+
+For the second bound take $L=\lceil 2s+2h\rceil$.
+The cost of replacing all children by their $L$-layers is at most
+a constant times $e^{s-L}\sum_i a_i$, with $\sum_i a_i\le e^{2h}$. To estimate the remaining loss take arbitrary
+$u_i\ge0$, $U_0=\sum_i u_i$ and $R>0$. Then
+\begin{equation}\label{letterfree}
+ 2R\left(\sum_i\min(u_i,R)-\min(U_0,R)\right)
+               \le\sum_{i\ne j}\min(u_i,R)\min(u_j,R) .
+\end{equation}
+The factor two is attained for two summands equal to $R$.
+For $U_0\le R$ it is immediate. Otherwise clip the summands to $R$
+and write $u$ for their running sum. The unordered cross sum is
+at least $R(u-R)$ by induction. Adding $v\le R$ charges $uv$.
+If $u\ge R$ this covers $Rv$. If $u<R$, then
+$uv-R(u+v-R)=(R-u)(R-v)\ge0$.
+The normalized pair estimate for
+different first letters bounds the expected integral of each cross
+product by at most $\tfrac32 p_i p_j H(L)^2$. Summing and using
+$H(L)\le L+2h$ proves \eqref{uniformmix}.
+
+\subsection{A plateau forces the negative root}
+Set $t_*=h/2$. The cap difference for $G_1$ between $t_*$ and
+$t_*+h$ is at most $e^{-t_*}\int G_1^2$. On the discarded set charge
+$e^{t_*+h}$ times its volume. Hence
+\begin{equation}\label{plateau}
+ \E_b\left[C(t_*+h)-C(t_*)\right]\ll h^2 e^{-h/2}.
+\end{equation}
+The predicted difference with no decaying terms is $h$.
+
+Define the Taylor coefficients $\kappa_j$ at zero by
+\[
+ \sum_{j\ge0}\kappa_j z^j=
+   \frac1{c_*(1-z)^2(1-\zeta z)(1-z/\zeta)}.
+\]
+Then $|\kappa_j|\ll(j+1)^3 2^j$. For every good translation
+write
+\begin{equation}\label{particular}
+ R_n(\theta)=\sum_{j\ge0}\kappa_j d^C_{n+2+j},\qquad
+ C_n(1)-nh-U(\theta)=A_*(\theta)\zeta^n+R_n(\theta).
+\end{equation}
+To verify this, the first series converges absolutely and locally
+uniformly by \eqref{fixedheight} and \eqref{periodbudget}.
+Equation~\eqref{nearlyeven} makes it a particular solution of
+$(P-I)R=d^C$. The homogeneous solutions are the linear combinations
+of $1,n,\zeta^n,\zeta^{-n}$, by the fourth-order recurrence with
+nonzero exterior coefficients. Both the cap error and the particular
+solution tend to zero at the positive end, leaving just $\zeta^n$.
+In particular $A_*(\theta+h)=\zeta A_*(\theta)$.
+The first series is locally absolutely continuous in the phase
+since its differentiated summands have summable $L^1$ norms by
+\eqref{periodbudget}. Thus $A_*$ is locally absolutely continuous.
+
+By \eqref{uniformmix},
+\[
+ \E_b\big(|R_0(t_*)|+|R_1(t_*)|\big)\ll h^2 e^{-5h/2}.
+\]
+The polynomial factor in $j$ times $(2e^{-h})^j$ is summable
+with a uniform bound. Combining with \eqref{plateau} and Markov's
+inequality shows that, outside a set of translations of probability
+$O(h e^{-h/2})$,
+\[
+ (1-\zeta)A_*(t_*)=
+ h+R_1(t_*)-R_0(t_*)-\big(C(t_*+h)-C(t_*)\big)\ge h/2 .
+\]
+It follows that
+\begin{equation}\label{amplitude}
+ \int_0^h |A_*'(\theta)|\dd\theta
+ \ge\int_{t_*}^{t_*+h}|A_*'(\theta)|\dd\theta
+ \ge(1-\zeta)A_*(t_*)\ge h/2 .
+\end{equation}
+The first inequality uses the shift rule and $|\zeta|<1$.
+
+Differentiate \eqref{particular} for almost every phase,
+simultaneously for the countably many $n$. We have
+$\|R'_n\|_{L^1[0,h]}\ll_b(1+n)^4 e^{-nh}$ by the same series
+estimate, so $R'_n=o(e^{-\beta nh})$ almost everywhere
+for all $0<\beta<1$ by summation at countably many exponents.
+Consequently the first limit in \eqref{actualrate} is $A_*'(\theta)$
+almost everywhere. The second is
+\[
+ \frac{(1-A(\zeta))^{-1} r(\zeta,b)}{k(\theta)}\, A_*'(\theta)
+\]
+in the scalar notation of \eqref{firstcoord}. Indeed the transform
+of $x_n-k$ has the term $A_*'/(1-\zeta/z)$ from $n\ge0$,
+and the rest is analytic down to every inner radius greater than
+$e^{-h}$. In \eqref{firstcoord} the forcing is analytic on this
+annulus almost everywhere, and $l(1)<1$. Extracting the coefficient
+of this simple pole and dividing by $x_n\to k(\theta)$ gives the
+stated limit. The multiplier is nonzero for almost every translation
+by the linear argument following \eqref{firstcoord}.
+
+\subsection{Quantitative size of the witness}
+From \eqref{periodbudget} and \eqref{uniformmix},
+\[
+ \E_b\int_0^h |R'_0|\ll (1+h)e^h
+      \sum_{j\ge0}|\kappa_j|(j+3)^2h^2e^{-(j+2)h}
+       \ll h^3 e^{-h}.
+\]
+Outside a further set of probability $O(h^2e^{-h})$ this integral
+is at most $h/8$. For $\theta\in[0,h]$, the layer at
+$L=\lfloor\theta\rfloor+1$ gives
+$T(\theta)\le C(\theta)\le L+2h+4/3\le4h$. Also $0<k\le2h$.
+On $E=\{|A_*'|\ge1/4\}\cap[0,h]$ use $|A_*'|\le4h+|R'_0|$
+almost everywhere. Thus \eqref{amplitude} gives
+$h/2\le h/4+4h|E|+h/8$, whence $|E|\ge1/32$.
+
+For the second multiplier put $r_*=|\zeta|$ and
+$\psi=(1-A(\zeta))^{-1}r(\zeta,b)$. Since $P(\zeta)=1$,
+\[
+ \psi=\frac{\sum_i p_i\zeta^{m_i}b_i}{1-A(\zeta)}
+                    -\frac{\sum_i p_i b_i}{1-A(1)}.
+\]
+The coefficient of the translation of the $-2$ letter is at least
+$q/8$. In fact its numerator after taking out $p_{-2}$ and clearing
+denominators is
+\[
+ r_*^{-2}-1-\sum_i p_i a_i(r_*^{-2}-\zeta^{m_i})
+ \ \ge\ \tfrac34(r_*^{-2}-1)-\tfrac32\eps\ \ge\ q .
+\]
+For the even letters use $r_*^{-2}-r_*^2=(r_*^{-2}-1)(1+r_*^2)$,
+$a_i\le1/4$ and total positive even probability at most $1/2$.
+The odd letters have total probability $\eps$ and
+$r_*^{-2}+r_*^{-1}\le6$. Finally $r_*^{-2}-1\ge2q$,
+$\eps\le2q^2$ and $q\le2e^{-h}$. The denominator is positive
+and at most two, and $p_{-2}\ge1/4$.
+Conditioning on all other coordinates costs at most $16e^{-h}$
+in probability to ensure $|\psi|\ge q e^{-h}$.
+This proves both lower bounds on $E$ up to a null set and
+completes Theorem~\ref{rare}.
+
+\section{Readings without the lattice span}\label{sec:recover}
+
+Theorem~\ref{main} uses a single strict level and no averaging.
+The next three variants use different information. The averaging
+question was suggested by the unknown-period calculation in
+\cite{echo}. Here the height variable is the logarithm of a cap
+and positivity also permits division by a measured scalar.
+
+\begin{corollary}[Two caps]\label{twocaps}
+For $t$ large and every $u>0$ the functional
+\[
+ M_{t,u}=\frac{C(t+u;\cdot)-C(t;\cdot)}{C(t+u)-C(t)}
+\]
+is a probability law. For any $0<\alpha<\gamma$,
+\begin{align*}
+ \|M_{t,u}-\rho\|_*&\ll_\alpha e^{-\alpha t}/\min(u,1),\\
+ \|C(t;\cdot)-C(t)M_{t,1}-J\|_*&\ll_\alpha(1+t)e^{-\alpha t}.
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+As a function of the ordinary threshold, $C(\log R)$ is nondecreasing
+and concave. Thus for $0<u\le h$,
+\[
+ C(t+u)-C(t)\ge
+ \frac{e^u-1}{e^h-1}\big(C(t+h)-C(t)\big).
+\]
+For larger $u$ use monotonicity. This gives a lower bound by a fixed
+positive multiple of $\min(u,1)$ for every $u>0$. In the numerator
+subtract $\rho$ times the denominator and use \eqref{capexp}. Both
+the periodic term and $J$ cancel. The second estimate follows from
+the first since $J(1)=0$ and $C(t)=O(1+t)$.
+\end{proof}
+
+One may take $u=1$ or $u=e^{-\sqrt t}$. In the latter case the
+ratio of the two ordinary thresholds tends to one.
+
+\begin{corollary}[One random displacement]\label{random}
+Let $t_j$ be any real sequence with $t_j\ge a j$ for some $a>0$.
+Choose $0<r_j\le1$ with $\log(1/r_j)=o(t_j)$, for instance
+$r_j=1$ or $r_j=e^{-\sqrt{t_j}}$.
+For Lebesgue almost every single $v\in[0,1]$ the same parameter
+works along the entire sequence, in the sense that for all
+$0<\alpha<\gamma$
+\[
+ \Nrm{\frac{T(t_j+r_j v;\cdot)}{T(t_j+r_j v)}-\rho}
+                       =o_v(e^{-\alpha t_j}).
+\]
+In fact the displacements that fail at a given $\alpha$ form a set of
+Hausdorff dimension at most $\alpha$.
+\end{corollary}
+
+\begin{proof}
+The depth $n$ of $t_j+r_j v$ differs from $t_j/h$ by $O_h(1)$.
+In the proof of Lemma~\ref{cover} we need the large-loss estimate
+also at the neighbouring depths used by the inverse and the spatial
+recursion. We give the details, since the phase is moving.
+
+Fix $\alpha<s<\gamma$ and $s<\beta<\gamma$. There is a
+nonnegative kernel $K=(K_i)_{i\in\Z}$ with
+$\sum_i K_i e^{-\beta hi}<\infty$ such that
+\begin{equation}\label{K}
+ D_n(\theta)\le\sum_i K_i d_{n+i}(\theta)
+ \quad(n\in\Z).
+\end{equation}
+Indeed use the forward kernel $(j+1)_{j\ge0}$ from \eqref{moment},
+the absolute Laurent coefficients in \eqref{inverse} and finitely
+many shifts for $x_n-k$. The geometric series of the positive
+spatial operator in \eqref{iteration} has weighted mass
+$1/(1-l(\beta))$. Composition of these bounds and addition of
+the direct loss give \eqref{K}. They use only nonnegative sums and the
+same kernel also has finite weighted mass with $\beta$ replaced by $s$.
+
+If $D_n> e^{-\alpha nh}$, there must be an integer $m$ with
+\[
+ d_m> c\,e^{-\alpha nh}e^{-sh(m-n)}
+\]
+for a small fixed $c>0$. Since $d_m$ is bounded at all heights, this
+requires $m\ge(1-\alpha/s)n-O(1)$. On each possible depth $n$
+for $t_j+r_j v$ the phase is an affine function of $v$ with slope $r_j$. By
+\eqref{periodbudget}--\eqref{covercount}, using the same bound on
+the sum of suprema for $d_m$, this condition at $m$ is covered by
+\[
+ O\big((1+m)^4 e^{\alpha nh+sh(m-n)}\big)
+\]
+intervals in $v$ of size $O(r_j^{-1}e^{-mh})$. For any $q>s$ their
+$q$-cost summed over $m$ is $O_q(r_j^{-q}e^{-(s-\alpha)nh})$,
+and these bounds sum
+over $j$. Letting $q$ and $s$ decrease to $\alpha$ gives the
+dimension bound for failure of the big-$O$ estimate. First applying
+this conclusion to exponents just above $\alpha$ gives the stated
+little-$o$ bound. Divide by the positive mass as before.
+\end{proof}
+
+More generally if $\limsup t_j^{-1}\log(1/r_j)\le\xi<1$, the same
+proof gives dimension at most $\alpha/(1-\xi)$ for
+$0<\alpha<(1-\xi)\gamma$. Take $s>\alpha/(1-\xi)$ and $q>s$
+so close to $s$ that $q\xi<s-\alpha$.
+
+
+\begin{corollary}[Continuous readings]\label{average}
+Put $(Sa)(t)=\int_0^1 a(t+v)\dd v$. For some $\kappa>0$,
+\[
+ \Nrm{(S^jT)(j;\cdot)-\rho}=O(e^{-\kappa j}).
+\]
+Only the unnormalized readings on $[j,2j]$ are used.
+\end{corollary}
+
+\begin{proof}
+One application gives $ST(t;\cdot)=C(t+1;\cdot)-C(t;\cdot)$
+by \eqref{strictderivative}. The error in \eqref{capexp} remains
+exponentially small under forward shifts. It remains to average
+$c(t+1)-c(t)$, a periodic function of mean zero. Take an integer
+$m>h+1$. A sum of $m$ independent uniform variables on $[0,1]$
+has a continuous density positive on $(0,m)$ by convolution. Modulo
+$h$ it dominates a positive multiple of uniform probability, since
+$[1,1+h]\subset(0,m)$. Removing that multiple shows that $S^m$
+contracts the supremum norm on continuous periodic functions of
+mean zero by a factor strictly below one.
+\end{proof}
+
+A fixed integer mesh may stay at a single phase. For instance, take
+$G=e^{mh}$ on disjoint sets of volume $he^{-mh}$ for $m\ge1$
+and zero elsewhere. For $t=nh+\theta$, $n\ge0$ and $0\le\theta<h$,
+one gets
+\[
+ C(t)=nh+\frac{he^\theta}{e^h-1},\qquad
+ T(t)=\frac{he^\theta}{e^h-1}.
+\]
+For $h=1$ the integer readings of the strict tail are all the same
+and different from their period mean.
+
+\section{Sharp scalar examples with both positive losses}\label{sec:example}
+
+We now test the strength of the two scalar inequalities. In this
+section $G$ is a scalar function on a bounded interval with Lebesgue
+measure. There is no assertion that it comes from affine maps. The
+walk has steps $\pm1$ with equal probabilities and $h=\log2$, so
+$Q(z)=z^{-1}/2$. The scalar version of positivity is midpoint
+convexity on each progression, namely
+\begin{equation}\label{convex}
+ F(t-h)+F(t+h)-2F(t)\ge0\qquad(F=B,C).
+\end{equation}
+
+\begin{theorem}[Scalar sharpness]\label{sharp}
+For each $0<\alpha<1$ there is such a $G$ satisfying \eqref{convex},
+$C(t)=t+c(t)+O(e^{-t})$ with $c$ Lipschitz periodic, and
+$d^C(t)=O(e^{-t})$ at positive infinity, for which
+\begin{equation}\label{equal}
+ \Hdim\{\theta\in[0,h):|T(nh+\theta)-k(\theta)|
+                 \ne O(e^{-\alpha nh})\}=\alpha.
+\end{equation}
+There is also an example with a prescribed phase where the error
+tends to zero arbitrarily slowly, even at a jump of $k$.
+\end{theorem}
+
+\subsection{Moving part of a layer to the left}
+Take a countable family of intervals $[a_j,b_j)\subset[0,h)$ with
+$b_j<h$, weights $w_j>0$ and integers $N_j\ge2$. Require
+\begin{equation}\label{budget}
+ 4\sum_j w_j<h,\qquad
+ \sum_{N_j>n} w_j(b_j-a_j)\ll 2^{-n}\qquad(n\ge1).
+\end{equation}
+Choose a positive measure $\nu$ on $[0,h)$ of mass $h$ dominating
+$\sum_j 2w_j(\delta_{a_j}+\delta_{b_j})$, and let
+$F(\theta)=\nu([0,\theta])$. For $n\ge1$ set
+\begin{align}
+ u_n(\theta)&=\sum_j w_j\frac{(N_j-n)_+}{N_j-1}
+                                  \ind_{[a_j,b_j)}(\theta),\nonumber\\
+ B(nh+\theta)&=(n-1)h+F(\theta)+u_n(\theta).
+ \label{moving}
+\end{align}
+Set $B(t)=0$ for $t<h$. These formulas give a nondecreasing
+right-continuous function on the entire line. Within each period
+at most $w_j$ is moved from $b_j$ to $a_j$. At its right endpoint
+$F$ tends to $h$ and $u_n$ tends to zero by dominated convergence.
+
+For $n\ge1$ the successive differences at a phase are
+\[
+ B((n+1)h+\theta)-B(nh+\theta)
+  =h-\sum_{N_j>n}\frac{w_j}{N_j-1}\ind_{[a_j,b_j)}(\theta).
+\]
+These are nondecreasing in $n$. The first rise from zero is
+$F(\theta)+u_1(\theta)$. It is no larger than the displayed
+difference at $n=1$, since $h-F(\theta)$ contains at least $2w_j$
+for each interval containing $\theta$. Thus \eqref{convex} holds
+for $B$ even across the initial levels. Paying for these first
+levels ensures positivity on the entire progression.
+
+The finite measure $e^{-t}dB(t)$ is the distribution of $\log G$
+on the positive set of a function $G$ on an interval of that mass,
+by the generalized inverse distribution function. Indeed
+$\int_{\{0<G\le e^t\}}G\dd y=B(t)$. Therefore the cap is exactly
+\[
+ C(t)=\int_0^\infty e^{-v}B(t+v)\dd v
+\]
+and inherits \eqref{convex}. Extend $V(\theta)=F(\theta)-h$
+by $V(t+h)=V(t)+h$. Write
+$U(t)=\int_0^\infty e^{-v}V(t+v)\dd v$. This gives
+$U(t+h)=U(t)+h$ and $U'_+=U-V$ by right continuity of $V$.
+By \eqref{budget}, $\int_0^h u_n\ll 2^{-n}$. Splitting the integral
+over successive periods gives, uniformly for $0\le\theta<h$,
+\begin{align}
+ C(nh+\theta)&=nh+U(\theta)+O(2^{-n}),\nonumber\\
+ T(nh+\theta)&=k(\theta)-u_n(\theta)+O(2^{-n}),
+                 \qquad k=U-V. \label{slow}
+\end{align}
+This also gives $d^C(t)=O(e^{-t})$. The function $U$ is locally
+absolutely continuous with bounded derivative, by the integral
+formula and periodicity of $U-V$. The functions $u_n$ tend pointwise to
+zero as $n$ tends to infinity. A delayed part of a layer contributes
+to the strict tail with a negative sign, consistent with
+Proposition~\ref{oneside}.
+
+\subsection{An exceptional set of the limiting dimension}
+Fix a closed interval inside $(0,h)$ and identify it affinely with
+$[0,1]$. Construct a compact binary digit set $K_\alpha$ by allowing
+either bit at selected positions and forcing the other bits to be
+zero. Arrange that among the first $N$ bits the number of free bits
+for large $N$ is
+\[
+ f_N=\fl\alpha N-6\log_2(N+1)\fr .
+\]
+This is possible since the increments are eventually zero or one
+and the count lies between $0$ and $N$. The $2^{f_N}$ closed binary
+intervals give the upper dimension bound $\alpha$. The image of
+independent fair choices at free positions gives mass at most
+$O(2^{-f_N})$ to any interval of length $2^{-N}$ after rescaling,
+so the dimension is exactly $\alpha$.
+
+At each sufficiently large $N$, enlarge every retained interval
+slightly to cover it by a half-open interval of length $O(2^{-N})$
+inside $(0,h)$. Use all these intervals in \eqref{moving} with
+\[
+ N_j=N,\qquad w_j=c_0 N^2 2^{-\alpha N}.
+\]
+The total weight at $N$ is $O(c_0 N^{-4})$. Taking $c_0$ small gives
+\eqref{budget}. At every $\theta\in K_\alpha$,
+$u_{N-1}(\theta)\ge c_0 N^2 2^{-\alpha N}/(N-1)$.
+It follows from \eqref{slow} that the big-$O$ estimate in
+\eqref{equal} fails on $K_\alpha$. The reverse bound follows
+from Lemma~\ref{cover} and scalar propagation, which use only the
+stated scalar hypotheses.
+
+Finally fix $\theta_*\in[0,h)$ and any positive sequence
+$\eta_n\to0$. Take $a_j=\theta_*$, $b_j=\theta_*+2^{-N_j}$
+and $w_j=c_0 2^{-j}$ with $c_0$ small. Choose even $N_j$ increasing
+so rapidly that $b_j<h$ and $\eta_{N_j/2}+2^{-N_j/2}\le 2^{-2j}$.
+Then \eqref{budget} holds and $u_{N_j/2}(\theta_*)\ge w_j/2$.
+Consequently the error is not $O(\eta_n)$ there. The permanent
+atom of $\nu$ at $\theta_*$ makes this a jump of $k$.
+This proves Theorem~\ref{sharp}.
+
+One can have uncountably many phases with no positive exponent.
+Allow the bits in positions $2^j$ to vary and fix all others.
+At level $N$ there are $O(N)$ intervals. Use the same enlargements
+with weights $c_0 N^{-3}$ at every sufficiently large $N$.
+The budget holds, and $u_{N-1}$ is bounded below by $c_0 N^{-4}$
+on this uncountable zero-dimensional set.
+
+The scalar examples leave a geometric question. For the densities
+from \eqref{branch}, does the measure $dV$ obey a uniform right
+power bound, or is there another reason for a positive exponential
+rate at every fixed phase? Any such argument must use more than
+the two signs in \eqref{convex} and the exponential cap error.
+
+\section{Sharpness for a pair of marks}\label{marks}
+
+We can also test the spatial conclusion of Theorem~\ref{main}
+without requiring an affine realization. Add two marks $-$ and $+$
+at distance one. Give each mark its own observation on a bounded
+interval and push the readings to the two marks. A nondecreasing
+right-continuous cumulative function $B^\pm(t)$ vanishing at the
+negative end and with $\int e^{-t}dB^\pm(t)<\infty$ defines such an
+observation as in Section~\ref{sec:example}. Use the two constant maps
+to the respective marks, with probabilities $1/2$ and increments
+$-h,+h$. Their stationary law has equal weights. The two component
+inequalities for $B$ are
+\begin{equation}\label{marksineq}
+ B^-(t)\le\tfrac12 B(t-h),\qquad B^+(t)\le\tfrac12 B(t+h),
+ \qquad B=B^-+B^+ .
+\end{equation}
+They imply the corresponding inequalities for $C$ by forward
+integration. Thus these examples satisfy the positive spatial
+recursions, with genuine truncations and strict levels on the
+observation space. The constant maps are used only to push the
+readings between marks. They do not supply invertible affine branches.
+
+\begin{proposition}\label{marksthm}
+In this model the dimension bound $\alpha$ is attained also for
+the normalized error. Moreover the uniform bound $O(1/n)$ cannot be
+improved to $o(1/n)$, even if every fixed phase has exponential
+convergence. On a single prescribed phase the bound $o(1/n)$ need
+not admit any prescribed further factor tending to zero.
+\end{proposition}
+
+\begin{proof}
+First take the construction \eqref{moving} and set
+\[
+ B^-(t)=\tfrac12 B(t-h),\qquad B^+(t)=B(t)-B^-(t).
+\]
+Both are nondecreasing. To see this, the phase measure of the $n$th
+period is
+\[
+ \nu_n=\nu+\sum_j w_j\frac{(N_j-n)_+}{N_j-1}
+                         (\delta_{a_j}-\delta_{b_j}).
+\]
+For $n\ge2$, $\nu_n-\nu_{n-1}/2\ge0$ by the reserved mass
+$2w_j$ at each endpoint, counting multiplicities. This includes
+possible jumps at phase zero. Apply \eqref{convex} for the other
+inequality in \eqref{marksineq}. We have
+$T^-(t)=T(t-h)/2$. Since the marks have distance one, the normalized
+error in $\|\cdot\|_*$ is exactly
+\begin{equation}\label{markratio}
+ \frac{|x_n-x_{n-1}|}{2x_n}.
+\end{equation}
+At $n=N$ on $K_\alpha$ the difference $u_{N-1}-u_N$ is at least
+$c_0 N^2 2^{-\alpha N}/(N-1)$. There is no cancellation between
+layers. Equation~\eqref{slow} gives the claimed dimension lower
+bound. The upper bound follows from the scalar upper estimates at
+$n$ and $n-1$. For any $\eta_n\downarrow0$, take the single-phase
+construction with $\eta_{N_j}\le 2^{-2j}$ and
+$N_j2^{-N_j}\le 2^{-2j}$. Then \eqref{markratio} at $N_j$
+is bounded below by a constant times $2^{-j}/N_j$, giving failure
+of $O(\eta_n/n)$.
+
+For the uniform assertion choose $0<b<h$ and $0<w<h/2$, and put
+$a_N=b-c_1 2^{-N}$ for $N\ge2$ with $a_2>0$. In \eqref{moving}
+use $F(\theta)=h\ind_{\{\theta\ge b\}}$. Replace $u_n$ on the cell
+$[a_N,a_{N+1})$ by
+\[
+             w\frac{(N-n)_+}{N-1}
+\]
+and let it vanish elsewhere. At fixed $n$ it increases up to $b$
+with left limit $w$, so $B$ is nondecreasing and right continuous.
+It satisfies \eqref{convex} by convexity in $n$ of the displayed
+coefficient and the inequality $2w\le h$ at the initial step.
+Since $u_n$ is supported in $[a_{n+1},b)$ up to the first period,
+\eqref{slow} holds again. Every fixed phase eventually has $u_n=0$.
+
+This time put $B^+=B$ below $2h$ and $B^+(t)=B(t+h)/2$ at and
+above $2h$. Set $B^-=B-B^+$. The two prescriptions match at the
+boundary since the first period ends with mass $h$ and $B(3h)=2h$.
+For $n\ge2$ the phase measure has an atom $h-w$ at $b$ and masses
+\[
+       \frac{w(n-1)}{(N-1)(N-2)}\quad\text{at }a_N,\qquad N>n .
+\]
+Thus $\nu_{n+1}\le2\nu_n$ for $n\ge2$, and both components are
+nondecreasing. For $t<h$ we have $B^-(t)=B^+(t)=0$. For $h\le t<2h$
+the first step of convexity gives $B(t)\le B(t+h)/2$, and from $2h$
+on convexity gives $B^-(t)\le B(t-h)/2$. This verifies
+\eqref{marksineq}. At all large heights $T^+(t)=T(t+h)/2$.
+For $\theta\in[a_{n+1},a_{n+2})$ we have
+$u_n(\theta)-u_{n+1}(\theta)=w/n$.
+The forward version of \eqref{markratio} now proves the uniform
+lower bound. This example also shows how a moving phase can prevent
+uniform convergence of the unnormalized readings.
+\end{proof}
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+
+\bibitem{D}
+\emph{Critical densities and the information in a self-affine point}.
+Hexagon Math, \href{https://hexagonmath.org/2612.12817v1}{2612.12817v1}
+(2026).
+\href{https://github.com/AxelHu/math-research/tree/565f40774c1156295f3cc817fb462b3a5f19937e/publications/2612.12817}{Archived source and PDF}.
+
+\bibitem{Baker}
+S.~Baker.
+\emph{On the cardinality and complexity of the set of codings for
+self-similar sets with positive Lebesgue measure}.
+\href{https://arxiv.org/abs/1402.7229}{arXiv:1402.7229} (2014).
+
+\bibitem{BK}
+S.~Baker and D.~Kong.
+\emph{On the complexity of the set of codings for self-similar sets
+and a variation on the construction of Champernowne}.
+\href{https://arxiv.org/abs/1810.07083}{arXiv:1810.07083} (2018).
+
+\bibitem{Kevei}
+P.~Kevei.
+\emph{Implicit renewal theory in the arithmetic case}.
+\href{https://arxiv.org/abs/1609.07339}{arXiv:1609.07339} (2016).
+
+\bibitem{echo}
+OpenAI.
+\emph{Vacuum gravitational collapse V. Stable attractors and curvature
+growth in vacuum collapse} (2026).
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/build/main.tex#L3216-L3295}{Section on eliminating the unknown echo period}.
+
+\end{thebibliography}
+\end{document}
