@@ -1,0 +1,2174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Hausdorff dimensions of Cartesian powers},pdfsubject={Independent samples, mixed products and Fourier decay}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Hausdorff dimensions of Cartesian powers}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\di}{\dim_{\mathrm H}}
+\newcommand{\mH}{m_{\star}}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\cl}{\operatorname{Clust}}
+\newcommand{\bhat}{\widehat{\Z}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\fs}{\mathrm{FS}}
+\newcommand{\dimF}{\dim_{\mathrm{F}}}
+\newcommand{\ubar}{\underline{\kappa}}
+\newcommand{\obar}{\overline{\kappa}}
+\newcommand{\mab}{\mathcal M_b}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hz}{\mathsf H}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\e}{\mathrm e}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ddim}{\underline{\dim}_{\mathrm H}}
+\newcommand{\udim}{\overline{\dim}_{\mathrm H}}
+\newcommand{\dm}{\dim_{\mathrm P}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\bb}{\mathbf b}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Hausdorff dimensions of Cartesian powers\par}
+\medskip
+{\large Independent samples, mixed products and Fourier decay\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+\begin{abstract}
+We characterize the sequences of Hausdorff dimensions of the Cartesian
+powers of a compact subset of the line. The only restrictions are
+superadditivity and an increase of at most one per step, starting
+from zero. If one probability is to realize the dimensions on every
+set of positive product measure, the dimension per copy must also
+be nondecreasing.
+
+More generally, we give finite linear tests for the simultaneous
+prescription of three dimensions on all mixed products of a countable
+family. These are the lower and upper Hausdorff dimensions of the
+product probability and the Hausdorff dimension of its support.
+The distinction matters already in the third power. A positive
+probability of finding a pair with high dimension forces the same
+estimate on two pairs sharing one entry. At order seven even testing
+every way of copying one such event can give a strictly wrong answer.
+We prove a sharp inequality by combining two events.
+
+The realizations have full information dimension and full intermediate
+dimensions at every positive parameter. We can attain the Fourier
+decay exponents given by the one-dimensional Hausdorff bounds.
+In a second version we impose prescribed empirical limit sets for
+analytic observations and show that deviations at comparable times
+can be kept apart for every finite tuple of distinct support points.
+For simultaneous orbit laws the same construction realizes different
+families of limits almost surely and on a residual set.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+\section{How large can a power be?}\label{sec:intro}
+
+For a nonempty compact set $K\subset(0,1)$ put $h_0=0$ and
+$h_r=\di K^r$ for $r\ge1$. Here $K^r$ is a Cartesian power,
+with the maximum metric. A probability $\mu$ of support $K$ gives
+two further sequences. For any Borel probability $\nu$ on a cube put
+\[
+ \ddim\nu=\inf_{\nu(A)>0}\di A,\qquad
+ \udim\nu=\inf_{\nu(A)=1}\di A,
+\]
+where $A$ ranges over Borel sets. Write
+\[
+       l_r=\ddim \mu^{\otimes r},\qquad
+       u_r=\udim \mu^{\otimes r}.
+\]
+Always $l_r\le u_r\le h_r$. Thus $l_r=h_r$ means that every Borel
+subset of $K^r$ of positive product probability has dimension $h_r$.
+
+\begin{theorem}[Powers of one set]\label{th:one}
+A sequence $(h_r)_{r\ge0}$ occurs if and only if
+\begin{equation}\label{eq:elementary}
+ h_0=0,\qquad 0\le h_1\le1,\qquad
+ h_{p+q}\ge h_p+h_q,\qquad h_{r+1}\le h_r+1 .
+\end{equation}
+One can simultaneously have $l_r=u_r=h_r$ at every order
+if and only if, in addition,
+\begin{equation}\label{eq:per}
+                       h_r/r\text{ is nondecreasing for } r\ge1 .
+\end{equation}
+In either realization one may require
+\[
+  \lim_{j\to\infty} \frac{\Hz(\DD_j\mu)}j=1,\qquad
+  \widehat\mu(\xi)=o\big(|\xi|^{-h_1/2}\big)
+        \quad (|\xi|\to\infty).
+\]
+For $h_1=0$ one may replace the last bound by any prescribed
+subpower envelope as in Section~\ref{sec:profile}.
+\end{theorem}
+
+Here $\DD_j$ is the half-open dyadic grid of side $2^{-j}$, $\Hz$
+is Shannon entropy in bits, and $\widehat\mu(\xi)=\int e(-\xi x)\dd\mu(x)$
+with $e(t)=\exp(2\pi i t)$ and $\xi$ real. We use binary logarithms
+unless indicated otherwise. The marginal decay assertion makes $K$
+a Salem set. The first realization can always have $l_r=r h_1$ and
+$u_r=h_r$. Both intermediate dimensions of $K^r$ are $r$ for every
+positive parameter, even when all $h_r$ vanish.
+
+\begin{example}\label{ex:powers}
+For any $a\in[0,1]$ the smallest and largest sequences with
+$h_1=a$ are $ra$ and $r-1+a$ for $r\ge1$. Both satisfy
+\eqref{eq:per}. In contrast $h_r=\lfloor r/2\rfloor$ satisfies
+\eqref{eq:elementary} but $h_2/2>h_3/3$. It is possible to
+achieve the three dimensions $l_r=0$, $u_r=h_r=\lfloor r/2\rfloor$
+on the same support.
+\end{example}
+
+The new restriction when $l_r$ and $u_r$ are prescribed separately
+can be seen without a long sequence. We will prove that
+\begin{equation}\label{eq:first}
+                   u_3\ge u_2+\tfrac12 l_2.
+\end{equation}
+For example, $l_1=u_1=2/5$, $l_2=6/5$, $u_2=7/5$,
+$l_3=9/5$, $u_3=19/10$ pass separate superadditivity,
+the increment bounds and the monotonicity test on $l_r/r$.
+They fail \eqref{eq:first}. For a second illustration we will see
+in Section~\ref{sec:seven} why, with six earlier values of each sequence
+fixed and $l_7$ given, a proposed $u_7$ of $5/2$ must be raised to
+$21/8$. We give a complete test in the next section. The resulting conditions can be used through any finite
+order without deciding on an extension first.
+
+\paragraph{Two questions of Zindulka.}
+One compact set answers both of the last two questions on
+p.~35 of \cite{Z}. Take $0\le a<c<1$ and set $h_r=a+(r-1)c$ for
+$r\ge1$. This sequence is superadditive, with increasing $h_r/r$.
+Use the second realization in Theorem~\ref{th:one}. Writing
+$p(E)=\lim_{r\to\infty}\di E^r/r$, we have
+\[
+  a=\di K < \inf_{K=\bigcup_i E_i}\sup_i p(E_i)
+    =p(K)=c < \inf_{K=\bigcup_i E_i}\sup_i\underline{\dim}_{\rm B} E_i=1.
+\]
+The infima are over countable covers by subsets of $K$. The last
+infimum is the lower packing dimension. Indeed, some piece $E$
+has positive outer probability $z$. Every Borel superset of $E^r$
+has product probability at least $z^r$, by induction on $r$ using
+sections and Fubini. Thus $\di E^r=h_r$, since a set of smaller
+dimension would have a Borel superset of smaller dimension by
+intersecting countably many open covers of vanishing cost.
+If $E$ meets $N_j$ dyadic cells of depth $j$, conditioning on
+their union bounds the entropy by $1+z\log N_j+(1-z)j$.
+Full information dimension now gives $\log N_j/j\to1$.
+
+\subsection{Context and method}
+
+The classical product inequalities bound the Hausdorff dimension
+of a product from below by the sum of the Hausdorff dimensions and
+from above by using the packing dimension of one factor.
+Wei, Wen and Wen \cite[Theorems 1--3]{WWW} use synchronized digit
+restrictions to realize ranges for two factors, separately for
+several dimensions and under positivity hypotheses.
+Haase \cite{Haase,HaaseP} gives
+estimates for products of measures. Zindulka \cite{Z} studies the
+limit of $h_r/r$ and its relation to covers at common depths.
+For intermediate dimensions we use the definition in \cite{FFK}.
+The distinction between the entropy of one measure at each depth and
+the cost of covering a fixed number of copies is also central to the
+constructions for sub-self-similar sets in \cite{Prefix}.
+We impose no self-similarity. For the connection between lower
+information dimension and the mean Hausdorff dimension of a full
+shift, see \cite[Theorem A]{LPSS}.
+
+A useful quantity is the loss from one bit per digit. For a tuple one
+adds the losses at a \emph{common} depth and then takes a limit superior.
+To keep the dimension of some product high, reserve a collection
+of regions, one for each factor, in which the total loss can never
+be too large. To give every tuple a short cover, assign it a depth
+at which the loss is as large as possible under these constraints.
+A region can occur many times in the tuple. This accounts for both
+the simple answer for sets and the additional inequalities for
+independent samples.
+
+Section~\ref{sec:necessary} proves the necessities.
+Section~\ref{sec:finite} gives the finite allocation argument and a
+short digit proof for sets alone. Sections~\ref{sec:thin}--\ref{sec:fourier}
+construct the simultaneous measures. The result about analytic
+observations uses additional inputs from \cite{PN} only in the last
+part of the paper. It can be omitted throughout the product problem.
+\section{Three dimensions of mixed products}\label{sec:profile}
+
+Fix a finite or countable set of colors. A type $\alpha$ is a finitely
+supported vector of nonnegative integers on the colors. We use
+$|\alpha|=\sum_i\alpha_i$ and the unit types $e_i$. Prescribe types
+in a downward closed collection containing zero and the unit types.
+All conditions are restricted to this collection. Put
+\[
+ K^\alpha=\prod_i K_i^{\alpha_i},\qquad
+ \mu^\alpha=\bigotimes_i\mu_i^{\otimes\alpha_i},
+ \quad K_i=\supp\mu_i\subset(0,1).
+\]
+The three desired values $l(\alpha),u(\alpha),h(\alpha)$ are
+$\ddim\mu^\alpha,\udim\mu^\alpha,\di K^\alpha$, respectively.
+Write the corresponding losses as
+\begin{equation}\label{eq:deficits}
+ L(\alpha)=|\alpha|-l(\alpha),\quad
+ U(\alpha)=|\alpha|-u(\alpha),\quad
+ D(\alpha)=|\alpha|-h(\alpha).
+\end{equation}
+Thus the largest loss is $L$. If $S$ is a finite set of positions
+with a color at each position, write $[S]$ for its type. For convenience
+we write $L(S)$ for $L([S])$, and similarly for the other functions.
+
+\subsection{The tests}
+
+Require all three functions to be nondecreasing in the componentwise
+order and subadditive, with
+\begin{equation}\label{eq:base}
+                0\le D(\alpha)\le U(\alpha)\le L(\alpha)\le|\alpha|.
+\end{equation}
+For a set $S$ of prescribed type define the polytope
+\[
+ \XX(S)=\left\{x\in[0,1]^S:
+               x(T):=\sum_{j\in T}x_j\le L(T)\quad(T\subset S)\right\}.
+\]
+Throughout, subset notation allows equality. The first test is
+\begin{equation*}\tag{L}\label{eq:L}
+                  \max_{x\in\XX(S)}x(S)=L(S).
+\end{equation*}
+
+For the second test partition $S$ into groups $G$. Within each group
+partition the positions into nonempty classes $C$, each of one color.
+Several classes can have the same color. Let $\widehat G$ contain one
+representative of each class in $G$. For this choice of partitions
+require
+\begin{equation*}\tag{U}\label{eq:U}
+ \max\left\{x(S):x\in\XX(S),\
+   \sum_{C\text{ in }G}\max_{j\in C} x_j\le U(\widehat G)
+                         \text{ for every }G\right\}\ge U(S).
+\end{equation*}
+Test every pair of partitions. Equivalently impose $x(T)\le U(\widehat G)$
+for every transversal $T$ selecting one position from each class in $G$.
+These are finite linear feasibility tests at each type.
+The empty type needs no test.
+
+\begin{theorem}[Mixed products]\label{th:main}
+The monotonicity and subadditivity conditions, \eqref{eq:base},
+\eqref{eq:L} and \eqref{eq:U} are necessary and sufficient. The
+realization may use disjoint compact supports in any given open
+subinterval of $(0,1)$ and has the following additional properties.
+\begin{enumerate}
+\item Every $\mu_i$ has information dimension one. All finite mixed
+products have full packing dimension and full lower and upper
+intermediate dimensions at each positive parameter.
+\item For every type with $D(\alpha)>0$ prescribe a gauge $g_\alpha$
+of exponent $h(\alpha)$. One can have
+$\HH^{g_\alpha}(K^\alpha)=\infty$ simultaneously.
+\item For every color $i$ the probability $\mu_i$ has Fourier decay
+$o(|\xi|^{-l(e_i)/2})$. The analogous bounds at $u(e_i)$ and $h(e_i)$ can be attained
+by a probability absolutely continuous with respect to $\mu_i$
+and a probability carried by $K_i$, respectively.
+When an exponent is zero, one can demand decay $o(\Psi_i(|\xi|))$
+for an arbitrary prescribed subpower envelope.
+\end{enumerate}
+\end{theorem}
+
+An envelope is a positive nonincreasing function on $[1,\infty)$
+tending to zero. Subpower means
+\begin{equation*}\tag{S}\label{eq:S}
+                 \log(1/\Psi_i(t))=o(\log t).
+\end{equation*}
+At small frequencies use its value at one. A gauge is positive and
+nondecreasing near zero, tends to zero there and has exponent $a$ if
+$\log g(t)/\log t\to a$. For $h(\alpha)>0$ one may in particular
+take $g_\alpha(t)=t^{h(\alpha)}$. For ordinary Hausdorff measure in
+dimension zero it suffices that the set be infinite.
+
+The powers in (iii) are optimal as exponents in $[0,1]$. Indeed
+$O(|\xi|^{-t/2})$ gives finite $v$-energy for $0<v<t\le1$.
+For example integrate a Gaussian of width $r$ against the difference
+of two independent samples and use Fourier inversion to bound
+the probability of distance at most $r$ by $O(r^w)$ for any
+$v<w<t$. Summation gives the energy claim. Restricting to sets of
+positive mass preserves finiteness of energy and forces their dimension
+to be at least $v$, by restricting further to bounded potential.
+This gives the respective upper bounds by the definitions of $l,u,h$.
+
+\begin{corollary}\label{cor:single}
+For sets alone one needs just $0\le D(\alpha)\le|\alpha|$,
+monotonicity and subadditivity of $D$. There is a realization with
+$U=D$ and $L(\alpha)=\sum_i\alpha_i D(e_i)$. For $L=U=D$ the
+only additional condition is \eqref{eq:L} for $D$.
+\end{corollary}
+
+For a single color, \eqref{eq:L} says that $L_r/r$ is nonincreasing.
+Indeed average the subset inequalities of each size at a maximizer.
+Conversely use the constant vector $L_r/r$. In particular the
+corollary gives Theorem~\ref{th:one}.
+\section{An application to prescribed orbit limits}\label{sec:observations}
+
+Here is the arithmetic version of the construction. Its main
+feature is an assertion about \emph{all distinct points}, including
+tuples of product probability zero.
+
+\subsection{The data in one color}
+
+For each color separately take the data of \cite[Theorem 2.1]{PN}.
+An observation is a pair $(b,f)$, where $b\ge2$ is an integer which
+is not a proper integer power and $f$ is nonconstant real analytic
+on an open interval containing $[0,1]$. Take a nonempty finite or
+countable list. At the same base disallow $f=rg+c$ for two entries,
+$r\in\Q\setminus\{0\}$ and $c\in\R$. There is no cross-color restriction.
+Write $\T=\R/\Z$ and let $\bhat$ denote the profinite integers,
+recording all time residues. Use the probability
+\[
+ P_{b,n}(y)=\frac1n\sum_{j=0}^{n-1}\delta_{(j,b^jy\bmod1)}
+                          \quad\text{on }\bhat\times\T .
+\]
+For each observation prescribe a compact connected set $A_{b,f}$
+of probabilities invariant under $(a,z)\mapsto(a+1,bz)$ and containing
+product Haar probability $\mH$. An entry is active if its prescribed
+set is not a singleton. Let $E$ consist of points $x\in(0,1)$ for
+which the cluster set of $P_{b,n}(f(x))$ is $A_{b,f}$ at every entry.
+Put
+\begin{equation}\label{eq:s}
+ s=\inf_{(b,f)}\inf_{\lambda\in A_{b,f}}
+            \frac{h_b(\pi_*\lambda)}{\log b},
+\end{equation}
+where $\pi$ is projection onto the circle and $h_b$ is metric entropy
+of multiplication by $b$ in bits. We use subscripts $i$ to distinguish
+colors when needed.
+
+Take a finite nonempty list of distinct points $x$ and for each
+a nonempty finite selection of its observations. For an integer
+$q\ge1$, consider all tuples of the empirical laws at lengths chosen
+separately from $[n/q,qn]$. Call the following the separation condition:
+the cluster set as $n\to\infty$ consists exactly of the tuples where
+one entry ranges over its prescribed set and the others equal $\mH$.
+In particular every such tuple occurs at equal lengths. For one point
+this condition for all its finite tests and all $q$ defines $E_*$
+of \cite{PN}. We always ask for all choices of the points and tests.
+These are tuples of empirical laws. Their joint distribution at
+individual times is a different question.
+
+\begin{theorem}[Distinct points]\label{th:obs}
+Impose the additional constraints $h(e_i)\le s_i$ on the data of
+Theorem~\ref{th:main}. Retain (i) and (ii), and replace (iii) by
+\[
+           \widehat\mu_i(\xi)=o(\Psi_i(|\xi|))\qquad (|\xi|\to\infty)
+\]
+for any envelopes satisfying \eqref{eq:S}, assuming also
+\begin{equation*}\tag{D}\label{eq:D}
+                       \sum_{j\ge1}\Psi_i(2^{2^j})=\infty
+\end{equation*}
+in each color having an active affine observation. Then one can
+require $K_i\subset E_{*,i}$ and the separation condition on the
+whole union of supports.
+
+The additional dimension constraints are necessary. In any color
+with an affine observation, \eqref{eq:S} is necessary for separation,
+and \eqref{eq:D} is necessary if an affine observation is active.
+These necessities hold even for big-oh decay at integer frequencies.
+\end{theorem}
+
+\begin{corollary}[Largest powers]\label{cor:largest}
+For a single list with $s<1$ there is a compact
+$K=\supp\mu\subset E_*$ in any given open subinterval with
+\[
+       \di K^r=\di E_*^r=\di E^r=r-1+s
+                        \qquad (r\ge1).
+\]
+One may retain separation and the stated real-frequency bound.
+The same probability can have information dimension one and
+$l_r=u_r=r-1+s$ for every $r$. Moreover every nonempty relatively
+open subset of $K^r$ has infinite Hausdorff measure for any one
+preassigned gauge of exponent $r-1+s$ per order.
+\end{corollary}
+
+Indeed take $D=U=L=1-s$ on nonempty types. Any vector in
+$\XX(S)$ satisfies all the transversal bounds. The upper bound for
+$E^r$ follows from $\di E=s$ by \cite[Theorem 2.1]{PN} and covering
+the other $r-1$ coordinates by cubes at the covering scale of the
+first. The local gauge assertion uses the positive-probability
+version of the estimate in Section~\ref{sec:apply}. If no observation
+is active, $s=1$ and $E_*$ has full Lebesgue measure. The corresponding
+dimension statements still hold, with no infinite critical measure
+claim.
+
+\subsection{What happens at a common time?}
+
+Select one observation $(b_j,f_j)$ at each of $r$ positions of
+specified colors, allowing repetitions. On the product of supports
+consider the empirical law of
+\begin{equation}\label{eq:common}
+            \big(t,b_1^t f_1(x_1),\ldots,b_r^t f_r(x_r)\big)
+                 \quad(0\le t<n)
+\end{equation}
+on $\bhat\times\T^r$. Let $\mathcal J$ consist of all probabilities
+invariant under simultaneous advance of the clock and the circle
+maps whose phase-circle marginals all equal $\mH$, except that
+one of them may be any member of its prescribed set. Write
+$\mathcal J_0$ for the subfamily obtained by taking this one
+phase-circle marginal and adjoining independent circle Haar
+coordinates.
+
+\begin{theorem}[Two notions of typicality]\label{th:typical}
+In Theorem~\ref{th:obs} one can additionally achieve the following
+simultaneously on all finite products, including types with no
+dimension specified.
+\begin{enumerate}
+\item For product probability almost every tuple, the cluster set in
+\eqref{eq:common} equals $\mathcal J_0$.
+\item On a dense $G_\delta$ of tuples it equals $\mathcal J$.
+\end{enumerate}
+The sets of tuples in each conclusion can be chosen in common for
+all choices of the observations on that product.
+\end{theorem}
+
+For instance, take just the identity at base two and prescribe only
+the Haar limit. The construction gives compact sets of normal numbers.
+Almost surely the difference of two independent samples is normal.
+For a topologically generic pair its difference has every doubling
+invariant probability as a circle limit, since such laws arise as
+differences of two uniform coordinates by adding independent
+uniform noise to one and using that noise as the other.
+These alternatives hold even on supports of dimension zero.
+\section{Why the two tests are necessary}\label{sec:necessary}
+
+\subsection{Dyadic information}
+
+For $\nu$ on a bounded cube let $Q_j(x)$ be the dyadic cube containing
+$x$ at depth $j$. Put
+\[
+               b_\nu(x)=\liminf_j
+                      \frac{-\log\nu(Q_j(x))}{j}.
+\]
+Then $\ddim\nu=\essinf b_\nu$ and $\udim\nu=\esssup b_\nu$ with
+respect to $\nu$. For the lower bounds restrict to a set of positive
+measure where the upper bound $2^{-jt}$ on cell masses holds from a
+common depth onward. This works below the essential infimum inside
+any positive-measure set, and below the essential supremum inside any
+full-measure set. Balls meet a bounded number of comparable cells.
+For the reverse bounds the set where $b_\nu<t$ is covered infinitely
+often by at most $2^{jt}$ cells at depth $j$. Let $t$ decrease to the
+corresponding essential bound.
+
+For $X$ sampled from $\mu_i$ define its loss at depth $j$ by
+\[
+ z_j(X)=\max\{0,1+j^{-1}\log\mu_i(Q_j(X))\}.
+\]
+It lies in $[0,1]$. Truncation changes the value by $o(1)$ almost
+surely, since cells of mass below $2^{-(1+\eps)j}$ have total mass
+at most $2^{-\eps j}$. For independent samples at the positions of
+$S$, let
+\[
+ F(T)=\limsup_j\sum_{k\in T}z_j(X_k),\qquad T\subset S .
+\]
+Products multiply cell masses. Consequently
+\begin{equation}\label{eq:ess}
+ L(T)=\esssup F(T),\qquad U(T)=\essinf F(T).
+\end{equation}
+This proves monotonicity. For subadditivity use
+$F(S)\le F(T)+F(S\setminus T)$. For $U$ we use independence to
+approach both essential infima at once.
+The inequalities for $D$ follow from the elementary product bounds:
+a cover of the old set can be extended over one more unit interval
+at cost one dimension, and the product of two compact sets has
+dimension at least the sum of their dimensions. For the latter take
+products of Frostman probabilities at exponents below the dimensions,
+using exponent zero for a zero-dimensional set.
+This proves the preliminary conditions, including \eqref{eq:base}.
+
+To see \eqref{eq:L}, choose a tuple with $F(S)>L(S)-\eps$ on which
+all the subset bounds $F(T)\le L(T)$ hold. Take a simultaneous
+limit of the losses along a subsequence realizing $F(S)$. This is
+a feasible vector. Compactness gives the result as $\eps\downarrow0$.
+
+\subsection{Copying positions in a positive event}\label{sec:copy}
+
+Given a positive product-probability event in finitely many positions,
+we can replace each position by any finite number of independent
+copies and find a positive event where every transversal is in the
+original event. Indeed find a rectangle of positive measure where
+the relative probability of failure is smaller than the reciprocal
+of the number of transversals. Such a rectangle exists by approximating
+the event in measure by finite unions of dyadic rectangles and refining
+to a common depth. Draw all the copies in their respective factors of
+this rectangle, conditionally independently. The union bound proves
+the assertion.
+
+For each group in \eqref{eq:U}, apply this to the event
+$F(\widehat G)\le U(\widehat G)+\eps$, making one copy for each
+member of a class. The groups are disjoint so the combined event
+has positive probability. Choose a tuple in it satisfying the
+almost sure subset bounds and $F(S)\ge U(S)$. Along a subsequence
+realizing $F(S)$ take a common limit of all the losses. It satisfies
+the transversal bounds with error $\eps$. Compactness proves
+\eqref{eq:U}.
+
+For three positions of one color take one group with classes
+$\{1,2\},\{3\}$. At a feasible vector,
+\[
+ x_1+x_2+x_3\le U_2+\min(x_1,x_2)\le U_2+ L_2/2.
+\]
+This gives \eqref{eq:first}. More generally copy once each of the
+positions of type $\beta$ in a group of type $\alpha$,
+where $\beta\le\alpha$. The sum on the extra copies, taking the
+smaller in each pair as extra, is at most $L(2\beta)/2$. Thus
+\begin{equation}\label{eq:pair}
+                u(\alpha+\beta)\ge u(\alpha)+l(2\beta)/2 .
+\end{equation}
+More than one extra copy gives, for $k\ge2$,
+\[
+       u(\alpha+(k-1)\beta)\ge
+       u(\alpha)+\tfrac{k-1}{k}l(k\beta).
+\]
+Here and throughout the largest type in a displayed inequality must
+be prescribed.
+
+\subsection{A metric inequality by copying a section}
+
+One need not have dyadic cells, doubling bounds or finite ambient
+dimension for the last inequality. We include a direct proof.
+
+\begin{proposition}\label{prop:metric}
+Let $\lambda,\rho,\nu$ be Borel probabilities on second countable
+metric spaces $Z,X,Y$ respectively. Use the maximum metric on products.
+For every integer $k\ge2$,
+\begin{equation}\label{eq:jointcopy}
+ \udim(\lambda\otimes\rho\otimes\nu^{\otimes k})
+     \ \ge\ \udim(\rho\otimes\nu)+
+           \tfrac1k\udim\lambda+
+           \tfrac{k-1}{k}\ddim(\lambda\otimes\nu^{\otimes k}).
+\end{equation}
+In particular one can take $Z$ to be a point.
+\end{proposition}
+
+\begin{proof}
+For a probability $\sigma$ let $E_s(\sigma)$ be the set where
+$\sigma(\overline B(x,r))\le r^s$ for all sufficiently small
+$r\ge0$, with $0^0=1$. This is a countable union of closed sets:
+impose the condition for $r<1/m$ and note that a strict failure
+persists on enlarging the radius a little and moving the center a
+little. The complement has finite $\HH^s$ measure. Indeed at any
+small scale choose disjoint violating balls below this scale whose
+fourfold enlargements cover the complement. To do so take successive
+radius bands of ratio two, choosing a maximal disjoint family in
+each band among balls disjoint from the earlier ones. These families
+are countable. Every unchosen ball meets one of at least half its
+radius. The sum of the enlarged diameters to the power $s$ is at
+most $8^s$.
+
+Thus $E_s$ has positive mass if $s<\udim\sigma$ and full mass if
+$s<\ddim\sigma$. Conversely, positive mass of $E_s$ implies
+$\udim\sigma\ge s$, by restricting to one common range of radii and
+applying the ball bound to any cover of a full set intersected with
+this restriction.
+
+Take $s<\udim(\rho\otimes\nu)$, $p<\udim\lambda$ and
+$t<\ddim(\lambda\otimes\nu^{\otimes k})$, allowing exponent zero also
+in case of equality. A positive set of $x$ has a positive section of
+$E_s(\rho\otimes\nu)$. Thus with positive probability $(x,y_i)$
+belongs to $E_s(\rho\otimes\nu)$ for all $k$ independent copies $y_i$ and an
+independent $z$ belongs to $E_p(\lambda)$. We can also require
+$(z,(y_i)_{i=1}^k)\in E_t(\lambda\otimes\nu^{\otimes k})$ since this
+event has full probability. Write $D,A,B_i$ for the ball masses at
+$z,x,y_i$ of a common sufficiently small radius $r$. Then
+\[
+ \left(DA\prod_i B_i\right)^k
+   =\prod_i(AB_i)\cdot D\left(D\prod_i B_i\right)^{k-1}
+   \le r^{ks+p+(k-1)t}.
+\]
+Apply the converse and let the exponents increase to the desired
+values, possibly infinite.
+\end{proof}
+
+\begin{remark}[Several overlapping bounds]\label{rem:weights}
+The ball argument also gives a useful rule for any finite product of
+second countable metric probability spaces. Use groups and classes
+as in \eqref{eq:U}, with identical spaces and laws within each class.
+Give positive real weights to some transversals of the groups, and
+independently to some arbitrary subsets of positions. Assume the
+total weight using any one position is at most one. Then the upper
+Hausdorff dimension of the product is at least the weighted sum of
+the upper Hausdorff dimensions on the transversals and the lower
+Hausdorff dimensions on the other subsets.
+
+Indeed the event of regularity just below the upper dimension of a
+transversal has positive probability. Copy it to all transversals of
+that group as in Section~\ref{sec:copy}. Finite unions of measurable
+rectangles approximate in product probability here too, by the
+monotone class theorem. Intersect the resulting positive event with
+the full events of regularity just below the lower dimensions.
+Multiply all the ball estimates raised to their weights. Since a
+ball mass is at most one, the product of the left sides dominates
+the ball mass on the whole product. Conclude as before.
+\end{remark}
+
+\begin{proposition}\label{prop:three}
+Through order three in one color the preliminary conditions,
+monotonicity of $l_r/r$, and \eqref{eq:first} are sufficient.
+In particular the smallest possible $u_3$ in the numerical example
+of Section~\ref{sec:intro}, keeping the other five numbers fixed,
+is $2$.
+\end{proposition}
+\begin{proof}
+It suffices to check \eqref{eq:U}. The uniform assignment $U_r/r$
+works through order two. At order three it works unless there
+are two distinct classes in one group and $U_3>3U_2/2$.
+For a group of size two with two classes and a separate singleton
+use $U_2/2,U_2/2,U_3-U_2$. The last amount is at most $U_1$,
+and the largest pair sum $U_3-U_2/2$ is at most $L_2$ by
+$U_3\le U_2+L_2/2$ and $U_2\le L_2$.
+For one group with a repeated class use
+$U_3-U_2,U_3-U_2,2U_2-U_3$, repeating the first class.
+The last entry is nonnegative by subadditivity and monotonicity of
+$U$. The first two sum to at most $L_2$ and the transversal bound
+is an equality. Taking $u_3=2$ in the example passes these tests,
+with $h_r=u_r$.
+\end{proof}
+
+\subsection{Balancing class sizes}\label{sec:balance}
+
+The number of tests can be reduced. In each group, among the classes
+of any one color, it suffices to take sizes differing by at most one.
+Indeed average the coordinates within each class, using convexity
+and symmetry. To pass from sizes $a\ge b\ge2$ to $a+1,b-1$, keep
+$b-1$ copies of the smaller of the two values and average the remaining
+$a+1$. The resulting sum of the two class values does not increase.
+All subset constraints are preserved by permutations and averaging
+within the color. The operation reaches any desired partition from
+the balanced one: in reverse, transfer a unit from a largest to a
+smallest class as long as the difference exceeds one.
+
+In one color the tests for a \emph{single group} have an explicit
+form. Keep the preliminary conditions and \eqref{eq:L}. For $n>k$
+write $n=qk+r$ with $0\le r<k$. If $r=0$ the test with $k$
+classes is automatic. Otherwise the test is equivalent to
+\begin{equation}\label{eq:single}
+ \big((q+1)k-j\big)u_n\ge
+       (k-r)l_j+(q+1)(n-j)u_k
+ \qquad ((q+1)r\le j<n).
+\end{equation}
+For example $u_4\ge 2(u_3+l_3)/3$ and $u_5\ge(3u_2+l_4)/2$.
+
+To see this, the uniform loss $U_n/n$ works if $U_n/n\le U_k/k$,
+which includes the divisible case. Otherwise, assume the total is
+exactly $U_n$, by scaling down if necessary. By symmetry we may
+use the value $a$ on every member of the $r$ long classes, $b$ on
+the other members. The budget $ra+(k-r)b\le U_k$ implies
+\[
+ a\ge a_0:=\frac{U_n-qU_k}{r}>\frac{U_n}n,\qquad
+ b\le b_0:=\frac{(q+1)U_k-U_n}{k-r}<\frac{U_n}n .
+\]
+Here $b_0\ge0$ by subadditivity and monotonicity. Thus $a_0,b_0$
+give the least possible sum of the $j$ largest losses for each $j$.
+For $j\ge(q+1)r$ this sum is $U_n-(n-j)b_0$, and bounding it by $L_j$
+gives \eqref{eq:single}. Smaller $j$ follow by monotonicity of
+$L_j/j$. In the uniform case with $r>0$ the same displayed bound on
+$U_n-(n-j)b_0$ follows from $b_0\ge U_n/n$.
+
+\subsection{Why more than one group is needed}\label{sec:seven}
+
+Here is a sharp example. In \eqref{eq:jointcopy} take $k=2$ and let
+$\lambda,\rho,\nu$ be the second, third and first powers of the same
+probability. We get
+\begin{equation}\label{eq:seven}
+                 u_7\ge u_4+(u_2+l_4)/2 .
+\end{equation}
+In this case each position is used exactly twice, with half weight
+at each use. The first two rows below come from a single copied
+event, the third from a separate positive event, and the last from
+an event of full probability.
+\[
+\begin{array}{c|cc|ccc|cc|l}
+\text{row}&z_1&z_2&x_1&x_2&x_3&y_1&y_2&\text{contribution}\\ \hline
+  1&&&\bullet&\bullet&\bullet&\bullet&&u_4/2\\
+  2&&&\bullet&\bullet&\bullet&&\bullet&u_4/2\\
+  3&\bullet&\bullet&&&&&&u_2/2\\
+  4&\bullet&\bullet&&&&\bullet&\bullet&l_4/2
+\end{array}
+\]
+Use the following losses, with $D=0$ throughout:
+\[
+\begin{array}{c|rrrrrrr}
+ n&1&2&3&4&5&6&7\\ \hline
+ L_n&1&2&5/2&3&15/4&9/2&9/2\\
+ U_n&1&5/4&9/4&9/4&13/4&7/2&9/2
+\end{array}
+\]
+These numbers satisfy the preliminary conditions and \eqref{eq:L}.
+They pass every single-group test. Indeed the only nonuniform cases
+$U_n/n>U_k/k$ give the following values, which pass all the subset
+bounds by summing the largest entries:
+\[
+\begin{array}{c|ccccccc}
+ (n,k)&(3,2)&(5,2)&(5,4)&(6,4)&(7,2)&(7,4)&(7,6)\\ \hline
+ (a_0,b_0)&(1,1/4)&(3/4,1/2)&(1,5/12)&(5/8,1/2)&
+ (3/4,1/2)&(3/4,0)&(1,1/2)
+\end{array}
+\]
+But $u_7=5/2$ violates \eqref{eq:seven}, which requires $21/8$.
+The sharpest obstruction consists of two groups of sizes two and five
+with class sizes $(1,1)$ and $(1,1,1,2)$. Equivalently, if $z$ is
+the loss in the first group and $w$ the total loss on the repeated
+pair, the overall sum is at most
+\[
+      z+U_4+w/2\le U_4+(U_2+L_4)/2=35/8 .
+\]
+
+We verify that changing $U_7$ alone to $35/8$ suffices. The uniform
+vector works unless some group with $k$ classes has $U_k/k<U_n/n$.
+If all other groups have just one class each, add their positions
+to arbitrary classes of the offending group and use the single-group
+test. A one-class bound here is just the coordinate bound one.
+Up to order four this settles all cases. We list the cases that remain.
+A group with $m$ positions and $k$ classes is denoted by $[m,k]$.
+Lists give losses per position, with any repeated class placed first.
+\begin{itemize}
+\item At order five there must be a $[2,2]$ and a group of size two
+or three. Give the first pair $5/8$ each. On the remainder use
+$(3/4,3/4,1/2)$ for $[3,2]$ or $[3,3]$, and $(5/8,5/8,3/4)$
+for $[2,2]$ and a singleton.
+\item At order six only $[4,4]$ with $[2,2]$ remains. Give the
+members of the groups $9/16$ and $5/8$ respectively.
+\item At order seven only a group with four classes can cause a
+conflict with another group of at least two classes.
+For $[4,4]$ use $9/16$ each and give the other three
+$(7/8,7/8,3/8)$ for $[3,2]$ or $[3,3]$, and $(5/8,5/8,7/8)$
+for $[2,2]$ and a singleton. For $[5,4]$ use
+$(7/8,7/8,11/24,11/24,11/24)$ and give the $[2,2]$ pair $5/8$
+each.
+\end{itemize}
+Each list has the required total and satisfies the budgets and subset
+bounds. This proves sharpness by Theorem~\ref{th:main}.
+The distinction persists for infinite sequences: keep both losses
+constant after order seven. In a test retain any seven positions
+and extend a feasible assignment by zeros. Removing classes can
+only decrease the relevant budgets by monotonicity. This works for
+the original single-group tests and for all the corrected tests.
+
+\subsection{The affine obstruction for different points}
+
+The dimension constraint in Theorem~\ref{th:obs} follows from the
+upper bound for $E$ in \cite{PN}. The necessity of \eqref{eq:D}
+for an active affine entry follows from \cite[Section 4]{PN},
+even for full mass. To see the extra necessity of \eqref{eq:S},
+suppose $\Psi(N_j)\le N_j^{-\delta}$ along an unbounded sequence
+and fix an affine entry $f(x)=ax+c$, $a\ne0$, at base $b$.
+The probability is atomless since the integer coefficients tend to
+zero. Indeed the Ces\`aro average of their squared moduli tends to
+the probability of the diagonal on the circle.
+
+In any relatively open part of the support use a smooth nonnegative
+cutoff inside it to give a measure $\nu$ of positive mass. Expanding
+the cutoff times $e(-\xi x)$ in a Fourier series on the unit interval
+gives $\sup_{|\xi|\ge 2N_j}|\widehat\nu(\xi)|\ll_\nu N_j^{-\delta}$
+by choosing the order of the tail estimate large. Take $n$ least
+with $|a|b^n\ge 2N_j$ and $k=\lfloor\delta n/2\rfloor$.
+A smooth periodic bump supported inside $(0,b^{-k})$, obtained by
+scaling a fixed positive bump, has integral comparable to $b^{-k}$
+and absolutely summable Fourier coefficients of uniformly bounded
+total modulus. Its integral at $b^n f(x)$ against $\nu$ is positive
+for all large $j$ by the preceding Fourier bound. The block of
+cosines of the first circle character on $[n,n+k)$ then has average
+tending to one at such a point. By subtraction one of the two
+prefix averages at $n,n+k$ has absolute value bounded away from zero,
+by a constant independent of the relatively open part.
+
+Use two disjoint relatively open parts. The lengths are the same
+for both, and we may choose the endpoint in each separately.
+The strict inequalities are open. Taking a union over arbitrarily
+late $j$ gives a dense open set of pairs in the product of these
+two parts. Baire's theorem and compactness give a pair with two
+non-Haar limits at comparable lengths, contradicting separation.
+This argument uses just the block insertion from \cite[Proposition 4.1]{PN}.
+\section{Paying for repeated positions}\label{sec:finite}
+
+\begin{lemma}\label{lem:greedy}
+Let $D$ be nonnegative, nondecreasing and subadditive, with
+$D(0)=0$. For a finite list of positions $I$ of types $e_{c(i)}$
+and positive multiplicities $n_i$, there are amounts
+$0\le y_i\le D(e_{c(i)})$ such that
+\[
+   \sum_{i\in I} y_i\le D(I),\qquad
+   \sum_{i\in I}n_i y_i\ge D\left(\sum_{i\in I}n_i e_{c(i)}\right).
+\]
+\end{lemma}
+\begin{proof}
+Give out $D(I)$ in order of decreasing multiplicity, filling each
+position to its bound before passing to the next. For
+$I_k=\{i:n_i\ge k\}$ the amount in these positions is
+\[
+         \min\left(D(I),\sum_{i\in I_k}D(e_{c(i)})\right)\ge D(I_k).
+\]
+Sum over $k$ and use subadditivity. The argument also applies when
+$I$ is a sublist of a longer list whose total allowance is used.
+\end{proof}
+
+Apply the lemma in each group, taking the positions to be its classes
+and the multiplicities to be their sizes. Assign $y_i$ to every member
+of the corresponding class. Summing over the groups pays at least
+$D(S)$ and satisfies all the transversal bounds with $U=D$.
+This verifies \eqref{eq:U} for
+$L(S)=\sum_{j\in S}D(e_{c(j)})$, for which \eqref{eq:L} is immediate.
+If $L=U=D$ and \eqref{eq:L} holds, the transversal constraints
+already belong to $\XX(S)$. This proves the reductions in
+Corollary~\ref{cor:single}.
+
+\subsection{A short proof for compact sets alone}
+
+For each prescribed nonempty type form a group with one distinct
+label per position of that type. Each label has the color of its
+position. The groups are disjoint. Call an assignment of losses to
+the labels admissible if every label of color $i$ gets at most
+$D(e_i)$ and the sum in every group of type $\alpha$ is at most
+$D(\alpha)$. Use only nonnegative assignments.
+
+For any fixed list of labels of prescribed total type, allowing
+repetitions, mark the labels that occur and use the lemma separately
+on the marked labels of each group. Set all other losses to zero.
+The resulting admissible assignment has sum over the list,
+with repetitions, at least the loss prescribed for the list.
+There are countably many lists. Use a schedule repeating each
+assignment infinitely often.
+
+Make a binary digit set for each label. In successive blocks whose
+lengths dominate all preceding lengths by factors tending to infinity,
+use the scheduled assignment. With loss $x$ fix to zero exactly
+$\lfloor tx\rfloor$ of the first $t$ digits in the block for every
+$t$, leaving the other digits free. At every prefix of the sets in
+a witness group of type $\alpha$, at least $h(\alpha)$ times the
+prefix length is free in total. Independent fair digits at the
+free positions give dimension at least $h(\alpha)$ for this product.
+Here a ball meets a bounded number of comparable closed cells, so
+ambiguous expansions do not affect the estimate. For any list,
+at the ends of its assigned blocks the total number of free digits
+is at most $(h(\alpha)+o(1))$ times the prefix length. This gives
+the upper bound.
+
+Within each color take a union of translated scaled copies of the
+corresponding compact digit sets, placed on disjoint intervals
+converging to a single additional point, which is included. The
+product of any fixed list of copies is bi-Lipschitz to the original
+product. Countable stability and monotonicity of $h$ handle the
+union and the additional points. This proves the set assertion
+independently of the measure construction.
+
+\subsection{An allocation used below}
+
+Use two kinds of groups, each with a distinct label per position.
+There is one group of each kind for every nonempty prescribed type.
+We call them the $D$-groups and $U$-groups. All $U$-labels are called
+ordinary, as are additional free labels which belong to no group.
+The labels in the $D$-groups will be called reserved.
+
+For any finite list of labeled entries of prescribed type $S$ we
+can give each entry a loss $x_j\in[0,1]$ with the following properties.
+\begin{enumerate}
+\item In a $D$-group, the sum over its labels of the largest loss
+assigned to that label is at most $D$ of the group type. Use zero
+for missing labels. The corresponding assertion for $U$-groups
+holds with $U$.
+\item The losses on any sublist $T$ of ordinary entries sum to at
+most $L(T)$.
+\item The total is at least $D(S)$. If there are only ordinary
+entries the total can be at least $U(S)$. If all entries are free
+it can be $L(S)$.
+\end{enumerate}
+Indeed the reserved entries are treated by Lemma~\ref{lem:greedy}
+group by group. For the ordinary entries use \eqref{eq:U} with
+classes given by equal labels within each group, treating any
+free entries as separate singleton groups. A missing label only
+decreases the budget used in this test by monotonicity.
+Combine the two estimates using $D\le U$ and subadditivity of $D$.
+For free entries alone use \eqref{eq:L} instead. In a $U$-group
+different occurrences of one label need not have the same value.
+\section{Thinning inside a small interval}\label{sec:thin}
+
+We first give the analytic tool for both realizations. We work on
+$[0,1]$ and put $\|v\|_{\rm Lip}=\|v\|_\infty+\Lip(v)$.
+All densities used as old densities will have support in $(0,1)$.
+A transform of a function on $[0,1]$ is taken after extension by zero.
+For a positive weight $W$ write
+\[
+               \|\nu\|_W=\sup_{\xi\in\R}W(\xi)|\widehat\nu(\xi)|.
+\]
+Weights will be either $(1+|\xi|)^{t/2}$ or
+$1/\Psi(\max(1,|\xi|))$ with \eqref{eq:S}.
+
+\begin{lemma}[A sparse smooth density]\label{lem:thin}
+Fix $0<\beta<1$. For all sufficiently large integers $m$ there is
+a nonnegative smooth periodic density $H=H_m$ of integral one
+with the following properties.
+\begin{enumerate}
+\item Its closed support on $[0,1]$ meets $O(2^{\beta m})$
+cells of depth $m$. For every interval $I\subset[0,1]$,
+\[
+  \left|\int_I (H-1)\right|\le C 2^{-\beta m},\qquad
+  \int_I H\le C |I|^\beta .
+\]
+\item For $p\ge0$ integral, $\|H^{(p)}\|_1\le C_p2^{pm}$ and
+$\|H\|_{\rm Lip}\le C 2^{2m}$. Also
+\begin{equation}\label{eq:freq}
+           \sup_{|\xi|\le 2^{4m}}|\widehat{H-1}(\xi)|
+                    \le C m2^{-\beta m/2}.
+\end{equation}
+\item For any fixed $a,c>0$ and given functions
+$0\le Z_n\le1$ with $\int Z_n\le C\e^{-cn}$ one can require
+\begin{equation}\label{eq:rare}
+              \int Z_n H\le \e^{-cn/2}
+                       \quad\text{for every integer }n\ge am .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In each of $M=2^{\lfloor\beta m\rfloor}$ equal dyadic intervals
+choose one depth-$m$ cell independently and uniformly. Put mass
+$1/M$ uniformly on it. Smooth the resulting density on the circle by
+a fixed smooth probability kernel rescaled to radius $2^{-m-2}$.
+This gives the derivative and support bounds. The discrepancy before
+smoothing is at most $2/M$ on arcs, and smoothing averages translates.
+For $|I|\ge 2^{-m}$ use discrepancy. For smaller intervals
+use $\|H\|_\infty\le2^m/M$. This gives (i).
+
+The expected density is one. Thus the total failure probability
+in \eqref{eq:rare} tends to zero by Markov's inequality. At each
+real frequency the transform of $H$ is the average of $M$ independent
+complex random variables bounded by one, even for cells crossing the
+cut in the circle after smoothing. For a centered real variable bounded
+in absolute value by two the exponential moment is bounded by
+$\cosh(2t)\le\exp(2t^2)$ by convexity. Applying this to the real and
+imaginary parts with both signs gives failure probability at most
+$4\exp(-c' m^2)$ for a bound $C m/\sqrt M$ at one frequency.
+Use a mesh of step $2^{-m}$ and the absolute Lipschitz bound $4\pi$
+on the transform difference. This proves (ii) and (iii) together.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+For fixed $v\in C^\infty_c(0,1)$ the change $v(H_m-1)\,dx$
+tends to zero in the weighted norm for every $0\le t<\beta$
+and for every subpower weight. It tends to zero uniformly on
+intervals, also for fixed Lipschitz $v$.
+\end{corollary}
+\begin{proof}
+The interval assertion follows by integration by parts.
+For $|\xi|\le 2^{(1+\delta)m}$, $0<\delta<1$, convolve
+\eqref{eq:freq} with $\widehat v$, bounding the contribution
+from outside the stated frequency range there by rapid decay.
+Choose $\delta$ with $(1+\delta)t<\beta$. Above this cutoff
+use $p$ integrations by parts and the bound $C_{p,v}(2^m/|\xi|)^p$
+with $p\delta>(1+\delta)t/2$. Subpower weights are bounded by
+a constant times any positive power weight.
+\end{proof}
+
+In the case $\beta=1$ always use $H=1$. Given finitely many disjoint
+open patches in a color, take smooth cutoffs $\chi_b$ between zero
+and one supported in them, each identically one on a neighborhood
+of a designated compact core. The replacement for an old
+nonnegative density $v$ is
+\begin{equation}\label{eq:mask}
+       v\left(1-\sum_b\chi_b+\sum_b \chi_b H_{m,b}\right).
+\end{equation}
+For a loss $x_b$ given by the finite allocation and a small positive
+number $\eta$ use
+\begin{equation}\label{eq:beta}
+                    \beta_b=1-(1-\eta)x_b.
+\end{equation}
+In particular $\beta_b>0$ even if $x_b=1$. At the chosen depth
+the support in core $b$ meets $O(2^{m\beta_b})$ cells.
+At \emph{every} depth $j$ a cell meeting just this patch or none
+has mass at most $C\|v\|_\infty 2^{-j\beta_b}$, taking exponent
+one for no patch. These conclusions persist as upper bounds after
+multiplication by functions between zero and one.
+\section{The organization of the construction}\label{sec:scheme}
+
+We describe the construction so that the arithmetic version can use
+exactly the same choices of regions. First we explain the steps
+without any orbit conditions.
+
+\subsection{Densities and the order of choices}
+
+Use disjoint open intervals with closures in the prescribed open
+interval, one per color. Introduce finitely many colors at a time,
+eventually all. In each start with a smooth probability density
+compactly supported inside its interval. For each color we construct
+a master measure $\lambda_i$. It is useful to have this measure
+on the whole support even though the required $\mu_i$ will give
+zero mass to the reserved regions.
+
+There are rounds $n=1,2,\ldots$. In a round we perform a nonempty
+finite list of steps. At each step the current data are finite and
+only the colors introduced so far are used. In the plain construction
+the current objects are smooth nonnegative densities $v_i$, initially
+as above. At step $a$ prescribe an arbitrarily small positive budget
+for the change in absolute mass of every interval in each current
+color. We can enforce countably many successive requests that
+\emph{the total of all future budgets} be below any given positive
+tolerance, with finitely many new requests at any step. For example,
+allocate to the $k$th step after a request at most $2^{-k}$ times
+its tolerance. Keep this total below $1/4$ from the start of each color.
+
+Here is the exact order of a step.
+\begin{enumerate}
+\item Specify the patches, their compact cores and the loss vector.
+The closures of the compression patches lie inside the designated
+open intervals,
+with disjoint closures within each color. Denote the numbers of
+patches, exponents, old density bounds and cutoff constants collectively
+as the fixed data of the step.
+\item Choose a new starting depth $J_a$, strictly larger than all
+depths singled out previously, as large as needed for the estimates
+in Section~\ref{sec:assembly}. Require also that the absolute interval
+change is at most $2^{-a-J_a-6}$.
+\item Use \eqref{eq:mask} simultaneously in all the colors at one
+depth $m_a>J_a$, as large as needed, leaving a color with no patches
+unchanged. The absolute interval budget follows from
+Corollary~\ref{cor:small}. The extra Fourier budgets will be checked
+in Section~\ref{sec:fourier}. There is no upper bound on $m_a$.
+\end{enumerate}
+A step with no compression is allowed. During round $n$ take
+$\eta=\eta_n\in(0,1)$ tending to zero, for instance $1/(n+1)$.
+The mass of each current density remains in $[3/4,5/4]$.
+Uniform convergence of the continuous cumulative mass functions
+gives atomless finite limits, denoted by $\lambda_i$, without
+normalizing. The limiting support $K_i$ is contained in the closed
+support at each completed step since the replacements are
+multiplicative. For $J_a\le j<J_{a+1}$ the subsequent change on any
+interval is at most $2^{-j}$ by the budget rule.
+
+There is one modification of this description in the version with
+orbit constraints. There the current object for choosing regions is
+a bounded density, the limit of a family of possible exits from the
+preceding step. One fixes the actual exit only after the next $J_a$
+and budgets are set. The exits dominate that limiting density and
+approximate it arbitrarily closely. The interval budget compares
+successive limiting densities and the support restriction applies
+to each actual finite exit. The precise construction, including
+the available supremum bounds before $J_a$ is chosen, is given
+in Sections~\ref{sec:visit}--\ref{sec:arith}.
+
+\subsection{Two uses of a small interval}
+
+A patch used to cover configurations is contained in the region
+bearing its label. Its loss is chosen by Section~\ref{sec:finite}.
+If it is a patch inside an ordinary region the bound
+$x_b\le L(e_i)$ follows by testing a singleton. Inside a reserved
+region the assignment of the lemma gives $x_b\le D(e_i)$.
+These inequalities leave strictly positive room above the desired
+Fourier exponent in \eqref{eq:beta} whenever $x_b>0$.
+
+A second kind of step is used only in the arithmetic version.
+One patch in a single color $i$ is allowed to make an orbit visit.
+Only inside this patch may a point exceed the current tolerance
+for deviation from Haar. For mass estimates charge a loss of $1-s_i$ on it.
+This much is available inside \emph{every} region, because
+\[
+         1-s_i\le D(e_i)\le U(e_i)\le L(e_i).
+\]
+Thus this patch can cross boundaries. The bound with a strict
+improvement on $s_i$ may use a smaller positive $\eta$ than
+$\eta_n$, fixed for this step before $J_a$. Nothing is covered at
+a prescribed compression rate in a visit step.
+\section{Regions of positive mass}\label{sec:regions}
+
+This section ensures that all three dimensions can be prescribed
+even if they differ at a single color. Within each color the following
+are required.
+\begin{enumerate}
+\item Each label in the $D$-groups has a reserved region of positive
+$\lambda_i$-mass. Each label in the $U$-groups and at least one
+free label have ordinary open intervals of positive $\lambda_i$-mass.
+The regions are disjoint and cover the starting interval except
+for at most countably many points.
+\item The union $O_i$ of ordinary open intervals meets every open
+set of positive $\lambda_i$-mass in positive mass.
+\end{enumerate}
+We explain why reserving positive mass creates no conflict with (ii).
+
+\subsection{Assigning labels}
+
+At the beginning of each round introduce the next finite batch
+of groups, with all their colors introduced, so every group
+eventually occurs. Give free labels to additional intervals as needed.
+Use the current densities before any changes in this round.
+Maintain one open interval of positive mass in each color for future
+use. Split this interval into finitely many open intervals up to
+endpoints. Give one positive-mass interval to each new label and
+keep a new interval of positive mass and diameter at most $2^{-n}$
+for future use. This is possible by atomlessness, for instance by
+splitting into pieces of positive mass first and taking a small
+subinterval of the last piece. Give any remaining intervals free
+labels. Initially use the whole starting interval. This procedure
+leaves only endpoints and at most one additional point per color.
+
+Protect every positive interval used for a label by making all
+future changes in interval mass sum to less than a quarter of its
+present mass. Protect the interval kept for future use in the same
+way until it is divided. For a reserved label the interval $B$
+just chosen is its \emph{initial interval}. We take away open
+subintervals of $B$ in the following procedure.
+
+\subsection{Keeping the ordinary part dense}
+
+For each initial reserved interval $B$ attend to a countable base
+of open subintervals $V$ with closure inside it, repeating each
+infinitely often. Handle only finitely many tasks in each round.
+At a task do nothing if the current mass of $V$ is zero. If an
+earlier removed interval meets $V$ in positive current mass, protect
+this intersection by a new tolerance. Otherwise the finitely many
+earlier removed intervals and their endpoints leave positive mass
+in $V$. Choose a new open interval with closure in the remaining
+open part, of positive but arbitrarily small current mass. Give
+it a free label and protect its mass to within a quarter. If
+the original mass of $B$ at assignment was $b$, take the current
+mass removed at the $k$th removal in $B$ below $2^{-k-3}b$,
+$k\ge1$. The remaining region of $B$ has positive final mass.
+All requests are finite at a finite time. Removed intervals are
+ordinary, and no new removals are made inside them.
+
+If $\lambda_i(V)>0$, some late task on $V$ sees positive mass.
+It secures positive final mass in the ordinary part of $V$.
+The countable exceptional set has zero mass. This proves (ii).
+At any finite stage the unused part of $B$ is relatively closed
+in $B$. It contains the final reserved region and is disjoint
+from the open intervals removed so far.
+
+\subsection{The probabilities}
+
+Take a smooth function $w_i$ on the line, zero off $O_i$ and strictly
+positive on it. In fact use a sum of nonnegative smooth compactly
+supported bumps inside the ordinary intervals, positive in total at
+every point of $O_i$. The coefficients can be taken strictly positive
+and as small as desired, ensuring convergence in each smooth norm.
+Define
+\begin{equation}\label{eq:mu}
+                 \mu_i=w_i\lambda_i/\lambda_i(w_i).
+\end{equation}
+The coefficients will be fixed after the construction. By (ii)
+the support is exactly $K_i$. The measure is concentrated on ordinary
+intervals and there it has the same null sets as $\lambda_i$.
+This is the only change of null sets used in passing from the
+master measures to the required probabilities.
+\section{Covering every tuple}\label{sec:construction}
+
+At the beginning of round $n$, after the region choices, take
+finitely many of the prescribed types on current colors, eventually
+including each type in every round. Include types of size at most
+$n$ only. In an ordinary interval use the compact core at distance
+at least $1/n$ from its complement. In an initial reserved interval
+$B$ use the corresponding compact core intersected with its unused
+part at this stage. Any point in a final labeled region is in its
+corresponding core for all sufficiently large $n$.
+
+\subsection{From configurations to steps}
+
+Consider every list of current labels having a type in this round,
+with repetitions permitted. In the product of the indicated cores
+consider tuples whose entries within each color are at mutual distance
+at least $1/n$. This set of configurations is compact. Cover it by
+a finite number of products of small open intervals. For each such
+product use the closures of its intervals as the compact cores of
+patches for one step as follows.
+\begin{enumerate}
+\item Use slightly larger open patches with disjoint closures within
+each color. The closure of an ordinary patch lies in the ordinary
+interval of its label. For a reserved patch its closure need only
+lie in its initial interval $B$. Its extension into a removed interval
+does not matter, since the actual core is chosen around a point of
+the currently unused part. More precisely we choose all reserved
+patches within distance $1/n$ of this unused part.
+\item Require the total current mass of the closures of the patches
+of this step in each color to be below $1/n$. The current mass here
+is that at the start of the round. This is possible before taking
+a finite subcover, since there are at most $n$ positions and the
+current measures have no atoms. Choose also diameters below $1/n$.
+\item Assign the loss vector of Section~\ref{sec:finite} to the
+list of positions. Carry out one step \eqref{eq:mask} with these
+patches and their cutoffs. Do this for each product of the finite
+cover, using a different increasing depth each time.
+\end{enumerate}
+The same initial specification of patches is used throughout the
+round, even if the masses on cores change during the round.
+Impose from its start a future absolute interval budget with sum
+below $1/n^3$. This bounds the final mass in the patches of
+each step by $1/n+1/n^2$ in each color. For the arithmetic version
+there are also finitely many single-patch visit steps chosen at the
+start of the round with the same mass and diameter bounds.
+If needed, include a step without any patches.
+
+Thus every fixed tuple of distinct points in its final labeled
+regions is treated in each sufficiently late round. The almost
+sure estimates in the opposite direction will require the following
+convention. Choose $J_a$ so large that no cell at depth $j\ge J_a$
+can meet two patches in a given color, and that no such cell
+meeting an ordinary patch can reach the complement of its interval.
+For a fixed point in any ordinary interval, all cells containing that
+point eventually miss all reserved patches. Indeed the interval is
+either outside all initial reserved intervals or is an interval
+removed at a finite time. In the second case use the $1/n$
+neighborhood convention above. For a point in a reserved region,
+no ordinary patch can affect its cell, and the cells eventually miss
+the other initial reserved intervals. Finally, a patch can contain
+or touch the cells of at most one position of a fixed tuple of
+distinct points at every sufficiently late step.
+
+\subsection{The upper estimates}
+
+Fix a prescribed type $\alpha$. In any step covering a list of that
+type the number of product cells of side $2^{-m_a}$ needed in the
+corresponding cores is at most
+\[
+            C_a\,2^{m_a(|\alpha|-(1-\eta_n)\sum_b x_b)} .
+\]
+The constant is fixed before choosing $m_a$. Take $m_a$ large enough
+to absorb it in $2^{m_a/n}$. For the entire list the loss sum is at
+least $D(\alpha)$. For a list of ordinary labels it is at least
+$U(\alpha)$, and for a list of free labels it is $L(\alpha)$.
+Thus at any exponent strictly above $h(\alpha)$, $u(\alpha)$ or
+$l(\alpha)$, respectively, the appropriate covering costs have a
+summable tail, bounded by a geometric sum over the distinct depths.
+There is no factor for the number of configurations in a round.
+
+The first conclusion gives $\di K^\alpha\le h(\alpha)$.
+For this assertion handle coincidences and countably many unlabeled
+points by deleting the repeated or fixed entries. The corresponding
+sets are Lipschitz images of products of smaller type. Use induction,
+countable stability and monotonicity of $h$.
+The second conclusion gives $\udim\mu^\alpha\le u(\alpha)$, since
+the probabilities are atomless and concentrated on ordinary labels.
+The third gives $\ddim\mu^\alpha\le l(\alpha)$ by using one
+positive-mass free interval in each color. Coincidences have zero
+product probability.
+\section{The estimates at all intervening depths}\label{sec:assembly}
+
+A chosen compression depth gives an upper bound. The reverse bound
+must hold at all depths, including those between successive
+compressions. We give the uniform estimates needed for this purpose.
+
+\subsection{Depths assigned to a step}
+
+For $J_a\le j<J_{a+1}$ and a cell $Q$ in color $i$ put $x(Q)=x_b$
+if the cell meets a patch $b$, and zero otherwise. For a visit step
+use the convention at the end of Section~\ref{sec:scheme}.
+In a compression step we have
+\begin{equation}\label{eq:percell}
+ \lambda_i(Q)\le C_a 2^{-j(1-(1-\eta)x(Q))}+2^{-j}.
+\end{equation}
+Indeed this is the interval estimate for \eqref{eq:mask} and the
+subsequent absolute interval budget. The constant only uses data
+available before $J_a$. In the arithmetic version we verify the
+same estimate with $0<\eta\le\eta_n$ also in a visit step.
+
+For each round let $\delta_n$ be the minimum of $1$ and all strictly
+positive values of $D,U,L$ on the finite list of types considered
+in this round. Increase $J_a$ in round $n$ until
+\begin{equation}\label{eq:epsilon}
+ \lambda_i(Q)\le
+    2^{-j(1-(1-\eta)x(Q)-\eps_a)},\qquad
+ \eps_a=\eta\delta_n/(8n),\qquad
+                  \eta\delta_n J_a\ge n .
+\end{equation}
+This follows from \eqref{eq:percell}. Also for each currently
+considered type with $D(\alpha)>0$, require for all $j\ge J_a$
+\begin{equation}\label{eq:gg}
+           g_\alpha(2^{-j})\ge
+                 2^{-j(h(\alpha)+\eta\delta_n/4)} .
+\end{equation}
+This is a finite list of requests at the step.
+
+\subsection{Reading the three lower bounds}\label{sec:apply}
+
+First take a tuple of distinct points, one in each reserved region
+of the $D$-group of type $\alpha$. At every sufficiently late
+compression step the losses on their cells sum to at most
+$D(\alpha)$. Indeed the positions affected are a partial transversal
+of the classes in that group. Each patch touches at most one of
+the cells and a point receives a charge only from its own label.
+The same estimate holds for a tuple in the $U$-group of that type
+with $U(\alpha)$ in place of $D(\alpha)$. For an arbitrary tuple
+of distinct points in ordinary intervals the sum is at most
+$L(\alpha)$ by the subset inequalities. At a visit step at most
+one point of the tuple can be charged, and the loss is at most
+$D(e_i)$ in its color. Hence the three estimates still hold.
+
+For each of these cases, with $F$ equal to $D,U,L$ respectively,
+the master product mass of the containing cell is at most
+\begin{equation}\label{eq:prod}
+            2^{-j(|\alpha|-F(\alpha)+\eta F(\alpha)-n\eps_a)}
+\end{equation}
+for every sufficiently large $j$. The threshold may depend on the
+tuple. The first two cases each describe sets of positive master
+product measure, and the second has positive $\mu^\alpha$-mass.
+The third has full $\mu^\alpha$-mass. By \eqref{eq:mu}, using
+boundedness of the finitely many factors, these give the three
+reverse dimension bounds as in Section~\ref{sec:necessary}.
+
+If $F(\alpha)=D(\alpha)>0$, then
+\eqref{eq:gg}--\eqref{eq:prod} bound the product cell mass by
+$o(g_\alpha(2^{-j}))$, uniformly once the starting depth is fixed.
+For a positive-measure subset one can take a further subset of
+positive measure with a common starting depth. Restrict the measure
+to that subset. Any set of diameter $t$ meets at most $4^{|\alpha|}$
+cells of side $2^{-j}\le t<2^{-j+1}$, so its outer measure is
+$o(g_\alpha(t))$. Taking covers gives infinite gauge measure.
+The identical argument on ordinary tuples applies whenever
+$L(\alpha)=D(\alpha)>0$, and then works in every relatively open
+subset of $K^\alpha$ by full support. This proves the local
+assertion in Corollary~\ref{cor:largest}.
+
+\subsection{Full entropy at each depth}
+
+A more direct consequence of \eqref{eq:epsilon} is that in each
+color all but a vanishing fraction of the mass sees the full
+one-dimensional rate at a given depth. In fact all the exceptional
+cells are in the patches enlarged by $2^{-j}$ on each side.
+By the choice at the beginning of the round, the mass in their
+closures is at most $1/n+1/n^2$. To avoid paying for many
+endpoints one may require the same small bound on slightly enlarged
+intervals when choosing the finite covers, and then choose $J_a$
+large enough to stay in these enlargements. The mass bound passes
+to $\mu_i$ up to a fixed factor by \eqref{eq:mu}. Thus
+\[
+ \mu_i\{x:\mu_i(Q_j(x))>2^{-j(1-\eps)}\}\longrightarrow0
+                          \qquad(\eps>0).
+\]
+This proves the entropy assertion by summing information on the
+complement. Products have the analogous estimate with the ambient
+dimension in place of one.
+
+For completeness, for fixed $0<\theta<1$ and $\eps>0$ take a
+finite geometric grid of integer depths in $[\theta k,k]$, using
+rounding and endpoints so that every integer $j$ in the range has
+a predecessor $i\le j$ with $i\ge(1-\eps)j$. The number of grid
+depths is bounded independently of $k$. Remove the exceptional
+cells at these depths from the product probability. The removed
+mass is $o(1)$. By the ancestor bound the remaining measure has
+cell masses at most $2^{-j(1-\eps)(|\alpha|-\eps)}$ throughout
+the range. Including a bounded number of extra depths at either end
+does not change this argument. Thus for all sufficiently small
+$\delta$ every cover with diameters between $\delta^{1/\theta}$ and
+$\delta$ has cost bounded below by a positive constant at this
+exponent, using comparable cells as before. This proves both
+intermediate dimensions are full, including the single-scale
+version at $\theta=1$. Every positive-outer-measure set has full
+upper box dimension by the same single-depth estimate. Countable
+stability in the cover characterization gives full packing dimension.
+\section{Sharp Fourier decay in the product problem}\label{sec:fourier}
+
+For now no orbit visits are made. For a fixed color drop the index
+on interval measures. Abbreviate the three marginal dimensions
+$l(e_i),u(e_i),h(e_i)$ by $l,u,h$. For a positive exponent $t$
+use the weight $(1+|\xi|)^{t/2}$, and for zero use
+$1/\Psi_i(2\max(1,|\xi|))$. We say a measure has vanishing weighted
+tail if its transform times the weight tends to zero at infinity.
+A series of such measures summable in the weighted norm retains
+this property whenever the transforms sum to the transform of the
+limit. All the smooth densities at finite stages have it.
+
+\subsection{The master measure and ordinary labels}
+
+For the master density use exponent $l$. Every patch with positive
+loss has $\beta_b>l$, since $x_b\le L(e_i)$ on ordinary labels and
+$x_b\le D(e_i)$ on reserved ones. Corollary~\ref{cor:small} gives
+arbitrarily small changes in the weighted norm by increasing $m_a$.
+Keep them summable. Weak convergence identifies the transform of
+the limit, so $\lambda$ has vanishing weighted tail.
+
+Multiplication by a fixed smooth compactly supported bump preserves
+this conclusion, with $1/\Psi_i(\max(1,|\xi|))$ now used for exponent
+zero. Indeed convolve with its rapidly decreasing transform, splitting
+at half the frequency. At exponent zero use
+$\Psi_i(2|\xi-y|)\le\Psi_i(|\xi|)$ when $|y|\le|\xi|/2$.
+Choose the positive coefficients in \eqref{eq:mu} small enough that
+the norms of the weighted transforms of these terms are summable.
+This proves the first decay requirement for $\mu_i$.
+
+In the interval of the singleton $U$-group in this color choose
+a nonnegative smooth compactly supported bump of positive current
+integral at assignment. Track the current density multiplied by
+the bump. Protect its integral by summable small changes.
+A compression patch of this very label has $x_b\le U(e_i)$, but
+we must also take account of any other patch meeting the bump.
+Other ordinary patches lie in disjoint intervals, and a reserved
+patch has $x_b\le D(e_i)\le U(e_i)$. Thus every positive loss
+acting on this density has $\beta_b>u$. Require summably small
+changes at exponent $u$. Its limit after normalization is a
+probability absolutely continuous with respect to $\mu_i$ with the
+asserted decay.
+
+\subsection{Reserved labels}
+
+On the initial interval $B$ of the singleton $D$-group use a
+smooth nonnegative bump of positive integral against the density
+at the time of assignment, bounded by one. Keep a second density
+equal to the current density times this bump and a smooth factor
+initially equal to one. When a new ordinary interval is removed
+from $B$, multiply this factor by $1-\phi$, with $\phi$ a rescaled
+smooth cutoff between zero and one, identically one on the removed
+interval, supported in a concentric interval of at most three times
+the length.
+
+This change costs arbitrarily little at exponent $h$. Indeed if
+the length is $b$, the removed density has mass $O(b)$ and total
+variation as a function $O(1)$, with constants depending on the
+old smooth functions. Its transform is bounded by
+$C\min(b,|\xi|^{-1})$. The weighted cost tends to zero, also at
+$h=1$ or with a subpower weight. We were free to choose $b$ arbitrarily
+small while removing a nonempty interval of positive mass. Make the
+sum of these costs less than a quarter of the initial integral
+times the weight at zero.
+
+At each later compression step multiply this second density by the
+same factor as the master density. Ordinary patches cannot affect it,
+since within $B$ it vanishes on every current ordinary interval.
+Every relevant positive loss has $\beta_b>h$. Require the sum of
+the corresponding weighted costs to be just as small. The second
+densities are dominated by the master densities. Any weak limit has
+positive mass, is dominated by $\lambda$, and has vanishing weighted
+tail at exponent $h$. Normalize it. All choices used here add only
+finitely many requests at a given step, at times when the relevant
+lengths and depths are still free. This finishes the proof of
+Theorem~\ref{th:main}.
+\section{Visiting prescribed orbit laws}\label{sec:visit}
+
+We now prove Theorem~\ref{th:obs}. We omit the extra decay
+requirements of Section~\ref{sec:fourier}. The weight for a color
+is everywhere $W(\xi)=1/\Psi_i(2\max(1,|\xi|))$. All estimates in
+this section are for that color. Constants may depend on the fixed
+finite data of a step.
+
+\subsection{Finite tests and the one-visit input}
+
+At each round choose finite families of observations in all current
+colors, finite lists of character tests on $\bhat\times\T$ and a
+comparison factor $q$. Exhaust the lists and the characters, let
+$q$ increase to infinity and let the tolerance $\eps$ decrease to
+zero. The time variable for a test will be $t\ge1$. Test every
+choice of lengths in $[t/q,qt]$. The distance between measures here
+is the largest discrepancy in the finite tests, and we take the
+maximum across observations. There are two requirements at one point.
+\begin{enumerate}
+\item All entries are close to $\mH$.
+\item The tuple is close to the union of the sets obtained by letting
+one entry run through its prescribed set and keeping the others at
+$\mH$.
+\end{enumerate}
+For each use a Lipschitz cutoff $V_t$ between zero and one, identically
+one through distance $\eps/4$ and zero from $\eps/2$ on. Write
+$V_t^0,V_t^1$ respectively. Empty tests have cutoff one. Both satisfy
+\begin{equation}\label{eq:Haar}
+             \int(1-V_t)\le C\e^{-ct},\qquad
+             \|V_t\|_{\rm Lip}\le C\e^{Ct}.
+\end{equation}
+Indeed a fixed character average under Lebesgue probability in
+the circle coordinate can be approximated to a fixed tolerance
+by averages of functions of a fixed number $k$ of base-$b$ digits.
+Splitting into time classes modulo $k$ gives independent summands,
+with deterministic phase weights. The mean discrepancy from residues
+is $O(1/t)$ for fixed tests. The exponential bound follows as in the
+proof of Lemma~\ref{lem:thin}. Pulling a measurable exceptional
+set of length $d$ back through any fixed nonconstant analytic function
+costs at most $C d^{c'}$: off radius-$r$ neighborhoods of finitely
+many critical points the derivative has size at least $c r^C$.
+Use the monotone branches and optimize $r$. Sum over the finitely
+many coordinates and $O(t)$ lengths. The Lipschitz estimate follows
+by differentiating the tests. See also \cite[Section 6]{PN}.
+
+We use the following additional input only for a visit to a target
+in one active observation $(b,f)$. This is the single-step construction
+of \cite[Sections 8--9, Lemma 9.1]{PN}, with no need here for
+the optional complexity cutoffs. With $s=s_i<1$ there are constants
+$s<s'<1$, $0<\kappa<1<A<C_0$, $c,C>0$ and an integer $R\ge1$.
+For every sufficiently large multiple $m$ of $R$ there is a nonnegative
+Lipschitz $G_m$ with
+\begin{align}
+ \left|\int_I(G_m-1)\right|&\le C\e^{-cm},&
+ \int_I G_m&\le C |I|^{s'},&
+ \|G_m\|_{\rm Lip}&\le C\e^{Cm},\label{eq:G}\\
+ \int (1-V_t^1)G_m&\le C\e^{-ct} &&(t\ge1).\label{eq:Gdelete}
+\end{align}
+The first two estimates are on every interval. On the support
+of $G_m$ the second cutoff is identically one for
+$\kappa m\le t\le C_0m$. At a fixed length $r_m\in[m,Am]$ the
+chosen coordinate is within $\eps$ of its target and the others
+are within $\eps$ of Haar. If $f$ is nonaffine one has in addition
+\begin{equation}\label{eq:curve}
+ \sup_\xi|\widehat{v(G_m-1)}(\xi)|
+                        \le C \|v\|_{\rm Lip}\e^{-cm}
+\end{equation}
+for every Lipschitz $v$. The constants, including $s'$, are fixed
+\emph{before} $m$ is chosen. In that construction the finite chain
+from Haar to the target and back has fixed length at the given
+accuracy. The initial free digits give a strict improvement on $s$
+for this chain. The value of the improvement may tend to zero from
+one round to the next. We need no rate of convergence.
+
+\subsection{The cost of the cutoffs}
+
+If a signed density $z_t$ has $L^1$ norm at most $C\e^{-ct}$
+and Lipschitz norm at most $C\e^{Bt}$, then
+\begin{equation}\label{eq:small}
+                       \|z_t\,dx\|_W\le C'\e^{-c't}
+\end{equation}
+for some $c'>0$. Below $\e^{(2B+2)t}$ use \eqref{eq:S} and the
+mass bound. Above it use integration by parts and
+$W(\xi)\ll (1+|\xi|)^{1/2}$. The same proof works if the mass
+bound is replaced by a bound on the transform of that size up to
+the cutoff.
+
+Let $K$ be the first test time of the step and
+$P^i_{K,N}=\prod_{t=K}^N V_t^i$, $i=0,1$, allowing an empty product.
+For the present assume the old density $v$ satisfies
+\begin{equation}\label{eq:entry}
+             \|v\|_\infty\le C_*,\qquad
+             \|v\|_{\rm Lip}\le\e^{B_* K}
+\end{equation}
+for fixed $C_*,B_*$. The successive differences when multiplying
+by the cutoffs have $L^1$ norm at most $C C_*\e^{-ct}$ by
+\eqref{eq:Haar}, and Lipschitz norm at most $C'\e^{B't}$ since
+all cutoffs are bounded by one. A fixed smooth localization of $v$
+is allowed here and below. By \eqref{eq:small} the total weighted
+change is as small as desired for large $K$, uniformly in $N$,
+including $N=\infty$. At infinity take the decreasing product and
+use dominated convergence.
+
+\subsection{Compression with the all-Haar requirement}
+
+In a compression step multiply \eqref{eq:mask} by $P^0_{K,N}$.
+First take $K$ large as just described. With $K,v$ now fixed take
+$m$ arbitrarily large. For each nontrivial factor $H=H_{m,b}$ use
+\eqref{eq:rare} for $Z_t=1-V_t^0$ from $t\ge a_0m$ onward,
+where $a_0>0$ is fixed and small. The successive cutoff differences
+beyond $p=\lfloor a_0m\rfloor$ for the terms containing $H$ have
+exponentially small $L^1$ norm in $t$ and at most exponential
+Lipschitz norm in $t$ since $m\ll t$. Thus \eqref{eq:small} controls
+their sum. For the early part it remains to estimate
+\[
+                 v\chi_b P^0_{K,p}(H-1).
+\]
+For $z=v\chi_b P^0_{K,p}$, $\|z\|_{\rm Lip}\le C_v\e^{C a_0m}$.
+The zero extension satisfies
+$\|\widehat z\|_1\ll\|z\|_{\rm Lip}$ by Cauchy--Schwarz and
+Plancherel applied also to the derivative. The portion of this
+integral above $2^{3m}$ in absolute frequency is
+$O(2^{-3m/2}\|z\|_{\rm Lip})$ by the same argument.
+Convolve with $\widehat{H-1}$ using \eqref{eq:freq} and the trivial
+bound two. This gives an exponentially small bound for $|\xi|\le
+2^{3m}$ on taking $a_0$ sufficiently small. Above $2^{3m}$ one
+integration by parts costs $C_v\e^{C a_0m}2^{2m}/|\xi|$.
+The weighted cost therefore tends to zero by \eqref{eq:S}.
+The absolute interval change is small by Lemma~\ref{lem:thin}
+and \eqref{eq:Haar}, \eqref{eq:rare}, or by integration by parts
+for the early term and the same $L^1$ bounds for the others.
+The support and interval upper bounds of \eqref{eq:mask} survive.
+
+\subsection{One small region visits a target}
+
+Use a smooth cutoff $\chi$ supported in the patch and identically
+one on a neighborhood of its compact core. In the visiting color
+make the replacement
+\begin{equation}\label{eq:visit}
+ v(1-\chi)P^0_{K,N}
+       +v\chi\sum_m w_m G_m P^1_{K,N},
+ \qquad w_m>0,\quad \sum_m w_m=1 .
+\end{equation}
+Other colors use $vP^0_{K,N}$. The sum is finite. For a finite
+exit take $N>C_0\max m$, with $K<\kappa \min m$.
+Every point in the core remaining in the support therefore makes
+the visit at some $r_m$. The support outside the patch has the
+all-Haar requirement. On the patch the weaker requirement holds
+everywhere. Both statements use the closed supports of finitely
+many summands. The cutoff equal to one near the core excludes
+leakage from the first term.
+
+For clarity we give the frequency argument from \cite[Section 11]{PN}
+in this notation. Set $z=v\chi$. At low and moderate frequencies
+split $zG_mP^1_{K,N}-z$ as
+\[
+ zP^1_{K,p}(G_m-1)
+             +z(P^1_{K,p}-1)+zG_m(P^1_{K,N}-P^1_{K,p})
+              \qquad(p=\lfloor a_0m\rfloor).
+\]
+The second term has the small weighted cost already proved.
+The last has $L^1$ norm $O_v(\e^{-c p})$ by \eqref{eq:Gdelete},
+sufficient up to $\e^{Bm}$ for every fixed $B$.
+The first has transform bounded by
+$C_v(1+|\xi|+\e^{C a_0m})\e^{-cm}$
+by \eqref{eq:G}. Choose $a_0$ small and then $a>0$ small to
+cover $|\xi|\le \e^{am}$. In the nonaffine case use
+\eqref{eq:curve} to cover the remaining frequencies up to $\e^{Bm}$.
+For $|\xi|>\e^{Bm}$ first remove the successive differences for
+$t>C_0m$ using \eqref{eq:Gdelete} and \eqref{eq:small}.
+The remaining Lipschitz norm is $O_v(\e^{C'm})$ independently
+of $B,N$. Choose $B>2C'+2$ to finish by integration by parts.
+The absolute interval change is small by \eqref{eq:G} and
+\eqref{eq:Gdelete}. This also handles $N=\infty$.
+
+Thus only in the affine case need we pay for the band
+$\e^{am}<|\xi|<\e^{Bm}$. Take one $m$ for a nonaffine visit.
+For an affine visit take a sufficiently late geometric sequence
+of multiples of $R$ with fixed integer ratio larger than $B/a$.
+On this progression $\sum_m\Psi_i(2\e^{Bm})=\infty$ by
+\eqref{eq:D} and monotone integral comparison in the variable
+$\log\log t$. We can therefore choose finitely many weights
+$w_m\le \rho\Psi_i(2\e^{Bm})$ summing to one for any $\rho>0$.
+The bands are disjoint. The unweighted change on any band is
+bounded by a fixed constant from the masses. The other terms
+have arbitrarily small weighted cost. This proves the required
+summable estimates.
+
+The interval masses in \eqref{eq:visit} are at most
+$C C_* |I|^{s'}$, with exponent one off the patch. Hence
+\eqref{eq:percell} holds with the claimed loss $1-s_i$, taking
+$0<\eta\le\eta_n$ small enough that
+$s_i+\eta(1-s_i)\le s'$. Neither the number of terms nor the
+largest $m$ occurs in this choice.
+\section{Matching the two schedules}\label{sec:arith}
+
+\subsection{Choosing the exit}
+
+In a round insert finitely many visits to targets in the active
+observations. For each active entry visit every member of a countable
+dense subset of its prescribed set repeatedly, including Haar.
+Take the relevant step data as in Section~\ref{sec:visit}. For a
+given visit in a color cover its whole closed starting interval
+by finitely many compact cores of patches small in mass and diameter
+as in Section~\ref{sec:construction}, one patch per step. This cover
+exists by atomlessness. Cutoffs near the two endpoints can be defined
+on the line. Outside the original compact support they have no
+effect. Also include a step imposing the all-Haar cutoff in every
+color, with no compression, in each round.
+
+Here are the details ensuring there are no gaps in the tested lengths.
+After all choices at one step except its exit, its densities $v_N$
+are defined for every sufficiently large common last length $N$,
+and for $N=\infty$. There are only finitely many current colors.
+For fixed step choices
+\[
+ \sup_N\|v_N\|_\infty<\infty,\qquad
+ \|v_N\|_{\rm Lip}\le \e^{B_*(N+1)}\quad(N\text{ large})
+\]
+for a fixed $B_*$. The product rule proves the second bound because
+each cutoff is at most one and all the factors other than the
+cutoffs have already been fixed. Moreover $v_N\to v_\infty$ in
+$L^1$ and in the weighted norm with exponentially small errors,
+by the successive late difference estimates. This includes
+the cases with only the all-Haar cutoff and with no observations
+tested yet.
+
+Use $v_\infty$ for the choices of regions, tolerances and patches
+at the next step. Its support can only be smaller than each of the
+finite supports under consideration. Use the uniform supremum bound,
+not a future Lipschitz norm, for the constants in
+\eqref{eq:percell}. Choose $J_a$ and all the budgets for this next
+step. Now take the preceding $N$ so large that the change from
+$v_\infty$ to $v_N$ uses less than half these budgets and that
+$K=N+1$ satisfies every entry requirement for the next step with
+the indicated fixed $C_*,B_*$. Only now set $v=v_N$ and take
+the new compression or visit depths sufficiently large to meet the
+remaining budgets. A newly introduced color starts with its initial
+density and the same $K$. The first $K$ is free.
+In particular large Lipschitz norms of the actual entries do not
+constrain $J_a$ or the spacing of the visit bands. For visits require
+$J_a$ to exceed all earlier chosen compression and visit depths
+and all the new $m$ to exceed $J_a$.
+
+The limiting densities at the exits thus follow the entire budget
+scheme. Their measures have vanishing weighted tails in the limit
+since we start from smooth densities and the weighted changes are
+summable, with the change at a single step approximated in that norm
+by a difference of Lipschitz densities. The final master support
+lies in the support at every actual finite exit. All mass and
+dimension arguments of Sections~\ref{sec:regions}--\ref{sec:assembly}
+apply. The bump argument for \eqref{eq:mu} from
+Section~\ref{sec:fourier} gives the requested real-frequency bounds.
+
+\subsection{All distinct points}
+
+Fix a finite list of distinct support points. All are in current
+colors from some round on. In every sufficiently late step the
+visiting patch, if present, has diameter smaller than the least
+separation of two points in the same color. Thus at every tested time
+at most one point can be outside the all-Haar condition.
+For this point at most one observation can deviate, in the sense
+of the distance to the prescribed union. The finite exits test
+adjoining ranges $[K,N]$. Since the families and comparison factors
+exhaust the data, the closedness of the prescribed unions and the
+determining character tests prove the inclusion in the separation
+condition. The other inclusion follows from the visits on the compact
+cores. The fixed point making a visit lies in one such core on
+each scheduled round. Its length $r_m$ is inside the tested range
+and the other points are then close to Haar at the same length.
+Use a diagonal choice for arbitrary targets, and the all-Haar
+steps for that tuple. This proves Theorem~\ref{th:obs}.
+\section{Independent samples at a common time}\label{sec:joint}
+
+We prove Theorem~\ref{th:typical} by adding requirements to the
+construction. Every cluster law in \eqref{eq:common} is invariant
+by the endpoint argument. For distinct points it belongs to
+$\mathcal J$ by separation. For (i) it suffices to prove that
+every character involving at least two circle coordinates has
+average tending to zero. Indeed the remaining characters use only
+the phase and one circle, and the visits realize all the allowed
+marginals. It is enough to work with the master measures since
+the final probabilities are absolutely continuous with respect
+to them.
+
+\subsection{A test on products}
+
+Fix a finite product with one chosen observation per position,
+an integer frequency vector $h$ with at least two nonzero entries
+and a phase character $v_t$. Write
+\[
+ B_k(x)=\left|k^{-1}\sum_{t<k}v_t
+               e\!\left(\sum_j h_j b_j^t f_j(x_j)\right)\right|.
+\]
+For any position $i$ with $h_i\ne0$ and all fixed values of the other
+coordinates, the length of the exceptional set $B_k>\eps$ in that
+coordinate is at most $C\e^{-ck}$, uniformly in those values. This
+is the proof of \eqref{eq:Haar} with arbitrary weights of modulus
+one. Include finite lists of these tests at each round, eventually
+each test with each positive rational threshold. At round $n$ use
+only tuples whose entries of the same color are mutually more than
+$2/n$ apart. This restriction is eventually immaterial for every
+distinct tuple.
+
+At step $a$ we can make the product mass at the actual exit of the
+event that $B_k>\eps$ for \emph{some} $K\le k\le N$ on such tuples
+at most $2^{-a}$ per test. In fact use the union over all $k\ge K$.
+For a visit step at most one position can lie in the visiting patch.
+Partition according to which, if any, lies in it. In each case
+integrate in a nonzero-frequency position outside the patch, where
+the new density is bounded by the old supremum $C_*$. The masses
+in the remaining variables are bounded. Thus the cost tends to
+zero exponentially in $K$. The case with only Haar cutoffs is
+immediate as well.
+
+At a compression step use independent choices for the random factors
+of Lemma~\ref{lem:thin} in distinct patches. At any fixed separated
+tuple the values of the random replacement factors are independent
+and have mean one. Indeed no two positions use the same patch.
+Drop the cutoffs, take expectation and integrate the event under
+the old product densities. The resulting bound is $C'\e^{-cK}$.
+By first increasing $K$, Markov's inequality puts the total failure
+probability below $1/4$ for the finite list. For large $m$ all the
+requirements of Lemma~\ref{lem:thin} hold simultaneously with
+probability tending to one. This gives the required choice for
+any finite exit or for the infinite product of cutoffs.
+
+\subsection{Transferring old tests}
+
+The upper endpoint $N$ is not known when the bound is obtained.
+After it is fixed, save a continuous function between zero and one
+majorizing the event with threshold $2\eps$ and distances greater
+than $3/n$, vanishing outside the event just estimated. This uses
+only finitely many $k$. At subsequent steps require the integrals
+of these nonnegative functions to increase by at most $2^{-b}$
+at step $b$. The comparison here is between \emph{actual finite}
+exits. Given the preceding finite exit, the new densities before
+the cutoffs converge weakly to it as the new depths grow, by the
+interval discrepancy estimates. The same holds for every fixed
+finite product by approximation by sums of products of continuous
+functions. Every new cutoff can only decrease the integral.
+Thus these one-sided tolerances are available for all previously
+saved functions, however fine their dependence on the old $N$.
+No exponential rate in $N$ is required from the next step.
+
+The actual exits converge to the same weak limit as the limiting
+densities used for the budgets, by Section~\ref{sec:arith}. Each
+saved function therefore has integral at most $2^{1-a}$ in the limit.
+The summable bound, the adjoining ranges of times and atomlessness
+give the asserted cancellation almost surely. To use this proof
+with the extra visits below, simply count them as visit steps.
+
+\begin{remark}
+For Corollary~\ref{cor:largest} alone there is a shorter route.
+Use only the visit and all-Haar steps, with the master probability
+itself on one interval, no assignments of labels and no compression
+steps. At every depth there is at most one small patch where a
+cell can fail the full rate bound, and there it retains the strict
+one-step improvement on $s$. For a fixed distinct tuple this gives
+\eqref{eq:prod} directly with loss $1-s$. It also gives a direct
+proof of (i). At a common depth $\lceil Ck\rceil$ with $C$ large,
+$B_k$ changes by $o(1)$ within one cell in any variable. For a
+nonzero-frequency position in a cell of mass at most
+$2^{-(1-\delta)\lceil Ck\rceil}$, the conditional exceptional
+probability costs at most a constant times $2^{\delta\lceil Ck\rceil}
+\e^{-ck}$ by the interval estimate for $B_k>\eps/2$.
+At least one such position is available eventually, and a sufficiently
+small fixed $\delta$ gives summability.
+\end{remark}
+
+\section{Topologically generic joint laws}\label{sec:generic}
+
+The difficulty in (ii) is that a desired correlation may require
+exponentially unlikely pairs, even when both marginals are uniform.
+We insert such visits in open rectangles. They need only have positive
+probability at one step, however small.
+
+\subsection{A word estimate}
+
+Fix finitely many tests on $\bhat\times\T^r$ of norm at most one,
+with time modulus $M$ and a common Lipschitz bound in the circle
+variables. Every test may be approximated by these. If two length-$q$
+words in base $b$ differ in at most $\delta q$ positions, changing
+one to the other, with arbitrary tails, has total effect at most
+$C(\delta q+1)$ on the first $q$ observations of a test. Indeed
+the contribution of a changed digit to the earlier positions
+sums to a bounded geometric series, as does the entire new tail.
+
+For every fixed $\delta>0$, if a family of $b$-ary words of length
+$q$ has uniform probability $2^{-o(q)}$ or larger, the uniform
+probability of distance greater than $\delta q$ from it in Hamming
+distance is at most $\exp(-c_\delta q)$ for all sufficiently large
+$q$. To see this expose the independent digits successively in the
+conditional expectation of distance to the family. A one-digit
+change costs at most one, so each mean-zero increment is bounded
+by one. Iterating the conditional $\cosh$ bound gives both tails
+at displacement $t$ bounded by $\exp(-t^2/(2q))$. Since distance
+zero has probability at least $2^{-o(q)}$, the expected distance is
+$o(q)$. This proves the estimate.
+
+\subsection{All uniform marginals}
+
+For a joining $\gamma\in\mathcal J$ with all phase-circle marginals
+$\mH$, condition it on phase zero modulo $M$. Draw from this law
+the joint words of length $k$, a large multiple of $M$. We always
+use the floor-selected expansion. Their contribution over the block
+to the tests, in expectation, approximates the integrals against
+$\gamma$, with error $O(1/k)$ uniformly over continuations.
+Indeed the conditional probabilities cycle by invariance, and
+replacing tails costs $O(1)$ per block. Each individual word
+is uniform. Concatenating independent such blocks, the tests are
+close to their target with high probability for a long concatenation,
+by applying the variance bound to the block statistics with fixed
+tails.
+
+Inside any relatively open part of a support choose a smaller part
+of positive probability inside an interval where its observation
+has derivative bounded away from zero, restricting to a single
+monotonicity interval. The entropy at depth $j$ of this normalized
+restriction is $j-o(j)$. Indeed apply the entropy upper bound for
+a mixture, adding at most one bit to the average of the conditional
+entropies. The number of attainable words of length $q$ in the
+observed base $b$ in this part is at least $b^q2^{-o(q)}$.
+Each such word pulls back into a bounded number of intervals of
+length $O(b^{-q})$. The entropy at depth $\lfloor q\log b\rfloor$
+is therefore at most the logarithm of the number of attainable
+words plus a bounded error. Thus the preceding Hamming estimate lets us replace
+every coordinate by an attainable word, changing test averages by
+arbitrarily little. This proves density of the desired visits for
+uniform marginals. It needs only full marginal information dimension.
+
+\subsection{A nonuniform marginal and its partners}
+
+Now let the first phase-circle marginal $\lambda$ of the desired
+$\gamma\in\mathcal J$ be nonuniform, and let all others be $\mH$.
+We explain the extra freedom in choosing $G_m$ at a visit to
+$\lambda$ in the first observation, denoted $(b,f)$.
+All the other positions are distinct samples even when their
+observations agree with the first. They need not satisfy a
+nonresonance hypothesis relative to the first.
+
+Fix the desired finite tests and accuracy. In the visit construction
+of \cite[Section 8]{PN} the chain of targets starts and ends at
+$\mH$ and reaches $\lambda$ in some segment
+\[
+               [P^{a-1}m,P^am), \qquad q=P^a m.
+\]
+The integer $P$ can be taken arbitrarily large before the entropy
+parameters are chosen. Choose it so that the portion $1/P$ of
+earlier positions is negligible at the desired accuracy. We will
+also use a small Hamming tolerance $\delta$ in the other coordinates.
+Adjoin to the tests on the first coordinate all the marginal tests
+needed by the visit. Enlarge $M$ accordingly.
+
+Use again the joint $k$-word law conditional on phase zero modulo
+$M$. Its first marginal has entropy at least
+\[
+             (k-M)h_b(\pi_*\lambda)-\log M .
+\]
+Indeed its first $k$ digits determine the first $k-M$ digits at
+every later residue in one cycle. Averaging the entropy of these
+projections and adding $\log M$ bounds the entropy of the unconditional
+$(k-M)$-word from above. The other word marginals are uniform.
+Approximate the joint word law by a rational law and concatenate
+$L_0$ such words, uniformly over all orders with exactly these
+joint counts. Take $L_0$ a sufficiently large multiple of the
+denominator. In each coordinate the projection is uniform over
+the corresponding marginal type class, since any two orders with
+the same counts differ by a permutation. The logarithm of the size
+of that class is
+\[
+            L_0\,\Hz(\text{marginal law})+O_k(\log(L_0+1))
+\]
+by the factorial formula. All joint orders have the desired
+averages up to the block errors and the rational approximation.
+In particular the first words are legitimate choices in
+\cite[Section 3]{PN}, with at least $b^{s_0 R}$ possibilities
+for the required $s_0<s_i$ (or $s_0=0$ if $s_i=0$),
+where $R=kL_0$. For each partner of base $b'$ the number is at
+least $(b')^R2^{-\zeta R}$ for any prescribed $\zeta>0$.
+The choices are in order: the finite chain and $P$ first, then
+$s_0$, then $k$ large, a sufficiently close rational approximation
+and finally $L_0$. Replace $R$ by a common multiple with the
+other segments, using independent repetitions. This preserves
+the estimates. In the segment displayed above use independent
+joint choices of this kind. The first-coordinate marginal construction
+is unchanged except for the permissible choice of its word set.
+
+Give the partners independent uniform prefixes prior to this
+segment. At length $q$ each partner word has probability at most
+$(b')^{-q}2^{\zeta q}$. Thus if a fixed positive fraction of all
+words is available to a partner, the probability of Hamming
+distance greater than $\delta q$ from those words is exponentially
+small in $q$ by taking $\zeta\log_e 2<c_\delta/2$. This argument
+uses only the individual partner marginals. No independence between
+partners, or between them and the first coordinate, is required.
+
+\subsection{Passing through the smoothing and the cutoffs}
+
+We give the remaining details because having many possible first
+words alone would not suffice. At the specified segment retain the
+joint choices as auxiliary variables in the sampling description
+of \cite[Sections 7--9]{PN}. The uncut density in the original
+coordinate is bounded by $W_m(f(x))$, where $W_m$ is one-periodic.
+Under $W_m(y)\,dy$ on a unit interval the first $m$ digits before
+smoothing are uniform and the succeeding segments use the
+independent word choices just described. The smoothing adds, modulo
+one, $b^{-m}$ times an independent small-bias digit variable $Z$
+and a displacement of size at most $b^{-P^J m}$, where the chain
+ends at $P^Jm$. The digits of $Z$ are independent with law
+$(1-\theta)\delta_0+\theta\,\mathrm{Unif}\{0,\ldots,b-1\}$.
+The subsequent cutoffs only decrease the density.
+
+The displacement has total cost $O(1)$ up to time $q$.
+The digit variable has cost $O(1)$ before time $m$, and the sum
+of its circle displacements afterwards is bounded by
+\[
+                 \frac{1}{b-1}\sum_{j=1}^{q-m} Z_j+O_b(1).
+\]
+This follows by summing the contributions of the digits.
+As in the original visit choose $\theta>0$ sufficiently small
+for all the tests, including the joint ones. The error after
+division by $q$ is as small as required except on an event of
+exponentially small probability in $m$. Decreasing the bias
+parameter is allowed before the other-observation estimates and
+the final derivative cutoffs are fixed in \cite{PN}. The estimates
+for the other observations at the \emph{same point} and for
+the Fourier transform require only the first marginal sampling
+law, so all the bounds used in Section~\ref{sec:visit} still hold.
+
+Take disjoint open subintervals for the requested positions, each
+of positive current mass. In the first use a visiting patch whose
+core contains a smaller open interval of positive current mass
+on which $f$ has derivative bounded away from zero. In each partner
+interval restrict similarly to a regular chart. These choices are
+possible by atomlessness. By choosing $K$ large the measures with
+densities $vP^0_{K,\infty}$ have positive mass on the partner charts.
+They are fixed independently of $m$. Thus a fixed positive fraction
+of all words at any length is attainable there on sets of positive
+mass for these measures: the densities are bounded and each word
+pulls back on the chart to length $O((b')^{-q})$. Use these
+available words above.
+
+For the first chart the mass of $vG_mP^1_{K,\infty}$ is bounded
+below uniformly for large $m$, by \eqref{eq:G}, \eqref{eq:Gdelete}
+and the choice of entry tolerance. Changing variables on this
+fixed chart costs a bounded factor since the derivative is bounded
+away from zero and only finitely many unit translates occur.
+Multiplication by $v$ costs another bounded factor.
+Thus the total mass lost to the auxiliary failures, including
+failure of partner approximation, is exponentially small there.
+One can equivalently project the bad samples to the first variable
+with their conditional probabilities. A set of first points with
+no good auxiliary realization costs at most the mass of the bad
+samples. It follows that for every sufficiently large permissible
+$m$ there is positive mass of first points admitting the required
+partners. Replace each partner string by an available one at
+Hamming distance at most $\delta q$. The changed tests still meet
+the desired strict tolerance, by the digit estimate. All actual
+tails with the selected words work. In particular the event has
+positive product mass: there are finitely many tuples of partner
+strings at this length, and each selected cylinder has positive
+mass in its chart. This works also in the affine mixture
+\eqref{eq:visit}, by keeping any one positive term.
+
+\subsection{Preserving the visits}
+
+Schedule the extra visits for countable dense sets of the desired
+laws, for all finite lists, finite tests, rational tolerances and
+rational disjoint open rectangles, with repetitions. For a nonuniform
+first marginal it suffices to choose a countable dense subset within
+that part of the compact metrizable space of laws.
+Whenever the rectangle has positive current product mass carry
+out the visit just proved. Use a patch of the prescribed small
+diameter and mass, and choose the next entry and depths accordingly.
+The chosen tests can always include those of the current round.
+
+At the infinite exit, inside the open success event choose an open
+subrectangle of positive mass and protect the masses of its factors
+by the future interval budgets. This request is made before fixing
+the finite exit. Thus the event still meets the product of final
+supports. Every relatively open product contains a smaller
+disjoint rectangle of positive final master product mass by
+atomlessness, and a sufficiently late scheduled visit to this
+rectangle sees positive current mass. This proves density for
+arbitrarily late visits. Continuous tests give open events on
+the product of supports. Baire's theorem, closure of cluster sets,
+and the already proved separation for distinct points give
+Theorem~\ref{th:typical}(ii).
+\par\bigskip
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+\paragraph{Proof materials.}
+The \href{https://github.com/AxelHu/lean-formalizations/tree/0751018859257e4b255d335645af2c2d30dceced/power-dimensions}{Lean proofs and reproduction guide} cover repeated sampling inequalities
+and the finite allocation for supports. The same repository gives
+exact rational checks for the seventh-order example. Realization,
+Fourier decay and the orbit statements are proved on paper.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\raggedright
+
+\bibitem{FFK} K. J. Falconer, J. M. Fraser and T. Kempton.
+\href{https://arxiv.org/abs/1811.06493}{Intermediate dimensions}.
+Math. Z. 296 (2020), 813--830.
+
+\bibitem{Haase} H. Haase.
+\href{https://dml.cz/bitstream/handle/10338.dmlcz/701949/ActaCarolinae_031-1990-2_5.pdf}{Dimension of measures}.
+Acta Univ. Carolin. Math. Phys. 31 (1990), no. 2, 29--34.
+
+\bibitem{LPSS} C. Liu, G. Pessil, R. Shi and A. \'Spiewak.
+\href{https://arxiv.org/abs/2612.04016v2}{Mean Hausdorff dimension of full shifts}.
+Preprint, arXiv:2612.04016v2, 2026.
+
+\bibitem{HaaseP} H. Haase.
+\href{https://doi.org/10.1112/S0025579300013024}{On the dimension of product measures}.
+Mathematika 37 (1990), 316--323.
+
+\bibitem{WWW} C. Wei, S. Wen and Z. Wen.
+\href{https://arxiv.org/abs/1501.01713v2}{Remarks on dimensions of Cartesian product sets}.
+Preprint, arXiv:1501.01713v2.
+
+\bibitem{Z} O. Zindulka.
+\href{https://mat.fsv.cvut.cz/zindulka/papers/whisky.pdf}{Packing dimensions and Cartesian products}.
+Lecture slides, St Andrews, 2007, pp. 7, 26--29 and 35.
+
+\bibitem{Prefix} Axel Hu (sponsor), OpenAI Codex (research and writing).
+\href{https://github.com/AxelHu/math-research/blob/69ec3205adea102439bbb945e200e4ac3892b87d/publications/2701.00825/v1/paper.pdf}{Prefix tensors and dimensions of sub-self-similar sets}.
+Hexagon Math 2701.00825v1, Section 11.
+
+\bibitem{PN} Axel Hu (sponsor), OpenAI Codex (research and writing).
+\href{https://github.com/AxelHu/math-research/tree/547ef3c8505e81c4068c0ec382aca77425d95f2a/preprints/partial-normality}{Partial normality and optimal Fourier decay}.
+Corrected preprint, January 2027, Sections 2--4 and 6--11.
+The archived source has SHA-256 prefix \texttt{a36ca50bda76}.
+\end{thebibliography}
+\end{document}
