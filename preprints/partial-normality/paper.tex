@@ -1,0 +1,2128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Partial normality and optimal Fourier decay},pdfsubject={Prescribing orbit limits for countably many analytic functions}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Partial normality and optimal Fourier decay}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\di}{\dim_{\mathrm H}}
+\newcommand{\mH}{m_{\star}}
+\newcommand{\mT}{m_{\T}}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\cl}{\operatorname{Clust}}
+\newcommand{\bhat}{\widehat{\Z}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\fs}{\mathrm{FS}}
+\newcommand{\dimF}{\dim_{\mathrm{F}}}
+\newcommand{\ubar}{\underline{\kappa}}
+\newcommand{\obar}{\overline{\kappa}}
+\newcommand{\mab}{\mathcal M_b}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Hz}{\mathsf H}
+\DeclareMathOperator{\osc}{osc}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Partial normality and optimal Fourier decay\par}
+\medskip
+{\large Prescribing orbit limits for countably many analytic functions\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+\begin{abstract}
+Given compatible requirements of normality in some integer bases and
+nonnormality in others, with at least one negative requirement, we
+characterize the decreasing envelopes $\Psi$ for the Fourier coefficients
+of a probability giving the set full mass. The exact condition is
+$\sum_j\Psi(2^{2^j})=\infty$, and one can obtain little-oh decay. If both
+kinds of requirements occur, putting the entire closed support in the
+set costs exactly one additional condition, namely
+$\log(1/\Psi(t))=o(\log t)$. We can then use real frequencies.
+
+We prescribe the full sets of empirical limits, including time residues,
+for countably many analytic functions of one variable under a separation
+condition. We compute the Hausdorff dimension and obtain infinite
+measure for every prescribed gauge with the critical exponent below one.
+For rational polynomials there is an exact classification of consistent
+normality assignments. The set where $x$ is absolutely normal and all
+rational polynomials of degree at least two take absolutely nonnormal
+values has Fourier dimension one in the full-mass convention. Reversing
+the two requirements gives Fourier dimension zero.
+\end{abstract}
+\tableofcontents
+
+\section{The rate problem}\label{sec:rate}
+
+Let $T_b y=by\bmod 1$ on $\T=\R/\Z$, with $b\ge 2$ an integer.
+Normality of $y$ to base $b$ means that $T_b^j y$ is equidistributed.
+Equivalently, each finite word occurs in the base-$b$ expansion with its
+uniform frequency. We use the fractional part and the terminating
+expansion when there is a choice. We say \emph{absolutely} normal or
+nonnormal when the indicated property holds to every integer base.
+
+Write $E(B,B')$ for the subset of $(0,1)$ specified by normality to all
+$b\in B$ and nonnormality to all $b\in B'$. The pair is
+\emph{compatible} if no element of $B$ has a positive power in common
+with any element of $B'$. We can also use subsets of $[0,1]$ throughout,
+with no change to the conclusions. Write
+\[
+ e(y)=\exp(2\pi i y),\qquad
+ \widehat\mu(\xi)=\int e(-\xi x)\dd\mu(x).
+\]
+An envelope will always be a positive nonincreasing function $\Psi$ on
+$[1,\infty)$ tending to zero. Values on the positive integers suffice
+for the integer-frequency question. Two conditions recur throughout
+the paper,
+\begin{align}
+ &\sum_{j\ge 1}\Psi(2^{2^j})=\infty, \tag{D}\label{eq:D}\\
+ &\log(1/\Psi(t))=o(\log t)\quad(t\to\infty). \tag{S}\label{eq:S}
+\end{align}
+Neither condition implies the other. We write $\Psi$ at a frequency
+$\xi$ for $\Psi(\max(1,|\xi|))$ when there is no risk of confusion.
+
+\begin{theorem}[Partial normality]\label{thm:partial}
+Let $B,B'$ be compatible.
+\begin{enumerate}
+\item If $B'\ne\varnothing$, there is a probability $\mu$ with
+$\mu(E(B,B'))=1$ and $\widehat\mu(k)=O(\Psi(|k|))$ for $k\in\Z$ at
+infinity if and only if \eqref{eq:D} holds.
+\item If $B\ne\varnothing$, there is a probability with
+$\supp\mu\subset E(B,B')$ and the same bound if and only if
+\eqref{eq:S} holds and, in case $B'\ne\varnothing$, \eqref{eq:D} holds
+as well. These conditions suffice for the closed-support conclusion
+also when $B$ is empty.
+\end{enumerate}
+In both assertions one may replace big-oh by little-oh and impose
+$\mu(I)=o(|I|^s)$ uniformly on intervals shrinking to zero for any
+one fixed $0<s<1$. In the closed-support construction the Fourier
+bound holds at all real frequencies, and the support can be placed in
+any prescribed open subinterval of $(0,1)$.
+\end{theorem}
+
+Here and below, a closed-support requirement applies to \emph{every}
+point of the topological support. For a full-mass requirement at integer
+frequencies it is convenient to work on $\T$. All probabilities used
+with vanishing Fourier coefficients are atomless. For instance, averaging
+$|\widehat\mu(k)|^2$ over $0\le k<N$ and using dominated convergence gives
+the mass of the diagonal for $\mu\otimes\mu$ in the limit.
+For $B'=\varnothing$, Lebesgue measure already gives full mass and
+all nonzero integer coefficients vanish.
+
+\begin{example}\label{ex:logs}
+Write $\log_j$ for the $j$-fold iterated logarithm at large arguments.
+For every compatible pair we can put the whole support in $E(B,B')$
+with
+\[
+ \widehat\mu(\xi)=o\!\left(\frac{1}
+  {\log_2|\xi|\,\log_3|\xi|\cdots\log_p|\xi|}\right)
+ \qquad(p\ge2\text{ fixed}).
+\]
+If $B'\ne\varnothing$, raising just the last factor in this denominator
+to any power greater than one precludes even a big-oh estimate at integer
+frequencies with full mass. These statements follow by the iterated
+logarithm series test. The class in \eqref{eq:D} has no single fastest
+rate.
+\end{example}
+
+\subsection{Context and proof ideas}
+
+Schmidt's base theorem and Pollington's dimension theorem give existence
+and full Hausdorff dimension in the compatible case
+\cite{Schmidt,Pollington}. Lyons \cite{Lyons} studied the size of
+nonnormal sets under hypotheses on Fourier coefficients. Pramanik and
+Zhang obtained near double-logarithmic decay for normality to odd bases
+and nonnormality to even bases \cite{PZodd}. They then constructed
+Rajchman probabilities for arbitrary compatible pairs
+\cite[Theorem~1.2]{PZ}. They ask about optimal decay in the second
+remark after that theorem, and give a triple-logarithmic bound in the
+absolutely nonnormal case in their Section~11. Theorem~\ref{thm:partial}(i)
+answers the rate question for monotone majorants in the full-mass
+formulation of their theorem. No regular variation is needed.
+
+A useful way to see the scale in \eqref{eq:D} is to put a prescribed
+string of statistics between digit positions $m$ and $Am$, with $A$
+fixed during a step. A perturbation producing these statistics can be
+confined to frequencies between $\exp(am)$ and $\exp(Bm)$ for two
+positive constants $a<B$. Geometrically spaced choices of $m$ give
+disjoint bands. A convex combination, with each weight bounded by a
+small multiple of the envelope at the far end of its band, makes all
+Fourier changes small. The weights can sum to one precisely because
+of \eqref{eq:D}. The challenge is to keep all other requirements valid
+at the intermediate lengths, including lengths inside the string.
+
+Section~\ref{sec:short} gives a short proof of the full-mass rate
+statement. It needs just a second moment and one fixed biased digit law
+per base. The stronger conclusions use new digits in short windows to
+obtain exponential deviation estimates. For analytic functions we also
+use cancellation from variation of a derivative ratio. In the reverse
+direction a sudden drop in the Fourier envelope forces long blocks
+inside every relatively open part of the support. This explains the
+extra condition in (ii).
+
+\section{Simultaneous prescriptions}\label{sec:main}
+
+Call a base primitive if it is not a proper integer power. Every base
+is a positive power of exactly one primitive base. Take a nonempty
+finite or countable list of observations $(b_i,f_i)$ satisfying the
+following assumptions.
+\begin{enumerate}
+\item Each $b_i$ is primitive. Each $f_i$ is nonconstant and real
+analytic on an open interval containing $[0,1]$.
+\item For $i\ne j$ with $b_i=b_j$ there is no identity
+\begin{equation}\label{eq:sep}
+ f_i=r f_j+u,\qquad r\in\Q\setminus\{0\},\quad u\in\R.
+\end{equation}
+\end{enumerate}
+Different bases can use the very same function. At a single base one
+can take $x,\sqrt{2}x,x^2,x^3,\ldots$. The exclusion in
+\eqref{eq:sep} is a sufficient independence hypothesis. We make no
+claim of necessity for general real translates.
+
+\subsection{Time residues and joint requirements}
+
+On $X=\bhat\times\T$, with $\bhat$ the profinite integers, put
+\[
+ S_b(a,y)=(a+1,T_b y),\qquad
+ P_{b,n}(y)=\frac1n\sum_{j=0}^{n-1}\delta_{(j,T_b^j y)}.
+\]
+Only residues modulo finite integers are needed to test the first
+coordinate. Denote by $\mab$ the $S_b$-invariant probabilities,
+by $\pi(a,y)=y$ the projection, and by $\mH$ and $\mT$ the Haar
+probabilities on $X$ and $\T$. The first marginal of any
+$\lambda\in\mab$ is Haar by uniformity modulo every integer. To obtain
+$P_{b^k,n}$ restrict $P_{b,kn}$ to phase $0\bmod k$, multiply by $k$
+and send $(a,y)$ to $(a/k,y)$. All these operations are continuous on
+the relevant spaces. Thus the residues handle all positive powers at once.
+
+Prescribe a compact connected $K_i\subset\Mm_{b_i}$ containing $\mH$
+for each $i$. Put
+\[
+ P_{i,n}(x)=P_{b_i,n}(f_i(x)),\qquad
+ E=\{x\in(0,1):\cl_n P_{i,n}(x)=K_i\text{ for every }i\},
+\]
+where $\cl$ denotes the set of subsequential weak limits. We study
+also the subset $E_*$ given by an additional requirement. For each
+finite nonempty index set $F$ and integer $q\ge1$, the limits of
+\begin{equation}\label{eq:arms}
+ \big(P_{i,r_i}(x)\big)_{i\in F},\qquad
+ n\to\infty,\qquad n/q\le r_i\le qn
+\end{equation}
+must form exactly the union $\sa_F$ of the sets obtained by letting
+one coordinate range over its $K_i$ and setting all the others equal
+to $\mH$. Every allowed tuple thus occurs at equal lengths, and two
+coordinates cannot both deviate at comparable lengths. These are
+tuples of empirical probabilities. No joining at an individual time
+is specified.
+
+Write $h_b(\gamma)$ for the metric entropy of a $T_b$-invariant law
+$\gamma$, using natural logarithms. Let
+\begin{equation}\label{eq:s}
+ s=\inf_i\inf_{\lambda\in K_i}
+             \frac{h_{b_i}(\pi_*\lambda)}{\log b_i}.
+\end{equation}
+A gauge is a positive nondecreasing function $g$ near $0$ tending to
+zero there. Its exponent is $s$ if $\log g(r)/\log r\to s$.
+An observation is \emph{active} if its $K_i$ is a nonsingleton.
+
+\begin{theorem}[Analytic observations]\label{thm:main}
+For the data above the following conclusions hold.
+\begin{enumerate}
+\item Both $E$ and $E_*$ have Hausdorff dimension $s$ and packing
+dimension one in every nonempty open subinterval of $(0,1)$. If any
+observation is active then $s<1$, and both sets have infinite Hausdorff
+$g$-measure locally for every gauge of exponent $s$. If none is active
+both sets have full Lebesgue measure.
+\item Under \eqref{eq:D} there is a probability giving $E_*$ full
+mass with $\widehat\mu(k)=o(\Psi(|k|))$ at integer frequencies.
+If some active $f_i$ is affine then \eqref{eq:D} is necessary even
+for $\mu(E)=1$ and big-oh decay.
+\item Under \eqref{eq:S}, assuming also \eqref{eq:D} if some active
+$f_i$ is affine, there is a probability with $\supp\mu\subset E_*$
+and $\widehat\mu(\xi)=o(\Psi(|\xi|))$ at real frequencies. Its support
+can be placed in any prescribed open subinterval.
+Condition \eqref{eq:S} is necessary for this support conclusion, even
+with the integer big-oh bound, if there is an inactive affine observation
+or if at least two observations are affine.
+\end{enumerate}
+If $s<1$, in (ii) and (iii) the same probability can satisfy
+\begin{equation}\label{eq:gauge}
+ \mu(I)=o(g(|I|))\quad\text{uniformly as }|I|\to0
+\end{equation}
+on intervals for any one preassigned gauge of exponent $s$.
+\end{theorem}
+
+One can take $s=0$, or even ask for all invariant limits in all
+primitive bases at once. The phase also prescribes correlations with
+every time residue. Word frequencies are discontinuous functions of
+the circle variable at partition endpoints. We use symbolic lifts
+for entropy and continuous tests for the prescribed limits.
+
+\subsection{Normality of analytic functions}
+
+For a choice of positive or negative normality requirements on the
+pairs, let $A$ be the subset of $(0,1)$ where they all hold. Negative
+means nonnormal to the indicated base. Define the full-mass Fourier
+dimension $\dimF A$ as the supremum of $t\in[0,1]$ for which some
+probability giving $A$ full mass satisfies
+$|\widehat\mu(\xi)|=O(|\xi|^{-t/2})$ at real frequencies.
+
+\begin{theorem}[The affine distinction]\label{thm:power}
+Every such $A$ has Hausdorff dimension one locally.
+\begin{enumerate}
+\item If any negative requirement is affine, $\dimF A=0$ and the
+integer full-mass criterion is exactly \eqref{eq:D}.
+\item Otherwise $\dimF A=1$. For each fixed $0<t<1$ a probability
+with $\mu(A)=1$ and $\widehat\mu(\xi)=o(|\xi|^{-t/2})$ may be chosen
+in any open subinterval. Every point of its closed support satisfies
+all the negative requirements.
+\item If some positive requirement is affine, the closed-support
+criterion for $A$ is exactly \eqref{eq:S}, together with \eqref{eq:D}
+if any negative requirement is affine. This holds for integer big-oh
+decay and for real little-oh decay.
+\end{enumerate}
+If there is a negative requirement, no single probability giving $A$
+full mass has all the power bounds in (ii).
+\end{theorem}
+
+\begin{corollary}[Rational polynomials]\label{cor:poly}
+Assign a normality status to each nonconstant $P\in\Q[X]$ at each
+integer base. The assignment is realizable simultaneously by $P(x)$
+if and only if it is constant under taking equivalent bases and under
+replacing $P$ by $rP+u$, $r,u\in\Q$, $r\ne0$. The preceding theorem
+applies to every consistent assignment.
+\end{corollary}
+
+In particular the set where $x$ is absolutely normal and every rational
+polynomial of degree at least two takes an absolutely nonnormal value
+has full-mass Fourier dimension one. Requiring the support itself to
+lie in that set gives Fourier dimension zero, with the exact subpower
+criterion \eqref{eq:S}. Interchanging the two statuses gives full-mass
+Fourier dimension zero. Section~\ref{sec:apps} also prescribes arbitrary
+real finite-state dimensions with strong finite-state dimension one.
+
+\subsection{Related questions}
+
+The characterization of multiplicative normality preservers by Wall
+and Dayan, Ganguly and Weiss, and recent work on absolute normality
+and nonlinear functions, concern operations preserving an entire class
+of normal numbers \cite{DGW,Manai}. Manai \cite{trans} gives algorithms
+for normality of all nonconstant integer polynomials. Our statements
+concern independent prescriptions and make no computability assumption
+on the data. Nandakumar and Pulari \cite{NP} constructed real numbers
+with prescribed compatible rational finite-state dimensions. The
+entropy in \eqref{eq:s} controls the size of a prescribed set as well
+as the information rates of individual expansions.
+
+For a related construction of extreme digit limits with arithmetic
+approximation conditions see Yu \cite[Theorem~1.6]{Yu}. Another
+problem asks for strict deficits in \emph{topological} entropy on one
+side of a partition of the bases \cite{BBD,Le}. Here the presence of
+the Haar limit ensures that all words occur. In fact, for an affine
+observation the Haar limit is forced almost surely by the Rajchman
+property alone.
+
+\section{Entropy, upper bounds and words}\label{sec:upper}
+
+All probability spaces of measures below carry the weak topology.
+The limit set of $P_{b,n}(y)$ is nonempty, compact, connected and
+invariant in the sense of being contained in $\mab$. Indeed the
+successive differences tend to zero, and pushing forward by $S_b$
+changes an average by two endpoints divided by $n$. Two disjoint
+relatively closed pieces of a disconnected limit set would require
+infinitely many crossings outside their disjoint small neighborhoods.
+
+Write $\Hz_k(\gamma)$ for the Shannon entropy of the half-open
+base-$b$ partition into $b^k$ equal parts. For invariant $\gamma$,
+\[
+ h_b(\gamma)=\inf_{k\ge1}\Hz_k(\gamma)/k
+            =\lim_{k\to\infty}\Hz_k(\gamma)/k
+\]
+by the generating partition formula. In particular the only law of
+entropy $\log b$ is $\mT$. If $\pi_*\lambda=\mT$ for $\lambda\in\mab$,
+condition on the time residue $a\bmod M$. The conditionals $\gamma_a$
+are $T_b^M$-invariant, have average $\mT$, and satisfy
+$\gamma_a=(T_b^a)_*\gamma_0$ for $0\le a<M$. Ergodicity of $\mT$ for
+$T_b^M$ gives $\gamma_a=\mT$. Taking all $M$ proves $\lambda=\mH$.
+This proves the strict inequality in Theorem~\ref{thm:main}(i) whenever
+there is an active coordinate. It also proves that ordinary normality is
+equivalent to convergence to $\mH$ with the time coordinate included.
+
+\subsection{Word counts without boundary restrictions}
+
+We recall two counts, giving proofs to specify how they treat endpoints.
+Lift a digit sequence to the one-sided full shift on $b$ letters and
+write its value in $\T$ by the continuous coding map. A symbolic empirical
+limit over a subsequence projects to the corresponding circle limit
+$\gamma$. For any such lift $\sigma$ of $\gamma$, its length-$k$ word
+entropy and $\Hz_k(\gamma)$ differ by at most $\log 2$. Indeed the
+integer encoded by the first $k$ symbols is the partition index or
+its immediate predecessor modulo $b^k$, and the same twofold bound
+holds in reverse.
+
+For fixed $k$ the number of length-$n$ words with empirical overlapping
+$k$-word entropy at most $k v$ is at most
+\begin{equation}\label{eq:types}
+ \exp(nv+O_{b,k}(\log(n+1)))\qquad(0\le v\le\log b).
+\end{equation}
+Use only occurrences wholly inside the word. The distribution is a
+convex combination over the $k$ starting offsets of the distributions
+of disjoint $k$-words. Some offset has entropy at most $kv$ by
+concavity. Choose the offset, the two end fragments and a type at
+that offset. The multinomial bound for the type gives \eqref{eq:types}.
+
+If $\gamma$ is a circle empirical limit, lift along a further subsequence.
+Given $v>h_b(\gamma)$ take $k$ large enough that
+$\Hz_k(\gamma)+\log 2<kv$. Symbolic continuity and the loss of at most
+$k-1$ final occurrences give infinitely many prefixes counted in
+\eqref{eq:types}, taking the trivial bound if $v>\log b$. Cover by
+the corresponding closed intervals of length $b^{-n}$ and sum over $n$.
+Thus the set admitting this limit has dimension at most
+$h_b(\gamma)/\log b$. The inverse image under $f_i$ in $(0,1)$ costs
+no dimension. There are finitely many critical points and the rest can
+be covered by countably many intervals of invertibility with Lipschitz
+inverse, with finitely many choices of integer translate of the value.
+This proves $\di E\le s$. The same count shows that for each observation
+its nonnormal set is a countable union of sets of dimension strictly
+less than one. Use all $k$ and rational $v<\log b$ in \eqref{eq:types}.
+
+\subsection{Long words with time residues}
+
+We test probabilities by finitely many real or complex functions
+$u(a)\varphi(y)$ bounded by one, with $u$ depending on $a\bmod M$
+and $\varphi$ Lipschitz. Distances in these tests are maxima of
+absolute differences of integrals. Finite families of characters,
+including all moduli and circle frequencies in the limit, suffice to
+determine weak convergence. We can always enlarge the common modulus.
+
+\begin{lemma}\label{lem:words}
+Let $\lambda\in\mab$ and $h_b(\pi_*\lambda)\ge s\log b$.
+Given finite tests as above and $\eps>0$, there is a length $R$ divisible
+by $M$ and a set of at least $b^{s_0 R}$ words of length $R$, where
+$s_0=\max(0,s-\eps)$. For each word, with any continuation, the
+length-$R$ empirical averages starting at phase zero differ from
+$\lambda$ by less than $\eps$ in the tests. The length may be replaced
+by any positive multiple, and the entropy loss and test tolerance may
+be chosen separately.
+\end{lemma}
+\begin{proof}
+Use the conditional laws $\gamma_a$ described above, now for the
+prescribed $\lambda$. For $k>M$ they satisfy
+\[
+ \Hz_{k-M}(\pi_*\lambda)
+ \le \log M+\frac1M\sum_{a<M}\Hz_{k-M}(\gamma_a)
+ \le \log M+\Hz_k(\gamma_0).
+\]
+The second inequality uses the deterministic shift of the floor-selected
+digits. Take $k$ a large multiple of $M$. A word of length $k$ drawn
+from $\gamma_0$ gives the right average in expectation, up to an error
+tending to zero uniformly over continuations. To see this, couple with
+the original infinite expansion. Changing the continuation costs at
+most $\Lip(\varphi)b^{j-k}$ at time $j<k$. The expected original
+observations average to the specified integral, by cycling the
+conditionals.
+
+Approximate the law on $k$-words by a rational law, losing arbitrarily
+little entropy and accuracy. Concatenate $l$ such words in all orders
+with exactly the specified counts, where $l$ is a sufficiently large
+multiple of the denominator. Every order has the required averages.
+The log of the number of different strings is $l$ times the entropy
+of the rational law up to $O_k(\log(l+1))$, by the factorial formula.
+Since $\Hz_k(\gamma_0)\ge(k-M)s\log b-\log M$, this proves the result
+with $R=kl$. Concatenation gives the last assertion.
+\end{proof}
+
+\section{Fourier obstructions}\label{sec:obstructions}
+
+\subsection{A series test and a common subsequence}
+
+We use the elementary comparison
+\begin{equation}\label{eq:compare}
+ \sum_j\Psi(2^{2^j})=\infty
+ \quad\Longleftrightarrow\quad
+ \sum_j\Psi(\lceil\exp(c R^j)\rceil)=\infty
+ \qquad(c>0,\ R>1).
+\end{equation}
+In the variable $\log\log t$ the samples are on arithmetic progressions.
+Comparison with the integral of a monotone function proves the assertion,
+including bounded changes in this variable. In particular no fixed
+multiplicative constant in the exponent affects it.
+
+Suppose that the integer Fourier bound holds for a probability on
+$[0,1]$. With a smooth function $w$ supported in $(0,1)$ let $\nu=w\mu$.
+For every $A>0$ we have
+\begin{equation}\label{eq:local}
+ \sup_{|\xi|\ge2T}|\widehat\nu(\xi)|
+ \ll_{w,A} \Psi(T)+T^{-A}\qquad(T\ge1).
+\end{equation}
+Indeed the Fourier series of $w(x)e(-\xi x)$ has coefficients bounded
+by $C_M(1+|\xi+k|)^{-M}$ for every $M$. Split at $|k|=T$.
+The same localization carries vanishing coefficients to vanishing
+real Fourier transform. Countably many nonnegative $w$ suffice to
+cover the open interval.
+
+For $f(x)=a x+u$ with $a\ne0$, the terms of any nonconstant circle
+character in $P_{b,n}(f(x))$ take the form $v_j e(h a b^j x)$ with
+$h\in\Z\setminus\{0\}$ and $|v_j|\le1$. Discard $j<\delta n$.
+By \eqref{eq:local} on every off-diagonal difference,
+\[
+ \int \left|\frac1n\sum_{\delta n\le j<n}v_j e(h a b^j x)\right|^2\dd\nu(x)
+ \ll_{w,a,h,b} n^{-1}+\Psi(c b^{\delta n})+b^{-\delta n}
+\]
+for a fixed $c>0$.
+When \eqref{eq:D} fails, this is summable along
+$n=\lfloor(1+\eta)^l\rfloor$ for every $\eta>0$. Thus the truncated
+averages tend to zero almost surely on that progression. The discarded
+part costs at most $\delta+1/n$. Two averages of terms of modulus at
+most one at lengths $n\le n'$ differ by at most $2(n'-n)/n'$.
+Letting $\eta,\delta$ decrease to zero through rational values gives
+convergence to $\mH$ almost surely, simultaneously for the countable
+list of affine observations. Phase-only tests converge deterministically.
+This proves the necessities involving \eqref{eq:D}.
+
+For an arbitrary Rajchman probability, the same second moments tend
+to zero without a summability assertion. A diagonal subsequence gives
+simultaneous almost sure convergence to $\mH$ for all the affine
+observations. This also proves that for a single affine observation,
+under the full-mass Rajchman requirement, compactness, connectedness,
+invariance and inclusion of $\mH$ are necessary. Their sufficiency will
+follow from Theorem~\ref{thm:main}.
+
+\subsection{Long blocks forced by a drop in the envelope}
+
+\begin{proposition}\label{prop:drop}
+Suppose a probability $\mu$ on $[0,1]$ has the integer bound and
+$\Psi(N_j)\le N_j^{-\alpha}$ at an unbounded sequence, with $\alpha>0$.
+On a dense $G_\delta$ in $\supp\mu$ the following hold.
+\begin{enumerate}
+\item For any one fixed affine observation $(b,f)$, the phase limit
+set contains
+\[
+ \frac{\mH+d\lambda}{1+d}
+ \qquad(\lambda\in\mab,\quad 0\le d\le\alpha).
+\]
+\item For any fixed finite family of affine observations, all the
+observations deviate simultaneously from $\mH$ at some comparable
+lengths in the sense of \eqref{eq:arms}. More precisely, there is a
+limit tuple at comparable lengths with every entry distinct from $\mH$.
+\end{enumerate}
+We may intersect over any countable list of such assertions.
+\end{proposition}
+\begin{proof}
+Work in an arbitrary nonempty relatively open part of the support.
+By atomlessness we can localize there with $w\ge0$ as in
+\eqref{eq:local}, obtaining $\nu$ of positive mass. Write $N=N_j$.
+A fixed nonnegative smooth bump of positive integral, scaled into
+an arc of length $r\le1$ and periodized, has mean $c_0r>0$ and Fourier
+coefficients bounded by $C_M r(1+r|k|)^{-M}$. Its absolute coefficient
+sum is uniformly bounded.
+
+For (i) fix $0<d<\alpha$ and a finite test family of modulus $M$.
+Take $n$ the first multiple of $M$ with $|f'|b^n\ge4N$ and
+$l=\lfloor d n\rfloor$. Specify a base-$b$ string of length $l$
+approximating $\lambda$, by repeating a word from Lemma~\ref{lem:words}
+and completing the last fragment arbitrarily. Use the bump in the
+interior of that cylinder, with $r=b^{-l}$, evaluated at $b^nf(x)$.
+The integral equals
+\[
+ c_0r\nu([0,1])+O_\nu(N^{-\alpha})
+\]
+since all nonzero modes have frequency at least $4N$ in $x$.
+Here $r\asymp N^{-d}$.
+
+The prefix before the specified string may at the same time approximate
+$\mH$. In its character second moments omit a fixed number of final
+terms so that each difference frequency has magnitude at most
+$|f'|b^n/2$. With the bump inserted the constant mode contributes $c_0r$
+times the unweighted second moment, which is $o(r)$ after this
+multiplication. Every other mode still has frequency at least $2N$,
+so their total contribution is $O_\nu(N^{-\alpha})$.
+The omitted terms cost $o(1)$ in each average, also under the normalized
+bump measure. Applying this to finitely many characters gives a point
+in the chosen open part with the desired prefix and string, at arbitrarily
+large $n$. At length $n+l$ this gives (i) to arbitrary accuracy.
+The conditions on continuous tests with strict tolerance are open.
+Baire's theorem on the support, followed by countable dense choices
+of $\lambda,d$ and closedness of the limit set, proves (i).
+
+For (ii) order the finite family arbitrarily. Choose $d_i>0$ with
+$\sum_i d_i<\alpha$, and a small $\eta>0$. Let
+$L_i=|f_i'|b_i^{n_i}$, taking the first time with $L_1\ge 4N$ and
+then the first with
+\[
+ L_{i+1}\ge L_i N^{d_i+\eta}.
+\]
+All $n_i$ are comparable to $\log N$. Insert bumps asking for
+$l_i=\lfloor d_i\log N/\log b_i\rfloor$ zero digits starting at these
+times, with widths $r_i=b_i^{-l_i}$. Truncate the Fourier series of
+each bump at $N^{d_i+\eta/2}$. The uniform errors are smaller than any
+prescribed negative power of $N$. In each nonconstant product of
+modes the last nonzero frequency dominates the sum of the preceding
+ones by at least $2N$ for large $N$. The absolute coefficient sums
+are bounded. The integral of the product is therefore positive, since
+its constant contribution is comparable to $N^{-\sum d_i}$.
+
+On each specified block the cosine of the first circle frequency
+averages to $1-o(1)$. At least one of the two prefix lengths $n_i$
+and $n_i+l_i$ must give a cosine average bounded away from zero in
+absolute value, by subtracting the two sums. The bound is independent
+of $N$. We may choose the endpoint separately in each coordinate.
+Use strict smaller bounds, apply Baire's theorem again, and extract a
+convergent tuple to finish.
+\end{proof}
+
+Failure of \eqref{eq:S} gives exactly the hypothesis of the proposition
+for some $\alpha>0$. Part (i) precludes normality everywhere on the
+support for an affine observation. Part (ii) precludes the restriction
+\eqref{eq:arms} for two affine observations. These are the asserted
+closed-support obstructions.
+
+\subsection{A discontinuous rate}
+
+The following example explains the use of integer frequencies and full
+mass for unrestricted \eqref{eq:D}. Put $\Psi(t)=\exp(-N_j^2)$ on
+$[N_j,N_{j+1})$, choosing the next integer so large that this interval
+contributes at least one to the series in \eqref{eq:D}. Every circle
+probability with the integer big-oh bound has the entire circle as
+support. In fact, if the support misses an arc, fix a closed subarc
+$J$ of positive length strictly inside the gap. Set $N=N_j$ and
+$L=N^2$. The probability kernel $C_L\cos^{2L}(\pi x)$ has degree $L$,
+coefficients bounded by one, and $C_L=O(L)$ by integration near zero.
+Its convolution with the probability is $O(\exp(-cN^2))$ on $J$.
+This bound, with a possibly smaller $c>0$, persists after removing
+the modes $|k|\ge N$. The remaining polynomial has mean one. Multiplying
+by $e(Nx)$ and interpolating in $e(x)$ at $2N+1$ points of $J$ with
+chord separations at least $c_J/N$ gives a global bound
+$(2N+1)(C_J N)^{2N}O(\exp(-cN^2))=o(1)$, a contradiction.
+A real-frequency bound on $[0,1]$ would give the same contradiction
+by pushing forward by $x\mapsto x/2$ and truncating at $2N$ instead.
+
+\section{A short proof for partial normality}\label{sec:short}
+
+Here we prove Theorem~\ref{thm:partial}(i) independently of the
+analytic construction. Use one primitive representative of each
+base class. This is legitimate by the phase argument in
+Section~\ref{sec:upper}, and the converse from a power to its root
+follows by averaging the successive images of Haar measure.
+
+\subsection{A digit estimate}
+
+Let $X$ have independent base-$b$ digits, each assigning probabilities
+at least $a>0$ to $0$ and $1$. A common bound on the absolute
+characteristic functions of the digits is
+\begin{equation}\label{eq:H}
+ \phi(z)=1-2a+a|1+e(z)|,\qquad H_k(z)=\prod_{l=0}^{k-1}\phi(b^l z).
+\end{equation}
+The continuous periodic function $\phi$ equals one precisely at
+integers. The points where $\inf_k H_k(z)>0$ are contained in the
+countable set $\Z[1/b]$. Indeed $\|b^l z\|_{\R/\Z}\to0$, so eventually
+the successive nearest integers are obtained by multiplication by $b$.
+The errors must then vanish.
+
+\begin{lemma}\label{lem:visit}
+For multiplicatively independent $b,c$ and $h>0$, put
+$p_i=\lfloor\log_b(hc^i)\rfloor$, $z_i=hc^i b^{-p_i}$.
+For each $\epsilon>0$ there are $K,C$ and $r>0$ such that, among
+$i<N$, all but at most $\epsilon N+C$ indices satisfy
+$H_K(z)<\epsilon$ for every $|z-z_i|<r$.
+The same holds for $b=c$ and irrational $h$.
+\end{lemma}
+\begin{proof}
+If $0<j-i\le l$, the ratio $z_j/z_i=c^{j-i}/b^{p_j-p_i}$ differs
+from one and has denominator at most $bc^l$. Thus
+$|z_j-z_i|\ge1/(bc^l)$. A smaller interval receives at most $N/l+1$
+visits. The compact set in $[1,b]$ on which $\inf_k H_k\ge\epsilon$
+is countable. Enumerate it and cover point $j\ge1$ by an open interval
+with visit bound $\epsilon 2^{-j}N+1$. A finite subcover suffices.
+On the compact complement the decreasing products are uniformly below
+$\epsilon$ for some $K$, and this persists on an $r$-neighborhood.
+For equal bases the mantissa is a fixed irrational number, so the
+last argument alone suffices.
+\end{proof}
+
+For $i>j$, $p_i\ge K$, the digits in positions $p_i-K+1,\ldots,p_i$
+give
+\begin{equation}\label{eq:pair}
+ \left|\bbE e\big(h(c^i-c^j)X\big)\right|
+ \le H_K\big(z_i(1-c^{j-i})\big).
+\end{equation}
+Positions start at one. By Lemma~\ref{lem:visit}, after omitting
+$\epsilon N+O(1)$ rows and $O(1)$ diagonals, this is below $\epsilon$.
+If the first $D$ digits are fixed, omit also $p_i<D+K$, costing
+$O_{b,c,h}(1+D+K)$ rows. Consequently the normalized second moment
+of the sum of $v_i e(hc^i X)$, $i<N$, $|v_i|\le1$, is
+$O(\epsilon)+O_\epsilon((1+D)/N)$, uniformly over the remaining
+digit laws. Adding an independent real variable to $X$ preserves the
+estimate, by conditioning. In particular the absolute correlation
+sum divided by $N^2$ tends to zero for $D=0$.
+
+\subsection{One perturbation and its tails}
+
+Fix $0<s<1$ and $d>0$ with $(1+d)s<1$.
+Start with a nonnegative trigonometric polynomial $u$ of integral one,
+initially the constant one. For a base $b$ required to be nonnormal
+choose a nonuniform, fully supported iid digit law on $b$ symbols
+and denote its distribution on the circle by $\rho$. This measure is
+$T_b$-invariant and ergodic. Let $Q=b^m$, $L=\lceil Q^d\rceil$ and
+$F_L=L^{-1}|\sum_{j<L}e(jx)|^2$ be the probability Fej\'er kernel.
+Use the new density
+\begin{equation}\label{eq:short}
+ u_m(x)=u(x) W_m(x),\qquad W_m(x)=(F_L*\rho)(Qx).
+\end{equation}
+If $Q>\deg u$, this is a probability. The change from $u$ has no
+frequencies outside
+$Q-\deg u\le |k|\le QL+\deg u$. Moreover
+$|\widehat W_m(k)|\le|\widehat\rho(k)|$ for all integer $k$.
+Indeed only multiples of $Q$ occur and
+$\widehat\rho(Qj)=\widehat\rho(j)$.
+The law of $Qx$ modulo one under $u_m$ is exactly $F_L*\rho$.
+
+Choose a real Lipschitz function $\varphi_b$ separating $\rho$ from
+$\mT$. With probability tending to one under $u_m$, its average over
+the block $m\le j<m+\lfloor dm/2\rfloor$ along $T_b$ differs from its
+Haar integral by at least half the separation. This follows from the
+ergodic theorem for $\rho$ since the independent Fej\'er displacement
+is at most $Q^{-3d/4}$ in circle distance with probability tending to one.
+Use $F_L(x)\ll 1/(L\|x\|_{\R/\Z}^2)$ away from zero.
+Infinitely many such blocks preclude normality, by subtraction of
+prefix sums.
+
+For a required normal base $c$ and a positive integer $h$, set
+\[
+ S_n(x)=\frac1n\sum_{j<n}e(hc^j x),\qquad
+ U(K,\eta)=\{x:\exists n\ge K,\ |S_n(x)|>\eta\}.
+\]
+For every $0<\eta'<\eta$ we claim
+\begin{equation}\label{eq:tail}
+ \limsup_{m\to\infty}\int_{U(K,\eta)} u_m
+       \le \int_{U(K,\eta')}u .
+\end{equation}
+For $n\le \tfrac12\log_c Q$ the oscillation of any such $S_n$ in
+a $1/Q$-cell is $O_h(Q^{-1/2})$. The union of the cells hit by this
+part of the event is eventually contained in $U(K,\eta')$. Use the
+mean one of $W_m$ in every cell and the oscillation of $u$ there.
+Between $\tfrac12\log_c Q$ and $C m$ use a finite relative mesh of
+lengths, of size independent of $m$, and the comparison of neighboring
+averages. At each mesh point the squared mean integrates to $o(1)$
+against $W_m$ by \eqref{eq:pair} applied to $\rho$ and the coefficient
+bound. We can pay the fixed factor $\|u\|_\infty$.
+Finally choose $l=O(m)$ with $c^l>\deg u+QL$. Then $T_c^l x$ is
+exactly uniform under $u_m$. Choose $C$ large so that for $n>Cm$
+the first $l$ terms have negligible relative length compared with
+$\eta$. The probability of a failure in this last range tends to
+zero by almost sure normality under Haar measure. This proves
+\eqref{eq:tail}.
+
+\subsection{Mixtures and passage to the limit}
+
+In one step take $m$ on a geometric progression of integers, with
+fixed ratio so large that the bands of change are disjoint. Start as
+far out as necessary, above twice the old degree in frequency.
+By \eqref{eq:compare} and \eqref{eq:D} there are finitely many such
+$m$ and weights summing to one with
+\[
+ 0\le w_m\le\epsilon\Psi(QL+\deg u).
+\]
+Replace $u$ by $\sum_m w_m u_m$. Each frequency changes at most once
+throughout the construction, and then by at most $\epsilon\Psi(|k|)$.
+Letting the step tolerances tend to zero gives the required little-oh
+bound. The uniform interval estimate also passes through the mixture.
+In fact
+\[
+ \left|\int_I(u_m-u)\right|
+   \ll_u\min(Q^{-1},Q^d |I|)
+   \ll_u Q^{(1+d)s-1}|I|^s,
+\]
+by whole-cell averaging for the first bound and the supremum for
+the second. Require summable errors in this norm. All fixed stages
+have bounded densities, and the limit is atomless, so the limiting
+interval ratios tend uniformly to zero.
+
+For clarity, enumerate the normality tests with tolerances $1/j$
+for each $(c,h)$, and schedule each negative base infinitely often.
+On introducing test number $l$, take $K_l$ so large that its failure
+probability at half tolerance is below $2^{-l-1}$ under the current
+density. In subsequent steps increase the threshold strictly to its
+final value using summable increments. By \eqref{eq:tail} the total
+increase in the probability bound can be kept below $2^{-l-1}$,
+since each step maintains only finitely many tests. At step $l$ the
+union of the desired block events over the finite mixture has
+probability at least $1-2^{-l-1}$. Use a continuous function between
+zero and one supported on block success with slightly smaller separation
+and equal to one on the stricter union. Its integral can be preserved
+to total loss below $2^{-l-1}$ in future steps by weak approximation.
+The block locations tend to infinity. In the weak limit the open
+failure events at final thresholds retain their upper bounds, as do
+the integrals of the complements of the continuous functions.
+Borel--Cantelli gives every requirement. This proves
+Theorem~\ref{thm:partial}(i).
+
+\section{Finite tests for the full construction}\label{sec:tests}
+
+We now turn to Theorem~\ref{thm:main}. In a step indexed by $l$ take
+a finite family $F$ of observations, a finite set of character tests for
+each, a common time modulus $M$, a comparison factor $q\ge1$, and a
+tolerance $0<\epsilon<1$. These families and $q$ exhaust the data,
+and $\epsilon$ tends to zero. We include a chosen active coordinate
+$(b,f)$ and a target $\lambda\in K_i$ there, whenever active
+coordinates exist. The schedule visits a countable dense set of
+targets in each active coordinate repeatedly, with arbitrarily high
+precision. This is possible even when the number of coordinates is
+infinite.
+
+For every positive integer $n$, require the tuples in
+\eqref{eq:arms} at that $n$ to have test distance less than $\epsilon$
+from $\sa_F$, for every choice of the indicated lengths. The distance
+uses the maximum over the finitely many tests and coordinates, followed
+by the infimum over $\sa_F$. It suffices to meet the requirements for
+all $n$ in successive adjoining finite ranges, and in each step to
+visit the chosen target to within $\epsilon$ at an equal length inside
+the range, with all other coordinates within $\epsilon$ of $\mH$.
+In fact every limit then belongs to the appropriate $\sa_F$ by
+compactness and the determining tests. The visits give all the
+desired tuples by a diagonal argument, including the all-Haar tuple.
+
+\subsection{Continuous cutoffs}
+
+We use Lipschitz functions $0\le U_n\le1$ supported on the stated
+requirements at $n$, equal to one when every distance is at most
+$\epsilon/4$. Take a piecewise linear cutoff of the largest distance,
+zero starting at $\epsilon/2$. In the integer-frequency construction
+these functions can instead be treated on the closed interval, with
+the values at the endpoints immaterial for all atomless limits.
+For suitable step constants $c,C>0$,
+\begin{equation}\label{eq:cut}
+ |\{U_n\ne1\}|\le C\exp(-cn),\qquad
+ \|U_n\|_{\rm Lip}\le C\exp(Cn),
+\end{equation}
+where $|\cdot|$ denotes Lebesgue measure and
+$\|u\|_{\rm Lip}=\|u\|_\infty+\Lip(u)$.
+
+For the first bound, under circle Haar probability any one finite
+test average of length $r$ has exponentially small chance to differ
+from its Haar integral by a fixed amount. Approximate its circle part
+uniformly by a function of $k$ successive digits with $k$ fixed.
+On each residue class modulo $k$ these functions of disjoint words are
+independent, with deterministic time weights. For independent centered
+real variables $Y_j$ bounded by two the inequality
+$\bbE\exp(tY_j)\le\exp(Ct^2)$ for $|t|\le1$ follows by Taylor's
+formula. Multiplication and Markov's inequality give exponential tails
+for every fixed positive deviation of the mean. Apply this to both
+parts of a complex test, and note the $O(M/r)$ error for phase means.
+A nonconstant analytic function $g$ on our interval satisfies
+\begin{equation}\label{eq:pull}
+ |\{x:g(x)\bmod 1\in J\}|\le C_g |J|^{c_g}
+\end{equation}
+for every measurable $J\subset\T$. Indeed off neighborhoods of radius
+$r$ of the finitely many derivative zeros, $|g'|\gg r^C$ by finite
+order of vanishing. Change variables on monotonicity intervals and
+optimize $r$. A union bound over single coordinates and possible
+lengths proves \eqref{eq:cut}, because $\sa_F$ contains the all-Haar
+tuple. The Lipschitz estimate follows by differentiating the tests
+and taking maxima and distances.
+
+\subsection{Optional complexity requirements}
+
+When $s<1$ we also arrange information rates. Fix one oracle $\mathcal O$,
+possibly empty. Let $\mathrm K^{\mathcal O}$ denote prefix-free program
+length in bits with this oracle, and let $\ubar,\obar$ be the lower
+and upper limits of
+$\mathrm K^{\mathcal O}(x\!\upharpoonright n)/n$ for the first $n$
+binary digits. At all $n$ of this step we can require
+\begin{equation}\label{eq:complex}
+ \mathrm K^{\mathcal O}(x\!\upharpoonright n)\ge n(s-\epsilon).
+\end{equation}
+We can require $n(1-\epsilon)$ instead at the final length of the
+step. For either threshold $n\beta$, delete the closures of the at
+most $2^{n\beta+1}$ offending dyadic cylinders, with a buffer of width
+$2^{-n}$ and a linear transition over another $2^{-n}$. For a negative
+threshold no deletion is needed. Incorporate this cutoff by multiplication
+into $U_n$. The estimates \eqref{eq:cut} still hold, with constants
+independent of where the final length is placed. When we refer to the
+region where $U_n=1$ we include these additional cutoffs if used.
+No effective enumeration of the good cylinders is needed.
+
+\section{Exponential estimates for other observations}\label{sec:digits}
+
+\subsection{Revealing fresh digits}
+
+The second moment in \eqref{eq:pair} can be strengthened by testing
+one row at a time. Constants in the next lemma need not be uniform
+as the bias changes or the tolerance decreases.
+
+\begin{lemma}\label{lem:exp}
+Let $X$ have independent digits as in \eqref{eq:H}, allowing the
+first $D$ digits to be fixed. Let $Y$ be independent of these digits
+and $h\ne0$ be real. Suppose $b,c$ are multiplicatively independent,
+or $b=c$ and $h$ is irrational. More generally the latter case can
+be replaced by $c^k=b^l$ for positive $k,l$ and irrational $h$.
+For any fixed $\epsilon>0$ there exist $\delta,C,\gamma>0$ such
+that for $D\le\delta N$ and deterministic $|v_i|\le1$,
+\[
+ \bbP\left(\left|\sum_{i<N}v_i e\big(hc^i(X+Y)\big)\right|
+                   >\epsilon N\right)\le C\exp(-\gamma N).
+\]
+The constants are uniform in $Y$, the prefix, the weights and the
+admissible digit probabilities.
+\end{lemma}
+\begin{proof}
+Condition on $Y$ and absorb it into the weights. Use $p_i,z_i$ of
+Lemma~\ref{lem:visit} with $|h|$. In the dependent case the mantissas
+belong to a finite set of irrational numbers, so the same conclusion
+holds. Choose $K$ so that $H_K(z_i)<\epsilon/16$ except on at most
+$\epsilon N/16+O(1)$ rows. Remove also $p_i<D+K$. With $\delta$
+small, the total number removed is below $\epsilon N/4$ for large $N$.
+
+Truncate $X$ in row $i$ at digit $p_i+R$ with $R$ fixed so large that
+the error in the character is at most $\epsilon/16$. Given the digits
+through $p_i-K$, the conditional expectation of the truncated term
+has modulus at most $H_K(z_i)$ by the next $K$ independent digits.
+Separate the retained indices into a fixed number of residue classes
+so that successive $p_i$ in a class differ by at least $K+R$.
+In each class subtract the indicated conditional expectations.
+The resulting terms have modulus at most two, and conditional mean
+zero given all earlier revealed digits in that class, by the tower
+property. The exponential moment proof in Section~\ref{sec:tests}
+applies by successive conditioning. If the total centered sum exceeds
+$\epsilon N/2$, some real or imaginary part in a class, with a choice
+of sign, exceeds a fixed positive multiple of $N$. Use the conditional
+moment bound with the number of terms at most $N$ to finish.
+\end{proof}
+
+\subsection{Periodic insertion of a digit law}
+
+Fix $b$, write $Q=b^m$, and take a probability $\rho$ on $[0,1]$
+given by independent digits with the same pair lower bound $a>0$.
+Let $\omega_m$ be any probability on $\T$ for which $\rho*\omega_m$
+has a density $w_m$ on the circle. Put
+\begin{equation}\label{eq:W}
+                 W_m(y)=w_m(Qy).
+\end{equation}
+This has mean one in each interval of length $1/Q$. Put
+\[
+             Y=(J+Z+U)/Q,
+\]
+with $J$ uniform on $\{0,\ldots,Q-1\}$, $Z\sim\rho$,
+$U\sim\omega_m$ represented in $[0,1)$, all independent. Then
+$Y\bmod 1$ has density $W_m$ on the circle. Indeed the remainder of
+$Z+U$ has density $w_m$, and adding its integer part to $J$ modulo $Q$
+preserves conditional uniformity. Hence for any bounded Borel $D$ with
+compact support on $\R$,
+\begin{equation}\label{eq:unwrap}
+ \int D(y) W_m(y)\dd y=\sum_{j\in\Z}\bbE D(j+Y).
+\end{equation}
+Only boundedly many terms occur for a fixed support interval.
+The sum over translates keeps this identity exact even for real
+frequencies. Each $j+Y$ consists of $m$ uniform digits, then the
+digits of $Z$, plus an independent translation $j+U/Q$.
+
+\subsection{Cancellation in a variable direction}
+
+We give a uniform estimate independent of the law $\omega_m$.
+The superlevel estimate we need follows from a weighted count.
+Choose $0\le q_0<1$ so that $\phi(z)>q_0$ implies
+$\|z\|_{\R/\Z}<1/(b+1)$, which is possible by compactness.
+For every $h>0$, every integer $p\ge1$ and $n\ge0$ we can cover
+$\{z\in[0,1]:H_{n+1}(z)\ge h\}$ by intervals of length $b^{-n}$
+whose number is at most
+\begin{equation}\label{eq:covercount}
+           2h^{-2p}\big(1+(2b+2)q_0^p\big)^n .
+\end{equation}
+Indeed let $m_j$ be the nearest integer to $b^j z$, with ties rounded
+up. Start with $m_0\in\{0,1\}$. For each possible history give a
+step $m_{j+1}=bm_j+r$ weight one for $r=0$ and $q_0^p$ otherwise,
+allowing all $|r|\le b+1$. All true histories are included. Each
+step weight dominates
+$\big(\phi(b^j z)\phi(b^{j+1}z)\big)^p$ since if both factors exceed
+$q_0$ the integer remainder has magnitude strictly less than one.
+The whole weight dominates $H_{n+1}(z)^{2p}$. The total weight on
+the tree is precisely $2(1+(2b+2)q_0^p)^n$. Each last integer fixes
+$z$ to the closed interval of length $b^{-n}$ centered at $m_n/b^n$.
+Counting the histories of weight at least $h^{2p}$ gives \eqref{eq:covercount}.
+
+\begin{lemma}[Resampling the tail]\label{lem:redraw}
+Fix $b,a$ as in \eqref{eq:H} and $r>1$. There exists $0<t<1$
+with the following property. Let $n\ge0$, $K=n+1$, and $X=U+Z$,
+where $Z$ has independent digits as in \eqref{eq:H} and $U$ is
+any independent real variable. Suppose the continuous functions
+$A\colon\R\to\mathbb C$, $F,L\colon\R\to\R$ satisfy $|A|\le1$ and, for
+$|y-x|\le1$,
+\[
+ |A(y)-A(x)|\le E_0,\qquad
+ |F(y)-F(x)-b^K L(x)(y-x)|\le E_1.
+\]
+On $[0,1]$ put
+\[
+ \nu(I)=\bbE\big[|A(X)|\mathbf 1_{\{\langle L(X)\rangle\in I\}}\big],
+ \qquad B=\sup_{z\in\Z}\nu\{s:|b^n s-z|\le1/2\},
+\]
+where $\langle\cdot\rangle$ denotes fractional part. Then
+\begin{equation}\label{eq:redraw}
+ |\bbE A(X)e(F(X))|
+ \le \nu([0,1])t^n+2r^n B+E_0+2\pi E_1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take an independent copy $Z'$ of $Z$. The variable $X'=U+Z'$ has
+the original law and $|X'-X|\le1$. Freeze the amplitude at $X$ and
+use the given affine approximation there. Conditionally on $(U,Z)$,
+the only oscillating factor left is $e(b^K L(X) Z')$. Its mean has
+modulus at most $H_K(L(X))$ by the first $K$ digits. The bound is
+therefore $\int H_K\dd\nu+E_0+2\pi E_1$. In \eqref{eq:covercount}
+choose $p$ large, then $t<1$ close enough to one, so
+$1+(2b+2)q_0^p\le r t^{2p}$. The region $H_K\ge t^n$ is covered
+by at most $2r^n$ of the indicated intervals, as desired.
+\end{proof}
+
+Only the slope distribution of the original sample enters
+\eqref{eq:redraw}. For comparison with the curved image theorem for
+homogeneous self-similar measures see
+Mosquera and Shmerkin \cite[Theorem~3.1]{MS}. Here we need uniformity
+in the digit laws, the independent translation and varying charts.
+
+\begin{corollary}\label{cor:local}
+For $Y$ a sum of a variable with independent digits as in \eqref{eq:H}
+and any independent real variable, let $w$ be Lipschitz on $\R$,
+supported on a compact interval $I$. Suppose $G\in C^2(I)$ and
+$|G'|, |G''|, 1/|G''|\le M$ on $I$, where $M\ge1$. Then for some
+$\gamma>0$ depending only on $b,a$,
+\begin{equation}\label{eq:uniformcurve}
+       |\bbE w(Y)e(\xi G(Y))|
+          \ll_{b,a}\|w\|_{\rm Lip} M^2 (1+|\xi|)^{-\gamma}.
+\end{equation}
+The integrand is taken to be zero off $I$.
+\end{corollary}
+\begin{proof}
+Extend $G$ by tangent lines and normalize $\|w\|_{\rm Lip}=1$.
+For $p=\lfloor\log_b|\xi|\rfloor\ge6$ take
+$K=\lfloor p/3\rfloor$, $n=K-1$, $\ell=b^{K-p}$.
+Then $X=Y/\ell$ has the form of Lemma~\ref{lem:redraw}, using the
+independent tail after digit $p-K$. Apply it with
+\[
+  A(x)=w(\ell x),\qquad F(x)=\xi G(\ell x),\qquad
+  L(x)=\xi b^{-p}G'(\ell x).
+\]
+The errors are $E_0\le\ell$ and $E_1\ll M b^{2K-p}$ since $G'$ is
+$M$-Lipschitz. On $I$, each slope interval modulo one of length
+$b^{-n}$ pulls back in the $Y$ variable to $O_b(M)$ intervals of
+length at most $M b^{-n}$, by monotonicity and $1\le|\xi|b^{-p}<b$.
+Every interval of length $b^{-n}$ has probability at most
+$3(1-a)^n$, by conditioning on the translation and reading the first
+$n$ digits. Thus $B\ll_b M^2(1-a)^n$. Choose $1<r<(1-a)^{-1}$
+in \eqref{eq:redraw} to conclude.
+\end{proof}
+
+In particular a fixed nonaffine analytic phase on $I$ also gives
+power decay. Cut off neighborhoods of radius $(1+|\xi|)^{-\epsilon}$
+of the finitely many zeros of $G''$. Their probability is
+$O((1+|\xi|)^{-c\epsilon})$ by the same digit estimate. On the remaining
+pieces the Lipschitz and derivative costs are at most a fixed power
+of $(1+|\xi|)^\epsilon$, so take $\epsilon>0$ small.
+
+\subsection{Changing analytic coordinates}
+
+Fix finitely many nonconstant analytic functions $g$ that are not
+of the form $r f+u$ for \emph{real} $r,u$. For $\eta>0$ take a
+Lipschitz cutoff $0\le\chi_m\le1$ which is zero within $b^{-\eta m}$
+of the endpoints, the zeros of $f'$ and the zeros of
+$g''f'-g'f''$ for these $g$. Let it equal one outside twice those
+neighborhoods, with $\Lip(\chi_m)\ll b^{\eta m}$. We may include
+additional fixed finite sets. The Wronskians here have only finitely
+many zeros, since vanishing identically would make $g'/f'$ constant
+on an interval and give the excluded identity. Set
+\begin{equation}\label{eq:V}
+               V_m(x)=\chi_m(x) W_m(f(x)).
+\end{equation}
+
+\begin{lemma}\label{lem:curved}
+For any fixed $a_0>0$, if $\eta$ is sufficiently small there is $c>0$
+such that for each of the above $g$ and every Lipschitz $v$,
+\begin{equation}\label{eq:curved}
+ \sup_{|\xi|\ge \exp(a_0m)}
+ \left|\int_0^1 v(x)V_m(x)e(-\xi g(x))\dd x\right|
+       \ll \|v\|_{\rm Lip}\exp(-cm).
+\end{equation}
+In addition, for every interval $I\subset[0,1]$,
+\begin{equation}\label{eq:disc}
+ \left|\int_I (V_m-1)\right|\ll b^{-\eta m}+Q^{-1}b^{O(\eta m)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work on the finitely many components left after removing the inner
+neighborhoods. In $y=f(x)$ coordinates write $G=g\circ f^{-1}$
+on a component and $\alpha(x)=g'(x)/f'(x)=G'(f(x))$. Finite orders
+of vanishing give
+\[
+ |f'|^{-1}+|\alpha|+|\alpha'|+|\alpha'|^{-1}
+   +|G''(f(x))|+|G''(f(x))|^{-1}\ll b^{O(\eta m)},
+\]
+using $G''(f(x))=\alpha'(x)/f'(x)$.
+The supremum and Lipschitz constants in $y$ of
+$(v\chi_m/|f'|)\circ f^{-1}$ are at most
+$\|v\|_{\rm Lip} b^{O(\eta m)}$ up to a fixed factor.
+The primitive of $W_m-1$ has oscillation $O(Q^{-1})$.
+Integrating by parts with $v=1$ and allowing for the deleted
+neighborhoods proves \eqref{eq:disc}. In particular $\int V_m=O(1)$.
+
+Extend the amplitude by zero at each chart boundary, possible
+because $\chi_m$ vanishes there. In \eqref{eq:unwrap}, $j+Y$ has
+the required digit law with lower bound $\min(a,1/b)$ and independent
+translation. Apply Corollary~\ref{cor:local} to $-\xi$ on each chart,
+summing over boundedly many $j$. This bounds the integral by
+\[
+  C\|v\|_{\rm Lip}\, b^{O(\eta m)}(1+|\xi|)^{-\gamma}.
+\]
+Now take $\eta$ sufficiently small in terms of $a_0$ and the fixed
+data to obtain \eqref{eq:curved}.
+\end{proof}
+
+\subsection{A Fourier bound for deviations}
+
+The following finite inequality applies directly to real frequencies.
+It also explains why a uniform bound over all large frequencies
+is useful in \eqref{eq:curved}.
+
+\begin{lemma}\label{lem:riesz}
+Suppose $w_0>0$, $w_{j+1}\ge2w_j$, $|u_j|\le1$, and
+$X_j(y)=\Re(u_je(w_j y))$. Let $\nu$ be a finite positive measure
+on $\R$ with $|\widehat\nu(\xi)|\le D$ for $|\xi|\ge w_0$.
+For $0\le t\le1/2$ and any real $a$,
+\begin{equation}\label{eq:riesz}
+ \exp(ta-2t^2 n)\,\nu\Big\{y:\sum_{j<n}X_j(y)\ge a\Big\}
+ \le \nu(\R)+D\big((1+t)^n-1\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand $\prod_{j<n}(1+tX_j)$. A signed sum of distinct $w_j$
+with last index $k$ has magnitude at least
+$w_k-\sum_{j<k}w_j\ge w_0$, by induction. The nonconstant terms
+have absolute coefficient sum at most $(1+t)^n-1$ before collection.
+Integrate and use
+$\log(1+tX_j)\ge tX_j-2t^2$, which follows from
+$\log(1+z)\ge z/(1+z)$ for $z>-1$.
+\end{proof}
+
+For example, if $|\widehat\nu(\xi)|\le A|\xi|^{-\beta}$
+for $|\xi|\ge w_0$, $\beta>0$, put
+$\sigma=\beta\log 2$ and $d=\min(1/8,\sigma/2)$. Then
+\begin{equation}\label{eq:gauss}
+ \nu\Big\{y:\sum_{j<n}X_j(y)\ge un\Big\}
+ \le \big(\nu(\R)+A w_0^{-\beta}e^\sigma\big)
+        \exp(-d u^2 n/4),\qquad 0\le u\le1 .
+\end{equation}
+Indeed remove $k=\lfloor un/2\rfloor$ terms, use $a=un/2$, $t=du$,
+and $D=A w_0^{-\beta}\exp(-\sigma k)$ in \eqref{eq:riesz} for the
+remaining terms. Then $(1+t)^{n-k}\le\exp(\sigma(k+1))$ and
+$ta-2t^2(n-k)\ge d u^2 n/4$. The explicit prefactor allows the measure and its decay constant
+to vary with an external scale.
+
+\begin{corollary}\label{cor:middle}
+Fix $\kappa>0$ and a tolerance $\epsilon>0$. Under the finite
+measure $V_m(x)\dd x$, every other observation $(c,g)$ satisfying the
+separation hypothesis with $(b,f)$ has its phase averages within
+$\epsilon$ of $\mH$ for all lengths $l\ge\kappa m$, with
+exceptional mass $O(\exp(-c_1m))$. This holds for any prescribed
+finite tests, including each such $g$ in the cutoff list when it is
+not real-affinely related to $f$. Here $\eta$ is sufficiently small.
+\end{corollary}
+\begin{proof}
+It suffices to treat characters by uniform approximation. For
+$g=r f+u$, change to $y=f(x)$ on each retained interval and apply
+\eqref{eq:unwrap} to the bounded failure indicator times the cutoff
+and inverse Jacobian. Bound the weight by its supremum and extend
+the failure event to all $y$. Apply Lemma~\ref{lem:exp} with $D=0$
+and real frequency $hr$ for each nonzero circle frequency $h$.
+If $b=c$, then $hr$ is irrational. Otherwise primitivity gives
+multiplicative independence. The phase and $u$ contribute only unit
+weights. The loss $O(b^{O(\eta m)})$ from the inverse Jacobians is
+absorbed by taking $\eta$ small after the exponential rate is fixed
+and summing the geometric series over all lengths.
+
+In the other case, for each nonzero circle frequency $h$ use the
+power bound in the proof of Lemma~\ref{lem:curved} for
+$\nu=g_*(V_m\,dx)$. In \eqref{eq:gauss} take $w_j=|h|c^j$,
+$\beta=\gamma$ and $A\ll b^{O(\eta m)}$. Apply the inequality to
+both signs of both the real and the imaginary part, using the time
+characters as weights. For any fixed positive tolerance the exceptional
+mass at length $l$ is $O(b^{O(\eta m)}\exp(-c_2 l))$ with $c_2>0$
+independent of $\eta$. Sum over $l\ge\kappa m$ and the finite tests,
+taking $\eta$ sufficiently small. For a test of time period $M$
+alone the error is $O(M/l)$.
+\end{proof}
+
+\section{One visit to a prescribed law}\label{sec:active}
+
+Assume at least one observation is active, so $s<1$. Fix the data
+of Section~\ref{sec:tests} in one step and an active coordinate $(b,f)$
+with target $\lambda\in K_i$. We will use \eqref{eq:V}, with a special
+choice of $\omega_m$ and with all other nonlinear relative observations
+included in the cutoff list. When $f$ is nonaffine, include also
+$g(x)=x$ for Fourier control.
+
+\subsection{A finite chain and its digit law}
+
+Take a small tolerance $\tau>0$, say $\tau<\epsilon/200$. There is
+a finite chain
+\[
+ \lambda_0=\mH,\ \lambda_1,\ \ldots,\ \lambda_J=\mH
+\]
+in $K_i$ with successive test distances below $\tau$ and with some
+$\lambda_j=\lambda$, $j\ge1$. Indeed the points accessible by such
+chains form a relatively open and closed class, and the outward
+chain can be reversed. Choose an integer $P>2/\tau$ and put $A=P^J$.
+At positions $m,Pm,\ldots,Am$ we aim at the respective chain entries.
+Pick
+\begin{equation}\label{eq:budget}
+ 0\le s_0\le s<s_1<s_2<1,\qquad
+ s_2-1+(A-1)(s_2-s_0)<0 .
+\end{equation}
+This is possible by first fixing $A$ and then taking $s_0,s_2$
+close to $s$, including $s_0=0$ when $s=0$.
+
+For each entry after the first, apply Lemma~\ref{lem:words} with
+test tolerance $\tau$ and at least $b^{R s_0}$ choices. Here we
+choose $s_0<s$ when $s>0$. Take a common length $R$ by multiplication,
+and take $m$ an arbitrarily large multiple of $R$. In the string
+occupying digits $P^{j-1}m+1,\ldots,P^jm$ concatenate independent
+uniform choices of words for $\lambda_j$. Let $\sigma_m$ be the law of
+the resulting $(A-1)m$ digits read from the first position, followed
+by independent uniform digits forever. For all intervals $I$ of length
+at most one,
+\begin{equation}\label{eq:sigma}
+ \sigma_m(I)\ll |I|^{s_0},\qquad
+ \left\|\frac{d\sigma_m}{d y}\right\|_\infty\le L^{1-s_0},
+ \quad L=b^{(A-1)m}.
+\end{equation}
+A prefix fixes all its complete words, with a loss of fewer than
+$R$ digits. Beyond the end of the string use the uniform tail, and
+cover an interval by a bounded number of comparable grid cells.
+
+Take $\rho$ to have iid digits with law
+$(1-\theta)\delta_0+\theta\,\mathrm{Unif}\{0,\ldots,b-1\}$, for a
+small fixed $\theta>0$. Let $B_L$ be the periodization of a smooth
+nonnegative probability density on $[-1/L,1/L]$ obtained by scaling
+a fixed bump. Use
+\begin{equation}\label{eq:long}
+          w_m=B_L*\sigma_m*\rho,\qquad W_m(y)=w_m(Qy).
+\end{equation}
+In the sampling of Section~\ref{sec:digits} we now have an independent
+sum of four terms in the numerator, a uniform integer, a variable
+of law $\sigma_m$, a variable of law $\rho$, and a displacement
+bounded by $1/L$. The formula \eqref{eq:unwrap} still holds with their
+real sum in the numerator, by conditional uniformity of the integer
+part modulo $Q$.
+
+\subsection{Reading the active coordinate}
+
+For fixed $0<\kappa<1$ and $C_0>A$, under $W_m(y)\dd y$ on a unit
+interval, except on mass exponentially small in $m$, the following
+hold.
+\begin{enumerate}
+\item At every length in $[\kappa m,C_0m]$ the phase averages of $y$
+are within $\epsilon/8$ of $K_i$ in the tests.
+\item At the endpoint $r_m=P^jm$ chosen for $\lambda$ they are
+within $\epsilon/8$ of $\lambda$.
+\end{enumerate}
+The periodicity in $y$ allows us to work modulo one.
+To verify the claims first omit $\rho$ and the smooth displacement.
+For times $0\le j<m$, changing the continuation of the uniform prefix
+in any test costs in total $O(1)$, by the geometric Lipschitz bound.
+The first $m$ digits thus give Haar statistics within $\tau$ at all
+prefix lengths between $\kappa m$ and $m$, with exponentially small
+exception, by the independent-digit proof of \eqref{eq:cut}.
+In each later segment of the chain, every initial portion has total
+test error at most its length times $\tau$ plus $2R$, relative to the
+new target. At the right endpoint the old prefix has proportion $1/P$,
+so the error there is at most $\tau+2/P+2R/m$. At intermediate times
+the old endpoint and the current target are within
+$2\tau+2/P+2R/m$ of one another by the chain condition.
+Taking a convex combination and allowing the last incomplete word
+proves the desired estimate with room to spare.
+
+The digit noise before time $m$ still costs $O(1)$ in the sums. From
+$m$ to $Am-1$ its total circle displacement is at most
+\[
+ \sum_{j<(A-1)m} T_b^j Z
+ \le \frac{1}{b-1}\sum_{k=1}^{(A-1)m} Z_k+O_b(1),
+ \qquad Z=\sum_{k\ge1} Z_k b^{-k}\sim\rho ,
+\]
+where fractional parts in $[0,1)$ are used. This follows by summing
+the geometric series for each digit. Choose $\theta$ small enough
+that the cost in each test is below $\tau m$ except on an exponentially
+small event, by independence. The smooth displacement costs $O(1)$
+up to time $Am$. At $Am$ the tail in \eqref{eq:long} gives exactly
+Haar law after addition of the independent terms. The endpoint average
+is already near $\mH$. For the additional times, portions of length
+less than $\tau m$ are negligible and all longer portions have Haar
+statistics by the same exponential estimate. This proves both assertions.
+
+\subsection{Size bounds in the original variable}
+
+The analogue of \eqref{eq:sigma} for $w_m$ follows by convolution.
+For $r=|I|\le Q^{-1}$,
+\begin{equation}\label{eq:small}
+ \int_I W_m\ll Q^{-1}
+       \min\{(Qr)^{s_0},\,Qr L^{1-s_0}\}.
+\end{equation}
+After division by $r^{s_2}$ the maximum of the right side occurs
+at $Qr=L^{-1}$ and is
+$O(Q^{s_2-1}L^{s_2-s_0})$, bounded by \eqref{eq:budget}.
+Above $Q^{-1}$ use the whole-period bound $r+2/Q$. It follows that
+$\int_I W_m\ll r^{s_2}$ for $r\le1$.
+
+For sufficiently small $\eta$, the density $V_m$ in \eqref{eq:V}
+therefore satisfies
+\begin{equation}\label{eq:Vsize}
+ \int_I V_m\ll |I|^{s_1},\qquad
+ \|V_m\|_{\rm Lip}\le\exp(C_1m),\qquad
+ \|V_m\|_\infty\le L.
+\end{equation}
+Indeed for $r\ge Q^{-1/2}$ use integration by parts as in
+\eqref{eq:disc}, retaining $\int_I\chi_m\le r$ for the main term.
+For shorter intervals change variables on each branch. This gives
+$O(b^{O(\eta m)}r^{s_2})=O(r^{s_1})$ using boundedness of $f'$ and
+the inverse derivative bound on the retained parts. The other bounds
+follow from the smooth kernel and \eqref{eq:sigma}. In particular $C_1$
+can be fixed independent of the detailed choice of the digit laws
+and any $\eta\le1$, for sufficiently large $m$.
+
+\section{Controlling every length}\label{sec:cut}
+
+The following summary of a single step separates the dependence on
+the old density from the choice of the next scale. A constant in this
+section may depend on the finite data of the step. Exponential estimates
+will be uniform in the upper cutoff $N$.
+
+\begin{lemma}\label{lem:packet}
+For the chosen finite data there are constants $0<\kappa<1<C_0$,
+$A<C_0$, $c,C>0$, and nonnegative Lipschitz functions $G_m$ for all
+sufficiently large multiples $m$ of $R$, with the following properties.
+\begin{enumerate}
+\item On $\supp G_m$ all $U_n$ are one for $\kappa m\le n\le C_0m$,
+using the ordinary complexity threshold \eqref{eq:complex}. At the
+fixed length $m\le r_m\le Am$ the active coordinate is within
+$\epsilon$ of its target and the other coordinates are within
+$\epsilon$ of $\mH$.
+\item Uniformly on intervals in $[0,1]$,
+\begin{equation}\label{eq:packet}
+ \left|\int_I(G_m-1)\right|\le C e^{-cm},\qquad
+ \int_I G_m\le C|I|^{s_1},\qquad \|G_m\|_{\rm Lip}\le C e^{Cm}.
+\end{equation}
+Here and in estimates such as $e^{-cm}$, $e$ in exponential notation
+is the natural base.
+\item For $n$ outside the middle range,
+\begin{equation}\label{eq:del}
+ \int (1-U_n)G_m\le C e^{-cn},
+\end{equation}
+including the stronger complexity threshold if $n>C_0m$.
+\item If $f$ is nonaffine, for every sufficiently small fixed $a>0$
+the choices can be made so that
+\begin{equation}\label{eq:nonlin}
+ \sup_{|\xi|\ge e^{a m}}
+      \left|\int v(x)G_m(x)e(-\xi x)\dd x\right|
+      \le C\|v\|_{\rm Lip} e^{-c m}
+\end{equation}
+for Lipschitz $v$. In this case the same estimate with $G_m-1$
+in place of $G_m$ holds for \emph{all} real $\xi$, with possibly
+different constants.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First choose the chain, $A,s_1,s_2$ and the word data, and work with
+$V_m$ before imposing success. For $n<\kappa m$ integrate $1-U_n$
+against $V_m$ on the retained monotonicity intervals. Integration by
+parts in periods of length $1/Q$ gives the upper bound
+\[
+       C e^{-c' n} + C Q^{-1} e^{C' n} b^{O(\eta m)}
+\]
+by \eqref{eq:cut}, since the mean term uses $\chi_m\le1$.
+Choose $\kappa$ small enough in terms of $C'$ and $b$. For $n>C_0m$
+use $L\,C e^{-c'n}$ by \eqref{eq:Vsize} and take $C_0>A$ sufficiently
+large, using also the stronger final test. This proves \eqref{eq:del}
+for $V_m$.
+
+Apply the estimates of Sections~\ref{sec:digits} and \ref{sec:active}
+at lengths between $\kappa m/q$ and $q C_0m$. The other observations
+are within $\epsilon/8$ of $\mH$, and the two conclusions for the
+active one hold, except on $V_m$-mass $O(e^{-cm})$. For the active
+one use its exponential estimate in $y$ and pay $b^{O(\eta m)}$
+on the inverse branches. The complexity cutoffs cost at most
+$O(2^{n(s-\epsilon)}2^{-ns_1})$ per length by \eqref{eq:Vsize}.
+The union of all the failures in the middle range still has exponentially
+small mass. The bias in \eqref{eq:long} can be fixed after $\kappa,C_0$
+are known, and $\eta$ can be chosen last, small enough for all
+the estimates. For \eqref{eq:nonlin} choose $a<(\log b)/2$ before
+$\eta$ and include the identity in Lemma~\ref{lem:curved}.
+
+Multiply $V_m$ by continuous cutoffs supported on the region in (i).
+For instance for every middle requirement use a cutoff equal to one
+up through distance $\epsilon/8$ and vanishing from $3\epsilon/16$,
+and slightly widen the buffers where the complexity cutoffs are zero.
+The extra complexity cutoffs can be one outside the same bad cylinders
+enlarged by four lengths, with support where the old cutoffs are one.
+For the equal-length visit use a cutoff equal to one through
+$\epsilon/8$ and zero from $\epsilon/2$. All the products cost only
+exponentially small mass. Their Lipschitz constants are at most
+exponential because each factor is bounded by one and the sum of
+the individual Lipschitz constants is at most exponential. This
+gives $G_m$. Statements (i)--(iii) follow from \eqref{eq:disc},
+\eqref{eq:Vsize} and the preceding bounds.
+
+The first assertion in (iv) follows from \eqref{eq:curved} and
+the mass cost. On $|\xi|<e^{am}$ integrate against
+$(G_m-V_m)+(V_m-\chi_m)+(\chi_m-1)$. The first and third terms
+cost exponentially small mass. In the middle term the periodic
+integration by parts costs
+$O(\|v\|_{\rm Lip}(1+e^{am}) Q^{-1} b^{O(\eta m)})$.
+For high frequencies the transform of $v\,dx$ itself is
+$O(\|v\|_{\rm Lip}/|\xi|)$ on $[0,1]$. This proves (iv).
+\end{proof}
+
+\subsection{Two elementary estimates for the iteration}
+
+For a signed measure $\nu$ put $\|\nu\|_g=\sup_I|\nu(I)|/g(|I|)$,
+extending a gauge by a positive constant beyond its domain.
+When $s_1>s$, choose $s<\beta<s_1$. Then $g(r)\gg r^\beta$ for
+$0<r\le1$, so
+\begin{equation}\label{eq:interp}
+ |\nu(I)|\le \min(H,J|I|^{s_1})
+ \quad\Longrightarrow\quad
+ \|\nu\|_g\ll H^{1-\beta/s_1} J^{\beta/s_1}.
+\end{equation}
+Here $H,J$ may be very unequal. In particular, for a fixed old
+Lipschitz density $u\ge0$, \eqref{eq:packet} gives
+$\|u(G_m-1)\,dx\|_g\to0$ by integration by parts and
+\eqref{eq:interp}. The same bounds apply after a pointwise change
+of size $O(e^{-c_2m}(1+G_m))$, by \eqref{eq:packet}.
+
+At each step the range of lengths will be $K\le n\le N$ with
+$K$ already set at the end of the previous step and $N$ arbitrarily
+large after the finitely many choices of $m$. For $K<\kappa m$ and
+$N>C_0m$ put the stronger complexity test only at $N$. By
+\eqref{eq:del} the loss from multiplying $uG_m$ by the entire
+product of the $U_n$ has mass
+$O(\|u\|_\infty e^{-cK})$. It is also bounded on $I$ by
+$C\|u\|_\infty |I|^{s_1}$. Consequently its $g$-norm is
+\begin{equation}\label{eq:loss}
+             O(\|u\|_\infty e^{-c''K})
+\end{equation}
+for some $c''>0$ depending only on this step and the gauge.
+The two iteration procedures below use this flexibility in the
+choice of $N$.
+
+\section{Arbitrary envelopes at integer frequencies}\label{sec:mass}
+
+Suppose \eqref{eq:D} holds and there is an active coordinate.
+Use the finite-step schedule above, with summable error budgets, say
+$\epsilon_l'=2^{-l-5}$. The old density $u$ is a probability
+trigonometric polynomial, initially one. We will replace $G_m$ by a
+nonnegative probability trigonometric polynomial $H_m$ so close that
+all finite probability tests survive, with the additional property
+that the low modes are \emph{exactly} those of Lebesgue measure.
+
+\subsection{Restoring the low coefficients}
+
+The periodic extension of $G_m$ is Lipschitz since the function
+vanishes near the endpoints. Convolve with the Fej\'er kernel of
+order $\lceil e^{Bm}\rceil$ for $B$ sufficiently large. The uniform
+error is exponentially small in $m$, by \eqref{eq:packet} and
+$\int\|y\|_{\R/\Z}F_L(y)\dd y\ll(1+\log L)/L$.
+For $L=\lceil e^{Bm}\rceil$ and $|k|\le e^{a m}$ we have
+\[
+ \left|\widehat{F_L*G_m-1}(k)\right|
+       \ll (1+|k|)e^{-cm}
+\]
+by integration by parts against the first bound in \eqref{eq:packet}
+and $|\widehat F_L|\le1$.
+Take $a>0$ small enough that their absolute sum is exponentially small.
+Set the constant coefficient to one and the coefficients with
+$0<|k|\le e^{am}$ to zero.
+For the result $P_m$ set $\delta_m=\|P_m-G_m\|_\infty\ll e^{-c_2m}$
+and $H_m=(P_m+\delta_m)/(1+\delta_m)$. Then $H_m\ge0$ and
+\begin{equation}\label{eq:poly}
+ |H_m-G_m|\le\delta_m(2+G_m),\qquad
+ \widehat{H_m-1}(k)=0\quad\text{unless}\quad
+                  e^{a m}<|k|\le \lceil e^{Bm}\rceil .
+\end{equation}
+
+For fixed $u$ and large $m$ the product $uH_m$ is a probability.
+The Fourier change from $u$ is confined to
+$[e^{a m/2},e^{2Bm}]$ in absolute frequency. Use a geometric
+progression of multiples of $R$, with ratio large enough to separate
+these bands. Start above all old frequencies and as late as needed.
+By \eqref{eq:compare}, choose a finite convex combination of the
+products $uH_m$ with weights
+\[
+                 w_m\le\epsilon_l'\Psi(\lceil e^{2Bm}\rceil).
+\]
+This is the new density. Each changed coefficient has magnitude at
+most $\epsilon_l'\Psi(|k|)$ and is fixed thereafter. By
+\eqref{eq:interp} the $g$-norm of the change can also be made at
+most $\epsilon_l'$.
+
+\subsection{Saving the requirements}
+
+Take $K$ large enough that $C\|u\|_\infty e^{-cK}<\epsilon_l'$ in
+the deletion estimate. This can be arranged at the preceding step,
+as detailed below. After the choices of $m$ take $N>C_0\max m$.
+For each $m$ let $D_m$ be a continuous function between zero and
+one, equal to one on $\supp G_m$ and supported in the strict target
+visit condition at length $r_m$ with tolerance $\epsilon$. The
+construction left a margin for this. Put
+\[
+            B_l=\Big(\max_m D_m\Big)\prod_{n=K}^N U_n.
+\]
+Take the $D_m$ zero near $0,1$, so $B_l$ is continuous on the circle.
+The integral of $1-B_l$ under the new density is at most
+$2\epsilon_l'$ for all sufficiently late choices of the progression.
+Indeed for $uG_m$ use \eqref{eq:del} and the middle success property.
+Replacing $G_m$ by $H_m$ costs $O_u(\delta_m)$ by integrating
+\eqref{eq:poly}, independently of $N$. Future steps can change the
+integral of $B_l$ by at most $\epsilon_l'$ in total. Approximate
+$B_l$ uniformly to within $\epsilon_l'/2$ by a trigonometric polynomial
+and start all subsequent changes above its degree. There are only
+finitely many previous tests at each step.
+
+All constants in the next step's one-visit and deletion estimates
+can be fixed before $N$ is chosen. The new density is independent
+of $N$. Thus $K_{\rm next}=N+1$ can satisfy its required lower bound,
+and the first $K$ is free. Choose the next progression after $K_{\rm next}$
+has been set. The construction gives a weak limit, since every integer
+Fourier coefficient stabilizes. It is atomless by the decay. The
+bounds on $1-B_l$ are summable in the limit, so eventually all the
+required conditions hold almost surely. The description in
+Section~\ref{sec:tests} gives $\mu(E_*)=1$. Passing the summable
+$g$-norm changes to intervals and using the bounded density of each
+fixed stage gives \eqref{eq:gauge}. This proves
+Theorem~\ref{thm:main}(ii) in the active case. With no active
+coordinate, \eqref{eq:cut} and Borel--Cantelli give $E_*$ full
+Lebesgue measure and we use Lebesgue probability.
+
+\section{Entire supports and real frequencies}\label{sec:support}
+
+Suppose \eqref{eq:S} holds. We assume \eqref{eq:D} only when some
+affine observation is active. Start with a nonnegative Lipschitz
+density of mass one compactly supported in the given open interval.
+Keep the densities unnormalized during the construction. Write
+\[
+ \|\nu\|_\Psi=
+ \sup_{\xi\in\R}\frac{|\widehat\nu(\xi)|}{\Psi(\max(1,|\xi|))}.
+\]
+A Lipschitz density on $[0,1]$ has finite norm and its quotient tends
+to zero at infinity, by integration by parts and \eqref{eq:S}.
+For the moment assume $s<1$.
+
+\subsection{The cost of cutting away failures}
+
+With $K,N$ chosen as in Section~\ref{sec:cut} define
+\[
+ P_{j,k}=\prod_{n=j}^k U_n,\qquad
+             u_{m,N}=uG_m P_{K,N}.
+\]
+Empty products are one. We use summable budgets for the mass,
+$g$-norm and Fourier changes, with total mass error below $1/2$.
+At entry into the step require
+\begin{equation}\label{eq:entry}
+ \|u\|_\infty\le e^{\sigma K},\qquad
+ \|u\|_{\rm Lip}\le e^{B_0 K}.
+\end{equation}
+Here $\sigma>0$ will be chosen sufficiently small for this step,
+and $B_0$ can be any fixed positive constant from the preceding step.
+Indeed $K$ will be large enough in terms of both. By
+\eqref{eq:loss} and the discussion preceding it, the mass and
+$g$-norm changes from $u$ to $u_{m,N}$ can then be made as small
+as required, first taking $K$ large in the entry bounds and then $m$
+large with $u$ fixed. This is uniform in $N>C_0m$.
+
+For reference, a density $w_n$ with
+\[
+       \|w_n\|_1\le C e^{-c n},\qquad
+       \|w_n\|_{\rm Lip}\le C e^{D n}
+\]
+has $\|w_n\,dx\|_\Psi\le C' e^{-c' n}$ for some $c'>0$.
+Up to $|\xi|=\exp((2D+2)n)$ use the mass bound and \eqref{eq:S}.
+Above this frequency use integration by parts and
+$1/\Psi(|\xi|)\ll|\xi|^{1/2}$. In particular the successive losses
+\begin{equation}\label{eq:ordinaryloss}
+              u P_{K,n-1}(1-U_n),\qquad n\ge K,
+\end{equation}
+have summably small total weighted cost, as small as desired for large
+$K$. The mass bound follows from \eqref{eq:cut} and \eqref{eq:entry}
+with $\sigma$ small. The Lipschitz exponent may depend on $B_0$.
+The same assertion holds for
+\begin{equation}\label{eq:lateloss}
+             u G_m P_{K,n-1}(1-U_n),\qquad n>C_0m,
+\end{equation}
+using \eqref{eq:del} and \eqref{eq:packet}.
+
+\subsection{Where the Fourier change can be large}
+
+We claim that there are $0<a<B$ such that, outside
+\begin{equation}\label{eq:band}
+                      e^{am}<|\xi|<e^{Bm},
+\end{equation}
+the weighted Fourier change from $u$ to $u_{m,N}$ is uniformly
+as small as desired. For a nonaffine active $f$ the same assertion
+holds \emph{including} this band.
+
+Choose a small fixed $\lambda_0\in(0,\kappa)$ and write
+$p=\lfloor\lambda_0 m\rfloor\ge K$. Below $e^{Bm}$ split the
+difference as
+\begin{align*}
+ u_{m,N}-u
+   ={}&uP_{K,p}(G_m-1) + u(P_{K,p}-1)\\
+      &+uG_m(P_{K,N}-P_{K,p}).
+\end{align*}
+The middle term is controlled at every frequency by
+\eqref{eq:ordinaryloss}. The last has mass $O_u(e^{-c\lambda_0m})$
+by \eqref{eq:del} and the exact middle success. For every fixed $B$
+this is enough on the indicated range by \eqref{eq:S}.
+For the first term use the interval discrepancy in \eqref{eq:packet}
+and integration by parts. At $|\xi|\le e^{a m}$ its transform is
+bounded by
+\[
+ C\|u\|_{\rm Lip}\big(1+e^{am}+e^{C'\lambda_0 m}\big)e^{-cm}.
+\]
+Take $a,\lambda_0$ sufficiently small. The bound is exponentially
+small and division by the envelope still gives a vanishing error.
+If $f$ is nonaffine, use the last assertion of
+Lemma~\ref{lem:packet}(iv) with $v=uP_{K,p}$. This gives an
+exponentially small bound up to $e^{Bm}$ as well, on decreasing
+$\lambda_0$ if necessary. In this use one may fix the threshold
+in that lemma independently of the $a$ in \eqref{eq:band}.
+
+Above $e^{Bm}$ remove the terms \eqref{eq:lateloss}. The Lipschitz
+norm of $uG_mP_{K,\lfloor C_0m\rfloor}-u$ is at most
+$C_u e^{D m}$ for a fixed $D$ by the product rule. Choose $B>2D+2$,
+use integration by parts and \eqref{eq:S}. This proves the claim.
+In particular the upper cutoff $N$ imposes no restriction on $B$.
+
+\subsection{Assembly and dimension}
+
+In a nonaffine step take a single large $m$. In an affine step use
+\eqref{eq:compare} to take a finite family of $m$ with disjoint bands
+\eqref{eq:band}, and weights $w_m$ summing to one with
+$w_m\le\epsilon_l'\Psi(\lceil e^{Bm}\rceil)$. Each in-band change is
+bounded in absolute value by the sum of the two masses, uniformly at
+most four. Thus the weighted Fourier changes for the convex combinations
+are summable, taking the off-band errors below $\epsilon_l'$.
+The new density is the sum $\sum w_m u_{m,N}$ with a common $N$
+chosen after all these $m$.
+
+To check the order of choices, the one-step constants, including
+the next step's $\sigma$, can all be specified from its finite data and
+the gauge. The functions $U_n$ are bounded by one and
+$\sum_{n\le N}\|U_n\|_{\rm Lip}\le C e^{D'N}$ for fixed step constants.
+All factors besides the $U_n$ have been fixed when $N$ is chosen.
+Hence the new density has a supremum bounded independently of $N$
+and has Lipschitz norm at most $\exp((D'+1)(N+1))$ for all sufficiently
+large $N$. This gives \eqref{eq:entry} for the next step, and $N$ can
+be increased further to meet all its lower bounds on $K=N+1$.
+The first $K$ is chosen freely. In particular the small exponential
+rate in a current discrepancy estimate need never dominate a
+Lipschitz exponent from a future step.
+
+The measures have a weak limit of positive mass. Indeed compactness
+gives subsequential limits and the Fourier transforms have a unique
+limit. The weighted tail of the sum of the changes is uniformly small,
+so the Fourier quotient tends to zero because it does so for each
+fixed stage. Normalize once. Every new support is contained in the
+old one. At a given step the cutoff requirements hold on the whole
+support, with the target time possibly depending on the point through
+one of finitely many components. These are closed conditions with
+room inside the desired tolerances. They therefore hold at every
+point of the limiting support. Section~\ref{sec:tests} gives the
+inclusion in $E_*$. The measure has no atoms, and the $g$-norm
+argument of Section~\ref{sec:mass} proves \eqref{eq:gauge}.
+
+When no observation is active, use $uP_{K,N}$ alone, omitting the
+complexity and $g$-norm requirements. The estimates for
+\eqref{eq:ordinaryloss} and the same choice of $N$ prove the support
+and Fourier assertion under \eqref{eq:S} alone.
+
+Finally choose, for instance, a slowly decreasing envelope satisfying
+both conditions and work inside any open subinterval. Relation
+\eqref{eq:gauge} gives infinite Hausdorff $g$-measure there by covering
+with intervals, including when $s=0$. For $s>0$ take $g(r)=r^s$.
+Together with Section~\ref{sec:upper} this proves the Hausdorff
+claims. To see the packing assertion directly, use the support
+construction when $s<1$. After the finite choices of $m$ and before
+choosing $N$, select a dyadic level $j$ so large that the supremum
+bound independent of $N$ is at most $2^{\epsilon j}$. Use strictly
+increasing levels. Require subsequent absolute interval changes to
+sum to less than $2^{-j}$. This is possible by distributing that
+tolerance over future steps, since $N$ is still free to meet the
+immediate next step's strengthened entry requirements. On these
+dyadic levels the limiting interval masses are at most
+$2^{-j+o(j)}$. Every subset of positive outer measure meets at
+least $2^{j-o(j)}$ such intervals and has upper box dimension one.
+The countable-cover characterization of packing dimension proves
+the claim. In the all-Haar case use Lebesgue measure.
+This completes Theorem~\ref{thm:main}.
+
+\section{Power decay when only nonlinear values are exceptional}\label{sec:powers}
+
+For binary choices of status there is a gain over the long construction.
+We need only a short block with atypical statistics. We will put
+such blocks into the support itself and keep the normality conditions
+with full probability. This distinction is essential by
+Proposition~\ref{prop:drop}.
+
+\begin{proposition}\label{prop:power}
+Assume all observations required to be nonnormal are nonaffine.
+For each $0<t<1$ the probability in Theorem~\ref{thm:power}(ii)
+exists. Moreover, given a countable list of nonconstant analytic $g$
+such that no negatively specified $f$ satisfies $f=r g+u$ for real
+$r,u$, we may simultaneously have
+\[
+           \widehat{g_*\mu}(\xi)=o(|\xi|^{-t/2})
+\]
+for each $g$, with constants and thresholds depending on $g$.
+\end{proposition}
+
+\begin{proof}
+Suppose first there is a negative observation. Include the identity
+in the list of $g$ and begin with a smooth probability density in the
+given interval. As before we use summable errors and normalize only
+at the end. Cycle through the negative observations so each recurs
+infinitely often, and include increasing finite lists of positive
+tests and functions $g$.
+
+\smallskip
+\noindent\textbf{A block on the whole support.}
+In a step for $(b,f)$ put
+\[
+ B=b^2,\qquad Q=B^m,\qquad 0<d<\frac{1-t}{1+t},
+       \qquad L=\lceil Q^d\rceil.
+\]
+Use $\rho$ with independent equiprobable digits $0,1$ in base $B$,
+and put $W_m(y)=(B_L*\rho)(Qy)$ with the smooth bump from
+\eqref{eq:long}. On the support, $T_B^m y$ is within $1/L$ in circle
+distance of a point whose entire $T_B$ orbit stays in $[0,1/(B-1)]$.
+During the next $\lfloor dm/2\rfloor$ iterates this error is at most
+$Q^{-d/2}$. A nonnegative continuous function of positive Haar integral
+supported strictly inside $(1/(B-1),1)$ therefore vanishes throughout
+that block for large $m$. Infinitely many such blocks imply
+nonnormality to $B$ and hence to $b$.
+
+The new density is $uV_m$ with $V_m$ given by \eqref{eq:V}, using
+$B$ in place of $b$. Include the zeros of $f', f''$, the critical
+points of the retained functions $g$ and the zeros of $f''g'-g''f'$.
+Also include the points needed in Corollary~\ref{cor:middle} for
+the positive observations. We take piecewise linear cutoffs with
+uniformly bounded variation. The supports are nested. In particular,
+after the first step maintaining any $g$, subsequent old densities
+are supported away from the zeros of $g'$.
+
+\smallskip
+\noindent\textbf{A weighted estimate.}
+Fix a retained $g$ and write $v=u\chi_m$. For nonzero integers $k$
+and all real $\xi$,
+\begin{equation}\label{eq:vdc}
+ \left|\int v(x)e\big(kQ f(x)-\xi g(x)\big)\dd x\right|
+   \ll_{u,f,g} Q^{C\eta} (|k|Q+|\xi|)^{-1/2}.
+\end{equation}
+Indeed in the variable $z=g(x)$ on each retained interval, let
+$H=f\circ g^{-1}$. Then $|H'|+1/|H''|\ll Q^{C\eta}$ by finite
+orders of vanishing, and the supremum and total variation of the
+amplitude including the Jacobian are $O_{u,f,g}(Q^{C\eta})$.
+Where $|\xi|>2|k|Q\sup|H'|$ use the monotone first derivative,
+of magnitude at least $|\xi|/2$. Otherwise use the second derivative
+bound $\gg |k|Q Q^{-C\eta}$. For this latter estimate, a phase with
+second derivative of magnitude at least $D$ has first derivative
+smaller than $\sqrt D$ in absolute value on an interval of length
+at most $2/\sqrt D$. On the two remaining intervals integration by
+parts with monotone derivative gives the same $O(D^{-1/2})$ bound
+for a unit amplitude. Partial integration introduces only the
+amplitude norm above. Increasing $C$ absorbs the change between
+$|k|Q$ and $|k|Q+|\xi|$.
+
+The nonconstant coefficients of $B_L*\rho$ are
+$O((1+|k|/L)^{-2})$. By \eqref{eq:vdc},
+\begin{align*}
+ &\sup_\xi (1+|\xi|)^{t/2}
+ \left|\int v(x)(W_m(f(x))-1)e(-\xi g(x))\dd x\right|\\
+ &\hspace{30mm}\ll_{u,f,g}
+ Q^{C\eta-(1-t)/2} L^{(1+t)/2}=o(1),
+\end{align*}
+taking $\eta$ small after $d$. For functions maintained previously,
+the cost of replacing $u$ by $v$ in the same weighted norm is also
+$o(1)$. The unweighted change has mass $O_u(Q^{-\eta})$ and
+its transform against $g$ is $O_{u,g}(|\xi|^{-1})$ by bounded
+variation away from critical points. Interpolate these bounds.
+For a newly added $g$ start the comparison with the current $v$.
+Its pushforward has a bounded variation density for fixed $m$, so
+its weighted tail vanishes. For the identity we compare from the
+very first step. Choose the changes summably small for all previously
+maintained functions.
+
+\smallskip
+\noindent\textbf{Keeping the positive tests.}
+Use the cutoffs of Section~\ref{sec:tests} for the positive
+observations alone, imposing closeness to $\mH$ and omitting
+complexity. As in Lemma~\ref{lem:packet},
+\[
+    \sum_{n=K}^N\int (1-U_n)uV_m
+       \ll \|u\|_\infty\big(e^{-cK}+e^{-cm}\big)
+       \qquad(K<\kappa m,\ N>C_0m).
+\]
+For small lengths use whole periods. For every $n\ge\kappa m$ the
+proof of Corollary~\ref{cor:middle} gives $O(\exp(-cn))$ failure mass
+at each tested length comparable to $n$, adjusting $\kappa$ by the
+fixed comparison factor. In applying the corollary
+with base $B$, a positive base dependent on $B$ equals $b$, and
+a real affine relation with $f$ then has irrational slope, as
+required by Lemma~\ref{lem:exp}. Choose $\eta$ small enough for
+both this argument and the weighted estimate.
+
+Keep $uV_m$ unchanged. The displayed bound gives a summably small
+integral of $1-P_{K,N}$ under the new measure. Take $N$ after $m$
+so that the next $K=N+1$ can pay for the next finite data. Preserve
+the finitely many preceding continuous tests $P_{K,N}$ within
+summable errors by weak approximation, possible since
+$uV_m\,dx\to u\,dx$ for fixed $u$ as $m\to\infty$ by \eqref{eq:disc}.
+The limit thus satisfies the positive tests almost surely. The
+negative ones hold throughout the support by nesting. Summing
+the weighted bounds and taking the tails as in
+Section~\ref{sec:support} proves the Fourier assertions.
+
+If there are no negative requirements, ordinary smooth densities give
+the positive tests almost surely. To obtain the extra bounds for a
+countable list of $g$, perform just the successive removals near
+the newly listed critical points with summably small mass and
+summably small weighted change for all previous functions. The limit
+is dominated by the initial density before normalization. It therefore
+still satisfies the positive tests almost surely.
+\end{proof}
+
+\section{Consequences and information rates}\label{sec:apps}
+
+\subsection{Choosing a line segment of laws}
+
+For an observation $(b,f)$ and $0\le p\le1$ take as $K$ the segment
+joining $\mH$ to
+\begin{equation}\label{eq:segment}
+  m_{\bhat}\otimes\big((1-p)\delta_0+p\mT\big),
+\end{equation}
+where $m_{\bhat}$ is Haar on $\bhat$. Its smallest normalized circle
+entropy is $p$. Indeed, for a mixture of finitely many invariant laws,
+the difference between its $k$-word entropy and the average of the
+component entropies lies between zero and the entropy of the mixing
+probabilities. Divide by $k$ and let $k\to\infty$.
+
+Use $p=1$ on the positive requirements, and one common $p<1$ on
+the negative ones. Theorem~\ref{thm:main} gives local dimension at
+least $p$, which can be taken arbitrarily close to one. It gives the
+asserted Fourier sufficiencies, including \eqref{eq:gauge} with
+$g(r)=r^p$ for $0<p<1$. With no negative requirements use the
+bounded densities in the all-Haar construction, or their dominated
+limit. The necessities follow from Section~\ref{sec:obstructions}.
+Applying this to the identity at all required primitive bases gives
+Theorem~\ref{thm:partial}. Proposition~\ref{prop:power} gives the
+remaining power lower bound of Theorem~\ref{thm:power}.
+
+To see the last assertion of that theorem, a probability with
+$|\widehat\mu(\xi)|\ll (1+|\xi|)^{-t/2}$, $0<t<1$, satisfies
+\[
+ \int \mu([x-r,x+r])\dd\mu(x)
+     \ll r\int_{\R}e^{-\pi r^2\xi^2}|\widehat\mu(\xi)|^2\dd\xi
+     \ll_t r^t .
+\]
+Use Gaussian majorization and inversion. For $v<t$, Markov's
+inequality and Borel--Cantelli at dyadic radii give local ball mass
+$O_x(r^v)$ almost everywhere. Restricting to countably many sets
+of uniform constants shows that sets of dimension below $v$ have
+measure zero. A single probability having all the power estimates
+would therefore give zero mass to the countable union in
+Section~\ref{sec:upper} for any one negative observation. The same
+observation rules out obtaining all interval exponents $p<1$ with a
+single probability in Theorem~\ref{thm:partial} when $B'\ne\varnothing$.
+
+\subsection{Finite-state dimension and changes of base}
+
+For clarity we use the overlapping block entropy characterization
+of finite-state dimension and strong finite-state dimension
+\cite[Definition~4]{LNP}. With $H_k(n)$ the entropy of the empirical
+distribution of length-$k$ words wholly contained in the first $n$
+digits of $y$, the two quantities are respectively
+\[
+ \dim_{\fs,b}(y)=\inf_k\liminf_n\frac{H_k(n)}{k\log b},\qquad
+ \operatorname{Dim}_{\fs,b}(y)=\inf_k\limsup_n
+                    \frac{H_k(n)}{k\log b}.
+\]
+For the first quantity, compactness of symbolic empirical limits and
+continuity of each symbolic word distribution give
+\begin{equation}\label{eq:fs}
+ \dim_{\fs,b}(y)
+  =\inf_{\lambda\in\cl_n P_{b,n}(y)}
+        \frac{h_b(\pi_*\lambda)}{\log b}.
+\end{equation}
+Indeed one can interchange the infimum over $k$ and the infimum over
+symbolic limit laws. The twofold coding bound of
+Section~\ref{sec:upper} identifies the entropy rates, and each phase
+limit is reached with a further symbolic subsequence. If $\mH$ is
+among the limits, the strong quantity is one because the uniform
+circle law has the unique uniform digit lift.
+
+The value in \eqref{eq:fs} is unchanged on passing to $b^l$.
+The phase-$a$ conditionals of a limit modulo $l$ have the same
+entropy for $T_b^l$. They are cyclic factors of one another, or
+equivalently their long prefix entropies differ by at most $O(l\log b)$
+by shifting boundedly many digits in both directions. Their mean is
+$\pi_*\lambda$, and its $T_b^l$ entropy is $l h_b(\pi_*\lambda)$
+as seen by grouping digits. Every limit for the new base is obtained
+by restriction from a subsequential phase limit for $b$, by compactness
+and the continuous operation in Section~\ref{sec:main}.
+
+The same normalized rates are unchanged under $y\mapsto m y+u$
+for $m$ a nonzero integer and $u$ rational. To see this, couple the two
+circle orbits along a common subsequence. The two values have the form
+$(z,m z+u')$ modulo one with $u'$ in a fixed finite list, since
+$u'=b^j u\bmod1$. This is a closed relation. Given either of the two
+length-$k$ partition indices, the number of possible values of the
+other is bounded independently of $k$ by a constant depending on $m,u$.
+The word entropies of any two corresponding limits therefore differ by
+$O_{m,u}(1)$. Clearing denominators handles general nonzero rational
+multipliers in both directions. By maximal entropy uniqueness,
+$\dim_{\fs,b}(y)=1$ is equivalent to normality, and the presence of
+a Haar limit also transfers in both directions. This proves the
+necessity in Corollary~\ref{cor:poly}. For sufficiency choose one
+representative per class. Rational polynomials with nonzero rational
+relative slope and constant difference after scaling have a rational
+constant difference. Thus the representatives obey \eqref{eq:sep}.
+
+\begin{corollary}\label{cor:fs}
+For each analytic observation prescribe any $p_i\in[0,1]$ as the
+finite-state dimension, and prescribe strong finite-state dimension
+one. The realizing set has local Hausdorff dimension $\inf_i p_i$
+and local packing dimension one, with infinite local measure for
+each gauge of the critical exponent if that exponent is below one.
+The lower bounds and the Fourier sufficiencies of
+Theorem~\ref{thm:main} already hold with the segments
+\eqref{eq:segment}. These prescriptions also apply to all rational
+polynomials and all bases with compatible $p_i$ on the classes of
+Corollary~\ref{cor:poly}.
+\end{corollary}
+\begin{proof}
+The segments prove the lower claims. For the upper bound use
+\eqref{eq:types} and the definition of lower finite-state dimension,
+taking a countable union over $k$ for each strict upper threshold
+on the dimension. Then pull back through the analytic observation.
+\end{proof}
+
+\subsection{Information in the initial point}
+
+For the measures of Theorem~\ref{thm:main}(ii),(iii) with $s<1$
+we can require
+\[
+                       \ubar(x)=s,\qquad \obar(x)=1
+\]
+almost surely in (ii) and at every support point in (iii), relative to
+any one fixed oracle providing the values of every $f_i$ at rational
+inputs to arbitrary precision. In particular no oracle is needed
+for computable observations. The lower bounds follow from
+\eqref{eq:complex} and the final tests. To prove the upper bound on
+$\ubar$, fix a coordinate $(b,f)$ and one of its prescribed laws.
+The same low-entropy prefixes as in Section~\ref{sec:upper} admit
+descriptions of length at most $nv/\log 2+O_{b,k}(\log(n+1))$ bits,
+for any $v$ strictly above the projected entropy. Encode the length,
+the offset, type and fragments, and then the lexicographic index
+within the type. This requires no oracle for the law.
+
+At a regular point specify a fixed rational chart with
+$|f'|\ge1/C>0$ there and the integer part of $f(x)$. Given the
+first $n$ digits of the fractional part, the oracle allows a search
+for a rational point of the chart whose image is within $2b^{-n}$ of
+the indicated interval. The preimage is then localized to
+$O_C(b^{-n})$. A bounded number of further bits specifies the correct
+binary prefix of length $\lfloor n\log b/\log 2\rfloor$.
+It suffices to use regular points here. In the full-mass construction
+the critical points form a null countable set. In the support
+construction add the derivative zeros of every observation in the
+current finite family to $\chi_m$ in \eqref{eq:V}. The permission to
+include any fixed finite set there and the nesting of supports give
+regularity for all observations. Taking the infima in \eqref{eq:s}
+proves the upper bound. For arbitrary analytic data the geometric
+dimension statements require no oracle.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\paragraph{Verification.}
+The \href{https://github.com/AxelHu/math-research/tree/main/preprints/partial-normality/lean}{accompanying Lean package}
+checks selected estimates and finite arguments. The construction
+of the limiting measures and the main theorems are proved on paper.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BBD}
+V.~Becher, Y.~Bugeaud and S.~Lew Deveali,
+\href{https://arxiv.org/abs/2612.09007}{Normal numbers to multiplicatively
+independent bases in Cantor sets of Hausdorff dimension zero},
+arXiv:2612.09007 (2026).
+
+\bibitem{DGW}
+Y.~Dayan, A.~Ganguly and B.~Weiss,
+\href{https://arxiv.org/abs/2002.00455}{Random walks on tori and normal
+numbers in self-similar sets}, American Journal of Mathematics
+\textbf{146} (2024), 467--493.
+
+\bibitem{Le}
+L.~V.~H.~Le,
+\href{https://hexagonmath.org/pdf/2612.03649v2}{Normal numbers and
+strict entropy deficits across arbitrary base partitions},
+Hexagon 2612.03649v2 (2026).
+
+\bibitem{LNP}
+J.~H.~Lutz, S.~Nandakumar and S.~Pulari,
+\href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.MFCS.2023.65}{A
+Weyl criterion for finite-state dimension and applications},
+MFCS 2023, LIPIcs \textbf{272}, article 65.
+
+\bibitem{Lyons}
+R.~Lyons,
+\href{https://doi.org/10.1007/BF01394426}{The measure of non-normal sets},
+Inventiones Mathematicae \textbf{83} (1986), 605--616.
+
+\bibitem{Manai}
+C.~Manai, \href{https://arxiv.org/abs/2609.24665}{On normality
+preserving operations}, arXiv:2609.24665 (2026).
+
+\bibitem{trans}
+C.~Manai,
+\href{https://doi.org/10.1112/plms.70232}{Transcendence meets normality:
+Construction of transcendentally normal numbers}, Proceedings of the
+London Mathematical Society \textbf{133} (2026), e70232.
+
+\bibitem{MS}
+C.~A.~Mosquera and P.~Shmerkin,
+\href{https://arxiv.org/abs/1710.06812}{Self-similar measures:
+asymptotic bounds for the dimension and Fourier decay of smooth images},
+arXiv:1710.06812 (2017).
+
+\bibitem{NP}
+S.~Nandakumar and S.~Pulari,
+\href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2023.48}{Real
+numbers equally compressible in every base}, STACS 2023,
+LIPIcs \textbf{254}, article 48.
+
+\bibitem{Pollington}
+A.~D.~Pollington,
+\href{https://msp.org/pjm/1981/95-1/pjm-v95-n1-p16-s.pdf}{The Hausdorff
+dimension of a set of normal numbers}, Pacific Journal of Mathematics
+\textbf{95} (1981), 193--204.
+
+\bibitem{PZodd}
+M.~Pramanik and J.~Zhang,
+\href{https://arxiv.org/abs/2403.01358}{On odd-normal numbers},
+Indian Journal of Pure and Applied Mathematics \textbf{55} (2024),
+974--998.
+
+\bibitem{PZ}
+M.~Pramanik and J.~Zhang,
+\href{https://arxiv.org/pdf/2408.03473}{Measures supported on partly
+normal numbers}, arXiv:2408.03473 (2024). See in particular p.~9
+and Section~11.
+
+\bibitem{Schmidt}
+W.~M.~Schmidt,
+\href{https://doi.org/10.4064/aa-7-3-299-309}{\"Uber die Normalit\"at
+von Zahlen zu verschiedenen Basen}, Acta Arithmetica \textbf{7}
+(1962), 299--309.
+
+\bibitem{Yu}
+Y.-K.~Yu, \href{https://arxiv.org/abs/2612.11441}{Ridout's theorem
+for $\pi$}, arXiv:2612.11441 (2026).
+
+\end{thebibliography}
+\end{document}

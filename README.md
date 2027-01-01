@@ -54,6 +54,12 @@ It continues [the paper on critical densities](publications/2612.12817/).
 The [PDF](preprints/single-threshold/paper.pdf) and
 [Lean proofs of selected results](preprints/single-threshold/lean/) are available together.
 
+## Partial normality and Fourier decay
+
+[Partial normality and optimal Fourier decay](preprints/partial-normality/)
+studies attainable decay rates and prescribed empirical laws.
+[Paper](preprints/partial-normality/paper.pdf) · [Lean proofs of selected estimates](preprints/partial-normality/lean/)
+
 ## Published editions
 
 The [Hexagon Math collection](publications/) pairs each published PDF and
