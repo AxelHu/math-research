@@ -1,0 +1,2040 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Prefix tensors and dimensions of sub-self-similar sets}}
+\title{\vspace{-9mm}Prefix tensors and dimensions of\\sub-self-similar sets}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[1pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.0em}
+\begin{abstract}
+A finite tree gives a tensor with one observation at each of several depths.
+We characterize the simultaneous extraction of independent symbols by
+mixed-depth cuts, both over an infinite field and by an integral routing
+with an auxiliary line. A register revealed progressively measures the
+Hausdorff or intermediate dimension deficit. Revealing it in advance
+measures the box dimension deficit. For full prefixes we prove a
+sharp logarithmic correction at the critical slope, even allowing
+arbitrary linear maps over any field. The corresponding optimization of
+collinear tensor prices is an entropy problem. Its approximation by covers
+in the $m$-fold Cartesian power, down to scale $2^{-n}$, has a sharp
+uniform threshold at $m/\log\log n\to\infty$.
+
+For one fixed algebraic system of eight exponentially separated plane
+homotheties there is a compact sub-self-similar set carrying a probability
+of information dimension two, although every finite Cartesian power has
+Hausdorff dimension equal to the number of factors. More generally, for
+exponentially separated scalar systems in any dimension we determine
+the joint range of the symbolic entropy-to-contraction ratio, the largest
+ergodic image dimension, and the Hausdorff, packing and two box dimensions.
+All admissible values occur with mixing symbolic dynamics.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and results}\label{sec:intro}
+
+At a fixed resolution a set can look large in three different ways.
+It may meet many cells at each depth. A single distribution on the finest
+cells may have large entropy at every depth. Or one may be able to keep
+the mass of \emph{every} cell small, with a common exponent. We give
+finite algebraic tests for these distinctions and investigate the cost
+of passing from the second property to the third.
+
+All logarithms are to base two unless written $\ln$. We work with a
+nonempty compact set $K$, placed by a fixed change of origin and scale
+in $[0,1)^d$. Let $\pi_i$ be the label of the half-open dyadic cube of
+side $2^{-i}$. On $K^m$ the label includes all $m$ coordinates at the
+same depth. For a nonempty finite set $I$ of positive depths put
+\begin{align}
+ S_I(K)&=\max_{\mu\in\PP(K)}\min_{i\in I}\frac{\ent(\pi_i\mu)}i,
+ \label{eq:S}\\
+ D_{m,I}(K)&=\max_{\nu\in\PP(K^m)}\min_{i\in I}
+ \frac{-\log\norm{\pi_i\nu}_\infty}{mi}.\label{eq:D}
+\end{align}
+Here $\PP$ denotes probability measures and $\ent$ is Shannon entropy
+in bits. Both maxima are finite-dimensional optimizations.
+We allow \emph{any} coupling in \eqref{eq:D}. Define
+\[
+ \ssK(K)=\sup_{\mu\in\PP(K)}
+       \liminf_{i\to\infty}\frac{\ent(\pi_i\mu)}i.
+\]
+Thus the entropy is averaged in space before the lower limit in scale.
+Set $n=\max I$ and $a=\min I$. Depth intervals in subscripts mean their
+intersection with the integers.
+
+\begin{thm}[Simultaneous scales]\label{thm:uniform}
+For an absolute $C$,
+\begin{equation}\label{eq:mainrate}
+ 0\le S_I(K)-D_{m,I}(K)\le
+ C(d+1)\sqrt{\frac{\log(2+\log(n/a))}{m}}.
+\end{equation}
+The numerator may be replaced, up to a constant, by $\log(2R)$, where
+$R$ is the number of intervals $[2^j,2^{j+1})$ meeting $I$.
+For each fixed $m$,
+\begin{equation}\label{eq:double}
+ \lim_{a\to\infty}\lim_{n\to\infty}S_{[a,n]}(K)=\ssK(K),\qquad
+ \lim_{a\to\infty}\lim_{n\to\infty}D_{m,[a,n]}(K)
+             =\frac{\dimH K^m}{m}.
+\end{equation}
+For $1\le m\le(\log n)^{1/10}$ the order in \eqref{eq:mainrate}, capped at
+one for fixed $d$, is necessary even on finite sets and depth intervals
+with $a=\lceil(\log n)^3\rceil$.
+\end{thm}
+
+We use \emph{exponential separation} for a finite list of maps
+$S_j(z)=r_j z+t_j$ on $\R^d$, $0<|r_j|<1$ with real $r_j$, in the
+following sense. For some $c>0$ and infinitely many common lengths $n$,
+different words of length $n$ with the same signed multiplier have
+translation vectors at distance at least $c^n$. A compact nonempty
+$K\subseteq\bigcup_j S_j(K)$ is sub-self-similar \cite{Falconer}.
+For a subshift $X$, use the coding map $\Pi$ on the nonnegative
+coordinates and write $K=\Pi X$. Such a $K$ is sub-self-similar.
+A two-sided subshift is called mixing here if any two words occur with
+every sufficiently large intervening length. We do not require any
+invariant measure of full support.
+
+\begin{thm}[Order of limits]\label{thm:powers}
+For every $d\ge2$ there is a fixed list of $d2^d$ algebraic
+homotheties of ratio $1/2$, exponentially separated at every length,
+with the following properties. Write $l_n=\log(2+\log n)$.
+\begin{enumerate}
+\item For every positive integer function $M(n)=o(l_n)$ there is a
+mixing $X$ for which a single probability on $K=\Pi X$ has information
+dimension $d$, yet
+\[
+   \dimH K^m=m\quad(m=1,2,\ldots),\qquad
+   \sup_{1\le m\le M(n)}\abs{D_{m,[a_n,n]}(K)-1}\longrightarrow0
+\]
+for some $a_n\to\infty$. Both intermediate dimensions are $d$ at every
+positive parameter. Also $\dimP K=d$.
+\item For $M(n)=O(l_n)$ the same conclusions hold with the information
+dimension assertion replaced by $\ssK(K)>1$.
+\item In the other direction, for every compact set with $\ssK(K)=d$
+and every $c>0$,
+\[
+  \lim_{a\to\infty}\liminf_{n\to\infty}
+       \inf_{m\ge c l_n}D_{m,[a,n]}(K)=d .
+\]
+\end{enumerate}
+The examples in the first two parts have the same set of invariant
+probabilities on the full shift.
+\end{thm}
+
+In particular, the necessary and sufficient condition on $m=m(n)$ for
+$S_I-D_{m,I}\to0$ for every $K$ and every choice of $I$ with $\max I=n$
+is $m(n)/l_n\to\infty$, already in the plane. For necessity apply the
+second part on a bounded-ratio subsequence, using a fixed multiple of
+$l_n$ as the envelope on all lengths. In the first part the two orders
+of limits give
+\begin{equation}\label{eq:noncomm}
+ \lim_m\lim_a\lim_n D_{m,[a,n]}=1,\qquad
+ \lim_a\lim_n\lim_m D_{m,[a,n]}=d .
+\end{equation}
+Mixed-depth covers are essential here. Allowing only a fixed positive
+fraction of the final depth as the earliest observation makes the
+right-hand side of \eqref{eq:mainrate} tend to zero whenever $m\to\infty$.
+
+Our second geometric result describes how flexible the class of examples
+is. Write $\chi_\mu=-\int\log|r_{x_0}|\,d\mu$ and put
+\begin{align*}
+ \tau&=\max_{\mu\ {\rm ergodic\ on}\ X} h_\mu/\chi_\mu,
+ &V&=\sup_{\mu\ {\rm ergodic\ on}\ X}\dimH\Pi_*\mu,\\
+ H&=\dimH K,\qquad P=\dimP K,
+ & L&=\dl K,\qquad U=\du K .
+\end{align*}
+Here the Hausdorff dimension of a measure is the infimum over Borel sets
+of full measure. The ergodic images used below are exact dimensional
+\cite{FH}. We write $\di,\da$ for lower and upper intermediate
+dimensions in the convention of \cite{FFK}.
+
+\begin{thm}[Joint range]\label{thm:range}
+In dimension $d\ge1$, for scalar systems with exponential separation
+and subshifts as above the precise conditions are
+\begin{equation}\label{eq:range}
+ 0\le\tau<\infty,\qquad
+ \min(1,\tau)\le V\le H\le\min(P,L)\le\max(P,L)\le U\le\min(d,\tau).
+\end{equation}
+Every allowed tuple is attained with a mixing two-sided subshift,
+algebraic translations, common ratio $1/2$, and
+$\di K=L,\ \da K=U$ simultaneously for $0<\theta\le1$.
+For $d\ge2$ and $\tau\le d$ the list may always be the one in
+Theorem~\ref{thm:powers}. A fixed finite list suffices on any bounded
+range of $\tau$. For fixed $\tau,V$ all four remaining dimensions may
+vary over their allowed range with the \emph{entire set of invariant
+probabilities} unchanged, viewed on the common alphabet.
+In the examples $V$ is attained.
+\end{thm}
+
+For arbitrary compact sub-self-similar sets of such systems one obtains
+the four equal values below one, and the full usual range of the four
+dimensions from one up to $d$. This follows by using the space of all
+addresses whose suffixes code into the set. The claim about invariant
+probabilities concerns the chosen presentation $X$. It does not refer
+to this possibly larger space of addresses. Also, $d-1$ in
+\eqref{eq:noncomm} is the largest possible gap in this class. Indeed,
+if $H<1$ then $U=H$, and otherwise
+$\dimH K^m/m\ge H\ge1$ by the product of Frostman measures.
+
+\paragraph{A question on Cartesian powers.}
+Theorem~\ref{thm:powers}(i) gives a compact example for the last
+question on p.~35 of Zindulka \cite{Zin}. In his notation,
+\[
+  \dim_{\pi\mathrm H}K=\lim_{m\to\infty}\dimH K^m/m=1,\qquad
+  \underline{\dim}_{\mathrm P} K
+    =\inf_{K=\bigcup_j E_j}\sup_j \dl E_j=d,
+\]
+where the infimum is over countable covers and the second quantity
+is the lower packing dimension. Indeed, take the probability of
+information dimension $d$ in that theorem. The closure of some
+$E_j$ has mass $p>0$. If $N_i$ dyadic cells of depth $i$ meet that
+closure, conditioning on membership bounds the entropy by
+$1+p\log N_i+(1-p)di$. Thus $\log N_i/i\to d$. Closure changes
+the grid count by a bounded factor, so $\dl E_j=d$.
+
+\subsection*{Prices and registers}
+A prefix tensor records the whole leaf at one site and its ancestors
+at the other sites. The metric weights between consecutive sites can
+be varied. We show that minimizing the associated collinear price
+under a normalization gives $S_I$. A finite extraction problem gives
+$D_{m,I}$ up to integer rounding. One may read fresh independent bits
+through a fine-to-coarse auxiliary line, or use general linear maps over
+an infinite field without that line. The same cut criterion works in
+both cases. The integral construction uses only zeroes and ones.
+%
+
+There is also a comparison with a full cube of addresses. If a binary
+register is opened progressively, its least bit rate is the dimension
+deficit for Hausdorff or intermediate dimension. If the entire register
+is visible from the beginning, its least rate is the corresponding
+box dimension deficit, even when all earlier depths are also read.
+The progressive critical slope needs a logarithmic correction for full
+prefixes in general (Theorem~\ref{thm:critical}). The proof gives an
+exact integer test for unrestricted linear maps on level-homogeneous
+trees. Section~\ref{sec:near} gives a pair of mixing examples whose length-$n$
+languages agree up to polynomially many reversible editing rules.
+The two progressive costs differ by $d-1$ bits per depth.
+
+\subsection*{Context}
+Falconer \cite{Falconer} proved equality of Hausdorff and box dimensions
+for sub-self-similar sets under the open set condition. Zhang
+\cite{Zhang} constructed a countable example with unequal dimensions
+in $\R^9$ and announced a positive-dimensional example with exponential
+separation in the plane. Our interest is the range of simultaneous
+values and what is invisible to fixed-length and invariant data.
+For the one-dimensional projection input we use Jordan and Rapaport
+\cite{JR}. The flexibility of intermediate dimensions of general
+sets is studied in \cite{BR}. We use their standard scale convention,
+also recalled below.
+
+Liu, Pessil, Shi and \'Spiewak \cite[Theorem A and Proposition 4.8]{LPSS}
+identify the mean Hausdorff dimension of a full shift with the supremum
+of lower information dimensions and prove a multiscale block Frostman
+lemma. On a Euclidean alphabet their supremum is $\ssK(K)$, since the
+dyadic entropy and the least entropy of a partition at a comparable
+scale differ by a bounded amount. Our question concerns the uniform
+error for a finite number of copies as the range of depths grows.
+Theorem~\ref{thm:uniform} bounds it in terms of the number of
+doubling blocks. Theorem~\ref{thm:powers} tests the resulting threshold
+on a fixed algebraic system.
+
+The price question is motivated by the tensor comparison problems of
+\cite{Euclidean,ATG,SAC,Curve} and by the problem of comparing
+several prices on a single path. We specify the three
+price rules we need and prove the formula for our tensors directly.
+We use no existence theorem for a spectral extension, no assertion
+that a collection of limiting prices implies a finite integral
+restriction, and no conjectural arithmetic classification. The underlying
+finite geometry can equally be defined without reference to a price.
+The examples test the effect of a common choice across different depths.
+
+\section{Finite trees and integral extraction}\label{sec:tree}
+
+Consider a finite rooted tree $\trr$ with all leaves at level $r\ge1$.
+Write $V_j$ for its $j$th level and $w|j$ for the ancestor of a leaf
+$w$. Take sites $0,1,\ldots,r,*$, with a trivial factor wherever no
+index is specified. Define
+\[
+ T(\trr)=\sum_{w\in V_r} e_w^{(0)}\otimes
+               \bigotimes_{j=1}^r e_{w|j}^{(j)},\qquad
+ \wire_b^{(u,v)}=\sum_{h=1}^b e_h^{(u)}\otimes e_h^{(v)} .
+\]
+Tensor products group factors at each site. A restriction $S\rr T$
+means that local matrices, one per site, take $T$ to $S$. The notation
+$\zz$ requires integer entries. No permutations between distinct
+sites are allowed. We call $\wire_b$ a line of width $b$.
+For positive integers $b_1,\ldots,b_r$ set
+\[
+ B_0=1,\quad B_j=\prod_{h=1}^j b_h,\quad M_j=B_r/B_j,\qquad
+ S(b)=\bigotimes_{j=1}^r\wire_{b_j}^{(0,j)} .
+\]
+The $j$th site of $S(b)$ records just the new symbol. A cut is a family
+of non-root vertices meeting every path to a leaf, including possibly
+the leaf. Put
+\[
+ W_s=\wire_s^{(0,r)}\otimes
+             \bigotimes_{j=2}^r\wire_s^{(j,j-1)}
+                    \otimes\wire_s^{(1,*)}.
+\]
+
+\begin{thm}[Mixed cuts]\label{thm:cuts}
+The following are equivalent.
+\begin{enumerate}
+\item For every cut $\CC$,
+\begin{equation}\label{eq:cut}
+       \sum_{v\in\CC}\frac1{B_{|v|}}\ge1 .
+\end{equation}
+\item There are $B_r$ distinct selected leaves with at most $M_j$
+below any level-$j$ vertex.
+\item $S(b)\rr T(\trr)$ over an infinite field.
+\item For some $s\ge1$,
+\begin{equation}\label{eq:wire}
+ S(b)\otimes\wire_s^{(0,*)}\ \zz\ T(\trr)\otimes W_s .
+\end{equation}
+\end{enumerate}
+In the third condition any infinite field works. In the fourth one
+can take $s\mid M_1$ and use partial functions on bases, sending
+unused inputs to zero. In particular the same matrices work after
+every change of coefficient ring.
+\end{thm}
+
+\begin{proof}
+Remove redundant vertices of a cut. Decompose $T$ into sums below its
+individual vertices. Below a vertex at level $j$, the factors at
+$1,\ldots,j$ are fixed. For \eqref{eq:wire} this group together with
+$*$ has just one incoming line of width $s$. Thus after the local
+maps its vectors lie in a subspace of dimension at most $s$. The
+remaining sites other than $0$ have total target dimension $M_j$.
+The rank separating $0$ from all other sites for the contribution
+of this vertex is at most $sM_j$. The output has rank $sB_r$, proving
+\eqref{eq:cut} by addition. This argument works over any field, with
+$s=1$ in the third condition. It explains the order of the sites
+in $W_s$.
+
+Put capacity $M_j$ at each vertex, also at the root. The largest
+number of leaves selectable in a subtree is the minimum of the
+capacity there and the sum of the corresponding numbers in the child
+subtrees. All smaller nonnegative integers are feasible by deletion.
+Starting with one at each leaf gives exactly the recursion for
+the minimum cut capacity when the top of the subtree is allowed.
+At the root the test for attaining $B_r$ is \eqref{eq:cut}.
+
+Take such a selection and let $a_v$ count selected leaves below $v$.
+Use
+\[
+ s=\mathop{\rm lcm}_{1\le j\le r,\ v\in V_j}
+     \frac{M_j}{\gcd(M_j,a_v)},\qquad
+       r_v=\frac{s a_v}{M_{|v|}} .
+\]
+All the denominators divide $M_1$. The integers $r_v$ are between
+zero and $s$, with $r_v=s$ at the root and each selected leaf.
+At a parent $u$ at level $j-1$ one has
+\begin{equation}\label{eq:local}
+ \sum_{v\text{ child of }u}r_v=b_j r_u .
+\end{equation}
+Choose any bijection of the disjoint union of these child state sets
+onto $[b_j]\times[r_u]$, where $[k]=\{1,\ldots,k\}$.
+Site $j$ knows the child $v$ and hence $u$. It sends the incoming
+state and this label to the output digit and the state on the line
+towards the parent. Use zero outside the chosen states. Composition
+gives a bijection from selected leaves with a starting state to all
+digit strings with a final state. Site $0$ sees the starting data
+and uses this same permutation to supply its indices. Summing internal
+line states now proves \eqref{eq:wire} with coefficient one at every
+required entry.
+
+For the version without the auxiliary line over an infinite field
+$\mathbb F$, choose vectors $x_v\in\mathbb F^{b_j}$ at each level $j$.
+Write $y_v$ for the tensor product of these vectors along the path to
+$v$, starting from the scalar one at the root. We claim we can ensure
+for every $J\subset V_j$ that
+\begin{equation}\label{eq:hall}
+ M_j\rank(y_v)_{v\in J}\ \ge\sum_{v\in J}a_v .
+\end{equation}
+It holds at the root. Given the previous level, the possible $y_v$
+form the subspace $U_v=y_{\mathrm{par}(v)}\otimes\mathbb F^{b_j}$.
+Generic choices attain simultaneously the ranks
+\begin{equation}\label{eq:rado}
+ \min_{I\subset J}
+      \left(\#(J\setminus I)+\dim\sum_{v\in I}U_v\right).
+\end{equation}
+Indeed, independent representatives of a finite family of subspaces
+exist when every sum has dimension at least the number of terms
+(the linear form of Rado's theorem \cite{Rado}). To see sufficiency,
+if a nonempty proper family is tight, solve on it first and pass to
+the quotient by its sum. If none is tight, choose a nonzero vector
+in one space and quotient by its span. The remaining inequalities
+follow from the unit slack. This proves the assertion by induction,
+the singleton case being immediate. For a proposed rank $q$ as in
+\eqref{eq:rado} add the same space of dimension $\#J-q$ in direct sum
+to each $U_v$. Independent representatives project to rank at least
+$q$, and the reverse bound is immediate. The product of one successful
+minor for each $J$ is a nonzero polynomial and hence admits a nonzero
+evaluation over $\mathbb F$.
+
+Multiply \eqref{eq:rado} by $M_j$. The first term pays for the
+$a_v$ outside $I$. The second term becomes $M_{j-1}$ times the
+rank of the distinct parent vectors for $I$, paying for the remaining
+$a_v$ by induction. This proves \eqref{eq:hall}. The selected leaf
+columns are a basis. Use $e_v\mapsto x_v$ at each observation and
+the inverse transpose on selected labels at site $0$, killing the
+others.
+\end{proof}
+
+\begin{cor}[Shared choices]\label{cor:common}
+On a locally finite tree with fixed $b_j$, the observation maps
+in the rational-field assertion can be made integral and fixed
+simultaneously for all finite horizons satisfying the cuts. Only
+the decoder at $0$ needs to depend on the horizon and use rationals.
+For finitely many such horizons one can also use common integral
+transition matrices for \eqref{eq:wire}, with a possibly larger $s$.
+\end{cor}
+
+\begin{proof}
+At each level demand all the ranks \eqref{eq:rado}. This has no
+dependence on the counts $a_v$ and can be done over $\Z$ by polynomial
+avoidance. For the second assertion retain all coordinates of $x_v$
+as indeterminates. At each requested horizon take the nonzero
+determinant of one selected square matrix. Order variables
+lexicographically, with deeper levels first. Every nonzero square
+minor of the path columns at a given level has leading coefficient
+$1$ or $-1$. Indeed, expand by grouping rows with the same last symbol.
+Different assignments of the columns to these groups use different
+monomials at the last level. A nonzero coefficient is, up to sign,
+a product of minors from the previous level, since repeating a parent
+in a group kills its determinant. Induction from the root proves the
+claim, even for products with shared lower-level variables.
+
+The product of the requested determinants thus has a unit leading
+coefficient. Substitute descending powers of one variable $z$, with
+exponents successive place values in a base larger than every variable
+degree of the product. After a change of sign this gives a monic
+polynomial $f$. If it is constant the determinants are already units.
+Otherwise in $\Z[z]/(f-1)$ they are all units. This is a free integral
+module of rank $s=\deg f$. Replace each coordinate by its multiplication
+matrix in the power basis and pass its state along the line from fine
+to coarse. The resulting block array of selected columns is the regular
+representation of the original square matrix over the quotient, hence
+has an integral inverse. As before its inverse transpose at $0$
+finishes the restriction. This second construction need not use
+zero-one matrices.
+\end{proof}
+
+\begin{rem}
+The auxiliary line has not been discarded in the assertion over
+$\Z$. Whether the cut condition alone gives an unassisted integral
+restriction to $S(b)$ is a separate question. In the next section
+the stronger target recording the entire prefix behaves differently.
+\end{rem}
+
+\section{Full prefixes and the time of a register}\label{sec:register}
+
+Let $\mathcal B$ have $b_j$ children at every level-$(j-1)$ vertex.
+For $T(\mathcal B)$ each site sees the whole prefix, so forgetting its
+earlier entries gives $S(b)$. A cut condition cannot suffice for the
+stronger target without some modification.
+%
+
+\begin{prop}\label{prop:full-obstruction}
+There are trees satisfying \eqref{eq:cut} for which
+$T(\mathcal B)\rr T(\trr)$ fails over every field.
+\end{prop}
+\begin{proof}
+Use three binary levels in the target. In the source use three
+first-level vertices with respectively $3,3,2$ leaves below them,
+grouping these leaves at level two into groups of at most two.
+All eight may be selected. For a restriction to exist, the eight
+pure columns on the three observation sites after the maps must
+be independent and span the eight target columns. This follows by
+flattening away from $0$. A nonzero pure column in that span must
+have its first factor supported on a single first digit. Indeed,
+its coordinate support is a Cartesian product, while each final
+label forces the preceding labels. The source columns below a common
+first vertex must therefore use the same first digit. The two groups
+of four columns required in the target cannot be formed from
+$3,3,2$.
+\end{proof}
+
+Give the source a register with $0\le k_1\le\cdots\le k_r$ binary
+digits visible at successive sites. Its tree $\mathcal R_k$ consists of
+prefixes of a free $k_r$-bit string, read at lengths $k_j$. Use the
+levelwise product $\trr\times\mathcal R_k$. In particular, $k_j=k$
+for every $j$ gives $2^k$ copies with the copy label at every site.
+At any vertex its register extensions are nested. This operational
+condition will matter in the limit.
+
+\begin{lem}[Rounding to full prefixes]\label{lem:round}
+A necessary condition for a restriction from the product tree,
+even just to $S(b)$ with the line of \eqref{eq:wire}, is
+\begin{equation}\label{eq:visible}
+             \sum_{v\in\CC}\frac{2^{k_{|v|}}}{B_{|v|}}\ge1
+                     \quad\text{for every cut of }\trr.
+\end{equation}
+It suffices for that line-assisted target, and also for the
+infinite-field target $S(b)$ without the line. For the unassisted
+full-prefix target, it suffices to increase $k_j$ by
+$\lceil\log(4(j+1)^2)\rceil$ for all $j$, or by the common
+$\lceil\log(2r)\rceil$.
+\end{lem}
+
+\begin{proof}
+Repeat a cut at all visible register labels for necessity. For
+sufficiency use the cut recursion with real capacities
+$2^{k_j}/B_j$ to get a probability on leaves with mass at most this
+capacity under each vertex. In detail, compute the minimum cost
+at each vertex upwards as before, then split the unit root mass
+down the tree within the computed bounds. Give the added register
+independent uniform bits. The product law has mass at most $1/B_j$
+at each vertex and therefore satisfies \eqref{eq:cut} on the product.
+Apply Theorem~\ref{thm:cuts}.
+
+More generally suppose the unaugmented tree has a law with vertex
+masses at most $c_j/B_j$ and $\sum_j c_j2^{-k_j}<1$. Give the
+product leaves consecutive intervals of their probabilities in
+lexicographic order, keeping every subtree contiguous. Put one point
+for each target leaf in target order inside the unit interval.
+Where successive target leaves first separate at level $j$, leave a
+gap strictly larger than $c_j2^{-k_j}/B_j$. There are at most $B_j-1$
+such gaps, so the total can be made less than one, avoiding the finite
+set of endpoints. A source level-$j$ interval cannot meet points
+with two different target prefixes of length $j$. In fact at least
+one intervening gap is at a level $h\le j$, and the common source
+ancestor interval at level $h$ is already too short to contain it.
+This gives a well-defined prefix map on the selected paths and a
+bijection on selected leaves. Use this bijection at $0$, killing
+unselected leaves. Unused observation labels can be sent to any
+children of their assigned parents. Either increase of $k_j$ in the
+statement makes the sum strictly less than one.
+\end{proof}
+
+For the geometric applications use a tree of occupied dyadic cells at
+depths $i\in I$ in increasing order, with the initial vertex at depth
+zero. Use $B(i)=2^{di}$ for the full cube, so jumps in $I$ may transmit
+several bits per coordinate. Denote its tree by $\cube_I$ and the
+source by $\trr_I(K)$. Use $k(i)$ for the visible register length.
+Say a rate $\gamma\ge0$ is feasible on a sequence of such observations
+if $k(i)\le C+\gamma i$ with $C$ independent of $I$, and
+\begin{equation}\label{eq:cubetarget}
+ T(\cube_I)\ \zz\ T(\trr_I(K)\times\mathcal R_k)
+\end{equation}
+at each required horizon. We minimize by taking the infimum.
+A weaker version replaces the left side by the new symbols and
+allows the auxiliary line on the two sides as in \eqref{eq:wire}.
+
+\begin{thm}[Progressive and prepaid rates]\label{thm:rates}
+Both versions of the rate give the following answers.
+\begin{enumerate}
+\item With every depth $1,\ldots,n$ observed for all large $n$, the
+infimum is $d-\dimH K$. In \eqref{eq:cubetarget} one can require a
+single system of prefix-preserving observation functions for all
+horizons, with a separate leaf decoder.
+\item With $I=[\theta n,n]$, $0<\theta\le1$, for all large $n$ the
+infimum is $d-\di K$. For infinitely many $n$ it is $d-\da K$.
+\item If the register is prepaid, meaning $k(i)=k(n)$ and the budget
+is $k(n)\le C+\gamma n$, observing all depths gives $d-\dl K$
+and $d-\du K$ for the same two quantifiers, respectively.
+\end{enumerate}
+For $0\le t\le d$ the exact endpoint $\Hs^t(K)>0$ is equivalent
+to feasibility for all $n$ with $k(i)=C+\lceil(d-t)i\rceil$
+in the weaker version, with some integer $C\ge0$.
+One may instead require the rational new-symbol version of
+Corollary~\ref{cor:common}.
+\end{thm}
+
+\begin{proof}
+Put
+\[
+ F_I(t)=\min_{\CC}\sum_{v\in\CC}2^{-t i(v)}
+\]
+where $i(v)$ is the actual depth. The cuts are precisely dyadic covers
+using those depths, after removing repetitions and redundancies.
+The infimum of $F_{[1,n]}(t)$ over $n$ is positive exactly when the
+$t$-dimensional Hausdorff content is positive, equivalently
+$\Hs^t(K)>0$. Indeed cubes give covers of comparable diameters.
+In the reverse direction take an open ball cover of small cost, pass
+to a finite subcover by compactness and use a bounded number of
+comparable dyadic cells for each ball. The case $t=0$ is immediate.
+
+For $0<\theta\le1$ the intermediate dimensions use covers with
+diameters between $\delta^{1/\theta}$ and $\delta$. For the lower
+dimension arbitrarily small scales with arbitrarily small cost
+suffice. The upper dimension requires small cost for all sufficiently
+small scales. One can use $\delta=2^{-\theta n}$ and depths
+$[\theta n,n]$ since varying $\delta$ to a neighboring grid value alters
+both bounds by bounded factors. Enlarge undersized sets and subdivide
+oversized ones at the endpoints, with a bounded cost factor. The
+same argument using boundedly many comparable cubes per set and
+conversely gives the dyadic formulation. In particular for $t$ below
+the lower dimension $F_I(t)$ stays bounded away from zero eventually,
+and for $t$ below the upper dimension it does so along a subsequence.
+Conversely either positive lower bound gives the corresponding
+dimension at least $t$.
+
+Now \eqref{eq:visible} bounds $F_I(d-\gamma)$ below by $2^{-C}$.
+In the other direction a positive lower bound for $F_I(t)$ permits
+$k(i)=C+\lceil(d-t)i\rceil$ in \eqref{eq:visible}. The extra bits
+for full prefixes in Lemma~\ref{lem:round} are absorbed by an
+arbitrarily small increase of the slope and a fixed constant.
+This proves the first two assertions and the endpoint. With all
+depths observed we can choose the same nondecreasing schedule for
+all $n$. Extend the finite prefix functions to all source vertices
+preserving ancestry as in the lemma. Restriction to fewer levels
+preserves surjectivity there. A diagonal subsequence of these finite
+choices gives the asserted simultaneous functions. This does not
+require consistent choices of a right inverse at $0$.
+
+Finally write $N_n$ for the number of occupied finest cells.
+The last cut requires at least $2^{dn}/N_n$ prepaid copies. Uniform
+mass on those cells gives a level-$i$ bound of
+$2^{d(n-i)}/N_n$. Thus strictly more than $n2^{dn}/N_n$ copies
+suffice for the full target by the interval construction. Rounding
+to the next power of two and taking the appropriate limits proves
+the last assertion.
+\end{proof}
+
+\section{The sharp logarithmic cost at the critical slope}\label{sec:critical}
+
+For full prefixes, the change from a constant additive budget to
+the summable overhead in Lemma~\ref{lem:round} is significant.
+In a level-homogeneous tree we can test every possible linear
+restriction by a succession of \emph{integer} parts.
+
+\begin{lem}[Support surplus]\label{lem:surplus}
+Let $E$ be an $N$-dimensional vector space over any field. Let $f_i$
+be finitely many linear forms, with integer weights $w_i$ of either sign.
+If
+\[
+             \sum_{i:f_i(x)\ne0}w_i>0\quad(x\ne0),
+\]
+then $\sum_{i:f_i\ne0}w_i\ge N$. Consequently, for any $A$ linear
+forms on the space of $B\ge1$ coordinates, there is a nonzero vector
+$x$ with
+\begin{equation}\label{eq:support}
+ \#\{i:f_i(x)\ne0\}\le\lfloor A/B\rfloor\,\#\supp x .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Use induction from dimension zero. In positive dimension choose any
+nonzero $x$ and group the forms not vanishing at $x$ by their kernels.
+One kernel class has total weight at least one. On restricting to
+that hyperplane, exactly its class among the nonzero forms disappears.
+The strict comparison still holds there, so the induction hypothesis
+gives the remaining $N-1$. For \eqref{eq:support} use weight one
+on the $A$ forms and weight $-\lfloor A/B\rfloor$ on each coordinate
+form. Strict inequality in the other direction everywhere would
+imply $A-B\lfloor A/B\rfloor\ge B$.
+\end{proof}
+
+Write $\mathcal A(a),\mathcal B(b)$ for regular prefix trees with
+$a_j,b_j$ children respectively at step $j$. The branching number
+may vary between levels. A direct sum of $C$ source copies has the
+copy index visible to every site.
+
+\begin{thm}[Integer test over every field]\label{thm:floor}
+The full-prefix restriction
+\[
+ T(\mathcal B(b))\rr T(\mathcal A(a))^{\oplus C}
+\]
+is possible over a field if and only if
+\begin{equation}\label{eq:floor}
+   w_0=C,\qquad w_j=\left\lfloor\frac{a_j w_{j-1}}{b_j}\right\rfloor,
+              \qquad w_n>0 .
+\end{equation}
+When it is possible, partial functions on bases suffice over $\Z$.
+\end{thm}
+
+\begin{proof}
+For sufficiency, put $w_{j-1}$ source prefixes over each retained
+target parent. Split their $a_jw_{j-1}$ children into $b_j$ groups
+of size $w_j$, discarding the excess. At the last level select one
+source leaf for each target leaf, using the decoder at $0$.
+This is consistent at every observation.
+%
+
+Conversely contract the proposed identity successively at the
+observation sites from coarse to fine, using covectors chosen on
+the target. Call a prefix active if the product of all previous
+evaluations on its path is nonzero. If there are $p$ active source
+parents and $q>0$ active target parents with $p\le w_{j-1}q$, vary
+the next target covector on the $qb_j$ active children and set its
+other entries to zero. By the local linear map, each of the $pa_j$
+source children has a linear form on these coordinates. By
+Lemma~\ref{lem:surplus} a choice leaves $q'>0$ target children
+and at most
+\[
+          \left\lfloor\frac{pa_j}{qb_j}\right\rfloor q'
+                         \le w_j q'
+\]
+source children active. At step zero take $p=C$, $q=1$.
+After all contractions at least one target leaf is active. The target
+vector at $0$ is nonzero because the leaf labels there are distinct.
+If $w_n=0$ all source products vanish even before applying the
+decoder. This contradiction proves necessity. The argument uses no
+generic covector and applies also to finite fields.
+\end{proof}
+
+\begin{thm}[Critical coefficient]\label{thm:critical}
+Let $K$ be the $d$-fold Cartesian power of the base-four Cantor set
+with digits $0,1,2$, and let $t=d\log_4 3$. Then
+$0<\Hs^t(K)<\infty$, but for every constant $C$ the full-prefix
+comparison \eqref{eq:cubetarget} at all depths through $n$ fails
+for all sufficiently large $n$, even over any field, with the budget
+\begin{equation}\label{eq:log}
+                    k(i)\le C+(d-t)i+\log(i+1).
+\end{equation}
+For every compact set of positive $t$-measure, replacing the coefficient
+of $\log(i+1)$ by any fixed number greater than one suffices with
+some $C$. If an extra register is instead prepaid at the first
+observation, on top of $\lfloor(d-t)i\rfloor$ progressive bits,
+the minimal number of extra bits for this example at horizon $n$
+is $\log n+O_d(\log\log n)$.
+\end{thm}
+
+\begin{proof}
+The digit cylinders are separated at comparable scale, giving the
+measure assertion directly by their uniform law and counts.
+Keep only the even depths. Any solution restricts to one on these
+depths by testing the omitted target legs with all ones. The resulting
+scalar factors on source paths can be absorbed at $0$, which sees
+the whole leaf. Here we can take $n$ even. For an odd horizon the
+same reasoning applies by first restricting to the preceding
+horizon: fix one continuation per target leaf at that horizon by
+projection at $0$, test all later observations with ones, and combine
+source extensions by summing their weighted decoder columns.
+
+At depth $2j$ the grid reads exactly the first $j$ base-four digits
+in every coordinate, since the rescaled tail is at most $2/3$.
+Put $q=3^d$, $b=4^d$ and
+\[
+ h_0=0,\qquad h_j=\lfloor C+(2d-\log q)j+\log(2j+1)\rfloor\quad(j\ge1).
+\]
+Increasing $C$ to be nonnegative does no harm. It suffices to rule
+out this largest register, as smaller nested registers can be
+obtained by retaining their initial bits at each observation and
+selecting one extension at $0$. In \eqref{eq:floor} start at
+$w_0=1$ with arities $a_j=q2^{h_j-h_{j-1}}$ and $b_j=b$. Put
+\[
+   \lambda_j=q^j2^{h_j}/b^j\asymp_C j+1,\qquad
+   e_j=a_j w_{j-1}-b w_j\in\{0,\ldots,b-1\}.
+\]
+If the integers $w_j$ remain positive, telescoping gives
+\begin{equation}\label{eq:telescope}
+       \sum_{j=1}^m\frac{e_j}{b\lambda_j}
+                   =1-\frac{w_m}{\lambda_m}<1 .
+\end{equation}
+A string of $L$ consecutive zero remainders ending at $j$ implies
+$q^L\mid w_j$ by multiplying the equalities and using coprimality
+with $b$. But $w_j\le\lambda_j$ by \eqref{eq:telescope}. Hence
+in $N<j\le2N$ every such string has length $O_C(\log N)$, and
+at least a constant times $N/\log N$ remainders are positive
+for large $N$. The block contributes at least a constant times
+$1/\log N$ to \eqref{eq:telescope}. Sum on dyadic $N$ to contradict
+the bound. Reaching zero is irreversible.
+
+For the positive assertion take a mass bound $C'2^{-ti}$ at every
+cell by Frostman's lemma or the cut argument. The sum of the gap
+budgets in Lemma~\ref{lem:round} is less than one for sufficiently
+large $C$, since $\sum_i(i+1)^{-1-\eps}<\infty$.
+For the prepaid version take $h_j=\lfloor(2d-\log q)j\rfloor$,
+$\lambda_j\asymp1$ and $w_0$ equal to the prepaid copy number $D$.
+The right side of \eqref{eq:telescope} becomes $D-w_m/\lambda_m$.
+There are $O_d(D)$ positive remainders and all zero strings have
+length $O_d(\log(D+1))$. Thus $n\ll_d D\log(D+1)$ whenever the
+comparison succeeds. Conversely $O_d(n)$ copies suffice by the
+same interval construction, including the odd observations.
+Taking logarithms proves the estimate. The progressive correction
+$\log(i+1)$ and the prepaid correction $\log(n+1)$ therefore have
+different effects.
+\end{proof}
+
+\section{Collinear prices and Cartesian powers}\label{sec:prices}
+
+Return to an arbitrary finite tree as in Section~\ref{sec:tree}.
+Arrange the sites in order $0,r,r-1,\ldots,1,*$ on a line, with
+a gap of length $\lambda_j\ge0$ immediately before site $j$
+and $*$ at site $1$. We state explicitly the rules for a logarithmic
+price $J$ in bits.
+\begin{enumerate}
+\item Products at the same sites add prices, trivial legs do not matter
+and integral restrictions cannot increase price.
+\item $\wire_b$ at distance $x$ has price $x\log b$.
+\item The price of a sum of $N$ arrays at the fixed sites is at most
+the largest summand price plus $C_{\rm sites}\log N$.
+\end{enumerate}
+Take only nonzero arrays in these rules. A separate site at any
+fixed distance past site $1$ works as well, since the extra distances
+below cancel. These properties are the part of the ordinary and
+finite-place price rules relevant here, after dividing natural
+logarithmic prices by $\ln 2$ \cite[\S3]{Curve}. In particular
+no archimedean estimate for a large integer inverse is needed.
+
+\begin{prop}\label{prop:price}
+Writing $\mu_j$ for the level-$j$ marginal of a probability $\mu$
+on the leaves, any such price satisfies
+\begin{equation}\label{eq:price}
+      J(T(\trr))=\max_\mu\sum_{j=1}^r\lambda_j\ent(\mu_j).
+\end{equation}
+\end{prop}
+\begin{proof}
+Take $N$ copies and fix the empirical counts of the $N$ leaf labels.
+These counts determine the empirical counts of the labels at every
+earlier level. Let $a_j$ be the number of strings of that level type
+and $a_0=1$. All strings of the full leaf type have the same number
+of variants over any prescribed level-$j$ string of the induced
+type, by coordinate permutations. In particular $a_{j-1}\mid a_j$.
+The summand for this leaf type is a restriction of the chain of lines
+of widths $a_j$ across gaps $\lambda_j$. To implement it, site $0$
+supplies the leaf string, and at each step require the outgoing label
+on the coarse side to be precisely the ancestor of the input string,
+recording the latter at the observation site. All coefficients are
+zero or one. The price is thus at most $\sum_j\lambda_j\log a_j$.
+There are at most $(N+1)^{\# V_r}$ leaf types. Using the sum rule
+and $\log a_j\le N\ent(\mu_j)$ for the empirical law, then dividing
+by $N$ and passing to the limit, proves the upper bound.
+
+Conversely, restrict at $0$ to that type and put $b_j=a_j/a_{j-1}$.
+Every observed string has exactly $a_r/a_j$ descendant leaves.
+Thus \eqref{eq:cut} holds for this induced tree, with $B_j=a_j$.
+In fact its branching is regular by permutation symmetry, so one
+can give the children of each parent distinct new symbols directly.
+Equivalently apply Theorem~\ref{thm:cuts}, in which the identical
+total lengths on the two sides of the auxiliary line cancel.
+The lower bound for $N J(T)$ is
+\[
+       \sum_{j=1}^r\Big(\sum_{h=1}^j\lambda_h\Big)\log b_j
+                     =\sum_{j=1}^r\lambda_j\log a_j .
+\]
+For any prescribed law choose convergent empirical types and apply
+the multinomial formula, which gives $N^{-1}\log a_j\to\ent(\mu_j)$.
+This proves the reverse bound.
+\end{proof}
+
+On the occupied tree at depths $I$, use $\lambda_i$ indexed by actual
+depth. From concavity in $\mu$ and linearity in $\lambda$,
+\begin{equation}\label{eq:minimax}
+ S_I(K)=\min_{\lambda_i\ge0,\ \sum_{i\in I} i\lambda_i=1}
+                   J_\lambda(T(\trr_I(K))).
+\end{equation}
+Indeed one can separate the compact convex downward region of
+attainable coordinate lower bounds for the nonnegative entropies
+$\ent(\pi_i\mu)/i$ from a point just above its maximal diagonal.
+A separating normal can be taken nonnegative by downward closure.
+Normalize its components as $i\lambda_i$. Equivalently use finite
+dimensional minimax. Zero lengths can be taken by continuity in
+\eqref{eq:price}.
+
+For the second quantity of the introduction the real capacity
+recursion in Lemma~\ref{lem:round} gives
+\begin{equation}\label{eq:Dic}
+ D_{m,I}(K)\ge s\quad\Longleftrightarrow\quad
+        \sum_{v\in\CC} 2^{-ms i(v)}\ge1
+              \quad\text{for every cut of }\trr_I(K^m).
+\end{equation}
+This tree is the levelwise $m$-fold product, hence also the tensor
+power at the same observation sites. For $s\ge0$ choose
+$B(i)=2^{\lfloor msi\rfloor}$. Theorem~\ref{thm:cuts} gives extraction
+if $s\le D_{m,I}$ and requires $s\le D_{m,I}+1/(ma)$. The rounding
+takes place on the cumulative number of bits, with no loss proportional
+to the number of sites. By \eqref{eq:Dic}, near-optimal powers must
+work \emph{simultaneously} on all mixed covers, including covers
+chosen after seeing the entire tree.
+
+\begin{lem}\label{lem:limits}
+The limits in \eqref{eq:double} hold.
+\end{lem}
+\begin{proof}
+Both inner limits exist by monotonicity in $n$, and the resulting
+limits are nondecreasing in $a$. If $ms<\dimH K^m$, the dyadic
+content at exponent $ms$ is positive. Decreasing the exponent
+slightly absorbs the fixed positive constant as $a$ grows. If
+$ms>\dimH K^m$, use finite covers by open balls of small cost at
+arbitrarily small radii as in Theorem~\ref{thm:rates} and apply
+\eqref{eq:Dic}. This handles $D$, also when the dimension is zero.
+
+Any fixed probability gives the lower bound for the limit of $S$.
+For the reverse, fix $a$ and extract a diagonal subsequence of the
+maximizing laws on the finite label trees. The limiting consistent
+probabilities give a law on infinite paths. Their nested cell closures
+shrink to points of $K$, by compactness. For each depth the entropy
+of the path label has passed to the limit by continuity. Given the
+actual cell of the resulting point, the path label in general has
+at most $2^d$ possibilities, as each coordinate uses the actual cell
+or its immediate left neighbor. Thus the point law loses at most $d$
+bits at every depth, which disappears in the lower information
+dimension. This proves the upper bound for each fixed $a$.
+\end{proof}
+
+\section{How many copies are needed?}\label{sec:concentration}
+%
+
+For comparison, the hypotheses of \cite[Proposition 4.8]{LPSS}
+include entropy lower bounds and a sum of exponential tails with
+weights assigned to the individual scales. Here we control the
+absolute error for every finite set of depths by grouping the
+normalized cell information into doubling blocks.
+
+\begin{proof}[Proof of the upper estimate in Theorem~\ref{thm:uniform}]
+For any law on the product take the average $\bar\mu$ of its $m$
+marginals. Min-entropy is bounded by Shannon entropy, and subadditivity
+and concavity bound the joint entropy by $m\ent(\pi_i\bar\mu)$ at
+each depth. This proves $D_{m,I}\le S_I$.
+
+Take a maximizing $\mu$ for $S_I$ and define random variables for
+$Z$ of law $\mu$ by
+\[
+       A_i(Z)=-\log \mu(Q_i(Z)),\qquad
+       M(Z)=\max_{i\in I} A_i(Z)/i,
+\]
+where $Q_i(Z)$ is the occupied cell. The $A_i$ are nondecreasing
+pointwise. Counting cells gives
+$\Prb(M>d+x)\le\sum_{i\ge1}2^{-ix}$, so
+$\E M^2\le C(d+1)^2$ for an absolute $C$. Draw $m$ independent
+samples $Z_j$. An independent copy and independent fair signs
+$\epsilon_j$ give the symmetrization bound
+\begin{align*}
+ \E\max_{i\in I}\left|\frac1m\sum_{j=1}^m
+            \frac{A_i(Z_j)-\E A_i}{i}\right|
+  &\le \frac2m\,\E\max_{i\in I}
+       \left|\sum_{j=1}^m\epsilon_j\frac{A_i(Z_j)}i\right|.
+\end{align*}
+For clarity, Jensen allows the expectations to be replaced by the
+independent copy. Exchanging each pair at random inserts the signs
+and the triangle inequality gives the displayed estimate.
+
+Condition on the samples and put $M_j=M(Z_j)$. Divide $I$ into its
+$R$ nonempty doubling blocks $[T,2T)$. On such a block replace the
+denominator in the absolute sum by $T$ for an upper bound. For each
+coordinate, $A_i(Z_j)/T$ is an increasing function with values in
+$[0,2M_j]$. Represent it as the mean of
+$2M_j\ind_{\{\sigma_j\le i\}}$ by a uniform random threshold in this
+range, using new thresholds for each block. A zero coordinate needs
+no threshold. By Jensen it suffices to estimate the expected maximum
+after this replacement. Given all thresholds, on each block we read
+partial sums of signed numbers $2M_j$ in a fixed order, possibly
+skipping indices. Ties can be broken arbitrarily. For either sign
+the exponential maximal inequality for partial sums gives
+\[
+ \Prb_\epsilon\{\text{maximum absolute partial sum over all blocks}
+                 \ge x\}
+ \le 2R\exp\left(-\frac{x^2}{8\sum_j M_j^2}\right).
+\]
+Indeed $\cosh(2uM_j)\le\exp(2u^2M_j^2)$, so one may stop the
+exponential supermartingale at the first crossing and optimize $u$.
+No independence between the different orders is used. Integration
+of the tail and Cauchy--Schwarz give the claimed order
+$C(d+1)\sqrt{\log(2R)/m}$ for the original expectation.
+
+With probability at least $1/2$ all the actual product cell
+informations are therefore at least $mi(S_I-\Delta)$ with $\Delta$
+twice this last bound. Condition the product law on this \emph{one}
+event. At every level any cell it still charges had at most
+$2^{-mi(S_I-\Delta)}$ mass before conditioning. The factor two costs
+at most $1/(ma)$ in the rate. This proves \eqref{eq:mainrate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:powers}, part 3]
+Fix $0<\eps<d$. Choose a law with $\E A_i/i\ge d-\delta$ for every
+$i\ge a$, where $\delta$ is arbitrarily small and $a$ can then be
+increased. The right tail at a single depth gives
+\[
+  W_i=(d-A_i/i)_+\in[0,d],\qquad
+             \E W_i\le\delta+1/(i\ln 2).
+\]
+For any prescribed $B>0$, the probability that the average of $m$
+independent copies of $W_i$ exceeds $\eps/3$ is at most
+$\exp(-Bm)$, uniformly in $i\ge a$. To achieve this choose a large
+fixed $u$ and use
+$\exp(ux)\le1+(\exp(ud)-1)x/d$ on $[0,d]$, then choose $\delta$
+small and $a$ large. Check the resulting estimates on a geometric
+grid of depths from $a$ to $n$, with ratio at most $1+\eps/(4d)$
+and $O_{d,\eps}(1+\log n)$ grid points. Rounding is harmless by
+taking $a$ large. The monotonicity of $A_i$ fills the gaps at a
+loss at most $\eps/3$. Choose $B$ so large in terms of $c$ that
+the union of the bad events has probability less than $1/2$ when
+$m\ge c l_n$ and $n$ is large. The conditioning argument above
+finishes the proof.
+\end{proof}
+
+\subsection{The finite lower bound}
+
+We include a finite construction to test the square root as well as
+the dependence on the number of scales. It does not require symbolic
+dynamics.
+
+\begin{lem}\label{lem:sign}
+For all large integers $J$, $1\le m\le J^{1/8}$ and
+$N=\lceil J^3m\rceil$, there are $J$ subsets of $[N]$, each of density
+at least $1/2-\delta/10$, such that for every list of $m$ elements
+with repetitions one subset contains at most $(1/2-\delta)m$ list
+entries. Here $\delta=c_0\min(1,\sqrt{\log J/m})$ for a sufficiently
+small absolute $c_0>0$.
+\end{lem}
+\begin{proof}
+Use independent fair membership decisions. The density condition
+fails with probability at most $J\exp(-N\delta^2/50)$ by the
+exponential bound for sums of fair bits. For a fixed list let $q$
+be the number of distinct labels and choose a row of the random
+table. With probability at least
+\[
+            \frac{c_1}{q+1}\exp(-C_1\delta^2 q)
+\]
+exactly $\lceil(1/2+2\delta)q\rceil$ distinct labels are missing.
+Indeed if $p$ is the rounded fraction, this probability is at least
+$2^{-q(1-h_2(p))}/(q+1)$ by using the mode of a binomial distribution
+with parameter $p$. The binary entropy satisfies
+$1-h_2(p)\le C(p-1/2)^2$ on $[0,1]$ and the rounding adds only an
+absolute constant in the exponent. Take $c_0<1/8$.
+Conditionally the missing fraction \emph{with multiplicities} has
+mean at least $1/2+2\delta$ by symmetry, hence is at least
+$1/2+\delta$ with probability at least $\delta$. The chance that
+some list is missed by all the tests is bounded by
+\[
+ N^m\exp\left(-\frac{c_1J\delta}{m+1}
+                          \exp(-C_1\delta^2m)\right)=o(1).
+\]
+For instance choose $c_0$ so that the inner exponential is at least
+$J^{-1/8}$, use $\delta\ge c_0 J^{-1/16}$ and compare with
+$m\ln N=O(J^{1/8}\ln J)$. This proves simultaneous existence.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:uniform}]
+Take $a=\lceil(\log n)^3\rceil$ and
+$B=\lceil(\log n)^2\rceil$. Use block endpoints $a,aB,aB^2,\ldots$
+up to $n$, appending $n$ if necessary. The number $J$ of blocks is
+comparable to $\log n/\log\log n$, so the lemma applies. For the very
+last, possibly short block, instead \emph{extend} the preceding block
+to $n$, omitting any endpoint that was strictly between $n/B$ and $n$.
+Thus each endpoint after the first is at least $B$ times its
+predecessor. Use the resulting $J$ in the lemma.
+
+A label in $[N]$ specifies, on each block, all $d$ bits free if it
+belongs to the corresponding subset and all bits zero otherwise.
+Take all such binary prefixes through $n$, completed by zeroes.
+The uniform label and independent fair permitted bits give
+$S_{[a,n]}\ge d(1/2-\delta/10)$ by conditioning on the label.
+For every list of $m$ labels there is an endpoint $t$ where the last
+block has at most $(1/2-\delta)m$ active coordinates. At that depth
+the list needs at most
+$2^{dmt(1/2-\delta+1/B)}$ cubes for its entire support. Cover this
+way for every list. At exponent $s=d(1/2-\delta/2)$ the total cut
+weight in \eqref{eq:Dic} is at most
+\[
+ N^m 2^{-dma(\delta/2-1/B)}<1
+\]
+for all large $n$, uniformly in the asserted range of $m$. The claimed
+gap follows. Lemma~\ref{lem:limits} supplied the two limits.
+\end{proof}
+
+\section{The constraints on sub-self-similar sets}\label{sec:necessity}
+
+We prove the necessity in Theorem~\ref{thm:range}. This part also
+works for a closed forward invariant one-sided space of addresses,
+using length-$n$ prefixes as its words $\LL_n$. For an unpresented
+compact sub-self-similar $K$ take the addresses all of whose suffixes
+code into $K$. This set is closed and forward invariant. Every point
+of $K$ has such an address by recursively choosing its preimages
+inside $K$ and using uniform contraction.
+
+The function
+\[
+      p(t)=\lim_{n\to\infty}\frac1n
+                   \log\sum_{w\in\LL_n}|r_w|^t
+\]
+exists by subadditivity and has a unique zero $t_*\ge0$ by the upper
+and lower bounds on the one-step contraction exponents. For $t>t_*$
+the sum of the displayed partition sums over all $n$ is finite.
+Prefixes stopped at the first multiplier of absolute value at most
+$2^{-j}$ have weights at least a fixed multiple of $2^{-jt}$
+and give covers at comparable scale. Hence $U\le t_*$.
+Exponential separation also excludes exact coincidences of different
+words at a common length, since any such coincidence extends to
+all larger lengths.
+
+For every invariant measure the entropy inequality at length $n$
+gives $h_\mu\le t_*\chi_\mu$ on passing to the limit. For the reverse,
+choose a measure $\nu_n$ on one extension of each word with probabilities
+proportional to $|r_w|^{t_*}$. Let $\bar\nu_n$ be its average over
+the first $n$ forward shifts. For every fixed block length $b$,
+subadditivity on disjoint blocks, averaging their $b$ initial
+offsets and using concavity give
+\[
+ \frac{\ent_{\nu_n}(x_0,\ldots,x_{n-1})}n\le
+ \frac{\ent_{\bar\nu_n}(x_0,\ldots,x_{b-1})}b+
+                         \frac{2b\log\#\mathcal A}n ,
+\]
+where $\mathcal A$ is the alphabet. The left side is
+$t_*\chi_{\bar\nu_n}+o(1)$. A weak limit point of $\bar\nu_n$
+is invariant and satisfies $h_\mu\ge t_*\chi_\mu$ by letting $b$
+increase. The entropy decomposition into ergodic measures gives
+an ergodic maximizer. Thus $\tau=t_*$.
+
+In dimensions at least two project the translations onto a generic
+line. For a nonzero difference of translations of length-$n$
+words with a common multiplier, at a good length with separation
+$c^n$, the fraction of directions on which the projected distance
+is less than $(c/(2\#\mathcal A^2))^n$ is at most
+$C_d(2\#\mathcal A^2)^{-n}$. Sum over the pairs and the good
+lengths. Almost every direction retains exponential separation,
+and coding commutes with projection because all linear parts are
+scalar. Apply \cite[Theorem 1.1]{JR} to the maximizing ergodic
+process in this direction, or directly when $d=1$. This gives
+$V\ge\min(1,\tau)$. The other inequalities in \eqref{eq:range}
+follow from support and the general inequalities among dimensions.
+We will use the countable-cover characterization of packing dimension
+as the infimum, over countable covers by bounded sets, of the supremum
+of their upper box dimensions \cite{Tricot}.
+
+\subsection{A single fixed list}
+For $d\ge2$ put $\beta=2^{1/(2d)}$, $\xi=2^{1/d}$ and use
+\begin{equation}\label{eq:row}
+ F_{r,x}(z)=\frac12\left(z+
+      \Big(\beta+\sum_{i=0}^{d-1}\xi^i x_i\Big)e_r\right),
+ \qquad 1\le r\le d,\quad x\in\{0,1\}^d .
+\end{equation}
+A position includes a row $r$ and $d$ bits. To check separation,
+multiply the translation of an $n$-word by $2^n$. On each row
+the coefficient of $\beta$ marks all positions using that row
+by binary weights, and the coefficients of $\xi^i$ mark their bits.
+These basis elements are rationally independent by Eisenstein's
+criterion for $z^{2d}-2$. Thus a nonzero word difference gives a
+nonzero coordinate in $\Z[\beta]$ before scaling back. The other
+$2d-1$ conjugates have absolute value $O_d(2^n)$. Its nonzero
+integer norm gives separation at least $c_d2^{-2dn}$ after scaling.
+%
+
+When $\tau=s\in(0,1)$ set $b=2^s$ and choose a set of positive
+integers $A$ containing one with $\sum_{k\in A} b^{-k}=1$ by the
+greedy expansion of one. Indeed the first digit is one, and the
+successive remainders after rescaling are less than one. Use row
+one with only bit $x_0$ allowed to vary. Use the closure of all
+two-sided concatenations of $0^{k-1}1$, $k\in A$. A length-one
+word in the code permits any sufficiently long bridge between two
+completed words, giving mixing. There are at most $b^n$ length-$n$
+complete concatenations since the corresponding probabilities for
+independent code choices sum to at most one. A general word, after
+the first one and up to the last one, is such a concatenation.
+The zero runs on the two ends and the possible initial one give
+at most a polynomial factor. Conversely any finite subalphabet of
+codewords containing one and at least one further word has growth
+rate at least $\log b'$ where $\sum (b')^{-k}=1$ on that subalphabet.
+Indeed choosing codewords with these weights gives every binary
+prefix of length $n$ probability at most $(b')^{-n+\max k}$
+since it determines all its complete codewords. These roots tend to
+$b$. Thus $\tau=s$ and necessity gives all the desired dimensions,
+including the intermediate ones. At zero take a fixed point and at
+one take the unrestricted binary line. For $d=1$ these same choices
+use the ordinary two binary maps.
+
+\section{Reading long runs}\label{sec:runs}
+
+We now work with $d\ge2$ and $1\le\tau\le d$. Think of the
+translations in \eqref{eq:row} as a series with weights
+$2^{-1},2^{-2},\ldots$. A template specifies the row and the bits
+that are free at each position. Other bits are zero. A template
+permits all choices of its free bits independently. We call row
+one with only $x_0$ free the idle template symbol. Time intervals
+of positions start at zero and are half open. An observation at
+$t$ sees the first $t$ positions to spatial accuracy $2^{-t}$.
+A fixed scaling of all points changes the constants in the estimates
+below by fixed factors only.
+
+A \emph{run} consists of $m$ successive positions in one row. For
+the long-run constructions the rows are used cyclically in order
+$2,3,\ldots,d,1$, with nondecreasing lengths. A later appearance
+of the same row starts at least $dm$ positions after the start of
+the run, provided we stay in this pattern.
+
+\begin{lem}[Readout]\label{lem:read}
+For a fixed run of length $m$ beginning at $b$, any two different
+choices of its digits give contributions in its row separated by
+at least $c_d2^{-b-dm}$. If the next use of that row starts at or
+after $b+dm$, a ball of radius $C2^{-t}$, $t\ge b+dm$, allows at
+most $O_{C,d}(1)$ choices in this run once the earlier terms in
+that row are fixed. Thus $q$ such readable runs with a total of
+$F$ independent fair bits have joint ball probability at most
+\begin{equation}\label{eq:read}
+                2^{-F+O_{C,d}(q)} .
+\end{equation}
+Here the runs may be selected as initial runs in each row after
+conditioning on other independent digits. It suffices that all
+subsequent \emph{unconditioned} uses of their row obey the stated
+spacing.
+\end{lem}
+
+\begin{proof}
+The unscaled difference is $2^{-b-m}\sum_i a_i\xi^i$ with
+$|a_i|<2^m$. It is nonzero by the degree of $\xi$ and uniqueness
+of finite binary strings. Each of its $d-1$ other conjugate factors
+before multiplication by $2^{-b-m}$ is $O_d(2^m)$, giving the
+separation by the integer norm. The unconditioned later contribution
+in this coordinate is bounded by $O_d(2^{-b-dm})$. Compare possible
+run contributions to the fixed ball center after subtracting known
+terms. Process the selected runs in each row chronologically.
+The number of possible assignments to the selected bits multiplies
+by a fixed constant at each step. Divide by $2^F$ and average any
+conditioning. This proves \eqref{eq:read}.
+\end{proof}
+
+When working exclusively up to depth $t$, one can condition on every
+digit at times $\ge t$. For runs ending a finite pattern one can
+also simply leave out its last $d$ runs. We will do this whenever
+the exterior is idle and begins using row one too soon.
+
+\subsection{Masks}
+Let $\eta=\tau-1\in[0,d-1]$. The basic balanced mask with slope
+$\eta$ has
+\[
+ c_i=\lfloor(i+1)\eta+\alpha\rfloor-\lfloor i\eta+\alpha\rfloor
+\]
+extra free bits, namely $x_1,\ldots,x_{c_i}$ besides $x_0$.
+Allow phases $\alpha\in[0,1)$ and the closure of their words.
+Every interval of $s$ positions receives $\eta s+O(1)$ extra
+bits. There are at most $O(s+1)$ different length-$s$ masks by
+partitioning the phase circle at the floor discontinuities.
+On a run with parameter $a$ only the first $a$ positions use
+this mask, restarted at phase zero. At other positions only $x_0$
+is free. The number of extra bits on a suffix of length $s\le m$
+is at most
+\begin{equation}\label{eq:back}
+    \eta\max(0,s-m+a)+1\le(\eta a/m)s+1 .
+\end{equation}
+The choice to put extra digits at the beginning matters.
+
+In counting cubes of side $2^{-t}$ for a fixed length-$t$ template,
+a portion of length $s$ ending at a run boundary costs at most
+$s+(\eta a/m)s+1$ bits by counting all its words. A final portion
+of length $s$ cut short by the \emph{observation endpoint} costs
+at most $s+O_d(1)$ bits, since its image is in a line segment of
+length $O_d(2^{-t+s})$ up to the bounded tail of size $O_d(2^{-t})$.
+Idle positions can always be paid for at one bit each. We use this
+last-portion estimate only when the observation ends there. If
+a run is artificially cut short and then followed by many idle
+positions, its contribution can be resolved more finely and the
+same estimate need not hold. The finite constructions below use
+unabridged runs at all internal right endpoints.
+
+\section{Mixing by separated concatenations}\label{sec:mix}
+
+Here is a common device for passing from finite lists of observed
+patterns to a mixing system. The collection of \emph{allowed lengths}
+or patterns need not be finite. Individual elementary patterns are
+finite nonempty words of templates, with a designated support
+interval including any idle symbols they contain. Recursively join
+any two previously constructed words of lengths $A,B$ by a gap of
+$g$ idle symbols, taking any integer with
+\begin{equation}\label{eq:spacing}
+ g\ge\min(A,B)^2,\qquad g^2\ge\max(A,B),\qquad
+                 g\ge f(\max(A,B)).
+\end{equation}
+Here $f$ is nonnegative, finite and nondecreasing.
+Keep the entire joined interval. Pad finite constructions by idle
+symbols in both directions and take the closure of their translates.
+Fill in free digits and forget the masks. These operations give
+compact two-sided shift spaces. The visible digit space $X$ is
+mixing. Indeed, finite factors in the closure occur in actual finite
+constructions with idle padding. They can be put strictly inside
+larger constructions by joining on either side with sufficiently
+large gaps. With fixed occurrences of two words, joining their two
+constructions with a variable large gap supplies every sufficiently
+large intervening length. All prescribed compatible bits may be kept.
+
+\begin{lem}[Reduction in every window]\label{lem:reduce}
+A window of $n$ positions in any such template agrees outside
+$O(n^{4/5})$ positions with idle symbols and at most one elementary
+pattern on its actual intersection with the window.
+For a one-sided infinite template put it in $\mathcal E$ if every
+prefix is an initial part of some idle word followed by a factor
+of one elementary pattern. The following hold.
+\begin{enumerate}
+\item Outside $\mathcal E$ there are arbitrarily long initial
+intervals on which the proportion of non-idle symbols is arbitrarily
+small.
+\item Fix a prefix witnessing exclusion from $\mathcal E$. Whenever
+the retained elementary intersection of a longer prefix is longer
+than that witness, in the reduction below it is preceded within
+the window by a complete gap $g$ satisfying
+$g^2\ge M$ and $g\ge f(M)$, where $M$ is the full elementary length.
+\end{enumerate}
+If $f(M)=2^M$, any window is either exactly an elementary intersection
+with idle exterior or has at most $2\log n$ non-idle positions.
+\end{lem}
+
+\begin{proof}
+Use a finite realization and descend its binary construction. When
+just one child interval is visible, continue into it, leaving any
+idle exterior. If neither is visible, stop. Whenever both are visible
+the separating gap is fully in the window. At a gap $g>n^{2/5}$
+keep a child with larger total length and change the other visible
+part to idle. Its length is at most $\sqrt g$. These complete gaps
+are disjoint, so the sum of the costs is at most
+$\sum g/n^{1/5}\le n^{4/5}$. At the first smaller such gap the
+whole node has length at most $2n^{4/5}+n^{2/5}$ by
+\eqref{eq:spacing}. Erase it and stop. If we reach an elementary
+pattern, its \emph{whole} intersection with the original window
+has been kept. With exponential gaps one can instead stop at the
+first node with both children visible. Each entire child there
+has length at most $\log n$, giving the last assertion.
+
+Suppose the retained part is longer than a fixed forbidden prefix.
+At a two-child step we must have chosen the right side at least
+once. Otherwise all positions before the retained part were idle
+already, making the witness an elementary prefix. At the first
+such choice no earlier change has occurred to the left. The gap
+there satisfies the two stated bounds, and the original prefix
+ending just after that gap has at most $\sqrt g$ non-idle positions,
+since these are all in the discarded left child. This proves part 2.
+If all long prefixes had non-idle proportion bounded below, the
+retained lengths would tend to infinity by the reduction. The
+first such right choices would have $g\to\infty$, giving original
+prefixes of unbounded length with vanishing proportion, a
+contradiction. This proves part 1.
+\end{proof}
+
+If the number of length-$n$ elementary observations with idle
+exterior is $2^{o(n)}$, the whole template language has the same
+bound by the binomial estimate for changing $o(n)$ positions.
+In the row system a changed symbol at a fixed position makes a
+translation independent of the rest of the digits. Thus the
+reduction costs only $2^{o(n)}$ in covering numbers, by listing
+old and new letters at those positions. Digits past $n$ require
+only a fixed enlargement of the final cubes. These bounds are
+uniform in window location and in the depth of the finite
+construction realizing it.
+
+\section{Realization of the joint range}\label{sec:construction}
+
+Suppose first that $d\ge2$ and $1\le\tau\le d$. With $\eta=\tau-1$
+write
+\[
+ H=1+h,\quad L=1+l,\quad U=1+u,\quad P=1+p,\quad V=1+v .
+\]
+The parameter inequalities give
+$0\le v\le h\le\min(l,p)\le\max(l,p)\le u\le\eta$.
+We use three families of elementary patterns. The first two use
+the masks of Section~\ref{sec:runs}. For $\eta=0$ set $a=0$ in
+all masks. Every pattern consists of complete cycles of the rows.
+%
+
+\paragraph{Equal runs.}
+For each $j\ge1$ let $m=2^j$, with $dm$ runs of length $m$ and
+total length $M=dm^2$. Include the pattern with
+$a=\lfloor (l/\eta)m\rfloor$. We call these the regular patterns.
+Also for $j=4^r$, $r\ge1$, include a sparse family of peak patterns
+with
+\begin{equation}\label{eq:high}
+ a=\left\lfloor m\min\{1-1/j,\max(u/\eta,1/j)\}\right\rfloor .
+\end{equation}
+If $\eta>0$, then $a\to\infty$, $m-a\ge m/j$ and
+$\eta a/m\to u$ on this family. The growing active part will ensure
+a fixed set of invariant measures even when $u=0$.
+
+\paragraph{Increasing runs.}
+Include the first $dk$ runs of lengths $1,2,\ldots,dk$, for every
+$k\ge1$, using $a=\lfloor(h/\eta)m\rfloor$ on a run of length $m$.
+These are initial pieces of a single infinite pattern.
+
+\paragraph{Single-position runs for an invariant process.}
+Only when $V>1$, put $V=m_0+\sigma$ with $m_0=\lfloor V\rfloor$,
+$0\le\sigma<1$. Use one position per row per cycle. Fix $m_0$
+rows with all $d$ bits free at every cycle. For $\sigma>0$ fix
+one further row on which all $d$ bits are free in the cycles marked
+by the slope-$\sigma$ balanced mask, and all are zero otherwise.
+On every remaining row set all bits to zero. Use all positive
+numbers of cycles, starting with phase zero. The total bit count
+on any $t$ consecutive positions is $Vt+O_d(1)$.
+
+Apply Section~\ref{sec:mix} with
+\begin{equation}\label{eq:rho}
+ f(M)=\rho M,\quad \rho=u/p-1\quad(p>0),\qquad
+               f(M)=M^2\quad(p=0) .
+\end{equation}
+We establish all parameters for this one space.
+
+\subsection{Word counts and common invariant data}
+
+In a window of length $n$ the number of equal runs from a single
+pattern is at most $\min(dm,n/m+2)$, and the number of increasing
+runs met is $O_d(1+\sqrt n)$ by summing the lengths of the interior
+runs. A portion of one run has a row, at most one mask endpoint
+and a factor of a balanced mask. There are at most polynomially
+many such words at any length up to $n$. Choosing the run boundaries
+as well gives $2^{O_d(\sqrt n\log(n+2))}$ possible templates.
+The third family costs only polynomially many by the one varying
+phase. Exterior idle symbols contribute only polynomially many
+additional choices. The reduction lemma therefore gives $2^{o(n)}$
+templates for the entire space. In every length-$n$ word the permitted
+number of bits is at most $\tau n+o(n)$ by the mask bound, also
+for a final portion cut short. This proves the symbolic entropy
+upper bound $\tau$, since $\chi=1$.
+
+Define $Y$ to be the union of the following closed invariant spaces.
+\begin{enumerate}
+\item For each fixed row take all digit words compatible with a
+two-sided slope-$\eta$ mask, allowing any of its permitted bits
+to be zero.
+\item If included, take the two-sided space of the single-position
+family, with its mask orbit closure and all cyclic positions.
+\end{enumerate}
+Every word of these spaces occurs. For the first use arbitrarily
+long active intervals in \eqref{eq:high}, or just $x_0$ when $\eta=0$.
+A balanced mask factor at any phase occurs in the nonnegative
+orbit at phase zero. For rational slope this follows from periodicity
+and the partition into equal phase intervals. For irrational slope
+every finite word is constant on a half-open interval of positive
+length and the orbit is dense. This also proves inclusion of the
+second space. Closures introduce no new finite factors.
+
+Conversely, for fixed $k$ there are only $o(n)$ starting positions
+in any length-$n$ word at which the length-$k$ factor is outside
+the language of $Y$. In a long-run pattern any interior factor of
+one run can be obtained in the relevant constant-row space, since
+ending the extra permissions early just forces some zeros. Thus
+only the run boundaries matter. For the single-position pattern
+only the two exterior boundaries matter. Reduction adds at most
+$O(kn^{4/5})$ exceptions. Integrate the uniform bound against any
+invariant measure and let $n\to\infty$. Such measures give zero
+mass to every cylinder outside $Y$. Consequently all invariant
+probabilities are exactly those supported on $Y$, which depends
+on just $\tau$ and $V$.
+
+On a constant row choose the balanced phase with its ergodic
+rotation law, periodic when the slope is rational, and use independent
+fair permitted digits. Its entropy rate is $\tau$ by conditioning
+on the mask, and its image lies on a line. The process is ergodic
+since the independent Bernoulli shift is mixing. There is also an
+ordinary unrestricted binary line in the space. It gives an ergodic
+image of dimension one.
+
+For $V>1$ choose the cycle phase of the optional row by its ergodic
+rotation law and use independent fair bits. For the shift by $d$
+steps this process is ergodic on a fixed cyclic position. Only
+one row depends on a nontrivial phase, so the row processes are
+independent. Each scalar row image, up to a fixed translation and
+scale, is a system of ratio $2^{-d}$ with the $2^d$ possible sums
+$\sum_i \xi^i x_i$ as digits. Finite differences of length $n$
+have after multiplication by $2^{dn}$ integer coefficients of
+size $O_d(2^{dn})$ in the $\xi$ basis. Different words give
+different coefficients by base-$2^d$ uniqueness, so the norm
+bound again gives exponential separation. The entropy is $d$ bits
+per cycle on a full row and $d\sigma$ on the optional row, since
+conditioning on the mask loses at most $O(\log n)$ bits over
+$n$ cycles. By \cite[Theorem 1.1]{JR}, their image measures are
+exact dimensional of dimensions one and $\sigma$, respectively.
+The independent product has dimension $V$. Shifting the cyclic
+position changes the scales and initial indices in individual
+row series, preserving those dimensions and independence. Averaging
+the $d$ positions gives an ergodic one-step invariant law, since
+an invariant event is also invariant under a whole cycle. Its image
+still has dimension $V$. Conversely every invariant law has image
+dimension at most $V$ by the finite union above and the elementary
+bit count for the single-position family.
+
+\subsection{Box and intermediate dimensions}
+
+We give bounds in bits, that is, logarithms of covering numbers at
+mesh $2^{-n}$. Fix an elementary window, and denote by $w$ its
+intersection length with the support. For an equal-run pattern
+\eqref{eq:back} and the terminal line-segment estimate give the cost
+\begin{equation}\label{eq:equalup}
+             n+(\eta a/m)w+O_d(1+\sqrt n).
+\end{equation}
+When $n\le m-a$ this improves to $n+O_d(1)$, since every portion
+ending at a run boundary has no extra bits. For increasing runs
+the cost is at most $n+hw+O_d(1+\sqrt n)$, and for single-position
+runs it is at most $n+vw+O_d(1)$. The number of templates and all
+changes in the reduction add only $o(n)$ to the exponent. The
+retained intersection ends either at the window endpoint or at
+the true end of a pattern. This justifies the use of the terminal
+estimate. For bounded $m$ the equal-run support has bounded length,
+and for growing $m$ the limiting extra rate is at most $u$. Thus
+$\du K\le1+u$.
+
+At $n=m^3$ for successive peak values $m=2^j$, the peak supports up
+to this one have length at most $dm^2=o(n)$. The later peak values
+$m'\ge m^4$ have $m'-a'\ge m'/\log m'>n$ for large $m$, so none
+can give a positive excess rate. Thus $\dl K\le1+l$.
+
+Fix $0<\theta\le1$. For each large $n$ take a regular pattern with
+$n^{2/3}/2<m\le n^{2/3}$, beginning at the observation origin.
+Use a probability with independent fair allowed bits. At every
+$t\in[\theta n,n]$ all but $O_d(m)$ positions of the prefix are
+in completed readable runs. Lemma~\ref{lem:read} gives the uniform
+ball bound
+\[
+              2^{-(1+l)t+O_d(m+n/m+1)}
+\]
+at radius $2^{-t}$. Similarly at $n=dm^2$ from the peak family
+the bound is $2^{-(1+u)t+o(n)}$ throughout the same band. In each
+case it is a single measure for the entire band. Such upper bounds
+on masses imply the corresponding lower bounds on the mixed cut
+costs, after an arbitrarily small decrease in the exponent.
+The intermediate dimension criterion from Theorem~\ref{thm:rates}
+gives $\di K\ge1+l$ and $\da K\ge1+u$. Together with the box
+bounds this proves equality at every positive parameter.
+
+\subsection{Hausdorff and packing dimensions}
+
+The infinite increasing pattern occurs by closure. At every $t$
+the number of runs met is $O_d(\sqrt t+1)$ and at most
+$O_d(\sqrt t+1)$ positions are still unreadable. Indeed the last
+$d$ runs and any final partial run suffice to account for them.
+Independent fair allowed bits therefore give a ball bound
+$2^{-(1+h)t+O_d(1+\sqrt t)}$ by Lemma~\ref{lem:read}. This proves
+$\dimH K\ge1+h$.
+
+Consider the elementary prefix class $\mathcal E$ of
+Lemma~\ref{lem:reduce}. For one-sided templates in that class, pass
+to a subsequence of increasingly long witnesses with the same
+family of patterns. The initial idle length either tends to infinity
+or is fixed on a subsequence. After any fixed idle part the observed
+prefixes are factors of elementary patterns of unbounded length.
+For increasing runs and single-position patterns, their entire image
+families have upper box dimension at most $1+h$ by the preceding
+counts applied to these prefixes. They terminate at the observation
+endpoint, so no unsupported right extension is used. For the
+equal-run family, $m$ must tend to infinity, so any bounded interval
+after the idle prefix eventually sees at most two rows in succession,
+with at most one switch. The limiting row sequence is eventually
+constant. Images of all such sequences lie in a countable union of
+line segments, grouping by the final row and the preceding finite
+letters. This argument does not count the possible infinite masks.
+It follows that the contribution from $\mathcal E$ has packing
+dimension at most $1+h$.
+
+Outside $\mathcal E$, for every $\delta>0$ there are arbitrarily
+long initial words with at most $\delta n$ non-idle positions.
+The union of such words at depth $n$ costs at most
+$n+(d-1)\delta n+o(n)$ bits, using the template bound.
+The limsup cover, then $\delta\downarrow0$, gives Hausdorff dimension
+at most one for this part. This proves $\dimH K=1+h$.
+
+For packing dimension fix a prefix witnessing exclusion from
+$\mathcal E$. The same reduction at each later $n$ gives at most one
+retained elementary support of length $M$ with intersection length
+$w$. If $w$ is larger than the witness length, Lemma~\ref{lem:reduce}
+gives $w+f(M)\le n$ and $w\le M$. Thus $w\le n/(1+\rho)$ if $p>0$,
+and $w\le\sqrt n$ otherwise. In \eqref{eq:equalup} this gives an
+upper rate at most $1+p$, since $u/(1+\rho)=p$ for $p>0$.
+The other patterns have rates at most $1+h$. For $w$ bounded by
+the witness length only a bounded extra cost occurs. Hence this
+fixed class has upper box dimension at most $1+p$, and their
+countable union gives $\dimP K\le1+p$.
+%
+
+If $p>0$, choose a subsequence of peak patterns and concatenate them
+from left to right. Make each next length $M=dm^2$ so large that the
+preceding constructed length $A$ satisfies $A^2=o(M)$. The least
+allowed gap has $g=\rho M+o(M)$. The limiting one-sided template
+occurs by compactness. Assign all permitted bits independent fair
+values. At a stage end $n=A+g+M$, condition first on the preceding
+$A$ bits of time. The $g$ idle binary digits in row one have spacing
+$2^{-A-g}$, and every later unconditioned term together has size
+$O_d(2^{-A-g})$. Thus only boundedly many gap words can contribute
+to any given ball of radius $2^{-n}$. Read the peak runs as before,
+omitting the final $d$ runs. The ball probability is bounded by
+\[
+       2^{-g-(1+u)M+o(M)}=2^{-(1+p)n+o(n)} .
+\]
+Every subset of positive outer measure for this law has upper box
+dimension at least $1+p$. The countable-cover characterization gives
+the packing lower bound. If $p=0$ the Hausdorff bound suffices.
+
+\subsection{Higher values of the symbolic ratio}
+
+For $\tau>d$ use the construction at symbolic ratio $d$ for the
+given $V,H,P,L,U$. Take an integer $k\ge\tau$, and an integer
+$D>2^k+2$. In \eqref{eq:row} use $\beta=\zeta=2^{1/(dD)}$ in
+place of the old $\beta$, keeping $\xi=\zeta^D$. Add $2^k$ maps
+on row one with the same ratio and with single-position digits
+$\zeta^i$ for $2\le i\le2^k+1$. The coefficients of the new
+powers mark each extra letter separately, while the old row and
+digit markers remain independent by Eisenstein. The same integer
+norm proof gives exponential separation. For any fixed bounded range
+of $\tau$ this enlarged list with a common $k$ and $D$ works also
+at smaller parameters by omitting unnecessary letters.
+
+Add one elementary family consisting entirely of the new row-one
+letters. Index them by $k$ bits and allow the first
+$\lfloor(i+1)\tau\rfloor-\lfloor i\tau\rfloor$ bits to vary at
+position $i$, fixing all others to zero. Take all lengths.
+This costs $\tau n+O(1)$ symbolic bits on every length-$n$ factor
+and has only linearly many masks. Geometrically an entire such
+observation, including its idle exterior, is contained in a line
+up to the final bounded tail. The same reduction, prefix and invariant
+arguments apply, with this additional two-sided mask family included
+in $Y$. It supplies an ergodic process of rate $\tau$ while keeping
+all geometric bounds. In the quiet-prefix argument one may replace
+$d-1$ by a fixed larger constant depending on the alphabet.
+
+For $d=1$ and $\tau>1$ use the ordinary binary line and the new
+letters in the same way, taking $\zeta=2^{1/D}$. In the independence
+check the old digit one is the constant basis element and positions
+not marked by any new letter are precisely the ordinary binary
+positions. Allow arbitrarily long all-idle binary words and apply
+the same mixing construction. All geometric dimensions and $V$
+are one. This completes the proof of Theorem~\ref{thm:range}.
+
+\section{All finite powers can miss the entropy dimension}\label{sec:packets}
+
+We prove the first two parts of Theorem~\ref{thm:powers}.
+The sets must work after taking all translates of the symbolic
+patterns. A long prescribed interval with few free bits is of
+little use if different coordinates can move it out of view.
+We therefore organize the intervals into batches with disjoint
+ranges of troublesome translations.
+
+\subsection{Labels on factorial intervals}
+
+Use the system \eqref{eq:row} and the increasing runs of lengths
+$1,2,\ldots$, starting with row two. Define
+\[
+     T_j=\frac{d j!(d j!+1)}{2},\qquad
+     A_r=T_{2^r},\quad B_r=T_{2^{r+1}}=A_{r+1}.
+\]
+These are ends of complete cycles. For large $j$ call
+$[T_{j-1},T_j)$ interval $j$. We will use
+\begin{equation}\label{eq:scale}
+ \frac{T_{j-1}}{T_j}=O_d(j^{-2}),\qquad
+          \log A_r\sim 2r2^r .
+\end{equation}
+Batch $r$ consists of the $2^r$ intervals $2^r<j\le2^{r+1}$.
+For large $n$ let $R=R(n)$ be maximal with $B_R\le n$. Then
+$R\sim l_n$, and
+\begin{equation}\label{eq:earliest}
+             a_n=A_{\lceil R/2\rceil}\gg (\log n)^2
+\end{equation}
+with the ratio tending to infinity. Indeed
+$\log\log n=O(R)$ while $\log A_{\lceil R/2\rceil}/R\to\infty$.
+
+A pattern has one label in $[N_r]$ for each batch $r$. Choose
+$1\le k_r<N_r$ such that
+\begin{equation}\label{eq:budget}
+ \binom{N_r}{k_r}\le 2^{r-1},\qquad
+            M(n)\le k_r\quad\text{if } r\le R(n)\le2r
+\end{equation}
+for all large $r$. Put each $k_r$-subset of $[N_r]$ on one
+of the even intervals of the batch, and the empty set on all
+unused intervals. Denote the assigned set by $E_j$. If the label
+is in $E_j$ then the entire interval is low, meaning that only
+bit $x_0$ is free on every row there. Otherwise the interval is
+high and all $d$ bits are free. Take the finite initial part before
+the first batch to be high. At least one of each two consecutive
+intervals has empty $E_j$, also across batches.
+
+For $M(n)=o(l_n)$ take $N_r=\lfloor r/2\rfloor$ and let $k_r$ be
+the larger of $\lceil\sqrt r\rceil$ and the largest $M(n)$ in the
+length range of \eqref{eq:budget}. Then $k_r=o(r)$ and
+$k_r/N_r\to0$. For $M(n)=O(l_n)$ take $k_r=\lceil C_0r\rceil$
+for sufficiently large fixed $C_0$ and
+$N_r=k_r+\lfloor\delta r\rfloor$. For small fixed $\delta>0$
+the estimate $\binom{N}{J}\le(\e N/J)^J$ with $J=N_r-k_r$
+gives \eqref{eq:budget} and $\limsup k_r/N_r<1$. In both cases
+$k_r\to\infty$. Finite initial choices may be omitted.
+
+Allow every finite initial pattern cut at a cycle end, with any
+labels, as an elementary pattern. Join as in Section~\ref{sec:mix}
+using $f(M)=2^M$. By Lemma~\ref{lem:reduce}, each length-$n$ window
+either comes from a single such pattern with idle exterior, or
+has at most $2\log n$ non-idle positions. In the latter case
+the same absolute bound applies to every earlier prefix of this
+window. A length-$t$ elementary window has $O_d(1+\sqrt t)$ runs
+and the status is constant in each run. Thus there are $2^{o(t)}$
+templates at each length $t$. The same invariant-word argument
+as in Section~\ref{sec:construction} proves that the invariant
+probabilities are precisely those supported on the union of the
+$d$ constant-row full shifts. All words on a single row occur
+because there are arbitrarily long high runs in every row.
+
+\subsection{One law and the dimensions away from zero}
+
+Take independent uniform labels and, conditionally on these, fair
+independent free digits in the infinite initial pattern. This gives
+a probability on $K$ by closure. For fixed labels let $L_t$ be
+the length of the low portion before $t$. At most $O_d(1+\sqrt t)$
+positions fail to be readable in complete runs by time $t$.
+Lemma~\ref{lem:read} gives the conditional ball bound
+\begin{equation}\label{eq:lowball}
+     2^{-dt+(d-1)L_t+O_d(1+\sqrt t)}
+\end{equation}
+at radius $C2^{-t}$, for any fixed $C$. Consequently entropy
+concavity gives a lower bound after taking the mean over the labels.
+Each position in batch $r$ is low with probability at most $k_r/N_r$,
+so this probability law has lower information dimension at least
+\begin{equation}\label{eq:info}
+       d-(d-1)\limsup_r k_r/N_r .
+\end{equation}
+In the first case this is $d$, which also bounds the upper information
+dimension. In the second it is strictly greater than one.
+
+Given any large $n$ with $T_{j-1}< n\le T_j$, choose labels avoiding
+the assigned sets in both intervals $j-1$ and $j$. This is possible
+since at least one of the two sets is empty and the other is proper.
+Then $L_t\le T_{j-2}=o(n)$ for all $t\le n$. This time the conditional
+probability in \eqref{eq:lowball} works throughout $[\theta n,n]$
+for each fixed $\theta>0$, proving both intermediate dimensions
+are $d$. With any one fixed label sequence, at the ends of the odd
+intervals $L_t=o(t)$. The same positive-outer-mass argument as in
+the packing lower bound gives $\dimP K=d$.
+
+\subsection{A common depth for a tuple of translated windows}
+
+Fix $n$ and $1\le m\le M(n)$. Consider any $m$ admissible templates
+of length $n$, and fix finite realizations of them. Sparse windows
+in the exponential-gap alternative need no further classification.
+For each other coordinate write the window as an observation
+beginning at signed time $s$ in a single pattern, where negative
+$s$ represents initial idle padding. The pattern may terminate
+inside the observation. Extend its label sequence arbitrarily
+past that point, keeping the actual exterior idle.
+
+Use the integer batches from $\lceil R/2\rceil$ through $R$,
+retaining every sixth one. Put $u_r=\lceil\sqrt{A_r}\rceil$.
+For large $R$ the intervals
+\[
+                          (u_r,B_r^4)
+\]
+of the retained batches are pairwise disjoint. Indeed
+$\log A_{r+6}/\log B_r\to 2^5$ by \eqref{eq:scale}.
+Declare a coordinate exceptional for batch $r$ if $|s|$ is in
+this interval. If $s>0$, also test the distance from $s$ to the
+end of its current run in the infinite \emph{unmasked} sequence of
+lengths $1,2,\ldots$. Declare the coordinate exceptional if this
+distance belongs to the same interval. We may perform this test
+even after termination. Each coordinate is exceptional for at
+most two retained batches. By averaging there is one retained
+$r$ for which only $O(m/R)$ coordinates are exceptional. We do
+not require a batch avoiding all exceptions.
+%
+
+In this batch collect the labels of all nonexceptional single-pattern
+coordinates with $|s|\le u_r$. By \eqref{eq:budget} there is an
+interval $j$ whose $E_j$ contains the entire collection, by enlarging
+the distinct labels to a $k_r$-set. If there are no such labels
+use any assigned $k_r$-set. Use the common depth
+\begin{equation}\label{eq:chosen}
+                    t=T_j-u_r-1 .
+\end{equation}
+Then $a_n\le t\le n$ for large $n$, uniformly in these choices.
+In fact $T_j/T_{j-1}\to\infty$, $T_{j-1}\ge A_r$.
+At depth $t$ each nonexceptional coordinate costs at most
+$t+o(t)$ bits to cover for its prescribed template, as follows.
+\begin{enumerate}
+\item In the sparse case there are at most $2\log n=o(t)$ non-idle
+positions by \eqref{eq:earliest}. For $|s|\le u_r$ outside the
+sparse case, all but at most $T_{j-1}+2u_r+1=o(t)$ positions
+are in the selected low interval or the idle exterior. Count their
+permitted symbols.
+\item If $s\le-B_r^4$ the entire prefix is idle. If $s\ge B_r^4$,
+the run containing $s$ in the unmasked sequence has length greater
+than $B_r$, since a run of length $q$ ends by time $q(q+1)/2$.
+The next run is at least as long. The distance to the first
+boundary is either at most $u_r$ or at least $B_r^4$, so all but
+the first $u_r$ positions lie in a single row. Termination can
+occur only at an actual run boundary, and afterwards the exterior
+is a single row. Thus either the exterior is reached by time $u_r$
+or no such change interferes with the remaining long run.
+Count the initial digits and cover the terminal line segment at
+the final resolution.
+\end{enumerate}
+For every exceptional coordinate the trivial cost is $dt+O_d(1)$.
+This proves the bound $mt+o(mt)$ for a tuple at its selected depth,
+uniformly for $1\le m\le M(n)$.
+
+To turn this into a cut, group the tuples assigned a given $t$ by
+their \emph{length-$t$ template prefixes}. There are at most $2^{o(mt)}$
+such prefixes, without any factor involving the number of length-$n$
+extensions. For each prefix which arises, the preceding cost bound
+uses only its allowed digits, row locations and a bounded final
+tail. It therefore covers every extension of that prefix, even
+if assigned a different depth. For any fixed $s'>1$ the total
+$s'$-weight in \eqref{eq:Dic} is bounded by
+\[
+             \sum_{t\ge a_n}2^{-(s'-1-o(1))mt}=o(1).
+\]
+It follows that $D_{m,[a_n,n]}\le1+o(1)$ uniformly in the stated
+range. The unrestricted idle line gives the reverse inequality
+up to $O(1/a_n)$ by using products of its normalized length measure.
+Every fixed $m$ is eventually covered by this proof since $k_r\to
+\infty$, independently of whether $M(n)$ tends to infinity.
+The cuts occur at depths tending to infinity, so
+$\dimH K^m\le m$. The reverse follows from the contained product of
+line segments. This completes the proof of Theorem~\ref{thm:powers}.
+
+\section{Near agreement of languages}\label{sec:near}
+
+The differences in progressive cost can be large when a fixed-length
+comparison, even one retaining all the letters, is inexpensive. In this
+section the two compact sets are denoted by $K_+$ and $K_-$ with
+the same spatial normalization.
+
+\begin{thm}\label{thm:near}
+Fix $d\ge2$ and any function $q(n)\to\infty$. For the list
+\eqref{eq:row} there are mixing subshifts $X_-\subset X_+$ with
+identical invariant probabilities, $\tau=d$, $V=1$ and
+\[
+    \dimH K_-=\dimP K_-=1,\qquad
+    \dimH K_+=\dimP K_+=d .
+\]
+All positive-parameter intermediate dimensions are $d$ for both.
+For all large $n$ every length-$n$ word of $X_+$ can be changed
+into one of $X_-$ by editing at most two intervals of total length
+at most $\min(q(n),O(\log n))$. A uniformly bounded number of
+letter edits, even in arbitrary positions, would force the
+Hausdorff and packing dimensions to agree.
+\end{thm}
+
+\begin{proof}
+Take a nondecreasing integer minorant $b(n)\to\infty$ of
+$\min(q(n),\log(n+2))$ for large $n$. Choose a strictly increasing
+integer function $F$ with $F(M)\ge2^M$ and
+\begin{equation}\label{eq:gate}
+                  b(n)\ge 8(M+1)^2\qquad(n\ge F(M)).
+\end{equation}
+Use $f=F$ in \eqref{eq:spacing}. In both systems keep the equal-run
+patterns of length $dm^2$, $m=2^j$, with all bits free. Also use
+patterns with successive run lengths $k,k+1,\ldots$ starting at
+any row in the cyclic order and with all bits free. In $X_-$ allow
+all initial pieces of such patterns of length at most $F(k)+k$,
+including a possible partial final run. In $X_+$ also allow all
+finite initial pieces starting with $k=1$ at row two, without the
+length restriction. Apply the same closure and filling procedure.
+The upper box and intermediate dimension lower bounds $d$ follow
+from the common equal-run family. The new partial final runs require
+no upper bound finer than $d$ here. The template counts and invariant
+argument are unchanged since an observed window still has
+$O_d(1+\sqrt n)$ run boundaries apart from negligible edits.
+
+For $X_+$ the infinite increasing pattern gives Hausdorff dimension
+$d$. For $X_-$ the elementary prefix class $\mathcal E$ contributes
+packing dimension at most one. Indeed, for unbounded factor lengths
+in a sequence of witnesses the starting run length of the underlying
+pattern must tend to infinity, after passage to one family. The
+limit after any fixed initial padding is eventually on a single
+row. The remaining fixed witness classes in Lemma~\ref{lem:reduce}
+have upper box dimension at most one since the retained length
+there is at most $\log n$ or bounded by the witness length, with
+only $o(n)$ edits. The idle line gives the lower bound.
+
+To compare the languages, take an actual length-$n$ window in the
+larger system. If at some node it first meets both children, each
+child has length at most $M$ where $F(M)\le n$, taking $M$ to be
+the larger length there. Erase both visible child intervals to a
+fixed idle letter. This costs at most $2M\le b(n)$ and leaves an
+all-idle word. If no such node occurs it suffices to consider a
+single new unbounded pattern with idle exterior. Put
+$k_*=\min\{k\ge1:F(k)\ge n\}$. Change the visible portion of
+runs of lengths $<k_*$ to a fixed idle letter. Their total length
+is at most $k_*(k_*-1)/2\le b(n)$ when $k_*>1$, by \eqref{eq:gate}
+at $k_*-1$. This portion is an interval. The retained factor, if
+nonempty, starts in a run of length $k\ge k_*$. From the beginning
+of that run to the last retained symbol costs at most $n+k$ positions,
+permitted by $F(k)+k$. If its beginning lies before the window, take
+the corresponding later start in the smaller system. Otherwise
+the retained factor starts at the beginning of the run, and preceding
+and following idle letters can all be matched. This proves the
+editing claim.
+
+Conversely suppose at most $C$ letters need changing at every large
+length. For any one-sided future in the larger space, compactness
+of the smaller space gives a future differing in at most $C$
+positions by taking a subsequence of the edited words. Equal
+contraction ratios make the difference of their images depend
+only on those positions and the old and new letters there. There
+are only countably many possible translation vectors. Countable
+stability of both dimensions and inclusion prove the last assertion.
+\end{proof}
+
+\subsection{What can be transferred at a fixed length?}
+
+For an alphabet $\mathcal A$ and positive integer $k$, use a variable
+$z_v$ for each word $v$ of length one through $k$. Write $c_v(w)$
+for its overlapping occurrence count. For a finite language $L$
+of words of length $n$, form the polynomial tensor
+\begin{equation}\label{eq:word}
+    T_L(z)=\sum_{w\in L}\prod_v z_v^{c_v(w)}
+           e_w^{(0)}\otimes\bigotimes_{J} e_{w|J}^{(J)} .
+\end{equation}
+The family of position intervals $J$ may include \emph{all}
+subintervals. Here $w|J$ is the word at those positions, not its
+frequency. A direct sum gives each site the same summand index.
+For $L_\pm=\LL_n(X_\pm)$ there is a monomial $z^D$ with
+\begin{equation}\label{eq:poly}
+ \deg z^D\le b(n)\sum_{j=1}^k j\,(\#\mathcal A)^j,\qquad
+ z^D T_{L_+}(z)\ \preceq_{\Z[z]}\ T_{L_-}(z)^{\oplus n^{O_d(1)}} .
+\end{equation}
+Indeed, for each word choose an edit into $L_-$. A record of the at
+most two intervals and the original and replacement letters in them
+has polynomially many possibilities. Given the record, this is an
+injection and the inverse on each observed subword is a fixed
+relabeling. With $D_v=b(n)|v|$, the exponent
+$D_v+c_v(w)-c_v(w')$ is nonnegative for a word $w$ and its edit
+$w'$. At site $0$ apply the inverse on the chosen image of that
+record and multiply by the monomial of these exponents. Kill all
+unused labels. This proves \eqref{eq:poly} with one choice for
+all variables, also over every commutative coefficient ring by
+specialization. In the other direction inclusion suffices.
+
+Additional observations of actual dyadic cells of the translations
+of finite words cost at most $2^{d s}$ more copies for $s$ such
+sites. Indeed, for a fixed edit record the shift of the translation
+is fixed. In each coordinate the integer cell shift at a given depth
+has at most two values by the floor identity. Split the record by
+these choices and relabel at each site. This assertion uses finite
+word translations and makes no independence assumption on carries.
+
+For the spatial trees of the \emph{compact sets}, the prepaid cost
+of making $T(\trr_{[1,n]}(K_+))$ from $T(\trr_{[1,n]}(K_-))$ is
+$o(n)$ bits even when observing all depths. Indeed $K_-$ has lower
+box dimension $d$, so one may first make the full cube and then
+delete unneeded leaves at $0$. The progressive infimum is exactly
+$d-1$. The upper bound follows by making the cube progressively.
+For the lower bound follow the proposed full-prefix restriction
+by making the cube from $K_+$ at any positive rate, possible by
+$\dimH K_+=d$. Two registers can be combined by interleaving their
+new bits at each step. Theorem~\ref{thm:rates} forces the total
+rate to be at least $d-1$. This composition is for full-prefix
+targets, without any auxiliary line.
+
+\section{Scope of the conclusions}
+
+The price calculation is exact at fixed depth and in the limit of
+large tensor powers. The mixed-depth estimates quantify a different
+operation, namely imposing a single extraction on a finite power
+at a growing number of depths. Even one measure with maximal information
+dimension need not produce a finite power reaching that rate at all
+depths. For the sub-self-similar sets above the rare low intervals
+are invisible to averages at any one large depth, while a cover of
+each finite power can select one of them jointly. The short changes
+in Theorem~\ref{thm:near} give a second obstruction to recovering
+progressive rates from fixed-length data.
+%
+
+The constructions use scalar linear parts and the input from the
+line in Section~\ref{sec:necessity}. We do not infer the same
+range for arbitrary rotation groups. The endpoint statement of
+Theorem~\ref{thm:rates} concerns extraction of new symbols.
+Proposition~\ref{prop:full-obstruction} prevents a direct replacement
+by the unassisted full-prefix target in the finite cut theorem.
+Theorem~\ref{thm:critical} gives the corresponding geometric failure
+even with a growing allowance. For new symbols the infinite-field
+argument removes the auxiliary line. We leave open whether the same
+can always be done over the integers.
+
+\paragraph{Proof materials.}
+The \href{https://github.com/AxelHu/lean-formalizations/tree/d47935f092fe1c428fa68c4fd043a8ba871afb63/prefix-dimensions}{Lean proofs and reproduction guide} include the finite routing construction,
+the full-prefix obstruction over arbitrary fields, and selected
+symbolic estimates. The concentration bounds, geometric realizations
+and limiting dimension arguments are proved in the text.
+
+\begin{thebibliography}{99}
+\bibitem{BR} A. Banaji and A. Rutar.
+\href{https://arxiv.org/abs/2111.14678}{Attainable forms of intermediate dimensions}.
+Ann. Fenn. Math. 47 (2022), 939--960.
+
+\bibitem{Falconer} K. J. Falconer.
+\href{https://research-portal.st-andrews.ac.uk/en/publications/sub-self-similar-sets/}{Sub-self-similar sets}.
+Trans. Amer. Math. Soc. 347 (1995), 3121--3129.
+
+\bibitem{FFK} K. J. Falconer, J. M. Fraser and T. Kempton.
+\href{https://arxiv.org/abs/1811.06493}{Intermediate dimensions}.
+Math. Z. 296 (2020), 813--830.
+
+\bibitem{FH} D.-J. Feng and H. Hu.
+\href{https://arxiv.org/abs/1002.2036}{Dimension theory of iterated function systems}.
+Comm. Pure Appl. Math. 62 (2009), 1435--1500.
+
+\bibitem{JR} T. Jordan and A. Rapaport.
+\href{https://arxiv.org/abs/1908.00271}{Dimension of ergodic measures
+projected onto self-similar sets with overlaps}. Theorem 1.1.
+
+\bibitem{Euclidean} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors}.
+Preprint, November 2026.
+
+\bibitem{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}. Preprint, December 2026.
+
+\bibitem{SAC} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{Simultaneous adelic comparison and arithmetic tensor geometry}.
+Preprint, December 2026.
+
+\bibitem{Curve} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1941-L2015}{The arithmetic tensor curve and the zeros
+of Euler products}, Part I, The arithmetic of tensor prices.
+Preprint, December 2026. The four source links use revision
+\texttt{a2bbc6fd79ca} of \texttt{openai/math}.
+
+\bibitem{LPSS} C. Liu, G. Pessil, R. Shi and A. \'Spiewak.
+\href{https://arxiv.org/abs/2612.04016v2}{Mean Hausdorff dimension of full shifts}.
+Preprint, arXiv:2612.04016v2, 2026.
+
+\bibitem{Rado} R. Rado.
+\href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence relations}.
+Quart. J. Math. 13 (1942), 83--89.
+
+\bibitem{Tricot} C. Tricot, Jr.
+\href{https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/two-definitions-of-fractional-dimension/06084FBF2CDE818DEEC1389E107D0D36}{Two definitions of fractional dimension}.
+Math. Proc. Cambridge Philos. Soc. 91 (1982), 57--74.
+
+\bibitem{Zin} O. Zindulka.
+\href{https://mat.fsv.cvut.cz/zindulka/papers/whisky.pdf}{Packing dimensions and Cartesian products}.
+Lecture slides, St Andrews, 2007, pp.~7, 27 and 35.
+
+\bibitem{Zhang} J. Zhang.
+\href{https://arxiv.org/pdf/2608.22000v2}{Sub-self-similar sets with
+distinct Hausdorff and Box dimensions}. Preprint, arXiv:2608.22000v2.
+\end{thebibliography}
+\end{document}

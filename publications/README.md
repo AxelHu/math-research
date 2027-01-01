@@ -8,6 +8,7 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2701.00825v1](https://hexagonmath.org/2701.00825v1) | [Prefix tensors and dimensions of sub-self-similar sets](2701.00825/) | [PDF](2701.00825/v1/paper.pdf) · [TeX](2701.00825/v1/paper.tex) | [Lean](2701.00825/#lean-proofs) |
 | [2612.13343v1](https://hexagonmath.org/2612.13343v1) | [Entropy on curves and Mahler measure](2612.13343/) | [PDF](2612.13343/v1/paper.pdf) · [TeX](2612.13343/v1/paper.tex) | [Lean](2612.13343/#lean-proofs) |
 | [2612.12817v1](https://hexagonmath.org/2612.12817v1) | [Critical densities and the information in a self-affine point](2612.12817/) | [PDF](2612.12817/v1/paper.pdf) · [TeX](2612.12817/v1/paper.tex) | [Lean](2612.12817/#lean-proofs) |
 | [2612.12809v1](https://hexagonmath.org/2612.12809v1) | [Points, flags and analytic observations](2612.12809/) | [PDF](2612.12809/v1/paper.pdf) · [TeX](2612.12809/v1/paper.tex) | [Lean](2612.12809/#lean-proofs) |
