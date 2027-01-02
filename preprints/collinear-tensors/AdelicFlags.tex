@@ -1,0 +1,1181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174C66}
+\usepackage[colorlinks,allcolors=link]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\GG}{\Gamma}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dv}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vdet}{\operatorname{deg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pref}}
+\newcommand{\trop}{\operatorname{Trop}}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sources}{\mathcal S}
+\newcommand{\Targets}{\mathcal T}
+\newcommand{\out}[1]{\operatorname{out}(#1)}
+\newcommand{\inn}[1]{\operatorname{in}(#1)}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\HHN}{\operatorname{HN}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\adeg}{\widehat{\deg}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\sing}{\operatorname{sv}}
+\hypersetup{pdftitle={Adelic comparison of simultaneous Smith profiles}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-8mm}Adelic comparison of simultaneous Smith profiles\\[4pt]\large A sharp height correction for tensors on a line}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Adelic comparison of simultaneous Smith profiles}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose norms locally on a finite diagram of vector spaces over a number field. For every arrow take the increasing list of negative logarithms of singular values, using Smith valuations at finite places. We prove that the weighted sums over the places of all prefixes are simultaneously bounded above by the prefixes on the Harder--Narasimhan filtrations over the trivially valued field. The proof selects a corner in the relative position of two flags. A single intermediate set survives in the Cauchy--Binet expansion. Applied to a tensor on a line this gives an adelic inequality at every tuple of admissible bond distributions. At each archimedean place we may charge the best of all physical cuts, including its relative entropy term. In particular the sum of the normalized finite-place losses, with a separate supremum over the scale at each place, is at most the height minus half the geometric price per unit diameter. We classify equality, also for graded tensors at every prescribed mean. Here the necessity of coordinate blocks at the endpoints follows by testing exterior minors on a torus of independent letter phases. A single polytope controls the mean and the bond distributions, including root-of-unity interchanges. When an interior record indexes two families of endpoint vectors we give an explicit formula in terms of their minors. No tensor product theorem for semistable bundles is required.
+\end{abstract}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+
+\section{The tensor inequality}\label{sec:intro}
+Let $F$ be a number field. Use the ordinary absolute values extending the ones on $\mathbb Q$, including $|p|_w=p^{-1}$ for $w\mid p$, and weights
+$n_w=[F_w:\mathbb Q_v]/[F:\mathbb Q]$ for $w\mid v$. Thus complex places are counted with their usual factor two. We write $\sigma$ for an infinite place. Logarithms are natural.
+
+Place a nonzero tensor $T$ over $F$ at $d+1$ ordered sites on a line, $d\ge1$. Group any coincident legs. Let $a_i>0$ be the gaps and $D=\sum_i a_i$. Use the geometric price $H$ and the finite-place prices $P_{w,\lambda}$ of \cite{Path}, with the valuation $-\log|\cdot|_w$ and scale $\lambda>0$. Thus the value of a scalar at $w$ is $\lambda\log|c|_w$. We require the pair normalizations on this line. We recall the variational definitions in Section~\ref{sec:path}. In particular one can use any prices satisfying the three rules there. In the setting of \cite[Section 3]{Curve}, this comparison is for a line in a single apartment. A sample whose place restricts to $w$ gives this same price on every such tensor over $F$, extending the matrix example of that section. The width of this placement is its diameter $D$. Fixing only the rational prime does not in general suffice.
+
+Put
+\[
+ \ell_w=\log\max_x|T_x|_w,\qquad
+ h_\infty=\sum_{\sigma\mid\infty}n_\sigma\log\|T_\sigma\|_2,\qquad
+ h=h_\infty+\sum_{w\nmid\infty}n_w\ell_w,
+\]
+where $\|\cdot\|_2$ is the Frobenius norm. Write $p_i$ for the decreasing geometric probability vector on gap $i$, of length $r_i$ equal to the flattening rank there. Then $H=\sum_i a_i S(p_i)$, with $S$ the Shannon entropy. At $\sigma$ let $\rho_{\sigma i}$ be the decreasing list of nonzero squared singular values of the actual flattening at $i$, divided by $\|T_\sigma\|_2^2$. Write $\KL(u\Vert v)=\sum_{u_j>0}u_j\log(u_j/v_j)$.
+
+\begin{theorem}[Half correction on a line]\label{thm:height}
+Let $g_w(\lambda)=H+\lambda\ell_w-P_{w,\lambda}$.
+The functions $g_w$ are nonnegative. Outside a finite set depending only on $T$ and $F$ they vanish identically, simultaneously for all scales and all spacings, orderings and groupings of the registers. Each normalized loss $g_w(\lambda)/\lambda$ takes its supremum in the limit $\lambda\downarrow0$. One has
+\begin{equation}\label{eq:main}
+\begin{aligned}
+ \sum_{w\nmid\infty} n_w\sup_{\lambda>0}\frac{g_w(\lambda)}{\lambda}
+ &\le h-\frac12\sum_{\sigma\mid\infty} n_\sigma
+                \max_i\{S(p_i)+\KL(p_i\Vert\rho_{\sigma i})\}\\
+ &\le h-\frac12\max_i S(p_i)
+ \ \le\ h-\frac{H}{2D}.
+\end{aligned}
+\end{equation}
+The factor $1/2$ is sharp. In the first line a different cut may be used at every infinite place.
+\end{theorem}
+
+Even an individual finite scale allows an additional relative entropy term on the left, as in Corollary~\ref{cor:finite}. Inequality~\eqref{eq:main} is a consequence of a comparison for every admissible tuple of probability vectors, without requiring that it maximize an entropy for some choice of spacings. The latter comparison will use no tensor powers.
+
+\subsection{Scope and antecedents}
+The local price laws of \cite{ATG,SAC,Curve} concern much larger classes of placements. On the line the laws reduce to deterministic values conditional on the place of the coefficient field by \cite{Path}. Thus the left side of the height inequality in \cite[Section 3]{Curve}, at fixed scale and divided by that scale, specializes to a finite sum over places here. For these laws the bound $D\log N$ for sums follows by taking a full direct sum and folding its registers. Our argument proves the comparison on the line directly. It does not construct a law away from the line.
+
+Pineda Montoya \cite[Sections 16, 18, 24 and 25]{PM} studies entropy corrections and the distinction between prescribing and selecting prices. In particular his Theorem 25.2 computes the geometric price for a three-site pencil over a number field by successive expansion factors. Theorem 25.4 gives a correction involving the \emph{smaller} endpoint entropy and an additional divergence on the expansion blocks. That comparison already allows separate scales at different finite places. Our estimate uses the \emph{larger} endpoint entropy even without balance, and allows any number of ordered sites. The divergences in the two statements use different data. Sections~\ref{sec:graded}--\ref{sec:geq} give the prescribed-mean result on a line, with the local prices already fixed. Together with the specified pair normalizations and conditioning on $w$ this addresses the collinear case (at least two distinct sites after grouping) of \cite[Section 26.1]{PM}. General planar placements, including noncollinear triangles, are outside our conclusion.
+
+For the adelic argument we recall the few slope facts that we need. In particular it is important that we use direct sums of normed spaces and linear maps. Tensor products of two unknown adelic metrics do not occur.
+
+\section{Adelic filtrations and local lists}\label{sec:slope}
+We work over $F$ throughout. An adelic space $V$ has Hilbert norms at infinite places (Euclidean or Hermitian as appropriate) and split ultrametric norms at finite places. These are the standard norms in a fixed rational basis outside a finite set of places. Here and below rational means over $F$. We allow arbitrary real weights in a splitting basis. The local height of a vector is $-\log$ of its norm, with value $+\infty$ at zero. The degree of $V$ is
+\[
+                   \adeg V=-\sum_w n_w\log\|\omega\|_w,
+       \qquad 0\ne\omega\in\det_F V .
+\]
+Use the induced determinant norms, taking the product of lengths in an orthogonal basis or a split basis. The degree is independent of the chosen rational vector by the product formula. Degree is additive for a subspace with induced norms and the corresponding quotient with quotient norms. Indeed one may split the subspace locally by orthogonal complements or by adapting a splitting basis. A linear isomorphism contractive at all places gives a weak increase in degree. In particular the degree of the image of a contractive linear map is at least the degree of its coimage.
+
+\subsection{The slope flags}
+We recall the elementary argument for Harder--Narasimhan flags in this setting, cf.\ \cite[Section 5]{Gaudron}. The slope of a nonzero space is $\adeg V/\dim V$. Semistability means that subspaces have slope at most this number, or equivalently that nonzero quotients have slope at least this number.
+
+For fixed dimension the degrees of rational subspaces are bounded above, and only finitely many subspaces have degree above a fixed lower bound. Indeed, up to bounded error the negative degree is the usual projective height of the Pl\"ucker point, by comparison with standard norms. Finiteness is Northcott's theorem over the fixed number field. One can also see this directly by dividing through by one nonzero coordinate. The denominator ideal of each resulting ratio has bounded norm and there are only finitely many such ideals. Each ratio then belongs to one of finitely many fractional ideal lattices with all archimedean coordinates bounded.
+
+The degree function on subspaces is supermodular. The map
+$U/(U\cap W)\to(U+W)/W$ is contractive at every place. Additivity gives
+\[
+       \adeg U+\adeg W\le\adeg(U\cap W)+\adeg(U+W).
+\]
+Consequently there is a largest subspace of maximal slope. Take it and iterate on the quotient. The successive slopes are strictly decreasing by maximality and the grades are semistable. This gives the descending real flag $\HHN(V)^{\ge c}$, formed of the steps of slope at least $c$.
+
+Conversely any flag with semistable grades and strictly decreasing slopes is this flag. Intersect a subspace with the flag. Each resulting grade injects contractively into the corresponding ambient grade, so its degree is no greater than its dimension times the ambient slope. This identifies the largest maximal-slope subspace and then applies in the quotient. In particular the flag of a direct sum with the orthogonal or maximum norms is the sum of the flags. For equal slopes semistability follows by intersecting with the first summand and projecting to the second. With different slopes, group equal grades together. The standard space has all slopes zero. Shifting local heights by $-c_w$ adds $-\sum_w n_wc_w$ to the flag weights.
+
+\paragraph{A variational description.}
+For each real $t$ set $d_t(L)=\adeg L-t\dim L$. The largest and smallest maximizers on subspaces of $V$ are respectively $\HHN(V)^{\ge t}$ and $\HHN(V)^{>t}$. Indeed the grade estimate used above bounds $d_t(L)$ by the sum of $(s-t)$ times the dimensions of the induced grades of slope label $s$. To attain the maximum one must fill all grades above $t$ and use none below $t$. Both indicated spaces attain it.
+
+One can also start with these maximizers. Only the best degree of each rank enters the upper envelope of finitely many lines. Supermodularity closes the winners under sum and intersection. If $P$ wins at $t$ and $Q$ at $u>t$, then
+\[
+ 0\le d_u(Q)-d_u(P\cap Q)
+ \le d_t(P+Q)-d_t(P)-(u-t)\bigl(\dim Q-\dim(P\cap Q)\bigr).
+\]
+Thus $Q\subseteq P$. Immediately to the left of a breakpoint the winning rank is the largest one at the breakpoint, and to the right the smallest. At the extremes the winners are $V$ and zero. This constructs the same two versions of the flag directly from degree. The upper bound by intersection with the first summand and projection to the second, with equality on split sums, gives the direct sum rule by maximizing $d_t$.
+
+\subsection{A linear map}
+For a rational linear map $A:X\to Y$ of rank $r$, write $s_{w,1}\le\cdots\le s_{w,r}$ for the negative logarithms of its nonzero singular values at infinite places. At finite places take its increasing relative Smith valuations in the local heights, as in \cite[Section 1]{Profiles}. In either case
+\[
+             \pr_j(s_w):=\sum_{i=1}^j s_{w,i}
+                   =-\log\|\textstyle\bigwedge^j A\|_w,
+                    \qquad 0\le j\le r .
+\]
+At an infinite place use Hilbert exterior powers. At a finite place use the split exterior norm. In both cases one may replace the source by the coimage with quotient norms and the target by the image with subspace norms. All lists vanish almost everywhere.
+
+Regard a descending flag as a split height over $F$ with trivial valuation, assigning a vector the largest index at which it belongs. Use the two flags $\HHN(X),\HHN(Y)$ in this way and let $s_*$ be the corresponding relative list for $A$. To describe it explicitly, set $W=A(X)$. Put two flags on $W$,
+\[
+          U^{\ge a}=A(\HHN(X)^{\ge a}),\qquad
+          V^{\ge b}=W\cap\HHN(Y)^{\ge b}.
+\]
+Choose a common rational basis $e_1,\dots,e_r$ splitting $U,V$, and denote its pairs of weights by $(\alpha_i,\beta_i)$. Such a basis is obtained by lifting bases of the successive double quotients of $U^{\ge a}\cap V^{\ge b}$. Alternatively take a nonzero vector in the smallest nonzero step of the first flag, and a linear functional equal to one there on this vector and vanishing on the largest step of the second flag missing the vector. Projection onto its line along the kernel preserves both flags. Repeat on the kernel with the induced flags. The entries of $s_*$ are then the differences $\beta_i-\alpha_i$, sorted in increasing order. The flags $U,V$ need not be the slope flags of the two local norm systems on $W$.
+
+\begin{theorem}[Adelic comparison for a map]\label{thm:map}
+For every $j=0,\ldots,r$,
+\begin{equation}\label{eq:map}
+                    \sum_w n_w\pr_j(s_w)\ \le\ \pr_j(s_*).
+\end{equation}
+No compatibility of the two flags is required beyond their being the image and intersection flags just defined.
+\end{theorem}
+
+\section{A corner of two flags}\label{sec:corner}
+\begin{lemma}[Corner determinant]\label{lem:corner}
+Take two real labels $\alpha_i,\beta_i$ at each index of a finite set. Fix $c\in\R$ and put $S=\{i:\beta_i-\alpha_i\le c\}$. Suppose over a field that
+\[
+         C_{ij}\ne0\ \Longrightarrow\ \alpha_i\ge\alpha_j,
+ \qquad B_{ij}\ne0\ \Longrightarrow\ \beta_i\ge\beta_j .
+\]
+Then
+\[
+                \det (BC)_{S,S}=\det B_{S,S}\det C_{S,S}.
+\]
+\end{lemma}
+\begin{proof}
+In Cauchy--Binet a contributing intermediate set $J$ has cardinality $|S|$ and satisfies
+\[
+      \sum_{j\in J}\alpha_j\ge\sum_{i\in S}\alpha_i,\qquad
+      \sum_{j\in J}\beta_j\le\sum_{i\in S}\beta_i
+\]
+by the permutation expansions. Hence its sum of differences is at most the one on $S$. The latter is uniquely minimal, including when the threshold is a repeated value, since the whole tie is selected. Thus $J=S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:map}]
+Fix $S$ as in Lemma~\ref{lem:corner}, using the pairs at the end of Section~\ref{sec:slope}. Write $j=|S|$. At each place give $W$ the two actual norms $u_w$ from the quotient of $X$ and $v_w$ from the subspace of $Y$. We use lower-case $u_w,v_w$ for norms, not heights.
+
+First order the $e_i$ by decreasing $\alpha_i$, breaking ties by decreasing $\beta_i$ and then arbitrarily. In this order orthogonalize for $u_w$ without rescaling the images on the successive one-dimensional quotients. This gives a basis $f_i$ indexed by the original labels, with change of basis unitriangular in the specified order. For a split nonarchimedean norm, successively take a lift of least norm in each coset modulo earlier vectors. It exists by split elimination and gives an orthogonal extension for the maximum norm. Similarly construct $g_i$ for $v_w$ in order of decreasing $\beta_i$, then decreasing $\alpha_i$. Both procedures work locally, and one can keep the original basis almost everywhere. In a finite sum of local records one may have to include extra places after choosing the rational basis. Even where the relative list vanishes, the two determinant contributions of a rational initial segment can be nonzero. There are only finitely many extra places, since each fixed rational basis and its inverse are integral almost everywhere.
+
+The matrix of the local identity from the $f$ basis to the $g$ basis is $BC$, where $C$ changes $f$ coordinates to $e$ coordinates and $B$ changes $e$ coordinates to $g$ coordinates. Its $S,S$ minor has determinant one by Lemma~\ref{lem:corner}, since each of the two restricted unitriangular factors has determinant one in its own order. Taking this coordinate of the exterior power gives
+\begin{equation}\label{eq:wedge}
+              \pr_j(s_w)\le
+              \sum_{i\in S}\big(\log u_w(f_i)-\log v_w(g_i)\big).
+\end{equation}
+This uses the norm of a single orthogonal component even at infinity.
+
+We identify the two sums as determinant heights on rational subquotients. Fix a source weight $a$. Within the grade $U^{\ge a}/U^{>a}$, the selected indices have $\beta_i\le a+c$. They are a final segment of the order used for $f$, hence give a \emph{quotient} by the earlier part in that grade. The images of the selected rational $e_i$ have determinant norm the product of the $u_w(f_i)$ on those indices. The selected quotient receives a contractive surjection from the slope-$a$ grade of $X$. Indeed the map to $W$ with norm $u_w$ is a quotient, and passage to these steps and quotients preserves contractivity. Thus the degree of the selected quotient is at least $a$ times its dimension by semistability of the source grade.
+
+Fix a target weight $b$. Within $V^{\ge b}/V^{>b}$, the selected indices satisfy $\alpha_i\ge b-c$. They are an initial segment in the order used for $g$, hence give a \emph{subspace} in that grade. The determinant norm of the corresponding rational basis is the product of the $v_w(g_i)$ on those indices. This subspace injects contractively into the slope-$b$ grade of $Y$, since the original map from $(W,v_w)$ is the subspace inclusion. Its degree is therefore at most $b$ times its dimension.
+
+Summing \eqref{eq:wedge} over the places proves the bound by $\sum_{i\in S}(\beta_i-\alpha_i)$, the target degrees minus the source degrees bounded in exactly this order. This proves \eqref{eq:map} at the ends of all tie blocks and at zero. Between those ends the right hand side is affine in $j$. The left hand side is convex as a sum of prefixes of increasing lists. This proves the other inequalities as well.
+\end{proof}
+
+\paragraph{An alternative degree calculation.}
+The argument also works without testing individual semistable grades. Write $p:X\twoheadrightarrow W$ and $i:W\hookrightarrow Y$. The quotient degree of $L\subseteq W$ is $\adeg_X p^{-1}L-\adeg_X\ker p$ and its induced degree is $\adeg_Y iL$. Use $d_t$ with the relevant ambient degree.
+\begin{itemize}
+\item For $P=\HHN(X)^{\ge t}$ and \emph{any} $L\subseteq pP$ set $Q=p^{-1}L$. Then
+\[
+ d_t(Q)\le d_t(P+Q)=d_t(p^{-1}(pP))
+\]
+by supermodularity and $d_t(P\cap Q)\le d_t(P)$. Thus $(pP)/L$ has degree at least $t$ times its dimension in the quotient metric.
+\item For $P=\HHN(Y)^{>t}$ and \emph{any} $L\supseteq i^{-1}P$ in $W$ set $Q=iL$. Now
+\[
+ d_t(Q)\le d_t(P\cap Q)=d_t(i(i^{-1}P))
+\]
+since $d_t(P+Q)\le d_t(P)$. Hence $L/(i^{-1}P)$ has degree at most $t$ times its dimension in the induced metric.
+\end{itemize}
+Use for $L$ the rational initial segment immediately before the selected tail in the first computation, and the one through the selected head in the second. These two one-sided tests yield the same estimate for \eqref{eq:wedge}.
+
+\begin{corollary}[Simultaneous profiles]\label{cor:joint}
+Take any finite diagram of matrices between direct sums as in \cite[Theorem 1.1]{Profiles}, over a number field. Use the same norm on a given space at every occurrence at one place, allowing separate shifts of occurrences, zero almost everywhere. At infinity take Hilbert sums. Then the place-weighted sum of the prefix vectors for all the matrices is dominated, coordinate by coordinate, by a single trial over the trivially valued field with the weighted sums of the shifts.
+\end{corollary}
+\begin{proof}
+Use the slope flag on each space once. The direct sum and shift rules for these flags make Theorem~\ref{thm:map} applicable to all the arrows at the same time. A fixed standard line has slope zero.
+\end{proof}
+
+\section{From simultaneous comparison to paths}\label{sec:path}
+We give the construction also for nonconcise endpoints. This matters since integral compression bases can depend on the place. Use a minimal matrix product representation over $F$
+\[
+     T_{x,y_1,\ldots,y_{d-1},z}
+       =(B A_{d-1,y_{d-1}}\cdots A_{1,y_1}J)_{zx}.
+\]
+Here $J:F^X\to V_1$ is onto, $B:V_d\to F^Z$ is injective, $\dim V_i=r_i$, and $A_{i,y}:V_i\to V_{i+1}$. Denote by $J_i$ the map from words of prefix letters through the left side of gap $i$ onto $V_i$ and by $B_i$ the map from $V_i$ into the suffix array. They are onto and injective, respectively. In particular $J_1=J$, $B_d=B$ and the physical flattening across gap $i$ is $B_iJ_i$. Such spaces can be constructed as spans of suffix arrays for fixed prefixes.
+
+\subsection{Local trials}
+Choose two norms on each $V_i$, denoted $R_i,L_i$. Require the following individual maps to be contractive:
+\begin{equation}\label{eq:arrows}
+  J:\mathrm{std}\to R_1,\qquad
+  A_{i,y}:L_i\to R_{i+1},\qquad
+  B:L_d\to\mathrm{std}.
+\end{equation}
+Standard here means maximum at a finite or trivial valuation and Hilbert at infinity. Record the relative lists $s_i$ of the identities $R_i\to L_i$, without imposing contractivity on these identities. All weights may be real. The trivial valuation uses the same split conventions as a finite place, with $F$ as ground field.
+
+For a decreasing probability vector $q_i$ on each gap let
+\[
+    \EE_w(q)=\sup\sum_i\langle q_i,s_i\rangle
+\]
+over these trials at $w$. Write $\EE_0$ at the trivial valuation. At finite places one can take the ground field $F$ with the given valuation, or its completion. At infinity the lists in this definition are negative logarithms of singular values.
+
+At finite or trivial valuation these are precisely the energies of \cite[Section 8]{Path}. Indeed the quotient norm of $J$ on $R_1$ and the subspace norm from $B$ on $L_d$ can only increase the recorded prefixes relative to any choices in \eqref{eq:arrows}. They give exactly the standard endpoints after integral compression. In detail, choose a standard splitting basis adapted to $\ker J$ and another adapted to $\im B$. Project along the kernel and identify the image with its standard coordinates. These changes and their inverses are integral. Any minimal representation after this compression differs by internal identifications, as seen using the prefix and suffix maps. For $d=1$ this just computes the Smith list. The extension statement follows from \cite{Profiles} applied to the identities and \eqref{eq:arrows}, imposing nonnegative first prefixes on the nonzero arrows.
+
+At the trivial valuation the trials are homogeneous in the heights and include the zero trial. Thus $\EE_0(q)$ is zero or $+\infty$. Write $\mathcal D$ for the set where it is zero, and put $S_a(q)=\sum_i a_i S(q_i)$. The price formulas of \cite[Theorems 1.1 and 8.2]{Path} say
+\begin{equation}\label{eq:dual}
+             H=\max_{q\in\mathcal D} S_a(q),\qquad
+             P_{w,\lambda}=\max_q\big(S_a(q)-\lambda\EE_w(q)\big)
+                  \quad(w\nmid\infty).
+\end{equation}
+They have unique maximizers $p$ and $p^w(\lambda)$, positive in every true coordinate. We include one gap by the ordinary Gibbs formula. Below we use the formulas rather than any probability law on the space of prices.
+
+\begin{theorem}[An inequality for all admissible distributions]\label{thm:all}
+For $q\in\mathcal D$, all local energies are finite, almost all are zero and
+\begin{equation}\label{eq:all}
+        \sum_{w\nmid\infty} n_w\EE_w(q)
+                +\sum_{\sigma\mid\infty} n_\sigma\EE_\sigma(q)\le 0 .
+\end{equation}
+At finite places the finite domain is exactly $\mathcal D$. In particular, with $s_{\sigma i,k}^{\rm phys}$ now denoting the \emph{positive singular values} of the physical flattening in decreasing order,
+\begin{equation}\label{eq:allphys}
+         \sum_{w\nmid\infty} n_w\EE_w(q)
+              \le \sum_{\sigma\mid\infty} n_\sigma
+                  \min_i \sum_k q_{ik}\log s_{\sigma i,k}^{\rm phys}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At all but finitely many places the displayed rational representation has integral matrices and we may take all the standard norms, giving lists zero. Choose any local trials elsewhere and apply Corollary~\ref{cor:joint} simultaneously to \eqref{eq:arrows} and the $d$ identities. The slope flags give a trivial-valuation trial, since the first prefixes on the nonzero arrows are nonnegative. Every prefix on the identities dominates the corresponding place-weighted sum. Pairing by summation by parts with the decreasing $q_i$ proves the bound zero for the sum of the local trial values. Thus each of their suprema is finite. The same fixed finite set suffices for the passage to \eqref{eq:all}, by good reduction for all profiles in \cite{Profiles}. No interchange of an infinite sum with an optimization is needed.
+
+Here is a direct check that an everywhere contractive arrow $A:X\to Y$ respects the slope flags. Take $P=\HHN(X)^{\ge t}$ and $L=\HHN(Y)^{\ge t}$. The contractive isomorphism $P/(P\cap A^{-1}L)\to(AP+L)/L$ shows that
+\[
+ d_t(AP+L)-d_t(L)\ge d_t(P)-d_t(P\cap A^{-1}L)\ge0 .
+\]
+As $L$ is the largest maximizer, $AP\subseteq L$. This proof requires the local exterior-coordinate estimate only for the recorded identities.
+
+For clarity, at a finite place no $q$ outside $\mathcal D$ can have finite energy. Fix a trivial trial giving a strictly positive pairing and split its two heights on each bond in common bases. Use large multiples of the corresponding weights at the finite place in these same rational bases. Every nonzero arrow entry had nonnegative adjusted valuation before inserting the finite-place coefficients, so a bounded correction suffices. Namely raise the heights on all $R_i$ and lower them on all $L_i$ by a sufficiently large constant independent of the multiplier. The relative lists change from the scaled trial lists by bounded amounts. The pairing tends to infinity.
+
+Fix an infinite place. On $V_i$ let $P_i$ be the Hilbert quotient norm from $J_i$, and let $Q_i$ be the Hilbert norm induced by $B_i$. Use different notation for these norms and the prices $P_{w,\lambda}$. For a chosen gap $c$ take
+\[
+\begin{array}{c|ccc}
+       &i<c & i=c & i>c\\ \hline
+       R_i & P_i &P_i &Q_i\\
+       L_i & P_i &Q_i &Q_i .
+\end{array}
+\]
+To the left of $c$ the combined row of the $A_{i,y}$ is a coisometry for the prefix norms, by the composition rule for Hilbert quotients. To its right the stacked column is an isometry for the suffix norms. In particular each individual map is contractive, the precise condition used in \eqref{eq:arrows}. All lists vanish except at $c$, where they are $-\log s_{\sigma c,k}^{\rm phys}$, since $J_c$ is a coisometry and $B_c$ an isometry in the respective norms. Optimize over $c$ independently at each infinite place. This proves \eqref{eq:allphys}.
+\end{proof}
+
+\begin{remark}
+At infinity a contractive stacked column need not have a contractive horizontal concatenation with the same entries. Replacing the individual conditions in \eqref{eq:arrows} by that stronger requirement would invalidate the cut argument. Over an ultrametric field either formulation gives the same condition with maximum direct sums.
+\end{remark}
+
+\subsection{First-order and finite-scale losses}
+At a finite place $\EE_w(q)\ge-\ell_w$. For example take the physical Smith list at one cut and zeros on the other cuts, using the preceding construction with split quotients and induced norms. Its first entry is $-\ell_w$. This also gives $P_{w,\lambda}\le H+\lambda\ell_w$ by \eqref{eq:dual} and Theorem~\ref{thm:all}.
+
+\begin{proposition}\label{prop:deriv}
+For every finite place,
+\[
+    \sup_{\lambda>0}\frac{g_w(\lambda)}{\lambda}
+       =\lim_{\lambda\downarrow0}\frac{g_w(\lambda)}{\lambda}
+       =\ell_w+\EE_w(p).
+\]
+For every positive scale the following stronger estimate holds:
+\begin{equation}\label{eq:deriv}
+     \frac{g_w(\lambda)}{\lambda}
+        +\frac1\lambda\sum_i a_i\KL(p_i\Vert p_i^w(\lambda))
+                    \le\ell_w+\EE_w(p).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The function $P_{w,\lambda}$ is convex and takes value $H$ at zero by continuity in \eqref{eq:dual}, since $\EE_w(p)$ is finite and $\EE_w$ is bounded below. Thus the normalized loss is nonincreasing. Comparing $p^w(\lambda)$ with $p$ shows that $S_a(p^w(\lambda))\to H$ as $\lambda\downarrow0$. The domain $\mathcal D$ is closed, by its definition as the locus of nonpositive pairings against all trivial trials. Hence $p^w(\lambda)\to p$. Now
+\[
+   \EE_w(p^w(\lambda))\le (H-P_{w,\lambda})/\lambda\le \EE_w(p)
+\]
+and $\EE_w$ is lower semicontinuous as a supremum of linear functions. This gives the limit. The dual gap bound of \cite[Theorem 8.2]{Path} gives \eqref{eq:deriv}. Alternatively, compare the objective at $p^w(\lambda)$ with that on the segment toward $p$, using convexity of the energy and differentiating only the entropy at the positive maximizer. The tangent remainder for entropy is the indicated relative entropy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+Good reduction in \cite{Profiles} makes $\ell_w=0$ and the finite and trivial profiles identical outside the indicated finite set. For the remaining places sum Proposition~\ref{prop:deriv} and use Theorem~\ref{thm:all} at $q=p$. The identity
+\[
+   \sum_k q_{ik}\log s_{\sigma i,k}^{\rm phys}
+       =\log\|T_\sigma\|_2
+            -\frac12\big(S(q_i)+\KL(q_i\Vert\rho_{\sigma i})\big)
+\]
+gives the first bound in \eqref{eq:main}. Nonnegativity of relative entropy and the weighted average of the entropies give the others. The diagonal tensor with $r\ge2$ unit coefficients has $H=D\log r$, $h=\tfrac12\log r$ and no local losses. This proves sharpness.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Choose a scale $\lambda_w>0$ independently at each finite place. The bounds on the right in \eqref{eq:main} hold also with left side
+\[
+    \sum_{w\nmid\infty}\frac{n_w}{\lambda_w}
+       \left(g_w(\lambda_w)+\sum_i a_i\KL(p_i\Vert p_i^w(\lambda_w))\right).
+\]
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:deriv} at the chosen scales. Outside the same exceptional set the maximizing tuples agree by equality of the profiles.
+\end{proof}
+
+\section{A strict improvement from interior letters}\label{sec:mix}
+The cut estimate does not exhaust the information in \eqref{eq:all}. Fix $\sigma$, suppress it from the notation and use the Hilbert norms $P_i,Q_i$ in the proof of Theorem~\ref{thm:all}. For each interior site $i$ form two families of positive operators:
+\[
+  M^{\rm pre}_{i,y}=A_{i,y}A_{i,y}^* \quad\text{on }(V_{i+1},P_{i+1}),
+ \qquad
+  M^{\rm suf}_{i,y}=A_{i,y}^*A_{i,y}\quad\text{on }(V_i,Q_i).
+\]
+The first adjoint uses prefix norms at both ends and the second uses suffix norms at both ends. Each family sums to the identity on its own space.
+
+For a family $M=(M_y)$ of this kind put
+\[
+    G(M)=\tfrac12\Big(I+\sum_y M_y^2\Big),\qquad
+    b(M)=-\tfrac12\log\det G(M).
+\]
+These quantities satisfy
+\begin{equation}\label{eq:G}
+ \tfrac12 I\le G(M)\le I,\qquad
+ G(M)-M_y=\tfrac12\Big((I-M_y)^2+\sum_{z\ne y}M_z^2\Big)\ge0,
+\end{equation}
+and
+\[
+ b(M)\ge\tfrac14\sum_y\operatorname{tr}\big(M_y(I-M_y)\big)
+     =\tfrac14\sum_{y\ne z}\operatorname{tr}(M_yM_z)\ge0.
+\]
+Indeed $0\le M_y\le I$ and $-\log t\ge 1-t$. Thus $b(M)=0$ exactly when the family consists of orthogonal projections onto mutually orthogonal subspaces. Zero projections are allowed. For the orthogonality use $\sum M_y=I$ on the image of each projection.
+
+For $q\in\mathcal D$ let $\underline q_i=q_{i,r_i}$ and define, for a chosen cut $c$,
+\begin{equation}\label{eq:mix}
+   R_{\sigma c}(q)=
+     \sum_{i<c}\underline q_{i+1}\, b(M^{\rm pre}_i)
+       +\sum_{c\le i<d}\underline q_i\, b(M^{\rm suf}_i).
+\end{equation}
+
+\begin{theorem}[Interior improvement]\label{thm:mix}
+Inside the minimum in \eqref{eq:allphys} one may replace the cut-$c$ expression by
+\[
+          \sum_k q_{ck}\log s_{\sigma c,k}^{\rm phys}-R_{\sigma c}(q).
+\]
+Consequently in the first line of \eqref{eq:main} one may add $2R_{\sigma i}(p)$ inside the maximum, with the same improvement in Corollary~\ref{cor:finite}.
+\end{theorem}
+\begin{proof}
+Modify the infinite-place trial for the chosen cut $c$. At every $i<c$ enlarge the \emph{input norm of the next relative identity} $R_{i+1}$ by using $G(M^{\rm pre}_i)^{-1}$ as its new Gram operator in the old metric. Contractivity of $A_{i,y}$ is preserved since $A_{i,y}A_{i,y}^*\le G(M^{\rm pre}_i)$. At every $i\ge c$ with $i<d$ shrink $L_i$ by using $G(M^{\rm suf}_i)$ as its new Gram operator. Again $A_{i,y}$ stays contractive since $A_{i,y}^*A_{i,y}\le G(M^{\rm suf}_i)$. These changes are independent, even when two of them affect the same relative identity. Neither endpoint condition is changed.
+
+Every negative log singular value increases weakly. Indeed the new identity factors through the old one with contractions on both sides. The increase in the sum of each full list is the sum of the $b$ terms acting on that bond by determinant norms. Thus its pairing with $q_i$ increases by at least $\underline q_i$ times that sum. Use the new trial in \eqref{eq:all}.
+\end{proof}
+
+\section{Equality in the half correction}\label{sec:equal}
+We give a criterion involving only the physical supports, ranks and archimedean data. The two types of orthogonality in it will be automatic from other equalities.
+
+\begin{theorem}\label{thm:eq}
+Equality
+\begin{equation}\label{eq:eq}
+       \sum_{w\nmid\infty} n_w\sup_{\lambda>0}\frac{g_w(\lambda)}{\lambda}
+                       = h-H/(2D)
+\end{equation}
+holds precisely under the following conditions in the minimal representation.
+\begin{enumerate}
+\item All cut ranks equal $r$ and for every interior site $i$,
+\[
+                       \sum_y\rank A_{i,y}=r.
+\]
+\item Exactly $r$ coordinate letters at each endpoint occur in the support of $T$.
+\item At each infinite place every cut has all its nonzero singular values equal.
+\end{enumerate}
+In particular if \eqref{eq:eq} holds for one positive spacing vector, it holds for every such vector in that order. No integral simultaneous splitting at different sites is required.
+\end{theorem}
+
+\subsection{Consequences of the rank condition}
+Under condition 1 the maps $C_i=\sum_y A_{i,y}$ are invertible. Indeed the images of the $A_{i,y}$ span $V_{i+1}$ and have total dimension $r$, so their sum is direct. The common kernel in $V_i$ is zero. Thus the sum map has zero kernel. In the identification by $C_i$, the $A_{i,y}C_i^{-1}$ are the projections onto these image summands. Their analogues $C_i^{-1}A_{i,y}$ on the other side are projections as well.
+
+Set
+\[
+             N=B C_{d-1}\cdots C_1 J,
+\]
+the physical endpoint matrix obtained by summing over all interior symbols. Its rank is $r$. The geometric price of $T$ is $D\log r$. Indeed contraction to $N$ gives the lower bound and each gap has rank $r$, giving the upper bound in \eqref{eq:dual}. Every $p_i$ is consequently uniform.
+
+\begin{lemma}\label{lem:localdet}
+Under condition 1, at every finite place,
+\[
+                 \EE_w(p)=-\frac1r\log\|\textstyle\bigwedge^r N\|_w.
+\]
+\end{lemma}
+\begin{proof}
+Every feasible trial makes each $C_i$ contractive by the ultrametric inequality. Factor $N$ along the path through the relative identities. On the $r$th exterior powers this bounds the sum of the full relative lists by $-\log\|\bigwedge^r N\|_w$.
+
+For equality, use the quotient of $J$ and the induced norm from $B$ at the ends. For each $i$ independently choose a split norm on $R_{i+1}$ making the image summands of the $A_{i,y}$ a maximum sum. Use its pullback by $C_i$ on $L_i$. Each $C_i$ is now an isometry and each $A_{i,y}$ a contraction. The full determinant calculation is an equality, since the two outer maps are a quotient and an inclusion with their specified norms and all intervening exterior spaces are lines. This constructs an attaining trial. The two norms on one bond can be different.
+\end{proof}
+
+\subsection{The archimedean calculation}
+Under condition 1 every family $M^{\rm pre}_i$ and $M^{\rm suf}_i$ consists of orthogonal projections. Indeed their ranks sum to the ambient dimension, their traces sum to the same number and their eigenvalues lie in $[0,1]$. Under condition 3 we additionally have, at each infinite place,
+\[
+              Q_i=\theta P_i\quad\hbox{as norms},\qquad
+              \theta=\|T_\sigma\|_2/\sqrt r
+\]
+for every $i$. This follows by taking the singular values of $B_iJ_i$. The $A_{i,y}$ are therefore partial isometries in prefix norms with orthogonal initial spaces partitioning $V_i$ and orthogonal final spaces partitioning $V_{i+1}$. In fact the assertion about initial spaces follows from the suffix family since the same factor $\theta$ occurs at both ends. Hence $C_i$ is unitary in prefix norms. It follows that $N$ also has $r$ equal singular values $\theta$ at this place.
+
+\begin{proof}[Proof of Theorem~\ref{thm:eq}]
+Suppose \eqref{eq:eq} holds. All the $S(p_i)$ equal $H/D$ by positivity of the spacings and the last inequalities in \eqref{eq:main}. By Theorem~\ref{thm:mix}, for every $\sigma$ and $c$ we have
+\[
+                 p_c=\rho_{\sigma c},\qquad R_{\sigma c}(p)=0 .
+\]
+Taking $c=1$ and $c=d$, positivity of every last probability shows that all the suffix and prefix families consist of projections. Thus $\sum_y\rank A_{i,y}$ equals both $r_i$ and $r_{i+1}$ at every interior site. This proves condition 1, including the vacuous assertion for $d=1$. The resulting uniformity of $p_i$ proves condition 3.
+
+In fact under conditions 1 and 3 alone there is an exact identity
+\begin{equation}\label{eq:plucker}
+ h-\frac{H}{2D}-
+       \sum_{w\nmid\infty} n_w\sup_{\lambda>0}\frac{g_w(\lambda)}{\lambda}
+        =\frac1r h\big(\textstyle\bigwedge^r N\big).
+\end{equation}
+On the right use the height of the array of all $r$-minors with its usual coordinates. Its Frobenius norm at infinity is the operator norm on the exterior power, since that map has rank one. It equals $\theta^r$. The maximum norm at a finite place is the exterior operator norm as well. Thus \eqref{eq:plucker} follows by Lemma~\ref{lem:localdet} and Proposition~\ref{prop:deriv}.
+
+A nonzero array has height zero with these norms precisely when it has one nonzero coordinate. Divide by one such coordinate and use the strict archimedean inequality if there is another. For a rank-$r$ matrix, exactly one nonzero maximal minor is equivalent to having only $r$ nonzero rows and $r$ nonzero columns. Indeed any extra nonzero row can replace one basis row, and likewise for columns. The active columns and rows of $N$ are exactly the active letters of the two endpoints of $T$, since $C_i$ are invertible, $J$ onto and $B$ injective, and the representation is minimal. This proves necessity of condition 2 and also the converse.
+\end{proof}
+
+\subsection{Examples and checks}
+\begin{enumerate}
+\item Take four sites and
+\[
+       T=\sum_{x,z=1}^2 U_{zx}\,e_x\otimes e_x\otimes e_z\otimes e_z,
+            \qquad
+       U=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+The two interior sites have two rank-one slices each. The cut ranks are two and each physical flattening has two equal singular values $\sqrt2$ over the reals. The contracted matrix $N$ is $U$. Thus $h=\log 2$, $H=D\log 2$ and the normalized first-order loss is $\tfrac12\log 2$ at $2$ and zero elsewhere. This sharp example has a positive loss. In a common two-dimensional Hilbert space the two measurements are in the coordinate basis and the basis of the columns of $U/\sqrt2$. Their rank-one projections do not commute.
+\item Take a rank-one tensor with standard basis vectors at the endpoints and $(1,1)$ at a middle site. The two scalar slices have total rank two, violating condition 1. There is no loss and the height is positive. At an infinite place the two scalar $M_y$ are $1/2,1/2$, and the improvement from \eqref{eq:G} is strictly positive.
+\item For one gap the full determinant gives the equality defect \eqref{eq:plucker} under condition 3. In general the preceding entropy bound at one gap with its divergence term is just the singular-value estimate keeping the product of all nonzero singular values instead of applying the arithmetic--geometric mean inequality.
+\end{enumerate}
+
+\section{Prescribed means on a line}\label{sec:graded}
+We now apply the comparison with variable shifts. This gives the line case of the question in \cite[Section 26.1]{PM} for the same prescribed law with the stated pair normalizations at all means, including independent choices of scales at different finite places. We first state this consequence and a short transfer proof. We then give a single-copy formula with a larger joint polytope, which also identifies the distributions at a prescribed mean.
+
+\subsection{Graded blocks and the bound}
+In homogeneous coordinate bases give the letters at each site degrees in an abelian group $\Gamma$. Every supported tuple has total degree zero. Use a symmetric graded interchange with factor $\chi(g,h)$ on moving degree $g$ past degree $h$, where $\chi$ is a bicharacter with $\chi(g,h)\chi(h,g)=1$ and values roots of unity in $F$. Work in site order. If the original graded slots are in another order, permute them \emph{using this interchange} before forgetting the grading. In a power this amounts on each fixed total-degree block to a common unit for the permutation of the grouped slots. Indeed interleaving the copies and then permuting the grouped slots gives the same graded permutation as first permuting in each copy and then interleaving. The multiplier on the grouped permutation depends only on the degrees of its slots. Multiple slots at one site may be kept as a single letter carrying the tuple of their degrees for the projection and the sum for interchanges between sites. Interleaving inside that site only adds a local unit diagonal.
+
+For a supported degree tuple $a$ let $T_a$ be the ordinary coordinate block. Denote by $\mathcal A$ the finite set of these tuples. Pass to real coordinates by killing torsion in the finitely generated group of degrees under consideration. Write $\bar a$ for the resulting vector of slot degrees, using lattice coordinates. Equivalently, use the real span of the support in this coordinate space. Put
+\[
+                    Q=\operatorname{conv}\{\bar a:a\in\mathcal A\}.
+\]
+With $n$ copies, $B_{n,c}$ is the ordinary tensor of the homogeneous block of the graded power of total tuple $c$. To take that power group copies site by site using the stated interchange. The projection retains word letters with their specified total degrees at each slot, including torsion. For a logarithmic price $\Pi$ write, as in \cite[(1.1)]{PM},
+\[
+       h_\Pi(\mu)=\lim_{\epsilon\downarrow0}
+          \sup_{\substack{n\ge1,\ B_{n,c}\ne0\\
+                     \|\bar c/n-\mu\|<\epsilon}}
+                  \frac1n\Pi(B_{n,c}),\qquad \mu\in Q.
+\]
+We use $\mathcal H(\mu)=h_H(\mu)$ and $\mathcal P_{w,\lambda}(\mu)=h_{P_{w,\lambda}}(\mu)$, with the same sites as before. A letter may have multiplicity and a degree block may itself be an arbitrary tensor.
+
+Use the following quantities of \cite[(1.2)--(1.4)]{PM}. For an infinite place and a real linear functional $\theta$ set $(T_\sigma^\theta)_a=e^{\theta(\bar a)}(T_\sigma)_a$. Define
+\begin{align*}
+ B_\sigma(\mu)&=\inf_\theta
+       \{\log\|T_\sigma^\theta\|_2-\theta(\mu)\},\\
+ c_w(\mu)&=\max_{\substack{\xi\ \text{a law on }\mathcal A\\
+                            \sum_a\xi_a\bar a=\mu}}
+                   \sum_a\xi_a\log\max_x|(T_a)_x|_w,\\
+ \mathcal B(\mu)&=\sum_{\sigma\mid\infty}n_\sigma B_\sigma(\mu)
+                        +\sum_{w\nmid\infty}n_wc_w(\mu).
+\end{align*}
+In the notation there $B_\sigma(\mu)=\log\|T_\sigma\|_2-I_\sigma(\mu)/2$, by putting the factor two into the tilt of the squared norms. All formulas include boundary means. In particular an infimum in $\theta$ need not be attained.
+
+\begin{theorem}[Prescribed half correction]\label{thm:graded}
+Put $g_{w,\mu}(\lambda)=\mathcal H(\mu)+\lambda c_w(\mu)-\mathcal P_{w,\lambda}(\mu)$. For every $\mu\in Q$,
+\begin{equation}\label{eq:gheight}
+   0\le \sum_{w\nmid\infty}n_w
+          \sup_{\lambda>0}\frac{g_{w,\mu}(\lambda)}{\lambda}
+      \le \mathcal B(\mu)-\frac{\mathcal H(\mu)}{2D}.
+\end{equation}
+Each defect is nonnegative. This uses the given prices on the ordinary blocks. In particular no new choice of law depending on $\mu$ is made.
+\end{theorem}
+\begin{proof}
+We give a version of the transfer in \cite[Lemmas 5.2 and 5.3]{PM} using upper envelopes directly. For a nonzero $B_{n,c}$ and $\nu=\bar c/n$ one has
+\[
+       \ell_w(B_{n,c})/n\le c_w(\nu),\qquad
+       \log\|(B_{n,c})_\sigma\|_2/n\le B_\sigma(\nu).
+\]
+For the first, use the empirical degree law of each word. For the second, tilt the whole tensor at $\sigma$ and keep just the indicated block. The Frobenius norm of the tilted power is $\|T_\sigma^\theta\|_2^n$ since the interchange factors have modulus one. Both bounds are upper semicontinuous in $\nu$, by compactness of the law simplex and by the infimum formula. Nonnegativity follows by applying $P_{w,\lambda}\le H+\lambda\ell_w$ to blocks and passing to their profiles.
+
+In fact $h_{\ell_w}(\mu)=c_w(\mu)$. Take a maximizing law $\xi$ in the definition of $c_w$ and counts $m_a=\lfloor N\xi_a\rfloor+1$. With $n=\sum_a m_a\ge N$, the actual tuple $c=\sum_a m_a a$ specifies a nonzero block, including its torsion. For any real letter function $f$, putting $\bar f=\sum_a\xi_af(a)$ gives
+\[
+ \left|\sum_a m_af(a)-n\bar f\right|
+ \le \sum_a|f(a)-\bar f|.
+\]
+Apply this first to the coordinates of $\bar a$, then to the letter log maxima at $w$. One word with these counts attains their sum by choosing a maximal coordinate in each factor. This proves the reverse bound even on the boundary. The same construction shows that every neighborhood in the profile definition is nonempty.
+
+Fix a finite set $S$ of finite places containing all those where any nonzero coordinate of $T$ fails to be a unit. Choose $\lambda_w>0$ separately on $S$. Outside $S$ each nonempty block has maximum norm one. For $B=B_{n,c}$ apply Theorem~\ref{thm:height}, dropping the nonnegative losses outside $S$. In verifying that comparison one may enlarge $S$ for the representation of $B$ and again for the rational bases in Section~\ref{sec:corner}. Neither enlargement enters the final choice of $S$. Cancel the contents to get
+\[
+ \left(\frac1{2D}+\sum_{w\in S}\frac{n_w}{\lambda_w}\right)
+ \frac{H(B)}n
+ \le \frac{h_\infty(B)}n+
+     \sum_{w\in S}\frac{n_w}{\lambda_w}\frac{P_{w,\lambda_w}(B)}n.
+\]
+All coefficients are positive. Take upper envelopes at $\mu$, using subadditivity for a finite sum on the right. These envelopes are finite. Indeed $H(B)\ge0$ by the entropy formula and the ordinary half correction bounds it by $2D$ times the height, which is bounded above linearly in $n$ by the word estimates. The local prices lie between $\lambda_w\ell_w(B)$ and $H(B)+\lambda_w\ell_w(B)$ by coordinate restriction and the local upper bound. Bound the archimedean envelopes by the tilt formula and add back $\sum_{w\in S}n_wc_w(\mu)$. This gives \eqref{eq:gheight} on $S$ at the chosen scales. Taking each supremum in turn and then enlarging $S$ proves summability and the stated inequality.
+\end{proof}
+
+\subsection{Removing the interchange on individual blocks}
+The transfer alone does not compute either profile. For that purpose the order on a line gives a further simplification.
+
+\begin{lemma}\label{lem:untwist}
+At each finite or trivial valuation and every $n$, the ordinary path price of $B_{n,c}$ is the same if all interchanges between copies in the power are replaced by ordinary flips. The assertion also holds for the unprojected power, and for arbitrary coordinate restrictions to sets of allowed word letters at each site. It holds with any coefficients on the given homogeneous support and any unit-valued bicharacter with the stated symmetry.
+\end{lemma}
+\begin{proof}
+Index copies by $u=1,\ldots,n$ and sites by $i=0,\ldots,d$. For a supported word write $g_i^u$ for its degree at $i$ in copy $u$ and $b_i^u=\sum_{j\le i}g_j^u$. The multiplier for interleaving the copies is
+\begin{equation}\label{eq:crossing}
+    \prod_{u<v}\prod_{j<i}\chi(g_i^u,g_j^v)
+        =\prod_{j=0}^d\prod_{u<v}\chi(-b_j^u,g_j^v).
+\end{equation}
+Indeed the later sites in copy $u$ have degree $-b_j^u$.
+
+Use a path representation retaining prefixes before the last interior site. For a single copy take the full spaces of prefixes, with coordinate transitions appending the next letter, and send the final prefix and interior letter to the array of last letters with its actual coefficients. The first and last bond spaces are the physical endpoints. On the last bond label each last letter by minus its degree. Thus all bond spaces have blocks indexed by prefix degree and every nonzero transition with a fixed physical letter adds that letter's degree. For $d=1$ only the two endpoints occur and the factor in \eqref{eq:crossing} is local to the first endpoint.
+
+For several copies take the vector of all prefix degrees, one per copy, as the block label. The transition at a fixed word letter is supported on a partial matching of these blocks, since translation is bijective. Restricting physical word letters preserves this property. At an interior site the corresponding factors on the right of \eqref{eq:crossing} are constant on each such block. Attach these factors to the transitions. At the first site the factor is a local diagonal, and at the last it is one. This gives the twisted tensor because along each contributing path the labels are exactly the indicated prefix sums.
+
+Apply the matching separation theorem \cite[Theorem 9.1]{Path} to each of the twisted and untwisted systems. After separation a block has its own physical symbol and its factor can be removed by an invertible integral diagonal map. The two separated prices coincide, proving the claim. No division by the order of a torsion group has been used.
+\end{proof}
+
+\begin{remark}
+The identity for an individual projected block uses the \emph{vector} of copy degrees on the bond. Their sum alone would not determine the right side of \eqref{eq:crossing}. The result removes the interchanges in the power after choosing the graded order of the original tensor. It does not remove all graded permutations of the original slots for free.
+\end{remark}
+
+\section{One polytope for the mean and all bond distributions}\label{sec:meanpoly}
+Work with the fixed grading of Section~\ref{sec:graded}. Use a finite-dimensional coordinate space $E$ with a lattice containing all degrees modulo torsion. Each letter $x$ at site $i$ contributes its own integer vector $u_i(x)$ in the slots of that site, so a supported coordinate has
+$\bar a=\sum_i u_i(x_i)$. One may take the direct sum of the real spans of the individual slot degrees. A linear functional on the span of the support extends to $E$.
+
+\subsection{A single tilted copy}
+Let $\Pi$ be a finite-place price at positive scale $\lambda$ or the geometric price, in which case use the trivial valuation and $\lambda=1$. In lattice coordinates take independent Laurent variables $Y$. Replace every entry in $T_a$ by itself times the monomial $Y^{\bar a}$ and give the variables the Gauss valuation defined by
+\[
+                v(Y^b)=z(b),\qquad z\in E^*.
+\]
+Write $C_v(z,\lambda)$ for the price of this one tensor over the resulting valued field with scalar coefficient $\lambda$. Even in the geometric case this auxiliary valuation may be nontrivial on the variables.
+
+\begin{proposition}\label{prop:tilt}
+For all means, including those on proper faces,
+\begin{equation}\label{eq:tilted}
+ \begin{aligned}
+        C_v(z,\lambda)&=\max_{\mu\in Q}
+                          \{h_\Pi(\mu)-\lambda z(\mu)\},\\
+        h_\Pi(\mu)&=\inf_{z\in E^*}\{C_v(z,\lambda)+\lambda z(\mu)\}.
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The ordinary power of the tilted copy has price $n C_v(z,\lambda)$. Its projection to a block of total tuple $c$ has price $\Pi(B_{n,c})-\lambda z(\bar c)$ by the scalar rule, valued extension invariance and Lemma~\ref{lem:untwist}. There are at most $(n+1)^{|\mathcal A|}$ blocks. Each is an integral restriction, and their sum costs at most the largest price plus $D|\mathcal A|\log(n+1)$. It follows that
+\[
+       0\le n C_v(z,\lambda)-
+              \max_c\{\Pi(B_{n,c})-\lambda z(\bar c)\}
+                    \le D|\mathcal A|\log(n+1).
+\]
+The profile duality of \cite[Proposition 4.1]{PM} now gives \eqref{eq:tilted}. To recall the argument, concatenating blocks gives a superadditive lower bound on price, by projection to the prescribed degrees in the two groups of copies. The additional interchange contributes a unit on that projection. The closed downward hull of the normalized degree-price pairs is therefore convex by repetition and is the hypograph of $h_\Pi$. The displayed estimate computes all its supporting values with last coefficient one. Separating a point above a given mean requires strictly positive last coefficient, proving the infimum formula also at the boundary.
+\end{proof}
+
+\subsection{Simultaneous feasibility}
+At a finite place take the rational representation of Section~\ref{sec:path}. Use its same arrows over $F$, now with real shifts depending on $z$. The condition on an interior symbol becomes
+\[
+        H_{R_{i+1}}(A_{i,y}x)+z(u_i(y))\ \ge\ H_{L_i}(x),
+\]
+where $H_N(x)=-\log\|x\|_N$. On $J$ apply the corresponding valuation to each column and on $B$ to each row. More explicitly these are shifts $[z(u_0(x))]$ on the coordinate lines of the domain of $J$, and $[-z(u_d(x))]$ on the lines of the range of $B$, where $[c]$ subtracts $c$ from the height. Thus multiplying by a monomial of valuation $c$ is accounted for on the input by $[c]$ or on the output by $[-c]$. Call these shifted trials. At the trivial valuation use the identical rules. In both cases record $z$ and lower bounds $x_{ij}$ on the prefixes $\pr_j(s_i)$ of the relative identities. Call their joint region $\mathcal R_v$.
+
+This is a closed convex polyhedron by \cite[Theorem 1.1]{Profiles}. Indeed use a lower bound zero for the first prefix of each nonzero shifted arrow, then project away the remaining arrow bounds. The variables determining the shifts enter linearly. For fixed $z$ these are precisely the lower profiles of the tilted tensor: over the Gauss extension each actual arrow is multiplied by the indicated monomial, giving its valuation shift, and the shifted diagram descends. The representation of the tilted tensor is minimal because the monomials factor over sites into invertible diagonal scalings. Thus there are no new bond ranks. This applies also at the trivial base valuation.
+
+For decreasing probability vectors $q_i$, write $q_{i,r_i+1}=0$ and
+\[
+     L_q(x)=\sum_{i,j}(q_{ij}-q_{i,j+1})x_{ij},\qquad
+     \EE_v(q,\mu)=\sup_{(x,z)\in\mathcal R_v}
+                                     \big(L_q(x)-z(\mu)\big).
+\]
+Here and only here the second argument indicates that the degree is constrained. At $v=0$ the region is a cone containing zero. Let
+\[
+        \mathcal K=\{(q,\mu):q_i\text{ decreasing probability vectors},
+                     \ \mu\in Q,\ \EE_0(q,\mu)=0\}.
+\]
+
+\begin{theorem}[Joint formula]\label{thm:joint}
+The set $\mathcal K$ is a rational polytope projecting onto $Q$. On the indicated domain of probability lists and means it is exactly the finite domain of $\EE_w(q,\mu)$ at each finite place. These energies are convex piecewise affine there. For every $\mu\in Q$,
+\begin{equation}\label{eq:joint}
+\begin{aligned}
+       \mathcal H(\mu)&=\max_{(q,\mu)\in\mathcal K} S_a(q),\\
+       \mathcal P_{w,\lambda}(\mu)
+          &=\max_{(q,\mu)\in\mathcal K}
+               \{S_a(q)-\lambda\EE_w(q,\mu)\}.
+\end{aligned}
+\end{equation}
+Both maximizers are unique, denoted $p(\mu)$ and $p^w(\mu,\lambda)$. Their supports on each bond are the union of the corresponding supports in the fibre $\mathcal K_\mu$. One finite exceptional set of finite places works for every $\mu$, spacing vector and scale. Outside it $\mathcal P_{w,\lambda}(\mu)=\mathcal H(\mu)$, the maximizers coincide and $c_w(\mu)=0$.
+\end{theorem}
+\begin{proof}
+First, $\mathcal R_0$ is a rational polyhedral cone by the integer choice of the degree vectors. The same cone is the recession cone of every $\mathcal R_w$. Here is one verification. For any linear objective unbounded above on $\mathcal R_0$, take a positive direction in this cone and its realizing split bases. Scale its weights, lower bounds and degree potential by a parameter tending to infinity. Over the finite valuation a fixed correction to the heights on the $R_i,L_i$ restores filteredness as in Theorem~\ref{thm:all}. A fixed decrease of the prefix bounds absorbs the changes in the valuations of the finitely many nonzero minors, including the basis changes in \eqref{eq:arrows}. This proves unboundedness on $\mathcal R_w$. Conversely the finite basis assertion of \cite[Theorem 1.1]{Profiles} writes $\mathcal R_w$ as a finite union of projections of linear systems with fixed numerical matrices. Unboundedness occurs on one system, hence in a recession direction there. Its homogeneous comparisons are exactly the comparisons in the same bases with trivial valuation, since every nonzero minor now has valuation zero. This proves the converse. A closed polyhedral cone is determined by the linear objectives bounded above on it. Thus the finite domains agree. Polyhedrality also gives the claimed piecewise affine description by the decomposition into finitely many points, rays and a lineality space.
+
+For a fixed $z$, the price is the infimum over its slice of $\mathcal R_v$ of
+\[
+                      \max_q \{S_a(q)-\lambda L_q(x)\}.
+\]
+Indeed for actual lists this is the Gibbs variational formula with decreasing maximizing vectors. Decreasing the prefix bounds can only increase that maximum, so using lower profiles does not change the infimum. By Proposition~\ref{prop:tilt} the required profile is
+\begin{equation}\label{eq:minimax}
+       \inf_{(x,z)\in\mathcal R_v}\ \max_q
+           \big\{S_a(q)-\lambda L_q(x)+\lambda z(\mu)\big\}.
+\end{equation}
+One may interchange the two operations. For completeness let $b$ be strictly below this infimum. On the compact convex space of $q$ the inequalities that the braces be at least $b$, one per $(x,z)$, have the finite intersection property. Otherwise for a finite list the compact image of the vector of these functions, extended downwards in all coordinates, is a closed convex lower set missing $(b,\ldots,b)$. Convexity follows by concavity of entropy. Strict separation gives a probability mixture of the listed trials whose objective is uniformly less than $b$. Their barycentre belongs to $\mathcal R_v$ and has exactly this objective, a contradiction. Let $b$ increase to the infimum. This proves the interchange. The profile is finite by the power formula and occurrence of all supported means in the closed hull. Hence every fibre is nonempty, and \eqref{eq:joint} follows.
+
+Entropy gives strict concavity on each fibre. If a coordinate zero at the maximum is positive at another point, moving a small proportion $\epsilon$ toward it gains a positive multiple of $\epsilon\log(1/\epsilon)$ with all negative entropy changes $O(\epsilon)$. The convex energy costs at most $O(\epsilon)$ on this segment. This proves the support assertion.
+
+Finally only finitely many polynomial valuations on the rational representation are needed for the entire shifted diagram by \cite{Profiles}. Outside finitely many places these coincide with their trivial values. Exclude the exceptional places of the original nonzero entries also. Then $\mathcal R_w=\mathcal R_0$ and $c_w$ vanishes identically. There are only finitely many orders and groupings for fixed slots, so one can take the union of their exceptional sets if desired.
+\end{proof}
+
+\begin{remark}
+The proof does not require any uniform good-reduction assertion on the individual blocks $B_{n,c}$ as $n$ grows. The conditions are on a single representation. Killing torsion before the block projection would change the finite blocks. In \eqref{eq:tilted} torsion disappears only after the uniform estimate on their prices.
+\end{remark}
+
+\section{A prescribed-mean comparison with a choice of cut}\label{sec:gradedcuts}
+In this section each $T_\sigma^\theta$ is the real exponential tilt defined in Section~\ref{sec:graded}. Write $\rho_{\sigma i}^\theta$ and $R_{\sigma i}^\theta(q)$ for the physical singular probabilities and the improvement \eqref{eq:mix} computed on this tilted tensor. Its ranks equal the original ranks. Put
+\[
+ \begin{split}
+   b_\sigma(q,\mu)=\inf_\theta\Big\{&
+     \log\|T_\sigma^\theta\|_2-\theta(\mu)\\
+     &-\tfrac12\max_i\big(S(q_i)+\KL(q_i\Vert\rho_{\sigma i}^\theta)
+                                     +2R_{\sigma i}^\theta(q)\big)\Big\}.
+ \end{split}
+\]
+In particular $b_\sigma(q,\mu)\le B_\sigma(\mu)-\tfrac12\max_i S(q_i)$, simply by using a sequence of tilts for the latter infimum.
+
+\begin{theorem}\label{thm:gmixed}
+For every $(q,\mu)\in\mathcal K$,
+\begin{equation}\label{eq:gmixed}
+        \sum_{w\nmid\infty} n_w\EE_w(q,\mu)
+                   \le\sum_{\sigma\mid\infty} n_\sigma b_\sigma(q,\mu).
+\end{equation}
+At each finite place $\EE_w(q,\mu)\ge-c_w(\mu)$. In particular for $p=p(\mu)$ and all $\lambda>0$,
+\begin{equation}\label{eq:gexact}
+\begin{aligned}
+ \sup_{\lambda'>0}\frac{g_{w,\mu}(\lambda')}{\lambda'}
+    &=\lim_{\lambda'\downarrow0}\frac{g_{w,\mu}(\lambda')}{\lambda'}
+         =c_w(\mu)+\EE_w(p,\mu)\\
+    &\ge \frac1\lambda\left(g_{w,\mu}(\lambda)+
+          \sum_i a_i\KL(p_i\Vert p_i^w(\mu,\lambda))\right).
+\end{aligned}
+\end{equation}
+Consequently the upper bound in \eqref{eq:gheight} can be replaced by
+\[
+                  \sum_\sigma n_\sigma b_\sigma(p,\mu)
+                       +\sum_{w\nmid\infty}n_wc_w(\mu).
+\]
+\end{theorem}
+\begin{proof}
+Use Corollary~\ref{cor:joint} for the shifted arrows with independent $z_w$ at finitely many places, including all infinite ones. The summed shifts are exactly the shifts for $z_*=\sum_w n_w z_w$. The comparison therefore gives a point $(x_*,z_*)\in\mathcal R_0$ dominating the summed relative prefixes. In the pairing against $(q,\mu)$ the degree term $-z_*(\mu)$ is already the sum of the local degree terms. The defining bound for $\mathcal K$ gives the upper bound zero for the total. Choose trivial trials with zero potential elsewhere, as in Theorem~\ref{thm:all}. At infinity take $z_\sigma=-\theta$. A shifted input norm for $J$ is then the usual Hilbert norm after scaling its coordinates by $e^{-\theta(u_0(x))}$. Thus in standard coordinates the columns of $J$ are multiplied by $e^{\theta(u_0(x))}$. Likewise the rows of $B$ and the interior maps receive their positive exponential factors. Hence the corresponding cut trial of Theorem~\ref{thm:mix} is for $T_\sigma^\theta$. Its degree term is $+\theta(\mu)$. Optimizing independently gives \eqref{eq:gmixed}.
+
+At a finite place, a physical cut on the tilted copy gives
+\[
+     \EE_w(q,\mu)\ \ge\
+          \sup_z\left\{-\max_{a\in\mathcal A}
+            \big(\log\max_x|(T_a)_x|_w-z(\bar a)\big)-z(\mu)\right\}
+                =-c_w(\mu),
+\]
+the equality by finite linear programming duality for the definition of $c_w$. Finally use \eqref{eq:joint} in the proof of Proposition~\ref{prop:deriv}, discarding coordinates forced to vanish throughout a fibre. By Theorem~\ref{thm:joint} all the remaining maximizing coordinates are positive. This proves \eqref{eq:gexact} including boundary means.
+\end{proof}
+
+\subsection{Boundary faces and equality in the coarse comparison}
+For a face $D_0$ of $Q$ write $T[D_0]$ for the restriction to supported degree tuples in that face. If $\mu\in D_0$, all geometric and local profiles at $\mu$ are unchanged by replacing $T$ by $T[D_0]$. Here is a proof that also treats irrational means. For a rational point of the face use the exact-mean assertion of \cite[Proposition 4.1]{PM}. Every word of this exact mean uses only the face, by the supporting inequality, so the blocks coincide. For an arbitrary mean use its minimal face. Both profiles are finite concave functions, hence continuous on the relative interior of that face. Rational points are dense there. This proves the assertion in general. The quantities $B_\sigma(\mu)$ are unchanged too, by sending an exposing tilt to infinity in addition to a prescribed tilt, and $c_w(\mu)$ is unchanged by its definition.
+
+On this smaller tensor $\mu$ is an interior point relative to its degree hull. All the geometric maximizing probabilities are then strictly positive in the actual ranks of the smaller tensor. Indeed $\max_\mu\mathcal H(\mu)=H(T[D_0])$ by \eqref{eq:tilted} at zero. The projection of $\mathcal K$ to $q$ is contained in the ordinary admissible domain by testing $z=0$. Therefore the maximizing tuple in a fibre attaining this maximum is the ordinary positive optimizer. Write the desired interior mean as a mixture of that mean with another point of the hull, giving positive mass to the former. Convexity of $\mathcal K$ supplies a positive tuple in the desired fibre. Now apply the support assertion of Theorem~\ref{thm:joint}.
+
+At each embedding an optimal tilt for $B_\sigma(\mu)$ exists on the face tensor. Indeed modulo directions constant on its support, the log norm minus the linear term tends to infinity with the norm of the tilt: in each unit direction some supported degree has strictly positive pairing with the centred direction, uniformly by compactness and relative interior. The squared entry probabilities of the tilted tensor have mean $\mu$ by differentiation.
+
+If equality holds in the last inequality in \eqref{eq:gheight}, apply Theorem~\ref{thm:gmixed} to this face tensor using these optimal tilts. Every bond entropy equals $\mathcal H(\mu)/D$, the normalized squared singular lists of the tilted tensors are the maximizing $p_i(\mu)$ and both operator families of Section~\ref{sec:mix} consist of projections. In particular all cut ranks agree on the face and every interior family has sum of ranks equal to that common rank. Positivity on the face was needed here. The spectra need not be uniform at a prescribed mean. For example two homogeneous diagonal terms at distinct degrees with a fixed nonuniform interior frequency have the binary entropy at that frequency on each bond. For unit coefficients the exact blocks are diagonals of binomial sizes up to unit changes, $\mathcal B$ is half this entropy, and every local loss is zero.
+
+\section{Equality at a prescribed mean}\label{sec:geq}
+We finish the classification. The criterion below uses the trivial joint polytope, the ranks and the archimedean tensor. In particular it need not test any of the finite-place optimizations. Replace $T$ throughout this section by its restriction to the minimal face of $\mu$ as above, so that $\mu$ is relatively interior. All active letters and ranks refer to this restriction. At each infinite place use an optimal tilt $\theta_\sigma$ for $B_\sigma(\mu)$. We write
+\[
+                  X_\sigma=T_\sigma^{\theta_\sigma},\qquad
+                  F_\sigma=\|X_\sigma\|_2.
+\]
+All such optimal tilts differ by constants on the support, since log-sum-exp is strictly convex modulo constants there.
+
+A component decomposition means partitions of the active letters at the two ends into corresponding nonempty sets $I_b,J_b$, such that all supported coordinates have endpoints in $I_b,J_b$ for the same $b$. Write $T_b$ for that component. Symbols at all other sites can be shared. We call a component of size $r_b$ regular here if
+\begin{enumerate}
+\item $|I_b|=|J_b|=r_b$, all its cut ranks are $r_b$ and the ranks of its slices at each interior site in a minimal representation sum to $r_b$,
+\item at each infinite place the component of $X_\sigma$ has equal nonzero singular values on each cut.
+\end{enumerate}
+Such a component has an associated degree vector
+\begin{equation}\label{eq:mark}
+ m_b=\frac1{r_b}\left(
+      \sum_{x\in I_b}u_0(x)+\sum_{z\in J_b}u_d(z)
+      +\sum_{0<i<d}\sum_y(\rank A_{b,i,y})u_i(y)\right).
+\end{equation}
+The ranks here are those in the component representation.
+
+\begin{theorem}[A criterion with no finite-place inputs]\label{thm:eqmean}
+Equality in the upper bound of \eqref{eq:gheight} holds if and only if there is a component decomposition with all components regular and the following properties.
+\begin{enumerate}
+\item The masses $\alpha_b=\|(X_\sigma)_b\|_2^2/F_\sigma^2$ are independent of $\sigma$.
+\item The geometric price at the mean is
+\begin{equation}\label{eq:entropy-check}
+        \mathcal H(\mu)=D\Big(S(\alpha)+\sum_b\alpha_b\log r_b\Big).
+\end{equation}
+\end{enumerate}
+For the second test, put $q^\circ$ equal to the sorted list with $r_b$ entries $\alpha_b/r_b$ per component on every bond. It suffices to test the finite linear inequalities
+\begin{equation}\label{eq:linear-test}
+           \sum_{i,k} a_i(q'_{ik}-q^\circ_{ik})\log q^\circ_{ik}\ge0
+                \quad\text{at every vertex }q'\text{ of }\mathcal K_\mu.
+\end{equation}
+In the necessity direction one may take a component for each distinct positive probability in the common maximizing list.
+\end{theorem}
+
+\subsection{Regular components and the converse}
+For a regular component the distribution of a letter under the squared entries of its tilted tensor, normalized to mass one, is uniform at either endpoint and has masses $\rank A_{b,i,y}/r_b$ at an interior site. Indeed use the two Hilbert gauges of Section~\ref{sec:equal} for this component. At an interior letter the flattened slice is a coisometry followed by the letter's partial isometry and a scaled isometry. This gives its squared norm by its rank. Thus $\mu=\sum_b\alpha_b m_b$.
+
+Let $N_b$ be the endpoint matrix of the component with the interior letters summed, keeping just the $r_b$ active letters on each end. It is invertible. The determinant of the analogous matrix after marking entries by $Y^{\bar a}$ is
+\begin{equation}\label{eq:mono}
+                    Y^{r_b m_b}\det N_b .
+\end{equation}
+Indeed the endpoint matrices have their columns or rows scaled. At each interior site $C_i=\sum_y A_{b,i,y}$ is invertible and $A_{b,i,y}C_i^{-1}$ are projections onto a direct decomposition. Scaling the letters contributes their ranks as the exponents. This proves \eqref{eq:mono}.
+
+The ungraded formula of Lemma~\ref{lem:localdet}, now over the Gauss field of Section~\ref{sec:meanpoly}, gives for the uniform lists on this component the energy
+\[
+            \frac1{r_b}v(\det N_b)+z(m_b)
+\]
+at fixed $z$. The lemma is a determinant argument valid over any nonarchimedean field, since in the marked representation the ranks are unchanged. Thus in the joint optimization the uniform lists are feasible exactly at $m_b$ and have energy $v(\det N_b)/r_b$ there. In particular the component geometric profile has maximum $D\log r_b$ only at $m_b$. Here $m_b$ belongs to the component degree hull, as also seen from the squared entries.
+
+For any of the prices under consideration one has
+\begin{equation}\label{eq:components}
+ h_{\Pi,T}(\mu)
+     =\max_{\sum_b t_b\nu_b=\mu}
+              \left\{D S(t)+\sum_b t_b h_{\Pi,T_b}(\nu_b)\right\},
+\end{equation}
+where $t$ is a probability vector and $\nu_b$ belongs to the corresponding degree hull. To see this, at any tilt use the direct sum of the component representations. The interior matrices are block diagonal, and separating the blocks makes a full direct sum without changing the price by \cite[Theorem 9.1]{Path}. For one gap the blocks are already separated. Thus the tilted price is the log-sum-exp of the component tilted prices with width $D$. The right side of \eqref{eq:components} is concave and upper semicontinuous by mixing and compactness, using boundedness of the component profiles. Its tilted maximum is exactly that log-sum-exp by the variational formula for entropy and Proposition~\ref{prop:tilt}. This proves the identity by separation.
+
+For clarity the list $q^\circ$ in Theorem~\ref{thm:eqmean} is feasible at $\mu$. Work in the direct sum representation, which is minimal since the endpoint alphabets are disjoint. For a shifted trial its component subspaces need not be orthogonal. Order the components by decreasing $\alpha_b/r_b$ and filter by their partial sums. Use the induced \emph{subquotient} norms for successive components. For any initial group of components the determinant on its subspace bounds the corresponding smallest prefix of the original identity from above. By determinant additivity that determinant valuation is the sum of the relative determinant valuations on its successive subquotients. All arrows preserve these partial sums, and the physical ends split in their coordinate blocks. Hence summation by parts bounds the pairing for $q^\circ$ by the sum of the uniform component pairings with weights $\alpha_b$. At the trivial valuation this is at most $z(\mu)$ by \eqref{eq:mono}. This proves feasibility. The tangent inequality for entropy at this positive tuple is exactly \eqref{eq:linear-test}, which is therefore equivalent to \eqref{eq:entropy-check}.
+
+Assume the conditions of the theorem. In \eqref{eq:components} for $H$ the choice $t=\alpha$, $\nu_b=m_b$ attains the maximum. The masses are unique by strict concavity of $S(t)$ and the concavity of the component profiles under weighted mixing. Since every mass is positive the component means must also equal $m_b$, by their unique maximality. The optimizing component lists are uniform. By \eqref{eq:joint}, the finite-place problem in \eqref{eq:components} is a maximum on the same compact parameter set of an entropy objective minus $\lambda$ times the weighted sum of the component energies. Those energies are continuous on their polytopes. As $\lambda$ goes to zero the maximizing parameters therefore tend to the unique ones just found. Comparing at those parameters in both directions gives
+\[
+          \lim_{\lambda\downarrow0}
+            \frac{\mathcal H(\mu)-\mathcal P_{w,\lambda}(\mu)}{\lambda}
+                =\sum_b\frac{\alpha_b}{r_b}v_w(\det N_b),
+           \qquad v_w=-\log|\cdot|_w .
+\]
+The archimedean calculation of Section~\ref{sec:equal} and \eqref{eq:mono} give
+\[
+       \frac1{r_b}\log|\det N_b|_\sigma
+            =\log F_\sigma+\tfrac12\log(\alpha_b/r_b)-\theta_\sigma(m_b).
+\]
+Apply the product formula, sum with the weights $\alpha_b$ and use \eqref{eq:entropy-check}. Adding the content terms gives equality in \eqref{eq:gheight}.
+
+\subsection{Optimality forces compatible densities}\label{sec:density}
+Assume now equality in \eqref{eq:gheight}. By Section~\ref{sec:gradedcuts} all ranks equal $r$ and the rank sum at every interior site is $r$. Fix an infinite place, abbreviate $X=X_\sigma$ and $f=F_\sigma$. In the next argument all maps are those of this \emph{tilted} tensor, with the exponential factors placed at their respective sites. Use the prefix and suffix norms $P_i,Q_i$ as in Theorem~\ref{thm:all}. Define the positive definite operator $D_i$ by
+\[
+             Q_i(x)^2=\langle D_i x,x\rangle_{P_i}.
+\]
+It is self-adjoint in either metric. Its eigenvalues are $f^2 p_{ik}(\mu)$ since the two metrics compute the physical singular values. In particular its trace is $f^2$.
+
+At every physical cut the archimedean trial using these metrics is already optimal in the adelic comparison for the tuple $p(\mu)$. Indeed any strict improvement at even one infinite place, keeping the shifts fixed, would give a strict inequality in \eqref{eq:gheight} by the proof of Theorem~\ref{thm:gmixed}. This uses only the trial comparison there, not existence of an optimizer for the full archimedean problem.
+
+At site $i$ write $A_y$ for its letters. Their ranges in prefix metric are mutually orthogonal, with projections $A_yA_y^*$, and their initial spaces in suffix metric are mutually orthogonal, with projections $A_y^* A_y$ in that metric. This follows from the rank sum. We claim
+\begin{enumerate}
+\item $D_{i+1}$ commutes with every range projection in the prefix metric,
+\item $D_i$ commutes with every initial projection in the suffix metric.
+\end{enumerate}
+For the first claim choose the cut $i+1$. In the source norm $R_{i+1}=P_{i+1}$ of its relative identity use a Gram perturbation $I+tK$ with $K$ self-adjoint and with zero diagonal blocks in the range decomposition. It is positive definite for $|t|$ small. Every incoming arrow has unchanged output lengths, so either sign is allowed. The squared singular values of the relative identity are those of
+\[
+              (I+tK)^{-1/2}D_{i+1}(I+tK)^{-1/2}.
+\]
+For the second claim choose the cut $i$. In the output norm $L_i=Q_i$ use $(I+tK)^{-1}$ in suffix metric with diagonal blocks zero in the initial decomposition. Contractivity is preserved since $A_y(I+tK)A_y^*=A_y A_y^*$ in the suffix metrics. The trace of the squared singular values becomes $\operatorname{tr}((I+tK)^{-1}D_i)$, just as in the first case with $D_{i+1}$.
+
+For either change call the squared singular values $\lambda_k(t)$ in decreasing order and write $D_*$ for the operator at the chosen cut. They differ from $\lambda_k(0)$ by $O(|t|)$, by the singular-value minimum principle or by the two-sided comparison of the norms. The weights in the objective are $\lambda_k(0)/f^2$. Hence the change in the objective on that bond is
+\[
+  -\frac1{2f^2}\sum_k \lambda_k(0)
+                 \log\frac{\lambda_k(t)}{\lambda_k(0)}
+     =\frac{t}{2f^2}\operatorname{tr}(D_*K)+O(t^2).
+\]
+No derivative of a single ordered eigenvalue is needed. Optimality forces the trace to vanish for all such $K$. Taking the off-diagonal part of $D_*$ proves both commutation claims. At a real place all perturbations needed here are real symmetric.
+
+The initial spaces are now orthogonal for the prefix norm too, since $D_i$ preserves them. They are the same initial spaces in both metrics, as the kernel of each letter is the sum of the other initial spaces. Thus $C_i=\sum_y A_y$ is unitary in prefix metrics. The suffix recursion and the first commutation claim give, with adjoints in prefix metrics,
+\[
+            D_i=\sum_y A_y^*D_{i+1}A_y=C_i^*D_{i+1}C_i .
+\]
+Every letter intertwines the two densities. In particular the decreasing lists $p_i(\mu)$ coincide. Call the common list $p$, and set $p_{r+1}=0$, $h_j=p_j-p_{j+1}$.
+
+\subsection{A determinant test forcing coordinate endpoints}\label{sec:torus}
+The preceding conclusion is a Hilbert space statement. To obtain actual coordinate blocks at the ends, we use the product formula once more.
+
+Introduce independent variables $t_{i,y}$ for the individual letters at each site, including the endpoints. Define the matrix $N(t)$ over $F$ from the original, untilted tensor by
+\[
+      N(t)_{zx}=t_{0,x}t_{d,z}
+         \sum_{y_1,\ldots,y_{d-1}} T_{x,y_1,\ldots,y_{d-1},z}
+                                  \prod_{0<i<d}t_{i,y_i}.
+\]
+For the tilted version at $\sigma$ write $N_\sigma(t)$, using $X_\sigma$ in the same formula. A monomial $t^\gamma$ marks the degree vector
+$u(\gamma)=\sum_{i,y}\gamma_{i,y}u_i(y)$.
+Let $\mathcal M_j$ be the finite set of triples $\omega=(I,J,\gamma)$ for which the coefficient $c_\omega=[t^\gamma]\det N(t)_{I,J}$ of a $j$-minor is nonzero. Its value in the tilted matrix is $\sigma(c_\omega)\exp(\theta_\sigma(u(\gamma)))$.
+
+On the complex unit torus of the letter variables, including at a real embedding after complexification, the nonzero singular values of $N_\sigma(t)$ are the constants $f\sqrt{p_k}$. Indeed the interior sums with unit coefficients are unitary in prefix norms and still intertwine the densities, because the individual letters do. The endpoint phases are unitary diagonal changes. Put $L_{\sigma j}=\prod_{k\le j} f\sqrt{p_k}$. Fourier coefficient extraction from the exterior power gives, for every $\omega\in\mathcal M_j$,
+\begin{equation}\label{eq:fourier}
+            |\sigma(c_\omega)|\exp(\theta_\sigma(u(\gamma)))
+                                \le L_{\sigma j}.
+\end{equation}
+
+\begin{lemma}\label{lem:moment}
+There are probability distributions $\pi_j$ on $\mathcal M_j$ for the $j$ with $h_j>0$ such that
+\[
+                      \mu=\sum_{j:h_j>0} h_j
+                                  \sum_{\omega}\pi_j(\omega)u(\gamma).
+\]
+\end{lemma}
+\begin{proof}
+Fix just one embedding and its optimal tilt. Write $M=N_\sigma(\boldsymbol{1})$ and take left and right orthonormal singular vectors $v_k,w_k$ paired with its singular values $s_k=f\sqrt{p_k}$. The scalar polynomial
+\[
+    a_j(t)=\big\langle v_1\wedge\cdots\wedge v_j,\,
+          (\textstyle\bigwedge^j N_\sigma(t))(w_1\wedge\cdots\wedge w_j)
+                    \big\rangle
+\]
+uses the inner product linear in the second variable. Its absolute value is at most $L_{\sigma j}$ on the torus, with equality at $\boldsymbol 1$.
+
+The vector $b_j$ of derivatives of $\log|a_j|$ at $\boldsymbol 1$ in real log-radius coordinates belongs to the convex hull of the exponents of $a_j$. Indeed for any integer direction $d'$ use the Laurent polynomial $a_j((z^{d'_{i,y}})_{i,y})$. Its maximum on the unit circle occurs at one. Dividing it by $z^m$ for the largest projected exponent $m$ gives a bounded function on the exterior including infinity. By the maximum principle its modulus for real $z\ge1$ is at most the value at one. Taking the right derivative gives $\langle b_j,d'\rangle\le m$. Integer directions suffice by homogeneity and density. All the exponents used occur in $\mathcal M_j$.
+
+For a log-radius variation $\dot M$ of the matrix, differentiating the determinant at the diagonal singular matrix gives
+\[
+      b_j(\dot t)=\operatorname{Re}\sum_{k\le j}
+                            \langle v_k,\dot M w_k\rangle/s_k .
+\]
+Here $\dot t$ is the log-radius direction. Since $\sum_{j\ge k}h_j=p_k=s_k^2/f^2$, summing with those weights gives $\operatorname{Re}\operatorname{tr}(M^*\dot M)/f^2$. At an individual letter this is exactly its squared mass in $X_\sigma$ divided by $f^2$. For an endpoint this follows from the coisometry and isometry descriptions of the physical cut, with the intervening unitary sums intertwining its density. Explicitly, collapsing all later sites by the sums gives a suffix map of squared Gram $D_1$, and collapsing all earlier ones gives a prefix coisometry to $V_d$. At an interior site the collapsed maps before and after it likewise have prefix coisometry and suffix Gram $D_{i+1}$. In the inner product with $M$ all other letters at that site give zero by range orthogonality and commutation with $D_{i+1}$. The squared norm left over is the same as with all other physical legs uncontracted.
+
+Finally the weighted sum of these letter masses against $u_i(y)$ is $\mu$ by optimality of the archimedean tilt. Applying the linear map $\gamma\mapsto u(\gamma)$ to the convex combinations for $b_j$ proves the assertion.
+\end{proof}
+
+At a finite place any shifted trial has
+\begin{equation}\label{eq:mincoef}
+        \sum_i\pr_j(s_i)\le v_w(c_\omega)+z(u(\gamma))
+                      \quad(\omega\in\mathcal M_j).
+\end{equation}
+Indeed give the independent variables $t_{i,y}$ Gauss weights $z(u_i(y))$. The marked endpoint matrix factors through all the relative identities with contractions between them, by the ultrametric inequality. Apply exterior powers. The valuation of each minor is no greater than the valuation of any one of its monomials after collecting coefficients. This proves \eqref{eq:mincoef} also with rectangular endpoints.
+
+Weight \eqref{eq:mincoef} by $h_j\pi_j(\omega)$ and sum. Lemma~\ref{lem:moment} cancels $z(\mu)$ in the joint energy, giving
+\[
+       \EE_w((p,\ldots,p),\mu)
+           \le \sum_{j,\omega}h_j\pi_j(\omega)v_w(c_\omega).
+\]
+Sum over the finite places. The product formula and \eqref{eq:fourier} bound the right side by
+\[
+   \sum_\sigma n_\sigma
+       \left(\sum_j h_j\log L_{\sigma j}-\theta_\sigma(\mu)\right)
+          =\sum_\sigma n_\sigma B_\sigma(\mu)-\tfrac12 S(p).
+\]
+This is the equality value by \eqref{eq:gexact} and $\mathcal H(\mu)=D S(p)$. Consequently \eqref{eq:fourier} is an equality at every embedding for every chosen term of positive weight.
+
+For each $j$ with $h_j>0$ select one such triple. The corresponding coordinate of the exterior power then has absolute value $L_{\sigma j}$ everywhere on the torus by continuity and equality in the Fourier bound. At $\boldsymbol 1$ in particular this coordinate attains the operator norm. The leading singular lines of the $j$th exterior power are unique since $s_j>s_{j+1}$, using $s_{r+1}=0$. Hence those lines are the coordinate wedges indexed by the selected $I,J$. The leading $j$-dimensional left and right subspaces themselves are the corresponding coordinate subspaces. This holds for the same coordinate sets at every embedding.
+
+Taking $j=r$ shows that only $r$ letters are active at each end, since the column space and row support space at $\boldsymbol 1$ are the physical ones by invertibility of the interior sums. Taking differences of consecutive leading subspaces gives matching endpoint coordinate blocks, one for each distinct $p_k$. The individual letters intertwine the densities, so no supported word connects different blocks. This is true of the original tensor too since the tilts never turn a nonzero coordinate into zero. At any cut the prefix map restricted to such an input block is a coisometry onto the corresponding eigenspace and the suffix map from it a scaled isometry into the output block. This follows from intertwining and the orthogonal direct decompositions. The component therefore has that eigenspace dimension as its cut rank, its letter ranks add to the same dimension and its nonzero singular values on the cut are all equal. The mass of this component is that dimension times the common probability on the block, independently of $\sigma$. These are precisely the required regular components and \eqref{eq:entropy-check} follows from the common list. This proves Theorem~\ref{thm:eqmean}.
+
+
+\subsection{Two tests of the coordinate condition}
+First take the four-site example of Section~\ref{sec:equal} and append a disjoint scalar component of coefficient one using a new letter at each site. Give the original component degree $1$ at the first endpoint and $-1$ at the last, and use zero degrees otherwise. At prescribed original frequency $4/5$ the zero tilt is optimal for the Frobenius norm. The common probability list is $(2/5,2/5,1/5)$, by \eqref{eq:components} since the component masses are prescribed. Thus the geometric price per unit diameter is $\log5-\tfrac45\log2$ and the upper bound of \eqref{eq:gheight} is $\tfrac25\log2$. This is the actual normalized first-order loss at $2$ by \eqref{eq:mono}. Both jumps of the probability list matter.
+
+For the second test use the three-site tensor
+\[
+       (e_1+e_2)\otimes e_1\otimes e_1+
+       (e_1-e_2)\otimes e_2\otimes e_2 .
+\]
+The first letters have degree zero, the middle letters degrees $0,1$, and the last letters degrees $0,-1$. Prescribe frequency $u\in[0,1/2]$ of the second term. Over the trivially valued field a change on the first leg gives a diagonal tensor, so the geometric profile is $D S(1-u,u)$. The joint optimizer has $(1-u,u)$ on each bond. To check the latter assertion at interior frequencies, take the degree tilt at the trivial valuation making the two Gibbs probabilities $1-u,u$. The tilted tensor is integrally equivalent to the tilted diagonal. Its two maximizing lists are those probabilities by the direct sum rule in \cite[Corollary 8.6]{Path}. A maximizing tuple for the prescribed mean maximizes the tilted problem as well, by \eqref{eq:tilted} and the supporting equality at this frequency. Equivalently use \eqref{eq:minimax} at the minimizing tilt and uniqueness of the dual maximizer. At the boundary one may work on the minimal face.
+
+Away from $2$ the change of basis is integral in both directions. At $2$ a cut at the first gap at zero potential gives the lower bound $u\log 2$ on the joint energy of the two lists. For the reverse bound use \eqref{eq:mincoef} with weight $1-2u$ on a unit entry in the first column of the summed matrix and weight $u$ on the full determinant of magnitude two. This gives the required mean and exactly the same bound. At $u=0$ the result is immediate on the smaller tensor. All content terms vanish. On the other hand $\mathcal B=\tfrac12 S(1-u,u)+\tfrac12\log 2$. Thus the gap between the upper bound in \eqref{eq:gheight} and the actual left side is
+\[
+                              (1/2-u)\log 2 .
+\]
+For $0<u<1/2$ the tilted Hilbert spaces have an orthogonal decomposition, yet the first endpoint has no coordinate decomposition into those two lines. This explains the last step of the necessity proof.
+
+\section{Precision and the scope of good reduction}\label{sec:precision}
+There is a simple uniform error bound for evaluation, distinct from exact recovery of elementary divisors, cf.\ \cite[Section 26.2]{PM}. Here all coordinates are compared in a prescribed homogeneous basis at a fixed finite place. For an array $U$ put $m(U)=\min_x v_w(U_x)$, with $m(0)=+\infty$. Suppose the nonempty degree blocks of $T,T'$ agree in their labels and
+\begin{equation}\label{eq:prec}
+               m(T'_a-T_a)\ge m(T_a)+b\qquad (b>0)
+\end{equation}
+on every such block. Let $r'_i$ in the next display be the cut ranks of $T'-T$, and $R=\prod_i(r'_i)^{a_i/D}$. Use $R=0$ for the zero difference.
+
+\begin{proposition}\label{prop:prec}
+For every mean $\mu$ and positive scale,
+\[
+       |\mathcal P_{w,\lambda,T'}(\mu)-\mathcal P_{w,\lambda,T}(\mu)|
+                   \le D\log(1+R\,e^{-\lambda b/D}).
+\]
+The exponential rate in $b$ is sharp already on a single ungraded gap.
+\end{proposition}
+\begin{proof}
+For the same Gauss variables and potential $z$, let $U,U'$ be the two tilted copies of Section~\ref{sec:meanpoly}. The nonarchimedean inequality gives $m(U)=m(U')$ and $m(U'-U)\ge m(U)+b$. The function $\Phi=\exp(P_{w,\lambda}/D)$ extended by zero is subadditive by the full sum rule and folding. Each of $\Phi(U),\Phi(U')$ is at least $\exp(-\lambda m(U)/D)$ by extracting an entry. The separate cut bound of \cite[Section 11]{Path} gives
+\[
+             |\Phi(U)-\Phi(U')|\le\Phi(U'-U)
+                   \le R\exp\big(-\lambda(m(U)+b)/D\big)
+\]
+since each Smith valuation at every cut is at least the entry minimum and diagonal markings preserve ranks. Taking logarithms bounds the difference of the prices uniformly in $z$. Apply \eqref{eq:tilted} with the same linear term for the two tensors. For sharpness compare $\diag(1,0)$ and $\diag(1,c)$ with $v_w(c)=b$. The displayed bound is then exact, including the coefficient $R=1$.
+\end{proof}
+
+This estimate gives no uniform recovery as $\lambda\downarrow0$. It does not assume that an absent degree block can be recognized from a truncation. For a fixed ordered array with its numerical coefficients already specified, the polynomial tests giving the exceptional places in Theorem~\ref{thm:joint} can even be fixed before assigning degrees to the letters. Indeed take independent shifts for the individual letters, including the endpoint columns and rows. Each choice of degree potentials then restricts those shifts to a linear subspace. This observation concerns the same ordered array. Permuting graded slots before forgetting their degrees can change its numerical coefficients.
+
+\section{An explicit formula with a repeated record}\label{sec:record}
+Here is a case where the single-copy formula can be evaluated by just two lists of ordinary minors. Consider
+\begin{equation}\label{eq:read}
+            T=\sum_{y\in Y} A_y\otimes e_y^{\otimes(d-1)}\otimes B_y
+\end{equation}
+on a line with $d\ge2$ gaps. The columns $A_y,B_y$ are nonzero vectors, with arbitrary linear dependencies on either side. There is at least one interior copy of the record $y$. Coefficients can be absorbed into a column. Fix a nonarchimedean valuation $v$, possibly trivial, and a positive scale $\lambda$. We will also evaluate the rate at a fixed law $t$ of the record. This means that in powers we project the word of the record to its empirical counts, using the neighbourhood limit as in Section~\ref{sec:graded}. For a single record this is just a projection at that site, without imposing any conservation requirement on the endpoint letters. For two or more records one could also grade two of them oppositely.
+
+Compare the coordinate formulas and the arithmetic bounds with injective readings in \cite[Section 18]{PM}. The optimization below prices the actual columns over the valued field at every scale. As in determinant formulas for other observation problems, e.g.\ \cite[Section 11.5]{SAC}, the costs retain the valuations of minors after cancellation. We need subsets of every size here.
+
+For the matrix $A$ of columns define $\mathcal I_A$ to be its nonempty independent subsets of column labels. For $S\in\mathcal I_A$ put
+\[
+       c_A(S)=\min_{|I|=|S|} v(\det A_{I,S}).
+\]
+For nonnegative weights $\xi_S$ on $\mathcal I_A$ write
+\[
+          t_y(\xi)=\sum_{S\ni y}\xi_S,\qquad
+          p_k(\xi)=\sum_{|S|\ge k}\xi_S\quad(1\le k\le\rank A).
+\]
+Require $\sum_S |S|\xi_S=1$. Both displayed vectors are probability lists. For a given law $t$ let
+\[
+        U_A(a,t)=\max_{\xi:t(\xi)=t}
+            \left(a S(p(\xi))-\lambda\sum_S \xi_S c_A(S)\right),
+\]
+where $S(\cdot)$ still denotes entropy. Singletons ensure feasibility. Define $U_B$ in the same way.
+
+\begin{theorem}\label{thm:read}
+The price rate of \eqref{eq:read} at record law $t$ is exactly
+\begin{equation}\label{eq:readprice}
+               U_A(a_1,t)+(D-a_1-a_d)S(t)+U_B(a_d,t).
+\end{equation}
+The unrestricted price is the maximum of this expression over $t$. No common ordering of the good subsets for $A$ and $B$ is required.
+\end{theorem}
+\begin{proof}
+For shifts $c=(c_y)$ write $T(c)$ for the tensor with each summand multiplied by an independent Gauss variable of valuation $c_y$. Likewise $A(l)$ means column scalings of valuations $l_y$. Use
+$\Psi_a(M)=a\log\sum_k e^{-\lambda s_k(M)/a}$ for a matrix. First we prove the exact infimal convolution
+\begin{equation}\label{eq:infcon}
+ \begin{split}
+ P(T(c))=\inf_{l+r+\sum_{1<i<d}b_i=c}\Big\{
+       &\Psi_{a_1}(A(l))+\Psi_{a_d}(B(r))\\
+       &+\sum_{1<i<d}a_i\log\sum_y e^{-\lambda b_i(y)/a_i}
+                  \Big\}.
+ \end{split}
+\end{equation}
+
+Compress $A,B$ at their physical row spaces by integral operations. No nonzero Smith list or maximal-minor valuation of a column subset changes. The two outer ranks of $T$ are their ranks. At any interior bond between two copies of the record the rank is $|Y|$, because the two sets of prefix and suffix vectors have disjoint nonempty supports in their record letters. Use the representation carrying $y$ on each such bond. With one record the matrix of each symbol is simply the outer product of its two endpoint columns, times its coefficient.
+
+In the presence of internal record bonds we can evaluate the infimum over trials in their coordinate bases. To see this, for fixed $L_i$ the least allowed height $R_{i+1}$ is the quotient by the incoming family as in \cite[Section 8]{Path}. At an internal record bond this is diagonal in the record basis because each incoming letter lands on its own line. Then replace each internal $L_i$ by its largest allowed height, induced from all outgoing arrows into $R_{i+1}$. This too is diagonal since each arrow reads just one coordinate. The changes preserve feasibility and only improve relative prefixes. This argument works directly with trials.
+
+Use the charges $u,w$ of \cite[Section 1]{Path}. Put all the initial shifts $c_y$ at the first interior site. With at least two records the endpoint inequalities impose
+\[
+      u_{1,x}\le v((A_y)_x)+c_y-w_{2,y},\qquad
+      w_{d,z}\le v((B_y)_z)-u_{d-1,y}
+\]
+in the chosen endpoint bases, and between consecutive record bonds the constraint is $u_{i,y}+w_{i+1,y}\le0$. Thus one can take $l_y=c_y-w_{2,y}$, $r_y=-u_{d-1,y}$ and $b_i=u_i+w_i$. Their sum is at most $c$, with any slack assignable to $l$. Conversely for equality of their sum one solves the same equations successively from the left, with equality on every link between record bonds. For just one record, the constraints on each outer product separate by choosing $l_y+r_y=c_y$: take for $l_y$ the maximum of $u_{1,x}-v((A_y)_x)$ over nonzero entries, and assign the balance to $r_y$.
+
+For fixed $l$, optimizing the first endpoint is exactly $\Psi_{a_1}(A(l))$. Indeed the charges are bounded above by the corresponding row minima. Factoring out these row valuations gives an integral matrix so the increasing row minima have prefixes at most the Smith prefixes. Equality is attainable by the integral row operations of Smith reduction, since integral invertible column operations preserve the minimum in each row. For shifts not in the original value group one can do this calculation in a common extension, by invariance of the price. The other endpoint is identical. This proves \eqref{eq:infcon}.
+
+The prefix of size $j$ of $A(l)$ is $\min_{|S|=j}(c_A(S)+\sum_{y\in S} l_y)$ over independent sets. Use the Gibbs formula with decreasing probabilities $p_k$, and write $h_j=p_j-p_{j+1}$ with terminal zero. After multiplying the consecutive minima by $h_j$ one may distribute that mass at size $j$ arbitrarily among the sets of that size and take the minimum. Conversely any $\xi$ as above arises from these masses with $p=p(\xi)$. It follows that
+\[
+            \Psi_a(A(l))=\max_t\{U_A(a,t)-\lambda l\cdot t\}.
+\]
+Thus $\inf_l\{\Psi_a(A(l))+\lambda l\cdot t\}=U_A(a,t)$ by concavity and upper semicontinuity, which follow by mixing and compactness. For a record-only gap the analogous answer is $a_iS(t)$.
+
+Finally $P(T(c))$ is the tilted maximum for the profile of the record counts. Indeed there are polynomially many count lists and their projections are integral, with constant marking monomial on each. Concatenation gives superadditivity at summed counts. The same separation argument as in Proposition~\ref{prop:tilt} applies. Add $\lambda c\cdot t$ to \eqref{eq:infcon} and take the infimum in $c$. All the component shifts are now independent, giving \eqref{eq:readprice}. Taking zero tilt recovers the unrestricted price.
+\end{proof}
+
+For example the last three-site test of Section~\ref{sec:geq} has a two-column matrix of determinant $-2$ at the left and the identity at the right. At the dyadic place and $0\le u\le1/2$ the weight of the pair in the left program can be any $x\in[0,u]$. The remaining singleton weights are $1-u-x,u-x$. Thus the exact price for its prescribed frequency is
+\[
+        a_2 S(1-u,u)+
+         \max_{0\le x\le u}\big\{a_1 S(1-x,x)-\lambda x\log 2\big\}.
+\]
+The maximizing $x$ is $\min\{u,(1+2^{\lambda/a_1})^{-1}\}$. For $0<u<1/2$ the local loss is exactly linear up to the change of maximizer. At $u=1/2$ the change starts immediately. This also verifies the first-order calculation there independently.
+
+\subsection{An exact finite block and the balanced transition}
+The same example illustrates the difference between convergence of prices and convergence of their first variations. Let $B_{n,k}$ be its block with $k$ occurrences of the second term among $n$ copies. Write
+\[
+       l=\min(k,n-k),\qquad b_j=\binom nj,\qquad b_{-1}=0,\qquad
+       z=2^{-\lambda/a_1}.
+\]
+
+\begin{proposition}\label{prop:walsh}
+For the valuation $-\log|\cdot|_2$,
+\begin{equation}\label{eq:walsh}
+    P_{2,\lambda}(B_{n,k})=
+          a_2\log b_l+
+          a_1\log\left(\sum_{j=0}^l (b_j-b_{j-1})z^j\right).
+\end{equation}
+In particular the loss at zero scale has right derivative
+\[
+      \left.\frac{d}{d\lambda}\right|_{0+}
+           (H(B_{n,k})-P_{2,\lambda}(B_{n,k}))
+            =\log 2\left(l-\frac{\sum_{j<l}b_j}{b_l}\right).
+\]
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:untwist} use ordinary powers. The record is a $k$-subset $Y\subseteq[n]$. Its right column is $e_Y$ and its left column is the function $X\mapsto(-1)^{|X\cap Y|}$ of a subset $X$ of $[n]$. Permuting $[n]$ acts transitively on these columns by integral row operations. In the unrestricted maximum of Theorem~\ref{thm:read} the uniform law on the record maximizes each summand separately, by concavity and invariance. Thus the left contribution is the ordinary matrix price and the right is $a_2\log b_l$.
+
+Complementing the columns multiplies rows by signs. Assume $k=l$. Boolean inclusion-exclusion on the rows replaces the row at $X$ by $(-2)^{|X|} R_k(X)$, where $R_k(X)$ is the vector of indicators $1_{X\subseteq Y}$ on the $k$-sets. This is a unimodular change. Recall the integral Bier basis, cf.\ \cite[Theorem 8]{PX}. Call $S=\{i_1<\dots<i_s\}$ standard if $i_j\ge2j$. Then $R_k(S)$ for standard $S$ of size at most $\min(k,n-k)$ form an integral basis. Here is a quick verification. Start with $n=0$ and use induction. For $k\le n/2$ split rows and columns according to the presence of $n$. Standard rows lacking $n$ on columns lacking $n$ give the basis at $(n-1,k)$, including the boundary $n=2k$ where no standard $k$-set avoids $n$. Rows containing $n$ vanish on those columns and give the basis at $(n-1,k-1)$ on the remaining columns, omitting this part when $k=0$. For $k>n/2$ complement the columns. The transformed rows are $\sum_{J\subseteq S}(-1)^{|J|}R_{n-k}(J)$, a unitriangular change up to signs since every subset of a standard set is standard.
+
+The transformed Walsh row lattice has basis $2^{|S|}R_k(S)$ on these standard sets. Indeed if $|X|=j\le k$, expand the unit row at $X$ in the Bier basis of level $j$ and send each $j$-set to its inclusion row at level $k$. This sends a basis row indexed by $S$ to $\binom{k-|S|}{j-|S|} R_k(S)$. Multiplication by $2^j$ supplies at least the required factor $2^{|S|}$. The standard rows themselves occur up to signs. Subtracting the basis counts in adjacent levels gives $b_j-b_{j-1}$ standard sets of size $j$. This proves \eqref{eq:walsh}. Differentiate at zero and telescope for the derivative.
+\end{proof}
+
+The derivative of the limiting profile loss at mean $k/n$, multiplied by $n$, is $l\log2$. The difference from the finite derivative is governed by $\sum_{j<l}b_j/b_l$. For $l/n\to u<1/2$ this ratio tends to $u/(1-2u)$ by the successive binomial ratios and a geometric bound. At $l=n/2$ it equals
+$\tfrac12(2^n/b_l-1)\sim\sqrt{\pi n/8}$.
+
+More generally suppose $(n/2-l)/\sqrt n\to t\ge0$. Put probability $(b_j-b_{j-1})/b_l$ on $J=j$. Then
+\[
+       \Pr(l-J\ge s)=b_{l-s}/b_l\qquad(0\le s\le l).
+\]
+It follows that $(l-J)/\sqrt n$ tends in law, and in all exponential moments at fixed real arguments, to $W_t$ on $[0,\infty)$ with
+\[
+         \Pr(W_t\ge x)=\exp(-2x^2-4tx).
+\]
+Indeed take the product of $(l-h)/(n-l+h+1)$ for $0\le h<s$. For $s/\sqrt n\to x$ the logarithm is $-2s^2/n-4s(n/2-l)/n+o(1)$ by Taylor expansion. For every $s\le l$ it is at most $-s^2/n$ by $\log(1-u)\le-u$, giving uniform integrability. Thus with $\lambda=\tau/\sqrt n$, $\tau>0$ fixed, the actual price has the transition formula
+\[
+ P_{2,\lambda}(B_{n,k})-D\log b_l+\lambda l\log2
+      \ \longrightarrow\ a_1\log\mathbb E\exp((\tau\log 2/a_1) W_t).
+\]
+This describes the scale at which the balanced frequency changes the slope estimate.
+
+\subsection{Unequal weights on a slice}\label{sec:bier}
+There is a version of the calculation in Proposition~\ref{prop:walsh} for arbitrary factors. The order of the positions matters when only some rows are retained. Let $R$ be a commutative ring. Given $c_i\in R$ put $d_i=c_i-1$ and $d_X=\prod_{i\in X}d_i$. Assume
+\[
+                   d_n\mid d_{n-1}\mid\cdots\mid d_1.
+\]
+Allow zero terms. A family $\mathcal D$ of subsets of $[n]$ is closed to the right if one may replace any member of a set by a larger unoccupied position and stay in the family.
+
+\begin{theorem}\label{thm:weighted}
+Suppose $\mathcal D$ is closed to the right and under taking subsets. For $0\le k\le n$ consider the rectangular matrix
+\[
+           \left(\prod_{i\in X\cap Y}c_i\right)_
+                 {X\in\mathcal D,\ Y\subseteq[n],\ |Y|=k}.
+\]
+Invertible operations over $R$ reduce it to a rectangular diagonal with entries
+\[
+         d_S\qquad (S\in\mathcal D\text{ standard},\
+                        |S|\le\min(k,n-k))
+\]
+and zeros elsewhere. The column operation after the row reductions is independent of the factors.
+\end{theorem}
+\begin{proof}
+Subtracting the constant term in every coordinate, by triangular inclusion-exclusion, replaces the rows by $d_X R_k(X)$. We show that these are generated by the indicated weighted standard rows using identities with coefficients in $R$. Rows of size greater than $k$ vanish. For $|X|>n-k$ the identity
+$\sum_{J\subseteq X}(-1)^{|J|}R_k(J)=0$ reduces the row to smaller ones, as $d_J\mid d_X$.
+
+For a nonstandard $X$ of size at most $\min(k,n-k)$, take any prefix $[r]$ with $B=X\cap[r]$ of size $s>r/2$. Such a prefix exists by taking $r=i_j$ for a failed inequality. Put
+\[
+       C=X\setminus B,\qquad
+       W=B\cup\big(\{r+1,\ldots,n\}\setminus C\big).
+\]
+The following identity is integral:
+\begin{equation}\label{eq:bier}
+   \sum_{\substack{L\subseteq W\\|L|\le s}}
+    (-1)^{|L|}\binom{k-|C|-|L|}{s-|L|}R_k(C\cup L)=0.
+\end{equation}
+On a column $Y$ containing $C$, this counts by inclusion-exclusion the $s$-subsets of $Y\setminus C$ avoiding $W$. Only $r-s<s$ positions are available. All other columns vanish termwise.
+
+The term $L=B$ has coefficient $(-1)^s$. Every other $C\cup L$ is obtained from $X$ by deleting some positions of $B$ and moving some to the right. Indeed $|L\setminus B|\le |B\setminus L|$ and all new positions are larger than all removed ones. Thus $C\cup L\in\mathcal D$ and $d_{C\cup L}\mid d_X$. Multiplying \eqref{eq:bier} by $d_X$ gives the desired reduction. Each reduction strictly decreases $\sum_{i\in X}(n+1-i)$, so the procedure terminates. Each surplus row can now be cleared against the retained rows. Finally the unweighted standard rows belong to the integral basis proved above. The inverse of that basis matrix gives the asserted column operation over every $R$.
+\end{proof}
+
+For a valuation ring, order $\delta_i=v(c_i-1)$ decreasingly, with infinity allowed. The finite Smith valuations are precisely the finite sums $\sum_{i\in S}\delta_i$ in Theorem~\ref{thm:weighted}, counted with multiplicity. In particular a truncation to all rows of size at most $m$ simply omits the larger standard sets. The unequal weights break the transitivity used for \eqref{eq:walsh}. In general this diagonalization computes the endpoint matrix price, without asserting optimality of uniform record frequencies in the joint problem.
+
+\subsection{The sharp error for the one-variable approximation}
+
+The weighted list also gives a uniform estimate with the best constant, even when the factors vary with $n$. Take $n\ge1$, $0\le l\le n/2$ an integer, and
+$0\le z_1\le\cdots\le z_n\le1$. Define
+\[
+ Z_l=\sum_{\substack{S\ {\rm standard}\\ |S|\le l}}\prod_{i\in S}z_i,\qquad
+ U_l=\inf_{0<t\le1} t^{-l}\prod_{i=1}^n(1+t z_i),\qquad
+ b(n,l)=\binom nl(l/n)^l(1-l/n)^{n-l}
+\]
+with $0^0=1$. For $z_i=\exp(-\lambda\delta_i/a)$ and $l=\min(k,n-k,m)$ the price of the truncated matrix of Theorem~\ref{thm:weighted} at gap $a$ is $a\log Z_l$. The expression $a\log U_l$ is its independent-coordinate relaxation with an upper bound on the mean number selected.
+
+\begin{theorem}\label{thm:balloterror}
+For every such list,
+\[
+                     b(n,l)U_l\ \le\ Z_l\ \le\ U_l .
+\]
+For $l>0$ equality on the left holds exactly when every $z_i=1$. Thus the maximum additive error is $-a\log b(n,l)$. For $l\to\infty$ this is $\frac a2\log(2\pi l(1-l/n))+O(a/l)$.
+\end{theorem}
+\begin{proof}
+The upper bound is termwise for every $t$. The case $l=0$ follows by taking $t\downarrow0$. For $l>0$ let $e_l$ be the elementary symmetric polynomial. First,
+\begin{equation}\label{eq:chains}
+                        Z_l\ge e_l(z_1,\ldots,z_n).
+\end{equation}
+Here is the symmetric chain argument. Read an $l$-set as a binary word, matching each one to the most recent unmatched zero to its left, if available. Erase the unmatched ones by turning them into zeros. The result is standard and its weight is at least the original weight. The matched pairs are unchanged, since each new zero is below every subsequent matched zero on the stack. The formerly unmatched ones precede all formerly unmatched zeros. Hence one recovers the original set by changing the first $l-|S|$ unmatched zeros of the resulting word $S$ to ones. In particular the map is injective. Applied to the first $l$ positions this comparison is strict if $z_1<1$.
+
+We include the central case of Hoeffding's comparison \cite{Hoeffding} for clarity. For independent Bernoulli variables of probabilities $p_i$ summing to the integer $l$ we claim
+\[
+                   \Pr\Big(\sum_i X_i=l\Big)\ge b(n,l).
+\]
+On the compact constraint set minimize this probability and, among minimizers, minimize the number of fractional coordinates. With two coordinates varying at fixed sum the objective is affine in their product. Two unequal fractional coordinates would either admit a strict decrease or allow a move to a boundary point without change. Thus the fractional coordinates are all equal. The value is then
+\[
+ B(u,v)=\binom{u+v}{u}\frac{u^uv^v}{(u+v)^{u+v}}
+       \quad\text{for some } u\le l,\quad v\le n-l,
+\]
+where $u$ and $v$ are the remaining integral numbers of successes and failures. Set $B(0,0)=1$. This is nonincreasing in each argument, since
+$B(u+1,v)/B(u,v)=(1+1/u)^u/(1+1/(u+v))^{u+v}$ with the zero-index factor interpreted as one. This proves the claim.
+
+If $\sum_i z_i/(1+z_i)\ge l$, choose $t\in(0,1]$ with $\sum_i t z_i/(1+t z_i)=l$. This minimizes the expression defining $U_l$ by differentiation in $\log t$. With these probabilities the chance of exactly $l$ successes is $e_l(z)/U_l$. Apply \eqref{eq:chains} and the claim.
+
+Otherwise $t=1$ minimizes, and $Z_l/U_l$ is the probability that the selected set is standard and has size at most $l$. The event is decreasing under inclusion. Raise the probabilities toward $1/2$ until their sum is $l$, which is possible since $2l\le n$. The probability of the event can only decrease. In fact it decreases strictly along the straight segment, since the first probability increases and the empty selection of the other positions has positive probability. The preceding case gives the lower bound at the new probabilities. Finally when $z_i=1$ for all $i$, $Z_l=\binom nl$ by the basis count, giving equality. Stirling's formula proves the asymptotic.
+\end{proof}
+
+The injection in \eqref{eq:chains} is the usual parenthesis construction of symmetric chains, cf.\ \cite{GK}. The comparison uses both the monotonicity of an event in the slack case and the mass of a single level at an integral mean in the constrained case.
+
+\subsection{Arbitrary binary records at finite length}
+
+The table calculation applies to any sequence of pairs of nonzero columns $(V_{i,0},V_{i,1})$. First normalize each column to have minimum valuation zero. Let $\delta_i$ be the minimum valuation of a two-row minor of the normalized pair, infinite if dependent. Form the matrix whose columns are
+\[
+          \bigotimes_{i=1}^n V_{i,1_{i\in Y}},\qquad |Y|=k,
+\]
+using normalized columns. Its price at gap $a$ is $a\log Z_l$ with $l=\min(k,n-k)$ and $z_i=\exp(-\lambda\delta_i/a)$ in increasing order. Indeed in each factor choose an integral row functional taking unit values on both columns. Two proper hyperplanes cannot cover the residue dual, even over the field of two elements. Complete the functional to an integral basis, rescale each column by a unit and clear the first column below the top. The second column below the top now has minimum valuation $\delta_i$. Integral row operations turn the pair into $(1,0)^t,(1,d_i)^t$ with $v(d_i)=\delta_i$, padding or discarding zero rows as necessary. Add the top row to the second and use Theorem~\ref{thm:weighted}. This reduction concerns the whole set of rows.
+
+Return to the tensor \eqref{eq:read}, now with exactly two labels $0,1$. Write $P(t)$ for its price rate at a fixed law $t$ and $T_{n,k}$ for the actual block in the ordinary $n$th power with exactly $k$ occurrences of label $1$. No independence assumption on either pair of columns is needed.
+
+\begin{corollary}\label{cor:binaryerror}
+For $t=(1-k/n,k/n)$ and $l=\min(k,n-k)$,
+\[
+           0\le nP(t)-P(T_{n,k})\le -D\log b(n,l).
+\]
+For $0<k<n$ the upper bound is attained precisely when both normalized endpoint pairs are independent after reduction to the residue field.
+\end{corollary}
+\begin{proof}
+Normalizing the columns changes the two terms by the same amount, since their contents are affine in the counts. Write $\delta_A,\delta_B$ for the normalized minor valuations. Put $z_A=\exp(-\lambda\delta_A/a_1)$ and $z_B=\exp(-\lambda\delta_B/a_d)$, and use the constant list in $Z_l(z)$ or $U_l(z)$. In the block, permutations of the $n$ positions act transitively on the record. As in Proposition~\ref{prop:walsh}, the uniform law maximizes both endpoint programs. Consequently the normalized price is
+\[
+        a_1\log Z_l(z_A)+(D-a_1-a_d)\log\binom nl+a_d\log Z_l(z_B).
+\]
+On the other hand $nP(t)$ has the same expression with $Z_l$ replaced by $U_l$ and $\log\binom nl$ by $nS(t)$. Indeed in the two-column program the mass $x$ on the pair can vary from zero to $l/n$, and its contribution, with the singletons included, is
+$a\{S(1-x,x)+x\log z\}$. Maximizing and multiplying by $n$ gives $a\log U_l(z)$, either by differentiation or by the Gibbs formula. For $z=0$ only $x=0$ is available. Theorem~\ref{thm:balloterror} now gives both the estimate and the equality criterion.
+\end{proof}
+
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors/Lean/README.md}{Verification scope}}\par
+\begin{thebibliography}{99}
+\bibitem{GK} C.~Greene and D.~J.~Kleitman,
+\href{https://doi.org/10.1016/0097-3165(76)90079-0}{Strong versions of Sperner's theorem}, J. Combin. Theory Ser. A 20 (1976), 80--88.
+\bibitem{Hoeffding} W.~Hoeffding,
+\href{https://doi.org/10.1214/aoms/1177728178}{On the distribution of the number of successes in independent trials}, Ann. Math. Statist. 27 (1956), 713--721.
+\bibitem{PX} R.~Plaza and Q.~Xiang,
+\href{https://doi.org/10.1007/s10801-017-0791-1}{Resilience of ranks of higher inclusion matrices}, J. Algebraic Combinatorics, Theorem 8 (Bier basis).
+\bibitem{Path} \emph{Tensor prices and canonical distributions on a line}, companion note, 1 January 2027. Source file \texttt{PathPrices.tex}.
+\bibitem{Profiles} \emph{Simultaneous Smith inequalities over valued fields}, companion note, 1 January 2027. Source file \texttt{PathProfiles.tex}.
+\bibitem{Gaudron} \'E.~Gaudron,
+\href{https://arxiv.org/abs/math/0605408}{Pentes des fibr\'es vectoriels ad\'eliques sur un corps global}, especially Proposition 5.13.
+\bibitem{PM} S.~Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.13612v1}{Adelic comparisons at prescribed means}, Hexagon 2612.13612v1, Sections 16, 18, 24 and 25.
+\bibitem{ATG} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, 11 December 2026.
+\bibitem{SAC} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}, 14 December 2026.
+\bibitem{Curve} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I}{The arithmetic tensor curve, I}, 30 December 2026.
+\end{thebibliography}
+\end{document}

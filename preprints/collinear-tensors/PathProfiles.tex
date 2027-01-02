@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174C66}
+\usepackage[colorlinks,allcolors=link]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\GG}{\Gamma}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dv}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vdet}{\operatorname{deg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\operatorname{pref}}
+\newcommand{\trop}{\operatorname{Trop}}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sources}{\mathcal S}
+\newcommand{\Targets}{\mathcal T}
+\newcommand{\out}[1]{\operatorname{out}(#1)}
+\newcommand{\inn}[1]{\operatorname{in}(#1)}
+\hypersetup{pdftitle={Simultaneous Smith inequalities over valued fields}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-8mm}Simultaneous Smith inequalities over valued fields\\[4pt]\large Finite rational choices of bases and a determinant for path prices}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Simultaneous Smith inequalities over valued fields}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose one split nonarchimedean norm on each of finitely many vector spaces. Use those same norms in a list of linear maps between direct sums, allowing repeated summands and real shifts on individual occurrences. We characterize simultaneous lower bounds on all prefix sums of the relative Smith valuations. The attainable region is a closed convex polyhedron unchanged by any valued extension. A finite list of rational formulas for ground-field bases suffices for every feasible system of bounds in a fixed format, in every characteristic. For each rational support direction we give a finite linear program on the collected determinant coefficients of one symbolic matrix. The proof uses identity comparisons with fixed coordinates, a bounded-word construction of invariant lattices over a Gauss field, and a sharp linear stability bound to descend optimal filtrations. Applied to tensor paths it gives attainment even at dense value groups, finite simultaneous tests for all prices, and good reduction outside a finite set of places. We impose no completeness or defectlessness condition.
+\end{abstract}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+
+\section{The problem and the main theorem}\label{sec:setup}
+Let $K$ have a real additive nonarchimedean valuation $v$ with $v(0)=+\infty$. Write $\GG=v(K^\times)$ and $\OO$ for the valuation ring. This includes trivial valuations. A split height $H$ on a finite-dimensional vector space has the form
+\[
+        H\Big(\sum_k x_k e_k\Big)=\min_k(v(x_k)-b_k),
+             \qquad b_k\in\R .
+\]
+The corresponding norm is $\exp(-H)$. We call such a height a filtration. Standard height on a coordinate space has weights zero in the given basis. Write $H[c]=H-c$ for a shift, thus adding $c$ to the weights. Use the minimum height on a direct sum.
+
+Take based spaces $V_i$ of dimensions $r_i>0$ for $1\le i\le d$, and a fixed standard line $V_0=K$. A trial chooses one split height $\Hi_i$ per space, with $\Hi_0$ standard. Fix finitely many matrices $A_e$ of the form
+\begin{equation}\label{eq:maps}
+       A_e:\quad
+       \bigoplus_{a\in I_e} V_{i(e,a)}[\sigma_{ea}]
+          \longrightarrow
+       \bigoplus_{b\in O_e} V_{o(e,b)}[\tau_{eb}] .
+\end{equation}
+Brackets mean shifts of the chosen height on that occurrence, with arbitrary fixed real parameters. Both index maps may repeat labels, and a space may occur on both sides of any number of maps. Standard coordinate spaces can be written as sums of the distinguished line. Let $m_e$ be the output dimension and $r(e)$ the rank. Discard zero maps if desired.
+
+In splitting bases of the domain and codomain of any one map, let $D$ be its matrix and $b,b'$ the respective weight lists, including the shifts. Define the $j$th prefix by
+\begin{equation}\label{eq:minors}
+    \pr_{ej}(\Hi)=
+     \min_{|I|=|J|=j}
+      \left\{v(\det D_{IJ})+\sum_{k\in J}b_k-\sum_{l\in I} b'_l\right\},
+      \qquad 1\le j\le r(e).
+\end{equation}
+Equivalently it is the sum of the $j$ smallest relative Smith valuations $s_{ek}$ of the map. These valuations are finite, with zero elementary divisors omitted. We study the lower profile set
+\[
+ \PP_K=\{z\in\R^{\sum_e r(e)}:
+         \exists\,\Hi\quad z_{ej}\le\pr_{ej}(\Hi)\quad\text{for all }e,j\}.
+\]
+The same trial must work in all inequalities. This includes ordinary simultaneous conjugation problems by taking one variable space, with the same unknown filtration on both sides of each endomorphism.
+
+\begin{theorem}[Finite bases and exact descent]\label{thm:finite}
+The following statements hold for every system \eqref{eq:maps}.
+\begin{enumerate}
+\item $\PP_K$ is a closed convex polyhedron, unchanged under every valued extension of $K$. It has rational normals. The constants belong to the rational span of $\GG$ and the given shifts. The set is polyhedral also jointly in the lower bounds and the shifts.
+\item In any fixed format, a finite list of integer polynomials in the matrix entries suffices to determine the region from their valuations, including infinite valuations, and the shifts. For each rational nonnegative support direction, a single symbolic determinant computes the support function by a finite linear program.
+\item In any fixed format a finite list of rational matrix formulas in the entries suffices for the choices of splitting bases. Every feasible system has a ground-field trial in one of the defined and invertible choices on the list. The formulas have integer numerators and denominators, and work across all characteristics, valuations, real shifts and bounds. The weights assigned to basis vectors can be real.
+\end{enumerate}
+\end{theorem}
+
+The finite list allows different bases at different points. It is not a simultaneous diagonalization of all the matrices. In particular we compare relative Smith lists in the chosen filtrations, without requiring a common basis of Smith vectors for distinct maps.
+
+The proof uses elementary height calculus, the nonshrinking criterion and a partial matching argument in \cite{Path}. The determinant method is related to blow-ups for matrix spaces \cite{DM,IQS} and valuation optimization on buildings \cite{Hirai}. We use quantifier elimination to control the polyhedron over extensions. By itself this step does not return bases over the ground field. The ingredients of the descent are a determinant measuring several thresholds at once, a finite-word argument, and uniqueness forced by auxiliary comparisons with standard spaces. Section~\ref{sec:path} applies the theorem to all bonds of a tensor path.
+
+\subsection{Height calculus and anchors}
+A map is filtered if it does not lower heights. In splitting bases this means each nonzero entry has adjusted valuation $v(D_{lk})+b_k-b'_l\ge0$. A basis change preserving heights in both directions leaves \eqref{eq:minors} unchanged by Cauchy--Binet. To reduce a matrix, pivot at an entry of least adjusted valuation. Clearing its column and row uses height-preserving operations by that minimality. For example the column operation subtracting $D_{lk}/D_{lj}$ times column $j$ from column $k$ is allowed since $v(D_{lk}/D_{lj})+b_k-b_j\ge0$. Repeating gives the relative diagonal description. In particular two split heights on one space admit a common splitting basis by applying this argument to the identity. Subspace and quotient heights split by adapting a basis to the subspace using the same weighted elimination. A quotient height is the greatest height of a lift. For maps from a list of sources whose images span a target, the quotient of their direct sum by the combined map gives the least target height making all the maps filtered.
+
+For a height $H$ with basis matrix $P$ and weights $b_j$ set
+\[
+                     \vdet H=v(\det P)+\sum_j b_j.
+\]
+This is independent of the splitting basis relative to the fixed reference basis. If all weights are actual valuations, the vectors of nonnegative height form a lattice with basis matrix $P\diag(\pi_j)$, $v(\pi_j)=b_j$. Its determinant valuation is $\vdet H$. Larger heights give larger lattices and smaller determinant valuations. The distance between two heights is the supremum of their absolute difference on nonzero vectors. In common splitting coordinates it is the largest absolute weight difference.
+
+Between two trials split the two versions of each $\Hi_i$ in a common basis and interpolate their weights linearly. The matrices of all maps are then fixed. Formula~\eqref{eq:minors} shows that every prefix is concave along this segment. The same applies when the shifts also vary linearly. Thus the joint lower set is convex before taking any closure.
+
+\begin{definition}
+An anchored system includes for every $i>0$ the two identity comparisons
+\[
+   \mathrm{std}^{r_i}\longrightarrow V_i,\qquad
+   V_i\longrightarrow \mathrm{std}^{r_i},
+\]
+using the given coordinates and no shifts. Here $\mathrm{std}^{r_i}$ means $r_i$ copies of $V_0$. These are ordinary maps included in the list, not additional conditions of filteredness.
+\end{definition}
+
+It suffices to prove the assertions about feasible profiles and finite bases for anchored systems. Indeed append the missing comparisons and project away their lower bounds. Every trial gives finite actual prefixes there. Linear projection of a polyhedron is polyhedral. For a support function take weight zero on the auxiliary comparisons. This device will provide both boundedness and rigidity even for systems with cycles.
+
+\section{The polyhedron over extensions}\label{sec:poly}
+Work with an anchored system and fixed shifts unless otherwise specified. Let $\PP$ be the closure of the union of the lower profile sets over all real-valued extensions of $K$. Its upper sections $\{z'\in\PP:z'\ge z\}$ are compact. Indeed, in approximating trials, lower bounds on the first prefixes of the two anchor maps at $V_i$ bound every relative valuation of $\Hi_i$ against the standard height in both directions. This gives a uniform height distance from the standard and hence bounds all prefixes of every map by \eqref{eq:minors}, or by composing with the two identity comparisons. Every point is therefore dominated by a maximal point, by maximizing the sum of the coordinates on its upper section. Maximality means maximality for coordinatewise comparison.
+
+\begin{lemma}\label{lem:tropical}
+The set $\PP$ is polyhedral as asserted in Theorem~\ref{thm:finite}, also jointly with variable shifts. It is the closure of the lower profiles over any algebraically closed extension with value group $\R$. At fixed shifts the possible facet normals come from a finite list depending only on the format.
+\end{lemma}
+\begin{proof}
+Pass to an extension in which the finitely many weights are actual valuations. This can always be done by weighted Gauss variables. The valuation of a polynomial in independent variables is the least coefficient valuation plus monomial weight, with multiplicativity proved by breaking ties lexicographically. Adjoining one variable for each real weight and then taking an algebraic closure is also possible.
+
+Represent the unknown heights by lattice basis matrices $P_i$, with $P_0=1$. Use the transformed matrices
+\begin{equation}\label{eq:orbit}
+      \left(\bigoplus_{b\in O_e}P_{o(e,b)}^{-1}\right)
+                A_e\left(\bigoplus_{a\in I_e}P_{i(e,a)}\right).
+\end{equation}
+Then \eqref{eq:minors} uses just the weights $\sigma_{ea},\tau_{eb}$, repeated on the respective coordinates.
+
+Take an algebraically closed extension with value group $\R$. For parameters $u_{ej}\ne0$ of valuations $z_{ej}$, the assertion that the matrices \eqref{eq:orbit} meet all the lower bounds is an existential formula in the language of rings with valuation divisibility. In fact include variables for each inverse. With zero shifts impose
+\[
+          v(u_{ej})\le v(\text{each $j$-minor of matrix $e$}).
+\]
+If shifts occur, include nonzero parameters of valuations $\sigma_{ea},\tau_{eb}$ and multiply both sides of each minor comparison by the appropriate products, putting all negative signs on the opposite side. The entries of $A$ are free parameters. Quantifier elimination for nontrivially valued algebraically closed fields \cite[Theorem 4.4]{QE} gives a fixed Boolean combination of equalities and valuation comparisons of polynomials in $A,u$ with integer coefficients. The same formula works in every characteristic. Nontriviality is imposed on the extension even if $K$ has the trivial valuation.
+
+Write $u$ for the whole list of nonzero parameters and $z$ in the next display for the lower bounds and any variable shifts together. The original assertion depends only on these valuations. We may therefore choose their unit parts generically for the resulting finite set of polynomials. For each $P(A,u)=\sum_\nu P_\nu(A)u^\nu$ we then have
+\begin{equation}\label{eq:qe}
+          v(P(A,u))=\min_\nu\{v(P_\nu(A))+\nu\cdot z\}.
+\end{equation}
+Indeed after substituting elements of the given valuations, leave their additional unit factors as independent variables. Divide by a least coefficient and avoid the zeros of the resulting nonzero residue polynomials simultaneously. The residue field is infinite. An identically vanishing polynomial is recorded separately.
+
+Thus realizability in any such extension is the same Boolean combination of affine comparisons. It depends only on a fixed finite list of polynomial valuations in $A$. Each extension trial over any other valued extension can be further extended as above. Conversely the tested matrices themselves give trials. The closure is a finite union of polyhedra by decomposing into sign cells and closing each nonempty one. This also follows for fixed data by stratifying the transformed matrices and their minors by nonzero coordinates and applying \cite[Theorem 3.3 and Propositions 3.7--3.8]{Gubler}. The argument with \eqref{eq:qe} additionally gives a uniform finite list of possible normals for all matrices of the given format.
+
+Convexity follows by interpolation over one extension. The closed convex hull of a finite union of polyhedra is polyhedral. For example take the homogenized closed cones of the nonempty pieces, sum them, project and slice at height one. Zero-height contributions are limits of combinations with positive coefficients. Elimination in this construction uses rational coefficients on the variable $z$. More directly, since the closed union is already convex and full-dimensional, each facet lies in a hyperplane of the original sign decomposition. Indeed a finite union of proper affine subspaces cannot cover its relative interior. This proves the stated coefficient bounds, with finitely many possible normal directions depending only on the dimensions and numbers of arrows.
+When taking the closure jointly, a change of the shifts by at most $\epsilon$ changes each prefix of size $j$ by at most $2j\epsilon$ at a fixed trial. Hence each fixed-shift slice of the joint closure is also the closure for those fixed shifts.
+\end{proof}
+
+\begin{lemma}[Strictly positive support]\label{lem:positive}
+At every maximal $z^*$ of $\PP$ there is a supporting functional $\sum_{e,j}h_{ej} z_{ej}$, maximized there, with all $h_{ej}$ strictly positive integers. There is one finite collection of choices of $h$ covering all such points in the given format. Moreover $z^*=\pr(s^*)$ for increasing lists $s_e^*$ which are limits of trial lists over extensions.
+\end{lemma}
+\begin{proof}
+Since $\PP$ is downward closed and full-dimensional, every outward facet normal is nonnegative and can be scaled to have integer entries. At a maximal point, for each coordinate some active facet normal is positive there, as otherwise that coordinate could be increased slightly. Sum the active normals. For the last assertion take approximating dominating lists. They have a convergent subsequence by the anchor bounds above. The limiting prefixes dominate $z^*$, so must equal it.
+\end{proof}
+
+\section{One determinant for several thresholds per map}\label{sec:det}
+At each map $e$ fix finitely many thresholds $t_{ej}\in\R$ with positive integer multiplicities $b_{ej}$, indexed by $j\in J_e$. Repetitions are allowed. Empty sets are allowed except on the anchors. Define
+\[
+\begin{aligned}
+ b_i&=\sum_{e,j}b_{ej}\,\#\{b\in O_e:o(e,b)=i\},\\
+ n&=\sum_i r_i b_i=\sum_{e,j} m_e b_{ej},\qquad l=n^2,\\
+ E_t(s_e)&=\sum_{k=1}^{r(e)}(t-s_{ek})_+,
+ & J_t(s)&=\sum_{e,j} b_{ej} E_{t_{ej}}(s_e) .
+\end{aligned}
+\]
+Here $i$ includes zero and $r_0=1$. All $b_i$ are positive by anchoring. In $J_t$ the subscript denotes the entire array of thresholds.
+
+The source of our square symbolic matrix $C$ is the sum of $b_i l$ copies of $V_i$ over all $i$. Its target is the sum, over $(e,j)$, of $b_{ej}l$ copies of the \emph{whole output} of $A_e$. Both dimensions equal $nl$. Use the following arrows to each single target $(e,j)$:
+\begin{enumerate}
+\item For each $b\in O_e$ take the coordinate injection from $V_{o(e,b)}$ to output summand $b$, of weight $\tau_{eb}+t_{ej}$.
+\item For each $a\in I_e$ take the entire block column of $A_e$ from $V_{i(e,a)}$, of weight $\sigma_{ea}$. Do not split its output rows into independent arrows.
+\end{enumerate}
+Use every matrix unit between the indicated copy spaces separately. Thus
+$C=\sum_\alpha X_\alpha C_\alpha$ with independent variables, one for each arrow and pair of source and target copies, of the indicated weights $w_\alpha$. The injection arrows show $\det C\ne0$. Put
+\begin{equation}\label{eq:delta}
+ \Delta(t)=\min_{\mu:c_\mu\ne0}
+       \left(v(c_\mu)+\sum_\alpha\mu_\alpha w_\alpha\right),
+            \qquad \det C=\sum_\mu c_\mu X^\mu .
+\end{equation}
+These are the collected coefficients in the given characteristic. We include every cancellation before taking valuations. Write
+\[
+           B(t)=\sum_{e,j} b_{ej}\sum_{b\in O_e}
+                     r_{o(e,b)}(\tau_{eb}+t_{ej}) .
+\]
+
+\begin{theorem}[Multiple thresholds]\label{thm:det}
+Over the original field, and identically over every valued extension,
+\begin{equation}\label{eq:U}
+          \boxed{\displaystyle\inf_{\Hi} J_t(s(\Hi))= B(t)-\Delta(t)/l.}
+\end{equation}
+The infimum is a minimum by Theorem~\ref{thm:finite} and the anchor bounds. Indeed bounded values of $J_t$ force lower bounds on the smallest anchor entries and hence bounds on every list. A trial dominating a limiting profile has cost no larger since $E_t(s_e)=\max_j (jt-\pr_{ej})$, including $j=0$. Its attainment over the ground field is not used in the proof of \eqref{eq:U}.
+\end{theorem}
+
+\subsection{The height problem for this determinant}\label{sec:fil}
+Use the heights $\Hi_i$ on the single sources and a height $T_{ej}$ on each single target. Require for an arrow $D$ of weight $w$ from $V_i$ to target $(e,j)$ that
+\[
+                     T_{ej}(Dx)+w\ge \Hi_i(x).
+\]
+The least possible $T_{ej}$ is the quotient height of the direct sum of the output of $A_e$ shifted by $[t_{ej}]$ and the domain of $A_e$, via $(x,y)\mapsto x+A_e y$. The original occurrence shifts are included here. In Smith coordinates this is the join of the shifted output and the image height, using the smaller of the two weights in each common direction. On a missing image direction only the shifted output remains. Consequently the degree of the shifted output minus the degree of this least $T_{ej}$ is exactly $E_{t_{ej}}(s_e)$. A larger target height only increases this difference. Thus the trial infimum is that of
+\begin{equation}\label{eq:volume}
+          B(t)+\sum_i b_i\vdet\Hi_i-\sum_{e,j} b_{ej}\vdet T_{ej}
+\end{equation}
+under the weighted arrows. Each separate target contributes a nonnegative difference, counted with multiplicity. We may leave $\Hi_0$ free. Shifting every height by the same amount has no effect, so we may normalize this single line afterwards.
+
+For any feasible heights \eqref{eq:volume} is at least the right hand side of \eqref{eq:U}. Indeed realize all weights as valuations in an extension and use the weighted Gauss valuation of $\det C$. In source and target lattice bases the determinant has valuation
+\[
+          \Delta(t)+l\left(\sum_i b_i\vdet\Hi_i-
+                                    \sum_{e,j} b_{ej}\vdet T_{ej}\right)\ge0 .
+\]
+This gives the lower bound. Equality will follow through a residue determinant test.
+\subsection{The residue test}
+For the moment assume the height problem has a minimizer, either over a field of full real value group or with all weights in $\delta\Z$ containing $\GG$ and every arrow weight. In the grid case minimize only among such heights. We prove equality in \eqref{eq:U} for this minimum.
+
+Choose splitting bases. Before the last factor $l$ in the construction of $C$, include the $b_i,b_{ej}$ copies and all matrix units between them. In normalized coordinates an arrow of weight $w$ with matrix entry $d$ from a source axis of weight $u$ to a target axis of weight $u'$ has adjusted valuation
+\[
+                            v(d)+u+w-u'\ge0 .
+\]
+Use a valued extension realizing the weights, put a scalar of valuation $w$ on the arrow, change to the scaled bases and reduce. In the grid case we may use an extension with unchanged residue field. For $\GG=h\Z$, $\delta=h/N$, adjoin a root $\tau$ with $\tau^N$ a chosen uniformizer, and for the trivial valuation use an indeterminate of value $\delta$. The powers with exponents in distinct congruence classes have distinct valuation classes, so in either case the residue field is unchanged. Use the corresponding powers of $\tau$ for all normalizations.
+
+We claim the reduced square matrix space of size $n$ has no shrinking subspace, meaning no subspace whose image span under all reduced arrows has smaller dimension. In the grid case decompose each single space into the colours of its weights modulo $\GG$. Each arrow is supported on a partial matching of colours because equality of the adjusted valuation implies $u'=u+w\bmod\GG$. In the full-group case there is only one colour. By the partial matching lemma \cite[Lemma 9.3]{Path}, any shrinking subspace would persist upon separating all the colour blocks of each arrow. The point of this step is that different arrows may translate colours differently.
+
+In the separated family project the shrinking subspace onto each source and colour and span its coordinate slices in the copy factor. Since all copy matrix units are available independently, using the resulting space $U_i$ of single-space directions, summed over colours, and then all its copies can only enlarge the input and does not enlarge the image span. Denote the corresponding target directions by $W_{ej}$. Thus
+\[
+              \sum_i b_i\dim U_i>\sum_{e,j}b_{ej}\dim W_{ej}.
+\]
+Lift these directions to adapted splitting bases within each colour. For the grid case, weights of the same colour can first be made identical by scaling individual basis vectors over $K$, since their differences lie in $\GG$. In the full-group case one works in lattice bases. Decrease the weights of the selected source and target directions by $\delta$ on the grid, or by a sufficiently small common positive amount in the full-group case. All entries from a selected source to an unselected target have strictly positive adjusted valuation. This is at least one grid step on the grid, and in the full-group case there are only finitely many positive slacks to consider. Thus the move is feasible, and the strict dimension inequality lowers \eqref{eq:volume}. This contradicts minimality with free $\Hi_0$.
+
+The full blow-up argument \cite[Lemma 3.2]{Path} now makes the reduced determinant polynomial nonzero at $l=n^2$. Here one needs only nonvanishing as a polynomial, so finite residue fields present no additional condition. To recall the bound, a proper nonzero subspace with equal image dimension gives a triangular decomposition and induction. In the strictly expanding case a normalized kernel vector in the generic blow-up, written as an $n$ by $l$ matrix of rank $s$, has transcendence degree at most $s(n+l-s)-1$. For fixed vector the kernel equations give at least $l(s+1)$ independent linear conditions if $s<n$, and $ln$ if $s=n$. Both contradict independence of the variables. Nonshrinking persists under field extension, by restriction of scalars and slicing for finite extensions, followed by the weak Nullstellensatz. Reducing the determinant in the changed bases therefore gives valuation exactly zero for the weighted Gauss determinant there. This proves equality at the stated minimum.
+
+\subsection{Existence on grids and over a bounded sequence field}
+For $\GG$ discrete or trivial and all shifts and thresholds in a common grid as above, the costs \eqref{eq:volume} on that grid are nonnegative integer multiples of $\delta$, and there are feasible choices. The grid minimum exists. The lower bound on arbitrary trials and equality on the grid prove \eqref{eq:U}. Vary the grid and use continuity in all shifts and thresholds. The left side is Lipschitz, since $E_t(s_e)=\max_{0\le k\le r(e)}(kt-\pr_{ek})$, with the zeroth prefix zero, and \eqref{eq:minors} is uniformly Lipschitz in the shifts. The right side is piecewise affine and continuous.
+
+Suppose $\GG$ is dense. By the same continuity first take shifts and thresholds in $\GG$. It suffices to use lattice heights in computing the infimum. Approximate the splitting weights of the $\Hi_i$ by actual valuations, keeping $\Hi_0$ standard, and take least targets. Formula~\eqref{eq:minors} is continuous in these weights. Fix a minimizing sequence of such lattices.
+
+The two anchors of each space both have a positive multiplicity at some threshold. Boundedness of their $E_t$ bounds their smallest relative valuations below. Hence each source lattice stays between two fixed scalar multiples of the standard lattice. The target lattices do so too, by the coordinate injections and the bounded determinant differences in \eqref{eq:volume}. More explicitly, each target contains its shifted output lattice and the relative valuations of this inclusion are nonnegative with bounded sum.
+
+As in \cite[Section 7]{Path}, use a nonprincipal ultrafilter to form $K^*$ from sequences bounded below in valuation on an ultrafilter set, modulo those tending to infinite valuation. The valuation is the ultralimit and the value group is $\R$. The basis matrices of all these lattices and their inverses have entries bounded below in valuation. They therefore give invertible matrices in $K^*$ satisfying the inclusions and realizing the infimal cost. There is no better solution in $K^*$. Otherwise use lattice bases there with standard $\Hi_0$, and take representing sequences. For any small positive $\epsilon\in\GG$ all adjusted entries have valuation at least $-\epsilon$ on an ultrafilter set. Enlarge every target lattice by a scalar of valuation $-\epsilon$. This restores every inclusion at a cost of only $n\epsilon$. Convergence of determinant valuations would give a better solution over $K$. The residue test in the full-group case now proves \eqref{eq:U}, since all determinant coefficients retain their valuations. This finishes the proof of Theorem~\ref{thm:det}.
+
+\section{Making a specified maximal profile the only optimum}\label{sec:pin}
+For this section the indices $i$ on $s,q,h,t,B$ refer to maps, with $r(i)$ their ranks. Fix a maximal $z^*=\pr(s^*)$ in Lemma~\ref{lem:positive}. Choose its positive integer support $h$. Write
+\[
+          q_{ik}=\sum_{j\ge k}h_{ij}.
+\]
+These weights are strictly decreasing on each map, and $\sum q_{ik}s_{ik}\le\sum q_{ik}s^*_{ik}$ on all trials over all extensions. Choose integers $B_{ik}$ with
+\[
+         B_{i1}>2q_{i1},\qquad
+         2q_{i,k-1}>B_{ik}>2q_{ik}\quad (2\le k\le r(i)),
+                \qquad B_{i,r(i)+1}=0 .
+\]
+In particular $B_{ik}=2q_{ik}+1$ works for $k\le r(i)$. This amounts to doubling all original weights $h_{ij}$ and adding one copy only at the last threshold of each map. Put $b_{ij}=B_{ij}-B_{i,j+1}$, $J_i=\{1,\ldots,r(i)\}$ and $t_{ij}=s^*_{ij}$.
+
+\begin{lemma}[Isolating all individual entries]\label{lem:pin}
+For every trial over every extension one has
+\begin{equation}\label{eq:pin}
+        J_t(s)-J_t(s^*)\ \ge\ \sum_{i,k}|s_{ik}-s^*_{ik}|.
+\end{equation}
+Moreover the infimum on the left is zero over $K$ itself.
+\end{lemma}
+\begin{proof}
+In the scalar convex function $\sum_j b_{ij}(t_{ij}-x)_+$ the slope on the left at $s^*_{ik}$ is at most $-B_{ik}$ and that on the right at least $-B_{i,k+1}$. These inequalities also hold at repeated values. Thus the affine support of slope $-2q_{ik}$ leaves an additional margin at least $|x-s^*_{ik}|$. Summing and using the support inequality proves \eqref{eq:pin}. There are approximating trial lists over extensions by Lemma~\ref{lem:positive}. Theorem~\ref{thm:det} gives the same infimum over $K$ as over all of them.
+\end{proof}
+
+In particular the profile is approximable over $K$ in actual sorted lists. At this point it would be incorrect to assert that a limiting height need be split over $K$. We next construct an exact trial over a particular extension for which restriction of heights preserves splitting.
+
+\section{An optimal lattice over the Gauss field}\label{sec:word}
+We give two ways of constructing a stable lattice. The first gives an explicit word bound from integrality of characteristic polynomials. It uses a finite-word argument of the kind used in Shirshov's height theorem, cf.\ \cite{Sh}. The second starts from a simultaneous stable lattice over an extension. It gives a canonical sublattice of the standard lattice. Both arguments work without any finiteness assumption on ideals of the valuation ring.
+
+\begin{lemma}[Bounded words]\label{lem:words}
+Let $D_1,\ldots,D_m$ be $N$ by $N$ matrices over a valued field $E$. Suppose every word in these matrices has characteristic polynomial over the valuation ring. There is a lattice stable under all of them. In fact one can take
+\[
+             \mathcal S=\sum_{|w|\le H} D_w\,\OO_E^N
+\]
+including the empty word, with $H$ depending only on $m,N$.
+\end{lemma}
+\begin{proof}
+Order the finite alphabet. Consider two forbidden patterns in a word.
+The first is an $N$th power of a nonempty word. The second is a consecutive concatenation of $N^2+1$ blocks whose prefixes of some common positive length are strictly lexicographically decreasing. Each block has at least this length.
+
+Here is a direct finite bound. Put $q=N^2+1$, $k=Nq$ and $w=k+q$. Take
+\[
+                        H=(m^w q+1)w .
+\]
+A word of length at least $H$ contains $q$ identical disjoint chunks of length $w$, by partitioning its first $H$ letters into chunks. In one such chunk consider the $q$ windows of length $k$ starting at the first $q$ positions. If two agree at distance $d>0$, we have a stretch of period $d$ and length at least $Nd$, since $d<q$. This gives the first pattern. Otherwise the $q$ windows are distinct. Take one window from each of the $q$ identical chunks in strictly decreasing order. Use their starting positions as block starts, extending each block except the last to the next start. These blocks give the second pattern.
+
+The first pattern reduces a matrix word to shorter words with integral coefficients by Cayley--Hamilton. For the second, the alternating product of $N^2+1$ matrices vanishes, being alternating and multilinear on a space of dimension $N^2$. This holds also in characteristic two. Solve for the given product of the blocks. All the other permutations give lexicographically smaller words of the same length by the prefix condition. Induction on length and then lexicographic order reduces every word to the bounded list. Its integral span is stable under left multiplication by the generators. The displayed module contains the standard lattice and is finitely generated, hence is a lattice by Smith reduction.
+\end{proof}
+
+\paragraph{Descent by generic matrices.}
+Suppose $D_1,\ldots,D_m$ over $E$ preserve a common lattice over a valued extension. There is a finite set $\mathcal W$ of words, including the empty word and depending only on $m,N$, such that
+\[
+       \mathcal S_{\max}
+       =\{x\in E^N:D_u x\in\OO_E^N \text{ for every }u\in\mathcal W\}
+\]
+is the largest common stable sublattice of $\OO_E^N$. Moreover its basis can be taken from a finite list of rational formulas in the entries of the $D_i$, independent of both valuations and the extension.
+
+To see this, take $m$ generic $N$ by $N$ matrices over the polynomial ring over $\Z$ in all their entries. The module spanned over this ring by their words lies in a finite free module over a Noetherian ring. Hence finitely many words generate it. Include the empty word. The resulting identities specialize over every commutative ring. In a basis of the given extension lattice the matrices are integral. Apply the identities there, and conjugate back. Each word is a linear combination of the selected words with coefficients integral in the extension.
+
+Consequently, for each $x\in E^N$ and $t\in\R$, testing that all coordinates of $D_u x$ have valuation at least $t$ for $u\in\mathcal W$ suffices to give the same bound for every word. Indeed verify it in the extension and use the original valuations on $E$. In particular the displayed set is stable by appending one letter, and it contains every stable subset of the standard lattice.
+
+Stack the rows of the selected word matrices, which include the identity. Select $N$ rows giving a square matrix $L$ of least determinant valuation. Every other row is an integral combination of these by row replacement in Cramer's rule. Thus $\mathcal S_{\max}=L^{-1}\OO_E^N$, and the same $L$ describes every real threshold $t$. This argument never descends the coefficients of the word identities individually.
+Let $E=K(X_\alpha:\alpha)$ be the rational function field with the independent variables and Gauss weights of Section~\ref{sec:det}. In what follows $C$ denotes the actual invertible matrix over $E$ of that section.
+
+\begin{proposition}\label{prop:gauss}
+For any allowed thresholds and positive integer multiplicities, the infimum \eqref{eq:U} is attained by a trial over $E$. For fixed multiplicities, one can choose the trial so that each $\Hi_i$, up to a common shift before restoring the standard height on the line, has a lattice basis drawn from a finite list of matrices over $K(X_\alpha:\alpha)$ independent of the real thresholds.
+\end{proposition}
+\begin{proof}
+Over some valued extension $E'$ of $E$ with full real value group the filtration problem \eqref{eq:volume} has an optimal tuple of lattices. To obtain it, if necessary first enlarge the value group by Gauss variables of all real weights and then use the bounded sequence construction of Section~\ref{sec:det}. The optimal cost is the one in \eqref{eq:U}.
+
+Replicate its source and target lattices as in the construction of $C$ and call their sums $\mathcal S',\mathcal T'$. Every map $X_\alpha C_\alpha$ sends $\mathcal S'$ into $\mathcal T'$. So does $C$. The determinant valuation of this last map in lattice bases is zero by equality in \eqref{eq:U} and $v(\det C)=\Delta(t)$. Thus $C\mathcal S'=\mathcal T'$. In particular every matrix
+\[
+                         D_\alpha=C^{-1}X_\alpha C_\alpha
+\]
+preserves $\mathcal S'$. In fact any pair of lattices with the individual inclusions and this determinant equality suffices, even if the pair over $E'$ has no repeated block structure.
+
+Use the generic-matrix construction over $E$ to take $\mathcal S=\mathcal S_{\max}$. Alternatively, every word in the $D_\alpha$ has integral characteristic polynomial over $E'$ and hence over $E$, so Lemma~\ref{lem:words} gives a stable lattice containing the standard one with an explicit word bound. Either choice works. Put $\mathcal T=C\mathcal S$. Then
+\[
+                   X_\alpha C_\alpha\mathcal S\subset\mathcal T
+                     \qquad\text{for every }\alpha .
+\]
+We verify that these lattices have the required repeated block form. For any matrix unit $P$ acting between copies of the same source space and zero elsewhere, $CP$ is a sum of the same arrows with copy indices changed. Each nonzero term $X_\alpha C_\alpha P$ is $X_{\alpha'} C_{\alpha'}$ multiplied by the unit $X_\alpha/X_{\alpha'}$, since the arrow weight is unchanged. Hence $CP\mathcal S\subset\mathcal T$, so $P\mathcal S\subset\mathcal S$. In the same way $QC\mathcal S\subset\mathcal T$ for every matrix unit $Q$ on the copies of a fixed target $(e,j)$. Thus $Q\mathcal T\subset\mathcal T$. The diagonal projections split both lattices and the off-diagonal units identify their copies.
+
+The resulting individual lattices are feasible with the indicated shifts, since any two scalars of the same valuation differ by a unit. By construction $C\mathcal S=\mathcal T$, so the determinant equality holds over $E$. Restoring $\Hi_0$ as in Section~\ref{sec:fil}, and replacing all targets by the least ones, gives an optimal trial.
+
+For the generic-matrix construction, membership in $\mathcal S$ is given by the rows of $L$. On a representative copy of a source space, restrict these rows along the inclusion and select a square minor of least determinant valuation. The selected forms describe the whole restriction, and their inverse gives a lattice basis. The same calculation on a target uses $LC^{-1}$. For the explicit word bound one may instead project the bounded generating columns to a representative copy and select columns of least determinant valuation. In each case the candidate matrices are finite and fixed over $E$ before the thresholds are chosen. Restoring $\Hi_0$ uses the standard lattice there and a common shift elsewhere. This proves the last assertion.
+\end{proof}
+
+\section{Returning to the original field}\label{sec:descent}
+The restriction of a split height to a ground field need not preserve relative lists by a formal change of notation. We compare with actual ground-field trials to justify that step.
+
+\begin{lemma}[Initial velocities of a full-row-rank comparison]\label{lem:unique}
+Fix the source height and let $A$ have full row rank $n$. In fixed splitting coordinates let the target weights be $b_i+u d_i$. For all sufficiently small $u>0$ the sorted relative lists satisfy the multiset identity
+\[
+      \big\{s_j(u)-s_j(0):1\le j\le n\big\}
+             =\big\{-u d_i:1\le i\le n\big\}.
+\]
+The differences on the left are taken in order, including at ties.
+\end{lemma}
+\begin{proof}
+Form $[I_n\mid A]$. Assign weights $b_i+u d_i$ to the identity columns and the fixed source weights to the columns of $A$. Score a basis of columns by the valuation of its determinant plus the sum of its column weights. At level $k$, requiring exactly $k$ columns from $A$, the minimum is
+\[
+               \pr_k(u)+\sum_i(b_i+u d_i).
+\]
+Indeed the unused identity columns specify the rows of the minor. All levels exist. The scores are a finite family of affine functions, so for all sufficiently small positive $u$ every minimizing basis at any level also minimizes there at zero.
+
+At a fixed $u$ we can pass from any minimizer $F$ at level $k<n$ to a minimizer at level $k+1$ by replacing one identity column. Choose a minimizer $G$ at level $k+1$ with largest overlap with $F$, and a column $g$ from $A$ in $G\setminus F$. Cramer's rule and multilinearity give
+\[
+   \det F\det G=\sum_{f\in F}
+        \det(F[f\leftarrow g])\,\det(G[g\leftarrow f]),
+\]
+where replacements are in place. Some term is nonzero with valuation at most that of the left side. The sum of column weights is unchanged. If $f$ came from $A$, the two levels would be unchanged and both new bases would be minimizing. Since a nonzero term has $f\notin G$, the new second basis would have larger overlap with $F$. Thus $f$ is an identity column. The levels interchange, so both new bases are again minimizing.
+
+Start with $I_n$ and continue to level $n$ at such a small $u$. The same chain is minimizing at zero. Subtracting scores at successive levels and then at the two times gives $-u d_i$ for the identity column removed at that step. Each is removed exactly once.
+\end{proof}
+
+\begin{lemma}[Sharp stability of the pinned trial]\label{lem:close}
+Fix a maximal anchored profile and the data of Lemma~\ref{lem:pin}. Suppose $\Hi^*$ is an exact trial with lists $s^*$. Compare any normalized trial $\Hi$ over the same field. Choose common splitting coordinates on each $V_i$ and write $d_{ia}$ for the changes in its weights. Then
+\begin{equation}\label{eq:stable}
+   2\sum_{i=1}^d\sum_{a=1}^{r_i}|d_{ia}|
+           \ \le\ J_t(s(\Hi))-J_t(s^*).
+\end{equation}
+In particular the exact trial is unique, and approaching its objective value suffices for uniform convergence of all the heights on nonzero vectors.
+\end{lemma}
+\begin{proof}
+Interpolate the weights with parameter $u$ starting at $\Hi^*$. Every prefix is concave by \eqref{eq:minors}. Hence each threshold sum, the maximum of $k t_{ej}-\pr_{ek}(u)$ including $k=0$, is convex. The same holds for $J_t$. By \eqref{eq:pin},
+\[
+  \sum_{e,k}|s_{ek}(u)-s^*_{ek}|
+       \le J_t(s(u))-J_t(s^*)\le u\big(J_t(s(1))-J_t(s^*)\big).
+\]
+For small positive $u$ the two anchors alone contribute $2u\sum_{i,a}|d_{ia}|$ on the left, by Lemma~\ref{lem:unique}. For a reverse anchor transpose the matrix and negate the weights, interchanging source and target. This preserves every prefix by \eqref{eq:minors}. Cancel $u$. The maximum absolute weight change on a space is its height distance.
+\end{proof}
+
+\paragraph{Equality in the estimate.}
+Take a three-dimensional space with both anchors and add the two maps from and to the standard line given by $e_1$ and $e_3^*$. Give each anchor prefix support weight one and each extra prefix weight two. For arbitrary forward anchor list $z_1\le z_2\le z_3$, the reverse list is its negative reversal. The two extra valuations are at most $z_3$ and $-z_1$, respectively. Indeed a primitive vector and a primitive covector each retain a unit coordinate under an integral invertible basis change to standard splitting coordinates. Thus the anchors contribute $2(z_1-z_3)$ and the total support is at most zero.
+
+The target weights $(-1,0,1)$ in the given basis attain zero. Replace only the middle weight by $\epsilon$, $0<\epsilon<1$. Both extra valuations stay at one. With $B_{ik}=2q_{ik}+1$ the anchor threshold multiplicities are $2,2,3$ at $-1,0,1$. The forward list becomes $(-1,-\epsilon,1)$ and the reverse list $(-1,\epsilon,1)$. The objective changes by $5\epsilon$ and $-3\epsilon$ on these anchors. This gives equality in \eqref{eq:stable}, so its factor two is optimal.
+
+\begin{proof}[Descent and the finite list for a fixed input]
+Fix a maximal point of the anchored $\PP$ and use its thresholds and multiplicities from Lemma~\ref{lem:pin}. Proposition~\ref{prop:gauss} gives an exact trial over the Gauss field $E$ by \eqref{eq:pin}. There are also trials over $K$ whose objective values tend to $J_t(s^*)$ by the same lemma and Theorem~\ref{thm:det}. Extend them to $E$. Lemma~\ref{lem:close} shows that on all ground-field vectors their heights converge uniformly to the restrictions of the Gauss heights.
+
+The restrictions split over $K$. For a lattice basis matrix $P$ over $E$, clear a common polynomial denominator in $P^{-1}$. The entries of the resulting matrix times a ground vector $x$ are polynomials with coefficients given by finitely many $K$-linear forms $L_i(x)$. The Gauss formula makes the restricted height
+\[
+                       \min_i\{v(L_i x)+a_i\},
+\]
+where the constants include monomial weights, the denominator and the common shift. The forms have full rank since $P$ is invertible. Among bases $S$ of rows minimize $v(\det L_S)+\sum_{j\in S} a_j$. If $L_i=\sum_{j\in S}\lambda_j L_j$, row replacement gives $v(\lambda_j)+a_i\ge a_j$. Thus every lower bound on the selected rows holds on all rows. The inverse of $L_S$ gives a splitting basis, chosen from a finite list independent of the weights.
+
+We now have split ground-field limits of the trials. Their relative lists are $s^*$ by uniform convergence. Indeed, changing source and target heights by at most $\epsilon$ changes a $j$th prefix by at most $2j\epsilon$, by applying \eqref{eq:minors} in common splitting bases of the two sources and the two targets. Thus the maximal point is attained exactly over $K$. All points of $\PP$ are dominated by such points. This proves $\PP_K=\PP$ and extension invariance, and proves uniqueness at each maximal anchored profile by Lemma~\ref{lem:close}.
+
+For finiteness, there are finitely many choices of the support $h$ and hence of the multiplicities. For each choice, Proposition~\ref{prop:gauss} uses a fixed finite set of rational basis matrices for the source lattices before the common scalar shift. Clearing denominators gives finitely many ground-field linear forms for all $\Hi_i$. The preceding row selection uses only subsets of this fixed list. Thus only finitely many bases of the $\Hi_i$ need be chosen as weights vary. There is no need to keep the auxiliary targets in these choices. The fixed line is already standard. This proves the finite-list assertion for each fixed input. The claims uniform in format are completed in Section~\ref{sec:uniform}.
+\end{proof}
+
+\section{The support function as a linear program}\label{sec:energy}
+Consider any nonnegative rational weights $h_{ej}$ on the prefixes of the input maps. The functional to compute is
+\[
+               \mathcal E(h)=\sup_{\Hi}\sum_{e,j} h_{ej}\pr_{ej}(\Hi).
+\]
+A negative weight on even one coordinate makes the support of the downward set infinite. Choose a common denominator $M$ and include a threshold $t_{ej}$ with multiplicity $b_{ej}=Mh_{ej}$ whenever $h_{ej}>0$. Adjoin the two anchors per space as extra maps with a single threshold of multiplicity one and with index $j=0$, even if there were already comparisons in the input. This index uses the convention $\pr_{e0}=0$. All thresholds in this construction are independent real variables.
+
+Form $C$ as in Section~\ref{sec:det}. For a monomial $X^\mu$ of its determinant write $k_{ej}(\mu)$ for its total degree on the injection variables to $(e,j)$. Put
+\[
+     d_\mu=v(c_\mu)+\sum_\alpha\mu_\alpha w_\alpha\big|_{t=0},
+        \qquad u_{ej}=l b_{ej}(m_e-j).
+\]
+The original occurrence shifts remain in $d_\mu$ and $B(0)$.
+
+\begin{theorem}\label{thm:energy}
+Use only the nonzero collected coefficients of $\det C$. Then
+\begin{equation}\label{eq:dualdet}
+ \boxed{\displaystyle
+  M\mathcal E(h)+B(0)=\frac1l
+     \min_{\substack{\pi_\mu\ge0,\ \sum_\mu\pi_\mu=1\\
+                  \sum_\mu \pi_\mu k(\mu)=u}}\ \sum_\mu\pi_\mu d_\mu .}
+\end{equation}
+The value is $+\infty$ if the constraints are infeasible. The anchors require full injection degree on their target copies. At trivial valuation and zero shifts, membership in this projected Newton polytope is exactly the test for finiteness of the support function.
+\end{theorem}
+\begin{proof}
+For each sorted list the sum of the first $j$ entries is $\sup_x\{jx-E_x(s_e)\}$. This includes index zero. Take independent thresholds, sum with multiplicities, then take the supremum over trials. By Theorem~\ref{thm:det},
+\[
+ \begin{aligned}
+          M\mathcal E(h)
+           &=\sup_t\left\{\sum_{e,j} b_{ej}j t_{ej}-\inf_s J_t(s)\right\}\\
+           &=-B(0)+l^{-1}\sup_t\min_{\mu:c_\mu\ne0}
+                   \big\{d_\mu+(k(\mu)-u)\cdot t\big\}.
+ \end{aligned}
+\]
+Finite-dimensional linear programming duality gives \eqref{eq:dualdet}. If $u$ is outside the convex hull, strict separation sends the supremum to infinity.
+\end{proof}
+
+\section{Uniformity in the field, the valuation and the input}\label{sec:uniform}
+\begin{proof}[Completion of Theorem~\ref{thm:finite}]
+For anchored systems all maximal points of $\PP$ are attained over $K$, by Section~\ref{sec:descent}, and every point is dominated by one of these. Thus $\PP_K=\PP$. The same is true over any extension. Section~\ref{sec:poly} proves polyhedrality, also jointly with the shifts by the slice observation in Lemma~\ref{lem:tropical}. Projecting out lower bounds on the anchors proves the assertions about regions in general.
+
+The polynomial valuation tests follow from \eqref{eq:qe}. Alternatively, after the finitely many possible facet directions have been specified, Theorem~\ref{thm:energy} computes every needed right hand side by using the collected polynomial coefficients in those finitely many determinants. The support of the corresponding determinant must be taken in the input characteristic. Extra nonnegative directions give valid redundant bounds. The set of possible facet directions after projecting away the anchors is finite for the given format by elimination.
+
+For the finite choices of bases, Lemma~\ref{lem:positive} gives a fixed finite set of possible positive supports on the anchored system. Use $B_{ik}=2q_{ik}+1$ in Lemma~\ref{lem:pin} as specified there. Thus the possible multiplicities, matrix sizes and word bounds of Proposition~\ref{prop:gauss} are bounded independently of the specialization. The rational matrices in the word construction consist of products and inverses using only entries polynomial in the input and indeterminates. Clearing denominators to restrict heights, coefficient extraction leaves polynomials in the input entries with integer coefficients. There are only finitely many candidates for the basis minor and the subsequent elimination pivots. All numerical operations are field operations. Thus a finite list of rational formulas independent of the field and all the shifts supplies the required bases. A formula with a zero denominator or a singular basis at the given input is discarded. This proves the result, allowing the weights on a chosen basis to vary.
+\end{proof}
+
+\begin{remark}[Finite linear feasibility after the choices of bases]
+For fixed bases, inequalities \eqref{eq:minors} impose only finitely many linear lower bounds in the real weights. Thus after the field operations one may use real linear feasibility. Neither the word bound nor the use of quantifier elimination is a claim of computational efficiency.
+\end{remark}
+
+\section{Application to tensor paths}\label{sec:path}
+Take a fixed nonzero tensor on $d+1$ sites in order, $d\ge2$. After integral compression at the two outer sites take a minimal matrix product representation
+\[
+     T_{x,y_1,\ldots,y_{d-1},z}
+        =(A_{d-1,y_{d-1}}\cdots A_{1,y_1})_{zx}
+\]
+with $A_{i,y}:V_i\to V_{i+1}$. The dimensions $r_i$ are the cut ranks. In the notation of \cite[Sections 1 and 8]{Path}, a trial consists of pairs of filtrations $R_i,L_i$ on the bonds with $R_1,L_d$ standard and each $A_{i,y}:L_i\to R_{i+1}$ filtered. Its relative lists $s_i$ are those of the identity $R_i\to L_i$. The lower path profile is the set of simultaneous lower bounds on the prefixes of those lists.
+
+It suffices to choose the $L_i$. Indeed, given them, take
+\begin{equation}\label{eq:tight}
+       R_i(z)=\max_{\sum_y A_{i-1,y}x_y=z}\ \min_y L_{i-1}(x_y)
+                  \qquad(i>1).
+\end{equation}
+The combined map is onto by minimality. This least source height for $R_i\to L_i$ can only raise the prefixes relative to any other choice. This follows by composing with the filtered identity to the old source in \eqref{eq:minors}. Thus the lower profile is obtained from exactly the following maps of form \eqref{eq:maps}, with no shifts:
+\begin{equation}\label{eq:pathmaps}
+        \mathrm{std}^{r_1}\longrightarrow L_1,\qquad
+        [A_{i-1,y}]_y:\bigoplus_y L_{i-1}\longrightarrow L_i
+                                      \quad (2\le i\le d).
+\end{equation}
+The first map is the identity and the final output is standard. Formula~\eqref{eq:tight} makes a quotient, so the nonzero Smith list on each map is precisely that of the indicated relative identity. This can also be seen by using a splitting basis adapted to the combined kernel.
+
+\begin{theorem}\label{thm:path}
+In a fixed format a finite list of integer polynomial valuations in the original tensor entries determines the entire lower path profile. Each maximal profile is realized by a unique trial of filtrations in the fixed minimal representation. A finite list of rational formulas for common splitting bases of each pair on the bonds suffices for all maximal profiles, with the outer bases integrally invertible. For formulas in the original tensor entries use the minimal representation obtained by the pivot choices below. In other fixed bond coordinates transport the bases by the corresponding coordinate changes. Thus for every choice of positive gaps $a_i$ and coefficient $\lambda>0$ the path price is a minimum over ground-field trials,
+\[
+          \CC(T)=\min_s\ \sum_i a_i\log\sum_k e^{-\lambda s_{ik}/a_i},
+\]
+and the same finite list of bases suffices for all these parameters, including at dense value groups. This gives attainment in the formula of \cite[Theorem 7.1]{Path}.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:finite} to \eqref{eq:pathmaps}. Every upper section of the path profile is compact even without the additional anchors. Indeed, for the valuation $m_i$ of a fixed nonzero maximal minor of the physical tensor at cut $i$ one has
+\[
+        \sum_i s_{i1}\le \min v(T),\qquad
+        \sum_k s_{ik}+r_i\sum_{j\ne i}s_{j1}\le m_i
+\]
+by the path expansion and multilinearity of the minor as in \cite[Proposition 1.2]{Path}. Here $\min v(T)$ is the least entry valuation. Separate lower bounds on the minima therefore bound all entries. In particular every profile is dominated by a maximal one.
+
+At a maximal point \eqref{eq:tight} is necessary. Strictly lowering a source height while leaving its target unchanged strictly increases the full relative sum by the determinant in a common splitting basis of the two sources. Interpolate two trials at a maximal point as in \cite[Section 8]{Path}. Their lists are constant along the interpolation by concavity of the prefixes and maximality. With $R_1$ fixed the initial velocity identity of Lemma~\ref{lem:unique} fixes $L_1$. Formula~\eqref{eq:tight} then fixes $R_2$. At each subsequent step use the same identity with the now fixed source weights. This fixes all the filtrations. At arbitrary parameters the objective is nonincreasing under increasing prefixes, by summation by parts against the decreasing Gibbs probabilities along a segment of sorted lists. A sublevel bounds $\sum_i s_{i1}$ below. Normalize the first $d-1$ minima to zero by shifting both heights $L_i,R_{i+1}$ by the same amount at each interior site, in order from left to right. Each operation shifts the two adjacent lists by opposite constants and preserves cost. The fixed minor bounds again imply boundedness. The closed profile polyhedron now gives a dominating trial for any limiting lists of a minimizing sequence, and hence gives attainment at a maximal point.
+
+The bases for $L_i$ in Theorem~\ref{thm:finite} can be extended to choices of bases for the quotient heights \eqref{eq:tight} by weighted elimination. Then split each pair in a common basis by the same procedure. The numerical pivot operations depend only on the chosen matrices and pivot positions. At a standard end rescale each basis vector by dividing by a coordinate attaining its standard height. This gives an integral invertible basis and is again one of finitely many rational operations.
+
+Finally the endpoint compression of the original tensor can be performed by choosing nonzero entries of least valuation and clearing their rows and columns by integral ratios. For the internal prefix spaces take independent suffix arrays of prefixes and solve for coordinates by nonsingular minors. There are finitely many pivot choices in fixed format. After clearing denominators this adds only finitely many integer polynomial tests in the original tensor. The zero tensor can be detected separately.
+\end{proof}
+
+For example, for rational decreasing probability vectors $q_i$ the energy of \cite[Section 8]{Path} uses exactly the support direction $h_{ij}=q_{ij}-q_{i,j+1}$, with $q_{i,r_i+1}=0$. Thus Theorem~\ref{thm:energy} evaluates it by one determinant even with repeated or zero probabilities. The path price and all the canonical probability vectors follow from the profile by the variational formula in \cite[Theorem 8.2]{Path}.
+\begin{corollary}[Good reduction of all path data]\label{cor:good}
+Let a finite tensor have entries in a number field. Outside finitely many nonarchimedean places it has integral entries, and the following three lower profile polyhedra agree:
+\begin{enumerate}
+\item the original tensor with the given local valuation,
+\item the original tensor with the trivial valuation,
+\item its reduction over the residue field with the trivial valuation.
+\end{enumerate}
+This holds simultaneously for every ordering and grouping of its physical registers. In particular the exceptional set can be fixed before choosing any positive spacings or scales.
+\end{corollary}
+\begin{proof}
+There are finitely many orderings and groupings. Exclude poles of the entries, and exclude all finite places at which any nonzero value of one of the finitely many polynomials in Theorem~\ref{thm:path} is not a unit. Polynomial evaluation commutes with reduction on the remaining entries, and zeros stay zero. Thus the three finite lists of valuations, with infinity for zeros, agree. The ranks and any required choices of compression can be fixed by including the pivot tests. Apply Theorem~\ref{thm:path}.
+\end{proof}
+
+\begin{remark}
+This is a path statement at fixed tensor format. It gives neither a simultaneous optimum in one basis for all places nor a decision rule for prices on arbitrary metric configurations. In particular the finite list does not assert simultaneous Smith reduction for unrelated filtrations. Its construction may be very large. The use of valuation comparisons for a fixed formula and the absolute sizes of denominators should be distinguished from numerical stability at finite precision.
+\end{remark}
+
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors/Lean/README.md}{Verification scope}}\par
+\small
+\begin{thebibliography}{99}
+\bibitem{Path} \emph{Tensor prices and canonical distributions on a line}, companion note, 1 January 2027. Source file \texttt{PathPrices.tex}.
+\bibitem{QE} D.~Marker, \href{https://homepages.math.uic.edu/~marker/math512-f18/vf-4.pdf}{Algebraically closed valued fields}, lecture notes on valued fields, Chapter 4, Theorem 4.4. The theorem is quantifier elimination in the language of rings with valuation divisibility.
+\bibitem{Gubler} W.~Gubler,
+\href{https://arxiv.org/abs/1108.6126}{A guide to tropicalizations}, 2011.
+\bibitem{Sh} M.~Kharitonov,
+\href{https://arxiv.org/abs/1411.7435}{Estimates in Shirshov height theorem}, 2014.
+\bibitem{DM} H.~Derksen and V.~Makam,
+\href{https://arxiv.org/abs/1512.03393}{Polynomial degree bounds for matrix semi-invariants}, 2015.
+\bibitem{IQS} G.~Ivanyos, Y.~Qiao and K.~V.~Subrahmanyam,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2017.55}{Constructive non-commutative rank computation is in deterministic polynomial time}, ITCS 2017.
+\bibitem{Hirai} H.~Hirai,
+\href{https://doi.org/10.1137/18M1190823}{Computing the degree of determinants via discrete convex optimization on Euclidean buildings}, SIAM J. Appl. Algebra Geom. (2019).
+\end{thebibliography}
+\end{document}

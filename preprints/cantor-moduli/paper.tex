@@ -1,0 +1,1776 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+\hypersetup{pdftitle={Sharp moduli for maps and embeddings of Cantor spaces}}
+\newcommand{\dom}{\mathsf X}
+\newcommand{\ran}{\mathsf Y}
+\newcommand{\md}[1]{\omega_{#1}}
+\newcommand{\ld}{\log_2}
+\newcommand{\fiA}{F_A}
+\newcommand{\tiB}{G_B}
+\newcommand{\Int}[1]{\mathcal I_{#1}}
+\newcommand{\Ass}{\dim_{\mathrm A}}
+\title{\vspace{-8mm}Sharp moduli for maps and embeddings\\of Cantor spaces}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Sharp moduli for maps and embeddings of Cantor spaces}}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\begin{abstract}
+Give the full $q$-ary and $b$-ary boundaries the distances of their
+smallest common cylinders, measured in uniform mass. Suppose the two
+integer bases are multiplicatively independent. We characterize the
+moduli of an embedding and its inverse, both for an entire boundary and
+for a subset of positive measure. For example, a Lipschitz embedding of
+the entire boundary is possible with inverse modulus
+$r\log^2(1/r)$, and the exponent two is sharp. On a set of arbitrarily
+large measure the threshold in the family
+$r\log(1/r)(\log\log\log(1/r))^\gamma$ is $\gamma=1$, including equality.
+For two-way Lipschitz constant $L$, the largest attainable dimension
+has deficit of order $L^{-2}$. We also compute finite one-way covering
+fractions and give exactly measure-preserving homeomorphisms on large
+sets. The main arithmetic estimate shows that integer rounding is
+unavoidable at a positive proportion of the steps. The positive-measure
+criterion uses two successive fluctuations on the same cylinders.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+Match the levels of two regular trees by the information carried by
+a vertex. At the matched levels the numbers of vertices differ by a
+bounded factor. This comparison misses the effect of having to allocate
+children by whole numbers at \emph{all} the intervening levels. The
+effect depends on whether one follows the least occupied cylinder,
+a uniformly sampled cylinder, or one of the cylinders where many
+preimages have accumulated. We give sharp modulus tests in all three
+situations.
+
+\subsection{Spaces and clocks}
+
+Let $\dom_q=\{0,\ldots,q-1\}^{\N}$, with
+\[
+ d_q(x,x')=q^{-\abs{x\wedge x'}},\qquad
+ \mu_q([v])=q^{-\abs v}.
+\]
+Here $\abs{x\wedge x'}$ is the common prefix length and $[v]$ is the
+cylinder of a word $v$. Use $d_q(x,x)=0$. Write $\dom=\dom_q$ and
+$\ran=\dom_b$, with measures $\mu$ and $\nu$. Both spaces are
+$1$-regular. Unless explicitly stated otherwise, $q,b\ge2$ are
+multiplicatively independent integers. Put $Q=\ld q$ and $P=\ld b$.
+Time is measured in bits. Other logarithms are natural.
+
+A \emph{penalty} is a nondecreasing function $A:[0,\infty)\to[1,\infty)$
+such that $2^{-t}A(t)$ is nonincreasing and tends to zero. Equivalently
+$\ld A$ is nondecreasing and $1$-Lipschitz, and $t-\ld A(t)$ tends to
+infinity. Put
+\[
+  \md A(r)=rA(\ld(1/r)),\quad 0<r\le1,\qquad \md A(0)=0.
+\]
+For a pair $A,B$ we ask for an injection $f:E\to\ran$, $E\subseteq\dom$,
+such that with $r=d_q(x,x')$ and $\rho=d_b(fx,fx')$,
+\begin{equation}
+             \rho\le L_+\md A(r),\qquad
+             r\le L_-\md B(\rho)                       \label{eq:bi}
+\end{equation}
+for all $x,x'\in E$. The constants are at least one. The first inequality
+also makes sense on its own for maps that need not be injective.
+All assertions of existence on infinite spaces allow fixed constants.
+The constants in quantitative estimates are independent of the
+penalties unless indicated otherwise.
+
+For $j=1,2$ write
+\[
+ \Int j(A\mid a,t)=\int_a^t A(u)^{-j}\,du,\qquad
+ \Int j(A)=\Int j(A\mid 0,\infty).
+\]
+Integrals and sums at any fixed positive mesh are interchangeable for
+convergence. A bounded displacement of time changes the value of a
+penalty by at most a bounded factor.
+
+\subsection{The whole source or just a large subset}
+
+The first distinction is between using all the source and having to
+cover all the target.
+
+\begin{thm}[Embedding of the entire source]\label{th:entire}
+There is a map satisfying \eqref{eq:bi} on $\dom$ if and only if
+\begin{equation}
+ \Int1(B)<\infty,\qquad
+ \sup_{t\ge0}\Int1(A\mid0,t)\Int1(B\mid t,\infty)<\infty .
+ \label{eq:first}
+\end{equation}
+More quantitatively, take all words at depth $\floor{N/Q}$, with
+the same distances between distinct words, and embed them into $\ran$.
+The conditions
+\begin{equation}
+ \Int1(B\mid0,N)\le L_-,\qquad
+ \sup_{0\le t\le N}\Int1(A\mid0,t)\Int1(B\mid t,N)\le L_+L_-
+ \label{eq:finitefirst}
+\end{equation}
+are necessary and sufficient up to constants. Namely, existence implies
+\eqref{eq:finitefirst} with the right sides multiplied by a constant.
+If \eqref{eq:finitefirst} holds, there is an embedding with constants
+$C L_+,C L_-$. Here $C$ depends only on $q,b$. This also works with
+$N=\infty$ and source $\dom$.
+\end{thm}
+
+For a positive-measure source the cost involves a series of small
+probabilities. It is convenient to use
+\[
+       \fiA(t)=\Int2(A\mid0,t),\qquad
+       \tiB(t)=\Int2(B\mid t,\infty).
+\]
+
+\begin{thm}[Positive measure on the source]\label{th:pos}
+An embedding satisfying \eqref{eq:bi} exists on a compact set $E$
+of positive $\mu$-measure if and only if $\Int2(B)<\infty$ and the
+following test holds. If $\Int2(A)<\infty$ there is no further condition.
+Otherwise take $\fiA(t_k)=2^k$, $k\ge0$. The test is
+\begin{equation}
+      \sum_{k\ge0}\exp\left(-\frac{c}
+               {\sqrt{2^k\,\tiB(t_k)}}\right)<\infty
+                   \quad\text{for some }c>0 .              \label{eq:second}
+\end{equation}
+Equivalently one can replace $\tiB(t_k)$ by
+$\Int2(B\mid t_k,t_{k+1})$. Whenever the conditions hold,
+$\mu(E)$ can be made arbitrarily close to one.
+\end{thm}
+
+The test in Theorem~\ref{th:pos} has an asymmetric conclusion. The
+image can have measure zero. In the next table the penalties satisfy
+$A(t)\asymp(1+t)^\alpha$, $B(t)\asymp(1+t)^\beta$,
+$\alpha,\beta\ge0$. Altering them on a fixed initial interval to
+meet the monotonicity conditions does not affect existence.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Requirement in \eqref{eq:bi} & Necessary and sufficient condition\\
+\hline
+Full source & $\beta>1,\quad\alpha+\beta\ge2$\\
+Positive source measure & $\beta>1/2,\quad\alpha+\beta>1$\\
+Positive measure on both sides & $\alpha>1/2,\quad\beta>1/2$\\
+Homeomorphism of the two boundaries & $\alpha>1,\quad\beta>1$\\
+\hline
+\end{tabular}
+\end{center}
+
+For instance, when $0\le\alpha<1/2$ and
+\[
+ A(t)\asymp(1+t)^\alpha,\qquad
+ B(t)\asymp(1+t)^{1-\alpha}\big(\log\log(\e^{\e}+t)\big)^\gamma,
+\]
+we have $t_k\asymp 2^{k/(1-2\alpha)}$ and
+$\sqrt{2^k\,\tiB(t_k)}\asymp(\log(k+2))^{-\gamma}$. Thus a positive
+source is possible precisely for $\gamma\ge1$. The third logarithm
+in the abstract occurs because $t=\ld(1/r)$. For the first row
+a different endpoint occurs if $A(t)\asymp1+t$ and
+$B(t)\asymp(1+t)(\log(2+t))^\gamma$. In this case
+\eqref{eq:first} holds precisely for $\gamma\ge2$.
+
+\subsection{One-way coverage and simultaneous matching}
+
+For a set $E$ in an alphabet of base $q$ define
+\[
+  p_E(t)=q^{-i}\#\{v:\abs v=i,\ [v]\cap E\ne\varnothing\},
+                  \qquad i=\floor{t/Q}.
+\]
+Use the corresponding definition for each other base. These
+nonincreasing quantities tend to the measure of the closure.
+For compact sets of paths the statements below involve only
+ordinary Borel measures.
+
+\begin{thm}[One or both boundaries]\label{th:onto}
+There is a surjection from $\dom$ to $\ran$ with modulus
+$C\md A$ precisely when $\Int1(A)<\infty$. The corresponding
+condition for an image of positive measure is $\Int2(A)<\infty$,
+even if one allows the map to be defined on a subset.
+
+If both $\Int1(A)$ and $\Int1(B)$ are finite, there is a homeomorphism
+of the two whole spaces satisfying \eqref{eq:bi}. If both
+$\Int2(A)$ and $\Int2(B)$ are finite, then for every $0<m<1$
+there are compact subsets of mass $m$ and a homeomorphism between
+them satisfying \eqref{eq:bi} which preserves the restricted measures
+exactly. In both assertions the integral conditions are also necessary.
+\end{thm}
+
+The next result gives different finite costs for one-way and two-way
+maps. It uses a single penalty $W$ and sets $V(t)=\Int2(W\mid0,t)$.
+For one-way maps we use the single constant $L$, and in the two-way
+case $L_+=L_-=L$.
+%
+
+\begin{thm}[Finite observations]\label{th:size}
+There are positive constants $c,C$ and $L_0\ge1$, depending only on
+the two bases, with the following properties.
+\begin{enumerate}
+\item For a map $f:E\to\ran$ with modulus $L\md W$, $L\ge1$,
+\begin{equation}
+           p_{f(E)}(t)\le C\min\{1,L/\sqrt{V(t)}\}.
+\end{equation}
+For each $t>0$ this is attainable up to a constant with $E=\dom$,
+with the same $L$.
+\item For an embedding with both moduli $L\md W$, $L\ge1$,
+\begin{equation}
+      \max(p_E(t),p_{f(E)}(t))\le C\exp(-c V(t)/L^2).          \label{eq:decay}
+\end{equation}
+For $L\ge L_0$ there are a single pair of compact sets, an embedding between
+them and a common probability on the graph such that both marginal
+masses on every cylinder at time $t$ are at most
+\begin{equation}
+                   C2^{-t}\exp(C V(t)/L^2).                 \label{eq:mass}
+\end{equation}
+\item For finite words on both sides at depths $\floor{N/Q}$ and
+$\floor{N/P}$, the maximum size of a two-way matching is between
+$c2^N\exp(-CV(N)/L^2)$ and $C2^N\exp(-cV(N)/L^2)$ for $L\ge L_0$.
+\end{enumerate}
+\end{thm}
+
+\begin{cor}[Loss of dimension]\label{cor:dim}
+Let $s(L)$ be the supremum of the Hausdorff dimensions of subsets of
+$\dom$ admitting an $L$-bi-Lipschitz embedding into $\ran$, using
+$L$ in each inequality. Then
+\[
+                      1-s(L)\asymp L^{-2}\qquad(L\to\infty).
+\]
+The same estimate holds with Assouad dimension in place of Hausdorff
+dimension. With the scale-invariant convention
+$\mathrm{Lip}(f)\mathrm{Lip}(f^{-1})\le D$, the deficit is of order
+$D^{-1}$.
+\end{cor}
+
+A choice of a different fixed breadth at every generation is not needed
+for these separations. Two homogeneous Cantor sets with strong
+separation and equal dimension already furnish Euclidean examples,
+as explained in Section~\ref{sec:examples}.
+
+\subsection{Related results and plan of proof}
+
+Nairne \cite[Theorem 1]{Na} characterized bi-Lipschitz embeddings of
+regular symbolic Cantor spaces in terms of the parameters of the
+trees. In particular, at equal dimension the two branching numbers
+must be powers of a common integer. His obstruction includes a
+recurrence with integer rounding. Balka and Keleti
+\cite[Theorem 1.17]{BK} proved that for equal-dimensional strongly
+separated self-similar sets, when the source is homogeneous, the
+existence of a Lipschitz surjection is equivalent to bi-Lipschitz
+equivalence. Ruan and Xiao \cite[Theorems 1.3 and 1.5]{RX} obtained
+a surjection from the positive-measure intersection of a Lipschitz
+image with the target, and an equivalence result for a homogeneous
+target. See also Llorente and Mattila \cite{LM} on extending conclusions
+from bi-Lipschitz equivalent subsets of positive measure. These
+qualitative obstructions at the Lipschitz endpoint are already known.
+
+In the direction of less regular maps, L\"u, Lou, Wen and Xi
+\cite[Corollary 2]{LLWX} give criteria for quasi-Lipschitz equivalence
+of uniformly disconnected Moran sets. Guo, Li and Wang
+\cite[Theorem 1]{GLW} obtain quasi-Lipschitz equivalent subsets of
+full dimension in Euclidean regular sets of equal dimension. Here the
+ratio of the logarithms of small distances tends to one. Prescribing
+a rate for the additive discrepancy of these logarithms leads to the
+integral and series tests above.
+
+The balanced distribution of integer counts in
+Section~\ref{sec:allocation} is shared with the rank problem for
+prefix tensors \cite[Section 5]{Rank}. That comparison optimizes
+how many leaves survive a restriction. For an embedding we need
+forward and reverse estimates on the same surviving cylinders,
+with a prescribed modulus in each direction.
+Our arguments are quantitative. In Section~\ref{sec:round} we show
+that positive integer trajectories with bounded rounding errors
+must round at a positive density of times, up to a sublinear power of
+their maximum height. The proof uses a lower bound on real logarithmic
+forms and a divisibility test at one finite prime. In
+Section~\ref{sec:allocation} we apply this to extreme paths and to a
+martingale, obtaining a linear cost for complete coverage and a
+quadratic cost for a positive fraction. The two-sided problem with
+positive measure required only on the source needs a further step.
+A forward allocation concentrates a definite fraction of its mass on
+a family of cylinders. On \emph{those very cylinders} the inverse
+has too few prefixes to reach all the required descendants. Sections
+\ref{sec:excursion}--\ref{sec:positive} quantify this argument. The
+constructions in Sections~\ref{sec:grids}--\ref{sec:exact} rotate
+paired intervals before rounding their endpoints. A choice made
+at one step has to be safe for all later grids.
+
+\section{How often rounding is unavoidable}\label{sec:round}
+
+Put $\theta=Q/P$. We use constants $c,C>0$ that can change at each
+occurrence. In this section they depend on $q,b$ and the indicated
+comparison constants. A time step of a clock can have zero output
+digits.
+
+\begin{lem}[Local density]\label{lem:local}
+Fix $K>0$. Let $m_0,\ldots,m_n$ be integers with
+\begin{equation}
+        |m_j-m_i-\theta(j-i)|\le K\qquad(0\le i<j\le n).
+                                                       \label{eq:band}
+\end{equation}
+Let $R_0,\ldots,R_n$ be positive integers and
+\[
+       R_i=q b^{-(m_i-m_{i-1})}R_{i-1}+e_i,\qquad |e_i|\le1 .
+\]
+There are $c,C>0$ and $0<\eta<1$ such that
+\begin{equation}
+    \#\{1\le i\le n:e_i\ne0\}\ge
+              cn-C\left(1+\max_{0\le i\le n}R_i^\eta\right).
+                                                       \label{eq:density}
+\end{equation}
+One may take $\eta$ arbitrarily small, changing the other constants.
+\end{lem}
+
+\begin{proof}
+There is a prime $p$ with
+\begin{equation}
+            \Delta=\theta v_p(b)-v_p(q)>0 .             \label{eq:prime}
+\end{equation}
+Indeed the differences weighted by $\log p$ sum to zero, and they
+cannot all be zero. On the real side the lower bound for nonzero
+linear forms in logarithms of fixed algebraic numbers
+\cite{BW,Lin} gives $\kappa,\gamma>0$ such that
+\begin{equation}
+    |q^h b^{-k}-1|\ge\gamma h^{-\kappa}
+       \quad(h\ge1,\ k\in\Z,\ |k-h\theta|\le K).          \label{eq:real}
+\end{equation}
+Apply the bound to $h\log q-k\log b$ and use boundedness of the form
+in this range. Put $0<\eta<1/(1+\kappa)$.
+
+Start a block at a large integer $R$ and take
+$l=\floor{R^\eta}$ steps, provided they are available. All states
+in the block are comparable to $R$. In fact all multipliers along
+subintervals lie between $b^{-K}$ and $b^K$, so the propagated error
+on $h$ steps is at most $b^K h$. If a state repeats after $h\le l$
+steps, \eqref{eq:real} gives $R h^{-\kappa}\lesssim h$, which is
+impossible for large $R$. Thus all starting states are distinct.
+
+Take $H=\ceil{C_0\log R}$ for a fixed large $C_0$. In a window of
+$H$ consecutive steps starting at $a$, record the positions $j$
+of nonzero errors $e_{a+j}$, their values and the integers
+$m_{a+j}-m_a$ \emph{at these positions only}. For a given position
+there are boundedly many choices. This follows for the time from
+\eqref{eq:band}, and for the error from bounded increments of $m$
+and integrality of $R_i$. The identity
+\begin{equation}
+ b^{m_{a+H}-m_a}R_{a+H}
+ = q^H R_a + \sum_{j=1}^H q^{H-j} b^{m_{a+j}-m_a} e_{a+j}
+                                                       \label{eq:record}
+\end{equation}
+shows that two windows with identical records satisfy
+\[
+        v_p(R_a-R_{a'})\ge H\Delta-O(1).
+\]
+Indeed the sums cancel, while both terms on the left have valuation
+at least $(\theta H-K)v_p(b)$. Choosing $C_0$ sufficiently large
+makes the resulting divisor larger than both starting states. This
+contradicts distinctness.
+
+For a small $\delta>0$ the number of records with at most $\delta H$
+nonzero positions is at most
+\[
+           \sum_{j\le\delta H}\binom Hj C_1^j\le R^{\eta/2}
+\]
+for large $R$. To see this, for $0<x<1$ bound the sum by
+$x^{-\delta H}(1+C_1x)^H$ and choose first $x$, then $\delta$.
+Consequently at least $l/2$ windows have more than $\delta H$ nonzero
+errors. There are at most $H$ windows containing any one step. Thus
+at least $\delta l/2$ steps in the block have nonzero error. It is
+important here that the windows slide.
+
+For starting values below the fixed threshold, choose one fixed length
+$H_0$ large enough that \eqref{eq:record} with no errors would force
+$v_p(R_a)\ge H_0\Delta-O(1)$, which is impossible. We have proved a
+uniform positive proportion on every complete block. Starting at the
+left endpoint, take successive blocks with the prescribed length for
+their first state. At most one incomplete block remains. Its length
+is bounded by the error term in \eqref{eq:density}.
+\end{proof}
+
+\begin{lem}[Weighted density]\label{lem:weighted}
+On an integer interval $i_0\le i\le i_1$ put
+$\lambda_i=q^i/b^{m_i}$. Suppose
+\[
+        C_0^{-1} U_i\le\lambda_i\le C_0 U_i,
+       \qquad 0<L\le U_i\le U_{i+1}
+\]
+with the monotonicity imposed where both terms are present. Let the
+positive integer path have the recurrence of Lemma~\ref{lem:local}
+and satisfy $R_i\le D\lambda_i$. Then for $s=1,2$,
+\begin{equation}
+ \sum_{i=i_0+1}^{i_1} \frac{\ind_{\{e_i\ne0\}}}{\lambda_i^s}
+ \ \ge\
+ c\sum_{i=i_0+1}^{i_1}\lambda_i^{-s}
+        - C\big(L^{-s}+D^\eta L^{\eta-s}\big).
+                                                        \label{eq:weight}
+\end{equation}
+The same holds if all $\lambda_i$ are multiplied by a common positive
+number and the comparisons and upper bound use these new values.
+\end{lem}
+
+\begin{proof}
+Split into the consecutive bands $2^j L\le U_i<2^{j+1}L$, $j\ge0$.
+Within a band \eqref{eq:band} holds with a fixed constant by taking
+ratios of $\lambda$. Ignore the transition into the band and apply
+Lemma~\ref{lem:local} to the rest. The cost of the transition and
+the incomplete block is at most
+$C(2^jL)^{-s}(1+(D 2^jL)^\eta)$. Sum the two geometric series.
+\end{proof}
+
+For all the clocks arising from a modulus $A$, one choice is
+\begin{equation}
+ m_i=\max\{0,\floor{(iQ-\ld A(iQ))/P}\},\qquad
+ U_i=\min(q^i,A(iQ)).                                    \label{eq:clock}
+\end{equation}
+Here $U_i\le\lambda_i\le b U_i$, the clock is nondecreasing and
+$\Delta m_i=m_i-m_{i-1}$ is bounded by $\ceil{Q/P}$. If the
+forward modulus is $\md A$, a common $i$-letter prefix determines
+the first $m_i$ target letters. For a sufficient condition on
+prefix assignments we use the ceiling in place of the floor. Then
+$\lambda_i$ remains comparable to $U_i$, the same increment bound
+holds, and sharing the first $m_i$ target letters gives the required
+modulus. Constants such as $L_+$ are included by replacing $A$ by
+$L_+A$.
+
+We use two elementary comparisons repeatedly. For $s=1,2$ and
+$0\le a<t$ the sum of $\lambda_i^{-s}$ over $a<iQ\le t$ is comparable
+to $\Int s(A\mid a,t)$ up to bounded additive errors. The comparison
+comes from monotonicity and the fixed mesh, with
+$U_i^{-s}=\max(q^{-is},A(iQ)^{-s})$. After the truncation at zero
+has ceased, on a segment starting at $i_0$ the mesh error in comparing
+$\sum_{i=i_0+1}^{i_1}A(iQ)^{-s}$ to $Q^{-1}\Int s(A\mid i_0Q,i_1Q)$
+is at most $A(i_0Q)^{-s}$.
+
+\section{Covering fractions for a single clock}\label{sec:allocation}
+%
+
+We first work on any finite part of a nondecreasing clock. At source
+depth $i$ a prefix is assigned a target prefix of length $m_i$, with
+assignments consistent under truncation. At a target vertex of
+multiplicity $R$, its $d_i=b^{m_i-m_{i-1}}$ children at the next
+observation get a total of $qR$ source prefixes. Missing source branches
+can always be filled in for upper bounds. One may keep several
+distinct copies of an initial source prefix. The target space of paths
+is sampled uniformly.
+
+\begin{lem}[Optimal allocation]\label{lem:allocation}
+For any prescribed number of initial copies, split $qR$ at each step
+as evenly as possible among the $d_i$ children. This rule simultaneously
+maximizes the fraction covered at every depth. It minimizes the
+expectation of every convex function of the final multiplicity, and
+maximizes that of every concave function.
+\end{lem}
+
+\begin{proof}
+For a concave terminal reward on the nonnegative integers, a transfer
+of one unit from a larger part to a smaller part cannot decrease the
+total reward when the parts differ by at least two. The resulting
+optimum, averaged over the children, is the linear interpolation of
+the reward at $qR/d_i$. This is concave in $R$. Backward induction
+proves the assertion. Apply it to the concave reward
+$\ind_{\{R>0\}}$ and to the negatives of convex rewards.
+\end{proof}
+
+Write $R_i$ for the multiplicity on a random target path for this
+allocation. Allow a common rescaling of all $\lambda_i$ and put
+\[
+       S_i=R_i/\lambda_i,\qquad
+       V=\sum_{i=i_0+1}^{i_1}\lambda_i^{-2},\qquad z=S_{i_0}.
+\]
+Then $S$ is a nonnegative martingale with absorbing state zero.
+Its increments have absolute value at most $1/\lambda_i$. The error
+$e_i=R_i-qR_{i-1}/d_i$ is nonzero along a path exactly when the
+division at its parent is inexact. If $d_i\le d_*$, both conditional
+probabilities at such a step are at least $1/d_*$. In particular
+\begin{equation}
+ c_*\lambda_i^{-2}\ind_{\{e_i\ne0\}}
+ \le \E_{i-1}(S_i-S_{i-1})^2\le\lambda_i^{-2}.
+                                                        \label{eq:var}
+\end{equation}
+We write $\E_{i-1}$ for conditional expectation given the history
+through step $i-1$. For any bounded stopping time $\tau$ in the segment,
+\begin{equation}
+ \E S_\tau=z,\qquad
+ \E(S_\tau-z)^2=
+ \E\sum_{i=i_0+1}^{\tau}\E_{i-1}(S_i-S_{i-1})^2.          \label{eq:stop}
+\end{equation}
+These are finite sums, obtained by expanding the square of the
+stopped process and conditioning.
+
+\begin{prop}[Finite survival]\label{prop:survival}
+Suppose the $d_i$ are bounded and the comparisons of
+Lemma~\ref{lem:weighted} hold with $L=1$. Uniformly in the segment
+and the initial multiplicity, if $V$ is sufficiently large then
+\begin{equation}
+       \Prb(R_{i_1}>0)\asymp\min(1,z/\sqrt V).
+                                                        \label{eq:survive}
+\end{equation}
+For the lower bound alone, suppose only that $\lambda_i^{-1}\le C$
+and $V$ is finite, without imposing a bound on $d_i$. Then
+$\Prb(R_{i_1}>0)\gtrsim_C\min(1,z/\sqrt{1+V})$.
+\end{prop}
+
+\begin{proof}
+For the upper bound take $D=\sqrt V$. We may suppose $z\le D$.
+Stop at the first $S_i>D$ or at the end. A crossing has probability
+at most $z/D$. The stopped second moment is at most $(D+C)z$.
+On a path surviving without a crossing the sum in \eqref{eq:stop}
+is at least $cV-C(1+D^\eta)$ by \eqref{eq:weight} and \eqref{eq:var}.
+This is at least $cV/2$ for large $V$. The second identity in
+\eqref{eq:stop} now bounds the remaining probability by $Cz/D$.
+
+For the lower bound take $D=2\sqrt{1+V}$. From any value at least
+$D$ the conditional probability of subsequent extinction is at most
+$V/D^2\le1/4$. If $z<D$, stop at the first value at least $D$ or at
+the end. The stopped variable has mean $z$, is at most $D+C$, and
+is positive only on crossing or on survival without crossing. Hence
+the final survival probability is at least $3z/(4(D+C))$.
+\end{proof}
+
+\begin{prop}[Transfer between times]\label{prop:transfer}
+Suppose $f:E\to\ran$ has modulus $\md A$. For $0\le a<t$ with
+$V=\Int2(A\mid a,t)$ greater than a fixed constant,
+\begin{equation}
+             p_{f(E)}(t)\le C V^{-1/2} p_E(a).            \label{eq:transfer}
+\end{equation}
+The proof needs only prefix assignments consistent with the floor
+clock \eqref{eq:clock}. The constant is independent of the starting
+time and the penalty there.
+\end{prop}
+
+\begin{proof}
+Set $i_0=\ceil{a/Q}$ and $i_1=\floor{t/Q}$. We can assume
+$i_0<i_1$. Group the occupied $i_0$ prefixes by their assigned target
+prefix $y$ at $m_{i_0}$, and let the counts be $k_y$. Extend the
+assignments to all descendants of those source prefixes. This can be
+done successively, letting a missing child take an arbitrary extension
+of its parent's label. By Lemma~\ref{lem:allocation} and
+Proposition~\ref{prop:survival}, the fraction of descendants of $y$
+covered at $m_{i_1}$ is at most $C k_y/(\lambda_{i_0}\sqrt V)$.
+The use of $\lambda_{i_0}$ here is essential. Since
+$m_{i_1}\le\floor{t/P}$,
+\[
+      p_{f(E)}(t)\le \frac{C}{\sqrt V}
+              \sum_y b^{-m_{i_0}}\frac{k_y}{\lambda_{i_0}}
+             =\frac{C}{\sqrt V}p_E(i_0Q).
+\]
+Use monotonicity for the final comparison.
+\end{proof}
+
+\begin{proof}[Proof of the one-way estimate in Theorem~\ref{th:size}]
+Use \eqref{eq:transfer} with $a=0$ and $A=LW$ for the upper bound,
+or the trivial bound when its energy is small. For the lower bound put
+$I=\floor{t/Q}$ and $J=\floor{t/P}$. If $I=0$, even a constant
+map covers a fraction $b^{-J}\ge1/q$. Otherwise use the ceiling
+clock for $LW$ through $I-1$, and at $I$ take the larger of the
+ceiling value and $J$. The last jump may be large, but the extra
+contribution to $V$ is bounded since $b^J/q^I\le q$.
+The initial value is one and the sum of the squared steps is at most
+$C(1+V(t)/L^2)$. The lower bound of
+Proposition~\ref{prop:survival} applies. Continue each source
+$I$-cylinder constantly into its assigned target cylinder. The
+ceiling clock gives modulus $L\md W$ even at the last split.
+The fraction at $J$ is at least the fraction at the final assigned
+level.
+\end{proof}
+
+Taking $t\to\infty$ in the upper bound gives the necessity of
+$\Int2(A)<\infty$ for an image of positive measure. Conversely, if
+this integral is finite, make one balanced allocation at all depths
+of the ceiling clock. The consistent labels give a continuous map on
+$\dom$. At every observation the lower bound is positive uniformly.
+The image is compact, so has positive measure.
+
+\subsection{The least and the most occupied paths}
+
+The analogous complete-coverage computation uses a different power
+of $\lambda$. We give it also on a late segment, where the initial
+normalized supply can be very small.
+
+\begin{lem}[Extreme allocations]\label{lem:extreme}
+Suppose $\lambda_i\asymp U_i$ with $U_i$ nondecreasing,
+and $d_i$ bounded as above.
+\begin{enumerate}
+\item If one starting target vertex has $R$ input copies and all
+target descendants at the last observation are covered, then
+\begin{equation}
+                \sum_{i=i_0}^{i_1}\lambda_i^{-1}\le C R/\lambda_{i_0}.
+                                                        \label{eq:all}
+\end{equation}
+If $R/\lambda_{i_0}>\sum_{i>i_0}\lambda_i^{-1}$, complete coverage
+is possible.
+\item For the floor clock of $A$ from the initial root, if the entire
+source tree is assigned, some target prefix at $m_i$ receives source
+mass at least
+\begin{equation}
+        c\big(1+\Int1(A\mid0,iQ)\big)b^{-m_i}.            \label{eq:peak}
+\end{equation}
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For the first assertion take the floor recurrence
+$R_i=\floor{qR_{i-1}/d_i}$ from $R_{i_0}=R$. At each step some
+child is no more occupied than the floor of the average. Conversely,
+balanced allocation attains this guaranteed minimum. Thus the last
+value is positive. Writing $z=R/\lambda_{i_0}$, we have
+\[
+     0<S_i\le z,\qquad
+     \sum_{i>i_0}|e_i|/\lambda_i=z-S_{i_1}.
+\]
+Nonzero errors have size at least $1/d_*$. Apply \eqref{eq:weight}
+with $s=1$, $D=z$, $L=U_{i_0}$. Since $zL\gtrsim1$,
+the subtracted term is $O(z)$ even when $z<1$. This proves
+\eqref{eq:all}. Sufficiency follows by bounding each error by one.
+
+For \eqref{eq:peak} use the ceiling recurrence instead. Its value
+is attained or exceeded by following a most occupied child. Now
+$S_i$ is nondecreasing and at most $D=1+\sum_{j=1}^i\lambda_j^{-1}$.
+The weighted bound gives
+$S_i\ge cD-C(1+D^\eta)$. For bounded $D$ use $S_i\ge1$.
+The mesh comparison proves the result.
+\end{proof}
+
+In particular the least number of root copies needed to cover the
+entire target at a finite floor or ceiling clock through level $i$
+is comparable to $1+\Int1(A\mid0,iQ)$. A surjection on the boundary
+therefore requires $\Int1(A)<\infty$. Sufficiency for a single
+copy and some multiplicative constant will follow from the
+homeomorphism construction in Section~\ref{sec:exact}.
+
+\section{Two estimates for large fluctuations}\label{sec:excursion}
+
+We next quantify what happens off the typical scale in
+\eqref{eq:survive}. The normalization can be very different on the
+outward and return trips. In particular the error term in
+\eqref{eq:weight} must retain its dependence on $L$.
+
+
+\subsection{A quadratic payment on fixed blocks}
+
+Call a segment an $(h,D)$-block if the individual balanced steps
+have size at most $h$ and every balanced path which stays in
+$(0,D]$ throughout it pays
+\begin{equation}
+                       \sum_i(S_i-S_{i-1})^2\ge8h^2 .
+                                                        \label{eq:block}
+\end{equation}
+The payment uses the realized increments. By \eqref{eq:weight}
+the same lower bound as for the sum of conditional variances, with
+possibly different constants, holds for this sum on such paths.
+Indeed if $e_i\ne0$ then $|e_i|\ge1/d_*$.
+
+\begin{lem}[Moving the threshold]\label{lem:ramp}
+On an $(h,D)$-block start at $z$ and denote the final value by $S$.
+Use one of the following three choices of $X(u)$ and $g(u)$:
+\[
+\begin{array}{c|c|c}
+X(u)&g(u)&\text{restriction}\\ \hline
+ u-t&(u-t-h)_+&0\le t,\quad t+2h\le D\\
+ t-u&(t-u-h)_+&2h\le t\le D\\
+ 2h-u&h\ind_{\{u=0\}}&2h\le D.
+\end{array}
+\]
+Then
+\begin{equation}
+                 X(z)_+\le8\,\E g(S).                     \label{eq:move}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $x=X(u)$. If $x\le0$ there is nothing to prove starting
+there. If $x\ge2h$, the conditional expected terminal payment from
+$u$ is at least $x/2$, by convexity and preservation of the mean
+in the first two rows, and absorption at zero in the third.
+%
+
+Start inside $0<x<2h$. Set $v=8h^2$ initially and subtract
+$(S_i-S_{i-1})^2$ at step $i$. The quantity
+\[
+                         x^2+hx+v-8h^2
+\]
+has unchanged conditional mean at each step because $X$ has slope
+$1$ or $-1$. Stop at the first exit of $x$ from $(0,2h)$ or the end.
+At a lower exit $-h\le x\le0$ and the quantity is nonpositive.
+With no exit, the state remained in $(0,D]$, so $v\le0$ and again
+the quantity is nonpositive. At an upper exit $2h\le x\le3h$, it
+is at most $4hx$, bounded by $8h$ times the conditional expected
+terminal payment. The initial quantity was at least $hX(z)$.
+Taking expectations proves \eqref{eq:move}.
+\end{proof}
+
+Consequently $j$ successive $(h,D)$-blocks, possibly followed by
+an arbitrary tail, with $(j+1)h\le D$, give
+\begin{equation}
+          z\le8^j\E(S-Z)_+\qquad(0\le Z\le jh).           \label{eq:call}
+\end{equation}
+Apply the first row with $t=0,h,\ldots,(j-1)h$. On $m\ge1$
+successive blocks with $(m+1)h\le D$, applying the second row
+from $t=(m+1)h$ down to $3h$, then the third row, gives
+\[
+               ((m+1)h-z)_+\le 8^m h\,\Prb(S=0).
+\]
+In particular
+\begin{equation}
+           1-Zz\le8^m\Prb(S=0)
+           \qquad\big(Z(m+1)h\ge1\big).                    \label{eq:put}
+\end{equation}
+The extra tail is allowed by convexity and absorption. The terminal
+rewards in \eqref{eq:call} and \eqref{eq:put} are convex in the
+terminal multiplicity. Hence both inequalities hold also for any
+consistent assignment using all descendants, by
+Lemma~\ref{lem:allocation}. There is no need to assume the actual
+assignment is balanced or to choose new block endpoints on different
+paths.
+
+\subsection{Excursions in two normalizations}
+
+\begin{lem}[Excursions]\label{lem:exc}
+Let $n=2^k$ and $1/k\le w\le1$. Put $Z=\sqrt{n/w}$. In each part
+consider a segment as in Proposition~\ref{prop:survival} with bounded
+$d_i$ and with the comparisons of Lemma~\ref{lem:weighted}. Let $z$
+be the starting normalized multiplicity, and $S$ the final one. Fix
+$c_0>0$. For $k$ sufficiently large the estimates below hold uniformly.
+\begin{enumerate}
+\item If $L=1$ is admissible and $V\ge c_0n$, then
+\begin{equation}
+                 \E(S-Z)_+\ge c\exp(-C/w) z.              \label{eq:big}
+\end{equation}
+\item If $L=c_0n$ is admissible and $V\ge c_0 w^2/n$, then
+\begin{equation}
+          \Prb(S=0)\ge c\exp(-C/w)(1-Zz)_+.          \label{eq:dead}
+\end{equation}
+\end{enumerate}
+Both lower bounds apply to any consistent allocation using all
+descendants of the initial copies.
+\end{lem}
+
+\begin{proof}
+We prove the estimates for the balanced rule. The last assertion
+then follows from Lemma~\ref{lem:allocation}, since the two terminal
+rewards are convex on the nonnegative integers. For a fixed small
+$\delta>0$, take the following heights and step sizes:
+\[
+\begin{array}{c|c|c|c}
+ & L&D& h\\ \hline
+ \text{upward} &1&4Z&\delta\sqrt{nw}\\
+ \text{downward}& c_0 n &4/Z & \delta w^{3/2}/\sqrt n .
+\end{array}
+\]
+In either row the largest single increment in absolute value is
+$O(1/L)=o(h)$. The fixed error in the lower bound \eqref{eq:weight}
+with $s=2$ satisfies
+\[
+               O(L^{-2}+D^\eta L^{\eta-2})=o(h^2).
+\]
+For instance in the second row the second term is
+$O(n^{-2+\eta/2}w^{\eta/2})$ and $h^2=\delta^2 w^3/n$.
+All these little-oh estimates are uniform because $n=2^k$ and
+$w\ge1/k$.
+
+
+In the first row take $j=\ceil{Z/h}$ and in the second take
+$m=\ceil{1/(Zh)}$. In each case $(j+1)h\le D$ or $(m+1)h\le D$
+and the count is $O(1/(\delta w))$. Starting at the beginning of
+the segment, make successive blocks by stopping each when the
+deterministic sum of $\lambda_i^{-2}$ first reaches $K h^2$.
+For a sufficiently large fixed $K$ they satisfy \eqref{eq:block}
+by \eqref{eq:weight}. Each costs at most $(K+o(1))h^2$ of this
+sum. The required total is at most $C K\delta n$ in the first row
+or $C K\delta w^2/n$ in the second. Choose $\delta$ small after
+$K$ so these are available, then take $k$ large. Apply
+\eqref{eq:call} or \eqref{eq:put}, respectively.
+\end{proof}
+
+\section{The entire source forces a product bound}\label{sec:wholeNec}
+
+We prove necessity in Theorem~\ref{th:entire}. Absorb $L_+$ into $A$
+and $L_-$ into $B$. All constants in this section now depend only on
+the bases. Put $H(t)=1+\Int1(A\mid0,t)$. We show
+\begin{equation}
+                     H(t)\Int1(B\mid t,N)\le C
+                     \quad(0\le t\le N).                  \label{eq:hardy}
+\end{equation}
+It suffices to take $N$ finite, since an embedding of the entire
+boundary gives embeddings on any finite level by choosing one
+extension per word.
+
+Take $4P\le t\le N$ and $i=\floor{t/(4Q)}$. By \eqref{eq:peak}
+some target prefix $y$ at the forward floor clock $m_i$ receives a
+set of source $i$-words of total mass at least $cH(t)\nu([y])$.
+Indeed $H(iQ)\gtrsim H(t)$ by monotonicity of the integrand and
+the bounded mesh error. Now use the \emph{reverse} clock
+\[
+       l_j=\max\{0,\floor{(jP-\ld B(jP))/Q}\},\qquad
+       \lambda'_j=b^j/q^{l_j}.
+\]
+Let $j_0$ be the first $j$ with $jP\ge t/2$ and
+$jP-\ld B(jP)\ge iQ$. Write $j_1=\floor{N/P}$.
+
+If $j_0\le j_1$, all source words of length $l_{j_0}$ extending
+those $i$-words must be reached from inside $[y]$. Here
+$i\le l_{j_0}\le \floor{N/Q}$ and $m_i\le j_0$. A target word at
+$j_0$ meeting the image determines just one source $l_{j_0}$-word.
+The total available target mass is at most $\nu([y])$, so some
+required word $x$ has normalized reverse supply
+\[
+    z=\frac{\#\{\text{assigned }j_0\text{-words for }x\}}
+                    {\lambda'_{j_0}}\le C/H(t).
+\]
+Every descendant of $x$ at $l_{j_1}$ must be reached. By
+\eqref{eq:all}, filling missing reverse branches if necessary,
+\[
+             \sum_{j=j_0}^{j_1} B(jP)^{-1}\lesssim z.
+\]
+The sum bound with right side $C/H(t)$ holds also for an empty
+interval.
+
+For $t\le u\le N$ put $j=\floor{u/P}$. If $j<j_0$, then
+$jP\ge t/2$ so $B(u)^{-1}\le 2^{iQ+P-u}$. Its integral is
+$O(1/H(t))$, since $H(t)\le 1+t$. For $j\ge j_0$ use the sum
+bound. This proves \eqref{eq:hardy} for $t\ge4P$. The missing
+initial time interval has bounded length and $H$ is bounded there.
+This finishes necessity including the separate integral of $1/B$.
+
+\section{Paying for both fluctuations on the same cylinders}
+\label{sec:positive}
+
+Suppose $f:E\to\ran$ satisfies \eqref{eq:bi} with $\mu(E)>0$. Write
+$Y=f(E)$. Apply the one-way bound to the inverse to obtain
+$\Int2(B)<\infty$. Suppose $\Int2(A)=\infty$. Put
+\[
+       n=2^k,\qquad
+       P_k=\sqrt{2^k\Int2(B\mid t_k,t_{k+1})}.
+\]
+Here the times $t_k$ are defined by the original $A$, without its
+multiplicative constant. In the clocks use $A'=L_+ A$ and $B'=L_- B$.
+Constants in the necessity proof can depend on $L_\pm$ and $\mu(E)$.
+
+\subsection{A preliminary lower bound on the reverse penalty}
+
+We first show that for large $k$,
+\begin{equation}
+                            B(t_k)\gtrsim n .                 \label{eq:preB}
+\end{equation}
+Suppose $B(t_k)<n$. On the time interval $[t_k-n/4,t_k]$ use the
+constant $M=B'(t_k)$ in the reverse floor clock. This is a relaxation
+of the reverse constraints on the indicated levels. Here $t_k\ge n$
+and $M\le L_- n$, so the clock needs no truncation at zero. Its
+$\lambda'_j$ satisfy $M\le\lambda'_j\le qM$. Repeat the proof of
+\eqref{eq:transfer} on this interval, using the normalization
+$\lambda'_j/M$ in Proposition~\ref{prop:survival}. The sum of
+inverse squares in the new units is comparable to $n$, and each
+starting normalized supply is multiplied by $M$. Thus
+\[
+    \mu(E)\le p_E(t_k)
+      \lesssim (M/\sqrt n)\,p_Y(t_k-n/4)\lesssim M/n .
+\]
+For the last inequality use $\fiA(t_k-n/4)\ge 3n/4$ and the
+forward one-way bound. This proves \eqref{eq:preB}. Simply using
+\eqref{eq:transfer} with the unscaled energy here would not suffice,
+since that energy can be small.
+
+\subsection{A large forward allocation}
+
+Consider the large $k$ for which $P_k\ge1/k$. Write
+\[
+                 w=\min(1,P_k),\qquad Z=\sqrt{n/w}.
+\]
+Take source levels $i_0=\floor{t_{k-1}/Q}$ and $i_1=\floor{t_k/Q}$
+and the forward floor clock for $A'$. Its sum of squared steps on
+this interval is comparable to $n$. Extend every occupied source
+$i_0$-word through the entire subtree down to $i_1$, assigning
+consistent labels and keeping the original assignments wherever
+the words meet $E$. Give every resulting $i_1$-word its ordinary
+mass $q^{-i_1}$, whether it meets $E$ or not. For each target
+$m_{i_1}$-word $y$, let $z_y$ be the total mass assigned to it
+divided by $\nu([y])$. By \eqref{eq:big} in each starting group
+and then summing with the target weights,
+\begin{equation}
+     \sum_y (z_y-Z)_+\nu([y])
+         \ \ge\ c\exp(-C/w)p_E(t_{k-1}).              \label{eq:highmass}
+\end{equation}
+This estimate concerns the artificially completed tree. Even if
+most of its high values use missing source words this will force a
+loss in the assertion we want.
+
+\subsection{A shortage in the reverse direction}
+
+Use the reverse clock $l_j$ of Section~\ref{sec:wholeNec} for $B'$.
+Take $j_0$ minimal with $j_0P\ge t_k$ and
+$j_0P-\ld B'(j_0P)\ge i_1Q$, and put $j_1=\floor{t_{k+1}/P}$.
+We claim
+\begin{equation}
+       j_1>j_0,\qquad \lambda'_j\gtrsim n\quad(j\ge j_0),\qquad
+       \sum_{j_0<j\le j_1}(\lambda'_j)^{-2}\gtrsim w^2/n.
+                                                            \label{eq:reverse}
+\end{equation}
+Indeed \eqref{eq:preB} and monotonicity give the middle bound.
+Up to the first grid point after $t_k$ there is at most $P$ time to
+pay at rate $O(n^{-2})$. For $u\ge t_k$ with $t_k\le jP\le u<(j+1)P$
+and $j<j_0$, one has
+\[
+              B'(u)^{-1}\le \min(C/n,2^{t_k+P-u}).
+\]
+The square integrates to $O(n^{-2}\log n)$ in this range. Dropping
+a further bounded number of grid cells has cost $O(n^{-2})$. The
+original integral on $[t_k,t_{k+1}]$ for $B'$ was at least
+$L_-^{-2}w^2/n$, which dominates these losses. The mesh comparison
+now gives \eqref{eq:reverse}.
+
+Fix a word $y$ in \eqref{eq:highmass}. Extend the
+$i_1$-words assigned to it to \emph{all} their descendants at level
+$l_{j_0}$. They have total mass $z_y\nu([y])$. Every such descendant
+$x$ that meets $E$ can have its image only inside $[y]$. Assign
+each $j_0$-word there meeting the image to its unique $l_{j_0}$-word.
+If $R(x)$ reach $x$, then
+\[
+      \sum_x \mu([x])\,\frac{R(x)}{\lambda'_{j_0}}\le\nu([y]).
+\]
+Write $z'_x=R(x)/\lambda'_{j_0}$. By \eqref{eq:dead} and
+\eqref{eq:reverse}, even completing all available inverse branches
+cannot avoid missing at least a fraction
+$c\exp(-C/w)(1-Zz'_x)_+$ of the descendants of $x$ at $l_{j_1}$.
+Sum this using
+\begin{equation}
+ \sum_x\mu([x])(1-Zz'_x)_+
+   \ \ge\ \left(\sum_x\mu([x])-Z\sum_x\mu([x])z'_x\right)_+
+   \ \ge\ (z_y-Z)_+\nu([y]).                               \label{eq:joint}
+\end{equation}
+In particular a word introduced by completing the forward
+assignments and missing $E$ causes no difficulty. The threshold
+in the reverse estimate was chosen exactly to recover the forward
+excess in \eqref{eq:joint}.
+%
+
+The descendant lists for different $y$ are disjoint. Since
+$l_{j_1}Q\le t_{k+1}$, summing the losses and applying
+\eqref{eq:highmass} gives, with adjusted constants,
+\begin{equation}
+       p_E(t_{k+1})\le
+        \big(1-c\exp(-C/w)\big)p_E(t_{k-1}).               \label{eq:loss}
+\end{equation}
+The product along either parity stays positive, since
+$p_E\ge\mu(E)$. The omitted $k$ with $P_k<1/k$ give a summable
+series for any $C>0$. It follows that $\sum_k\exp(-C/P_k)<\infty$.
+
+\subsection{A useful smoothing of the test}\label{sec:smooth}
+
+If the last series converges for some $C$, set
+\[
+      R_k=2^{-k/4}+\sup_{\ell\ge0}2^{-|k-\ell|/4}P_\ell.
+\]
+Then $R_k\to0$, adjacent terms have ratio between $2^{-1/4}$
+and $2^{1/4}$, and $\sum_k\exp(-C'/R_k)<\infty$ for some $C'$.
+Indeed we can bound the exponential by the sum of the corresponding
+exponentials for the two terms with $C'/2$ in place of $C'$, and
+the one for the supremum by a sum over $\ell$. At fixed $\ell$
+summing over the distance gives at most $C''\exp(-C/P_\ell)$
+for sufficiently large $C'$, since the $P_\ell$ are bounded.
+Finally,
+\[
+       P_k^2\le 2^k\tiB(t_k)=
+               \sum_{j\ge0}2^{-j}P_{k+j}^2\le C''R_k^2 .
+\]
+This proves equivalence with \eqref{eq:second} and finishes
+necessity in Theorem~\ref{th:pos}.
+
+\section{Rotating partitions with protection at future levels}
+\label{sec:grids}
+
+The constructions will use no arithmetic assumptions. We first
+describe the geometry and give all details on choosing the cuts.
+In particular the endpoints fixed now must not create arbitrarily
+short intervals at later steps.
+
+\subsection{Mass intervals}
+
+Represent the probability of either space by ordered mass intervals.
+In a full tree, at integer level $h\ge0$ use the cylinders of
+length $\ceil{h/Q}$ in lexicographic order, or the analogous cylinders
+in the other base. Each cylinder receives an interval of its mass,
+and its children partition that interval in order. A cut between
+two intervals separates two different clopen sets, even at a common
+real endpoint. We work with unions of whole consecutive cells of a
+partition, so there is no identification of paths by real endpoints.
+
+Here are the only grid properties needed, stated for a probability
+on a compact space with distance variable $\tau$. The integer grids
+are nested clopen partitions, rooted at level zero. At nominal
+scale $0<v\le1$ take level $\ceil{\ld(1/v)}$. With fixed
+$0<a\le 1\le H$, its elementary intervals have lengths in
+$[av,Hv]$, its cells have $\tau$-diameter at most $Hv$, and
+points in different cells have $\tau$-distance at least $av$.
+All endpoints of coarser grids persist. In a tree take
+$\tau=d_q$ or $d_b$.
+
+The same hypotheses apply to compact, uniformly disconnected
+$D$-regular probability spaces of diameter at most one, for
+$\tau=d^D$, $D>0$. By regularity we mean mass comparable to
+$r^D$ on balls of radius $0<r\le1$ centered in the space, and by
+uniform disconnection that every chain of steps of length at most
+$r$ has endpoints at distance at most $C r$. The equivalence classes
+of such chains for $r=2^{-h/D}$ are the required clopen cells. They
+contain the open $r$-balls of their points, have diameter at most
+$Cr$, and are mutually separated by $r$. Order the children of each
+cell arbitrarily. The two exponents used on the two spaces can be
+different.
+
+\subsection{Rescaling only the second length}
+
+Fix a large integer $T=2^J$, set $r_i=T^{-i}$ and $u_i=(i-1)J$
+for $i\ge1$. Choose a sequence $s_i$ with $s_1=1$, constant within
+each of a succession of epochs. At a change we require
+\begin{equation}
+          0<a_0\le s_{i+1}/s_i\le a_1<1                   \label{eq:drop}
+\end{equation}
+for two fixed constants. A single infinite epoch is allowed. At
+step $i$ divide all lengths on the second interval by $s_i$ for
+the purposes of the construction. The ordinary grids $D_i$ have
+actual nominal scales $r_i,s_i r_i$ respectively. The fine grids
+$F_i$ have actual nominal scales
+\begin{equation}
+      \sigma_i^X=\eps r_i s_i/A(u_i),\qquad
+      \sigma_i^Y=\eps r_i/B(u_i).
+                                                        \label{eq:fine}
+\end{equation}
+Here $\eps>0$ will be small. Write
+\begin{equation}
+      c_i=s_i/A(u_i)+1/(s_i B(u_i)).
+                                                        \label{eq:ci}
+\end{equation}
+We will always have $\sup_i c_i<\infty$ and require
+$\eps\sup_i c_i$ sufficiently small. The fine grids are then
+nested on each side and refine the corresponding ordinary grids.
+In normalized length their scales are at most $\eps c_i r_i$.
+Throughout a given epoch both ordinary grids have normalized
+nominal scale $r_i$.
+
+Put $\delta=T^{-2}$, choose $\eta>0$ small in terms of $a,H$,
+and set $\kappa=\eta\delta/100$. The choice of $T$ can be made
+after that of $\eta,a_0,a_1$. A cut $z$ introduced at step $i$
+and kept as an endpoint is required to satisfy, in normalized lengths,
+\begin{equation}
+          |z-v|\ge\eta\delta r_j\quad
+          (j>i,\ v\text{ an endpoint of }D_j,\ v\ne z).
+                                                        \label{eq:future}
+\end{equation}
+On the first side this holds for all future $j$. On the second
+it is required only until the end of the epoch. At an epoch change
+we will replace \emph{both} ends of each retained second interval
+and impose the condition using the new normalization. The initial
+endpoints satisfy \eqref{eq:future} automatically.
+
+\subsection{An avoidance argument}
+
+Suppose a parent pair at step $i$ has normalized lengths $x,y$ in
+$[\kappa r_{i-1},2H r_{i-1}]$, with $1/2\le y/x\le 3/2$.
+Identify each interval periodically, mark its origin and all its
+interior $D_i$ points, and identify the two circles by a rotation
+in fractional length. The parameter runs over one circumference $x$
+on the first side. A mark transported to the other side moves
+with absolute speed between $1/2$ and $2$. Put $u=x/r_i$.
+There are $O(1+u)$ marks. We can choose the rotation so that
+every transported mark is at least $\delta r_i$ from the ends of
+the receiving interval and at least $\delta r_j$ from the receiving
+ordinary grid points for $j\ge i$ in the required range, up to any
+prescribed finite level.
+
+Here and below it suffices to impose finitely many conditions:
+once the future grid is finer than the grid to which we round,
+\eqref{eq:future} follows from nesting and the minimal mesh. To
+prove the assertion choose an initial parameter interval of length
+an integer multiple of $\delta r_i$ and at least $x/2$ inside a
+full period. This is possible since
+$x/(\delta r_i)\ge \eta T/100$. Round the bad parameter set at
+stage $j$ outwards to a union of complete cells of length
+$\delta r_j$, all partitions starting at the same left endpoint.
+On an earlier cell $I$ or the full initial interval, the relative
+length excluded at this stage is at most
+\begin{equation}
+               C(1+u)\delta\,(1+r_j/|I|).                 \label{eq:avoid}
+\end{equation}
+Indeed a transported point has at most one wrap during a full
+period, and on $I$ it encounters $O(1+|I|/r_j)$ potential close
+points. Each costs $O(\delta r_j)$ even after enlargement. The
+endpoints of the parent are included at stage $i$.
+
+On the full initial interval \eqref{eq:avoid} is $O(1/T)$, since
+$\kappa T\le u\le 2HT$. On a cell from stage $j-3$ the length of
+$I$ is $Tr_j$, so the same bound holds. Choose $T$ such that both
+bounds are at most $1/8$. Conditional on surviving through $j-3$,
+the loss is therefore at most $1/8$ since the conditioning set is
+a union of such cells. At the first three stages use the whole
+initial interval in place of this conditioning set. By induction
+each of the at most two intervening stages has retained a fraction
+at least $1/2$, so the conditional loss given survival until $j-1$
+is at most $4/8$. This proves the assertion, choosing an interior
+point of a surviving cell.
+
+We use a second form of this argument. A bounded number of
+points moving at speed one in normalized intervals can simultaneously
+avoid all ordinary grids from $i+1$ onward, in the stated finite
+range, by distances $\delta r_j$, provided the available parameter
+interval has length at least $c\kappa r_i$ with $c>0$ fixed. Indeed
+start with a subinterval of comparable length tiled by cells of
+size $\delta r_{i+1}$. Formula \eqref{eq:avoid} with a fixed number
+of points gives the two required small bounds, since
+$\delta r_{i+1}/(\kappa r_i)=100/(\eta T)$.
+
+\subsection{Rounding and control of the slope}
+
+Cut both circles at the union of the two sets of marks. Since each
+origin is marked, each pair of corresponding arcs consists of
+ordinary intervals, with no wrap on either side. They can occur in
+different orders. The cuts on each side include every internal
+$D_i$ point, so the lengths are at most $Hr_i$. Marks of different
+origin are separated by the choice of the rotation. Two marks
+from the same side are separated on their original circle by the
+grid mesh, \eqref{eq:future} for the old endpoints, or the entire
+parent length if there is only one mark. The distortion in transporting
+them is at most two. Each arc thus has length at least
+$\eta\delta r_i/2$ on both sides.
+
+Keep a side's own marks fixed. Round each incoming cut to a nearest
+point of the corresponding fine grid. In normalized lengths each
+motion is at most $H\eps c_i r_i$. By taking $\eps\sup_i c_i$
+sufficiently small all intervals still have lengths at least
+$20\kappa r_i$. Order is preserved, the parent endpoints still lie
+on the fine grid by nesting, and each interval is contained in one
+ordinary cell. For an incoming cut let $\sigma$ denote the normalized
+fine scale. If $H\sigma\le\delta r_j/2$, the triangle inequality
+gives \eqref{eq:future}. Otherwise, if $D_j$ is coarser, distinct
+points of this grid and the fine grid are at distance at least
+$a\sigma>a\delta r_j/(2H)$, and if finer, at least $ar_j$.
+This justifies \eqref{eq:future} for $\eta$ sufficiently small.
+It applies as well to the additional cuts below, which use the
+second form of avoidance. A mark introduced by its own ordinary
+grid has the protection automatically.
+
+Denote by $x',y'$ the normalized child lengths and put $v=y/x$,
+$v'=y'/x'$. We have, before any deletion or additional cut,
+\begin{equation}
+ \sum x'=x,\quad \sum y'=y,\quad
+ |y'-v x'|\le C\eps c_i r_i,\quad
+ |v'-v|\le C_T\eps c_i,\quad
+ \sum(x'/x)v'=v .                                         \label{eq:slope}
+\end{equation}
+In particular, when following first-side mass the slope is a
+martingale during each epoch, up to the first deletion.
+
+\subsection{A change of normalization}
+%
+
+Choose $0<\xi<1/4$ so that $1-\xi>a_1$ in \eqref{eq:drop}.
+Suppose $|v'-1|\le\xi$ at the end of an epoch. Leave the first
+interval unchanged. In the \emph{new} normalization, the second
+interval has length at least $(1-\xi)x'/a_1$. Inside it choose an
+interval of normalized length $x'$, reserving a fixed positive
+fraction of $x'$ at either end and still leaving an interval of
+translations of length at least $c x'$. Both new ends can be made to
+avoid the future grids in the new normalization from $i+1$ onward.
+Round them in the current fine grid of the second side. Its mesh
+in the new units is at most $H\eps c_i r_i/a_0$. Thus both cuts
+remain strictly interior and satisfy \eqref{eq:future}. The new ratio
+lies in $[1-\xi/2,1+\xi/2]$ if $\eps\sup_i c_i$ is sufficiently
+small. The lengths in the new units belong to
+$[\kappa r_i,2H r_i]$. This operation costs nothing on the first
+side. The new ends are available for the next fine grid, since the
+\emph{actual} scales in \eqref{eq:fine} decrease even across a change.
+
+\subsection{The induced map}\label{sec:induced}
+
+Each retained pair represents two clopen sets, each a union of
+fine cells. After any additional cuts at this step they still lie
+in the respective ordinary cells of step $i$. Thus nested surviving
+pairs define a homeomorphism on the two compact limit sets, by the
+vanishing diameters. A fine cell on one side at step $i$ can meet
+only one retained piece there.
+
+To check \eqref{eq:bi}, let $r>0$ be the first-side distance variable
+of two surviving points. Take the last $i\ge1$ with $r<a\sigma_i^X$,
+or take $i=0$ if there is no such step. For $i\ge1$ the points are
+in the same fine cell, so $\rho\le Hs_i r_i$, and $\ld(1/r)\ge Ji$.
+On the other hand
+\[
+        r\ge a\eps r_{i+1}s_{i+1}/A(Ji).
+\]
+Use $s_{i+1}/s_i\ge a_0$ and monotonicity of $A$. For $i=0$ the
+same estimate uses $s_0=r_0=1$ and the diameter bound. With
+$\rho<a\sigma_i^Y$ we similarly get $r\le Hr_i$ and use
+$\rho\ge a\eps r_{i+1}/B(Ji)$. This proves both moduli with constants
+$O_{T,a_0,H,a}(1/\eps)$. No condition on how the paired intervals
+are ordered relative to one another is needed.
+
+\section{Selecting the epochs for asymmetric moduli}
+\label{sec:build}
+
+\subsection{No deletion on the source}
+
+Assume \eqref{eq:finitefirst}, and absorb the two constants into
+$A,B$ as in Section~\ref{sec:wholeNec}. Then
+\begin{equation}
+   H_1(t)\Int1(B\mid t,N)\le2,\qquad
+                     H_1(t)=1+\Int1(A\mid0,t).
+                                                        \label{eq:prep}
+\end{equation}
+If $N<\infty$, extend both penalties beyond $N$ by their values
+at $N$ times $2^{(t-N)/2}$. These are still penalties. We have
+$H_1(N)/B(N)\lesssim1$, trivially for $N\le2$ and otherwise
+by applying \eqref{eq:prep} at $N/2$ and using
+$H_1(N)\le2H_1(N/2)$. Thus \eqref{eq:prep} holds on the extended
+interval up to a universal constant. We use this extension in
+the grid construction below, retaining the original penalties
+for the final comparisons on the finite source.
+
+Use the grids of Section~\ref{sec:grids}. Put
+\[
+          h(t)=1+\frac{\Int1(A\mid0,t)}{2J},
+          \qquad s_i=2^{-\floor{\ld h(u_i)}} .
+\]
+The increment of $h$ per step is at most $1/2$, so changes are by a
+factor $1/2$. On any epoch of constant value $s$,
+\begin{equation}
+                \sum_{i\text{ in the epoch}} c_i\le C_J .    \label{eq:epoch1}
+\end{equation}
+In fact the integral of $1/A$ during the epoch is $O(J/s)$.
+The tail integral of $1/B$ at its start is $O(s)$ by
+\eqref{eq:prep}. To pass to left endpoint samples, the first term
+for $1/A$ is at most one, and $1/B(u)\le 2\Int1(B\mid u,u+1)$
+by the penalty assumption. All constants are independent of the
+two original penalties and multiplicative constants.
+
+Begin with slope one. By \eqref{eq:slope} and \eqref{eq:epoch1},
+for one fixed sufficiently small $\eps$ the total change along
+every path in each epoch is less than $\xi/2$. Make the change
+of normalization at each drop as above. No first-side points are
+lost. The limit map and Section~\ref{sec:induced} prove sufficiency
+on the infinite source, including the uniform constants. For the
+infinite qualitative version one simply chooses $L_\pm$ large enough
+to satisfy \eqref{eq:finitefirst}.
+
+For finite $N$ the tree grids allow $H=1$. Take one path per
+word of length $\floor{N/Q}$. Distinct words have $r>2^{-N}$,
+so the forward estimate uses the original $A$. For the inverse
+estimate let $i$ be the last step with $\rho<a\sigma_i^Y$, or
+zero if there is none, as in Section~\ref{sec:induced}.
+Then $r\le r_i=2^{-Ji}$ even at $i=0$, so $Ji<N$.
+Writing $\widetilde B$ for the extension, we obtain
+\[
+ \rho\ge\frac{a\eps r_{i+1}}{\widetilde B(Ji)}
+       =\frac{a\eps r_i}{T B(Ji)},\qquad \ld(1/\rho)\ge Ji .
+\]
+Monotonicity of the original $B$ therefore gives
+$r\le T\rho B(\ld(1/\rho))/(a\eps)$, even if $\rho<2^{-N}$.
+
+\subsection{Deletion allowed on the source}
+
+Assume the hypotheses of Theorem~\ref{th:pos}. When $\Int2(A)$ is
+finite use the construction of Section~\ref{sec:exact} below, so assume
+that it is infinite. Use the smoothed $R_k$ of Section~\ref{sec:smooth}.
+For all sufficiently large $k$, the interval $[t_k,t_{k+1})$ contains
+at least one of the $u_i$, since $t_{k+1}-t_k\ge2^k$. In that interval
+use
+\[
+                s_i=c_*\sqrt{R_k/2^k}\qquad(u_i\in[t_k,t_{k+1})).
+\]
+Choose $c_*$ such that the first of these values is one, and put
+$s_i=1$ for all preceding steps. The ratios at changes lie in
+$[2^{-5/8},2^{-3/8}]$. Write $I_k=\{i:u_i\in[t_k,t_{k+1})\}$.
+We claim
+\begin{equation}
+                   \sum_{i\in I_k} c_i^2\le C R_k.          \label{eq:epoch2}
+\end{equation}
+The constant here can depend on the penalties. Indeed the sum of
+$A(u_i)^{-2}$ is $O(1+2^k)$ on this interval. For the other sum
+use
+\[
+  \sum_{i\in I_k} B(u_i)^{-2}
+    \le B(t_k)^{-2}+\frac{P_k^2}{J2^k},\qquad
+  B(t_k)^{-2}\le\frac{P_{k-1}^2}{2^{2(k-1)}}.
+\]
+The second inequality uses the preceding interval. As $P_k\le R_k$
+and $R_{k-1}\asymp R_k$, this proves \eqref{eq:epoch2}.
+In particular $\sup c_i<\infty$.
+
+In each epoch delete pairs at the first exit of their slope from
+$[1-\xi,1+\xi]$. On every surviving parent at the start of the
+epoch we have $|v-1|\le\xi/2$. For the first finite part up to
+the end of the first $I_k$ take $\eps$ sufficiently small that
+there are no deletions. In a later epoch, condition on any starting
+pair and follow relative first-side length. After an exit freeze
+the slope. By \eqref{eq:slope} its stopped increments have mean
+zero conditionally and absolute bounds $C_T\eps c_i$. Thus the
+conditional fraction of first-side length discarded in this epoch
+is at most
+\begin{equation}
+                     2\exp(-c/(\eps^2 R_k)).
+                                                        \label{eq:chernoff}
+\end{equation}
+Indeed, for a mean-zero increment bounded in magnitude by $d$ its
+exponential moment with parameter $\alpha$ is at most
+$\cosh(\alpha d)\le\exp(\alpha^2 d^2/2)$ by convexity. Iterate,
+use \eqref{eq:epoch2} and optimize for a displacement of at least
+$\xi/2$ in either direction at the end of the stopped epoch.
+
+The sum of \eqref{eq:chernoff} tends to zero as $\eps\to0$, by
+Section~\ref{sec:smooth}. Use the change of normalization for
+every surviving pair. Only second-side length is lost in that
+operation. The limit therefore retains any required fraction
+less than one of first-side mass and satisfies \eqref{eq:bi}.
+This proves Theorem~\ref{th:pos}.
+
+\section{Exact preservation on compact sets}\label{sec:exact}
+
+For Theorem~\ref{th:onto} it remains to construct the two
+homeomorphisms. Necessity follows by applying the one-way bounds in
+both directions. Write $W=\min(A,B)$, which is a penalty. The
+finiteness of both integrals of order $j$ is equivalent to
+$\Int j(W)<\infty$. Use Section~\ref{sec:grids} with both penalties
+$W$ and $s_i=1$ throughout. Write $b_i=W(u_i)^{-2}$.
+
+If $\Int1(W)<\infty$, we can choose $\eps$ so that
+$C_T\eps\sum_i\sqrt{b_i}$ is arbitrarily small. Then
+\eqref{eq:slope} keeps every slope arbitrarily close to one,
+without deleting anything. This gives the homeomorphism of the
+whole spaces. Taking both penalties equal to the desired one gives
+also the surjection in Theorem~\ref{th:onto}.
+
+Suppose now that $B_*=\sum_i b_i<\infty$. We want exact agreement
+of the restricted measures. A bounded density ratio alone would be
+insufficient. For a collection of surviving intervals let
+\[
+                         H_*=\sum x(v-1)^2.
+\]
+The sum is over pairs with lengths $x,y$ and slope $v=y/x$.
+In an ordinary rotation step, before deletion we have on each
+parent
+\begin{equation}
+ \sum x'(v'-1)^2
+          = x(v-1)^2+\sum \frac{(y'-v x')^2}{x'} .
+                                                        \label{eq:square}
+\end{equation}
+By \eqref{eq:slope} the total increase in $H_*$ is at most
+$C_T\eps^2 b_i$. Delete pairs with $|v'-1|>1/2$. The sum of
+the losses on both sides is at most a fixed constant times the
+energy removed since $1+v'\le C(v'-1)^2$ on these pairs.
+
+At certain steps do the following additional operation on each
+surviving pair. Write $z$ for the shorter length, $z+d$ for the
+longer. Split the shorter interval at distance $w$ from its start,
+and remove the segment between $w$ and $w+d$ from the longer one,
+measuring from its own start. Before rounding, the remaining two
+pairs have exactly equal lengths. Choose $w\in[z/3,2z/3]$ with
+all three cuts protected from future grids as in
+Section~\ref{sec:grids}. This is possible because $z\ge20\kappa r_i$.
+Round the three cuts in the respective current fine grids, using
+one monotone rule on the longer side. The removed length after
+rounding can be zero. The two pairs have lengths at least
+$\kappa r_i$ on each side, have protected endpoints, and satisfy
+\[
+                  |v_{\rm new}-1|\le C_T\eps\sqrt{b_i}.
+\]
+The freedom to translate the \emph{middle} deletion is used even
+when $d$ is extremely small. Moving an old endpoint through a distance
+$d$ need not offer enough choices.
+
+After this reset $H_*\le C_T\eps^2 b_i$. The sum of the additional
+discarded lengths is at most
+\begin{equation}
+        \sum d+C_T\eps\sqrt{b_i}
+              \le\sqrt{H_{*,{\rm before}}}+C_T\eps\sqrt{b_i}.
+                                                        \label{eq:trim}
+\end{equation}
+Indeed $\sum x\le1$, and before the reset the number of pairs is at
+most $1/(20\kappa r_i)$. Choose $0=N_0<N_1<N_2<\cdots$ with
+$\sum_{i\ge N_j} b_i\le4^{-j}B_*$ for $j\ge1$. Reset at $N_j$.
+On $N_{j-1}<i\le N_j$ the initial energy plus all increases from
+\eqref{eq:square} is at most $C_T\eps^2 4^{-(j-1)} B_*$.
+Summing first the ordinary losses and then those in \eqref{eq:trim}
+gives total loss at most
+\[
+                 C_T(\eps^2 B_*+\eps\sqrt{B_*})
+\]
+on the two sides together.
+%
+
+For each fixed retained pair, the masses of its surviving descendants
+on the two sides at the reset levels have difference tending to
+zero by the uniform slope estimate following the reset. Taking
+limits gives equality on each such pair intersected with the
+surviving sets. These partitions generate the Borel sets, so the
+homeomorphism takes one restricted measure to the other. To retain
+exactly a prescribed mass $m<1$, first make the limiting mass larger
+than $m$. Then truncate the first surviving compact set by a closed
+initial subinterval in the original mass coordinate. This coordinate
+is continuous, as is seen by nested intervals of vanishing mesh,
+and its pushforward of the original probability is Lebesgue measure.
+In particular its restriction has no atoms, and a cutoff of mass
+$m$ exists. Take the corresponding compact image. This completes
+the proof of Theorem~\ref{th:onto}.
+
+\section{Common choices and finite two-way costs}\label{sec:many}
+
+One feature of the construction will be useful when several
+comparisons must use the same set of labels. Separate pairwise
+matchings would not give this.
+
+\begin{prop}[One choice for several spaces]\label{prop:joint}
+Fix $l\ge2$ spaces with the grid properties of
+Section~\ref{sec:grids}. For $\Int2(W)<\infty$ one can choose a
+single probability space of labels with continuous injective maps
+to compact subsets of each space of prescribed common mass $0<m<1$.
+The marginals are the normalized restrictions, and every ordered
+pair of coordinates satisfies the modulus $C\md W$ in the distance
+variables of the spaces. For $\Int1(W)<\infty$ one can use the entire
+spaces, without prescribing the marginals.
+
+In $l$ full trees of bases $q_j$, put $Q_j=\ld q_j$. Fix $B_0,C_0$.
+For $d\ge0$, take word lengths $n_j\ge0$ with $|n_j Q_j-d|\le C_0$.
+If $\Int2(W\mid0,d)\le B_0$, there exist $M\ge c2^d$ tuples of words,
+distinct in every coordinate, such that the above ordered pair
+bounds hold between tuples with a uniform constant. Under the uniform
+law on the tuples, the marginal mass of a prefix of $u$ bits is
+at most $C2^{-u}$. Here $u$ is the digit length times $Q_j$. The
+constants depend only on $B_0,C_0$ and the list of bases.
+\end{prop}
+
+\begin{proof}
+Use a reference interval of length $x$ on side one and keep the
+ratios of lengths to $x$ between $1/2$ and $3/2$. On circles of
+fractional length one rotate side $j$ by $(j-1)t/x$, with
+$0\le t\le x$. A mark from one side, seen on any other, travels
+at speed bounded above and bounded away from zero, with at most
+$l$ wraps. Hence \eqref{eq:avoid} holds with a constant depending
+on $l$. Take $T$ sufficiently large for this constant. Cut at
+the union of \emph{all} marks, preserving own marks, and then
+round. The minimal arc estimates hold up to fixed factors, since
+any two marks can first be compared in the coordinates of one
+of their original sides. If necessary decrease $\eta$ at the outset.
+Formula \eqref{eq:slope} holds for each ratio to the reference
+length with $c_i=2/W(u_i)$.
+
+For the large compact subsets, add the $l-1$ energies relative to
+the first side. Delete as soon as one ratio fails the test. Immediately
+after one ordinary step all ratios are bounded by two, so the
+loss on all sides is bounded by a constant times the energy
+removed. For the middle cuts take the shortest length $z$ and
+the lengths $z+d_j$ on all other sides. Use $w,w+d_j$ on each
+of them, with a \emph{common} $w\in[z/3,2z/3]$. The bounded-number
+version of avoidance applies to all these cuts. The sum of the
+$d_j$ over all sides and pairs is bounded by $C_l\sqrt{H_*}$,
+since within each pair every excess is at most twice the largest
+deviation from the reference length. The reset and limit argument
+of Section~\ref{sec:exact} proves the first assertion, with the
+first compact subset as label space. The whole-space construction
+requires only summing absolute slope changes.
+
+For the finite assertion use the same ordinary steps, with the same
+deletion rule, without any reset. Stop at the largest $i$ with
+$Ji\le d-C_1$ for a sufficiently large fixed $C_1$. For short
+intervals $d<C_1+J$ one tuple suffices after decreasing $c$.
+The sum of $W(u_j)^{-2}$ through step $i$ is at most
+$1+B_0/J$. A fixed sufficiently small $\eps$ thus preserves at least
+half the first-side length. Each retained interval on each side has
+length between $\kappa 2^{-Ji}$ and $H2^{-Ji}$. Choose $C_1$ such
+that it contains an entire terminal cylinder of the indicated length,
+and select one such cylinder on each side of each tuple of intervals.
+This argument works even if the last fine grids are much finer
+than the terminal cylinders. There are at least $c2^d$ tuples.
+The distance bound follows by the last-common-fine-cell argument
+of Section~\ref{sec:grids}, taking an arbitrary point from each
+selected cylinder. Indeed different tuples are already in different
+pieces at step $i$, so this last step cannot be a common fine cell
+for two of their points. Finally a prefix of $u$ bits has at most
+$2^{d+C_0-u}$ distinct terminal extensions. Divide by $M$.
+\end{proof}
+
+The same ordinary construction on an infinite interval with
+$\Int2(W)\le B_0$ gives a common probability with marginal prefix
+masses at most $C2^{-u}$, with constants depending only on the bases
+and $B_0$. This follows either by the first assertion with $m=1/2$
+and the uniform loss bounds in Section~\ref{sec:exact}, or by keeping
+the first-side probability on the ordinary surviving tree. In the
+latter case each retained piece on any side has length comparable
+to that of its partner on the first side. To bound a cylinder, sum
+over pieces inside it at a level where the ordinary grid refines it.
+
+\subsection{Iteration of the two one-way upper bounds}
+
+Use \eqref{eq:transfer} with penalty $LW$ in both directions.
+Whenever $V(t)-V(a)=B_1 L^2$ for a sufficiently large fixed
+$B_1$, we have
+\[
+  \max(p_E(t),p_{f(E)}(t))\le
+            \tfrac12\max(p_E(a),p_{f(E)}(a)).
+\]
+Iteration and monotonicity on the remainder give \eqref{eq:decay}.
+For a finite matching extend each word by any single infinite tail,
+which does not change the distances between distinct words.
+The same estimate bounds the number of pairs as asserted.
+
+\subsection{Concatenation at bounded energy}
+
+Choose $L_0$ sufficiently large in terms of the two bases, and
+suppose $L\ge L_0$. Put $W_*=(L/L_0)W$. Split the time interval
+into successive blocks with $\Int2(W_*)=1$ on each, with a last
+finite or infinite remainder of energy at most one if necessary.
+For finite terminal time use exactly that endpoint. For infinite
+time if the remaining energy equals one, use a single infinite
+block. On a finite block $[a,a+d]$ use the word lengths
+\[
+       n_j=\floor{(a+d)/Q_j}-\floor{a/Q_j},
+\]
+and the penalty $u\mapsto W_*(a+u)$. Apply
+Proposition~\ref{prop:joint} with $B_0=1$ and $C_0=\max Q_j$.
+On an infinite remainder use its infinite version. Concatenate
+the selected tuples independently across blocks, taking the
+common probability just described on each. The label space is compact
+and its coordinate maps are continuous and injective.
+
+To compare distances take the first block in which two labels differ.
+With $u$ common bits inside the block in the first coordinate the
+actual distance there is $2^{-u-Q_1\floor{a/Q_1}}$.
+The corresponding distance in the second coordinate is at most
+$C 2^{-a-u} W_*(a+u)$. The actual first-coordinate prefix time
+differs from $a+u$ by at most $Q_1$, and $\ld W_*$ is $1$-Lipschitz.
+Thus the desired constant is achieved by choosing $L_0$ large.
+Reverse the coordinates for the other direction. At a time $t$
+one pays at most one fixed factor per block through that time in
+the prefix mass bound. The number of such factors is at most
+$1+L_0^2 V(t)/L^2$. This proves \eqref{eq:mass}. The same calculation
+at a finite endpoint gives the lower bound on the number of tuples.
+It completes Theorem~\ref{th:size}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:dim}]
+Put $W=1$. The marginal estimate \eqref{eq:mass} gives the
+Hausdorff dimension lower bound by the mass distribution principle.
+For an upper bound on the Assouad dimension, restrict any candidate
+pair to a source cylinder at depth $\floor{a/Q}$. Its source
+occupancy at $a$ is at most $q2^{-a}$. Its image lies in one
+cylinder of mass at most $bqL2^{-a}$ by the forward clock. Iterating
+the upper bound starting at $a$ gives at most
+$C_L 2^{t-a}\exp(-c(t-a)/L^2)$ occupied source cylinders at
+$\floor{t/Q}$ there. Balls are cylinders up to the fixed mesh
+change. This proves the required local covering bound and hence
+also the Hausdorff dimension upper bound.
+
+Finally suppose the two Lipschitz constants are $U,V$ with $UV\le D$,
+allowing one constant to be less than one. For a nonsingleton set
+both are positive. Prepend fixed prefixes of lengths $i,j$ on the
+two sides. The constants become $q^i b^{-j}U$ and $b^j q^{-i}V$.
+Choose a nonnegative $i$ or $j$, taking the other zero, to
+approximate $\sqrt{V/U}$ by $q^i b^{-j}$ to within a fixed
+factor. Both new constants are $O(\sqrt D)$, and neither dimension
+has changed. The converse uses $L=\sqrt D$.
+\end{proof}
+
+\section{Geometric examples and whole-space measure constraints}
+\label{sec:examples}
+
+The constructive implications of Theorems~\ref{th:entire},
+\ref{th:pos} and \ref{th:onto} hold under the grid hypotheses of
+Section~\ref{sec:grids}, using the indicated distance variables.
+Their necessity on two independent trees is a uniform obstruction
+to weakening these tests in this class.
+
+For two strongly separated systems of $q$ and $b$ similarities, each
+system homogeneous, write their respective dimensions as $D_X,D_Y>0$.
+The coding maps compare $d_q,d_b$ to the Euclidean distances to
+the powers $D_X,D_Y$, up to fixed factors. Indeed, if $a$ is the
+common contraction of the first system, then $a^{D_X}=1/q$,
+and distances between points first differing after $i$ digits are
+between the first-level separation times $a^i$ and the diameter
+times $a^i$. The same computation holds on the other side. Thus,
+after normalizing diameters to one, all the qualitative tests apply
+to these distance variables with the uniform self-similar measures.
+For instance, for equal dimension $D$ the deficit from $D$ for
+the best Euclidean Hausdorff dimension with Lipschitz constants
+at most $L$ in both directions has order $L^{-2D}$, since the
+constants in mass coordinates have order $L^D$ and dimensions
+are multiplied by $D$ on returning to Euclidean distance.
+
+If $q,b$ are multiplicatively dependent, splitting letters into
+blocks over a common base gives a measure-preserving bi-Lipschitz
+homeomorphism on the entire boundaries. At the other extreme,
+when the prime supports of the bases differ, preservation of the
+full probabilities is impossible for any homeomorphism.
+The qualitative criterion below is a special case of the
+classification by clopen values in Akin, Dougherty, Mauldin and
+Yingst \cite[Theorem 2.3(d) and Lemma 5.2(b)]{ADMY}. Indeed,
+uniform Bernoulli measures are good, as one sees by refining
+both clopen sets to one depth. Their clopen values are precisely
+$\{k/q^m:m\in\mathbb Z_{\ge0},\ 0\le k\le q^m,\ k\in\mathbb Z\}$ for base $q$.
+We include the argument to obtain both optimal exponents with a
+single map.
+
+\begin{prop}[Full probabilities]\label{prop:primes}
+A homeomorphism taking $\mu_q$ to $\mu_b$ exists exactly when $q$
+and $b$ have the same prime divisors. In this case the largest
+forward H\"older exponent among such homeomorphisms is
+\[
+          \frac{P}{Q}\min_{p\mid b}\frac{v_p(q)}{v_p(b)} .
+\]
+This exponent and the corresponding reverse optimum are attained
+by the same homeomorphism.
+\end{prop}
+
+\begin{proof}
+A clopen set is a finite union of equal-depth cylinders. Hence
+the preimage of a first-level $b$-cylinder requires $b\mid q^n$
+for some $n$. Apply this in both directions. If the map is
+$\alpha$-H\"older, the first $n$ digits determine at least
+$m=\floor{\alpha nQ/P-O(1)}$ output digits for large $n$.
+Uniformity gives $b^m\mid q^n$, proving the exponent bound.
+Conversely identify a $q$-letter with $v_p(q)$ independent
+$p$-digits for each $p\mid q$. Keep each prime's stream in its
+original order and regroup into packets of $v_p(b)$ digits per
+output letter. This gives a homeomorphism preserving the full
+probabilities and reading $\min_{p\mid b}\floor{nv_p(q)/v_p(b)}$
+output letters from $n$ input letters. The inverse regroups the
+same streams.
+\end{proof}
+
+\section{Verification boundaries}
+
+The companion Lean files use rational arithmetic for finite trees.
+The \texttt{CantorModuli} library contains the arithmetic record
+and separation argument on bounded intervals, a composition of
+certified scale bands, optimal integer allocation and the survival
+bounds with explicit step and payment hypotheses. Numerical
+certificates must be supplied. In particular the logarithmic-form
+theorem and the full derivation of uniform asymptotic constants in
+Section~\ref{sec:round} are mathematical inputs to the paper proof.
+
+The entry point \texttt{PairedClocks} verifies the quadratic identity,
+its threshold comparison, iteration over certified blocks and
+combination on the same families of descendants. More precisely,
+\texttt{Coupled.loss} gives the loss factor $8^{-(j+m)}$ when $j$
+forward blocks and $m\ge1$ reverse blocks of step bounds $h,h'$
+satisfy $jh(m+1)h'\ge1$ and the corresponding height conditions.
+The formal objects are finite allocations with conserved counts,
+reverse supply constraints and clock certificates. The reduction
+from a metric embedding, the choice of block scales and the series
+criterion are in the paper. For the converse constructions, the
+finite avoidance, energy and trimming inequalities have separate
+algebraic proofs in \texttt{CantorModuli}. The construction of the
+grids, concentration, limiting measures and dimension conclusions
+are not formalized here.
+
+\begingroup
+\small
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/cantor-moduli}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/cantor-moduli/Lean/PairedClocksStatement.lean}{Formal statements}}\par
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\raggedright
+
+\bibitem{ADMY}
+E. Akin, R. Dougherty, R. D. Mauldin and A. Yingst,
+\href{https://doi.org/10.4064/cm110-2-2}{Which Bernoulli measures
+are good measures?} \emph{Colloq. Math.} \textbf{110} (2008), 243--291.
+\bibitem{Rank}
+\emph{Rank error and growing depth in restrictions of prefix tensors}.
+Companion manuscript (\texttt{prefix-rank}).
+\bibitem{BW}
+A. Baker and G. W\"ustholz,
+\href{https://doi.org/10.1515/crll.1993.442.19}{Logarithmic forms and group varieties},
+\emph{J. Reine Angew. Math.} \textbf{442} (1993), 19--62.
+
+\bibitem{BK}
+R. Balka and T. Keleti,
+\href{https://arxiv.org/abs/2308.02639}{Lipschitz images and dimensions},
+arXiv:2308.02639.
+
+\bibitem{Lin}
+\href{https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf}{Linear forms in logarithms},
+lecture notes, Section 5.2, Theorem 5.2.3 and Corollary 5.2.4.
+
+\bibitem{GLW}
+Q. Guo, H. Li and Q. Wang,
+\href{https://www.acadsci.fi/mathematica/Vol39/vol39pp759-769.pdf}{Quasi-Lipschitz equivalence of subsets of Ahlfors--David regular sets},
+\emph{Ann. Acad. Sci. Fenn. Math.} \textbf{39} (2014), 759--769.
+
+\bibitem{LM}
+M. Llorente and P. Mattila,
+\href{https://arxiv.org/abs/0909.1928}{Lipschitz equivalence of subsets of self-conformal sets},
+arXiv:0909.1928.
+
+\bibitem{LLWX}
+F. L\"u, M.-L. Lou, Z.-Y. Wen and L.-F. Xi,
+\href{https://arxiv.org/abs/1402.0080}{Bilipschitz embedding of homogeneous fractals},
+arXiv:1402.0080.
+
+\bibitem{Na}
+P. S. Nairne,
+\href{https://arxiv.org/abs/2204.03983}{Embeddings of trees, Cantor sets and solvable Baumslag--Solitar groups},
+arXiv:2204.03983.
+
+\bibitem{RX}
+H.-J. Ruan and J.-C. Xiao,
+\href{https://arxiv.org/abs/2508.07670}{From Lipschitz embedding to Lipschitz equivalence between dust-like self-similar sets},
+arXiv:2508.07670.
+
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -2,7 +2,7 @@
 
 [PDF](v1/paper.pdf) · [TeX](v1/paper.tex) · [Source directory](v1/) · 29 pages
 
-This article was submitted to Hexagon Math as 2701.01325v1. This PDF is the platform preview pending review.
+[Hexagon Math 2701.01325v1](https://hexagonmath.org/abs/2701.01325v1) · [Official PDF](https://hexagonmath.org/pdf/2701.01325v1)
 
 The three coordinate changes must agree on a common set of pairs. The rigidity theorem assumes equal total input dimension and the separation and entropy hypotheses in Section 1.
 

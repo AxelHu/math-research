@@ -1,0 +1,971 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174C66}
+\usepackage[colorlinks,allcolors=link]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\GG}{\Gamma}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dv}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\hypersetup{pdftitle={Tensor prices and canonical distributions on a line}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-8mm}Tensor prices and canonical distributions on a line\\[4pt]\large A path formula with finite-place weights}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Tensor prices and canonical distributions on a line}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider tensors at finitely many sites on a line. Fix the prices of matrices at every pair, with elementary divisors measured by any real nonarchimedean valuation, possibly trivial. We derive the value of every tensor from a single matrix product representation. The formula takes the infimum of a sum of logarithmic partition functions over bond bases and real charges on their two sides. The upper bound sends independent pairs along the line. For the converse we contract the interior sites with auxiliary matrices. A lattice cut formula measures how deep the elementary divisors of the resulting matrix can be forced to lie. A weighted subspace inequality, stable under tensor products, rules out cheap cuts on high powers. This also gives a second description in terms of the matrices obtainable by such contractions. With $d$ gaps of total length $D$, the loss on $n$ copies is at most $D(d-1)\log(n)/2+O(1)$. Full sums of adjacent pairs attain the leading term. A dual formula gives a canonical probability vector on each bond. The price loss under an integral restriction bounds the sum of their relative entropies weighted by the lengths. The normalized optimizing filtrations on the whole path are unique whenever attained. A trial of excess cost $\epsilon$ determines them to within $O(\sqrt{\epsilon})$ in height. For a local family supported on block matchings, giving independent symbols to the individual blocks preserves the price.
+\end{abstract}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+
+\section{Problem and formula}\label{sec:formula}
+Let $K$ be a field with a real additive nonarchimedean valuation $v$, extended by $v(0)=+\infty$. Assume $\GG=v(K^\times)=h\Z$ with $h>0$, or $\GG=\{0\}$. Section~\ref{sec:dense} removes this restriction. The companion note \cite{Profiles} further proves attainment over the ground field in that generality, with finitely many choices of bases sufficient for all parameters. No result from that note is needed in the present proofs. Let $\OO$ be its valuation ring and $\kk$ its residue field. Fix $\lambda>0$. We use natural logarithms. For the convention $v(p)=1$ and scale $t$ the price coefficient is $\lambda=t\log p$.
+
+Put a tensor at sites $0,\ldots,d$ in this order on a line, at gaps $a_1,\ldots,a_d>0$, with $D=\sum_i a_i$. Group all legs at one site into one. We require these properties of a price $P$ on nonzero tensors.
+\begin{enumerate}
+\item Products with the same placement add prices. Integral local maps cannot increase the price. Trivial legs have no effect.
+\item A nonzero matrix at distance $a$ with nonzero Smith factors of valuations $z_j$ has price
+\[
+ a\log\sum_j\exp(-\lambda z_j/a).
+\]
+A nonzero scalar $c$ adds $-\lambda v(c)$.
+\item A sum of $N$ tensors at these sites costs at most the highest summand price plus $D\log N$.
+\end{enumerate}
+These properties follow from the local price rules of \cite{ATG,SAC,Curve}. For the last one, fold a full direct sum and use the width of a line segment. The argument uses neither invariance under motions nor a probability law on prices. A price may be defined on a larger field, provided these rules hold on the stated field. The cases of one and two sites are already fixed.
+
+Let $d\ge 2$. Denote the outer indices by $x,z$ and the interior ones by $y_1,\ldots,y_{d-1}$. Compress the two outer flattenings of a fixed nonzero tensor $T$ by integral Smith operations to remove redundant directions. This costs nothing in either direction. Use a minimal matrix product representation
+\begin{equation}\label{eq:MPS}
+ T_{x,y_1,\ldots,y_{d-1},z}
+   =\big(A_{d-1,y_{d-1}}\cdots A_{1,y_1}\big)_{zx},
+ \qquad A_{i,y}:V_i\longrightarrow V_{i+1}.
+\end{equation}
+Here $V_1=K^X$, $V_d=K^Z$ carry the outer bases and $r_i=\dim V_i$ is the rank of the flattening across gap $i$. One construction takes the span of the suffix arrays obtained by fixing a prefix. Reading the next symbol gives a linear map on these spans, and concision gives the two endpoint identifications. These are the usual tensor train ranks \cite{TT}.
+
+Choose an arbitrary $K$-basis of each interior $V_i$. At $V_1,V_d$ allow integral invertible basis changes. Write $A_{i,y}$ in the chosen bases. At the $k$th coordinate of bond $i$ give its left and right sides respective real charges $w_{ik}$ and $u_{ik}$. Put
+\begin{equation}\label{eq:charges}
+ w_{1k}=u_{dk}=0,\qquad
+ u_{ik}+w_{i+1,l}\le v\big((A_{i,y})_{lk}\big)
+        \quad\text{for all }i,k,l,y .
+\end{equation}
+In particular the units of the charges here are valuation units. Set
+\begin{equation}\label{eq:cost}
+ s_{ik}=u_{ik}+w_{ik},\qquad
+ Z_i=\sum_{k=1}^{r_i}e^{-\lambda s_{ik}/a_i},\qquad
+ F=\sum_{i=1}^d a_i\log Z_i .
+\end{equation}
+
+\begin{theorem}[Path formula]\label{thm:path}
+For every price satisfying the three rules and every nonzero tensor as above,
+\[
+ \boxed{\displaystyle P(T)=\CC(T):=\min_{\text{bases and charges satisfying \eqref{eq:charges}}}F.}
+\]
+The minimum is taken on a single copy, with real charges even for a trivial valuation. No choice of the minimal representation in \eqref{eq:MPS} affects the result. In particular, for a tensor over $\Qbar$ with a fixed extension of a finite place, any number field of definition suffices. All prices for that same extension and scale coincide on the entire line.
+\end{theorem}
+
+For three sites this minimizes
+$a\log\sum_i e^{-\lambda u_i/a}+b\log\sum_j e^{-\lambda w_j/b}$
+under the bounds $u_i+w_j\le\min_y v(T'_{iyj})$ in two integral outer bases. With trivial valuation this is the edge support problem of Alman, Li and Pratt \cite{ALP}. For more sites a basis at an internal bond occurs on the two sides contragrediently. Optimizing separate flattenings would lose this condition.
+
+The role of a collinear configuration in the ordinary asymptotic spectrum is well established. In particular Zhou \cite[Theorem 4.3]{Zhou} gives uniqueness in every order over any field on the face with a saturated endpoint edge. For three ordinary sites over a number field, Pineda Montoya \cite[Theorem 25.2]{PM} gives an explicit geometric formula via successive minimum expansion factors, with an arithmetic comparison in his Theorem 25.4. The extension theorem of \cite[Theorem 5.1]{Ext} already gives an asymptotic minimum price via mixed products at a valuation. We spell out the overlap with our contractions in Section~\ref{sec:return}.
+
+The questions addressed here are the single-copy computation with a common pair of filtrations at each bond, its validity for every price satisfying the three rules above, and the sharp loss at finite contraction order. We do not require a trivially valued subfield. In particular the conclusions apply in mixed characteristic. We also treat the optimizing distributions, losses under restriction and the ground-field realization of contractions. The companion \cite{Profiles} removes the remaining attainment issue for nondiscrete valuations. A separate note \cite{Adelic} applies the canonical distributions to the adelic correction on a line.
+
+\begin{proposition}[Upper bound and attainment]\label{prop:upper}
+$P(T)\le F$ for every feasible choice. The minimum is attained. It is also attained if charges are required to lie in $\delta\Z$, where $\GG\subset\delta\Z$ and $\delta>0$.
+\end{proposition}
+\begin{proof}
+Take $n$ copies. On each bond group words of length $n$ by their empirical type. Fix a type of size $b_i$ at each bond. The contribution with these types is supplied by identity pairs of sizes $b_i$ along the gaps, followed by the local matrices. Within each local block every entry has valuation at least the sum of its two prescribed charges over the words. This sum is constant on that block. For a nonzero contribution, divide each local matrix by an actual entry of minimum valuation and account for the product of these scalars. Thus this contribution costs at most
+\[
+ \sum_i(a_i\log b_i-\lambda s_i^{(n)})\le nF ,
+\]
+where $s_i^{(n)}$ is the common sum of the $n$ charges $s_{ik}$ in this type. The endpoint basis changes are integral. The number of choices of types is at most $(n+1)^{\sum_i r_i}$. The sum rule, division by $n$ and passage to the limit prove the upper bound. No scalar of a prescribed real valuation was used.
+
+For attainment, restrict to $F\le F_0$ for any feasible initial value in the optimization under consideration. Put $m_i=\min_k s_{ik}$. Then
+\[
+ -F_0/\lambda\le\sum_i m_i\le\min v(T).
+\]
+The second inequality follows by expanding the paths and undoing the integral endpoint changes. Adding a constant to every $u_{ik}$ at a site and subtracting it from every $w_{i+1,l}$ there leaves the constraints and cost unchanged. Normalize $m_i=0$ for $i<d$. Now every $m_i$ is bounded on both sides.
+
+At cut $i$ expand the tensor as a sum of $r_i$ rank-one matrices, one for each bond coordinate. The $k$th one has all entry valuations at least $s_{ik}+\sum_{j\ne i}m_j$. This holds first in the chosen outer coordinates and then in the original ones. By multilinearity, any nonzero minor of size $r_i$ has valuation at least
+$\sum_k s_{ik}+r_i\sum_{j\ne i}m_j$, since terms using a rank-one matrix twice vanish. A fixed such minor bounds the $s_{ik}$ above.
+
+In the nontrivial case, rescale each internal basis vector independently to arrange $0\le w_{ik}<h$. Multiplying it by a scalar of valuation $b$ subtracts $b$ from $w_{ik}$ and adds $b$ to $u_{ik}$. All charges are now bounded. There are only finitely many relevant arrays of local valuation bounds, as entries beyond a fixed upper cutoff can be ignored and feasibility gives a fixed lower cutoff. Choose representatives of the occurring arrays and minimize on the compact charge domains, retaining the sublevel and using closed bounds such as $0\le w_{ik}\le h$. In the trivial case there are finitely many support patterns. For each, the attainable $s$ form a closed polyhedron by linear projection. For the grid version the attainable $s$ are already in a finite box of grid points after normalization. This proves both assertions.
+\end{proof}
+
+\section{Weighted subspaces and optimal local maps}
+\label{sec:balance}
+Let $p=(p_i)$ be positive weights on the coordinates of a space $V$ over a field. For $U\le V$ let $m_p(U)$ and $M_p(U)$ be the minimum and maximum of $\sum_{i\in I}p_i$ over coordinate subsets for which $U\to\kk^I$ is an isomorphism, writing $\kk$ for the field in use. If $p_1\ge\cdots\ge p_r>0$, $p_{r+1}=0$, let $E_i$ denote the first $i$ coordinates as a subspace and $\pi_i$ the projection to them. Then
+\begin{equation}\label{eq:pivots}
+ m_p(U)=\sum_i(p_i-p_{i+1})\dim(U\cap E_i),\quad
+ M_p(U)=\sum_i(p_i-p_{i+1})\dim\pi_i U.
+\end{equation}
+Indeed these dimensions bound from below and above the number of selected coordinates in each prefix. Echelon elimination taking the last and first pivots respectively attains them simultaneously. Both functions are monotone for inclusions. In particular $m_p$ is measured by the last nonzero entries when coordinates are listed in decreasing weight, and $M_p$ by the last entries in increasing weight.
+
+For a family $R=(R_y:V\to W)$ put $RU=\sum_y R_y U$. Call the maps balanced with constant $\gamma$ for weights $p,q$ if
+\begin{equation}\label{eq:balance}
+           m_p(U)\le\gamma M_q(RU)\quad\text{for every }U\le V .
+\end{equation}
+
+\begin{lemma}[Changing the order]\label{lem:invert}
+For two total orders $A,B$ on the coordinates of a subspace $U$, consider the sums of the weights of all possible last nonzero positions of its vectors. If $j\le_A i$ and $i\le_B j$ always imply $p_i\le p_j$, then the sum for $A$ is at most the sum for $B$.
+\end{lemma}
+\begin{proof}
+For each last position $i$ in $A$ choose a vector with that position whose last position $j$ in $B$ is as early as possible. If two different $i$ gave the same $j$, subtract a multiple of the vector with earlier $A$-position from the other. This preserves the later $A$-position and cancels $j$, a contradiction. The resulting injection respects the weight inequality.
+\end{proof}
+
+\begin{lemma}[Products]\label{lem:tensor}
+Suppose \eqref{eq:balance} holds for $R:V\to W$ and $S:X\to Y$ with weights $p,q$ and $u,v$ and constants $\gamma,\gamma'$. The family of all $R_y\otimes S_z$ is balanced for product weights with constant $\gamma\gamma'$.
+\end{lemma}
+\begin{proof}
+Let $U\le V\otimes X$, $Z=(R\otimes 1)U$, $B=(1\otimes S)Z$.
+Order $X$ by decreasing $u$, and $W$ by increasing $q$. Slice $U,Z$ by $X$ columns in that order. A slice $U_j$ consists of all possible columns $j$ among elements with all later columns zero. Slice $Z,B$ by $W$ rows in their indicated order and denote these slices by $Z^i,B^i$. A last position in a lexicographic order is precisely a last position in the corresponding slice. Thus, using $R U_j\subset Z_j$ and $S Z^i\subset B^i$,
+\[
+\begin{aligned}
+ m_{p\otimes u}(U)&\le\sum_j u_j m_p(U_j)
+ \le\gamma\sum_j u_j M_q(Z_j),\\
+ \sum_i q_i m_u(Z^i)&\le\gamma'\sum_i q_i M_v(B^i)
+ \le\gamma'M_{q\otimes v}(B).
+\end{aligned}
+\]
+On $Z$ the column-first order has pivot weight at most the row-first order by Lemma~\ref{lem:invert}. Indeed, a pivot moved later by the row-first order in the matching of that lemma can only increase its weight, since both its $q$ and $u$ coordinates can only increase. This compares the two middle sums and proves the lemma.
+\end{proof}
+
+\subsection{A discrete optimization with vanishing error}
+Use a grid $\delta\Z$ with $\GG\subset\delta\Z$. For convenience of notation use an extension $K'$ with a uniformizer $\tau$ of value $\delta$ and unchanged residue field. When $h>0$ take $\delta=h/N$, $\tau^N=\pi$ with $v(\pi)=h$, and $K'=K(\tau)$. The minimum of the valuations of the nonzero terms in $\sum_{b=0}^{N-1}x_b\tau^b$ gives the extended valuation, since the values are distinct modulo $h\Z$. In the trivial case take $K'=K(\tau)$ with the rational function valuation at zero. Denote the new ring by $\OO'$. No price on $K'$ is required.
+
+Choose a grid minimizer in Proposition~\ref{prop:upper}. Write
+\begin{align}
+ p_{ik}&=Z_i^{-1}e^{-\lambda s_{ik}/a_i},&
+ D_i&=\diag_k \tau^{s_{ik}/\delta}, \label{eq:gibbs}\\
+ (B_{i,y})_{lk}&=\tau^{-(u_{ik}+w_{i+1,l})/\delta}(A_{i,y})_{lk}.
+ \label{eq:normalized}
+\end{align}
+The $B_{i,y}$ are integral. In the chosen outer bases each slice of $T$ is the corresponding product
+\begin{equation}\label{eq:chain}
+ D_d B_{d-1,y_{d-1}}D_{d-1}\cdots D_2 B_{1,y_1} D_1 .
+\end{equation}
+Let $R_{i,y}=\overline{B}_{i,y}$.
+
+\begin{lemma}[Local variation]\label{lem:grid}
+For each $i$, $R_i$ is balanced for $(p_i,p_{i+1})$ with constant
+\[
+ \gamma_i(\delta)=
+ \frac{a_{i+1}(\exp(\lambda\delta/a_{i+1})-1)}
+      {a_i(1-\exp(-\lambda\delta/a_i))}=1+O(\delta).
+\]
+\end{lemma}
+\begin{proof}
+Fix $i$. Order each bond by increasing $s$, hence decreasing probability. Colour the $k$th input coordinate by $u_{ik}\bmod\GG$ and the $l$th output by $-w_{i+1,l}\bmod\GG$. A tight entry of \eqref{eq:charges} must have equal colours. Thus the residue maps respect colours.
+
+First take $U$ supported on a single input colour. Let $I$ be its last pivots, $J$ the first pivots of $R_i U$. On the normalized input choose a unitriangular column change whose columns at $I$ are a basis of $U$, with each such column using only earlier coordinates besides the pivot. On the normalized output use unitriangular row operations subtracting earlier coordinates from later ones to put $R_i U$ inside the coordinate subspace on $J$. Both operations stay in their respective colours.
+
+These operations lift to changes of the two bond bases over $K$, preserving all valuation inequalities. In fact adding column $k'$ to column $k$ with $k'$ earlier uses a lifted coefficient times
+$\tau^{(u_{ik}-u_{ik'})/\delta}$ in the original matrix. This is in $K$ by the colour condition. On the preceding matrix the inverse basis change adds row $k$ to row $k'$ with the opposite coefficient. The needed bound is
+\[
+ u_{ik}-u_{ik'}\ \ge\ w_{ik'}-w_{ik},
+\]
+which follows from $s_{ik'}\le s_{ik}$. For the output operation adding an earlier row $l'$ to row $l$, interchange $u,w$ in the argument. At a physical end the missing charge is zero, so the change there is integral invertible. The normalized changes on the chosen site reduce to the prescribed operations.
+
+All inequalities on $I\times J^c$ are now strict and the slacks are grid multiples. Increase $u_i$ by $\delta$ on $I$, decrease $w_{i+1}$ by $\delta$ on $J$. This remains feasible. With $P_I=m_{p_i}(U)$ and $Q_J=M_{p_{i+1}}(R_i U)$ the increase of the objective is
+\[
+ a_i\log(1-P_I(1-e^{-\lambda\delta/a_i}))
+ +a_{i+1}\log(1+Q_J(e^{\lambda\delta/a_{i+1}}-1)).
+\]
+It is nonnegative by minimality. Using $\log(1+t)\le t$ gives the asserted inequality.
+
+For a general $U$, order the colour summands arbitrarily and take successive slices, as in Lemma~\ref{lem:tensor}. A union of coordinate bases of these slices is a coordinate basis of $U$, by triangular elimination. Its minimum weight is therefore at most the sum of the minima. The maximum for $R_i U$ is at least the sum of the corresponding maxima. The image of each input slice is contained in the corresponding output slice, so the single-colour inequalities suffice.
+\end{proof}
+
+\section{A lattice cut for contractions along a path}\label{sec:cut}
+
+This section uses an arbitrary discretely valued field with uniformizer $\tau$ of value $\delta$ and ring $\OO'$. A lattice means a free $\OO'$-module of full rank in the given vector space. Length is measured in uniformizer steps. For a matrix $M$ with nonzero Smith factors of valuations $z_j$ and $c\in\delta\Z$, put
+\[
+ E_c(M)=\sum_j(c-z_j)_+,\qquad x_+=\max(x,0).
+\]
+All matrices, including the zero matrix, are allowed in this definition.
+
+Take arbitrary finite families $F_{i,y}:V_i\to V_{i+1}$ for $1\le i<d$ and positive integers $b_i$. A contraction with amplification $l$ is a product
+\begin{equation}\label{eq:contract}
+ M=\left(\sum_y F_{d-1,y}\otimes X_{d-1,y}\right)\cdots
+       \left(\sum_y F_{1,y}\otimes X_{1,y}\right),
+ \qquad X_{i,y}\in\Mat_{b_{i+1}l,b_i l}(\OO').
+\end{equation}
+Fix standard lattices at the two ends.
+
+\begin{theorem}[Lattice cut formula]\label{thm:cut}
+One has
+\begin{equation}\label{eq:mincut}
+ \max_{l\ge1,\,X}\frac{E_c(M)}{\delta l}
+ =\min_{S_i\subset T_i}\sum_i b_i\,\len(T_i/S_i).
+\end{equation}
+The minimum runs over lattice pairs satisfying
+\[
+ T_1\supset(\OO')^{r_1},\qquad
+ S_d\subset\tau^{c/\delta}(\OO')^{r_d},\qquad
+ F_{i,y} S_i\subset T_{i+1}\quad\text{for every }i,y.
+\]
+In particular the left hand side is attained at finite amplification.
+\end{theorem}
+
+The proof is a block form of a determinant argument. Related inputs are the matrix-space blow-up criterion \cite{IQS,DM} and the valuation optimization for symbolic matrices over a rational function field in \cite{Hirai}. For clarity we include the needed algebraic argument.
+
+\begin{lemma}[Full blow-up]\label{lem:ncrank}
+Let $(C_y)$ be square matrices of size $r$ over a field $\kk$. Suppose $\dim\sum_y C_y U\ge\dim U$ for every subspace $U$. There exist a positive integer $l$ and $l$ by $l$ matrices $H_y$ with $\sum C_y\otimes H_y$ invertible. At any size for which the determinant polynomial is nonzero one may impose finitely many further nonzero polynomial conditions simultaneously over a finite extension. Restriction of scalars preserves invertibility of the indicated blocks, enlarging every auxiliary size by the same factor. General nonvanishings are imposed only before this enlargement.
+\end{lemma}
+\begin{proof}
+The hypothesis persists over an algebraic closure. Indeed the deficiency $\dim U-\dim\sum C_yU$ is supermodular. There is a unique largest maximizer. Over a finite field it descends by Frobenius invariance of its reduced echelon matrix. Over other fields one may need to address inseparability. A uniform argument is as follows. If a bad $U$ exists, its basis is defined over a finite extension. Restrict scalars and slice the resulting subspace over a basis of that extension. The diagonal action of every $C_y$ sends each input slice into the corresponding output slice. Adding the dimension inequalities over the base field contradicts the deficiency. The same assertion for further arbitrary extensions follows by the minor description of existence of a bad subspace and the weak Nullstellensatz.
+
+For completeness take an algebraically closed ground field and $l\ge r^2$. If there is a proper nonzero $U$ attaining equality, the restrictions to $U\to \sum C_yU$ and the induced quotient maps both satisfy the hypothesis. For the quotient use preimages containing $U$. Induction gives nonzero determinant polynomials on the diagonal blocks, hence also on the whole matrix. Otherwise take the entries of the $H_y$ algebraically independent. A kernel vector gives an $r$ by $l$ matrix $X$ of rank $s>0$, normalized by making one nonzero entry equal to one. Its entries have transcendence degree at most $s(r+l-s)-1$, by choosing independent rows and columns through the normalized entry. For fixed $X$, the equation
+$\sum C_y X H_y^{\mathsf T}=0$ imposes $l\dim\sum C_y\im X$ independent linear conditions on the entries of the $H_y$. This exceeds the preceding transcendence degree bound, by strictness if $s<r$, and directly if $s=r$. This contradicts algebraic independence, by the tower formula for transcendence degree. Thus the determinant polynomial is nonzero. Multiply all required nonzero polynomials and specialize in the algebraic closure. Finitely many entries use only a finite extension. If necessary, represent its entries by multiplication matrices over the original field, which preserves invertibility of block matrices. We need only simultaneous invertibility requirements in this last descent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}]
+Add arrows from $V_d$ to $V_1$ given by $\tau^{-c/\delta}$ times all matrix units. Replace the endpoint conditions by containment for these arrows. The old conditions imply the new ones. Conversely let $u$ be the least valuation among coordinates of $S_d$ in the standard lattice basis. All return arrows together have image span $\tau^{(u-c)/\delta}(\OO')^{r_1}$ on $S_d$. Multiply every lattice by $\tau^{(c-u)/\delta}$ to recover the endpoint conditions without changing a length.
+
+Include an identity arrow on each $V_i$ and regard the whole system as maps from the direct sum of the $S_i$ to that of the $T_i$. Replicate the $i$th summand $b_i$ times. Each arrow can be tensored with all matrix units between the corresponding replication spaces, including for the identity arrows. The feasible costs are nonnegative integers, and feasible pairs exist by first choosing $S_i$ and then enlarging $T_i$. Choose a minimizer. In bases of these lattices all arrow matrices are integral.
+
+The reduced square matrix space has no shrinking subspace. Otherwise project a shrinking subspace onto each input summand and span all its coordinate slices in the replication factor. Denote the resulting subspaces of $S_i/\tau S_i$ by $U_i$. Let $W_i\subset T_i/\tau T_i$ be the sum of their images under incoming residue arrows, including the identity arrow in the two lattice bases. Because the matrix units are independent, the total image of the original subspace is exactly $\bigoplus_i W_i\otimes\kk^{b_i}$. The enlarged input $\bigoplus_i U_i\otimes\kk^{b_i}$ contains the original one. Thus $\sum b_i\dim U_i>\sum b_i\dim W_i$. Enlarge $S_i,T_i$ by adjoining $\tau^{-1}$ times lifts of $U_i,W_i$, respectively. All arrows still satisfy the containments, and the cost decreases by the strict difference, a contradiction.
+
+By Lemma~\ref{lem:ncrank}, after a common amplification $l$ an integral combination of these block arrows has invertible reduction in lattice bases. We may require the auxiliary blocks at all diagonal arrows to be invertible modulo $\tau$ as well, since these are independent nonzero determinant polynomials. Lift the coefficients integrally. In standard coordinates the determinant of this combination has valuation
+\[
+ -\delta l\sum_i b_i\len(T_i/S_i).
+\]
+Indeed, a map from the smaller to the larger lattice that is an isomorphism in their bases gains the inverse of the index in standard coordinates. For every integral combination the determinant valuation is at least this number. Dividing block rows by the auxiliary diagonal matrices costs a unit, preserves integrality of all auxiliary matrices, and makes the diagonal identities. Eliminate along the subdiagonal. With signs absorbed in the coefficients the determinant becomes
+\[
+            \det(1-\tau^{-c/\delta} G M),
+\]
+where $G$ is an arbitrary integral matrix in the reverse direction and $M$ has form \eqref{eq:contract}. Conversely all such determinants arise.
+
+For fixed $M$ the least possible valuation of this determinant is $-E_c(M)$. In Smith bases the minor expansion gives the lower bound, and choosing $G$ to pair exactly the factors of valuation strictly below $c$ attains it. Undoing the bases preserves integrality. This proves both directions of \eqref{eq:mincut}.
+\end{proof}
+
+\section{Following probability mass through many lattice cuts}\label{sec:follow}
+Write $\varpi(t)$ for a scalar of valuation $t$ for $t$ in the value group. Different choices yield the same scaled lattices. The volume of a quotient of two lattices $S\subset T$ is
+\[
+             \dv(T/S)=v(\det S)-v(\det T),
+\]
+where one takes the determinant of any basis matrix. It is the sum of the nonnegative relative Smith valuations. In the discrete case it equals $\delta\len(T/S)$. For a lattice $L$ in a based space over $K'$ set
+\[
+ [L]_t=\operatorname{red}\big(\varpi(t)^{-1}L\cap(\OO')^r\big)
+          \ \subset\kk^r .
+\]
+If $B$ is integral and $B S\subset T$, then $\overline B[S]_t\subset[T]_t$. Two useful dimension comparisons follow. Neither uses discreteness.
+
+\begin{lemma}[Equations before reduction]\label{lem:equations}
+Let $U$ be a module over the valuation ring, $\rho:U\to V$ a map linear over the residue homomorphism into a finite-dimensional residue space. Imposing $b$ homogeneous linear equations over the ring on $U$ lowers $\dim\rho(U)$ by at most $b$.
+
+In particular, take a linear map $f:U\to(\OO')^J$ and an arbitrary integral $J$ by $J$ matrix $A$. Then
+\[
+ \dim\operatorname{red} f(U)\le
+ \dim\operatorname{red}\{y\in(\OO')^J:Ay\in f(U)\}.
+\]
+No invertibility condition on $A$ is needed.
+\end{lemma}
+\begin{proof}
+For one equation $g(x)=0$, choose $x$ with $\rho(x)$ outside $\rho(\ker g)$ if possible. For any $y$, either $g(y)=c g(x)$ or $g(x)=c g(y)$ for some integral $c$. In the first case $\rho(y)=\bar c\rho(x)$ modulo $\rho(\ker g)$. In the second, $\rho(x)=\bar c\rho(y)$ there, and $\bar c$ must be nonzero by the choice of $x$. The quotient therefore has dimension at most one. Iterate.
+
+For the second assertion apply this bound to $(x,y)\mapsto(\operatorname{red} f(x),\operatorname{red}y)$ on $U\oplus(\OO')^J$ with the $|J|$ equations $f(x)=Ay$. Before imposing them the image has dimension $\dim\operatorname{red} f(U)+|J|$. Afterwards its first component is determined by the second.
+\end{proof}
+
+\begin{lemma}[A bounded loss]\label{lem:volume}
+For $S\subset T$ and $\xi\ge 1$ in the value group,
+\[
+           \dim [T]_0-\dim([T]_0\cap[S]_\xi)\le \dv(T/S).
+\]
+Volumes add along chains. For a finite list $S_j\subset T_j$,
+\begin{align*}
+ \dv\big((\textstyle\sum T_j)/(\textstyle\sum S_j)\big)
+       &\le\sum_j\dv(T_j/S_j),\\
+ \dv\big(L/(L\cap\textstyle\bigcap_j S_j)\big)
+       &\le\sum_j\dv(T_j/S_j)\quad\text{if }L\subset\bigcap_j T_j .
+\end{align*}
+\end{lemma}
+\begin{proof}
+In a Smith basis of $T$ discard axes with relative valuation greater than $\xi$. Their number $b$ is at most $\dv(T/S)$. On $T\cap(\OO')^r$ impose the $b$ homogeneous equations setting the discarded coordinates in the $T$-basis to zero. By Lemma~\ref{lem:equations} one keeps at least $\dim[T]_0-b$ independent reductions. Multiplying the corresponding vectors by $\varpi(\xi)$ places them in $S$.
+For the volume assertions use additivity of determinants and
+\[
+ v(\det(A+B))+v(\det(A\cap B))=v(\det A)+v(\det B),
+\]
+valid in simultaneous Smith bases. Adding a common lattice to both members of an inclusion cannot increase its volume, and neither can intersecting both with a common lattice. Apply this successively, changing one member of a list at a time.
+\end{proof}
+
+\begin{lemma}[Crossing a diagonal]\label{lem:cross}
+Write $\mathcal D=\diag_j d_j$, $v(d_j)=s_j$. For a threshold $\theta$ let $E_\theta$ be the coordinate space on $s_j\le\theta$ and $\pi_\theta$ the projection onto it. For a lattice $L$ and $b\ge\theta$,
+\begin{equation}\label{eq:cross}
+ \dim\big([\mathcal D L]_{t+b}\cap E_\theta\big)
+        \ \ge\ \dim\pi_\theta[L]_t
+\end{equation}
+whenever $t,b$ belong to the value group.
+\end{lemma}
+\begin{proof}
+Scale to $t=0$. Use the greatest attained value in the prefix as $\theta$, the empty case being clear. Take $U=L\cap(\OO')^r$ and $f$ the projection of $U$ onto the prefix $J$. Apply Lemma~\ref{lem:equations} with $A=\diag_{j\in J}(\varpi(\theta)/d_j)$, which is integral. Whenever $Ay=f(x)$, $x\in U$, we have $y$ in the prefix of $\varpi(\theta)^{-1}\mathcal D x$. All remaining coordinates of that vector vanish upon reduction. This gives the required dimension at threshold $\theta$. These vectors are available at threshold $b$ by taking the extra integral factor $\varpi(b)/\varpi(\theta)$ in their preimages.
+\end{proof}
+
+\subsection{Buckets and shapes}
+Take an integer $n$ tending to infinity and a grid of step $\delta=h/n^2$ for a nontrivial discrete valuation, or $1/n^2$ for a trivial valuation. Use a grid minimizer on a \emph{single} copy. For all sufficiently large $n$ we have $\delta\le 1$ and
+\begin{equation}\label{eq:product}
+        1\le\prod_{i<d}\gamma_i(\delta)^n\le2 .
+\end{equation}
+For each $i$ let $\mathcal D_i=D_i^{\otimes n}$, and let $\mathcal B_i$ consist of tensor products of $n$ independently chosen maps from $B_i$. A word $j$ on bond $i$ has total charge $\sigma_i(j)$ and probability
+\[
+        P_i(j)=p_i^{\otimes n}(j)
+              =Z_i^{-n}\exp(-\lambda\sigma_i(j)/a_i).
+\]
+Put the word in the integer bucket $t=\lceil\sigma_i(j)/a_i\rceil$. Write
+\[
+        w_i(t)=Z_i^{-n}e^{-\lambda t}.
+\]
+Throughout that bucket the \emph{individual} word weights are between $w_i(t)$ and $e^\lambda w_i(t)$.
+
+Choose an interval $I_i$ of consecutive integers of cardinality $O(\sqrt n)$ containing buckets of mass at least $1-1/(8d)$. The constant is uniform over the single-copy choices above. Indeed, the variance of $-\log p_{ik}$ under $p_i$ is bounded in terms of $r_i$ by boundedness of $x(\log x)^2$ on $[0,1]$. Its centered version is $\lambda(s_{ik}-\mathbb E s_i)/a_i$. Apply Chebyshev's inequality to the sum of $n$ independent charges and round outwards. Allow empty buckets in the interval.
+
+Call $t=(t_1,\ldots,t_d)\in\prod I_i$ a profile, and $v=t-t_d{\bf1}$ its shape. There are at most $C n^{(d-1)/2}$ shapes by the interval lengths. Choose any $\xi\in[1,2]$ in the value group of $K'$ and $b_i(t_i)$ in that group with
+\[
+ a_i t_i\le b_i(t_i)\le a_i t_i+1,\qquad
+ c(t)=\sum_i b_i(t_i)+(d+1)\xi .
+\]
+For a given shape choose $H^\circ_v>0$ sufficiently large and put
+\begin{equation}\label{eq:buckets}
+ H_t=H^\circ_v e^{\lambda t_d},\qquad
+ k_i(v)=\left\lceil H_t w_i(t_i)\right\rceil
+       =\left\lceil H^\circ_v Z_i^{-n}e^{-\lambda v_i}\right\rceil .
+\end{equation}
+Here $H_t$ denotes the profile scale, with $H^\circ_v$ the chosen scale for its shape. Require every argument of a ceiling to be at least one. The $k_i(v)$ are auxiliary dimensions \emph{common to all the profiles of a shape}.
+
+For each profile take any lattice pairs $S_i^t\subset T_i^t$ satisfying
+\begin{equation}\label{eq:contains}
+ T_1^t\supset(\OO')^{r_1^n},\qquad
+ B\mathcal D_i S_i^t\subset T_{i+1}^t\quad(B\in\mathcal B_i),\qquad
+ \mathcal D_d S_d^t\subset\varpi(c(t))(\OO')^{r_d^n}.
+\end{equation}
+These are the cuts of Theorem~\ref{thm:cut} for the families $\mathcal B_i\mathcal D_i$ with the last family also multiplied on the left by $\mathcal D_d$, after pulling back the final pair by $\mathcal D_d$. This pullback preserves volume. Define
+\[
+          C_t=\sum_i k_i(v)\,\dv(T_i^t/S_i^t).
+\]
+
+\begin{proposition}[Joint cut bound]\label{prop:nocut}
+Independently of the choice of the cuts,
+\begin{equation}\label{eq:nocut}
+                 \sum_t C_t/H_t\ge \tfrac38 e^{-\lambda}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+At stage $i$ a prefix $\alpha=(t_1,\ldots,t_{i-1})$ has accumulated shift
+$u_\alpha=\sum_{j<i}(b_j(t_j)+\xi)$. Write $t\succ\alpha$ for extension. Form
+\[
+ \Lambda_\alpha=\bigcap_{t\succ\alpha}\varpi(u_\alpha)^{-1}T_i^t,
+ \quad \Lambda=\sum_\alpha\Lambda_\alpha,\quad U_i=[\Lambda]_0 .
+\]
+In particular $U_1$ is full. For each next bucket $r\in I_i$ put
+\[
+ K_{\alpha,r}=\Lambda_\alpha\cap
+       \bigcap_{t\succ(\alpha,r)}\varpi(u_\alpha)^{-1}S_i^t,\qquad
+ K_r=\sum_\alpha K_{\alpha,r},\qquad
+ W_i=\sum_{r\in I_i}[\mathcal D_i K_r]_{\xi+b_i(r)} .
+\]
+The sums over histories are taken on \emph{lattices before reduction}. Their reductions can contain directions invisible in the separate summands. For each $B\in\mathcal B_i$, the image of $K_{\alpha,r}$ under $\varpi(\xi+b_i(r))^{-1} B\mathcal D_i$ lies in the next $\Lambda_{(\alpha,r)}$, by \eqref{eq:contains}. Consequently $\overline{\mathcal B}_i W_i\subset U_{i+1}$. At the last stage the same containment in $\varpi(\xi)(\OO')^{r_d^n}$, omitting $B$, gives $W_d=0$.
+
+By Lemma~\ref{lem:volume},
+\[
+ L_{ir}:=\dv(\Lambda/K_r)\le\sum_{t_i=r}\dv(T_i^t/S_i^t),
+ \qquad \dim U_i-\dim(U_i\cap [K_r]_\xi)\le L_{ir}.
+\]
+List words by increasing $\sigma_i$. For every attained charge $\theta$ in bucket $r\in I_i$, Lemma~\ref{lem:cross} gives
+\[
+  \dim\pi_\theta U_i-\dim(W_i\cap E_\theta)\le L_{ir}.
+\]
+Choose the first pivots of $U_i$ and the last pivots of $W_i$. Discard source pivots outside the retained buckets, at a cost at most $1/(8d)$. For each bucket temporarily adjoin $\lfloor L_{ir}\rfloor$ target entries of weight $e^\lambda w_i(r)$. At every remaining source weight the number of source entries at least that heavy is at most the augmented target count. Indeed these are exactly the projection and intersection counts on the corresponding prefix, with the discarded entries removed on the source side, and the extra entries of its own bucket cover the deficit. Matching both lists in decreasing order bounds the source sum by the augmented target sum. This argument also works for overlapping classes of thresholds with separate bounds. We obtain
+\begin{equation}\label{eq:loss}
+ m_{P_i}(W_i)\ \ge\ M_{P_i}(U_i)
+  -\frac1{8d}-e^\lambda\sum_t w_i(t_i)\dv(T_i^t/S_i^t).
+\end{equation}
+For $i<d$ we have $m_{P_i}(W_i)\le\gamma_i(\delta)^n M_{P_{i+1}}(U_{i+1})$ by Lemmas~\ref{lem:tensor} and~\ref{lem:grid}. Multiply the successive inequalities by the preceding products of the constants and add. Since $M_{P_1}(U_1)=1$ and $W_d=0$, \eqref{eq:product} gives
+\[
+       1\le 2\left(\tfrac18+e^\lambda\sum_t C_t/H_t\right).
+\]
+\end{proof}
+
+\section{Contractions and the sharp logarithmic loss}\label{sec:return}
+For a matrix $M$ with nonzero Smith valuations $z_j$ write
+$\Phi_D(M)=\sum_j e^{-\lambda z_j/D}$. Supply $T^{\otimes n}$ with identity pairs of sizes $m_i\ge1$ along the gaps. Contract all legs at each interior site against a single integral functional. Leave the two endpoints free, obtaining a matrix $M$. In particular this operation never accesses a bond index in a matrix product representation. Put
+\begin{equation}\label{eq:Ln}
+   L_n(T)=D\log\sup_{m_i,M}
+       \frac{\Phi_D(M)}{\prod_i m_i^{a_i/D}}.
+\end{equation}
+Whenever a price is given, $L_n(T)\le nP(T)$ by the first two rules.
+
+\paragraph{Relation to the extension test.}
+Take the two endpoints as the old sites in \cite[Theorem 5.1]{Ext}, prescribing the matrix price with scalar valuation $\lambda v$ and diameter $D$. Ask for upper bounds $a_i\log m$ on adjacent wires of every size $m$, and an upper bound $h$ on $T$. In the setting of that theorem its mixed-product test is equivalent to
+\[
+                      h\ \ge\ \sup_{n\ge1} L_n(T)/n .
+\]
+Indeed a mixed product with $n>0$ copies of $T$ has a single wire size $m_i$ on gap $i$ after multiplying sizes. Closure leaves exactly our endpoint matrix. The assisted cost also tests every common power $k$, replacing $n,m_i$ by $kn,m_i^k$, which is already included in the displayed condition. Conversely take those wire sizes and the first power. Products of wires alone pass because the resulting matrix is integral of rank at most $\min_i m_i$. Thus the asymptotic expression as a \emph{minimum} under these wire bounds precedes the present estimate. The geodesic discussion of \cite[Section 5.2 and Lemma 5.2]{Ext} assumes a trivially valued subfield and states determination for ordinary prices. Here the estimate below connects all the allowed valuations to a single-copy minimum and controls the deficit for each $n$.
+
+\begin{lemma}[Joint attainment and descent]\label{lem:generic}
+Fix $n$ and positive auxiliary sizes. Write $r$ for the smaller matrix dimension at these sizes, including the auxiliary indices, and $s=d-1$. There is a \emph{single} contraction $M$ over $K$ with all auxiliary sizes multiplied by $f$ such that
+\[
+   E_c(M)\ge f E_c(M')\quad(c\in\R),\qquad
+   \sum_j e^{-\beta z_j(M)}\ge f\sum_j e^{-\beta z_j(M')}\quad(\beta>0)
+\]
+for every integral contraction $M'$ at the original sizes over every valued extension. One can take $f=1$ for infinite residue field and any positive $f$ with $|\kk|^f>s r^2$ otherwise. In particular $L_n$ is unchanged by valued field extensions.
+\end{lemma}
+\begin{proof}
+Clear fixed denominators in the physical coefficients. This multiplies both output matrices by the same scalar, translating the energy parameter and rescaling the exponential sums by the same factor. With independent variables for the interior functionals the entries of the endpoint matrix now have degree at most $s$ over $\OO$.
+
+For each $1\le j\le r$ with a nonzero minor polynomial, select one $j$-minor having a coefficient $a_j$ of least valuation among \emph{all} coefficients in that order. Write this minor as $a_j q_j$. The polynomial $q_j$ is integral with nonzero reduction, and $a_j$ divides every coefficient of every $j$-minor. The product of the reductions has total degree at most $s r^2$. Over a simple residue extension of degree $f$ there is a point avoiding its zero set, by successive univariate specialization. In the infinite case use $\kk$ itself.
+
+Let $C$ be any integral lift of the multiplication matrix of a generator of that residue extension. Express each point coordinate as a polynomial in the generator, lift its coefficients and evaluate at $C$. These commuting integral blocks define an evaluation $\rho$ of the polynomial ring. In particular $\det\rho(q_j)$ is a unit, since its reduction represents multiplication by a nonzero field element. No lifted equation for $C$ is required. All these blocks give a legal contraction over $K$. Indeed the extra index passes through the auxiliary wires, and matrix multiplication along them evaluates each endpoint entry by $\rho$.
+
+For any square polynomial matrix $B$ the determinant of its block evaluation equals $\det\rho(\det B)$. To see this, triangularize the single matrix $C$ over an algebraic closure. Grouping indices by the triangular coordinate reduces both determinants to the product of the same scalar determinants. Consequently the chosen rows and columns in order $j$, each expanded $f$ times, give a minor of $M$ with determinant $a_j^f$ times a unit. Its image divides the $f$-th power of \emph{every} $j$-minor of $M'$ in the comparison valuation ring. Identically zero orders need no test.
+
+By diagonal elimination and Cauchy--Binet, the least valuation of a nonzero $j$-minor is the sum of the first $j$ Smith valuations. The energy is the maximum of $jc$ minus these minima, including order zero. Testing the expanded orders $fj$ proves the first inequality. Integration against $\beta^2 e^{-\beta c}\,dc$ gives the second. Taking $\beta=\lambda/D$, the denominator in \eqref{eq:Ln} is multiplied by precisely $f$, giving invariance.
+\end{proof}
+
+\paragraph{A finite test for an exponential sum.}
+For a fixed finite target list $Y$ and $\beta>0$, at most $|Y|$ thresholds suffice to infer the second inequality from the first, simultaneously for competing lists of any length and any positive multiplier. The tests depend on $Y$ and $\beta$ alone. They need not certify the entire energy curve.
+
+Indeed $g(t)=e^{-\beta t}$ has a decreasing supporting line at every target. More generally suppose $g\ge0$ and such a line exists at each target with positive value. Choose one per positive target and take the smallest absolute slope $b>0$. Write its line as $b(c-t)$, touching at $x<c$. Subtract $b(c-t)_+$ from $g$. The remainder is nonnegative and vanishes at $x$. For another target $y$ with positive remainder, its old support of slope $-a$ has $a\ge b$. Subtract the affine function $b(c-t)$ from this support. The resulting line is nonincreasing and nonpositive at $x$, hence nonpositive on $[c,\infty)$. On $(-\infty,c]$ it bounds the remainder from below. Necessarily $y<c$ and $a>b$, so this is again a decreasing support at $y$. Induction gives a positive combination of at most $|Y|$ hinges below the exponential everywhere and equal to it on $Y$. Summing proves the assertion.
+
+\begin{theorem}[Contraction bound]\label{thm:rate}
+For fixed data and all $n\ge1$,
+\begin{equation}\label{eq:rate}
+          L_n(T)\ \ge\ n\CC(T)-\frac{D(d-1)}2\log n-O(1).
+\end{equation}
+The coefficient of $\log n$ cannot be decreased in general, even for trivial valuation and fixed positive gaps.
+\end{theorem}
+\begin{proof}
+For each profile take a minimum cut in \eqref{eq:contains}. By Theorem~\ref{thm:cut}, for each profile the product chain realizes energy $l C_t$ at threshold $c(t)$ for some amplification $l$. Here $\delta$ has already been included in the volume. Within each shape take a common multiple of the amplifications and repeat contractions by block sums. This multiplies energies in the same proportion. By \eqref{eq:chain} the products are actual contractions in outer integral bases, so Lemma~\ref{lem:generic} supplies, for each shape $v$, a \emph{single} matrix $M_v$ over $K$ with auxiliary dimensions $m_i=l_v k_i(v)$ and
+\[
+                   E_{c(t)}(M_v)\ge l_v C_t
+                   \quad\text{for all $t$ of shape $v$}.
+\]
+This includes any multiplier from the residue extension in $l_v$.
+
+Write $\bar v=\sum_i a_i v_i/D$. Since $c(t)\le D(t_d+\bar v)+3d+2$, for every real $z$
+\[
+ \sum_{\text{shape}(t)=v} e^{-\lambda t_d}(c(t)-z)_+
+     \le C_0 e^{\lambda\bar v} e^{-\lambda z/D}.
+\]
+Indeed, extend the sum to every integer $t_d$ after using the displayed upper bound. Translating to the first positive summand reduces the estimate to the convergence of $\sum_{j\ge0}(1+j)e^{-\lambda j}$. Summing over Smith valuations and using \eqref{eq:buckets} gives
+\[
+ \begin{aligned}
+ \sum_{\text{shape}(t)=v} C_t/H_t
+ &\le C_0\,\frac{e^{\lambda\bar v}}{l_v H^\circ_v}\Phi_D(M_v)\\
+ &\le 2 C_0 \exp\big((L_n(T)-nF)/D\big).
+ \end{aligned}
+\]
+For the last step use
+$\prod_i k_i(v)^{a_i/D}\le 2 H^\circ_v e^{-nF/D-\lambda\bar v}$.
+Now apply Proposition~\ref{prop:nocut} and count the shapes. Since $F\ge\CC(T)$, this proves \eqref{eq:rate} for large $n$. Extraction of a nonzero entry covers the remaining finitely many $n$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:path}]
+Divide \eqref{eq:rate} by $n$ and use $L_n\le nP(T)$. Proposition~\ref{prop:upper} supplies the other direction. In particular the choice of a minimal representation has no effect. The intrinsic argument in the next section will remove the assumption that a price is given.
+\end{proof}
+
+\subsection{An extremal example}\label{sec:arms}
+For each $1\le i\le d$ choose an integer $q_i>1$. Let $T$ be the \emph{full} direct sum of $d$ tensors. Summand $i$ is an identity pair of rank $q_i$ across gap $i$, with the other legs trivial. Thus every site has the summand tag. For two gaps and equal ranks this is the full sum discussed in \cite[Section 2]{ATG}. Put
+\[
+       \alpha_i=a_i/D,\qquad
+       Q=\sum_i q_i^{\alpha_i},\qquad
+       \rho_i=q_i^{\alpha_i}/Q .
+\]
+Give the field the trivial valuation. At fixed auxiliary sizes $m_i$ the largest obtainable rank is
+\begin{equation}\label{eq:arms}
+       \sum_{\sum h_i=n}\binom n{h_1,\ldots,h_d}\ \min_i(m_i q_i^{h_i}).
+\end{equation}
+Indeed each word of tags gives a separate block at both ends. Within it all wires are independent pairs and the least wire dimension bounds the rank. Each interior functional can identify the first coordinates up to that minimum on its two wires, separately for each tag word. This achieves the bound simultaneously.
+
+After dividing by $\prod_i m_i^{\alpha_i}$ and $Q^n$, \eqref{eq:arms} is the expectation under the multinomial distribution with probabilities $\rho_i$ of
+\[
+   \exp\!\left(\min_i y_i-\sum_i\alpha_i y_i\right),
+        \qquad y_i=\log m_i+h_i\log q_i .
+\]
+Its supremum over $m$ is $\Theta(n^{-(d-1)/2})$. For a lower bound take one count vector within bounded distance of $n\rho$, and choose $m_i$ proportional to $q_i^{-h_i}$ with a common sufficiently divisible multiplier. For the upper bound each point probability is $O(n^{-(d-1)/2})$, by Stirling at a mode. A mode lies within bounded distance of $n\rho$ by comparing the probabilities of single moves between coordinates. The exponential factor sums to $O(1)$ uniformly in $m$. In fact its exponent is at most $-(\min_i\alpha_i)(\max_i y_i-\min_i y_i)$, and on $\sum h_i=n$ the map $h\mapsto(y_i-y_d)_{i<d}$ has invertible linear part. Differences in the kernel would have all $\Delta h_i\log q_i$ equal and $\sum\Delta h_i=0$, so are zero. The sum of the exponentially decreasing bound over a translate of a fixed full lattice is uniformly bounded, by reducing the translation to a bounded fundamental region. Consequently
+\[
+         L_n(T)=nD\log Q-\frac{D(d-1)}2\log n+O(1).
+\]
+This proves sharpness, using $P(T)=D\log Q$ by the full direct sum rule proved below. The loss concerns the best \emph{single endpoint contraction} with arbitrary identity auxiliaries. It is not an obstruction to the price formula on a single copy.
+
+\section{Existence and consistency without a preassigned price}\label{sec:exist}
+We next show that the formula works intrinsically on the line. No extension to configurations off the line is claimed.
+
+\begin{theorem}\label{thm:exists}
+For a discretely or trivially valued field, $\CC$ is itself a price on the line, with full direct sum of width the diameter. It is the unique one satisfying the three rules of Section~\ref{sec:formula}. Moreover $\CC(T)=\lim_n L_n(T)/n=\sup_n L_n(T)/n$. The formula is unchanged by any valued field extension within this class. The construction extends by directed union, in particular to algebraic number fields of unbounded degree inside $\Qbar$ with a common valuation.
+\end{theorem}
+
+\begin{proof}
+Write $\Phi_D(M)=\sum_j e^{-\lambda z_j/D}$. Use the definition of $L_n$ in \eqref{eq:Ln}, with no preassigned tensor price. $\Phi_D$ is multiplicative on products of matrices in separate registers, since their Smith valuations add. It is monotone under integral left and right maps and subadditive under matrix addition. To see the latter two statements simultaneously, for each real threshold $t$ count the Smith valuations strictly less than $t$. This is the least rank of a matrix differing from the original by entries of valuation at least $t$. Smith truncation gives one inequality. In Smith bases the retained square block is unchanged in rank by such an error, as one sees by dividing its rows by the retained entries. Thus the count is monotone and subadditive. Integrate it against $(\lambda/D)e^{-\lambda t/D}\,dt$. This proves the claims about $\Phi_D$.
+
+The quantities $L_n$ are superadditive by tensoring contraction choices, finite below by extraction of a nonzero entry, and monotone under any original integral restrictions. At outer sites the restrictions apply directly to the resulting matrix. In particular compression at the ends does not change $L_n$.
+
+We claim $\sup_n L_n/n=\CC(T)$. In the lower-bound proof all operations before the final price inequality actually produce matrices for $L_n$, so the lower bound follows directly. For the upper bound take an arbitrary representation on the path as in \eqref{eq:MPS}, even one with excess bond dimensions or with an integral map at each physical end. Fix charges as in \eqref{eq:charges}. In any proposed contraction split the $n$ copies of each bond by empirical type as before. In one choice of types, of sizes $c_i$, the resulting matrix has rank at most $\min_i c_i m_i$ and entry valuations at least $\sum_i s_i^{(n)}$. Its contribution to $\Phi_D$ is at most
+\[
+ \min_i(c_i m_i)\exp(-\lambda\sum_i s_i^{(n)}/D)
+ \le \prod_i (c_i m_i)^{a_i/D}\exp(-\lambda\sum_i s_i^{(n)}/D).
+\]
+By subadditivity and the polynomial number of types we get $L_n\le nF+O(\log(n+1))$. Superadditivity removes the error in the supremum of $L_n/n$. This proves the claim and allows excess dimensions for upper bounds.
+
+Thus $\CC$ is monotone under restrictions and superadditive on products of different tensors by taking powers of a common size. Tensoring feasible representations gives the reverse bound, as each new edge partition function is the product of the two old ones. Scalar multiplication adds the prescribed price by the contraction formula.
+
+For two sites the definition reduces to the matrix rule. A matrix with extra trivial sites between its ends still has the same price. Indeed the lower bound uses scalar auxiliary sizes and identity transfer. The upper bound sends its diagonal Smith labels along the path, allocating the valuation $z_j$ proportionally to the gaps, with local shifts of the two charges chosen to put the actual scalar factor on one map. Alternatively this follows from the insertion argument below. A tensor at just one site has price minus $\lambda$ times its smallest entry valuation. It is integrally equivalent to an entry attaining the minimum.
+
+For full direct sums the upper bound follows by using disjoint representations. In each summand shift constants at the internal sites, as in Proposition~\ref{prop:upper}, so that each $Z_i$ becomes $e^{F/D}$ for that summand. This is possible because these shifts realize every change of the edge costs $a_i\log Z_i$ of total zero. Disjointly combining the bond sets gives the desired upper bound. For the lower bound, take a power of a full direct sum. Retain just the words with given counts of the summands. The copies for these words are identical up to independent local reorderings, and their common word label is present at every site. Use one contraction for the product with those counts, conditioned on the word, sharing the same auxiliary dimensions. The outer matrix is a direct sum of identical matrices. By taking further powers this costs no more auxiliary price per copy and contributes $D$ times the logarithm of the number of words in addition to the product price. More explicitly, for counts $n_j$ of total $n$ and summands $U_j$,
+\[
+ n\CC(\bigoplus_j U_j)\ge
+ D\log\binom{n}{n_1,\ldots,n_k}+\sum_j n_j\CC(U_j).
+\]
+Take limiting proportions proportional to $\exp(\CC(U_j)/D)$. This proves the full direct sum rule. Integral folding gives the required ordinary sum bound.
+
+Inserting a trivial interior site cannot decrease the value, since any auxiliary identity pair across that gap can be supplied by two of the same size on the subdivided gap and contracted at the new site. Conversely, insert the identity on that bond in a feasible representation. If the old charges are $w,u$ and the fraction of length on the left is $\theta$, use
+\[
+   (w,\theta(w+u)-w),\qquad(w-\theta(w+u),u)
+\]
+on its two parts. The two new charges at the inserted vertex sum to zero, and the cost is unchanged. For an original matrix one may start with its Smith representation, split the valuations proportionally and place all scalar factors on the inserted identity transfer, with integral outer basis maps.
+
+Inserting an exterior trivial site at distance $b$ costs at most the old value, by a new bond of rank one and the old outer basis as local map. For the reverse inequality fix an old contraction of a power, with output $M$ at distance $D$. Take $l$ copies of this contraction and put $M^{\otimes l}$ in Smith bases at the old endpoints. Keep a type of $r$ Smith words with common valuation $s$ maximizing $D\log r-\lambda s$. This quantity is at least $lD\log\Phi_D(M)-O_M(\log(l+1))$ by the type expansion. Transfer the retained endpoint along the new gap using an identity pair of size $r$ and the old endpoint as an interior contraction. The other endpoint only needs an integral restriction, allowed by monotonicity of $\Phi_{D+b}$. The new matrix contributes $(D+b)\log r-\lambda s$ and the new auxiliary cost is $b\log r$. Pass to the limit in $l$ and take the supremum over the old contractions. The case of one original site follows from integral equivalence to a scalar. This gives consistency under all trivial-site insertions. Reflection invariance follows by transposing the representation, and translation invariance is built into the lengths.
+
+Finally, over a valued field extension in the stated class, the price just constructed restricts to a price on the original field with the same matrix values. Uniqueness gives extension invariance. In a directed union define the price on any finite data in a common subfield. The definition is consistent, and each axiom involves only finitely many data.
+\end{proof}
+
+\section{Nondiscrete valuations}\label{sec:dense}
+We now remove the restriction on the value group. Smith reduction for a finite matrix over a valuation ring uses only the divisibility of any two entries in one direction or the other. It works for all the rings below. All lattices in this section have full rank and a finite basis.
+
+\begin{theorem}\label{thm:dense}
+For any real nonarchimedean valuation, Theorems~\ref{thm:path}, \ref{thm:rate} and~\ref{thm:exists} hold with an infimum in place of the minimum in the path formula. The value, and each $L_n$, are invariant under arbitrary valued field extensions with the same valuation on $K$.
+\end{theorem}
+
+Only dense value groups remain. We give details on attainment in an auxiliary field, as integral reductions cannot in general be chosen continuously along a minimizing sequence.
+
+\subsection{A field of bounded sequences}
+Fix a nonprincipal ultrafilter on the positive integers. For a field $K$ of dense value group take sequences with valuations bounded below on a set in this ultrafilter, and quotient by the ideal of sequences whose valuations tend to $+\infty$ along it. The resulting field $K^*$ contains $K$. For an element outside the ideal the valuations have a finite ultralimit, which defines its valuation. Indeed the ultralimit is stable under adding a sequence from the ideal, is additive on products and satisfies the valuation inequality on sums. Coordinatewise inversion on a set of bounded valuations gives the inverse. Density makes the value group of $K^*$ all of $\R$. A finite collection of invertible matrices with entries and inverse entries bounded below in valuation gives invertible matrices in the limiting field. Conversely representatives of an invertible matrix there are invertible on a set in the ultrafilter, with the expected inverse, by the determinant formula. Valuations of nonvanishing minors converge along the ultrafilter. In particular the Smith valuations of an invertible matrix converge, by successive minima over minors of each size.
+
+\subsection{Pairs on the path}
+For a dense value group the infimum of \eqref{eq:cost} is also the infimum over lattices $R_i,L_i$ with
+\begin{equation}\label{eq:pairs}
+ R_1=\OO^{r_1},\qquad L_d=\OO^{r_d},\qquad
+                A_{i,y} L_i\subset R_{i+1}.
+\end{equation}
+Take $s_{ik}$ to be the Smith valuations of the identity from the $R_i$ basis to the $L_i$ basis. No containment is required within a pair. Indeed approximate the charges downwards in the value group, keeping the prescribed zeros. In the chosen coordinates take $R_i$ scaled by valuations $w_{ik}$ and $L_i$ by $-u_{ik}$. This gives \eqref{eq:pairs}. Conversely use simultaneous Smith bases of each pair, fixing the required zero charges at the ends.
+
+A minimal representation has two elementary properties. All the prefix images from $V_1$ span $V_i$, and the simultaneous map given by all suffixes from $V_i$ to $V_d$ is injective. Otherwise the flattening rank at $i$ would be too small. These properties persist under independent tensor products of the local families, and under invertible changes of basis carried through the chain.
+
+Take a minimizing sequence for \eqref{eq:pairs}. By jointly rescaling $L_i,R_{i+1}$ normalize $\min_k s_{ik}=0$ for $i<d$. All $s_{ik}$ are bounded, by the minor argument of Proposition~\ref{prop:upper}. In particular $R_i\subset L_i$ for $i<d$ and $R_d$ is contained in a fixed lattice. Propagating the initial lattice forward along prefix words gives a fixed lattice contained in each $R_i$, by spanning. Applying all suffix words to $L_i$ for $i<d$ gives images in the bounded final lattice, so $L_i$ is contained in a fixed lattice by injectivity. Thus all lattice basis matrices and their inverses have entry valuations bounded below in the fixed coordinates. The limit gives pairs over $K^*$ satisfying \eqref{eq:pairs} and attaining the original infimum.
+
+No better pairs are possible over $K^*$. If there were, represent their finitely many basis matrices by sequences, with the prescribed endpoint lattices represented by constant standard bases. For any small positive $\epsilon\in\GG$, all matrices for the local maps in these bases have entries of valuation at least $-\epsilon$ on a set in the ultrafilter. Shrink each $L_i$ for $i<d$ by a scalar of valuation $\epsilon$. This restores all inclusions and raises the objective by $(d-1)\lambda\epsilon$ relative to the uncorrected representative values. Choosing $\epsilon$ small and using convergence yields better pairs over $K$, a contradiction.
+
+Use the minimizer over $K^*$ in simultaneous Smith bases. In \eqref{eq:gibbs} and \eqref{eq:normalized} replace fractional powers by actual scalars of the indicated valuations, choosing a left and a right factor for each coordinate whose product is the corresponding diagonal entry. The residue maps of the normalized chain satisfy \eqref{eq:balance} with constant one. Indeed there is only one colour, and the changes of basis in Lemma~\ref{lem:grid} lift by ratios of the chosen scalars. After those changes there are only finitely many strictly positive slacks on the rectangle in question. Perturb by any sufficiently small positive amount and let it tend to zero in the variation inequality.
+
+\subsection{Cut values}
+For families with the spanning and injectivity properties just described, the cut formula over a field $E$ with value group $\R$ takes the form
+\begin{equation}\label{eq:densecut}
+ \max_{l,X}\frac{E_c(M)}{l}
+   =\inf_{S_i\subset T_i}\sum_i b_i\dv(T_i/S_i).
+\end{equation}
+Use a scalar of valuation $c$ at the final end. The determinant inequality of Theorem~\ref{thm:cut} proves the upper bound. We justify the reverse direction, including the use of the infimum.
+
+With costs bounded above, all relative Smith valuations of $S_i\subset T_i$ are nonnegative and bounded above, say by $A$. Thus $\varpi(A) T_i\subset S_i$. Propagate the initial inclusion forward, losing a factor $\varpi(A)$ at each step, and the final inclusion backward using the same bounds. Spanning and injectivity again sandwich all the lattices between fixed lattices. Passing from $E$ to $E^*$ realizes the infimum. As above, no strictly better cut in $E^*$ is possible. In a representative tuple shrink all $S_i$ and enlarge all $T_i$ by arbitrarily small amounts in valuation to restore every inclusion including the two endpoint conditions. The added cost tends to zero.
+
+Convert to the cyclic system using the least coordinate valuation of the last source lattice, as in Theorem~\ref{thm:cut}. If there were shrinking residue subspaces, enlarge the lattices in their indicated directions by the inverse of a scalar of sufficiently small positive valuation $\epsilon$. In adapted bases, entries from the selected input directions to the complementary output directions have strictly positive valuation. Choosing $\epsilon$ below every finite such valuation preserves all inclusions. The cost decreases by $\epsilon$ times the strict dimension deficit. This is impossible. The rest of the determinant argument applies verbatim with volume in place of $\delta\len$. The resulting contraction over $E^*$ descends with its normalized energy to $E$ by the generic substitution argument of Lemma~\ref{lem:generic}, applied to the polynomial product \eqref{eq:contract}. This proves \eqref{eq:densecut}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dense}]
+Work with the optimal chain over $K^*$. The families used in \eqref{eq:contains} have the two properties of a minimal representation, since \eqref{eq:chain} is a change of bond bases with the final diagonal included. Proposition~\ref{prop:nocut} holds with $\xi=1$, $b_i(t_i)=a_i t_i$ and balance constants one. It still holds for the infimal cut costs, because there are finitely many profiles with independent choices of cuts. Apply \eqref{eq:densecut} and then Lemma~\ref{lem:generic} to the original tensor to obtain \eqref{eq:rate} over $K$. The upper bound and the intrinsic proof of Section~\ref{sec:exist} use only finite matrix operations and arbitrarily good feasible choices. This proves the theorem.
+\end{proof}
+
+
+\section{Canonical probability vectors and a restriction inequality}\label{sec:laws}
+The path formula assigns more data to a tensor than its value. For every gap it gives a sorted probability vector, of length exactly the rank across the gap. We first justify the convexity needed to make these vectors intrinsic.
+
+\subsection{Split filtrations}
+A split filtration on a finite-dimensional space is specified by a basis $(e_j)$ and real numbers $b_j$. Its height function is
+\[
+             h\left(\sum_j x_j e_j\right)=\min_j(v(x_j)-b_j).
+\]
+A map is filtered if it does not lower heights. A standard coordinate space has $b_j=0$. Two such filtrations admit a common splitting basis, even when the $b_j$ are outside the value group. Indeed, in the transition matrix from a basis of weights $b_j$ to one of weights $b'_l$, pivot at an entry minimizing $v(C_{lj})+b_j-b'_l$. Clear its column and row. The elementary changes preserve the corresponding heights by the pivot inequality. For example, subtracting $(C_{lk}/C_{lj})$ times column $j$ from column $k$ is allowed because $v(C_{lk}/C_{lj})+b_k-b_j\ge0$. Repeat on the remaining block.
+
+For an invertible linear map between split filtrations, take its increasing list of relative valuations $s$ in common splitting coordinates, using the map to identify the two spaces. Thus $s_j$ is the source weight minus the target weight. In any pair of splitting bases the sum of the first $m$ terms is
+\begin{equation}\label{eq:wedges}
+  \min_{|I|=|J|=m}
+      \left(v(\det C_{IJ})+\sum_{j\in J}b_j-\sum_{l\in I}b'_l\right).
+\end{equation}
+Cauchy--Binet makes this invariant under changes preserving heights in both directions, and in common coordinates it is immediate. The expression also makes sense for rectangular maps. Composition with filtered maps on either side cannot decrease it. Restrictions to subspaces and quotients with the induced heights are split, with filtered retractions onto the subspace and height-preserving sections from the quotient. To see this, pick any nonzero vector in the subspace. Normalize one coordinate attaining the least adjusted valuation to one. Use the vector in place of that basis element with its old weight. This is a height-preserving change. Eliminate that coordinate in the remaining subspace and repeat. The resulting adapted basis proves the assertion, with quotient height the greatest height of a lift.
+
+We may now use \eqref{eq:pairs} over the original field at any valuation. Here $R_i,L_i$ mean split filtrations, $R_1,L_d$ are standard, and each map from $L_i$ to $R_{i+1}$ is filtered. Take $s_i$ to be the relative list for the identity $R_i\to L_i$. Common splitting coordinates on each bond give precisely \eqref{eq:charges}, with weights $w_i,-u_i$. At a physical end normalize the standard filtration to weights zero, possible since the heights there belong to the value group. Such bases are integrally invertible.
+
+\begin{lemma}[Interpolation]\label{lem:inter}
+Let $s,s'$ be feasible increasing lists, one list on each bond. For each $0\le t\le1$ there is a feasible tuple $s''$ such that for every bond $i$ and every $m$,
+\[
+       \sum_{k\le m}s''_{ik}\ge
+       \sum_{k\le m}\big((1-t)s_{ik}+t s'_{ik}\big),
+\]
+with equality at the full length of each list.
+\end{lemma}
+\begin{proof}
+On each side of each bond split the two competing filtrations in a common basis. Interpolate their weights linearly in this basis. The bases on the two sides of a given bond need not be the same. Each condition of filteredness is linear in the weights in the chosen bases, and the endpoints stay standard. Formula~\eqref{eq:wedges} is a minimum of affine functions of $t$, with just one term at full length.
+\end{proof}
+
+\subsection{An energy independent of the gaps}
+For an ordered tensor $T$ and a tuple $q$ of decreasing probability vectors of lengths $r_i$ define
+\begin{equation}\label{eq:energy}
+      \mathcal E_T(q)=\sup_{s\ {\rm feasible}}
+                     \sum_{i,k} q_{ik}s_{ik},
+\end{equation}
+always taking the lists $s_i$ in increasing order. This extended real convex function depends on the valuation but uses neither $\lambda$ nor the lengths. Let $H(q)=-\sum q_j\log q_j$, and write
+$\mathrm{KL}(q\Vert p)=\sum_{q_j>0}q_j\log(q_j/p_j)$.
+
+\begin{theorem}[Canonical vectors]\label{thm:law}
+For every nonzero $T$ and positive parameters,
+\begin{equation}\label{eq:thermo}
+ \CC(T)=\max_q \left(\sum_i a_i H(q_i)-\lambda\mathcal E_T(q)\right).
+\end{equation}
+The unique maximizing tuple $p(T)$ is positive in every coordinate. It is the limit of the sorted Gibbs vectors in \eqref{eq:gibbs} along \emph{every} minimizing sequence. For any feasible trial $s$, denote its Gibbs vectors by $p(s)$. Then
+\begin{align}
+ F(s)-\CC(T)&\ge\sum_i a_i\,\mathrm{KL}(p_i(T)\Vert p_i(s)),\label{eq:trialgap}\\
+ \CC(T)-\sum_i a_i H(q_i)+\lambda\mathcal E_T(q)
+      &\ge\sum_i a_i\,\mathrm{KL}(q_i\Vert p_i(T)).\label{eq:dualgap}
+\end{align}
+\end{theorem}
+\begin{proof}
+For each sorted $s$ one has the exact identity
+\begin{equation}\label{eq:entropyid}
+ F(s)=\sum_i a_i H(q_i)-\lambda\sum_{i,k}q_{ik}s_{ik}
+               +\sum_i a_i\,\mathrm{KL}(q_i\Vert p_i(s)).
+\end{equation}
+This gives the upper bound on the maximum. Take a normalized minimizing sequence and pass to a convergent subsequence of the lists, with limit $s^*$, by the full minor bound of Proposition~\ref{prop:upper}. Then $F(s^*)=\CC(T)$ and $p^*=p(s^*)$ has strictly positive entries.
+
+For any feasible $s$ and $0\le t\le1$, Lemma~\ref{lem:inter} gives
+\[
+        \CC(T)\le F((1-t)s^*+ts).
+\]
+Indeed apply the lemma before taking the limit. Larger partial sums of the increasing list with the same total can only decrease each partition function, by convexity of the exponential. Equivalently, in \eqref{eq:entropyid} maximize the first two terms over decreasing $q$ and use summation by parts. Taking the right derivative at zero now gives
+$\sum p^*_{ik}s_{ik}\le\sum p^*_{ik}s^*_{ik}$.
+The right hand side is therefore $\mathcal E_T(p^*)$ by approximation. Equality in \eqref{eq:thermo} follows by \eqref{eq:entropyid}. Using that identity first at $p^*$ against an arbitrary trial, then at $s^*$ against arbitrary $q$, proves both gap estimates. In particular the maximizer is unique, and all normalized subsequential limits give the same vectors. The normalization has no effect on the Gibbs vectors.
+\end{proof}
+
+For one gap use the matrix Smith list directly. In that convention $p$ is the normalized exponential of its negative scaled valuations. For trivial valuation the lists on a longer path form a cone, so the energy is zero or $+\infty$. Its finite domain is a rational polytope. Indeed only finitely many support patterns and sorting orders occur, and within each the charge constraints are homogeneous rational linear inequalities. The energy is finite exactly when the pairing is nonpositive on all these cones.
+
+
+
+\subsection{Rigidity along the entire path}
+For split heights $H,H'$ on a fixed space, write
+\[
+        \operatorname{dist}(H,H')=\sup_{x\ne0}|H(x)-H'(x)|.
+\]
+In any common splitting basis this is the maximum absolute difference of the weights. Use the maximum of these distances over all $R_i,L_i$ on a path. To fix the translation freedoms, normalize the mean of each relative list $s_i$ for $i<d$ to zero. For uniqueness alone one may equivalently normalize its minimum to zero.
+
+In a fixed minimal representation define the following operation on input heights at each interior site:
+\begin{equation}\label{eq:quotient}
+       \mathcal Q_i(L)(z)
+          =\max_{\sum_y A_{i,y}x_y=z}\ \min_y L(x_y).
+\end{equation}
+Here $L(x)$ denotes its height. The combined map is onto by minimality. This is the split quotient height of the direct sum, so the maximum exists. The operator $\mathcal Q_i$ commutes with constant shifts and is nonexpansive for $\operatorname{dist}$. A feasible tuple satisfies $R_{i+1}\ge\mathcal Q_i(L_i)$ pointwise. We call it tight if equality holds for all $i$.
+
+\begin{proposition}[Rigidity and stability]\label{prop:rigid}
+In a fixed minimal representation, every attained optimizer is tight and its entire normalized tuple of filtrations is unique. In particular this applies to discrete and trivial valuations. More generally, any two mean-normalized trials of cost at most $\CC(T)+\epsilon$, $0\le\epsilon\le1$, have distance at most $K_T\sqrt{\epsilon}$, for a constant depending on the fixed data. The same estimate holds over all valued extensions. Even when an infimum over the ground field is used, the normalized heights of every minimizing sequence converge uniformly on nonzero vectors to the same tuple of heights.
+\end{proposition}
+\begin{proof}
+First replace one $R_{i+1}$ by $\mathcal Q_i(L_i)$, holding all other filtrations fixed. Feasibility persists. The sorted relative valuations on this bond increase weakly coordinate by coordinate. Indeed if we lower the source height by at most $h$, each relative valuation increases by a number in $[0,h]$. One way to see this is the formula for the $j$th smallest relative valuation of the identity from $R$ to $L$:
+\[
+       s_j=\max_{\operatorname{codim} V=j-1}\,
+              \min_{x\in V\setminus\{0\}} (L(x)-R(x)).
+\]
+In a common splitting basis use the last $r-j+1$ coordinates for the lower bound and intersect any such subspace with the first $j$ coordinates for the upper bound. The minimum on a given subspace exists by splitting its two induced heights. Moreover the sum of the increases is at least the distance between the two source heights. By \eqref{eq:wedges} at full length it is the sum of the nonnegative shifts in a common splitting basis of those sources.
+
+The Gibbs probabilities on the entire sublevel $F\le\CC(T)+1$ are bounded below by a constant $\beta>0$ depending only on the fixed data. This follows by the fixed full minors in Proposition~\ref{prop:upper}, after normalizing the minima. The same bound applies on any extension and may be decreased to cover compact subboxes of the positive parameters. The drop in cost under the replacement is therefore at least $\lambda\beta$ times the distance of the replacement, by integrating along the straight segment of sorted lists. On that segment the cost decreases and the probabilities are bounded below by the lesser endpoint bound, by concavity of the log probabilities. In particular
+\begin{equation}\label{eq:tightslack}
+       \operatorname{dist}(R_{i+1},\mathcal Q_i(L_i))
+                 \le (F-\CC(T))/(\lambda\beta).
+\end{equation}
+
+Join the two trials by the filtration interpolation of Lemma~\ref{lem:inter}. Its cost $F(t)$ is convex on the segment. Indeed one can apply the same interpolation on any subinterval using the very same splitting bases. The sublevel is therefore preserved. On each bond $i$, fix common bases separately for the sources and targets of the two trials. As $t$ varies, the matrix between these two bases is fixed. The pivot calculation of \eqref{eq:wedges} has only finitely many possible pivot sequences, with each choice determined by affine inequalities in $t$. On finitely many open subintervals the relative valuations are affine, and their slopes are the source weight increments minus the target weight increments in some matching. Every coordinate on either side occurs exactly once. The elementary eliminations at a fixed sequence of pivots have numerical coefficients independent of $t$.
+
+Put $\rho_i=\operatorname{dist}(R_i^0,R_i^1)$ and $\ell_i=\operatorname{dist}(L_i^0,L_i^1)$. For $i<d$ the sum of the slopes on bond $i$ is zero by the normalization at both trials and the full determinant formula. Their largest absolute value is at least $(\ell_i-\rho_i)_+$. Hence, away from the finitely many subdivision points,
+\[
+ \begin{aligned}
+ F''(t)&=\sum_i(\lambda^2/a_i)
+                \operatorname{Var}_{p_i(t)}(\dot s_i(t))\\
+        &\ge\frac{\lambda^2\beta}{\max_i a_i}
+                  \sum_{i<d}(\ell_i-\rho_i)_+^2 .
+ \end{aligned}
+\]
+Indeed minimize the unweighted sum of squared deviations at the unweighted mean zero on each of the indicated bonds. At the subdivision points the derivative can only jump upwards by convexity. The midpoint therefore lies below the chord by at least one eighth of the last lower bound, and above $\CC(T)$. This bounds the sum of squares by $8\epsilon\max_i a_i/(\lambda^2\beta)$.
+
+Finally $\rho_1=0$, $\ell_d=0$, and \eqref{eq:tightslack} and nonexpansiveness give
+\[
+               \rho_{i+1}\le\ell_i+2\epsilon/(\lambda\beta).
+\]
+Adding along the path and using Cauchy--Schwarz proves the asserted estimate. At $\epsilon=0$ it gives uniqueness and tightness. In general the estimate gives the uniform Cauchy property, and the height axioms pass to the limit. No splitting of these limiting heights over a nondiscrete ground field is required.
+\end{proof}
+
+There is also a backward equality at the optimum:
+\[
+                  L_i(x)=\min_y R_{i+1}(A_{i,y}x).
+\]
+The combined map to the direct sum is injective by minimality. The right hand side is an induced split height and is at least the old $L_i$. Raising the target height strictly would lower the cost by the same one-bond argument. Thus the two directions give intrinsic image and inverse-image descriptions at each vertex. These arguments concern heights. Splitting bases can still be nonunique.
+
+\subsection{Integral restrictions}
+An integral restriction consists of integral linear maps on the physical legs. We denote its nonzero result by $T'\le_{\OO}T$. Extend shorter probability vectors by terminal zeros.
+
+\begin{theorem}[Price loss under restriction]\label{thm:kl}
+If $T'\le_{\OO}T$, then for every tuple $q$ for $T'$,
+\begin{equation}\label{eq:roofmono}
+            \mathcal E_{T'}(q)\ge\mathcal E_T(q).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:KL}
+ \boxed{\displaystyle
+    \CC(T)-\CC(T')\ \ge\
+       \sum_i a_i\,\mathrm{KL}\big(p_i(T')\Vert p_i(T)\big).}
+\end{equation}
+In particular, equality of prices forces equality of all bond ranks and all the canonical probability vectors.
+\end{theorem}
+\begin{proof}
+After the outer compressions, the restricted representation of $T'$ uses the spaces $V_i$ for $T$, with integral linear combinations of the old local maps and filtered endpoint maps
+\[
+       J:K^{r'_1}\longrightarrow R_1,\qquad
+       B:L_d\longrightarrow K^{r'_d}.
+\]
+Here the new physical spaces are standard. Fix an arbitrary feasible tuple for $T$. All the new local maps are filtered from $L_i$ to $R_{i+1}$.
+
+Let $H_i\subset V_i$ be the span of the images of all new prefix words starting at $J$. In $H_i$ take $N_i$ to be the common kernel of all new suffix words ending in $B$. Each new local map sends $H_i$ into $H_{i+1}$ and $N_i$ into $N_{i+1}$. The induced system on $H_i/N_i$ is minimal, since its dimension at $i$ is precisely the rank of the restricted flattening. It agrees with the suffix construction of \eqref{eq:MPS}. Indeed a prefix vector is sent to its suffix array, with kernel exactly $N_i$. In general this identifies any two minimal systems up to changes of internal bases.
+
+Give $H_i/N_i$ the subquotient heights from $R_i,L_i$ separately. The new local maps remain filtered by taking lifts of greatest height. The relative identity on each subquotient factors through the old identity by filtered maps. On input take a section to $H_i$ in the $R_i$ filtration. On output project onto $H_i$ in the $L_i$ filtration and take the quotient. At the first bond instead use $J$ on the input, and at the last use $B$ on the output. These are the required identifications since $N_1=0$, $J$ maps onto $H_1$, and $B$ induces an isomorphism from $H_d/N_d$ onto the last physical space. This puts the prescribed standard filtrations at the two ends. It is the reason one cannot simply assume the two end maps to be isometries.
+
+The feasible relative lists $\tilde s_i$ just obtained therefore satisfy
+$\sum_{k\le m}\tilde s_{ik}\ge\sum_{k\le m}s_{ik}$ for $m\le r'_i$ by \eqref{eq:wedges}. Pair with decreasing $q_i$ by summation by parts and take the supremum. This proves \eqref{eq:roofmono}. For a single matrix the same comparison follows immediately from its minor formula. Use \eqref{eq:dualgap} for $T$ at $q=p(T')$ and \eqref{eq:thermo} for $T'$. Positivity on all the true coordinates proves the last assertion.
+\end{proof}
+
+
+\begin{corollary}[Equality under a restriction]\label{cor:equal}
+In a fixed placement with $d\ge2$, take minimal representations of $T$ and $T'$ with the compressed endpoints as in the proof above. The following criterion works after passing to any full-value-group extension where both minima are attained. Such a common extension exists by Section~\ref{sec:dense}. Equality $\CC(T)=\CC(T')$ holds precisely under the following conditions.
+\begin{enumerate}
+\item All cut ranks are unchanged and the induced endpoint maps $J,B$ are integrally invertible.
+\item Carry the optimizing filtrations for $T$ to the restricted representation. In each of its new local families the normalized residue maps are balanced for the same adjacent probability vectors.
+\end{enumerate}
+When equality holds, the normalized filtrations themselves are carried to the optimizer for $T'$.
+\end{corollary}
+\begin{proof}
+Equality implies equality of the ranks by Theorem~\ref{thm:kl}. Then $H_i=V_i$ and $N_i=0$ in its proof. The trial for $T'$ uses the old relative lists except for the first and last. There composition with $J,B$ can only raise the sorted entries one by one, by the subspace formula of Proposition~\ref{prop:rigid} or its dual. The respective increases in their sums are $v(\det J),v(\det B)$. Since every Gibbs probability is positive, either increase would strictly lower the price. Thus both are zero, the trial is optimal and Proposition~\ref{prop:rigid} applies. Balance follows by the continuous variation in Section~\ref{sec:dense}. Conversely the first condition makes the carried trial feasible with unchanged lists. Given balance, the proof of Theorem~\ref{thm:rate} applies to this very trial with constants one, proving optimality. The extension does not change either price.
+\end{proof}
+
+\begin{corollary}[Operations]\label{cor:lawops}
+For a common placement the following hold, with each resulting vector sorted.
+\begin{enumerate}
+\item Products give $p_i(T\otimes U)=p_i(T)\otimes p_i(U)$.
+\item Full sums give $p_i(\bigoplus_j T_j)=\bigoplus_j \beta_j p_i(T_j)$, with
+$\beta_j=e^{\CC(T_j)/D}/\sum_l e^{\CC(T_l)/D}$ independent of $i$.
+\item Subdivision of a gap repeats its vector on the two pieces. Exterior extension by a trivial leg gives the new gap the vector $(1)$. Valued field extension leaves every vector unchanged.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use the optimizing sequences from the proofs of multiplicativity, the full sum rule and insertion in Section~\ref{sec:exist}. They are minimal representations since cut ranks multiply, add or repeat as indicated. Their limiting vectors have the claimed forms. For field extension the old sequences are still minimizing by Theorem~\ref{thm:dense}. The claims involving matrices use the same Smith lists.
+\end{proof}
+
+\subsection{Changing the geometry}
+Write $x=(a_1,\ldots,a_d,\lambda)$, $C(x)=\CC(T)$ and $p(x)=p(T)$ to show the dependence on parameters.
+
+\begin{corollary}[Differentiability and curvature]\label{cor:deriv}
+On the positive orthant $C$ is convex, homogeneous of degree one and locally $C^{1,1}$. Its derivatives are
+\[
+       \partial_{a_i} C=H(p_i(x)),\qquad
+       \partial_\lambda C=-\mathcal E_T(p(x)).
+\]
+For another parameter $y=(a'_1,\ldots,a'_d,\lambda')$,
+\[
+ C(y)-C(x)-\nabla C(x)\cdot(y-x)
+   \ \ge\ \sum_i a'_i\,\mathrm{KL}(p_i(x)\Vert p_i(y)).
+\]
+In particular each sorted vector is locally Lipschitz.
+\end{corollary}
+\begin{proof}
+The maximum of linear functions in \eqref{eq:thermo} gives convexity, homogeneity and the supporting plane with the stated coefficients. At $x$ take a limiting trial $s^*$ as in the proof of Theorem~\ref{thm:law}. Its smooth cost is an upper support everywhere, by approximation, and touches the price at $x$. Differentiation gives the same gradient as the lower plane. Inequality~\eqref{eq:dualgap} at $y$ gives the remainder estimate.
+
+For a fixed list $s$ the second directional derivative of its cost at $x$ in direction $(b_1,\ldots,b_d,\eta)$ is
+\[
+        \sum_i \frac{(b_i-a_i\eta/\lambda)^2}{a_i}
+                       \operatorname{Var}_{p_i(s)}(\log p_i(s)).
+\]
+This is bounded on compact subboxes by a constant times the squared norm of the direction, independently of $s$. Indeed $\sum_j p_j\log^2 p_j\le 4r/e^2$ for $r$ entries. Thus on each such box the tangent remainder is bounded above by $L\|y-x\|^2/2$ for a common $L$. On a smaller box this implies the Lipschitz gradient estimate. For nearby $x,y$, apply the lower plane at $y$ and the upper estimate at $x$ to $z=y+\|y-x\|u$ with $u$ the unit vector along $\nabla C(y)-\nabla C(x)$. Subtract the lower plane at $x$ evaluated at $y$. This bounds the gradient difference by $2L\|y-x\|$. Finally the relative entropy bound implies local Lipschitz continuity of the vectors, for instance by the strong convexity of $t\log t$ on $[0,1]$.
+\end{proof}
+
+
+\section{Separating blocks without changing the price}\label{sec:match}
+Suppose each bond of a matrix product representation has a direct decomposition into blocks. At the two physical ends this must be a splitting in integral bases. A local matrix is supported on a \emph{partial matching} if each block row and each block column contains at most one nonzero block. Different physical symbols can use different partial matchings. Replace each matrix by the list of its nonzero blocks, extended by zeros and given independent physical symbols. In particular the original tensor is a restriction of the resulting tensor by forgetting these finer symbols.
+
+\begin{theorem}[Separating matched blocks]\label{thm:match}
+If every local matrix is supported on a partial matching, this operation preserves the price, all the canonical probability vectors, and every $L_n$. It even preserves the optimal energy per unit of amplification for each threshold and each prescribed ratio of auxiliary dimensions. A minimal representation is not required.
+\end{theorem}
+
+The issue is that compatible orders on the blocks for one symbol may not work for the others. The next lemma handles this without requiring a single global choice of orders.
+
+\begin{lemma}[Coupled subspaces]\label{lem:couple}
+At each vertex of a finite directed graph put a finite-dimensional space $V$ and a finitely supported law of subspaces $X\subset V$. Each arrow is a linear map $f:V\to V'$. Suppose on each arrow there is a coupling of its two laws with $fX\subset X'$ almost surely. The couplings need not agree on a joint probability space. Then there is a joint law of subspaces respected by every arrow, with the \emph{same expected dimension} at each vertex.
+\end{lemma}
+\begin{proof}
+For $0<t<1$ at every vertex choose a largest-dimensional maximizer $A$ of
+\[
+             g_t(A)=\mathbb E\dim(A\cap X)-t\dim A.
+\]
+Only finitely many affine functions are involved, even over an infinite field. For an arrow write $A,B$ for the chosen spaces, $A'=A\cap f^{-1}B$ and $B'=B+fA$. Then $\dim A-\dim A'=\dim B'-\dim B$. In the chosen coupling, $f$ induces an injection
+\[
+      (A\cap X)/(A'\cap X)\ \longrightarrow\
+                  (B'\cap X')/(B\cap X').
+\]
+Thus the loss in the source objective on replacing $A$ by $A'$ is at most the gain in the target objective on replacing $B$ by $B'$. By maximality both vanish, and the dimension choice implies $B'=B$. This proves compatibility simultaneously on all arrows.
+
+At each vertex the maximum as a function of $t$ is piecewise affine, with derivative $-\dim A$ between its breakpoints. At zero its value is $\mathbb E\dim X$, and at one it is zero. Choose one interior sample per common interval of linearity, with probability equal to the interval length. This gives the desired joint law.
+\end{proof}
+
+\begin{lemma}[Forgetting the block symbols over a field]\label{lem:matchrank}
+For linear maps $C_y:\bigoplus_\alpha U_\alpha\to\bigoplus_\beta V_\beta$ supported on partial matchings, the largest possible deficiency
+\[
+                \dim S-\dim\sum_y C_y S
+\]
+is unchanged if all the separate blocks are made independent maps.
+\end{lemma}
+\begin{proof}
+Write $W=\sum_y C_y S$. Slice $S$ in a uniformly random ordering of the input blocks. At block $\alpha$ take the projection of the part of $S$ supported up to and including $\alpha$. Do the same for $W$ in a uniformly random ordering of output blocks. At each side the sum of slice dimensions is the original dimension, by successive quotients.
+
+For a fixed symbol $y$ couple the orders so matched blocks occur in the same relative order. This is possible by choosing the order on matched pairs uniformly, then inserting the remaining blocks uniformly on each side. Projection on a matched output block receives a contribution only from its partner. The corresponding block of $C_y$ therefore sends each input slice into its matched output slice. Apply Lemma~\ref{lem:couple} to the resulting laws with an arrow per nonzero block of every symbol. Some simultaneous choice has the sum of input dimensions minus the sum of output dimensions at least $\dim S-\dim W$. The direct sums of these subspaces witness at least that deficiency for the separated maps. The reverse bound follows from inclusion of the original matrix space in the separated one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:match}]
+Fix integers $k_i>0$ and a threshold $c\in\R$. For a representation with arbitrary local families $F$ put
+\[
+ \mathcal M_F(k,c)=\sup_{l,X} E_c(M)/l
+\]
+for \eqref{eq:contract} with $b_i=k_i$. Lemma~\ref{lem:generic} applies to these polynomial products and preserves the supremum under any valued extension. We can therefore work in a field with full real value group. To obtain one if needed, first take a weighted Gauss extension by indeterminates with positive weights $1$ and $\sqrt2$, then use the bounded sequence field of Section~\ref{sec:dense}. The minimum of coefficient valuation plus monomial weight gives the Gauss valuation. Multiplicativity follows by breaking ties lexicographically among the minimizing terms.
+
+We can assume the spanning and injectivity conditions of Section~\ref{sec:dense} for both systems. Indeed adjoin to each local family every matrix unit with a common scalar of sufficiently large valuation. These additional symbols are single blocks. Choose the valuation so high that any product using one of them has every entry of valuation at least $c$, even after arbitrary integral amplification and contraction. This is possible by the fixed lower bounds for all original entries and the finite path length. Such terms cannot affect $E_c$, by the threshold characterization of Smith counts in Section~\ref{sec:exist}.
+
+Minimize the volume of the cut for the separated system over \emph{block direct sums} of lattice pairs. There is a minimizer after the bounded sequence extension, by the same sandwich and approximation argument as for \eqref{eq:densecut}, applied in each fixed block. At the minimum use the cyclic arrows and replications of Theorem~\ref{thm:cut}. In the lattice bases separate even the diagonal identity arrows block by block. This is legitimate for the current optimization because the lattices are block sums. The return arrows are already single blocks when taken in the prescribed endpoint bases.
+
+This fully separated residue system has no shrinking subspace. Otherwise, as in the proof of Theorem~\ref{thm:cut}, take the projections onto each input block and all replication slices, enlarging the input while preserving its image span. The improving changes of source and target lattices are now blockwise. This contradicts the minimum. Undo all the separations on the residue matrices. In the chosen bases the original arrows are supported on partial matchings, including the diagonal arrows. Lemma~\ref{lem:matchrank} gives nonshrinking for the original residue system. The determinant proof gives an original amplified contraction achieving the block minimum. This minimum is an upper bound even for the separated family by the easy determinant inequality. Thus both families have the same $\mathcal M_F(k,c)$.
+
+Section~\ref{sec:finite} below justifies simultaneous attainment of all the normalized energies at fixed $k$. Equivalently, take finite lists of thresholds and use a common multiple and Lemma~\ref{lem:generic}. Integrating the energies against $(\lambda/D)^2 e^{-\lambda c/D}\,dc$ gives equality of the optimal normalized $\Phi_D$. Independent tensor powers still consist of partial matchings and separating their blocks gives the powers of the separated tensor up to reordering. This proves equality for all $L_n$, hence of the prices. The restriction forgetting the symbols and Theorem~\ref{thm:kl} now give equality of all canonical probability vectors.
+\end{proof}
+
+\begin{remark}
+Amplification matters in this argument. For the three skew matrix units $E_{ij}-E_{ji}$ with $1\le i<j\le3$, every scalar linear combination has rank at most two. Their separated family contains the three matrix units of a cyclic permutation and so attains rank three already with scalar coefficients. The theorem compares the amplified values.
+\end{remark}
+
+\section{Finite witnesses for prescribed sizes}\label{sec:finite}
+The determinant argument can be made uniform in the threshold. This gives a bound on the auxiliary dimensions needed for the sharp rate. It is not an efficient algorithm for finding optimal bond bases.
+
+\begin{proposition}\label{prop:finite}
+For a path with bond dimensions $r_i$ and prescribed positive integer auxiliary ratios $k_i$, set $r=\sum_i k_i r_i$. There is one contraction $M$ over the original field, with sizes $l k_i$ for
+\[
+     l=r^2 f,\qquad f=1\ \text{for infinite residue field},\qquad
+        f=O(1+\log(d r))\ \text{otherwise},
+\]
+such that $E_c(M)/l=\mathcal M_F(k,c)$ for every real $c$. Consequently
+\[
+     \sup_{l,X}\Phi_D(M_X)/l
+       =(\lambda/D)^2\int_{\R}e^{-\lambda c/D}
+                      \mathcal M_F(k,c)\,dc .
+\]
+For fixed nonzero $T$ the contraction lower bound \eqref{eq:rate} can be witnessed with every auxiliary dimension at most $\exp(O_T(n))$ for fixed parameters.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:generic} at the initial amplification $l_0=r^2$ in minimal endpoint coordinates. The smaller matrix dimension is at most $r l_0$, and the number of interior factors is $d-1$. Thus a residue extension with more than $d(r l_0)^2$ elements suffices when the residue field is finite. The resulting contraction is fixed before choosing the threshold.
+
+For each threshold separately, the same preliminary extension and large-valuation matrix units as in Theorem~\ref{thm:match} allow the minimizing cut proof. The replicated square residue matrix has size $r$. In Lemma~\ref{lem:ncrank} the determinant polynomial is nonzero already at $l_0$, before any residue field descent. We may specialize over an extension with infinite residue field, using one more Gauss indeterminate of value zero if needed. Thus the cut upper bound for all amplifications is achieved over some extension at $l_0$. Delete the added high-valuation symbols without changing the energy. The comparison with the fixed contraction from the first paragraph now gives simultaneous attainment after division by $l_0 f$. Integration proves the second assertion.
+
+Finally, in \eqref{eq:buckets} all products $Z_i^{-n}e^{-\lambda v_i}$ are bounded above and below by $\exp(\pm O_T(n))$ with a suitable choice of normalization. Indeed the individual charges of the normalized minimizing trials are bounded by the fixed minors in Proposition~\ref{prop:upper}. A bounded initial grid cost is obtained by rounding a fixed feasible trial down. Thus the selected typical intervals may be taken within $[-O_T(n),O_T(n)]$. Choose $H_v^\circ$ to be the largest reciprocal of those products. The $k_i$ and the sum of $k_i r_i^n$ are at most exponential. Apply the first assertion to each shape in the lower bound proof over the original field. This gives the claimed dimension bound.
+\end{proof}
+
+
+\section{The separate cut bounds and their loss}\label{sec:cutrank}
+Let $z_i$ be the increasing list of Smith valuations of the actual flattening across gap $i$, and $\alpha_i=a_i/D$. With $q_i$ any decreasing probability vectors,
+\begin{equation}\label{eq:individual}
+       \mathcal E_T(q)\ge\max_i\sum_k q_{ik}z_{ik}.
+\end{equation}
+Indeed fix one cut $i$. Up to that cut propagate standard heights forward by the quotients \eqref{eq:quotient}, making both filtrations identical on all earlier bonds. After it propagate backward by induced heights of the suffix maps, again using identical filtrations on the later bonds. On bond $i$ use the two resulting heights, one from each direction. All maps are filtered, and the relative list at this cut is precisely $z_i$. This follows since the prefix map to its quotient has a filtered section and the isometric suffix inclusion has a filtered retraction. Composing in each direction and using \eqref{eq:wedges} therefore gives the same prefixes as for the physical flattening. Other relative lists vanish. This proves \eqref{eq:individual}.
+
+In particular, let $\widehat p_i$ be the probabilities proportional to $e^{-\lambda z_{ik}/D}$, let $p_i=p_i(T)$ and put $\mu_i=\sum_k p_{ik}z_{ik}$. Then
+\begin{equation}\label{eq:cutloss}
+ \begin{aligned}
+      \sum_i a_i\log\Phi_D(T_{\mathrm{cut}\,i})-\CC(T)
+       &\ge\sum_i a_i\,\mathrm{KL}(p_i\Vert\widehat p_i)
+           +\lambda\left(\max_i\mu_i-\sum_i\alpha_i\mu_i\right).
+ \end{aligned}
+\end{equation}
+In fact equality holds with $\mathcal E_T(p)$ replacing the maximum, by \eqref{eq:entropyid} and \eqref{eq:thermo}. As a check, the unrefined bound follows from any endpoint contraction: it is a matrix restriction of the $n$th power of each flattening tensored with its corresponding auxiliary pair. Take the weighted geometric mean of these $d$ inequalities for $\Phi_D$.
+
+\begin{corollary}[Largest functional below the cut bound]\label{cor:max}
+For the trivial valuation and any field, $\exp(\CC/D)$ is the largest ordinary spectral point bounded by the product of the flattening ranks with exponents $\alpha_i$. Over the complex numbers it equals the non-crossing upper quantum functional on the path cuts with these weights.
+\end{corollary}
+\begin{proof}
+The construction in Section~\ref{sec:exist} gives a spectral point on the full tensor format with this number of sites, and \eqref{eq:cutloss} gives the bound. Conversely a spectral point under this product has value at most $m^{\alpha_i}$ on the identity wire of size $m$ between adjacent sites $i-1$ and $i$. The type upper bound of Proposition~\ref{prop:upper} needs only these upper bounds, multiplicativity, monotonicity and the full sum rule. Hence it is at most $\exp(\CC/D)$. Over the complex numbers the last identification follows from the largest-point characterization in \cite[Theorem 6.8]{VZ}, since path cuts are non-crossing.
+\end{proof}
+
+The same argument at a nontrivial valuation gives a largest-price property on this placement. Impose products, integral monotonicity, the prescribed scalar rule and the sum bound of Section~\ref{sec:formula}, and require a price to be at most the separate flattening bound on the left of \eqref{eq:cutloss}. Applying it to the adjacent identity wires gives their required upper prices. Consequently the path formula is the largest such price even without prescribing the other pair values.
+
+\section{Boundaries and checks}
+\begin{itemize}
+\item For trivial valuation and three sites the inner minimization at fixed bases is the maximum weighted sum of the two outer marginal entropies over probability measures on the nonzero outer pairs. This follows by the log-sum-exp inequality and the multiplier rule at the optimum. It agrees with the boundary support functional of \cite{ALP}. Our argument retains finite, positive valuation costs and the intermediate bonds on longer paths.
+\item In the ordinary case a normalized line spectrum point agreeing on all pairs with the corresponding distances must agree everywhere, by taking its logarithm times the diameter. This is compatible with the existence of Euclidean spectra in \cite{EZ}. In particular one may insert the price of this paper in the line setting of \cite[Corollary 16.9]{ATG}. A noncollinear triangle has no single pair at distance its width, so the contraction bound here does not apply to it verbatim.
+\item The proof uses no inverse to a restriction at an actual site unless it is integral. Extension fields are used to optimize auxiliary restrictions. The simultaneous minor argument realizes the required contractions over the original field with a common auxiliary multiplier along the line.
+\item The argument gives neither a complexity bound for finding a best basis nor uniqueness of a simultaneous distribution on noncollinear configurations. It does not identify different extensions of a place that need not have the same valuations on the coefficients.
+\end{itemize}
+
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors/Lean/README.md}{Verification scope}}\par
+\begin{thebibliography}{99}
+\bibitem{Ext} OpenAI,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex}{The matrix multiplication exponent is nine fourths}, 24 November 2026, Section 5.
+\bibitem{Zhou} H.~Zhou, \href{https://arxiv.org/abs/2611.38525v3}{Asymptotic spectral geometry and the complexity of tensors}, 2026, Theorem 4.3.
+\bibitem{PM} S.~Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.13612v1}{Adelic comparisons at prescribed means}, Hexagon 2612.13612v1.
+\bibitem{Adelic} \emph{Adelic comparison of simultaneous Smith profiles}, companion note, 1 January 2027. Source file \texttt{AdelicFlags.tex}.
+\bibitem{ALP} J.~Alman, B.~Li and K.~Pratt,
+\href{https://arxiv.org/abs/2604.01386}{The edge of the asymptotic spectrum of tensors}, 2026.
+\bibitem{DM} H.~Derksen and V.~Makam,
+\href{https://arxiv.org/abs/1512.03393}{Polynomial degree bounds for matrix semi-invariants}, 2015.
+\bibitem{Hirai} H.~Hirai,
+\href{https://arxiv.org/abs/1805.11245}{Computing the degree of determinants via discrete convex optimization on Euclidean buildings}, 2018.
+\bibitem{IQS} G.~Ivanyos, Y.~Qiao and K.~V.~Subrahmanyam,
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2017.55}{Constructive non-commutative rank computation is in deterministic polynomial time}, ITCS 2017.
+\bibitem{EZ} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}, 24 November 2026.
+\bibitem{ATG} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, 11 December 2026.
+\bibitem{SAC} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}, 14 December 2026.
+\bibitem{Curve} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I}{The arithmetic tensor curve, I}, 30 December 2026.
+\bibitem{VZ} P.~Vrana and J.~Zuiddam,
+\href{https://arxiv.org/abs/2611.34664}{The asymptotic spectrum of tensors is connected}, 2026.
+\bibitem{Profiles} \emph{Simultaneous Smith inequalities over valued fields}, companion note, 1 January 2027. Source file \texttt{PathProfiles.tex}.
+\bibitem{TT} I.~V.~Oseledets,
+\href{https://doi.org/10.1137/090752286}{Tensor-train decomposition}, SIAM J. Sci. Comput. 33 (2011), 2295--2317.
+\end{thebibliography}
+\end{document}

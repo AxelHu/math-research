@@ -1,0 +1,997 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Boxx}{\mathcal B}
+\newcommand{\al}{\Sigma}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\les}{\lesssim}
+\newcommand{\Nt}{\mathcal N}
+\newcommand{\ccc}{\mathfrak c}
+\newcommand{\DDD}{\mathfrak D}
+\newcommand{\px}{g_*}
+\newcommand{\colr}{\pi}
+\newcommand{\co}{\mathcal Q}
+\newcommand{\LLg}{\Lambda}
+\newcommand{\li}[1]{\LLg^{\circ #1}}
+\newcommand{\scl}{\mathcal S}
+\newcommand{\smallcap}{\mathsf{cap}}
+\newcommand{\cw}{\mathsf W}
+
+\title{\vspace{-8mm}The number of leaves with bounded lists at every prefix\\
+\large Finite tables, iterated log-star functions and Cantor intersections}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={The number of leaves with bounded lists at every prefix}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a finite family of readable sets of letters. Suppose any $r$
+letters are readable together, but some $r+1$ are not. We determine,
+up to constants, the largest number of words of length $n$ such
+that at every depth each product of readable sets contains at most
+$K$ distinct prefixes, for $r<K<2r$. One infinite tree attains the
+bounds at all depths with comparable masses on its cylinders.
+The possible losses from linear growth include arbitrarily many
+iterations of the log-star function already for $K=7$. At $K=9$
+the number of log-star iterations itself becomes a variable.
+The proof uses finite tables of simultaneous observations of old
+branches. We extract a table at a time of rapid growth and turn a
+single table back into a schedule for splitting every current branch.
+For the digit Cantor sets constructed here, bounding the covering
+number near every translate at each prescribed cylinder scale gives
+a sharp Hausdorff gauge for the admissible subsets. The mass bounds
+for the regular example hold at all sufficiently small radii.
+\end{abstract}
+
+\section{Introduction}
+
+Let $U,V$ be two digit Cantor sets in the same base $b$, and let
+$\delta_i=b^{-i}/4$. For $B\subset U$ write
+\begin{equation}\label{eq:real}
+ P_i(B)=\sup_{z\in\R}N_{\delta_i}
+       \{x\in B:\dist(x,z+V)\le\delta_i\},
+\end{equation}
+where $N_\delta$ is the least number of closed balls of radius
+$\delta$ in a cover. How large can $N_{\delta_n}(B)$ be if
+$P_i(B)\le K$ for $1\le i\le n$? Can one compact $B$ attain that
+order at every depth? The maximum over translates is taken afresh at
+each depth. Replacing the neighbourhoods in \eqref{eq:real} by exact
+intersections changes the problem, as does keeping the bound only at
+$i=n$ \cite{CW}. We give a class of examples in which even the
+order of the answer at $K=7$ distinguishes graphs of arbitrarily
+large clique number.
+
+Here is the symbolic problem. Fix an alphabet $\al$ of size $q$
+and a family $\HH\subseteq 2^\al$. Call a set \emph{readable} if
+it is contained in a member of $\HH$. Suppose the smallest
+unreadable sets have size $r+1$, where $r\ge2$. A box of length $i$
+is a product of $i$ members of $\HH$. For a nonempty set $T$ of
+words, finite of common length or infinite, let $T_i$ denote its
+set of distinct prefixes of length $i$, and put
+\[
+ N_i(T)=|T_i|,\qquad
+ P_i(T)=\max_{\Boxx\text{ of length }i}|T_i\cap\Boxx|,
+ \qquad
+ F_K(n)=\max_{\substack{\varnothing\ne T\subseteq\al^n\\
+                      P_i(T)\le K,\ 1\le i\le n}}N_n(T).
+\]
+We write $N_0=1$. Call the displayed prefix condition the cap $K$.
+Only distinct prefixes count, regardless of their numbers of descendants.
+
+Every such problem is realized exactly by \eqref{eq:real}
+(Section~\ref{sec:real}). For instance one can allow any five letters
+of $q\ge6$ at each position. Write $\Lambda(x)$ for the number of
+iterations of the natural logarithm required to reduce $x$ to at most
+one. Already in this example we get
+\[
+ F_7(n)\asymp \frac{n}{\log(\li{\floor{(q-2)/2}}(n))}.
+\]
+The superscript denotes functional iteration of the integer-valued
+map $\Lambda$. A further transition appears if we allow any six of
+seven letters and set $K=9$. Then
+\[
+ F_9(n)\asymp \frac{n}{\log(\Omega(n))},\qquad
+ \Omega(n)=\min\{j\ge0:\li{j}(n)\le1\}.
+\]
+These are assertions as $n\to\infty$ with the alphabet held fixed.
+We use the explicit recursions rather than a choice of normalizations
+for inverse Ackermann functions, for which see e.g.~\cite{Niv}.
+Write $L_j(x)$ for $j$ ordinary logarithms, with $L_0(x)=x$.
+All asymptotic comparisons may depend on the fixed alphabet, family
+and cap.
+
+\subsection{Two parameters of the unreadable sets}
+
+A pair will mean a two-element subset of $\al$.
+For $r=4$ let $D$ be the greatest number of pairs in an ordered
+list $B_1,\ldots,B_D$ for which there are a pair $A$ and a letter $z$
+such that
+\begin{equation}\label{eq:ladder}
+ A\cup B_j\cup\{e\}\ \text{is unreadable for every }\
+ e\in\{z\}\cup\bigcup_{i<j}B_i,\qquad 1\le j\le D .
+\end{equation}
+For $r=5$ let $k$ be the largest number of pairs $B_1,\ldots,B_k$
+for which there is a pair $A$ such that
+\begin{equation}\label{eq:fan}
+         A\cup B_i\cup B_j\ \text{is unreadable for }i\ne j.
+\end{equation}
+Equivalently, for each $A$ take the clique number of the graph on
+pairs defined by \eqref{eq:fan}, and maximize over $A$.
+Here $D\ge1$ and $k\ge2$, by partitioning one smallest unreadable set.
+All letters in a witnessing configuration are distinct. For the
+family of all $r$-subsets we have $D=\floor{(q-3)/2}$ when $r=4$
+and $k=\floor{(q-2)/2}$ when $r=5$.
+
+\begin{thm}[First range of caps]\label{thm:main}
+Suppose $r+1\le K<2r$. Write
+\[
+             d=K+1-r,\qquad p=r-d,\qquad K=2d+p-1.
+\]
+Then $F_K(n)\asymp n/G(n)$, where
+\begin{equation}\label{eq:loss}
+G(n)=
+\begin{cases}
+ 1 & p\in\{0,1\},\\
+ L_h(n) & p\ge3,\\
+ L_{D+1}(n) & p=2,\ d=2,\\
+ \log(\li{k}(n)) & p=2,\ d=3,\\
+ L_\ell(\Omega(n)) & p=2,\ d\ge4.
+\end{cases}
+\end{equation}
+Here $h$ is the least $j\ge1$ with
+$2j+(2^j-1)(p-3)\ge d-1$, and $\ell=\ceil{(d-3)/2}$ in the last line.
+\end{thm}
+
+\begin{thm}[Simultaneous attainment]\label{thm:regular}
+Under the same hypotheses there are a compact perfect set
+$T\subseteq\al^\N$ with cap $K$ and a probability measure $\mu$
+on it such that
+\[
+ N_i(T)\asymp F_K(i),\qquad
+ \mu([v])\asymp 1/F_K(i)\quad(i\ge1,\ v\in T_i),
+\]
+uniformly in $i$ and the prefix $v$. In the real realization the gauge
+given by $\varphi(\delta_i)=1/F_K(i)$, interpolated monotonically
+between these radii and vanishing at zero, gives finite measure to
+every admissible set. One compact perfect set is regular for this
+gauge at all sufficiently small radii.
+\end{thm}
+
+Both results follow from the same finite comparison, stated in
+Section~\ref{sec:tables}. The restriction $K<2r$ is substantive.
+In the full range of constant caps, \cite{CW} determines the order
+of $\log F_K(n)$, and gives the order of $F_{r+1}(n)$ itself.
+For $K\ge 2r$ growth is already superpolynomial.
+Below this transition a comparison for the logarithm loses all
+the distinctions in \eqref{eq:loss}. At $K=r+1$ our formula agrees
+with the earlier ordered obstruction. The proof here treats the
+remaining caps, including simultaneous attainment, in one framework.
+
+\subsection{Related problems and plan}
+
+At one length the condition is a zero-error list recovery problem
+when $\HH$ consists of all sets of a given size. See
+\cite{BCDZ,RV} for the wider list recovery problem.
+A coordinate separating a prescribed tuple by all the letters of
+a fixed unreadable set is the usual perfect hashing condition
+\cite{GR}. The elementary probabilistic bound for this task will
+be enough. The issue here is the order in which the objects to be
+separated first become distinct. Related questions with a sequential
+encoder arise for list tree codes \cite{BE}. Our trees can have very
+uneven branching, and the tests are on root prefixes with a common
+cap. We do not impose a positive rate or an error guarantee for
+arbitrary initial and terminal times. In the real setting, compare
+the study of exact translated intersections for deleted digit sets
+in \cite{PP}.
+
+At a new split one can test an older pair of branches in two ways.
+In the part of the word preceding their split they are a single
+prefix. Near the present time many older pairs may have identical
+recent suffixes. Section~\ref{sec:extract} retains the suffixes
+simultaneously at several lengths. Section~\ref{sec:build} uses
+a table of those observations to decide which branches to separate
+before entering each new group. Section~\ref{sec:one} constructs one
+tree from schedules suitable for different finite horizons. The
+last sections solve the table problem. At $p=2$ the first occupied
+level can carry just one old pair. The positions of repetitions
+among the outer colours then determine whether more pairs can be used.
+
+\section{Real translation windows}\label{sec:real}
+%
+
+For a finite set of digits $D$ put
+$[D]_b=\{\sum_{j\ge1}b^{-j}x_j:x_j\in D\}$. Label the letters by
+distinct powers of two and let $U_0$ be the resulting set. Identify
+each $H\in\HH$ with its labels. Remove empty sets, choose nonnegative
+integer offsets $c_H$ spaced by more than twice $\diam U_0$, and set
+\[
+ V_0=\bigcup_{H\in\HH}(c_H+H),\qquad U=[U_0]_b,\quad V=[V_0]_b,
+ \qquad b>1+5\max(U_0\cup V_0).
+\]
+Use any integer $b$ satisfying this inequality. The directed nonzero
+differences in $U_0$ are distinct, by taking the power of two dividing
+the difference and then its absolute value. Thus the input letters
+allowed by a fixed difference $u-v$ lie in a single $H$ at the
+special value $-c_H$, and otherwise form at most a singleton.
+At $-c_H$ the full set $H$ is allowed.
+
+\begin{prop}\label{pr:digits}
+For every set of infinite words $T$, with image $B\subset U$,
+the counts $N_{\delta_i}(B)$ and $P_i(B)$ in \eqref{eq:real}
+are exactly $N_i(T)$ and $P_i(T)$.
+\end{prop}
+\begin{proof}
+Scale lengths by $b^i$. Every input tail lies in $[0,1/5)$,
+so a single ball of radius $1/4$ covers one cylinder and cannot
+meet two. The difference of two tails lies in $(-1/5,1/5)$.
+All prefix differences compatible with a given real translate
+in \eqref{eq:real} lie in an interval of length at most
+$1/2+2/5<1$. They are integers. The difference digits therefore
+agree one by one, by reducing modulo $b$ from the end, as the
+difference alphabet has diameter less than $b$. This gives the
+upper bound by a box. Conversely the finite difference expansion
+with digits $-c_{H_j}$ for $j\le i$ gives a translate reading
+every input in the box $\prod_{j\le i}H_j$. For each such input use
+a compatible prefix in $V$ and any tail there.
+\end{proof}
+
+Each finite tree can be continued without creating new branches,
+so the same comparison holds for the maxima with a finite horizon.
+For comparison, bounding only $P_n$ admits exponentially many leaves.
+Assign independent uniform letters from a fixed unreadable set of
+size $r+1$ in each column. Each $(r+1)$-tuple is separated by a
+column with a fixed positive probability per trial. A union bound
+works for $\floor{\exp(cn)}$ words with small enough $c>0$.
+Separating all tuples also ensures distinct words once their number
+is at least $r+1$. This observation will return with a more precise
+cost in Section~\ref{sec:build}.
+
+\section{A finite comparison}\label{sec:tables}
+
+Fix $n\ge1$. A positive integer $g$ determines scales
+\begin{equation}\label{eq:w}
+ w_0=1,\quad w_{i+1}=g q^{2w_i},\qquad
+ H=\max\bigl(\{0\}\cup\{i\ge1:w_{i+1}\le n\}\bigr).
+\end{equation}
+In particular $n<w_{H+2}$ even for $H=0$. The following is a finite
+choice of letters and colours.
+
+\begin{itemize}
+\item Level zero has two tokens with distinct letters forming $A$.
+Levels $1,\ldots,H$ have two tokens $(j,0),(j,1)$ each. The
+outermost level $H+1$ has just one, called the star. Each of these
+positive-level tokens receives a letter $\pi_0$. There is no
+distinctness requirement on their letters.
+\item At level $1\le i\le H$ give every token at a strictly larger
+level a colour $\pi_i$ from a palette of size $q^{w_i}$.
+These assignments are arbitrary. There is no requirement that
+the colours or their partitions be nested.
+\end{itemize}
+
+A challenge uses one exterior token $e$ at level $u$ and $d-1$
+old pairs from strictly smaller positive levels, with repetitions.
+Write $c_j$ for the number of pairs at level $j$, so $c_j=0$
+outside $1\le j<u$. For $0\le i<u$ put
+\[
+ \co_i=\{e\}\cup\{(j,a):j>i,\ c_j>0,\ a\in\{0,1\}\}.
+\]
+The challenge succeeds if $A\cup\pi_0(\co_0)$ is readable and
+at every $1\le i<u$ we have
+\begin{equation}\label{eq:fee}
+ |\pi_i(\co_i)|+2c_i+\sum_{j<i}c_j+1\ \le\ r,
+ \qquad\text{or equivalently}\qquad
+ |\pi_i(\co_i)|+c_i\ \le\ p+\sum_{j>i}c_j .
+\end{equation}
+Call a table \emph{closed} if no challenge succeeds. The scale
+parameter $g$ is admitted at depth $n$ if there is a closed table.
+Let $\px(n)$ be the least admitted $g$. This exists since at
+$H=0$ a challenge is impossible and sufficiently large $g$ gives
+$H=0$. The test for a given $g$ has only finitely many choices,
+including at most $d-1$ copies of any pair.
+
+\begin{thm}[Finite table comparison]\label{thm:table}
+Choose any integer $b_0$ with $q\le2^{b_0}$, and set
+\begin{align*}
+ \ccc&=(r+1)^{r+1}\big(6b_0(r+1)+1\big),&
+ \DDD&=1+2\ccc q^2,&
+ C&=\max\{1+2rq^2,24r\}.
+\end{align*}
+For $r+1\le K<2r$ and $n\ge1$,
+\begin{equation}\label{eq:comp}
+          \frac{n}{2\DDD}<\px(n)F_K(n)\le Cn .
+\end{equation}
+One infinite tree realizes the lower bound with $F_K(n)$ replaced by
+its own $N_n$, at all depths at once.
+\end{thm}
+
+To explain the asymmetry of \eqref{eq:fee}, the $+1$ is a new pair
+about to split. Each inner old pair still counts as one prefix in
+the relevant earlier part of the word. Each pair at $i$ can cost
+two, even if there are other pairs at the same level. Farther out,
+all copies of a token have the same colour and count only once.
+Only one exterior token is needed, because the extraction produces
+$p$ different representatives with this token. In the reverse
+direction a general violation of the cap will be reduced to this
+specific form by using its outermost occupied level.
+
+\section{Extracting all observations at one time}\label{sec:extract}
+
+Write $N_t=N_t(T)$ for a finite tree satisfying the cap, and take
+a time $1\le t\le n$ at which $N_t>N_{t-1}$. For a positive integer
+$w$ put $D_t(w)=N_t-N_{\max(0,t-w)}$.
+\begin{lem}\label{lem:extract}
+There is a closed table at $g$ if
+\begin{align}
+ N_t &> r q^{w_H}+2(H+1)r,\label{eq:reserve}\\
+ D_t(w_i)&>2r q^{2w_{i-1}}+2ir\qquad(1\le i\le H). \label{eq:mass}
+\end{align}
+\end{lem}
+\begin{proof}
+Start with two words of length $t$ with the same $(t-1)$-prefix and
+different final letters. This gives $A$. Choose the levels from $1$
+upwards. Before $i$ at most $2ir$ words have been used. In the
+remaining words match disjoint pairs with a common prefix of length
+$\max(0,t-w_i)$, until this is no longer possible. At most
+$N_{\max(0,t-w_i)}$ words are unmatched. Thus \eqref{eq:mass} gives
+more than $r q^{2w_{i-1}}$ pairs. Orient each pair arbitrarily.
+At least $r$ have identical ordered pairs of suffixes of length
+$w_{i-1}$. Keep $r$ of these pairs and mark their words used.
+Condition \eqref{eq:reserve} gives $r$ more words with the same
+suffix of length $w_H$ for the star. Suffixes longer than the word
+can equivalently be padded on the left with a fixed letter.
+
+For each positive level take the last letters just obtained as
+$\pi_0$. At $i$ take the entire length-$w_i$ suffix of each strictly
+outer token as its colour. For every such token the suffix is
+independent of the chosen copy. In particular a collision of colours
+can be used simultaneously at all positions in the suffix.
+
+Suppose a challenge succeeds. Use the new pair, $c_j$ distinct
+ordered pairs at each indicated level, and $p$ distinct words
+representing $e$. These choices are disjoint and give
+$2+2(d-1)+p=K+1$ words. For $p=0$ there cannot be a challenge,
+since at the largest occupied pair level \eqref{eq:fee} would
+require at least two units on the left of its second form.
+
+At a position other than the last, let $i$ be the smallest
+positive level whose trailing $w_i$ positions cover it. If none
+does, or if $i\ge u$, every chosen pair agrees there and there
+are at most $d+p=r$ letters. If $i<u$, all pairs from smaller
+levels agree within each pair, and the strictly outer tokens
+contribute at most $|\pi_i(\co_i)|$ letters. Thus \eqref{eq:fee}
+makes the column readable. The last column is readable by the
+terminal test. We have $K+1$ words in a box, a contradiction.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:table}]
+First suppose $g\ge1$ is rejected, so $H\ge1$. Both the reserve
+in \eqref{eq:reserve} and every allowance in \eqref{eq:mass} are
+at most $B=4r q^{2w_H}\le4rn/g$. The $i$-th allowance is at most
+$4rw_i/g$ since $i\le q^{2w_{i-1}}$.
+Work backwards from $n$. Stop at $N_t\le B$, skip a step with no
+growth, and otherwise use Lemma~\ref{lem:extract} to go back
+$w_i$ places at cost at most $4rw_i/g$ leaves for some $i$.
+A last truncated step costs at most $B$. The initial remainder,
+the possible truncated step and all full steps together give
+$gN_n\le12rn$. Apply this to $g=\px(n)-1$ when $\px(n)>1$.
+
+For $\px(n)=1$, at a single step we cannot have $r$ disjoint
+sibling pairs with identical ordered final letters. Their $2r$
+words would fit a box, using at most $r$ parents and two final
+letters. Greedy matching leaves at most one word per parent, hence
+$N_t-N_{t-1}\le2rq^2$. Summing completes the upper bound.
+\end{proof}
+
+\section{Turning the table into a tree}\label{sec:build}
+
+Throughout this section fix one closed table at depth $n$ with
+parameter $g$. We first produce a round of length at most $\DDD g M$
+that doubles any $M$ distinct current prefixes, $1\le M\le n$.
+The round preserves the cap throughout provided it held up to entry.
+Its instructions use only the numbering of the current prefixes
+and the table.
+
+\subsection{Separating labels}
+
+Fix one unreadable set $S$ of size $r+1$. Call an auxiliary label
+in the next construction a ticket, to distinguish it from a letter
+of $\al$. A guard on a set of tickets assigns a word to each ticket
+so that in any box at most $r$ distinct tickets are read.
+
+\begin{lem}\label{lem:guard}
+For a set of at most $q^{6w}$ tickets, $w\ge1$, there is a guard
+of length $\ccc w$.
+\end{lem}
+\begin{proof}
+Independently label all tickets by uniform letters of $S$ at each
+position. A prescribed collection of $r+1$ tickets sees all of $S$
+with probability at least $1/a$, $a=(r+1)^{r+1}$. Its chance of
+failure through $a$ positions is at most $1/2$ by the binomial
+formula applied to the odds of success. There are at most
+$2^{6wb_0(r+1)}$ collections. The $\ccc w$ positions contain
+$(6b_0(r+1)+1)w$ disjoint groups of $a$ trials. The expected
+number of failures is less than one.
+\end{proof}
+
+\subsection{The schedule}
+
+Index the old prefixes by $0\le a<M$. The two future rows of
+prefix $a$ are $(a,0),(a,1)$. Use nested consecutive groups of
+sizes
+\[
+ V_0=1,\qquad V_i=q^{4w_i}\quad (1\le i\le H+1),
+\]
+starting at zero and truncating the last group if needed. These
+sizes divide one another in order. There is just one group at the
+root, since $M\le n<w_{H+2}\le V_{H+1}$.
+Write $j_s(a)$ for the smallest $j$ with
+$\floor{a/V_j}=\floor{s/V_j}$. Thus $j_s(a)=0$ precisely for $a=s$.
+For a row $(a,c)$ and an index $s$ use its visible bit
+\[
+            \epsilon_s(a,c)=\begin{cases}c&a<s,\\0&a\ge s.\end{cases}
+\]
+At a positive level $j_s(a)$ its token is
+$(j_s(a),\epsilon_s(a,c))$, except that the root level always
+uses the single star. Denote this token by $t_s(a,c)$.
+%
+
+Proceed in order $s=0,\ldots,M-1$. Immediately before splitting
+$s$ we perform all the following guards due there. At level
+$1\le i\le H+1$ a guard is due at $v=s$ if $V_{i-1}<M$ and
+$v$ is a multiple of $V_{i-1}$. Thus it is performed when entering
+each level-$(i-1)$ group. It has length $\ccc w_i$ and gives each
+row the word of the following ticket, using disjoint alphabets
+for the two lines.
+\begin{equation}\label{eq:ticket}
+\begin{cases}
+ (a\bmod V_i,\epsilon_v(a,c)) & j_v(a)\le i,\\
+ \pi_i(t_v(a,c)) & j_v(a)>i .
+\end{cases}
+\end{equation}
+At the root the second line never occurs. There are at most
+$2V_i+q^{w_i}\le q^{6w_i}$ tickets, so Lemma~\ref{lem:guard}
+applies. Simultaneous guards can be placed in any order.
+Then write one splitting column. Give $(s,0),(s,1)$ the two
+distinct letters of $A$ in a fixed order. Give every other row
+the letter $\pi_0(t_s(a,c))$.
+
+Before the splitting column for $a$ the two children of $a$ have
+identical words. In that column they differ. In particular, the
+two children of an unsplit parent have not been separated by a
+guard. Two actual children at the root level can have the same
+outer token, but still have different tickets inside the root
+when their bits are visible.
+
+\subsection{The cap during a round}
+
+Suppose a box at some prefix of this round reads $K+1$ distinct
+prefixes. Choose one row for each. There must be a repeated parent,
+since otherwise the entry box already reads $K+1$ old prefixes.
+Let $s$ be the largest index for which both children have been
+chosen. The box reaches the splitting column for $s$. Classify
+the chosen rows by $j_s(a)$, and let $u$ be the largest occupied
+level. We have $u>0$. At every $1\le i\le u$ the guard at
+\[
+                 v=V_{i-1}\floor{s/V_{i-1}}
+\]
+was performed, since a selected parent outside the level-$(i-1)$
+group of $s$ forces $V_{i-1}<M$. This is the only guard at $i$
+we need to inspect.
+
+The following consequences of \eqref{eq:ticket} suffice.
+The level-$i$ group of $v$ is that of $s$. For a parent outside
+this group the two tokens at $v$ and $s$ agree since the level and
+the side of the group agree. For parents inside that group, the
+ticket determines the parent. Two selected children of the same
+parent agree in the ticket if their level is strictly less than $i$.
+At level exactly $i$ the parent must precede $v$ if both children
+were chosen, since it is less than $s$ and outside the entered
+subgroup. Thus both tickets are distinct there. These conclusions
+also hold at the root, independently of the convention for its
+outer token.
+
+At level $u$ there is no exterior row. Every chosen row costs a
+ticket except for a saving of one per complete pair strictly
+inside level $u$. Since at most $r$ tickets can be read, there
+are at least $K+1-r=d$ such pairs. One is the pair of $s$. Keep
+$d-1$ other complete pairs at positive levels $<u$, and any
+one row at $u$ with token $e$. For $p=0$ this already requires
+too many rows. Each retained old pair precedes $s$, so its two
+bits are visible and its level is not the star. At a guard $i<u$
+the retained rows and the new pair therefore require exactly
+\[
+            |\pi_i(\co_i)|+2c_i+\sum_{j<i}c_j+1
+\]
+different tickets. They must pass \eqref{eq:fee}. Their letters
+in the splitting column of $s$ pass the terminal test as well.
+This would be a successful challenge.
+
+\subsection{Cost independent of the height}
+
+Let $b_i=\ceil{M/V_i}$ if $V_i<M$, and $b_i=0$ otherwise.
+These are the numbers of guards at level $i+1$. Set $a_i=\sqrt{V_i}$.
+Then $a_0=1$, $a_{i+1}\ge4a_i$ and $w_{i+1}\le gq^2 a_i$.
+If $b_{i+1}>0$ then
+\[
+ b_{i+1}a_{i+1}^2\le2M\le2b_i a_i^2,
+ \qquad 2 b_{i+1}a_{i+1}\le b_i a_i .
+\]
+The last inequality also holds when $b_{i+1}=0$.
+Thus $\sum_{i=0}^H b_i a_i\le2M$, and the total length satisfies
+\begin{equation}\label{eq:round}
+   M+\ccc\sum_{i=0}^H b_i w_{i+1}\le \DDD g M .
+\end{equation}
+No extra cost depending on the number of colours at other levels
+is incurred in an individual guard.
+
+\section{One tree and its measure}\label{sec:one}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:table}]
+Start at the empty prefix and double the number of prefixes in
+successive rounds. For $M=2^j$, choose a shortest round among
+those just constructed for \emph{any} horizon $n\ge M$ and any
+admitted $g$ there. A shortest one exists by well-ordering of the
+positive integers. In particular its length is at least $M$ and
+at most $\DDD\px(n)M$ for every $n\ge M$. This joint bound does
+not require the shortest rounds at different values of $M$ to
+come from related tables.
+
+Let $t_0=0$ and let $t_j$ be the time just before the $j$-th
+round, numbering from zero. If $t_j<i\le t_{j+1}$ then
+$2^j\le i$ since $t_j\ge2^j-1$. All rounds through the $j$-th
+can therefore be compared with horizon $i$. The cap holds by
+induction and
+\[
+  2^j\le N_i\le2^{j+1},\qquad
+  i\le t_{j+1}\le\DDD\px(i)(2^{j+1}-1)<2\DDD\px(i)N_i .
+\]
+This proves the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+Give each of the two children half its parent's mass. Equivalently,
+map the space of infinite binary sequences with fair bits to the
+resulting infinite words, numbering the parents at time $t_j$
+by their first $j$ bits, with the first bit least significant.
+Every output prefix at $t_j<i\le t_{j+1}$ determines those $j$
+bits and is determined by $j+1$ bits. Thus its mass is between
+$2^{-j-1}$ and $2^{-j}$. The map is continuous and injective by
+the actual splitting of all parents. Its image is compact and
+perfect. By Theorem~\ref{thm:table} the asserted estimates follow.
+
+Since deterministic extensions preserve the cap, $F_K(i)$ is
+nondecreasing. Also $F_K(i+1)\le q F_K(i)$. It tends to infinity,
+for example by the successive rounds just constructed. Consequently
+the interpolated gauge has bounded ratios on bounded multiplicative
+changes of scale, and may be chosen continuous.
+In the real realization, balls of radius $\delta_i$ centred on
+the set contain its entire corresponding cylinder and meet no
+other one. Hence the mass is comparable to $\varphi(\delta)$ at
+every small radius $\delta$. The mass distribution principle gives
+positive $\varphi$-measure. For any admissible set the depth-$i$
+cylinders give a cover of total $\varphi$-cost at most one, since
+their diameters are at most $\delta_i$. This also proves sharpness
+for other gauges. A gauge $o(\varphi)$ gives zero to every
+such set, whereas a gauge with ratio to $\varphi$ tending to infinity
+gives infinite measure to the constructed set.
+\end{proof}
+
+\section{Solving the tables away from the transition}\label{sec:ordinary}
+
+We now prove Theorem~\ref{thm:main}. It remains to determine
+$\px(n)$ up to constants. Level indices increase outwards. In a
+challenge we encounter the old pairs from large indices to small
+ones.
+
+\subsection{The cases $p\le1$ and $p\ge3$}
+
+At the largest level carrying an old pair there is at least one
+exterior colour. Thus \eqref{eq:fee} cannot hold for $p\le1$.
+In that case $\px(n)=1$.
+
+For $p\ge3$ put
+\begin{equation}\label{eq:capacity}
+ C_1=p-1,\quad C_{j+1}=2C_j-2,\qquad
+ S_j=\sum_{a=1}^j C_a=2j+(2^j-1)(p-3),\qquad S_0=0.
+\end{equation}
+Let $h$ be as in Theorem~\ref{thm:main}. If $H\ge h$ take the star
+as $e$ and use levels $h,h-1,\ldots,1$ in that order, putting
+$C_j$ pairs at the $j$-th one, truncated at the last level for a
+total of $d-1$. Before the $j$-th occupied level there are at most
+$1+2(j-1)$ exterior colours, and
+\[
+            1+2(j-1)+C_j=p+S_{j-1}.
+\]
+Higher empty levels cost a single exterior colour. The terminal
+column contains at most $2h+3\le r$ letters, since
+$d\ge S_{h-1}+2\ge 2h$ and $p\ge3$. This defeats any table.
+
+Conversely, when $H<h$, for all sufficiently large $g$ one can
+assign different colours to all exterior tokens at every positive
+level, since $h$ is fixed. If the occupied levels in a challenge
+carry $b_1,b_2,\ldots$ pairs in descending order, then
+\[
+ b_j\le p-1+\sum_{a<j}(b_a-2)\le C_j
+\]
+by induction. The total cannot reach $d-1$. Thus the comparison
+is between $n$ and $w_{h+1}$. For fixed $h\ge1$,
+$L_h(w_{h+1})\asymp g$ by \eqref{eq:w}. This proves
+$\px(n)\asymp L_h(n)$, using the necessary inequality at
+$g=\px(n)$ and the failure of sufficiency at $g=\px(n)-1$ for
+large $n$.
+
+\subsection{The first transition, $p=d=2$}
+
+There is one old pair. At its own level the second inequality in
+\eqref{eq:fee} costs $1+1=2$. Above that level the cost is one
+and below it the cost is at most three with one old pair already
+outside. Thus every choice of an old pair and a strictly exterior
+token passes all colour tests. Closure is exactly
+\eqref{eq:ladder}, with levels ordered from outside to inside
+and the star supplying $z$. Indeed, closure forces two different
+terminal letters on each pair and forces the indicated disjointness,
+since four letters are always readable. The reverse implication
+follows just from the terminal test. Thus $H\le D$ is necessary
+and sufficient, and $n<w_{D+2}$ gives the third line of
+\eqref{eq:loss}.
+
+\section{Seven leaves per box}\label{sec:seven}
+
+Suppose $p=2,d=3$. Each positive level $i\le H$ has an ordered pair
+of terminal letters with underlying set $B_i$, possibly a singleton.
+Call levels $i,j$ adjacent if $A\cup B_i\cup B_j$ is unreadable.
+For $i\ge1$ put
+\begin{equation}\label{eq:Ti}
+                T_i=q^{2(1+w_1+\cdots+w_i)} .
+\end{equation}
+This bounds the number of profiles of a level strictly above $i$,
+recording the letters and \emph{all} colours through $i$ on its
+two ordered tokens.
+
+\begin{lem}\label{lem:seven}
+Define sequences starting at $z_1=y_1=1$ by
+\[
+ z_{j+1}=z_j+1+T_{z_j},\qquad
+ y_{j+1}=y_j+\floor{(q^{w_{y_j}}+1)/2}.
+\]
+If $g$ is admitted then $H<z_{k+1}$. If $H<y_{k+1}$ then $g$
+is admitted.
+\end{lem}
+\begin{proof}
+In a closed table each $i$ has at most $T_i$ larger nonneighbours.
+Otherwise among them are $a>b>i$ with identical profiles through
+$i$. Take one token of $a$ for $e$, and one old pair at each of
+$b,i$. At $b$ there is only the exterior token, and between $b$
+and $i$ there are at most three colours. At $i$ the exterior token
+is absorbed by a token of $b$, so at most two colours occur there.
+Strictly below $i$ at most four colours occur for the same reason.
+The costs pass \eqref{eq:fee} throughout. The terminal set is
+$A\cup B_b\cup B_i$, readable by nonadjacency. This is impossible.
+
+Repeatedly select the smallest remaining level and delete it and
+its remaining nonneighbours. The chosen levels form a clique, hence
+there are at most $k$ selections. Before the $j$-th selection at most
+$z_j-1$ indices have been deleted, by induction using the monotonicity
+of $T_i$. The conclusion follows.
+%
+
+For the converse take a witnessing configuration \eqref{eq:fan}.
+Use $A$ at level zero and give each interval of levels
+$[y_j,y_{j+1})$ up to $H$ the terminal pair $B_j$ from this
+configuration, using any letter at the star. At $i$ in that interval
+give all tokens at larger levels within the same interval separate
+colours. Use one other colour for everything farther out. This
+takes at most $1+2(y_{j+1}-1-i)\le q^{w_i}$ colours.
+
+The first occupied level in a challenge can carry at most one
+pair by \eqref{eq:fee}. If both occupied levels are in one interval,
+at the smaller one the first pair and the exterior token have three
+distinct colours. The cost would be at least $3+1>2+1$.
+If the levels are in different intervals, \eqref{eq:fan} already
+prevents terminal readability. This proves closure.
+\end{proof}
+
+\section{A variable number of log-star iterations}\label{sec:inner}
+
+Now suppose $p=2,d\ge4$. Put $\ell=\ceil{(d-3)/2}$, so that
+\begin{equation}\label{eq:rounding}
+             d-1\in\{2\ell+1,2\ell+2\}.
+\end{equation}
+We will use $\ell$ inner levels, with a two-pair allowance at
+each of them in one direction of the proof.
+
+\begin{lem}\label{lem:inner}
+Start the upper sequence at $z_1=\ell+1$ with
+$z_{j+1}=z_j+1+T_{z_j}$. Start the lower sequence at $y_1=\ell$
+with $y_{j+1}=y_j+\floor{q^{w_{y_j}}/5}$, and put
+$B=\floor{q^{w_\ell}/5}$. Then
+\[
+        H<y_{1+B}\quad\Longrightarrow\quad
+        g\text{ is admitted}\quad\Longrightarrow\quad H<z_{1+T_\ell}.
+\]
+\end{lem}
+\begin{proof}
+In a closed table classify the levels above $\ell$ by their profiles
+through $\ell$, in at most $T_\ell$ classes. Each $j>\ell$ has at
+most $T_j$ higher levels in its class. Otherwise find $a>b>j$ in
+that class with identical profiles through $j$. Choose $e$ at $a$,
+one pair at $b$ and one at $j$. Use $d-3$ more pairs at
+$\ell,\ell-1,\ldots,1$, two at each level except for a possible
+single pair at the last, by \eqref{eq:rounding}.
+
+Through the test at $j$ the costs are just those in the first
+paragraph of the proof of Lemma~\ref{lem:seven}. Below $j$ but
+above $\ell$ we use at most four exterior colours, as $a$ matches
+$b$. At $\ell$ and below, the three outer levels $a,b,j$ together
+use at most two colours. After $v$ of the inner levels, each
+already charged two pairs, the number of exterior colours is at
+most $2+2v$. With at most two new pairs this costs at most
+$4+2v=2+(2+2v)$ in the second form of \eqref{eq:fee}. The final
+column uses at most $2+2\ell+2\le r$ letters. This proves the
+claimed bound within each class. Delete the class of the first
+remaining level at each step, starting just above $\ell$.
+The same induction as in Lemma~\ref{lem:seven} gives $H<z_{1+T_\ell}$.
+
+Conversely suppose $H<y_{1+B}$. Partition the levels from $\ell$
+through $H$ into at most $B$ intervals $[y_j,y_{j+1})$, truncated
+at $H$. For $i\ge\ell$ give all higher tokens within its interval
+separate colours. Use a separate pair of colours for each farther
+interval, shared by the levels in it and distinguishing the two bits.
+Give the star a fresh colour. This takes at most
+$2q^{w_i}/5+2B+1\le q^{w_i}$ colours. At $i<\ell$ give every
+level strictly between $i$ and $\ell$ its own pair of colours, use
+just two more colours for the bits at all levels from $\ell$ on,
+and one for the star. There are enough colours even here, since
+$2\ell+1\le q\le q^{w_i}$. Terminal letters are
+arbitrary subject to the distinct pair at zero.
+
+At levels $\ge\ell$ the first old pair is alone at its level.
+At the next occupied level in this range at least two exterior
+colours are seen, so again there is just one pair. If these two
+levels are in the same interval, at least three colours are seen
+at the second one, which is impossible. A third occupied level
+in this range would see at least four colours from two different
+intervals and could not pay for a new pair. Hence at most two
+pairs occur in the range. At all inner tests these $a$ outer pairs
+use at least $a$ colours since $0\le a\le2$.
+Each further occupied level contributes two fresh colours below it.
+Inductively, if the previous $v$ inner levels with pairs have
+carried at most two pairs each, a new level has at least $a+2v$
+exterior colours and at most $a+2v$ exterior old pairs. By
+\eqref{eq:fee} it can carry at most two. The total number of old
+pairs is therefore at most $2+2(\ell-1)=2\ell<d-1$.
+\end{proof}
+
+\section{Inverting the bounds}\label{sec:inverse}
+
+We finish the two remaining cases of Theorem~\ref{thm:main}.
+The estimates need to be uniform in the level index. One extra
+unit of error per level in evaluating the ordinary exponential
+iteration would not suffice for the final case.
+
+\begin{lem}\label{lem:logstar}
+Uniformly for $j\ge1$ we have
+\begin{align}
+ \Lambda(w_j)&=j+\Lambda(g)+O_q(1),\label{eq:iterate}\\
+ \Lambda(v_{j+1})&=v_j+\Lambda(g)+O_q(1),\label{eq:logstep}
+\end{align}
+where $v$ is any of the $y,z$ sequences in
+Lemmas~\ref{lem:seven} and~\ref{lem:inner}. Also
+$\Lambda(n)\le H+\Lambda(g)+O_q(1)$, with the matching lower
+bound when $H\ge1$.
+\end{lem}
+\begin{proof}
+We have $\Lambda(cx)=\Lambda(x)+O_c(1)$ for fixed $c>0$ and
+$x\ge1$, by monotonicity and comparison with one exponential
+in each direction for large $x$. Since $w_{i+1}\ge\exp(w_i)$,
+the lower bound in \eqref{eq:iterate} follows from $w_1=gq^2$.
+For the upper bound choose $A>1$ so large that
+\[
+               A g q^{2w_i}\le\exp(A w_i)\qquad (i\ge1).
+\]
+This is possible since $\log g\le w_i$ and $A$ depends only on $q$.
+Iterate this inequality on $A w_i$, paying for the fixed multiplier
+only at the start. This proves \eqref{eq:iterate} and the assertion
+for $n$ follows from \eqref{eq:w}. The sum
+$1+w_1+\dots+w_i$ is comparable to $w_i$, since each scale at least
+doubles the previous one. Consequently $v_{j+1}=\exp(\Theta_q(w_{v_j}))$, which proves
+\eqref{eq:logstep}.
+\end{proof}
+
+\subsection{A fixed number of iterations}
+
+For Lemma~\ref{lem:seven} both sequences start at one, and
+$v_2=\exp(\Theta_q(g))$. From the necessary bound $H<z_{k+1}$,
+apply the upper bound for $\Lambda(n)$ and then
+\eqref{eq:logstep} successively. At each further application
+$\Lambda(v_j+\Lambda(g)+O_q(1))=\Lambda(v_j)+O_q(1)$ for
+$j\ge2$ and large $g$. Thus
+\[
+     H<z_{k+1}\ \Longrightarrow\ \li{k}(n)\le \exp(C_q' g).
+\]
+From $H\ge y_{k+1}$ the reverse estimate gives
+$\li{k}(n)\ge\exp(c_q' g)$ for large $g$, with a positive constant.
+For fixed $g$ the upper bound on $H$ is finite, so $\px(n)\to\infty$.
+At $g=\px(n)$ use the first implication and at $g=\px(n)-1$
+use the second. This proves the fourth line of \eqref{eq:loss}.
+
+\subsection{An unbounded number of iterations}
+
+For Lemma~\ref{lem:inner} take $g$ large depending on $q,\ell$.
+Then $\Lambda(v_{j+1})\ge v_j$ for $j\ge1$. For $j\ge2$ we also
+have $\Lambda(\Lambda(v_{j+1}))\le v_j$, by \eqref{eq:logstep}
+and $v_j\ge v_2\ge\exp(c_q g)$. Thus
+\[
+             1\le\Omega(v_{j+1})-\Omega(v_j)\le2\qquad(j\ge2).
+\]
+The first step has $\Omega(v_2)=O_{q,\ell}(1+\Lambda(g))$,
+using $\Omega(x)\le x+1$ after applying $\Lambda$ once.
+When $H<z_{1+T_\ell}$ the upper bound for $\Lambda(n)$ gives
+$\Omega(n)\le \Omega(z_{1+T_\ell})+O(1)\ll T_\ell$.
+Here one can absorb the additive $\Lambda(g)+O_q(1)$ by a further
+application of $\Lambda$, since $z_{1+T_\ell}\ge z_2$.
+When $H\ge y_{1+B}$ we get $\Lambda(n)\ge H$, hence
+$\Omega(n)\ge B$. Finally
+\[
+           L_\ell(T_\ell)\asymp g,\qquad L_\ell(B)\asymp g ,
+\]
+since both arguments are $\exp(\Theta_q(w_\ell))$.
+Once again $\px(n)\to\infty$ by the necessary bound at each fixed
+$g$. Applying the two implications at $\px(n)$ and $\px(n)-1$
+gives $\px(n)\asymp L_\ell(\Omega(n))$. This proves the last
+line and completes Theorem~\ref{thm:main}.
+
+\section{Examples and scope}
+
+For fixed $r$ the quantity $F_K$ is nondecreasing in $K$.
+The two ends of the first range can nevertheless be separated
+by several different losses even at a single alphabet size.
+For example, take all six-element subsets of a fixed set of
+seven letters. The formula gives
+\[
+\begin{array}{c|ccccc}
+ K&7&8&9&10&11\\ \hline
+ n/F_K(n)\ \text{up to constants}
+   &\log n&\log n&\log\Omega(n)&1&1
+\end{array}
+\]
+and for $r=7$ the loss at $K=10$ is $L_2(n)$.
+For $r=5$ the loss at $K=7$ depends on the largest clique in
+\eqref{eq:fan}. We give a short example showing how much information
+can be lost by reading only the first five moments of box counts.
+
+\paragraph{Graphs on designated pairs.}
+Let $G$ be any simple graph on $m\ge2$ vertices. Start with disjoint
+pairs $A,B_1,\ldots,B_m$. For each $i<j$ take the six letters of
+$S_{ij}=A\cup B_i\cup B_j$ and give each a private alternative,
+new for this $ij$ and this letter. Forbid those choices of one from
+each of the six resulting pairs that use an even number of alternatives
+if $ij$ is an edge, an odd number otherwise. Allow all other six-sets.
+Two forbidden sets meet in at most four letters, by parity within
+one template and privacy between templates. Hence every five-set
+extends to an allowed set. For any list of at most five letters,
+the number of forbidden sets containing them is independent of $G$.
+In each compatible template one position is still free to switch.
+Thus the number of product boxes containing any given list of at most
+five input words is also fixed, by multiplication over positions.
+Summing over lists with repetitions fixes the first five moments
+of the size of the intersection of any fixed set of words with a
+uniformly chosen box.
+
+For the fixed centre $A$, the vertices $B_i$ induce exactly $G$.
+In fact the maximum over all centres is $\max(2,\omega(G))$,
+where $\omega$ denotes clique number. Partitioning any forbidden set
+into three pairs gives $k\ge2$ for some centre. In a witness to \eqref{eq:fan} with
+$k\ge3$, any two of the $2k+2$ letters occur together in a
+forbidden set. If one is private, all letters belong to its template
+and at most one can be used from each of the six positions, which
+is impossible. The letters are therefore original and meet at least
+$k$ of the $B_i$. Any two such indices form an edge, since every
+all-original forbidden set is an edge template. This proves the
+upper bound. The designated vertices give the converse for cliques
+of size at least two.
+
+The accompanying formal development establishes the finite table
+comparison over arbitrary readability relations and the simultaneous
+construction through the prefix and binary residue bounds. It
+includes the finite recurrences used to solve the successive
+table problems. The passage to real sets and measures, and the
+estimates for the real-valued inverse recurrences, are proved here
+on paper. The formal statements and their precise scope are
+listed in the accompanying guide.
+
+\begingroup
+\small
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/window-tables}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/window-tables/Lean/WindowTablesStatement.lean}{Formal statements}}\par
+\begin{thebibliography}{10}
+
+\bibitem{BCDZ} J. Brakensiek, Y. Chen, M. Dhar and Z. Zhang.
+\href{https://arxiv.org/abs/2510.13775}{Combinatorial bounds for list recovery via discrete Brascamp--Lieb inequalities}.
+Preprint, arXiv:2510.13775.
+
+\bibitem{BE} M. Braverman and K. Efremenko.
+\href{https://www.ocf.berkeley.edu/~klimefre/papers/list-dec-tree.pdf#page=16}{List and unique coding for interactive communication in the presence
+of adversarial noise}. See Definitions 15--19.
+
+\bibitem{GR} V. Guruswami and A. Riazanov.
+\href{https://arxiv.org/abs/1805.04151}{Beating Fredman--Koml\'os for perfect $k$-hashing}.
+Preprint, arXiv:1805.04151.
+
+\bibitem{Niv} G. Nivasch.
+\href{https://arxiv.org/pdf/0807.0484#page=6}{Improved bounds and new techniques for Davenport--Schinzel sequences and their generalizations}.
+Preprint, arXiv:0807.0484, Section 1.4.
+
+\bibitem{PP} S. Pedersen and J. D. Phillips.
+\href{https://doi.org/10.7494/OpMath.2013.33.3.575}{On intersections of Cantor sets: Hausdorff measure}.
+Opuscula Math. \textbf{33} (2013), 575--598.
+
+\bibitem{RV} N. Resch and S. Venkitesh.
+\href{https://arxiv.org/abs/2510.07597}{List recoverable codes: the good, the bad, and the unknown (hopefully not ugly)}.
+Preprint, arXiv:2510.07597.
+
+\bibitem{CW} \emph{Common translate windows at every prefix}.
+Companion manuscript (\texttt{cantor-windows}), Theorems 1.1--1.2
+and Sections 2--5.
+
+\end{thebibliography}
+\endgroup
+\end{document}

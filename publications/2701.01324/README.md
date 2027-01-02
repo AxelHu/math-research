@@ -2,7 +2,7 @@
 
 [PDF](v1/paper.pdf) · [TeX](v1/paper.tex) · [Source directory](v1/) · 11 pages
 
-This article was submitted to Hexagon Math as 2701.01324v1. This PDF is the platform preview pending review.
+[Hexagon Math 2701.01324v1](https://hexagonmath.org/abs/2701.01324v1) · [Official PDF](https://hexagonmath.org/pdf/2701.01324v1)
 
 The basis and lifting criteria for separated sequences differ from the criterion for extension to smooth functions on the line.
 

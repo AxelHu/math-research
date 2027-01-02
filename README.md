@@ -2,7 +2,7 @@
 
 The numbered series contains research preprints by Axel Hu, with assistance from Dot.
 
-[**Hexagon Math editions and proofs**](publications/) · [Paper catalogue](papers/README.md) · [Lean libraries](formal/README.md) · [Reproduction](tools/README.md)
+[**Hexagon Math editions and proofs**](publications/) · [Research preprints](preprints/) · [Paper catalogue](papers/README.md) · [Lean libraries](formal/README.md) · [Reproduction](tools/README.md)
 
 This series continues [Entropy and tensors](https://github.com/AxelHu/entropy-and-tensors).
 Earlier articles retain their original numbers and links.

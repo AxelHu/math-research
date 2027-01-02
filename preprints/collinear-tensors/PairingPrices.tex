@@ -1,0 +1,1035 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174C66}
+\usepackage[colorlinks,allcolors=link]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\GG}{\Gamma}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dv}{\operatorname{vol}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\sm}{\mathfrak m}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{2em}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\hol}{\mathcal H}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\wh}{\widehat}
+\hypersetup{pdftitle={Endpoint pairings and three-site tensor prices}}
+\title{\vspace{-8mm}Endpoint pairings and three-site tensor prices}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Endpoint pairings and three-site tensor prices}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a finite place the price of a quadratic phase on a finite abelian code at three collinear sites reduces to two block counts and one bicharacter between endpoint quotients. Partial block matchings and uniqueness of the endpoint filtrations remove middle-character correlations, even for nonsplit extensions. For fixed finite abelian $p$-groups at the ends and image of exponent dividing $p$, a scalar allocation on each matched pair computes the price at every spacing and scale. One allocation minimizes an entire family of separable convex costs. For odd $p$ the full function of shape and positive scale determines the pairing up to isomorphism, whereas the dyadic case admits exactly one type of invisible exchange. Beyond this regime we construct, at every prime, phases with endpoint images $C_{p^2}$ and $C_p^2$ whose prices agree for every collinear placement of the original registers and every positive scale at every finite place. In the equal-exponent family the threshold for this coincidence is exactly $p+2$. A cut after copying the middle register in its specified basis separates them at every place over $p$ and every positive scale. For $p=2$ the original register sizes can be $32,16,32$.
+\end{abstract}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+
+\section{From a code to a single pairing}
+We use the price rules and notation of \cite{Path}. In particular, a matrix at distance $a$ with Smith valuations $v_j$ costs $a\log\sum_j\exp(-\lambda v_j/a)$. Work over a number field with a fixed place over $p$, normalized by $v(p)=1$, and enlarge it as necessary for roots of unity. Logarithms are natural. All local changes of physical basis must be integrally invertible. We use the invariance under valued field extension, the three-site formula, the endpoint uniqueness and the block matching theorem of \cite[Sections 1, 7--9]{Path}.
+
+For context, the coset decomposition at a cut and the criterion for equality with the phase-free price for finite abelian codes with quadratic phases are in \cite[Sections 1--2]{Residue}. The two-site Smith evaluation of the local price is also explicit in \cite[Section 3]{Curve}. We compare two potentially nontrivial phases with one another, including cases in which all collapsed cut types agree. Our conclusions concern the given registers and specified copies of them in their group bases. Equality on a line alone does not imply equality on general placements.
+
+Let $H$ be a subgroup of a product of three finite abelian groups at positions $0,a,a+b$ with $a,b>0$. Write $I,M,J$ for the three positions. These groups can themselves be products of any numbers of registers. Let $q:H\to\Qbar^\times$ take values in roots of unity, with $q(0)=1$ and
+\[
+             q(h+h')=q(h)q(h')\beta(h,h')
+\]
+for a bicharacter $\beta$. Thus $\beta$ is symmetric. Give each word of $H$ the coefficient $q(h)$, with zero elsewhere, to obtain $T_q$. Write $H_S$ for the subgroup supported on $S$. Set
+\[
+ \begin{gathered}
+ U=H_I,\qquad V=H_J,\qquad
+ A=\pi_I H/U,\qquad G=\pi_J H/V,\\
+ X=U/\{u:\beta(u,H_{I^c})=1\},\qquad
+ Z=V/\{z:\beta(z,H_{J^c})=1\},\\
+ B:X\times Z\longrightarrow\Qbar^\times,\qquad
+              B(\overline u,\overline z)=\beta(u,z).
+ \end{gathered}
+\]
+The quotient denominators in the second line are taken inside $U,V$. Call $B$ the endpoint pairing. Its domain groups retain the directions that may pair only with the middle. For any such $X,Z,B$ put
+\begin{equation}\label{eq:free}
+     (\hol_B)_{x,(\chi,\psi),z}
+          =\chi(x) B(x,z) \psi(z),\qquad
+            (\chi,\psi)\in\wh X\times\wh Z .
+\end{equation}
+Let $\Pa_{a,b,\lambda}(X,Z,B)$ denote the price of this tensor. This definition keeps the embeddings of the two kernels implicit in $B$.
+
+\begin{theorem}[Universal endpoint reduction]\label{thm:reduce}
+For any finite abelian code and phase as above,
+\begin{equation}\label{eq:reduction}
+     \boxed{\displaystyle
+       P(T_q)=a\log |A|+b\log |G|+\Pa_{a,b,\lambda}(X,Z,B).}
+\end{equation}
+The left canonical probability vector is the product of the uniform distribution on $A$ with the left vector of $\hol_B$, up to sorting. The right statement uses $G$. In particular, no further information about the middle characters or their correlations is required.
+\end{theorem}
+
+The two-site formula only uses one abstract pairing image at each cut. Here the full map $B$ is sufficient. We do not claim it is necessary, or that all the three-site prices recover its isomorphism class.
+
+\subsection{Rectangles and compression}\label{sec:rect}
+Let $C_0=H/(U+V)$. Each class $\kappa$ has well-defined labels $(\alpha,y,\gamma)$ in $A$, the middle alphabet and $G$. These labels determine the class. At fixed $y$ no two classes use the same $\alpha$ or the same $\gamma$. Indeed if $\alpha$ agrees, subtract the difference in $U$ and what remains is supported at $J$. The argument with $\gamma$ is the same.
+
+Choose representatives $i_\alpha,j_\gamma$ in the two endpoint projections, and lifts $h_\alpha^I,h_\gamma^J$ in $H$ with those respective coordinates. For each class use its unique representative $h_\kappa$ with both endpoint coordinates equal to the chosen representatives. This only uses set sections. On each endpoint block remove the local unit factors $q(u)\beta(h_\alpha^I,u)$ or $q(z)\beta(h_\gamma^J,z)$ respectively. Now each rectangle consists, up to its scalar $q(h_\kappa)$, of
+\begin{equation}\label{eq:rectangle}
+ M_\kappa(x,z)=s_\kappa(x)B(x,z)t_\kappa(z),
+ \quad
+ \begin{cases}
+ s_\kappa(\bar u)=\beta(h_\kappa-h_\alpha^I,u),\\
+ t_\kappa(\bar z)=\beta(h_\kappa-h_\gamma^J,z).
+ \end{cases}
+\end{equation}
+The differences in these formulas have zero coordinate at the relevant end. Thus the formulas descend to $X,Z$. Copying and deleting repeated endpoint directions are integral restrictions in the two directions.
+
+The compressed outer ranks are $|A||X|$ and $|G||Z|$. For instance distinct $\alpha$ have disjoint supports on $(y,\gamma,z)$. Within a fixed $\alpha$, as $\kappa,z$ vary, the characters $s_\kappa B(-,z)$ cover $\wh X$. Indeed all lifts in $H$ of $i_\alpha$ differ by $H_{I^c}$ and each is of the form $h_\kappa+v$ for some $v\in V$. The image of $H_{I^c}$ in $\wh X$ has trivial annihilator by definition of $X$, hence is the full dual. Character independence over the field proves the rank statement. This rank argument does not use inverse Fourier transforms as integral restrictions.
+
+The matrices at fixed $y$ are supported on partial block matchings. By \cite[Theorem 9.1]{Path}, making $\kappa$ a separate middle symbol preserves the price and both canonical vectors. Remove its scalar unit. Denote the resulting family of single-block matrices by $\mathcal M$.
+
+\subsection{Optimal endpoint filtrations}
+Use the convention that $M_\kappa$ maps the left coordinate space to the right, with the output index written last in \eqref{eq:rectangle}. By the path formula the price is the minimum of
+\begin{equation}\label{eq:endcost}
+    a\log\sum_i e^{-\lambda u_i/a}
+      +b\log\sum_j e^{-\lambda w_j/b},
+\end{equation}
+where $L,R$ are split filtrations on the left and right, respectively, and
+$u,w$ are the increasing lists of relative valuations of
+$\mathrm{std}\to L$ and $R\to\mathrm{std}$. Every map in the family must be filtered from $L$ to $R$. In a splitting basis a filtration with weights $b_i$ gives $\sum x_i e_i$ height $\min_i(v(x_i)-b_i)$, and a filtered map does not lower heights. Normalize $\min u_i=0$. The minimizing $L,R$ are unique by \cite[Proposition 8.3]{Path}. Consequently any pair of integral basis automorphisms carrying the family to itself up to permutation and scalar units preserves both minimizing filtrations.
+
+\begin{lemma}\label{lem:block}
+For a family of single-block matrices the two minimizing filtrations split over the indicated blocks.
+\end{lemma}
+\begin{proof}
+Order the blocks at each side arbitrarily. Replace each filtration by the direct sum of its successive subquotient filtrations for the block flag. A single-block map descends to a filtered map of the corresponding subquotients. It kills all earlier input blocks and its image is in the given output block. Thus the new pair is feasible.
+
+On either side the relative list for the block sum has at least the old partial sums in increasing order, with the same total. Indeed choose splitting bases adapted to the flag for both filtrations in the comparison, including the standard one. The transition is block triangular, and the diagonal blocks give the subquotient comparisons. Any minimum adjusted minor on the block diagonal uses equal row and column counts in each block and is also a minor with the same value in the triangular matrix. Apply the exterior minor formula of \cite[Section 8]{Path}. This proves the claimed partial sums and shows that the cost cannot increase. The new pair is therefore optimal. The two lists may only translate by opposite constants by uniqueness of the Gibbs vectors. Their totals did not change, so the original normalization is preserved. Uniqueness now gives the claim.
+\end{proof}
+
+\begin{lemma}[Symmetries]\label{lem:weyl}
+On the left, the optimal filtration is the direct sum of $|A|$ copies of one filtration on $K^X$, invariant under translations by $X$ and coordinate multiplications by every character of $X$. On the right the analogous statement holds for $G,Z$.
+\end{lemma}
+\begin{proof}
+Here $K$ is the number field in use. Fix $h\in H$. Put $\kappa'=\kappa+\bar h$, with the corresponding translations $\alpha\mapsto\alpha'$ and $\gamma\mapsto\gamma'$. Let
+\[
+ u_\alpha=i_\alpha+h_I-i_{\alpha'}\in U,\qquad
+ v_\gamma=j_\gamma+h_J-j_{\gamma'}\in V .
+\]
+Then $h_{\kappa'}=h_\kappa+h-u_\alpha-v_\gamma$. In \eqref{eq:rectangle}, translating $x,z$ by $\bar u_\alpha,\bar v_\gamma$ gives
+\begin{equation}\label{eq:orbit}
+ M_{\kappa'}(x+\bar u_\alpha,z+\bar v_\gamma)
+       =c_{\kappa,h}\,l_{\alpha,h}(x)\,r_{\gamma,h}(z)\,M_\kappa(x,z),
+\end{equation}
+where $c_{\kappa,h}$ is a scalar unit and
+\[
+ l_{\alpha,h}(\bar u)=\beta(h-u_\alpha-h_{\alpha'}^I+h_\alpha^I,u),
+ \qquad
+ r_{\gamma,h}(\bar z)=\beta(h-v_\gamma-h_{\gamma'}^J+h_\gamma^J,z).
+\]
+Indeed the factor from $-v_\gamma$ in the left character cancels the translation of the second argument in $B$. The factor from $-u_\alpha$ on the right cancels in the same way. The displayed characters descend since the first arguments vanish at the indicated end. Thus \eqref{eq:orbit} is a pair of monomial symmetries, with one inverse on the input side in the map convention. The optimal filtrations are invariant individually.
+
+For $h_I=0$ the action on each left block is multiplication by the character $\beta(h,-)|_U$ or its inverse. These exhaust $\wh X$. For $h\in U$ it is pure translation by $\bar h$. Together these actions preserve the common coordinates $X$ in each block of Lemma~\ref{lem:block}. The action on the labels is transitive, and all intervening translations and characters already preserve the individual filtrations. Hence the filtrations agree from block to block. The right side follows identically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduce}]
+By Lemmas~\ref{lem:block} and~\ref{lem:weyl}, the minimizing pair is obtained from two single-block filtrations. Since all modulations by characters preserve them, filteredness of any one \eqref{eq:rectangle} implies filteredness of every slice of \eqref{eq:free}. The cost therefore dominates the right hand side of \eqref{eq:reduction}. Conversely take a minimizing pair for \eqref{eq:free}. Repeat it over the two sets of block labels. Every required map is then filtered, and its cost is exactly the stated right hand side. The Gibbs vectors repeat with the common denominators $|A|,|G|$. The block separation and the mutual restrictions from compression preserve them by \cite[Theorems 8.4 and 9.1]{Path}.
+\end{proof}
+
+\begin{corollary}[Elementary operations]\label{cor:product}
+The functional $\Pa$ is invariant under isomorphisms of the two arguments carrying one bicharacter to the other. Orthogonal products of pairings add prices, and the corresponding probability vectors tensor. In particular one may work prime by prime.
+\end{corollary}
+\begin{proof}
+Each of these operations is a permutation of the three physical coordinates or a tensor product of the tensors \eqref{eq:free}. Pairings of relatively prime primary parts are trivial.
+\end{proof}
+
+\begin{remark}
+In this proof no middle label needs to expose both endpoint characters independently. For example it still applies when all character pairs lie on a diagonal subgroup, and when a choice of representatives for a quotient fails to respect addition. Replacing the original tensor by \eqref{eq:free} is an equality of the indicated invariants. It is not asserted to be an invertible integral change of the physical tensor.
+\end{remark}
+
+\section{Exact solution for an elementary endpoint image}\label{sec:elem}
+For the remainder of this section take $X,Z$ to be $p$-groups and suppose $B^p=1$. We allow arbitrary exponents at the two ends. Put
+\[
+ \delta_j=\frac1{p^{j-1}(p-1)},\qquad
+ g_{e,j}=\delta_j+\frac{e-j}{p^j}\quad(1\le j\le e),\qquad
+ A_*=\delta_1,\qquad
+ f(u)=\sum_{l=0}^{p-1}\exp(-u l).
+\]
+For an endpoint $C_{p^e}$ and an allocation $0<c\le A_*$ choose $m\in\{1,\ldots,e\}$ by
+\[
+        \delta_{m+1}<c\le\delta_m
+       \quad\text{with the lower endpoint replaced by zero if $m=e$.}
+\]
+Define a list of $e$ digit weights in order from the most significant digit to the least by
+\begin{equation}\label{eq:digit}
+  d_{e,j}(c)=
+    \begin{cases}
+       g_{e-1,j} & j<m,\\
+       c+(e-m)/p^m & j=m,\\
+       g_{e,j} & j>m .
+    \end{cases}
+\end{equation}
+At $c=0$ take $m=e$. At a breakpoint the lists from the two sides agree, since $\delta_{j-1}-\delta_j=1/p^{j-1}$. Write
+\[
+       F_{e,a}(c)=a\sum_{j=1}^e \log f\!\left(\lambda d_{e,j}(c)/a\right).
+\]
+
+\begin{theorem}[Digit allocation]\label{thm:digits}
+One can choose decompositions of $X,Z$ into cyclic groups in which $B$ is a partial matching of factors. Each matched pair $C_{p^e},C_{p^{e'}}$ has pairing $\xi^{xz}$ for a fixed primitive $p$th root $\xi$, and contributes
+\begin{equation}\label{eq:digitprice}
+          \min_{0\le c\le A_*}
+                \big\{F_{e,a}(c)+F_{e',b}(A_*-c)\big\}
+\end{equation}
+to $\Pa_{a,b,\lambda}$. An unmatched left factor $C_{p^e}$ contributes $F_{e,a}(A_*)$, with the corresponding rule on the right. Add the contributions. The minimum in \eqref{eq:digitprice} is unique, is interior, and is independent of $\lambda$. Each endpoint vector is a product of the single-digit Gibbs vectors at the indicated weights, up to sorting.
+\end{theorem}
+
+We prove the statement in several steps. First, the pairing factors through $X/pX$ and $Z/pZ$. In a cyclic decomposition, an automorphism on either quotient can be lifted if it preserves the flag formed by factors of exponent at most $p^j$. Indeed a coordinate from a source of greater or equal order can be added to a target of lesser or equal order. Equal-order blocks realize all their invertible changes, and invertibility modulo $p$ guarantees invertibility on the finite group by successive lifting through powers of $p$. Choose the cyclic generators in increasing order of exponent. In the bilinear matrix one may add an earlier row to a later row and an earlier column to a later column. Pivot in the first nonzero row at its first nonzero column. Clear below and to the right, remove the pivot row and column, and repeat. Scaling by units gives the stated matching. By Corollary~\ref{cor:product} it remains to consider a single pair and unmatched factors.
+
+\subsection{The minimizer is fixed by the geometry}\label{sec:kink}
+Write $U_j=\delta_j$ for $1\le j\le e$ and set $U_{e+1}=0$ for this endpoint only. Put $L_j=U_{j+1}$, $b_j=(e-j)/p^j$ and $[x]_L^U=\max(L,\min(U,x))$. Then
+\begin{equation}\label{eq:clip}
+       d_{e,j}(c)=b_j+[c]_{L_j}^{U_j},\qquad
+       C_e(z)=\sum_{j=1}^e\big([z-b_j]_{L_j}^{U_j}-L_j\big).
+\end{equation}
+The first formula follows from $\delta_j-\delta_{j+1}=p^{-j}$ for $j<e$. In particular the total increment from the lower ends of the intervals is $c$. The second formula clips a common level directly against the intervals of digit weights.
+
+Choose $\eta$ satisfying
+\[
+             C_e(a\eta)+C_{e'}(b\eta)=A_*,
+             \qquad c=C_e(a\eta).
+\]
+A solution exists by continuity, since the sum goes from zero to $2A_*$. Every solution is positive, and each summand is then positive by its last digit. Thus $0<c<A_*$. The intervals $[b_j+L_j,b_j+U_j]$ are disjoint and ordered from high to low, since $b_j>b_{j+1}$. As $z$ increases they fill in reverse order, one at a time. Hence
+\[
+          d_{e,j}(C_e(z))=[z]_{b_j+L_j}^{b_j+U_j}.
+\]
+In particular, writing $d^-_e,d^+_e$ for the weights of the active digits immediately to the left and right, the level condition is exactly that $\eta$ belong to both intervals
+\begin{equation}\label{eq:eta}
+       [d^-_e(c)/a,d^+_e(c)/a],\qquad
+       [d^-_{e'}(A_*-c)/b,d^+_{e'}(A_*-c)/b].
+\end{equation}
+Inside a band the two bounds coincide. At $c=\delta_m$, $m>1$, they use $g_{e,m}$ and $g_{e-1,m-1}$ respectively. This gives a finite search using linear equations.
+
+\paragraph{A simultaneous minimum.}
+The same $c$ is the unique minimizer if $\log f(\lambda x)$ is replaced throughout by any real function $G(x)$ admitting a strictly supporting line of slope $D(x)$ at every $x$. This means $G(y)-G(x)>D(x)(y-x)$ whenever $y\ne x$. Adding the two opposite inequalities shows that $D$ is increasing. For a clipped weight $u=[a\eta]_L^U$ and any other $v\in[L,U]$ we have
+\[
+       aG(v/a)-aG(u/a)\ \ge\ D(\eta)(v-u),
+\]
+strictly when $v\ne u$. Indeed $v>u$ implies $u/a\ge\eta$, and $v<u$ implies $u/a\le\eta$. Summing over both ends proves the claim since the increments add to zero. It even permits arbitrary independent changes within the digit intervals subject to the same total.
+
+For our $G$ put
+\[
+      \omega_x(i)=\frac{\exp(-\lambda x i)}{f(\lambda x)}
+           \quad(0\le i<p),\qquad D(x)=-\lambda\sum_i i\omega_x(i).
+\]
+Average $1+h_i\le e^{h_i}$ against these probabilities with
+$h_i=-\lambda i(y-x)+G(x)-G(y)$. The right side averages to one. For $x\ne y$ at least one of $h_0,h_1$ is nonzero, giving the strict inequality. Thus the allocation is independent of $\lambda$. We also retain the strict convexity of the one-variable objective as a function of $c$. On each piece only the active digit varies, and its derivative contribution is $D(d/a)$. At a change of digit this jumps upwards.
+
+\paragraph{A quantitative transfer.}
+Write $S_p(x)=\sum_{i=0}^{p-1}x^i$. For $x>y>0$ and $0<t<1$,
+\begin{equation}\label{eq:spread}
+ S_p(x)S_p(yt)-S_p(xt)S_p(y)
+ =\tfrac12\sum_{i,j=0}^{p-1}(x^iy^j-x^jy^i)(t^j-t^i)
+ \ \ge\ (x-y)(1-t)>0 .
+\end{equation}
+Expand and interchange $i,j$. Every summand is nonnegative, and the bound uses just the two orders of $0,1$. In particular for weights $D_0<r$ and $0<h<r-D_0$, changing $(D_0,r)$ to $(D_0+h,r-h)$ strictly decreases the sum of the two log costs at equal gaps. Use $x=e^{-\lambda D_0/a}$, $y=e^{-\lambda(r-h)/a}$ and $t=e^{-\lambda h/a}$.
+
+\subsection{Newton coordinates}\label{sec:newton}
+For a primitive $p^e$th root $\zeta$ set
+\[
+ P^e_k(Y)=\prod_{i=0}^{k-1}(Y-\zeta^i),\qquad
+ D^e_k=P^e_k(\zeta^k),\qquad
+ \phi^e_k(s)=P^e_k(\zeta^s)/D^e_k\quad(0\le k<p^e).
+\]
+Use compatible roots and include the trivial case $e=0,k=0$. With $k_j$ the digit at $p^{e-j}$,
+\begin{equation}\label{eq:smith}
+ v(D^e_k)=w_e(k)=\delta_e\sum_{l=1}^k p^{v_p(l)}
+            =\sum_{j=1}^e g_{e,j}k_j,\qquad
+       \overline{\phi^e_k(s)}=\binom{s}{k}\pmod p .
+\end{equation}
+The list of valuations is the cyclic Wedderburn calculation of K\"unzer and Weber \cite[Proposition 3.15]{KW}, converted from uniformizer to $v(p)=1$ units. We recall the calculation with the triangular basis used below. For the valuations, use $v(1-\zeta^l)=p^{v_p(l)}\delta_e$ for $0<l<p^e$, from the cyclotomic factors at one. Counting multiples of each power of $p$ gives the digit sum. The evaluation $\phi^e_k(s)$ for $0\le s<p^e$ is the Gaussian binomial at $\zeta$, by its product formula. Its polynomial recurrence gives integrality and gives the ordinary binomial on reducing $\zeta$ to one. The evaluation matrix is unit triangular. Hence the table $(\zeta^{s x})$ has the displayed Smith valuations by changing from monomials to the monic Newton polynomials. This proves the assertion for unmatched factors.
+
+Use $\xi$ for the root at level one. The identity
+\begin{equation}\label{eq:fourier}
+             \xi^{xz}=\sum_{j=0}^{p-1} D^1_j\,\phi^1_j(x)\phi^1_j(z)
+\end{equation}
+follows by expanding $T^x$ in the Newton polynomials on $1,\xi,\ldots$ for $0\le x<p$, then extending periodically. For clarity, the coefficient of $P^1_j(T)$ in $T^x$ is $\phi^1_j(x)$. Multiplying by $T$ sends $P^1_j$ to $P^1_{j+1}+\xi^j P^1_j$, giving the same Gaussian binomial recurrence. Modulo $T^p-1$ the same identity holds for all $x\ge0$.
+
+Choose the minimizing allocation, and scalars $\epsilon_X,\epsilon_Z$ of valuations $c,A_*-c$ with $\epsilon_X\epsilon_Z=\xi-1$. One can work in a valued extension as in \cite[Section 9]{Path}, even for irrational lengths. Divide $D^1_j$ in \eqref{eq:fourier} by $(\epsilon_X\epsilon_Z)^j$ and leave the resulting unit on the common channel $j$. At an endpoint of exponent $e$, write $\epsilon$ for its scalar and $c$ for its valuation. For a polynomial $P(Y)=\sum_{x=0}^{p^e-1}P_x Y^x$, the row on this endpoint at character $s$ and channel $j$ is
+\begin{equation}\label{eq:endtransform}
+          \epsilon^j\sum_x P_x\zeta^{s x}\phi^1_j(x).
+\end{equation}
+This is exactly the $j$th Newton coefficient of $P(\zeta^s(1+\epsilon T))$ at the nodes $(\xi^v-1)/\epsilon$ for $0\le v<p$. Use \eqref{eq:fourier} in its polynomial form and rescale the factors. These nodes all reduce to zero since $0<c<A_*$. Thus for a polynomial integral after rescaling, the reduction of its first $p$ Newton coefficients is given by the coefficients of $1,T,\ldots,T^{p-1}$ in the reduced polynomial. A factor $Q(Y^p)$ may first be evaluated at $\zeta^{sp}$ because it is constant on the nodes.
+
+\paragraph{A direct calculation on the entire row.}
+The following alternative gives an error estimate before reduction. Write $\chi=\zeta^s$ and $E_j(P)$ for \eqref{eq:endtransform}, with $E_{-1}=0$. For $j<p$ put
+\[
+ [n]_\xi=\frac{\xi^n-1}{\xi-1},\quad
+ Q_j(x)=\prod_{i=0}^{j-1}([x]_\xi-[i]_\xi),\quad
+ E_j(P)=\frac{\epsilon^j}{Q_j(j)}
+         \sum_x P_x\chi^x Q_j(x).
+\]
+Indeed $Q_j(x)/Q_j(j)=\phi^1_j(x)$ and $Q_j(j)$ is a unit, reducing to $j!$. For $j>0$, factoring off $[x+1]_\xi$ gives
+\[
+ Q_j(x+1)=\xi^j Q_j(x)+\xi^{j-1}[j]_\xi Q_{j-1}(x).
+\]
+This holds across the wrap at $p$, since the digit functions are periodic. At $x=j-1$ it gives the ratio of successive diagonal units. Consequently, for every scalar $b$,
+\[
+ E_j((Y-b)P)=(\chi\xi^j-b)E_j(P)+\epsilon\chi E_{j-1}(P).
+\]
+Choose $u\ne0$ with $v(u)=d\le\min(c,v(\chi-b))$, allowing $\chi=b$. If the row of $P$ is integral so is that of $(Y-b)P/u$. Its generating polynomial in $T$, taken modulo $T^p$, agrees with
+\[
+            u^{-1}\big((\chi-b)+\epsilon\chi T\big)
+                 \sum_{j=0}^{p-1}E_j(P)T^j
+\]
+to valuation at least $A_*-d$ in each coefficient. The error comes solely from $u^{-1}\chi(\xi^j-1)E_j(P)$. This precision stays positive even when $v(\chi-b)=c$. A step of size $p$ acts by the scalar $\chi^p$, so a factor in $Y^p$ is evaluated directly.
+
+\subsection{The active digit in the residue}\label{sec:active}
+Let $L=p^{e-m}$. Use the following $p^e$ monic polynomials for the change of basis at this physical end,
+\begin{equation}\label{eq:monic}
+    P^e_K(Y)\big(P^e_L(Y)\big)^l P^{e-1}_{hL}(Y^p),\qquad
+       0\le K<L,\quad 0\le l<p,\quad 0\le h<p^{m-1}.
+\end{equation}
+Their degrees $K+Ll+pLh$ range once over all degrees from zero to $p^e-1$. The change of basis is integrally invertible. Normalize \eqref{eq:endtransform} on this vector by the scalar
+\begin{equation}\label{eq:scale}
+    D^e_K\,(\epsilon R_L)^l\, D^{e-1}_{hL},\qquad
+             R_L=\prod_{r=1}^{L-1}(1-\zeta^r).
+\end{equation}
+Its valuation is
+\[
+    w_e(K)+l\big(c+(e-m)/p^m\big)+w_{e-1}(hL)
+\]
+by \eqref{eq:smith}. These are exactly the sums over digits in \eqref{eq:digit}. In particular $v(R_L)=w_e(L)-\delta_m=(e-m)/p^m$.
+
+\begin{lemma}\label{lem:active}
+All normalized entries are integral. For $s=\kappa+L u$, $0\le\kappa<L$, the reduced output on a basis vector \eqref{eq:monic}, viewed as a polynomial in the channel coordinate $T$, is
+\begin{equation}\label{eq:reduced}
+       \binom{\kappa}{K}\binom{u}{h}
+        \begin{cases}
+           T^l & c<\delta_m,\\
+           (T+\gamma\bar u)^l & c=\delta_m ,
+        \end{cases}
+\end{equation}
+where $\bar u$ is $u$ modulo $p$ and $\gamma\ne0$ is a constant independent of $\kappa,u,K,l,h$.
+\end{lemma}
+\begin{proof}
+The last factor in \eqref{eq:monic} is constant on the nodes, and its normalized value reduces to $\binom{s}{hL}=\binom{u}{h}$ in the residue field. This follows by taking coefficients in $(1+X)^s$ in characteristic $p$.
+
+Consider $Y=\zeta^s(1+\epsilon T)$. For $r<L$ different from $\kappa$ the factor $Y-\zeta^r$ equals $\zeta^\kappa-\zeta^r$ times an integral polynomial reducing to one. Indeed the latter difference has valuation at most $\delta_{m+1}<c$ if $L>1$, whereas $\zeta^s-\zeta^\kappa$ has valuation at least $\delta_m$. If $r=\kappa$, the factor is divisible by $\epsilon$, with quotient reducing to $T$ or $T+\gamma\bar u$, where $\gamma=\overline{(\zeta^L-1)/\epsilon}$ in the second case.
+
+For the factor $P^e_L$ the product of the nonexceptional constants divided by $R_L$ reduces to one. After extracting unit powers of $\zeta$, the nonzero differences of indices run through all nonzero classes modulo $L$. Replacing an index difference by its representative changes the factor by an amount of strictly higher valuation. For $P^e_K/D^e_K$ with $\kappa\ge K$, the normalized reduction is the same as evaluation at $\zeta^\kappa$, giving $\binom{\kappa}{K}$. For $\kappa<K$, the exceptional factor gives strictly more valuation than is needed. To see this, cap the valuation of each difference at $\delta_{m+1}$ when $L>1$. The sum of the capped valuations on $K$ consecutive differences is at least $w_e(K)$, since the number divisible by each power of $p$ is at least the corresponding floor for $1,\ldots,K$. The exceptional factor has valuation at least $c>\delta_{m+1}$. If $L=1$ then $K=0$. This proves integrality and the stated reduction by the Newton coefficient rule after \eqref{eq:endtransform}.
+\end{proof}
+
+\subsection{A finite geometric comparison}\label{sec:triangle}
+Here is the step at a breakpoint where two digits meet. For $u\ge0$ use the weights $\omega_u$ above. For a residue subspace $U$ write $m_P(U),M_P(U)$ for the minimum and maximum weight of a coordinate basis, as in \cite[Section 2]{Path}.
+
+\begin{lemma}[Two digits]\label{lem:mix}
+Let $\alpha\le\eta\le\beta$ be nonnegative and work over a field of characteristic $p$. For polynomials of individual degrees less than $p$ use the monomial coordinates. The maps
+\[
+          R_s:F(X,Y)\longmapsto F(T+s,s),\qquad s\in\mathbb F_p ,
+\]
+satisfy
+\[
+ m_{\omega_\alpha\otimes\omega_\beta}(U)
+       \le m_{\omega_\eta}\left(\sum_s R_s U\right)
+\]
+for every subspace $U$.
+\end{lemma}
+\begin{proof}
+Write $E=\sum_s R_sU$ and choose a basis $Q_j$ of $E$ with distinct leading degrees $j$ in a set $J\subset\{0,\ldots,p-1\}$. We have
+\begin{equation}\label{eq:triangle}
+   U\ \subset\ \Span\big\{Q_j(X-Y)Y^h:j\in J,\ 0\le h<p\big\}
+                      \quad \text{modulo }Y^p-Y .
+\end{equation}
+Indeed interpolate the coefficients of $F(T+s,s)$ in the basis of $E$ as functions of $s$, and then replace $T$ by $X-Y$. Conversely these displayed vectors give a basis of the full inverse image of $E$ under the simultaneous constraints, by the same invertible substitution on functions of $s$.
+
+On total degree $d$ the allowed $X$-degrees form
+$D_d=[\max(0,d-p+1),\min(p-1,d)]\cap\Z$.
+There are $k_d=|J\cap D_d|$ vectors with $j+h=d$. For each $d$ select the \emph{first} $k_d$ allowed $X$-degrees in $D_d$. These selected monomials form a coordinate basis on the right of \eqref{eq:triangle}. Indeed reductions by $Y^p=Y$ lower the degree, so the test is block triangular. In degree $d$ the coefficients, up to nonzero row and column scalars, are $\binom jl$ for $j\in J\cap D_d$ and $l$ in the selected consecutive range. Writing $l_0=\min D_d$ gives
+\[
+    \binom{j}{l_0+r}
+       =\binom{j}{l_0}\binom{j-l_0}{r}\big/\binom{l_0+r}{r}.
+\]
+All divisors here are units, and the remaining determinant is a Vandermonde determinant at distinct field elements times a unit.
+
+Let $S$ be the selected set of exponent pairs $(l,h)$. It is decreasing in $l$ and increasing in $h$ within the square. For $d<p$ the condition is $l<k_d$, and $k_d$ increases by zero or one. For $d\ge p-1$ the condition is $h\ge p-k_d$, and $k_d$ decreases by zero or one. The two tests agree at $p-1$. These facts give the asserted monotonicities in both coordinates. When $u$ increases, the distribution $\omega_u$ shifts to smaller values in stochastic order, immediately from the decreasing likelihood ratio. Thus
+\[
+ (\omega_\alpha\otimes\omega_\beta)(S)
+       \le(\omega_\eta\otimes\omega_\eta)(S)
+       =\sum_{j\in J}\omega_\eta(j).
+\]
+For the equality the two equal-parameter factors have constant joint weight on each total degree, and the set $J\times\{0,\ldots,p-1\}$ has the same counts there. The leading degrees $J$ are the last pivots for decreasing weights and hence give the \emph{minimum} weight $m_{\omega_\eta}(E)$. The selected coordinate basis on the input and monotonicity under inclusion now prove the result.
+\end{proof}
+
+\subsection{Completing the price calculation}
+\begin{proof}[Proof of Theorem~\ref{thm:digits}]
+The preceding construction supplies a feasible pair of endpoint bases and charges. Indeed the product of the two normalized transformations \eqref{eq:endtransform}, with the channel units from \eqref{eq:fourier}, gives exactly the normalized matrix at $(s,t)$ for \eqref{eq:free}. This proves the upper bound. It suffices for equality to check the residue balance of \cite[Section 2]{Path} with the two endpoint Gibbs vectors. To recall why, the lower contraction bound of \cite[Sections 4--5]{Path} uses the chosen feasible chain only through this balance, the Gibbs formula and the bounded single-copy lists. With exact balance one uses the same chain on every power, in a field of full real value group if needed, and descends the contractions by the simultaneous minor lemma.
+
+Fix one endpoint, with gap $a$ for the notation, and take $\eta$ from \eqref{eq:eta}. Denote its reduced maps to the channel by $R_s$ and its Gibbs weights by $P$. We claim
+\begin{equation}\label{eq:channel}
+        m_P(U)\le m_{\omega_\eta}\left(\sum_s R_s U\right)
+\end{equation}
+for every residue subspace $U$. Away from a breakpoint the span of the maps in \eqref{eq:reduced} consists of the identity on the active digit tensored with arbitrary functionals on the other digits. Indeed the two binomial evaluation matrices are unit triangular on their full ranges. The weights factor, with parameter $\eta$ on the active digit. Set $E=\sum_s R_sU$. Every slice on the passive digits belongs to $E$. Thus $U$ lies in a direct sum of copies of $E$, on which the minimum weight is $m_{\omega_\eta}(E)$ since the passive probabilities sum to one.
+
+At $c=\delta_m$ with $m>1$ write $u=u_0+p u'$ and $h=h_0+p h'$ with $u_0,h_0<p$. Again the passive digits $K,h'$ contribute the full space of functionals. The two active digits $l,h_0$ give the maps
+\[
+       X^l Y^{h_0}\longmapsto(T+\gamma u_0)^l\binom{u_0}{h_0}.
+\]
+Replacing the binomial by a monomial uses a triangular change on the $h_0$ digit preserving high-probability prefixes, hence preserving $m_P$ by the intersection formula. Absorb $\gamma$ by diagonal scalings of the monomials and the channel. The digit parameters are $g_{e,m}/a$ and $g_{e-1,m-1}/a$ in this order. For $E=\sum_s R_sU$, every slice on the passive digits lies in the simultaneous inverse image of $E$ under the two-digit maps. Apply Lemma~\ref{lem:mix} to this inverse image and take its direct sum over the passive digits as above. This proves \eqref{eq:channel}. The minimum on the channel side here is essential.
+
+For the two ends write $R_s^X,R_t^Z$, and let $D$ be the invertible diagonal of channel units after reduction. Given $U$ on the left, put
+\[
+    E=\sum_s R_s^X U,\qquad
+    W=\sum_{s,t}(R_t^Z)^{\mathsf T} D R_s^X U .
+\]
+Independence of $s,t$ is used here. We have
+$\sum_t R_t^Z W^\perp\subset(DE)^\perp$.
+The coordinate bases of an orthogonal complement are exactly the complements of coordinate bases of the original subspace. Thus \eqref{eq:channel} on both sides gives
+\[
+       m_{P_X}(U)\le m_{\omega_\eta}(E)
+          \le 1-m_{P_Z}(W^\perp)=M_{P_Z}(W).
+\]
+Here one may even weaken the right endpoint estimate to
+$m_{P_Z}(W^\perp)\le M_{\omega_\eta}((DE)^\perp)
+=1-m_{\omega_\eta}(E)$.
+This proves the required balance and the canonical vector statement.
+\end{proof}
+
+\section{Same kernels and images, different prices}\label{sec:swap}
+Take $X=Z=C_{p^2}\times C_p$, and use the three full alphabets
+\[
+        X,\qquad \wh X\times\wh Z,\qquad Z .
+\]
+The two tensors are of the form \eqref{eq:free}, with
+\begin{align*}
+       B_\parallel(x,z)&=\xi^{x_1 z_1+x_2 z_2},\\
+       B_\times(x,z)&=\xi^{x_1 z_2+x_2 z_1}.
+\end{align*}
+Read all exponents modulo $p$. These are quadratic phases on the full product. Both endpoint kernels are precisely $pC_{p^2}\times0$. Even the two endpoint images as embedded subgroups of the opposite duals agree, since each is the entire annihilator of that kernel. All three complementary cuts have identical abstract pairing images in the two examples. The cuts isolating the two ends have images of types $X$ and $Z$, and the cut isolating the middle has the full dual type of $X\times Z$. The two other single-site pairings, between the middle and either end, have not changed at all. In particular the full set of abstract pairing image types for disjoint groups of these three sites agrees.
+
+Put $a=b=1$ and abbreviate $A_* = 1/(p-1)$, $b_* = 1/p$, $\delta=\delta_2=A_*-b_*$. Theorem~\ref{thm:digits} gives
+\begin{align}
+ \exp(P_\parallel/2)
+    &=f(\lambda\delta)\,f\big(\lambda(A_*/2+b_*)\big)
+                                f(\lambda A_*/2), \label{eq:parallel}\\
+ \exp(P_\times/2)
+    &=f(\lambda\delta)\,f(\lambda A_*) f(\lambda b_*).
+       \label{eq:crossed}
+\end{align}
+Indeed the two equal-order pairs split $A_*$ equally. For a pair of orders $p^2,p$, give the larger order $c=\delta$. Its active interval is $[\delta,A_*]$, containing the opposite active weight $b_*$. These are the two orientations of the same pair.
+
+For every odd prime $p$ and every positive scale,
+\begin{equation}\label{eq:strictswap}
+                    P_\parallel>P_\times .
+\end{equation}
+The last two parameter arguments in \eqref{eq:parallel} have the same sum as those in \eqref{eq:crossed} but a strictly wider spread, since $b_*>A_*/2$. Use strict convexity of $\log f$.
+
+For $p=2$ these particular equal-gap values agree. For comparison, on the smaller alphabets $X=Z=C_4$ a trivial endpoint pairing and the pairing $(-1)^{xz}$ give, with $u=e^{-\lambda/2}$, respectively
+\[
+          \exp(P_0/2)=(1+u)(1+u^3),\qquad
+          \exp(P_1/2)=(1+u)(1+u^2).
+\]
+These latter two have equal complementary cut types, though their endpoint kernels differ.
+
+\section{Which elementary pairings do all line prices distinguish?}
+\label{sec:classification}
+For a pairing with $B^p=1$ let $n_{ef}$ be the number of matched pairs of orders $p^e$ and $p^f$ in the cyclic reduction. These numbers are intrinsic. For the flag $X_i$ in $X/pX$ generated by the factors of order at most $p^i$, and $Z_j$ defined similarly, the rank of the restricted bilinear form on $X_i\times Z_j$ is $\sum_{e\le i,f\le j}n_{ef}$. The flags are intrinsic as the images of the subgroups killed by $p^i,p^j$. Taking successive differences recovers $n_{ef}$. Conversely the multiplicities and the two ambient types characterize the pairing up to isomorphism by the matched normal form.
+
+\begin{theorem}[Identification and the binary exception]\label{thm:class}
+Fix the finite abelian $p$-groups $X,Z$. For two pairings with $B^p=1$ compare the functions
+\[
+           (\theta,\lambda)\longmapsto\Pa_{\theta,1-\theta,\lambda}(X,Z,B)
+        \qquad(0<\theta<1,\ \lambda>0).
+\]
+For odd $p$ equality of the functions is equivalent to isomorphism of the pairings. For $p=2$ it is equivalent to equality of all multiplicities except for an integer multiple of
+\[
+           \begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+            \quad\text{in the rows and columns }1,2 .
+\]
+The exceptional move also leaves both canonical probability vectors unchanged, up to sorting, at every parameter.
+\end{theorem}
+
+\begin{proof}
+Call a factor in \eqref{eq:digitprice} active if its digit weight is varying with the allocation. Fix an irrational $\theta$. On a smooth allocation with active digits $m,n$, one from each end, their weights divided by their respective gaps agree. Their common parameter is
+\begin{equation}\label{eq:mark}
+     K=A_*+(e-m)/p^m+(f-n)/p^n.
+\end{equation}
+Indeed the two weights add to $K$, and the gaps add to one. Their contributions combine into a single $\log f(\lambda K)$, where here $f(\cdot)$ denotes the function of Section~\ref{sec:elem}, not the right exponent. All other digits give positive rational numbers divided by $\theta$ or $1-\theta$ as parameters. This includes all the digits of pairs at a breakpoint, because both allocations are then rational. The endpoints of smooth intervals in $\theta$ are rational by \eqref{eq:eta}. Thus the rational parameters at an irrational $\theta$ are exactly the smooth common parameters \eqref{eq:mark}.
+
+These parameters with their multiplicities can be read from the function of $\lambda$. In any finite linear combination of $\log f(\lambda u)$ with distinct $u>0$, the smallest $u$ with nonzero coefficient has a leading term equal to that coefficient times $e^{-\lambda u}$ as $\lambda\to\infty$. This proves linear independence. In particular equality of the functions entails equality of the rational parameter counts at each irrational $\theta$. For $\theta$ sufficiently close to zero every matched pair has $m=e,n=1$, with $c=\theta K$, so the counts at $K=A_*+(f-1)/p$ give the column sums. Near one they give the row sums. Unmatched multiplicities are now known.
+
+Suppose first that $p$ is odd. Work in descending order of $e+f$, subtracting all contributions already identified. The largest possible common parameter for a given total is $K=A_*+(e+f-2)/p$, strictly greater than any parameter for a smaller total. It occurs only for $m=n=1$. For this fixed total its open interval is specified by
+\begin{equation}\label{eq:oddinterval}
+ \frac{e-1}{p}+\delta_2{\bf1}_{e>1}<\theta K
+       <\frac{e-1}{p}+A_*-\delta_2{\bf1}_{f>1}.
+\end{equation}
+These intervals have positive length since $A_*>2\delta_2$. They are disjoint for distinct first exponents of the same total, since $1/p+\delta_2=A_*$. Each count can therefore be read separately. This proves the odd case.
+
+Now let $p=2$. Then $A_*=1$ and $\delta_2=1/2$. At most one active index in a smooth solution can exceed one. Suppose $E\ge3$ is the largest exponent not yet removed from consideration at either end. Look at reduced rational parameters of denominator exactly $2^{E-1}$. They must arise from active index $E-1$ on an end of exponent $E$, the opposite index being one. Indeed smaller active indices have too small a denominator, and index equal to its own exponent contributes zero in \eqref{eq:mark}. For a left exponent $E$ and a right exponent $f$ the parameter and its open interval are
+\begin{equation}\label{eq:binaryinterval}
+          K=1+2^{1-E}+(f-1)/2,\qquad
+          2^{2-E}<\theta K<3\cdot 2^{1-E}.
+\end{equation}
+To see the interval use $\delta_E<c<\delta_{E-1}$ and add $2^{1-E}$ to $c$. The opposite allocation automatically uses digit one. For exponent $E$ on the right use $1-\theta$ in place of $\theta$. If $E\ge4$ the two intervals for a fixed $K$ do not meet, since $3\cdot2^{1-E}\le3/8$ and $K>1$. Thus one reads every $n_{E f}$ and $n_{e E}$ and removes them, counting $n_{E E}$ only once. For $E=3$ the same argument works for opposite exponent at least two, since $K\ge7/4$. The possibly coincident intervals at $K=5/4$ cause no loss because $n_{31}$ and $n_{13}$ follow separately from the remaining row and column sums. This leaves only the square of exponents one and two, with the stated row and column sums.
+
+It remains to prove actual invisibility. For each pair start with both allocations equal to $1/2$. These costs, and the separate digit lists at the two ends, use only the row and column sums. For $0\le c\le1/2$ the active left digit has weight $c$ for both exponents one and two. The latter has an additional fixed digit of weight one. The best improvement over the starting cost with $c\le1/2$ therefore depends only on the right exponent. With $c\ge1/2$ the best improvement depends only on the left exponent. By strict convexity at most one of the two improvements is positive. Hence the unrestricted improvement is their sum. This proves visibility only of the already fixed margins in the remaining square.
+
+For the vector assertion, a strict move to $c<1/2$ replaces a digit of weight $1/2$ on the left by a new weight depending only on the right exponent. The change on the right is likewise specified by that exponent. Strict moves in the other direction depend only on the left exponent. A zero improvement keeps the starting weights. Consequently the resulting two multisets of digit weights also use only the margins. Apply Theorem~\ref{thm:digits}.
+\end{proof}
+
+\begin{corollary}[No ordering of the three sites separates the binary pair]
+For $p=2$ the two tensors of Section~\ref{sec:swap} have the same prices for every placement on a line and every scale at the indicated place, despite their nonisomorphic endpoint pairings.
+\end{corollary}
+\begin{proof}
+With the original middle site fixed this follows from Theorem~\ref{thm:class}, scaling all parameters by the sum of the gaps, and reflection. If either of the other sites is the middle, the new endpoint pairing is unchanged and the two complete endpoint quotients are unchanged. Apply Theorem~\ref{thm:reduce}. Coincident sites follow by the two-site cut comparison.
+\end{proof}
+
+The classification fixes the ambient types. For the reduced tensors \eqref{eq:free} these can also be obtained from the two collapsed cuts. An unmatched cyclic table has the weights \eqref{eq:smith}, and the smallest positive weight $\delta_e$ comes from the largest exponent, once per factor of that order. Taking the full function of the scale and removing these factors successively recovers the type. Finitely many test shapes suffice for fixed ambient types in Theorem~\ref{thm:class}, since only finitely many open intervals were used and one irrational shape per required interval suffices. This is an exact identification statement, without a noise guarantee.
+
+\section{A cyclic image hidden by long cyclic factors}\label{sec:hidden}
+Beyond the elementary case the ambiguity affects even the abstract group type of the image. We keep track of the critical allocations in the proof. Discarding every perturbation in the residue would give a weaker result.
+
+\begin{theorem}\label{thm:hidden}
+Let $e,e'\ge4$, $X=C_{2^e}\times C_2$, $Z=C_{2^{e'}}\times C_2$, with variables $(v,u)$ and $(v',u')$. Fix $\iota$ a primitive fourth root of unity. Set
+\begin{align}
+    B_0 &=(-1)^{v u'+u v'},\label{eq:B0}\\
+    B_1 &=B_0\,\iota^{v v'}=\iota^{(v+2u)(v'+2u')}.\label{eq:B1}
+\end{align}
+Their images have types $C_2\times C_2$ and $C_4$ respectively. Yet the two tensors $\hol_{B_0},\hol_{B_1}$ of \eqref{eq:free} have equal prices for every scale and every placement of the three sites on a line at every finite place. Their canonical probability vectors agree as well.
+\end{theorem}
+
+The type assertion is immediate. On the left both kernels have type $C_{2^{e-1}}$. For $B_0$ take the even first coordinate and zero second coordinate. For $B_1$ take $(2j,j\bmod 2)$. The other two pairings, between the middle and either endpoint, do not depend on the choice in \eqref{eq:B0}--\eqref{eq:B1}. Nor do any of the three complete cut types. Thus by Theorem~\ref{thm:reduce} it suffices to keep the original middle site in the middle. Away from two the character tables are integrally invertible, reducing \eqref{eq:free} to separate matrix units with unit coefficients. The same holds at a trivial valuation. For the rest of the proof we work at the dyadic place. We also write $v(\cdot)$ for valuation when its argument is a field element.
+
+\subsection{A one-way error between two channels}\label{sec:oneway}
+We first give the relevant variant of the tensor product lemma of \cite[Section 2]{Path}. All the spaces in this paragraph are over the residue field. Write $D$ for a two-dimensional coordinate space with bits $0,1$. Consider families $R_s:V\to D$, $S_z:D\to W$ with weights $P,q$ and $u,Q$ respectively. Both $q$ and $u$ are decreasing. Assume
+\begin{equation}\label{eq:oneway}
+       m_P(U)\le M_q\Big(\sum_s R_sU\Big),\qquad
+       M_u(E)\le M_Q\Big(\sum_z S_zE\Big)
+\end{equation}
+for all subspaces $U,E$ of the respective domains. The second inequality follows by taking orthogonal complements if $S_z^{\mathsf T}$ satisfies the minimum-to-minimum version of \eqref{eq:channel}.
+
+\begin{lemma}\label{lem:oneway}
+Let $q_1u_0\le q_0u_1$. Write a vector of $V\otimes D$ in columns $(x_0,x_1)$. For arbitrary linear maps $A_s:V\to D$ put
+\[
+     L_s(x_0,x_1)=(R_s x_0,\ R_s x_1+A_s x_0).
+\]
+Then $(1\otimes S_z)L_s$, with $s,z$ independent, is balanced for the weights $P\otimes u,q\otimes Q$.
+\end{lemma}
+\begin{proof}
+For any input subspace $U$ let $N=\sum_s L_sU$ and $B=\sum_z(1\otimes S_z)N$. Use order $1,0$ on both bit indices, and take last pivots. In columns first, the slices of $N$ contain the images under $R_s$ of the corresponding slices of $U$. Indeed, for the slice at $1$ the column at $0$ vanishes, so the error vanishes. By the first inequality of \eqref{eq:oneway}, $m_{P\otimes u}(U)$ is at most the column-first pivot mass of $N$, computed with the $q$-maximum inside each column. Upon switching to rows first, the only inversion takes $(1,0)$ to $(0,1)$. The mass cannot decrease by the order comparison of \cite[Section 2]{Path} and the assumed inequality. Within each row the new sum uses the $u$-maximum. The second inequality of \eqref{eq:oneway} therefore bounds the new mass by $M_{q\otimes Q}(B)$, by taking the corresponding row slices. This proves balance.
+\end{proof}
+
+\subsection{The allocations}
+Write $\zeta,\zeta'$ for the primitive roots at levels $e,e'$ with $\zeta^g=(\zeta')^{g'}=\iota$, where $g=2^{e-2}$ and $g'=2^{e'-2}$. Write $(s,t),(s',t')$ for the middle character parameters, so the character factors are $\zeta^{s v}(-1)^{tu}$ and $(\zeta')^{s' v'}(-1)^{t'u'}$. All character indices are independent. Use the minimizing allocations for the two crossed elementary pairings in $B_0$. Denote the allocations on $v,v'$ by $c,c'$ respectively. Those on $u',u$ are
+\[
+                   r=1-c,\qquad r'=1-c'.
+\]
+All four numbers are strictly positive. The condition \eqref{eq:eta} reads
+\begin{equation}\label{eq:ratio}
+ \frac ab\in[d^-_e(c)/r,d^+_e(c)/r],\qquad
+ \frac ba\in[d^-_{e'}(c')/r',d^+_{e'}(c')/r'] .
+\end{equation}
+The two bit laws $q,u$ of Lemma~\ref{lem:oneway} will have parameters $r/b,r'/a$, respectively. We use $u$ also for a physical bit, with the meaning clear from context.
+
+\begin{lemma}\label{lem:regime}
+Orient the tensor so $a\ge b$. Then $c'\le1/4$. If $c>1/4$ then $r>c'$. If in addition $c'=1/4$ then $r/b\ge r'/a$. This last inequality also holds at $c=c'=1/4$.
+\end{lemma}
+\begin{proof}
+For $c>1/4$ the lower active weight is at least $c+(e-2)/4\ge c+1/2>3/4$, and similarly with primes. Thus $c'>1/4$ would give $b/a>1$. For $c>1/4$, since $d^-_{e'}(c')\ge c'$, we have
+\[
+           c'\le b/(a+b)\le r/(r+d^-_e(c))<r .
+\]
+Also $ar/b\ge d^-_e(c)>3/4$, proving the claim at $c'=1/4$. At the joint boundary use $a\ge b$.
+\end{proof}
+\subsection{Coordinates on a binary channel}\label{sec:binary}
+Write $d=v\bmod2$, $d'=v'\bmod2$, always using $0,1$ as integer representatives. The matrix $(-1)^{xy}$ for bits is $1-2xy$. Thus at a long endpoint allocated $c$ the two unscaled coefficient functionals on its bit are summation and summation against $d$. The latter is multiplied by a scalar of valuation $c$ for the channel map of \eqref{eq:endtransform}. If an endpoint basis vector is normalized by its assigned scalar, these two resulting outputs are integral. The identical convention on the short end uses scalar of valuation $r$, the two scalars multiplying to $-2$. Equivalently, if $P(Y)$ is the unnormalized long basis polynomial, $G(s)=P(\zeta^s)/\mu$ its normalized evaluation, then
+\begin{equation}\label{eq:binaryjets}
+                  G(s),\qquad
+       \frac{G(s+2g)-G(s)}{\rho},\qquad v(\rho)=r
+\end{equation}
+are the two integral channel outputs up to fixed units. This follows since the numerator of the second is $-2$ times the odd part. We may choose the normalizing scalars up to units throughout.
+
+In a slice with assigned prices on $d',u'$ equal to $c',r$, write a function of the two bits as $f_{00}+f_{10}d'+f_{01}u'+f_{11}d'u'$. If the four coefficients have valuations at least
+\[
+                       0,\quad c',\quad r,\quad c'+r
+\]
+respectively, summing against the normalized right basis and its character gives integral entries. Strict inequalities give zero after reduction. This is precisely the preceding binary channel rule in two factors. Multiplication by $\iota^{t'd'}$ preserves those reductions if $c'<1/2$, since $v(\iota-1)=1/2$ and $d'^2=d'$ on bits.
+
+
+For use at equality let the short left basis be $1,(1-Z)/\tau$ after normalization, where $Z=(-1)^t$ and $v(\tau)=r'$. Set $\sigma_0=2/\tau$ of valuation $c'$. The two coefficients of a function in $d'$ are read in coordinates $1,\sigma_0 d'$. For $B_0$ the short left outputs at the shifted character are
+\[
+             1,\qquad \sigma_0(t\mathbin{\oplus} d'),
+      \qquad t\mathbin{\oplus} d'=t+(1-2t)d'.
+\]
+Their reduction in those coordinates is the identity since the residue has characteristic two. Use the same convention, with the roles exchanged, for $u'$ on the right. In particular the map from a left long input to the two normalized coefficients in $u'$ is precisely the long channel $R_s$ up to fixed diagonal units. The right long map on the coefficients in $d'$ is the transpose $S_{s'}$ of the other long channel, again up to fixed diagonal units. They satisfy \eqref{eq:oneway} by \eqref{eq:channel}. The extra short characters may be included in the indices of the two families.
+
+We will encounter errors only on the first left short vector, with coefficients at $1,u'$ strictly above $0,r$ and coefficients at $d',d'u'$ at least $c',c'+r$. After reduction these add only a map $A_s$ from column $0$ to column $1$ of Lemma~\ref{lem:oneway}. If they occur only at $c'=1/4$ with $c\ge1/4$, Lemma~\ref{lem:regime} ensures
+\[
+        q_1/q_0=\exp(-\lambda r/b)
+              \le\exp(-\lambda r'/a)=u_1/u_0 .
+\]
+Thus such errors preserve balance. This explains the need for the minimum on the right hand side of \eqref{eq:channel}.
+
+\subsection{Small allocations at both ends}
+Suppose $c\le1/4$. Use the physical permutations
+\[
+       (v,u)\longmapsto(v,u+\lfloor v/2\rfloor\bmod2)
+\]
+and its right counterpart. In these new coordinates, again denoted by $v,u,v',u'$, the cyclic factors in \eqref{eq:B1} use $d+2u$ and $d'+2u'$ modulo four. The character factors replace $s,s'$ by $s-gt,s'-g't'$ and contribute $\iota^{td+t'd'}$. These shifts just permute the middle symbols. Consequently the two tensors differ in these coordinates by the multiplier
+\begin{equation}\label{eq:smallperturb}
+              \iota^{td+t'd'+dd'}.
+\end{equation}
+Expand the three factors as $1+(\iota-1)td$ and similarly for $t'd',dd'$. Also expand $B_0=(1-2du')(1-2ud')$. The latter two nonconstant terms pay exactly their charges $c+r=1$ and $r'+c'=1$. The terms in $td,t'd'$ pay strictly more, and the term in $dd'$ pays at least $c+c'$. Repeating any bit decreases the required charge strictly since its square equals itself. By the binary channel rule every perturbation vanishes after normalization and reduction except possibly the lone $dd'$ term when $c=c'=1/4$. At this equality it contributes only to the coefficient of $d'$ on the right. On the second left short vector it vanishes since evaluation at the unshifted short character gives $\sigma_0 t$. It is therefore an allowed error. This proves feasibility and balance throughout this range.
+
+\subsection{A translation estimate for the long cyclic coordinate}
+Let $c>1/4$. Define a height on functions of $s\in C_{2^e}$ by
+\[
+   \nu_r(F)=\min_s\left\{v(F(s)),\
+                    v(F(s+2g)-F(s))-r\right\}.
+\]
+This is the height in \eqref{eq:binaryjets}. It is translation invariant and superadditive on products by the product difference formula. Put $T F(s)=F(s-g)$ and $\varepsilon=\min(1/4,r)$. Write $F\simeq G$ if $\nu_r(F-G)\ge\varepsilon$. Multiplication by functions of nonnegative height preserves this relation.
+
+Let $(P_i)$ be the monic basis \eqref{eq:monic} for the left long variable with normalizers $\mu_i$ of the assigned valuations $w_i$. Set $G_i(s)=P_i(\zeta^s)/\mu_i$. Thus $\nu_r(G_i)\ge0$.
+
+\begin{lemma}[Lifting a quarter turn]\label{lem:quarter}
+For $c>1/4$ one can choose the unit parts of the $\mu_i$ so that
+\begin{equation}\label{eq:quarter}
+        TG_i\simeq G_i+\sum_{j:\ w_i-w_j+v(b_{ij})\ge1} b_{ij}G_j ,
+         \qquad b_{ij}\in\OO,\quad w_i>w_j
+\end{equation}
+for every term of the sum. In particular $\mu_i b_{ij}/(2\mu_j)$ is integral.
+\end{lemma}
+
+\begin{proof}
+Write $s=\kappa+gz$ with $0\le\kappa<g$, $z\in\{0,1,2,3\}$. Both shifts used here fix $\kappa$. Call a function stable if it has nonnegative height and $TF\simeq F$. Stable functions are closed under products.
+
+We give a factorwise estimate. For $0\le j<g$ put $W=\zeta^s-\zeta^j$ and divide it by a constant depending only on $\kappa$ of valuation
+\[
+            b=\min(1/4,v(\zeta^\kappa-\zeta^j)).
+\]
+The result is stable. Before division, the function has valuation at least $b$, its half-turn difference has valuation one, and its quarter-turn difference has valuation $1/2$. Crucially the \emph{mixed} difference has valuation $1+1/2$, since it is $\zeta^s(-2)(\iota^{-1}-1)$. After division, $1-b\ge r$ and both $1/2-b$ and $1+1/2-b-r$ are at least $1/4$. This proves the estimate even when $j=\kappa$.
+
+It follows that $P^e_K(\zeta^s)/D^e_K$ is stable for $0\le K<g$. Indeed the sum of the capped valuations on $K$ consecutive differences is at least $w_e(K)$ by the count of multiples in Lemma~\ref{lem:active}, and the extra scalar depends only on $\kappa$. For $P^e_g$ isolate the exceptional factor $j=\kappa$ and use the same estimate on every other factor. More precisely, taking $\alpha$ of valuation $\min(c,1/2)$ and $L(z)=(\iota^z-1)/\alpha$ gives
+\[
+        P^e_g(\zeta^s)/(R_g\alpha)=L(z)U(s),\qquad
+        \nu_r(U-1)\ge\min(1/4,c-1/4),
+\]
+where $U$ is stable. Here and below $R_g$ is as in \eqref{eq:scale}. To clarify the precision, we have $v(U-1)\ge1/4$ pointwise, while for the height we use $\nu_r(TU-U)\ge1/4$. Indeed after extracting $\zeta^\kappa$ from every factor, the resulting unit $\iota^\kappa$ differs from one to order at least $1/2$. On the nonexceptional factors, the nonzero exponents modulo $g$ run through $1,\ldots,g-1$, and changing a representative or replacing $\iota^z$ by one changes a numerator by valuation at least $1/2$. The denominators have valuation at most $1/4$. Each factor has half-turn difference of valuation at least $1-1/4$. This proves the bound on $U-1$. The stronger assertion about $TU-U$ is the mixed estimate above.
+
+The function $L$ has nonnegative height, since $1-v(\alpha)\ge r$. Set $\ell=(\iota^{-1}-1)/\alpha$. Then $TL=\iota^{-1}L+\ell$, and
+\begin{equation}\label{eq:dropL}
+            T(LU)\simeq LU+\ell .
+\end{equation}
+Indeed $U$ is stable, $\iota^{-1}-1$ has valuation $1/2$, and $v(\ell)=1/2-\min(c,1/2)$ pays exactly any shortage in the estimate on $U-1$.
+
+Index the basis by $0\le K<g$, $l,h\in\{0,1\}$ in degree $K+gl+2gh$. If $1/4<c\le1/2$, then $m=2$. The three normalized factors are the stable low polynomial, $(LU)^l$, and for $h=1$ the normalization of $P^{e-1}_g(Y^2)$. The latter is
+\[
+          H(z)U'(s),\qquad H(z)=\big((-1)^z-1\big)/(-2).
+\]
+Here $U'\simeq1$ by the same nonexceptional factor argument with squared roots. Their changes have valuation at least one and their denominators at most $1/2$. All functions of the squared roots are fixed by the half turn. We have $TH=1-H\simeq 1+H$. Thus $T(HU')\simeq HU'+1$.
+
+If $c>1/2$, then $m=1$. The low factor is $P^e_{K+gl}$. When $l=1$ it is $P^e_g(Y)\iota^K P^e_K(\iota^{-1}Y)$, so up to $\simeq$ its normalization is the same low function as for $l=0$ multiplied by $LU$. The high factor when $h=1$ is
+\[
+        P^e_{2g}(Y)=P^e_g(Y)\iota^g P^e_g(\iota^{-1}Y).
+\]
+After normalization this is $\rho\phi^2_2(z)U(s)U(s-g)$, where $v(\rho)=r$ and the level-two root is $\iota$. In fact the scalar multiplying $(\iota^z-1)(\iota^z-\iota)U(s)U(s-g)$ before normalization has valuation $2v(R_g)$, and
+\[
+      2v(R_g)+v(D^2_2)-r=(e-2)/2+3/2-r=(e-1)/2+c
+\]
+is the prescribed weight. The function $\rho\phi^2_2$ is stable. The four unscaled values are $0,0,1,\iota$. The values of the scaled first difference have valuation at least $r$, and the unscaled step-two differences $1,\iota,-1,-\iota$ agree to valuation at least $1/2$. This proves stability of the high factor.
+
+Expanding the translated products now drops the $l$ bit with coefficient $\ell$ and, only for $m=2$, the $h$ bit with coefficient one. Dropping both multiplies these coefficients. Choose the above normalizers multiplicatively, using $\iota^K\simeq1$. For the first drop the weight difference plus coefficient valuation is
+\[
+             (e-2)/4+\min(c,1/2)+v(\ell)=e/4\ge1 .
+\]
+For the second it is $e/2$. This proves \eqref{eq:quarter}.
+\end{proof}
+
+\subsection{An integral change that depends on the short bit}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:hidden}]
+For $c>1/4$ make the physical permutation of the short bit on the \emph{right only}. Replacing $s'$ by $s'-g't'$ introduces the factor $\iota^{t'd'}$. The remaining cyclic pairing in the new coordinates is
+\[
+       \iota^{v d'}(-1)^{v u'+u d'} .
+\]
+Thus at fixed right bits $d',u'$ a left function is evaluated at
+\[
+           (s+g d'+2g u',\ t\mathbin{\oplus}d') .
+\]
+Write $Y,Z$ for the left polynomial variables evaluated at $\zeta^s,(-1)^t$, and work modulo $Z^2-1$. Replace $P_i$ by
+\[
+     Q_i(Y,Z)=P_i(Y)+\frac{1-Z}{2}
+               \sum_j b_{ij}\frac{\mu_i}{\mu_j}P_j(Y)
+\]
+using the coefficients of Lemma~\ref{lem:quarter}. Take the full basis $Q_i,(1-Z)Q_i$. This is an integral change with integral inverse. Integrality after division by two is exactly the last assertion of that lemma. In the basis $P_i,(1-Z)P_i$ the correction is triangular in the long weights with identity diagonal, since $(1-Z)^2=2(1-Z)$. Use normalizers $\mu_i$ and $\mu_i\tau$.
+
+At either $t=0,1$ the normalized evaluation of $Q_i$ agrees with $G_i(s-gt)$ up to height at least $\varepsilon=\min(1/4,r)$ in $\nu_r$. For $(1-Z)Q_i$ the corresponding main term is $\sigma_0 tG_i(s-gt)$. Under the shifted evaluation, at either $d'$ the errors in the first vector have valuation at least $\varepsilon$ and their $u'$-differences have valuation at least $\varepsilon+r$. By Lemma~\ref{lem:regime}, $\varepsilon\ge c'$, with equality possible only at $c'=1/4$. Consequently these errors are exactly of the allowed form in Section~\ref{sec:binary}. The second vector's errors gain another $c'$ from $\sigma_0(t\mathbin{\oplus}d')$ and vanish after normalization.
+
+The new argument of $G_i$ equals
+\[
+     s+gd'+2gu'-g(t\mathbin{\oplus}d')
+       =s-gt+2g(u'+td').
+\]
+The extra flip $td'$ may be dropped after reduction. Put $s_0=s-gt$ and $\Delta=G_i(s_0+2g)-G_i(s_0)$. Then $v(\Delta)\ge r$. The change caused by this flip is $td'\Delta(1-2u')$. Its $d'$ coefficient has valuation at least $r>c'$ and its $d'u'$ coefficient at least $1+r>c'+r$. These bounds persist on multiplying by $\sigma_0(t\mathbin{\oplus}d')$.
+
+We are left with the two main functions
+\[
+     G_i(s_0+2g u'),\qquad
+     \sigma_0(t\mathbin{\oplus}d')G_i(s_0+2g u')
+\]
+and the allowed errors. The multiplier $\iota^{t'd'}$ preserves their reductions. The main functions give precisely the elementary pairing evaluations for $B_0$ at the permuted middle characters. Any surviving error is on column $0$, in the coefficient of $d'$, before applying the right long map. It depends only on the left characters. Lemma~\ref{lem:oneway} therefore proves balance also in the presence of such an error. The charges and Gibbs vectors are unchanged, giving the claimed equality.
+\end{proof}
+
+\subsection{A three-register witness and a cut after copying}
+\begin{corollary}\label{cor:copy}
+One may take the three register sizes to be $32,16,32$. The two tensors
+\[
+   T_i((v,u),s,(v',u'))=\zeta^{s(v+v')}B_i((v,u),(v',u')),
+       \qquad i=0,1,
+\]
+where $e=e'=4$ and $s\in C_{16}$, agree in all the measurements of Theorem~\ref{thm:hidden}. After copying the middle register in its given basis, one two-site cut separates them at every positive dyadic scale.
+\end{corollary}
+\begin{proof}
+The complete left quotient is $X$. The middle tests $v$ faithfully, and when $v=0$ the right tests $u$ faithfully. Similarly the complete right quotient is $Z$, and the middle quotient is all of $C_{16}$. Thus the direct endpoint pairing is still $B_i$ by Theorem~\ref{thm:reduce}, and the other two endpoint pairings are independent of $i$. This proves the first assertion, including coincident sites by the complete cuts.
+
+Apply $e_s\mapsto e_s\otimes e_s$ at the middle. Give the left endpoint and the first copy to one side and the right endpoint and the second copy to the other. The resulting matrix has sixteen diagonal blocks equal up to unit row and column factors to $B_i$. Removing repeated rows and columns gives respectively the character tables of $C_2^2$ and $C_4$ in each block. Their Smith lists are
+\[
+                    (0,1,1,2),\qquad (0,1/2,3/2,2).
+\]
+For a gap $d>0$, put $x=\exp(-\lambda/(2d))$. The second sum of exponentials exceeds the first by $x(1-x)^2$ per block. This proves strict separation. Further copies of the endpoints kept on their respective sides have no effect.
+\end{proof}
+
+In particular even the combined data of all collinear placements of the original registers need not determine the price of a two-site cut after copying. No claim about noncollinear placements is needed here.
+
+\subsection{The cutoff is sharp in the equal-exponent family}\label{sec:sharp}
+There is a second use of the error in \eqref{eq:smallperturb}. At a short cyclic length it changes which two coordinates can be paired in the residue. We can then pivot on the error itself.
+
+\begin{theorem}\label{thm:threshold}
+For $e=e'\ge2$ the two tensors in Theorem~\ref{thm:hidden} agree for every collinear geometry and scale if and only if $e\ge4$. In fact, for $e=2,3$ and $a=b$ the price for $B_1$ is
+\begin{equation}\label{eq:short}
+              2F_{e,a}(1/4)+2F_{1,a}(3/4)
+\end{equation}
+and this strictly exceeds the price for $B_0$ at every positive dyadic scale.
+\end{theorem}
+\begin{proof}
+Use the two physical permutations of \eqref{eq:smallperturb} and the allocations $c=c'=1/4$, $r=r'=3/4$, without requiring their optimality for $B_0$. The same valuation proof gives feasibility. Only the $dd'$ perturbation survives, with nonzero coefficient $\gamma$ since $v(\iota-1)=1/2$. By diagonal choices of the units in the channels we may use coordinates $1,d,u,du$ and the same primed coordinates. The pairing between these coordinates after reduction is
+\begin{equation}\label{eq:pivot}
+                 \begin{pmatrix}
+                 1&0&0&0\\
+                 0&\gamma&1&0\\
+                 0&1&0&0\\
+                 0&0&0&1
+                 \end{pmatrix}.
+\end{equation}
+It remains to prove balance after composing with the two long channel maps. The short factors act as identities.
+
+We show that the simultaneous shear subtracting $\gamma^{-1}$ times the $u$ component from the $d$ component on each side lifts to operations preserving minimum coordinate masses in the two physical input spaces. It suffices to lift the map $1\mapsto T,\ T\mapsto0$ on the long channel, with each monomial in the lift increasing the long weight by at most $3/4$. At $e=2$ the only active digit has weight $1/4$ and the map is just multiplication by $T$ modulo $T^2$ on that digit. At $e=3$ we are at a breakpoint. In the two active coordinates of Lemma~\ref{lem:mix}, after unit scalings, the channel is
+\[
+                    F(X,Y)\longmapsto F(T+s,s),
+       \qquad s\in\mathbb F_2,
+\]
+with coordinate costs $1/4,1/2$. In this representation use the same operator $N$ at every $s$, given by
+\[
+       N(1)=X-Y,\qquad N(X)=N(Y)=N(XY)=XY-Y .
+\]
+Indeed after evaluation the first image is $T$, and the other three are $sT$. This is exactly multiplication by $T$ modulo $T^2$, and every weight increase is at most $1/2$. Leave passive factors unchanged.
+
+On the two short components of a physical input use the shear
+$(x_0,x_1)\mapsto(x_0-\gamma^{-1}N x_1,x_1)$. Its off-diagonal terms remove a short weight $3/4$ and add at most $1/2$ on the long side. Hence it and its inverse preserve the high-probability prefixes and the minimum coordinate masses. The two shears turn \eqref{eq:pivot} into the diagonal with entries $1,\gamma,-\gamma^{-1},1$. In characteristic two this factors as the product of diagonals $(1,\gamma)$ and $(1,-\gamma^{-1})$. The long channels now balance against one another by \eqref{eq:channel} with identical parameters on the two sides. At $e=3$ one may take any common parameter in $[1/(4a),1/(2a)]$, and at $e=2$ use $1/(4a)$. The short identity balances for equal weights. Tensor stability proves balance for the diagonal form. The two physical shears preserve this statement, by using the minimum masses on the input and on the orthogonal complement of the output. This proves \eqref{eq:short}.
+
+Finally the crossed problem admits a cheaper trial. Put $D_0=1/4+(e-2)/4$, the weight active on the right of $1/4$, and $r=3/4$. For $e=2,3$ we have $D_0<r$. Increase the long allocation by $\min(1/4,(r-D_0)/2)$ and decrease the opposite short allocation by the same amount. Only these two weights change, so \eqref{eq:spread} proves strict separation. The remaining exponents are covered by Theorem~\ref{thm:hidden}.
+\end{proof}
+
+\paragraph{Location of the binary kink.}
+At equal gaps the long allocation against a short factor is exactly $1/4$ if and only if $4\le e\le7$ among $e\ge2$. For $e\ge3$ the two active weights there are $1/4+(e-3)/8$ and $1/4+(e-2)/4$. The interval between them contains $3/4$ precisely in the stated range. For $e=2$ the preceding transfer applies. Price coincidence persists past this interval.
+\section{The threshold for every odd prime}\label{sec:odd}
+For odd primes the two active digits are separated at the symmetric transition. The new issue in lifting a character shift is that dividing by a complete character table on the short variable would cost too much. A linear term in the short character suffices, even near a change of digit. The proof gives the same threshold as in the binary case.
+
+\begin{theorem}\label{thm:odd}
+Let $p$ be an odd prime and $e,e'\ge2$. Put $X=C_{p^e}\times C_p$, $Z=C_{p^{e'}}\times C_p$ and let $\eta$ have order $p^2$, $\xi=\eta^p$. Define
+\[
+     B_0=\xi^{v u'+u v'},\qquad
+     B_1=\eta^{(v+p u)(v'+p u')} .
+\]
+The images have types $C_p^2$ and $C_{p^2}$. If $e,e'\ge p+2$, the prices and canonical vectors of $\hol_{B_0},\hol_{B_1}$ agree for every collinear placement and scale at every finite place.
+
+For $e=e'$ the threshold $p+2$ is exact. For $2\le e\le p+1$ and $a=b$, put $A_*=\delta_1$ and $B_*=\delta_2$. At the place over $p$ the price for $B_1$ is
+\begin{equation}\label{eq:oddshort}
+         2 F_{e,a}(B_*/2)+2 F_{1,a}(A_*-B_*/2),
+\end{equation}
+strictly above the price for $B_0$ for every $\lambda>0$.
+\end{theorem}
+
+As before it suffices to study the given order of the sites above $p$. Throughout this section abbreviate
+\[
+       A=A_*=\frac1{p-1},\qquad B=B_*=\frac A p,\qquad C=\frac Bp .
+\]
+The letter $B$ without a subscript denotes a number only in this section. Put $g=p^{e-2}$, $g'=p^{e'-2}$, and choose primitive roots $\zeta,\zeta'$ with $\zeta^g=(\zeta')^{g'}=\eta$. The middle characters have parameters $(s,t),(s',t')$ in these roots and $\xi$ as in the binary proof. The low digits $d,d'$ of $v,v'$ and the short variables $u,u',t,t'$ use representatives $0,\ldots,p-1$.
+
+\subsection{The algebra of charged digits}\label{sec:charged}
+For functions of a digit $x$ use the unique interpolant of degree below $p$ and charge $w>0$. Its height is $\min_j\{v(f_j)-jw\}$ for coefficients $f_j$ of $x^j$. Use the sum of the charges of a monomial for several variables. Write $F\equiv G$ if their difference has strictly positive height. Reduction of functions of nonnegative height means reduction of the coefficients in the variables $\widetilde x=\epsilon x$ with $v(\epsilon)=w$. This is multiplicative with target the truncated polynomial algebra $\kk[\widetilde x]/(\widetilde x^p)$ in each variable. Indeed reduction of powers by $\prod_{i=0}^{p-1}(x-i)=0$ lowers degree and has integral coefficients, so a term of degree at least $p$ in any variable disappears after scaling. In general heights are superadditive on products. A function with integral values has integral unscaled coefficients by unit Vandermonde interpolation.
+
+For $w<A$ the same test can be used with the basis $\phi^1_j(x)$ of \eqref{eq:fourier}. To see this, set $[x]_\xi=(\xi^x-1)/(\xi-1)$. The expansion
+\[
+       [x]_\xi=x+\sum_{k=2}^{p-1}\binom{x}{k}(\xi-1)^{k-1}
+\]
+shows that $\epsilon[x]_\xi\equiv\epsilon x$. The function $\phi^1_j(x)$ is the product of $[x]_\xi-[i]_\xi$ for $i<j$ divided by the corresponding product at $j$. The latter is a unit reducing to $j!$. Consequently $\epsilon^j\phi^1_j(x)$ has reduction $\widetilde x^j/j!$, giving a basis with invertible reduction. This connects the height exactly to the long channel outputs of \eqref{eq:endtransform}. Summing an integral function of right digits against the normalized right polynomial rows and their characters is therefore integral for the corresponding allocations. Congruent functions give equal reductions.
+
+Here is a useful formulation for a linear functional on any common parameter set carrying the two right digits. They need not be independent. Use unscaled falling factorials $L_i(x)=\prod_{h<i}(x-h)$, and their analogues $Q_i(x)=\prod_{h<i}([x]_\xi-[h]_\xi)$. If a functional has valuation at least $-ir-js$ on $Q_i(x)Q_j(y)$ for all $i,j<p$ and charges $0<r,s<A$, it preserves every height lower bound certified by an expansion in $L_i(x)L_j(y)$. Indeed the two products differ by terms of height strictly above $-ir-js$, by the bracket expansion. If the assertion fails, the least adjusted valuation of the nonzero moments on $L_iL_j$, obtained by adding $ir+js$, is negative. At an attaining pair the moment of the difference has strictly higher adjusted valuation by linearity and the same minimum. The corresponding $Q_iQ_j$ moment would then violate its bound. This argument also works after restricting to a proper subset of the digit square.
+
+For an explicit check of the right moments, use the direct row calculation of Section~\ref{sec:newton}. In $P^e_K$ each factor gains at least the valuation of its exponent difference capped at $\delta_{m+1}$ when $L>1$, and the sum is at least $v(D^e_K)$ by the count in Lemma~\ref{lem:active}. In a full block $P^e_L$ exactly one exponent equals $s$ modulo $L$. Its factor gains $c$. The other $L-1$ factors together gain at least $v(R_L)$ since their differences represent all nonzero residues modulo $L$. This covers $L=1$ with an empty product. The factor in $Y^p$ is handled by \eqref{eq:smith}. Thus for the normalized row the sum against $Q_j$ has valuation at least $-jc$, directly from the bidiagonal action. Taking the product for the two right inputs supplies the two-variable moment bounds used above.
+
+We shall also use the following rule. If $\theta$ has $p$-power order with $v(\theta-1)=b_0$ and digits $x,y$ have charges summing to at most $b_0$, then $\theta^{xy}$ has nonnegative height. Its reduction is one for a strict inequality. At equality its reduction is
+\[
+          \operatorname{Exp}(\gamma\widetilde x\widetilde y),
+ \qquad \operatorname{Exp}(T)=\sum_{j=0}^{p-1}T^j/j!,\qquad
+        \gamma=\overline{(\theta-1)/(\epsilon_x\epsilon_y)}.
+\]
+One can quantify the error using just two expansions of length $p$. For charges $r,s>0$ of $x,y$ respectively and $b_0\ge r+s$, the height of $\theta^y-1$ is at least $r$. Its difference from $(\theta-1)y$ has height at least $2r$ by the binomial formula on $0\le y<p$. Expand $(\theta^y)^x$ in the same way. Replacing $L_j(x)$ by $x^j$ gains at least $r$ on each error, since the discarded powers have smaller degree. Replacing $(\theta^y-1)x$ by $(\theta-1)yx$ also costs an error of height at least $r$. Thus the difference from $\operatorname{Exp}((\theta-1)yx)$ has height at least $r$, and we can interchange the digits. For $b_0>r+s$ the difference from one already has height at least $b_0-r-s$. The one-variable version with a fixed integer in place of one digit follows by the same calculation.
+
+\subsection{The short exponents and the pivot at equality}
+First suppose $e=e'\le p+1$ and $a=b$. Allocate $c=c'=B/2$ to the two long variables and $r=r'=A-B/2$ to the opposite short variables. On both sides make the permutations
+\[
+           (v,u)\longmapsto (v,u+\lfloor v/p\rfloor\bmod p).
+\]
+The cyclic arguments become $d+pu,d'+pu'$. After relabeling $s,s'$ by $s-gt,s'-g't'$ the extra factor relative to $B_0$ is
+\begin{equation}\label{eq:oddpert}
+                    \eta^{td+t'd'+dd'} .
+\end{equation}
+Only the $dd'$ term can affect reduction. Choose the units on each edge to make the two elementary coefficients one. In scaled variables $X,U,Y,V$ for $d,u,d',u'$ the entire residue polynomial between the two pairs of channels is thus
+\[
+           \operatorname{Exp}(XV)\operatorname{Exp}(UY)
+                         \operatorname{Exp}(\gamma XY),\qquad \gamma\ne0 .
+\]
+The normalization is feasible by Section~\ref{sec:charged}.
+
+Substitute $X-\gamma^{-1}U$ for $X$ and $Y-\gamma^{-1}V$ for $Y$. The result is
+\begin{equation}\label{eq:splitexp}
+           \operatorname{Exp}(\gamma XY)\operatorname{Exp}(-\gamma^{-1}UV).
+\end{equation}
+In fact this identity needs only $X^p=U^p=Y^p=0$ in a commutative algebra of characteristic $p$. Put $k=\gamma^{-1}$, $X'=X-kU$, $Y'=Y-kV$. For $L^p=0$ one has
+\[
+   \operatorname{Exp}(Lh)\operatorname{Exp}(Lj)
+              =\operatorname{Exp}(L(h+j))
+\]
+by the binomial formula in degrees below $p$. First combine the terms with arguments $X'V$ and $\gamma X'Y'$ along $X'$ to get $\gamma X'Y$. Split the term with argument $UY'$ along $U$ into the two terms with arguments $UY$ and $-kUV$. Finally combine along $Y$. This proves \eqref{eq:splitexp} even for arbitrary $V$. In the application all four variables are truncated, so the substitutions and their inverses preserve the algebra.
+
+The common long allocation $B/2$ is in the open interval of digit two, since $p>2$. Thus the long channel is the active identity with all passive functionals, up to diagonal units by Lemma~\ref{lem:active}. This also holds for the short digit. The long active weight is
+\[
+                 D=B/2+(e-2)/p^2< A-B/2=r .
+\]
+The transpose of the above substitution on coefficients therefore lifts to a shear on the actual active input coordinates at both ends, leaving passive factors alone. More explicitly the substitution takes $X^iU^j$ to terms $X^{i-k}U^{j+k}$, discarding exponents at least $p$. The transpose sends an input at $(i-k,j+k)$ to terms at $(i,j)$ with weight change $k(D-r)\le0$. The fixed factorial units of Section~\ref{sec:charged} only conjugate this by diagonals. Both shears and their inverses preserve the minimum masses, using high-probability prefixes ordered by weight classes. In \eqref{eq:splitexp} both pairs match identical probabilities. The passive factors are unrestricted and the two diagonals are invertible. Thus \eqref{eq:channel} and the product lemma give balance. This proves \eqref{eq:oddshort}. For the crossed problem increase the long allocation by $h=\min(B/2,(r-D)/2)>0$ and decrease the short one accordingly. Only the indicated two weights change. Apply \eqref{eq:spread} with $D_0=D$ for strict separation.
+
+\subsection{The long exponents and the critical inequalities}
+Now let $e,e'\ge p+2$ and take the optimal allocations $c,c'$ for $B_0$ on the long variables, $r=A-c$, $r'=A-c'$ on the opposite short variables. We use \eqref{eq:ratio} with these values of $r,r'$. If both $c,c'\le B/2$, apply the two permutations as above. For $c+c'<B$ the multiplier \eqref{eq:oddpert} has reduction one, giving the same normalized matrices. If $c=c'=B/2$, the ratio condition gives $e=e'=p+2$ and $a=b$, because the active weights are at least $A-B/2$ with equality only at that exponent. The preceding pivot proof applies unchanged with $D=r$, giving equality also here. At equal gaps, $B/2$ is optimal against the short factor precisely when $e=p+2$ for odd $p$, since it is interior to the second band and the common-level condition reads $B/2+(e-2)/p^2=A-B/2$. The binary interval of four exponents arises because the active digit changes at $B/2$ when $p=2$.
+
+Suppose therefore, after exchanging ends if necessary, that $c>B/2$. Set
+\[
+                   m_*=\min(c,B),\qquad w_*=\min(B-c',c).
+\]
+\begin{lemma}\label{lem:bounds}
+In this regime
+\[
+     c'<B/2,\qquad r>(p-1)c',\qquad
+     w_*>C,\qquad c'\le C\ \ \text{or}\ \ c+c'\le B.
+\]
+\end{lemma}
+\begin{proof}
+For $c>C$, the active weight is at least $c+A-B$. Indeed in digit two the offset is $(e-2)/p^2\ge1/p=A-B$, and in digit one it is $(e-1)/p>1$. As $c>B/2>C$, this gives $d^-_e(c)>r$, so $a>b$ and $c'<B/2$. In particular $w_*>B/2>C$. If $c'>C$, multiplying the two lower bounds of \eqref{eq:ratio} gives
+\[
+          (c+A-B)(c'+A-B)\le(A-c)(A-c'),
+\]
+hence $c+c'\le B$. For $c\le B$, $r\ge A-B$ proves $r>(p-1)c'$. For $c>B$ use
+\[
+       c'\le A b/(a+b)\le A r/(r+d^-_e(c))<r/(p-1)
+\]
+since $r+d^-_e(c)>1=(p-1)A$.
+\end{proof}
+
+\subsection{Power bases and a short-character correction}
+At the left write $Y$ for the long polynomial variable and $Z$ for the short one. Write $R_g$ as in \eqref{eq:scale} with level $e$, and $R'_g=\prod_{j=1}^{g-1}(1-\zeta^{pj})$. Use the following monic power basis in place of \eqref{eq:monic}:
+\begin{equation}\label{eq:powbasis}
+     P_K^e(Y)\, P_g^e(Y)^l\, H(Y)^h,\qquad
+     H(Y)=
+       \begin{cases}
+          P^{e-1}_g(Y^p) & c\le B,\\
+          P^e_{pg}(Y) & c>B,
+       \end{cases}
+\end{equation}
+with $0\le K<g$, $0\le l,h<p$. Normalize $P_K^e$ by $D_K^e$, and $P_g^e$ by $R_g\alpha$ with $v(\alpha)=m_*$. Normalize $H$ by $R'_g(\xi-1)$ if $c\le B$, and by $R_{pg}\epsilon$ with $v(\epsilon)=c$ if $c>B$. The weights are those of \eqref{eq:digit}. Indeed $v(R_g)=(e-2)/p^2$, $v(R'_g)=(e-2)/p$ and $v(R_{pg})=(e-1)/p$. For the short variable use $(Z-1)^k$, $0\le k<p$, with normalizer of valuation $kr'$ given by the $k$th power of a fixed scalar.
+
+For $B_0$ these bases give balance with the usual weights. Here are details to justify the change of basis. In the normalized long channel, evaluate at $Y=\zeta^{s}(1+\epsilon T)$ as in Lemma~\ref{lem:active}, taking $\alpha=\epsilon$ if $c\le B$. At the nodes the factor in $Y^p$ is constant. For $s=\kappa+gz$ with $0\le\kappa<g$, the reductions of $P_K^e,P_g^e,H$ in that order, each normalized, are
+\[
+ \binom{\kappa}{K},\qquad
+ \begin{cases}
+ T & c<B,\\
+ T+\gamma\bar z & c=B,\\
+ \gamma\bar z & c>B ,
+ \end{cases}
+ \qquad
+ \begin{cases}
+ \bar z & c\le B,\\
+ T & c>B .
+ \end{cases}
+\]
+Here $\gamma$ is a nonzero unit residue and $\bar z=z\bmod p$. For $c>B$ the second formula follows by using the same exceptional factor as at $c=B$, with rescaling variable now of higher valuation. The last formula for $c>B$ uses $pg$ in place of $g$ in the exceptional factor argument. The other entries follow directly from \eqref{eq:reduced}. Taking powers gives monomials instead of binomial polynomials on one passive digit. Their evaluation matrix is invertible, and at $c=B$ they give exactly the two-digit maps of Lemma~\ref{lem:mix}. The short basis gives the identity up to diagonal units. Hence the proof of \eqref{eq:channel} still applies.
+
+For $B_1$ make only the right-hand physical permutation, relabeling $s'$ by $s'-g't'$. The factor $\eta^{t'd'}$ has reduction one for charge $c'$. The left row is evaluated at
+\[
+               Y=\zeta^s\eta^{d'}\xi^{u'},\qquad Z=\xi^{t+d'} .
+\]
+In the left basis make the two substitutions on the polynomial factors
+\begin{equation}\label{eq:linearcor}
+ \begin{aligned}
+     P_g^e(Y)&\ \longmapsto\
+              P_g^e(Y)-R_g\,\frac{\eta-1}{\xi-1}(Z-1),\\
+     H(Y)&\ \longmapsto\
+     \begin{cases}
+        H(Y)-R'_g(Z-1)& c\le B,\\
+        H(Y)& c>B .
+     \end{cases}
+ \end{aligned}
+\end{equation}
+Retain the normalizers. The first correction is integral precisely because
+\[
+         v(R_g)+B-A=(e-p-2)/p^2\ge0 .
+\]
+The second is integral as well. Each replacement is monic in $Y$ of the original degree. All degrees from $0$ to $p^e-1$ occur once over the free coefficient ring $\OO[Z]/(Z^p-1)$, and the short powers are an integral basis of that ring. Thus these are physical changes with integral inverse.
+
+\subsection{Checking the corrected rows}
+For fixed $s,t$ we compare with the uncorrected evaluation for $B_0$ at the permuted left character $s-gt,t$. In other words, on the three long factors the target substitutes
+\[
+           Y_0=\zeta^s\eta^{-t}\xi^{u'}
+\]
+and makes no correction. The short factor keeps $Z=\xi^{t+d'}$. Work in the algebra of Section~\ref{sec:charged} on variables $d',u'$ with charges $c',r$. Denote its height by $\nu$. We prove that each corrected, normalized factor is integral in this algebra and congruent to its target.
+
+Write $s=\kappa+gz$. Set
+\[
+      W=\eta^{z+d'}\xi^{u'}-1,\qquad W_0=\eta^{z-t}\xi^{u'}-1 .
+\]
+The binomial expansions show that $\nu(W)\ge w_*$ and $\nu(W_0)\ge m_*$. For example $\eta^{d'}-1$ has height at least $B-c'$ and $\xi^{u'}-1$ at least $A-r=c$. These bounds immediately settle $P_K^e$. In the product evaluated at $\zeta^\kappa(1+W)$ replace each factor by its value at $W=0$, using capped valuations $C$ on the constant differences. The capped sum is at least $w_e(K)$ and every replacement error is strictly higher since $w_*>C$. The same applies to $W_0$. The short factors are identical on both sides and integral after normalization, by $A-c'=r'$.
+
+\paragraph{Opposite factors.}
+For $S$ near one write
+\[
+       N(S)=\frac{P_g^e(\zeta^\kappa S)}{R_g}
+               =(S-1)U(S),\qquad b_i=(1-\zeta^i)^{-1}\quad(0<i<g).
+\]
+The following estimates only use $v(\zeta)\ge0$, $v(\zeta^g-1)\ge B$ and $v(b_i)\ge-C$. Denote a height lower bound by $O_\nu(h)$, so $F=O_\nu(h)$ means $\nu(F)\ge h$. For $W=S-1$ of height at least $w\ge C$, reindex the nonexceptional factors by $j=(\kappa+i)\bmod g$. Replacing $\zeta^j$ by $\zeta^\kappa\zeta^i$ in the numerator costs an error of height at least $B-C$ after multiplication by $b_i$. Every normalized factor is integral. The constant $\zeta^{\kappa g}=\eta^\kappa$ differs from one to height at least $B$, so
+\[
+         U(S)=\prod_{0<i<g}(1+W b_i)+O_\nu(B-C).
+\]
+In particular $U(S)-1=O_\nu(w-C)$ for $C\le w\le B$, with no parity assumption on $g$.
+
+For odd $g$, pair $i$ with $g-i$. The exact identity
+\[
+                b_i+b_{g-i}=1+(1-\eta)b_i b_{g-i}
+\]
+makes the coefficient of $W$ in each paired product integral as soon as $2C\le B$. The coefficient of $W^2$ has height at least $-2C$. Thus
+\begin{equation}\label{eq:cancel}
+ N(1+W)-W=O_\nu\big(w+\min\{B-C,w,2(w-C)\}\big).
+\end{equation}
+This proves cancellation in the original filtered ring.
+
+Apply \eqref{eq:cancel} to $W$ and $W_0$ from above. For $w=m_*$ or $w=w_*$ the bound is at least $m_*+C$. Indeed if $w\ge m_*$, then $w\ge B/2$ and the minimum is at least $C$ since $B\ge3C$. If $w_*<m_*$, then $c+c'>B$ and Lemma~\ref{lem:bounds} gives $c'\le C$. Thus $w_*\ge B-C$ and the minimum is at least $B-C$, which suffices. For example $p=3$, $e=e'=5$, $a:b=3:1$ gives $c=B=1/6$, $c'=C=1/18$ by \eqref{eq:eta}. The estimate without pairing would give $2w_*-C-m_*=0$ after normalization.
+
+\paragraph{The corrected middle factor.}
+Write $[n]_\theta=(\theta^n-1)/(\theta-1)$, with its geometric-sum interpretation for $n\ge0$. Put $L=1+W_0$ and $j=t+d'$. We have
+\[
+      1+W=L\eta^j,\qquad Z=\xi^j,\qquad
+      W-W_0=(\eta-1)L[j]_\eta .
+\]
+For $\theta=\eta,\xi$ the bracket $[j]_\theta$ has height at least $-c'$, and its difference from $t+d'$ has height at least $B-2c'$. Indeed in $[d']_\theta$ the $k$th term for $k\ge2$ has height at least $(k-1)B-kc'$. Use $[t+d']_\theta=[t]_\theta+\theta^t[d']_\theta$. Therefore
+\[
+ W-W_0-(\eta-1)[j]_\xi
+          = O_\nu\big(\min\{B+m_*-c',\,2B-2c'\}\big)
+          = O_\nu(m_*+C).
+\]
+For the last bound use $c'<B/2$ and either $c'\le C$ or $m_*\le B-c'$.
+Together with \eqref{eq:cancel} this proves integrality of the target $N(L)/\alpha$ and agreement of the corrected middle factor with it to height at least $C$. The two summands in the correction need not be integral separately after normalization.
+
+\paragraph{The high factor.}
+When $c\le B$ apply \eqref{eq:cancel} at the next level, with $\zeta^p,\xi,A,B$ in place of $\zeta,\eta,B,C$. The arguments after removing the common centre are $D=\xi^{z-t}$ and $DZ$. Both differ from one to height at least $A-c'$. With $w=A-c'$ the bound in \eqref{eq:cancel} at this level is at least $A+B$, since $A\ge3B$ and $2c'<B$. The linear difference left by subtracting $Z-1$ is $(D-1)(Z-1)$, also of height at least $A+B$. Dividing by $\xi-1$ gives agreement to height at least $B$ and both factors are integral.
+
+When $c>B$ split $P^e_{pg}$ into $p$ successive blocks of length $g$. For $S=1+W$ or $1+W_0$ this gives
+\begin{equation}\label{eq:collapse}
+ \frac{P^e_{pg}(\zeta^\kappa S)}{R_g^p}
+       =P_p^2(S)(1+O_\nu(w_*-C)),
+       \qquad P_n^2(S)=\prod_{i=0}^{n-1}(S-\eta^i).
+\end{equation}
+Indeed in block $i$ the exceptional factor is $\zeta^\kappa(S-\eta^i)$. The same cyclic reindexing as above gives the other factors after division by $R_g$, with $\eta^i-1$ of height at least $B$. The factors $\zeta^\kappa$ together give $\eta^\kappa$ per block up to the stated error. No division by an exceptional factor is involved. The remaining scalar $\mu=R_g^p/(R_{pg}\epsilon)$ has valuation $-(p-1)B-c$.
+
+The polynomial identity
+\begin{equation}\label{eq:newdiff}
+        P_p^2(\eta T)-P_p^2(T)=(\eta^p-1)T P_{p-1}^2(T)
+\end{equation}
+follows by extracting the common factors. Starting at $T=\xi^{u'}$, the first numerator factor has height at least $c$ and the others at least $B$. Every step $T\mapsto\eta T$ changes $P_p^2$ by a term of height at least $A+(p-1)B$ since $T-1$ stays of height at least $B$. Thus $\mu P_p^2(L)$ is integral, taking $z-t$ modulo $p^2$. With $d'$ fixed, the difference on passing from $L$ to $L\eta^{t+d'}$ after the same normalization has height at least $r$. Lagrange interpolation in $d'$ loses at most $(p-1)c'$, since all interpolation denominators are units. Apply this to the polynomial difference before restoring the factors in \eqref{eq:collapse}. Both normalized polynomials are now integral. Since $c'\le C$ here, $w_*-C\ge C$, so the final agreement holds to height at least $\min(C,r-(p-1)c')>0$.
+
+The estimates persist on products. Summing against the normalized right rows now gives exactly the residue maps for $B_0$ after the stated permutations of the middle parameters. The multiplier $\eta^{t'd'}$ differs from one to height at least $B-c'>0$. Feasibility, balance and the unchanged weights prove Theorem~\ref{thm:odd}.
+
+\subsection{A second binary proof using the same physical correction}\label{sec:binaryagain}
+The linear change \eqref{eq:linearcor} also works in the large-allocation case of Theorem~\ref{thm:hidden}. Here we give an alternative to Lemma~\ref{lem:quarter} and the ensuing change of basis. The key is to estimate an increment before reading the short coefficient.
+
+Set $p=2$, $\eta=\iota$, $\xi=-1$, $A=1$, $B=1/2$, $C=1/4$, $a\ge b$, $c>C$. Use the basis \eqref{eq:powbasis} and the correction \eqref{eq:linearcor}, with the short sign convention $1-Z$ of Section~\ref{sec:binary}. The arguments for the weights and the unperturbed reductions still apply. Indeed $C<c\le B$ uses digit two, with the same two-digit channel at $B$, and $c>B$ uses digit one. The first correction coefficient has valuation $(e-4)/4\ge0$. Both changes are monic over $\OO[Z]/(Z^2-1)$ as before.
+
+Fix $d'\in\{0,1\}$ and work only in the height on $u'$ with charge $r=1-c$. Put
+\[
+     S=\eta^{z-t}\xi^{u'},\quad j=t+d',\quad D=S\eta^j,\quad
+     Z=\xi^j,\quad m=\min(c,B).
+\]
+The target long argument is $\zeta^\kappa S$, the changed argument $\zeta^\kappa D$. We have $\nu(S-1)\ge m$ and $\nu(D-S)\ge B$. In the low polynomial the capped count gives an error of height at least $B-C$ after division by $D_K^e$, by subtracting products one factor at a time.
+
+For the middle polynomial the formulas for $N,U$ are valid with even $g$. We have
+\[
+     U(S)-1=O_\nu(m-C),\qquad U(D)-U(S)=O_\nu(B-C).
+\]
+The second bound follows by telescoping the nonexceptional factors, since their differences each have height at least $B-C$. Hence
+\[
+     N(D)-N(S)-(D-S)=O_\nu(m+B-C).
+\]
+In replacing $D-S$ by $(\eta-1)[j]_\xi$ the two errors have heights at least $B+m$ and $2B$. Indeed $[j]_\eta$ and $[j]_\xi$ both agree with the fixed integer $j$ to height at least $B$. After division by $\alpha$ we retain precision $B-C$.
+
+For $c\le B$ repeat the increment argument on $S^2=\xi^{z-t}$ and $D^2=S^2 Z$, with levels $A,B$ and starting height $A$. The subtracted linear term is $Z-1$, so the normalized precision is $A-B$. For $c>B$, use \eqref{eq:collapse} with $w_*$ replaced by $B$, valid here because $d'$ is fixed. Equation~\eqref{eq:newdiff} gives precision $r$ on the normalized polynomial before restoring the other factors. Altogether the changed long row is integral and agrees with the target to height at least $\varepsilon=\min(C,r)$ at each of the two values of $d'$.
+
+Multiplication by $\iota^{t'd'}$ only changes an integral row to order $B$. In the second left short column the factor $(1-Z)/\tau$ supplies at least $c'$ additional height. The two coefficients in $d'$ are read at zero and by a difference divided by $\sigma_0$ of valuation $c'$. Since $\varepsilon\ge c'$ by Lemma~\ref{lem:regime}, the only possible residual error is from the first column into the coefficient of $d'$, with $c'=C$. It is independent of the right characters since $B>c'$. This is exactly the error allowed in Section~\ref{sec:binary}. Lemma~\ref{lem:oneway} gives balance.
+\begin{corollary}\label{cor:allp}
+For every prime $p$, take $e=p+2$ and $n=p^e$. There are phases on registers of sizes $pn,n,pn$ with identical prices for every collinear placement at every finite place, yet with unequal prices at the place above $p$ on a cut after copying the middle register. At that cut they are separated for every positive scale.
+\end{corollary}
+\begin{proof}
+Use the two pairings above with $e'=e$ and a single middle variable $s\in C_n$ contributing $\zeta^{s(v+v')}$. The reduction and cut argument of Corollary~\ref{cor:copy} works verbatim. The two character tables on the cut have digit weights $(A,A)$ and $(B,2A-B)$ by \eqref{eq:smith}, with $A=\delta_1$, $B=\delta_2$. For gap $d$ put $\beta=\lambda/d$. Apply \eqref{eq:spread} with $x=e^{-\beta B}$, $t=e^{-\beta(A-B)}$ and $y=xt$. The excess of the second exponential sum over the first in each block is at least
+\[
+                 e^{-\beta B}\big(1-e^{-\beta(A-B)}\big)^2>0 .
+\]
+For $p=2$ this bound is exact. The common block count and the increasing logarithm preserve strict separation.
+\end{proof}
+
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/collinear-tensors/Lean/README.md}{Verification scope}}\par
+\begin{thebibliography}{9}
+\bibitem{Residue} AxelHu, with Dot, \href{https://github.com/AxelHu/entropy-and-tensors/blob/718c7450b1c71325da75f55ed386fa8d35541c4d/papers/spectral-residue/paper.tex}{Spectral reduction and hidden phases in doubled codes}, Sections 1--2.
+\bibitem{KW} M.~K\"unzer and H.~Weber,
+\href{https://arxiv.org/abs/math/0103125}{On the cyclotomic Dedekind embedding and the cyclic Wedderburn embedding}, Proposition 3.15.
+\bibitem{Curve} OpenAI,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I}{The arithmetic tensor curve, I}, 30 December 2026.
+\bibitem{Path} \emph{Tensor prices and canonical distributions on a line}, companion note, 1 January 2027. The source file is \texttt{PathPrices.tex}.
+\end{thebibliography}
+\end{document}

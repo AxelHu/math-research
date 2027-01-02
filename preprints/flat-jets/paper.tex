@@ -1,0 +1,1465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={A Cantor square invisible to quasianalytic functions},pdfsubject={Smooth interval images and the Denjoy--Carleman threshold in all powers}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Cantor powers and quasianalytic maps}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\di}{\dim_{\mathrm H}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bsum}[2]{\Sigma_{#1}(#2)}
+\newcommand{\E}{\mathcal E}
+\newcommand{\boxup}{\overline{\dim}_{\mathrm B}}
+\newcommand{\Id}{\mathrm{Id}}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={A Cantor square invisible to quasianalytic functions}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}A Cantor square invisible to quasianalytic functions\par}
+\medskip
+{\large Smooth interval images and the Denjoy--Carleman threshold in all powers\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+
+\begin{abstract}
+There is a Cantor set $E$ on the line for which $E^2$ has
+length $\sqrt 2$ and every quasianalytic real-valued function
+maps $E^2$ to a set of length zero. The same holds for every
+function definable in any o-minimal expansion of the real field.
+Yet $F(x)+F(y)$ maps the square onto $[0,1]$, where $F$ is a
+smooth diffeomorphism and all derivatives of positive order of
+$F-\Id$ vanish on $E$. In particular this function and $x+y$
+have identical derivatives of every positive order on the square.
+
+One can prescribe \emph{any} nonquasianalytic Denjoy--Carleman
+weight for $F$, even with the Beurling estimates. A single example
+works for all Gevrey orders greater than one. For every $k\ge2$
+we give a version in which the distinction holds in each power
+$E^{qk}$ with $q$ output coordinates. We calculate the critical
+measures and show that the change of variables preserves the
+Hausdorff and packing dimensions of all linear images of all
+subsets of all finite powers.
+
+For a family of weights we characterize when the set can be fixed
+and when the function can also be fixed. The first question is
+governed by the decay of the tails of the Denjoy--Carleman series,
+the second by summable majorants of its terms.
+\end{abstract}
+\tableofcontents
+
+\section{Two functions with the same positive-order derivatives}\label{sec:intro}
+
+Let $E^r$ denote a Cartesian power and $\bsum rE$ the set of
+sums of $r$ elements of $E$. We normalize $\HH^q$ to agree with
+Lebesgue measure $\LL^q$ on $q$-planes. Consider first a square.
+Our example satisfies
+\[
+    \LL^1(E+E)=0,\qquad
+    \dim_{\mathrm H}(E+E)=1,\qquad F(E)+F(E)=[0,1] .
+\]
+The same nullity that holds for addition holds for every analytic
+scalar function, for every distance to a fixed centre and even
+for a function pieced together from finitely many definable maps.
+On $E$, $F'=1$ and $F^{(j)}=0$ for $j\ge2$. The small differences
+of the \emph{values} of $F-\Id$ across gaps in $E$ account for the
+whole interval.
+
+\subsection{Statements}
+
+We use Denjoy--Carleman weights with the factorial included.
+Thus $M_0=1$, $M_n>0$, and $M_n/M_{n-1}$ is nondecreasing
+and tends to infinity. We may take $M_1\ge1$ after multiplication
+by a geometric sequence. For a smooth scalar function $f$ on an
+open set and a compact subset $L$ write
+\begin{equation}\label{eq:seminorm}
+       \|f\|_{M,L,h}
+       =\sup_{\alpha,\ x\in L}\frac{|\partial^\alpha f(x)|}
+                                            {h^{|\alpha|}M_{|\alpha|}} .
+\end{equation}
+The Roumieu class $\E^{\{M\}}$ requires finiteness on each $L$
+for some $h>0$, and the Beurling class $\E^{(M)}$ requires it
+for every $h>0$. By the Denjoy--Carleman theorem
+\cite[Theorem 3.6]{Rainer}, either class is quasianalytic precisely
+when
+\begin{equation}\label{eq:dc}
+                      \sum_{n\ge1} M_{n-1}/M_n=\infty .
+\end{equation}
+In this case the full jet at a point determines the function on
+its connected domain. Quasianalytic maps below may be taken
+\emph{locally} in any of these quasianalytic classes, component
+by component. We give a criterion in terms of germs that applies
+more generally. Definability throughout allows real parameters.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $k\ge2$, a weight $M$ for which the series
+in \eqref{eq:dc} converges, and $\eps>0$. There are a Cantor
+set $E\subset[0,1/k]$ of Hausdorff dimension zero and an increasing
+smooth diffeomorphism $F\colon\R\to\R$ with the following properties.
+\begin{enumerate}
+\item $F-\Id$ belongs to $\E^{(M)}$, has support in
+$[0,1/k]$, has $C^1$ norm less than $\eps$, and satisfies
+\begin{equation}\label{eq:jets}
+                 (F-\Id)^{(j)}(x)=0
+                    \qquad(x\in E,\ j\ge1).
+\end{equation}
+\item Put $K=F(E)$. Then $\bsum kK=[0,1]$ and outside a set of
+Hausdorff dimension zero the unordered representation is unique.
+For every $q\ge1$, applying $\sum_{i=1}^k F(y_i)$ to each of
+$q$ successive blocks maps $E^{qk}$ onto $[0,1]^q$.
+\item For every $q\ge1$ and every quasianalytic
+$\Phi:O\to\R^q$, with $O$ open in $\R^{qk}$,
+\begin{equation}\label{eq:nil}
+                         \LL^q(\Phi(E^{qk}\cap O))=0 .
+\end{equation}
+The same conclusion holds for every map $\Phi:O\to\R^q$
+definable in any o-minimal expansion of the real field. In this
+last assertion $O$ may be any definable subset of $\R^{qk}$
+and no continuity is required.
+\item For $X=E$ or $K$, and for all $r,q\ge1$,
+\begin{equation}\label{eq:crit}
+ \di X^r=\lfloor r/k\rfloor,\qquad
+ \HH^q(X^{qk})=\frac{(qk)!}{q!\,k^{q/2}} .
+\end{equation}
+For any subset $B\subset E^r$ and any linear map $A$ into a
+Euclidean space, the two sets $A(B)$ and $A(F^{\times r}(B))$
+have the same Hausdorff dimension and the same packing dimension.
+\end{enumerate}
+\end{theorem}
+
+Part (iii) applies at once to all the indicated classes. For the
+positive assertion in (ii) the set can depend on the weight $M$.
+The restriction to convergent series is necessary by (iii).
+In the definable assertion, both the map and its domain may
+vary with the expansion of the real field. In particular the
+map $F$ we construct cannot be definable in any such expansion.
+
+\begin{corollary}\label{cor:gevrey}
+The same $E$ and $F$ can be used with $F$ in every Beurling
+Gevrey class of order $s>1$. They can even be chosen with
+$F$ in the Beurling classes for all weights with quotients
+$n\log(en)^{1+\eta}$, $\eta>0$.
+\end{corollary}
+\begin{proof}
+Take $M_n/M_{n-1}=n\log(en)(\log\log(e^e n))^2$. The series
+converges by the integral test. The quotient is eventually smaller
+than each one in the statement and than $n^s$ for each $s>1$.
+\end{proof}
+
+\subsection{A local obstruction}
+
+There is a precise constraint on a smooth map having positive
+volume. For a set $I$ of $k$ coordinate positions write
+\[
+ H_I=\{v:\ v_j=0\ (j\notin I),\ \sum_{j\in I}v_j=0\},
+\]
+and let $P_{I,z}$ be the affine orthogonal projection onto
+$z+H_I^\perp$. It fixes $z$ and retains the coordinates outside
+$I$ and the sum on $I$.
+
+\begin{theorem}\label{thm:germ}
+If $\Phi:O\to\R^q$ is smooth on an open subset of $\R^{qk}$ and
+$\LL^q(\Phi(E^{qk}\cap O))>0$, there are $I$ and a set of
+positive $\HH^q$ measure of points $z\in E^{qk}\cap O$ at which
+\begin{equation}\label{eq:flat}
+                       \Phi-\Phi\circ P_{I,z}
+\end{equation}
+has zero jet of every order, including order zero, but is a
+nonzero germ. In fact the images of the points with this property,
+as $I$ varies, carry all but a null set of the image.
+\end{theorem}
+
+This proves the quasianalytic obstruction as soon as the theorem
+is established. Affine substitution and subtraction preserve
+the bounds \eqref{eq:seminorm} locally, with a possible change
+of $h$. No closure under differentiation of a fixed weight class
+is needed. For a vector map it suffices to apply uniqueness to
+each scalar component of \eqref{eq:flat}.
+
+\subsection{When can we keep the same set?}
+
+A single $E$ can work for a whole family of weights. Whether
+the function can also be fixed is a different question.
+For a weight $M$ put
+\[
+        \mu_j(M)=\frac{M_j}{M_{j-1}},\qquad
+        u_M(j)=\frac{1}{\mu_j(M)},\qquad
+        R_M(n)=\sum_{j>n}u_M(j).
+\]
+For a nonempty family $\mathcal M$ of nonquasianalytic weights
+consider two conditions.
+\begin{description}[style=multiline,leftmargin=3.1em,font=\normalfont]
+\item[\textup{(T)}] There is a sequence $b_n\to0$ such that for
+each $M\in\mathcal M$, $R_M(n)\le b_n$ for all sufficiently large
+$n$ depending on $M$.
+\item[\textup{(S)}] There is a positive nonincreasing summable
+sequence $a_j$ such that for each $M\in\mathcal M$ there is a
+constant $C_M$ with $u_M(j)\le C_M a_j$ for all $j$.
+\end{description}
+Both conditions are independent of geometric renormalizations.
+For (T), a factor depending on $M$ is harmless since one can
+replace a positive null sequence by its square root.
+
+\begin{theorem}\label{thm:family}
+Fix $k\ge2$.
+\begin{enumerate}
+\item Condition \textup{(T)} is necessary and sufficient for
+the existence of a compact $E\subset\R$ with
+$\LL^1(\bsum kE)=0$ such that for every $M\in\mathcal M$
+there is $F_M\in\E^{\{M\}}(\R)$ with $F_M'=1$ on $E$
+and $\LL^1(\bsum k{F_M(E)})>0$.
+If \textup{(T)} holds, we can achieve all the conclusions of
+Theorems~\ref{thm:main} and~\ref{thm:germ} at once, with $E$,
+$K$ and even $F_M|_E$ independent of $M$.
+\item Condition \textup{(S)} is necessary and sufficient for the
+same assertion with a single $F$ on the line. Again the full
+conclusions hold, with one compactly supported perturbation
+of the identity satisfying the Beurling estimates for every $M$.
+\end{enumerate}
+There are families satisfying \textup{(T)} but failing
+\textup{(S)}. The family of all nonquasianalytic weights fails
+even \textup{(T)}.
+\end{theorem}
+
+Every countable family satisfies (S). For a list $M^l$, take
+$a_j=\sum_l 2^{-l}u_{M^l}(j)/(1+R_{M^l}(0))$. At the opposite
+extreme, for any countable list of examples from our construction,
+one can choose a single nonquasianalytic weight for which
+\emph{every} Roumieu observation as in \eqref{eq:nil} still
+has null image on all of them. This follows from the more
+general obstruction in Section~\ref{sec:tails}.
+
+The construction in Sections~\ref{sec:method}--\ref{sec:stages}
+uses (T) only to choose the heights of certain plateaux. For
+Theorem~\ref{thm:main} alone take $\mathcal M=\{M\}$.
+Section~\ref{sec:families} proves the remaining assertions of
+Theorem~\ref{thm:family}. The appendix gives the exact sizes
+of the families needed to distinguish the two questions.
+
+\subsection{Context}
+
+A sumset interval by itself is compatible with a very small
+summand set. For instance Gorodetski, Luna and Wood
+\cite[Theorems 2 and 6]{GLW} obtain intervals using sets of zero
+logarithmic capacity or zero measure for a prescribed gauge.
+For results on the Hausdorff dimensions of repeated sumsets see
+K\"orner \cite{Korner} and Schmeling and Shmerkin \cite{SS}.
+The two sums $\bsum kE$ and $\bsum kK$ here both have dimension
+one. They differ in length.
+
+The quantifier over mappings is important. Bate \cite{Bate}
+studies typical Lipschitz images of purely unrectifiable sets.
+For self-similar sets with a dense orbit of planes, Farkas
+\cite[Theorem 1.5]{Farkas} gives nullity for all $C^1$ maps
+under a rank condition. In our example the map in part (ii) of
+Theorem~\ref{thm:main} is itself smooth, with identical
+positive-order derivatives on the set to those of a linear map
+having null image. The distinction we study is between classes
+of functions at the same order of differentiability.
+
+\section{How the construction works}\label{sec:method}
+
+Write $Z=\{0,1\}^{\NN}$ for binary names with the fair product
+law $\rho$. Use positive digit indices and let $t(z)$ denote the
+binary value in $[0,1]$, $t_a(z)$ its truncation to $a$ digits.
+A word $w$ of length $a$ gives a cylinder $[w]$ of mass $2^{-a}$.
+Call a word mixed if it contains both symbols. Put
+\[
+ Q=[0,1/k]^k,\quad \sigma x=\sum_i x_i,\quad
+ H=\ker\sigma,\quad u=k^{-1}(1,\ldots,1),\quad P=\{p:\sigma p=1\}.
+\]
+We will construct continuous maps $X,Y:Z\to Q$ such that
+\begin{equation}\label{eq:graph}
+                \sigma X(z)=t(z),\qquad X(z)=F^{\times k}(Y(z)).
+\end{equation}
+We keep both names of dyadic points. Put
+\[
+ G=X(Z),\quad G'=Y(Z),\quad
+ K=\bigcup_i X_i(Z),\quad E=\bigcup_i Y_i(Z).
+\]
+Most of the work is to control the two different sums
+$\sigma X$ and $\sigma Y$ in the same construction.
+
+\subsection{Two types of stages}
+
+At ordinary stages we assign a vector $p\in P$ to a mixed
+cylinder. At a small scale, increments of the parameter on a
+subcylinder are assigned to the coordinates of $X$ with these
+velocities. Different separated cylinders can be given different
+velocities. Assigning the increment to a missing coordinate will
+make incomplete patterns have dimension zero. Assigning velocities
+at which a linearization loses rank will give a null image on
+part of the graph. The same ordinary stages will force every
+$C^1$ hypersurface to have zero graph mass.
+
+At the other stages we insert small plateaux in $F-\Id$ and
+choose $Y$ on them. One stage has three lengths, in decreasing
+order,
+\[
+              R,\qquad d=2^{-v},\qquad d/M_* ,
+\]
+where $M_*$ is a large power of two. For a chosen block, on each
+parameter interval of length $d$, the value of $F-\Id$ in one
+coordinate increases by $d/M_*$ from one subinterval to the
+next. The other coordinates see no new correction. The sum
+$\sigma Y$ is therefore confined to an interval of length
+$O(d/M_*)$. We can do this with arbitrarily small derivative
+bounds because we place the plateaux at a much larger spatial
+scale $R$. The number and widths of all the plateaux of a stage
+are fixed \emph{before} we choose $d$.
+
+For each such stage there will be other, separately specified
+blocks. On these blocks a parameter interval of length $d/M_*$
+gives a graph piece of comparable diameter. Thus we also control
+the cost of taking a product with these blocks. Nullity of the
+one-dimensional sum alone would not justify this product step.
+
+\subsection{Ordinary and exceptional representations}
+
+An entry of $E^r$ has the form $Y_i(z)$. Group entries sharing
+the same name. A group is complete if it uses all $k$ coordinates.
+At $r=qk$ all but a set of dimension at most $q-1$ will come
+from $q$ complete groups. This reduces the observation problem
+to permutations of $(G')^q$.
+
+Consider the derivative of a map from this product into $\R^q$.
+If no choice of $q$ velocities makes the output columns dependent,
+at least one block of the derivative must kill all of $H$.
+We prove this elementary fact in Section~\ref{sec:area}. If the
+map locally reads that block only through its sum, the plateaux
+give a null image. Otherwise the derivative condition can only
+be effective on a positive part of the graph when all the
+transverse derivatives vanish there to every order. This will
+give Theorem~\ref{thm:germ}.
+
+\section{Placing the plateaux}\label{sec:alphabet}
+
+\subsection{Cutoffs with a common plateau}
+
+Use a family satisfying (T), normalized so that $\mu_1(M)\ge1$.
+At stage $s\ge1$, we distinguish one reference weight in the
+family to construct the graph. The transition regions of
+the cutoffs will stay away from its final coordinates.
+
+\begin{lemma}\label{lem:cutoff}
+Fix $0<\ell<1$, $s\ge1$, and an integer $N\ge1$. For a
+nonquasianalytic weight $M$ there is a smooth cutoff $B$
+in $\E^{(M)}$, equal to one on $[-\ell,\ell]$, supported
+in $(-4\ell,4\ell)$, with
+\[
+                      0\le B\le1,\qquad |B'|\le 8/\ell .
+\]
+If $R_M(N)<\ell/(16s)$ we can also arrange
+\begin{equation}\label{eq:uniform}
+                 \|B\|_{M,\R,2/s}\le (4sN/\ell)^N .
+\end{equation}
+Here and below the seminorm on the full line is used for
+compactly supported functions.
+\end{lemma}
+\begin{proof}
+We spell out the convolution construction of nonquasianalytic
+cutoffs \cite[Section 3, in particular Corollary 3.12]{Rainer}
+to make the dependence on the tail explicit. Convolve the
+indicator of $[-2\ell,2\ell]$ with uniform probability densities
+on intervals centred at zero, two of length $\ell/4$, then a
+sequence of lengths $d_j$ with sum at most $\ell/2$. The
+infinite convolution of the probabilities exists as the law
+of an absolutely convergent random sum. We have the stated
+support, plateau and range. Using the distributional derivative
+of one of the two initial densities gives the first derivative
+bound. Using the first $n$ of the $d_j$ instead gives
+\[
+                  \|B^{(n)}\|_\infty\le
+                         \prod_{j=1}^n(2/d_j).
+\]
+Indeed these are the total variation norms of their derivatives.
+The initial factors give a continuous convolution and the other
+probabilities preserve the bound, so the derivatives are continuous.
+
+Under the tail hypothesis take $d_j=\ell/(4N)$ for $1\le j\le N$,
+then $d_j=L_j/\mu_j(M)$ with $L_j\ge s$, $L_j\to\infty$ and
+$\sum_{j>N}d_j\le\ell/4$. Such multipliers exist by grouping
+successive tails of a convergent series. For example start with
+$s$ and add $s$ on each of a sequence of tails with
+$sR_M(N_i)<2^{-i}\ell/16$. Up to order $N$ the factors in the
+normalized derivative estimate at $h=2/s$ are at most
+$4sN/\ell$, and beyond $N$ they are $s/L_j\le1$. This proves
+\eqref{eq:uniform}. For each fixed $h>0$ the normalized factors
+tend to zero, proving all the Beurling bounds. If the tail
+hypothesis fails use a larger $N$ for this weight alone.
+\end{proof}
+
+\subsection{Keeping a second coordinate free}
+
+Let $\|s\|_{\R/\Z}$ denote distance to the integers. In units
+of a period $R$, put
+\[
+              T=\{0,1/8,3/8\},\qquad S=\{1/16,1/4\}.
+\]
+Write $\operatorname{dist}_{\R/\Z}$ for circle distance to a set.
+
+\begin{lemma}\label{lem:sites}
+Given any real $b$, there are $\theta\in T$ and $\xi\in S$ with
+\[
+ \operatorname{dist}_{\R/\Z}(b-\theta,T)\ge 1/32,\qquad
+ \operatorname{dist}_{\R/\Z}(b-\xi,T)\ge 1/32 .
+\]
+Each element of $S$ is itself at distance at least $1/16$ from $T$.
+\end{lemma}
+\begin{proof}
+The six unordered two-term sums of $T$, allowing repetitions, are
+distinct modulo one and separated by at least $1/8$. At most
+one such pair can give a sum at distance less than $1/32$ from $b$. It rules out
+at most two of the three choices for $\theta$. The two options
+in $S$ differ by $3/16$, at distance at least $1/16$ from every
+difference of two points of $T$. They cannot both fail.
+\end{proof}
+
+Here is a precise use of the lemma. Suppose the old function
+$F_0$ is a translation in a neighbourhood of each coordinate
+of a point $y^0$ and $\sum_i F_0(y_i^0)=t_0$. We work within
+those neighbourhoods. We want a point $y$ with
+\[
+     \sum_i F_0(y_i)=t-\lambda,\qquad
+     |t-t_0|\le 2^{-12}R,\quad 0\le\lambda\le 2^{-12}R .
+\]
+Round coordinates $3,\ldots,k$ of $y^0$ to the nearest point
+of $R(\Z+1/16)$, keeping them fixed. At $t=t_0$, $\lambda=0$,
+the sum needed in the first two coordinates, divided by $R$,
+is a fixed real $b$. Take the nearest copy to $y_1^0$ of the
+phase $\theta$ or $\xi$ given by Lemma~\ref{lem:sites}.
+In the first case we may move this first coordinate a further
+distance at most $2^{-10}R$ to a small plateau. Set the second
+coordinate by the required sum. Its phase has distance at least
+$1/64$ from $T$ since
+\[
+                       1/32-2^{-10}-2\cdot 2^{-12}>1/64 .
+\]
+The movement of the whole point is bounded by $C_k R$. In the
+case $\xi$ every coordinate avoids the closed windows of radius
+$2^{-10}R$ around $R(\Z+T)$. In the case $\theta$ only the
+first coordinate enters a window. The phase choices work throughout
+the stated ranges of $t,\lambda$.
+
+\section{Constructing the parametrizations}\label{sec:stages}
+
+\subsection{Induction and requests}
+
+Start with $F_0=\Id$, $X^{(0)}=Y^{(0)}=ut$. At step $s$ let
+$F_{\rm old},X^{\rm old},Y^{\rm old}$ denote the previous
+approximations. We preserve the following facts.
+\begin{enumerate}
+\item The graph identities \eqref{eq:graph} hold for the
+approximants. At the constant names the values are $0,u$.
+All other names give points in the open cube.
+\item For a finite depth $N$, on each $N$-cylinder both
+graphs are affine functions of $t$ with velocity $u$.
+\item Every perturbation already inserted is constant on an
+open neighbourhood of each scalar coordinate of the current
+$Y$ graph. The neighbourhoods and constants can depend on the
+coordinate and the point.
+\end{enumerate}
+We increase $N$ as needed by subdivision. For the next stage
+write $m>N$ for a large starting depth and $n>m$ for its
+end. Requests of the following two kinds form a countable list.
+Repeat each infinitely often.
+\begin{itemize}
+\item Give a finite list of distinct mixed prefixes of equal
+length, with one prescribed $p\in P\cap\Q^k$ for each.
+\item Give such a list and single out one prefix, the target
+of a plateau stage.
+\end{itemize}
+The prefix length is less than $m$. In the arguments below
+we may fix a request and take $s$ arbitrarily large along its
+occurrences.
+
+\subsection{Ordinary stages}\label{sub:ordinary}
+
+On a specified cylinder use its $p$, and take $p=u$ elsewhere.
+On each $m$-word $w$ let $y_w$ be the old value at its left
+endpoint, using the name starting with $w$. Put $n=(s+1)m$
+and set
+\begin{equation}\label{eq:straight}
+       Y^{(s)}=y_w+p(t_n-t_m)+u(t-t_n).
+\end{equation}
+Keep $F$ unchanged and put $X^{(s)}=F_{\rm old}^{\times k}(Y^{(s)})$.
+The changes on the specified cylinders are
+$O_k((1+\max |p|)2^{-m})$. On their union there is a fixed
+positive distance to the walls, and all earlier perturbations
+are locally constant on the old coordinates, with a uniform
+neighbourhood radius by compactness. Taking $m$ large ensures
+the inductive facts and the identity $\sigma X^{(s)}=t$.
+Elsewhere the graph is unchanged. Require also
+$1+\max |p|\le m$.
+
+\subsection{Plateau stages}\label{sub:plateau}
+
+Set $M_*=2^s$ and $R=2^{12-m}$. Take $m\ge s^2+N+1$.
+The old scalar coordinates of the target form a compact subset
+of $(0,1/k)$. Choose $\eta>0$ so small that all these coordinates
+are in $[4\eta,1/k-4\eta]$. We shall insert a perturbation
+supported in $(2\eta,1/k-2\eta)$.
+
+Two cylinders of sufficiently many initial zeros or initial
+ones are disjoint from the specified prefixes and have their
+old coordinates in the two end intervals of length $\eta$.
+Leave these two cylinders unchanged. Their complement is compact
+with all old coordinates in the open interval. Take $m$ so large
+that on this complement a movement of $C_k R$ preserves the
+open-cube condition and stays inside all the required translation
+neighbourhoods. Also require $C_k R<\eta$ and refine the two
+end cylinders at depth $m$.
+
+For each of the remaining $m$-words use the calculation following
+Lemma~\ref{lem:sites} with $y^0=y_w$ and $t_0=t_m(w)$.
+Use the phase $\theta$ on the target and $\xi$ everywhere else.
+For each of the finitely many selected target windows choose
+$M_*$ disjoint open subintervals with closures inside the window.
+Mark their centres and choose $0<\ell_s<1$ so small that
+the closed intervals of radius $4\ell_s$ about them lie in
+their respective subintervals. Use the same list in a window
+whenever it is selected again.
+
+Take $N_s\ge s$ so large that $b_{N_s}<\ell_s/(16s)$ in (T)
+and the reference weight satisfies the same bound on $R_M(N_s)$.
+At the marked centres use translates of the cutoffs in
+Lemma~\ref{lem:cutoff} with $\ell=\ell_s$ and $N=N_s$.
+Denote by $B_s$ the sum of these cutoffs for the reference
+weight, weighted by $j/M_*$ in subinterval $j$, $0\le j<M_*$,
+over all selected windows. Its values lie in $[0,1]$. The
+supports are disjoint, so the same bounds apply to the sum.
+
+Only now choose $v>m$ very large, put $d=2^{-v}$ and
+$n=v+s$, and define
+\begin{equation}\label{eq:bump}
+                   F_s=F_{\rm old}+d B_s .
+\end{equation}
+On each target word read digits $v+1,\ldots,v+s$ as an integer
+$j$, so $t_n=t_v+jd/M_*$. Choose the first coordinate at the
+corresponding centre and use $\lambda=jd/M_*$ in the two-coordinate
+calculation. On other changed words use the safe phase with
+$\lambda=0$. The calculation gives a point $y$ for every name
+and ensures
+\[
+ \sum_i F_{\rm old}(y_i)=t-\lambda,\qquad
+        d\sum_i B_s(y_i)=\lambda,\qquad \sum_i F_s(y_i)=t .
+\]
+For a fixed $n$-prefix only the second coordinate moves with $t$.
+To restart with velocity $u$ at depth $n$, take the value just
+constructed at $t_n$ and add $u(t-t_n)$. For large $v$ the
+target coordinate stays within $\ell_s/2$ of its marked centre,
+all safe coordinates stay outside the closed windows, and all
+old translation neighbourhoods are respected. This defines
+$Y^{(s)}$ and we use $X^{(s)}=F_s^{\times k}(Y^{(s)})$.
+It proves the inductive facts on the new cylinders. On the two
+unchanged end cylinders they hold by the support condition.
+
+\subsection{Passing to the limit}
+
+At a plateau stage require
+\begin{equation}\label{eq:small}
+ d(4sN_s/\ell_s)^{N_s}\le 2^{-s},\qquad
+ d(1+8/\ell_s)\le 2^{-s-2}\min(1,\eps).
+\end{equation}
+These conditions are available by increasing $v$. Hence
+$F-\Id=\sum_s d B_s$, summing only over plateau stages, is
+in the reference Beurling class and has the asserted norm bound.
+Indeed for fixed $h>0$ the tail with $2/s\le h$ is summable
+in that seminorm by \eqref{eq:uniform}. The initial terms already
+satisfy the required estimates. Also $F'>1/2$ everywhere and
+$F$ equals the identity off $[0,1/k]$, so it is a diffeomorphism.
+
+The uniform changes of both graphs tend to zero as $m$ at
+the new stage tends to infinity. Take the successive starting
+depths large enough that after each end depth $n$ the uniform
+tail of the two graphs and of $F$ is at most $2^{-2n}$, and
+that all the current perturbations retain their constant values
+in neighbourhoods of the final coordinates. For the latter
+condition reserve less than half the uniform neighbourhood
+radius in (iii), using only the interiors of the prescribed
+plateaux and the exteriors of the closed support intervals for
+this purpose. Only finitely many past stages constrain any
+choice. One can bound the change at step
+$l>s$ by $2^{s-l}$ times the budget reserved at step $s$,
+for every $s<l$. Reserve also a positive wall margin for the
+points on all mixed prefixes of length at most $s$.
+
+The continuous limits satisfy \eqref{eq:graph}. At each point of
+$E$ every summand of $F-\Id$ is locally constant. The neighbourhood
+may shrink with the summand, but convergence of every derivative
+gives \eqref{eq:jets}.
+
+For any other $M\in\mathcal M$ replace just the cutoff profiles,
+using Lemma~\ref{lem:cutoff} at the same centres and widths.
+The derivative bound holds at every stage. By (T) the extra
+bound \eqref{eq:uniform} holds at all sufficiently late stages,
+so the new $F_M-\Id$ is in $\E^{(M)}$ by the same argument.
+Each summand agrees with its original version in a neighbourhood
+of every point of $E$, where both are constant. Thus the full
+values on $E$ agree, including order zero, and the graphs and
+all the sum identities on them remain the same.
+
+\begin{lemma}\label{lem:cost}
+At a plateau stage with the chosen target, the sum $\sigma Y$
+on each target $v$-cylinder has diameter at most $3\cdot2^{-n}$.
+On every other specified prefix the graph $Y$ on each
+$n$-cylinder has diameter at most $3\cdot2^{-n}$.
+\end{lemma}
+\begin{proof}
+The older offsets are constant on each $m$-word and are unchanged
+on its final values. The offset added in the target is
+$jd/M_*$. Thus $\sigma Y$ is $t-jd/M_*$ minus a constant on
+the $v$-word, up to error $k2^{-2n}$ from later perturbations.
+The first difference has oscillation $d/M_*=2^{-n}$ on that word.
+Taking $n$ sufficiently large gives the first assertion. The new
+speed $u$ on each $n$-cylinder and the uniform tail give the
+second assertion.
+\end{proof}
+
+\section{Dimension and critical measure}\label{sec:geometry}
+
+We record the size estimates in detail because an estimate
+for the diameter of a graph cylinder at \emph{every} depth
+would not follow from the plateau construction.
+
+\subsection{The size of one graph}
+
+Both graphs have upper box dimension one. Indeed it suffices
+to work with $G'$, since $F$ is bi-Lipschitz. At depths $a$
+between the previous end depth and $m$, the old graph is linear
+on each $a$-word. The change costs $O_k(m2^{-m})$. For
+$m\le a\le n$ in an ordinary stage, \eqref{eq:straight}
+gives diameter $O_k(m2^{-a})$. At a plateau stage, on an
+$a$-word in this range, first fix the index $j$ of the centre
+if one is used. Up to depth $n$ the motion is then only in
+the second coordinate on the changed words, and the reset at
+$n$ costs $O(2^{-n})$. Thus $M_*$ sets of diameter
+$O_k(2^{-a})$ suffice on each word, including the uniform tail.
+Since $\log_2 M_*=s\le\sqrt m$, the total covering number at
+scale $2^{-a}$ is at most $2^{a+o(a)}$. In the first range use
+also $m2^{-m}\le a2^{-a}$ for $a\ge2$. The lower bound follows
+from $\sigma X=t$.
+
+We have $\bsum kK=[0,1]$ by the same identity and $K\subset[0,1/k]$.
+Every coordinate is nonconstant on every mixed cylinder. Indeed
+take an ordinary stage there with the corresponding standard
+basis vector as velocity. Two names in a common $m$-cylinder
+whose next parameters are separated by $2^{-m-1}$ have distinct
+values in that coordinate, by \eqref{eq:straight} and the small
+tail. Together with the interior property at all nonconstant
+names, this shows that neither $E$ nor $K$ has isolated points.
+
+\subsection{Grouping by name}
+
+In an entry of $E^r$ write each coordinate as $Y_i(z)$. Treat
+the two constant names as fixed values and group the others by
+equality of names. We do not require a unique choice of name
+for a single coordinate. A group is complete when every index
+from 1 to $k$ occurs.
+
+The set of tuples admitting a representation with \emph{no}
+complete group is contained in a countable union of compact
+sets of dimension zero. Indeed fix the positions, coordinate
+indices, constant values and distinct mixed prefixes of equal
+depth separating the names. Assign to each of these prefixes
+velocity $e_i$ with $i$ missing. At arbitrarily late ordinary
+stages implementing this assignment, at most $2^{rm}$ sets of
+diameter $O_{k,r}(2^{-n})$ cover the specified tuples. This
+follows from \eqref{eq:straight} after fixing each $m$-word.
+As $n/m\to\infty$ the dimension is zero. The specifications
+are countable, and each can use the full compact cylinders.
+The same conclusion holds after applying $F$.
+
+Taking $r=1$ shows that $E,K$ are Cantor sets of dimension zero.
+With $l$ complete groups the tuple is obtained by copying
+coordinates from $l$ graph points and adjoining a tuple as in the
+preceding paragraph. Its dimension is at most $l$. To see this,
+cover the last factor by balls of radii $r_i$ and use
+$O_\eta(r_i^{-l-\eta})$ balls on the graph factors over each of
+them, for any $\eta>0$, by the upper box estimate.
+Since $l\le\lfloor r/k\rfloor$, this proves the upper dimension
+bound in \eqref{eq:crit}. For the reverse bound take independent
+graph factors, with any extra positions fixed, and use the
+Lipschitz map given by block sums after applying $F$.
+
+For $k$ entries from $K$, a complete group must be exactly
+a permutation of $X(z)$. Off the dimension-zero sums of incomplete
+patterns and the countably many dyadic sums, the sum determines
+the name and hence the unordered tuple. For $qk$ entries from
+$E$, the part outside the permutations of $(G')^q$ has dimension
+at most $q-1$.
+
+\subsection{The measure on complete groups}\label{sub:measure}
+
+Write $\lambda=Y_*\rho$ and $\lambda_q=\lambda^{\otimes q}$.
+Then
+\begin{equation}\label{eq:density}
+                       \HH^q\!\restriction (G')^q
+                                 = k^{-q/2}\lambda_q .
+\end{equation}
+First, $F$ acting in each coordinate preserves $\HH^q$ on every
+subset of every power of $E$. At distances at most $r$ its
+distortion factors are between $1-o(1)$ and $1+o(1)$, uniformly
+as $r\downarrow0$, by $F'=1$ on $E$ and the mean value theorem.
+Use small covers in both directions. On $G^q$ the normalized
+block sums $\sigma/\sqrt{k}$ are orthonormal coordinates of an
+orthogonal projection. Their joint distribution under the
+product of $X_*\rho$ has constant density $k^{q/2}$ on the
+projected cube. Applying this to compact parts and using
+regularity proves the lower bound in \eqref{eq:density}.
+
+For an upper bound take ordinary stages using $u$ everywhere.
+On each product of $m$-words the resulting graph is a flat
+cube of side $2^{-m}/\sqrt{k}$ up to error $O_q(2^{-2n})$.
+The flat unit cube has a finite open cover of normalized
+$q$-cost at most $1+\eta$ for each $\eta>0$. Indeed slightly
+enlarge a near-optimal cover and use compactness. It covers
+a small tube as well. Scaling the cover and adding over $2^{qm}$
+products proves the upper bound $(1+\eta)k^{-q/2}$ for the
+total mass. Let $\eta$ go to zero. This proves \eqref{eq:density}.
+
+We need two facts about coincidences. Each coordinate law of
+$Y$ is nonatomic, and two different coordinates of one block
+are almost surely distinct.
+For an atom, on each $m$-word the all-$u$ motion spends a fraction
+$O_k(2^{m-2n})$ near the given value within the tail error.
+For equality of coordinates $i\ne j$, restrict to a fixed mixed
+cylinder and use $e_i$ there. Their difference has speed one
+up to the truncation error, giving a fraction $O_k(2^{m-n})$.
+Mixed cylinders exhaust the nonconstant names.
+
+Two coordinate permutations of $(G')^q$ are disjoint up to
+$\HH^q$-null sets unless they differ just by permuting the
+$q$ whole blocks. Under either graph measure the names in distinct
+blocks are almost surely different, with nondyadic sums in the
+$X$ coordinates. If a block of the new arrangement mixes such
+old blocks it consists of incomplete groups. Its sum after $F$
+belongs to a set of dimension zero, a null event under the new
+graph measure. If there is no mixing, a block sum after $F$
+determines the same name in both arrangements, and distinct
+coordinates rule out any internal permutation. Use
+\eqref{eq:density} for each arrangement. There are $(qk)!/q!$
+orders modulo block permutations. This proves the measure
+formula in \eqref{eq:crit}.
+
+\subsection{All linear images preserve their dimensions}
+
+Let $D=(F-\Id)(E)$. For every integer $a>0$, Taylor expansion
+using \eqref{eq:jets} gives
+\[
+       |(F-\Id)(y)-(F-\Id)(x)|\le C_a |y-x|^a
+                                      \qquad(x,y\in E).
+\]
+Hence $\boxup D=0$. The same holds for $D^r$ and its linear
+images. Each of $A(B)$ and $A(F^{\times r}(B))$ is contained
+in the sum of the other with $A(D^r)$ or its negative. Adding
+a bounded set of upper box dimension zero cannot increase
+Hausdorff dimension, by the variable-radius product cover used
+above. It cannot increase packing dimension either, by the
+countable-cover characterization of packing dimension in terms
+of upper box dimension \cite[Chapter 3]{Falconer}. This proves
+the remaining dimension assertion.
+
+\section{Differential restrictions on the graph}\label{sec:area}
+
+In this section the graph product is $(G')^q$. We write
+$\mathbf Y$ for the map of $q$ names to their graph points.
+The parameters and graph points correspond one-to-one outside
+products with at least one dyadic parameter, since
+$\sigma F^{\times k}(Y(z))=t(z)$. A product of distinct mixed
+cylinders of a common depth will be called a separated product.
+Such products exhaust almost all names, by independence.
+We use \eqref{eq:density} to discard $\lambda_q$-null subsets.
+When working in name space, the image of a null set there is
+also null: the only multiple names have a dyadic parameter,
+and one can first take a Borel null envelope.
+
+\subsection{Regular hypersurfaces}
+
+\begin{lemma}\label{lem:tangent}
+Every Lipschitz graph of positive codimension over a linear
+subspace is $\lambda_q$-null. In particular, if $f$ is $C^1$
+on an open set in $\R^{qk}$, then
+$\lambda_q\{f=0,\ Df\ne0\}=0$ there.
+\end{lemma}
+\begin{proof}
+Every Borel set of positive $\lambda_q$ measure has chords
+in a dense set of directions, even locally at almost every one
+of its points. Take a density point of its preimage under
+$\mathbf Y$ in a separated product. We use products of equal-depth
+cylinders, by dyadic differentiation of the $q$ parameters.
+Fix a rational vector $w=(w_i)_{i=1}^q$ in $k$-blocks with
+$\sigma w_i\ne0$ for all $i$. Use arbitrarily late ordinary
+stages with velocities $p_i=w_i/\sigma w_i$.
+
+In the product of the $m$-words at this point the relative
+volume of the preimage tends to one. In parameters rescaled to
+$[0,1]^q$, choose two preimage points approaching its centre
+and its translate by $(a\,\sigma w_i)_i$, with $a>0$ small
+enough to stay inside. Every fixed ball about either point
+eventually meets the preimage. By \eqref{eq:straight}, the
+difference of the two graph points multiplied by $2^m$ tends
+to $a w$. Both graph points approach the given one. Such
+directions are dense. A Lipschitz graph misses an open cone
+of chord directions about any normal to its base. Use its
+closure if necessary. The regular zero set of $f$ is covered
+by countably many such graphs by the implicit function theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:allorders}
+If $f$ is smooth then at $\lambda_q$-almost every point of its
+zero set the full jet of $f$ is zero.
+\end{corollary}
+\begin{proof}
+Any zero of finite order is a regular zero of some partial
+derivative, possibly of order zero. Apply Lemma~\ref{lem:tangent}
+to this countable list.
+\end{proof}
+
+\subsection{A test with one column per block}
+
+Let $A:(\R^k)^q\to\R^q$ be linear with blocks $A_i$. Define
+\[
+           J(A)=\inf_{p_1,\ldots,p_q\in P}
+                       |\det[A_1p_1,\ldots,A_qp_q]| .
+\]
+It suffices to take rational $p_i$. Thus $J$ is Borel.
+
+\begin{lemma}\label{lem:last}
+If $J(A)>0$, then some block $A_i$ kills $H$.
+\end{lemma}
+\begin{proof}
+The vectors $A_i u$ form a basis. Use them as output coordinates,
+so the allowed columns are $e_i+w_i$ with $w_i\in W_i=A_i H$.
+Draw an arrow from $i$ to $j$ if some vector of $W_i$ has a
+nonzero $j$th coordinate. If every $W_i$ were nonzero, there
+would be a directed cycle. Take one of minimum length, allowing
+a loop. For each of its vertices choose a vector in $W_i$ giving
+the next arrow. Within the cycle there is no other possible
+outgoing arrow from this vertex by minimality. Multiply each
+chosen vector by a real scalar and keep the other columns fixed
+at $e_i$. The determinant is one plus a nonzero multiple of
+the product of these scalars, by expansion on the cycle. A real
+choice makes it zero, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+Let $\Phi$ be $C^1$ on an open set $O\subset\R^{qk}$, with
+values in $\R^q$. The part of $(G')^q\cap O$ on which
+$J(D\Phi)=0$ has null image under $\Phi$.
+\end{lemma}
+\begin{proof}
+Fix a separated product $C$ with image compactly inside $O$
+and fix rational velocities $p_i\in P$. At a late ordinary
+stage with these velocities on the given prefixes, on every
+product $C'$ of $m$-subcylinders the image under
+$2^m\Phi\circ\mathbf Y$, up to translation, lies in a uniform
+$o(1)$ neighbourhood of
+\[
+ \left\{\sum_i t_i D_i\Phi(x)p_i: 0\le t_i\le1\right\},
+                                    \qquad x\in\mathbf Y(C').
+\]
+Use \eqref{eq:straight}, $n/m\to\infty$ and uniform
+differentiability. The volume of the neighbourhood is at most
+the absolute determinant plus $o(1)$, uniformly. For example,
+if the assertion failed, take a converging subsequence of the
+bounded matrices. The neighbourhoods would be contained in
+shrinking neighbourhoods of the limiting compact parallelepiped,
+whose volume is the limit of the absolute determinants.
+
+For a compact subset $B$ of $C$ sum over the products $C'$
+meeting $B$. Their union decreases to $B$ along the stages.
+The parameter mass of each is $2^{-mq}$. We obtain
+\[
+ \LL^q(\Phi(\mathbf Y(B)))\le
+       \int_B|\det[D_i\Phi(\mathbf Y(z))p_i]_{i=1}^q|
+                                            \dd\rho^{\otimes q}(z).
+\]
+A Borel subset can be exhausted up to a null set by compact
+sets, and null sets have null image by \eqref{eq:density} and
+local Lipschitz continuity. On the part where $J=0$ partition
+the source by the first rational choice with absolute determinant
+less than $\eta>0$. Summing gives a bound by $\eta$, and then
+let $\eta$ decrease to zero. Countably many such products $C$
+suffice up to a null set.
+\end{proof}
+
+\subsection{Local functions of one sum}
+
+\begin{lemma}\label{lem:through}
+For any block $i$, the linear map $\pi$ retaining the other
+$q-1$ blocks and replacing block $i$ by its sum satisfies
+\[
+                            \HH^q(\pi((G')^q))=0 .
+\]
+Consequently a map into $\R^q$ factoring locally through
+$\pi$ by locally Lipschitz maps gives a null image on that part
+of $(G')^q$.
+\end{lemma}
+\begin{proof}
+On a fixed separated product use a late plateau stage with
+prefix $i$ as target and the remaining prefixes specified.
+Lemma~\ref{lem:cost} gives a cover of the projected product by
+at most $2^{v+(q-1)n}$ sets of diameter $O_q(2^{-n})$.
+The total $q$-cost is $O_q(2^{v-n})=O_q(2^{-s})$.
+Pass to arbitrarily late stages and use the null-set assertion
+at the start of the section. The last claim follows by countable
+localization.
+\end{proof}
+
+\section{When positive volume forces a nonzero flat germ}\label{sec:flat}
+
+\subsection{Proof of Theorem~\ref{thm:germ}}
+
+The part not in a permutation of $(G')^q$ gives a null image
+by Section~\ref{sec:geometry} and local Lipschitz continuity.
+Absorb a permutation into $\Phi$ and work on one product.
+By Lemmas~\ref{lem:upper} and~\ref{lem:last}, up to a null set
+of image values, the map is read at points where
+\[
+                      D\Phi(z)H_I=0
+\]
+for one of the $q$ blocks $I$.
+
+Fix $I$. For each vector of a basis of $H_I$ and each output
+coordinate apply Corollary~\ref{cor:allorders} to the corresponding
+directional derivative. At almost every point of the indicated
+locus all derivatives of these functions vanish. By symmetry of
+the differentials, at every positive order the multilinear
+differential of $\Phi$ at $z$ vanishes whenever one argument
+is in $H_I$. Decompose each argument into its projections onto
+$H_I$ and $H_I^\perp$. Multilinearity shows that the Taylor
+coefficients agree with those of $\Phi\circ P_{I,z}$, including
+the common value at $z$.
+
+It remains to exclude the points where \eqref{eq:flat} actually
+vanishes in a neighbourhood. At each such point the map locally
+factors smoothly through the map $\pi$ in Lemma~\ref{lem:through},
+since the affine projection $P_{I,z}$ itself factors through
+$\pi$. Countably many of the neighbourhoods cover these points,
+so they give a null image. This proves the assertion about image
+values. A positive measure image requires positive source
+measure, and there are only finitely many permutations and block
+choices. This proves Theorem~\ref{thm:germ}.
+
+\begin{remark}\label{rem:second}
+Symmetry in order two alone suffices here. In fact, for a fixed
+linear map $P$ consider the locus $Df=Df\circ P$, where $P$
+acts on the input to the differential. Apply
+Corollary~\ref{cor:allorders} to the components of
+$Df-Df\circ P$. This gives invariance under $P$ in the last
+slot at all orders almost everywhere on the locus. Symmetry in
+order two gives the first-order condition for the map $Df$
+itself there. Induction on the order, applied to $Df$ with
+values in the space of linear maps, gives invariance in all
+the other slots as well. Each step discards only a null set.
+\end{remark}
+
+\subsection{Definable functions}
+
+Here we use only $C^1$ cell decomposition and the definability
+of partial derivatives of definable $C^1$ maps
+\cite[Theorem 2.10 and Section 2]{Loi}. Fix any o-minimal
+expansion of the real field. Partition the domain into finitely
+many definable $C^1$ cells on which the map is $C^1$, taking
+a common refinement for its components. On every cell of
+positive codimension the intersection with $E^{qk}$ has zero
+$\HH^q$ measure by Lemma~\ref{lem:tangent},
+\eqref{eq:density} and the lower-dimensional remainder.
+On such a cell the restriction of the map is locally Lipschitz
+in manifold charts, so the image in question is null.
+
+Each full-dimensional cell is open. On it work again with each
+permutation of the graph product. By Lemmas~\ref{lem:upper}
+and~\ref{lem:last}, we need only examine the finitely many sets
+\[
+                         \{z:D\Phi(z)H_I=0\}.
+\]
+They are definable. Decompose each into $C^1$ cells. On a cell
+of positive codimension apply the same null-set argument.
+On each open cell integrate the vanishing derivatives on small
+balls along the affine slices parallel to $H_I$. The map locally
+factors through $\pi$ and Lemma~\ref{lem:through} finishes the
+proof. This proves (iii) of Theorem~\ref{thm:main}, the
+quasianalytic case having already followed from
+Theorem~\ref{thm:germ}.
+
+\begin{corollary}\label{cor:higher}
+If $\Phi$ is definable with values in $\R^D$, $D\ge q$, and
+the image of its domain has definable dimension at most $q$,
+then $\HH^q(\Phi(E^{qk}\cap O))=0$.
+\end{corollary}
+\begin{proof}
+Decompose the image into $C^1$ cells. The lower-dimensional
+ones contribute nothing. On a $q$-cell, near every point
+some projection onto $q$ coordinates is bi-Lipschitz on the
+cell after shrinking the neighbourhood. Apply the theorem to
+the finitely many coordinate projections composed with $\Phi$
+and then use a countable cover.
+\end{proof}
+
+\section{A restriction imposed by a fixed set}\label{sec:tails}
+
+\subsection{Propagation along a line}
+
+We use the derivative propagation argument of Bang, as in
+\cite[proof of Theorem 5.1]{Rainer}. We include a dyadic form
+with the constants and indices we need. Here the weight need
+not be quasianalytic.
+
+\begin{lemma}\label{lem:bang}
+Suppose $g$ is smooth on a neighbourhood of $[0,L]$,
+$g^{(j)}(0)=0$ and $|g^{(j)}|\le C h^j M_j$ on the segment
+for every $j\ge0$, with $C,h>0$. Then
+\begin{equation}\label{eq:bang}
+             4hL<R_M(n)\quad\Longrightarrow\quad
+                          |g(L)|\le C2^{-n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v_j=g^{(j)}/(C(2h)^j M_j)$. Thus
+$|v_j|\le2^{-j}$ and $v_j'=2h\mu_{j+1}(M)v_{j+1}$.
+Suppose that at some point every $|v_j|$ is at most $2^{-m}$,
+$m\ge1$. Over a further distance at most $1/(4h\mu_m(M))$
+all of them stay at most $2^{1-m}$. For $j\ge m$ this is automatic.
+Induct downwards from $m-1$ to zero. The bound already proved
+for $j+1$ gives a change of at most
+\[
+              2h\mu_m(M)2^{1-m}/(4h\mu_m(M))=2^{-m}
+\]
+by the mean value theorem. Start at zero with $m$ large enough
+that $\sum_{n<j\le m}1/\mu_j(M)>4hL$. Use the steps from $m$
+down to $n+1$, stopping on reaching $L$.
+\end{proof}
+
+\subsection{A null projection and flat errors}
+
+The following result only uses a compact null projection.
+Let $P$ be an orthogonal projection on $\R^p$, and write
+$P_z(y)=z+P(y-z)$.
+
+\begin{proposition}\label{prop:restriction}
+Suppose $A\subset\R^p$ is compact and $\HH^q(PA)=0$.
+There is a positive sequence $b_n\to0$ depending only on
+$A,P,q$ with the following property. Let $O\subset\R^p$ be
+open and $f\in\E^{\{M\}}(O,\R^q)$. If
+\[
+  \LL^q(f(B))>0,\quad
+  B=\{z\in A\cap O : \text{the jet of }f-f\circ P_z
+                                   \text{ is zero at }z\},
+\]
+then $R_M(n)\le b_n$ for all sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+Use outer measure throughout. Put $r_s=4^{-s}$. For each
+$s\ge1$ cover $PA$ by finitely many open balls of radii
+$\rho_{s,i}>0$ with
+\[
+                \sum_i \rho_{s,i}^q\le r_s^{p+1}.
+\]
+Choose strictly increasing integers $n_s$ such that
+$2^{-n_s}<\min_i\rho_{s,i}$, ignoring the trivial empty case.
+We claim that
+\begin{equation}\label{eq:obstruction}
+                  R_M(n_s)\le 2^{-s}
+                  \quad\text{eventually}.
+\end{equation}
+By monotonicity this gives the proposition with $b_n=2^{-s}$
+for $n_s\le n<n_{s+1}$, completing the sequence arbitrarily
+at the start.
+
+Suppose instead $R_M(n_s)>2^{-s}$ for infinitely many $s$.
+Work on $B\cap D$ for a compact $D\subset O$ and take a fixed
+compact neighbourhood of $D$ inside $O$. For $z\in B\cap D$ and
+$|y-z|\le r_s$, both segments from $z$ to $y$ and to $P_z(y)$
+lie in this neighbourhood for large $s$. Restrict the components
+of $f-f\circ P_z$ to the first segment, with unit speed.
+Their derivatives have bounds $C h^j M_j$ independent of
+$z,y,s$. Indeed a directional derivative of order $j$ in a
+vector of norm at most one costs at most $p^{j/2}$ times the
+largest partial derivative of that order. As $4hr_s<2^{-s}$
+eventually, Lemma~\ref{lem:bang} gives along this subsequence
+\begin{equation}\label{eq:near}
+                  |f(y)-f(P_z y)|\le C' 2^{-n_s}.
+\end{equation}
+
+Partition $B\cap D$ into $O_A(r_s^{-p})$ pieces of diameter at
+most $r_s$, with a centre $z$ in each nonempty piece.
+For each piece keep the \emph{same} centre in \eqref{eq:near}.
+The points $y$ with $P y$ in the $i$th covering ball have
+$P_z y$ of diameter at most $2\rho_{s,i}$. The derivative of
+$f$ is bounded on the ball of radius $r_s$ about $z$. It
+follows that their $f$-image has diameter $O_f(\rho_{s,i})$,
+since the error in \eqref{eq:near} is smaller than a constant
+times even the smallest radius. Thus $\LL^q(f(B\cap D))$ is
+at most $O_{A,f,D}(r_s^{-p}r_s^{p+1})$ and vanishes.
+Exhaust $O$ by compact sets to obtain a contradiction.
+\end{proof}
+
+For necessity in Theorem~\ref{thm:family}(i) we may replace
+$E$ by its perfect kernel. Indeed the remainder is countable,
+so positive length requires a positive-length sum with some
+number of terms from the kernel. This persists on adding fixed
+terms from the kernel to reach $k$ terms. On a perfect set
+$F_M'=1$ implies \eqref{eq:jets} by repeated differentiation
+along the set. Take $A=E^k$ and project onto the diagonal.
+The projection is null since $\bsum kE$ is null. With
+$f(y)=\sum_i F_M(y_i)$, the jet of $f-f\circ P_z$ is zero
+at every $z\in A$.
+Proposition~\ref{prop:restriction} gives (T). The construction
+and Sections~\ref{sec:geometry}--\ref{sec:flat} give sufficiency.
+
+There is a stronger necessity for the sets we constructed.
+
+\begin{corollary}\label{cor:countable}
+For a countable list of constructed sets, allowing different
+$k$, take all weights $M$ admitting on at least one of them a
+Roumieu map $\Phi$ as in \eqref{eq:nil} with positive image
+volume for at least one $q$. These weights satisfy \textup{(T)}.
+\end{corollary}
+\begin{proof}
+Take $A$ to be a permutation of $(G')^q$. For each of the $q$
+blocks of this arrangement let $P$ be the orthogonal projection
+which averages the entries in that block and leaves the others
+fixed. Then $\HH^q(PA)=0$ by Lemma~\ref{lem:through}. The proof
+of Theorem~\ref{thm:germ} gives positive image volume on the
+flat locus for at least one such pair $A,P$ whenever the original
+image volume is positive. Apply Proposition~\ref{prop:restriction}
+to this countable list of tests. A countable list of null
+sequences $b^l_n$ has a common eventual null bound. Take their
+maximum over $l\le j$ starting at an index from which all these
+sequences are bounded by $1/j$, and increase $j$ in successive
+intervals of indices.
+\end{proof}
+
+\section{A fixed function and a strict distinction}\label{sec:families}
+
+\subsection{The criterion for a single function}
+
+If (S) holds, use the weight $W$ with quotients $1/a_j$ in
+Theorem~\ref{thm:main}, renormalizing if necessary. Then
+$W_n\le C_M^n M_n$ for each $M$ after adjustment of $C_M$.
+The Beurling estimates for $W$ imply those for each $M$.
+
+Conversely suppose one $F$ works. As above assume $E$ perfect.
+Take $a<b$ in $E$ where $F-\Id$ has different values, since
+a translation preserves nullity. Subtract a constant from
+$F-\Id$ to get $g$ with $g(a)=0$. Put
+$D_n=\|g^{(n)}\|_{L^2[a,b]}>0$. All positive-order derivatives
+vanish at both endpoints. Integration by parts gives
+$D_n^2\le D_{n-1}D_{n+1}$ for $n\ge1$ by Cauchy--Schwarz,
+and integrating from $a$ gives $\|g^{(n)}\|_\infty\le C D_{n+1}$.
+Thus
+$\sum_{j\ge1}D_{j-1}/D_j<\infty$. Otherwise the proof of
+Lemma~\ref{lem:bang} with $D_{j+1}/D_1$ in place of $M_j$,
+starting at $a$, would give $g=0$. It uses only positive,
+nondecreasing quotients.
+
+Take $a_n=(D_0/D_n)^{1/n}$, the geometric mean of the first
+$n$ decreasing terms $d_j=D_{j-1}/D_j$. The sequence $a_n$
+is nonincreasing and summable. For the latter assertion the
+arithmetic--geometric mean inequality applied to $j d_j$ gives
+\[
+                  a_n\le \frac e{n^2}\sum_{j=1}^n j d_j .
+\]
+Use $n!\ge(n/e)^n$ and sum in the other order.
+For each $M$, the Roumieu bounds give $D_n/D_0\le C_M^n M_n$
+for $n\ge1$. Hence $u_M(n)\le M_n^{-1/n}\le C_M a_n$,
+as required. This proves Theorem~\ref{thm:family}(ii).
+
+\subsection{Weights with arbitrarily slow tails}
+
+For any sequence $T_l\ge1$, $l\ge1$, define
+\begin{equation}\label{eq:kernels}
+ \phi(t)=\sum_{l\ge1}2^{-l}\frac{T_l}{(T_l+t)^2}
+ \quad(t\ge0),\qquad
+ u_M(n)=\frac{\phi(\log n)}n,\qquad M_0=1 .
+\end{equation}
+These formulas specify a weight with $M_n/n!$ log-convex.
+The integral test gives
+\begin{equation}\label{eq:integral}
+       \sum_{l\ge1}2^{-l}\frac{T_l}{T_l+\log(n+1)}
+       \le R_M(n)\le
+       \sum_{l\ge1}2^{-l}\frac{T_l}{T_l+\log n}
+                    \qquad(n\ge1).
+\end{equation}
+In particular the weight is nonquasianalytic. Its quotients
+even satisfy $\mu_{\lfloor cn\rfloor}/\mu_n\to c$ for each
+$c>0$, since translating $t$ by a bounded amount changes the
+summands of $\phi$ by factors tending uniformly to one.
+
+For any proposed null bound $b_n$, choose increasing $m_l$
+with $b_{m_l}<2^{-l-1}$ and take $T_l\ge\log(m_l+1)$.
+The lower bound in \eqref{eq:integral} contradicts (T) at
+every $m_l$. This also proves the assertion after
+Theorem~\ref{thm:family} about a common nonquasianalytic
+class with null images, by Corollary~\ref{cor:countable}.
+
+To distinguish (T) from (S), split the positive integers into
+successive intervals $J_l$ of $2^l$ integers. Take all the
+weights in \eqref{eq:kernels} with $T_l=2^{j_l}$,
+$j_l\in J_l$. These satisfy (T) even with a uniform bound,
+by using $2^{\max J_l}$ in the upper bound of
+\eqref{eq:integral} and applying dominated convergence.
+
+For $j\ge1$ write $I_j=\{n:2^j\le\log n<2^{j+1}\}$.
+For all choices of $j_l$,
+\begin{equation}\label{eq:mass}
+                      \sum_{n\in I_{j_l}}u_M(n)\ge c\,2^{-l}
+\end{equation}
+with an absolute $c>0$. Indeed $\phi(\log n)\ge 2^{-l}/(9T_l)$
+there and $\sum_{n\in I_{j_l}}1/n\ge T_l/2$ by integral
+comparison. For any positive summable $a$ choose in each $J_l$
+an index $j_l$ minimizing the mass of $a$ on $I_j$. The
+minimum is $o(2^{-l})$ since the total mass over the batch
+tends to zero. The resulting weight violates (S) for this $a$.
+This finishes the proof of Theorem~\ref{thm:family}.
+
+\section{Some consequences and limits of the example}\label{sec:end}
+
+For $k=2$, the set $E^2$ has projections of zero length in
+\emph{all} directions. For every $a\in\R^2$ its distance set
+$\{|x-a|:x\in E^2\}$ has length zero as well. Both statements
+follow from the definable case, allowing $a$ as a parameter.
+On the other hand the projection of
+$(F\times F)(E^2)$ onto the diagonal has length $1/\sqrt{2}$.
+By \eqref{eq:crit} the length of the set itself is unchanged
+at $\sqrt{2}$. The differential of $F\times F$ on it is the
+identity, and all higher differentials there vanish.
+
+For any $k,q$ the map onto the cube differs from the linear
+block sums on $E^{qk}$ by translations drawn from a set of
+upper box dimension zero. This can change nullity without
+changing either dimension in Theorem~\ref{thm:main}(iv).
+
+The dimension hypothesis in Corollary~\ref{cor:higher} is
+essential. The identity map already has an image of positive
+$q$-measure on the same set, although every projection to
+$q$ coordinates is null.
+
+\appendix
+\section{How many weights, sets and functions?}\label{sec:card}
+
+Here is a way of quantifying the two criteria that does not
+require any assumption on the size of the continuum. Fix $k$.
+In the table an example means the compact set in
+Theorem~\ref{thm:family}(i) or the pair in (ii), respectively.
+The first column asks for the least size of a family of
+nonquasianalytic weights admitting no single example. The second
+asks for the least number of examples needed so that every
+nonquasianalytic weight is served by at least one of them.
+
+\begin{proposition}\label{prop:card}
+The two minima are as follows.
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+& Obstructing family & Covering family\\
+\hline
+Fixed set & $\mathfrak b$ & $\mathfrak d$\\
+Fixed set and function & $\operatorname{add}(\mathcal N)$ &
+                          $\operatorname{cof}(\mathcal N)$\\
+\hline
+\end{tabular}
+\end{center}
+\end{proposition}
+
+Here $\mathfrak b,\mathfrak d$ are the least sizes of an
+unbounded and a dominating family of sequences of natural
+numbers under eventual domination. For the ideal $\mathcal N$
+of Lebesgue null sets, $\operatorname{add}(\mathcal N)$ is
+the least number of null sets with non-null union and
+$\operatorname{cof}(\mathcal N)$ is the least size of a family
+of null sets cofinal under inclusion.
+
+\begin{proof}
+For each weight take the sequence of the first indices where
+$R_M$ falls below $2^{-l-2}$. A common eventual upper bound
+on these sequences is equivalent to (T), by monotonicity and
+interpolation with step functions. Moreover given any sequence
+$m_l$, using $T_l\ge\log(m_l+1)$ in \eqref{eq:kernels} makes
+these first indices exceed $m_l$. The first row follows.
+
+For the second row use the localization characterization
+of Bartoszy\'nski and Judah \cite[Theorem 3.3]{FT}. A slalom
+is a sequence of finite sets $S_l$ of natural numbers of size
+at most $l$. It catches $f$ if $f(l)\in S_l$ eventually.
+The two cardinals in the second row are respectively the least
+size of a family of functions no single slalom catches, and
+the least number of slaloms catching all functions between them.
+One may replace the width $l$ by $4^l$. Indeed a slalom of
+width $4^l$ catching the sequence of codes of the blocks
+$f|_{[4^l,4^{l+1})}$ yields a slalom of width $n$ catching $f$
+by decoding and projecting at each $n$ in the block. In the
+other direction just enlarge the allowed width.
+
+First encode each $u_M$ by a sequence of natural numbers so
+that a single slalom catching some codes gives (S) for the
+corresponding family. Write
+\[
+           u_M=\sum_{j\ge1} c_j p_j,\qquad
+           p_j(i)=\frac{\mathbf 1_{\{1\le i\le j\}}}{j},
+           \qquad c_j=j(u_M(j)-u_M(j+1)).
+\]
+Then $c_j\ge0$ and $\sum c_j=\sum u_M<\infty$ by summing
+the representation. Choose increasing $N_l$ with
+$\sum_{j>N_l}c_j<4^{-l}$. For each $l$ encode a finite
+rational nonnegative combination of the $p_j$ majorizing the
+sum over $N_l<j\le N_{l+1}$, with total mass at most $2\cdot4^{-l}$.
+Use a fixed enumeration of the possible combinations at level
+$l$. Given a slalom of width $l$, sum all the combinations
+it lists over all $l$, and add $2^{-i}$ in coordinate $i$.
+This is a positive decreasing summable majorant up to a factor
+for each caught code. The finitely many missed initial blocks
+have finite support and can be absorbed by that factor.
+
+Conversely encode $f$ by \eqref{eq:kernels} with
+$T_l=2^{1+f(l)}$. For a proposed majorant $a$ in (S), list at
+stage $l$ all $j-1$, $j\ge1$, such that
+$\sum_{n\in I_j}a_n\ge4^{-l}\sum_n a_n$.
+There are at most $4^l$ of them. By \eqref{eq:mass} the slalom
+catches every $f$ whose weight is controlled by $a$. Thus each
+encoding converts a common bound in the target problem into a
+common bound in the source problem. Applying both encodings
+to obstructing families and to families of bounds proves the
+second row.
+\end{proof}
+
+\par\medskip
+\phantomsection\addcontentsline{toc}{section}{References}
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/flat-jets}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/flat-jets/Routes.lean}{Formal statements}}\par
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{Bate} D. Bate.
+\href{https://arxiv.org/abs/1712.07139}{Purely unrectifiable metric spaces and perturbations of Lipschitz functions}.
+Acta Math. 224 (2020), 1--65.
+
+\bibitem{Falconer} K. Falconer.
+\emph{Fractal Geometry: Mathematical Foundations and Applications}.
+Second edition, Wiley, 2003.
+\href{https://www.ma.imperial.ac.uk/~jswlamb/M345PA46/F03%20chap%203.pdf}{Chapter 3}.
+
+\bibitem{Farkas} \'A. Farkas.
+\href{https://arxiv.org/abs/1307.2841}{Projections of self-similar sets with no separation condition}.
+arXiv:1307.2841.
+
+\bibitem{FT} V. Fischer and A. T\"ornquist.
+\href{https://doi.org/10.4064/fm230-3-1}{Template iterations and maximal cofinitary groups}.
+Fund. Math. 230 (2015), 205--236.
+
+\bibitem{GLW} A. Gorodetski, A. Luna and W. Wood.
+\href{https://arxiv.org/abs/2610.17005}{On sums of \textquotedblleft small\textquotedblright{} Cantor sets}.
+Preprint, arXiv:2610.17005 (2026).
+
+\bibitem{Korner} T. W. K\"orner.
+\href{https://doi.org/10.4064/sm188-3-4}{Hausdorff dimension of sums of sets with themselves}.
+Studia Math. 188 (2008), 287--295.
+
+\bibitem{Loi} Ta L\^e Loi.
+\href{https://maths.anu.edu.au/files/CMAProc43_Loi1.pdf}{Lecture 1: O-minimal structures}.
+Proc. Centre Math. Appl. Austral. Nat.
+Univ. 43, pp.~19--30.
+
+\bibitem{Rainer} A. Rainer.
+\href{https://arxiv.org/abs/2107.01061}{Ultradifferentiable extension theorems: a survey}.
+arXiv:2107.01061.
+
+\bibitem{SS} J. Schmeling and P. Shmerkin.
+\href{https://arxiv.org/abs/0906.1537}{On the dimension of iterated sumsets}.
+In \emph{Recent developments in fractals and related fields},
+Birkh\"auser, 2010, 55--72.
+
+\end{thebibliography}
+\end{document}

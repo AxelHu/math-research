@@ -2,7 +2,7 @@
 
 [PDF](v1/paper.pdf) · [TeX](v1/paper.tex) · [Source directory](v1/) · 42 pages
 
-This article was submitted to Hexagon Math as 2701.01326v1. This PDF is the platform preview pending review.
+[Hexagon Math 2701.01326v1](https://hexagonmath.org/abs/2701.01326v1) · [Official PDF](https://hexagonmath.org/pdf/2701.01326v1)
 
 The finite distance tests for a common closed set and the simultaneous test for data on different closed sets have different quantifiers.
 

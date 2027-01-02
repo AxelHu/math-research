@@ -1,0 +1,2190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={Smooth images of Cartesian powers of thin Cantor sets},pdfsubject={An interval sum, an area formula and a sharp change of variables}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Smooth images of Cartesian powers of thin Cantor sets}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\di}{\dim_{\mathrm H}}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\bbP}{\mathbb P}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ddim}{\underline{\dim}_{\mathrm H}}
+\newcommand{\udim}{\overline{\dim}_{\mathrm H}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\bsum}[2]{\Sigma_{#1}(#2)}
+\newcommand{\Ball}{\mathrm B}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Smooth images of Cartesian powers of thin Cantor sets}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Smooth images of Cartesian powers of thin Cantor sets\par}
+\medskip
+{\large An interval sum, an area formula and a sharp change of variables\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+\begin{abstract}
+For each $k\ge2$ we construct a Cantor set $K\subset[0,1/k]$ of
+Hausdorff dimension zero whose $k$-fold sum is $[0,1]$. The unordered
+representation is unique outside a set of dimension zero. The
+Cartesian power $K^{qk}$ has positive finite $q$-dimensional measure
+for every $q\ge1$.
+
+We compute the volume with multiplicity of its image under
+\emph{every} $C^{1,\alpha}$ map into $\R^D$, $D\ge q$, for all
+$\alpha>0$. We give a variational formula
+for the area density. Linear splittings of a displacement among
+$k$ coordinates suffice exactly when $q=1$ or $D\le q+1$.
+In every remaining pair of dimensions two cubic splittings give
+an example of strictly smaller area.
+
+The regularity threshold is sharp. One arbitrarily small change of
+variable $h$ on the line, with $h'=1$ on $K$, makes every such image
+of $h(K)^{qk}$ in $\R^q$ have volume zero, simultaneously for all $q$. Yet
+summing $h^{-1}$ in each block gives the whole unit cube. We can
+use any prescribed modulus of continuity of the derivative that
+admits no positive power bound.
+
+The joint law of the summands can have prescribed subpower Fourier
+decay under all nondegenerate real analytic observations of all its
+finite independent powers. In contrast, any finite convolution of
+independent probabilities carried by $K$ is concentrated on a set
+of dimension zero.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+\section{An interval and a change of variables}\label{sec:intro}
+
+Write $K^r$ for a Cartesian power and $\bsum rK$ for the set of
+sums of $r$ elements of $K$, with repetitions allowed. We normalize
+$\HH^q$ to agree with Lebesgue measure $\LL^q$ on $q$-planes.
+All differentiability assumptions on a compact set mean that the
+map is defined on an open neighbourhood. In $C^{1,\alpha}$ it
+suffices to consider $0<\alpha\le1$. In statements about the
+derivative, a modulus $\omega$ is continuous, nondecreasing and
+subadditive, with $\omega(0)=0$ and $\omega(t)>0$ for $t>0$.
+We say $f$ is $C^{1,\omega}$ if its derivative has modulus at most
+a constant times $\omega$, locally.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $k\ge2$, a number $\eps>0$ and a modulus $\omega$
+such that
+\begin{equation}\label{eq:mod}
+   \omega(t)\ne O(t^\alpha)\quad(t\downarrow0)
+                         \qquad\text{for every }\alpha>0 .
+\end{equation}
+There are a Cantor set $K\subset[0,1/k]$ and a compactly supported
+$C^{1,\omega}$ function $g:\R\to\R$ with the following properties.
+\begin{enumerate}
+\item $\bsum kK=[0,1]$. Off a set of Hausdorff dimension zero
+      each sum has exactly one unordered representation.
+\item For all integers $r,q\ge1$,
+\begin{equation}\label{eq:powers}
+ \di K^r=\lfloor r/k\rfloor,\qquad
+ \HH^q(K^{qk})=\frac{(qk)!}{q!\,k^{q/2}} .
+\end{equation}
+If $k\nmid r$, the Hausdorff measure in the critical dimension
+of $K^r$ is infinite.
+\item We have $g'=0$ on $K$, $\|g\|_{C^1}<\eps$ and
+$|g'(x)-g'(y)|\le\eps\omega(|x-y|)$. Put $h_c(x)=x+c g(x)$.
+For every $c\ne0$, every $q\ge1$ and every
+$C^{1,\alpha}$ map $\Phi$ into $\R^q$ with $\alpha>0$,
+\begin{equation}\label{eq:kill}
+                 \LL^q\big(\Phi(h_c(K)^{qk})\big)=0 .
+\end{equation}
+For $|c|\le1$ the map $h_c$ is a bi-Lipschitz $C^{1,\omega}$
+diffeomorphism with $C^{1,\omega}$ inverse. In this range
+\begin{equation}\label{eq:samearea}
+       \HH^q(h_c(K)^{qk})=\HH^q(K^{qk}).
+\end{equation}
+\item We can require $\di\bsum k{h_c(K)}=0$ for every $c$ in any
+      prescribed countable subset of $\R\setminus\{0\}$ and on a
+      dense $G_\delta$ of $\R$.
+\end{enumerate}
+\end{theorem}
+
+For $q=1$, $0<|c|\le1$, the two functions on $h_c(K)^k$
+\[
+  y\longmapsto y_1+\cdots+y_k,\qquad
+  y\longmapsto h_c^{-1}(y_1)+\cdots+h_c^{-1}(y_k)
+\]
+have the same gradient $(1,\ldots,1)$ there. The first image
+has length zero and the second is $[0,1]$. In the other direction,
+on $K^k$ one can replace the sum by $\sum_i h_c(x_i)$ without
+changing the gradient and lose all the length. For higher powers
+apply these maps to consecutive blocks of $k$ coordinates.
+
+The positive result concerns the original set $K$. It computes
+the volume of smooth images from the derivative, including at
+points where its rank is not locally constant.
+Put
+\[
+  Q=[0,1/k]^k,\quad \sigma x=\sum_{i=1}^k x_i,\quad
+  H=\ker\sigma,\quad u=k^{-1}(1,\ldots,1),\quad P=u+H .
+\]
+For a linear map $A:(\R^k)^q\to\R^D$ with blocks $A_i$ and $D\ge q$
+put
+\begin{equation}\label{eq:J}
+  J_q(A)=\inf_{p_1,\ldots,p_q\in P}
+       \big\| A_1p_1\wedge\cdots\wedge A_qp_q\big\|.
+\end{equation}
+For $D=q$ this is the infimum of the absolute determinant.
+It is either zero or the absolute determinant at $p_i=u$ for all $i$.
+
+To treat all target dimensions together we allow curved choices. Put
+$a_q=2^{-q}\LL^q(\Ball(0,1))$ for the normalization of
+$q$-dimensional Hausdorff measure, the ball here being in $\R^q$.
+For a compact set $B\subset\R^q$ of positive volume and continuous
+functions $p_i$ on its coordinate projections with values in
+$\R^k$ and $\sigma p_i(t)=t$, put
+\[
+       A[p,B]=\left\{\sum_{i=1}^q A_i p_i(t_i):t\in B\right\}.
+\]
+The area density in the general case is
+\begin{equation}\label{eq:iso}
+       \mathcal I_q(A)=
+          \inf_{B,p}\ \frac{a_q\,\diam(A[p,B])^q}{\LL^q(B)} .
+\end{equation}
+This definition uses Euclidean sets and functions of one variable
+only. It does not involve the Cantor set. One always has
+$\mathcal I_q\le J_q$ with the same zero set. The exact range in which one can always use linear choices is
+\begin{equation}\label{eq:boundary}
+ \boxed{\quad
+  \mathcal I_q(A)=J_q(A)\ \text{for every }A
+      \quad\Longleftrightarrow\quad q=1\ \text{or}\ D\le q+1 .
+ \quad}
+\end{equation}
+The proof in Sections~\ref{sec:tri} and~\ref{sec:cubic} uses
+oriented normals in codimension one and two cubic polynomials
+in codimension two.
+
+\begin{theorem}[Area]\label{thm:area}
+For the same $K$ there are a compact $G\subset K^k$ and a probability
+$\lambda$ of support $G$ such that $\sigma_*\lambda$ is uniform on
+$[0,1]$. Write $\lambda_q=\lambda^{\otimes q}$.
+\begin{enumerate}
+\item There are $(qk)!/q!$ coordinate permutations of $G^q$ whose
+union covers $K^{qk}$ except for a set of dimension at most $q-1$.
+Their pairwise intersections are $\HH^q$-null. On $G^q$,
+$\HH^q\!\restriction G^q=k^{-q/2}\lambda_q$.
+\item For every Borel $E\subset G^q$ and every $C^1$ map
+$\Phi:Q^q\to\R^D$, $D\ge q$,
+\begin{equation}\label{eq:area}
+ \int_{\R^D}\#\{x\in E : \Phi(x)=y\}\dd\HH^q(y)
+       \ \le\ \int_E \mathcal I_q(D\Phi(x))\dd\lambda_q(x).
+\end{equation}
+For $C^{1,\alpha}$ maps, $\alpha>0$, there is equality in every
+target dimension $D\ge q$.
+\end{enumerate}
+\end{theorem}
+
+For $K^{qk}$ itself, sum over the indicated permutations, composing
+the map with the permutation before taking its differential. In
+particular for $q=D=1$, the integrand is $|a|$ where
+$\nabla\Phi=a(1,\ldots,1)$ and zero elsewhere. A scalar function on
+$K^k$ of class $C^{1,\alpha}$ therefore has image of positive length
+precisely when the gradient is a nonzero multiple of $(1,\ldots,1)$
+on a set of positive $\HH^1$ measure. Theorem~\ref{thm:main} shows
+why the lower estimate needs a regularity assumption beyond $C^1$.
+If $\omega$ admits a positive power bound, even a single
+$C^{1,\omega}$ diffeomorphism of the line cannot have the effect
+in \eqref{eq:kill} on a set with $\bsum kK=[0,1]$. Its local
+inverse would contradict \eqref{eq:kill}.
+
+\section{Other images and probability laws}\label{sec:claims}
+
+The choices in this section can all be made in Theorems~\ref{thm:main}
+and~\ref{thm:area}, with a single $K$. In particular the Fourier
+statement below applies to the same graph measure that occurs in
+the area formula.
+
+\subsection{Analytic observations}
+
+For a real analytic map $\Phi:Q\to\R^D$ let $R$ be its maximum
+differential rank on the interior, and $R'$ the corresponding
+rank of $(\Phi,\sigma)$. Use the component of the analytic domain
+containing $Q$.
+
+\begin{theorem}\label{thm:analytic}
+For every such $\Phi$,
+\begin{equation}\label{eq:rank}
+      \HH^1(\Phi(K^k))>0 \quad\Longleftrightarrow\quad R'=R .
+\end{equation}
+This length is always finite. In the positive case, if $R=1$ the
+image is a nonconstant analytic parametrized curve. If $R\ge2$ the
+image is purely $1$-unrectifiable. For any prescribed countable
+collection of the maps with $R'=R+1$ we can require
+$\di\Phi(K^k)=0$.
+\end{theorem}
+
+In particular every real analytic scalar function of $k$ variables
+has image of length zero unless it is a nonconstant function of the
+sum, in which case its image is a nondegenerate interval. For
+$k=2$ one can have
+\[
+ \bsum 2K=[0,1],\quad
+ \di(K-K)=\di\{xy:x,y\in K\}=\di\{x^2+y^2:x,y\in K\}=0 ,
+\]
+while $K+tK$ has length zero for \emph{every} real $t\ne1$.
+The distinction between dimension and length matters. By the
+projection theorem, $\di(K+tK)=1$ for almost every $t$.
+
+\begin{theorem}\label{thm:fourier}
+Fix a nonincreasing $\Psi:[1,\infty)\to(0,1]$ with
+$\log(1/\Psi(T))=o(\log T)$. For every $q\ge1$ and \emph{every}
+real analytic $B:Q^q\to\R^l$ whose components are linearly
+independent modulo constants,
+\begin{equation}\label{eq:fourier}
+ \left|\int \exp(2\pi i\,\xi\cdot B(x))\dd\lambda_q(x)\right|
+                        =o\big(\Psi(|\xi|)\big)
+                              \quad (|\xi|\to\infty).
+\end{equation}
+The estimate is uniform in the direction of the real frequency
+for each fixed $B$.
+\end{theorem}
+
+The formula for $\HH^q$ gives the same decay for
+$\HH^q\!\restriction K^{qk}$, since the independence assumption
+survives coordinate permutations. Symmetrize $\lambda$ by a uniform
+random permutation to get a coupling with uniform sum and equal
+marginals of support $K$. The same assertion applies to every finite
+independent power of the common marginal, by reading one coordinate
+in each copy. No positive power of decay is possible for the
+identity observation of this marginal, by the Fourier energy formula
+and $\di K=0$ (see \cite{Mattila}).
+
+\subsection{How much dependence is needed?}
+
+For a probability $\nu$ let $\ddim\nu$ and $\udim\nu$ denote the
+infima of the Hausdorff dimensions of Borel sets of positive and
+full $\nu$-measure, respectively. Given a partition $\cB$ of
+$\{1,\ldots,r\}$, let $\mathcal P_{\cB}$ consist of the probabilities
+on $K^r$ for which distinct blocks are independent, with arbitrary
+dependence within each block.
+
+For a real matrix $A=(a_1,\ldots,a_r)$ with column vectors in
+$\R^D$, choose disjoint nonempty sets $S_1,\ldots,S_l$ of positions,
+each contained in one block. Assign a number $i(j)\in\{1,\ldots,k\}$
+to each chosen position. Repetitions and unused positions are
+allowed. For such a choice $\mathcal S$ define
+\begin{equation}\label{eq:matrix}
+ C_b(p)=\sum_{j\in S_b} a_jp_{i(j)},\qquad
+ d(A,\cB)=\max_{\mathcal S}\ \min_{p_1,\ldots,p_l\in P}
+            \rank[C_1(p_1),\ldots,C_l(p_l)] .
+\end{equation}
+An empty list gives rank zero.
+
+\begin{theorem}\label{thm:matrix}
+Given any countable list of real matrices of arbitrary finite sizes,
+we can arrange that for every matrix on the list and every partition
+of its positions,
+\[
+  \max_{\nu\in\mathcal P_{\cB}}\ddim A_*\nu
+     =\max_{\nu\in\mathcal P_{\cB}}\udim A_*\nu=d(A,\cB).
+\]
+One law attains both maxima for each pair $(A,\cB)$. For a single
+block this number is also $\di A(K^r)$. In particular for the
+identity matrix the value is
+\[
+                        \sum_{B\in\cB}\lfloor |B|/k\rfloor .
+\]
+Every finite product of probabilities on $K$, even with
+unequal marginals, is carried by a set of dimension zero.
+The same holds for every Lipschitz image of such a product,
+including its sum.
+\end{theorem}
+
+For a scalar row the criterion is simple. The value is one if
+and only if \emph{in one block} there are $k$ disjoint sets of
+positions, the sums of whose coefficients are equal and nonzero.
+In that case $A(K^r)$ contains an interval. We will also see how
+to specify all the positive-length directions of a Cartesian power
+when the desired family is countable and invariant under permutations.
+
+\subsection{Context and outline}\label{sub:context}
+
+The interval sum alone has precedents even for very small Cantor
+sets. Gorodetski, Luna and Wood \cite[Theorems 2 and 6]{GLW}
+obtain a full interval at a prescribed number of summands starting
+with a set of zero logarithmic capacity or zero measure for a
+prescribed gauge. K\"orner \cite{Korner} and Schmeling and Shmerkin
+\cite{SS} studied the dimensions of repeated sums. In particular
+\cite[Theorem 1]{SS} realizes arbitrary nondecreasing Hausdorff
+dimension sequences.
+
+There are also striking results on the disappearance of measure
+under differentiable maps. For a self-similar set of dimension $s$
+with a dense orbit of $l$-planes under the orthogonal group of
+the system, Farkas \cite[Theorem 1.5]{Farkas} obtains zero $\HH^s$
+measure of every $C^1$ image with derivative of rank at most $l$
+on the set, $1\le l<d$ in ambient dimension $d$. For typical
+Lipschitz images and pure unrectifiability see Bate \cite{Bate}.
+In our example even the deformed set has a $C^1$ image containing
+a cube. Its contrast with \eqref{eq:kill} is essential.
+On Fourier decay under nonlinear maps see, for example, Baker
+and Banaji \cite{BB} for power decay in a different setting.
+Here even the coordinate laws are supported on sets of dimension
+zero.
+
+Our construction uses binary names for the sum. There are two
+kinds of long stretches of digits. In one, called a test, we can
+put the displacement in a missing coordinate, move along a level
+set, or give two coordinates large opposite velocities. In the
+other, a common analytic arc spreads the displacement among all
+coordinates. The total displacement in the sum is always exactly
+the increment of the binary parameter. Within its level planes
+we also have room for small translations. These translations
+will give Fourier decay without changing the volume calculation.
+
+Section~\ref{sec:tri} describes the linear algebra.
+Sections~\ref{sec:model}--\ref{sec:geometry} construct the graph
+and compute the critical measures. The proof of the area formula
+and the change of variables in Sections~\ref{sec:area}
+and~\ref{sec:change} works for \emph{every} allowed choice of the
+small translations. The last sections give the dimension formula,
+choose the translations, and prove the analytic statements.
+
+\section{What a positive minimum means}\label{sec:tri}
+
+We first isolate the algebra behind the lower estimate. Let
+$v_i=A_i u$ and $W_i=A_i H$. Varying $p_i$ in \eqref{eq:J}
+amounts to choosing a column in $v_i+W_i$.
+
+\begin{lemma}[Successive recovery]\label{lem:tri}
+The following are equivalent.
+\begin{enumerate}
+\item $J_q(A)>0$.
+\item Every choice of columns $v_i+w_i$, $w_i\in W_i$, has rank $q$.
+\item After reordering the blocks there are linear functionals
+$\ell_1,\ldots,\ell_q$ on $\R^D$ such that
+\begin{equation}\label{eq:tri}
+   \ell_i v_j=\ind_{\{i=j\}},\qquad
+   \ell_i W_j=0\quad(j\ge i).
+\end{equation}
+\end{enumerate}
+If $D=q$, writing $B=[v_1,\ldots,v_q]$ in this order, the rows
+in \eqref{eq:tri} form $B^{-1}$, $J_q(A)=|\det B|$, and the last
+block satisfies $A_q z=v_q\sigma z$ for all $z\in\R^k$.
+\end{lemma}
+
+\begin{proof}
+Only (ii) to (iii) needs an argument. Modulo $\sum_i W_i$, the
+space of relations among the $v_i$ cannot contain a vector
+$(a_i)$ with all $a_i\ne0$. Otherwise write
+$-\sum_i a_i v_i=\sum_i w_i$ with $w_i\in W_i$ and use
+$v_i+w_i/a_i$ for the columns. A real vector space cannot be a
+finite union of proper subspaces, so some coordinate vanishes on
+the entire relation space. Put it first. We can therefore read
+this coefficient by a linear functional on the quotient. Lift it
+to obtain $\ell_1$. Remove the first column and repeat, since
+any dependence on a sublist would extend to a dependence on the
+whole list. At step $i$, subtract multiples of the preceding
+functionals to make the values on $v_j$, $j<i$, zero. These
+subtractions preserve the required vanishing on $W_j$, $j\ge i$.
+
+If $L$ has rows $\ell_i$, the matrix with columns
+$L(v_i+w_i)$ is lower triangular with unit diagonal. In particular
+the input volume is bounded below by $1/\|\bigwedge^q L\|$.
+For $D=q$, $LB=I$ and $LW_q=0$ also give the last assertions.
+\end{proof}
+
+\begin{remark}\label{rem:ranktest}
+There is a finite rank test. At each step on a remaining set $I$
+one must find an $i\in I$ with
+\[
+ v_i\notin\spann\{v_j:j\in I\setminus\{i\}\}
+                    +\sum_{j\in I}W_j .
+\]
+Any such choice works if the desired property holds. Success to
+the end suffices by the proof. For the differential of a real
+analytic map, all ranks involved, for all orders, are simultaneously
+maximal off finitely many proper analytic zero sets.
+\end{remark}
+
+The effect of \eqref{eq:tri} can be seen already for linear maps
+on a product of graphs. Write $X(t)\in Q$ for a Borel choice of a
+point with $\sigma X(t)=t$. On applying $L$ to
+$\sum_i A_i X(t_i)$, coordinate $i$ takes the form
+\begin{equation}\label{eq:shear}
+             t_i+\sum_{j<i}\ell_i A_j X(t_j).
+\end{equation}
+Successive translations preserve product Lebesgue measure.
+No continuity of $X$ is needed for this statement. It will be
+important that the translations depend only on earlier variables.
+
+\subsection{A variational density}\label{sub:iso}
+
+The normalization in \eqref{eq:iso} makes a ball have cost equal
+to its $q$-volume. We record the exact class needed in the
+infimum.
+
+\begin{proposition}\label{prop:iso}
+In \eqref{eq:iso} it suffices to take finite unions of closed
+dyadic cubes of one level inside $[0,1]^q$, with $p_i$ vector
+polynomials with rational coefficients satisfying $p_i(0)=0$
+and $\sigma p_i(t)=t$. In particular $\mathcal I_q$ is Borel.
+Moreover
+\[
+        0\le \mathcal I_q(A)\le J_q(A),\qquad
+        \mathcal I_q(A)>0\quad\Longleftrightarrow\quad J_q(A)>0 .
+\]
+There is equality of the two densities if $q=1$ or $D=q$.
+\end{proposition}
+
+\begin{proof}
+Simultaneous scaling and coordinatewise translation of the parameters,
+with the same scaling of the outputs and appropriate translations,
+place the compact set strictly inside the unit cube without changing
+the ratio. Extend the horizontal functions $p_i(t)-ut$ continuously
+to $[0,1]$ by interpolation across gaps and set them to zero
+at $0$. Approximate the first $k-1$ coordinates uniformly by
+rational polynomials vanishing at $0$, completing the horizontal
+coordinate sum by the last coordinate. For these fixed polynomials
+replace $B$ by the union of all closed dyadic cubes of level $l$
+meeting it. These outer approximations decrease to $B$, hence both
+the volumes and the image diameters converge. This proves the
+countable reduction. Each ratio in the reduced list is continuous
+in $A$.
+
+For fixed linear choices $p_i(t)=t p_i$ let $M$ have columns
+$A_i p_i$. If $M$ is injective, take the inverse image under $M$
+of the unit ball in its range. The ratio is the $q$-volume of the
+columns. If $M$ has a kernel, take products of a fixed ball in its
+orthogonal complement and growing balls in the kernel. This proves
+the upper estimate.
+
+For positivity use the rows $L$ of Lemma~\ref{lem:tri}.
+The set $L A[p,B]$ is a triangular shear of $B$ as in
+\eqref{eq:shear}, allowing a different $p_j$ in each column.
+It has volume $\LL^q(B)$, so by the Euclidean isodiametric
+inequality
+\[
+           \LL^q(B)\le a_q \|L\|^q\diam(A[p,B])^q .
+\]
+When $D=q$, the set $A[p,B]$ itself has volume
+$|\det L|^{-1}\LL^q(B)=J_q(A)\LL^q(B)$, and applying the
+isodiametric inequality to it gives the desired equality.
+For $q=1$, compare the two endpoints of $B$ using
+$|A_1 z|\ge J_1(A)|\sigma z|$ and $a_1=1$.
+\end{proof}
+
+\subsection{One extra dimension}\label{sub:one}
+
+\begin{proposition}\label{prop:normal}
+If $D=q+1$ then $\mathcal I_q(A)=J_q(A)$. More precisely, if
+$J_q(A)>0$, a fixed orthogonal projection onto a $q$-plane
+sends every allowed linear parallelepiped to one of volume
+$J_q(A)$.
+\end{proposition}
+
+\begin{proof}
+Assume $J_q(A)>0$. Fix an orientation and identify $q$-vectors
+with normals by the Euclidean Hodge star. Denote by $\mathcal N$
+the set of oriented normals
+\[
+        N=*\big((v_1+w_1)\wedge\cdots\wedge(v_q+w_q)\big),
+                              \qquad w_i\in W_i .
+\]
+Let $M$ be their affine hull. By Lemma~\ref{lem:tri}, applying
+a fixed $q$-row matrix $L$ to any such list gives determinant
+one. This determinant is a linear functional of $N$. Consequently
+some fixed linear functional is one on $M$, and $0\notin M$.
+
+In fact $\mathcal N$ is dense in $M$. If $M\subset W_i^\perp$
+then every member of $\mathcal N$ is orthogonal to $v_i$ as
+well, so $M\subset v_i^\perp$. For all other $i$, avoid the
+finitely many proper affine subspaces $M\cap W_i^\perp$.
+For each remaining $N\in M$ we can choose $w_i\in W_i$ so that
+$\langle N,v_i+w_i\rangle=0$, independently in every column.
+These columns are independent. Their oriented normal is therefore
+proportional to $N$, and the fixed linear functional forces the
+factor to be one. This proves density.
+
+Let $N_0$ be the nearest point of $M$ to zero. Then
+$J_q(A)=|N_0|$ and $\langle N,N_0\rangle=|N_0|^2$ throughout
+$M$. Orthogonal projection $\Pi$ onto $N_0^\perp$ thus gives
+constant absolute determinant $|N_0|$. By
+Proposition~\ref{prop:iso}, using that projection cannot
+increase diameter,
+\[
+      J_q(A)\ge\mathcal I_q(A)\ge\mathcal I_q(\Pi A)
+                   =J_q(\Pi A)=|N_0| .
+\]
+Here the target plane is identified isometrically with $\R^q$.
+The argument also covers an infimum attained only in the closure
+of the set of normals.
+\end{proof}
+
+\begin{example}
+In $\R^3$ take columns $(1,s,1)$ and $(0,1,t)$. Their cross
+product is $(st-1,-t,1)$. The infimum of the lengths is one,
+approached by $s\to\infty$, $t=1/s$, but it is not attained.
+\end{example}
+
+\begin{corollary}\label{cor:finite}
+If $D=q+1$, then $\mathcal I_q(A)$ is the distance from zero
+to the affine hull of just the $k^q$ oriented normals obtained
+by taking each $p_i$ from the standard basis of $\R^k$.
+In particular $\mathcal I_q(A)^2$ is rational for rational $A$.
+\end{corollary}
+\begin{proof}
+Expansion of the wedge shows that each oriented normal is an
+affine combination of the listed ones, with coefficients
+$\prod_i(p_i)_{j_i}$ summing to one. If some choice gives a
+dependence then the affine hull contains zero. Otherwise use
+Proposition~\ref{prop:normal}. With rational entries the
+orthogonal foot onto the affine hull solves a rational linear
+system, using a basis of differences of the listed vectors.
+\end{proof}
+
+\section{One parameter shared by the summands}\label{sec:model}
+
+\subsection{Names and arcs}
+
+Let $Z=\{0,1\}^{\NN}$ with the fair product law $\rho$.
+Write $t(z)=\sum_{i\ge1}z_i2^{-i}$ and $t_v(z)$ for its truncation
+after $v$ digits. The same notation applies to a finite word.
+We keep both names of a dyadic point. A word is mixed if it
+contains both symbols. Put $e_1,\ldots,e_k$ for the standard basis
+and $d_i=e_i-e_k$ for $1\le i<k$.
+
+We use one real analytic arc $U:[0,1]\to Q$ satisfying
+\begin{equation}\label{eq:arc}
+ U(0)=0,\quad U(1)=u,\quad \sigma U(t)=t,\qquad
+               U_i'(t)\ge1/(2k)\quad(1\le i\le k).
+\end{equation}
+Its coordinates are algebraically independent over $\R$ as
+functions of $t$. Indeed choose positive numbers $\alpha_i$,
+$i<k$, linearly independent over $\Q$, and take
+\[
+ U(t)=ut+\gamma\sum_{i<k}d_i
+            \big(e^{\alpha_i t}-1-t(e^{\alpha_i}-1)\big).
+\]
+A small fixed $\gamma>0$ gives \eqref{eq:arc}. The coordinates
+are obtained by an invertible affine change from $t$ and the
+$k-1$ exponentials. In a polynomial in these functions the
+exponential rates for distinct exponential monomials are distinct.
+Taking the largest rate at $+\infty$ proves independence. The same
+argument one variable at a time proves algebraic independence for
+the $kq$ coordinates of $U^{\times q}$ on $[0,1]^q$.
+
+\subsection{Scales}
+
+Index the stages by consecutive integers $j$ starting at a
+sufficiently large $j_0$. At stage $j$ choose a large integer
+$m=m_j$ and put
+\begin{equation}\label{eq:times}
+             n=n_j=jm,\quad b=b_j=\lceil m/j\rceil,\quad
+             F_j=jn,\quad R_j=2^{-m+b}.
+\end{equation}
+Write $N=n_{j-1}$, starting with $n_{j_0-1}=F_{j_0-1}=0$.
+Require
+\begin{equation}\label{eq:spacing}
+ m\ge j^4,\qquad F_{j-1}+\log_2(1/\Psi(2^{F_j}))\le b/j .
+\end{equation}
+For each fixed $j$ these conditions hold for all large $m$.
+In particular $N=o(b)$, $b=o(m)$ and $m=o(n)$.
+For the results without a Fourier prescription take $\Psi=1$.
+There will be some additional lower bounds on $m$ and a choice
+of a subsequence for \eqref{eq:mod}.
+
+\subsection{Updating a prefix}
+
+At the start of the stage each word $v$ of length $N$ has a
+base point $Y_v$ with $\sigma Y_v=t_N(v)$. The current approximant
+on its cylinder is
+\begin{equation}\label{eq:old}
+ X_{j-1}(z)=Y_v+2^{-N} U\big(2^N(t(z)-t_N(z))\big).
+\end{equation}
+Initially $Y_{\varnothing}=0$. Call the stretch from $N$ to $m$
+the preparation. For a word $w$ of length $m$, let $x_w$ be the
+value in \eqref{eq:old} at the left endpoint with name $w00\ldots$.
+
+Call $w$ active if its first $\lfloor m/2\rfloor$ digits are
+mixed. For every active $w$ choose a translation
+\begin{equation}\label{eq:shift}
+        \eta_w=\sum_{i<k}\eta_{w,i} d_i,\qquad
+                             |\eta_{w,i}|\le R_j .
+\end{equation}
+Choose a rule $L_w(y,s)$ before choosing the translation. It may
+depend on $x_w$ and $w$ and must satisfy
+\begin{equation}\label{eq:flow}
+ L_w(y,0)=y,\qquad \sigma L_w(y,s)=\sigma y+s.
+\end{equation}
+For each extension $v'$ of length $n$ set, with $s=t_n(v')-t_m(w)$,
+\begin{equation}\label{eq:update}
+ Y_{v'}=
+ \begin{cases}
+  L_w(x_w+\eta_w,s) &\text{if $w$ is active},\\
+  u\,t_n(v')&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Use \eqref{eq:old} with $n$ in place of $N$ and $Y_{v'}$ as
+base point to define $X_j$. Every word, including each inactive
+word, ends the stage with a new copy of the same arc.
+
+Most rules have the form $y+ps$ with $p\in P$. We use the
+following uniform bounds on $0\le s\le2^{-m}$ and all the allowed
+translations:
+\begin{equation}\label{eq:size}
+ \|\partial_s L_w\|\le 2^{b/8},\qquad
+ \|D_y L_w-I\|+\|D_y^2 L_w\|\le m\,2^{-m}.
+\end{equation}
+Nonlinear rules are either smooth local movements with $C^3$
+bounds at most $m$ or rescaled polynomial arcs, as specified
+in Section~\ref{sec:choices}.
+
+\begin{lemma}\label{lem:modulus}
+These choices give a continuous limit $X:Z\to Q$ with
+$\sigma X=t$. If $[w]$ is a cylinder of depth $v$, then, uniformly
+over the cylinders,
+\begin{equation}\label{eq:diam}
+ \diam X([w])\le2^{-v+o(v)},\qquad
+       X([w])\subset \Ball(Y_w,C_k2^{-v})
+                                 \quad\text{if }v=n_j .
+\end{equation}
+Except for the two constant names $X$ takes values in the interior
+of $Q$. For all sufficiently large $j$,
+\begin{equation}\label{eq:future}
+                   \|X-X_j\|_\infty\le C_k 2^{-\lfloor m_{j+1}/2\rfloor}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On active words the change of approximants is $O_k(R_j)$ by
+\eqref{eq:size} and the bound on $U'$. Inactive words had only
+inactive ancestors at earlier stages. On such words
+\eqref{eq:old} is within $O_k(2^{-\lfloor m/2\rfloor})$ of the
+appropriate endpoint, since the base up to $N$ is the corresponding
+diagonal endpoint prefix. This bound holds for the replacement
+too. Summing gives uniform convergence and \eqref{eq:future}.
+The sum identity holds at each step.
+
+Once a word becomes active all later stages on it are active.
+At that first step, before the change, each coordinate is at distance
+at least $2^{-\lfloor m/2\rfloor}/(2k)$ from both walls. Indeed the
+base is diagonal at depth $N$ and \eqref{eq:arc} applies from
+either endpoint. The changes from this step onwards total
+$O_k(R_j)$, smaller than half this distance. The constant names
+stay at the two endpoints. This proves the assertion about $Q$.
+
+For a constant prefix of length $v$, nonnegativity of the
+coordinates, their upper bound and the sum identity give diameter
+$O_k(2^{-v})$. On a mixed prefix with $N\le v\le m$, the old arc
+has diameter $O_k(2^{-v})$. If active, the change costs at most
+$O_k(R_j)$, which is $2^{-v+o(v)}$ or smaller. Inactivity is
+possible for a mixed prefix only if $v>\lfloor m/2\rfloor$, in
+which case the decision is already fixed and the diagonal
+replacement has diameter $O_k(2^{-v})$. For $m\le v\le n$ the
+translation and rule are fixed, giving diameter
+$O_k(2^{-v+b/8}+2^{-n})$. At $v=n$ use the new arc directly.
+The future error in \eqref{eq:future} is negligible in all cases.
+\end{proof}
+
+We now define the sets and probability in the theorems:
+\begin{equation}\label{eq:def}
+ f_i=\pi_i\circ X,\qquad G=X(Z),\qquad
+ K=\bigcup_{i=1}^k f_i(Z),\qquad \lambda=X_*\rho .
+\end{equation}
+Here $\pi_i$ is coordinate projection. Both
+$0$ and $1/k$ belong to $K$. The sum identity gives
+$\bsum kK=[0,1]$, $\sigma_*\lambda=\LL^1\!\restriction[0,1]$
+and $\supp\lambda=G$. The first bound in \eqref{eq:diam} gives
+upper box dimension at most one for $G$, with equality by projection.
+
+\section{The tests}\label{sec:choices}
+
+We list the rules used from depth $m$ to depth $n$. There are
+only countably many requests. Arrange that each occurs infinitely
+often. We are free to increase $m$ after selecting a request.
+The default rule on active words is $L_w(y,s)=y+us$.
+
+\subsection{Constant velocities on separated cylinders}\label{sub:ordinary}
+
+Take a countable dense subset of $P$ containing $u$ and the $e_i$.
+For every matrix and pattern in \eqref{eq:matrix} on the given
+list, add all the vectors from one choice attaining the minimum.
+Include the identity matrices in all dimensions and the row of
+$k$ ones. At each fixed depth $a$ allow every assignment of one
+of the listed vectors $p$ to each word of length $a$. Use $y+ps$
+on its active descendants. Require $a\le N$ when the assignment
+is used, and take $m$ larger than all the norms in the assignment.
+
+We will often fix a finite number of distinct mixed prefixes of
+the same length. We can use any of the listed velocities on them
+simultaneously, at arbitrarily late stages. In particular, if
+only some coordinates of each prefix are read, we can give the
+entire increment to an unread coordinate.
+
+\subsection{Curved choices on separated cylinders}\label{sub:poly}
+
+In the same way, assign to each prefix of length $a$ one of
+the polynomials $p$ in Proposition~\ref{prop:iso}. Use
+\begin{equation}\label{eq:polytest}
+                     L_w(y,s)=y+2^{-m}p(2^m s).
+\end{equation}
+Its derivative in $s$ is $p'(2^m s)\in P$, so
+\eqref{eq:size} follows by taking $m$ large after the assignment.
+Only the \emph{normalized} polynomial on $[0,1]$ needs bounded
+higher derivatives in this test.
+
+\subsection{Moving on a level set}\label{sub:flow}
+
+For each of the prescribed analytic maps with $R'=R+1$, include
+all input permutations. Where a chosen maximal minor of
+$D(\Phi,\sigma)$ is nonzero we have local smooth coordinates
+in which $R$ components of $\Phi$ and $\sigma$ are the first
+$R+1$ coordinates. Indeed the other components of $\Phi$ depend
+locally only on the first $R$ by constant rank. Incrementing the
+$\sigma$-coordinate gives a smooth rule $L$ satisfying
+\eqref{eq:flow} and
+\begin{equation}\label{eq:level}
+                         \Phi(L(y,s))=\Phi(y).
+\end{equation}
+Use countably many compact subcharts whose interiors cover the
+regular region in the open cube. In one test use the rule when
+$x_w$ belongs to the compact subchart, and the default otherwise.
+Take $m$ so large that the translations and paths stay in the
+chart, with $C^3$ bounds giving \eqref{eq:size}. Below we will also
+impose a finite number of inverse bounds for each test.
+
+\subsection{Keeping particular zero sets small}\label{sub:avoid}
+
+For each chosen minor $M$ above, and each of its iterated
+directional derivatives along the $d_i$ (including order zero),
+write $a$ for the resulting function. Cover the interior points
+where $D_{d_i}a\ne0$ by countably many closed boxes, with interiors
+covering, on slightly larger boxes of which
+$|D_{d_i}a|\ge c>0$ and $\|Da\|\le C$. One test uses one such
+box, the default rule and the following restriction. For active
+$x_w$ in the box, exclude translations with
+\begin{equation}\label{eq:avoid}
+                 |a(x_w+\eta_w)|\le 10(1+C)2^{-m}.
+\end{equation}
+The remaining points of the cylinder in the limit are within
+$3\cdot 2^{-m}$ of $x_w+\eta_w$ for all sufficiently large $m$,
+by the default rule, \eqref{eq:arc} and \eqref{eq:future}.
+Thus $a$ does not vanish on that part of the graph.
+On every line of translations varying $\eta_{w,i}$, the excluded
+fraction is $O_{c,C}(2^{-b})$ by monotonicity. Require $m$ large
+enough to make this at most $2^{-b/2}$. This is the only
+restriction on the translations besides \eqref{eq:shift}.
+
+\begin{lemma}\label{lem:avoid}
+For each chosen nonzero analytic minor $M$, at most countably
+many $z\in Z$ have $M(X(z))=0$.
+\end{lemma}
+\begin{proof}
+At any interior zero on the graph all first horizontal derivatives
+vanish. Otherwise a box as above would contain the limit point
+in its interior, and $x_w$ would lie in that box on all sufficiently
+late occurrences of its test. Induction gives vanishing of all
+horizontal derivatives. Analyticity on the convex open slice of
+constant $\sigma$ now gives vanishing throughout that slice.
+Some iterated horizontal derivative of $M$, possibly of order
+zero, is not identically zero on the diagonal $tu$, $0<t<1$.
+Otherwise the same slice argument would give $M=0$ throughout
+the open cube. This one-variable function has at most countably
+many zeros. Each value of the sum has at most two names, and the
+two endpoints add only two names.
+\end{proof}
+
+\subsection{Two large opposite velocities}\label{sub:steep}
+
+Enlarge the prescribed set of nonzero parameters in
+Theorem~\ref{thm:main}(iv) to a countable dense set
+$\mathcal C\subset\R\setminus\{0\}$. In one test fix
+$c_*\in\mathcal C$, a rational cut $a\in(0,1/k)$ and a mixed
+prefix of length at most $N$. Work only on its descendants and
+use the default elsewhere. Put
+\begin{equation}\label{eq:delta}
+       \delta_j=2^{-b/10},\qquad \tau_j=1/(c_*\delta_j).
+\end{equation}
+If $x_w$ has coordinates below $a-1/j$ and above $a+1/j$,
+pick one of each, breaking ties by index. Give the lower coordinate
+velocity $1+\tau_j$, the upper one velocity $-\tau_j$ and the
+others zero. If the pair does not exist use the default.
+By increasing $m$, impose \eqref{eq:size} and keep the chosen
+two coordinates strictly on their respective sides throughout
+the translation and the whole segment. Thus for
+$D_a(x)=\sum_i(x_i-a)_+$, on each such segment,
+\begin{equation}\label{eq:ramp}
+ D_a(y+ps)-D_a(y)=-\tau_j s,\qquad
+                        \sigma(y+ps)-\sigma y=s.
+\end{equation}
+
+After this test immediately reserve $k$ further stages. In the
+$i$th of them take a constant velocity $e_l$ with $l\ne i$
+on all active words. For these $k$ stages use successive starting
+depths
+\[
+       m_{j+i}=(j+k+1)^{6i}m_j,\qquad
+       T_j=n_{j+k}=(j+k)(j+k+1)^{6k}m_j.
+\]
+We require
+\begin{equation}\label{eq:choose}
+                       \delta_j\le 2^{-2j}\omega(2^{-T_j}).
+\end{equation}
+This can always be done. By \eqref{eq:mod}
+$\liminf_{l\to\infty}l^{-1}\log_2(1/\omega(2^{-l}))=0$.
+For fixed $j$ round such $l$ down to a multiple of
+$(j+k)(j+k+1)^{6k}$. Monotonicity preserves the limit along
+this subsequence, so \eqref{eq:choose} holds for arbitrarily
+large $m_j$. The large fixed ratios between the starting depths
+make \eqref{eq:spacing} possible for all $k$ reserved stages at
+once, since $\log_2(1/\Psi(2^F))=o(F)$.
+
+Call the initial stages in this subsection steep stages and
+denote their index set by $\mathcal J$. By further increasing
+each of their starting depths, arrange that
+\begin{equation}\label{eq:futureramps}
+     \sum_{\substack{l\in\mathcal J\\ l>j}}\delta_l\le2^{-n_j},
+      \qquad j\in\mathcal J .
+\end{equation}
+For example at a later steep stage $l$ require
+$\delta_l\le2^{-l-n_j}$ for all preceding steep stages $j$.
+We can delay the first steep stage as long as desired.
+
+\begin{lemma}\label{lem:tube}
+Writing $K_r=\{x:\dist(x,K)<r\}$, at every steep stage
+\[
+                      \LL^1(K_{2^{-T_j}})\le C_k2^{-2n_j}.
+\]
+\end{lemma}
+\begin{proof}
+For coordinate $i$ use the reserved stage with starting depth
+$m'=m_{j+i}$ and end $n'=n_{j+i}$. Its active outputs in this
+coordinate are in at most $2^{m'}$ intervals of length
+$O_k(2^{-n'})$, by the zero velocity and \eqref{eq:diam}.
+The inactive outputs lie within $O_k(2^{-m'/2})$ of the two
+endpoints. Thickening by $2^{-T_j}\le2^{-n'}$ and summing over
+$i$ proves the estimate.
+\end{proof}
+
+\section{Incomplete groups and the critical measure}\label{sec:geometry}
+
+\subsection{The cost of missing one coordinate}
+
+A representation of $x\in K^r$ writes each entry as $f_i(z)$.
+Treat the two constant names as fixed values and group the remaining
+entries by \emph{equality of names}. A group is complete if all
+$k$ coordinates are read, with repetitions allowed. We never
+assume that the name of an individual entry can be recovered
+from the entry.
+
+\begin{lemma}\label{lem:missing}
+The tuples admitting a representation with no complete group lie
+in a Borel set $Z_r$ of dimension zero. For $r=k$ the sums of
+these tuples also have dimension zero.
+\end{lemma}
+\begin{proof}
+Fix the pattern of groups, their coordinates, the fixed values,
+and distinct mixed prefixes of some common length separating
+the names. There are countably many such specifications. For each
+group assign a velocity $e_i$ with $i$ missing in that group.
+At every sufficiently late realization of this assignment, fixing
+the $m$-prefixes fixes every observed coordinate of the base at
+depth $n$. Thus at most $2^{rm}$ balls of radius $C_{k,r}2^{-n}$
+suffice. Since $n/m\to\infty$, each specification has dimension
+zero. One may use all names in the separated cylinders, giving a
+compact set for each specification. Take their countable union.
+Addition is Lipschitz.
+\end{proof}
+
+In particular $K$ has dimension zero. It has no isolated points:
+inside every sufficiently deep mixed prefix we can use a later
+test with velocity $e_i$. Comparing $s=0$ and $s$ near $2^{-m}$
+shows that $f_i$ is nonconstant there. At the two endpoints use
+mixed names converging to the constant ones. Thus $K$ is indeed
+a Cantor set.
+
+A complete group uses at least $k$ entries. If there are $l$
+complete groups their entries are obtained by copying coordinates
+of $G^l$, and the rest belong to a set as in Lemma~\ref{lem:missing}.
+Since $G$ has upper box dimension one, the whole pattern has
+dimension at most $l$. Here one can cover the zero-dimensional
+factor by balls of variable radii $r_i$ and use
+$O_\eta(r_i^{-l-\eta})$ balls over each of them for $G^l$,
+for any $\eta>0$. This proves the upper dimension bound in
+\eqref{eq:powers}. Independent copies of $G$ and the sum in each
+block give the lower bound.
+
+For $r=k$ a complete group must be exactly a permutation of
+$X(z)$. Except for the dyadic sums and the null-dimensional set
+of sums in Lemma~\ref{lem:missing}, the sum determines $z$ and
+therefore the unordered representation. For $r=qk$ every pattern
+with fewer than $q$ complete groups has dimension at most $q-1$.
+
+\subsection{The exact constant}
+
+\begin{lemma}\label{lem:critical}
+For each $q\ge1$,
+$\HH^q\!\restriction G^q=k^{-q/2}\lambda_q$.
+\end{lemma}
+\begin{proof}
+The map taking $\sigma/\sqrt{k}$ on each factor is an orthogonal
+projection in orthonormal coordinates. Ignoring the hyperplanes
+of dyadic sums, which are null in parameter space, it gives the
+claimed lower bound on every Borel part. Equivalently one may
+first project compact subsets and use regularity.
+
+For the reverse inequality fix a product of mixed cylinders of
+depth $a$ in the names. At arbitrarily late uniform tests $p=u$,
+each product of $m$-subcylinders is within $O_{k,q}(2^{-n})$ of a
+translate of a flat $q$-cube of side $2^{-m}/\sqrt{k}$. This uses
+the fact that the translation is constant on an $m$-cylinder.
+The unit $q$-cube has a finite open cover in the ambient space
+of normalized $q$-cost at most $1+\eta$, for each $\eta>0$.
+Indeed slightly enlarge a near-optimal cover and use compactness.
+This covers a sufficiently small tube as well. Scaling it and
+summing over the $2^{q(m-a)}$ products gives an upper bound
+$(1+\eta)2^{-qa}k^{-q/2}$ with diameters tending to zero.
+Now let $\eta\downarrow0$. Decompose all tuples of nonconstant
+names into disjoint products of mixed cylinders of equal depth,
+using for example the first depth at which all are mixed.
+Products involving a constant name have dimension at most $q-1$.
+The resulting total mass upper bound equals the lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:disjoint}
+Two permutations of $G^q$ intersect in a set of zero $\HH^q$
+measure unless they differ just by reordering the $q$ whole copies
+of $G$.
+\end{lemma}
+\begin{proof}
+For $\lambda$-almost every point its coordinates are pairwise
+distinct. Indeed on a test with velocity $e_i$ a coincidence of
+coordinates $i$ and $j\ne i$ restricts $s$ in each active
+$m$-prefix to an interval of length $O_k(2^{-n})$. The total
+probability is $O_k(2^{m-n}+2^{-m/2})$, tending to zero.
+Also the labels in independent copies are almost surely distinct
+and the sums nondyadic.
+
+If a new block of $k$ entries mixes old blocks with distinct
+names, it is formed of incomplete groups and its sum belongs to
+the dimension-zero exceptional set in Lemma~\ref{lem:missing}.
+This is null for the new graph measure because each of its block
+sums is uniform. If no block is mixed, each block sum determines
+the same name in the two representations, and distinct coordinates
+rule out a change of order within the block. Use
+Lemma~\ref{lem:critical} for both measures.
+\end{proof}
+
+Counting permutations gives \eqref{eq:powers}. Extra positions
+beyond $qk$ give infinitely many disjoint isometric copies of
+$K^{qk}$, which proves the infinite-measure assertion, including
+the counting-measure case $q=0$.
+
+\section{Volume with multiplicity}\label{sec:area}
+
+We prove Theorem~\ref{thm:area}(ii). By
+Lemma~\ref{lem:critical} we may ignore products having repeated
+names or any dyadic parameter. Write $\mathbf X(z)$ for
+$(X(z_1),\ldots,X(z_q))$. Apart from the excluded sets we can
+equally well use tuples of names, parameters or graph points.
+
+\subsection{The upper bound}
+
+Fix a dyadic set $B$ and polynomial tuple $p$ from
+Proposition~\ref{prop:iso}. Let
+\[
+        V(x)=a_q\,\diam\big(D\Phi(x)[p,B]\big)^q/\LL^q(B).
+\]
+This is a continuous function. Fix a product $C$ of distinct
+mixed cylinders of common depth, one for each name. Consider a
+late test realizing \eqref{eq:polytest} with these $p_i$ on the
+respective cylinders. In a product $C'$ of $m$-subcylinders
+take the part $C'_B$ where the next digits, interpreted on a
+new copy of the unit cube, belong to the dyadic cells of $B$.
+Use whole cylinders at the defining level of $B$, including their
+endpoints in name space. The fraction of parameter mass taken
+is exactly $\LL^q(B)$.
+
+For any graph point $x$ above $C'$, the rescaled image
+$2^m\Phi(\mathbf X(C'_B))$ is within $o(1)$, up to translation,
+of $D\Phi(x)[p,B]$ in the sense of containment in a neighbourhood.
+Indeed the normalised parameters are in $B$, truncation at
+$n-m$ digits costs $O_p(2^{m-n})$, and the tail after the
+test costs $O(2^{m-n})$ in these units. The translation is fixed
+on each $m$-prefix. Taylor expansion on a set of diameter
+$O_p(2^{-m})$ gives the uniform error. Covering this image
+before rescaling by a single set thus costs at most
+\[
+     \int_{C'_B} V(\mathbf X(z))\dd\rho^{\otimes q}(z)
+               +o(1)\rho^{\otimes q}(C'_B) .
+\]
+Here the factor $\LL^q(B)$ in the denominator of $V$ is essential.
+
+To cover all of $C$, repeat the same test at arbitrarily late
+depths. At each step treat only subproducts still uncovered,
+which are unions of cylinders by the choice of $B$. Each step
+removes the same positive fraction of what remains, so the
+uncovered set of names has measure zero. Its graph is
+$\HH^q$-null by Lemma~\ref{lem:critical} and uniqueness away
+from dyadic sums, and so is its Lipschitz image. The covered
+parts are disjoint in name space. By starting arbitrarily late,
+both the diameters and the total error can be made arbitrarily
+small. This proves
+\begin{equation}\label{eq:uppe}
+ \HH^q\big(\Phi(\mathbf X(C))\big)
+           \le\int_C V(\mathbf X(z))\dd\rho^{\otimes q}(z).
+\end{equation}
+
+Refine $C$ by all subproducts of each greater depth. The number
+of these subproducts hitting a given inverse image increases
+to its cardinality in names, since any finite number of distinct
+names can be separated by prefixes. The counts are measurable
+by compactness. Summing \eqref{eq:uppe} and applying monotone
+convergence gives the inequality with multiplicity on $C$.
+The same argument with compact subsets and then regularity
+allows Borel restrictions. More explicitly, for a compact subset
+keep only subproducts meeting it. Their union decreases to that
+subset. A Borel set of names is a countable disjoint union of
+compact pieces up to a $\rho^{\otimes q}$-null set. Such a null
+set maps to an $\HH^q$-null set, by Lemma~\ref{lem:critical},
+uniqueness away from dyadic sums and the Lipschitz bound on $\Phi$.
+One may complete $\HH^q$ on the image when recording the counts.
+
+Decomposing by the first depth with distinct mixed prefixes
+proves the inequality on every Borel set with $V$ on the
+right. This is domination of measures on the source. Take the
+pointwise minimum over the first $l$ choices of $(B,p)$, by partitioning
+the source according to a minimizing index, and then let
+$l\to\infty$. Proposition~\ref{prop:iso} gives \eqref{eq:area}.
+
+\subsection{Large pieces of parameter space}
+
+Ignore dyadic points and write $X(t)$ for the graph point with
+parameter $t$. For almost every $t$,
+\begin{equation}\label{eq:good}
+       \dist(t,2^{-v-1}\Z)\ge2^{-v-\sqrt v}
+              \qquad\text{for all sufficiently large }v .
+\end{equation}
+Indeed the exceptional probabilities at the individual depths
+are summable. Use closed sets where \eqref{eq:good} holds from
+a common starting depth. For two points in one such set first
+differing at digit $v+1$, \eqref{eq:diam} bounds the graph
+distance by $2^{-v+o(v)}$, whereas the parameters are separated
+by at least $2^{-v-\sqrt v}$ for large $v$. Thus on each set
+and for each fixed $\beta<1$, $0<\beta$,
+\begin{equation}\label{eq:holder}
+                   |X(t)-X(t')|\le C_\beta |t-t'|^\beta .
+\end{equation}
+For the finitely many earlier depths this follows from compactness
+and avoidance of the corresponding grid boundaries. We use
+products of these sets, still of full measure in countable union.
+
+\subsection{A reverse volume bound}
+
+Suppose $\Phi$ is $C^{1,\alpha}$. On a product as above restrict
+to the points $x=\mathbf X(t)$ where Lemma~\ref{lem:tri} holds
+with a given order and with $\|L\|\le M$. These restrictions can
+be made on closed sets: the conditions on the rows are closed
+and the ball of matrices is compact. The rows may depend on $x$.
+Choose $\beta$ so close to one that
+\begin{equation}\label{eq:exponent}
+                        (1+\alpha)\beta^q>1 .
+\end{equation}
+Let $x'=\mathbf X(t')$ be in the same piece, write
+$a=\max_i|t'_i-t_i|$, and suppose $|\Phi(x')-\Phi(x)|\le r\le1$.
+Freeze the linear map $A=D\Phi(x)$ and rows $L$ at $x$.
+Taylor's formula and \eqref{eq:holder} give
+\begin{equation}\label{eq:frozen}
+ \left|t'_i-t_i+\sum_{j<i}\ell_i A_j(x'_j-x_j)\right|
+               \le C\big(r+a^{\beta(1+\alpha)}\big).
+\end{equation}
+All constants here can be taken uniform on the piece. Applying
+\eqref{eq:holder} again, row by row, gives
+\[
+          a\le C'\big(r+a^{\beta(1+\alpha)}\big)^{\beta^{q-1}} .
+\]
+With $a$ small enough, \eqref{eq:exponent} allows us to absorb
+the last power of $a$. On sufficiently small parameter cubes
+we therefore have
+\begin{equation}\label{eq:reverse}
+      a=O(r^{\beta^{q-1}}),\qquad
+      |\Phi(x')-\Phi(x)-A(x'-x)|=O(r^{(1+\alpha)\beta^q})=o(r).
+\end{equation}
+In particular the map is injective on each such piece.
+
+Restrict further to points with $\mathcal I_q(D\Phi)\ge w>0$.
+Let a set of diameter $r$ in the target meet the image of this
+piece. Freeze the derivative at any point of the piece over it.
+Over the entire intersection, by \eqref{eq:reverse} the diameter
+of the \emph{linearized} image is at most $r+o(r)$. Use any
+compact subset of the corresponding parameters as $B$ in
+\eqref{eq:iso}. On each coordinate projection the functions
+$p_i(t_i)=X(t_i)$ are continuous by \eqref{eq:holder}.
+Consequently the parameter volume over the set is bounded by
+\begin{equation}\label{eq:cube}
+                  a_q(r+o(r))^q/w .
+\end{equation}
+In taking covers one may close their members without increasing
+diameter. This justifies the use of inner regularity, and the
+bound for singletons follows from injectivity.
+
+The estimate is uniform on this piece. Summing over a Hausdorff
+cover and passing to the limit gives
+$\HH^q(\Phi(E))\ge w\lambda_q(E)$ on every Borel part $E$ of
+the piece. Disjointize the countable family of good pieces,
+orders, row bounds and small parameter cubes. Sum the estimates
+with multiplicity and approximate $\mathcal I_q(D\Phi)$ from
+below by simple functions. This proves the reverse inequality
+and completes the proof of Theorem~\ref{thm:area}.
+
+\section{Curved splittings can strictly improve the area}\label{sec:cubic}
+
+One might try to use $J_q$ in the equality of
+Theorem~\ref{thm:area} for every target. Already for two
+parameters in four output coordinates this gives the wrong answer.
+
+\begin{proposition}\label{prop:strict}
+For every $k\ge2$ there is a linear map
+$A:(\R^k)^2\to\R^4$ such that
+\[
+           \mathcal I_2(A)\le\frac{2}{1+a^2/4}<2=J_2(A)
+                  \qquad (0<a\le 1/1000).
+\]
+\end{proposition}
+
+\begin{proof}
+Take a linear functional $b$ independent of $\sigma$ and set
+\[
+       A_1 z=(\sigma z,0,\sigma z,b z),\qquad
+       A_2 z=(0,\sigma z,b z,\sigma z).
+\]
+The possible columns are $(1,0,1,s)$ and $(0,1,t,1)$,
+with Gram determinant
+\[
+           (2+s^2)(2+t^2)-(s+t)^2=4+(s-t)^2+s^2t^2 .
+\]
+Thus $J_2(A)=2$. For the curved choice use $P_3(x)=8x^3-3x$
+and the map
+\begin{equation}\label{eq:cubic}
+       F_a(x,y)=(x,y,x-aP_3(y),y+aP_3(x)).
+\end{equation}
+This has exactly the form $A_1 p_1(x)+A_2 p_2(y)$ required in
+\eqref{eq:iso}: prescribe $(\sigma,b)$ to be $(x,aP_3(x))$
+and $(y,-aP_3(y))$ respectively, using a linear right inverse.
+
+Write $(x,y)=d(\cos\theta,\sin\theta)$, $r=2d^2$, $s=\sin4\theta$.
+The cubic is chosen so that the cross term is a single angular
+harmonic and the quadratic correction is constant at $r=1$:
+\begin{align}
+ |F_a(x,y)|^2
+     &=r+a r^2s+\frac{a^2}2\big(1+(r-1)c\big),\label{eq:profile}\\
+ c&=(4r-1)^2-192x^2y^2 .\notag
+\end{align}
+These are polynomial identities using
+$r^2s=16xy(x^2-y^2)$. On $0\le r\le2$ we have $|c|\le50$.
+Define
+\[
+           \rho_a(s)=1-as+(2s^2-3/4)a^2 .
+\]
+We claim that $0\le r\le\rho_a(s)$ implies
+$|F_a(x,y)|^2\le1-a^2/8$. To see this, hold the value of
+$c$ in \eqref{eq:profile} fixed. For every $|c|\le50$ the
+right side is increasing on $[0,2]$ since
+$1-4a-25a^2>0$. Put $z=\rho_a(s)-1$ and
+$v=2s^2-3/4$, so $|z|\le2a$ and $|v|\le2$.
+At $r=\rho_a(s)$ this expression equals
+\[
+           1-a^2/4+2a^3sv+as z^2+(a^2/2)zc
+                 \le 1-a^2/4+58a^3\le1-a^2/8 .
+\]
+This proves the claim without differentiating $c$ as a function
+of the radius.
+
+Use $B=\{(x,y):x^2+y^2\le1,\ |F_a(x,y)|\le1\}$. It is compact
+and the claim gives
+\[
+ \LL^2(B)\ \ge\
+   \frac14\int_{-\pi}^{\pi}\rho_a(\sin4\theta)\dd\theta
+    =\frac{\pi}{2}(1+a^2/4).
+\]
+The image has diameter at most two. Substituting this competitor
+into \eqref{eq:iso} proves the proposition.
+\end{proof}
+
+In particular for the graph in Theorem~\ref{thm:area} the area
+with multiplicity of $A(G^2)$ is strictly smaller than the
+minimum area of the parallelograms from constant velocities.
+This discrepancy already occurs for a linear observation.
+
+\subsection{A homogeneous example for every higher order}
+
+To obtain the sharp boundary \eqref{eq:boundary} for arbitrary
+$q$, it is useful to make the perturbation homogeneous. This
+will give an area gain on \emph{every} smaller slice of a ball.
+We change the angle between the parameter axes.
+
+\begin{theorem}\label{thm:allstrict}
+For every $k\ge2$, $q\ge2$ and $D\ge q+2$ there is a linear
+map $A:(\R^k)^q\to\R^D$ with
+\[
+             0<\mathcal I_q(A)<J_q(A)=5/3 .
+\]
+Only the first two blocks require nonconstant velocities.
+\end{theorem}
+
+\begin{proof}
+First use two parameters $x,y$ related to $z=(X,Y)\in\R^2$ by
+\begin{equation}\label{eq:axes}
+   x=(3X+Y)/\sqrt{10},\quad y=(3X-Y)/\sqrt{10},\qquad
+   z=v_1x+v_2 y ,
+\end{equation}
+where $v_1=\sqrt{10}(1/6,1/2)$, $v_2=\sqrt{10}(1/6,-1/2)$.
+Thus $\dd x\dd y=(3/5)\dd X\dd Y$ in absolute Jacobian.
+Use the allowed columns in $\R^2\times\R^2$
+\[
+                  (v_1+s v_2,s v_2),\qquad
+                  (v_2+t v_1,t v_1).
+\]
+Explicitly, fix $b$ independent of $\sigma$ and use
+$A_i z=((\sigma z)v_i+(b z)v_{3-i},(b z)v_{3-i})$ for $i=1,2$. The Gram determinant is
+\[
+         \frac{25}{9}\left(1+\frac{25}{9}(s-t)^2+4s^2t^2\right),
+\]
+since $|v_i|^2=25/9$ and $v_1\cdot v_2=-20/9$.
+In particular the linear minimum area is $5/3$.
+
+Use second readings $a x^3,a y^3$ instead. The resulting map is
+\begin{align}
+  F_a(z)&=(z+aW(z),aW(z)),\label{eq:homo}\\
+  W(z)&=v_2 x^3+v_1 y^3
+       =\tfrac1{10}(9X^3+3XY^2,-27X^2Y-Y^3).\notag
+\end{align}
+For $u_\theta=(\cos\theta,\sin\theta)$ put
+$l=u_\theta\cdot W(u_\theta)$ and $m=|W(u_\theta)|^2$.
+Writing $c_i=\cos(i\theta)$ gives
+\begin{align*}
+  l&=c_2/2+2c_4/5,\\
+  m&=157/200+3c_2/5-3c_4/8-c_6/5 .
+\end{align*}
+We have $|l|\le1$ and $0\le m\le4$. With angular mean denoted by
+brackets, $\langle l\rangle=0$ and
+$\langle 8l^2-2m\rangle=7/100$. For $0<a\le10^{-6}$ put
+\[
+            R_a(\theta)=1-2al+(8l^2-2m-1/100)a^2 .
+\]
+By homogeneity
+\[
+         |F_a(\sqrt{r}\,u_\theta)|^2
+                         =r+2al r^2+2a^2m r^3 .
+\]
+This is increasing on $[0,2]$. At $r=R_a$ it is at most
+$1-a^2/100+254a^3<1$. Indeed for $v=8l^2-2m-1/100$ and
+$z_0=R_a-1$ we have $|v|\le17$, $|z_0|\le3a$.
+The three terms beyond $1-a^2/100$ are
+$4a^3lv$, $2al z_0^2$ and $2a^2m(R_a^3-1)$, bounded above by
+$68a^3,18a^3,168a^3$ respectively. Hence
+\begin{equation}\label{eq:diskgain}
+ \LL^2\{z:|z|^2\le2,\ |F_a(z)|\le1\}
+        \ge\tfrac12\int_{-\pi}^{\pi}R_a(\theta)\dd\theta
+        =\pi(1+3a^2/50).
+\end{equation}
+
+Read the remaining $q-2$ block sums $w$ unchanged, orthogonally
+to the four outputs in \eqref{eq:homo}. The linear minimum is
+unchanged. Use the compact parameter region specified by
+\[
+    |w|\le1,\qquad |z|^2\le 2(1-|w|^2),\qquad
+                             |F_a(z)|^2\le1-|w|^2 .
+\]
+At each $|w|<1$ put $r=\sqrt{1-|w|^2}$. The identity
+\begin{equation}\label{eq:homscale}
+                        F_a(rz)=rF_{ar^2}(z)
+\end{equation}
+shows that the area of the $z$-slice is at least
+$\pi r^2(1+3a^2r^4/50)>\pi r^2$.
+In fact, for $q>2$,
+\[
+ \frac{\int_{|w|\le1}(1-|w|^2)^3\dd w}
+      {\int_{|w|\le1}(1-|w|^2)\dd w}=\frac{24}{(q+2)(q+4)}
+\]
+by polar integration in $\R^{q-2}$. Hence the volume in
+$(x,y,w)$, using \eqref{eq:axes}, is at least $3/5$ of the
+unit $q$-ball volume times $1+36a^2/(25(q+2)(q+4))$.
+For $q=2$ this follows directly from \eqref{eq:diskgain}.
+The image diameter is at most two. Thus
+\[
+  \mathcal I_q(A)\le\frac{5}{3}
+         \left(1+\frac{36a^2}{25(q+2)(q+4)}\right)^{-1}.
+\]
+Further target coordinates may be zero. Positivity follows
+from Proposition~\ref{prop:iso}.
+\end{proof}
+
+\section{A flat perturbation that removes all smooth volume}\label{sec:change}
+
+Here we prove Theorem~\ref{thm:main}(iii)--(iv). The large
+velocities in Section~\ref{sub:steep} will be used only on one
+of the $q$ blocks at a time.
+
+\subsection{Approximating a ramp by a function flat on the set}
+
+For a steep stage $j$ with cut $a$, put $r_j=2^{-T_j}$.
+There is a smooth function $q_j$ supported in $[-2,2]$ such that
+\begin{align}
+ \|q_j\|_{C^1}&\le C_k,\qquad \|q_j''\|_\infty\le C_k/r_j ,
+                  &q'_j&=0\ \text{on }K_{r_j/4},\label{eq:qder}\\
+ \sup_{0\le x\le1/k}|q_j(x)-(x-a)_+|&\le C_k2^{-2n_j}.
+                           &&\label{eq:qapprox}
+\end{align}
+Indeed start with $\ind_{\{x>a\}}$, set it to zero on $K_{r_j/2}$,
+and convolve with a smooth nonnegative unit mass supported in
+$[-r_j/8,r_j/8]$, scaled from a fixed kernel. On $[0,1/k]$ the
+$L^1$ error is bounded by $\LL^1(K_{r_j})+O(r_j)$, using
+Lemma~\ref{lem:tube}. Integrate from $0$ and multiply by a fixed
+cutoff equal to one on a neighbourhood of $[0,1/k]$.
+
+For all $d>0$, subadditivity and monotonicity give
+$\omega(r)\min(1,d/r)\le 2\omega(d)$. Thus by \eqref{eq:choose},
+\[
+ \delta_j |q'_j(x)-q'_j(y)|
+   \le C_k \delta_j \min(1,|x-y|/r_j)
+   \le 2 C_k 2^{-2j}\omega(|x-y|).
+\]
+Define
+\begin{equation}\label{eq:g}
+                         g=\sum_{j\in\mathcal J}\delta_j q_j .
+\end{equation}
+Starting sufficiently late makes both the $C^1$ norm and the
+modulus constant smaller than $\min(\eps,1/2)$. The derivative
+vanishes everywhere on $K$. For $|c|\le1$ the derivative of $h_c$
+is between $1/2$ and $3/2$, and the inverse derivative formula
+gives the asserted modulus for $h_c^{-1}$. Moreover the restriction
+of the coordinatewise change to $K^{qk}$ distorts distances at
+scales at most $r$ by factors between $1-o(1)$ and $1+o(1)$ as
+$r\downarrow0$. This follows by uniform continuity of $g'$ near
+$K$ and the mean value theorem. Apply the definition of Hausdorff
+measure in both directions to get \eqref{eq:samearea}.
+
+\subsection{Cancellation on a single block}
+
+Write $H_c(x)=(h_c(x_1),\ldots,h_c(x_k))$. Suppose a steep test
+with data $(a,c_*)$ has selected two coordinates on the prefix
+$w$ of length $m=m_j$. Then
+\begin{equation}\label{eq:cancellation}
+   \osc_{X([w])}(\sigma\circ H_c)
+       \le |1-c/c_*|2^{-m}+O_{k,c}(2^{-n}) .
+\end{equation}
+Indeed, on each coordinate of this cylinder the earlier terms
+in \eqref{eq:g} are constant. Its diameter is
+$O_k(2^{-m+b/8})$, less than $r_l/4$ for every earlier steep
+stage $l$ by \eqref{eq:spacing}. Use \eqref{eq:qder} with one
+endpoint of the comparison in $K$. The later terms together
+contribute $O_{k,c}(2^{-n})$ by \eqref{eq:futureramps}.
+For the present term replace $q_j$ by the ramp using
+\eqref{eq:qapprox} and replace $X$ by the segment points of
+\eqref{eq:update} with error $O_k(2^{-n})$. Along the segment
+the resulting sum is affine of slope
+$1-c\delta_j\tau_j=1-c/c_*$ by \eqref{eq:ramp}.
+This proves \eqref{eq:cancellation}.
+
+For each graph point with unequal coordinates there is a rational
+cut strictly between two of them. Fix a mixed prefix, the cut,
+and a positive lower bound on the two margins, using countably
+many choices. For all sufficiently late tests with these data
+every subcylinder meeting that part of the graph has a selected
+pair, by \eqref{eq:future} and the uniform prefix estimates.
+At $c=c_*$, \eqref{eq:cancellation} gives at most $2^m$ intervals
+of length $O_{k,c}(2^{-n})$, hence dimension zero for the image.
+All-equal tuples lie in a diagonal copy of $K$, and the incomplete
+patterns are covered by Lemma~\ref{lem:missing}. This proves
+the prescribed dimension-zero assertion. Since
+$c\mapsto\bsum k{h_c(K)}$ is continuous in the Hausdorff metric,
+the condition that its Hausdorff dimension be zero is $G_\delta$:
+use finite open covers of arbitrarily small diameter and arbitrarily
+small positive rational power cost. The set contains $\mathcal C$,
+so it is dense.
+
+\subsection{All maps, all powers, all nonzero parameters}
+
+Fix $c\ne0$ and a $C^{1,\alpha}$ map $\Phi$ into $\R^q$ near
+$h_c(K)^{qk}$. It suffices to work on each permutation of $G^q$,
+since the remaining set has dimension at most $q-1$. Absorb the
+permutation into $\Phi$ and write $Y=H_c^{\times q}$.
+The derivative of $Y$ is the identity on $G^q$. Thus the part
+where $J_q(D\Phi(Y(x)))=0$ gives a null image by the $C^1$
+upper estimate applied to $\Phi\circ Y$. The estimate is local:
+one can extend $\Phi$ after a cutoff equal to one near the compact
+set in question.
+
+At every remaining point, write $A=D\Phi(Y(x))$. By
+Lemma~\ref{lem:tri}, some block, say the last, satisfies
+\begin{equation}\label{eq:last}
+                      A_q z=(A_qu)\sigma z .
+\end{equation}
+We may ignore repeated names, constant names and graph blocks
+with all coordinates equal. Together these give $\HH^q$-null
+sets by Lemmas~\ref{lem:critical} and~\ref{lem:disjoint} and
+their proofs. Fix distinct mixed prefixes at a common depth
+separating the names, a rational cut strictly crossed in the last
+block, and a common positive margin there. Use countably many
+such pieces, also fixing which block is last.
+
+Take $c_*\in\mathcal C$ with $|1-c/c_*|\le1$. At arbitrarily
+late steep tests with this parameter, cut and last prefix,
+the other $q-1$ prefixes have uniform velocity $u$. For each
+product of $m$-cylinders meeting our piece take a point $x$ of
+the piece there. For another such point $x'$ the Taylor error in
+\[
+         \Phi(Y(x'))-\Phi(Y(x))
+             =\sum_i A_i(H_c(x'_i)-H_c(x_i))+\text{error}
+\]
+is $O(2^{-(1+\alpha)m+o(m)})=o(2^{-m})$.
+For $i<q$, the increment $H_c(x'_i)-H_c(x_i)$ is
+$u s_i+o(2^{-m})$ with $|s_i|\le2^{-m}$, by uniform velocity,
+\eqref{eq:diam} at depth $n$, and $g'=0$ on $K$. For $i=q$
+use \eqref{eq:last} and \eqref{eq:cancellation}. After scaling
+by $2^m$ and translating, the image of the piece in this
+subproduct is in a tube of radius
+\[
+               O_{\Phi,k,q,c}(|1-c/c_*|)+o(1)
+\]
+around a bounded subset of a subspace of dimension at most $q-1$.
+The radius bound is uniform over the subproducts. Their number
+is at most $2^{qm}$. Taking $j\to\infty$ bounds the image volume
+of the fixed piece by $C_{\Phi,k,q,c}|1-c/c_*|$. Letting
+$c_*\to c$ proves \eqref{eq:kill}. Only the countable tests were
+chosen in advance. Neither the map nor its exponent nor $c$
+was fixed in the construction.
+
+\section{Independent blocks and linear images}\label{sec:matrix}
+
+We prove Theorem~\ref{thm:matrix}. Here the quantity in
+\eqref{eq:matrix} is a rank, with no determinant or uniform
+conditioning required in its definition.
+
+\subsection{The upper bound}
+
+First use one block. Fix a pattern of names and coordinates of a
+tuple, with all varying names separated by mixed prefixes. For
+each group of equal names the contribution to the image is
+$C_b(X(z_b))$, with $C_b$ as in \eqref{eq:matrix} viewed as a
+linear map. At arbitrarily late tests the velocities are precisely
+a fixed minimizing tuple $p_b$ for this pattern. Given the
+$m$-prefixes, the contribution after the translations, up to
+error $O_A(2^{-n})$, ranges over a translate of
+\[
+                        \sum_b [0,2^{-m}] C_b(p_b).
+\]
+Its dimension as a parallelepiped sum is at most $d=d(A,\cB)$,
+and its diameter is $O(2^{-m})$, with constant depending on
+the fixed choice. Thus $O(2^{rm+d(n-m)})$ balls of radius
+$O(2^{-n})$ suffice, and the Hausdorff dimension is at most $d$.
+Take the countable union over specifications.
+
+For independent blocks choose a Borel representation of each
+coordinate by a number $i$ and a name $z$. For example choose
+the first branch and then the lexicographically first preimage.
+The cylinder images are compact, so these choices are Borel.
+Delete coordinates whose names belong to the countable union
+of the atoms of all name marginals, fixing their values, and
+also delete the constant names. The offsets so obtained belong
+to a countable set. Outside a joint null set the remaining names
+in distinct blocks cannot coincide, by independence and Fubini.
+Each group is therefore contained in one block. The preceding
+cover applies with precisely the patterns allowed in
+\eqref{eq:matrix}. The bounding sets may be taken Borel by using
+the compact products of all separated cylinders for each pattern.
+This proves the upper bound for $\udim$.
+
+\subsection{Reading a partial stretch of digits}
+
+For the lower bound fix a pattern in \eqref{eq:matrix} with
+minimum rank $d>0$. Consider
+\[
+                Z_A=\sum_{i=1}^l C_i(X(z_i)),
+                         \qquad z_i\ \text{independent of law }\rho .
+\]
+We work on products of fixed mixed cylinders, so that all stages
+under consideration are active once the scales are large.
+Between depths $N$ and $m$ the parameters vary along scaled
+copies of $U$. From $m$ to $n$ they vary along the rules
+\eqref{eq:update}. At the start of either stretch condition on
+all past digits, including the $m$-prefixes for the second one.
+Within the stretch the new contribution has the form
+\begin{equation}\label{eq:read}
+           \sum_{i=1}^l C_i(\gamma_i(s_i)),\qquad
+           0\le s_i\le2^{-u_0},
+\end{equation}
+where $u_0$ is the starting depth and $\sigma\gamma_i'=1$.
+For a preparation the curve, apart from translation, is
+$2^{-u_0}U(2^{u_0}s_i)$. At the test it is $L_w(y,s_i)$
+with $y$ fixed.
+
+\begin{lemma}\label{lem:conditioning}
+Each domain in \eqref{eq:read} can be split into a bounded number
+of boxes in a preparation, and at most $m$ boxes in a test, so that on each box
+one can choose $d$ input variables and $d$ output coordinates
+with the following property. With the other inputs fixed, the
+distance between two values of the chosen variables is at most
+$M$ times the distance between the corresponding chosen outputs.
+In a preparation $M$ is bounded, and in a test $M=2^{o(m)}$.
+\end{lemma}
+\begin{proof}
+The derivative columns are $C_i(\gamma_i')$, so their rank
+is at least $d$ everywhere. For the preparation, after rescaling,
+compactness gives a finite box cover on which an invertible
+$d$-rowed minor chosen at one point has bounded inverse and the
+variation of the derivative of this minor's coordinate map
+times that inverse has norm at most $1/2$. Integrate along line
+segments for the assertion.
+
+For an ordinary test or a level-set test, after fixing the request,
+the possible velocities lie in a fixed compact subset of $P$.
+It includes the default. Over its $l$th power, some $d$-rowed
+minor always has inverse norm at most a constant by compactness.
+Take $m$ so large that this bound is at most $m$ and the variation
+on the whole parameter box times the inverse is at most $1/2$.
+This is possible by the $C^3$ bounds of the individual charts.
+At stage $j$ impose this for the first $j$ matrices and all their
+finitely many patterns, including any pattern with a smaller
+positive minimum rank. A fixed pattern is eventually covered.
+The $k$ reserved tests following a steep one use fixed standard
+velocities, so the same conditions are available when choosing
+$m_j$.
+
+For the polynomial tests \eqref{eq:polytest} argue as for the
+preparation on the normalized domain $[0,1]^l$. Take $m$ larger
+than both the number of boxes and the inverse bounds for the
+finitely many patterns under consideration. This number of boxes
+costs at most a further factor $m$ in counting.
+
+In a steep test each column is a fixed affine function of the
+\emph{same} variable $\tau_j$, one of finitely many possibilities
+for each fixed matrix and pattern. For any of these combinations
+some $d$-rowed minor is a nonzero polynomial in $\tau_j$.
+For large $|\tau_j|$ its inverse matrix has entries of at most
+polynomial growth, by cofactors. Impose
+$2^{b/12}\le|\tau_j|\le2^{b/9}$ at each such stage by increasing
+$m$ for the chosen $c_*$. The inverse bound is $2^{o(m)}$.
+There is no derivative variation in this case.
+\end{proof}
+
+Suppose we follow one stretch from $u_0$ through depth $v$,
+possibly stopping partway through. The possible $s_i$ at this
+truncation are multiples of $2^{-v}$. Using the values at these
+truncations in \eqref{eq:read} instead of the final outputs costs
+at most $2^{-v+o(v)}$ uniformly. Indeed in a preparation the
+remaining arc costs $O(2^{-v})$ and the next translation and rule
+cost $O(R_j)$ for $v\le m_j$. In a test use \eqref{eq:size}
+and then the new arc. All later changes satisfy \eqref{eq:future}.
+In particular the estimate remains valid for truncations just
+before a translation.
+
+If the final image is in a given ball of radius $2^{-w}$, $w\ge v$,
+fix arbitrary digits on the unselected $l-d$ variables of this
+stretch. In each of the boxes in Lemma~\ref{lem:conditioning}
+the selected inputs are then confined to diameter
+$M2^{-v+o(v)}$, giving at most $2^{o(v)}$ grid choices. Compared
+with all $2^{l(v-u_0)}$ equally likely words, the conditional
+fraction which can lead to a hit is at most
+\begin{equation}\label{eq:grid}
+                        2^{-d(v-u_0)+o(v)} .
+\end{equation}
+If the box changes the selected variables, count separately in
+each box.
+
+\subsection{Putting the stretches together}
+
+For any large $w$, choose $j$ with $m_j\le w<m_{j+1}$.
+Start at $N=n_{j-1}=o(w)$. From there to $w$ there are at most
+three stretches: preparation, test and possibly the following
+preparation. Apply \eqref{eq:grid} successively, conditioning
+on each surviving history. The probability of the ball is at
+most $2^{-dw+o(w)}$, uniformly in its centre, under the fixed
+mixed-cylinder restrictions. Since such products exhaust a set
+of full probability, every set of positive image probability
+has dimension at least $d$, by the mass distribution principle.
+
+Take a maximizing pattern. Use an independent fair name for each
+group, copy its specified coordinates into the group and put
+zero elsewhere. This is allowed by block independence. The case
+$d=0$ needs only a point mass. It follows that both maxima are as
+claimed, and also the set dimension in the one-block case.
+
+For identity columns each group that uses all $k$ coordinates
+contributes rank one on its own positions. Any other group can
+be made zero by a missing coordinate. This gives the claimed sum
+of integer parts. For scalar columns, $C_i$ can be made zero on
+$P$ unless its $k$ coefficients are equal and nonzero. If they
+are equal and nonzero, assign the same element of $K$ to all
+positions of each of the $k$ classes, and put zero in the unused
+positions. The sum then contains a nonzero multiple of $[0,1]$.
+This proves Theorem~\ref{thm:matrix}.
+
+\section{Fourier decay under all analytic observations}\label{sec:fourier}
+
+We now choose the translations in \eqref{eq:shift}. No additional
+test is required. We use the algebraic independence of the arc
+only in this section. Write $e(s)=\exp(2\pi i s)$.
+
+\subsection{A uniform estimate on scaled arcs}
+
+Let $V$ be a finite-dimensional real space of real analytic
+functions on a connected neighbourhood of $Q^q$, with a fixed
+coefficient norm. We use a slightly enlarged closed cube in this
+neighbourhood.
+
+\begin{lemma}\label{lem:arc}
+Let $U_q=U^{\times q}$. There are $d\ge1$, $\beta>0$ and $C$
+such that uniformly for centres $y$ in the enlarged cube and
+all small $h>0$ the following estimates hold.
+\begin{enumerate}
+\item If $V$ contains no nonzero constants, then for $\|f\|=1$
+in $V$ and $T\ge1$,
+\[
+  \left|\int_{[0,1]^q}e\big(T f(y+hU_q(t))\big)\dd t\right|
+                         \le C (T h^d)^{-\beta}.
+\]
+\item Allowing constants in $V$, for $\|f\|=1$ in $V$ and $a>0$,
+\[
+     \LL^q\{t\in[0,1]^q:|f(y+hU_q(t))|\le a\}
+                             \le C(a h^{-d})^\beta .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i) omit the constant Taylor coefficient. For (ii) retain
+it. Compactness and analyticity give a common $d$ such that for
+every admissible $(f,y)$ the maximum absolute value of the
+retained coefficients through order $d$ is at least $c>0$.
+Otherwise a limiting unit function would have all those orders
+vanishing, for every $d$, and would be constant in (i) or zero
+in (ii).
+
+Multiply the retained coefficients of degree $l$ by $h^l$ and
+divide by the maximum $M$ of their new absolute values. We have
+$M\ge ch^d$. On composing with $U_q$, the normalized Taylor
+polynomials are in a compact family of nonconstant functions
+in (i) and nonzero functions in (ii). This uses algebraic
+independence, including independence of the constant monomial.
+The difference from the normalized full functions, with the
+same convention about constants, is $O(h)$ in each fixed $C^r$
+norm by Taylor expansion on a common neighbourhood.
+
+For the compact family, at every point of the parameter cube
+some directional derivative of finite order has absolute value
+bounded away from zero locally, allowing order zero in (ii).
+The order and lower bound can be taken uniform in the sense of a
+finite list of tests, by compactness of the family times the cube.
+For clarity, around each member take a neighbourhood in function
+space and a finite cover of the cube by small boxes with these
+bounds. Then take finitely many such neighbourhoods. Subdivide
+the parameter cube into boxes within this cover for the given
+neighbourhood. The estimates persist for the normalized full
+functions when $h$ is small.
+
+Slice each box along the chosen direction. In (i) the
+one-dimensional van der Corput estimate of order $l\ge2$
+gives $O((TM)^{-1/l})$. At order one integrate by parts, using
+the bounded second derivative. In (ii) a derivative of order
+$l\ge1$ bounded below gives sublevel length
+$O((a/M)^{1/l})$: from a sublevel set of length $s>0$ choose
+$l+1$ points separated by at least $s/(2l+2)$ and use divided
+differences. At order zero there is no small sublevel set.
+Integrating the slices gives the lemma, using the trivial
+bound when necessary.
+\end{proof}
+
+Consequently the old law at stage $j$, a mixture of translates
+of arcs with $h=2^{-N}$, has the estimates of
+Lemma~\ref{lem:arc} on each product of its $N$-cylinders,
+even after additional small constant translations. In particular,
+for $2^{F_{j-1}}\le T\le2^{F_j}$,
+\begin{equation}\label{eq:oldosc}
+                   (T h^d)^{-\beta}\le T^{-\beta/2}
+\end{equation}
+eventually for every fixed space of phases, since
+$F_{j-1}=(j-1)N$.
+
+\subsection{The expected integral}
+
+Fix the old approximation and the current rules. On each active
+$m$-word take $\eta_w$ independently, uniformly in \eqref{eq:shift}
+in the indicated coordinates, conditioned on the allowed set in
+Section~\ref{sub:avoid} when applicable. Put
+\[
+      I_j(f)=\int_{Z^q}e\big(f(X_j(z_1),\ldots,X_j(z_q))\big)
+                                      \dd\rho^{\otimes q}(z).
+\]
+Fix a space $V$ as in Lemma~\ref{lem:arc}(i). For $\|f\|=T$
+in the band of \eqref{eq:oldosc} we claim that, uniformly over
+this sphere,
+\begin{equation}\label{eq:expected}
+            |\bbE I_j(f)|\le C\big(T^{-\beta/2}+2^{-c b}\big)
+\end{equation}
+eventually, with $c,\beta>0$ allowed to depend on $V,q$.
+The expectation is conditional on all previous choices.
+
+Take the subspace $V_0\subset V$ annihilated by all horizontal
+derivatives in the $q$ blocks and a fixed linear complement
+$V_1$. Write $f=f_0+f_1$ and $W=\|f_1\|$. On the enlarged convex
+cube, $f_0$ depends only on the $q$ sums. All comparisons below
+at fixed sums therefore have Lipschitz cost $O(W)$, even for
+$T$ much larger than $W$.
+
+The probability of an inactive word in the product is at most
+$q2^{1-\lfloor m/2\rfloor}$. The probability of a repetition of
+an $m$-word is at most $\binom q2 2^{-m}$. Off these events,
+we may use fresh independent translations for the $q$ arguments
+when taking the expectation. We may also drop all conditioning
+on the allowed sets at cost $O_q(2^{-b/2})$ by the excluded
+fraction estimate. The following three cases are exhaustive.
+
+\smallskip
+\noindent\emph{Small horizontal part, $W\le 2^{m-2b}$.}
+On active words the new approximation differs from the old one
+by $O_k(2^{-m+b})$ at fixed sums. The cost of using the old
+integral is $O(2^{-b})$, apart from the negligible exceptions.
+Now apply \eqref{eq:oldosc}.
+
+\smallskip
+\noindent\emph{Intermediate part, $2^{m-2b}<W\le2^{m-b/2}$.}
+For each of the $q$ arguments use the old arc point translated
+by its fresh $\eta$ in place of the new point. At fixed sums the
+distance is $O_k(2^{-m+b/8})$ by \eqref{eq:size}. The resulting
+error is $O(2^{-3b/8})$. Restore the omitted names in the translated
+old integral at their probability cost. Now the translations are
+independent of all names and have a common law, so we may first
+hold them fixed through the \emph{whole} old integral. Estimate
+\eqref{eq:oldosc} holds uniformly for its translated centres.
+
+\smallskip
+\noindent\emph{Large part, $W>2^{m-b/2}$.}
+Some horizontal derivative $D_v(f_1/W)$, with $v$ one of the
+$d_i$ in one block, has norm bounded below by a positive constant
+in the span of these derivatives. This follows from compactness
+of the unit sphere of $V_1$ and the definition of $V_0$.
+All fixed finite-order derivatives of $f_1/W$ are bounded.
+By Lemma~\ref{lem:arc}(ii) on the old arcs, outside a set of
+names of probability
+\[
+                 O\big((2^{-b/8}2^{dN})^\beta\big)=O(2^{-c b}),
+\]
+the chosen derivative at the old point has magnitude at least
+$2^{-b/8}$. Here and below the constants $d,\beta,c$ may be
+adjusted for the derivative space. Since $N=o(b)$, the displayed
+exceptional mass is negligible at the desired scale.
+
+At fixed good names integrate in the chosen translation variable,
+with all other variables fixed. Along this interval of length
+$2R_j$, the new point is $O_k(R_j)$ from the old point.
+Its first derivative in the variable is $v+O_k(m2^{-m})$ and
+the second is $O_k(m2^{-m})$, by \eqref{eq:size}. The sums are
+constant in this variable. Hence the phase has derivative of
+magnitude at least $W2^{-b/8}/2$ throughout and second derivative
+$O(W)$. Integration by parts, with the integral normalized by
+$2R_j$, bounds it by
+\[
+             O\left(\frac{2^{b/8}}{W R_j}
+                         +\frac{2^{b/4}}{W}\right)=O(2^{-c b}).
+\]
+This proves \eqref{eq:expected}. The use of unrestricted
+translations here is justified before integration, so no
+regularity of a rejected set is needed.
+
+\subsection{One choice for all observations}
+
+A countable enumeration of analytic maps would not give the
+quantifiers of Theorem~\ref{thm:fourier}. Instead we impose a
+concentration condition on finite approximating families which
+do not depend on $V$.
+
+Changing one translation affects $I_j(f)$ by at most $2q2^{-m}$,
+since some argument must have the given $m$-prefix. Thus for
+every bounded Borel phase and every $s>0$,
+\begin{equation}\label{eq:concentration}
+  \bbP\{|I_j(f)-\bbE I_j(f)|>s\}
+                  \le 4\exp(-c_0 s^2 2^m/q^2).
+\end{equation}
+Indeed expose the independent variables successively for the real
+and imaginary parts. The conditional expectation increments have
+conditional ranges of length at most $2q2^{-m}$. The exponential
+moment bound $\exp(t^2 l^2/8)$ for a centred variable in an
+interval of length $l$ follows by bounding the second derivative
+of its log moment generating function by $l^2/4$ (the variance
+under exponential tilt). Multiplication and optimization give
+\eqref{eq:concentration}.
+
+For each $1\le q\le j$ partition $Q^q$ into at most
+$(2j)^{kq}$ boxes of side at most $1/j$, assigning their faces
+consistently. On each box allow polynomials centred at its centre
+of total degree at most $4F_j$ with coefficients in
+$2^{-4F_j}\Z$ of magnitude at most $2^{F_j^2}$. Allow independent
+choices on the boxes. Calling the family $\mathcal N_{j,q}$,
+\[
+  \log\#\mathcal N_{j,q}\le
+     C (2j)^{kq}(4F_j+1)^{kq} F_j^2
+       =\exp(O_k(j\log(jm)))\le2^{m/2}
+\]
+for large $j$, by \eqref{eq:spacing}. Use
+\eqref{eq:concentration} with $s=2^{-m/5}$. Since its exponent
+in magnitude is at least $c_0 2^{3m/5}/j^2$, we can fix
+translations such that at every sufficiently late stage
+\begin{equation}\label{eq:net}
+         |I_j(f)-\bbE I_j(f)|\le 2^{-m/5}\qquad
+           (1\le q\le j,\ f\in\mathcal N_{j,q}).
+\end{equation}
+This is a conditional choice at each stage and needs no common
+probability space across stages.
+
+For any \emph{fixed} finite-dimensional analytic space $V$ and
+$q$, its ball of radius $2^{F_j}$ is eventually within
+$2^{-F_j}$ in supremum norm of $\mathcal N_{j,q}$. Indeed the
+Taylor coefficients of order $l$ for the unit ball are at most
+$C^{l+1}$ uniformly on the cube, by analyticity on a neighbourhood
+and compactness. For large $j$ the tails on the boxes are bounded
+by a geometric series with ratio at most $1/4$, including the
+count of monomials by degree. After multiplying by $2^{F_j}$,
+the tail and the coefficient rounding together are smaller than
+$2^{-F_j}$. The coefficient range is more than sufficient.
+The approximation transfers \eqref{eq:net} both for the selected
+integral and for the expectation.
+
+For any fixed $B$ in Theorem~\ref{thm:fourier}, take
+$V=\{\xi\cdot B : \xi\in\R^l\}$ with norm $|\xi|$.
+For $2^{F_{j-1}}\le T=|\xi|\le2^{F_j}$, equations
+\eqref{eq:expected} and \eqref{eq:net} and the tail estimate
+\eqref{eq:future} bound the absolute value in \eqref{eq:fourier}
+by
+\[
+ C_B\left(T^{-\beta/2}+2^{-cb}+2^{-m/5}+2^{-F_j}
+                   +2^{F_j-\lfloor m_{j+1}/2\rfloor}\right).
+\]
+The first term is $o(\Psi(T))$. All others are
+$o(\Psi(2^{F_j}))$ by \eqref{eq:spacing}. This proves the
+theorem and completes the selection of $K$.
+
+\begin{corollary}\label{cor:zeros}
+For every $q$, $\lambda_q$ gives mass zero to the zero set
+of every real analytic function on $Q^q$ that is not identically
+zero.
+\end{corollary}
+\begin{proof}
+For a nonconstant function the image probability has Fourier
+transform tending to zero. It has no atoms: average the Fourier
+transform times $e(-t a)$ for $-T\le t\le T$ and use bounded
+convergence to obtain the mass at $a$. A nonzero constant has
+empty zero set.
+\end{proof}
+
+\section{Analytic images and exceptional directions}\label{sec:analytic}
+
+\subsection{The length criterion}
+
+We prove Theorem~\ref{thm:analytic}. Outside a union of proper
+analytic zero sets, the ranks of $D\Phi$ and $D(\Phi,\sigma)$
+are $R,R'$ simultaneously. This holds almost everywhere on
+every permutation of the graph by Corollary~\ref{cor:zeros}.
+At a point with both ranks maximal,
+\[
+ \begin{split}
+ J_1(D\Phi)>0
+  &\ \Longleftrightarrow\ \ker D\Phi\subset\ker\sigma\\
+  &\ \Longleftrightarrow\ R'=R.
+ \end{split}
+\]
+Indeed $D\Phi(P)$ is an affine subspace, at positive distance
+from zero exactly when it misses zero. Theorem~\ref{thm:area}
+now gives \eqref{eq:rank}.
+
+If $R=R'=1$, all derivatives along $H$ vanish on the regular
+set, hence everywhere by continuity. Thus $\Phi(x)=\Phi(u\sigma x)$
+on $Q$, and the sums cover $[0,1]$. If $R=R'\ge2$, choose a
+basis of linear forms on the target whose compositions with
+$\Phi$ are nonconstant along some sum slice. This is possible
+since the forms vanishing on all horizontal derivatives constitute
+a proper subspace. The scalar criterion just proved makes every
+one of these projections null. A positive-length rectifiable
+subset would have a projection of positive length in one of the
+chosen coordinates, by the one-dimensional area formula on
+Lipschitz curves. This proves pure unrectifiability.
+
+Now take a prescribed map with $R'=R+1$, including all input
+permutations. Lemma~\ref{lem:avoid} leaves at most countably
+many exceptional names. On the other names use an interior of
+a compact subchart from Section~\ref{sub:flow}. At every
+sufficiently late occurrence of this rule the starting point
+$x_w$ is in the subchart for each fixed name under consideration.
+By \eqref{eq:level} its image at the end of the test, before the
+new arc, depends only on the $m$-prefix. The final images of the
+treated names are therefore covered by $2^m$ balls of radius
+$O_\Phi(2^{-n})$. The limsup of these covers has dimension zero,
+since $\sum_j 2^{m_j-s n_j}<\infty$ for all $s>0$.
+Take the countable union over charts, add the exceptional names
+and use Lemma~\ref{lem:missing}. This completes the proof.
+
+\begin{corollary}[A rank test in all orders]\label{cor:analytic}
+For a real analytic $\Phi:Q^q\to\R^D$, $D\ge q$, one has
+$\HH^q(\Phi(K^{qk}))>0$ precisely if for some permutation of
+the inputs the test in Remark~\ref{rem:ranktest} succeeds
+at a point where every rank used by the test and its possible
+orders is maximal.
+\end{corollary}
+\begin{proof}
+For each input permutation the simultaneous maximal-rank locus
+has full $\lambda_q$-measure by Corollary~\ref{cor:zeros}.
+Every test uses only these ranks, so the outcome is constant
+on that locus. Apply Theorem~\ref{thm:area}.
+\end{proof}
+
+\subsection{Which directions give length?}
+
+In dimension two the example has a single direction of
+positive-length projection. The use of one Cartesian factor
+repeatedly allows more general lists.
+
+\begin{corollary}\label{cor:directions}
+Let $\mathcal D$ be a nonempty countable collection of directions
+in real projective $(k-1)$-space, invariant under permutations of
+the coordinates and with no zero coordinate in any representative.
+There is a compact $K'\subset\R$ of dimension zero such that
+for every nonzero row $a\in\R^k$,
+\[
+    \LL^1(a(K')^k)>0\quad\Longleftrightarrow\quad [a]\in\mathcal D.
+\]
+In every positive case the image contains an interval. Permutation
+invariance and the exclusion of zero coordinates are necessary if
+$\di (K')^{k-1}=0$, a property also satisfied here.
+\end{corollary}
+
+\begin{proof}
+Choose one representative $b^{(l)}$ of each permutation orbit
+and pairwise disjoint mixed cylinders $C_l$ in the name space.
+Take the union of $\{0\}$ with the sets
+\[
+    s_l (b_i^{(l)})^{-1}f_i(C_l)
+                            \qquad(1\le i\le k)
+\]
+where $s_l>0$ is small enough to place the $l$th family in
+$[-2^{-l},2^{-l}]$. This gives a compact set. Fixing the
+source of every coordinate gives only countably many patterns.
+For an incomplete pattern the dimension is zero by
+Lemma~\ref{lem:missing} and the fixed diagonal scaling. This
+also handles all patterns with fewer than $k$ entries.
+A complete group can occur only within one cylinder and must
+read all its $k$ coordinates, since the cylinders are disjoint.
+On it the rescaled functional has positive length only when its
+coefficients become constant, by Theorem~\ref{thm:area}. This
+says precisely that $a$ is proportional to a permutation of
+$b^{(l)}$. In that case the sum of the coordinates of $X$ over
+$C_l$ runs through a closed dyadic interval.
+The necessity follows by symmetry and by dropping an unused
+coordinate.
+\end{proof}
+
+For $k=2$ any countable collection of nonzero slopes closed
+under reciprocation can thus be the exact set of slopes of
+positive length. For an empty family one may use any compact
+set of upper box dimension zero.
+
+\section{Two consequences of sharing the parameter}\label{sec:conseq}
+
+\subsection{A determined coupling}
+
+There is a unique exchangeable probability on $K^k$ with uniform
+sum, namely the symmetrization of $\lambda$. More generally, if
+an exchangeable probability has sum law $\nu$ giving no mass
+to the exceptional set of Theorem~\ref{thm:main}(i), then it is
+the law of $X(t)$ in a uniformly random order with $t\sim\nu$.
+Here one may include the dyadic values in the exceptional set.
+Indeed average each continuous test function over permutations.
+The resulting function agrees almost surely with its value at
+$X(t)$ for the observed sum $t$. This proves the assertion by
+integration. For the uniform law this coupling is exactly
+normalized $\HH^1\!\restriction K^k$.
+
+In particular the Fourier assertion for the independent powers
+of its common marginal is compatible with singularity of \emph{all}
+its convolution powers. For powers of order at least $k$ their
+support is an interval, since $\bsum kK=[0,1]$ and both endpoints
+belong to $K$. They are carried by sets of dimension zero by
+Theorem~\ref{thm:matrix}.
+
+\subsection{Covering finitely many points at common depths}
+
+At each depth $w$ choose a union $U_w$ of $M_w$ intervals of
+length $2^{-w}$. Let $c_r(K)$ be the infimum of
+$\limsup_w w^{-1}\log_2(1+M_w)$ over choices for which every
+tuple in $K^r$ belongs to $U_w^r$ at infinitely many common
+depths. This is a finite-tuple version of a simultaneous
+covering condition.
+
+\begin{proposition}\label{prop:net}
+The same set satisfies
+\[
+       c_r(K)=0\quad(r<k),\qquad c_r(K)=1\quad(r\ge k).
+\]
+\end{proposition}
+\begin{proof}
+For $r<k$, use the covers of Lemma~\ref{lem:missing} on countably
+many specifications, taking a sequence of distinct increasing
+test depths for each by interlacing the requests. At depth $n_j$
+take all coordinate projections of that cover, subdivided into
+intervals of length $2^{-n_j}$. The count is $O_{k,r}(2^{r m_j})$.
+Use no intervals at the other depths.
+
+For $r=k$ consider the graph measure on a fixed mixed cylinder.
+Use the three stretches leading to \eqref{eq:grid}, with one
+name. For each test there is a coordinate whose derivative in the
+test parameter has magnitude at least $1/k$ at the start of each
+of the boxes of a suitable subdivision, since the derivatives
+sum to one. On each box this coordinate retains magnitude at
+least $1/(2k)$ by continuity. For the polynomial tests subdivide
+on the normalized interval and require that $m$ exceed the number
+of pieces. For the level-set tests one box suffices by taking $m$
+large. In a preparation every coordinate has the required bound
+by \eqref{eq:arc}.
+The chosen coordinate may depend on the $m$-prefix and the box. For a fixed
+candidate coordinate and one fixed target interval count the
+surviving histories as in \eqref{eq:grid}, keeping at the test
+only histories in boxes where that coordinate is chosen. The bound for
+the first preparation was valid for each candidate separately.
+Summing over $k$ candidates and $M_w$ intervals, the probability
+of $X(z)\in U_w^k$ is at most $k M_w2^{-w+o(w)}$.
+If the cost is below one this is summable, a contradiction.
+Monotonicity in $r$ and full interval covers finish the proof.
+\end{proof}
+
+
+\par\bigskip
+\phantomsection\addcontentsline{toc}{section}{References}
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/thin-sums}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/thin-sums/Routes.lean}{Formal statements}}\par
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BB} S. Baker and A. Banaji.
+\href{https://doi.org/10.1007/s00208-025-03091-z}{Polynomial Fourier decay for fractal measures and their pushforwards}.
+Math. Ann. (2025).
+
+\bibitem{Bate} D. Bate.
+\href{https://arxiv.org/abs/1712.07139}{Purely unrectifiable metric spaces and perturbations of Lipschitz functions}.
+Acta Math. 224 (2020), 1--65.
+
+\bibitem{Farkas} \'A. Farkas.
+\href{https://arxiv.org/abs/1307.2841}{Projections of self-similar sets with no separation condition}.
+arXiv:1307.2841.
+
+\bibitem{GLW} A. Gorodetski, A. Luna and W. Wood.
+\href{https://arxiv.org/abs/2610.17005}{On sums of \textquotedblleft small\textquotedblright{} Cantor sets}.
+Preprint, arXiv:2610.17005 (2026).
+
+\bibitem{Korner} T. W. K\"orner.
+\href{https://doi.org/10.4064/sm188-3-4}{Hausdorff dimension of sums of sets with themselves}.
+Studia Math. 188 (2008), 287--295.
+
+\bibitem{Mattila} P. Mattila.
+\href{https://doi.org/10.1017/CBO9781316227619}{Fourier analysis and Hausdorff dimension}.
+Cambridge Studies in Advanced Mathematics 150, Cambridge University Press, 2015.
+
+\bibitem{SS} J. Schmeling and P. Shmerkin.
+\href{https://arxiv.org/abs/0906.1537}{On the dimension of iterated sumsets}.
+In \emph{Recent developments in fractals and related fields},
+Birkh\"auser, 2010, 55--72.
+
+\end{thebibliography}
+\end{document}

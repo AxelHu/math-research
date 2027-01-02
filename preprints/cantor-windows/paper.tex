@@ -1,0 +1,1049 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+
+\hypersetup{pdftitle={Common translate windows at every prefix}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\boxx}{\mathcal B}
+\newcommand{\rate}{\overline{s}}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\ww}{\omega}
+\newcommand{\hl}{\mathsf L}
+\newcommand{\HHH}{\mathcal D}
+\newcommand{\go}{\mathcal G}
+\newcommand{\wt}{\mathsf W}
+\newcommand{\kk}{\mathsf k}
+\newcommand{\floorp}[1]{(#1)_+}
+\title{\vspace{-8mm}Common translate windows at every prefix}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Common translate windows at every prefix}}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\begin{abstract}
+How large can a subset of a digit Cantor set be if the neighbourhood
+of every translate of a second Cantor set sees at most $K$ pieces at
+each prescribed cylinder scale? We determine the logarithmic order
+of the maximal covering number for every fixed $K$. Our models realize
+arbitrary finite families of allowed digit sets in which every pair
+is readable together but the whole alphabet is not.
+Already for $K=5$ the covering number itself can have order
+$n/\log^{(d)}n$ at depth $n$ for every fixed $d\ge2$.
+An ordered finite obstruction determines $d$.
+For positive upper box dimension a power of $n$ is necessary, with
+a sharp first-order exponent as the dimension tends to zero.
+Below the fractional packing threshold, Ahlfors regular examples
+achieve a strictly sublinear power simultaneously in all descendant
+trees. At the threshold a single compact set attains the full rate
+with sublinear lists. Even then every exact translate can meet the
+set in a bounded number of points.
+\end{abstract}
+
+\section{The problem and the results}
+
+Write $[D]_b$ for the real numbers $\sum_{i\ge1} x_i b^{-i}$ with
+$x_i\in D\subset\{0,\ldots,b-1\}$. Consider
+\[
+ U=[\{0,1,2\}]_{16},\qquad V=[\{0,1,3\}]_{16},\qquad
+ \delta_n=16^{-n}/4 .
+\]
+For $B\subset U$ let
+\begin{equation}\label{eq:translate}
+ P_n(B)=\sup_{z\in\R} N_{\delta_n}
+   \{x\in B:\dist(x,z+V)\le\delta_n\},
+\end{equation}
+where $N_\delta$ counts the least number of closed balls of radius
+$\delta$ needed to cover a set. At each step the observer may choose
+a new translate. The set $B$ is held fixed. Three different answers
+illustrate the effect of the quantifiers.
+\begin{itemize}
+\item With only $P_n\le2$ at the final depth, $N_{\delta_n}(B)$ can
+grow exponentially in $n$.
+\item With $P_i\le2$ at every $1\le i\le n$, its exact maximum is $n+2$.
+With $P_i\le4$ instead the maximum is
+$\exp(\Theta(\sqrt{n\log(n+1)}))$.
+\item Requiring just $\#(B\cap(z+V))\le2$ for every real $z$ admits
+compact sets $B$ of dimension $\dimH U$.
+\end{itemize}
+These facts follow from Sections~\ref{sec:real} and~\ref{sec:fixed}.
+
+Here is the combinatorial setting. Let $\Sigma$ be a finite alphabet
+of size $q$ and let $\HH\subseteq 2^\Sigma$ be a family of $a$ allowed
+sets covering $\Sigma$, with $\Sigma\notin\HH$. Call a subset of
+$\Sigma$ \emph{readable} if some allowed set contains it. Write $r+1$
+for the smallest size of an unreadable set. We assume $r\ge2$
+unless otherwise indicated. A \emph{box} of length $n$ is a product
+$H_1\times\cdots\times H_n$ with $H_i\in\HH$.
+If $T$ is a set of finite words of equal length or a set of infinite
+words, write $T_i$ for its distinct prefixes of length $i$. Put
+\[
+ N_i(T)=|T_i|,\qquad P_i(T)=\max_{\boxx\text{ of length }i}
+                           |T_i\cap\boxx|,\qquad
+ F_K(n)=\max_{\substack{\varnothing\ne T\subseteq\Sigma^n\\
+                         P_i(T)\le K,\ 1\le i\le n}}N_n(T).
+\]
+Repeated prefixes count once. Any $r$ words of equal length fit
+together in some box, regardless of the length. In the example
+above the allowed sets are all pairs of ternary symbols. The
+symbolic counts agree exactly with the geometric counts. We will
+also realize every $\HH$ by a pair of strongly separated digit sets.
+
+All logarithms are natural unless marked. Write $\hl_1(n)=\log n$
+and $\hl_{j+1}(n)=\log\hl_j(n)$ for sufficiently large $n$.
+
+\begin{thm}[Fixed list size]\label{th:fixed}
+We have $F_1(n)=1$. For $K\ge2$ set
+\[
+ k=1+\floor{\log_r(K/2)},\qquad
+ u=\floor{K/r^{k-1}},\qquad
+ \beta=\begin{cases}1&r=2\text{ or }u>r,\\0&\text{otherwise}.\end{cases}
+\]
+Then
+\begin{equation}\label{eq:main}
+ \log F_K(n)\asymp n^{1-1/k}(\log(n+1))^{\beta/k}.
+\end{equation}
+The lower order in \eqref{eq:main} holds at every depth in one
+infinite tree with the same cap. The constants may depend on $K$ and
+$\HH$.
+\end{thm}
+
+When $r=4$, let $D$ be the maximum length of a sequence of pairs
+$B_1,\ldots,B_D$ for which there are a further pair $A$ and a symbol
+$z$ such that all these sets are disjoint and
+\begin{equation}\label{eq:ladder}
+ A\cup B_j\cup\{e\}\text{ is unreadable whenever }
+     1\le j\le D,\quad e\in\{z\}\cup\bigcup_{i<j}B_i .
+\end{equation}
+Here $1\le D\le\floor{(q-3)/2}$. Only the unreadable sets of size
+five enter this test.
+
+\begin{thm}[The cap $r+1$]\label{th:five}
+The actual number of leaves satisfies
+\[
+ F_{r+1}(n)\asymp
+  \begin{cases}
+   n & r=2,3,\\
+   n/\hl_{D+1}(n) & r=4,\\
+   n/\log n & r\ge5 .
+  \end{cases}
+\]
+If $\HH$ consists of all four-element subsets of $\Sigma$ then
+$D+1=\floor{(q-1)/2}$. For the ternary pair system one has
+$F_2(n)=n+2$ and $3n-O(\log^2(n+1))\le F_3(n)\le3n$ for $n\ge1$.
+\end{thm}
+
+For the dimension statements we use the metric $\exp(-i)$ on distinct
+sequences with longest common prefix of length $i$. In this metric
+$\rate(T)=\limsup_n n^{-1}\log N_n(T)$ is the upper box dimension.
+A tree below a prefix $w$ consists of the continuations $x$ such
+that $wx\in T$. Put
+\begin{equation}\label{eq:theta}
+ \theta=\max\left\{\sum_{x\in\Sigma}w_x:
+ w_x\ge0,\ \sum_{x\in H}w_x\le1\quad(H\in\HH)\right\},
+ \qquad t=\log\theta .
+\end{equation}
+The bound $N_n\le\theta^nP_n$ holds at each individual depth. Define
+\[
+ \gamma(s)=\inf_{\rate(T)\ge s}\ \limsup_{n\to\infty}\frac{\log P_n(T)}{\log n}.
+\]
+
+\begin{thm}[Growing lists]\label{th:rates}
+For $0<s<t$,
+\[
+ \frac{\log r}{\log(1+\log a/s)}\le\gamma(s)<1,
+ \qquad
+ \gamma(s)\sim\frac{\log r}{\log(1/s)}\quad(s\downarrow0).
+\]
+The upper estimates can be realized by compact $s$-Ahlfors regular
+sets with the same power bound $P_n\le C(n+1)^\gamma$ on every
+tree below every prefix, with one constant. For each positive
+sequence $\eta(n)\to0$, there is a compact $T$ with a probability
+measure $\mu$ for which, uniformly on nonempty cylinders,
+\begin{equation}\label{eq:attain}
+ \mu([w])=\exp(-tn+o(n))\quad(w\in T_n),\qquad
+ P_n(T)=o(n^{1-\eta(n)}).
+\end{equation}
+Here the list bound at $t$ is from the root. In both constructions
+every infinite box can be required to contain at most $r$ points
+of $T$.
+\end{thm}
+
+The cost at small positive rates will come from the probability
+that several independent letters are readable together. We apply
+this test to \emph{every} pruned subtree. The restriction to a
+subtree can then be repeated at the first branching point of any
+sublist. This gives a contracting inequality for sums of excess
+prefix counts and a power bound with no loss per cut.
+
+\paragraph{Related problems.}
+A single terminal test for the ternary system and $K=2$ is the
+trifference problem. See \cite{SG,GDFLD} for recent bounds.
+More generally the terminal question belongs to zero-error
+list recovery, for which \cite{RV} provides background.
+Our trees can have arbitrarily many unary steps, and the test
+counts distinct paths surviving a product of symbol lists at
+each chosen depth. This differs from tests of agreement with
+a received word in interactive coding such as \cite{BE}.
+For geometric background on exact translated Cantor intersections
+see \cite{PP}. Our real-variable reduction keeps track of
+neighbourhoods at a specified fraction of the cylinder scale.
+All estimates below are proved directly.
+
+\section{Exact translation windows}\label{sec:real}
+
+For our base-16 example, a cylinder at depth $n$ has diameter at
+most $(2/15)16^{-n}$ and the distance between distinct cylinders
+is at least $(13/15)16^{-n}$. Thus the covering number of any
+subset is exactly the number of its occupied prefixes. For a point
+near a translate, multiply the difference of the two digit expansions
+by $16^n$. Its prefix part is an integer, and its tail lies in
+$[-3/15,2/15]$. All prefix integers possible for a given $z$ lie
+in one interval of length $1/2+5/15<1$. Each digit difference is
+then fixed, as the differences lie in $[-3,2]$ and reduction
+successively modulo 16 recovers them. A fixed difference permits
+at most two input digits. Differences $0,1,-1$ give respectively
+$\{0,1\},\{1,2\},\{0,2\}$. Conversely, for any product of such
+pairs take $z$ equal to the finite expansion of its prescribed
+differences. Every input with this prefix constraint qualifies,
+since the tail error is at most $3/15$ in scaled units. This proves
+the claimed identities.
+%
+
+\begin{prop}\label{prop:real}
+For each $\HH$ as above there are finite digit sets $U_0,V_0$ and
+a base $b$ for which the two symbolic counts agree with the counts
+in \eqref{eq:translate} for all subsets of $[U_0]_b$, all $n$,
+and $\delta_n=b^{-n}/4$. Dimensions in the prefix metric are divided
+by $\log b$. An exact intersection with any translate is contained
+in an infinite box.
+\end{prop}
+
+\begin{proof}
+Label the symbols by distinct nonnegative integers with all nonzero
+ordered differences distinct, for instance by distinct powers of
+two. These are $U_0$. For every $H\in\HH$ put in $V_0$ one translate
+$c_H+H$ of its labels, spacing the nonnegative $c_H$ by more than
+twice the diameter of $U_0$. For a fixed digit difference only one
+copy can be involved. At the designated difference $-c_H$ one reads
+$H$ exactly. At any other difference within that copy at most one
+symbol is possible, and singletons are readable. Take $b$ so large
+that all labels of both sets are below $(b-1)/5$. The integer and
+tail estimates above still apply, the difference alphabet has
+diameter less than $b$, and both digit systems have separated
+cylinders. This proves the count identities and the dimension
+scaling. For any nonempty exact intersection the digit differences
+are forced at every finite depth, hence the allowed choices in
+each coordinate fit one allowed set. Equivalently one can extract
+a consistent subsequence of boxes by compactness.
+\end{proof}
+
+Fix an unreadable set $S_0$ of $r+1$ symbols. The following
+deterministic operation will be used repeatedly.
+\begin{lem}[Reset]\label{lem:reset}
+For any $M$ current prefixes one can append $O(\log(2M))$
+symbols to each, with one continuation per prefix, so that every
+box reads at most $r$ of them. During the operation no list bound
+can increase.
+\end{lem}
+\begin{proof}
+At each new coordinate independently give each prefix a uniform
+symbol in $S_0$. For a fixed $r+1$ of the prefixes the probability
+of using all of $S_0$ is $(r+1)!/(r+1)^{r+1}>0$ at each trial.
+Take a union bound over the tuples. The assertion during the operation
+follows by restricting the box to the old length.
+\end{proof}
+
+For instance at the terminal depth alone the same experiment
+with $M=\floor{e^{cn}}$ and $c>0$ sufficiently small gives a family
+of distinct words with lists of size at most $r$. Distinctness
+follows by extending any pair to an $(r+1)$-tuple when $M\ge r+1$.
+For exact intersections alone, keep a full shift on free positions.
+Enumerate all $(r+1)$-tuples of distinct equal-length free prefixes,
+and assign each a later, separate position, the assigned positions
+having density zero. At this position write the different symbols
+of $S_0$ on the respective cylinders and one fixed symbol elsewhere.
+Every $r+1$ distinct paths are separated at one such position.
+The image is compact and uniform independent free symbols give
+every nonempty $n$-cylinder mass $\exp(-n\log q+o(n))$.
+This proves the full-dimension assertion.
+
+\section{The recursion for a fixed cap}\label{sec:fixed}
+
+We first record two ways to use the fact that $r$ arbitrary words
+are jointly readable.
+
+\begin{lem}\label{lem:surplus}
+Suppose $P_{j+l}\le K$, $2d+1\le r$ and $K<r+d$, with $d\ge1$.
+If $N_j>rq^l$ then $N_{j+l}<N_j+d$.
+\end{lem}
+\begin{proof}
+Choose one representative extension to depth $j+l$ of each $j$-prefix.
+If there are $d$ more extensions, take them along with the
+representatives of their parents. At least $r$ parents have identical
+representative tails. Use such parents to bring the total number of
+parents to $r$. This gives $r+d$ words with at most $r$ parents and
+at most $2d+1$ tails, so a single box reads all of them.
+\end{proof}
+
+\begin{lem}\label{lem:recur}
+For $h=\floor{K/r}\ge1$ and $1\le l\le n$ one has
+\[
+ F_K(n)\le F_K(n-l)F_h(l)+(r-1)q^l\sum_{j=1}^l a^j ,
+\]
+where $F_K(0)=1$.
+\end{lem}
+\begin{proof}
+For every depth-$(n-l)$ prefix with some violation of cap $h$ in
+its continuation tree through depth $l$, retain one witness consisting
+of the violating \emph{depth} $j$ and a box of length $j$. At most
+$r-1$ prefixes can have the same witness. Indeed, putting $r$ such
+prefixes in one box and appending the witness would read at least
+$r(h+1)>K$ prefixes at depth $n-l+j$. Each exceptional prefix gives
+at most $q^l$ leaves, and the other continuations contribute at most
+$F_h(l)$ each.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Consider first $K<2r$. At each step any fixed pair of child labels
+can be present at at most $r-1$ different parents. The number of
+new prefixes is at most the number of sibling pairs, so
+\[
+                         N_{i+1}-N_i\le(r-1)\binom q2 .
+\]
+For $K<r$ even $K+1$ words would be readable. For $K=r\ge3$
+Lemma~\ref{lem:surplus} with $d=l=1$ prevents growth once
+$N_i>rq$. This proves boundedness in both cases, and two words
+are feasible for $K\ge2$.
+
+For $r=2$ use three symbols forming $S_0$. At every step split a
+single prefix into two with the first two symbols and give all
+others the third. No box reads three, since previously at most
+two parents were readable. This gives linear growth. For $r\ge3$
+and $K\ge r+1$, start with a set obeying cap $r$, split one prefix
+and apply Lemma~\ref{lem:reset} to restore cap $r$. No list exceeds
+$r+1$ and we obtain $\gg n/\log(n+1)$ leaves. These bounds give
+\eqref{eq:main} for $k=1$, including the logarithm when $\beta=1$.
+The construction can be continued indefinitely.
+
+For $K\ge2r$ the parameters of $h=\floor{K/r}$ are $k-1$ and the
+same $\beta$. Define
+\[
+                 f_k(x)=x^{1-1/k}\log^{\beta/k}(x+1).
+\]
+Iterating Lemma~\ref{lem:recur} in steps of $l$, starting from the
+remainder (at most $q^l$ initial prefixes), gives
+\[
+ \log F_K(n)\ll l+\log(n+1)+(n/l)\log F_h(l).
+\]
+Take $l=\ceil{f_k(n)}$. Then $(n/l)f_{k-1}(l)\asymp f_k(n)$, which
+proves the upper bound by induction.
+
+For the reverse bound it is convenient to build a single infinite
+tree. At stage $j\ge1$, extend every current prefix by the same
+cap-$h$ tree of length
+\[
+          l_j=\ceil{j^{k-1}\log^\beta(j+1)}
+\]
+with $F_h(l_j)$ terminal words. Reset \emph{all} current prefixes at
+the end of the stage. Any box reads at most $r$ prefixes at entry,
+hence at most $rh\le K$ during the extension. The logarithm of the
+number of choices at stage $j$ is
+$\asymp j^{k-2}\log^\beta(j+1)$. Its cumulative sum to stage $j$
+is of order $j^{k-1}\log^\beta(j+1)$, so the reset length is
+$O(l_j)$. The length through stage $j$ is therefore of order
+$j^k\log^\beta(j+1)$. The preceding completed stages alone give
+$\log N_n\gg f_k(n)$ throughout the next one. This proves the claim
+at all depths. In each finite initial segment deterministic continuations
+can be used to attain any specified final length.
+\end{proof}
+
+For $k\ge2$, choosing independently and uniformly among the terminal
+words of each successive stage gives a measure with
+\[
+                       \mu([w])\le C\exp(-c f_k(|w|)).
+\]
+For $k=1$ and $\beta=1$, at each splitting step choose a prefix
+of greatest mass and divide its mass equally, retaining the
+intervening resets when required. The largest mass is then at most
+twice the reciprocal of the number of prefixes, giving the same
+estimate. Thus the fixed cap gives a nontrivial scale of gauges.
+
+\section{The first unbounded caps}\label{sec:small}
+
+For the ternary pair system at $K=2$, once two parents exist
+a splitting parent cannot have three children, and two splitting
+parents would share a child symbol. That symbol and the other
+child of one such parent would read at least three children.
+Thus each further step adds at most one. Starting with all three
+symbols and then splitting one at a time as above gives $n+2$.
+
+At cap 3, each of the three unordered child pairs can occur at most
+once per step and the first step has at most three words. For a
+matching leading coefficient, start with three prefixes and double
+their number in successive rounds. At the start of a round the list
+bound is two. Partition the $M$ current prefixes into three equal
+classes with marks $u=0,1,2$. At each of $M/3$ steps split one as yet
+unsplit prefix of each class. Before it splits it writes its mark.
+At its split it uses the two other symbols, one for each child, and
+these children keep their new symbols until the round ends. Two
+complete sibling pairs from different classes use all three symbols
+at the later split, even if the splits are simultaneous. Two from
+the same class already use all three at the earlier split. Since at
+most two original prefixes can be read, at most three rows survive.
+Reset at the end of the round. The $O(\log M)$ extra steps per round
+sum to $O(\log^2(n+1))$ through any depth $n$. Every splitting step
+adds three rows. This proves the asserted estimate for $F_3$.
+
+For $r=3$ start a round with cap three. Split each of the current
+prefixes once, one at a time. Give the new siblings two symbols of
+$S_0$. At every later splitting step in this round give the two
+children of each earlier split the other two symbols of $S_0$.
+Two complete pairs are impossible by inspection at the later split.
+This maintains cap four. The round ends with a reset and the number
+of leaves doubles at a cost linear in the initial number. Together
+with the case $r=2$ this proves the linear cases of
+Theorem~\ref{th:five}.
+
+For $r\ge5$ and $K=r+1$, take $d=2$ in Lemma~\ref{lem:surplus}.
+Choose $l=\floor{c\log n}$ with $q^l\le n^{1/4}$. From the first
+depth with more than $rq^l$ prefixes, which has at most $rq^{l+1}$,
+each further interval of at most $l$ steps adds at most one.
+This proves the upper bound $O(n/\log n)$. The one-at-a-time
+construction with resets gives the reverse estimate.
+
+\section{Five rows and the ordered obstruction}\label{sec:five}
+
+Throughout this section $r=4$ and $K=5$. We give a direct proof
+that accounts for simultaneous splits. It needs no regularity of
+the successive increments $N_t-N_{t-1}$.
+
+\subsection{One common terminal column}
+
+Fix a growth time $t\ge1$. Choose two rows at depth $t$ with the
+same $(t-1)$-prefix. Let $A$ be their two last symbols. Choose two
+other rows that have a common prefix of length $s\le t-1$, and
+let $B$ be the set of their last symbols. If $m_e$ denotes the
+total number of depth-$t$ rows ending in $e$, then
+\begin{equation}\label{eq:heavy}
+       m_e>q^{t-1-s}+4\quad\Longrightarrow\quad
+                     A\cup B\cup\{e\}\text{ is unreadable}.
+\end{equation}
+Indeed, discard the four chosen rows and take two more ending
+in $e$ and agreeing from position $s+1$ through $t-1$. In the
+first $s$ columns the two designated pairs each use only one
+symbol per pair. In the intervening columns the first designated
+pair and the two extra rows each use just one. Thus there are at
+most four symbols in each preceding column. Readability at the
+last column would read six rows. In particular the three sets in
+\eqref{eq:heavy} are disjoint and $|B|=2$ whenever the premise holds.
+%
+
+\begin{lem}\label{lem:slow}
+Put $d=D+1$. Take integers $w_i\ge1$, $p_i\ge q^{w_i}+4$ for
+$1\le i\le d$, with $p_i$ nonincreasing, and $p_{d+1}=0$.
+At a growth time $t$ with $N_t>q p_1$ at least one $i$ satisfies
+\begin{equation}\label{eq:jump}
+      N_t-N_{(t-w_i)_+}\le2(q p_{i+1}+1).
+\end{equation}
+\end{lem}
+\begin{proof}
+Pick $z$ with $m_z>p_1$ and fix the current pair $A$ throughout.
+If \eqref{eq:jump} fails for an index $i$, remove the two rows of
+the current pair. Greedily form disjoint pairs with common prefix
+of length $(t-w_i)_+$ until the unpaired rows have distinct such
+prefixes. There are more than $q p_{i+1}$ pairs. At most
+$q p_{i+1}$ rows in the whole column have last symbol of multiplicity
+at most $p_{i+1}$. So there is a pair with both final symbols of
+multiplicity greater than $p_{i+1}$. Denote its last-symbol set by
+$B_i$.
+
+If all indices fail, use \eqref{eq:heavy} for this pair with $z$
+and then with every member of $B_j$, $j<i$. Each such symbol has
+multiplicity greater than $p_i$. This gives \eqref{eq:ladder} with
+$d$ pairs including all required disjointness, a contradiction.
+The selected pairs were only required to be disjoint within the
+individual greedy matching. The test itself forces the extra
+disjointness across indices.
+\end{proof}
+
+Whenever integers $L,c>0$ satisfy $2L(qp_{i+1}+1)\le c w_i$ for
+every $i$, the lemma gives the finite estimate
+\begin{equation}\label{eq:pay}
+                    L N_n\le 4L(q p_1+1)+cn .
+\end{equation}
+To see this, go backwards from $n$, skipping any step with no growth.
+Stop when $N_t\le qp_1$ or at zero. At a growth time use
+\eqref{eq:jump}, paying at most $cw_i$ for $w_i$ steps in the
+estimate for $L N_t$. At most one step is truncated at zero and
+then the residual count is at most $1+2(qp_1+1)$.
+
+Choose $w_1=\floor{c_0\log n}$ and $w_{i+1}=\floor{c_0\log w_i}$
+up to index $d$, with $c_0>0$ small enough that
+$q^{w_1}\le n^{1/4}$ and $q^{w_{i+1}}\le w_i^{1/4}$.
+Take $p_i=q^{w_i}+4$, $L=w_d$. For $i<d$ the quantity
+$2L(qp_{i+1}+1)/w_i$ tends to zero, and for $i=d$ it is two.
+This proves the required upper bound.
+
+\subsection{Ordered groups}
+
+Fix witnesses $A,z,B_1,\ldots,B_D$ of \eqref{eq:ladder}. We start
+each round with $M$ prefixes under cap four and split these
+identities once each in a fixed order. The root group at level zero
+contains all of them. Recursively subdivide the groups into consecutive
+groups through level $D$, filling to the capacities
+\[
+              m_0=M,\qquad m_j=\ceil{\log(2+m_{j-1})}.
+\]
+The children at level $D+1$ are singletons. Before entering each
+direct child reset the \emph{current rows of its parent group},
+with arbitrary deterministic extensions outside that group.
+There are at most twice as many such rows as original identities
+in that group. Finally reset the root to end the round.
+
+When splitting identity $x$, give its two children the symbols
+of $A$. For an earlier split $y$, let $j$ be the level of the
+deepest common group of $x$ and $y$. If $j\ge1$, give the two
+children of $y$ the symbols of $B_j$. Give all other rows the
+symbol $z$.
+
+Suppose that six rows first become readable in a splitting column.
+Both children of $x$ must be present, since otherwise all six
+were readable before the split. Of the other four rows, let $j$
+be the smallest level of a deepest common group with $x$. All
+six belong to that level-$j$ group. At the reset just before
+entering its child containing $x$, the rows with common level
+exactly $j$ already had their current multiplicities. Rows belonging
+to deeper groups were then counted once per identity. This reset
+allows only four rows including the parent of $x$. Hence some
+deeper identity must contribute a complete pair now. If its level
+is $k>j$, this pair writes $B_k$. Any selected row at level $j$
+writes $z$ or a member of $B_j$, contrary to \eqref{eq:ladder}.
+No reset can introduce a new violation.
+
+There are $O_D(M/m_j)$ groups at level $j$ for large $M$, by
+summing the rounding errors down from the root. Thus the resets
+in levels $0$ through $D-1$ cost $O_D(M)$ in total, and the
+innermost ones cost $O_D(M\log(2+m_D))$. Doubling in successive
+rounds proves $F_5(n)\gg n/\hl_{D+1}(n)$ even between completed
+rounds. This finishes Theorem~\ref{th:five}.
+
+\section{Positive rates force polynomial growth}\label{sec:lowerpower}
+
+The same simultaneous box argument that bounded exceptional
+prefixes can be used in the other direction.
+
+\begin{prop}\label{prop:restart}
+If $\rate(T)\ge s>0$, then
+\[
+ \limsup_{n\to\infty}\frac{\log P_n(T)}{\log n}
+                    \ge\frac{\log r}{\log(1+\log a/s)} .
+\]
+\end{prop}
+\begin{proof}
+Choose $0<s''<s'<s$. For some sufficiently large fixed $m$ there
+are arbitrarily long trees from $T$ of depth $Nm$ with a subtree
+regular at the block levels, having log branching numbers
+$b_1,\ldots,b_N$ and $\sum b_i\ge s'Nm$. Here all nodes at a given
+block level have the same number of children at the next one.
+
+For clarity, first take arbitrarily large depths with rate above
+$(s+s')/2$ and round them up to multiples of $m$. Trim from the
+bottom up. At each level partition the parents by dyadic ranges
+of their current numbers of children, keep the range with most
+children in total, and trim the surviving parents down to the
+lower power of two. Each surviving child had the same number
+of retained terminal descendants. Thus the loss in log count per
+level is at most $\log(2(1+\floor{m\log_2 q}))$. Taking $m$
+large and then $N$ large proves the assertion.
+
+Choose $J$ maximizing $\sum_{i\le J}(b_i-s''m)$ for $0\le J\le N$.
+Then $J\gg N$ and
+\[
+             U(l)=\sum_{J-l<i\le J}b_i\ \ge s''ml
+                           \qquad(0\le l\le J).
+\]
+Starting from $l=0$, replace $l$ by the least $l'>l$ with $l'\le J$
+for which
+\begin{equation}\label{eq:step}
+                  U(l')>U(l)+ml\log a+\log(r-1).
+\end{equation}
+If no such $l'$ exists, stop.
+
+After $h$ successful steps, every node at depth $(J-l)m$ has a
+box reading at least $r^h$ descendants at depth $Jm$. This starts
+with the empty box. At a successful step, each earlier node has
+more than $(r-1)a^{ml}$ of the former nodes below it. Among their
+chosen witnesses at least $r$ are identical. Put the $r$ connecting
+words in one box and append the shared witness. All the gains
+thus occur at one and the same final depth.
+
+By minimality and $b_i\le m\log q$, with $A=1+\log a/s''$,
+\[
+ U(l')\le A U(l)+m\log q+\log(r-1).
+\]
+At the stop, $U(J)\le A U(l)+\log(r-1)$. Since $U(J)\gg Nm$,
+the number of steps is at least $\log N/\log A-O(1)$. Use
+$P_{Jm}\ge r^h$ and let $s''$ tend to $s$.
+\end{proof}
+
+We also record the bound at a single depth. By finite linear
+programming duality \eqref{eq:theta} is the minimum total weight
+of a nonnegative fractional cover of the letters by allowed sets.
+The product of $n$ copies of that cover has cost $\theta^n$ and
+covers every word. Summing over $T_n$ gives
+\begin{equation}\label{eq:one}
+                         N_n(T)\le\theta^n P_n(T).
+\end{equation}
+Taking the product of primal optimizers gives equality of the
+fractional packing values with $\theta^n$. In particular no
+subexponential list bound allows upper box dimension above $t$.
+The next sections address how much of this rate can be preserved
+with one consistent choice of prefixes.
+
+\section{A test on every pruned subtree}\label{sec:avoid}
+
+Let $\nu$ be a probability on $\Sigma$ and let
+\[
+ t_\nu=-\log\max_{H\in\HH}\nu(H)>0,\qquad
+ g(k)=-\log\Prb\{X_1,\ldots,X_k\text{ are readable together}\},
+\]
+where the $X_i$ are independent with law $\nu$. Then
+\begin{equation}\label{eq:g}
+                 kt_\nu-\log a\le g(k)\le kt_\nu .
+\end{equation}
+The first bound counts the possible allowed sets and the second
+uses just one of them. We will use the actual probability for
+small $k$. In particular $g(1)=\cdots=g(r)=0$.
+
+Here is the elementary finite avoidance estimate we need.
+\begin{lem}\label{lem:avoid}
+Let finitely many bad events $E_b$ be determined by nonempty
+coordinate sets $S_b$ of a finite product probability space. If
+\[
+       \sum_{b:\,i\in S_b} 2^{|S_b|}\Prb(E_b)\le 1/2
+       \qquad\text{for every coordinate }i ,
+\]
+there is an outcome avoiding all events.
+\end{lem}
+\begin{proof}
+Write $Z(U)$ for the probability of avoiding all events whose
+coordinate sets lie in $U$. We show $Z(U)\ge Z(U\setminus\{i\})/2$
+by induction on $|U|$. Put $U'=U\setminus\{i\}$. The difference
+$Z(U')-Z(U)$ is at most
+\[
+ \sum_{\substack{b:\ i\in S_b\\S_b\subseteq U}}
+             \Prb(E_b)\, Z(U'\setminus S_b).
+\]
+Indeed for each event we keep only avoidance constraints disjoint
+from its coordinates, then use independence. By induction the
+last factor is at most $2^{|S_b|}Z(U')$. The hypothesis proves
+the step and $Z(\varnothing)=1$.
+\end{proof}
+
+\begin{prop}\label{prop:alltrees}
+Fix $0<s_0<\sigma<t_\nu$. For all sufficiently large $m$ there is
+an infinite tree with $M=\ceil{\exp(ms_0)}$ children at every node,
+whose edges have labels in $\Sigma^m$, distinct among siblings.
+From any node take any nonempty collection of paths of $L$ edges
+whose concatenated labels lie in a common box. In the union of
+these paths let $k_i$ be the number of distinct edges in layer
+$i$ from this starting node. Then
+\begin{equation}\label{eq:price}
+                     \sum_{i=1}^L g(k_i)\le\sigma\sum_{i=1}^L k_i .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Take any finite height and label the edges independently with
+law $\nu^m$. A coordinate in Lemma~\ref{lem:avoid} is a whole edge
+label. Forbid equal labels at two siblings. At a fixed edge the
+sum contributed by these events is at most
+$4M(\max_x\nu(x))^m\le 4M\exp(-mt_\nu)$.
+
+Also consider each finite rooted subtree that is a union of paths
+ending in a common layer, with $R=\sum k_i\ge1$ edges and with
+$\sum g(k_i)>\sigma R$. Forbid joint readability. Its probability
+is exactly $\exp(-m\sum g(k_i))$ by independence across layers
+and the $m$ coordinates \emph{within} each label. This test does
+not count different witnessing boxes as separate events.
+
+For fixed $R$ the root of a subtree containing a specified edge
+has at most $R$ possible positions on its ancestor line. The
+ordered rooted shape has at most $4^R$ possibilities by recording
+downward and upward steps in a depth-first traversal. Each edge
+has at most $M$ possible child indices. The remaining contribution
+at the specified edge is thus at most
+\[
+                        \sum_{R\ge1} R (8 M e^{-m\sigma})^R .
+\]
+Both contributions tend to zero. Apply Lemma~\ref{lem:avoid} and
+pass to an infinite labelling by compactness of the finite alphabets.
+\end{proof}
+
+\section{From accumulated counts to the final list}\label{sec:cuts}
+%
+
+For a nonempty collection $S$ of distinct terminal paths at height
+$L$, let $k_i(S)$ count its prefixes of length $i$ in edges. Write
+\[
+             \wt_j(S)=\sum_{i=1}^L (k_i(S)-j)_+,\qquad
+             A(S)=\wt_1(S).
+\]
+Both quantities ignore any common initial chain. For a readable
+collection in Proposition~\ref{prop:alltrees}, \emph{every}
+nonempty subcollection $S$ satisfies
+\begin{equation}\label{eq:restart}
+       \sum_{i:\,k_i(S)\ge2}\big(g(k_i(S))-\sigma k_i(S)\big)\le0 .
+\end{equation}
+Indeed one starts the test afresh at the end of the common prefix.
+The resulting inequality is stronger than one allowing arbitrarily
+long initial chains in the budget.
+
+\begin{lem}[Cut]\label{lem:cut}
+If $|S|\ge j\ge2$ there is a partition of $S$ into $j$ nonempty
+parts $S_1,\ldots,S_j$ such that
+\[
+                          \sum_b A(S_b)=\wt_j(S).
+\]
+\end{lem}
+\begin{proof}
+At the first transition from fewer than $j$ to at least $j$
+prefixes, select $j$ of the new prefixes so as to include a child
+of every previous prefix. Assign each remaining new prefix to a
+selected sibling. Use the resulting $j$ classes for the terminal
+paths. Before this transition each class lies over a single prefix
+at each level. From the transition onwards the prefix sets of
+the classes are disjoint, and subtracting one in each class
+subtracts $j$ in total. This also covers a large simultaneous
+increase in the number of prefixes.
+\end{proof}
+
+\begin{lem}[Power estimate]\label{lem:power}
+Suppose $\wt_j(S)\le\lambda A(S)$ for every nonempty subcollection
+$S$ of a given list, where $0<\lambda<1$ and $j\ge2$. Set
+\[
+ P=\frac{\log(j/\lambda)}{\log j},\qquad
+ V=\frac{2j}{1-\lambda},\qquad D=V^P+V.
+\]
+Every such $S$ satisfies
+\[
+ |S|^P+|S|\le D A(S)+2,\qquad
+ A(S)\le \frac{(j-1)L}{1-\lambda}.
+\]
+\end{lem}
+\begin{proof}
+Write $m'=|S|$. The first inequality holds for $m'=1$, and for
+$1<m'<V$ it follows from $A(S)\ge1$. Otherwise apply
+Lemma~\ref{lem:cut}. Convexity and induction on $m'$ give
+\[
+ \lambda(m')^P=j^{1-P}(m')^P
+ \le\sum_b |S_b|^P
+ \le D\lambda A(S)+2j-m'.
+\]
+As $2j-m'\le-\lambda m'$, this proves the step. The second bound
+follows from $A(S)\le\wt_j(S)+(j-1)L$.
+\end{proof}
+
+Put $b=\log a$, $d=t_\nu-\sigma$. When $0<2d<b$, use
+\eqref{eq:g} and \eqref{eq:restart} to obtain
+\begin{equation}\label{eq:high}
+                    (b-d)\wt_2(S)\le (b-2d)A(S).
+\end{equation}
+Indeed for $k\ge2$ one has
+$(b-d)(k-2)=(b-2d)(k-1)+dk-b$.
+For small rates we use a different cut. If the support of $\nu$
+contains an unreadable $(r+1)$-tuple then
+\[
+                      c=\inf_{k>r}\frac{g(k)}{k-r}>0 ,
+\]
+by positivity at $r+1$, monotonicity and \eqref{eq:g}. For
+$0<\sigma<c$ we get
+\begin{equation}\label{eq:low}
+                     (c+\sigma)\wt_r(S)\le 2\sigma A(S).
+\end{equation}
+For $k\ge2$, use $g(k)\ge c(k-r)_+$ and $(k-r)_+\le k-2$
+in \eqref{eq:restart}. In both arguments the pointwise majorization
+\[
+     c_1(k-j)_+\le c_2(k-1)+g(k)-\sigma k\qquad(k\ge2)
+\]
+gives $\wt_j\le(c_2/c_1)A$ if $c_1>0$.
+
+\begin{proof}[Subcritical part of Theorem~\ref{th:rates}]
+Choose an optimizer $w$ in \eqref{eq:theta}. For $\nu=w/\theta$,
+$t_\nu=t$, since at least one constraint is tight. For $s<t$
+choose $s<s_0<\sigma<t$ with $2(t-\sigma)<b$.
+Equations~\eqref{eq:high} and Lemma~\ref{lem:power} give an upper
+bound $C(L+1)^\gamma$ for every list at block depth $L$, where
+\[
+ \gamma=\frac{\log 2}{\log(2/\lambda)}<1,\qquad
+ \lambda=\frac{b-2(t-\sigma)}{b-(t-\sigma)}.
+\]
+To attain the small-$s$ assertion instead take $\nu$ uniform on
+$S_0$ and use \eqref{eq:low}, for instance with $\sigma=2s$
+and $s$ sufficiently small. Then one can take
+\[
+               \gamma=\frac{\log r}{\log(r(c+\sigma)/(2\sigma))}.
+\]
+Together with Proposition~\ref{prop:restart} this proves the
+asymptotic in Theorem~\ref{th:rates}.
+
+Here are details on the rate and the placement of the windows.
+Increase $m$ if necessary so that $\log M>s(m+1)$. Reserve one
+additional deterministic symbol after each block. On these
+positions separate every tuple of $r+1$ distinct equal-depth
+block prefixes, as in Section~\ref{sec:real}. A block prefix is
+identified by its successive child indices, so that a prescribed
+tuple can be addressed at any later stage. Keep all $M$ children
+at block levels for which $\floor{j\alpha}$ increases and only
+one fixed child at other levels, with
+$\alpha=s(m+1)/\log M$. Pruning and appending deterministic symbols
+in this way preserve the bound at block endpoints. After $J$
+blocks, uniform choices at active levels give exactly
+$M^{-\floor{J\alpha}}$ on every nonempty cylinder there. At intermediate
+depths the mass is between the two adjacent endpoint values. This
+gives $s$-Ahlfors regularity. In a window from any prefix, partial
+blocks at its two ends cost at most a factor $M^2$ in list size.
+The remaining whole blocks are covered by the test at their actual
+starting node after dropping the reserved symbols. All constants
+are uniform in the starting prefix.
+\end{proof}
+
+\section{Attainment of the threshold}\label{sec:critical}
+
+For the final assertion the different subcritical constructions
+must be joined without multiplying all their list sizes.
+
+\begin{lem}\label{lem:refresh}
+Suppose $P_N\le N$ and $T_0\le T\le N$ for a
+sufficiently large constant $T_0=T_0(\HH)$. One can append
+$O(N/T+\log N)$ deterministic symbols to each prefix so that the
+new list size is at most $T$. The constant depends only on $\HH$.
+\end{lem}
+\begin{proof}
+Append $w$ independent uniform symbols to each prefix, independently
+across prefixes. Put $\rho=\max_{H\in\HH}|H|/q<1$. The probability
+that some box reads at least $T$ extended prefixes is at most
+\[
+                          a^{N+w} N^T\rho^{wT}.
+\]
+For all sufficiently large $T$, the coefficient $T\log(1/\rho)-\log a$
+is at least $T\log(1/\rho)/2$, so the stated length suffices.
+\end{proof}
+
+\begin{proof}[Critical part of Theorem~\ref{th:rates}]
+Replacing $\eta(n)$ by $\sup_{i\ge n}\eta(i)$, we may assume it
+is nonincreasing. Fix in advance a sequence of the regular examples
+above with rates $s_j\uparrow t$ and constants
+\[
+             P_m^{(j)}\le C_j(m+1)^{1-\delta_j},
+             \qquad 0<\delta_j<1,\quad C_j\ge1 .
+\]
+Let $B_j$ bound the absolute error of the negative log of their
+cylinder masses from $s_jm$. The $j$th example is used for one
+long stage, with independent path choices from each starting
+prefix. All lower bounds on the starting depth of a stage may be
+imposed by prolonging the preceding stage.
+
+Use the first example alone until a sufficiently large depth.
+For $j\ge2$ write $N$ for the current length. We have $P_N\le N$
+at the end of the previous stage, by the estimates below and
+the choice of the length of the first stage. Before stage $j$,
+use Lemma~\ref{lem:refresh} with
+$T=\ceil{N^{\delta_j/4}}$ and call the added length $w$.
+Ensure $w+B_j\le N/j$. After a further $m\ge0$ symbols from
+the $j$th example,
+\[
+ P_{N+w+m}\le T C_j(m+1)^{1-\delta_j}
+          \le (N+w+m)^{1-\delta_j/2}
+\]
+provided $2C_j\le N^{\delta_j/4}$. Require also $\eta(n)\le\delta_j/4$
+and $n^{-\delta_j/4}\le1/j$ for all $n\ge N$. Thus the ratio in
+\eqref{eq:attain} is at most $1/j$ on this stage. During the
+intervening deterministic steps the previous bound suffices, since
+the list size cannot increase and $n^{1-\eta(n)}$ is eventually
+nondecreasing.
+
+Make the total length at least double at every stage. Through any
+depth $n$ the sum of the deterministic lengths and of the errors
+$B_j$ used so far is $o(n)$, by geometric summation of the starting
+depths with coefficients tending to zero. The rates in the remaining
+positions converge to $t$. This proves the uniform estimate of
+cylinder masses, including at intermediate depths. Compactness
+follows by retaining precisely the compatible infinite paths.
+
+If desired, insert a further sequence of deterministic positions
+of zero density separating the $(r+1)$-tuples of distinct prefixes.
+Deleting the insertions maps length-$n$ prefixes injectively to the
+original prefixes of a common length $n'=n-o(n)$. A box still imposes
+a box on those positions, and $(n')^{1-\eta(n')}\le n^{1-\eta(n)}$
+for large $n$. The two conclusions of \eqref{eq:attain} persist.
+The mass estimate gives Hausdorff dimension at least $t$ and the
+prefix counts give upper box dimension at most $t$.
+\end{proof}
+
+For all $r$-subsets of a $q$-letter alphabet we have
+$\theta=q/r$ by uniform weights and averaging. In the opening
+example the largest real Hausdorff dimension under a sublinear
+root list bound is therefore $\log(3/2)/\log 16$, attained on one
+compact set with at most two points in each exact translate.
+In the same example the necessary power at a small positive
+real dimension $s/\log 16$ has first term $\log 2/\log(1/s)$.
+The argument leaves open the optimal exponent at a general
+intermediate rate. It also does not give uniform constant-factor
+control of the cylinder masses at the threshold.
+
+\section{A single convolution for the ternary example}\label{sec:toeplitz}
+
+At small rates the first-order exponent also admits a time-invariant
+construction. Block Toeplitz matrices are familiar in linear tree
+coding \cite{Pud}. Here we need a simultaneous test on two
+differences whose first nonzero entries occur at different times.
+
+\begin{prop}
+For every integer $h>32$ there is a sequence $g_i\in\mathbb F_3^h$,
+$i\ge0$, with $g_0\ne0$, such that the concatenated outputs
+\[
+                Y_i(x)=\sum_{a=0}^i g_{i-a}x_a,\qquad
+                    x\in\{0,1\}^{\N_0},
+\]
+form an Ahlfors regular set of rate $\log 2/h$ and have ternary pair lists
+of size at most $2L^{\log 2/\log(h/32)}$ at every depth $hL$,
+$L\ge1$. Every infinite pair box contains at most two outputs.
+\end{prop}
+\begin{proof}
+Choose the $g_i$ independently and uniformly. Take two ternary
+difference words $u,v$ of length $L$ whose first nonzero indices
+are respectively $j\ge1$ and zero. Assume $h(L-j)\ge32L$.
+In $[j,L)$ choose a set of at least $(L-j)/2$ integer indices
+with no two differing by $j$, by using one parity of $\floor{i/j}$.
+The forms $Y_i(u)$ and $Y_i(v)$ over the selected indices have
+distinct last variables $g_{i-j},g_i$ with nonzero coefficients.
+In order of last variable they therefore give independent uniform
+vectors. It would be unjustified to use independence at \emph{all}
+indices. In one scalar coordinate the two differences take values
+$1,2$ in some order with probability $2/9$. The probability that
+$g_0=0$ or that some eligible pair of differences has no such
+coordinate is bounded by
+\[
+                   3^{-h}+\sum_{L\ge2}9^L(7/9)^{16L}<1 .
+\]
+Fix a successful sequence.
+%
+
+For three distinct binary inputs of length $L$ with no common
+initial bit, two agree in their first bit. Subtract one of these
+two from the other two inputs to obtain differences as above.
+If the two with the same first bit diverge at $j$ with
+$h(L-j)\ge32L$, some output coordinate takes all three symbols.
+Consequently in a readable family without a common initial bit
+each first-bit class has a shared prefix down to the last
+$\floor{32L/h}$ bits. Removing any common prefix translates the
+subsequent output by a fixed vector and restarts the same
+convolution. Coordinate translations preserve the pair system.
+Let $M(L)$ denote the maximum list size over all whole-block
+lengths at most $L$. Thus
+\[
+                     M(L)\le2M(\floor{32L/h}),\qquad M(0)=1 .
+\]
+This also covers a family with a common prefix by first removing
+it and applying the argument at the shorter length. Iteration gives the stated bound.
+Any fixed triple of infinite inputs eventually satisfies the
+separation test after deleting its common initial segment.
+Finally $g_0\ne0$ makes the first differing input bit visible
+within its own block. The uniform binary measure gives the claimed
+Ahlfors regularity, and stopping inside an output block costs at
+most a factor two.
+\end{proof}
+
+\begingroup
+\small
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/cantor-windows}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/cantor-windows/Lean/CantorWindowsStatement.lean}{Formal statements}}\par
+\begin{thebibliography}{9}
+
+\bibitem{BE} M. Braverman and K. Efremenko.
+\href{https://www.ocf.berkeley.edu/~klimefre/papers/list-dec-tree.pdf#page=15}{List and unique coding for interactive communication in the presence
+of adversarial noise}. See in particular Definitions 16--17.
+
+\bibitem{GDFLD} F. Girardi, S. Della Fiore, L. Lami and M. Dalai.
+\href{https://arxiv.org/abs/2612.20309}{Trifferent codes have exponential growth strictly below $3/2$}.
+Preprint, arXiv:2612.20309.
+
+\bibitem{PP} S. Pedersen and J. D. Phillips.
+\href{https://doi.org/10.7494/OpMath.2013.33.3.575}{On intersections of Cantor sets: Hausdorff measure}.
+Opuscula Math. \textbf{33} (2013), 575--598.
+
+\bibitem{Pud} P. Pudl\'ak.
+\href{https://arxiv.org/pdf/1310.5684#page=5}{Linear tree codes and the problem of explicit constructions}.
+Preprint, arXiv:1310.5684, pp.~5--6.
+
+\bibitem{RV} N. Resch and S. Venkitesh.
+\href{https://arxiv.org/abs/2510.07597}{List recoverable codes: the good, the bad, and the unknown (hopefully not ugly)}.
+Preprint, arXiv:2510.07597.
+
+\bibitem{SG} Y. Sun and G. Ge.
+\href{https://arxiv.org/abs/2612.20852}{Perfect matchings and trifferent codes}.
+Preprint, arXiv:2612.20852.
+
+\end{thebibliography}
+\endgroup
+\end{document}

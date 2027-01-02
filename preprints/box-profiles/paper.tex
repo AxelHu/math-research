@@ -1,0 +1,2802 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox,tikz}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={Spatial profiles of multiplicative orbits},pdfsubject={Equidistribution, empirical limits and sharp dimension spectra}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Spatial profiles of multiplicative orbits}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\newcommand{\dpak}{\dim_{\mathrm P}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dk}{\mathscrD}
+\newcommand{\mathscrD}{\mathcal D}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\inv}{\mathsf K}
+\newcommand{\Lim}{\operatorname{Lim}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\lowrate}{\underline\kappa}
+\newcommand{\hirate}{\overline\kappa}
+\newcommand{\sg}{\operatorname{sing}}
+\newcommand{\haar}{\mathfrak m}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\fb}{F_{\!b}}
+\newcommand{\dt}{\mathrm{d}}
+\newcommand{\argm}{\operatorname*{arg\,min}}
+\newcommand{\ang}{\mathsf A}
+\newcommand{\cov}{\mathcal C}
+\newcommand{\mx}{\mathsf M}
+\newcommand{\hole}{\mathrm{gap}}
+\newcommand{\dv}{\mathsf D}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\di}{\dim_{\mathrm H}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\llim}{\limsup_{n\to\infty}}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bq}{b^u}
+\newcommand{\sm}{\operatorname{sing}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ubar}{\underline{\kappa}}
+\newcommand{\obar}{\overline{\kappa}}
+\newcommand{\nuo}{\nu_{\!O}}
+\newcommand{\band}{\mathcal D}
+\newcommand{\ess}{\mathrm e}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\freq}{\operatorname{freq}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dens}{\mathsf P}
+\newcommand{\Boxs}{\mathcal S}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Spatial profiles of multiplicative orbits}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Spatial profiles of multiplicative orbits\par}
+\medskip
+{\large Equidistribution, empirical limits and sharp dimension spectra\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+\begin{abstract}
+We study weak limits of the points $b_1^{u_1}\cdots b_d^{u_d}x$
+modulo one, keeping track of where in the averaging window the points
+occur. For integer generators of multiplicative rank at least two,
+we give a formula for the Hausdorff dimension of the starting points
+admitting a prescribed attainable joint limit. It depends only on the
+region where the conditional law differs from Haar measure. We also
+determine the possible pairs of lower and upper information rates.
+
+A consequence is simultaneous equidistribution in every fixed window
+of positive volume and null boundary, almost everywhere for any
+measure of positive exact dimension. For coprime generators we compute
+the sharp tradeoff between Hausdorff dimension, packing dimension and
+the singular mass of a limit in a rectangular window. In rank two this
+reduces to a finite piecewise quadratic calculation. In particular we
+give the exact Hausdorff spectrum for squares of exponents of $2$ and $3$.
+
+The proof converts a positive density of short descriptions into
+a covering by simplices on which the loss of information is complete.
+In the reverse direction we interpolate arbitrary orbit samples on
+finite families with strict slack, with Haar measure elsewhere,
+then pass to general profiles by approximation. We use positive
+entropy rigidity and the subspace theorem. We assume no
+classification of zero entropy measures.
+\end{abstract}
+{\small\renewcommand{\baselinestretch}{0.93}\selectfont\tableofcontents\par}
+\clearpage
+
+\section{Two examples and the main consequences}\label{sec:first}
+
+Let $\T=\R/\Z$ and let $\haar$ be its Haar probability. Consider
+\[
+        \mu_N^x=\frac1{N^2}\sum_{0\le i,j<N}\delta_{2^i3^j x}.
+\]
+Every weak limit is invariant under doubling and tripling. Its
+absolutely continuous part is a multiple of $\haar$, as one sees by
+taking Fourier coefficients. Write $\sg(\mu)$ for the mass of its
+singular part. How large can this mass be on a set of prescribed
+dimension? The answer changes if we replace the square by the
+first $N^2$ terms of the sequence $1,2,3,4,6,8,9,12,\ldots$.
+
+\subsection{The square of exponents}
+
+Let $A(x)$ be the supremum of $\sg(\mu)$ over the weak accumulation
+points of $\mu_N^x$. We take a supremum since singular mass may drop
+under weak convergence. One can instead fix a finite orbit $O$ on
+which both maps act by permutations and together act transitively,
+and use the supremum $A_O(x)$ of $\mu(O)$. An example is $O=\{0\}$.
+
+\begin{theorem}\label{th:square}
+Set $p=\log 2/\log 6$ and put
+\[
+ m(a)=a-\frac{\sqrt{1+4a(1-a)}-1}{2},\qquad
+ F_p(a)=
+ \begin{cases}
+  \dfrac{m(a)}{4p(1-p)} & m(a)\le 2pa,\\[5pt]
+  \dfrac{pa-p^2a^2/m(a)}{p(1-p)} & m(a)>2pa .
+ \end{cases}
+\]
+For $0<p\le1/2$ the function $F_p$ increases continuously and strictly from zero to
+one on $[0,1]$. For $0<v<1$ and $B=A$ or $A_O$,
+\[
+  \di\{x:B(x)\ge v\}=\di\{x:B(x)=v\}=1-F_p^{-1}(v).
+\]
+Both sets have infinite Hausdorff measure at this dimension in
+every open interval and have packing dimension one. One may take
+the intersection of the exact levels for $A$ and all the $A_O$.
+The assertions hold along any prescribed subsequence tending to infinity.
+\end{theorem}
+
+The two formulas come from a change in the optimal location of a
+triangle when one of its sides reaches the short edge of the rectangle.
+For example, if the ranges of the two exponents are chosen to make
+$i\log 2$ and $j\log 3$ have the same maximum height up to $O(1)$,
+then $p=1/2$. The dimension in the theorem is then
+\[
+                         1-\frac{v+\sqrt{v(2-v)}}2 .
+\]
+For the first products in increasing order, the domain is triangular
+and the corresponding answer is $1-\sqrt v$.
+
+\subsection{A consequence for arbitrary measures}
+
+For integers $b_i\ge2$, write $b^u=\prod_{i=1}^d b_i^{u_i}$.
+We assume that two of the $b_i$ are multiplicatively independent.
+A window is a bounded Jordan measurable subset of $\R_{\ge0}^d$
+of positive volume. Use the notation $N W=\{Nz:z\in W\}$.
+
+\begin{theorem}\label{th:exact}
+Let $\sigma$ be a Borel probability on $\T$. At $\sigma$-almost every
+point $x$ where the limit
+\[
+             \lim_{\rho\downarrow0}
+                 \frac{\log\sigma(B(x,\rho))}{\log\rho}
+\]
+exists and is positive, the following holds simultaneously for every
+such list of integers and every window $W$. As $N\to\infty$ through
+real values, for each continuous $f$ on $\overline W\times\T$,
+\begin{equation}\label{eq:generic}
+ \frac1{N^d}\sum_{u\in NW\cap\Z^d}
+       f(u/N,b^u x)
+   \longrightarrow \int_W\int_\T f(z,y)\dd\haar(y)\dd z .
+\end{equation}
+\end{theorem}
+
+In particular this holds almost everywhere for every positive
+exact-dimensional probability, with no invariance condition on
+that probability. The lists can include $6,10$ or $2,3,6$.
+The assertion concerns full-dimensional windows in parameter space.
+It gives no assertion of normality to either single base.
+For instance the middle-thirds Cantor probability satisfies the
+hypothesis, and its typical point is not normal to base three.
+
+\subsection{A sharp inequality for two dimensions}
+
+For this subsection take $b_1,\ldots,b_d$ pairwise coprime, $d\ge2$,
+and use the exponent ranges $0\le u_i<L_i N$ with $L_i>0$.
+Use probability normalization, and again write $A,A_O$ for the
+statistics just defined. Work in height coordinates with sides
+\[
+        p_i=\frac{L_i\log b_i}{\sum_j L_j\log b_j},\qquad
+        P=\prod_i p_i .
+\]
+For $h,z\ge0$, $h+z\le1$, let $l_i=\min(p_i,L)$ where
+$\sum_i l_i=h+z$. The lengths are unique. Define
+\[
+ V_p(h,z)=P^{-1}\vol\{0\le x_i\le l_i,\ \textstyle\sum x_i\le h\}.
+\]
+Given $0\le s\le r\le1$, put $a=1-s$ and $b=1-s/r$ when $r>0$,
+taking $a=b=1$ if $s=r=0$. The scalar $b$ in this formula will
+only be used where it is distinguishable from the list of bases.
+Define
+\begin{equation}\label{eq:box}
+ \mx_p(s,r)=
+ \sup_{0=t_0<\cdots<t_k=1}
+       \sum_{i=1}^k V_p\big(\min\{a(t_i-t_{i-1}),bt_i\},1-t_i\big).
+\end{equation}
+
+\begin{theorem}\label{th:trade}
+For every nonempty $E\subset\T$,
+\[
+         \inf_{x\in E} A(x)
+         \ \le\ \mx_p(\di E,\dpak E).
+\]
+For each pair $s,r$ there is a common set of Hausdorff dimension $s$
+and packing dimension $r$ on which $A$ and every $A_O$ equal
+$\mx_p(s,r)$. The limiting laws attaining the indicated masses
+can be required to exist as subsequential limits. For $s<1$ the set
+has infinite $\HH^s$ measure locally. One can impose these equalities
+for countably many rectangular systems, each with its own sequence
+of sampling scales and its own value of \eqref{eq:box}.
+\end{theorem}
+
+In particular a fixed positive departure in singular mass forces a
+gap between the two dimensions if the Hausdorff dimension is positive.
+For fixed $0<s<1$ the sharp size of the departure allowed as $r\downarrow s$
+is
+\[
+            \mx_p(s,r)\ \sim\
+           \frac{(1-s)(1-s/r)^{d-1}}{d\,d!\prod_i p_i}.
+\]
+In dimension two we evaluate \eqref{eq:box} by maximizing a strictly
+concave piecewise quadratic function of one variable
+(Section~\ref{sec:two}). For the square of exponents of $2,3$,
+$\mx_p(1/2,3/4)=0.1786548\ldots$.
+
+\subsection{Relation to previous results}
+
+The question about doubling and tripling goes back to Furstenberg.
+The positive entropy theorems of Rudolph and Johnson
+\cite{Rudolph,Johnson} are central to our approach. The existence
+of a nonatomic singular ergodic law at zero entropy is left open
+throughout.
+
+For the sequence in increasing multiplier order, Fan, Queff\'elec
+and Queff\'elec \cite[Theorems~2.7 and 2.9]{FQQ} proved positive
+dimension of the exceptional set and constructed a Rajchman
+measure on it. Their survey \cite[Theorem~3.5]{FQQs} records
+full dimension. For the square of exponents Usuki
+\cite[Theorem~1.4 and Corollary~1.5]{Usuki} proved full dimension
+for divergence. His Theorem~1.6 bounds the dimension of points
+admitting a limit of low entropy, and Corollary~1.7 gives dimension
+zero for admission of a non-Haar ergodic law in the multiplicatively
+independent case. In this case the entropy of a limit for multiplication
+by $b_i$ equals $(1-\sg(\mu))\log b_i$ in matching units.
+The exact low entropy spectrum in the doubling and tripling square
+and its expansion near zero follow at the end of
+Section~\ref{sec:two}.
+
+The companion manuscript \emph{Singular mass in multiplicative
+orbit averages} treats multiplier order, including thin layers and
+Fourier bounds. We recover its full simplex spectrum in
+Section~\ref{sec:max} and repeat the polynomial phase estimate
+in Section~\ref{sec:equality} for general windows. The single-base
+Fourier criterion of \cite[Theorem~1.1]{Partial} concerns a different
+sampling problem. An unpublished manuscript, \emph{Simultaneous shrinking
+targets on lines and graphs}, motivated the arithmetic counting
+argument. All proofs needed from these calculations are included
+here. For the square one has to determine \emph{where} the singular
+mass occurs. We first give a result for joint laws without
+rectangular geometry.
+
+\section{The spectrum of a prescribed joint law}\label{sec:general}
+
+Use logarithms to base two except where indicated. Choose pairwise
+coprime integers $c_1,\ldots,c_k\ge2$ with
+\[
+ b_i=\prod_{j=1}^k c_j^{e_{ji}},\quad e_{ji}\in\Z_{\ge0},\qquad
+ \ang_{ji}=e_{ji}\log c_j .
+\]
+One can always use primes. Omit unused rows. For coprime generators
+we usually take $c_i=b_i$. The matrix $\ang$ has rank at least two.
+For nonnegative vectors write $|a|=\sum a_j$. Rescaling the window
+and reciprocally rescaling the sampling heights, we can and do suppose
+$|\ang z|\le1$ on $\overline W$.
+
+Let the real scales $n$ run through a fixed sequence tending to
+infinity. We allow repetitions and impose no condition on the gaps.
+The joint empirical measures are
+\[
+   \Lambda_n(x)=n^{-d}\sum_{u\in nW\cap\Z^d}\delta_{(u/n,b^u x)} .
+\]
+A finite measure $\lambda$ is \emph{attainable} if
+$\Lambda_n(x_n)\to\lambda$ along some subsequence, with the
+starting point allowed to vary. Such a measure has a disintegration
+\[
+    \lambda(\dd z,\dd y)=\Ind_W(z)\dd z\,\nu_z(\dd y),\qquad
+    E_\lambda=\{z\in W\mid\nu_z\ne\haar\}.
+\]
+Each conditional law is invariant under all the generators, up to
+a common null set. Indeed a unit coordinate shift changes only
+$o(n^d)$ terms at the boundary and changes the positions by $O(1/n)$.
+Apply the resulting invariance to products of continuous tests.
+
+\subsection{An optimization with simplices}
+
+Work in $\Delta_0=\{a\in\R_{\ge0}^k:|a|\le1\}$. For $a\ge0$ and
+$|a|<t\le1$ write
+\[
+ \Delta(a;t)=\{z:z_j\ge a_j,\ |z|\le t\},\qquad h=t-|a|.
+\]
+Call $a$ its corner, $t$ its top and $h$ its length. We allow
+length zero in intermediate arguments. For a finite nonempty set of
+indices $J$ put
+\[
+ T_J=\max_{i\in J}t_i,\qquad g_J=\sum_j\min_{i\in J}a_{ij},\qquad
+ H_J=\sum_{i\in J}h_i .
+\]
+Thus $T_J-g_J$ is the length of the smallest simplex of this form
+containing the indexed ones. Set $H_\varnothing=T_\varnothing=0$.
+
+\begin{definition}\label{def:pack}
+A finite or countable family $\cov$ of positive length simplices
+is admissible if
+\begin{equation}\label{eq:pack}
+          H_J\le T_J-g_J\qquad(\varnothing\ne J\subset\cov
+                                     \text{ finite}).
+\end{equation}
+It covers a region $E$ of parameter space if
+$\ang z\in\bigcup\cov$ for almost every $z\in E$.
+Its cost is $\sup_J H_J/T_J$ over these subfamilies, with empty
+cost zero. Write $\Gamma(E)$ for the infimum of the costs of
+admissible covers.
+\end{definition}
+
+The full simplex gives cost at most one. An admissible family has
+disjoint interiors, by the two-element inequality. All its boundary
+preimages are null since $\ang$ has no zero row. The sum of its
+lengths is at most one. These conditions matter even when the
+region of observation lies in a proper subspace in height coordinates.
+
+\begin{theorem}\label{th:prescribed}
+For an attainable $\lambda$,
+\[
+ \di\{x:\Lambda_n(x)\text{ accumulates at }\lambda\}
+                     =1-\Gamma(E_\lambda).
+\]
+The packing dimension is one. When $\Gamma>0$ the critical
+Hausdorff measure is infinite in every open interval. At $\Gamma=0$
+the set has full Lebesgue measure.
+For any collection of attainable targets one can require all of
+them as accumulation points, replacing $\Gamma$ by the supremum
+of their costs. The systems of generators, windows and sampling
+sequences may differ across a countable family of such collections.
+\end{theorem}
+
+Thus among attainable targets only the location of the departure
+from $\haar$ enters this formula. Attainability is a genuine
+qualification. We do not assert that arbitrary measurable fields
+of invariant probabilities are attainable.
+
+\subsection{Lower and upper rates}
+
+Write $K_l^A(x)$ for the prefix-free complexity of the first
+$\lfloor l\rfloor$ binary digits of $x\in[0,1)$, relative to an
+arbitrary fixed oracle $A$. Use the terminating expansion at
+dyadic points. Suppress $A$ when it is empty. The lower and upper
+rates $\ubar^A(x),\obar^A(x)$ are the liminf and limsup of
+$K_l^A(x)/l$. We use the usual universal machine convention.
+Changing machines affects lengths by $O(1)$. Only elementary
+counting properties of descriptions will be needed.
+
+For an admissible family put, on $[0,1]$,
+\begin{align}
+ H(t)&=\sum_{t_i\le t}h_i,\qquad
+ \RR(t)=\min_{t\le w\le1}(w-H(w)),\label{eq:clock}\\
+ \WW_r(t)&=\min_{0\le u\le t}\big(ru+\RR(t)-\RR(u)\big).
+                                                        \label{eq:rateclock}
+\end{align}
+The first minimum exists by lower semicontinuity. Both $\RR$ and
+$\WW_r$ are nondecreasing and 1-Lipschitz. For a finite family
+one can draw $\RR$ by putting intervals of lengths $h_i$ as late
+as possible before the respective deadlines $t_i$, keeping them
+disjoint in order of deadline. Time runs at unit speed off the
+intervals and stops on them. The second function runs on the same
+time schedule subject to the additional constraint of lying below
+$rt$. We prove these facts in Section~\ref{sec:stop}.
+
+\begin{theorem}\label{th:rates}
+Let the targets and systems be as in Theorem~\ref{th:prescribed}.
+For $0\le s\le r\le1$, the following is necessary and sufficient
+for some single starting point to have all the required accumulation
+points and to satisfy $\ubar=s$, $\obar=r$.
+Each target must admit an admissible cover of $E_\lambda$ with
+\begin{equation}\label{eq:feasible}
+                          \WW_r(t)\ge st\qquad(0\le t\le1).
+\end{equation}
+When this holds, the set of such points has Hausdorff dimension $s$
+and packing dimension $r$. It has infinite $\HH^s$ measure in
+every open interval if $s<1$, and full Lebesgue measure if $s=1$.
+Necessity holds already for $\ubar^A\ge s,\ \obar^A\le r$ with
+any fixed oracle $A$.
+\end{theorem}
+
+For $r=1$ the requirement is exactly $H(t)\le(1-s)t$ for all $t$,
+or cost at most $1-s$. We can therefore deduce
+Theorem~\ref{th:prescribed} from Theorem~\ref{th:rates}. We include
+some details about the endpoints and attainment below.
+
+\begin{lemma}\label{lem:compact}
+The infimum defining $\Gamma$ is a minimum. The empty family is
+optimal at cost zero, which occurs exactly for a null region.
+\end{lemma}
+
+\begin{proof}
+Order each cover by decreasing length and pad by zero lengths.
+After extraction every entry converges. All the finite inequalities
+pass to the limit. On any fixed bounded parameter set the inverse
+image of a simplex of length $h$ has volume $O(h^2)$, by fixing
+all but two parameters corresponding to independent columns of
+$\ang$. The entries past the first $l$ therefore cover volume
+$O(1/l)$, uniformly. Indicators of the first $l$ converge almost
+everywhere, ignoring faces. This proves the covering property after
+discarding zero lengths and gives both assertions.
+\end{proof}
+
+\section{The covering principle}\label{sec:guide}
+
+We isolate the passage from microscopic observations to macroscopic
+simplices. We use a sequence $n\to\infty$ of real numbers, starting
+points $x_n$ and auxiliary oracles $A_n$. They can be arbitrary in
+this section. Write
+\[
+ y_n(a)=\left\{\prod_{j=1}^k c_j^{\lfloor a_j/\log c_j\rfloor}x_n\right\},
+ \qquad
+ D(a,t)=t-|a|-K_{t-|a|}^{A_n}(y_n(a)),\qquad
+ D_l(a)=D(a,|a|+l).
+\]
+Lengths in $D$ are in bits. We often suppress the dependence on $n$.
+We can pass to a subsequence on which
+\begin{equation}\label{eq:mac}
+       n^{-1}D(na,nt)\ \longrightarrow\ \cD(a,t)
+\end{equation}
+locally uniformly on the space of simplices.
+Call a simplex \emph{full} when $\cD(a,t)=t-|a|$, so its corner
+observation to the indicated precision takes $o(n)$ bits to describe.
+
+Fix integers $R=R_n\to\infty$ with $R=o(n)$. A site $u$ is marked
+only if $b^u x_n$ lies in a list of $2^{o(R)}$ arcs of length
+$O(2^{-R})$. A single list is used at each $n$. We suppose
+that the dyadic cells at resolution $R$ meeting the arcs can be
+listed, given $R$ and $A_n$, with $o(R)$ further bits. In particular
+one may store the list in $A_n$.
+
+\begin{theorem}[Covering principle]\label{th:cover}
+Assume \eqref{eq:mac} and suppose
+\[
+     n^{-d}\sum_{\substack{u\in nW\cap\Z^d\\ u\ \mathrm{marked}}}
+          \delta_{u/n}\longrightarrow f(z)\dd z .
+\]
+Then $\{f>0\}$ has an admissible cover by full simplices.
+Every finite subfamily of this cover contained in a simplex
+$\Delta$ has sum of lengths at most $\cD(\Delta)$.
+\end{theorem}
+
+There are two very different scales in this assertion. A joint limit
+allows one to take $R$ increasing arbitrarily slowly. At the other
+end we have to combine a fixed but arbitrarily large family of
+observations with precision proportional to $n$. Neither a local
+test at one scale nor an estimate with an $o(1)$ error at every
+scale would suffice.
+
+Here is the structure of the proof.
+\begin{enumerate}
+\item Two intersecting observations whose new multipliers are
+coprime satisfy an inequality with logarithmic error in their
+\emph{relative} size. An arbitrary fixed admissible family satisfies
+an additive inequality with sublinear error. We prove the latter
+by counting simultaneous approximations with rational denominators.
+\item On dyadic grids we use two directional differences of $D$.
+Their total expected variation is bounded. Each fine difference
+is dominated by a function of just one coordinate of the finer grid.
+A packing argument detects a positive density of large upward
+jumps at a bounded earlier depth.
+\item A finite tree estimate for $(X-c)_+^2$ then forces unit loss
+of information wherever $f>0$. A final selection on an integral
+grid yields the covering. The argument uses two-dimensional
+slices even if there are many generators and many more primes.
+\item Conversely, for a strict finite family a lattice calculation
+allows arbitrary translations of the target intervals.
+Conditioning descriptions on these translations rules out
+any additional singular mass off the selected simplices.
+A tree of binary prefixes gives the two rates in
+Theorem~\ref{th:rates}.
+\end{enumerate}
+
+\section{Counting integral vectors with several absolute values}\label{sec:count}
+
+We include the counting argument to specify the uniformity needed
+when the observation resolution varies. Its Diophantine input is
+Schlickewei's subspace theorem in the integer-vector form
+\cite[Theorem~2.3]{Bilu}. We use $|p|_p=p^{-1}$.
+
+Let $\pa$ be a finite set of primes and let $S=\pa\cup\{\infty\}$. At each $v\in S$ take a fixed finite
+spanning list of forms on $\Q^k$, real algebraic at infinity and
+rational at finite places. Give each form $L$ a weight $w_{Lv}$.
+Assume all finite-place weights are nonpositive. Define
+the weight of a rational subspace $V$ as follows. At each place
+choose a basis of the dual of $V$ from the restricted forms, of
+minimum sum of weights. Extend scalars at the real place if necessary.
+Write $\omega(V)$ for the sum of these minima over the places, with
+$\omega(0)=0$. We count
+the vectors in
+\begin{equation}\label{eq:body}
+  \mathcal B_n=\{y\in\Z^k: |L(y)|_v\le
+                2^{n w_{Lv}+o(n)}\text{ for every listed form}\}.
+\end{equation}
+The errors may be different for the finitely many inequalities.
+
+\begin{lemma}\label{lem:count}
+For the data in \eqref{eq:body},
+\begin{equation}\label{eq:count}
+             \log\#\mathcal B_n
+                =n\max_{V\subset\Q^k}\omega(V)+o(n).
+\end{equation}
+If $W$ is a maximizer and every strictly larger rational subspace
+has smaller weight, then $\mathcal B_n\subset W$ eventually.
+This inclusion persists if the real weights are all increased by
+a sufficiently small fixed positive amount.
+\end{lemma}
+
+\begin{proof}
+First suppose all nonzero rational subspaces have strictly negative
+weight. If nonzero solutions occur along a subsequence, take a rational
+space $U$ of least dimension containing infinitely many of them,
+one at each of infinitely many levels. Pass to these levels.
+Use coordinates from a basis of the lattice $U\cap\Z^k$.
+The sup norm in these coordinates is at most $2^{Cn}$ since the
+real forms span. Choosing a minimum-weight restricted basis at
+each place, the product of the absolute values is at most
+$2^{-c n}$ for some $c>0$. In dimension one this contradicts
+the product formula for a nonzero integer, up to fixed factors
+from the forms. In higher dimension Schlickewei's theorem places
+all these vectors, after a finite initial segment, in finitely
+many proper rational subspaces of $U$, a contradiction. We have used
+$2^{-cn}\le\|y\|_\infty^{-c/C}$ in the chosen coordinates.
+
+We record the quotient operation. On a fixed rational subspace $W$
+choose at each place a minimum-weight restricted basis $I_v$.
+From each remaining form subtract the linear combination of $I_v$
+which agrees with it on $W$. Only forms of no greater weight are
+needed, since a nonzero coefficient allows basis exchange.
+Keep the original weights on the resulting forms. Those outside
+$I_v$ now descend to the quotient, with the bounds
+\eqref{eq:body} up to bounded factors and the indicated $o(n)$.
+The operations and their inverses preserve the span of the forms of
+weight at most $l$ for every $l$. These ranks determine the minimum
+basis weight by the greedy choice of a basis in increasing order.
+For $U\supset W$ the retained forms of $I_v$ are independent
+modulo the forms vanishing on $W$. It follows that
+\begin{equation}\label{eq:quot}
+              \omega_{\rm quot}(U/W)=\omega(U)-\omega(W).
+\end{equation}
+One may use fixed integral linear combinations as coordinates of
+the quotient, so the projected integer vectors have integer coordinates.
+Equation~\eqref{eq:quot} and the negative-weight case prove the
+inclusion assertion. There are only finitely many differences of
+basis weights. A small real-weight increase preserves negativity on
+the quotient, since it adds the increase times $\dim(U/W)$.
+
+For the counting upper bound use induction on $k$, the assertion
+being immediate in dimension zero. Choose $W\ne0$ maximizing
+$M=\omega(W)/\dim W$. We may suppose $M\ge0$.
+On $W$ shrink every real bound by $2^{-(M+\eps)n}$, for fixed
+$\eps>0$. All nonzero subspaces of $W$ now have negative weight,
+so there is eventually no nonzero integral point in this smaller body.
+
+In each fiber over the quotient, differences satisfy the finite
+bounds by the ultrametric inequality. Their real components lie
+in twice the symmetric convex body cut out on $W_\R$ by the original
+real bounds. After translating the fiber by one of its points, pack
+about each translated point a copy of this real body scaled by
+$\tfrac12 2^{-(M+\eps)n}$. These copies are disjoint by the preceding
+paragraph and lie in three times the body. Volume comparison gives at
+most $6^{\dim W}2^{(M+\eps)n\dim W}$ points per fiber. Apply induction
+to the quotient and use \eqref{eq:quot}. The resulting upper exponent
+is at most
+\[
+ \omega(W)+\eps\dim W+\max_{U\supset W}(\omega(U)-\omega(W)).
+\]
+Let $\eps\downarrow0$.
+
+For the lower bound take any rational $V$, of dimension $j>0$,
+and work in lattice coordinates as above. Let $b_v$ be its
+basis weight at $v$. Impose the minimum-weight basis inequalities
+with each weight reduced by $\eps$. All other inequalities follow
+for large $n$ by basis exchange and fixed coefficients. At infinity
+take half the resulting parallelepiped, whose volume is
+$\gg 2^{n(b_\infty-j\eps)}$. At a finite place $p$, after clearing
+fixed denominators, the basis conditions are congruences with
+product of moduli $\ll 2^{n(-b_p+j\eps)}$. Thus the intersection
+lattice in $\Z^j$ has covolume at most the product of these bounds
+over the finite places. Some translate of the half parallelepiped
+contains at least its volume divided by this covolume in lattice points,
+by averaging over a fundamental domain. Subtract one of them to get
+points satisfying \eqref{eq:body}. This gives exponent at least
+$\omega(V)-|S|j\eps$. The zero space supplies exponent zero.
+Letting $\eps$ decrease proves \eqref{eq:count}.
+\end{proof}
+
+
+\section{Simultaneous approximations and local counts}\label{sec:forms}
+
+Fix a finite nonempty admissible family $I$. In this section write
+$H=H_I$ and allow the common final time $T\ge T_I$ to be arbitrary.
+For $0\le v\le T$ define
+\[
+  R_T(v)=\min_{v\le w\le T}\left(w-\sum_{t_i\le w}h_i\right).
+\]
+In particular $R_T(0)=0$. Suppose the positive integers $Q_i$ have
+the form
+\[
+  Q_i=\prod_{j=1}^k c_j^{m_{ij}},\qquad
+               m_{ij}\log c_j=na_{ij}+o(n).
+\]
+In the lattice $\prod_{i\in I}Q_i^{-1}\Z$ consider the constraints
+\begin{equation}\label{eq:lattice}
+ |X_i|\le 2^{-n\min(v,t_i)+o(n)},\qquad
+ |X_i-X_l|\le 2^{-n\min(t_i,t_l)+o(n)}\quad(i\ne l).
+\end{equation}
+
+\begin{lemma}\label{lem:lattice}
+For $0\le v\le T_I$ the number of solutions of \eqref{eq:lattice}
+is at most
+\[
+                2^{n(T_I-H-R_{T_I}(v))+o(n)} .
+\]
+At $v=0$ with strict inequality in \eqref{eq:pack} for all
+$|J|\ge2$ and $H_J<T_J$ for all nonempty $J$, the whole space
+is the unique maximizing space of Lemma~\ref{lem:count} in the
+coordinates described below, with weight $T_I-H$.
+\end{lemma}
+
+\begin{proof}
+Before clearing denominators, the coordinate form $X_i$ has weight
+\[
+          a_{ij}\frac{\operatorname{ord}_p(c_j)\log p}{\log c_j}
+               \quad\text{at }p\mid c_j .
+\]
+The finite places are exactly the primes dividing the $c_j$.
+Multiply the vector by the least common multiple of the $Q_i$.
+It is then integral and the finite-place weights become nonpositive.
+At each place this changes the weights of all forms there by a common
+amount. The sum of these changes over the places is zero, by the
+product formula. The indicated exponents at the finite places are
+understood with the precise rounding that enforces divisibility.
+
+On a nonzero rational subspace $U$, let $S$ index the coordinate
+forms vanishing on $U$. Fix a coordinate basis of its dual. Color
+each remaining form by the last position at which its expansion
+in the basis is nonzero. Any one choice per color is a basis by
+triangularity. For each color class $B$, the finite places together
+contribute at most $g_B$, by choosing a coordinate of minimum weight
+in that color separately at each place.
+
+At the real place take a coordinate of largest $t_i$ in each color.
+Keep the highest of these representatives and subtract it from all
+the others. For the highest representative use either its own bound
+or its difference from a vanishing coordinate of largest $t_i$ in
+$S$, whichever is stronger. Thus
+\begin{equation}\label{eq:color}
+ \omega_v(U)\le
+ \big(T_{I\setminus S}-\max(v,T_S)\big)_+
+                 -\sum_{B\ \mathrm{color}}(T_B-g_B).
+\end{equation}
+If the positive part vanishes this is at most zero. Otherwise
+$T_{I\setminus S}=T_I$ and, putting $w=\max(v,T_S)$, we get
+\[
+ \omega_v(U)\le T_I-w-H_{I\setminus S}
+               \le T_I-H-R_{T_I}(v).
+\]
+The final bound is nonnegative by using $w=T_I$ in the minimum.
+
+For the full space at $v=0$ the finite weights sum to
+$\sum_i(t_i-h_i)$. A cheapest real basis has weight
+$T_I-\sum_i t_i$. Indeed, below the threshold $-x$ for $x\ge0$
+the differences have rank $(\#\{i:t_i>x\}-1)_+$, attained by
+the star at the highest coordinate. This gives $T_I-H$.
+If $U$ is proper and $S$ is empty, some color contains two or
+more indices, so the bound is strict under the stated hypotheses.
+If $S$ is nonempty, use $H_S<T_S$ or the nonpositive bound.
+The zero space gives zero, strictly less than $T_I-H$.
+\end{proof}
+
+\begin{corollary}\label{cor:words}
+Given arbitrary offsets $\theta_i\in\T$, call $x$ a hit if
+\begin{equation}\label{eq:sim}
+               \|Q_i x-\theta_i\|_{\T}\le 2^{-nh_i+o(n)}
+                  \qquad(i\in I).
+\end{equation}
+In any interval of length $O(2^{-nv})$, $0\le v\le T$,
+the number of binary words of length $\lfloor nT\rfloor$
+meeting the hit set is at most
+\begin{equation}\label{eq:words}
+                          2^{n(T-H-R_T(v))+o(n)}.
+\end{equation}
+The bound is uniform in the offsets and interval, and in $v$ if
+the errors in the hypotheses are uniform.
+\end{corollary}
+
+\begin{proof}
+Write $x$ within $2^{-nt_i+o(n)}$ of $(j_i+\theta_i)/Q_i$ for each
+$i$. Subtract the tuple for one fixed hit in the interval.
+The resulting vector satisfies \eqref{eq:lattice}. For $v\le T_I$
+each tuple leaves at most $2^{n(T-T_I)+o(n)}$ words, by using
+a highest coordinate. Here $R_T(v)=R_{T_I}(v)$. For $v>T_I$ one
+just counts words in the interval, since $R_T(v)=v-H$.
+The uniform statement follows by passing to a convergent
+subsequence of any proposed exceptional sequence of $v$'s and
+absorbing the change into the $o(n)$ terms.
+\end{proof}
+
+At a smaller precision $nw$, $v\le w\le T$, we will use the following
+consequence repeatedly. In a given $nv$-bit cell at most
+\begin{equation}\label{eq:branch}
+                  2^{n(R_T(w)-R_T(v))+o(n)}
+\end{equation}
+of its $nw$-bit descendants meet the hit set. Take a minimizer
+$w'\ge w$ in $R_T(w)$, keep just the tests with $t_i\le w'$, and
+apply \eqref{eq:words} with final time $w'$. The minimum on $[v,w']$
+already equals $R_T(v)$. If the truncated list is empty the
+bound follows from $R_T(w)-R_T(v)=w-v$.
+
+\section{Information on a simplex}\label{sec:deficit}
+
+\subsection{Precision and uniformity}
+
+A nonnegative integer $l$ costs $O(\log(2+l))$ bits in a
+self-delimiting format. A binary word of length $l$ can be given
+literally with this overhead. All constants below are independent
+of the oracle. For nested simplices $S'\subset S$ of lengths
+$h'\le h$ we have
+\begin{equation}\label{eq:lip}
+ -O(\log(2+h))\le D(S)-D(S')\le h-h'+O(\log(2+h)).
+\end{equation}
+Here and in this section the arguments of $D$ are in bits.
+For a change of the top we may truncate or append binary digits.
+Moving a corner inwards with the top fixed amounts to multiplying
+by an integer $Q$ whose logarithm is the height change up to $O(1)$.
+A parent cell specifies the child cell up to bounded ambiguity.
+For the reverse direction give the inverse branch in at most
+$\log Q+O(1)$ bits, and resolve another bounded ambiguity.
+Only the \emph{increments} of the rounded exponents are encoded.
+They are $O(1+h)$ even if the corner itself is very far from zero.
+
+These comparisons, also applied inside a common enclosing simplex,
+give \eqref{eq:mac} along a subsequence by a diagonal argument on
+a countable dense set. The limit is continuous and lies between
+zero and the length. Every subsimplex of a full simplex is full.
+For fixed $n$ all the functions integrated below are measurable,
+as can also be seen directly from the floors defining the words.
+
+\subsection{A two-piece inequality with a summable error}
+
+If $v,w\ge0$ have disjoint coordinate supports and
+$t\ge t'\ge |a+v+w|$, then
+\begin{equation}\label{eq:super}
+ D(a,t)+D(a+v+w,t')
+   \ \ge\ D(a+v,t)+D(a+w,t')-O(\log(2+t-|a|)).
+\end{equation}
+This also applies when one of the displacements is zero.
+
+\begin{proof}
+Put $y=y_n(a)$, $h=t-|a|$. The multipliers for the two displacements
+are coprime integers $P,Q$ by the disjointness. Their product is
+the multiplier to the common corner. The two middle words specify
+$\{Py\},\{Qy\}$ to errors at most constant multiples of
+$2^{-t+|a+v|}$ and $2^{-t'+|a+w|}$, respectively.
+From either we recover the word at the intersection up to $O(1)$
+choices. Conversely
+\[
+                  Q\{Py\}-P\{Qy\}
+\]
+is an integer determined up to $O(1)$ choices by the two words.
+Given the integer, coprimality determines the branch
+$\lfloor Py\rfloor$ modulo $P$, hence exactly. The first word now
+determines the original $h$-bit word up to $O(1)$ choices.
+
+For completeness let $U,V$ be the middle words, and $B$ the
+intersection word. We have
+\[
+ K(U,V)\le K(U)+K(V)-K(B)+O(\log(2+h)).
+\]
+Indeed, for the $U$ description enumerate all outputs of programs
+of at most $K(U)$ bits, attaching their possible intersection
+words. All relative exponents and lengths cost $O(\log(2+h))$.
+If $B$ occurs on $M$ distinct outputs, the words occurring on
+at least $2^{\lfloor\log M\rfloor}$ outputs comprise a list of at
+most $O(2^{K(U)}/M)$ entries, effectively enumerable. Thus
+$\log M\le K(U)-K(B)+O(\log(2+h))$. Given $B$, send the index
+of $U$ in its list, and do the same for $V$. The bounds apply
+unchanged with the common oracle. The word lengths in
+\eqref{eq:super} balance, giving the claim.
+\end{proof}
+
+In particular a directional difference in $D$ increases when the
+top increases, and decreases when the other corner coordinates
+increase with the absolute top fixed, up to the displayed error.
+For every $w\ge0$ with $|w|=l$ we also have
+\begin{equation}\label{eq:adj}
+       D_{l+h}(a)\ge D_l(a)+D_h(a+w)-O(\log(2+l+h)).
+\end{equation}
+
+\subsection{An arbitrary finite configuration}
+
+\begin{lemma}\label{lem:glue}
+For an admissible finite family of subsimplices of $S$,
+\begin{equation}\label{eq:glue}
+                      \cD(S)\ge\sum_i\cD(\Delta_i).
+\end{equation}
+Before taking the limit the same inequality holds for $D$ with
+an error $o(L)$ on a dilation by $L\to\infty$ of a fixed finite
+configuration. The estimate is uniform over translations of the
+parent corner in the positive orthant, starting points and oracles.
+\end{lemma}
+
+\begin{proof}
+Move the origin to the parent corner, subtracting the height of
+that corner from all tops. This preserves \eqref{eq:pack}.
+Use the parent observation as starting point and let the relative
+rounded multipliers to the children be $Q_i$. The hypotheses of
+Section~\ref{sec:forms} hold with $n=L$, the original unscaled
+relative coordinates, and bounded rounding errors. The child words
+give the offsets to within their cell lengths. By
+\eqref{eq:words} at $v=0$, these words leave at most
+$2^{L(T-H)+o(L)}$ possibilities for the parent word, where $T$
+is the unscaled parent length. The possible words can be listed
+from the rounded lengths and exponents by intersecting rational
+intervals and their inverse images. In particular no constant from
+the subspace theorem has to be computed. Encode the parent by
+the child descriptions, these $O_I(\log(2+L))$ bits of parameters
+and the index in the list. Subtract the lengths and divide by $L$.
+\end{proof}
+
+We emphasize the distinction between the errors.
+We will sum \eqref{eq:super} over dyadic scales. We apply
+Lemma~\ref{lem:glue} at each of finitely many fixed relative
+configurations in a detection argument. Its sublinear errors
+are never summed over a growing number of scales.
+
+\section{Selection on an integral grid}\label{sec:selection}
+
+The following observation will be used twice, in different dimensions.
+For a finite family of simplices of common length $h$ assume the
+corners belong to one translate of $h\Z^k$. This is the only
+integrality needed.
+
+\begin{lemma}\label{lem:select}
+Choose an inclusion-maximal admissible subfamily $I$. It can be
+partitioned into blocks $B$ such that the following assertions hold.
+\begin{enumerate}
+\item The enclosing simplex $S_B$ of each block has length $h\#B$.
+\item The simplices $S_B$ cover all the original simplices, including
+those not selected. Distinct $S_B$ are disjoint, even on their faces.
+\item The family of $S_B$ satisfies \eqref{eq:pack}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $J\ne\varnothing$ let $r(J)=(T_J-g_J)/h$. This is an integer,
+is monotone under inclusion and is one on singletons.
+For intersecting $J,K$ we have
+\[
+              r(J\cup K)+r(J\cap K)\le r(J)+r(K).
+\]
+Indeed each term in the width is a maximum of a coordinate or
+its negative, and maxima satisfy this inequality.
+Call $J\subset I$ tight if it is nonempty and $r(J)=\#J$.
+Two intersecting tight sets have tight union by admissibility.
+Thus the maximal tight sets partition $I$.
+
+If an unselected member $i$ is added there must be a violation
+on $\{i\}\cup J$, $J\subset I$ nonempty. Integrality gives
+\[
+                 \#J\le r(J)\le r(J\cup\{i\})<\#J+1 .
+\]
+Equality of widths forces equality of every enclosing face, so
+$i$ is covered. For any set of blocks, the width of the union of
+their hulls equals that of the union of their members. This proves
+the third assertion. For two distinct maximal blocks the inequality
+is strict, since equality would make their union tight. Two
+intersecting closed simplices have enclosing length at most the
+sum of their lengths, proving disjointness.
+\end{proof}
+
+One convenient way to see the last identity is to use the face
+coordinates $(t,-a_1,\ldots,-a_k)$ of a simplex. Its length is
+their sum, the enclosing faces are the coordinatewise maxima, and
+the coordinatewise minima have nonnegative sum exactly when the
+two simplices intersect. On taking limits we will only retain
+disjointness of the interiors.
+
+We record also a projection rule. Put the lower coordinates into
+two nonempty groups and replace each group by its sum, leaving the
+top unchanged. For every subfamily the projected width is at most
+the original width since the minimum of a sum dominates the sum
+of the minima. Thus admissibility after projection suffices for
+admissibility before projection. We do not need the converse.
+
+\section{Two directions on a tilted plane}\label{sec:tilt}
+
+\subsection{The choice of plane}
+
+Select a two-plane in the range of $\ang$ which contains a
+strictly positive vector. For example start with the sum of the
+columns and a column independent of it. Its intersection with
+the nonnegative orthant is a pointed two-dimensional cone.
+On each boundary ray some coordinate vanishes which is positive
+on the other ray, since their positive span contains a strictly
+positive vector. Use vectors on the two rays and write
+\[
+          u=P+R,\qquad v=Q+S.
+\]
+Here $P$ is the restriction of $u$ to the zero coordinates of $v$,
+and $Q$ the restriction of $v$ to the zero coordinates of $u$.
+Normalize $|P|=|Q|=1$. The remaining parts satisfy
+$R\le C v,\ S\le C u$ coordinatewise for some fixed $C$.
+We use these directional letters locally in the plane argument.
+
+Choose lifts of $u,v$ to parameter space and complete them to
+a basis there. Work on a closed rectangular window $J$ in these
+coordinates strictly inside the open positive orthant of parameters.
+We can enlarge $J$ slightly a fixed number of times. Such windows
+suffice for local estimates. We give the first two coordinates of the
+parameter space the names horizontal and vertical. Actual calculations
+with $D$ are at $a=n\ang z$ for $z\in J$. A displacement $Lu$
+in $a$ is implemented by the horizontal translation $L/n$ in $z$,
+even though the lift itself may have negative components.
+
+Use scales $L=L_0 2^{-j}$, $0\le j\le N$, with $L_0/n$
+sufficiently small and $L_N\to\infty$. Write $\av{\,\cdot\,}$
+for the average on $J$, and set
+\[
+           d_L(a)=D_L(a)/L,\qquad
+           e_L=\frac{\log(2+L)}L+\frac Ln .
+\]
+All relevant normalized quantities are bounded. Integrating a
+translate by $O(L/n)$ changes their averages by $O_J(L/n)$,
+with the bound for the translation fixed. We call an error
+summable if its absolute values summed over these scales are
+bounded independently of $n,L_0,N$. The errors $e_L$ are summable,
+and the first term in $e_L$ has sum tending to zero.
+
+\subsection{Means at different lengths}
+
+For any fixed positive $\alpha,\beta$,
+\begin{equation}\label{eq:means}
+    \sum_L|\av{d_{\alpha L}}-\av{d_{\beta L}}|\ll 1 .
+\end{equation}
+To see this, put $F(l)=\av{D_l}$. On any interval $[0,C_0L]$ this
+function is midpoint convex up to $O_{C_0}(L e_L)$. Indeed, if
+$0\le l-s\le l+s\le C_0L$, take $w=s u/|u|$. Moving the corner
+with the top increment fixed in \eqref{eq:super} gives
+\[
+ D_{l+s}(a)-D_l(a)\ge D_l(a+w)-D_{l-s}(a+w)-O_{C_0}(\log(2+L)).
+\]
+Average, using the translation estimate. On any subinterval the
+supremum of the excess over linear interpolation at the endpoints
+is at most half itself plus the midpoint error, by writing any
+point as the midpoint of an endpoint and another point in the
+interval. Also $F(0)=O(1)$. Consequently for $\alpha\le\beta$
+\[
+                 \av{d_{\alpha L}}\le\av{d_{\beta L}}+O(e_L).
+\]
+For dyadic ratios the sum of the signed differences telescopes,
+and the negative parts in the increasing direction have summable
+bound. Sandwich a general ratio between fixed dyadic multiples
+to obtain \eqref{eq:means}.
+
+\subsection{Removing the shared coordinates}
+
+For $w\ge0$ and $h\ge |w|$ define
+\[
+ Z_w(a,h)=\frac{D(a,|a|+hL)-D(a+Lw,|a|+hL)}{L}.
+\]
+The denominator is always $L$. For $w=u$ or $v$ the shift stays
+on the parameter plane. Hence
+\begin{equation}\label{eq:plane}
+ \av{Z_w(\cdot,h)}=
+ h\av{d_{hL}}-(h-|w|)\av{d_{(h-|w|)L}}+O(e_L)
+ =|w|\av{d_L}+\epsilon_L ,
+\end{equation}
+where zero-coefficient terms are omitted and $\epsilon_L$ is
+summable. For $w=P$ or $Q$ the shifted corner may be off the
+plane, so this computation need not apply.
+
+\begin{lemma}\label{lem:private}
+For every fixed $h\ge1$,
+\begin{equation}\label{eq:exclusive}
+   \sum_L\av{|Z_P(\cdot,h)-d_L|+|Z_Q(\cdot,h)-d_L|}\ll_h1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove the estimate for $P$. First $Z_P(a,h)\ge d_L(a)-O(e_L)$
+by \eqref{eq:adj}. To bound its mean from above set $H=h+C|v|$.
+Split the increment $u$ at $R$, keeping the absolute top fixed.
+Because $R\le Cv$ and $v$ is disjoint from $P$ in coordinates,
+\begin{align*}
+ Z_u(a,H)
+   &=Z_R(a,H)+Z_P(a+LR,H-|R|)\\
+   &\ge |R|d_{|R|L}(a)+Z_P(a+CLv,h)-O(e_L).
+\end{align*}
+We used \eqref{eq:super} and omitted the first term if $R=0$.
+The last shift is on the plane. Average, then apply
+\eqref{eq:means} and \eqref{eq:plane}. Since $|u|-|R|=1$ we
+obtain the upper bound for the mean with a summable error.
+The pointwise lower bound completes the proof.
+\end{proof}
+
+For example $6,10$ give a surface in the three coordinates
+of $2,3,5$. On this surface measuring one of the two exclusive
+prime increments generally requires a point off the surface.
+The comparison above replaces that point with an observation
+further along the other ray.
+
+\subsection{Translations and changes of scale}
+
+Keep the integration window $J$ fixed. For $\xi_L,\zeta_L$
+bounded by a fixed constant,
+\begin{align}
+ \sum_L\av{|d_L(a+L(\xi_L u+\zeta_L v))-d_L(a)|}&\ll 1,
+                                                      \label{eq:move}\\
+ \sum_L\av{|d_{2L}(a)-d_L(a)|}&\ll 1.                   \label{eq:levels}
+\end{align}
+For a positive shift $\zeta_L\le C_1$ use \eqref{eq:super} twice to
+obtain
+\[
+  Z_P(a+L\zeta_L v,1)
+      \le Z_P(a,1+C_1|v|)+O(e_L).
+\]
+By Lemma~\ref{lem:private} on a slightly larger fixed window,
+the positive parts of $d_L(a+L\zeta_L v)-d_L(a)$ have summable
+integrals. The signed means are $O(L/n)$, so the absolute
+differences also have summable integrals. Reverse the translation
+for negative shifts and use $Q$ for horizontal shifts. The bound
+is uniform in the sequence of shifts. Finally, \eqref{eq:adj}
+gives
+\[
+       2d_{2L}(a)\ge d_L(a)+d_L(a+Lu/|u|)-O(e_L).
+\]
+Use \eqref{eq:move} for the negative part and \eqref{eq:means}
+for the signed means. This proves \eqref{eq:levels}.
+
+\subsection{Readings on the squares}
+
+On each two-dimensional slice of $J$ put a nested grid of squares
+of side $L/n$ in the two chosen parameters. Translate the coarsest
+grid uniformly in its fundamental square. A square with lower
+corner mapping to $a$ has three readings
+\begin{equation}\label{eq:read}
+             d=d_L(a),\quad X=Z_P(a,H_0),\quad Y=Z_Q(a,H_0),
+             \qquad H_0=|u|+|v|.
+\end{equation}
+Clip each to $[0,1]$, at cost $O(\log(2+L)/L)$ by
+\eqref{eq:lip}. A point takes the readings of its square.
+Use area measure on all coarsest squares meeting the slice of $J$,
+including each entire square. Integrate in the other parameters
+and in the translation. Denote this integral by $\E$ in the next
+few sections, allowing its total mass to be the volume so obtained.
+Inside any square the conditional distribution is uniform.
+
+Let subscripts $j$ increase from coarse to fine. Then
+\begin{align}
+ &\sum_{j=0}^N \E\big(|X_j-d_j|+|Y_j-d_j|\big)
+  +\sum_{j<N}\E\big(|d_{j+1}-d_j|+|X_{j+1}-X_j|
+                             +|Y_{j+1}-Y_j|\big)\ll_J1 .
+                                                           \label{eq:var}
+\end{align}
+Indeed, for upper bounds enlarge $J$ slightly and use that
+averaging a grid sum of corner values with cell area weights
+over the translation is integration in the corner. At depth $j$
+the coarsest translation is still uniform modulo the current
+mesh. For any of the four child offsets apply
+\eqref{eq:move} and \eqref{eq:levels}. The other terms follow
+by \eqref{eq:exclusive} and the triangle inequality.
+
+Fix a block of $l$ generations, with fine side $h/n$, $h=2^{-l}L$.
+Let $x,y$ be its initial directional readings and $X,Y$ its two
+final readings at a uniform descendant. There are functions
+$U_i,V_j$ of the two independent descendant indices with
+\begin{equation}\label{eq:envelope}
+ X\le U_i,\quad Y\le V_j,\qquad
+ \E_Q U\le x+e,\quad \E_Q V\le y+e,\qquad
+ e=O_l\big(\log(2+L)/L\big).
+\end{equation}
+Here $\E_Q$ is conditional expectation in the starting square.
+Conditionally on this square the bounds $U_i,V_j$ are independent.
+The readings $X,Y$ need not be.
+Indeed the first directional interval in the descendant starts
+at $a+h(iu+jv)$ and has increment $hP$.
+Its other corner coordinates have moved inwards from $a+hiP$
+and its top is no higher than the parent top $t=|a|+H_0L$.
+By \eqref{eq:super} its reading is bounded by
+\[
+     \frac{D(a+hiP,t)-D(a+h(i+1)P,t)}{h}
+            +O\big(\log(2+L)/h\big).
+\]
+The average telescopes. The same argument with $Q$ in place
+of $P$ gives the second bound. For one generation this shows
+that each conditional mean increases by at most a summable
+error whose sum tends to zero. We will need the independent
+bounds also for much longer, fixed blocks.
+
+\section{Detecting an increase at bounded depth}\label{sec:detect}
+
+To use Lemma~\ref{lem:select} we need an integral mesh. Split
+the lower coordinates into the support of $P$ and the rest, and
+let $\pi$ take their two sums. Then
+\[
+              \pi u=(1,|R|),\qquad \pi v=(0,|v|).
+\]
+The projection is invertible on the chosen plane and preserves
+total height.
+
+In a block of $l$ generations take a fine corner $a+h(iu+jv)$
+as in \eqref{eq:envelope}. Move it forward by $h\xi_{ij}v$,
+$0\le\xi_{ij}<1/|v|$, so the second projected coordinate relative
+to $\pi a$ is rounded up to a multiple of $h$. The first one is
+already $hi$. Let $\widetilde d$ be the clipped short reading
+$d_h$ there. Only this test uses the moved point.
+
+\begin{lemma}[Detection]\label{lem:detect}
+For each $\gamma,\theta>0$ there are integers $j_0,l_0$, $l_0>j_0$,
+such that the following holds for each fixed $l\ge l_0$, at all
+sufficiently large $L$ depending on $l$.
+If in a starting square with short reading $d$ a proportion at
+least $\theta$ of its generation $l$ descendants satisfy
+$\widetilde d\ge d+\gamma$, then some square in the first $j_0$
+generations has ordinary short reading at least $d+\gamma/3$.
+\end{lemma}
+
+\begin{proof}
+Otherwise take counterexamples with $j_0\to\infty$, $l>j_0$,
+and then, for each $l$, with $L$ arbitrarily large. Normalize
+the starting square to the unit parameter square. Pass to a
+subsequence with $d\to d_0$. The good descendant squares, filled
+with density one, have a subsequential weak limit of density
+$w\in[0,1]$ with integral at least $\theta$. For each fixed $l$
+only finitely many relative configurations arise, including the
+rounding. We take $L$ so large that the normalized error of
+Lemma~\ref{lem:glue} is $o(1)$ along this sequence for all of
+them, including gluing into any earlier square's short simplex.
+The sum of any clipping errors weighted by the selected lengths
+can be taken $o(1)$ as well.
+
+Choose a density point of $\{w>0\}$ and a sufficiently small fixed
+dyadic square of side $b$ containing it. Relative to its lower
+corner, its short simplex meets the plane in the wedge
+\[
+           s u+t v,\qquad s,t\ge0,\quad |u|s+|v|t\le b .
+\]
+This lies in the square in plane parameters, with a fixed positive
+fraction of its area. Thus $\{w>0\}$ occupies at least $1-\eps$
+of the wedge in area, for any chosen $\eps>0$ if the square was
+small enough. This uses density at the point, without requiring
+the point itself to belong to the wedge.
+
+Retain the good fine simplices, at their rounded corners, contained
+in this short simplex. The loss near the faces is confined to
+a strip of width $O(2^{-l})$. Project by $\pi$ and apply
+Lemma~\ref{lem:select} to these integral cells of length $2^{-l}$.
+The selected family is admissible in the original space.
+The total length of its projected covering triangles is the
+selected total length, at most $b$.
+
+We claim its lower limit is at least $(1-\sqrt\eps)b$.
+Indeed, take a subsequence realizing the lower limit, order the
+covering triangles by decreasing lengths $b_i$, and pass to
+limits entry by entry. Since $b_i\ge 2^{-l}$ for nonempty entries,
+the area of the original fine squares whose rounded corners
+are covered by entry $i$ is $O(b_i^2)$. Here we use the bounded
+inverse on the plane, including the $O(2^{-l})$ move.
+The tail beyond $K$ entries costs $O(b^2/K)$ in area.
+For the first $K$ entries, their vanishingly small neighborhoods
+lie eventually in any fixed neighborhood of the limiting entries.
+Testing off those entries and letting $K\to\infty$ shows that
+the limiting triangles cover $w$-almost all of the wedge after
+projection, hence at least $1-\eps$ of its area.
+The slice of this wedge at relative height $x\in[0,b]$ has
+length proportional to $x$. A set of heights of length $y$
+therefore carries at least the fraction $(y/b)^2$ of its area.
+The heights missed by the triangles have length at most
+$\sqrt\eps\,b$, and each triangle covers a height interval the
+length of its side. This proves the claim. Using area in place
+of height in this last step could lose a fixed factor for a
+narrow wedge.
+
+By \eqref{eq:glue} the earlier square has limiting lower reading
+at least $(d_0+\gamma)(1-\sqrt\eps)$. Choose $\eps$ small.
+This contradicts the failure of the conclusion at that fixed
+depth, which is eventually less than $j_0$.
+\end{proof}
+
+There is no dependence of $j_0$ on the absolute position of the
+starting square or on the oracle. In particular the use of the
+subspace theorem in this argument requires no effective error term.
+
+\section{A finite tree inequality}\label{sec:tree}
+
+An upper bound on large positive jumps does not by itself control
+a convex test. Small increases on most paths can be paid for by
+large decreases on a few. The following estimate uses the fixed
+branching number at each intermediate step. There is no bound
+on the number of steps.
+
+\begin{lemma}\label{lem:tree}
+Let $0\le X_j\le1$ be readings on a finite rooted tree in which
+each nonterminal vertex has $B$ equally likely children.
+Write $x$ for the root value and $Z$ for the terminal value. Let
+\[
+ V=\E\sum|\Delta X|,\qquad
+ e=\E\sum_j(\E_j X_{j+1}-X_j)_+
+\]
+along the random path, with $\E_j$ the conditional mean at the
+current vertex. For $c\ge0$ let $\phi_c(t)=(t-c)_+^2$.
+For $\delta>0$, an integer $m\ge1$ and $\eta=2^m\delta$,
+\begin{equation}\label{eq:tree}
+ \E\phi_c(Z)-\phi_c(x)
+ \le \PP\{Z\ge x+\delta\}+2e+
+              \left(\eta+\frac{4B+2}{m}\right)V .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $Y_j=(x+\delta-X_j)_+$ and
+$G(y)=\sum_{i=0}^{m-1}\min(y,2^i\delta)$.
+For one vertex let $y$ be the current $Y$, let $z$ denote its
+child value and let $e_0$ be the positive part of the local
+increase in mean $X$. Thus $\E_j z\ge y-e_0$.
+For each cutoff $r=2^i\delta\ge By$,
+\[
+      \E_j\min(z,r)\ge\min(\E_j z,r/B)\ge y-e_0 .
+\]
+Indeed, one child reaching the cutoff suffices. For smaller cutoffs,
+\[
+       y(\min(y,r)-\min(z,r))\le r|y-z|.
+\]
+Their sum of radii is at most $2By$. For $y=0$ the desired
+inequality is immediate. Thus
+\[
+         G(y)\le \E_jG(z)+m e_0+2B\E_j|z-y|.
+\]
+The map from $X$ to $Y$ is 1-Lipschitz. Iterating and using
+$G(\delta)=m\delta$ gives
+\begin{equation}\label{eq:recover}
+                m\delta\le \E G(Y_{\rm end})+m e+2BV.
+\end{equation}
+
+Let $v=(x-c)_+$. On every path
+\begin{align}
+  m(\phi_c(Z)-\phi_c(x))
+     &\le 2v\big(m\delta-G(Y_{\rm end})\big)
+             +(m\eta+2)|Z-x| \nonumber\\
+     &\hspace{22mm}{}+m\Ind_{\{Z\ge x+\delta\}} .       \label{eq:leaf}
+\end{align}
+For $Z\ge x+\delta$ we have $G(Y_{\rm end})=0$.
+Otherwise if $|Z-x|\le\eta$, use
+$\phi_c(Z)-\phi_c(x)\le2v(Z-x)+|Z-x|^2$ and
+$G(Y_{\rm end})\le mY_{\rm end}$.
+In the remaining case $Z<x$, and
+$G(Y_{\rm end})\le\eta\le |Z-x|$, which suffices since $v\le1$.
+Take expectations and use \eqref{eq:recover} and $\E|Z-x|\le V$.
+\end{proof}
+
+\subsection{Two tests for the same jump}
+
+In a block as in \eqref{eq:envelope}, use $x,y,d$ for the starting
+readings and $X,Y,\widetilde d$ for the terminal ones, including
+the rounding of Section~\ref{sec:detect}. Put
+\begin{align*}
+ A_0&=\E_Q|X-x|+\E_Q|Y-y|+2e,\\
+ G_Y&=|x-y|+\E_Q|X-Y|,\qquad
+ G_d=|x-d|+\E_Q|X-\widetilde d|.
+\end{align*}
+Here $e$ denotes the envelope tolerance in \eqref{eq:envelope},
+not the sum of the one-step errors.
+If $\PP_Q\{\widetilde d\ge d+\delta/2\}\le2\tau^2+D_0$ with
+$\tau,D_0\ge0$, then
+\begin{equation}\label{eq:switch}
+ \delta^2\PP_Q\{X\ge x+\delta\}
+  \le 2\delta(G_Y+G_d)+2\delta\tau A_0+\delta^2D_0.
+\end{equation}
+In fact the directional comparison gives the bound
+$2\delta G_Y+2A_0^2$. Unless the two endpoint discrepancies
+sum to at least $\delta/2$, the jump requires both $U-x\ge\delta$
+and $V-y\ge\delta/2$. The envelopes are independent, and
+\[
+ \E_Q(U-x)_+=\E_Q(U-x)+\E_Q(x-U)_+
+                      \le e+\E_Q|X-x|,
+\]
+with the corresponding inequality for $V$. The other comparison
+gives $2\delta G_d+\delta^2(2\tau^2+D_0)$ by the same discrepancy
+test. Use the first bound when $A_0\le\delta\tau$ and the second
+otherwise. This proves \eqref{eq:switch}.
+
+\section{From small arcs to full simplices}\label{sec:pass}
+
+\subsection{Averaging the block endpoints}
+
+Return to the translated grids. Divide the generations into
+disjoint blocks of length $l$, averaging the initial generation uniformly
+over $0,\ldots,l-1$. Use all complete blocks and omit the two
+possible partial blocks. We integrate over the grid translations
+and over $J$ with entire coarsest squares, as in \eqref{eq:var}.
+Denote the sum over complete blocks with these averages by
+$\sum^*$. A quantity attached to a starting square is weighted
+by its area, so that conditional averages inside that square
+can be used directly.
+
+For every fixed $\delta>0$,
+\begin{equation}\label{eq:sparse}
+       \lim_{l\to\infty}\limsup_{n\to\infty}
+             \sum\nolimits^*\PP_Q\{X\ge x+\delta\}=0 .
+\end{equation}
+Here and below $N\to\infty$ and $L_N\to\infty$ for fixed $l$.
+All bounds are uniform for the sufficiently small ratios $L_0/n$
+under consideration. To prove this, note first that
+\[
+     \sum\nolimits^* (G_Y+G_d)\ll 1/l,\qquad
+     \sum\nolimits^* A_0\ll 1+o_{n\to\infty}(1)
+               \quad(l\ \text{fixed}).
+\]
+For the first estimate every level is an endpoint with probability
+at most $2/l$. Use \eqref{eq:var}. For the change to
+$\widetilde d$ fix $(i,j)$, average the starting corners over the
+grid translation and enlarge the window. The displacement in
+\eqref{eq:move} at the terminal scale depends just on $(i,j)$ and
+is uniformly bounded in units of that scale. Average the resulting
+bounds with weights $4^{-l}$. The constants are independent of $l$.
+For the second estimate use the total variation over disjoint
+blocks and sum the envelope errors. With $l$ fixed these errors sum
+to $o(1)$.
+
+In \eqref{eq:switch} fix $\tau>0$. Apply Lemma~\ref{lem:detect}
+with $\gamma=\delta/2$ and $\theta=2\tau^2$. For $l$ sufficiently
+large and fixed, and then $n$ sufficiently large, we may take $D_0$
+to be the indicator that some ordinary $d$ reading among the first
+$j_0$ generations exceeds the starting one by at least $\delta/6$.
+If so, the conditional expectation of the sum of the absolute
+changes in $d$ over these $j_0$ generations is at least
+$4^{-j_0}\delta/6$. Averaging the phase includes each step
+among these early steps with probability at most $j_0/l$.
+Thus $\sum^*D_0\ll_{\delta,\tau}1/l$ by \eqref{eq:var}.
+Sum \eqref{eq:switch}, take the two limits and let $\tau$ decrease.
+This proves \eqref{eq:sparse}.
+
+Apply Lemma~\ref{lem:tree} to the $X$ readings in each complete
+block with $B=4$, and telescope. The one-step upper mean errors
+sum to $o(1)$ by \eqref{eq:envelope} with block length one.
+The total expected travel is bounded by \eqref{eq:var}. Replace
+$X$ by the ordinary short reading at the very first and very last
+block endpoints. The extra integrated error is $O(1/l)$ by phase
+averaging and the Lipschitz bound for $\phi_c$ on $[0,1]$. We get
+\begin{equation}\label{eq:coarse}
+ \limsup_{l\to\infty}\limsup_{n\to\infty}
+       \E\big(\phi_c(d_{\rm last})-\phi_c(d_{\rm first})\big)\le0
+                                  \quad(0\le c<1).
+\end{equation}
+Here $\E$ includes the choice of phase. More explicitly choose
+$m$ large, then $\delta$ small enough to make $2^m\delta$ small.
+For that $\delta$ choose $\tau$ small, then $l$ large, before
+letting the physical scales tend to infinity. This order permits
+the use of the qualitative arithmetic bounds.
+
+\subsection{Identifying the limiting short readings}
+
+On compact interior windows of the parameter orthant put
+\[
+  d^{(j)}(z)=2^j\cD(\ang z,|\ang z|+2^{-j}).
+\]
+We may use simplices with top slightly above one in defining
+\eqref{eq:mac}. By \eqref{eq:levels},
+$\sum_j\|d^{(j+1)}-d^{(j)}\|_{L^1(J)}<\infty$.
+Indeed pass to the limit first on any finite string of scales
+starting at a sufficiently fine fixed scale. Thus $d^{(j)}$
+tends to a function $d_*$ both almost everywhere and in local
+$L^1$. We show
+\begin{equation}\label{eq:unit}
+                    d_*=1\quad\text{a.e. on }\{f>0\}.
+\end{equation}
+
+For fixed $l$ take $L_0=n2^{-j}$, $j$ large and fixed.
+Choose $L_N$ in
+$[2^{-l}\xi R_n,2^{1-l}\xi R_n)$ where the small constant
+$\xi>0$ depends only on the two directions. The last complete
+endpoint has physical side $L$ between $2^{-l}\xi R_n$ and
+$\xi R_n$ in plane parameters. Replace each marked site by
+density one on its parameter cube $(u+[0,1)^d)/n$. This gives the
+same weak limit. For a point of such a cube the primitive
+coordinates are above those of the site by bounded nonnegative
+amounts in bit units. On its slice take the square containing
+the point at the last endpoint. The diagonally next square has
+corner at the upper corner of this square. The primitive
+coordinates there still dominate those of the site and their
+total increase is at most $H_0 L+O(1)$.
+
+A word from the dictionary, followed by multiplication by the
+relative integer multiplier, now specifies the next corner's
+$L$ bits with bounded ambiguity. We choose $(H_0+1)\xi<1$.
+The list index and the extra description have length $o(R_n)$.
+The relative exponents, word lengths and $R_n$ cost
+$O(\log(2+R_n))$ bits. Since $l$ is fixed, the short reading
+on the next square is $1-o(1)$ uniformly. Translation to the
+diagonally next square is injective and area preserving. To
+stay in the domain of integration we may first shrink $J$ by
+any small fixed amount, then let that amount tend to zero.
+This proves
+\[
+       (1-c)^2\int_J f
+            \le \liminf_{n\to\infty}\E\phi_c(d_{\rm last}) .
+\]
+
+At the first endpoint, for each fixed initial phase $i<l$,
+translation averaging and \eqref{eq:mac} give, as $n\to\infty$,
+the integral of $\phi_c(d^{(j+i)})$ on $J$ up to $O_J(2^{-j})$
+from the enlarged boundary. The error in the upper estimate
+leading to \eqref{eq:coarse} is uniform for fixed large $j$.
+We can thus first pass to the limit in $n$, then let $j\to\infty$
+for fixed block length, and use \eqref{eq:coarse} to conclude
+\[
+                 (1-c)^2\int_J f\le \int_J\phi_c(d_*).
+\]
+The constant Jacobian of the chosen parameter basis is understood
+on both sides. Use a countable basis of rectangles and rational
+$0<c<1$. At any common density point with $d_*<1$, one can
+choose $d_*<c<1$, which forces $f=0$. This proves \eqref{eq:unit}.
+
+\subsection{The last grid is in the primitive coordinates}
+
+Take $h=2^{-j}$ and choose a fixed power of two $M>k+1$.
+At almost every point in $\{f>0\}$ the simplex at $\ang z$ of
+length $Mh$ has deficit $(1-o(1))Mh$. By rounding every coordinate
+up to the $h$-grid it contains a simplex of length $h$ on that grid.
+By \eqref{eq:lip} this smaller simplex also has deficit $(1-o(1))h$.
+Choose $\eps_j\downarrow0$ slowly enough that, outside parameter
+volume tending to zero, the rounded simplices have deficit at
+least $(1-\eps_j)h$. Omit those crossing the top of $\Delta_0$.
+The discarded strip has vanishing parameter volume.
+
+Apply Lemma~\ref{lem:select} on the primitive grid to the distinct
+rounded simplices so obtained. By Lemma~\ref{lem:glue} each
+enclosing simplex of a tight block has deficit at least $1-\eps_j$
+times its length. Their total length is at most one. Every point
+accounted for lies, in primitive coordinates, within $O(h)$ of
+some such hull of length at least $h$. Even with this enlargement
+the inverse image of a hull of length $l'$ in the parameter window
+has volume $O((l')^2)$. The tail estimate and compactness argument
+of Lemma~\ref{lem:compact} therefore apply. The limiting positive
+length hulls cover the required set, are admissible and are full
+by continuity. Another use of \eqref{eq:glue} proves the last
+assertion of Theorem~\ref{th:cover}.
+
+\section{Singular mass and positive local dimension}\label{sec:upper}
+
+\subsection{From weak limits to one dictionary}
+
+Let $\Lambda_n(x_n)\to\lambda$. Normalize the circle marginal to
+a probability $\mu$. Its Lebesgue decomposition is invariant
+term by term since each multiplication preserves $\haar$ and maps
+null sets to null sets. The absolutely continuous part is a multiple
+of $\haar$, by the Riemann--Lebesgue lemma applied at frequencies
+$k b_1^j$ for fixed nonzero $k$. Choose a Borel null set $F$
+carrying the singular part and closed under forward and inverse
+images by the generators. This is done by countably many
+applications of these operations.
+
+On restricting $\lambda$ to any Borel set of positions and to
+$F^c$ in the circle, its circle projection is invariant and
+absolutely continuous. It is therefore a multiple of $\haar$.
+By disintegration, using a countable determining set of tests,
+\begin{equation}\label{eq:conditional}
+       \nu_z=(1-\alpha(z))\haar+\nu_z|_F,\qquad
+             \alpha(z)=\nu_z(F),\qquad E_\lambda=\{\alpha>0\}
+\end{equation}
+almost everywhere in $W$. In particular singular masses can be
+integrated over positions in this setting.
+
+Suppose the singular part is nonzero and normalize it to $\nu$.
+Its entropy for multiplication by any one generator is zero
+by the joint ergodic decomposition and the positive entropy
+theorem of Rudolph and Johnson \cite{Rudolph,Johnson}. Indeed,
+almost every component is carried by $F$ and the semigroup is
+nonlacunary. To see the latter, take two generators with irrational
+logarithm ratio. A sufficiently long fixed initial segment of multiples
+of one logarithm is an arbitrarily fine net modulo the other. Adding
+nonnegative multiples of the other then gives the same accuracy at
+all sufficiently large heights. For clarity, for any fixed generator let $H_j$
+denote entropy of its first $j$ digits. Group the ergodic
+components into finitely many classes according to their distributions
+of the first $j$ digits, so that entropy of the mean distribution
+in each class exceeds the average of the entropies by at most
+one bit. This is possible by continuity on a finite simplex.
+For the class weights $p_i$ and averaged laws $\nu_i$,
+\[
+ H_{lj}(\nu)\le H(p)+\sum_i p_i H_{lj}(\nu_i)
+                    \le H(p)+l\sum_i p_i H_j(\nu_i).
+\]
+Divide by $lj$, let $l\to\infty$, then $j\to\infty$, using dominated
+convergence for the component rates. This proves the assertion.
+Mixing $\nu$ with $\haar$ changes the weighted sum of block
+entropies by at most one bit. Since the digit partition generates,
+this proves the entropy identity in Section~\ref{sec:first}.
+
+The entropy of the partition into $2^R$ equal dyadic arcs under
+$\nu$ is $o(R)$, by taking enough digits in base $b_1$ that each
+cell meets at most two dyadic arcs. The cells of mass at least
+$2^{-\epsilon_R R}$ carry mass $1-o(1)$ for a sufficiently slowly
+decreasing $\epsilon_R\to0$, by Markov's inequality for the
+information content. Enlarge each such cell by a cell length
+on either side and use open arcs. Their number is $2^{o(R)}$.
+
+For fixed $R$ and a continuous nonnegative position test, the
+lower weak limit of the integral over the marked sites in these
+arcs dominates the integral against $\alpha(z)\dd z$ up to
+$o_R(1)$ times the uniform norm. This follows by lower
+semicontinuity and \eqref{eq:conditional}. Choose $R_n\to\infty$
+so slowly that this conclusion holds in the limit for a countable
+dense set of tests, and $2^{R_n}=o(n)$. The whole dictionary can
+be encoded in $o(n)$ bits. Append it to the existing oracle with
+a self-delimiting length. This leaves \eqref{eq:mac} unchanged.
+After extraction the marked positions converge to $f(z)\dd z$
+with $1\ge f\ge\alpha$ on $W$. Theorem~\ref{th:cover} now supplies
+an admissible full cover of $E_\lambda$. If the singular part is
+zero, the empty cover suffices.
+
+\subsection{A flat interval of description lengths}
+
+For any such full simplex of length $h=t-|a|$, apply
+\eqref{eq:glue} to it and the initial simplex of length $|a|$
+at zero, omitting the latter if $|a|=0$. They satisfy
+\eqref{eq:pack}. Put
+\[
+              k(v)=v-\cD(0,v)
+                  =\lim_n \frac{K_{nv}^{A_n}(x_n)}{n}.
+\]
+By \eqref{eq:lip} this is nondecreasing and 1-Lipschitz. Gluing
+gives $k(t)\le k(|a|)$, so $k$ is constant on $[|a|,t]$.
+Consequently if for some fixed $A$ the rate $K_l^A(x)/l$
+tends to a positive limit, every joint limit in every window
+must be $\Ind_W(z)\dd z\,\haar(\dd y)$. Otherwise extraction along
+a bad sequence would give a nontrivial flat interval for a linear
+function of positive slope. The same conclusion holds if every
+macroscopic increment of the description lengths has positive
+lower rate, meaning that for all $0\le u<v$,
+\[
+            \liminf_{n\to\infty}
+            \frac{K_{nv}^A(x)-K_{nu}^A(x)}n>0 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+Choose one oracle encoding the masses of all dyadic cells under
+$\sigma$ to arbitrary precision. If $I_l(x)$ denotes the level $l$
+cell of $x$, then for $\sigma$-almost every $x$,
+\[
+          K_l^A(x)=-\log\sigma(I_l(x))+O(\log(2+l))
+                    \quad(l\in\N).
+\]
+For the lower bound, sum the masses of cells with description
+length less than their information minus $2\log l$.
+The sum is at most $l^{-2}$ by the prefix inequality.
+Also almost surely the cell information is at most $2l$ for
+all large $l$ by counting cells. For the upper bound give $l$
+and an integer $j$ just above the information, then give the
+index among cells of mass strictly greater than $2^{-j}$, an
+enumerable list of size at most $2^j$.
+A cell with a neighbor more than $l^2$ times as heavy belongs
+to a collection of total mass at most $2/l^2$.
+Borel--Cantelli now identifies the rate of the cell information
+with the local dimension wherever the latter exists, almost
+surely. The preceding pointwise implication gives all windows and
+systems on this same set of points.
+\end{proof}
+
+\section{The information available between deadlines}\label{sec:stop}
+
+\subsection{Putting the intervals as late as possible}
+
+Consider a finite family of full simplices supplied by the
+covering principle, ordered by nondecreasing $t_i$, with ties
+broken arbitrarily. Write $H_i=h_1+\cdots+h_i$, $H_0=0$, and set
+\begin{equation}\label{eq:right}
+       u_i=H_{i-1}+\min_{j\ge i}(t_j-H_j),\qquad v_i=u_i+h_i .
+\end{equation}
+Then $0\le u_1$, $v_{i-1}\le u_i$ and $v_i\le t_i$.
+Equivalently, working backwards, $v_i=\min(t_i,u_{i+1})$ with
+the final $v_i$ equal to the last deadline. It follows that the
+length of $[0,t]$ off the stopped intervals $[u_i,v_i]$ is
+$\RR(t)$ of \eqref{eq:clock}. To verify this directly, the
+amount stopped up to $t$ is at least $H(w)-(w-t)$ for every
+$w\ge t$. Equality holds for $w=t$ when $t$ lies in a gap
+and by taking the right endpoint of the consecutive run of
+touching intervals containing $t$ otherwise. Each such run
+ends at its last original deadline.
+
+We claim $k$ is constant on every $[u_i,v_i]$. Take $j$
+attaining the minimum in \eqref{eq:right}. Add the initial
+simplex of length $u_i$ to the family with indices $i,\ldots,j$,
+unless $u_i=0$. For any nonempty subset of these indices
+with last index $l$ we have
+\[
+            u_i+\sum_{p\ \mathrm{in\ the\ subset}}h_p
+                    \le u_i+H_l-H_{i-1}\le t_l .
+\]
+Thus the enlarged family is admissible. Since
+$u_i+H_j-H_{i-1}=t_j$, gluing at $t_j$ yields $k(t_j)=k(u_i)$.
+The claim follows. In particular
+\begin{equation}\label{eq:available}
+    0\le k(t)-k(u)\le \RR(t)-\RR(u),\qquad 0\le u\le t\le1 .
+\end{equation}
+For a countable family the same inequality follows by exhaustion,
+since the tail sum of the lengths bounds the uniform change in
+$\RR$. This also proves the asserted regularity of $\RR$.
+
+\subsection{The fastest allowed increase}
+
+The function $\WW_r$ of \eqref{eq:rateclock} is the largest
+function satisfying \eqref{eq:available} and lying below $rt$.
+Indeed the upper bound follows by using any earlier $u$.
+The formula itself gives the upper increment bound by restricting
+the minimum to earlier times. Later candidate starting times
+cannot decrease the value since $ru$ is increasing and
+$\RR$ is nondecreasing. This proves the lower increment bound.
+For a finite family and $v_0=0$, put $w_i=\WW_r(v_i)$.
+Then $w_0=0$ and
+\begin{equation}\label{eq:run}
+                w_i=\min\{r u_i,\ w_{i-1}+u_i-v_{i-1}\}.
+\end{equation}
+On a gap the value is the smaller of the line of slope one
+from the previous endpoint and the line $rt$. On a stopped
+interval it is constant. Thus the lower bound $\WW_r(t)\ge st$
+need only be checked at the endpoints $v_i$.
+
+When $x_n=x$ and the original oracle is fixed, the inequalities
+$\ubar^A(x)\ge s$ and $\obar^A(x)\le r$ imply $st\le k(t)\le rt$.
+The preceding argument proves necessity in Theorem~\ref{th:rates}.
+In particular every target of $x$ satisfies
+\begin{equation}\label{eq:gamma}
+             \Gamma(E_\lambda)\le 1-\ubar^A(x).
+\end{equation}
+
+\subsection{Making the inequalities strict}
+
+We will need finite approximations with room to spare. Truncating
+an admissible family only increases the available increments in
+\eqref{eq:available}. To see this, inserting intervals into the
+backward schedule may move other intervals to the left.
+For a direct verification, after a single insertion of length $b$
+and deadline $v$ the change in the minimum of $w-H(w)$ for
+$w\ge t$ is as follows. For $t\ge v$ it decreases by $b$.
+For $t<v$ it is the change from comparing the old infimum on
+$[t,v)$ to the old minimum on $[v,1]$ lowered by $b$.
+The decrease is nondecreasing in $t$. This proves the assertion,
+including countable limits. The same argument applies to
+shortening lengths while fixing deadlines.
+
+For a finite family, move each corner forward by $\eps h_i/k$
+in each of the $k$ primitive coordinates, keeping $t_i$ fixed.
+Here $k$ in the denominator is the number of primitive bases.
+All lengths become $(1-\eps)h_i$. For every nonempty $J$
+the increase of $g_J$ is at most $\eps\max_{i\in J}h_i$.
+Thus \eqref{eq:pack} becomes strict for $|J|\ge2$ and
+$H_J<T_J$ for all nonempty $J$. Denote the new functions by
+$\RR',\WW'_r$. We also have
+\[
+                   \RR'(t)\ge (1-\eps)\RR(t)+\eps t .
+\]
+Suppose \eqref{eq:feasible} holds and $s<1$.
+If $r=1$ then $\WW'_1=\RR'$ gives a uniform strictly better
+lower rate. If $r<1$ use any $r'>r$ up to one. Then
+$\WW'_{r'}(t)>st$ for every $t>0$. In the defining minimum,
+$u>0$ gains $(r'-r)u$, and $u=0$ uses the last display.
+Near zero the new function is $r't$. Hence a bound
+$\WW'_{r'}(t)\ge s't$ with some $s'>s$ holds on the whole
+interval. We may take both changes of rates arbitrarily small.
+
+\section{Interpolation on several simplices}\label{sec:target}
+
+\subsection{A lattice with exponentially small covering radius}
+
+Fix a finite admissible family with the two strict inequalities
+from the previous subsection. Let $H$ be its total length,
+$T$ its highest top, and $m$ its cardinality. Take
+\[
+ Q_i=\prod_j c_j^{\lfloor n a_{ij}/\log c_j\rfloor},
+ \qquad
+ U_n=\{x:\|Q_i x-\theta_{i,n}\|_{\T}<2^{-nh_i}\ \text{for all }i\},
+ \qquad
+ \dd\mu_n=2^{nH}\Ind_{U_n}\dd x .
+\]
+There is no restriction on the offsets $\theta_{i,n}$.
+
+\begin{lemma}\label{lem:mesh}
+For some $\beta>0$ depending only on the fixed family and bases,
+\begin{equation}\label{eq:large}
+           \mu_n(B(x,r))\asymp r\qquad (2^{-n\beta}\le r\le1)
+\end{equation}
+uniformly for all $x$ and all large $n$. At every $0\le v\le1$,
+\begin{equation}\label{eq:small}
+            \mu_n(B(x,2^{-nv}))\le2^{-n\RR(v)+o(n)}
+\end{equation}
+uniformly. The empty family gives Lebesgue measure.
+\end{lemma}
+
+\begin{proof}
+The second estimate follows from \eqref{eq:words} at final time
+one, multiplying by $2^{nH}$ times the length of a binary cell at
+precision $\lfloor n\rfloor$. We prove the first estimate for a nonempty family.
+
+Let $K_n$ be the symmetric body in \eqref{eq:lattice} with $v=0$
+and zero errors, and use the lattice $\prod_i Q_i^{-1}\Z$.
+At the full space the weight is $T-H$ and there is a strict gap
+to all other spaces by Lemma~\ref{lem:lattice}. Only finitely many
+values of the weight are possible. Shrinking the real body by
+$2^{-\sigma n}$ reduces the weight of each space by $\sigma$
+times its dimension. Thus for a sufficiently small $\epsilon>0$,
+the lattice point counts in $2^{-\epsilon n}K_n$ and
+$2^{-2\epsilon n}K_n$ have exponents
+\[
+                           T-H-m\epsilon,\qquad T-H-2m\epsilon
+\]
+by Lemma~\ref{lem:count}. The points in the larger of these two
+bodies span $\R^m$ for all large $n$. Otherwise, in their span
+take a maximal subset separated by more than $2^{-2\epsilon n}$
+in the norm with unit ball $K_n$. Volume comparison bounds its
+cardinality by $(1+2^{1+\epsilon n})^{m-1}$. Subtracting a nearest
+member puts the remaining differences into the smaller body.
+This contradicts the ratio of the two counts.
+
+Choose $m$ independent vectors in the larger body. They generate a
+sublattice with a fundamental parallelepiped of diameter at most
+$m2^{-\epsilon n}$ in this norm. We may count in its translates,
+then sum over the cosets to recover the full lattice density
+$\prod Q_i$. This argument is unchanged by an arbitrary common
+translation of the lattice in $\R^m$.
+
+Take $i_*$ of maximal $t_i$. In the affine lattice
+$z_i=(j_i+\theta_{i,n})/Q_i$ count points in
+\[
+        |z_{i_*}-x|<r/2,\qquad
+        |z_i-z_{i_*}|<c_0\,2^{-nt_i}\quad (i\ne i_*).
+\]
+For $r\ge2^{-\beta n}$ with $\beta$ sufficiently small, each
+face tolerance dominates the corresponding displacement in a
+fundamental parallelepiped by a factor tending to infinity.
+Indeed the difference constraint in $K_n$ has scale $2^{-nt_i}$
+for this pair. Enlarge and shrink the box by these displacements.
+For each coset the volumes give matching bounds after division
+by the cell volume. The resulting count for the affine lattice is
+\[
+             \asymp r\,2^{-n\sum_{i\ne i_*}t_i}\prod_i Q_i
+             \asymp r\,2^{n(T-H)}.
+\]
+Here and below use a periodic lift to the line if a ball crosses
+zero. Choose $c_0$ sufficiently small. Each such tuple supplies
+an interval of hits of length $\gg 2^{-nT}$ in the ball, since the
+actual tolerances $2^{-nh_i}/Q_i$ are comparable to $2^{-nt_i}$.
+Different tuples have disjoint hit intervals as all $h_i>0$.
+Every hit in the ball is counted by enlarging the constants,
+and each tuple then supplies length $O(2^{-nT})$. This proves
+\eqref{eq:large}.
+\end{proof}
+
+\subsection{Excluding further singular mass}
+
+Take an arbitrary sample sequence $x_n$ for which the joint
+empirical law converges to $\lambda$. Put
+$\theta_{i,n}=Q_i x_n\bmod1$. Let $C$ be the preimage under
+$\ang$ of the union of the chosen simplices, intersected with $W$.
+Define
+\begin{equation}\label{eq:paste}
+       \lambda_C=\lambda|_{C\times\T}+
+                \Ind_{W\setminus C}(z)\dd z\,\haar(\dd y).
+\end{equation}
+
+\begin{lemma}\label{lem:paste}
+For every weak neighborhood of $\lambda_C$, for some $\eta>0$
+and all large $n$, every point of $U_n$ outside a set of $\mu_n$
+measure $O(2^{-\eta n})$ has joint empirical law in that neighborhood.
+One may use different sample sequences with convergent joint laws
+on different simplices, along the same scales, taking the indicated
+restrictions in \eqref{eq:paste}.
+\end{lemma}
+
+\begin{proof}
+Inside simplex $i$ the primitive multiplier at an observed site
+is divisible by $Q_i$, by the downward rounding of the corner
+exponents. Off a strip of height $\eps$ next to the top, replacing
+the sample by a hit changes the orbit value in circle distance by
+$O(2^{-\eps n})$. The inverse images of the boundaries have measure
+zero. This gives the assertion on $C$ uniformly, also with separate
+samples.
+
+For the complement use an oracle $B_n$ giving each offset to
+$\lceil nh_i\rceil+2$ bits and the rounded lengths. We need no
+upper bound on the size of this oracle. For a fixed oracle at
+level $n$, the $x$ with
+\begin{equation}\label{eq:bad}
+               K_n^{B_n}(x)<n(1-H-\eta)
+\end{equation}
+occupy $\mu_n$ mass $O(2^{-\eta n})$ by counting binary words.
+If the assertion failed we could take $\eta\to0$, a subsequence,
+and hits failing the neighborhood test but avoiding \eqref{eq:bad}.
+Pass to limits of their laws and of their scaled deficits relative
+to $B_n$. The full initial simplex has deficit at most $H$.
+Each selected simplex is full, since its corner word takes only
+$O(\log(2+n))$ bits given the offset. The dictionary used in
+Section~\ref{sec:upper} can be added at cost $o(n)$, preserving
+both facts.
+
+If any non-Haar region of positive measure remains outside $C$,
+the covering principle gives another full simplex with an interior
+point outside the finite closed union in primitive space. Place
+a sufficiently small positive length simplex about that point
+inside the full simplex and outside the union. It too is full.
+Adding it preserves \eqref{eq:pack}. For two or more old members
+use the finitely many strict gaps, and for just one old member the
+point outside it strictly increases its enclosing length. We can
+choose the new length smaller than all these increases.
+Now \eqref{eq:glue} forces the initial deficit to exceed $H$,
+a contradiction. Thus the limiting law is \eqref{eq:paste}, which
+proves the lemma. In the empty case exactly the same argument
+excludes any extra full simplex.
+\end{proof}
+
+The two oracle uses have different roles. To deduce a bound on the
+original starting point we append only $o(n)$ bits. For the
+interpolation lemma the offsets may require a linear number of
+bits, but the short descriptions are counted relative to one
+fixed list at each scale.
+
+\section{A tree of prefixes with prescribed information}\label{sec:regular}
+
+Here we pass from the interpolating measures to actual binary
+choices, retaining control of description lengths at intermediate
+times. This step also handles a sampling sequence growing
+arbitrarily fast.
+
+Fix one attainable target and one required weak accuracy.
+Use the cover in \eqref{eq:feasible} and the finite approximation
+of Section~\ref{sec:stop}. The part of $E_\lambda$ lost by
+truncating the family has arbitrarily small volume. The additional
+loss on shrinking finitely many simplices tends to zero because
+their boundary preimages are null. Thus the law \eqref{eq:paste}
+is as close to $\lambda$ as required. Work along the sequence
+witnessing attainability. All subsequent $R=\RR$ and $W_*=\WW_{r'}$
+in this section refer to this strict finite family.
+
+\subsection{Many extendible prefixes in every early cell}
+
+Let $G_n\subset U_n$ be the points giving the desired approximation,
+with a small reserve in the accuracy. Lemma~\ref{lem:paste} gives
+$\mu_n(U_n\setminus G_n)\ll 2^{-\eta n}$. Choose $v_0>0$
+smaller than $\eta$, the $\beta$ in Lemma~\ref{lem:mesh},
+and the first stopped time. If there are no stops, only the
+first two restrictions are needed. Then
+\[
+        R(t)=t,\quad W_*(t)=r't\quad(0\le t\le v_0)
+\]
+and \emph{every} level $\lfloor nv_0\rfloor$ cell has
+$\mu_n$ mass in $G_n$ comparable to $2^{-nv_0}$.
+The positive constant $v_0$ can be different at every stage.
+
+Take a fixed finite grid $v_0<v_1<\cdots<v_m=1$.
+Use level $v_j$ to mean binary length $\lfloor nv_j\rfloor$.
+In a level $v_j$ cell having at least $2^{-nR(v_j)-o(n)}$
+mass in $G_n$, there are at least
+\begin{equation}\label{eq:children}
+         2^{n(R(v_{j+1})-R(v_j))-o(n)}
+\end{equation}
+children at the next grid level, each having at least
+$2^{-nR(v_{j+1})-o(n)}$ mass in $G_n$.
+Indeed \eqref{eq:branch} bounds the number of children with
+positive mass. Discard the children having less than the parent
+mass divided by twice this upper bound. Half the mass remains.
+The individual upper estimate \eqref{eq:small} gives
+\eqref{eq:children}. All errors can be chosen uniformly over
+the cells by finite induction. The count \eqref{eq:branch} inside each parent is essential here.
+
+For a fixed $\delta>0$, retain at each step precisely $2^{l_j}$
+children per retained parent, where
+\begin{equation}\label{eq:freebits}
+        l_j=\left\lfloor n
+              \big(W_*(v_{j+1})-W_*(v_j)-\delta\big)_+
+                                                \right\rfloor .
+\end{equation}
+The bound on increments by $R$ shows this is possible for large $n$.
+For $l_j=0$ one child suffices.
+
+\subsection{Short descriptions of the choices}
+
+We detail why no sample or target oracle will enter the final
+upper bounds for ordinary complexity. On the set of possible joint
+limits the position marginal is fixed. Finite weak tests may
+be taken as products of rational piecewise linear functions
+supported on compact subrectangles of the interior of the window
+and trigonometric polynomials with rational real and imaginary
+coefficients. Sums of such products determine the law, by
+uniform approximation on compact subsets and the zero boundary
+measure. The position marginals of the empirical laws converge
+uniformly in the starting point, so the omitted position mass
+can be made arbitrarily small. Choose rational target intervals
+for the tests with room for the preceding approximations. Their
+description length can depend on the stage. This does not require
+a computable window or a computable target.
+
+On the support of these tests $|\ang z|$ is bounded away from one.
+The oscillation of every tested average on a cell at the final
+binary level therefore tends uniformly to zero. Replacing the
+scale by $N=\lfloor n\rfloor$ in the normalization and in the
+position tests also makes an $o(1)$ change uniformly, by uniform
+continuity on bounded sets. The tests vanish outside the chosen
+interior rectangles, so evaluation uses a finite sum over a known
+box of indices. We can test strict inequalities at dyadic
+midpoints by increasing precision.
+
+Given any initial level $v_0$ word, search by dovetailing over
+all finite branching tables with the prescribed lengths, level
+sizes and child counts. Require the tested averages at all terminal
+midpoints to pass the chosen strict comparisons. There is such
+a table by the preceding construction and the reserved accuracy.
+Take the first certified one in a fixed search order, with children
+ordered lexicographically. Every point of every final cell then
+gives the desired weak approximation, allowing the remaining
+reserve. In particular nothing on the selected table needs to
+pass a complexity test. The earlier high-complexity argument
+was used solely to prove existence.
+
+The stage data for this search, including integer levels and child
+counts, cost $O_{\rm stage}(1+\log N)$ bits. This is $o(Nv_0)$
+as $N$ tends to infinity at the fixed stage. At each grid level
+the word can therefore be described by the earlier word, this
+overhead and the binary child indices used so far.
+
+\section{Realization and critical measure}\label{sec:realize}
+
+We finish Theorem~\ref{th:rates}. In each system choose a countable
+dense set of the required targets. Closedness of the set of
+accumulation points of a sequence of measures on a compact space
+allows this reduction. Cycle through these countably many requests
+with accuracies tending to zero and with sampling scales chosen
+successively later. An empty list of requests can be replaced by
+the requirement of attaining the Haar profile in one fixed system.
+
+Suppose first that $s<1$. At stage $i$ choose a strict approximation
+as above with upper rate $r_i\to r$, $r_i\ge r$ and lower allowance
+$s_i>s$ tending to $s$. We may take $r_i$ rational, with $r_i=1$
+if $r=1$. Take $s_i<r_i$ and write $\Delta_i=s_i-s>0$.
+The grid and $\delta$ of Section~\ref{sec:regular} can be chosen with
+\begin{equation}\label{eq:finegrid}
+     \max_j(v_{j+1}-v_j)+(m+1)\delta
+                       < v_0\,\min(\Delta_i/16,1/i).
+\end{equation}
+The grid starts at $v_0$, not at zero. Choose the sample
+scale at this stage sufficiently large after all these parameters
+have been fixed.
+
+\subsection{Before the first grid level}
+
+Let $L$ be the end of the preceding stage.
+Up to $\lfloor nv_0\rfloor$, add unrestricted digits at the
+positions where $\lfloor r_i j\rfloor$ increases, indexing new
+positions by $j=1,2,\ldots$. Use zeros at all other positions.
+At any intermediate length the rule only needs $L$, $r_i$ and
+the current length. In particular one does not encode the very
+large future $N$ at a short prefix. This is allowed since
+\emph{every} word at level $v_0$ admits the construction.
+Take $L/(nv_0)$ arbitrarily small compared with $\Delta_i$ and
+$1/i$. The total number of free bits at that level divided by
+its length then differs from $r_i$ by as little as desired.
+We can predetermine the rational upper rates, so the preceding
+stage can pay for the finite description of the next one.
+
+\subsection{On and after the grid}
+
+Use the table described in Section~\ref{sec:regular}.
+At its grid levels the cumulative number of free bits, including
+the child indices, differs from $nW_*(v_j)$ by at most
+\[
+                       L+O(m+1)+n m\delta .
+\]
+Between consecutive levels, use the completed count at the left
+endpoint for a lower estimate and the count at the right endpoint
+for an upper estimate. Their difference is at most the grid gap
+times $n$ plus two. By \eqref{eq:finegrid}, throughout the grid
+the lower count is at least $(s+\Delta_i/2)$ times the current
+length, and the upper count is at most $(r_i+o(1))$ times
+that length, for sufficiently large $n$.
+At the end append zeros until the ratio of the cumulative
+free bits to the current length is within one rounding step of
+$s+\Delta_i/4$. These extra digits do not affect any of the
+earlier whole-cell tests. This sets the liminf even if the
+information allowed by a target greatly exceeds the desired rate.
+
+Let $M_l$ be the number of free bits completely read at length $l$,
+counting a table index only when its entire level is reached.
+Inside the initial segment before the first stage we may fix any
+finite binary word. We have constructed the choices so that
+\begin{equation}\label{eq:construct}
+ \liminf_l M_l/l=s,\qquad \limsup_l M_l/l=r,\qquad M_l-sl\longrightarrow+\infty .
+\end{equation}
+For the last assertion, during the initial part of a stage the
+excess is bounded below by the preceding final excess minus one.
+On the grid and during the zero extension it suffices to take
+$\Delta_i n v_0\to\infty$. This argument includes $s=r=0$.
+
+\subsection{Rates and dimensions of the resulting set}
+
+Every retained word of length $l$ has complexity at most $M_l+o(l)$.
+Between grid levels encode through the next level, then truncate.
+The cost of doing so is $o(l)$ by \eqref{eq:finegrid}.
+For precision about the other overheads, encode all completed
+stage parameters in self-delimiting form, with raw free bits
+whose lengths are specified by those parameters. At stage $i$
+take the finite earlier parameter lengths plus the search data
+to be at most $nv_0/i$, possible since the latter data cost
+$O_i(1+\log n)$. The zero extension requires just its length.
+Before level $v_0$ the only new data needed are the initial rule
+and the current length. The old parameters at the previous
+stage end have relative cost tending to zero. This proves the
+claimed uniform bound even along arbitrarily sparse sampling
+sequences.
+
+Take all binary choices and child indices independently and
+uniformly. A dyadic cell of level $l$ has probability at most
+$2^{-M_l}$ since it fixes all completed indices. The law is
+nonatomic by \eqref{eq:construct}, so there is no binary boundary
+problem. Counting short descriptions and using Borel--Cantelli
+shows that almost surely $K_l(x)\ge M_l-O(\log l)$ eventually.
+Both rates are therefore as prescribed. The uniform ball estimate
+$o(\rho^s)$ from \eqref{eq:construct} implies infinite critical
+measure on any full-measure subset. Start the construction in a cylinder inside any given open interval
+and take a countable union of the resulting sets over a basis of
+intervals.
+
+Along lengths where $M_l/l\to r$, every subset of positive outer
+probability needs at least a constant times $2^{M_l}$ dyadic
+cells. The countable upper box characterization of packing
+dimension gives the lower bound $r$ on the full-measure set.
+For the opposite bounds use the following elementary facts,
+valid also with a fixed oracle. The set $\{\ubar^A\le s\}$ has
+Hausdorff dimension at most $s$, by covering at infinitely many
+lengths with at most $2^{(s+\eps)l+1}$ cells at length $l$.
+The set $\{\obar^A\le r\}$ has packing dimension at most $r$,
+by using the corresponding eventual estimate and taking a
+countable union over starting lengths. These are the elementary
+directions of the point-to-set arguments of Lutz and Lutz
+\cite{LL}.
+
+If $s=1$ then $r=1$ and every required profile is Haar by
+\eqref{eq:feasible}. Almost every point for Lebesgue measure has
+rate one by counting and satisfies Theorem~\ref{th:exact}.
+This completes Theorem~\ref{th:rates}.
+For Theorem~\ref{th:prescribed}, let $\gamma$ be the indicated
+supremum. Use Lemma~\ref{lem:compact} and the rates $1-\gamma,1$
+for the lower bounds. For the upper bound apply
+\eqref{eq:gamma} to every target of a single point and use the
+short-description covering just given.
+
+\section{Maximizing singular mass}\label{sec:max}
+
+\subsection{A geometric formula for general windows}
+
+For a bounded nonnegative Riemann integrable weight $w$ on $W$
+with positive integral, normalize $w(z)\dd z$ to a probability
+$\omega$. Use the corresponding weighted empirical probabilities
+on the circle. Fix $0\le s\le r\le1$.
+The largest possible singular mass of any of their limits subject to
+$\ubar\ge s,\ \obar\le r$ is
+\begin{equation}\label{eq:generalopt}
+ \sup_{\cov}
+   \omega\left(\left\{z:\ang z\in\bigcup\cov\right\}\right),
+ \quad \cov\text{ admissible},\quad \WW_r(t)\ge st .
+\end{equation}
+The same value applies to the mass of any prescribed finite
+orbit $O$ as above. In the upper bound one can use rates with
+any fixed oracle.
+
+Indeed a subsequence giving a circle limit can be refined to one
+giving a joint limit. The weighted projection is then the
+integral of the conditional laws against $\omega$, since the
+discontinuities are null for the position marginal.
+Use \eqref{eq:conditional} and Theorem~\ref{th:rates}.
+For the converse, the supremum can be taken over finite families
+and can also be achieved by a countable family. Truncation only
+increases available increments. For attainment take a sequence
+of near maximizers and pass to a limit as in
+Lemma~\ref{lem:compact}. On any finite set of surviving entries
+the stopped intervals from \eqref{eq:right} converge after sorting
+the tops along a subsequence, even when there are ties in the
+limit. Their available functions converge uniformly. This proves
+feasibility on every finite subset and hence on the limit family.
+
+For a maximizing family, prescribe the uniform law on $O$ on its
+preimage and $\haar$ elsewhere. This profile is attainable.
+For each finite strict approximation take the sample constantly
+equal to a point of $O$. Its joint law is the product with the
+uniform orbit probability, by invariance of the conditional laws
+and transitivity on the finite set. Lemma~\ref{lem:paste} supplies
+the pasted laws, and taking successively later scales with growing
+finite families and vanishing shrinkage supplies the claimed
+profile. Theorem~\ref{th:rates} gives the simultaneous attainment,
+dimension and local assertions in Theorem~\ref{th:trade}, once
+\eqref{eq:box} has been established. Different orbits can be
+required along different subsequences. There are only countably
+many such finite orbits.
+
+For instance in the full simplex of $d$ coprime generators, at
+$r=1$ the total singular proportion is at most
+$\sum h_i^d\le(1-s)^d$, and a single simplex of length $1-s$
+at top one attains it. This proves the comparison in
+Section~\ref{sec:first}, using the level argument below.
+The first $M$ products in increasing order are exactly simplex
+cutoffs since the multipliers are distinct.
+
+\subsection{Rectangles and the two rates}
+
+We now use pairwise coprime generators as the primitive bases.
+In the height coordinates the box has side lengths $p_i$ summing
+to one. A simplex of top $t$ and length $h$, with corner inside
+the box, leaves side lengths $l_i$ above its corner with sum
+$1-t+h$. The fraction it cuts out is at most $V_p(h,1-t)$.
+To prove this, for two sides of fixed sum the section of their
+rectangle at any fixed sum $x$ of the two coordinates has length
+in the first coordinate
+\[
+                    \max(0,\min(x,l_i,l_j,l_i+l_j-x)).
+\]
+It cannot decrease when length is transferred from a longer
+side to a shorter one up to equality or the latter's upper
+bound. Integrate and, among maximizers, minimize the sum of
+squares of the lengths. This gives $l_i=\min(p_i,L)$ as asserted.
+The corner achieving these lengths has coordinates $p_i-l_i$.
+
+The function $V_p(h,z)$ is nondecreasing in $z$ for fixed $h$,
+and strictly increasing in $h$ for fixed $z$ on its allowed
+interval. Indeed the optimal side lengths increase coordinatewise
+when their sum increases. If $z>0$ and $h$ increases from a
+positive value, the old rectangle already has positive volume
+in a strip just above the old height. When $z=0$ one uses
+the strict increase of the product of the sides. At $h=0$ the
+claim is immediate. We will use also
+\begin{equation}\label{eq:volume}
+      0\le V_p(h,z)\le h^d/(d!P),\qquad
+      |V_p(h',z)-V_p(h,z)|\ll_p |h'-h|.
+\end{equation}
+The latter follows by separately bounding the changed rectangular
+strips and the changed height strip.
+
+For any finite admissible family satisfying \eqref{eq:feasible}
+retain just those members meeting the box in positive volume.
+Put the intervals as late as possible using \eqref{eq:right}.
+This can only increase the sum of the individual optimal volumes,
+as $v_i\le t_i$. Put $a=1-s$, $b=1-s/r$ for $r>0$ as before.
+For $a>0$ and $r>0$ the following change of endpoints will give both length constraints.
+\begin{equation}\label{eq:paid}
+       \tau_i=\frac{v_i-w_i}{a},\quad w_i=\WW_r(v_i),\quad \tau_0=0 .
+\end{equation}
+Then
+\begin{equation}\label{eq:both}
+ \tau_i\le v_i,\qquad
+ h_i\le a(\tau_i-\tau_{i-1}),\qquad h_i\le b\tau_i .
+\end{equation}
+The first two assertions follow from $w_i\ge s v_i$ and
+\eqref{eq:run}. For the last one, $s v_i\le r(v_i-h_i)$
+gives $h_i\le b v_i$. Hence
+\[
+ b(v_i-w_i)\ge b((1-r)v_i+r h_i)
+               \ge (1-r+rb)h_i=a h_i .
+\]
+For $s=r=0$ take $\tau_i=v_i$, and for $s=r>0$ no positive
+interval is possible. Replacing the tops by $\tau_i$, extending
+the partition to one and increasing each length to its allowed
+maximum gives the upper bound \eqref{eq:box}. Truncation proves
+the same for countable families.
+
+Conversely take any partition and use the lengths of
+\eqref{eq:box}, omitting zeros. Place each corner optimally.
+Since $t_i-h_i\ge t_{i-1}$ the height intervals are disjoint
+up to endpoints. For each subset the sum of lengths is at most
+its highest top minus its lowest starting height, which proves
+\eqref{eq:pack}. Its schedule is already in the form
+\eqref{eq:right}. If $w_{i-1}\ge s t_{i-1}$ then
+\[
+ \min\{r(t_i-h_i),w_{i-1}+t_i-h_i-t_{i-1}\}\ge s t_i
+\]
+by the two length constraints. Thus \eqref{eq:feasible} holds
+by induction, giving equality in \eqref{eq:box}.
+
+\subsection{From points to sets}
+
+The supremum \eqref{eq:box} is continuous in $(s,r)$ away from
+$(0,0)$. To see this, omit from the sum all terms with
+$t_i-t_{i-1}<\epsilon$, keeping the endpoints for all other
+terms. The error is $O_p(\epsilon^{d-1})$ by \eqref{eq:volume}.
+At most $1/\epsilon$ terms remain, with a uniform modulus of
+continuity on compact parameter sets by the same estimate.
+The function is nonincreasing in $s$ and nondecreasing in $r$
+in their allowed ranges.
+
+Let $s=\di E,\ r=\dpak E$ for the set of Theorem~\ref{th:trade}.
+Use one oracle $A$ making $\obar^A(x)\le r$ on all of $E$.
+Indeed for each rational $r'>r$ take a countable cover by sets
+of upper box dimension less than $r'$ and supply, for each set at
+each level, the list of dyadic cells meeting it. A point in that
+set needs at most $r'l+O(\log l)$ bits eventually, with constants
+allowed to depend on the chosen set. On the other hand
+$\sup_E\ubar^A\ge s$ by the covering argument of
+Section~\ref{sec:realize}. Take points with lower rate at least
+$s-\eps$ when $s>0$ and apply the pointwise upper bound. The
+case $s=0$ is trivial. This completes Theorem~\ref{th:trade}.
+
+For $r=1$ the value increases strictly in $a=1-s$. In fact in
+any sequence of near-optimal partitions with positive limiting
+reward there is a term with $t_i-t_{i-1}$ bounded away from zero
+by \eqref{eq:volume}. For a fixed increase of $a$ this term gains
+a uniformly positive amount by continuity and strict increase
+on a compact set. At the endpoints the single interval suffices
+to see the values zero and one. Hence for $0<v<1$ the unique
+$s$ with $\mx_p(s,1)=v$ gives the dimension of both the superlevel
+and the exact level in Theorem~\ref{th:square}, for any such box.
+Indeed a point on the superlevel must have $\ubar\le s$.
+The simultaneous attainment at rates $s,1$ gives all the lower
+and endpoint measure assertions there. It remains to compute the function explicitly.
+
+\section{An explicit computation for two generators}\label{sec:two}
+
+Write $0<p\le1/2$ for the short side and work with actual areas,
+multiplying the normalized value by $p(1-p)$. Write $V$ for the
+unnormalized single area. We assume $0<b\le a\le1$, the answer
+being zero for $b=0$. Introduce
+\begin{align}
+ q&=1-b/a,\qquad t_c=\max\{1/(1+b),1-p\},\qquad m=m(a),\\
+ f(x)&=\frac{x^2-(x-p)_+^2}{2},\qquad
+ B(t)=\sum_{j\ge0} f(bq^j t) .                        \label{eq:past}
+\end{align}
+The term with $j=0$ uses $q^0=1$, including when $q=0$.
+
+\begin{theorem}\label{th:explicit}
+For $t_c\le T\le1$ put $z=1-T$ and $x=bT+z$. Then
+\begin{align}
+      G(T)&=B(qT)+\frac{x^2-(x-2p)_+^2}{4}
+                                     -\frac{2-m}{4}z^2, \label{eq:scalar}\\
+      \mx_{(p,1-p)}(s,r)&=\frac1{p(1-p)}
+                            \max_{t_c\le T\le1}G(T) .       \label{eq:oned}
+\end{align}
+The maximizer is unique. Only finitely many truncations in
+$B(qT)$ can occur, and the remaining terms sum to a quadratic.
+For equal heights set
+\[
+       L=\frac{b(a-b)^2}{2a-b},\qquad D=1+2b-b^2-m-2L .
+\]
+Then the maximizing $T$ is $(1+b-m)/D$ and
+\begin{equation}\label{eq:equal}
+          \mx_{(1/2,1/2)}(s,r)=m-1+\frac{(1+b-m)^2}{D}.
+\end{equation}
+At $r=1$ the normalized value for any short side $p$ equals
+$F_p(1-s)$ of Theorem~\ref{th:square}.
+\end{theorem}
+
+\subsection{The area and its slope}
+
+The area without upper bounds on the two residual side lengths,
+with their sum fixed at $h+z$, is
+\[
+   V^0(h,z)=
+   \begin{cases}
+       h^2/2 & h\le z,\\
+       (h+z)^2/4-z^2/2 & h\ge z .
+   \end{cases}
+\]
+For $h+z\le2p$ we have $V=V^0$. Otherwise the optimal residual
+sides are $p,h+z-p$, giving
+\[
+   V(h,z)=
+   \begin{cases}
+        ph-p^2/2 & z\ge p,\\
+        p(h+z-p)-z^2/2 & z\le p .
+   \end{cases}
+\]
+Equivalently, put $t=\min(h,\max(p,2p-z))$. Then
+$V(h,z)=V^0(t,z)+p(h-t)$.
+For fixed $z$ the slope in $h$ is the slope of $V^0$ capped at $p$.
+In particular the area is convex in $h$, also across the transitions.
+
+\subsection{The beginning and end of a partition}
+
+For $t\le t_c$ and $h\le bt$ we have $h\le1-t$ or $1-t\ge p$.
+Hence $V(h,1-t)=f(h)$. The best total area up to endpoint
+$t\le t_c$ is $B(t)$. For an upper bound take the preceding
+endpoint $u$. If $u\le qt$ then
+$B(u)+f(bt)\le B(t)$. If $qt\le u\le t$, the function
+\[
+                         B(u)+f(a(t-u))
+\]
+is convex in $u$ and has value $B(t)$ at both endpoints.
+This proves the bound by induction. It is approached by using
+the endpoints $t,qt,q^2t,\ldots$ backwards, stopping after
+finitely many and starting at zero.
+
+At the other end, put $\rho=a-m$. Then
+\[
+             \rho+\rho^2=a(1-a),\qquad m-a^2=\rho^2 .
+\]
+For a step consuming time $l$ and leaving time $z$,
+\begin{equation}\label{eq:quad}
+        4V^0(al,z)\le m\big((z+l)^2-z^2\big).
+\end{equation}
+When $z\le al$ the difference is precisely $(z-\rho l)^2$.
+For $z\ge al$ the left side stays constant and the right side
+increases. Thus one gets the optimum $m(1-T)^2/4$ on the part
+after $T\ge t_c$. Indeed $1-T\le p$ precludes any clipping and
+$a(t-u)\le 1-T\le bT$ for $T\le u\le t\le1$. Telescope
+\eqref{eq:quad} and use $z=\rho l$ at every step, followed
+by a final step of length tending to zero. If $\rho=0$ one
+step suffices.
+
+\subsection{Joining the two parts}
+
+Take the first partition endpoint $T\ge t_c$ and its predecessor
+$u$, possibly zero. Since $q\le 1/(1+b)$ we have $qT\le t_c$.
+For $u\le qT$ the sum up to $T$ is at most
+$B(qT)+V(bT,1-T)$. For $qT\le u\le t_c$ it is at most
+\[
+                       B(u)+V(a(T-u),1-T).
+\]
+Again this expression is convex in $u$. The endpoint $qT$ gives
+an upper bound of $G(T)$ including the subsequent steps.
+The endpoint $t_c$ gives at most $G(t_c)$ upon including those
+steps, by the terminal calculation starting at $t_c$.
+We used $1-T\le\min(p,bT)$ in rewriting the value in
+\eqref{eq:scalar}. Conversely join the backward geometric partition
+ending at $qT$ to the step ending at $T$, then use the forward
+geometric partition for the remaining time. This proves
+\eqref{eq:oned}.
+
+\subsection{Uniqueness and the closed forms}
+
+The function $G$ is continuously differentiable. On each quadratic
+piece, the second derivative of $B(qT)$ is at most
+\[
+            \frac{b^2q^2}{1-q^2}=L\le b(1-b)/2 .
+\]
+For the inequality use $2(a-b)^2\le(1-b)(2a-b)$, which follows
+from $a-b\le1-b$ and $2(a-b)\le2a-b$. Hence
+$G''\le L+(1-b)^2/2-1+m/2\le -b/2$.
+The derivative at $t_c$ equals $B'(t_c)-m(1-t_c)/2$.
+When $t_c=1/(1+b)$, $B'(t_c)=a^2 b t_c/(2a-b)$.
+When $t_c=1-p$, we have $b t_c\ge p$, so
+$B'(t_c)\ge bp/(1-q^2)=p a^2/(2a-b)$.
+Both comparisons give a strictly positive derivative since
+$2a^2/(2a-b)>a\ge m$. At one the derivative is
+$qB'(q)-(1-b)\min(p,b/2)$.
+Here $qB'(q)\le L$ and $qB'(q)\le p(a-b)$, the latter strict for
+$0<q<1$ since some terms are below the cutoff. The derivative
+is negative for $b<1$. For $a=b=1$ the maximizer is one.
+
+When $p=1/2$ there is no clipping in \eqref{eq:scalar} and
+$B(qT)=LT^2/2$. Expanding the quadratic gives \eqref{eq:equal}.
+For $r=1$ we have $b=a$, $q=0$. Without the cutoff the
+maximum occurs at $T=1/(1+\rho)$ and equals $m/4$.
+The required sum of residual side lengths there is
+$(a+\rho)/(1+\rho)=m/a$. If $2p\ge m/a$ the cutoff does
+not reduce this value. Otherwise the maximizing point lies
+in the clipped piece, by strict concavity and the matching
+first derivatives. In terms of $z=1-T$ the function there is
+\[
+        p(a+(1-a)z-p)-(2-m)z^2/4 .
+\]
+Its maximum equals
+\[
+             pa-p^2+\frac{p^2(1-a)^2}{2-m}
+                         =pa-p^2a^2/m .
+\]
+These identities follow from $m-a^2=(a-m)^2$.
+Dividing by $p(1-p)$ proves the formula in
+Theorem~\ref{th:square}. For $p=1/2$ the inversion amounts to
+solving $m(a)=v$ on $[0,1]$.
+
+\paragraph{The low entropy edge.}
+Take $p=\log 2/\log 6$ and $0<t<\log 2$. Let $K_t$ be the set of
+points admitting a square limit of doubling entropy at most $t$,
+as in \cite[Theorem~1.6]{Usuki}. Put $\theta=t/\log 2$. Then
+\[
+ \di K_t=1-F_p^{-1}(1-\theta)
+   =(1-p)\theta+p(1-p)^2\theta^2+O(\theta^3)
+                     \qquad(\theta\downarrow0).
+\]
+Indeed $K_t\subset\{A\ge1-\theta\}$. For the lower bound use
+Theorem~\ref{th:trade} with $r=1$ and $s=1-F_p^{-1}(1-\theta)$.
+A limit actually attains mass $1-\theta$ at zero there, and no
+limit has greater singular mass. Thus the least entropy is attained
+and equals $t$ on the lower set. This also gives packing dimension
+one and locally infinite critical measure.
+
+For direct evaluation set $c=1-p$. On the clipped branch
+$m(1-s)>2p(1-s)$ near $\theta=0$ one has
+\[
+     s=c\theta+
+       \frac{2pc^2\theta^2}
+        {1+2c^2\theta+\sqrt{1+4c^2\theta(1-\theta)}} .
+\]
+Indeed $z=1-(1-s)^2/m(1-s)$ satisfies
+$z(1+2s-2z)=s^2$ by the identity above, and $s=c\theta+pz$.
+Solving the quadratic for the root continuous from $z=0$ gives
+the formula and the expansion.
+
+\section{Equality and the gap between the dimensions}\label{sec:equality}
+
+\subsection{What an extremal joint law looks like}
+
+Even at a fixed starting point, equality can determine a whole
+sequence of intervals of description lengths. We give the result
+for two coprime bases at the unrestricted upper rate. Use height
+coordinates with short side $p$, and total height one.
+Fix $0<a<1$ and put
+\[
+ m=m(a),\quad \rho=a-m,\quad c=2pa/m,\qquad
+ t_0=0,\quad 1-t_i=\frac{\rho}{1+\rho}\min(1-t_{i-1},c).
+\]
+Let $h_i=a(t_i-t_{i-1})$ and $u_i=t_i-h_i$.
+Place one simplex $\Delta_i$ of length $h_i$ at top $t_i$ using the optimal
+residual sides of Section~\ref{sec:max}. Write $C_a$ for their
+union intersected with the box. Figure~\ref{fig:profile} shows an example.
+
+\begin{theorem}\label{th:equality}
+Suppose $\ubar^A(x)\ge 1-a$ and along a sequence of normalized
+heights $n\to\infty$ the joint box laws converge, with singular
+mass $F_p(a)$ in the circle marginal. Almost everywhere on $C_a$
+the conditional laws are singular, and almost everywhere off
+$C_a$ in the box they are Haar. If the limit gives mass $F_p(a)$
+to a specified periodic orbit $O$, its conditional law on $C_a$
+is the uniform law of that orbit.
+
+Along the same sequence, $K_{nt}^A(x)/n$ converges uniformly on
+$[0,1]$ to the function starting at zero with slope one on
+$[t_{i-1},u_i]$ and constant on $[u_i,t_i]$, for every $i\ge1$.
+\end{theorem}
+
+\begin{proof}
+We give a sharp inequality for a single step with initial and final
+remaining times $w>z\ge0$. Define
+\[
+ U(w)=
+ \begin{cases}
+    mw^2/4 & w\le c,\\
+    mc^2/4+pa(w-c)&w\ge c .
+ \end{cases}
+\]
+Then
+\begin{equation}\label{eq:sharp}
+ V(a(w-z),z)\le U(w)-U(z),
+ \qquad\text{with equality precisely at }
+          z=\frac{\rho}{1+\rho}\min(w,c).
+\end{equation}
+For $w\le c$ this is \eqref{eq:quad}. At equality there the
+residual sides sum to $mw/a\le2p$. For $z\ge c$ the area is
+strictly less than $pa(w-z)$ by the short-side strip bound.
+For $z<c<w$ start at $c$ and use the slope bound $p$ in the
+first argument of $V$. At the unique equality point for $c$
+the sum of residual sides is $2p$ and $z<p$. The slope from
+then on is exactly $p$. This proves \eqref{eq:sharp}.
+Notice that $U(1)=p(1-p)F_p(a)$.
+
+Along any further subsequence take a convergent deficit profile.
+Use the admissible full cover and order it by increasing top,
+breaking ties by any fixed enumeration. Assign to member $i$
+an interval $[l_i,r_i]$ with
+\[
+       l_i=\frac1a\sum_{j\ \mathrm{before}\ i}h_j,\qquad
+       r_i=l_i+h_i/a .
+\]
+For the moment $h_i,t_i$ denote the data of this cover.
+By gluing and the lower rate, $r_i\le t_i$, also for infinitely
+many predecessors. The intervals have disjoint interiors in
+$[0,1]$. The actual area of each member in the box is at most
+\[
+       V(h_i,1-t_i)\le V(h_i,1-r_i)
+                        \le U(1-l_i)-U(1-r_i),
+\]
+using zero for its actual area if the corner is outside.
+Summing gives at most $U(1)$, also for countably many intervals
+by integrating the derivative of $U$. Equality forces equality for
+every member and coverage of $[0,1]$ up to length zero.
+
+By \eqref{eq:sharp} each interval starting in a compact subinterval
+of $[0,1)$ has length bounded below there. Hence there is a first
+interval starting at zero and consecutive endpoints are forced
+by the recursion in the statement. At each maximizing step,
+$z=1-r_i$ satisfies $z<\min(h_i,p)$. The area is strictly
+increasing in $z$ just to the left of this value, so $t_i=r_i$.
+The optimal corner is unique as well. For the smaller residual
+side $y$ and fixed sum $h_i+z$, the area increases strictly up to
+the optimal $y$. It is $yh_i-y^2/2$ for $y\le z$ and
+$y(h_i+z-y)-z^2/2$ thereafter. Thus the full cover is the one
+in the statement. Finally \eqref{eq:conditional} forces unit
+singular fraction almost everywhere on its intersection with
+the box. In the orbit case use transitivity there.
+
+At $t_i$ the sum of the first $i$ lengths is $at_i$.
+The lower rate and gluing give $k(t_i)=(1-a)t_i$. The interval
+$[u_i,t_i]$ is flat by Section~\ref{sec:upper}. The entire
+remaining increment between successive $t_i$'s now requires
+slope one on the gap. This determines every subsequential
+profile, proving the uniform convergence.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\definecolor{orbitblue}{HTML}{087E80}
+\definecolor{orbitdark}{HTML}{243F61}
+\begin{tikzpicture}[font=\small, line join=round, line cap=round]
+\begin{scope}[x=10cm,y=10cm]
+  \node[color=orbitdark] at (.1934,.685) {\textbf{Exponent box}};
+  \fill[orbitdark!4] (0,0) rectangle (.386853,.613147);
+  \draw[orbitdark!45,densely dashed]
+       (0,.414214)--(.386853,.027361)
+       (.215280,.613147)--(.386853,.441574);
+  \foreach \x/\y/\u/\v in {
+     .093960/.320254/.215280/.441574,
+     .336600/.562895/.357416/.583710,
+     .378231/.604525/.381802/.608097}{
+    \filldraw[fill=orbitblue!32,draw=orbitblue,line width=.5pt]
+       (\x,\y)--(.386853,\y)--(.386853,\v)--(\u,.613147)--(\x,.613147)--cycle;
+  }
+  \draw[orbitdark,line width=.6pt] (0,0) rectangle (.386853,.613147);
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (.386853,0) {$p$};
+  \node[left] at (0,.613147) {$1-p$};
+  \node[color=orbitdark] at (.195,.125) {Haar};
+  \node[color=orbitdark] at (.214,.443) {singular};
+  \fill[orbitblue] (.09396,.320254) circle (1.3pt);
+  \node[anchor=north west,color=orbitdark] at (.094,.32) {\footnotesize $a_1$};
+  \node[anchor=west,color=orbitdark] at (.425,.545) {$\Delta_2$};
+  \draw[orbitdark,thin] (.425,.546)--(.355,.585);
+\end{scope}
+\begin{scope}[shift={(6.65cm,0cm)},x=8cm,y=10cm]
+  \node[color=orbitdark] at (.50,.685) {\textbf{Information in the prefix}};
+  \foreach \l/\r in {.414214/.828427,.899495/.970563,.982756/.994949}{
+    \fill[orbitblue!12] (\l,0) rectangle (\r,.55);
+  }
+  \draw[orbitdark!40,dashed] (0,.5)--(1,.5)--(1,0);
+  \draw[orbitdark!65,densely dashed] (0,0)--(1,.5);
+  \draw[orbitdark,->] (0,0)--(1.065,0) node[below] {$t$};
+  \draw[orbitdark,->] (0,0)--(0,.60) node[above] {$k(t)$};
+  \node[below left] at (0,0) {$0$};
+  \node[left] at (0,.5) {$1/2$};
+  \node[below] at (1,0) {$1$};
+  \draw[orbitdark,line width=1.15pt] (0,0)--(.414214,.414214)
+   --(.828427,.414214)--(.899495,.485281)--(.970563,.485281)
+   --(.982756,.497475)--(.994949,.497475)--(1,.5);
+  \draw[orbitblue,line width=1.8pt]
+   (.414214,.414214)--(.828427,.414214)
+   (.899495,.485281)--(.970563,.485281)
+   (.982756,.497475)--(.994949,.497475);
+  \node[below] at (.414214,0) {$u_1$};
+  \node[below] at (.828427,0) {$t_1$};
+  \node[above,color=orbitblue!85!black] at (.621,.414214) {\footnotesize first stop};
+  \node[below right,color=orbitdark] at (.58,.29) {$t/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Equality for the square of exponents of $2$ and $3$ at
+lower rate $1/2$. On the left $p=\log 2/\log 6$ and the shaded
+regions are the first three simplices cut by the box. On the right
+the corresponding height intervals are precisely the first three
+stops. Their endpoints tend to one with ratio $3-2\sqrt2$ for
+the remaining time.}\label{fig:profile}
+\end{figure}
+
+The existence of an actual extremal limit is part of the hypothesis.
+Singular mass need not be preserved on passing to a further limit
+of different limiting laws.
+
+\subsection{The small gap asymptotic in every rank}
+
+Fix $0<s<1$ and let $r\downarrow s$, so $a=1-s$ is fixed and
+$b=1-s/r\downarrow0$. Put $q=1-b/a$. For every step of
+\eqref{eq:box} the allowed length satisfies
+\[
+     h_i^d\le \frac{b^d}{1-q^d}\big(t_i^d-t_{i-1}^d\big).
+\]
+Indeed divide by $t_i^d$ and use the decrease of
+$(1-x)^d/(1-x^d)$ on $[0,1)$ after the switch at $x=q$.
+Together with \eqref{eq:volume} this gives the upper bound
+$b^d/((1-q^d)d!P)$. Use the geometric endpoints
+$1,q,q^2,\ldots$ backwards, taking finite truncations.
+At each endpoint $t$ the allowed length is $bt$.
+For all sufficiently small $b$, each $p_i\ge b$. Thus the
+entire small simplex fits whenever $1-t\ge(d-1)bt$.
+At most $O_d(1)$ of these geometric endpoints fail the latter
+test, as follows by taking logarithms of $q^j>1/(1+(d-1)b)$.
+They cost $O_p(b^d)$ altogether. Since $1-q^d\sim db/a$,
+this proves the asymptotic stated after Theorem~\ref{th:trade}.
+
+\subsection{Uniform polynomial phases}
+
+For any nonzero integer $h$ and fixed $D\ge0$, one may also use
+the statistic
+\begin{equation}\label{eq:poly}
+  \limsup_n\ \sup_{\deg P\le D}
+    \left|\sum_u \omega_n(u)e^{2\pi i(h b^u x+P(u))}\right|,
+\end{equation}
+where $\omega_n$ are the normalized site weights of the window
+and the real polynomial $P$ may vary freely with $n$.
+Along any subsequence giving a circle limit $\mu$, the corresponding
+limsup is at most $\sg(\mu)$. Thus the upper bounds for $A$ hold
+for these tests as well. In the simultaneous lower constructions
+use $O=\{0\}$ and $P=0$ to attain them. In particular
+Theorem~\ref{th:square} holds also for \eqref{eq:poly} with uniform
+weights on the square, and Theorem~\ref{th:exact} gives cancellation
+for every such test at the indicated points.
+
+Here is the short argument, which also explains the uniformity
+in $P$. Averaging each summand over its translates $u+je_1$,
+$0\le j<R$, costs $o(1)$ for fixed $R$, since each fixed shift
+of $\omega_n$ has vanishing $\ell^1$ difference by Riemann
+approximation. Write $e(t)=\exp(2\pi i t)$ and $c=b_1$.
+All strings $e(P(u+je_1))$ are within $\eps$ in supremum norm
+of a common list of $M=O_{D,\eps}((1+R)^{D(D+1)/2})$ strings
+of unit moduli, by rounding the coefficient of $j^l$ modulo
+one at resolution proportional to $\eps R^{-l}$.
+Hence it suffices to integrate against $\mu$ the maximum over
+this list of
+\[
+              \left|R^{-1}\sum_{j<R}v_j e(h c^j y)\right|.
+\]
+The singular part contributes at most its mass. Under $\haar$
+we can first remove the largest power of $c$ dividing $h$ by
+a change of variable. The conditional mean of $e(hc^j y)$
+given $c^{j+1}y\bmod1$ is then zero by averaging the $c$ inverse
+branches. For either sign of the real or imaginary part of one
+summand, the conditional exponential moment at $t>0$ is at most
+$\cosh t\le e^{t^2/2}$, by convexity on $[-1,1]$.
+Successive conditioning from $j=0$ bounds each exponential
+moment of a real sum by $e^{Rt^2/2}$. The expected maximum of
+the $4M$ real sums is at most $\ln(4M)/t+Rt/2$.
+Optimizing and converting to complex moduli bounds the Haar
+contribution by $2\sqrt{\ln(4M)/R}$. Take $R\to\infty$ and
+then $\eps\downarrow0$.
+\medskip
+\phantomsection\addcontentsline{toc}{section}{References}
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/box-profiles}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/box-profiles/Routes.lean}{Formal statements}}\par
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Bilu}
+Y.~F.~Bilu,
+\href{https://arxiv.org/pdf/0907.2098}{The many faces of the
+subspace theorem}, S\'eminaire Bourbaki, Exp.~967, Ast\'erisque
+\textbf{317} (2008), 1--38.
+
+\bibitem{FQQ}
+A.~Fan, H.~Queff\'elec and M.~Queff\'elec,
+\href{https://ems.press/journals/lem/articles/8188703}{The
+Furstenberg set and its random version}, L'Enseignement
+Math\'ematique \textbf{70} (2024), 61--120.
+
+\bibitem{FQQs}
+A.~Fan, H.~Queff\'elec and M.~Queff\'elec,
+\href{https://arxiv.org/pdf/2303.06850}{Old and new results
+on the Furstenberg sets}, arXiv:2303.06850 (2023).
+
+\bibitem{Johnson}
+A.~S.~A.~Johnson,
+\href{https://doi.org/10.1007/BF02808018}{Measures on the circle
+invariant under multiplication by a nonlacunary subsemigroup of the
+integers}, Israel Journal of Mathematics \textbf{77} (1992), 211--240.
+
+\bibitem{LL}
+J.~H.~Lutz and N.~Lutz,
+\href{https://arxiv.org/abs/1511.00442}{Algorithmic information,
+plane Kakeya sets, and conditional dimension},
+arXiv:1511.00442v4 (2016).
+
+\bibitem{Partial}
+\href{https://github.com/AxelHu/math-research/tree/547ef3c8505e81c4068c0ec382aca77425d95f2a/preprints/partial-normality}{Partial normality and optimal Fourier decay},
+preprint, revision 1 (2027).
+
+\bibitem{Rudolph}
+D.~J.~Rudolph,
+\href{https://doi.org/10.1017/S0143385700005629}{$\times 2$ and
+$\times 3$ invariant measures and entropy}, Ergodic Theory and
+Dynamical Systems \textbf{10} (1990), 395--406.
+
+\bibitem{Usuki}
+S.~Usuki,
+\href{https://doi.org/10.1017/etds.2023.60}{$\times a$ and $\times b$
+empirical measures, the irregular set and entropy}, Ergodic Theory
+and Dynamical Systems \textbf{44} (2024), 1673--1692.
+Numbering refers to
+\href{https://arxiv.org/pdf/2205.06605v2}{arXiv:2205.06605v2}.
+\end{thebibliography}
+\end{document}

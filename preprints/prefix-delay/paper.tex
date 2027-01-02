@@ -1,0 +1,925 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+
+\hypersetup{pdftitle={Integral multiples and delay in restrictions of prefix tensors}}
+\newcommand{\lag}{\mathcal D}
+\newcommand{\pre}{\mathsf P}
+\newcommand{\mult}{\mathcal M}
+\newcommand{\gap}{\kappa}
+\newcommand{\vf}{\nu}
+\newcommand{\binlaw}{\operatorname{Bin}}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\bl}{\mathcal B}
+\newcommand{\fwidth}{\mathcal F}
+\title{\vspace{-8mm}Integral multiples and delay in restrictions\\of prefix tensors}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Integral multiples and delay in restrictions of prefix tensors}}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+Each observation of a leaf records one more level of its ancestry.
+Given an integral linear transformation of the resulting tensor, how
+much lookahead suffices to obtain an actual map on a large set of
+leaves? We allow an error of prescribed rank across the leaf cut.
+Write $C$ for the budget on the ratio of leaf counts and $H$ for
+the budget on the logarithm of the target multiplier. For fixed
+retention and error fractions with sum less than one, the worst delay
+has order
+\[
+ \min\left\{C,\ \log C+\frac{H}{\log(2+H/\log C)}\right\}.
+\]
+Trees of degree at most three suffice for the lower bound. When
+$H/\log C$ tends to infinity we determine the leading constant
+throughout the transition, using binary trees. The arithmetic part of
+the proof forces powers of factorials to divide the multiplier. Near
+the leading term, sparse observations detect almost the full
+contribution of each of a range of primes. The reverse construction
+uses successive differences on one integer grid, with disjoint
+recovery sets for each requested path. It also gives examples with
+an exact integral transformation for which even a half-rank error
+cannot reduce the logarithm of the multiplier below its leading
+asymptotic value.
+\end{abstract}
+\tableofcontents
+
+\section{The question and the bounds}\label{sec:first}
+
+\subsection{Trees and linear transformations}
+
+Let $X$ and $Y$ be the sets of leaves of two finite rooted trees of
+the same positive height $h$, with $M$ and $N$ leaves respectively.
+A vertex can have just one child. Distinct vertices have different
+labels. We write $x|i$ for the ancestor at depth $i$ and $x|i=x$ if
+$i\ge h$. The tensor of all observations of $X$ is
+\begin{equation}\label{tensor}
+ \pre(X)=\sum_{x\in X}e_{x|1}\otimes\cdots\otimes e_{x|h}\otimes e_x.
+\end{equation}
+The last two factors are separate. We call the penultimate factor
+the terminal observation and the last factor the leaf factor.
+An integral transformation with multiplier $D\in\Z\setminus\{0\}$
+and rank error at most $r$ means an identity
+\begin{equation}\label{approx}
+   (U_1\otimes\cdots\otimes U_h\otimes B)\pre(X)+E
+       =D\pre(Y),\qquad \rank_{\Q} E_{\rm leaf}\le r
+\end{equation}
+with integer matrices, one per factor. The subscript means that
+the leaf factor is put on one side of a matrix cut and all the
+observations on the other. Throughout, $0\le r\le N$.
+An identity over $\Q$ gives an integral one by clearing denominators
+on each factor. We allow every realization of \eqref{approx}, so the
+smallest available $|D|$ can use a different family of matrices.
+There is no norm bound on the matrices.
+
+An actual assignment at delay $d\in\Z_{\ge0}$ consists of a subset
+$Y'\subseteq Y$ and an injection $f\colon Y'\to X$ such that
+\begin{equation}\label{read}
+     f(y)|(i+d)=f(y')|(i+d)\quad\Longrightarrow\quad y|i=y'|i
+       \quad(1\le i\le h).
+\end{equation}
+Write $A_d$ for the largest size of $Y'$. The inverse of $f$ is a
+map from part of $X$ onto $Y'$. In the ultrametric with distance
+$b^{-j}$ for longest common prefix length $j$, $b>1$, its Lipschitz
+constant is at most $b^d$. This metric bound is equivalent to
+\eqref{read}. Requiring injectivity selects one preimage for each
+output. All output levels use the same assignment.
+
+Fix $\beta>0$ and $\rho\ge0$ with
+\[
+               \gap=1-\rho-\beta>0.
+\]
+For $C\ge 2$ and $H\ge0$ define $\fwidth(C,H)$ to be the least
+nonnegative integer $d$ that guarantees $A_d\ge\beta N$ whenever
+\eqref{approx} holds with
+\[
+              M\le CN,\qquad r\le\rho N,\qquad \log |D|\le H.
+\]
+The parameters $\beta,\rho$ are suppressed. Logs are natural unless
+a base is indicated. Write $\fwidth_b$ for the same problem with at
+most $b$ children at every vertex of either tree, $b$ an integer.
+The slack $\gap$ enters the leading term.
+
+\begin{thm}[Multiplier and delay]\label{main}
+As $C\to\infty$, uniformly for $H\ge0$,
+\begin{equation}\label{rate}
+ \fwidth_3(C,H)\asymp\fwidth(C,H)\asymp
+       \min\left\{C,\ L+\frac{H}{\log(2+H/L)}\right\},
+              \qquad L=\log C .
+\end{equation}
+Constants in $\asymp$ can depend on $\beta,\rho$. In the range
+$H/L\to\infty$ one has
+\begin{equation}\label{sharp}
+ \fwidth_2(C,H)\sim \fwidth(C,H)\sim
+       \min\left\{\frac C\gap,\ \frac{H}{\log(H/L)}\right\}.
+\end{equation}
+\end{thm}
+
+\noindent
+For example, the budget $H=C$ gives delay asymptotic to
+$C/\log C$, while $H=C^\theta$ with fixed $0<\theta<1$ gives
+$C^\theta/(\theta\log C)$. Without a multiplier bound the worst
+delay is asymptotic to $C/\gap$. With $D=1$ it is of order
+$\log C$ when three children are permitted.
+
+\subsection{A pointwise constraint}
+
+For any positive deficit
+\[
+               k=N-r-A_d,\qquad L_k=1+\log(M/k)
+\]
+we have $k\le M$ by the terminal cut. The following estimate has
+no dependence on the height or on the branching numbers.
+
+\begin{thm}[Divisors and leading cost]\label{prime}
+For nonnegative integers $s,x$ with $M\le2^s k$, one has
+\begin{equation}\label{divides}
+      d\ge56sx+2 \quad\Longrightarrow\quad (x!)^s\mid D.
+\end{equation}
+As $d/L_k\to\infty$ one has uniformly
+\begin{equation}\label{leading}
+                    \log |D|\ge (1-o(1))\,d\log(d/L_k).
+\end{equation}
+\end{thm}
+
+\begin{cor}[One pair of trees]\label{onepair}
+For each sufficiently large integer $d$ there are binary trees
+with $M/N\sim d$ and $A_d/N\to0$ for which a multiplier
+$D_d$ with $\log |D_d|\sim d\log d$ works with $r=0$.
+For every fixed $0\le\rho<1$, the minimum logarithmic cost for the
+same trees and $r\le\rho N$ is asymptotic to $d\log d$.
+\end{cor}
+
+These statements concern a single tensor at a time. A motivation
+comes from integral restrictions and simultaneous comparison across
+places in \cite{ATG,SAC,Curve}. Those works consider, among other
+questions, asymptotic conversion prices and comparisons with local
+values. Here the arithmetic variable is the scalar needed in a
+finite identity with arbitrary local integer matrices. We give
+direct proofs. The use of many primes at once arises from testing
+the very same integer at different precisions. A test just for
+the primes dividing that integer would lose most of
+\eqref{leading}.
+
+The general linear upper bound uses pivots and is independent of
+the field. For the arithmetic bound we exploit the rectangular
+support of a product of two columns, then change the sampling
+scheme to retain the leading constant. The examples combine small
+linear recovery sets with long, separately scheduled subtrees.
+The distinction between all children and two children at bounded
+multiplier already appears in the last construction. We leave
+the sharper upper bound specific to binary targets to a separate
+treatment.
+
+\section{Using a prescribed support point}\label{sec:pivot}
+
+In this section work over any field, with $D\ne0$ in that field
+and the rank in \eqref{approx} taken there. For each nonterminal
+observation, prescribe any one nonzero entry in each nonzero
+column of its matrix. This prescribes a label on that input vertex.
+The prescriptions can conflict across levels. Partition the
+nonterminal observations into $m\ge1$ packets, allowing empty
+packets.
+
+\begin{prop}\label{pivot}
+There is a packet and a matching of at least
+\begin{equation}\label{pivbound}
+               N-r-\floor{(M-N+r)/m}
+\end{equation}
+pairs of leaves which agrees with the prescriptions at every
+position of that packet. In particular $A_{m-1}$ is at least
+\eqref{pivbound}.
+\end{prop}
+
+\begin{proof}
+Discard all source leaves with a zero column in any observation.
+Call the remaining set $X_0$. Write $E_0\subseteq F^Y$ for the
+row space of the error with the leaf index running along each row.
+For $0\le j\le m$ let $V_j\subseteq F^{X_0}$ be the row space of
+the product columns of the terminal observation and the first $j$
+packets. For $V_0$ only the terminal observation is used. Contracting
+all later packets against the all-ones functionals and applying the
+leaf matrix gives a linear map $\pi_j\colon V_j\to F^Y$. From
+\eqref{approx} we get
+\begin{equation}\label{span}
+                  \pi_j(V_j)+E_0=F^Y.
+\end{equation}
+Indeed, all terminal labels of the target remain distinct.
+In particular $\dim V_0\ge N-r$. Since $\dim V_m\le M$ there is a
+$j$ with
+\[
+            a=\dim V_j-\dim V_{j-1}\le (M-N+r)/m.
+\]
+No inclusion of row spaces is needed.
+%
+
+Choose a pivot set $P\subseteq X_0$ for $V_{j-1}$ and rows
+$u_x\in V_{j-1}$ whose restrictions to $P$ are the unit vectors
+at $x\in P$. For each $x$ let $v_x$ be the source row of packet
+$j$ indexed by the tuple of prescribed labels for $x$. It has
+$v_x(x)\ne0$. The pointwise products $u_x v_x$ belong to $V_j$
+and are independent on $P$. In particular $a\ge0$. Complete
+them by $a$ rows to a basis of $V_j$.
+
+Modulo $E_0$, the vector $\pi_j(u_x v_x)$ has a representative
+supported on the target leaves bearing precisely the prescribed
+tuple for $x$. To see this, write $u_x$ as a combination of rows
+of the earlier packets and the terminal observation, and use this
+combination with the prescribed coordinate in packet $j$ on both
+sides of \eqref{approx}. Even a zero representative is allowed.
+Together with the images of the $a$ added rows and a basis for
+$E_0$, these representatives span by \eqref{span}. Expand a
+nonzero maximal minor. At most $a+r$ target coordinates use the
+added or error rows. The other coordinates use different pivot
+rows and agree with the prescribed tuples.
+
+For the final assertion take the packets by residue modulo $m$.
+For each $i$ the chosen residue occurs in $[i,i+m-1]$. If this
+occurrence is nonterminal, equality of the source prefixes through
+$i+m-1$ forces the prescribed label there, hence the target prefix
+at $i$. Otherwise the source leaf is already known.
+\end{proof}
+
+The packet statement remains true with arbitrary observations, as
+long as there is a terminal label distinguishing all target leaves.
+The last step passing to \eqref{read} uses the order of the
+partitions.
+
+\section{A prime and a finite precision}\label{sec:precision}
+
+\subsection{Preserving a matching after truncation}
+
+We use the following elementary observation repeatedly. A unit at
+$p$ means an integer prime to $p$.
+
+\begin{lem}\label{precision}
+Suppose that $C_0$ and $B_0$ are integer matrices, of sizes
+$N\times M$ and $M\times N$, and
+\[
+                C_0 B_0+E_1=p^v\diag(u_y)
+\]
+where all $u_y$ are units at $p$ and the rational rank of $E_1$
+is at most $r$. There is a matching of size at least $N-r$ in
+$C_0$ using only entries not divisible by $p^{v+1}$.
+\end{lem}
+
+\begin{proof}
+Replace all entries divisible by $p^{v+1}$ with zero. With $C_1$
+the resulting matrix, $p^{-v}(C_1B_0+E_1)$ is integral and
+invertible modulo $p$. Thus $C_1$ has rank at least $N-r$ over
+$\Q$. Expand a nonzero minor.
+\end{proof}
+
+In our use of Lemma~\ref{precision}, each entry of $C_0$ is a
+product. At most $v$ factors of a matched entry can be divisible
+by $p$. We can therefore use zero tests in the residue field even
+when $p$ divides the multiplier.
+
+\subsection{One set of pairs for all depths}
+
+\begin{prop}\label{estimate}
+Let $p$ be prime, $v=\vf_p(D)$ and $m\ge1$ an integer. Then
+\begin{align}
+ N-r-A_{4(m+2v)+2}
+   &\le M\,\Prb\{\binlaw(m,1/(2p))\le v\},\label{bin}\\
+ (N-r-A_{4(m+2v)+2}) t^v
+   &\le M\left(1-\frac{1-t}{2p}\right)^m,\qquad 0\le t\le1 .
+                                                        \label{pgf}
+\end{align}
+Here $0^0=1$. For a field of $q$ elements, a transformation with
+nonzero multiplier and rank error $r$ over the field gives
+$N-r-A_{4m+2}\le M(1-1/(2q))^m$.
+\end{prop}
+
+\begin{proof}
+Divide the nonterminal observations from the start into blocks of
+four, each with two consecutive pairs. Contract any leftover
+nonterminal observations with the all-ones functional. Call a pair
+of labels legal if realized by some target leaf at those two
+observations. For a source leaf call a block defective if in at
+least one pair the product column has a nonzero entry modulo $p$
+at an illegal pair of labels.
+
+Make the following choices independently between blocks. Keep
+one pair, selected with equal probabilities. Contract the other
+with a functional whose coefficients are 1 at the legal pairs
+and independent uniform residues at the illegal pairs, lifted to
+integers. On every target column this contraction gives 1. For
+each fixed source leaf at a defective block there is probability
+at least $1/(2p)$ of a contraction value divisible by $p$.
+
+Use these choices for all leaves. On the retained observations
+and the terminal observation select, for each $y$, its coordinate
+row. Equation~\eqref{approx} now gives the hypothesis of
+Lemma~\ref{precision}, with $p^v u_y=D$, $B_0$ the leaf matrix in
+row convention, and $C_0(y,x)$ the product of the selected
+coefficients on $x$ and the contraction values on $x$. Every
+pair in the resulting matching has at most $v$ nonunit
+contractions and at most $v$ nonunit retained pair entries.
+
+A leaf with at least $m$ defective blocks has probability at most
+the binomial tail in \eqref{bin} of having at most $v$ nonunit
+contractions. Some choice excludes all but at most the right
+side of \eqref{bin} of these leaves from every such matching.
+Discard those still present. It remains to check a single delay
+for all surviving pairs.
+
+Let the same source prefix be seen through $i+4(m+2v)+2$ for two
+matches. If this reaches the terminal observation, the assertion
+is automatic. Otherwise one can take $m+2v$ consecutive full
+blocks starting at or after $i$ and ending by this cutoff. The
+first start is at most three positions after $i$. The two
+sources have equal product columns on these blocks. Fewer than
+$m$ blocks are defective, and each match has at most $v$
+nonunit retained pair entries. In a remaining block both target
+pairs occur with nonzero residue in the same retained product
+column. Its support is a rectangle consisting entirely of legal
+pairs. Since the later label determines the earlier one, this
+rectangle has only one earlier label. The two targets consequently
+agree through $i$. This proves \eqref{bin}. Taking the generating
+function of the binomial variable gives \eqref{pgf}.
+
+Over a finite field take the random coefficients in the field.
+Use the ordinary rank bound and a nonzero minor in place of
+Lemma~\ref{precision}. A zero factor now kills an entry, so the
+argument uses $v=0$ and success probability at least $1/(2q)$.
+\end{proof}
+
+\subsection{Factorial divisibility}
+
+Suppose \eqref{divides} fails. Pick a prime $p$ with
+$v=\vf_p(D)<s\vf_p(x!)$. Then $p\le x$, $v\le sx$, and
+\[
+       p(s+1+v)\le sx+sp\vf_p(x!)\le3sx
+\]
+by the geometric series for the factorial valuation. Set
+$m=14sx-2v\ge4p(s+1+v)$. With $t=1/2$, the factor in
+\eqref{pgf} raised to $4p$ is at most $1/2$, and the delay is
+$56sx+2\le d$. It follows that
+\[
+                  k\,2^{-v}\le M 2^{-s-1-v}\le k\,2^{-1-v},
+\]
+a contradiction. This proves the first assertion of
+Theorem~\ref{prime}.
+
+\section{Sparse observations and the leading term}\label{sec:sparse}
+
+For the sharp estimate in Theorem~\ref{prime} we now contract most
+positions and test individual columns. Fix $d,k$ with $k>0$ as in
+that theorem. Put
+\[
+        Z=d/L_k,\qquad b=\ceil{(\log Z)^{1/4}},
+\]
+and suppose throughout that $Z$ is sufficiently large. We show
+that every prime in the range
+\begin{equation}\label{prange}
+             b^4\le p\le Z/b^4
+\end{equation}
+satisfies
+\begin{equation}\label{vp}
+                    \vf_p(D)>(1-8/b)d/p .
+\end{equation}
+
+Suppose to the contrary that $v=\vf_p(D)\le (1-8/b)d/p$.
+In each consecutive group of $b$ nonterminal positions retain one
+uniform position. Contract each other position separately, including
+the final incomplete group, with independent coefficients uniform
+on the nonzero residues, lifted to integers. All target contraction
+values are units at $p$. We use Lemma~\ref{precision} on the selected
+rows as before, now with possibly different units at different
+target leaves.
+
+For a source leaf let $a$ be the number of nonterminal columns
+whose support modulo $p$ is not a singleton. This includes empty
+support. At any such position, if contracted, there is probability
+at least
+\[
+                 \sigma=\frac1p\left(1-\frac1{(p-1)^2}\right)
+\]
+of a nonunit result. Indeed, for support of size $j\ge2$, summing
+$j$ independent uniform nonzero residues gives zero with probability
+\[
+       \frac1p\left(1+\frac{(-1)^j}{(p-1)^{j-1}}\right).
+\]
+This follows by starting with probability zero at $j=1$ and
+replacing the probability $u$ by $(1-u)/(p-1)$ at each step.
+
+\paragraph{Many nonsingletons.}
+Suppose $a\ge (1-1/b)d$. Let $W$ count nonunit contractions on
+this leaf. For $0<\lambda\le1$ put $z=\sigma(1-e^{-\lambda})$.
+A full group with $c$ nonsingletons contributes to
+$\E e^{-\lambda W}$ a factor at most
+\[
+ (1-z)^c\left(1+\frac{c}{b}\frac{z}{1-z}\right)
+     \le\exp\big(-(1-2/b)cz\big),
+\]
+since $z\le1/2$. The bound applies also to the last group. With
+$\lambda=1/b$ we obtain
+\begin{align}
+ \Prb(W\le v)
+ &\le\exp\big(\lambda v-(1-2/b)a\sigma(1-e^{-\lambda})\big)
+       \notag\\
+ &\le\exp\big(-c_0d/(pb^2)\big)=o(k/M) .                   \label{many}
+\end{align}
+Here and below $c_0$ can decrease through absolute positive values.
+For the second inequality, the negative term in the exponent has
+magnitude at least $(1-5/b)d/(pb)$ for large $b$. The little-oh
+estimate follows from $d/(pb^2)\ge b^2 L_k$.
+
+\paragraph{Few nonsingletons.}
+Now suppose $a<(1-1/b)d$. In every interval of $d+1$ consecutive
+nonterminal positions ask for at least $2v+1$ retained singleton
+positions. Intervals containing only singletons meet the requirement
+deterministically, since they contain at least $(d+1)/b-2$ full
+groups and $v\le d/b^4$. There are at most
+$a(d+1)\le d(d+1)$ other intervals. This count removes the
+dependence on the height.
+
+In any such interval, after omitting the two boundary groups,
+there are at least $d/b-2b$ singletons. The number retained from
+the full groups is a sum of independent indicators of mean in
+total at least $d/(2b^2)$. The probability of a count at most
+$2v$ is at most $\exp(-c_0d/b^2)$, by the exponential moment
+bound for indicators. For example, applying Markov's inequality
+to the exponential of minus the count gives exponent at most
+$2v-(1-e^{-1})d/(2b^2)$. The probability of any failure on the
+leaf is
+\begin{equation}\label{few}
+             d(d+1)\exp(-c_0d/b^2)=o(k/M),
+\end{equation}
+in the sense of an upper bound. Indeed $d/b^2$ dominates both
+$L_k$ and $\log d$.
+
+\paragraph{One choice.}
+By \eqref{many} and \eqref{few} some common choice has fewer than
+$k$ exceptional leaves in all. For the first class we count a
+leaf as exceptional if $W\le v$, and for the second if at least one
+interval fails. A matched leaf outside the exception set belongs
+to the second class. If two such matched leaves agree through
+$i+d<h$, they share the retained singletons in $[i,i+d]$.
+Each match can miss the nonzero residue at at most $v$ of them.
+At a common hit the two targets must agree, hence agree through
+$i$. Discarding the exceptional leaves leaves more than
+$N-r-k=A_d$ matches at delay $d$. This proves \eqref{vp}.
+%
+
+\paragraph{Summation.}
+Write $x=\floor{Z/b^4}$. The elementary estimate
+\[
+ \sum_{p\le x}\frac{\log p}{p}
+    \ \ge\ \frac{\log(x!)}{x}
+          -\sum_{j\ge2}\frac{\log j}{j(j-1)}
+    \ \ge\ \log x-O(1)
+\]
+follows from $\vf_p(x!)\le x/(p-1)$ and integration of $\log t$.
+Here the first sum runs over primes. Removing $p<b^4$ costs at
+most $O((\log b)^2)$ by summing over all integers. Consequently
+\[
+ \log |D|\ge (1-8/b)d
+       \sum_{b^4\le p\le Z/b^4}\frac{\log p}{p}
+      \ge (1-o(1))d\log Z .
+\]
+This proves Theorem~\ref{prime}.
+
+\section{From local recovery to a pair of trees}\label{sec:tests}
+
+We give a common construction for the lower bounds. The first
+part delays a second copy of a word. The second part uses two intervals per bit of a primary label to
+limit exchanges between different labels.
+
+Fix $d\ge0$, let $s=d+1$, and choose an alphabet of size $b\ge2$.
+A primary label $j$ is a word of length $t\ge1$ and there are
+$K=b^t$ primary labels. In $a=t+s$ steps the target reads $j$
+one letter at a time, then retains it. Before these steps the
+source has revealed an index $i$ from a finite set of $R$ rows,
+using distinct binary words of common length. The target was
+unary up to this time. For each row, the source reads an available
+copy of $j$ starting $s$ steps later than the target. We call
+$(i,j)$ an occurrence. At step $u\in[1,a]$ the source knows
+\[
+     i,\quad j|(u-s)_+,
+       \qquad\text{and the target label is}\qquad j|\min(u,t).
+\]
+Unavailable copies and empty rows are simply omitted. Write $v_u(i,j)$
+for an integer vector depending only on what the source knows,
+with coordinates indexed by the current target labels.
+
+For each $j$ specify disjoint nonempty sets of rows $G_{j,\sigma}$.
+Each pair $\tau=(j,\sigma)$ is called a test. Use exactly the
+occurrences in those sets. Assume every $j$ has a test and that in
+each test
+\begin{equation}\label{dictionary}
+ \sum_{i\in G_{j,\sigma}} c_{i,j,\sigma}
+       \bigotimes_{u=1}^{a}v_u(i,j)
+       =D\bigotimes_{u=1}^{a} e_{j|\min(u,t)}
+\end{equation}
+with integer coefficients and the same nonzero $D$. Put
+\[
+      P=\#\{\text{tests}\},\qquad
+      W=\sum_{j,\sigma}|G_{j,\sigma}|.
+\]
+
+\begin{lem}[Separate reading intervals]\label{tests}
+For each $\varepsilon>0$ there are trees of degree at most $b$
+satisfying \eqref{approx} with this $D$, zero rank error, and
+\begin{equation}\label{matched}
+             M/N=W/P,\qquad A_d/N\le R/P+\varepsilon.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+After the copy is complete, reveal $\sigma$ on the target in a
+fixed number of binary steps, while the source stays unary. Its
+occurrence already determines $\sigma$. In all the observations
+outside the $a$ steps in \eqref{dictionary} the source sends each
+prefix to its designated target prefix. Subsequent branches under
+each target test will be copied identically on every occurrence of
+that test. On the leaf factor send each source leaf to the
+corresponding target leaf with coefficient $c_{i,j,\sigma}$.
+Equation~\eqref{dictionary} now gives the required tensor
+identity, including all observations where the label merely
+persists.
+
+Write the primary labels as distinct binary strings of length
+$L_0=\ceil{\log_2 K}$. For each bit and each value of that bit
+use a round of $2B+d$ steps. The active tests are those whose
+primary labels have that value. For the first $B$ steps the active
+tests branch in two at every step, the others remaining unary.
+After $d$ unary steps for everyone, it is the inactive tests that
+branch for $B$ steps. At the end all tests have multiplied their
+descendant counts by the same factor. There are $Q=2^{2BL_0}$
+final leaves per test and per occurrence.
+
+Consider any assignment with delay $d$. For a fixed row $i$,
+matches to a target of the same primary label as their source
+can use at most one occurrence. Indeed, if two such labels first
+differ at $\ell$, their sources are identical through step
+$\ell+d=\ell+s-1$ after the row was specified, and their targets
+already differ at $\ell$. Each $(i,j)$ belongs to at most one
+test. The matches agreeing on the primary label thus number at
+most $RQ$, even allowing a change of $\sigma$.
+
+Every other match goes from an inactive source to an active
+target in at least one round. If a round starts with $F$ descendants
+per test, then after $B+d$ steps it has at most $WF$ inactive
+source prefixes. Each such prefix can hit only one of the target
+prefixes present after the first $B$ steps. For an active test
+that prefix has $Q/(F2^B)$ final descendants. The fraction of
+all targets reached across different primary labels is therefore
+at most
+\begin{equation}\label{cross}
+                         2L_0(W/P)2^{-B}.
+\end{equation}
+This proves \eqref{matched} on choosing $B$ sufficiently large.
+\end{proof}
+
+\section{Difference tables}\label{sec:grid}
+
+\subsection{Grouping the observations}
+
+Use the setup of Lemma~\ref{tests}. Partition the $a$ positions
+into packets of positive lengths $a_1,\ldots,a_g$. There are
+trees with zero rank error,
+\begin{equation}\label{grid}
+     D=\prod_{\ell=1}^g a_\ell!,\qquad
+     M/N=B_*=\prod_{\ell=1}^g(a_\ell+1),\qquad
+     A_d/N\le \frac{B_*}{K}+\varepsilon .
+\end{equation}
+
+For each packet of length $l$, take one copy of the grid
+$\{0,\ldots,l\}^K$, with one coordinate for each complete primary
+label. A row consists of one point in each grid, giving
+$R=B_*^K$ rows. For a position $u$ of this packet send a point
+$v$ to the vector
+\begin{equation}\label{aggregate}
+    \sum_{j'}v_{j'} e_{j'|\min(u,t)} .
+\end{equation}
+Here $j'$ runs through all primary labels. This only uses the row.
+In particular all extensions of the same current prefix contribute.
+
+For fixed $j$ vary just the $j$th coordinate, from 0 to $l$.
+The product over the packet of the vectors in \eqref{aggregate}
+is polynomial of degree $l$ in this coordinate. Its leading
+coefficient is precisely the product of the required unit vectors.
+The integer weights
+\[
+                       (-1)^{l-w}\binom lw,\quad 0\le w\le l,
+\]
+extract $l!$ times that coefficient by taking the $l$th forward
+difference. Take the product of the coordinate lines and weights
+over all packets. This proves \eqref{dictionary} with $B_*$ rows
+per test, and every row is used once for each $j$. Thus
+$P=KR/B_*$ and \eqref{grid} follows. The observation entries are
+at most $Ka$ and the absolute leaf coefficients are at most $2^a$.
+The height can be taken to be at most
+\begin{equation}\label{depth}
+ 2\ceil{K\log_2 B_*}+a+
+     2L_0\big(2\ceil{\log_2(2 L_0 B_*/\varepsilon)}+d\big)
+\end{equation}
+for $0<\varepsilon<1$, by using binary encodings for the rows
+and the remaining test indices.
+
+\begin{proof}[Proof of Corollary~\ref{onepair}]
+Take $b=2$, $t=\ceil{\log_2(d\,\psi(d))}$ and one packet of length
+$a=d+1+t$, where $\psi(d)$ tends to infinity arbitrarily slowly,
+say $1<\psi(d)\le\log d$. Equation~\eqref{grid} gives $M/N=a+1$,
+$D=a!$ and $A_d/N=O(1/\psi(d))$ on choosing
+$\varepsilon=1/\psi(d)$. The height in \eqref{depth} is
+$O(d\,\psi(d)\log d)$. For these same trees, any rank error at
+most $\rho N$ gives $k\gg_\rho N$ in Theorem~\ref{prime}. Hence
+$L_k=O_\rho(\log d)$ and $\log |D|\ge (1-o(1))d\log d$.
+If a fixed bound $A_d/N\le\alpha<1-\rho$, $\alpha>0$, suffices,
+take $\psi$ to be a sufficiently large constant. This gives height
+$O_\alpha(d\log d)$ with the same leading cost.
+\end{proof}
+
+\subsection{A unit multiplier}
+
+Here we use the part of the copy that has already been read.
+The number of possible target coordinates under a given such
+prefix at position $u$ is
+\[
+               m_u=b^{\min(u,t)-(u-s)_+}\le b^s .
+\]
+For this component of the row use all \emph{nonzero} binary
+vectors of length $m_u$. The source places the chosen vector
+in the coordinates under the known prefix, with zeros elsewhere.
+All copies are available. Fix $j$. Delete the requested coordinate
+from each binary vector and group by the remaining string. For
+every nonzero remaining string the two corresponding vectors
+have difference the requested unit vector. The zero string gives
+that unit vector on its own. These are the usual recovery sets of
+the binary simplex code, as in \cite[Theorem~1]{KKS}. We use their
+signed integer lifts.
+
+Taking products over positions gives $D=1$. For each $j$ we
+obtain $S=\prod_{u=1}^a 2^{m_u-1}$ tests. There are
+$R=\prod_{u=1}^a(2^{m_u}-1)$ rows, each used exactly once for
+each $j$. Thus Lemma~\ref{tests} gives
+\begin{align}
+    M/N&=R/S=2^{t+s}\prod_{u=1}^{a}(1-2^{-m_u}),
+                                                   \label{unitcost}\\
+    A_d/N&\le 2^s(2/b)^t\exp(-t\,2^{-b^s})+\varepsilon .
+                                                   \label{unitmatch}
+\end{align}
+In particular, if $b>2$, take
+$t=\ceil{(1+\zeta)s\log 2/\log(b/2)}$ with any fixed $\zeta>0$.
+The matched fraction can be made arbitrarily small as $s$ grows.
+Using the largest $s$ with $2^{t+s}\le C$ and then decreasing
+$\zeta$ to zero proves
+\begin{equation}\label{bu}
+     \liminf_{C\to\infty}\frac{\fwidth_b(C,0)}{\log_2 C}
+                          \ge 1-\log_b 2 .
+\end{equation}
+The same lower bound applies to exact, unscaled transformations
+over any field.
+
+When $b=2$ the product saving in \eqref{unitcost} matters. Take
+$t=\ceil{2s\,2^{2^s}}$ and $\varepsilon=1/s$. Then
+$2^s\exp(-t\,2^{-2^s})\to0$, and
+\begin{equation}\label{binary}
+ \liminf_{C\to\infty}
+       \frac{\fwidth_2(C,0)}{\log_2\log_2\log_2 C}\ge1.
+\end{equation}
+Indeed, take the largest $s$ with $2^{t+s}\le C$. Evaluating
+the three logarithms at the next such budget gives $s+1+o(1)$.
+This example uses no entries of absolute value greater than one.
+
+\section{The full range of budgets}\label{sec:budgets}
+
+\subsection{Choosing the packet length}
+
+We record an elementary estimate for \eqref{grid}. Suppose
+$C'>1$ is large, $a+1\le C'$, $L'=\log C'$ and $z=a/L'\ge1$.
+Use packets of length
+\begin{equation}\label{packet}
+           l=\min\{a,\ceil{64z\log(2+z)}\}
+\end{equation}
+and a possibly shorter final packet. Then
+\begin{equation}\label{packetbounds}
+              B_*\le C',\qquad \log D\le a\log l .
+\end{equation}
+The second estimate is immediate. For $l=a$ the first follows
+from the hypothesis. Otherwise there are at most $2a/l$ packets,
+and $\log(l+1)\le6\log(2+z)$ since $l+1\le66(2+z)^2$.
+Hence $\log B_*\le (2a/l)\log(l+1)\le L'$. In particular
+\[
+       \log D=O\big(a\log(2+z)\big),\qquad
+       \log D\le(1+o(1))a\log z\quad (z\to\infty).
+\]
+
+\subsection{Uniform order}
+
+Suppose $A_d<\beta N$. Proposition~\ref{pivot} with $m=d+1$
+implies $d+1<C/\gap$ since $k>\gap N$. Also $L_k\le
+1+\log(C/\gap)$. By Theorem~\ref{prime}, whenever $d/L$ is
+larger than a sufficiently large constant depending only on the
+fixed parameters,
+\[
+                 H\ \gg_{\beta,\rho}\ d\log(2+d/L).
+\]
+Since $u/\log(2+u)$ is increasing and
+$\log(2+u\log(2+u))\le 2\log(2+u)$ for $u\ge0$, this gives
+the upper bound in \eqref{rate}, including $d=O(L)$ by the
+additive term.
+
+For the reverse estimate take $b=2$ and any integer
+$L\le d\le C/4$. Choose
+$t=\ceil{\log_2(8C/\beta)}$, so $K\ge8C/\beta$.
+Then $a=d+1+t=O_\beta(d)$ and $a+1\le C$ for large $C$.
+Apply \eqref{packet} with $C'=C$. In \eqref{grid} take
+$\varepsilon=\beta/4$. The matched fraction is below $\beta$
+and
+\[
+                     \log D\le c_\beta d\log(2+d/L)
+\]
+for a fixed $c_\beta$. Thus we may take $d$ to be the integer
+part of a sufficiently small fixed multiple of
+$\min(C,H/\log(2+H/L))$ whenever that integer is at least $L$.
+For the remaining range and the additive term $L$, use
+\eqref{bu} with $b=3$. This proves \eqref{rate}.
+
+\subsection{Leading constants}
+
+Let $H/L\to\infty$ and set
+\[
+                  F=\min\{C/\gap,\ H/\log(H/L)\}.
+\]
+Then $F/L\to\infty$. The pivot bound gives the first upper
+constraint, up to an additive constant. For the other, a failing
+delay at least $(1+\zeta)H/\log(H/L)$, with fixed $\zeta>0$,
+would have
+\[
+       \log(d/L_k)\ge
+       \log(H/L)-\log\log(H/L)-O_{\beta,\rho}(1).
+\]
+This contradicts \eqref{leading} for large $C$. We have proved
+$\fwidth(C,H)\le(1+o(1))F$.
+
+Fix $0<\zeta<1$. Put
+\[
+         d=\floor{(1-\zeta)F},\qquad
+         C'=(1-\zeta/2)C/\gap.
+\]
+Choose $0<\eta<\beta/2$ so small that
+$(\gap+2\eta)(1-\zeta/2)<\gap$. As in the preceding construction
+take $b=2$ and $t=\ceil{\log_2(32 C'/\eta)}$. Here
+$a\sim d$, $a+1\le C'$ and $\log C'\sim L$.
+Using this $C'$ throughout \eqref{packet} is important when
+$\log d$ is small compared with $L$. We get
+\[
+       B_*\le C',\qquad
+       \log D\le(1+o(1))d\log(d/L)\le H .
+\]
+The last inequality follows from $d\le(1-\zeta)H/\log(H/L)$.
+Matches preserving the primary label use at most $\eta/8$
+of the target leaves.
+
+Now take three classes of tests. Use this construction in the
+first class, one exact copy per target in the second, and no
+source for the third. The proportions of target tests in the
+classes are chosen arbitrarily close to
+\[
+                  \gap+\eta,\qquad \beta-\eta,\qquad\rho ,
+\]
+respectively, the third proportion at most $\rho$. This can
+be done by repeating the first class enough times and rounding
+the two added counts, omitting the third class for $\rho=0$.
+Use initial binary strings to distinguish classes and repetitions,
+with each second-class test identified from the start of the
+subsequent construction. Pad the schedules by unary steps.
+Multiply the second-class leaf coefficients by $D$ and charge
+the missing third class to the leaf-cut error, which has rank
+equal to its number of leaves. The leaf ratio is at most
+$(\gap+2\eta)C'+1\le C$ for large $C$.
+
+Give the second and third classes two new primary labels,
+one per class, and keep the original $K$ labels in every copy
+of the first. The binary rounds at the end are now scheduled over
+all $K+2$ labels. The same-label bound in each hard copy remains
+valid because it bounds the number of contributing source leaves.
+Bound \eqref{cross} applies with the total counts of occurrences
+and tests and with the new label length. Choose it below $\eta/8$.
+With rounding errors below $\eta/4$, the total matched fraction
+is strictly below $\beta$. Thus $\fwidth_2(C,H)>d$. Letting
+$\zeta$ decrease proves \eqref{sharp} and completes the proof
+of Theorem~\ref{main}.
+
+\section{Scope of the finite proofs}\label{sec:formal}
+
+The Lean files under \texttt{PrefixChoice}, imported by
+\texttt{PrefixDelay}, prove \eqref{pgf} for rational $t$ and
+\eqref{divides}. We describe the boundary of the formal statements
+since the precision in Lemma~\ref{precision} is essential.
+
+In \texttt{Certificate} the input is the entrywise integer identity
+\emph{before} testing the complete blocks. The two consecutive
+columns in each pair are combined into a single array.
+\texttt{Clock} asks for the vanishing two-by-two minors of each such
+array and for the elementary order properties of the prefix labels.
+The formal proof uses the minors to force a common earlier label.
+The terminal column is an arbitrary integer column. For the trees
+of this paper incorporate the at most three unused observations
+by multiplying the terminal column by their column sums. Pad the
+label sets with zeros, and extend the source readings beyond the
+last level by the leaf itself. For $n$ full blocks the required
+terminal cutoff $4n+4$ is then valid. These are the translations
+from \eqref{tensor} to the finite arrays.
+
+The rank error in the files has a common integer factorization with
+$r$ inner indices. An integer matrix of rational rank at most $r$
+always admits such a factorization by taking a basis of its integral
+column module and padding by zeros. The formal matching proof appends
+these $r$ columns before truncating modulo $p^{v+1}$, then deletes
+any matches using them. It constructs the subset, the injection and
+the simultaneous reading property in \texttt{prime\_delay}.
+The formal statement \texttt{factorial\_divides} quantifies over
+all such subsets and injections. The translations just described,
+the pivot estimate, the binomial formulation, the sharp asymptotic
+estimates and the tree constructions are proved on paper here.
+
+\begingroup
+\small
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/prefix-delay}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/prefix-delay/Lean/PrefixDelayStatement.lean}{Formal statements}}\par
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KKS}
+F. Kazemi, S. Kurz and E. Soljanin.
+\href{https://arxiv.org/pdf/2001.09121#page=10}{A geometric view of the service rates of codes problem and its application to the service rate of the first order Reed--Muller codes}.
+Preprint, arXiv:2001.09121, Theorem 1.
+
+\bibitem{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}. Preprint, December 2026.
+
+\bibitem{SAC} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{Simultaneous adelic comparison and arithmetic tensor geometry}.
+Preprint, December 2026.
+
+\bibitem{Curve} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1941-L2015}{The arithmetic tensor curve and the zeros
+of Euler products}, Part I, The arithmetic of tensor prices.
+Preprint, December 2026. The three source links use revision
+\texttt{a2bbc6fd79ca} of \texttt{openai/math}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

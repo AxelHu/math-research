@@ -1,0 +1,1561 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+
+\newcommand{\oh}{\overline{\operatorname{mdim}}_{\mathrm H}}
+\newcommand{\uh}{\underline{\operatorname{mdim}}_{\mathrm H}}
+\newcommand{\Nb}{\mathcal N}
+\newcommand{\lz}{\log_2}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\epsi}{\varepsilon}
+\title{\vspace{-8mm}\textbf{Sharp weight thresholds for the mean Hausdorff dimension of full shifts}}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Sharp weight thresholds for the mean Hausdorff dimension of full shifts}}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+For a weighted full shift over a compact metric alphabet, we ask when
+the mean Hausdorff dimension must equal the largest lower information
+dimension on the alphabet. Write $H(k)$ for the log of the precision
+of the weight tail beyond $k$ exterior coordinates. For arbitrary compact
+alphabets the exact condition is $H(k)=o(k)$. For compact subsets of the
+line it is $\ln(2+H(k))=o(k)$. We give a single criterion for every
+nondecreasing bound on alphabet covering growth. It applies to weighted
+$\ell^p$ metrics for $1\le p\le\infty$.
+A finite result behind the proof gives the optimal high-entropy
+coefficient $(N-J+1)_+/N$ for block Frostman estimates at $J$ scales on
+$N$ coordinates. The reverse construction uses three permutations with
+integer multiplicities and varying real centres.
+We also characterize universality of the upper mean alone for supremum
+metrics, determine the worst ordinary Hausdorff dimension up to absolute
+factors, and exhibit the obstruction to extending the latter threshold by
+tail norms. The two mean dimensions can be zero and one on the same shift
+with tame covering growth.
+\end{abstract}
+
+\tableofcontents
+
+\section{The weight problem}\label{sec:intro}
+Let $(K,d)$ be a nonempty compact metric space. For a probability
+$\mu$ on it take the infimum below over finite Borel partitions
+$\mathcal P$ of mesh at most $2^{-r}$. Put
+\[
+ I_r(\mu)=\inf_{\mathcal P}\ent_\mu(\mathcal P),\qquad
+ b(K)=\sup_\mu\liminf_{r\to\infty}\frac{I_r(\mu)}{r\ln2}.
+\]
+Entropy uses natural logarithms, and $r$ may run through the positive
+integers. Use $X=K^{\mathcal I}$ with $\mathcal I=\{0,1,\ldots\}$ or
+$\mathcal I=\Z$, the left shift $\sigma$ and the metric
+\[
+ D(x,y)=\big\|\big(w_{|i|}d(x_i,y_i)\big)_{i\in\mathcal I}\big\|_p,
+ \qquad 1\le p\le\infty,\quad 1=w_0\ge w_1\ge\cdots>0 .
+\]
+We require the tail norms to tend to zero. Write
+$D_N(x,y)=\max_{0\le i<N}D(\sigma^i x,\sigma^i y)$.
+There are $\nu=1$ or $2$ sides to a window of $N$ symbols.
+List the weights of the exterior positions by increasing distance
+from the window, with multiplicity, as $v_i=w_{\ceil{i/\nu}}$, $i\ge1$.
+Set
+\begin{equation}\label{tail}
+ \omega_k=\|(v_i)_{i>k}\|_p,\quad
+ R_k=1+\lz^+(1/\omega_k),\quad H(k)=\ln R_k.
+\end{equation}
+Thus $k$ counts individual symbols exterior to the window. This convention
+matters in the second part of the paper.
+
+For $0<\rho<1$ let $d_\rho(Y)$ be the supremum of exponents $a\ge0$
+for which every countable cover of a metric space $Y$ by sets of diameter
+less than $\rho$ has sum of the $a$th powers of diameters at least one.
+At exponent zero a nonempty set costs one. Write
+\[
+ \uh=\lim_{\rho\downarrow0}\liminf_{N\to\infty}
+       \frac{d_\rho(X,D_N)}N,\qquad
+ \oh=\lim_{\rho\downarrow0}\limsup_{N\to\infty}
+       \frac{d_\rho(X,D_N)}N .
+\]
+Liu, Pessil, Shi and \'Spiewak \cite[Theorem A]{LPSS} proved the formula
+$\uh=\oh=b(K)$ for the two-sided shift with $w_i=2^{-i}$ and $p=1$.
+Their proof includes a multiscale block Frostman lemma. The question
+here is how fast the weights may decay while preserving the formula.
+At a fixed size of the window, very small exterior weights can leave
+the same few symbols responsible for a long range of scales.
+The answer depends strongly on the class of alphabets.
+
+\subsection{The full formula}
+Let $\Nb(K,\delta)$ be the least number of sets of diameter at most
+$\delta$ covering $K$. For any nondecreasing $B:[0,\infty)\to[1,\infty]$
+consider all $K$ satisfying
+\begin{equation}\label{env}
+ \lz\Nb(K,2^{-r})\le C_K r B(\ln r)\qquad (r\in\N,\ r\ge1).
+\end{equation}
+No continuity or doubling of $B$ is assumed. Define
+\begin{equation}\label{Phi}
+ \Phi(s)=\sup_{0\le u\le s} B(u)\ln\!\left(1+\frac{s-u}{B(u)}\right)
+\end{equation}
+with summand $s-u$ for $B(u)=\infty$.
+
+\begin{thm}\label{main}
+Fix the weights, $p$, the choice of sides and $B$.
+The equality $\uh=\oh=b(K)$ holds for every alphabet satisfying
+\eqref{env} if and only if
+\begin{equation}\label{criterion}
+                        \Phi(H(k))=o(k).
+\end{equation}
+If this fails there is a compact ultrametric alphabet in the class
+with $b(K)=1$ and $\uh<1$. If $\liminf_k\Phi(H(k))/k>0$, it can be
+chosen with $\oh<1$.
+\end{thm}
+
+\begin{cor}\label{classes}
+For all compact alphabets the criterion is $H(k)=o(k)$. For all
+alphabets of finite upper box dimension it is $\ln(2+H(k))=o(k)$.
+The latter criterion is unchanged on restricting to compact subsets of
+$\R$. Whenever it fails there is a compact $K\subset[0,1]$ with
+$b(K)>0$ and $\dimH(X,D_N)=0$ for every $N$, so $\oh=0$.
+\end{cor}
+
+For instance, for $B(u)=(1+u)^\beta$ with $0\le\beta<1$ the condition
+is $(1+H(k))^\beta\ln(2+H(k))=o(k)$, and for $\beta\ge1$ it is
+$H(k)=o(k)$. For the lower estimate in \eqref{Phi} take $u=s/2$.
+The upper estimate uses monotonicity of $y\ln(1+x/y)$ in $y>0$.
+The function $\Phi$ is nondecreasing and $1$-Lipschitz, by extending
+each summand by zero to $s<u$.
+
+\subsection{The upper mean and ordinary dimension}
+Two further quantities separate the cost of the present precision
+from the demands of all later precisions. Set
+\begin{equation}\label{future}
+ f(t)=\inf_{k\ge t} k\exp(-H(k)/k),\qquad
+ \Delta=\limsup_{k\to\infty}\big(H(k)/k-\ln k\big).
+\end{equation}
+All indices are positive integers. Use the extended real conventions
+for $\exp(-\Delta)$ and put $H(t)/f(t)=\infty$ if $f(t)=0$ and
+$H(t)>0$.
+
+\begin{thm}\label{upper}
+Suppose $p=\infty$. Then $\oh=b(K)$ for every compact alphabet if
+and only if
+\begin{equation}\label{uppercrit}
+                   \liminf_{t\to\infty} H(t)/f(t)=0.
+\end{equation}
+For every $p$ failure of \eqref{uppercrit} gives a compact ultrametric
+alphabet with $b(K)=1$ and $\oh<1$.
+\end{thm}
+
+\begin{thm}\label{ordinary}
+There are absolute constants $c,C>0$ with the following properties.
+\begin{enumerate}
+\item If $p=\infty$, then for every $0<b'<b(K)$,
+$\dimH(X,D)\ge c b'\exp(-\Delta)$.
+\item For every $p$ there is a single compact ultrametric alphabet
+with $b(K)=1$ and
+$\dimH(X,D_N)\le C\exp(-\Delta)$ for every fixed $N$.
+\end{enumerate}
+\end{thm}
+
+In particular, for the supremum metric the infimum of the ordinary
+dimension over $b(K)=1$ is infinite, finite positive or zero according
+as $\Delta$ is $-\infty$, finite or $+\infty$.
+A finite bound uniform in $N$ implies $\oh=0$.
+For $p<\infty$ the same lower estimates work with individual weights in
+place of tail norms. More generally one can use any disjoint finite
+groups of coordinates with their $\ell^p$ norms as weights in the
+ordinary dimension lower bound, by assigning a common letter to a group.
+The use of a true tail norm for the lower estimates of
+Theorems~\ref{upper} and \ref{ordinary} would give false conclusions.
+
+\begin{thm}\label{plat}
+For every $1\le p<\infty$ and every $\psi(k)=o(\ln k)$ there are
+weights with
+\[
+ H(k)\le k(\ln k-\psi(k))\quad\text{eventually},\qquad
+ \liminf H(t)/f(t)=0
+\]
+and a compact ultrametric $K$ with $b(K)=1$ and
+$\dimH(X,D_N)=0$ for every $N$.
+\end{thm}
+
+\begin{thm}\label{oscil}
+For each $p$ and either choice of sides, there are weights and a compact
+ultrametric alphabet such that $\uh=0$ and $\oh=b(K)=1$.
+The metric $D$ can have tame growth of covering numbers, meaning
+$\rho^\alpha\ln\Nb((X,D),\rho)\to0$ for every $\alpha>0$.
+\end{thm}
+
+\subsection{Proof strategy}
+We first price individual scale tests by the logarithmic functional
+of \cite[Section 4]{LPSS}. A single sample pool and a correction
+chosen after observing it yield a product estimate. Rounding the two
+parts together gives an exact high-entropy threshold. A second use of
+the same prices, allowing unequal precision intervals, permits us to
+meet many different coordinate deadlines with the same samples.
+
+The reverse problem has an integral constraint. A probability can
+divide its mass among many classes while the multiplicities in a window
+are integers. For a short range of precisions we use a real-centred
+discrepancy estimate for the recursive three permutations of
+Newman and Nikolov \cite{NN}. The use of arbitrary integer multiplicities
+in rounding problems is related to \cite{EPR}. A long range allows
+exclusive intervals for individual labels. To handle the upper mean
+we put the short tests \emph{inside} the long intervals. This gives
+one alphabet at all sufficiently large window lengths.
+
+\section{Sharp simultaneous sampling}\label{sec:sampling}
+%
+
+\subsection{Prices}
+Let $F$ be finite, $P$ a strictly positive probability on it and
+$\mathcal V_i$ finite families of functions $F\to[0,1]$ containing
+all singleton indicators, $1\le i\le J$. Define
+\[
+ h_i=\min_{b\in\operatorname{conv}(\mathcal V_i)}
+                    -\sum_z P(z)\ln b(z) .
+\]
+Maximize the continuous product $\prod_z b(z)^{P(z)}$ to see that a
+positive minimizer $b_i$ exists. Put
+\begin{equation}\label{prices}
+ a_i=-\ln b_i,\quad q_i=P\exp(a_i),\quad
+ g_i=\ln\sum_z q_i(z),\quad \zeta_i=e^{-g_i}q_i .
+\end{equation}
+Differentiating towards $v\in\mathcal V_i$ gives $\sum_z q_i(z)v(z)\le1$.
+The resulting identities and inequalities are
+\begin{equation}\label{support}
+ a_i\ge0,\quad \E_P a_i=h_i,\quad
+ \E_P\exp(a_i)=e^{g_i},\quad g_i\ge h_i,\quad
+ \E_{\zeta_i}v\le e^{-g_i}.
+\end{equation}
+If $m$ tests have sum at least one everywhere, then $g_i\le\ln m$.
+
+We record the metric application, including the resolution loss as in
+\cite[Lemmas 4.4 and 4.7]{LPSS}. For a law $\mu$ on $K$ and a finite
+list of integer precisions $r_i\ge1$, choose a Borel partition of mesh
+at most $2^{-\max_i r_i-1}$. Represent each atom of positive mass by one
+of its points with that mass. Take $\mathcal V_i$ to consist of
+indicators of all subsets of $F$ of diameter at most $2^{-r_i}$.
+For every $\alpha>0$,
+\begin{equation}\label{metricprice}
+ I_{r_i-1}(\mu)\le(1+\alpha)h_i+\ln(1+1/\alpha),\qquad
+ g_i\le\ln\Nb(K,2^{-r_i}).
+\end{equation}
+Indeed, sample independent sets whose indicator has expectation $b_i$,
+and label each representative by its first hitting time $T$.
+Almost surely the resulting partition has finitely many classes.
+Its pullback has the required mesh, with any null remainder partitioned
+separately at zero cost. The entropy for a fixed list of sets is bounded
+by the cross-entropy of the time labels against the probability
+proportional to $t^{-1-\alpha}$ on positive integers. Average over the
+sets and use $\E\ln T\le\ln\E T=a_i(z)$ at each $z$.
+The second assertion follows by covering the representatives.
+
+\subsection{A selection bound}
+We will obtain laws $\Theta$ on $F^N$ satisfying simultaneously
+\begin{equation}\label{testtarget}
+    \E_\Theta\prod_{\ell=1}^N v_\ell(Y_\ell)\le e^{-cNh_i}
+      \qquad (1\le i\le J,\ v_1,\ldots,v_N\in\mathcal V_i).
+\end{equation}
+In the metric setting this controls every box at the indicated scale.
+The law need not have marginals $P$.
+
+\begin{lem}\label{sel}
+Sample $L$ independent letters $X_1,\ldots,X_L$ of law $P$.
+On an event of probability at least $\gamma>0$ suppose one can
+select a subset $U$ of the indices and integers $d_i\ge0$ such that
+\begin{equation}\label{pay}
+ |U|+\sum_i d_i\le N,\qquad
+ \sum_{\ell\in U} a_i(X_\ell)+d_i g_i\ge T_i\quad(1\le i\le J).
+\end{equation}
+If $U$ has at most $A$ possible values, the left side of
+\eqref{testtarget} can be made at most $A e^{-T_i}/\gamma$ for all
+the tests.
+\end{lem}
+
+\begin{proof}
+Condition on the event, retain the selected letters in increasing order,
+append $d_i$ independent letters of law $\zeta_i$ for each $i$ in
+order, then pad arbitrarily to length $N$. For a fixed test of family $i$,
+given the original letters, the appended part contributes at most
+\[
+        \exp(-g_i d_i)\le \exp\left(-T_i+\sum_{\ell\in U}a_i(X_\ell)\right).
+\]
+For fixed $U$ drop the event and the selection indicator in this bound
+times the product over the retained letters. The remaining expectation,
+apart from $e^{-T_i}$, is a product of factors
+$\sum_z q_i(z)v_\ell(z)\le1$. Sum over $U$ and divide by the probability
+of the event. The starting position of each appended block was allowed
+to depend on all the original letters.
+\end{proof}
+
+For $h_i\ge1$ a useful uniform estimate is
+\begin{equation}\label{tailbound}
+ \E a_i^2\le18g_i h_i,\qquad
+ \Prb\{S_i<(1-\eps)Lh_i\}
+ \le \exp\big(-\eps^2 L h_i/(72g_i)\big),\qquad
+ S_i=\sum_{\ell=1}^L a_i(X_\ell).
+\end{equation}
+Indeed $a^2\le 2ga+16e^{a-g}$ for $a,g\ge0$, using $a\le4e^{a/4}$ if
+$a>2g$. Apply $e^{-z}\le1-z+z^2$ for $z\ge0$ at Laplace parameter
+$\eps/(36g_i)$ and use independence.
+
+\begin{cor}\label{direct}
+Suppose $h_i\ge1$ and $0<L<N$, $0<\eps<1$. If
+\begin{equation}\label{reserve}
+     \sum_i(1+Lh_i/g_i)\exp(-\eps^2 Lh_i/(72g_i))\le(N-L)/2 ,
+\end{equation}
+one law has all the bounds $2\exp(-(1-\eps)Lh_i)$.
+\end{cor}
+\begin{proof}
+Retain the whole pool. Set $d_i=\ceil{Lh_i/g_i}$ on the exceptional
+event in \eqref{tailbound} and $d_i=0$ otherwise. The expected total
+is at most $(N-L)/2$. Apply Markov's inequality and Lemma~\ref{sel}.
+\end{proof}
+
+\subsection{The sharp high-entropy coefficient}
+\begin{thm}\label{threshold}
+For fixed $J,N\ge1$, the supremum of $c\ge0$ for which
+\eqref{testtarget} holds for all data of sufficiently large
+$\min_i h_i$ is
+\begin{equation}\label{best}
+                           \frac{(N-J+1)_+}{N}.
+\end{equation}
+More precisely, let $\tau>0$, $c\ge0$ and $q$ be a positive integer
+such that
+\[
+ (c+3\tau)N+J\le N+1,\qquad q\tau^3\ge144 .
+\]
+Then $\tau\min_i h_i\ge2+\ln q$ suffices. The upper bound on the
+supremum holds even for the metric families in \eqref{metricprice},
+with an arbitrary fixed prefactor in \eqref{testtarget}.
+\end{thm}
+
+\begin{proof}
+Set $L=qN$, $\alpha=(c+2\tau)/q$ and
+$T_i=(1-\tau)\alpha Lh_i\ge(c+\tau)Nh_i$.
+Consider the inequalities in $L+J$ real variables
+\[
+ \sum_\ell x_\ell a_i(X_\ell)+z_i g_i\ge T_i,\qquad
+              0\le x_\ell\le1,\quad 0\le z_i\le N .
+\]
+Use initially $x_\ell=\alpha$ and set
+$z_i=\alpha Lh_i/g_i$ on the exceptional event of \eqref{tailbound}
+with $\eps=\tau$, and zero otherwise. These choices are feasible.
+By $v e^{-v}\le1$ the expected cost of each $z_i$ is at most
+$72\alpha/\tau^2\le\tau/2$. Since $J\le N$, with probability at least
+$1/2$ the sum of all variables is at most
+$(c+3\tau)N\le N-J+1$.
+
+Whenever more than $J$ variables are strictly interior to their
+intervals, a nonzero dependence among the corresponding columns preserves
+all $J$ left sides. Choose the sign that does not increase the sum and
+move to the first boundary. Iteration leaves at most $J$ interior
+variables. Round them all upwards. The increase is strictly less than
+$J$, so the new integer sum is at most $N$. This gives \eqref{pay}.
+The number of possible retained sets is bounded by
+\[
+ \sum_{j\le N}\binom{qN}j\le q^N(1+1/q)^{qN}\le(eq)^N .
+\]
+Lemma~\ref{sel} and $\tau h_i\ge2+\ln q$ give \eqref{testtarget}.
+
+For necessity split $F$ into $J$ classes $C_i$ of sizes $L_i$, with
+positive probabilities $p_i$ and uniform conditional laws. The distance
+between distinct points in $C_i,C_j$ is $2^{-3\min(i,j)}$, including
+$i=j$. At both depths $r_i=3i+2$ and $r_i-1$, the classes of diameter
+at most the specified bound are all the singletons through $C_i$ and
+one remaining tail if nonempty. For such a partition $h_i$ equals the
+ordinary partition entropy. Indeed any convex combination of allowed
+indicators is dominated by a combination of whole atoms, and the
+minimum is attained by using their probabilities as coefficients.
+
+If $cN>(N-J+1)_+$, choose $p_1$ close enough to one that
+$cNp_1>(N-J+1)_+$. We have $h_i\ge p_i\ln L_i$. For each $i>1$
+the tuples avoiding $C_i$ are covered by at most
+$(1+\sum_{j<i}L_j)^N$ allowed boxes at depth $r_i$.
+For $J\le N+1$ tuples using $C_1$ at most $N-J+1$ times are covered
+by at most $2^N L_1^{N-J+1}$ boxes at the first depth. If $J>N+1$
+use the avoidance test for $C_1$ as well. By choosing $L_i$ successively
+large we can make every excluded event have probability less than
+$1/(2J)$, even with a fixed prefactor and arbitrarily large prescribed
+entropy thresholds. Some tuple must remain, which is impossible by
+counting positions. The coefficient zero is always available.
+\end{proof}
+
+In particular the supremum in \eqref{best} is also the one for a
+block estimate with $I_{r_i-1}(\mu)$ in place of $h_i$, by
+\eqref{metricprice} with arbitrarily small losses. This is a
+supremum assertion. We leave attainment at the boundary open in
+general. With equal weights the sufficient hypothesis of
+\cite[Proposition 4.8]{LPSS} asks for order $J^2\ln(J+1)$ symbols at
+fixed accuracy. Here the high-entropy threshold is linear in $J$,
+and the auxiliary one-letter laws in that proposition are available
+from \eqref{support} and \eqref{metricprice}.
+
+\section{Upper bound and uniform lower estimates}\label{sec:positive}
+
+\subsection{Window geometry}
+Two elementary comparisons will be used throughout. If a set in $X$
+has $D_N$-diameter at most $2^{-r}$, its projections on the central
+$N$ symbols have diameter at most $2^{-r}$, and that on exterior
+position $i$ has diameter at most $2^{-r}/v_i$.
+Conversely, if the central and first $k$ exterior projections all
+have diameter at most $2^{-r}$, the set has diameter at most
+\begin{equation}\label{geom}
+             C_D 2^{-r}+\diam(K)\omega_k .
+\end{equation}
+Here $C_D$ can be taken to be the norm of all weights with their
+multiplicities. The first comparison follows by using the nearest
+observed time and the second by monotonicity of the weights.
+
+For any weights we have
+\begin{equation}\label{upperbound}
+                             \oh\le b(K).
+\end{equation}
+This follows as in the upper bound of \cite{LPSS} by using a finite
+exterior window for each chosen resolution. For clarity, here is a
+direct entropy proof. Take $b(K)<s_0<s$ and a large starting depth $r_0$.
+Each probability on $K$ has at some $r\ge r_0$ a finite partition of
+mesh at most $2^{-r}$ with entropy strictly less than $s_0 r\ln2$.
+One can require null boundaries at the cost of doubling the mesh.
+Indeed first fix a finite cover by open continuity balls of diameter at
+most $2^{-r}$. Shrink the original atoms to disjoint compact subsets
+losing arbitrarily little mass, then enlarge these to disjoint open
+continuity neighbourhoods of diameter at most $2^{1-r}$. Partition
+the small remainder by the balls in order. The number of atoms is
+bounded in advance, so the strict entropy inequality persists.
+It now holds in a weak neighbourhood of the original law.
+Compactness of the space of probabilities gives a finite list of such
+partitions and depths sufficient for every empirical law.
+
+For any one of these choices the number of length-$N$ names with the
+required entropy bound is at most
+$(N+1)^a 2^{s_0 Nr}$, where $a$ is the number of atoms. This follows
+by grouping by frequency vector and using the product probability of
+that vector on its type class. Resolve a fixed number of exterior
+letters at the same precision so that $\omega_k\le 2^{-r}$.
+By \eqref{geom} the resulting sets have diameter at most $C2^{-r}$.
+Sum their $(sN)$th powers, first taking $r_0$ large and then $N$
+large, to obtain \eqref{upperbound}.
+%
+
+For lower estimates we use the converse elementary principle.
+If for a sequence of $N$ there are probability laws giving every
+set of diameter $\le2^{-r}$ mass at most $2^{-sNr}$ for all integers
+$r\ge r_0$, the upper mean is at least $s$. If this holds for every
+sufficiently large $N$, the lower mean is at least $s$. Indeed one
+may take closures, round a diameter up to the next dyadic value and
+absorb the factor $2^{sN}$ by a small decrease in $s$ and an increase
+of $r_0$. Singletons have mass zero. The same argument with a fixed $N$
+bounds ordinary Hausdorff dimension.
+
+\subsection{Counting the hard precisions}
+Choose $0<s<b(K)$ and $\mu$ witnessing a strictly larger exponent.
+By \eqref{metricprice} there are $s_1>s$ and $r_0$ such that for any
+finite list of depths $r_i\ge r_0$ one can use the same finite model
+with
+\begin{equation}\label{pricegrowth}
+      h_i\ge s_1 r_i\ln2,\qquad
+      g_i\le C_K r_i B(\ln r_i)\ln2 .
+\end{equation}
+Increase $r_0$ whenever necessary. A fine geometric grid consists of
+rounded integer depths with ratios bounded above and below by constants
+strictly larger than one, the upper bound as close to one as needed.
+For intermediate depths use the last grid point not exceeding the
+depth, starting the grid at the lower endpoint.
+
+\begin{lem}\label{grid}
+Let $M\to\infty$ and $\Phi(S)=o(M)$. For a fine geometric grid in
+$[r_0,e^S]$ there is a law on $K^M$ with all box probabilities at
+most $2^{-sMr}$ for projection diameters at most $2^{-r}$ and
+$r_0\le r\le e^S$.
+\end{lem}
+\begin{proof}
+Fix a small $\eps>0$ and take $L=\floor{(1-\eps)M}$.
+By \eqref{pricegrowth} and $(1+x)e^{-c'x}\le C e^{-c'x/2}$,
+the sum in \eqref{reserve} is bounded by
+\[
+                         C\sum_i\exp(-c M/B(\ln r_i)).
+\]
+We claim that the sum is $o(M)$.
+The logarithmic depths $u\le S$ for which $B(u)\ge M$ occupy
+a terminal interval of length at most $M(e^{\Phi(S)/M}-1)$.
+For $j\ge0$ set $y_j=2^{-j-1}M$. The part with
+$y_j\le B(u)<2y_j$ has length at most
+\[
+  2^{-j-1}M\big(\exp(2^{j+1}\Phi(S)/M)-1\big).
+\]
+Both estimates use $B(u)\ln(1+(S-u)/B(u))\le\Phi(S)$.
+The number of grid points in any such interval is bounded by a
+constant times one plus its length. After multiplication by
+$e^{-c2^j}$ and division by $M$, the series tends to zero by
+dominated convergence. Corollary~\ref{direct} now applies, and the
+slack between $s_1$ and $s$ absorbs the grid ratio, $\eps$, integer
+rounding and the factor two.
+\end{proof}
+
+We also use the following version without a covering bound.
+If $J=o(M)$, Theorem~\ref{threshold} with any fixed $c<1$
+sufficiently close to one works at all $J$ grid points.
+In particular, if the precision ratios are allowed to be at most
+$A\ge2$, we can obtain the bound $2^{-c_1 Mr/A}$ for all intermediate
+$r$, where $c_1>0$ depends on the chosen $\mu$ and $s_1$.
+All applications of this observation start at sufficiently large depths.
+
+\subsection{When the mass is spread over many weights}
+Reserve the odd exterior indices for independent fair choices of
+two letters at distance $d_0>0$. If $b(K)>0$ there are such letters.
+Write
+\[
+              T_m=8(R_m+100\lz(m+2)).
+\]
+For $r\ge T_m$ and $v_m<2^{-r/2}$ necessarily $p<\infty$.
+The total $p$th power on the reserved indices beyond $m$ is at least
+$\omega_m^p/3$ for large $m$, by pairing consecutive terms and
+allowing a first omitted term at most $2^{-pr/2}$.
+Indeed $\omega_m^p\ge2^{-pr/8}$. For a fixed point in a set of
+$D_N$-diameter at most $2^{-r}$ and in the support of the law, the
+reserved letters of a second point in the set must satisfy
+\[
+        \sum_{i>m,\ i\ {\rm odd}} v_i^p\,\xi_i
+                     \le 2\cdot 2^{-pr}d_0^{-p},
+\]
+where the $\xi_i$ are independent mismatch indicators. Use the two
+end times of the window for the factor two. Dividing weights by
+$2^{-pr/2}$ and using $(1+e^{-u})/2\le e^{-u/4}$ on $[0,1]$
+bounds the probability by
+\begin{equation}\label{diffuse}
+                         \exp(-c\,2^{pr/4}).
+\end{equation}
+This also holds by taking limits from finite sums. The same proof
+works if one in each fixed number of indices is reserved, with a
+different constant.
+
+\subsection{Proof of sufficiency in Theorem~\ref{main}}
+Use Lemma~\ref{grid} on the central $N$ letters up to $T_{A N}$ for
+a sufficiently large fixed integer $A$. Since $\Phi$ is $1$-Lipschitz,
+\[
+   \Phi(\ln T_m)\le\Phi(H(m))+O(1+\ln\ln(m+2)).
+\]
+Use independent blocks for $m=A N\,4^j$, $j\ge0$, on the even
+indices of $[m/2,m]$, each with at least $m/5$ letters. Give them
+the laws of Lemma~\ref{grid} up to $T_{4m}$, choosing the odd letters
+as above and filling any remaining positions arbitrarily.
+If $T_m\le r\le T_{4m}$ and $v_m\ge 2^{-r/2}$, then all the
+projections in that block have diameter at most $2^{-r/2}$. Its
+estimate is stronger than $2^{-sNr}$ for large $A$. If the individual
+weight is smaller, \eqref{diffuse} suffices since $r\ge800\lz(m+2)$.
+The countable product gives a single law for every integer $r\ge r_0$.
+This proves sufficiency together with \eqref{upperbound}.
+
+\section{A test with integer multiplicities}\label{sec:ternary}
+
+\subsection{Three scans}
+Let $m=3^h$. On the $m$ leaves of a ternary tree of height $h$ use
+three orders, recursively taking the children in orders $012,120,201$,
+respectively, and using the same order again at each child.
+Let each leaf carry a real number $\theta-n_x$ with $n_x$ an integer.
+For a list of leaves call the sum of these numbers its gain.
+Write $S$ for the total gain and $P$ for the sum of the three
+maximum prefix gains, allowing the empty prefix and a separate choice
+in each order. Let $\|z\|_{\Z}$ denote distance to the nearest integer.
+
+\begin{lem}\label{three}
+For arbitrary $\theta\in\R$ and arbitrary integer multiplicities,
+\[
+ P\ \ge\ \frac{3S-|S|}{2}+L_h(\theta),\qquad
+ L_h(\theta)=\sum_{i=0}^{h-1}\|3^i\theta\|_{\Z}.
+\]
+\end{lem}
+
+\begin{proof}
+At height zero the assertion is immediate. Write $s_j$ for the child
+totals, indices cyclic, and $P_j$ for the sum of the three prefix
+maxima inside child $j$. Stopping inside this child in all three orders
+gives $P\ge P_j+2s_{j-1}+s_{j+1}$.
+By induction it suffices to have
+\[
+        s_{j-1}-s_{j+1}+|S|-|s_j|
+                    \ge 2\|3^{h-1}\theta\|_{\Z}.
+\]
+If at least two totals are nonnegative, choose $s_{j-1},s_j\ge0$
+and use $|S|\ge S$. The left side is at least $2s_{j-1}$.
+Otherwise choose $s_j,s_{j+1}\le0$ and use $|S|\ge-S$ to get
+$-2s_{j+1}$. Each total is $3^{h-1}\theta$ modulo one.
+\end{proof}
+
+For $J$ a positive multiple of $2m$ let
+\begin{equation}\label{centres}
+ u_t=\frac34+\frac{2t+1}{4J}\quad(0\le t<J),\qquad
+ x=\frac{n}{Jm}\in[1/4,1],\qquad \theta_t=xu_t .
+\end{equation}
+Here $n$ is a positive real target. Then $\sum_t u_t=J$ and
+\begin{equation}\label{spread}
+                  \sum_{t=0}^{J-1} L_h(\theta_t)\ge hJ/64.
+\end{equation}
+For each $i<h$ pair each of the first $J/2$ indices with the index
+$J/(2\cdot3^i)$ places later. The corresponding $3^i\theta$ differ
+by $x/4\in[1/16,1/4]$. The sum of the distances to integers in
+each pair is at least $1/16$ and each index is used at most twice.
+
+\subsection{From separate scans to a single list of depths}
+Give nonnegative integer counts $n_{t,z}$ to the $Jm$ labels, of
+total $n+e$ with $e\ge0$. Row $t$ starts at depth $A_t=2^t A_0$,
+where $A_0$ is a positive multiple of $3m$.
+Split $[A_t,2A_t]$ into $3m$ equal intervals, and concatenate the
+three orders. Each visit to leaf $z$ adds the real cost
+$J A_t n_{t,z}/(3u_t)$ at the beginning of its interval.
+Start with cost $(n+e)A_0$. At an interval endpoint, count all
+completed visits.
+
+\begin{lem}\label{cheap}
+If $\delta\ge0$ and
+\begin{equation}\label{bill}
+                     252e+324Jm\delta<hJ/64 ,
+\end{equation}
+some endpoint, including possibly a row entrance, has cost strictly
+less than $(1-\delta)n$ times its depth.
+\end{lem}
+
+\begin{proof}
+Write $P_t$ for the entrance cost divided by $A_t$,
+$U_t=3(P_t-n)/J$, and $D_t=\sum_z n_{t,z}-m\theta_t$.
+Thus $\sum_tD_t=e$ and
+\[
+    U_0=3e/J,\qquad 3D_t=u_t(2U_{t+1}-U_t).
+\]
+Put $\eta=m\delta$. If every endpoint fails the claim then every
+prefix of the concatenated scans in row $t$ has gain at most
+$u_t(U_t+6\eta)$. Indeed the difference from the target $n$ times
+depth, in units of $JA_t/(3u_t)$, is $u_t U_t$ minus the prefix gain,
+and the allowed loss is at most $6u_t\eta$.
+Use the empty and the full prefix to obtain $U_t\ge-6\eta$ and
+$U_{t+1}\ge-3\eta$. A complete single scan has gain $-D_t$.
+Adding the bounds for three independently chosen prefixes and using
+Lemma~\ref{three} gives, with $u=u_t,U=U_t,V=U_{t+1},D=D_t$,
+\begin{equation}\label{phasecost}
+ L_h(\theta_t)\le 3u(U+6\eta)+\tfrac92 D+\tfrac12|D|
+                \le108D+48(U-V)+180\eta .
+\end{equation}
+For the last inequality use
+$3D=2u(V+3\eta)-u(U+6\eta)\ge\tfrac32 V-\tfrac54 U-3\eta$.
+Indeed if the middle coefficient of $D$ after fixing its sign is
+$b=4$ or $5$, subtracting the middle expression from the right gives
+at least
+\[
+ (6-b/2)V+
+ \left(48-\frac{15}4-\frac{5(108-b)}{12}\right)U+
+ (180-108+b-45/2)\eta ,
+\]
+which is nonnegative using the bounds on $U,V$.
+Summing \eqref{phasecost} telescopes and bounds the sum by
+$108e+48(3e/J+3\eta)+180J\eta\le252e+324J\eta$.
+This contradicts \eqref{spread}.
+\end{proof}
+
+\subsection{Realization by branches}\label{sec:realize}
+We describe compact alphabets by finite branching at integer depths.
+Two distinct paths at distance $2^{-r}$ agree through depth $r$ and
+separate at the next layer. At depth $r$ the cylinders form the
+coarsest partition of mesh at most $2^{-r}$. Opening $a$ bits means
+introducing $2^a$ children, with fair conditional probabilities.
+In a three-scan test choose an entrance label $(t,z)$ with probability
+$u_t/(Jm)$. At the first layer of each visit to $(t,z)$ open
+\[
+                       \ceil{JA_t/(3u_t)}
+\]
+bits only on paths carrying that label. The mean number of bits
+opened is at least the length of the visit. Thus at \emph{every}
+depth the entropy since the entrance, measured in bits, is at least
+the depth increment. For each fixed table of labels on $n+e$ letters,
+the sum of the logarithms to base two of the numbers of compatible
+prefixes increases by the real costs of Lemma~\ref{cheap}, with a total
+rounding error at most $3(n+e)$. A single letter participates in just
+three visits. A nonintegral target $n$ is allowed if the actual total
+$n+e$ is an integer.
+%
+
+Here are conventions for using these tests in covers. At an entrance
+of depth $A$, first arrange that the log number of possible prefixes
+per letter is $A+o(A)$ by ordinary free bits before the test. If a
+previous stage has depth $R$ and log cardinality per letter at most
+$P$, taking $A\gg R+P$ with ratio tending to infinity suffices.
+Entrance labels may be read additionally at depth $A$.
+For a window of length $n$ resolve its $n$ central letters and the
+first $k$ exterior letters, writing $e=k$. Provided the final test
+depth is at most $R_k/2$, a cylinder at each endpoint $r$ has
+$D_n$-diameter at most $C_D'2^{-r}$ by \eqref{geom}. Cover the tuples
+with each fixed label table at an endpoint cheap for \emph{that} table.
+If the real cost is at most $(1-\delta)nr$, a total extra cost at most
+$\delta nr/2$ for all old prefixes beyond the initial allowance, labels
+and ceiling errors gives at most $2^{(1-\delta/2)nr}$ cylinders per
+endpoint after summing over tables. This uses an upper bound on the
+total number of tables and does not require one common endpoint.
+For fixed $\delta>0$ the sum at exponent $(1-\delta/4)n$ is less
+than one for large entrances, even summed over all integers $r\ge A$.
+We will use the analogous observation for fixed exponents if the
+normalized cost per depth tends to zero.
+
+\section{Necessity for arbitrary covering growth}\label{sec:necessity}
+
+Suppose $\Phi(H(k))\ge\gamma k$ for an unbounded sequence.
+Take a subsequence with successive ratios at least two. If the lower
+limit of the ratio $\Phi(H(k))/k$ is positive we can, by decreasing
+$\gamma$, take every large power of two. For each selected $k$ choose
+$s\le H(k)$ with $\Phi(s)=\gamma k/2$ and $u\le s$ with
+\begin{equation}\label{budget}
+     Q\ln(1+D_*/Q)\ge0.45\gamma k,\qquad Q=B(u),\quad D_*=s-u .
+\end{equation}
+Use the convention in \eqref{Phi}. In particular $D_*\ge0.45\gamma k$.
+The preceding $s_{\rm old}$ is at most $s-0.3D_*$. Otherwise
+concavity applied at the same $u$ gives
+$\Phi(s_{\rm old})\ge0.7\cdot0.45\gamma k>\gamma k/4$.
+
+Use an entrance $A$ with $\ln A=s-0.2D_*+o(1)$, rounded upwards
+to satisfy the divisibility needed below. End the test before
+$\ln r=s-0.1D_*$. We have $B(\ln r)\ge Q$ throughout and
+$r<R_k/2$ for large $k$. The previous log cardinality is
+$O(k_{\rm old}e^{s_{\rm old}})=o(A)$, as also follows from the
+bounds below. Insert ordinary independent bits in the intervening
+layers. All different tests use independent labels and bits.
+We will handle every integer window length
+\begin{equation}\label{band}
+                            \lambda k\le n\le2\lambda k
+\end{equation}
+with $\lambda>10$ fixed throughout the construction.
+
+\subsection{Large available branching}
+Choose $0<a<0.01\min(\gamma,1)$ and then a fixed integer $h$ so large
+that $ha/64>600$ and $\lambda=0.3a\,3^h>10$.
+Fix $\delta>0$ small enough for \eqref{bill} with $e=k$,
+$m=3^h$ and $J$ the nearest multiple of $2m$ to $ak$, for all large
+$k$. These choices satisfy \eqref{centres} for \eqref{band}.
+When $Q\ge\kappa k$, for a small fixed $\kappa>0$ chosen below, use
+the three-scan construction. It costs $J\ln2<0.1D_*$ in logarithmic
+depth. The total log cardinality per letter at any depth $r$ in the
+test is $O(kr)$, since each path opens extra bits at three visits
+in just one row, and there are $Jm$ labels. Thus \eqref{env} holds.
+All label and rounding costs in the cover are negligible since
+$\ln(Jm)=O(\ln k)$ and $n+k=O(n)$.
+
+\subsection{Small available branching}
+Suppose $Q<\kappa k$. Put
+\[
+      T=\ceil{C Q},\qquad l=\ceil{8(\lambda+1)k/T}.
+\]
+Use $T$ groups of $2l$ equiprobable labels each, all $2Tl$ labels
+equally likely. Within a group run through all its $l$-subsets in any
+order and then move on. Each subset occupies a step from depth $r$
+to $A_*r$, where $A_*=1000$. On its first layer open
+$2T(A_*-1)r$ bits on precisely the paths with a label in this subset.
+The expected increment is the step length. The log cardinality per
+letter at any depth $r$ is $O(Tr+\ln(2Tl))=O(Qr)$, including the
+instantaneous jumps, by the geometric spacing.
+The required logarithmic length is at most $T2^{2l}\ln A_*$.
+Writing $z=k/Q$ we have $D_*\ge Q(e^{0.45\gamma z}-1)$.
+Choose $C$ so large that $16(\lambda+1)\ln2/C<0.1\gamma$,
+then $\kappa$ so small that $z>1/\kappa$ gives the required length
+less than $0.1D_*$. These choices were independent of $k$.
+
+For fixed labels on $n'=n+k$ letters let $y_j$ be the number in
+group $j$. Divide the total log cost by the current depth and start
+this real calculation at $n'$. A step hitting $z$ letters sends the
+normalized cost $W$ to
+\[
+                   W/A_*+2T(1-1/A_*)z.
+\]
+If $W_j$ is the entrance cost to group $j$, then
+$W_{j+1}\le W_j/A_*+2T y_j$ and every cost in group $j$ is bounded by
+$\max(W_j,2T y_j)$. Thus $\sum_{j=1}^T W_j\le4Tn'$.
+Some group has $W_j+2T y_j\le6 n'$, and $y_j\le3n'/T\le l$.
+It has a tested subset with no hit. At that exit the cost is at most
+$6n'/1000<n/2$.
+
+\subsection{Conclusion of Theorem~\ref{main}}
+The stated log cardinality bounds continue to hold, with an enlarged
+constant in \eqref{env}, during every intervening run of ordinary bits
+by monotonicity of $B$. The entrance depths give $b(K)\le1$. For
+the constructed probability every step has its whole expected entropy
+increment on the first layer, so $b(K)\ge1$.
+Section~\ref{sec:realize} gives the uniform loss on \eqref{band}.
+This suffices for the lower mean along the selected subsequence and
+for the upper mean when $k$ runs through all sufficiently large powers
+of two. This completes the proof.
+
+\subsection{The sharp obstruction on the line}\label{sec:real}
+For the remaining claim of Corollary~\ref{classes}, choose arbitrarily
+large $k$ with $\ln(2+H(k))\ge c k$ for some $c>0$.
+Choose $\alpha\in(0,1/4)$ so small that
+$\binom{4k}{\floor{4\alpha k}}\le e^{ck/2}$ for all large $k$.
+Use ordinary binary sequences read in $[0,1]$. At the stage for $k$
+first extend all earlier sequences by free bits to length $k^4$,
+choosing $k$ far enough beyond the preceding stage. Use
+$\ceil{\lz(4k)}$ further bits to store one of $4k$ equally likely
+labels. Run through all subsets of size $\floor{4\alpha k}$.
+Each step extends depth $r$ to $k^2r$. Only letters with labels
+in the current subset have free bits in these new positions.
+The final depth has natural logarithm $O(\ln k)+2e^{ck/2}\ln k$
+or less, hence is below $R_k/2$.
+
+Independent labels and fair free bits give lower information dimension
+at least $\alpha$ since the expected number of free bits per position
+away from the label fields is at least $\alpha-1/(4k)$ in stage $k$.
+The label fields have zero asymptotic density. Every set in the line
+of diameter at most $2^{-r}$ meets at most three images of binary
+prefixes of depth $r$, including possible endpoint coincidences, so
+the entropy loss is at most $\ln3$.
+For fixed $N$ and large $k$ the $N+k$ letters to be resolved miss a
+whole tested subset. For each such subset the corresponding letters
+are covered at its exit $r'=k^2r$ by at most $2^{(N+k)r}$ prefix
+boxes, since all new bits there are fixed. Sum over the distinct exits
+using \eqref{geom}. For any fixed positive exponent the cost tends to
+zero. This proves the ordinary dimension assertion.
+
+\section{Meeting many coordinate deadlines}\label{sec:deadlines}
+The next argument allows a precision interval to change length
+according to the distribution of a price. It is used where the number
+of available coordinates changes within the list of precisions.
+In this section $m$ denotes a large integer measuring that number.
+
+\subsection{Choosing an interval before sampling}
+Use one of the prices \eqref{prices}, with $h\ge1$, and put $G=g/h$.
+For a pool of $L$ iid letters let $S=\sum_{\ell=1}^L a(X_\ell)/h$.
+Equations \eqref{support} and \eqref{tailbound} give
+\[
+ \E S=L,\quad \E S^2\le L^2+18LG,\quad
+             \Prb(S<L/2)\le \exp(-L/(288G)).
+\]
+Let $W>0$, $U=\ln(m/W)$, $C_0=10^6$,
+$L=\ceil{C_0m/U}$.
+
+\begin{lem}\label{adaptive}
+For $U$ sufficiently large, $m\ge U^2$,
+one can choose $t\in[m/U^2,m]$ depending only on the distribution
+such that the required number of extra letters
+\begin{equation}\label{adapt}
+          d=\ceil{t/G}\ind_{\{S<t\}}
+          \quad\text{satisfies}\quad
+          \E d\le\frac{\ln(t/W)}{U}.
+\end{equation}
+The test can then be paid at level $ht$ as in \eqref{pay}.
+\end{lem}
+
+\begin{proof}
+For $G\ge m$ take $t=m$. For $G\le L/10^4$ take $t=L/2$.
+The expected count is at most $(1+L/(2G))e^{-L/(288G)}<1/2$
+and the right side of \eqref{adapt} is at least $1/2$.
+In the remaining case take $t\le G$. By Cauchy--Schwarz,
+\[
+  \E\min(S,G)\ge \frac{L^2}{L+\E S^2/G}\ge\frac{L}{10^4+19}.
+\]
+If no $t$ in $[m/U^2,G]$ works, then
+$\Prb(S\ge t)<\ln(m/t)/U$ throughout that interval.
+Integrating the tails up to $G$ gives at most $m/U^2+m/U$,
+a contradiction.
+\end{proof}
+
+\subsection{A law with all the required deadlines}
+Suppose that for increasing logarithmic precisions $z$ we may use
+positions $1,\ldots,j$ whenever $z\ge Z(j)$, where $Z$ is an increasing
+unbounded sequence. A test starting at $z$ must be paid by
+$j=\max\{l:Z(l)\le z\}$. We call $j$ its deadline.
+The precise metric formulation is as follows.
+
+\begin{prop}\label{schedule}
+There are absolute constants $D_0,U_0,C_2$ with this property.
+Fix $0<b'<b(K)$. Consider the weighted supremum metric with
+nonincreasing weights $v_1,v_2,\ldots$ tending to zero.
+Take $m_0\ge1$, $W>0$ and $Z$ as above on $j\ge m_0$.
+For $m=m_0,2m_0,\ldots$ assume, with $U=\ln(m/W)$,
+\begin{align}
+ & U\ge U_0,\quad m\ge U^3,\quad
+    Z(j+1)-Z(j)\le U-D_0 \quad (m\le j<2m),\label{deriv}\\
+ & b'W e^{Z(m)}\ge C_2 U^2,\quad
+   v_j\ge 2^{-\exp(Z(j))/2}\quad(j\ge m_0).\label{available}
+\end{align}
+If $e^{Z(m_0)}$ is sufficiently large depending on the chosen
+alphabet law, there is one probability on the coordinates $i>m_0/2$
+giving every box of projection diameters at most $2^{-r}/v_i$ mass
+at most $2^{-b'Wr}$ for every real $r\ge e^{Z(m_0)}$.
+\end{prop}
+
+\begin{proof}
+Fix a probability with lower information dimension greater than $b'$.
+Work in one interval $[Z(m),Z(2m))$. Take a finite representative
+model fine enough for its whole range, before choosing any of the
+test precisions. This is possible by the mesh condition in
+\eqref{metricprice}. Beginning with $z_i=Z(m)$, put $r_i=e^{z_i}$.
+Use the tests of precision $\floor{r_i/2}$ so that
+$h_i\ge b' r_i\ln2/4$ and $h_i\ge1$. Apply Lemma~\ref{adaptive}
+and proceed by the logarithmic length
+\begin{equation}\label{interval}
+              \ell_i=\ln(t_i/W)-\ln 8
+                    \in[U-2\ln U-\ln8,U].
+\end{equation}
+Stop upon reaching or passing the upper end of the interval.
+All these choices precede the random sampling.
+For $r_i\le r\le r_i e^{\ell_i}$, positions up to the deadline of
+this test have $v_j\ge2^{-r_i/2}$ by \eqref{available}, so their
+allowed projections fit the test. The payment $h_it_i$ is at least
+$2b'Wr\ln2$.
+%
+
+Let $D(j)$ be the sum of the counts in \eqref{adapt} for all tests
+of deadline at most $j$, computed on the same pool of length $L$.
+For any sufficiently large absolute $B_0$ we can choose $D_0$ and
+then $U_0$ so that
+\begin{equation}\label{budgetmean}
+ \E D(j)\le(1-B_0/U)(j-m)+4\qquad(m\le j\le2m).
+\end{equation}
+Indeed the total length for these tests is at most
+$(j-m+1)(U-D_0)+U$ including overshoot. Each length is at least
+$U/2$ and pays expected cost at most
+$(1+2\ln(8)/U)\ell_i/U$. These two bounds give \eqref{budgetmean}.
+
+We need the prefix budgets simultaneously. Use a grid with gaps at
+most $\floor{m/U}$ including $m,2m$, with $O(U)$ points. At each grid
+point ask for $D(j)\le \E D(j)+m/U$. By Markov each event has
+probability at least $c/U$ for a pool of length $L$.
+The events are increasing in the counts of all sampled letters,
+since each price is nonnegative. Replace the pool temporarily by
+an iid pool of Poisson length of mean $2L$. The letter counts are
+independent Poisson variables, as is seen from the multinomial
+formula. Each event now has probability at least $c/(2U)$,
+by monotonicity in the length and the Poisson lower tail.
+Their intersection has probability at least
+$\exp(-C U\ln U)$. Indeed increasing events of independent variables
+are positively associated, by the one-variable covariance inequality
+and conditioning successively, then induction on the number of events.
+The probability of length greater than $4L$ is at most $e^{-c'L}$ by
+the exponential moment formula. As $m\ge U^3$ we have $L\ge C_0 U^2$, so passing by monotonicity back to an iid pool
+of fixed length $4L$ preserves an intersection probability at least
+$\exp(-C' U\ln U)$. For this pool the comparison continues to use
+the expectations for length $L$. Between grid points monotonicity
+in $j$ gives
+\begin{equation}\label{bud}
+                  D(j)\le(1-B_0/U)(j-m)+3m/U .
+\end{equation}
+
+For clarity we detail the allocation. Put
+$P(m)=m-\ceil{10C_0 m/U}$, with $U$ recomputed at each $m$.
+Use exactly $P(m)+1,\ldots,P(2m)$, retaining the first $4L$
+samples and appending the extra letters in order of deadlines.
+For $j\le P(2m)$, $4L+D(j)\le j-P(m)$ by \eqref{bud}.
+For later deadlines the total fits by applying \eqref{bud} at $2m$
+and taking, for instance, $B_0=40C_0$.
+The reserved indices of the first block lie above $m_0/2$.
+Unused positions may be filled arbitrarily.
+
+Condition on the grid event and use Lemma~\ref{sel} with the entire
+pool retained. Although only positions up to one deadline are tested,
+the retained pool and that test's entire added block occur by that
+deadline. The same proof applies, discarding all other factors.
+The loss in the logarithm is at most $C'U\ln U$, absorbed by
+\eqref{available} for $C_2$ sufficiently large. The independent
+product over the successive blocks completes the proof.
+\end{proof}
+
+\section{Ordinary Hausdorff dimension and the upper mean lower bound}
+\label{sec:ordinary}
+
+\subsection{Ordinary dimension for the supremum metric}
+Suppose $\alpha>\Delta$. Take
+\[
+           Z(j)=j(\ln j+\alpha),\qquad
+           W=\exp(-\alpha-D_0-3).
+\]
+For all sufficiently large $j$, $H(j)\le Z(j)-\ln 4$.
+Thus \eqref{available} holds for sufficiently large $m_0$, and
+\eqref{deriv} follows by the mean value theorem.
+Proposition~\ref{schedule} on exterior positions of a one-symbol
+window proves $\dimH(X,D)\ge b'W$.
+Let $\alpha$ decrease to $\Delta$, including the possibility
+$\Delta=-\infty$. If $\Delta=+\infty$ the lower bound is trivial.
+
+\subsection{A missed label}
+We give the other half of Theorem~\ref{ordinary}.
+For $T$ uniform labels run one step for each label, in order.
+Each step extends depth $r$ to $Ar$ with integer $A\ge2$,
+opening $T(A-1)r$ bits on the first layer only on paths with the
+designated label. With $n_i$ occurrences of label $i$ and
+$\sum_i n_i<T$, start the normalized log cost at $W_1\le T$.
+It updates by
+\begin{equation}\label{miss}
+             W_{i+1}=W_i/A+(1-1/A)T n_i .
+\end{equation}
+Some missed label has $W_i\le2T$. In fact
+$X_i=(W_i-T)_+$ obeys
+$X_{i+1}\le X_i/A+(1-1/A)T(n_i-1)_+$.
+Thus $\sum_i X_i\le T\sum_i(n_i-1)_+$, strictly less than $T$ times
+the number missed. In particular some exit costs at most $2T/A$.
+This holds even when exactly one label is missed.
+
+Fix $\alpha<\Delta$ and take arbitrarily large $k$ with
+$H(k)>k(\ln k+\alpha)$. Put
+\[
+ T=k+\ceil{\sqrt k},\qquad A=\floor{e^\alpha k/2}.
+\]
+Choose the subsequence sufficiently sparse that at entrance $r=k^4$
+the old depth and log cardinality are both $o(k)$.
+The logarithm of the last depth is
+$4\ln k+T\ln A\le H(k)-c k$ with absolute $c>0$ for large $k$.
+Use the construction above at each stage and ordinary bits between
+stages. This gives $b(K)=1$ as in Section~\ref{sec:realize}.
+For any fixed $N$ the $N+k$ resolved letters are eventually fewer
+than $T$. The old prefix and label overhead in the normalized cost,
+even summed over all these letters, is $o(1)$ at entrance. Thus the
+normalized cost per depth at a suitable exit is at most
+$2T/A+o(1)\le 6 e^{-\alpha}+o(1)$.
+Summing by depth as before gives the desired upper bound, taking
+$\alpha=\Delta-1$ when $\Delta$ is finite.
+If $\Delta=+\infty$, take $\alpha$ increasing to infinity sufficiently
+slowly along the subsequence. For $\Delta=-\infty$ any compact
+ultrametric example with $b(K)=1$ suffices.
+
+As a first-order consequence, for all $p$,
+$\limsup H(k)/(k\ln k)<1$ forces infinite ordinary dimension whenever
+$b(K)>0$. For finite $p$ one can see this with a fixed-density reserve.
+Reserve every $L$th exterior index for the binary law of
+\eqref{diffuse}. On the remaining indices apply the construction of
+Proposition~\ref{schedule} with $Z(j)=c j\ln j$, where $c<1$ is
+slightly larger than the given upper limit divided by $1-1/L$.
+Choose $L$ large before choosing $c$. Here $j$ counts the unreserved
+indices. For a test beginning at logarithmic precision $z_i$ and
+deadline $j$, let $m$ be the original index of its last available
+letter, so $m=j/(1-1/L)+O(1)$.
+If $v_m\ge2^{-\exp(z_i)/2}$ use its ordinary estimate. Otherwise
+use the reserved letters beyond $m$ at the starting precision
+$r_i=e^{z_i}$. We have $T_m\le r_i$ eventually, and
+\eqref{diffuse} is much stronger than needed on the entire interval
+\eqref{interval}, since its ratio is $O(j/W)$.
+All required box tests can be included when building the law, whether
+or not their individual projection bounds will be used.
+Any fixed $W$ is possible, proving the assertion.
+
+\subsection{Sufficiency in Theorem~\ref{upper}}\label{sec:upperpos}
+Take $t\to\infty$ with $H(t)=o(f(t))$ and put $m_0=\floor{f(t)}$.
+In particular $m_0\to\infty$, $m_0\le t$. Choose integers $N$ with
+\[
+ H(t)+\ln m_0=o(N),\qquad N=o(m_0).
+\]
+Fix $0<s<b'<b(K)$ and use a common witnessing law with exponent
+above $b'$. For $\ln r\le H(t)+2\ln m_0$ and $r$ sufficiently large,
+the central $N$ letters handle a fine grid of $o(N)$ precisions by
+Theorem~\ref{threshold}, giving all the bounds $2^{-sNr}$.
+For the exterior coordinates set
+\[
+               Z(j)=j\ln(8j/m_0),\qquad j\ge m_0 .
+\]
+For $m_0\le j\le t$ we have $H(j)\le H(t)=o(m_0)$.
+For $j\ge t$ the definition of $f$ gives $H(j)\le j\ln(j/m_0)$.
+Consequently \eqref{available} holds. The increments for $m\le j<2m$
+are at most $\ln(m/N)-\ln(m_0/N)+4$, giving \eqref{deriv}.
+Apply Proposition~\ref{schedule} with $W=N$.
+
+The remaining gap, if present, is from $\ln r=H(t)+2\ln m_0$
+to $Z(m_0)=m_0\ln 8$. Throughout it the first $\floor{m_0/4}$
+exterior letters allow precision $\floor{r/2}$. A grid with ratio
+$\sqrt{m_0/N}$ needs $O(1+m_0/\ln(m_0/N))=o(m_0)$ points.
+The observation after Lemma~\ref{grid} gives mass at most
+$2^{-c\sqrt{m_0N}\,r}$, more than sufficient. The three position sets
+are disjoint. This proves the upper mean lower bound and hence
+sufficiency.
+
+\section{One obstruction for all long windows}\label{sec:reverseupper}
+We prove necessity in Theorem~\ref{upper}. The issue is to use the
+logarithmic depth only once, even if a single drop in the weight tail
+must obstruct a large range of window lengths.
+
+\subsection{Budgets and the order of the parameters}
+If $f$ stays bounded, Theorem~\ref{ordinary} gives the assertion since
+$\lim_t f(t)=\exp(-\Delta)$. Otherwise suppose there is a constant
+$0<d_*<1/10$ such that $H(t)\ge8d_* f(t)$ eventually. We have
+$H(k)\le k\ln k$ for all sufficiently large $k$.
+Take $B$ a sufficiently large constant depending on $d_*$.
+Here $B$ is a scalar, unrelated to \eqref{env}.
+Put $M=8B/d_*$. All large lower cutoffs in the construction may
+depend on $B,d_*$. A fixed loss, however small, will suffice.
+We describe the tests in bits and charge their lengths in
+\emph{natural logarithms of depth ratios}.
+
+Starting with an arbitrarily large first uncovered integer $N$, maintain
+the invariant that the logarithm of the previous terminal depth is
+at most $d_*N/(4B)$. Set $t=\ceil{N/B}$. There are two cases.
+\begin{enumerate}
+\item If $H(t)\ge d_*t$, take the first $t$ exterior coordinates.
+Use a test on all $N\le n\le2N$ of length $O(t/\ln B)$ given below.
+The previous logarithmic depth plus this cost and rounding overhead is
+at most $d_*(2N+1)/(4B)$ and strictly below $H(t)-\ln2$.
+Continue at $2N+1$.
+\item If $H(t)<d_* t$, choose $k\ge t$ with
+$k e^{-H(k)/k}\le t/4$. This is possible since $f(t)<t/8$.
+Write
+\begin{equation}\label{futureband}
+ Q=H(k)/k\ge\ln(4k/t)>1,\qquad U=N/k\le B .
+\end{equation}
+Use the first $k$ exterior coordinates. We will treat every integer
+\begin{equation}\label{futureall}
+                      N\le n\le M Q k
+\end{equation}
+within terminal logarithmic depth $H(k)-\ln2$. Then
+$\floor{M Q k}+1$ restores the invariant since $M d_*/(4B)=2$.
+\end{enumerate}
+%
+
+In both cases we use restart intervals of ordinary bits before
+independent tests. Their log length $O_{B,d_*}(\ln k)$ is enough
+in the second case, and $O_{B,d_*}(\ln t)$ in the first.
+For example increase the depth by a factor $k^{20}$ and if necessary
+round the new depth up to the specified multiple. The corresponding
+$k$ or $t$ is nondecreasing from one stage to the next, by the choices
+of the next $N$. The log number of possibilities for a single path up
+to any previous terminal depth $r$ is $O_{B,d_*}(k^4 r)$. In the
+tests below jumps per letter at a layer of depth $a$ are at most
+$O_{B,d_*}(k^2 a)$, and the sum of the log label counts per letter per
+stage is $O_{B,d_*}((1+\ln k)^2)$. The bound for the jumps summed up
+to $r$ follows by geometric spacing of the rows, with at most three
+visits per letter per three-scan test, and geometric spacing of
+successive whole tests. Ordinary runs cost at most their length.
+Equivalently these bounds can be applied inductively at each restart.
+Thus even after resolving all $n+k=O_{B,d_*}(k\ln k)$ letters the
+excess cost over the new depth per letter, divided by that depth and
+summed over letters, is $o(1)$. At each external test we may work with
+entrance price $n+k$ up to this vanishing error. The same conventions
+apply with $t$ in place of $k$. We count the internal restarts of
+a nested test separately below.
+
+\subsection{Tests for bounded ranges of length ratios}\label{sec:moderate}
+There are absolute constants $V_0$ and $C_3$ such that for any
+fixed $V\ge V_0$ and large $k$ a three-scan test costs at most
+$C_3 k/\ln V$ and works for $Vk\le n\le2Vk$ with $k$ extra letters.
+Indeed take $m=3^h$ between $aV\ln V$ and $3aV\ln V$ for a sufficiently
+small absolute $a>0$. Take $J$ the nearest multiple of $2m$ to $3Vk/m$.
+Then \eqref{centres} holds, $hJ/64>300 k$ and \eqref{bill} holds for a
+small positive $\delta$ depending on $V$. This is uniform on any
+fixed bounded range of $V\ge V_0$. This also provides the first
+case above, using $k=t$ and $V=N/t$.
+
+Fix an integer $D_*>2V_0+2$. To treat $N\le n\le V_0 k$ when
+$U=N/k\le V_0$, use $(1+D_*)k$ equally likely labels with one exclusive
+step per label, in their given order. A step of integer ratio $A_i$
+opens $(1+D_*)k(A_i-1)r$ bits at its first layer on the designated
+paths only. Use
+\begin{equation}\label{vary}
+ A_i=\ceil{C_4\max(1,1/U)}\quad (i\le k),\qquad
+ A_{k+j}=\ceil{C_4\max(1,k/j)}\quad(1\le j\le D_*k).
+\end{equation}
+The large absolute $C_4$ will be chosen below. Summing the logarithms,
+using $\ln k!\ge k\ln k-k$, gives cost
+\begin{equation}\label{stepcost}
+                      k\ln^+(1/U)+O(k).
+\end{equation}
+
+Here is a useful flexible version of the missed label calculation.
+It suffices that the normalized entrance costs obey
+$W_{i+1}\le W_i/A_i+P z_i$, where $z_i$ is the label count,
+$P=C_5 k$ for an absolute $C_5\ge 10(D_*+1)$ and $W_1\le 2P$.
+Read only the first $k+n+1$ labels. Their total count is at most $k+n$.
+Then $Y_i=(W_i-2P)_+$ satisfies
+$Y_{i+1}\le Y_i/2+P(z_i-1)_+$.
+Consequently some missed label has $W_i\le4P$, by summing and
+counting the excess occurrences as in \eqref{miss}.
+All ratios in this prefix are at least $C_4 k/(2n)$.
+Choose $C_4>40C_5$ to get an exit of cost less than $n/2$.
+This argument allows arbitrary structure inside a step if only its
+designated label can gain bits there and its per-letter increase
+divided by exit depth is at most $P$.
+
+\subsection{Fitting the tests when \texorpdfstring{$Q\le B^{20}$}{Q is bounded}}
+In case two, use \eqref{vary} if needed, then cover
+$[\max(V_0,U),M Q]$ by successive doubling intervals of ratios as in
+Section~\ref{sec:moderate}. The cost of the latter tests is
+$O_{d_*}(k\ln\ln B)$, since $\sum_{j=0}^{O_{d_*}(\ln B)}
+1/(\ln V_0+j\ln2)=O_{d_*}(\ln\ln B)$.
+If $Q\le(\ln B)/2$, we have $U\ge 2Be^{-Q}$ for large $N$ by
+\eqref{futureband}. Thus $U\ge V_0$ and the number of doubling
+intervals is $O_{d_*}(Q+\ln(Q+1)+1)$. Each costs $O(k/\ln B)$,
+so their total is less than $Q k/4$ for large $B$.
+If $Q>(\ln B)/2$ and $U\ge1$, all costs are
+$O_{d_*}(k(1+\ln\ln B))$.
+If $U<1$, then $Q\ge\ln(1/U)+\ln B$ and the additional leading
+term in \eqref{stepcost} fits as well. The previous logarithmic
+depth is at most $d_*t/4\le d_*k/4$.
+In each case the number of external tests is bounded in terms of
+$B,d_*$, and there is room for all restarts and the terminal margin.
+
+\subsection{Nesting the tests when \texorpdfstring{$Q>B^{20}$}{Q is large}}
+Separate doubling tests up to $M Q$ would consume an unbounded
+multiple of $k$ as $Q$ grows. Instead, use the external tests of
+Section~\ref{sec:moderate} only between $V_0$ and $B^{10}$, at cost
+$O(k\ln\ln B)$, and add one table as follows.
+
+Give total mass $1/2$ to $k$ primary labels and $1/2$ to $D_* k$
+secondary labels, uniformly within each class.
+Each primary label has an exclusive interval of ratio
+\[
+                       A=\floor{e^Q/\sqrt B}.
+\]
+The secondary labels follow, each with ratio $A_{k+j}$ from
+\eqref{vary} and opening $2D_*k(A_{k+j}-1)r$ bits at its first layer.
+Finally append one step of ratio $k^5$ opening $2(k^5-1)r$ bits for
+\emph{every} secondary label only. The same labels remain in force.
+The primary intervals together use at most $k(Q-\tfrac12\ln B)$,
+the secondary ones cost $O(k)$, and the final check costs $5\ln k$.
+Together with the old terminal depth, external tests and restarts this
+is less than $Qk-\ln2$ for large $B$ and then large $k$.
+
+Each primary interval will have per-letter increase divided by exit
+depth at most $4k$, apart from negligible label costs. Since
+$A\ge C_4\max(1,1/U)$ by \eqref{futureband} for $B$ sufficiently
+large, the flexible argument after \eqref{stepcost} covers all
+$n\le V_0 k$ in \eqref{futureall}. It remains to handle
+$B^{10}k\le n\le M Q k$.
+
+\paragraph{Finding an eligible primary label.}
+For a fixed table of labels, the price entering the final check is
+$O_{D_*}(k(n+k))$ after normalization by depth, by the same recurrence
+$W_{i+1}\le W_i/2+Pz_i$.
+Let $\zeta=B^{-6}$ and take a loss $\delta>0$ smaller than
+$\zeta/100$. If the final check does not already have normalized cost
+below $(1-\delta)n$, the number of secondary letters is at least
+$(1-2\delta)n/2$ for large $k$. Thus the sum of the primary counts
+is at most $(1+2\delta)n/2+k$. Write $u=n/(2k)$.
+At least $\zeta k/3$ primary labels have count at most
+$(1+\zeta)u$, by this bound and $1/u\le 2B^{-10}$.
+The sum of the normalized prices at primary entrances is
+$O_{D_*}(kn)$ by the recurrence. One of these eligible labels
+therefore has entrance price $O_{D_*}(n/\zeta)$.
+
+\paragraph{The same internal list in every primary interval.}
+Inside the interval for each primary label only letters with that label
+can branch. Give them independent internal choices for a list of
+three-scan tests. Multiply the number of bits opened by each such test
+by $2k$. For ordinary layers inside the interval open $2k$ bits per
+layer. The probability of this primary label is $1/(2k)$, so the
+mean bit increment condition at all depths is preserved.
+Use doubling intervals $[V,2V]$ to cover
+$B^{10}/2\le u\le M Q/2$. In each take
+\[
+     m=3^h\in[B^2,3B^2),\qquad
+     J\text{ the nearest multiple of }2m\text{ to }3V/m .
+\]
+The rounding is harmless since $V\ge B^{10}/2$.
+Put $\delta_0=B^{-5}$. For the eligible primary label pad its counts
+in the relevant internal test to $\ceil{(1+\zeta)u}$ by any fictitious
+letters. With target $u$ and extra count at most $\zeta u+1$,
+\eqref{centres} and \eqref{bill} hold since $J\asymp u/B^2$,
+$252(\zeta u+1)+324Jm\delta_0=o_{B\to\infty}(J)$ uniformly.
+Padding only increases the cost. It remains to verify that the
+entrance price of this internal test can be used with
+Lemma~\ref{cheap}.
+
+\paragraph{Internal accounting.}
+Measure the prices inside a primary interval in units of $2k$ bits.
+Before each internal test insert ordinary layers of the active label
+with depth ratio at least
+\[
+                           R=B^{40}(2+Q)^3 ,
+\]
+rounding the ending depth upwards to the next multiple of $3m$.
+An ordinary stretch of ratio $R'$ sends the normalized price $W$
+in these units to $W/R'+(1-1/R')z$ for $z$ active letters.
+At entry to the eligible primary interval $W=O_{D_*}(u/\zeta)$.
+In a single internal test the normalized increase per active letter
+is at most $C(J+1)$, by the three visits bound, and
+$\sum J=O_{d_*}(Q/B)$ by geometric summation. Thus at entrances to
+the ordinary stretches the price is
+$O_{d_*,D_*}((1/\zeta+Q+1)u)$, ignoring label costs.
+After any such stretch the price is at most
+$z+\delta_0 u/4$ for large $B$. Lemma~\ref{cheap} for the padded
+counts now yields some internal endpoint of cost at most
+$(1-3\delta_0/4)u$ in these units. Converting back gives a strict
+loss relative to $n$.
+
+The internal tests have total length
+$O_{d_*}(Q/B)$, and the stretches have total length
+$O_{d_*}((\ln B+\ln(2+Q))^2)$, together less than $Q/2$ since
+$Q>B^{20}$. Use the rest of the primary interval for ordinary
+layers of its label. The final stretch has ratio at least $e^{Q/3}$.
+The prior per-letter price, in units of $2k$, increased by at most
+$O_{d_*}(1+Q)$, so the increase divided by exit depth is at most
+$4k$ in original bits. This proves the estimate used for the short
+windows without assuming the existence of an eligible label there.
+
+We may charge all internal label choices in advance. Their total log
+number per letter is $O_{B,d_*}((1+\ln(2+Q))^2)$, since each letter
+is in at most one primary interval. The ceiling errors in all its
+internal tests total $O_{B,d_*}(k(1+\ln(2+Q)))$ bits per letter.
+Since $Q\le\ln k$ and the entrance depth exceeds $k^6$, the normalized
+aggregate errors tend to zero. Thus these costs do not affect the
+strict loss. The estimates use exactly the same test intervals and
+labels for all window lengths in \eqref{futureall}.
+
+\subsection{Completion}
+Each stage has a fixed loss bounded away from zero in terms of
+$B,d_*$ only. Use independent choices in successive stages, with
+ordinary free bits at restarts. At each restart the normalized log
+cardinality per letter tends to one, and throughout the tests the
+expected bit increments give $b(K)\ge1$. Hence $b(K)=1$.
+Resolving the exterior positions and summing the covers of
+Section~\ref{sec:realize} gives $\oh<1$, since the initial depths tend
+to infinity and no large integer window length was omitted.
+This proves Theorem~\ref{upper}.
+
+\section{What the tail norm loses at the ordinary threshold}\label{sec:plateau}
+We prove Theorem~\ref{plat}. Two consecutive tests will play different
+roles. The second forces almost the whole of a long weight plateau to
+carry letters which look identical at the precisions of the first.
+This avoids recording at the first precision which letters were used
+in the second test.
+%
+
+\subsection{An alphabet with new classes}
+Use a distinguished path and classes $C_j$ of probabilities
+$p_j=2^{-j-1}$ for $j\ge0$. Class $C_0$ is present initially.
+Class $C_j$, $j\ge1$, follows the distinguished path until its entry
+layer in stage $j$, then separates permanently by a marker.
+Keep the distinguished path as well. All classes have finite branching
+at each depth and compactness follows since a sequence with
+class indices tending to infinity converges to the distinguished path.
+
+Each stage tests the old classes jointly and then its new class.
+For a set of active classes of total probability $q$ use $T$
+equiprobable labels conditional on activity and a step of ratio $A$
+per label as in \eqref{miss}. At the first layer of the step starting
+at depth $r$ open $\ceil{T(A-1)r/q}$ bits for its label alone.
+The other paths are fixed throughout that step. The probability law
+chooses independent labels and fair bits within each class. Outside
+tests all classes already present have ordinary free bits. Each test
+gives expected bit increments at least the elapsed depth, and the
+probability of classes present between stages tends to one.
+Conditioning on the class index gives the same entropy lower estimate
+without charging the markers. Entrances will have total log cardinality
+at most their depth plus a lower order term. Thus $b(K)=1$.
+
+For $n$ letters with fewer than $T$ active occurrences and $qn\le T$,
+multiply the normalized log cost by $q$. It satisfies the recurrence
+\eqref{miss} up to the small entrance and ceiling errors, starting at
+$qn$. A missed label thus gives an actual cost per depth at most
+$2T/(qA)+o(1)$. At each test the entrance will be large enough for
+the $o(1)$ to hold even after counting all assignments of activity and
+labels on the $n$ positions.
+
+\subsection{One plateau}
+Choose successive plateau endpoints $k<J$ among multiples of $\nu$.
+At stage $j$ the earlier endpoint $k$ and an integer $P$ are given.
+On the $J-k$ positions $k<i\le J$ put
+\[
+                       v_i=2^{-P}(J-k)^{-1/p}.
+\]
+Choose a finite initial segment of unit weights. The next stage
+starts with $k_{\rm next}=J$ and $P_{\rm next}$ as specified below.
+
+For the first test use all older classes, $q=1-2^{-j}$, and take
+\[
+             T_1=k+\ceil{\sqrt k},\qquad A_1=k^2 .
+\]
+Choose the entrance $a$ so large that it exceeds $k^4$ times the sum
+of the old terminal depth, old log cardinality and one. Use ordinary
+bits on the old classes to reach $a$. Let
+$R=a A_1^{T_1}$ be the exit. The new class is still on the
+distinguished path at depth $R$.
+Put $\epsilon=2^{-4pR}$. Only now choose $J$, arbitrarily large
+relative to all parameters so far. At depth $J^4$ introduce the new
+class and use the second test, with
+\[
+              q=p_j,\quad T_2=\floor{J(1-\epsilon)},\qquad
+              A_2=\ceil{J/p_j^2}.
+\]
+Let $R'=J^4 A_2^{T_2}$ be the exit and set $P_{\rm next}=4R'$.
+We choose $J$ large enough for the entrance estimates. In particular the
+log label cost at the second entrance is $O(J\ln J)$ on $J+N$
+letters for fixed $N$, and the old costs up through depth $R$ can
+be treated as fixed when choosing $J$.
+
+The next plateau is chosen long enough for the weights to be
+nonincreasing. Its total norm is so small that $\omega_J\le
+2^{1-P_{\rm next}}$. In fact throughout the first half
+$k\le l\le (k+J)/2$ we have $H(l)\le\ln(1+P+1/p)$.
+On the second half $l<J$ the last term of this plateau gives
+$H(l)\le\ln(1+P+(\lz J)/p)$.
+We can require
+\begin{equation}\label{drop}
+ \ln(1+P_{\rm next}+1/p)\le J(1-\epsilon/2)\ln J,\qquad
+ \psi(l)\le\epsilon\ln l/4\quad(l\ge J).
+\end{equation}
+Indeed the coefficient of $J\ln J$ on the left in the first
+inequality tends to $1-\epsilon$ as $J$ increases.
+The first-half bound in the next plateau, and the second-half bound
+in this one with $J$ sufficiently large, now give
+$H(l)\le l(\ln l-\psi(l))$ eventually.
+
+For $t=\floor{J/2}$, the values $l\exp(-H(l)/l)$ for $t\le l<J$
+are at least $J/3$ for large $J$. In the first half of the next
+plateau they are at least $J^{\epsilon/2}$ by \eqref{drop}.
+Choose these latter bounds increasing from stage to stage, with
+$J^{\epsilon/2}\ge j(1+\ln(1+P+1/p))$, and the second-half
+lower bounds increasing beyond all preceding ones. This is possible
+because $\epsilon$ is fixed before $J$. It gives $H(t)/f(t)\to0$
+on these choices of $t$.
+
+\subsection{Counting two kinds of paths}
+Fix $N$. For all large stages $N\le \epsilon J$ and $N<\sqrt k$.
+Inspect $N+J$ letters, including the central window.
+If the count of $C_j$ is less than $T_2$, then $p_j(N+J)\le T_2$
+and the second test applies. Its normalized cost at the chosen missed
+exit is $O(p_j)+o(1)$. The tail is small enough by the choice of
+$P_{\rm next}$.
+
+In the other case at most $\epsilon J+N+1$ letters are outside $C_j$.
+All letters in $C_j$ agree through depth $R$.
+For any two such configurations, the total $p$th power of plateau
+weights on positions where at least one of the two letters lies
+outside $C_j$ is at most
+\[
+            \frac{2(\epsilon J+N+1)}{J-k}\,2^{-pP}
+                      \le C\epsilon 2^{-pP}.
+\]
+The whole plateau therefore contributes at most $C'2^{-R}$
+to their $D_N$ distance. This bound needs no specification of the
+exceptional positions. Resolve only the $N+k$ central and early
+letters by the first test. There are fewer than $T_1$ of them, so
+its selected exit costs $O(1/k)+o(1)$ per depth. Every cylinder in
+this cover is intersected with the second case before estimating
+its diameter.
+
+The two covers together have cost tending to zero at every positive
+exponent, by summing over depths on the two ranges. This proves
+Theorem~\ref{plat}. In particular, taking $\psi$ tending to infinity
+shows that even an unbounded additive saving in $\ln k$ in
+\eqref{future} need not give positive ordinary dimension for these
+metrics. Using the very same tail norms as supremum weights, with a
+constant normalization and one index shift, would force infinite
+ordinary dimension for every positive-information alphabet.
+
+\section{Full oscillation with tame covering growth}\label{sec:tame}
+We finish with Theorem~\ref{oscil}. Choose large integers $k_j$
+divisible by $\nu$ with $k_{j+1}=k_j^8$, and set
+\[
+      P_j=\ceil{\exp(k_j\sqrt{\ln k_j})},\qquad
+      v_i=2^{-P_j}\quad(k_j<i\le k_{j+1}).
+\]
+Use weight one in the initial segment.
+Then $\omega_{k_j}\le2^{-P_j+O(\ln k_j)}$. At stage $j$ use one
+exclusive step per label as in \eqref{miss}, with $k=k_j$,
+$T=4k$, $A=\ceil{\ln k}$ and initial depth $a=\ceil{\sqrt{P_j}}$.
+The exit depth is $aA^T<P_j/2$ for large $k$. Insert ordinary
+free bits between stages. The old log cardinality is negligible
+compared to $a$, and again $b(K)=1$.
+
+At $N=k$ there are only $2k$ letters to resolve. Equation \eqref{miss}
+gives an exit with normalized cost at most $8k/A+o(1)$.
+Consequently $\uh=0$. Also $\ln\Nb(K,2^{-r})=O((1+r)^2)$ since during stage $j$ this logarithm is $O(k_j r A)$ with
+$r\ge\sqrt{P_j}$, and the bound persists between tests.
+For large $r$ the number of indices with $\lz(1/v_i)\le 2r$
+is $O(1+r)$, since $k_{j+1}\le P_j$ eventually. The remaining tails
+have norm $O(2^{-3r/2})$ by summing successive plateaux.
+It follows that $\ln\Nb((X,D),2^{-r})$ is polynomially bounded in $r$.
+
+To prove $\oh\ge1$ take $N=k_j^2$.
+The central letters handle the range up to $4P_j$ with
+$O(k_j\sqrt{\ln k_j})=o(N)$ fine grid points as in
+Theorem~\ref{threshold}. For $l>j$ use exterior positions
+$k_l/2<i\le k_l$ on $4P_{l-1}\le r\le4P_l$.
+Their individual weights allow precision $\floor{r/2}$.
+A geometric grid with ratio $\sqrt{k_l}$ needs
+$O(k_l/\sqrt{\ln k_l})=o(k_l)$ points. It gives an exponent
+at least $c\sqrt{k_l}\,r$, which dominates $Nr$ uniformly
+since $\sqrt{k_{j+1}}=k_j^4$. Use the independent product of
+the blocks. This proves $\oh=1$ by \eqref{upperbound}.
+The lower estimate for this subsequence works with any alphabet
+law of positive lower information dimension.
+
+\section{Scope of the finite proofs}
+The accompanying Lean development \texttt{WeightBlocks} uses natural
+logarithms for prices. It constructs the actual length-$N$ output law
+in Theorem~\ref{threshold} and Corollary~\ref{direct}, including
+adaptive retention, the support inequality and the common rounding
+step. It also proves Lemmas~\ref{three} and \ref{cheap}, the finite
+missed-subset estimate of Section~\ref{sec:necessity},
+the missed-label estimate in \eqref{miss}, and the choice of interval
+in Lemma~\ref{adaptive} from an iid law. For the latter the finite
+proof uses dyadic summation in place of integration, first in the
+normalization $W=1$. Rescaling the reading, $L$, $G$ and $m$ by
+$1/W$ in the moment version gives the displayed estimate.
+The metric realization, the converse in Theorem~\ref{threshold},
+the association and allocation argument of
+Proposition~\ref{schedule}, and the dynamical and limiting arguments
+are mathematical proofs in this paper. No formal verification of the
+complete dimension theorems is claimed.
+
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/weighted-shifts}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/weighted-shifts/Lean/WeightBlocksStatement.lean}{Formal statements}}\par
+\begin{thebibliography}{9}
+\bibitem{EPR} F. Eisenbrand, D. P\'alv\"olgyi and T. Rothvo\ss,
+\emph{Bin packing via discrepancy of permutations},
+\href{https://arxiv.org/abs/1007.2170}{arXiv:1007.2170}.
+\bibitem{LPSS} C. Liu, G. Pessil, R. Shi and A. \'Spiewak,
+\emph{Mean Hausdorff dimension of full shifts},
+\href{https://arxiv.org/abs/2612.04016v2}{arXiv:2612.04016v2}.
+\bibitem{NN} A. Newman and A. Nikolov,
+\emph{A counterexample to Beck's conjecture on the discrepancy of
+three permutations},
+\href{https://arxiv.org/abs/1104.2922}{arXiv:1104.2922}.
+\end{thebibliography}
+\end{document}

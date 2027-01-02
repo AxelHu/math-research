@@ -1,0 +1,790 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+
+\hypersetup{pdftitle={Two integral prices for sharing a table of product vectors}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\row}{\mathcal R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PiD}{\mathcal P}
+\newcommand{\blue}{\mathcal B}
+\title{\vspace{-8mm}Two integral prices for sharing a table\\of product vectors}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Two integral prices for sharing a table of product vectors}}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\begin{abstract}
+One table of integer product vectors is used to recover several
+directions with distinct target entries at each site. Each direction
+has its own pair of terminal matrices and may mix all requested
+copies. We determine the replicated cost up to a factor tending to
+one, uniformly in the number of directions and the demand vector.
+The two prices are $2^n$ and $2^{n+1}/(n+1)$, according as the
+prescribed multiplier is odd or twice an odd integer. Even disjoint
+recovery groups attain the bound. For twice the top coefficient of a
+multiaffine polynomial in $n$ variables, the least number of integer
+evaluations in a fixed linear formula with integer coefficients is
+asymptotic to $2^{n+1}/(n+1)$ as $n$ runs through all lengths.
+Four consecutive integer nodes per variable suffice. The matrix
+lower bound uses two binary rank estimates and an integral lift.
+The construction cancels every lower coefficient while packing
+many formulas without reuse of any row within a direction.
+\end{abstract}
+
+\tableofcontents
+
+\section{The two problems}
+
+\subsection{One table, many directions}
+Let $n\ge1$, and let $X_i$ be finite sets. A row of a table is
+\[
+ f_r=f_{1r}\otimes\cdots\otimes f_{nr},\qquad f_{ir}\in\Z^{X_i}.
+\]
+We count rows with repetitions. For each of $H\ge1$ directions $a$
+choose one coordinate $t_{ia}\in X_i$ per site. In the main theorem,
+at each fixed $i$ these $H$ coordinates are distinct. Write
+$e_a=\bigotimes_i e_{t_{ia}}$ for the resulting basis tensor.
+Prescribe integer demands $S_a\ge0$ and integer multipliers $D_a\ne0$.
+A table with $R$ rows supplies these demands if
+\begin{equation}\label{tbl}
+ \sum_{r=1}^R f_r\otimes u_{ar}v_{ar}^{\mathsf T}
+             =D_a e_a\otimes I_{S_a}\qquad (1\le a\le H)
+\end{equation}
+for some $u_{ar},v_{ar}\in\Z^{S_a}$. All the factors $f_{ir}$ must
+be fixed before the choice of $a$. The two terminal vectors may
+depend on $a$. Each demand is tested on the whole table separately.
+In particular two different directions can use the same row.
+
+We will also impose the following stronger requirement. For every $a$
+there must be $S_a$ disjoint groups of rows, each giving $D_a e_a$
+by an integer linear combination. This implies \eqref{tbl}, by
+putting the coefficient on one terminal vector and using the same
+basis index on both. Rows are allowed to be idle.
+
+Let $R(m)$ be the least row count for the demands $mS_a$, leaving the
+multipliers fixed. Write $\rho=\lim_{m\to\infty}R(m)/m$, and write
+$\rho_{\rm dis}$ for the analogous quantity with disjoint groups.
+Both limits equal the corresponding infima, by concatenation. The
+distinction between $m$ and $D_a$ is essential. Put
+\[
+ L_a=\begin{cases}
+      2^n & D_a\text{ odd},\\
+      2^{n+1}/(n+1)& D_a\text{ twice an odd integer}.
+ \end{cases}
+\]
+
+\begin{thm}\label{main}
+Suppose every multiplier is odd or twice an odd integer. Define
+\begin{equation}\label{dual}
+ \PiD=\min_{t\ge0}\left(t+\sum_{a=1}^H(S_a-t/L_a)_+\right)
+    =\max_{\substack{0\le w_a\le1\\\sum_a w_a/L_a\le1}}
+          \sum_{a=1}^H w_a S_a .
+\end{equation}
+There are $\eps_n\to0$, independent of $H$, the sets, the directions,
+the demands and the multipliers, such that
+\begin{equation}\label{bounds}
+ (1-\eps_n)\PiD\ \le\ \rho\ \le\ \rho_{\rm dis}\
+       \le\ (1+\eps_n)\PiD .
+\end{equation}
+The first bound holds already for $R(m)/m$ at every positive $m$.
+\end{thm}
+
+For the equality in \eqref{dual}, any admissible weights give the
+lower bound on the minimum by splitting $S_a$ at $t/L_a$.
+Fill the budget in decreasing order of $L_a S_a$. Take $t$ at
+the last threshold if the budget binds and zero otherwise.
+Equality follows, with a possible fractional last weight.
+
+When all $S_a=S$ and all $L_a=L$, the price is
+$(1+o(1))S\min(H,L)$. Thus the saving from one more factor of two
+can be asymptotic to $n/2$. It persists with arbitrary integer
+matrix decoders. The distinct-coordinate hypothesis is used in
+charging for the shared rows. Our local rank inequalities apply
+to any word $t\in\prod_i X_i$, with no restriction on other words.
+
+A separate terminal rank error is also possible. Suppose an additive
+error in \eqref{tbl} is allowed whose flattening with the last
+index on one side has rational rank at most $r_a$. Then replace $S_a$
+by $(S_a-r_a)_+$, before replication if the errors scale with the
+demands. Indeed the integral kernel of the error in that index is
+saturated, since its quotient is isomorphic to a subgroup of a free
+abelian group. It therefore has a basis extendible to an integral
+basis of $\Z^{S_a}$. Right multiply by $(S_a-r_a)_+$ of the kernel
+columns and left multiply by the corresponding rows of the inverse
+basis matrix. This gives exactly the smaller identity. Conversely
+pad the smaller identity with zeros. This reduction concerns
+unrestricted terminal matrices.
+
+\subsection{Integer evaluations}
+Let $N_D(n)$ be the least $R$ for which
+\begin{equation}\label{eval}
+ D[x_1\cdots x_n]P=\sum_{r=1}^R c_r P(p_r),\qquad
+       c_r\in\Z,\quad p_r\in\Z^n
+\end{equation}
+for every multiaffine polynomial $P$ over $\Z$.
+The same coefficients must work for every $P$. Testing
+$\prod_i(v_i+x_i z_i)$, with arbitrary integer entries, is equivalent,
+since the monomials are among the tests.
+
+\begin{thm}\label{scalar}
+For odd $D$, $N_D(n)=2^n$. Uniformly over integers $D$ twice an odd
+integer,
+\[
+ \frac{2^{n+1}}{n+1}\le N_D(n)
+                \le(1+o(1))\frac{2^{n+1}}{n+1}.
+\]
+Both upper bounds hold using $p_r\in\{-1,0,1,2\}^n$.
+\end{thm}
+
+Formula \eqref{eval} restricts the row factors to $(1,p_{ri})$.
+Without this restriction one direction alone in \eqref{tbl} costs
+one row per copy. The relation between our two results comes from
+using the same integer formulas many times on a single table.
+
+\subsection{Context}
+Questions about integral restrictions and the cost of a multiplier
+occur in arithmetic tensor geometry
+\cite{ATG,SAC,Curve}. Here the row budget is common to several
+restrictions and we count a single product row once, irrespective
+of the number of directions that use it. In particular our size
+depends on the designated entries and on the permitted order of
+choices. No general classification of tensor prices is needed.
+
+For one site the disjoint version with unit multiplier is related
+to disjoint recovery in codes. Hyperplane tests and the binary
+simplex construction are standard there
+\cite{KKS,KY}. A separate test on each individual target does
+not by itself give the lower bound with mixed multipliers in
+\eqref{bounds}. For the even targets every ordinary binary test
+has zero right hand side. Sections~\ref{ranksec} and \ref{account}
+give the extra rank estimates and the joint accounting.
+
+The parity patterns in \eqref{eval} lead to Hamming coverings
+\cite{KP,Nilsson}. Nilsson varies the number of target syndromes,
+builds a near cover over finite fields and reserves positions for
+exceptions \cite[Sections 2--3]{Nilsson}. Here we also need integral
+weights cancelling all other coefficients and must pack the resulting
+formulas on one table. We give a direct construction without assuming
+a covering theorem. The only prime distribution fact used is that
+there is a prime $(1-o(1))x$ at most $x$, by the prime number theorem.
+
+\section{Matrix copies and binary rank}\label{ranksec}
+
+Fix one word and omit $a$. Choose any integer functionals $\ell_i$
+with $\ell_i(e_{t_i})=1$. Write
+\[
+ \alpha_r=\prod_i\ell_i(f_{ir}),\qquad
+ F_r=\#\{i:\ell_i(f_{ir})\text{ is even}\},\qquad
+ Q=\{r:F_r=0\}.
+\]
+The contracted identity is $\sum_r\alpha_r u_r v_r^{\mathsf T}=D I_S$.
+For odd $D$, reduction modulo two immediately gives
+\begin{equation}\label{odd}
+ S\le |Q|.
+\end{equation}
+More generally, any integer functional on the whole product, odd on
+the requested word, gives the same estimate with $Q$ its odd rows.
+
+Suppose now $D=2c$, $c$ odd. Use bars for reduction modulo two and put
+\[
+ L=\{r:\bar f_{ir}\ne0\ \forall i,\ F_r\le1\},\qquad
+ Z=\{r:\bar f_{ir}=0\text{ for some }i,\ F_r=1\}.
+\]
+Let $u(B)$ and $v(B)$ be the dimensions of the spans of the indicated
+binary terminal columns for $r\in B$.
+%
+
+\begin{lem}\label{support}
+Over any field let a family of coefficients $\lambda$ satisfy
+$\sum_{r\in B}\lambda_r U_r V_r^{\mathsf T}=0$, where the union
+of their supports is $B$. Then
+\[
+ \dim\brac{U_r:r\in B}+\dim\brac{V_r:r\in B}\le |B|.
+\]
+\end{lem}
+\begin{proof}
+Choose $J\subseteq B$ indexing a basis of the first span. If $z$
+annihilates $V_r$ for $r\in B\setminus J$, apply each relation to $z$.
+Independence gives $\lambda_r V_r^{\mathsf T}z=0$ for all $r\in J$.
+For each such $r$ some $\lambda_r$ is nonzero, so $z$ annihilates
+the entire family. The second dimension is at most $|B|-|J|$.
+This works even when no one relation has full support.
+\end{proof}
+
+\begin{prop}\label{twice}
+Every table \eqref{tbl} with $D=2c$, $c$ odd, satisfies
+\begin{equation}\label{half}
+ 2S\le u(L\cup Z)+v(L\cup Z)+u(Q)+v(Q)
+       \le |L|+|Q|+2|Z|.
+\end{equation}
+\end{prop}
+\begin{proof}
+The full contraction modulo two gives a zero relation supported
+exactly on $Q$. Change the functional at one position, allowing any
+coordinate there. The right hand side still vanishes. The union
+of the supports from these tests and the original one is $L$.
+Indeed a row that fails once can be read by changing this one
+test if its vector there is nonzero. A row with a zero vector or
+two failures can never be read by such a change. Apply
+Lemma~\ref{support} twice to obtain the second inequality.
+
+For the first, let $z$ annihilate the $\bar v_r$ for $r\in Q$.
+Lift $z$ arbitrarily to an integer vector $\tilde z$. In
+\[
+ 2c\tilde z=\sum_r\alpha_r(v_r^{\mathsf T}\tilde z) u_r
+\]
+every scalar on the right is even, by the choice of $z$ on $Q$
+and the parity of $\alpha_r$ elsewhere. Divide term by term by
+two and reduce. Outside $L\cup Z$ the original coefficients are
+divisible by four. Thus $z$ belongs to the span on $L\cup Z$
+and $S-v(Q)\le u(L\cup Z)$. Transposing \eqref{tbl} gives
+$S-u(Q)\le v(L\cup Z)$. Adding proves the claim.
+\end{proof}
+
+Each individual row in \eqref{half} charges at most one unit to $S$,
+as $Q\subseteq L$ and $Z$ is disjoint from $L$. The $Q$ term cannot
+simply be dropped. Take three copies of $e_t$ as rows and terminal
+pairs
+\[
+ ((1,0),(1,0)),\qquad ((1,2),(0,1)),\qquad ((1,0),(1,-1)),
+\]
+written as pairs of columns. Their outer products sum to $2I_2$,
+so $2S=4$ while $|L|=3$ and $Z$ is empty.
+
+\section{Charging the same rows across directions}\label{account}
+
+For a row $r$ and direction $a$ let $m_{ra}$ be the number of
+positions at which $\bar f_{ir}=\bar e_{t_{ia}}$. Call the row
+dedicated to $a$ if $m_{ra}\ge9n/10$. It can be dedicated to at most
+one direction. The rest are called ordinary. We will charge a
+dedicated row at most one across all the inequalities and make the
+same assertion up to a relative $1+o(1)$ for an ordinary row.
+
+Fix $a$. Take $\ell_i(e_{t_{ia}})=1$. For every other direction $b$,
+the $n$ coefficients at $(t_{ib})_{i=1}^n$ form an independent
+uniform binary string conditioned to have at least $n/4$ zeros.
+All other coefficients are independent fair bits. We use $0,1$
+as the integer representatives. A row dedicated to $b\ne a$ now
+has at least $n/4-n/10$ even readings. For large $n$ this is greater
+than one, so the row is never charged for $a$.
+
+Let $m=m_{ra}$ and let $z$ be the number of positions with
+$\bar f_{ir}=0$. At each of the $n-m-z$ remaining positions choose
+one non-target entry of $\bar f_{ir}$ that equals one. Expose every
+string that contains no chosen entry, and the unused independent bits
+outside the distinguished strings. Leave all the chosen strings
+intact. Without their conditioning, the $n-m-z$ readings are independent
+fair bits. This follows by exposing the other entries in these strings
+temporarily and using one fresh bit at each position. At most $n$
+strings need to be conditioned. Each meets the zero requirement
+with probability at least $1-\exp(-c_0 n)$ for an absolute $c_0>0$,
+by the binomial tail bound. The strings are independent before
+conditioning. The joint event thus has probability at least
+$(1-\exp(-c_0 n))^n>0$. For nonnegative costs it suffices to
+multiply the unconditioned bound by
+\[
+ \kappa_n=(1-\exp(-c_0 n))^{-n}=1+o(1).
+\]
+This is independent of $H$ even for arbitrarily large site alphabets.
+
+For the odd case, the expected charge in \eqref{odd} is at most
+$\kappa_n 2^{-n+m}$. In the even case divide \eqref{half} by two.
+If $z=0$, the unconditioned charge is
+$2^{-n+m}(n-m+2)/2$. If $z=1$ it is $2^{-n+m+1}$, and for $z\ge2$
+it vanishes. For $n\ge3$ the expected charge in either problem is
+therefore bounded by
+\begin{equation}\label{contribution}
+ \kappa_n\left(1+\frac1{n+1}\right)2^m/L_a.
+\end{equation}
+
+Take any weights in \eqref{dual} and multiply the inequalities by
+these weights. For a dedicated row use the pointwise bound
+$w_a\le1$ in its own direction and the exclusion of all others.
+For an ordinary row the sum of $w_a/L_a$ is at most one.
+There are at most $n$ indices with $m_{ra}>0$, by the distinctness
+assumption at each site. The extra contribution of $2^{m_{ra}}-1$
+in \eqref{contribution}, summed with weights $w_a/L_a$, is
+$O(n^2 2^{-n/10})$. Thus the weighted expected cost of any row is at
+most $1+o(1)$, uniformly. Maximizing gives the lower bound in
+Theorem~\ref{main}, including its finite replication assertion.
+
+\section{Integer differences}
+
+\subsection{Parity and multiplicity}\label{paritysec}
+At each $y\in\{0,1\}^n$ test \eqref{eval} on
+\[
+ P_y(x)=\prod_{i:y_i=1} x_i\prod_{i:y_i=0}(x_i-1).
+\]
+The top coefficient is one. If $p_r$ has parity word $x(r)$, then
+$P_y(p_r)$ is divisible by $2^{d(x(r),y)}$ for Hamming distance $d$,
+and odd precisely when $x(r)=y$. An odd multiplier therefore requires
+all $2^n$ parities. The alternating sum on the Boolean cube proves
+the corresponding upper bound, after multiplication by $D$.
+
+For $v=\nu_2(D)\ge1$ the odd-weight rows at each center occur in
+even numbers. For each $y$, at least one odd-weight row is within
+distance $v$ or some even-weight row lies within distance $v-1$.
+With $U_v(n)=\sum_{i=0}^v\binom ni$, counting two units at each
+corner gives
+\begin{equation}\label{sphere}
+ 2^{n+1}\le N_D(n)\max\{U_v(n),2U_{v-1}(n)\}.
+\end{equation}
+Indeed each odd-weight row gives one unit at every corner in its
+ball, and the same center has a second such row. An even-weight
+row gives two units on its smaller ball. For $v=1$ this proves
+the claimed lower bound.
+
+\subsection{A block with two radii}\label{block}
+Fix $q=2^a$, $a\ge2$, let $r=q-1$ and $w=q/2$. Index the positions in
+a block of size $r$ by the nonzero elements $p_i$ of $\FF_2^a$.
+For $c\in\{0,1\}^r$ put $\sigma(c)=\sum_i c_i p_i$.
+For each syndrome $j\in\FF_2^a$ the class $\sigma^{-1}(j)$ has
+$T=2^r/q$ words. Use arbitrary integer vectors $v_i,e_i$ at the
+sites, set $E=\bigotimes_i e_i$ and put
+\[
+ A_j(z)=\sum_{\sigma(c)=j}\left(\prod_i(2c_i-1)\right)
+           \bigotimes_i\left(v_i+\frac{1+z(2c_i-1)}2e_i\right).
+\]
+We use $F_j=A_j(1)$ and $G_j=A_j(3)$. Their entry shifts are
+$0,1$ and $-1,2$ respectively. The following identity holds
+even before any specialization of the background vectors.
+
+\begin{lem}\label{radii}
+With $b=3^{r-w}$ and $D_0=b(3^w-1)/q$ one has
+\begin{equation}\label{radius}
+       \sum_j F_j=E,\qquad G_j-b F_j=D_0 E,\qquad \nu_2(D_0)=1.
+\end{equation}
+\end{lem}
+\begin{proof}
+The first identity is the product of first differences.
+To see the second, multiply $A_j(z)$ by $q$ and expand the syndrome
+indicator using the characters of $\FF_2^a$. With the trivial character
+the sum over all $c$ gives $z^r E$. For a nonzero character indexed by
+$y$ there are exactly $w$ columns with $y\cdot p_i=1$. At each of
+these the signed binary sum gives $-2v_i-e_i$, independent of $z$.
+At all other sites it gives $ze_i$. Thus the nontrivial terms,
+including the phases $(-1)^{y\cdot j}$, have a common power $z^{r-w}$.
+Taking $z=3$ minus $b$ times the case $z=1$ leaves $(3^r-b)E$.
+Finally $\nu_2(3^2-1)=3$ and every subsequent squaring increases
+this valuation by one, since $3^{2^j}+1\equiv2\pmod 4$ for $j\ge1$.
+This gives $\nu_2(3^w-1)=a+1$.
+\end{proof}
+
+One more formula removes any odd factor at low cost. At two sites
+write $P(t)=(v_i+t e_i)\otimes(v_j+t e_j)$. Then
+$P(2)-2P(1)+P(0)=2e_i\otimes e_j$. Pairing up the $n$ sites and
+using a first difference on a possible last site gives
+\begin{equation}\label{small}
+  D_1=2^{\floor{n/2}},\qquad B_1=2^{n\bmod2}3^{\floor{n/2}}
+\end{equation}
+as multiplier and cost. For $n\ge2$ we may combine this with a
+formula of valuation one by B\'ezout's identity to obtain multiplier
+two. Hence at $n=2^a-1$ the upper bound is
+$2^{n+1}/(n+1)+B_1$. In the scalar problem take $v_i=(1,0)$ and
+$e_i=(0,1)$ at each site. In all uses of tensor identities below,
+products over disjoint sites are tensor products returned to their
+original order.
+
+\section{Syndrome classes at arbitrary lengths}\label{outer}
+
+A block length $2^a-1$ alone would give the desired constant only
+along a subsequence. We now synchronize many blocks. Let $n$ be
+large and take
+\[
+ \begin{gathered}
+ a=\floor{\tfrac78\log_2 n},\qquad q=2^a,\qquad r=q-1,\\
+ Q=\max\{p\text{ prime}:p\le\floor{n/r}-2\},
+ \qquad m=Q+1,\qquad h=\floor{q/Q}.
+ \end{gathered}
+\]
+Then $(m+1)r\le n$, $mq\sim n$, $m\to\infty$ and $m^3=o(q)$.
+Use $m$ primary blocks of length $r$, one spare block of length $r$
+and $n-(m+1)r$ ordinary sites. The ordinary sites always use full
+first differences. They contribute no extra factor in costs
+normalized by $2^n$.
+
+\subsection{The centers and the lines}
+Regard the syndromes as an alphabet of $q$ letters. For a center set
+$\CC\subseteq[q]^m$ put
+\[
+ N_{\CC}(x)=\sum_{c\in\CC}\sum_{i=1}^m
+          \ind_{\{x_\ell=c_\ell\ \text{for all }\ell\ne i\}},\qquad
+ R_{\CC}=\#\{x:N_{\CC}(x)\ne1\}.
+\]
+Thus multiplicities are kept, including the $m$ lines through
+the center itself. Identify $Qh$ of the letters with
+$\FF_Q\times\Z/h\Z$, calling the coordinates coarse and fine.
+Choose $m=Q+1$ nonzero vectors $p_i$ representing the distinct lines
+through zero in $\FF_Q^2$. Partition the words in these regular letters
+according to
+\[
+ (z,y)\longmapsto
+ \left(\sum_i z_i p_i,\ \sum_i y_i\right).
+\]
+The notation $[q]$ stands for any alphabet of size $q$.
+There are $A=Q^2 h$ classes, each of size $Q^{m-2}h^{m-1}$.
+Use one such class for $\CC$. A regular word that misses the required
+coarse check has a unique coordinate at which to correct its coarse
+letter. In that same coordinate the fine letter is then uniquely
+determined. Consequently
+\begin{equation}\label{exception}
+  R_{\CC}/q^m\le Q^{-2}+m Q/q=o(1/m),\qquad
+  \card{\CC}\le q^{m-1}/Q .
+\end{equation}
+The number of exceptions is the same for every class. Indeed the
+number of words with $N_{\CC}=1$ is
+\[
+ (Q^m-Q^{m-2})h^m+(q-Qh)m Q^{m-2}h^{m-1}.
+\]
+In the first term we used that a correct coarse check permits all
+$m$ lines. The second term counts the words with one irregular
+letter obtained by replacing a coordinate of a center. Two different
+centers cannot give the same such word.
+%
+
+\subsection{Eliminating the higher differences}
+Use subscripts $i$ for blocks. At letter $c_i$ put
+\[
+ g_i=G_{i,c_i},\qquad f_i=bF_{i,c_i},\qquad
+ \Delta_i=g_i-f_i=D_0E_i.
+\]
+The difference $\Delta_i$ is independent of $c_i$.
+For each $c\in\CC$ take the two products $\prod g_i-\prod f_i$,
+and multiply by the ordinary full difference $E_{m+1}$ on the spare
+block. We use the identity
+\begin{align}
+ \prod_{i=1}^m g_i-\prod_{i=1}^m f_i
+   &=\sum_i\Delta_i\prod_{\ell\ne i}f_\ell \notag\\
+   &\quad+\sum_{i<j}\Delta_i\Delta_j
+            \prod_{\substack{\ell<j\\\ell\ne i}}f_\ell
+            \prod_{\ell>j}g_\ell .                                  \label{second}
+\end{align}
+Expanding in the differences groups terms of order at least two
+by their first two changed positions.
+
+Subtract the last sum of \eqref{second}, aggregated over $\CC$.
+For each pair $i,j$, collect centers with the same projection off
+$i,j$, keeping their multiplicities as integer coefficients.
+There are at most $q^{m-2}$ different projections. Both differences
+can use any prescribed syndromes, even syndromes unrelated to the
+centers being corrected. Each costs two choices of radius.
+The total cost of this subtraction divided by $2^n$ is thus at most
+$4\binom m2/q^2$, since a specified syndrome costs $1/q$ of the full
+block.
+
+The first sum of \eqref{second}, after aggregation and inclusion
+of the spare block, gives
+\[
+ b^{m-1}D_0\sum_{x\in[q]^m}
+     N_{\CC}(x)\left(\prod_{i=1}^m F_{i,x_i}\right) E_{m+1}.
+\]
+For each exception add
+\[
+ b^{m-1}(1-N_{\CC}(x))
+     \left(\prod_{i=1}^m F_{i,x_i}\right)
+       (G_{m+1,j}-bF_{m+1,j}),
+\]
+where $j$ can again be arbitrary. This corrects omissions and
+overlaps with either sign. By \eqref{radius} the result is the
+full target with multiplier $b^{m-1}D_0$, of valuation one.
+
+\begin{proof}[Proof of Theorem~\ref{scalar}, upper bound for even multipliers]
+Combining the two primary products, the two corrections, and
+\eqref{small} to cancel the odd factor, we get
+\begin{equation}\label{scalarcost}
+ \frac{N_2(n)}{2^n}
+ \le\frac{2|\CC|}{q^m}+\frac{4\binom m2}{q^2}
+          +\frac{2R_{\CC}}{q^{m+1}}+\frac{B_1}{2^n}
+ \le \frac{2+o(1)}n .
+\end{equation}
+Here $m^3=o(q)$ makes the second term $o(1/n)$, and
+\eqref{exception} treats the third. The available scalar sites
+in all steps lie in $\{-1,0,1,2\}$. Scaling by the remaining odd
+integer finishes the proof.
+\end{proof}
+
+\section{Packing on common integer grids}\label{grids}
+
+The formula for one copy in \eqref{scalarcost} requires additional
+work to give \eqref{bounds}. An efficient formula that used the
+same small fraction of the grid on every repetition would give a
+poor table. We describe the packing explicitly.
+
+\begin{prop}\label{packing}
+For each $n$ sufficiently large, put
+\begin{equation}\label{gn}
+ g_n=\frac{2}{A}+\frac{4\binom m2}{q^2}
+                   +\frac{2R_{\CC}}{q^{m+1}}+\frac{B_1}{2^n}
+       =\frac{2+o(1)}n .
+\end{equation}
+For any finite family of target words and any $\eta>0$, a common
+table of $R$ rows allows each word separately at least
+$(1-\eta)R/2^n$ disjoint recovery groups with multiplier one, or
+at least $(1-\eta)R/(2^n g_n)$ disjoint groups with multiplier two.
+Each word can choose either option.
+\end{prop}
+
+\begin{proof}
+A box is a complete table with every entry of every site vector
+running over $\{0,\ldots,U-1\}$ independently. If $N=\sum_i|X_i|$,
+a box contains $U^N$ rows. We take many identical copies.
+Fix a word. We group only the $n$ selected coordinates, leaving
+all others fixed. Thus the construction can be used separately
+for every word. We may take $U$ even.
+
+For the two-radius part use base points whose selected entries
+are even integers from $2$ through $U-3$. The number of bases
+is $(1-o_U(1))U^N/2^n$ for fixed $n$. In one box prescribe a
+radius for every block. The shifts in a selected coordinate are
+either $0,1$ or $-1,2$. For a fixed radius they have opposite
+parities, so a shifted point uniquely determines the shift and
+then its even base entry. Consequently different bases cannot
+collide within this box. At one base, each block is partitioned
+into its $q$ syndrome classes. We use the same base throughout
+a formula. We now count boxes per formula at each base, allowing
+a common repetition of the whole schedule to clear all denominators.
+
+\smallskip
+\noindent\emph{Primary terms.}
+One box uses all $G$ on the $m$ primary blocks and another all $F$.
+Use $F$ on the spare block in both. The $A$ disjoint center classes
+give $A$ separate formulas in this pair of boxes, since a tuple of
+syndromes belongs to at most one class. Include all spare syndromes.
+The ordinary sites always use shifts $0,1$.
+Identify the alphabet arbitrarily with $\Z/q\Z$ and cycle through
+all $q^m$ coordinate translations of the entire partition.
+These are permutations of the syndrome labels, applied to all
+terms of the corresponding formulas. They preserve line incidences
+and \eqref{radius}. This costs $2/A$ boxes per formula and makes
+every fixed $x$ exceptional in exactly the fraction
+$R_{\CC}/q^m$ of all formulas.
+
+\smallskip
+\noindent\emph{Second-order terms.}
+For each pair $i<j$ use four boxes, one for each of the two
+radius choices at both $i$ and $j$. In all four, the other
+primary blocks below $j$ use $F$, and the blocks above $j$
+use $G$. The spare block uses $F$. Assign each of $q^2$
+formulas its own ordered pair of syndromes for the two differences.
+It may then use any of the remaining syndrome tuples, once repeated
+tuples within the formula have been combined with multiplicity.
+Different formulas are disjoint because of the two assigned letters.
+Thus the four boxes serve $q^2$ formulas, costing exactly the
+second term of \eqref{gn} for all pairs together.
+
+\smallskip
+\noindent\emph{Exceptions.}
+Use pairs of boxes with all primary radii $F$ and the two separate
+spare radii. At each $x$ give the correction requests different
+spare letters, up to $q$ per pair of boxes. Requests at different
+$x$ use disjoint primary classes. If the number of formulas is $J$,
+there are $J R_{\CC}/q^m$ requests at every $x$ by the translations.
+Repeating to make this divisible by $q$ gives the third term of
+\eqref{gn}. The choices of spare letters can depend on $x$.
+
+\smallskip
+\noindent\emph{Removing odd factors.}
+For \eqref{small} in a full box, split each selected coordinate
+pair into lines along $(1,1)$.
+Cut every line into consecutive triples, discarding at most two
+points per line. Their available fraction is $1-O(1/U)$.
+If one coordinate remains, use consecutive pairs there.
+Products of these groups recover $D_1 e_a$ on
+$(1-o_U(1))U^N/B_1$ disjoint groups per box.
+Replicate the two schedules so that they have exactly the same
+number of groups, by repeating each the number of groups of the
+other. Match the groups arbitrarily within each direction. At this
+stage the two outputs are already multiples of the target, so
+background vectors need not match between the two schedules.
+Combining by B\'ezout gives multiplier two and row cost per group
+at most $(1+o_U(1))2^n g_n$.
+
+For a word requesting multiplier one, every box, including the
+auxiliary ones, can instead be partitioned into ordinary Boolean
+differences using consecutive pairs of the selected entries.
+This yields one group per $2^n$ rows. Since $A=Q^2 h\sim mq\sim n$,
+\eqref{exception} gives the equality in \eqref{gn}. Taking $U$
+large proves the proposition.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+For fixed $n$ choose a table from Proposition~\ref{packing} with
+$\eta=1/n$. For a number $\lambda_n\ge1$ tending to one, depending
+only on $n$, this table provides each direction $a$ with at least
+$R/(\lambda_n L_a)$ disjoint groups. Multiply coefficients by the
+odd part of $D_a$ as needed. Take a minimizing $t$ in \eqref{dual}.
+For the demands $m' S_a$ take $\ceil{m'\lambda_n t/R}$ such
+tables. Complete any shortage with one dedicated basis row per
+missing copy. Taking $m'\to\infty$ yields
+\[
+ \rho_{\rm dis}\le\lambda_n t+\sum_a(S_a-t/L_a)_+
+                     \le\lambda_n\PiD.
+\]
+All cost ratios before this last limit are independent of the
+number of directions, apart from the rounding cost of a whole
+table. For the bounded set of small $n$ not covered above, the
+ordinary Boolean grid alone and dedicated rows give the upper
+bound with some finite $\eps_n$, for instance $1+\eps_n=2^n$.
+\end{proof}
+
+\section{Further bounds and verification}
+
+\subsection{Several factors of two}
+For $1\le v\le n$ the same methods give the uniform order
+\begin{equation}\label{many}
+ \log_2 N_{2^v}(n)=n-v\log_2(n/v)+O(v).
+\end{equation}
+For the lower bound use \eqref{sphere} and $U_v(n)\le(\e n/v)^v$,
+obtained by weighting the binomial expansion by $(v/n)^i$.
+For the upper bound split the variables into $v$ disjoint parts
+of sizes $\floor{n/v}$ and $\ceil{n/v}$. Theorem~\ref{scalar}
+and the elementary two-point rule for the bounded sizes give
+each part of size $k$ a formula costing at most $C2^k/k$, with
+an absolute $C$. Take their product and use $k\ge n/(2v)$.
+The packing in Proposition~\ref{packing} also takes products on
+disjoint blocks. For a fixed $v>1$ this argument loses a constant
+in the scalar bounds. It does not determine whether the leading
+constant from \eqref{sphere} is attainable. The upper and lower
+bounds in \eqref{many} apply to all odd multiples of $2^v$ as well.
+
+\subsection{Checks and scope}
+The Lean companion \texttt{IntegerDifferences}, using Lean 4.37.1,
+covers the following finite statements.
+
+\begin{itemize}
+\item \texttt{Correct.unit\_bound} and \texttt{unit\_rule\_iff}
+give the unit count. \texttt{Correct.even\_bound} and
+\texttt{Correct.double\_bound} give \eqref{sphere} and its
+specialization. The lower bounds allow arbitrary integer sites.
+\item \texttt{hamming\_radii} proves the two-radius identity after
+clearing $q$, and \texttt{hamming\_raw} constructs the odd multiple
+of two on every syndrome class.
+\texttt{double\_hamming} includes the integer correction, count
+and four-node restriction for $n=2^a-1$.
+\item \texttt{Table} asks for the entries of \eqref{tbl} for one
+target word. \texttt{Table.twice\_price} proves the final
+inequality in \eqref{half} from those entries, an odd $c$, and
+a product test with value one on the target. The proof includes
+Lemma~\ref{support}, the lifting and division, and the construction
+of the one-position tests.
+\texttt{tariff} sums these and the unit inequalities for any
+finite weighted tests, given their budgets on individual product
+rows. Weights there are integers after clearing denominators.
+\texttt{array\_bound} gives the odd case with arbitrary tests.
+\end{itemize}
+
+The uniform law and estimates of Section~\ref{account}, the passage
+to general lengths in Section~\ref{outer}, the simultaneous schedule,
+rank-error reduction and limiting assertions are paper arguments.
+In particular the formal statement of the weighted estimate does
+not provide the test law.
+%
+
+The separate script \texttt{checks/integer\_differences.py} checks,
+among other cases, every monomial for the complete corrected
+formulas in $12$ and $15$ variables. It also enumerates class
+translations and simultaneous pair corrections at two small
+parameter choices. The script is independent of the Lean proofs.
+
+\begingroup
+\small
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/integer-differences}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/integer-differences/Lean/IntegerDifferencesStatement.lean}{Formal statements}}\par
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KP}
+G.~A. Kabatiansky and V.~I. Panchenko.
+\href{https://www.mathnet.ru/eng/ppi717}{Unit sphere packings and
+coverings of the Hamming space}.
+Problems of Information Transmission 24 (1988), 261--272.
+
+\bibitem{Nilsson}
+W. Nilsson.
+\href{https://certxiv.org/abs/certxiv:2612.00134v4}{Asymptotically optimal binary Hamming coverings at every length}.
+certXiv 2612.00134, version 4 (2026).
+
+\bibitem{KY}
+S. Kurz and E. Yaakobi.
+\href{https://arxiv.org/pdf/2001.03433#page=2}{PIR codes with short block length}.
+Preprint, arXiv:2001.03433, Section II.
+\bibitem{KKS}
+F. Kazemi, S. Kurz and E. Soljanin.
+\href{https://arxiv.org/pdf/2001.09121#page=10}{A geometric view of the service rates of codes problem and its application to the service rate of the first order Reed--Muller codes}.
+Preprint, arXiv:2001.09121, Theorem 1.
+
+\bibitem{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}. Preprint, December 2026.
+
+\bibitem{SAC} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{Simultaneous adelic comparison and arithmetic tensor geometry}.
+Preprint, December 2026.
+
+\bibitem{Curve} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1941-L2015}{The arithmetic tensor curve and the zeros
+of Euler products}, Part I, The arithmetic of tensor prices.
+Preprint, December 2026. The three source links use revision
+\texttt{a2bbc6fd79ca} of \texttt{openai/math}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

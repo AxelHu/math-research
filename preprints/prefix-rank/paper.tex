@@ -1,0 +1,1042 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\dl}{\underline{\dim}_{\mathrm B}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\di}{\underline{\dim}_{\theta}}
+\newcommand{\da}{\overline{\dim}_{\theta}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssK}{\mathfrak s}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ent}{\mathsf H}
+\newcommand{\trr}{\mathcal T}
+\newcommand{\wire}{\mathsf E}
+\newcommand{\brac}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rr}{\mathord\preceq}
+\newcommand{\zz}{\preceq_{\Z}}
+\newcommand{\cube}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fm}{\mathsf M}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\setlength{\emergencystretch}{1.2em}
+\hypersetup{pdftitle={Rank error and growing depth in restrictions of prefix tensors}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\leaf}{\mathcal L}
+\newcommand{\pre}{\mathsf P}
+\newcommand{\ret}{\operatorname{ret}}
+\newcommand{\kw}{K_t}
+\title{\vspace{-8mm}Rank error and growing depth in\\restrictions of prefix tensors}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Rank error and growing depth in restrictions of prefix tensors}}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\begin{abstract}
+A prefix tensor records all the ancestors of a leaf, with one site at
+each level. We minimize the rank of the difference at the leaf cut.
+For a source with level-dependent branching and an arbitrary
+single-root target, the optimum over linear maps in every
+characteristic is attained by partial functions. The same holds at
+two levels with arbitrary row lengths. In that case a weighted
+support inequality implies an assignment of indivisible rows. We also
+compute a different criterion for degeneration to a binary first level.
+
+For two alternating branching numbers, interchanging their order leads to
+a variable-speed random walk. A single inverse sum of waiting times
+determines the fraction of rank retained up to absolute factors, and a
+test on slightly larger intervals characterizes vanishing relative error.
+For instance, taking the $m$th power of a fixed alphabet gives three
+distinct exponential scales in the number of periods. Exact conversion
+fails at $2^m$, relative error still vanishes at $5^m$, and the limiting
+exponential rate of retention sets in at $20^m$. At every fixed depth,
+all cut ranks have slack and all sufficiently high powers convert exactly.
+\end{abstract}
+
+\tableofcontents
+
+\section{The problem and the results}\label{sec:intro}
+
+Consider a device that reads the successive prefixes of a word. The
+number of output words available at a given depth provides a necessary
+condition for reproducing a second such device. A finer test must
+account for the fact that the choice at one prefix serves all its
+extensions. For general tensors, local matrices can superpose several
+choices and cancel unwanted terms. We ask how much this helps when the
+output must retain a specified fraction of an entire tree.
+
+\subsection{Prefix tensors}
+
+Let $S$ be a finite rooted tree, or a forest of rooted trees, of
+height $n\ge1$, with all leaves at depth $n$. Denote its level sets by
+$S_i$, its leaves by $\leaf(S)$ and the ancestor of a leaf $u$ at
+level $i$ by $u|i$. Distinct vertices have distinct labels, even when
+they belong to different trees. We work with
+\begin{equation}
+ \pre(S)=\sum_{u\in\leaf(S)}
+       e_u\otimes e_{u|1}\otimes\cdots\otimes e_{u|n}.
+ \label{eq:tensor}
+\end{equation}
+Site zero is the leaf site. Sites $1,\ldots,n$ are the observations.
+In particular the terminal label is repeated at two different sites.
+The root is not observed separately.
+
+Fix a field $F$. Write $S\to T$ when $\pre(T)$ can be obtained from
+$\pre(S)$ by one linear map at each site. All sites are aligned by
+depth. A \emph{routing} uses matrices whose columns are zero or standard
+basis vectors. Such a routing will always be constructed by selecting
+one source leaf for each desired target leaf, with compatible ancestor
+labels. Let
+\begin{align}
+ \mathrm{loss}_F(S,T)
+  &=\min_{A_0,\ldots,A_n}
+     \rank_{0\,|\,1\ldots n}
+          \big(\pre(T)-(\otimes_{i=0}^n A_i)\pre(S)\big),\\
+ \ret_F(S,T)&=1-\frac{\mathrm{loss}_F(S,T)}{\#\leaf(T)}.
+ \label{eq:ret}
+\end{align}
+The rank is the matrix rank of the indicated flattening. All target
+dimensions remain fixed while taking this minimum. We assume the
+target is nonempty in ratios. For $D\ge1$, $D S$ denotes $D$
+disjoint copies with their root labels included in every observation.
+The corresponding tensor is the direct sum of $D$ copies.
+
+\subsection{Finite classification}
+
+Given positive real numbers $a_1,\ldots,a_n$, charge one unit per leaf.
+At depth $i-1$ define the charge by
+\begin{equation}
+      c(v)=\ceil{\frac1{a_i}\sum_{w\text{ child of }v}c(w)}.
+ \label{eq:bill}
+\end{equation}
+Write $\cost_a(S)$ for the sum over the roots. If $E\subseteq\leaf(T)$,
+let $T[E]$ consist of its ancestors and the selected leaves. The empty
+tree has charge zero.
+
+\begin{thm}[Finite trees]\label{thm:rank}
+Suppose the target has one root.
+\begin{enumerate}
+\item For every $a$, a linear conversion $S\to T$ implies
+$\cost_a(S)\ge\cost_a(T)$.
+\item Suppose every vertex of $S$ at depth $i-1$ has $a_i$ children,
+and $S$ has $D$ roots. Then
+\begin{equation}
+ \#\leaf(T)-\mathrm{loss}_F(S,T)=
+ \max\{\#E: E\subseteq\leaf(T),\ \cost_a(T[E])\le D\}.
+ \label{eq:mainloss}
+\end{equation}
+A routing attains the minimum loss. If the target also has
+level-dependent branching, a single balanced allocation attains the
+optimum at every depth.
+\item At height two, let the source and target have row lengths
+$b_i$ and $d_j$ respectively. With arbitrary positive row lengths the
+left hand side of \eqref{eq:mainloss} is
+\begin{equation}
+       \max_{\phi}\ \sum_j\min\left(d_j,\sum_{\phi(i)=j}b_i\right).
+ \label{eq:pack}
+\end{equation}
+Here $\phi$ assigns each whole row to a single bin. Again a routing is
+optimal. This part permits any number of roots on either side.
+\end{enumerate}
+\end{thm}
+
+There are two separate issues in the theorem. A change of basis in the
+leaf space could allow small error without reproducing any particular
+column. We show in Section~\ref{sec:pivots} that the terminal
+observation rules this out, for all trees. The second issue is
+simultaneous linear coding in the remaining sites. We settle this for
+the classes above using a support comparison. The extra difficulty for
+variable row lengths is that a large row can pay several smaller demands
+numerically but must be given to at most one of them. In
+Section~\ref{sec:bins}, a reserve of whole rows pays for linear
+dependences created during induction.
+
+In the case of two target rows we can also classify coefficientwise
+degeneration. Put $M=\sum b_i$, $N=d_0+d_1$, and $\delta=M-N$.
+When $\delta\ge0$ the criterion is that one can place the items
+$(b_i-\delta)_+$ into two bins of capacities $d_0,d_1$ without exceeding
+either capacity. The exact criterion in \eqref{eq:pack} is to meet both
+demands using whole capacities $b_i$. The distinction already occurs
+for $(3,3,3)$ and $(4,4)$.
+See Theorem~\ref{thm:border}.
+
+\subsection{When the depth grows with the power}
+
+Fix integers $1<c<y<x$ with $\gcd(x,y)=1$. For $t\ge0$ let $A_t,B_t$
+be regular trees with branching lists
+\[
+                 A_t=(2c,(x,y)^t),\qquad B_t=(2,(y,x)^t).
+\]
+Here the pair in parentheses is repeated $t$ times. The sitewise
+$m$th tensor power of \eqref{eq:tensor} is another prefix tensor, on
+the levelwise product tree $S^{[m]}$. Its branching numbers are the
+$m$th powers of the original ones. Write
+\begin{equation}
+ L=c^m,\quad X=x^m,\quad Y=y^m,\quad \alpha=X/Y,\qquad
+ F_{m,t}=\ret_F(A_t^{[m]},B_t^{[m]}).
+ \label{eq:params}
+\end{equation}
+This example distinguishes exact conversion, retention bounded away
+from zero, and retention near one. Throughout the paper logarithms without
+subscripts are natural.
+
+\begin{thm}[Three scales]\label{thm:powers}
+For every field, all $m\ge1$ and $t\ge0$, the least number of copies
+of $A_t^{[m]}$ converting to $B_t^{[m]}$ is
+\[
+                    \ceil{\frac{\min(t+1,Y)}{L}} .
+\]
+In particular $F_{m,t}=1$ precisely when $t<L$. For each fixed $m$ the
+fractions are nonincreasing in $t$ with limit $L/Y$. As $m\to\infty$
+we have, uniformly for every integer $t\ge1$,
+\begin{align}
+ F_{m,t}
+   &=\exp(o(m))\max\left\{\frac L Y,\ \min\left(1,L\sqrt{\frac{\alpha}{t}}\right)\right\},
+   \label{eq:powerlaw}\\
+ 1-F_{m,t}&\ll_{c,x,y}\frac{t}{m\alpha L^2}.
+ \label{eq:nearone}
+\end{align}
+\end{thm}
+
+The multiplicative uncertainty $\exp(o(m))$ in \eqref{eq:powerlaw}
+means that the logarithm of the ratio, divided by $m$, tends to zero
+uniformly. For $(c,y,x)=(2,4,5)$, exact conversion first fails at
+$t=2^m$. At $t=5^m$ the relative error is $O(1/m)$. For every fixed
+$\varepsilon>0$ it is the retained fraction that is exponentially
+small throughout $t\ge(5+\varepsilon)^m$. If $t^{1/m}\to20$, or
+$\liminf t^{1/m}\ge20$, then $F_{m,t}=2^{-m+o(m)}$.
+
+We give a finite description without a subexponential error. For
+$1\le j<Y$ put
+\[
+  p_j=\{\alpha j\}(1-\{\alpha j\})/\alpha,\qquad
+  M(R)=\sum_{j=1}^R j/p_j\quad (0\le R<Y),\qquad M(Y)=\infty .
+\]
+Resetting the symbol $M$ here causes no ambiguity with the two-row
+problem. Define $K_t=\min\{1\le R\le Y:M(R)>t\}$.
+%
+
+\begin{thm}[Inverse time scale]\label{thm:inv}
+With the notation of \eqref{eq:params},
+\begin{equation}
+ \tfrac18\min(1,L/K_t)\ \le F_{m,t}\le\ 512\min(1,L/K_t).
+ \label{eq:finite}
+\end{equation}
+Along any sequence with $L\to\infty$,
+\begin{equation}
+ F_{m,t}\to 1\ \ \Longleftrightarrow\ \
+ \frac{t}{M(\min(Y,\floor{(1+\varepsilon)L}))}\to0
+ \quad\text{for every fixed }\varepsilon>0.
+ \label{eq:ifs}
+\end{equation}
+The assertions hold more generally for the two-step balanced process
+of Section~\ref{sec:cycle} with any reduced ratio $X/Y>1$,
+$Y\ge2$ and any initial integer $1\le L<Y$.
+\end{thm}
+
+The arithmetic evaluation of $M$ will use the nearest integer distance
+$\|u\|_{\R/\Z}$ and
+\[
+ \Delta(R)=\min_{1\le j\le R}\|j\alpha\|_{\R/\Z}.
+\]
+For the powers in \eqref{eq:params}, uniformly for $L\le R<Y$,
+\begin{equation}
+      M(R)\asymp_{c,x,y} \alpha R\big(mR+1/\Delta(R)\big).
+ \label{eq:nearest}
+\end{equation}
+Thus unusually close multiples are retained by the finite test.
+No lower bound of order $1/(mR)$ on $\Delta(R)$ is assumed.
+
+\subsection{Comparison with other tests}
+
+The tensor prices studied in \cite{ATG,SAC,Curve} compare powers,
+allow joint operations at a site and in the valued setting distinguish
+integral operations. We use only elementary consequences of their
+monotonicity and product rules. Our rounded charges are integer
+quantities on a particular class of tensors. We do not assert product
+or direct-sum rules for them on general tensors.
+
+The earlier prefix comparison \cite[Sections 2--4]{PD} already
+uses the integral surplus for linear forms and proves the rounded
+test for exact restriction between two level-regular trees.
+Its mixed cuts track selected observations. Here we keep the full
+list of ancestors, allow rank error and optimize the retained
+leaves, including the case of arbitrary rows at height two.
+The related problem in \cite{Delay} puts a delay constraint on
+an injection and allows integer multiples of a tensor. Our
+balanced allocation also occurs in the study of moduli of
+Cantor maps \cite[Section 3]{Moduli}, where the two directions
+of one mapping have to be realized together.
+Every nontrivial cut of \eqref{eq:tensor} has rank equal to the number
+of vertices at the deepest level on the side opposite site zero.
+Indeed, group the leaves by that ancestor. Each group contributes a
+rank-one block and different groups have disjoint supports on both
+sides. Choosing one entry per group gives an identity minor, so every
+nonzero Smith factor over $\Z$ is one. At every cut of $(A_t,B_t)$ the
+source rank is at least $c$ times the target rank. Also, for each
+\emph{fixed} $t$, every sufficiently high power converts by a routing
+according to Theorem~\ref{thm:powers}. Thus every nonnegative
+multiplicative monotone passes this comparison, as does any additive
+logarithmic price monotone under integral restrictions. This reasoning
+holds separately at each depth. It gives no simultaneous threshold for
+the depth as the power grows.
+
+For the two-level problem, a source with $l$ rows of the same length
+$b$ is a diagonal tensor of size $l$ with a size-$b$ identity between
+the other two sites. This is the setting of aided restriction
+\cite{CGLS}. We allow all the row sizes to vary, retain the individual
+sizes in the error problem, and consider ordinary formal degeneration
+with all three maps allowed to depend on the parameter. We distinguish
+these questions from partial degeneration with a designated map held
+fixed.
+
+\section{What a rank error discards}\label{sec:pivots}
+
+Let $e(T)=\#\leaf(T)$. We say that a set of leaves is accessible when
+the tree consisting of those leaves and their ancestors is a linear
+restriction. This definition does not require the linear maps to be
+coordinate projections.
+
+\begin{lem}[Pruning]\label{lem:prune}
+For any two forests of the same height,
+\[
+          e(T)-\mathrm{loss}_F(S,T)
+         =\max\{\#E:S\to T[E]\}.
+\]
+\end{lem}
+\begin{proof}
+For each $u\in\leaf(T)$ let $w_u=\otimes_{i=1}^n e_{u|i}$ be the
+column at site zero, and let $z_u$ be the corresponding column of one
+proposed output. If the rank error is $r$, the space
+\[
+         H=\{h:\sum h_u w_u=\sum h_u z_u\}
+\]
+has dimension $e(T)-r$. Choose $E$ of this cardinality so that the
+projection of $H$ onto the coordinates of $E$ is onto. For $v\in E$
+choose $h^{(v)}\in H$ with projection $e_v$. Replace the row of the
+decoder for $v$ by the combination with coefficients $h^{(v)}_u$.
+Project the observation sites onto the labels remaining in $T[E]$.
+The last projection kills every $w_u$ with $u\notin E$, whence the
+resulting column is exactly $w_v$. All changes of decoder used here
+belong to a single matrix.
+
+Conversely, include the smaller target in the full spaces and set the
+remaining leaf rows of the decoder equal to zero. The error has rank
+$e(T)-\#E$, by independence at the terminal site.
+\end{proof}
+
+The same proof works if one starts with just a list of observed depths
+containing the terminal depth. If the last observation is removed there
+need no longer be a different coordinate at which to perform the
+pruning.
+
+\section{A rounded charge}\label{sec:prices}
+
+We give a support lemma in a form valid over small fields. In
+particular, the argument does not take a point outside a finite union of
+proper subspaces.
+
+\begin{lem}[Integral surplus]\label{lem:surplus}
+Let $f_i$ be finitely many linear forms on a finite-dimensional space
+$V$ and let $w_i$ be integers, possibly negative. If
+\[
+                 \sum_{f_i(z)\ne0}w_i>0\qquad(0\ne z\in V),
+\]
+then $\sum_{f_i\ne0}w_i\ge\dim V$.
+\end{lem}
+\begin{proof}
+Drop the zero forms and group the others by kernel. In positive
+dimension, testing at any nonzero point gives a class of total weight
+at least one. Restrict to its kernel. Exactly this class disappears,
+since a hyperplane contains no distinct hyperplane. The hypothesis
+persists in the hyperplane, so induction proves the claim with the
+zero-dimensional case immediate.
+\end{proof}
+
+\begin{prop}\label{prop:charge}
+If $S\to T$ and $T$ has $b>0$ roots then
+\[
+                   \cost_a(S)\ge\cost_a(T)-b+1.
+\]
+\end{prop}
+\begin{proof}
+Fix all the local maps of the restriction. Choose target covectors
+for successive observations, pulling them back by the given maps.
+At any stage a vertex is active if none of the evaluations along its
+path has vanished. All roots are initially active.
+
+Suppose the displayed inequality fails. Then for the active source
+and target sets $U,V$ we have, initially,
+\begin{equation}
+       V\ne\varnothing,\qquad
+       \sum_{u\in U}c(u)\le\sum_{v\in V}(c(v)-1).
+ \label{eq:invariant}
+\end{equation}
+Write $U',V'$ for the full sets of children of these vertices. By
+\eqref{eq:bill}, at the next level $i$,
+\[
+ \sum_{u\in U'}c(u)
+ \le a_i\sum_{u\in U}c(u)
+ \le a_i\sum_{v\in V}(c(v)-1)
+ <\sum_{v\in V'}c(v).
+\]
+Choose the new target covector supported on $V'$. On its coordinate
+space, assign the pulled-back forms for $U'$ weights $c(u)$ and the
+coordinate forms for $V'$ weights $-(c(v)-1)$. If no nonzero choice
+preserves \eqref{eq:invariant}, Lemma~\ref{lem:surplus} implies that
+the sum of the weights on the nonzero forms is at least $\#V'$.
+The strict inequality just obtained rules this out, even if some
+source forms vanish identically.
+
+At the leaves the invariant forces the entire source to vanish and
+at least one target column to survive. Contraction at all observation
+sites cannot have this effect since the source leaf vector is mapped
+linearly onto the target leaf vector. This is a contradiction.
+\end{proof}
+
+The correction for unobserved roots is necessary. With $a_1=2$,
+a single root with two leaves and two roots with one leaf each have
+isomorphic tensors, and charges one and two. One can instead include
+a separate root observation and apply the proposition with a common
+virtual root.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}, parts 1 and 2 except balance]
+The first assertion is Proposition~\ref{prop:charge}. For the second,
+the source has unit charges everywhere. Conversely, give the root of a
+nonempty $T[E]$ as many distinct source roots as its charge requires.
+Each active target vertex $v$ with $c(v)$ assigned source vertices has
+enough children to give each target child its required charge. Make
+these assignments disjointly. At the last level each target leaf has
+one source leaf. Map the selected vertices to their assigned labels,
+and unused vertices to zero. Use the same selection in the decoder.
+The empty target needs no source. Lemma~\ref{lem:prune} now proves
+\eqref{eq:mainloss}.
+\end{proof}
+
+\section{Indivisible rows at two levels}\label{sec:bins}
+
+The following statement makes no reference to trees.
+
+\begin{lem}[Reserve rows]\label{lem:reserve}
+Let $V$ be finite-dimensional over any field. The nonzero linear forms
+$g_j$, $j\in J$, span its dual. Let $f_i$ be any finite family of forms
+and $b_i,d_j$ positive integer weights. Suppose that
+\begin{equation}
+       \sum_{f_i(z)\ne0} b_i \ \ge\ \sum_{g_j(z)\ne0} d_j
+                         \qquad(z\in V).
+ \label{eq:weighted}
+\end{equation}
+Allow also $\#J-\dim V$ extra items, each at least as large as every
+$b_i$. All the demands $d_j$ can be met by placing each item, including
+each $b_i$, in at most one bin. No constraint on eligible bins is
+imposed.
+\end{lem}
+
+\begin{proof}
+Keep a reserve of at least $\#J-\dim V$ items, each at least as large
+as every live item. Initially the extra items form the reserve. We
+induct on the sum of the number of live items and the number of bins.
+
+Suppose $f_i$ has the same kernel as $g_j$. If $b_i<d_j$, put it into
+bin $j$, subtract its weight from $d_j$ and remove $i$. At every test
+point we have reduced both sides of \eqref{eq:weighted} by the same
+amount. Now suppose $b_i\ge d_j$. If another target form has the same
+kernel as $g_j$, pay $j$ with one reserve item, keeping $i$ live.
+The remaining forms still span and the required reserve decreases by one.
+The comparison only gets easier. If $j$ is the sole member of its
+class, put $i$ into bin $j$ and restrict the comparison to $\ker g_j$.
+Delete $i,j$. No remaining target form vanishes identically, and the
+remaining forms span the dual of the hyperplane. The numbers of bins
+and dimensions have decreased together.
+
+Finally, if no surviving source form shares a kernel with a target form, move a
+\emph{largest} live item $i$ to the reserve and restrict to $\ker f_i$.
+Every target form survives, and the loss in dimension is at most one.
+All reserve items are large enough for subsequent uses. If any bins
+are left, \eqref{eq:weighted} implies that some live item remains.
+Thus the induction terminates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}, part 3]
+For a conversion to a two-level target, evaluate the first observation
+against $z\in F^J$. The remaining target matrix has rank
+$\sum_{z_j\ne0}d_j$. The corresponding rank on the source side before
+the other two maps are applied is $\sum_{f_i(z)\ne0} b_i$, with $f_i$
+the pulled-back forms. Use Lemma~\ref{lem:reserve} with the coordinate
+forms $g_j$. There are no extra items. This proves the integral
+assignment for full conversion. Any such assignment constructs a
+routing by choosing enough leaves in each assigned bin.
+
+For a pruned target, the same argument works with the surviving row
+lengths after omitting empty rows. For any assignment, bin $j$ retains
+at most the minimum in \eqref{eq:pack}, and those minima are
+simultaneously attainable. Apply Lemma~\ref{lem:prune}.
+\end{proof}
+
+\section{Balance at every depth}\label{sec:balance}
+%
+
+Consider a regular source and target with respective branching numbers
+$a_i,b_i$ at step $i$. Give a target vertex the number of assigned source
+vertices as its population. At a step with branching $a,b$ a population
+$j$ can distribute $aj$ children among $b$ bins. The balanced rule
+uses $\floor{aj/b}$ and $\ceil{aj/b}$, in the unique proportions giving
+the correct sum. We permit zero populations and use every available
+item, as unused children cannot improve the objective.
+
+\begin{prop}\label{prop:balance}
+Suppose that the terminal reward is the average of a nondecreasing
+discretely concave function $u$ of the populations. Balanced allocation
+maximizes the reward, and the optimal reward starting at a vertex is
+discretely concave in its population. In particular a single balanced
+assignment maximizes the number of nonempty target vertices at all
+depths and the ranks retained in \eqref{eq:mainloss} at those depths.
+\end{prop}
+\begin{proof}
+At the last step write $\widetilde u$ for the piecewise linear
+interpolation on $[0,\infty)$. Jensen's inequality bounds the average
+by $\widetilde u(aj/b)$, with equality for a balanced split. This bound
+is again nondecreasing and concave in $j$. Induct backwards. At any
+chosen terminal depth take $u(j)=\ind_{\{j>0\}}$. The rule is
+independent of that choice. Every accessible subtree has an assignment
+by Theorem~\ref{thm:rank}, and every assignment gives an accessible set
+by retaining one source per nonempty terminal vertex.
+\end{proof}
+
+For full conversion with $D$ starting copies, the minimum population
+at successive depths is
+\begin{equation}
+   w_0=D,\qquad w_i=\floor{a_iw_{i-1}/b_i}.
+ \label{eq:floor}
+\end{equation}
+The minimum is attained by following a smallest child at each step.
+Thus conversion is possible exactly when $w_n\ge1$. At a uniformly
+sampled target path the transition is instead unbiased rounding of
+$a_i j/b_i$. Both descriptions refer to the same deterministic
+allocation. The randomness is in the path.
+
+\section{Reversing a ratio}\label{sec:cycle}
+
+For \eqref{eq:params}, the first branching gives $DL$ individuals per
+target vertex. Thereafter \eqref{eq:floor} at a whole period becomes
+\[
+       w\longmapsto\floor{\alpha^{-1}\floor{\alpha w}}
+        =
+    \begin{cases}
+       w,&Y\mid w,\\
+       w-1,&Y\nmid w.
+    \end{cases}
+\]
+Indeed, the amount subtracted before the last rounding is
+$\{\alpha w\}/\alpha<1$. Starting at or above $Y$ guarantees perpetual
+survival. Below $Y$, the minimum falls by one per period. This proves
+the exact copy count in Theorem~\ref{thm:powers}.
+
+For the retention problem start with an arbitrary integer $0\le j\le Y$.
+At the first step of a period write $\alpha j=l+\xi$, where
+$l=\floor{\alpha j}$. The path receives $l$ with probability $1-\xi$
+and $l+1$ with probability $\xi$. Their means after the second step
+are $j-\xi/\alpha$ and $j+(1-\xi)/\alpha$ respectively. Consequently
+the two probabilities of moving one unit up or down agree and equal
+\begin{equation}
+            p_j=\xi(1-\xi)/\alpha.
+ \label{eq:jump}
+\end{equation}
+There is no other move except staying still. Both endpoints are
+absorbing and $p_j>0$ in the interior.
+
+Let $f_t(j)$ be the probability of a positive population after $t$
+periods. Proposition~\ref{prop:balance} gives $F_{m,t}=f_t(L)$ when
+the parameters come from powers. For all reduced ratios $\alpha>1$
+as in Theorem~\ref{thm:inv},
+\begin{equation}
+ f_0(j)=\ind_{\{j>0\}},\qquad
+ f_{t+1}(j)-f_t(j)=p_j\big(f_t(j-1)-2f_t(j)+f_t(j+1)\big)
+ \label{eq:heat}
+\end{equation}
+in the interior. Each $f_t$ is nondecreasing and concave in space
+and nonincreasing in time. Passing to the limit at fixed $Y$ gives a
+function with vanishing second difference and boundary values $0,1$.
+In particular
+\begin{equation}
+                    f_t(j)\downarrow j/Y .
+ \label{eq:floorline}
+\end{equation}
+
+\section{An inverse estimate with absolute constants}\label{sec:inverse}
+
+We first prove two estimates valid before using the arithmetic of
+$p_j$. For $1\le R<Y$,
+\begin{equation}
+                  1-f_t(R)\le t/M(R).
+ \label{eq:fail}
+\end{equation}
+To see this write $g_s=1-f_s$. Telescoping \eqref{eq:heat} gives
+\begin{align*}
+ \sum_{j=1}^{R}(j/p_j)(g_{s+1}(j)-g_s(j))
+    &=1-g_s(R)+R(g_s(R+1)-g_s(R))\\
+    &\le1.
+\end{align*}
+Sum in time and use $g_0(j)=0$ for $j\ge1$ and $g_t(j)\ge g_t(R)$
+on the interval.
+
+In the other direction, if $0\le u<t$ and $0\le r<Y$, then
+\begin{equation}
+      f_t(L)\le \frac{L}{r+1}
+           +\frac{L}{t-u}\sum_{j=1}^r\frac{f_u(j)}{p_j}.
+ \label{eq:restart}
+\end{equation}
+Indeed, for $d_s(j)=f_s(j+1)-f_s(j)$, concavity gives
+$d_s(r)\le1/(r+1)$ and $f_s(L)\le Ld_s(0)$. Now
+\[
+       d_s(0)=d_s(r)+\sum_{j=1}^r
+              \frac{f_s(j)-f_{s+1}(j)}{p_j}.
+\]
+Average from $s=u$ through $t-1$ and use monotonicity. For $u=0$
+and $r=Y-1$ this bounds the convergence error in \eqref{eq:floorline}
+by $(L/t)\sum_{j<Y,\ j>0}p_j^{-1}$.
+
+\begin{lem}[Translation of waiting times]\label{lem:translate}
+For $1\le r\le R<Y$,
+\begin{equation}
+ M(R)\ \ge\ \max\{1,\floor{R/(2r)}\}\,M(r),
+ \qquad M(r)\le4(r/R)M(R).
+ \label{eq:translate}
+\end{equation}
+\end{lem}
+\begin{proof}
+Extend \eqref{eq:jump} to every nonnegative integer by the same
+fractional-part formula. Then $p_{i+j}\le p_i+p_j$. In fact, multiplying
+the difference by $\alpha$ gives either $2vw$ or $2(1-v)(1-w)$, where
+$v=\{\alpha i\},w=\{\alpha j\}$, according to whether there is a carry.
+
+Take $a\in[1,r]\cap\Z$ minimizing $p_a/a$. In a block
+$[b+1,b+2r]\subseteq[1,R]$ let $u$ be the first multiple of $a$
+at least $b$. Then $u\le b+r-1$ and
+\[
+         p_{u+j}\le(u/a)p_a+p_j
+                       \le (1+u/j)p_j,\qquad 1\le j\le r.
+\]
+Thus $(u+j)/p_{u+j}\ge j/p_j$, and the block accounts for at least
+$M(r)$. Use disjoint blocks and monotonicity. The second bound follows
+by considering $R<4r$ and $R\ge4r$ separately.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:finite}]
+If $4\kw\ge Y$, use $f_t(L)\ge L/Y$. Otherwise
+$M(4\kw)\ge2M(\kw)>2t$, so \eqref{eq:fail} gives
+$f_t(4\kw)\ge1/2$. Monotonicity and concavity supply the stated lower
+bound for all $L$.
+
+We prove by induction on $R$ that
+\begin{equation}
+  1\le R<Y,\quad t\ge M(R)\quad\Longrightarrow\quad
+                   f_t(L)\le256 L/R \quad (1\le L<Y).
+ \label{eq:induct}
+\end{equation}
+It is immediate for $R<128$. Otherwise let
+\[
+   u=\ceil{t/2},\qquad H=\floor{R/4},\qquad r=\floor{R/128}.
+\]
+Then $M(H)\le t/2$, $M(r)\le t/64$ by the first inequality in
+\eqref{eq:translate}. Also $t-u\ge t/3$ since $t\ge1/p_1\ge4\alpha$.
+The induction hypothesis gives
+$f_u(j)\le256j/H\le1280j/R$. Inserting this in \eqref{eq:restart} gives
+\[
+       f_t(L)\le (128+3\cdot1280/64)L/R\le256 L/R .
+\]
+For $\kw>1$ use \eqref{eq:induct} at $R=\kw-1\ge\kw/2$. The case
+$\kw=1$ uses only $f_t\le1$.
+\end{proof}
+
+\section{When the retained fraction tends to one}\label{sec:vanish}
+
+Absolute multiplicative constants alone cannot settle this question.
+The test uses a small enlargement of the initial interval. Waiting
+times on that extra part reduce the probability of early extinction.
+
+\begin{proof}[Proof of \eqref{eq:ifs}]
+For fixed $\varepsilon>0$ put
+$R=\min(Y,\floor{(1+\varepsilon)L})$. By
+\eqref{eq:fail}, the condition on the right implies $f_t(R)\to1$,
+also true for $R=Y$. Concavity yields $f_t(L)\ge (L/R)f_t(R)$.
+Let $\varepsilon$ tend to zero.
+
+Conversely, pass to a subsequence where $R<Y$ and
+$t\ge\delta M(R)$ for fixed $\delta,\varepsilon>0$. Fix a large
+integer $k$ and take $h=\ceil{L/k}$. For $1/k<\varepsilon/2$ and
+$L$ sufficiently large, $L+h\le R$. Starting at $L$, prescribe
+successive descents by $h$, stopping at zero and shortening the last
+descent if necessary. From starting point $x$ let
+$a=\max(0,x-h)$ and $b=x+h$. A descent succeeds if $a$ is hit before
+$b$. The probability is $(b-x)/(b-a)\ge1/2$ since the walk is a
+martingale. There are at most $k$ descents. The chance of success in
+all of them is at least $2^{-k}$.
+
+For clarity, all these exit times have finite means. In each fixed
+interval there is a positive probability of leaving in at most its
+length in steps, uniformly over its starting points. The mean time
+from $x$ is
+\begin{equation}
+   \sum_{a<j<b}
+       \frac{(\min(x,j)-a)(b-\max(x,j))}{(b-a)p_j}.
+ \label{eq:green}
+\end{equation}
+This is the unique solution with zero boundary values and second
+difference $-1/p_j$ at $j$. One verifies the formula by taking one
+second difference of its piecewise linear numerator.
+
+By the strong Markov property, conditional on all descents succeeding,
+the expected duration of each is at most twice its unconditioned exit
+time. Indeed, success fixes the next starting point, so conditioning
+on the subsequent events does not further bias the current successful
+excursion. Each interior point is counted in at most two intervals.
+The numerator of \eqref{eq:green} divided by $b-a$ is at most
+$\min(j,2h)$. Hence the conditional mean of the whole trip is at most
+\begin{equation}
+  4\sum_{j\le R,\ j>0}\frac{\min(j,2h)}{p_j}
+      \ll \frac hR\big(1+\log(R/h)\big)M(R).
+ \label{eq:smalltrip}
+\end{equation}
+Use \eqref{eq:translate} first up to $2h$, then on each dyadic range
+above $2h$, where the summand is bounded by $j/p_j$ times $2h/j$.
+Rounding endpoints changes only the absolute constant.
+
+For sufficiently large fixed $k$ depending on $\delta,\varepsilon$,
+the right side of \eqref{eq:smalltrip} is at most $t/2$ for all large
+$L$. Conditional Markov inequality therefore gives
+$1-f_t(L)\ge2^{-k-1}$. This proves necessity.
+\end{proof}
+
+The condition $L\to\infty$ matters. Even the first possible time for
+absorption at zero depends on the number of discrete steps available.
+
+\section{A single near-divisibility parameter}\label{sec:arithmetic}
+
+We evaluate $M(R)$ on the exponential range of interest. The one
+external arithmetic input concerns rational powers with a denominator
+in the approximating rational that is itself allowed to vary.
+
+\begin{lem}\label{lem:cz}
+For the parameters of \eqref{eq:params} there is a sequence
+$\eta_m\ge0$ tending to zero such that simultaneously
+\[
+           \|j\alpha\|_{\R/\Z}\ge e^{-\eta_m m}/j,
+          \qquad 1\le j<Y .
+\]
+\end{lem}
+\begin{proof}
+Use the Main Theorem of Corvaja and Zannier
+\cite[inequality (1.1)]{CZ} in the group generated by $x/y$,
+with scalar $1$, degree $1$, $u=(x/y)^m$, $q=j$.
+Here $ju>1$ is rational and nonintegral because $j<Y$.
+Its trace is not an integer and the pseudo-Pisot exception does not
+apply. The absolute height is $x^m$, and $j<y^m$. Thus for each
+fixed $\rho>0$ there are at most finitely many such pairs with
+$\|j\alpha\|_{\R/\Z}<x^{-m\rho}j^{-1-\rho}$. Since
+$x^{-m\rho}j^{-\rho}\ge(xy)^{-m\rho}$ and $\rho$ is arbitrary,
+the assertion follows.
+\end{proof}
+
+In what follows the implicit constants in two-sided comparisons may
+depend on the three fixed integers. We have
+\[
+          \tfrac12\|j\alpha\|_{\R/\Z}
+          \le\alpha p_j\le \|j\alpha\|_{\R/\Z}.
+\]
+%
+
+\begin{prop}\label{prop:arithmetic}
+The estimate \eqref{eq:nearest} holds uniformly for $L\le R<Y$.
+\end{prop}
+\begin{proof}
+We first prove the lower bound for the term $m\alpha R^2$. Let
+$Q=\floor{\sqrt R}$ and choose a reduced fraction $a/b$, $1\le b\le Q$,
+with $|\alpha-a/b|\le1/(bQ)$ by the pigeonhole principle.
+Lemma~\ref{lem:cz} gives $b\ge Qe^{-\eta_m m}$. In any block of
+$b$ consecutive indices, the fractional parts of $j\alpha$ are within
+circle distance $1/Q$ of a translate of the $b$-point grid, under a
+bijection. Indeed, take the actual initial phase and approximate only
+the next $b-1$ increments. In a dyadic interval $[u,2u)$,
+$R^{-1/10}\le u\le1/4$, a complete block therefore contributes at
+least $bu-O(1)$ points. This is at least $bu/2$ for large $m$ uniformly
+in $R$, because $R\ge c^m$. There are $\gg R/b$ complete blocks in
+$[R/2,R]$. Each interval contributes $\gg \alpha R^2$ to $M(R)$
+and there are $\gg m$ such intervals. Finitely many small powers are
+absorbed into the constants.
+
+Choose $1\le l\le R$ attaining $\Delta=\Delta(R)$. For each multiple
+$kl\le R$ we have $kl/p_{kl}\ge\alpha l/\Delta$. Summing proves the
+lower bound for the other term, $\alpha R/\Delta$.
+
+For the upper bound, if $R\Delta\ge1/2$, the points
+$\{j\alpha\}$, $0\le j\le R$, are $\Delta$-separated on the circle.
+Order the points on the two sides of zero and sum the harmonic series
+to get $M(R)\ll\alpha R^2(1+\log R)$.
+
+If $R\Delta<1/2$, let $d$ be a nearest integer to $l\alpha$.
+Then $\gcd(d,l)=1$, since dividing a common factor would improve the
+minimum. For $l\nmid j$,
+\[
+ \|j\alpha\|_{\R/\Z}\ge
+       \|jd/l\|_{\R/\Z}-j\Delta/l
+       \ \ge\ \tfrac12\|jd/l\|_{\R/\Z}.
+\]
+Each nonzero residue occurs at most $2R/l$ times. Summing their
+reciprocal distances contributes at most $O(\alpha R^2(1+\log R))$
+to $M(R)$. The multiples satisfy
+$\|kl\alpha\|_{\R/\Z}=k\Delta$ and contribute at most
+$2\alpha R/\Delta$. Since $\log R\le m\log y$, this proves the bound.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:powers}]
+The copy criterion and the fixed-power limit were proved in
+Section~\ref{sec:cycle}. Estimate \eqref{eq:nearone} follows from
+\eqref{eq:fail} and Proposition~\ref{prop:arithmetic} at $R=L$.
+
+For the lower bound of \eqref{eq:powerlaw} put
+$R_0=\max(L,\ceil{\sqrt{t/\alpha}})$. Since $p_j\le1/(4\alpha)$,
+if $R_0<Y$ then $M(R_0)\ge2\alpha R_0^2$ and $f_t(R_0)\ge1/2$.
+Interpolate by concavity and use \eqref{eq:floorline} as well. If
+$R_0\ge Y$ the bound from \eqref{eq:floorline} alone is sufficient
+within an absolute factor.
+
+For the upper bound, Lemma~\ref{lem:cz} separates the phases of the
+integers $0\le j<R$ by at least $e^{-\eta_m m}/R$ for every $2\le R\le Y$.
+Thus
+\[
+           \sum_{1\le j<R}\frac1{p_j}
+                    \le \alpha R\exp(o(m))
+\]
+uniformly, by ordering on both sides of zero. With
+$R=\min(Y,\ceil{\sqrt{t/\alpha}})$ use the trivial bound $1$ if
+$R\le L$. Otherwise take $r=R-1,u=0$ in \eqref{eq:restart}.
+Here $R\le2\sqrt{t/\alpha}$, so the resulting bound is at most
+$(L/R)\exp(o(m))$. This proves the claimed uniform logarithmic estimate.
+\end{proof}
+
+The finite and the exponential assertions have different content. For
+instance \eqref{eq:ifs} and \eqref{eq:nearest} keep a single unusually
+small $\|l\alpha\|_{\R/\Z}$ visible, even if its effect on the
+logarithmic rate is negligible.
+
+\section{A coefficient limit at two levels}\label{sec:border}
+
+We finish with a distinct relaxation of the finite problem. Suppose
+that the source has first-level rows of sizes $b_1,\ldots,b_k$ and
+the target has two rows of sizes $d_0,d_1>0$. Use a parameter $z$.
+A formal degeneration means a restriction over $F((z))$ whose output
+has entries in $F[[z]]$ and reduces to the target modulo $z$. This
+description is unchanged if the local maps are required to have Laurent
+polynomial entries, by truncating sufficiently far out. Over $\mathbb C$
+we also consider ordinary coefficient limits of restrictions.
+
+\begin{thm}[Two-row degeneration]\label{thm:border}
+Let $M=\sum b_i$, $N=d_0+d_1$ and $\delta=M-N$. A formal degeneration
+exists exactly when $\delta\ge0$ and there is an assignment $\phi$ with
+\begin{equation}
+               \sum_{\phi(i)=j}(b_i-\delta)_+\le d_j
+                   \qquad(j=0,1).
+ \label{eq:deg}
+\end{equation}
+Over $\mathbb C$ the same test characterizes coefficient limits.
+\end{thm}
+\begin{proof}
+Use an invertible change at the first observation so that the two
+target matrices are $I_N$ and
+$B_0=\diag(0^{d_0},1^{d_1})$. The output matrices before reduction
+are
+\[
+                        \sum_i u_i C_i,\qquad \sum_i v_i C_i ,
+                 \qquad \rank C_i\le b_i.
+\]
+Conversely every such expression gives a restriction, by factoring
+each $C_i$ through $b_i$ coordinates. The first matrix is invertible
+over $F[[z]]$, so $M\ge N$. We may assume each $u_i$ is nonzero.
+If necessary perturb it by a sufficiently high power of $z$ so its
+contribution to the reduction does not change.
+
+Absorb $u_i$ in $C_i$ and multiply both matrices on the left by the
+inverse of the first. The second now takes the form
+\begin{equation}
+       B=R\diag(\lambda_i I_{b_i})P,\qquad RP=I_N,
+             \qquad\lambda_i=v_i/u_i,
+ \label{eq:compression}
+\end{equation}
+where $P:F((z))^N\to F((z))^M$ and $B$ reduces to $B_0$.
+The intersection of $\operatorname{im}P$ with block $i$ has dimension
+at least $k_i=(b_i-\delta)_+$. These intersections form a direct sum.
+On it $R$ is injective and takes each intersection to eigenvectors of
+$B$ with eigenvalue $\lambda_i$. In particular
+$\prod_i(w-\lambda_i)^{k_i}$ divides the characteristic polynomial
+of $B$, including when some eigenvalues agree.
+
+Every $\lambda_i$ with $k_i>0$ is integral, since it satisfies a monic
+polynomial over the valuation ring. Equivalently a negative valuation
+would make its highest power the unique term of least valuation.
+Monic division preserves integrality. Reducing the divisibility gives
+\eqref{eq:deg} by assigning each such $i$ to the residue of $\lambda_i$.
+For a convergent complex sequence use perturbations tending sufficiently
+fast to zero, then take a convergent subsequence of the bounded
+eigenvalues with $k_i>0$. Divisibility persists by monic division.
+
+For sufficiency choose distinct $\lambda_i\in F[[z]]$ with residues
+prescribed by the assignment for $k_i>0$. This is possible even
+over a finite field, using distinct positive powers of $z$ as
+perturbations. Spend $k_i$ coordinates of block $i$ on separate diagonal
+positions with output entries $(1,\lambda_i)$. If $\delta=0$ this
+already completes the construction.
+
+Otherwise put $r_i=b_i-k_i$. Each $r_i\le\delta$, and
+$\sum r_i=N-\sum k_i+\delta\ge\delta$. Place the remaining positions
+in $\delta$ lists cyclically, taking the $r_i$ from each block
+consecutively. Every list is nonempty, with no block represented
+twice in one list. From a list of $s+1$ distinct nodes $\lambda_i$ we
+obtain $s$ further diagonal positions with entries
+$(1,w_1),\ldots,(1,w_s)$ for any distinct $w_j\in F[[z]]$.
+
+Indeed, identify a vector of length $s$ with the values of a polynomial
+of degree $<s$ at the $w_j$. The map $P$ evaluates it at the $s+1$
+nodes. The map $R$ interpolates a polynomial of degree at most $s$
+from those values and evaluates at the $w_j$. This gives $RP=I$.
+Multiplying the values at the nodes by the nodes themselves first
+corresponds to multiplying the polynomial by its variable, still
+within degree $s$. Thus $R\diag(\lambda_i)P=\diag(w_j)$ on the list.
+A singleton list is unused. The total new dimension is
+$\sum r_i-\delta=N-\sum k_i$. Choose residues of the new positions to
+fill the two deficits and reorder the coordinates. This gives a
+rational-function degeneration and, in the complex case, a sequence
+by specialization at small nonzero parameters.
+\end{proof}
+
+\paragraph{Relation to invariant factors.}
+In \eqref{eq:compression}, the columns of $P$ followed by a basis
+of $\ker R$ give a basis in which $B$ is the leading principal
+submatrix of the large operator. Conversely any such basis gives a
+pair $R,P$. This matrix problem is classical. See Thompson
+\cite{Thompson} and Marques de S\'a \cite[Theorem 5.4]{Sa}.
+For two split diagonalizable matrices the interlacing of invariant
+factors says that each eigenvalue multiplicity changes by at most
+$\delta$. Indeed each linear factor divides precisely the final
+invariant factors in number equal to its multiplicity, and the
+two chains of lengths $N,M$ interlace with index shifts $0,2\delta$.
+Thus for distinct $\lambda_i$ one can also obtain the compression
+used above by keeping $k_i$ copies and choosing all remaining
+eigenvalues simple and new when $\delta>0$. Our proof gives the
+interpolation maps explicitly and tracks the residues needed for
+the two target rows.
+For $(b_i)=(3,3,3)$ and $(d_j)=(4,4)$ the minimum rank error is one.
+In \eqref{eq:deg} the three indivisible parts have size two, so a
+degeneration exists. More generally for $2k+1$ equal rows of size $b$
+and $d_0=d_1=kb+h$, $k,h\ge1$, full exact conversion always fails.
+Degeneration holds precisely when $kb\ge(2k+1)h$. Indeed, when
+$\delta=b-2h\ge0$ every compulsory part has size $2h$ and the busier
+bin takes at least $k+1$ parts. The displayed condition already forces
+$\delta\ge0$.
+
+\section{Verification and scope}
+
+All rank-error statements use a single flattening of the difference.
+The coefficient limit in Section~\ref{sec:border} uses a different
+order of operations. Neither convention models small norm error with
+bounded local operator norms.
+
+The accompanying Lean development \texttt{CantorModuli} treats the
+rank-error map, pivot extraction, rounded charges with rational
+parameters, balanced optimization, the periodic reduction, the finite
+copy criterion and the absolute constants in \eqref{eq:finite}.
+\texttt{PrefixChoice} treats indivisible rows, including the equivalence
+between a rank budget and packing the pruned two-level target.
+The stopping argument in \eqref{eq:ifs}, the Diophantine estimates and
+the degeneration theorem are proved here on paper. The independent
+finite checks compare allocation with exhaustive leaf subsets, verify
+the bounds in examples and test the interpolation identities in exact
+arithmetic.
+
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/prefix-rank}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/prefix-rank/Lean/WholeRowsStatement.lean}{Formal statements}}\par
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CGLS} M. Christandl, F. Gesmundo, V. Lysikov and V. Steffan.
+\href{https://doi.org/10.1137/23M1554898}{Partial degeneration of tensors}.
+See also \href{https://arxiv.org/abs/2212.14095}{arXiv:2212.14095},
+Section 4.
+
+\bibitem{CZ} P. Corvaja and U. Zannier.
+\href{https://arxiv.org/pdf/math/0403522#page=2}{On the rational
+approximations to the powers of an algebraic number}.
+Main Theorem, inequality (1.1).
+
+\bibitem{Thompson} R. C. Thompson.
+\href{https://doi.org/10.1016/0024-3795(79)90144-7}{Interlacing
+inequalities for invariant factors}.
+\emph{Linear Algebra Appl.} \textbf{24} (1979), 1--32.
+
+\bibitem{Sa} E. Marques de S\'a.
+\href{https://doi.org/10.1016/0024-3795(79)90145-9}{Imbedding
+conditions for $\lambda$-matrices}.
+\emph{Linear Algebra Appl.} \textbf{24} (1979), 33--50.
+
+\bibitem{PD} \emph{Prefix tensors and dimensions of sub-self-similar sets}.
+Companion manuscript (\texttt{prefix-dimensions}).
+
+\bibitem{Delay} \emph{Integral multiples and delay in restrictions
+of prefix tensors}. Companion manuscript (\texttt{prefix-delay}).
+
+\bibitem{Moduli} \emph{Sharp moduli for maps and embeddings of
+Cantor spaces}. Companion manuscript (\texttt{cantor-moduli}).
+\bibitem{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}. Preprint, December 2026.
+
+\bibitem{SAC} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{Simultaneous adelic comparison and arithmetic tensor geometry}.
+Preprint, December 2026.
+
+\bibitem{Curve} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1941-L2015}{The arithmetic tensor curve and the zeros
+of Euler products}, Part I, The arithmetic of tensor prices.
+Preprint, December 2026. The three source links use revision
+\texttt{a2bbc6fd79ca} of \texttt{openai/math}.
+
+\end{thebibliography}
+\end{document}
