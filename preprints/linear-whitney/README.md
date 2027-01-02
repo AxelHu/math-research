@@ -1,6 +1,6 @@
 # Linear Whitney extension and complemented ideals of flat functions
 
-[PDF](paper.pdf) · [TeX](paper.tex) · 24 pages · [Preprint index](../)
+[PDF](paper.pdf) · [TeX](paper.tex) · 24 pages · [Preprint index](../) · [Hexagon 2701.01351v1](../../publications/2701.01351/)
 
 The two papers distinguish extension for given bounds from a continuous linear operator on the whole space.
 

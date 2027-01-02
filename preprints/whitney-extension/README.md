@@ -1,6 +1,6 @@
 # From the Borel map to Whitney extension on closed sets
 
-[PDF](paper.pdf) · [TeX](paper.tex) · 23 pages · [Preprint index](../)
+[PDF](paper.pdf) · [TeX](paper.tex) · 23 pages · [Preprint index](../) · [Hexagon 2701.01350v1](../../publications/2701.01350/)
 
 The two papers distinguish extension for given bounds from a continuous linear operator on the whole space.
 

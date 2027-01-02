@@ -1,6 +1,6 @@
 # Spatial profiles of multiplicative orbits
 
-[PDF](paper.pdf) · [TeX](paper.tex) · 32 pages · [Preprint index](../)
+[PDF](paper.pdf) · [TeX](paper.tex) · 32 pages · [Preprint index](../) · [Hexagon 2701.01348v1](../../publications/2701.01348/)
 
 The first paper orders the multipliers by size. The second retains the positions in the exponent window.
 

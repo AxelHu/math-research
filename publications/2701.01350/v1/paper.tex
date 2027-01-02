@@ -1,0 +1,2156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={From the Borel map to Whitney extension on closed sets},pdfsubject={Mixed ultradifferentiable classes and the Beurling extension problem}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Mixed Whitney extension}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\mcM}{\mathcal M}
+\newcommand{\mcP}{\mathcal P}
+\newcommand{\mcR}{\mathcal R}
+\newcommand{\mcQ}{\mathcal Q}
+\newcommand{\mcB}{\mathcal B}
+\newcommand{\mcD}{\mathcal D}
+\newcommand{\mcL}{\mathcal L}
+\newcommand{\jA}{j_A^\infty}
+\newcommand{\maxnorm}[1]{|#1|_\infty}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\sv}{\mathrm{SV}}
+\newcommand{\subexp}{\preceq}
+\newcommand{\subsmall}{\triangleleft}
+\newcommand{\Le}{\mathsf L}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Om}{\Omega}
+\newcommand{\kap}{\kappa}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={From the Borel map to Whitney extension on closed sets}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}From the Borel map to Whitney extension on closed sets\par}
+\medskip
+{\large Mixed ultradifferentiable classes and the Beurling extension problem\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+
+\begin{abstract}
+For a nonquasianalytic logarithmically convex weight sequence,
+the mixed condition at one point suffices for Whitney extension
+on every closed set. A single germ with nonnegative derivatives
+at the origin tests a whole box of data. We prove this without
+moderate growth, stability under differentiation or regularity of
+the source sequence. For a fixed bound on the jet we construct
+a linear extension with explicit control of the derivative scale.
+The proof uses two different truncation orders on each Whitney
+cube. Their separation lets one estimate the derivatives of the
+partition and the Taylor remainders by reciprocal factors.
+We also give a sharp inequality showing that the two optimal
+sequences in the mixed Borel problem are always equivalent.
+
+A selection argument gives the Beurling result for countably
+many target weights. For weight functions it answers a question
+of Rainer. The integral condition for the Borel map suffices in
+the Beurling case with exponent one, also without concavity of
+the target weight. We obtain a linear extension on smaller
+Roumieu classes and give a two-point test for extending values
+with all positive-order derivatives prescribed to be zero.
+We determine how the optimal sequence behaves under finite
+intersections and exhibit a failure of simultaneous extension.
+\end{abstract}
+
+\tableofcontents
+
+\section{The extension problem}\label{sec:intro}
+
+If every allowed sequence of derivatives at the origin can be
+realized, does the same hold for compatible derivatives on an
+arbitrary closed set? We consider this question with different
+growth bounds on the data and on the extension. The target
+classes will be nonquasianalytic. This qualification matters
+already on two points. Convergent Taylor series can be realized
+as analytic germs at one point, but two unrelated constant germs
+cannot be the germs of one analytic function on the line.
+
+Here is one consequence in the weight function setting.
+For a weight function $\omega$ put
+\[
+                 \kappa_\omega(t)=
+                  \int_1^\infty\frac{\omega(tu)}{u^2}\dd u.
+\]
+We give precise definitions in Section~\ref{sec:bmt}.
+
+\begin{theorem}\label{thm:bmt}
+Let $\omega,\sigma$ be weight functions with
+$\omega(t),\sigma(t)=o(t)$ at infinity. The following are equivalent.
+\begin{enumerate}
+\item There is a constant $C$ with
+\begin{equation*}\tag{S}\label{eq:S}
+                       \kappa_\omega(t)\le C(1+\sigma(t))
+                                    \qquad(t>0).
+\end{equation*}
+\item For every closed $A\subset\R^d$ in every dimension,
+\[
+             \E^{(\sigma)}(A)\subset
+                  \jA\big(\E^{(\omega)}(\R^d)\big).
+\]
+\item The same assertion holds with the Roumieu classes
+$\E^{\{\sigma\}}$ and $\E^{\{\omega\}}$.
+\end{enumerate}
+Either extension assertion can be tested just on $A=\{0\}$
+in $\R$. Moreover, under \eqref{eq:S}, if $\tau$ is any weight
+function with $\sigma(t)=o(\tau(t))$, there is a continuous
+linear extension
+\begin{equation}\label{eq:smallop}
+                  \E^{\{\tau\}}(A)\longrightarrow
+                                      \E^{(\omega)}(\R^d).
+\end{equation}
+\end{theorem}
+
+Here $\jA f=(D^\alpha f|_A)_\alpha$. On a closed set the
+spaces on the left are defined by estimates on a Whitney field,
+including its Taylor remainders. Realization of all such fields
+is the issue.
+
+For one point the equivalence in Theorem~\ref{thm:bmt} is
+known, see Nenning, Rainer and Schindl \cite[Theorem 6.4]{NRS}
+and the references there. For a concave target weight, Rainer
+and Schindl \cite[Theorem 1]{RS2} give the Roumieu assertion
+on compact sets. For the passage to closed sets see
+\cite[Remark 4(2)]{RB}. In the Beurling case Rainer
+\cite[Theorems 2 and 5]{RB} proves extension and
+\eqref{eq:smallop} for a concave target under the stronger
+condition obtained by replacing $u^2$ in \eqref{eq:S} by
+$u^{1+r}$ for some $0<r<1$. The question whether \eqref{eq:S}
+itself suffices is asked explicitly on page 3 of \cite{RB}
+and after Theorem 13.6 of \cite{Survey}. We prove sufficiency
+for both types without a concavity hypothesis on $\omega$.
+
+\subsection{The result for sequences}
+
+We include the factorial in weight sequences.
+Throughout, $M_0=1$, $M_j>0$ and the quotients
+$\mu_j=M_j/M_{j-1}$, $j\ge1$, are nondecreasing. We assume
+nonquasianalyticity of $M$, that is,
+\begin{equation}\label{eq:tail}
+              R_n=R_n(M)=\sum_{j>n}\frac1{\mu_j}<\infty
+                      \qquad(n\ge0).
+\end{equation}
+The source sequence $P$ may be any positive sequence with
+$P_0=1$. We write $P\subexp V$ if $P_k\le C^{k+1} V_k$
+for some $C>0$ and all $k$, and $P\subsmall V$ if
+$(P_k/V_k)^{1/k}\to0$. Define
+\begin{equation}\label{eq:L}
+ \Le_0(M)=1,\qquad
+ \Le_k(M)=\min_{0\le i\le k} M_i
+                         \left(\frac{k}{R_{k-1}}\right)^{k-i}
+                    \quad(k\ge1).
+\end{equation}
+
+We specify the jet norms used below. For $A\subset\R^d$ closed,
+write $F=(F^\alpha)_{\alpha\in\N^d}$ for a field of continuous
+functions on $A$, taking $0\in\N$. Set
+\[
+ T_a^m F(x)=\sum_{|\alpha|\le m}
+                \frac{F^\alpha(a)}{\alpha!}(x-a)^\alpha .
+\]
+Use the maximum norm for distances. Denote by $\J(P,h;A)$
+the space of fields satisfying, for some $B<\infty$,
+\begin{align}
+ |F^\alpha(a)|&\le B h^j P_j,\quad j=|\alpha|,\label{eq:value}\\
+ |F^\alpha(b)-D^\alpha T_a^{k-1}F(b)|
+       &\le B h^k P_k\,\frac{\maxnorm{b-a}^{k-j}}{(k-j)!},
+          \quad j=|\alpha|< k,\label{eq:jet}
+\end{align}
+for all $a,b\in A$. The least such $B$ is the norm.
+These bounds imply the usual smooth Whitney conditions by
+using one extra order. Write $\mcB(M,h)$ for the analogous
+space of smooth functions on $\R^d$ with
+$\sup_x|D^\alpha f(x)|\le B h^j M_j$.
+
+For $\E^{\{P\}}(A)$ we require \eqref{eq:value}--\eqref{eq:jet}
+on each compact part of $A$ for some $h>0$ depending on that
+part. For $\E^{(P)}(A)$ we require them there for every $h>0$.
+On open sets the corresponding function spaces are defined
+using just the derivative bounds on each compact subset.
+The choice of norm for distances does not affect these classes.
+
+\begin{theorem}\label{thm:seq}
+For $P,M$ as above, the following are equivalent.
+\begin{enumerate}
+\item $P\subexp\Le(M)$.
+\item Every one-dimensional sequence of class $\{P\}$ at a
+point is realized by a germ of class $\{M\}$.
+\item $\E^{\{P\}}(A)\subset\jA(\E^{\{M\}}(\R^d))$ for every
+closed $A\subset\R^d$ and every $d$.
+\item Assertions \textup{(ii)} and \textup{(iii)} hold in the
+Beurling case.
+\end{enumerate}
+In \textup{(iv)} the one-point assertion alone is sufficient.
+All the assertions are also equivalent to the existence of a
+single germ $f$ of class $\{M\}$ satisfying
+\begin{equation}\label{eq:major}
+                         f^{(j)}(0)\ge P_j\qquad(j\ge0).
+\end{equation}
+\end{theorem}
+
+The one-point condition is the mixed Borel condition of Schmets
+and Valdivia \cite{SV}. The maximal sequence in this problem
+was studied by Schindl \cite[Section 3]{Schindl}. Indeed
+$P\subexp\Le(M)$ is the combination of $P\subexp M$ and
+\[
+ \exists s>0:\quad
+ \sup_{k\ge1}\frac{R_{k-1}}{k}
+       \max_{0\le i<k}
+        \left(\frac{P_k}{s^k M_i}\right)^{1/(k-i)}<\infty .
+\]
+Including $i=k$ in \eqref{eq:L} changes the minimum without
+that term by at most a factor $k$, by using $i=k-1$ and
+$\mu_k R_{k-1}\ge1$. Our necessity proof uses
+only the one-sided test \eqref{eq:major}. Sufficiency gives
+the same optimal sequence on all closed sets.
+We will also show that it is always equivalent to the descendant.
+Section~\ref{sec:desc} gives a sharp comparison and explains
+a conflict with the example in \cite[Section 4]{Schindl}.
+
+For earlier extension results see Chaumat and Chollet \cite{CC}
+and the discussion in \cite[Section 5]{RS1}. The latter paper
+develops a construction for admissible weight matrices, using
+the descendant of a weight. Here no moderate growth inequality
+$M_{i+j}\le C^{i+j}M_iM_j$ is imposed. We do not require that
+the class be stable under differentiation or that $P_k/k!$
+be log-convex.
+
+\subsection{The quantitative assertion}
+
+\begin{theorem}\label{thm:step}
+For every $d\ge1$ there is $C_d\ge1$ such that for every $M$
+as in \eqref{eq:tail}, every $h>0$ and every closed
+$A\subset\R^d$ there is a linear extension operator
+\[
+                \J(\Le(M),h;A)\longrightarrow
+                          \mcB(M,C_d h)
+\]
+of norm at most $C_d$.
+\end{theorem}
+
+The operator can depend on $h$. We obtain one operator on smaller
+spaces by choosing a common bound first. For a criterion on the
+full spaces see Theorem~1.2 of the companion paper
+\emph{Linear Whitney extension and complemented ideals of flat
+functions}.
+
+Two features of the proof will be useful. At distance $r$ from
+$A$ we use the first index at which the tail \eqref{eq:tail}
+drops below a multiple of $hr$. Indices for neighbouring cubes
+can be very far apart. We use an earlier index for constructing
+a cutoff and a later one for truncating a Taylor series. At an
+intermediate index the growth factors for the cutoffs cancel
+against the minimum in \eqref{eq:L}. The second feature concerns
+the passage to the Beurling case. A countable family of target
+sequences is replaced, for the given data, by one strictly
+smaller sequence. The selection uses an integral of the associated
+function of a sequence. The same integral will give
+Theorem~\ref{thm:bmt}. For arbitrary intersections, even
+uncountable ones, we obtain a test on the whole real line
+in Theorem~\ref{thm:whole}.
+
+In Section~\ref{sec:meet} we return to intersections. Two
+different extensions, one for each of two targets, need not
+yield a common extension. We give a precise calculation of the
+optimal sequence for the intersection and an example where
+the distinction is already visible for a single point.
+
+\section{Two formulas for the optimal sequence}\label{sec:desc}
+
+There is a simpler, strongly log-convex choice of the source
+bound in Theorem~\ref{thm:seq}. In the notation of
+\eqref{eq:tail}, put
+\begin{equation}\label{eq:desc}
+ \tau_i=\frac i{\mu_i}+R_{i-1},\qquad
+ S_k=S_k(M)=\prod_{i=1}^k\frac i{\tau_i},\qquad S_0=1 .
+\end{equation}
+Here the sum in $R_{i-1}$ \emph{includes} $1/\mu_i$.
+The descendant of \cite[Section 4]{RS1} and
+\cite[Section 3.1]{Schindl} is $\tau_1^k S_k$ in this
+notation. We omit the geometric normalization. The numbers
+$\tau_i$ decrease to zero. Indeed
+$\tau_i-\tau_{i+1}=(i+1)(1/\mu_i-1/\mu_{i+1})$ and
+$i/\mu_i\to0$ by monotonicity and summability of $1/\mu_i$.
+In particular $S_k/k!$ is log-convex with roots tending to
+infinity.
+
+\begin{theorem}\label{thm:desc}
+For every weight satisfying \eqref{eq:tail} and every $k\ge1$,
+\begin{equation}\label{eq:descsharp}
+        S_k\le\Le_k(M)\le\frac{(2k)^k}{k!}S_k\le(2e)^k S_k.
+\end{equation}
+For each $k\ge2$ the factor $(2k)^k/k!$ is best possible.
+\end{theorem}
+\begin{proof}
+Put $b=k/R_{k-1}$. Since the quotients are nondecreasing,
+\begin{equation}\label{eq:clip}
+                       \Le_k(M)=\prod_{i=1}^k\min(\mu_i,b).
+\end{equation}
+For $i\le k$ the two terms in $\tau_i$ separately give
+$i/\tau_i\le\mu_i$ and $i/\tau_i\le b$. On the other hand
+\[
+         \tau_i=\frac i{\mu_i}+\sum_{j=i}^{k-1}\frac1{\mu_j}
+                     +R_{k-1}\le\frac{k}{\mu_i}+R_{k-1}.
+\]
+Consequently $\tau_i\min(\mu_i,b)\le 2k$. Multiply these
+inequalities. For sharpness, set $\mu_i=1$ for $i\le k$
+and $\mu_{k+j}=(k/(k-1))^j$ for $j\ge1$. Then $R_{k-1}=k$,
+$b=1$ and all $\tau_i$ for $i\le k$ equal $2k$.
+\end{proof}
+
+\subsection{Comparison with the proposed counterexample}
+
+For precision we refer to \cite{Schindl} in arXiv version 2.
+Its (3.1), with $s=1$, takes the minimum over $i<k$.
+Denote that sequence by $L^1$. As noted in Section~\ref{sec:intro},
+\[
+          \Le_k(M)\le L^1_k\le k\Le_k(M)\qquad(k\ge1).
+\]
+Its general $L^s_k$ is $s^k L^1_k$. Thus \eqref{eq:descsharp}
+implies equivalence, in both directions of $\subexp$, between
+these sequences and the descendant for every nonquasianalytic
+log-convex weight. This removes the additional hypothesis in
+the comparison of \cite[Section 3.3]{Schindl} and contradicts
+the proposed separation in Section 4 there. The one-point
+characterization and the maximality of $L^1$ are unaffected.
+
+Here is a direct check of the conflict in that construction.
+Use its letters, writing $p=p_i$, $q=q_i$, $r=p_{i+1}$,
+$a=a_i$ and $\nu_j$ for the quotients. Thus $2<p<q<r$.
+By (4.7) and (4.14) on page 19 of \cite{Schindl},
+\begin{equation}\label{eq:conflict}
+        r-2<(q-p)a,\qquad
+        \nu_{q+1}=\cdots=\nu_r=a\nu_q .
+\end{equation}
+In particular the proposed sufficient inequality on page 20
+for requirement (II) would give
+$(r-q)/a>A_iq-1$, although $(r-q)/a<q-p$ and $A_i\ge1$.
+
+Even retaining the entire tail cannot restore (II). Indeed
+requirement (I) at $p_{i+1}$ says
+$\nu_r\sum_{j\ge r}1/\nu_j<r$. Hence
+\[
+ \nu_q\sum_{j\ge q}\frac1{\nu_j}
+     <1+\frac{r-q-1}{a}+\frac{r}{a}
+     =1+\frac{2r-q-1}{a}
+     <1+2(q-p)<2q.
+\]
+We used \eqref{eq:conflict} and $q>3$. Requirement (II) would
+make the left side greater than $A_iq$, with $A_i$ tending to
+infinity in (4.12). These requirements are incompatible.
+
+\section{The derivative cost at one scale}\label{sec:cost}
+
+We prove Theorem~\ref{thm:step} in Sections~\ref{sec:cost}--\ref{sec:assembly}.
+For $s>0$ put
+\begin{equation}\label{eq:order}
+ n=n(s)=\min\{m\ge0:R_m<s\},\qquad
+ d_i=d_i(s)=\max\{\mu_i,n/s\},\qquad
+ D_j(s)=\prod_{i=1}^j d_i(s).
+\end{equation}
+We take $D_0=1$. Put
+\begin{equation}\label{eq:Z}
+ Z(s)=
+ \begin{cases}
+    \displaystyle\min_{0\le i\le n}M_i(s/n)^i,&n>0,\\
+    1,&n=0 .
+ \end{cases}
+\end{equation}
+The quantities $n(s)$ and $d_i(s)$ are nonincreasing in $s$.
+As $s$ decreases to zero the order $n(s)$ tends to infinity.
+When $n>0$ we have $R_n<s\le R_{n-1}$, so that
+\begin{equation}\label{eq:match}
+                    \Le_n(M)\le (n/s)^n Z(s).
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+For every $s>0$,
+\begin{align}
+       &\sum_{i\ge1}\frac1{d_i(s)}\le 2s,\qquad
+                  d_i(s)\ge \frac i{2s},\label{eq:cost1}\\
+       &D_j(s)\,Z(s)\le e^{n(s)}M_j\qquad (j\ge0).
+                                                \label{eq:cost2}
+\end{align}
+Also $D_jD_l\le D_{j+l}$ at a common scale.
+\end{lemma}
+
+\begin{proof}
+The first $n$ terms of the sum cost at most $s$, and the rest
+at most $R_n$. Since $d_i$ is nondecreasing, $i/d_i$ is at
+most the sum, and the last assertion holds as well.
+
+For $n>0$, in the first $n$ positions the factors
+$d_i/\mu_i$ exceeding one form an initial interval. Their
+product is
+\[
+          \max_{0\le l\le n}\frac{(n/s)^l}{M_l}=\frac1{Z(s)}.
+\]
+For $a\ge1$ we have $a/\mu_{n+a}\le R_n<s$. Thus the remaining
+factors are bounded by $\max(1,n/a)$ at position $n+a$.
+They cost at most $n^n/n!\le e^n$, proving \eqref{eq:cost2}.
+For $n=0$ we have $D_j=M_j$.
+\end{proof}
+
+In particular, the loss in \eqref{eq:cost2} is exponential
+in the chosen order, even if a single quotient of the weight
+jumps by much more. By \eqref{eq:cost1} we also have
+\begin{equation}\label{eq:factorial}
+                         j!\le (2s)^j D_j(s).
+\end{equation}
+This will put estimates for the differentiated polynomials
+and for the cutoffs on the same scale.
+
+\section{Cutoffs and the two truncation orders}\label{sec:partition}
+
+Fix a nonempty proper closed $A\subset\R^d$ and use the maximum
+norm. Let $\mcQ$ be the maximal dyadic cubes $Q$ of side $l_Q$
+satisfying
+\[
+                         \dist(Q,A)\ge4l_Q .
+\]
+Use closed cubes with disjoint interiors. They cover the
+complement of $A$, since small cubes containing a fixed exterior
+point qualify and sufficiently large ones do not. Write $Q^*$
+for the concentric cube of side $5l_Q/4$. For $x\in Q^*$ and
+$r=\dist(x,A)$, failure of the condition for the parent gives
+\begin{equation}\label{eq:geometry}
+           3l_Q<r<11l_Q,\qquad \maxnorm{x-a_Q}\le 2r,
+\end{equation}
+where $a_Q\in A$ is nearest to the centre of $Q$. In fact
+$x$ is within $l_Q/8$ of $Q$, and the parent has diameter $2l_Q$.
+The enlarged cubes are locally finite off $A$, with at most
+$N_d$ through any point by disjointness of the interiors and
+\eqref{eq:geometry}.
+
+For the fixed $h$ in Theorem~\ref{thm:step} set
+\begin{equation}\label{eq:H}
+                   H=2^{14} d h .
+\end{equation}
+Associate two orders to $Q$,
+\[
+            n_Q^-=n(12H l_Q),\qquad n_Q^+=n(H l_Q).
+\]
+The first controls the cutoff and the second the polynomial.
+At $x\in Q^*$ set $s=Hr$ and $n=n(s)$. Then
+\begin{equation}\label{eq:sandwich}
+                  n_Q^-\le n\le n_Q^+,\qquad
+                        d_i(12H l_Q)\le d_i(s).
+\end{equation}
+No comparison in the other direction will be used.
+
+\begin{lemma}\label{lem:partition}
+There is a smooth partition of unity $(\chi_Q)_{Q\in\mcQ}$
+on $\R^d\setminus A$, supported in the interiors of the $Q^*$,
+such that for $x\in Q^*$ and $j=|\alpha|$,
+\begin{equation}\label{eq:part}
+                  |D^\alpha\chi_Q(x)|\le
+                              (C_d H)^j D_j(Hr).
+\end{equation}
+Here and in the proof of Theorem~\ref{thm:step}, constants
+$C_d$ may increase and depend only on $d$.
+\end{lemma}
+\begin{proof}
+In each coordinate take the indicator of the concentric
+interval of length $9l_Q/8$. Convolve with the uniform
+probabilities on centred intervals of lengths
+\[
+                   \delta_i=\frac1{512 H d_i(12H l_Q)}
+                                      \quad(i\ge1).
+\]
+By \eqref{eq:cost1} their sum is at most $24l_Q/512<l_Q/8$.
+The resulting function takes values between zero and one, is
+one on a neighbourhood of the original interval of length
+$l_Q$, and is supported inside the interval of length $5l_Q/4$.
+Its $j$th derivative has absolute value at most
+\[
+                    \prod_{i=1}^j(2/\delta_i)
+                         =(1024H)^j D_j(12H l_Q).
+\]
+Indeed the infinite convolution is the law of an absolutely
+convergent sum. Differentiate the first $j$ densities once
+each as distributions. The indicated factors are their total
+variation norms. The next density convolved with the indicator
+gives continuity and the remaining probabilities preserve the
+bound. This is the usual convolution construction of cutoffs,
+see \cite[Section 3]{Survey}.
+
+Take the product in the $d$ coordinates and call it $b_Q$.
+By \eqref{eq:sandwich} and Lemma~\ref{lem:cost}, it satisfies
+\eqref{eq:part} with constant 1024. In a fixed enumeration put
+\[
+                   \chi_Q=b_Q\prod_{U<Q}(1-b_U).
+\]
+The sum is one since some $b_Q$ equals one at each point.
+At a fixed $x$, at most $N_d$ factors matter. Their derivatives
+are all estimated with \emph{the same} $D_j(Hr)$. The product
+rule and $D_iD_j\le D_{i+j}$ give \eqref{eq:part} with constant
+$1024 N_d$.
+\end{proof}
+
+\section{Comparing neighbouring polynomials}\label{sec:poly}
+
+Suppose $F\in\J(\Le(M),h;A)$ with norm at most $B$.
+For $Q\in\mcQ$ use
+\begin{equation}\label{eq:pQ}
+         P_Q=T_{a_Q}^{p_Q}F,\qquad p_Q=\max(0,n_Q^+-1).
+\end{equation}
+For $x\in Q^*$ retain $r=\dist(x,A)$, $s=Hr$ and $n=n(s)$.
+Whenever $1\le k\le p_Q$ we have
+$R_{k-1}\ge H l_Q\ge Hr/11$. Thus for \emph{every}
+$i\le k$, \eqref{eq:L} gives
+\begin{equation}\label{eq:each}
+              \Le_k(M)\le M_i(11k/(Hr))^{k-i}.
+\end{equation}
+The same estimate holds for $k=n$ if $n>0$ by \eqref{eq:order},
+even when $p_Q=n-1$.
+
+\begin{lemma}\label{lem:single}
+For $j=|\alpha|$ we have
+\[
+                   |D^\alpha P_Q(x)|\le 2B(eh)^j M_j.
+\]
+For fixed $\alpha$, $D^\alpha P_Q(x)-F^\alpha(a_Q)$ tends to
+zero uniformly as $r\downarrow0$ over $x\in Q^*$.
+\end{lemma}
+\begin{proof}
+For $j\le k\le p_Q$, $k\ge1$, the differentiated contribution
+from degree $k$ is bounded by
+\[
+ B h^k\Le_k(M)\frac{(2dr)^{k-j}}{(k-j)!}
+  \le B M_j(eh)^j (22 e d h/H)^{k-j}.
+\]
+Here the sum over the multiindices of degree $k-j$ is bounded
+by the multinomial formula. Use \eqref{eq:each} at $i=j$ and
+$k^{k-j}/(k-j)!\le e^k$. For $j=k=0$ the term is bounded by $B$.
+Summing gives the first claim. For the second, $p_Q$ tends
+uniformly to infinity as $r\downarrow0$. Each fixed term
+of degree $k>j$ tends to zero by the bound on the left.
+The bound on the right gives a summable majorant.
+\end{proof}
+
+We estimate all derivatives of a difference of polynomials at
+once. For $x\in\R^d$, $r>0$, put
+\[
+           [P]_{x,r}=\sum_\alpha |D^\alpha P(x)|\,
+                                     \frac{r^{|\alpha|}}{\alpha!}.
+\]
+Expansion at $a$ and the binomial formula in each variable give
+\begin{equation}\label{eq:translate}
+                  [P]_{x,r}\le [P]_{a,r+\maxnorm{x-a}} .
+\end{equation}
+Indeed the contribution of $(\,\cdot\,-a)^\beta$ to the left
+is $\prod_i(r+|x_i-a_i|)^{\beta_i}$. This estimate also works
+for vector coefficients, with a seminorm in place of absolute
+value.
+
+\begin{lemma}\label{lem:diff}
+If $x\in Q^*\cap U^*$, then
+\begin{equation}\label{eq:diff}
+        [P_Q-P_U]_{x,r}
+                \le 8B\,\eta^n Z(s),\qquad
+                       \eta=77 e d h/H<1/32 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose $n>0$. Both degrees in \eqref{eq:pQ} are at
+least $n-1$. Compare the parts through degree $n-1$,
+each expanded at its own anchor. Expand their difference
+at $a_U$. The coefficient bounds follow from \eqref{eq:jet}
+with $k=n$. Since the anchors are within $4r$ of each other
+and $r+\maxnorm{x-a_U}\le3r$, \eqref{eq:translate} gives
+\begin{align*}
+ [T_{a_Q}^{n-1}F-T_{a_U}^{n-1}F]_{x,r}
+ &\le B h^n\Le_n(M)
+    \sum_{j=0}^{n-1}\frac{(4r)^{n-j}(3dr)^j}{(n-j)!\,j!}\\
+ &\le B h^n\Le_n(M)\frac{(7dr)^n}{n!}.
+\end{align*}
+Each remaining term of degree $k\ge n$ on either side
+contributes at most $B h^k\Le_k(M)(3dr)^k/k!$.
+
+For every such $k$, including $n$, and every $0\le i\le n$,
+\begin{equation}\label{eq:matchall}
+ h^k\Le_k(M)\frac{(7dr)^k}{k!}
+ \le \left(\frac{77e d h}{H}\right)^k M_i(Hr/n)^i .
+\end{equation}
+Indeed insert \eqref{eq:each}, use $k^k/k!\le e^k$ and
+$Hr/(11k)\le Hr/n$. Take the minimum over $i$. Summing the two
+geometric series gives \eqref{eq:diff}. When $n=0$ use $B$
+for each constant term, and \eqref{eq:each} at $i=0$ for the
+remaining terms, giving the same conclusion with $Z=1$.
+\end{proof}
+
+By the definition of $[\,\cdot\,]_{x,r}$, the inequality
+$\alpha!\le j!$ for $|\alpha|=j$, and \eqref{eq:factorial},
+we obtain
+\begin{equation}\label{eq:cauchy}
+ \begin{split}
+ |D^\alpha(P_Q-P_U)(x)|
+ &\le 8B\,\eta^n Z(s)\,j!r^{-j}\\
+ &\le 8B\,\eta^n Z(s)(2H)^j D_j(s).
+ \end{split}
+\end{equation}
+In particular high orders of differentiation do not require
+any shift of the sequence $M$.
+
+\section{The extension and the estimates on the closed set}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:step}]
+Put
+\[
+ f(x)=
+ \begin{cases}
+   F^0(x),&x\in A,\\
+   \displaystyle\sum_{Q\in\mcQ}\chi_Q(x)P_Q(x),&x\notin A.
+ \end{cases}
+\]
+The choices in the construction up to \eqref{eq:pQ} are
+independent of $F$. At $x\notin A$ take any $U$ with $x\in U^*$.
+Locally we can write
+\[
+                    f=P_U+\sum_Q\chi_Q(P_Q-P_U).
+\]
+At $x$ there are at most $N_d$ terms to consider. For
+$|\alpha|=j$ use \eqref{eq:part}, \eqref{eq:cauchy} and
+$D_i D_{j-i}\le D_j$ at the common scale $s=Hr$. The product
+rule gives
+\begin{align}
+ |D^\alpha(f-P_U)(x)|
+ &\le 8N_d B\,\eta^n Z(s)\,(C_d H)^j D_j(s)\notag\\
+ &\le 8N_d B\,(e\eta)^n(C_d H)^j M_j .\label{eq:cancel}
+\end{align}
+The last line is \eqref{eq:cost2}. Together with
+Lemma~\ref{lem:single} and \eqref{eq:H} this gives the required
+derivative bounds off $A$.
+
+For each $\alpha$ extend $D^\alpha f$ from the complement by
+$F^\alpha$ on $A$, denoting the resulting function by $g_\alpha$.
+It is continuous. Indeed, as $x$ tends to $a\in A$ from outside,
+$a_U$ tends to $a$ and $n(Hr)\to\infty$. Apply
+\eqref{eq:cancel} with $e\eta<1$ and the second assertion of
+Lemma~\ref{lem:single}.
+
+For clarity, we verify differentiation at $a$ as well. Write
+$G_\alpha=(g_{\alpha+e_i})_{i=1}^d$. For $y$ near $a$ let $b$
+be the last point of $[a,y]$ in $A$, allowing $b=y$.
+By \eqref{eq:jet} with $k=|\alpha|+2$,
+\[
+        g_\alpha(b)-g_\alpha(a)
+               =G_\alpha(a)\cdot(b-a)+O(\maxnorm{b-a}^2).
+\]
+On the remaining segment integrate $G_\alpha$ from $b$ to $y$,
+initially omitting the endpoint $b$ and using continuity there.
+This gives
+\[
+        g_\alpha(y)-g_\alpha(b)
+               =G_\alpha(a)\cdot(y-b)+o(\maxnorm{y-a}).
+\]
+Thus $g_\alpha$ has derivative $G_\alpha$. Induction gives
+$\jA f=F$ and smoothness on the whole space. On $A$ the norm
+bound follows from $\Le_j(M)\le M_j$.
+For $A=\R^d$ the same differentiation argument applies directly,
+and for $A=\varnothing$ take the zero map.
+\end{proof}
+
+The order separation in \eqref{eq:sandwich} can also be seen
+in the extreme case of a very long interval of nearly constant
+quotients. The degree on one cube can then greatly exceed that
+on its neighbour. The degrees above $n-1$ were estimated
+individually using $R_{k-1}$, while the derivative estimates
+of the partition used only the smaller orders. The number of
+intervening degrees did not enter the bound.
+\section{A single nonnegative jet}\label{sec:point}
+
+For necessity there is no need to realize all the choices of
+signs and then extract uniform bounds. It suffices to realize
+one nonnegative sequence. The reason is that the propagation
+argument of Bang, cf.\ \cite[proof of Theorem 5.1]{Survey}, can
+be used on just one side of the derivative estimates.
+
+\begin{lemma}\label{lem:bang}
+Let $g$ be smooth on a neighbourhood of $[0,t]$, with
+$|g^{(j)}|\le C h^j M_j$ on that interval. If $g^{(j)}(0)\le0$ for all
+$j$ and $4ht<R_n$, then
+\begin{equation}\label{eq:bang}
+                         g^{(j)}(t)\le C\,2^{j-n} h^j M_j
+                                      \qquad(j\ge0).
+\end{equation}
+In fact it suffices that $g^{(j)}(0)\le0$ for $j\le m$,
+where $m\ge n$ and $4ht\le\sum_{i=n+1}^m1/\mu_i$.
+For a flat jet the estimate holds with absolute values.
+\end{lemma}
+\begin{proof}
+Take $C>0$ and write
+$v_j=g^{(j)}/(C(2h)^j M_j)$. Then $v_j\le2^{-j}$ and
+$v_j'=2h\mu_{j+1}v_{j+1}$. Suppose $v_j(x)\le2^{-l}$
+for all $j$, $l\ge1$. On moving to the right by at most
+$1/(4h\mu_l)$ within $[0,t]$, all $v_j$ stay at most
+$2^{1-l}$. This holds for $j\ge l-1$ by the original bounds.
+For $j<l-1$ work downwards in the index, using the upper
+bound on $v_{j+1}$ to bound the increase of $v_j$ by
+$2h\mu_l\,2^{1-l}/(4h\mu_l)=2^{-l}$.
+
+Choose $m$ as indicated. At zero $v_j\le 2^{-m}$ by the
+sign assumption for $j\le m$ and the size bound otherwise.
+Take the indicated steps through $l=m,m-1,\ldots,n+1$,
+stopping upon reaching $t$. This gives $v_j(t)\le2^{-n}$.
+For a flat jet apply the result to both $g$ and $-g$.
+\end{proof}
+
+\begin{lemma}\label{lem:mono}
+Let $n\ge1$, $t=R_{n-1}/(16h)$ and suppose
+$|f^{(j)}|\le B h^j M_j$ on $[0,t]$. If $f^{(j)}(0)\ge0$
+for all $j$, then
+\begin{equation}\label{eq:mono}
+                   f^{(n)}(0)\le 3B(16h)^n\Le_n(M).
+\end{equation}
+It suffices to assume the signs through any order $m\ge n$
+with $R_m\le R_{n-1}/4$.
+\end{lemma}
+\begin{proof}
+If $R_n\le R_{n-1}/2$, then $\mu_n\le 2/R_{n-1}$, so
+$M_n\le M_i(2/R_{n-1})^{n-i}$ for every $i\le n$. The
+derivative bound at zero suffices. Otherwise
+$R_n-R_m\ge R_{n-1}/4=4ht$.
+Put $a=f^{(n)}(0)$, $T(x)=a x^n/n!$ and
+\[
+                    D=\max_{0\le j\le n}
+                        \frac{T^{(j)}(t)}{h^j M_j}.
+\]
+All derivatives of $T$ are nonnegative and nondecreasing on
+$[0,t]$. Thus $T-f$ satisfies Lemma~\ref{lem:bang} with
+$C=B+D$, since its derivatives at zero through order $m$
+are nonpositive. It follows that the terms defining $D$ with
+$j<n$ are at most $B+(B+D)/2$. The term for $j=n$ is at most
+$B$ by evaluation at zero. Hence $D\le3B$. For every $i\le n$,
+\[
+ a\le3B h^i M_i(n-i)!\,(16h/R_{n-1})^{n-i}
+      \le3B(16h)^n M_i(n/R_{n-1})^{n-i}.
+\]
+Take the minimum.
+\end{proof}
+
+For a sequence $p=(p_j)_{j\ge0}$ of nonnegative real numbers let
+\[
+                          K(p)=\prod_{j\ge0}[-p_j,p_j].
+\]
+Our comparison notation also allows zero entries on the left.
+
+\begin{proposition}\label{prop:box}
+Suppose $f^{(j)}(0)\ge p_j$ for all $j$.
+\begin{enumerate}
+\item If $f$ is a germ of class $\{M\}$, then
+$p\subexp\Le(M)$.
+\item If $f$ is a germ of class $(M)$, then $p\subsmall\Le(M)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use the derivative bounds on a fixed interval to the right of
+zero. For each admissible $h$ all sufficiently large $n$ give
+$t$ inside this interval. By \eqref{eq:mono},
+$\limsup_n(p_n/\Le_n(M))^{1/n}\le16h$. In (ii) we may take
+$h$ arbitrarily small.
+\end{proof}
+
+\begin{remark}\label{rem:qa}
+If $\sum1/\mu_j=\infty$, take any fixed $t>0$ with the
+derivative bounds on $[0,t]$. The finite version of
+Lemma~\ref{lem:bang} still applies to $T-f$ with $T$ as above
+and nonnegative data at every order. Let the final propagation
+index in \eqref{eq:bang} tend to infinity. This gives
+\[
+                   p_n t^n/n!\le f^{(n)}(0)t^n/n!\le f(t)
+                                  \qquad(n\ge0).
+\]
+This is the positivity phenomenon in the quasianalytic case,
+see also \cite[Propositions 4.3 and 4.5]{ES}. In particular
+a sequence with $(p_n/n!)^{1/n}$ unbounded cannot be majorized
+by a jet in any such class.
+\end{remark}
+
+\section{An integral and the optimal growth sequence}\label{sec:dual}
+
+For a normalized log-convex sequence $M$ with
+$M_j^{1/j}\to\infty$, write
+\[
+ \Om_M(t)=\log\sup_{j\ge0}\frac{t^j}{M_j},\qquad
+ \kap_M(t)=\int_1^\infty\frac{\Om_M(tu)}{u^2}\dd u,\qquad t>0.
+\]
+We use $\kap_M$ here for $\kap_{\Om_M}$. The identity
+$M_j=\sup_{t>0} t^j\exp(-\Om_M(t))$ follows by taking
+$t=\mu_j$ for $j\ge1$ and $0<t\le\mu_1$ for $j=0$. Also
+\begin{equation}\label{eq:b}
+ \Om_M(t)=\sum_{j\ge1}\log^+(t/\mu_j),\qquad
+ \kap_M(t)=\sum_{j\ge1} b(t/\mu_j),\qquad
+ b(z)=\begin{cases}z,&0<z\le1,\\1+\log z,&z\ge1.\end{cases}
+\end{equation}
+Indeed the maximum uses precisely the quotients below $t$,
+up to ties. Integrating each summand gives the second formula.
+Thus finiteness of $\kap_M$ at any positive point is equivalent
+to \eqref{eq:tail}. Conversely, the assumptions in
+\eqref{eq:tail} always give $M_j^{1/j}\to\infty$.
+
+The relevance of this integral to optimal growth for the Borel
+map is known, see \cite{NRS,Schindl}. We need the following
+comparison with constants independent of the weight, including
+a specific point where to evaluate the supremum.
+
+\begin{lemma}\label{lem:dual}
+For $k\ge1$ put $v_k=\min(\mu_k,k/R_{k-1})$. Then
+\begin{equation}\label{eq:dual}
+ e^{-2k}\Le_k(M)\le v_k^k e^{-\kap_M(v_k)}
+      \le Q_k(M):=\sup_{t>0}t^k e^{-\kap_M(t)}\le\Le_k(M).
+\end{equation}
+Also $Q_0(M)=1$.
+\end{lemma}
+\begin{proof}
+For $t\ge\mu_k$ the first $k$ summands of $\kap_M(t)$ grow
+exactly as $k\log t$ up to a constant, and the others are
+nondecreasing. For $t\le\mu_k$ we have, for all $0\le i\le k$,
+\[
+              \kap_M(t)\ge i\log t-\log M_i+tR_{k-1}.
+\]
+For $i=k$ this uses $\log(t/\mu_k)\le0$, so the $k$th
+summand is charged only once. Maximizing
+$t^{k-i}\exp(-tR_{k-1})$ gives the upper bound in
+\eqref{eq:dual}.
+
+For $v=v_k$, the terms of \eqref{eq:b} before $k$ contribute
+at most $\Om_M(v)+k-1$ and the rest give $vR_{k-1}\le k$.
+Moreover,
+\[
+                v^k e^{-\Om_M(v)}=\min_{0\le i\le k}
+                                    M_i v^{k-i}=\Le_k(M).
+\]
+When $v=\mu_k$ and $k/R_{k-1}>\mu_k$, both minima equal
+$M_k$. This proves the lower bound. Finally
+$\kap_M(t)=tR_0$ for $t\le\mu_1$.
+\end{proof}
+
+In particular $Q(M)$ is a log-convex representative of the
+growth in \eqref{eq:L}. Both the value comparison and the
+choice of a testing point in \eqref{eq:dual} will be useful
+in passing to many target weights.
+
+\begin{remark}\label{rem:shift}
+One should distinguish $Q$ in \eqref{eq:dual} from a variant
+used in the moment problem. The construction in
+\cite[Section 3.2]{Moment} adds $\log(1+t^2)$ to $\Om_M$
+before integration. For that choice write
+\[
+             K_j=\sup_{t\ge1} t^j
+                \exp\big(-\kap_M(t)-
+                   \int_1^\infty\log(1+t^2u^2)\dd u/u^2\big).
+\]
+Changing the resulting exponent by a bounded function does
+not affect equivalence. On $t\ge1$ the extra integral lies
+between $2\log t+2$ and $2\log t+2+\log2$. Hence $K_{j+2}$
+and $Q_j(M)$ are within fixed factors, since for large $j$
+the latter supremum can be taken on $t\ge1$ by testing at
+$t=2$. By \eqref{eq:descsharp} and \eqref{eq:dual}, $K$ is
+equivalent to $S$ exactly when $S_{j+1}\le C^{j+1}S_j$
+for some $C$. Indeed a bound on a two-index shift gives
+the one-index bound by eventual monotonicity. This specifies
+the effect of the shift in the comparison of
+\cite[Theorem 5.6]{Moment}. For example $\mu_j=e^{j^2}$
+gives $R_{j-1}\le 2/\mu_j$ and $j/\tau_j\ge\mu_j/3$,
+so the shift matters.
+\end{remark}
+
+\section{Selecting one weight for countably many bounds}\label{sec:selection}
+
+In the Beurling problem it is important to find a single
+extension satisfying all the bounds. A separate construction
+at every scale would not do this.
+
+\begin{theorem}\label{thm:select}
+Let $M^l$, $l\ge1$, satisfy \eqref{eq:tail}, with
+$M^{l+1}_j\le M^l_j$ for all $j,l$. Suppose that
+$p\subsmall\Le(M^l)$ for each $l$. There exists a normalized
+log-convex nonquasianalytic weight $U$ such that
+\begin{equation}\label{eq:selection}
+                p\subexp\Le(U),\qquad U\subsmall M^l
+                                      \quad\text{for every }l .
+\end{equation}
+The quotients of the different $M^l$ need not be ordered.
+\end{theorem}
+\begin{proof}
+Choose positive integers $r(k)\to\infty$ so slowly that,
+for all large $k$, writing $r=r(k)$,
+\begin{equation}\label{eq:r}
+                           p_k\le r^{-k}\Le_k(M^r).
+\end{equation}
+For example, take increasing thresholds beyond which this
+inequality holds for each fixed $r$ and advance one step at
+each threshold. Put $t_k=v_k(M^r)/r$ for $k\ge1$, using
+Lemma~\ref{lem:dual}. Consider
+\[
+ B_l(t)=\big(\Om_{M^l}(lt)-c_l\big)_+,\qquad
+                    \Om_*(t)=\sup_{l\ge1} B_l(t).
+\]
+For any nonnegative function $B$ write
+$\mathcal I B(t)=\int_1^\infty B(tu)\dd u/u^2$.
+Choose $c_l>0$ large enough that $B_l=0$ on $(0,l]$ and
+\[
+                 \mathcal I B_l(t)\le 2^{-l}
+       \quad\text{at }t=1\text{ and at all }t_k\text{ with }r(k)<l .
+\]
+These are finitely many conditions, possible by dominated
+convergence and $\kap_{M^l}(lt)<\infty$. The supremum
+defining $\Om_*$ is locally finite. In particular
+$\mathcal I\Om_*(1)<\infty$. For $l\le r$ we have
+$B_l(t)\le\Om_{M^r}(rt)$ by the termwise ordering. Taking
+the maximum of these terms and bounding the remaining ones
+by their sum gives
+\begin{equation}\label{eq:star}
+             \mathcal I\Om_*(t_k)
+                     \le\kap_{M^r}(r t_k)+1 .
+\end{equation}
+
+Set $U_j=\sup_{t>0}t^j\exp(-\Om_*(t))$. These numbers are
+positive, with
+\[
+                U_j\le e^{c_l}l^{-j} M^l_j
+                             \qquad\text{for every }l .
+\]
+In particular they are finite and $U\subsmall M^a$ for every
+fixed $a$, by taking $l\ge a$ arbitrarily large. Also
+$U_0=1$, $U$ is log-convex and $U_j^{1/j}\to\infty$, the
+last fact following by testing any fixed $t>0$. By definition
+$\Om_U\le\Om_*$ and hence $\kap_U(1)<\infty$. This gives
+nonquasianalyticity by \eqref{eq:b}. Finally, by
+\eqref{eq:dual} and \eqref{eq:star},
+\[
+ \Le_k(U)\ge t_k^k e^{-\kap_U(t_k)}
+       \ge e^{-1}r^{-k} v_k(M^r)^k e^{-\kap_{M^r}(v_k(M^r))}
+       \ge e^{-1-2k} r^{-k}\Le_k(M^r).
+\]
+Together with \eqref{eq:r} this proves \eqref{eq:selection}.
+\end{proof}
+
+\paragraph{A discrete version.}
+One can replace $\mathcal I$ in the selection argument by
+\[
+           \mathcal D B(t)=\sum_{j\ge0} 2^{-j-1} B(2^j t).
+\]
+Indeed the piecewise formula in \eqref{eq:b} gives
+$\log^+ x\le 2b(x)-b(2x)\le\log^+(2x)$.
+Summing at dyadic scales with the displayed coefficients
+telescopes, since $2^{-j}b(2^jx)\to0$. Thus
+\[
+     \kap_M(t/2)\le\mathcal D\Om_M(t)\le\kap_M(t).
+\]
+This works even before nonquasianalyticity is known, by first
+summing over a finite number of quotients. For each test
+point the penalties $c_l$ now need only remove enough initial
+terms of a convergent series. The resulting bound in
+\eqref{eq:star} controls $\kap_U(t_k/2)$, so the final test
+at $t_k/2$ costs one additional factor $2^k$.
+
+\subsection{Removing the ordering assumption for intersections}
+
+For finitely many weights satisfying \eqref{eq:tail}, let
+\begin{equation}\label{eq:meet}
+ X_j=\min_{i\le l} M^i_j,\quad
+ V(t)=\max_{1\le i\le l}\Om_{M^i}(t),\quad
+ W^l_j=\sup_{t>0} t^j e^{-V(t)},
+\end{equation}
+where indices of weights start at $1$. Then $W^l\le X$
+and $\Om_{W^l}=V$. In fact the definition gives
+$\Om_{W^l}\le V$ and $W^l\le X$ gives the reverse inequality.
+As in the last proof, $W^l$ is normalized and log-convex
+with roots tending to infinity. Since $\mathcal I V(1)$ is
+at most the sum of the $l$ integrals, $W^l$ is
+nonquasianalytic. The $W^l$ are termwise nonincreasing in $l$.
+
+We recall two elementary facts to clarify the use of this
+regularization.
+
+\begin{lemma}\label{lem:cut}
+For any weight $M$ satisfying \eqref{eq:tail}, inside any
+open cube one can choose a compactly supported cutoff of
+class $\E^{(M)}$, between zero and one and equal to one
+on a given smaller concentric closed cube.
+\end{lemma}
+\begin{proof}
+Choose $a_j\ge1$ tending to infinity so slowly that
+$\sum_j a_j/\mu_j<\infty$, for example by grouping successive
+tails of sum at most $2^{-m}$ and using the multiplier $m$.
+Use lengths $c a_j/\mu_j$ in the convolution construction of
+Lemma~\ref{lem:partition}, with $c>0$ small. In one dimension
+the derivative bound is $(2/c)^j M_j/\prod_{i=1}^j a_i$,
+which works for every derivative scale with an appropriate
+prefactor. Take products in the coordinates using
+$M_iM_j\le M_{i+j}$. The same product inequality and
+Leibniz's rule show that multiplication is continuous in this
+class, estimating both factors at half the desired scale.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+For one-dimensional germs,
+\[
+                       \bigcap_{i=1}^l\E^{(M^i)}=\E^{(W^l)},\qquad
+                 \bigcap_{i=1}^l\E^{\{M^i\}}=\E^{\{W^l\}}.
+\]
+\end{lemma}
+\begin{proof}
+Only inclusion from left to right needs proof. Start with the
+Beurling case. Multiply the germ on a common interval by a cutoff of class $\E^{(W^l)}$
+equal to one near the base point, then extend by zero.
+The function $f$ so obtained satisfies for each $h>0$
+\begin{equation}\label{eq:X}
+          \|f^{(i)}\|_\infty\le C_h h^i X_i\qquad(i\ge0)
+\end{equation}
+on the whole line, since $W^l\le M^a$ for each $a\le l$.
+
+For completeness, a simple interpolation estimate suffices
+here. If $\|g\|_\infty,\|g^{(m)}\|_\infty\le1$ on the line,
+then
+\begin{equation}\label{eq:kol}
+                \|g^{(b)}\|_\infty\le2(2e^2)^b
+                            \qquad (1\le b<m).
+\end{equation}
+Indeed at any $x$ take the Taylor polynomial of degree $m-1$
+and set $P(z)$ equal to its value at $x+mz/(2e)$. The
+remainder bound gives $|P|\le2$ on $[-1,1]$. For complex $z$,
+choose $w$ with $0<|w|\le1$ and $z=(w+w^{-1})/2$.
+The maximum principle applied on the unit disc to
+$w^m P((w+w^{-1})/2)$ gives
+\[
+                    |P(z)|\le2(|z|+\sqrt{1+|z|^2})^m
+                              \le2e^{m|z|}.
+\]
+Cauchy's estimate at radius $b/m$ proves \eqref{eq:kol}
+after scaling back.
+
+For each $j\ge1$ the supremum in \eqref{eq:meet} is attained.
+In the variable $\log t$, $V(t)$ is the locally finite upper
+envelope of the lines $i\log t-\log X_i$. At a maximizing
+point there are active indices $a\le j\le a+m$ bracketing
+$j$, by the left and right slopes. Thus either $W^l_j=X_j$
+or, writing $b=j-a$ with $0<b<m$,
+\[
+                        W^l_j=X_a^{1-b/m}X_{a+m}^{b/m}.
+\]
+In the second case apply \eqref{eq:kol} to $f^{(a)}$ rescaled
+in argument and amplitude so that the two bounds in
+\eqref{eq:X} at $a,a+m$ are one. This gives
+$\|f^{(j)}\|_\infty\le2 C_h(2e^2 h)^j W^l_j$.
+Since $h>0$ was arbitrary, the Beurling assertion follows.
+For the Roumieu case take the largest of the finitely many
+scales in \eqref{eq:X} and apply the very same estimate.
+\end{proof}
+
+\section{From a box at a point to a space of jets}\label{sec:boxes}
+
+Define the profile $p(F;A)$ of a field to have entry $k$ equal
+to the larger of
+\[
+ \sup_{a\in A,\ |\alpha|=k}|F^\alpha(a)|,\qquad
+ \sup_{\substack{a,b\in A,\ a\ne b\\|\alpha|<k}}
+   \frac{(k-|\alpha|)!\,|F^\alpha(b)-D^\alpha T^{k-1}_aF(b)|}
+        {\maxnorm{b-a}^{k-|\alpha|}} .
+\]
+An empty supremum here is zero. For nonnegative finite $p$ let
+$\J[p;A]$ have norm the least $B$ such that $p(F;A)\le B p$
+termwise. In this notation $\J(P,h;A)=\J[(h^k P_k)_k;A]$.
+For one point in one dimension the unit ball of $\J[p;A]$
+is exactly $K(p)$.
+
+\begin{theorem}\label{thm:boxes}
+Let $(M^l)_{l\ge1}$ be any countable family satisfying
+\eqref{eq:tail}, without an ordering assumption. Let $p$ be
+as above.
+\begin{enumerate}
+\item Realization of every element of $K(p)$ by a germ in
+the union of the $\E^{\{M^l\}}$ is equivalent to
+$p\subexp\Le(M^l)$ for some $l$.
+\item Realization of every element of $K(p)$ by a germ in
+the intersection of the $\E^{(M^l)}$ is equivalent to
+$p\subsmall\Le(W^l)$ for every $l$, with $W^l$ from
+\eqref{eq:meet}.
+\end{enumerate}
+In either case there are $U$ satisfying \eqref{eq:tail} and
+$h_d>0$ such that, for every closed $A\subset\R^d$, there is
+a bounded linear extension
+\begin{equation}\label{eq:boxext}
+                    \J[p;A]\longrightarrow\mcB(U,h_d).
+\end{equation}
+In \textup{(i)} one can take $U=M^l$ for the chosen $l$,
+and the union may be of arbitrary cardinality.
+In \textup{(ii)} one can take $U\subsmall M^l$ for every $l$
+simultaneously. The target weight is independent of $A,d$.
+In either case it suffices that a single germ in the
+indicated class have all its derivatives at zero at least
+the corresponding entries of $p$.
+\end{theorem}
+
+\begin{proof}
+Necessity in (i) is Proposition~\ref{prop:box}. For (ii),
+each finite intersection of the target classes reduces to
+$\E^{(W^l)}$ by Lemma~\ref{lem:finite}, so necessity follows
+from the second part of the proposition. Conversely, in (ii)
+use Theorem~\ref{thm:select} on the $W^l$ to obtain $U$.
+In both cases $p\subexp\Le(U)$, so that
+$\J[p;A]\hookrightarrow\J(\Le(U),h;A)$ for some $h>0$.
+Theorem~\ref{thm:step} gives \eqref{eq:boxext}, which in
+particular realizes the prescribed sequences at one point.
+\end{proof}
+
+Here a germ in an intersection can be taken on a common
+neighbourhood. Even the weaker hypothesis that each finite
+family can be handled by a common germ suffices in (ii).
+For termwise decreasing $M^l$ we just have $W^l=M^l$.
+
+\begin{corollary}\label{cor:common}
+Suppose the target is an intersection as in
+Theorem~\ref{thm:boxes}\textup{(ii)}. If each of the boxes
+$K(p^m)$, $m\ge1$, is realizable at a point, then for every
+closed $A$ there is \emph{one} linear extension on the span of
+the $\J[p^m;A]$ with values in one $\mcB(U,h_d)$ as in
+\eqref{eq:boxext}, bounded on each of the indicated normed
+spaces.
+\end{corollary}
+\begin{proof}
+List all bounds $(a^{-k}\Le_k(W^l))_k$, $a,l\ge1$ integers,
+as $q^1,q^2,\ldots$. For every $m,i$ there is $B_{mi}\ge1$
+with $p^m\le B_{mi}q^i$. Split these constants by setting
+\[
+       D_m=\max_{i\le m} B_{mi},\qquad
+       E_i=\max_{m\le i} B_{mi}.
+\]
+Then $B_{mi}\le D_m E_i$ for all $m,i$. Thus
+$p_k=\sup_m p^m_k/D_m$ is finite and $p^m\le D_m p$ for
+each $m$. Since $p\le E_i q^i$ for each $i$, we have
+$p\subsmall\Le(W^l)$ for all $l$. Apply
+Theorem~\ref{thm:boxes}.
+\end{proof}
+
+This corollary distinguishes a countable collection of fixed
+bounds from all bounds defining a Beurling space. In particular
+it does not supply a continuous linear extension on every full
+Beurling class.
+\subsection{The solid core and random signs}
+
+For a vector space $X$ of sequences, its solid core consists of
+the $x$ for which $\lambda x\in X$ for every bounded sequence
+$\lambda$, with coordinatewise multiplication. For Borel images
+compare \cite[Section 4.1]{ES}, in particular the computation
+of the core in the quasianalytic case.
+
+\begin{corollary}\label{cor:signs}
+Let $X$ be the image of the Borel map for germs in either
+case of Theorem~\ref{thm:boxes}, using an increasing countable
+union in \textup{(i)}. Then
+\[
+               x\in\operatorname{core}(X)
+                    \quad\Longleftrightarrow\quad |x|\in X .
+\]
+In particular for a single $M$ this core consists precisely of
+$|x|\subexp\Le(M)$ or $|x|\subsmall\Le(M)$ in the Roumieu
+or Beurling case, respectively.
+
+If $p=(p_j)_{j\ge0}$ is nonnegative and $p\notin X$, then
+for \emph{every} fixed sequence $z$,
+\[
+      \{\varepsilon\in\{-1,1\}^{\N}:
+                     (z_j+\varepsilon_j p_j)_j\in X\}
+\]
+is meagre and has outer probability zero for independent fair
+signs. Moreover the images of $(r^j p_j)_j$, $0<r<1$, in
+$\R^{\N}/X$ are linearly independent.
+\end{corollary}
+\begin{proof}
+The equivalence follows from Theorem~\ref{thm:boxes} by taking
+$p=|x|$ and rescaling bounded multipliers. To prove the
+assertion about signs, first fix $M,T,B,h$ and consider
+realizations by functions satisfying $|f^{(j)}|\le B h^j M_j$
+on $[0,T]$. Take any finite set $I$ of indices $n\ge1$ with
+\[
+             R_{n-1}\le16hT,\qquad
+             p_n>3B(16h)^n\Le_n(M).
+\]
+Choose $m\ge\max I$ so that $4R_m\le R_{n-1}$ for all $n\in I$.
+Among sign prefixes through $m$, fix every sign outside $I$.
+The choices on $I$ admitting a realization, even allowing
+unspecified derivatives after $m$, form an antichain. Indeed
+two distinct comparable choices would give by subtraction a
+function with bounds $2B h^j M_j$, nonnegative derivatives
+at zero through $m$, and derivative $2p_n$ there for some
+$n\in I$. This contradicts Lemma~\ref{lem:mono}.
+
+By Sperner's theorem \cite{Sperner}, for $l=|I|$ the
+fraction of admissible prefixes is at most
+$2^{-l}\binom{l}{\lfloor l/2\rfloor}$. This follows also by
+observing that a uniformly random maximal chain contains at
+most one member of the antichain and hits each given subset
+with probability at least $1/\binom{l}{\lfloor l/2\rfloor}$.
+The bound is $O(l^{-1/2})$ by Stirling's formula.
+If arbitrarily large such $I$ exist, the closure of the
+admissible sign set has measure zero by the cylinder bounds,
+hence has empty interior.
+
+In (i), $p\not\subexp\Le(M^l)$ for every $l$, so we can
+take arbitrarily large $I$ for each choice of $l,B,h,T$.
+Use integer $B,h,1/T$. In (ii) there is a finite intersection
+weight $W^l$ with $p\not\subsmall\Le(W^l)$. Fix $h$ small
+enough that the second strict inequality above holds infinitely
+often for every $B$, using $M=W^l$. Apply
+Lemma~\ref{lem:finite} and take integer $B,1/T$.
+
+Finally a nonzero finite linear combination of the indicated
+sequences, after a change of sign and division by the largest
+contributing $r^j$, dominates a positive constant times $p$
+at all sufficiently late indices. The image is invariant
+under dilation and contains all finitely supported sequences.
+Membership of the combination in $X$ would therefore imply
+$p\in X$ by Theorem~\ref{thm:boxes}.
+\end{proof}
+
+\section{Localization and the sequence theorem}\label{sec:local}
+
+We record a general passage to closed sets. Call a space
+$\mathcal P$ of scalar sequences solid if it contains $v$
+whenever $u\in\mathcal P$ and $|v_k|\le|u_k|$ for all $k$.
+Use the source fields for which $p(F;K)\in\mathcal P$ on
+every compact $K\subset A$.
+
+\begin{theorem}\label{thm:solid}
+Let $\mathcal P$ be solid. Use either of the following target
+classes on open sets.
+\begin{enumerate}
+\item On each compact subset, use bounds $C h^j M^l_j$
+with $C,h>0$ and $l$ depending on the compact subset,
+where $M^l$ is a termwise nondecreasing sequence of weights
+satisfying \eqref{eq:tail}.
+\item On each compact subset, require such bounds for every
+$l\ge1$ and $h>0$ with a suitable $C$, where $(M^l)_{l\ge1}$ is any
+countable family as in Theorem~\ref{thm:boxes}.
+\end{enumerate}
+If each sequence in $\mathcal P$ can be realized at the origin
+by a one-dimensional germ of the target class, every source
+field on every closed set has an extension in the target class.
+The converse holds by restriction to the one-point problem.
+\end{theorem}
+
+\begin{proof}
+For a compact $K\subset A$ use $p=p(F;K)$. By solidity,
+$K(p)\subset\mathcal P$. The hypothesis on germs implies
+the corresponding hypothesis of Theorem~\ref{thm:boxes}.
+In (i) simply restrict each germ to a compact interval
+about zero. We get an extension $f_K$ on $\R^d$ of the
+field on $K$.
+
+For the localization in (i), take $U=M^1$. In (ii), apply
+Theorem~\ref{thm:select} with zero profile to the $W^l$
+in \eqref{eq:meet} to find a common $U\subsmall M^l$.
+There is a locally finite partition $(\theta_a)_{a\in\Z^d}$
+of class $\E^{(U)}$, each function compactly supported in
+$a+(-2,2)^d$. Indeed translate a cutoff from Lemma~\ref{lem:cut}
+equal to one on $[-1,1]^d$ and use the products of previous
+complements as in Lemma~\ref{lem:partition}. Set
+\[
+              K_a=A\cap(a+[-2,2]^d),\qquad
+              f=\sum_{a\in\Z^d}\theta_a f_{K_a}.
+\]
+Every derivative of $f$ on $A$ has the prescribed value by
+the product rule and the partition identity. Each compact
+subset meets only finitely many supports. In (i), take the
+largest of the finitely many target indices there, and in
+(ii) use each index and every scale. Log-convexity gives
+the product bounds in both cases.
+\end{proof}
+
+We used multiplication only after extending the data. Hence
+the source needs no property concerning products.
+
+\begin{proof}[Proof of Theorem~\ref{thm:seq}]
+The one-point assertion of Roumieu type gives \eqref{eq:major},
+which implies $P\subexp\Le(M)$ by Proposition~\ref{prop:box}.
+For the Beurling assertion take all $p\subsmall P$. If
+$P\not\subexp\Le(M)$, there are $k_i\uparrow\infty$ with
+$(P_{k_i}/\Le_{k_i}(M))^{1/k_i}\to\infty$. Take $p_{k_i}$
+equal to $\Le_{k_i}(M)$ and $p_k=0$ elsewhere. Then
+$p\subsmall P$ but $p\not\subsmall\Le(M)$, contradicting
+Proposition~\ref{prop:box}.
+
+Conversely, $P\subexp\Le(M)$ gives $p\subexp\Le(M)$ for
+every $p\subexp P$ and $p\subsmall\Le(M)$ for every
+$p\subsmall P$. Apply Theorem~\ref{thm:boxes} and
+Theorem~\ref{thm:solid} to the solid sequence spaces
+$|u|\subexp P$ and $|u|\subsmall P$. This proves both
+extension assertions.
+\end{proof}
+
+\begin{remark}\label{rem:top}
+For a countable union of increasing source bounds $p^m$ on
+a compact set, use the locally convex inductive limit of
+$\J[p^m;K]$. A linear map out of this space is continuous
+if it is continuous on each step. On closed sets use the
+projective limit over compact restrictions. Thus if the
+target is as in Theorem~\ref{thm:solid}\textup{(ii)}, and
+the boxes $K(p^m)$ are realizable, Corollary~\ref{cor:common}
+makes the localization in Theorem~\ref{thm:solid} continuous linear.
+Indeed fix the partition once, apply the common operators on
+the $K_a$ and use a finite sum of continuous maps for every
+target seminorm on a compact subset of $\R^d$.
+\end{remark}
+
+\subsection{Vector-valued fields}
+
+\begin{corollary}\label{cor:vector}
+Theorem~\ref{thm:step} holds, with the same constant, for
+fields taking values in any real Banach space. In particular
+the equivalences for sequences and weight functions, including
+\eqref{eq:smallop}, hold for a nonzero Banach space in place of
+the scalar field. The one-germ test \eqref{eq:major} remains a
+scalar inequality.
+
+In Theorem~\ref{thm:solid}\textup{(ii)} the scalar one-point
+hypothesis even suffices for fields with values in a Fr\'echet
+space $Y$. Impose the source condition on the profile for each
+continuous seminorm of $Y$, and require the target bounds for
+each such seminorm.
+\end{corollary}
+\begin{proof}
+For a Banach space, use the same finite sums at each exterior
+point. The estimates, in particular \eqref{eq:translate}, use
+only triangle inequalities for the coefficients. Differentiation
+at the boundary follows from the same segment argument.
+Necessity follows by using a fixed vector and a continuous
+functional taking value one on it.
+
+For the last assertion take a sequence of defining seminorms
+$q_m$. On each $K_a$ the profiles computed with $q_m$ form a
+countable family covered by Corollary~\ref{cor:common}.
+Choose the common weight and scale as there. Apply the formula
+of Theorem~\ref{thm:step} to the $Y$-valued coefficients, so
+the functions in the Banach completions of $Y/\ker q_m$ are
+given by the very same formula. All candidate derivatives,
+including those on the closed set, have values in $Y$.
+Convergence of difference quotients and continuity can be
+tested in the defining seminorms. The target bounds follow
+for each $q_m$, and localization is unchanged.
+\end{proof}
+
+\section{Arbitrary intersections and a test on the whole line}\label{sec:all}
+
+Countability can be dropped if we test on the whole line.
+In this section alone we also allow quasianalytic targets.
+Let $\mathcal T$ be the intersection of any nonempty family of
+classes $\E^{\{M^a\}}$ or $\E^{(M^a)}$, possibly of both types.
+Each $M^a$ is positive, normalized and log-convex. Assume
+that the target classes contain the analytic germs, by imposing
+\[
+  j!\subexp M^a_j\ \text{in the Roumieu case},\qquad
+  j!\subsmall M^a_j\ \text{in the Beurling case}.
+\]
+Here and below a comparison with $j!$ is a comparison of
+sequences. Call a positive normalized log-convex weight $U$
+\emph{compatible} if $U\subexp M^a$ for every Roumieu target
+and $U\subsmall M^a$ for every Beurling target. Thus
+$\E^{\{U\}}\subset\mathcal T$. Call a nonnegative sequence
+$p$ \emph{entire} if $(p_j/j!)^{1/j}\to0$.
+
+\begin{theorem}\label{thm:whole}
+For any $p$ the following are equivalent.
+\begin{enumerate}
+\item There is $f\in\mathcal T(\R)$ with $f^{(j)}(0)\ge p_j$
+for all $j$.
+\item Either $p$ is entire, or there is a compatible
+nonquasianalytic $U$ with $p\subexp\Le(U)$.
+\item For every closed $A\subset\R^d$ in every dimension
+there is a linear extension of $\J[p;A]$ into
+$\mathcal T(\R^d)$, bounded for each target derivative
+seminorm in the Beurling classes and into some step on each
+compact set in each Roumieu class.
+\end{enumerate}
+If there is a compatible nonquasianalytic weight, a common
+germ suffices in \textup{(i)}.
+\end{theorem}
+
+The key is to get a single sequence from one given function.
+The bounds for different targets need not be uniform.
+
+\begin{lemma}\label{lem:recover}
+If $f$ belongs to $\mathcal T$ on an open interval about
+$[-R,R]$, $R>0$, there is a compatible $U$, $j!\subexp U_j$, such
+that $f$ is of class $\{U\}$ on $(-R,R)$.
+\end{lemma}
+\begin{proof}
+We first check composition with an analytic inner function
+$v$. Work on a compact interval where $|v^{(q)}|/q!\le C^q$
+for $q\ge1$ and $|f^{(i)}|\le Bh^i M_i$ on the range.
+By composition of finite Taylor polynomials, for $j\ge1$,
+\[
+  |(f\circ v)^{(j)}|
+      \le B C^j\sum_{i=1}^j
+               \binom{j-1}{i-1} h^i\,\frac{j!}{i!}\,M_i .
+\]
+The binomial counts ordered compositions of $j$. If
+$j!\subexp M_j$, then $\mu_j\ge M_j^{1/j}\ge c j$ for some
+$c>0$. Thus $(j!/i!)M_i\le c^{i-j} M_j$ and the sum gives a
+Roumieu bound. If $j!\subsmall M_j$, then $\mu_j/j\to\infty$,
+so for any $\epsilon>0$ we have
+$(j!/i!)M_i\le C_\epsilon\epsilon^{j-i} M_j$ uniformly in
+$i\le j$. Taking $h=\epsilon$ gives a Beurling bound for
+Beurling data. These estimates are global when the input
+bounds are global.
+
+Apply this to $g(t)=f(R\sin t)$. All its derivative bounds
+hold on the whole line. Put
+\[
+        X_j=j!+\|g^{(j)}\|_\infty,\qquad
+        U=\operatorname{lc}(X/X_0).
+\]
+Since $j!/X_0\le U_j\le X_j/X_0$, $U$ is compatible and
+dominates the factorial up to exponential factors. The
+supporting-line and interpolation argument following
+\eqref{eq:kol} applies verbatim to $X/X_0$, whose roots tend
+to infinity. In detail, at a contact order $j$ the bound is
+$X_0 U_j$. Between adjacent contacts $a,a+m$, applying
+\eqref{eq:kol} as there gives, at $j=a+b$,
+\[
+ \|g^{(j)}\|_\infty
+       \le 2 (2e^2)^b X_a^{1-b/m} X_{a+m}^{b/m}
+       =2(2e^2)^b X_0 U_j.
+\]
+Hence $g$ is of class $\{U\}$. Compose with $\arcsin(x/R)$
+to obtain the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:whole}]
+Suppose (i) holds and $p$ is not entire. Choose $t>0$ with
+$\sup_j p_j t^j/j!=\infty$. Take $R>t$ in
+Lemma~\ref{lem:recover}. If $U$ were quasianalytic,
+Remark~\ref{rem:qa} would bound that supremum by $f(t)$.
+Thus $U$ is nonquasianalytic. Proposition~\ref{prop:box}
+gives (ii).
+
+In (ii) the case of a compatible $U$ follows from
+Theorem~\ref{thm:step}. For entire $p$ fix one $a\in A$,
+taking the zero map if $A$ is empty. The series
+\[
+               \sum_{\alpha\in\N^d}
+                   F^\alpha(a)(z-a)^\alpha/\alpha!
+\]
+converges absolutely and locally uniformly on $\C^d$, with
+bounds on compact sets proportional to the norm of $F$.
+Indeed the majorant for degree $j$ on a polydisc of radius
+$r$ is $\|F\| p_j (dr)^j/j!$. The remainders in
+\eqref{eq:jet} tend to zero for every fixed derivative at
+every other point of $A$, since $k!/(k-j)!\le k^j$.
+Thus restriction to $\R^d$ extends $F$. Cauchy's inequalities
+give the required bounds. This proves (iii), which implies
+(i) by taking one point. Finally, with a compatible
+nonquasianalytic weight a germ in $\mathcal T$ can be
+multiplied by a common cutoff from Lemma~\ref{lem:cut} and
+extended by zero.
+\end{proof}
+
+\begin{corollary}\label{cor:whole}
+For any solid source space $\mathcal P$ as in
+Theorem~\ref{thm:solid}, extension of all its fields to
+$\mathcal T$ on every closed set is equivalent to
+\textup{(i)} of Theorem~\ref{thm:whole} for every nonnegative
+$p\in\mathcal P$.
+\end{corollary}
+\begin{proof}
+Necessity follows by taking one point. If every nonnegative
+$p\in\mathcal P$ is entire, the series in the preceding
+proof works for an arbitrary field by testing at one anchor
+and on each two-point set containing it. Otherwise there is
+a compatible nonquasianalytic weight. Use it to localize as
+in Theorem~\ref{thm:solid}, applying
+Theorem~\ref{thm:whole} to each compact profile. Finite sums
+and products are taken within each target class.
+\end{proof}
+
+\begin{example}\label{ex:uncountable}
+The whole line matters even if every individual target is
+nonquasianalytic. Take the intersection of the Beurling
+classes for \emph{all} weights satisfying \eqref{eq:tail}
+and let $p_j=j!$. The germ $1/(1-x)$ realizes $p$ in the
+intersection. Every countable subfamily admits a common
+cutoff, hence a global realization. But no nonquasianalytic
+$U$ is compatible with the whole family. Indeed
+$U_j^{1/j}/j\to\infty$. Choose $0=k_0<k_1<\cdots$ with
+$U_{k_m}^{1/k_m}\ge m^4 k_m$ and take
+$\mu_i=m^2 k_m$ for $k_{m-1}<i\le k_m$. Then
+$\sum 1/\mu_i\le\sum 1/m^2$ while
+$M_{k_m}^{1/k_m}\le m^2 k_m$, so even $U\subexp M$ fails.
+Theorem~\ref{thm:whole} excludes global realization of $p$
+since $p$ is not entire.
+\end{example}
+
+\section{The Beurling question for weight functions}\label{sec:bmt}
+
+We use the conventions of \cite[Section 2]{RB}. A weight
+function $\omega:[0,\infty)\to[0,\infty)$ is continuous and
+nondecreasing, vanishes at zero, satisfies
+\[
+       \omega(2t)=O(\omega(t)),\qquad \log t=o(\omega(t))
+                                   \qquad(t\to\infty),
+\]
+and has $\varphi_\omega(x)=\omega(e^x)$ convex. We can and do
+assume $\omega=0$ on $[0,1]$, replacing it by
+$(\omega-\omega(1))_+$ if needed. A bounded change of the
+weight has no effect on the classes or on \eqref{eq:S}.
+
+For $\rho>0$ let
+\[
+          W^\rho_j=\sup_{t>0} t^j e^{-\omega(t)/\rho}
+              =\exp\big(\varphi_\omega^*(\rho j)/\rho\big),
+ \qquad \varphi_\omega^*(y)=\sup_{x\ge0}(xy-\varphi_\omega(x)).
+\]
+These sequences are normalized and log-convex, have roots
+tending to infinity, and increase termwise with $\rho$.
+Write $S^\rho$ and $T^\rho$ for the corresponding sequences
+of $\sigma$ and $\tau$.
+
+For a Whitney field on $A$, the Beurling condition is that on
+each compact $K\subset A$ the profile be bounded by
+$C_{K,\rho} W^\rho$ for every $\rho>0$. For the Roumieu
+condition take some $\rho>0$ on each $K$. Thus these are the
+estimates (2.5) and (2.6) of \cite{RB}, with $k=p+1$ in the
+remainder estimate. Use the same conventions for bounds on
+functions, omitting the remainders, and take the projective
+and inductive limits as in Remark~\ref{rem:top}.
+
+These classes are precisely the intersection and union classes
+in Theorem~\ref{thm:solid} with sequences $W^{1/l}$ and $W^l$,
+respectively, whenever the targets are nonquasianalytic.
+Indeed, for any $b\ge1$ choose $D\ge1$ such that
+$\omega(bt)\le D(1+\omega(t))$ by doubling. Then
+\begin{equation}\label{eq:absorb}
+                 b^j W^\rho_j\le e^{1/\rho} W^{D\rho}_j .
+\end{equation}
+This absorbs arbitrary geometric factors in either system
+of bounds, and also shows that a change of the norm used
+for distances is harmless.
+
+\subsection{From the integral condition to extension}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:bmt}]
+Assume \eqref{eq:S}. For $M=W^\rho$ we have
+\begin{equation}\label{eq:easy}
+          \Om_M(t)\le\omega(t)/\rho,\qquad
+          \kap_M(t)\le\kappa_\omega(t)/\rho .
+\end{equation}
+In particular all these $M$ are nonquasianalytic.
+
+For Roumieu data, given $\delta>0$ take $\rho\ge C\delta$
+with $C$ from \eqref{eq:S}. Then
+$\kap_M(t)\le C/\rho+\sigma(t)/\delta$, giving
+\[
+                  S^\delta_k\le e^{C/\rho} Q_k(M)
+                                     \le e^{C/\rho}\Le_k(M).
+\]
+For Beurling data, fix $\rho>0$ and any $a>0$. By doubling
+of $\sigma$ and \eqref{eq:S} there is a constant $D>0$
+depending on $\rho,a$ with
+$\kap_M(t/a)\le D(1+\sigma(t))$. Hence for $\delta\le1/D$,
+\begin{equation}\label{eq:anyscale}
+                   S^\delta_k\le e^D a^k Q_k(M)
+                                    \le e^D a^k\Le_k(M).
+\end{equation}
+Thus on each compact set the Beurling profile is
+$\subsmall\Le(W^\rho)$ for every $\rho$. Apply
+Theorem~\ref{thm:boxes} with the increasing family $W^l$ for
+Roumieu data and the decreasing family $W^{1/l}$ for Beurling
+data. The localization in Theorem~\ref{thm:solid} proves
+both assertions on closed sets.
+
+If $\sigma=o(\tau)$, then for every $m\ge1$ and $\delta>0$
+we have $\sigma(t)/\delta\le\tau(t)/m+C_{m,\delta}$, so
+$T^m_k\le e^{C_{m,\delta}} S^\delta_k$. By \eqref{eq:anyscale}
+each $T^m\subsmall\Le(W^{1/l})$ for all $l$. Use
+Corollary~\ref{cor:common} and Remark~\ref{rem:top} with
+$p^m=T^m$ to obtain \eqref{eq:smallop}.
+\end{proof}
+
+In this direction, if the classes are defined by the displayed
+suprema for their sequences, the argument uses only nonnegative
+nondecreasing weights vanishing on $[0,1]$, doubling at infinity
+and growing faster than $\log t$. Neither convexity in the
+logarithmic variable nor sublinear growth is needed. We will
+use both in the converse.
+
+\subsection{Recovering the condition at one point}
+
+The necessity in Theorem~\ref{thm:bmt} is part of the
+one-point theorem \cite[Theorem 6.4]{NRS}. We give a direct
+verification to make the quantitative connection to
+\eqref{eq:L} explicit. The only rounding required is the
+following elementary bound.
+
+\begin{lemma}\label{lem:round}
+Suppose $\gamma(t)\ge0$ is nondecreasing on $(0,\infty)$,
+convex in $\log t$, with $\gamma(0+)=0$ and
+$\log t=o(\gamma(t))$ at infinity. Put
+$Y_j=\sup_{v>0} v^j e^{-\gamma(v)}$. Then for $t\ge1$,
+\[
+          \gamma(t)-\gamma(1)-\log t
+                         \le\Om_Y(t)\le\gamma(t).
+\]
+\end{lemma}
+\begin{proof}
+Choose a supporting slope $p\ge0$ of $x\mapsto\gamma(e^x)$
+at $\log t$ and put $j=\lfloor p\rfloor$. For $v\ge1$,
+$j\log v-\gamma(v)\le p\log t-\gamma(t)$, and for $v<1$
+the left side is nonpositive. Since
+$p\log t-\gamma(t)\ge-\gamma(1)$, we get
+$\log Y_j\le p\log t-\gamma(t)+\gamma(1)$. Test at $j$
+in the definition of $\Om_Y$. The upper bound is immediate.
+\end{proof}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:bmt}]
+Assume just the extension assertion at the origin in one
+dimension, in either type. For each $\delta>0$,
+\[
+                        (S^\delta_k/k!)^{1/k}\longrightarrow\infty,
+\]
+by testing at $t=Bk$ for arbitrary $B>0$ and using
+$\sigma(t)=o(t)$. Thus there is a Beurling box $K(p)$ with
+$(p_k/k!)^{1/k}$ unbounded. For instance choose $k_m$
+increasing with $S^{1/m}_{k_m}\ge m^{k_m} k_m!$, set
+$p_{k_m}=m^{k_m} k_m!$ and take zero elsewhere.
+
+For Roumieu data realize the single sequence $S^1$.
+By Remark~\ref{rem:qa} and Proposition~\ref{prop:box} we get
+a nonquasianalytic $M=W^\rho$ with $S^1\subexp\Le(M)$.
+For Beurling data realize $p$ at the fixed target $M=W^1$
+to see likewise that $M$ is nonquasianalytic. In this case too there exists
+$\delta>0$ with
+\begin{equation}\label{eq:onesource}
+                          S^\delta\subexp\Le(M).
+\end{equation}
+Otherwise for each $m$ choose successively larger $j_m$ with
+$S^{1/m}_{j_m}\ge\Le_{j_m}(M)$. The profile equal to
+$\Le(M)$ on those indices and zero elsewhere defines a
+Beurling box since $S^{1/m}$ decreases with $m$. Its
+realization would contradict Proposition~\ref{prop:box}(ii),
+using \eqref{eq:absorb} for the target.
+
+Apply Lemma~\ref{lem:round} first to $\omega/\rho$ and
+integrate. For $t\ge1$ we get
+\[
+                 \kappa_\omega(t)/\rho
+                       \le \kap_M(t)+\log t+1 .
+\]
+Apply the lemma next to $\kap_M$, which has the required
+properties by \eqref{eq:b} or its integral definition.
+By \eqref{eq:dual} and \eqref{eq:onesource} there is $D\ge1$
+such that $S^\delta_j\le D^{j+1} Q_j(M)$. Consequently,
+\[
+ \kap_M(t)\le\Om_{Q(M)}(t)+\kap_M(1)+\log t
+       \le \log D+\sigma(Dt)/\delta+\kap_M(1)+\log t.
+\]
+Doubling and $\log t=o(\sigma(t))$ give \eqref{eq:S} for
+$t\ge1$, and monotonicity gives it on the remaining interval.
+\end{proof}
+
+\begin{example}\label{ex:log}
+Take weights equal for large $t$, up to additive constants, to
+\[
+              \omega(t)=\frac{t}{(\log t)^\alpha},\qquad
+              \sigma(t)=\frac{t}{(\log t)^{\alpha-1}},
+                      \qquad \alpha>1 .
+\]
+To normalize, start each formula at a sufficiently large $T$,
+subtract its value at $T$ and put zero below $T$. The functions
+in the logarithmic variable are then convex. We have
+$\kappa_\omega(t)=\sigma(t)/(\alpha-1)+O(1)$ at infinity,
+whereas $\int_1^\infty\omega(tu)\dd u/u^{1+r}$ is infinite
+for every $0<r<1$ and every $t>0$. The Beurling extension in
+Theorem~\ref{thm:bmt} therefore applies at an endpoint that
+cannot be reached by taking any fixed $r<1$.
+\end{example}
+
+\section{Prescribing values with vanishing derivatives}\label{sec:flat}
+
+Here is a trace problem in which the tail in \eqref{eq:order}
+has a direct interpretation. Given values $u$ on a compact
+set $A$, require an extension $f$ with $D^\alpha f=0$ on $A$
+for all $|\alpha|\ge1$. Define, for $s>0$,
+\begin{equation}\label{eq:flat}
+ H_V(s)=\inf_{j\ge0} V_j s^j/j!,\qquad
+                 G_M(s)=2^{-n(s)} H_M(s).
+\end{equation}
+The two factors in $G_M$ reflect propagation from one endpoint
+and Taylor's inequality, respectively.
+
+\begin{theorem}\label{thm:flat}
+Let $M$ satisfy \eqref{eq:tail}. The indicated extension with
+$f\in\E^{\{M\}}(\R^d)$ exists if and only if
+\begin{equation}\label{eq:trace}
+           |u(x)-u(y)|\le C G_M(h\maxnorm{x-y})
+                            \qquad(x,y\in A,\ x\ne y)
+\end{equation}
+for some $h,C>0$. For $\E^{(M)}$ the condition is that
+\eqref{eq:trace} hold for every $h>0$ with some $C=C_h$.
+In both statements one can equivalently use $H_{\Le(M)}$ or
+$H_S$ with $S$ as in \eqref{eq:desc}.
+\end{theorem}
+
+While $G_M$ is comparable to the other tests after dilation,
+it displays the two effects separately.
+
+\begin{lemma}\label{lem:flat}
+For every $s>0$,
+\begin{equation}\label{eq:squeeze}
+          H_{\Le(M)}(s/(2e))\le G_M(s)
+                     \le H_S(8s)\le H_{\Le(M)}(8s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $n=n(s)$. For $j\ge n$, using the $j$th term in the
+first infimum gives a bound $2^{-n}M_j s^j/j!$. For $j<n$,
+use $\Le_n(M)\le M_j(n/s)^{n-j}$ and
+$n^{n-j}j!/n!\le e^n$ to obtain the same bound using the
+$n$th term. This proves the first inequality.
+
+The last inequality follows from Theorem~\ref{thm:desc}.
+Finally $1/H_S(8s)$ is the product of $\tau_i/(8s)$ over the
+initial segment where $\tau_i>8s$. For $i>2n$ we have
+$(i-n)/\mu_i\le R_n<s$, so $\tau_i\le3s$. For $i\le2n$,
+$\tau_i\le2n/\mu_i+s$ by splitting the tail at $n$ if
+$i\le n$ and using $n+1\le2n$ in that case.
+Hence each contributing index has $\tau_i\le4n/\mu_i$. If
+there are $j$ such indices and $n>0$, then
+\[
+             \frac1{H_S(8s)}
+                \le\frac{(n/(2s))^j}{M_j}
+                \le\frac{e^{n/2}}{H_M(s)} .
+\]
+Here $H_M(s)>0$ since $\mu_i/i\to\infty$. For $n=0$ the
+product is empty. This proves the middle inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+Take $f$ as required, with derivative bounds $B a^j M_j$ on
+a compact neighbourhood of the convex hull of $A$. Restrict
+$f-f(x)$ to the segment from $x$ to $y$, parametrized at
+unit speed for the maximum norm, obtaining a function $g$
+on $[0,r]$, $r=\maxnorm{x-y}$. It is flat at zero, and
+$|g^{(j)}|\le2B b^j M_j$, $b=da$, by the multinomial formula.
+Take $s=8br$ and $n=n(s)$. For $n>0$, $4br<R_{n-1}$.
+Lemma~\ref{lem:bang} used with $n-1$ on every subsegment
+starting at zero gives
+\[
+               |g^{(j)}|\le 4B\,2^{-n}(2b)^j M_j.
+\]
+This also holds for $n=0$. Taylor's inequality at order $j$
+with zero lower derivatives at zero, or the function bound
+when $j=0$, gives
+\[
+                |g(r)|\le4B\,2^{-n} H_M(s).
+\]
+The Beurling case allows $a$ arbitrarily small.
+
+Conversely, \eqref{eq:trace} implies continuity and boundedness
+on $A$ since $G_M(s)\le M_1s$. By \eqref{eq:squeeze} the
+field $F^0=u$, $F^\alpha=0$ for $|\alpha|>0$ satisfies
+\eqref{eq:value}--\eqref{eq:jet} for $P=\Le(M)$ with scale
+$8h$ and a suitable prefactor. All the remainders except those
+of order $|\alpha|=0$ vanish. Theorem~\ref{thm:seq} completes
+the proof in both cases. The alternative tests follow by
+rescaling in \eqref{eq:squeeze}.
+\end{proof}
+
+The extension theorem thus accounts for the loss on the
+two-point problem by the same optimal growth sequence as on
+the one-point problem for arbitrary derivatives. In the
+two-point formulation the constants are uniform in the
+underlying set once the bound on the values is included.
+
+\section{Separate and simultaneous extensions}\label{sec:meet}
+
+For finitely many target weights $M^1,\ldots,M^l$ let $W=W^l$
+be the weight in \eqref{eq:meet}. When can one extend into the
+intersection if extension into each class separately is possible?
+The answer depends on how the source bound is regularized.
+We show that log-convexification \emph{after division by the
+factorial} gives the exact rule. We write $U\asymp_{\exp} V$
+for $U\subexp V$ and $V\subexp U$.
+
+\begin{theorem}\label{thm:meet}
+Write $S^i=S(M^i)$ and let $D$ be given by
+\[
+          D_k=k!\left(\operatorname{lc}
+                  \left(\min_{1\le i\le l} S^i_j/j!\right)_{j\ge0}
+                      \right)_k ,
+\]
+where $\operatorname{lc}$ denotes the greatest log-convex
+minorant. Then
+\begin{equation}\label{eq:meetdesc}
+        (4el)^{-k}D_k\le S_k(W)\le(4e)^k D_k.
+\end{equation}
+For either type, extension of all fields of class $P$ into
+the intersection is equivalent to $P\subexp D$. If $P_k/k!$
+is log-convex, separate extendibility suffices. In the
+Beurling case this last assertion also holds for countably
+many targets.
+\end{theorem}
+
+\subsection{Measuring the excess over a constant}
+
+For $B\ge0$ put
+\[
+              J_M(B)=\int_0^\infty
+                          (\Om_M(v)-B)_+ \,\frac{\dd v}{v^2}.
+\]
+The function $J_M$ is continuous, strictly decreasing from
+$R_0$ to zero. These assertions follow from \eqref{eq:b},
+dominated convergence and unboundedness of $\Om_M$.
+If $\Om_M(t)=B$ and $m=\#\{j:\mu_j\le t\}$, then
+\begin{equation}\label{eq:excess}
+          s:=J_M(B)=\frac{\kap_M(t)-\Om_M(t)}{t}
+                =\frac mt+R_m,\qquad e^{-B}=M_m/t^m.
+\end{equation}
+Indeed $\Om_M$ is nondecreasing, so we can integrate starting
+at $t$. The remainder of the identity follows by summing
+\eqref{eq:b}.
+
+\begin{lemma}\label{lem:excess}
+With $s=J_M(B)$ one has
+\begin{equation}\label{eq:excessbounds}
+               H_{S(M)}(s/(2e))\le e^{-B}\le H_{S(M)}(2s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i\le m$ we have
+$\tau_i\le(m+1)/\mu_i+R_m\le 2st/\mu_i$.
+For $i>m$, since $(i-m)/\mu_i\le R_m-R_i$, we have
+$\tau_i\le m/t+R_m+1/\mu_i\le2s$.
+Thus
+\[
+           1/H_{S(M)}(2s)
+                 =\prod_i\max(1,\tau_i/(2s))\le t^m/M_m .
+\]
+For the other inequality assume $m>0$, the case $m=0$ being
+immediate. Choose $k=\max(m,\lceil ts/2\rceil)$.
+If $k>m$, then
+$R_{k-1}\ge s-(k-1)/t\ge s/2$. Thus
+$S_k(M)\le\Le_k(M)\le M_m(2k/s)^{k-m}$, also true for $k=m$.
+It follows that
+\[
+ H_{S(M)}(s/(2e))\le M_m(s/(2k))^m\,\frac{(k/e)^k}{k!}
+                       \le M_m/t^m .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:meet}]
+Since $\Om_W=\max_i\Om_{M^i}$ we have
+\[
+              \max_i J_{M^i}(B)\le J_W(B)\le\sum_i J_{M^i}(B).
+\]
+Put $s=J_W(B)$. Some $J_{M^i}(B)$ is at least $s/l$, and
+all are at most $s$. By \eqref{eq:excessbounds},
+\begin{align*}
+ \min_i H_{S^i}(s/(2el))&\le e^{-B}\le H_{S(W)}(2s),\\
+ H_{S(W)}(s/(2e))&\le e^{-B}\le\min_i H_{S^i}(2s).
+\end{align*}
+The outer comparisons hold for every $s>0$, since beyond
+$J_W(0)$ both right sides are one.
+
+Taking a log-convex minorant preserves the infima of
+$v_j x^j$ for $x>0$, by the dual formula in Section~\ref{sec:dual}.
+All sequences here after division by $j!$ have roots tending
+to infinity. Hence $H_D=\min_i H_{S^i}$ and for
+$V=D,S(W)$ we have $V_k/k!=\sup_{x>0} H_V(x)/x^k$.
+The two comparisons give \eqref{eq:meetdesc}.
+
+By Lemma~\ref{lem:finite}, in both cases we can reduce
+the finite intersection at a point to the class of $W$.
+Theorem~\ref{thm:seq} now gives necessity of
+$P\subexp\Le(W)$ for simultaneous extension. This condition
+suffices since $W\le M^i$ and it is equivalent to $P\subexp D$
+by Theorem~\ref{thm:desc} and \eqref{eq:meetdesc}.
+If $P_k/k!$ is log-convex and $P\subexp S^i$ for each $i$,
+divide $P_k/k!$ by a common geometric bound and use the
+defining minorant to get $P\subexp D$. For countably many
+Beurling targets apply this to every finite initial family.
+Every Beurling profile $p\subsmall P$ then satisfies
+$p\subsmall\Le(W^l)$ for every $l$. Theorems~\ref{thm:boxes}
+and~\ref{thm:solid} give the assertion.
+\end{proof}
+
+\subsection{A counterexample with successive quotient ratios tending to one}
+
+\begin{theorem}\label{thm:cross}
+Let $A(j)\ge1$ be any nondecreasing sequence tending to
+infinity. There are two target weights $M,N$, with quotients
+$\mu,\nu$, satisfying
+\[
+   \mu_j/j^2,\ \nu_j/j^2\in[1,A(j)],\qquad
+   \mu_{j+1}/\mu_j\longrightarrow1,\quad
+   \nu_{j+1}/\nu_j\longrightarrow1 ,
+\]
+where both $\mu_j/j^2$ and $\nu_j/j^2$ are nondecreasing. Take the source $P$ to be
+$W=\operatorname{lc}(\min(M,N))$. It too has successive
+quotient ratios tending to one, and
+$(P_j/(j!)^2)^{1/j}$ is nondecreasing.
+For both types, all fields of class $P$ extend separately
+into the two classes, but simultaneous extension fails even
+at one point.
+\end{theorem}
+
+\begin{proof}
+Write $\mu_j=j^2 e^{a_j}$ and $\nu_j=j^2 e^{b_j}$.
+Use blocks indexed by integers $h\ge1$. Take integers
+$m=m_h$ growing at least by squaring, so large that
+$A(m)\ge e^{h(h+1)}$, with successive intervals $[m,5hm]$
+disjoint and ordered. Put $B=mh$ and $c=h(h-1)$ in this block.
+The two exponents start at $c$ and end at $c+2h$. Start with
+zero before the first block and hold values constant between
+blocks. Within the block use the following ramps, holding
+each value constant where no ramp is specified.
+\begin{itemize}
+\item $a$ increases linearly from $c$ to $c+2h$ on $[3m,5m]$.
+\item $b$ increases linearly from $c$ to $c+h$ on $[m,2m]$
+and from $c+h$ to $c+2h$ on $[3B,4B]$.
+\end{itemize}
+The largest increment of either exponent
+in a block is $h/m$, which tends to zero. This proves the
+assertions on $\mu,\nu$. Moreover
+$R_{k-1}(M)\le 2k/\mu_k$ since
+$\sum_{j\ge k}1/j^2\le2/k$. Hence
+$\Le_k(M)\ge2^{-k}M_k$ by \eqref{eq:clip}, and the same
+holds for $N$. This proves separate extension by
+Theorem~\ref{thm:seq}.
+
+We show that some constant runs of the quotients of $W$
+have endpoints with unbounded ratio. Put
+$t=e^{c+h}z^2$ for $B/2\le z\le2B$. Uniformly in this range
+as $h\to\infty$,
+\begin{equation}\label{eq:ramp}
+      \Om_N(t)=2z+\tfrac32 B+o(B),\qquad
+      \Om_M(t)=\tfrac72 B+o(B).
+\end{equation}
+To check this, the last index with $\nu_j\le t$ is
+$\lfloor z\rfloor$. In the sum for $\Om_N(t)$ the terms
+$2\log(z/j)$ therefore give $2z+O(\log z)$ by Stirling's
+formula. The terms $c+h-b_j$ give $mh$ up to $m$ and
+$(m-1)h/2$ on the first ramp, apart from an error
+$O(c h m_{h-1})=o(B)$ for the earlier blocks. They are zero
+after that ramp through $\lfloor z\rfloor$.
+For $M$ the last index with $\mu_j\le t$ lies in $[3m,5m]$
+since $e^h/h^2\to\infty$. Replacing
+$(c+h-a_j+2\log(z/j))_+$ by $(c+h-a_j)_+$ through $5m$
+costs $O(m\log h)=o(B)$. The latter sum is
+$3mh+(m-1)h/2$ up to the same earlier-block error.
+This proves \eqref{eq:ramp}.
+
+By continuity there is $t$ in this range where
+$\Om_M(t)=\Om_N(t)$. Denote the two last indices by
+$i\in[3m,5m]$ and $j=\lfloor z\rfloor$. The supporting
+geometric sequence $t^k\exp(-\Om_W(t))$ touches $W$ at
+both $i$ and $j$, by \eqref{eq:meet}. Thus the quotients
+of $W$ are constant and equal to $t$ from $i+1$ through $j$,
+where $j/i\to\infty$. At $k=2i$ we have
+$R_{k-1}(W)\ge(j-k+1)/t$ for all large $h$. Testing at index
+$i$ in \eqref{eq:L} gives
+\[
+          \left(\frac{W_k}{\Le_k(W)}\right)^{1/k}
+                \ge\sqrt{\frac{j-k+1}{k}}\longrightarrow\infty .
+\]
+In fact a single strictly positive jet works for both types.
+At the orders $k=2i$ just obtained, take
+$p_k=(W_k\Le_k(W))^{1/2}$, and put $p_k=1$ elsewhere.
+Then $p\subsmall W$ but $p\not\subexp\Le(W)$. There is no
+common Roumieu realization. By Lemma~\ref{lem:finite} this would give
+a Roumieu bound with weight $W$, contradicting
+Proposition~\ref{prop:box}.
+This also excludes a common Beurling realization.
+
+It remains to check regularity of $W$. Write
+$\lambda_k=W_k/W_{k-1}$. At a contact $W_k=M_k$ we have
+$\lambda_{k+1}\le\mu_{k+1}$ and $\lambda_k\ge\mu_k$,
+and similarly at a contact with $N$. Off the contact set
+$\lambda_{k+1}=\lambda_k$ by the interpolation description
+in Lemma~\ref{lem:finite}. This proves the assertion about
+successive quotients. Finally,
+\[
+             k\log\lambda_k-\log W_k
+                       \ge2(k\log k-\log k!)
+\]
+at a contact by the nondecreasing normalized quotients of the
+corresponding original weight. On a segment between contacts
+the left side is constant from just after the first contact
+through the second, while the right side is increasing. Every
+index has a contact at or to its right by \eqref{eq:meet}
+and the active-index argument in Lemma~\ref{lem:finite}.
+The inequality, rearranged for $k\ge2$, proves the assertion
+about roots.
+\end{proof}
+
+Thus even regular growth of the roots after division by
+$(j!)^2$ cannot replace the log-convex minorant in
+Theorem~\ref{thm:meet}.
+
+\par\medskip
+\phantomsection\addcontentsline{toc}{section}{References}
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/whitney-extension}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/whitney-extension/Routes.lean}{Formal statements}}\par
+\begin{thebibliography}{10}
+
+\bibitem{CC}
+J.~Chaumat and A.-M.~Chollet,
+\href{https://geodesic.mathdoc.fr/item/MAN_1994__298_2_165159/}
+{Surjectivit\'e de l'application restriction \`a un compact
+dans les classes de fonctions ultradiff\'erentiables},
+\emph{Math. Ann.} \textbf{298} (1994), 7--40.
+
+\bibitem{ES}
+C.~Esser and G.~Schindl,
+\href{https://doi.org/10.1007/s00025-019-1146-0}
+{On the construction of large algebras not contained in the image
+of the Borel map},
+\emph{Results Math.} \textbf{75} (2020), article 22.
+
+\bibitem{NRS}
+D.~N.~Nenning, A.~Rainer and G.~Schindl,
+The Borel map in the mixed Beurling setting,
+\href{https://arxiv.org/abs/2205.08195}{arXiv:2205.08195}.
+
+\bibitem{Moment}
+D.~N.~Nenning, A.~Rainer and G.~Schindl,
+On optimal solutions of the Borel problem in the Roumieu case,
+\href{https://arxiv.org/abs/2112.08463}{arXiv:2112.08463}.
+
+\bibitem{RB}
+A.~Rainer, On the extension of Whitney ultrajets of Beurling
+type, \href{https://arxiv.org/abs/2011.02178}{arXiv:2011.02178}.
+
+\bibitem{Survey}
+A.~Rainer, Ultradifferentiable extension theorems: a survey,
+\href{https://arxiv.org/abs/2107.01061}{arXiv:2107.01061}.
+
+\bibitem{RS1}
+A.~Rainer and G.~Schindl, Extension of Whitney jets of
+controlled growth,
+\href{https://arxiv.org/abs/1607.01206}{arXiv:1607.01206}.
+
+\bibitem{RS2}
+A.~Rainer and G.~Schindl, On the extension of Whitney
+ultrajets, II,
+\href{https://arxiv.org/abs/1808.10253}{arXiv:1808.10253}.
+
+\bibitem{SV}
+J.~Schmets and M.~Valdivia,
+\href{https://doi.org/10.1016/j.jmaa.2003.10.006}
+{On certain extension theorems in the mixed Borel setting},
+\emph{J. Math. Anal. Appl.} \textbf{297}, 384--403.
+
+\bibitem{Schindl}
+G.~Schindl, On the maximal extension in the mixed
+ultradifferentiable weight sequence setting,
+\emph{Studia Math.} \textbf{263} (2022), 209--240.
+\href{https://arxiv.org/abs/2010.00103v2}{arXiv:2010.00103v2}.
+
+\bibitem{Sperner}
+E.~Sperner,
+\href{https://doi.org/10.1007/BF01171114}
+{Ein Satz \"uber Untermengen einer endlichen Menge},
+\emph{Math. Z.} \textbf{27} (1928), 544--548.
+
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,12 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2701.01356v1](https://hexagonmath.org/abs/2701.01356v1) | [Sharp moduli for maps and embeddings of Cantor spaces](2701.01356/) | [PDF](2701.01356/v1/paper.pdf) · [TeX](2701.01356/v1/paper.tex) | [Lean](2701.01356/#lean-proofs) |
+| [2701.01355v1](https://hexagonmath.org/abs/2701.01355v1) | [The dimensions of countably many linear sumsets](2701.01355/) | [PDF](2701.01355/v1/paper.pdf) · [TeX](2701.01355/v1/paper.tex) | [Lean](2701.01355/#lean-proofs) |
+| [2701.01351v1](https://hexagonmath.org/abs/2701.01351v1) | [Linear Whitney extension and complemented ideals of flat functions](2701.01351/) | [PDF](2701.01351/v1/paper.pdf) · [TeX](2701.01351/v1/paper.tex) | [Lean](2701.01351/#lean-proofs) |
+| [2701.01350v1](https://hexagonmath.org/abs/2701.01350v1) | [From the Borel map to Whitney extension on closed sets](2701.01350/) | [PDF](2701.01350/v1/paper.pdf) · [TeX](2701.01350/v1/paper.tex) | [Lean](2701.01350/#lean-proofs) |
+| [2701.01348v1](https://hexagonmath.org/abs/2701.01348v1) | [Spatial profiles of multiplicative orbits](2701.01348/) | [PDF](2701.01348/v1/paper.pdf) · [TeX](2701.01348/v1/paper.tex) | [Lean](2701.01348/#lean-proofs) |
+| [2701.01347v1](https://hexagonmath.org/abs/2701.01347v1) | [Singular mass in multiplicative orbit averages](2701.01347/) | [PDF](2701.01347/v1/paper.pdf) · [TeX](2701.01347/v1/paper.tex) | [Lean](2701.01347/#lean-proofs) |
 | [2701.01326v1](https://hexagonmath.org/2701.01326v1) | [Finite distance tests for smooth Whitney extension](2701.01326/) | [PDF](2701.01326/v1/paper.pdf) · [TeX](2701.01326/v1/paper.tex) | [Lean](2701.01326/#lean-proofs) |
 | [2701.01325v1](https://hexagonmath.org/2701.01325v1) | [Rigidity of Cantor differences under separate changes of coordinates](2701.01325/) | [PDF](2701.01325/v1/paper.pdf) · [TeX](2701.01325/v1/paper.tex) | [Lean](2701.01325/#lean-proofs) |
 | [2701.01324v1](https://hexagonmath.org/2701.01324v1) | [Whitney jets without a Schauder basis](2701.01324/) | [PDF](2701.01324/v1/paper.pdf) · [TeX](2701.01324/v1/paper.tex) | [Lean](2701.01324/#lean-proofs) |

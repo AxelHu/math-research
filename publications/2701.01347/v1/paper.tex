@@ -1,0 +1,1480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={Singular mass in multiplicative orbit averages},pdfsubject={Exact spectra for the Furstenberg sequence and its higher rank analogues}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Singular mass in multiplicative orbit averages}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\di}{\dim_{\mathrm H}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\llim}{\limsup_{n\to\infty}}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bq}{b^u}
+\newcommand{\sm}{\operatorname{sing}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ubar}{\underline{\kappa}}
+\newcommand{\obar}{\overline{\kappa}}
+\newcommand{\nuo}{\nu_{\!O}}
+\newcommand{\band}{\mathcal D}
+\newcommand{\ess}{\mathrm e}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\freq}{\operatorname{freq}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dens}{\mathsf P}
+\newcommand{\Boxs}{\mathcal S}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Singular mass in multiplicative orbit averages}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Singular mass in multiplicative orbit averages\par}
+\medskip
+{\large Exact spectra for the Furstenberg sequence and its higher rank analogues\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+\begin{abstract}
+Let $q_1<q_2<\cdots$ be the products of nonnegative powers of
+$d\ge2$ pairwise coprime integers greater than one. Take the supremum of
+the singular mass over the weak limits of the empirical distributions
+of $q_n x$ modulo one. At each level $0<a<1$ both the exact level
+set and the upper level set have Hausdorff dimension $1-a^{1/d}$,
+with infinite measure in that dimension on every interval. For
+doubling and tripling the exponent is $1-\sqrt a$. The answer is
+unchanged if one measures the mass on a prescribed finite orbit or
+the upper limit of the modulus of a nonzero Weyl average.
+
+We count prefixes in two directions. Reading digits from the right
+gives an induction for thin layers of multipliers. Reading from the
+left adds one to the power of the saving. This gives different sharp
+spectra for thin layers, annuli and increasing radial weights.
+The construction realizes entire segments of limit laws. For any
+decreasing Fourier bound and any prescribed subsequence of simplex
+averages, we decide when a given positive
+level can carry a probability with that bound.
+The criterion uses one term per occupied dyadic range of heights
+and allows simultaneous attainment of the critical dimension.
+\end{abstract}
+
+\begingroup
+\small
+\tableofcontents
+\endgroup
+
+\section{How much of a limit law can be singular?}\label{sec:intro}
+
+The first few terms of the Furstenberg sequence are
+\[
+        1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 9,\ 12,\ 16,\ 18,\ 24,\ 27,\ldots
+\]
+For a typical $x$ their multiples of $x$ are uniformly distributed
+modulo one. There are also many exceptional $x$. To measure the size
+of a departure from uniform distribution, consider a weak limit of
+the empirical laws. It is invariant under both doubling and tripling.
+Its absolutely continuous part is a constant multiple of Lebesgue
+measure. How large can the rest be, and how many starting points
+produce a prescribed proportion?
+
+Write $m$ for Haar probability on $\T=\R/\Z$ and
+$e(y)=\exp(2\pi i y)$. Throughout, $b_1,\ldots,b_d$ are pairwise
+coprime integers greater than one and $d\ge2$. Order the products
+$b^u=\prod_i b_i^{u_i}$, $u\in\Z_{\ge0}^d$, as $q_1<q_2<\cdots$.
+Let $\cC(x)$ denote the set of weak accumulation points of
+\[
+            \frac1N\sum_{j=1}^N\delta_{q_jx}.
+\]
+Write $\sm(\mu)$ for the mass of the part of $\mu$ singular to $m$,
+and put
+\[
+ A(x)=\sup_{\mu\in\cC(x)}\sm(\mu),\qquad
+ A_O(x)=\sup_{\mu\in\cC(x)}\mu(O).
+\]
+Here $O$ is a finite orbit on which the multiplications act as
+permutations and together act transitively. For example $O=\{0\}$
+is allowed. Use $\nuo$ for its uniform law. We take a supremum
+because singular mass can drop under a weak limit.
+
+\begin{theorem}\label{thm:first}
+Fix $0<a<1$. For each of the following statistics $F$, the sets
+$\{F=a\}$ and $\{F\ge a\}$ both have Hausdorff dimension
+\begin{equation}\label{eq:first}
+                         1-a^{1/d}.
+\end{equation}
+\begin{enumerate}
+\item $A$ and $A_O$, for every prescribed $O$.
+\item For each $h\in\Z\setminus\{0\}$ and nonnegative integer $D$,
+\[
+ \limsup_{N\to\infty}\ 
+ \sup_{\deg P\le D}
+ \left|\frac1N\sum_{j=1}^N e\big(hq_jx+P(u(j))\big)\right|,
+ \qquad q_j=b^{u(j)} .
+\]
+The polynomials in the exponent vectors have real coefficients
+and may change with $N$. Degree zero gives the usual Weyl sum.
+\end{enumerate}
+Each set has infinite Hausdorff measure in dimension \eqref{eq:first}
+in every nonempty open interval. For this fixed $a$ there is a common
+subset of all the exact levels, for every indicated $O,h,D$,
+with these same size properties.
+There one can require, for every jointly ergodic probability $\eta$,
+\[
+               (1-v)m+v\eta\ \in\ \cC(x)\qquad(0\le v\le a).
+\]
+\end{theorem}
+
+For instance a limiting weight of one quarter on zero for the
+Furstenberg sequence has an exceptional set of dimension one half,
+whether or not we exclude all larger singular masses. Requiring a
+specified non-Haar ergodic limit gives dimension zero. The theorem
+places no restriction on the existence of a nonatomic, singular,
+jointly ergodic law. No classification at zero entropy is used.
+
+\subsection{Previous results and the averaging domain}
+
+Fan, Queff\'elec and Queff\'elec obtained a positive dimension bound
+and constructed a probability with vanishing Fourier coefficients on
+the exceptional set for the Furstenberg sequence
+\cite[Theorems~2.7 and 2.9]{FQQ}. Their survey
+\cite[Theorem~3.5]{FQQs} records full dimension, crediting Usuki.
+Usuki \cite[Theorem~1.4, Corollary~1.5 and footnote~1]{Usuki}
+proved full dimension for divergence of square averages in the two
+exponents and discussed the change of averaging domain.
+
+The entropy estimate in \cite[Theorem~1.6]{Usuki} is particularly
+close to our question. For a square of exponents it bounds the
+dimension of points admitting a limit of low entropy, even without
+multiplicative independence. In the independent case
+\cite[Corollary~1.7]{Usuki} gives dimension zero for admission of
+a non-Haar ergodic limit. In our setting the entropy of each
+invariant probability for multiplication by $b_i$ is
+$(1-\sm(\mu))\log b_i$, with the same logarithm used for entropy.
+This follows from Rudolph's positive entropy theorem \cite{Rudolph}
+as explained in Section~\ref{sec:entropy}. The present calculation
+concerns the full range of masses in \emph{multiplier order}.
+Already for two generators, a triangle of exponents and a square
+can give different proportions to a single translated cone.
+The companion manuscript \emph{Spatial profiles of multiplicative
+orbits} gives the square spectrum and a joint position law.
+It also recovers the full simplex spectrum of Theorem~\ref{thm:first}
+and uses the polynomial phase argument of
+Section~\ref{sec:phases} for more general windows. Our proof here
+is independent and treats thin layers as well.
+
+For Fourier decay, \cite[Theorems~3.5 and 3.6]{FQQs} gives the rate
+$O(1/\log\log |k|)$ on the exceptional set and rules out
+$O((\log\log |k|)^{-1-\epsilon})$. We give a series criterion for
+arbitrary decreasing bounds, for each exact level, and compute its
+dependence on a prescribed sequence of sampling times. A probability
+concentrated on a set means that it gives the set full mass.
+Where we require containment of the closed support we say so.
+
+\subsection{Why the exponent changes with the rank}
+
+Think of $x$ as known to $t$ binary digits. Suppose its first $s t$
+digits are free and the others enforce a close approximation by
+a point of denominator $b_1^k$, with $\log_2 b_1^k$ near $s t$.
+All multipliers containing that factor see the approximation.
+In logarithmic coordinates their region occupies a fraction
+$(1-s)^d$ of the simplex. Even a very short region at the top
+sees the larger proportion $(1-s)^{d-1}$.
+
+The difficulty is the converse. A large singular mass supplies
+many visits to a small collection of arcs, with no preferred
+denominator and no specified list of successful sites. At one
+height we condition on the low digits of a word in the last base.
+At each new group of sites, one successful test restricts the fresh
+digits by a permutation of a grid. A density of successes lets us
+forget \emph{which} test succeeded. An induction bounds how much
+information could have survived up to any one group. After a
+suitable group we keep only disjoint tests. Their saving adds to the
+prefix saving without charging a digit twice. The same calculation,
+now reading ordinary prefixes, integrates the thin layers. The
+truncated term in this calculation is what makes annuli sharp.
+
+\section{Windows, weights and effective dimension}\label{sec:results}
+
+Use base two logarithms for lengths and counting. Put
+\[
+ c_i=\log_2 b_i,\quad H(u)=\sum_i c_i u_i,\quad
+ z_t(u)=(c_1u_1,\ldots,c_du_d)/t,\quad
+ \Delta=\{z\ge0:|z|_1\le1\}.
+\]
+The height function on $\Delta$ is $r(z)=|z|_1$.
+The cutoff $H<t$ gives precisely the first terms in multiplier
+order. As $t$ is real and there are no ties it realizes every
+positive initial length. Denote the normalized volume on $\Delta$
+by $\omega$. Its radial density is $d r^{d-1}$ on $[0,1]$,
+where $d$ is the rank. Write $\omega_1$ for normalized surface
+measure on the face $r=1$.
+
+A sequence of heights $\mathcal T=(t_n)$ always tends to infinity.
+We use the following two types of averages.
+\begin{enumerate}
+\item On $H<t_n$ use weights $w(H/t_n)$ and divide by their sum.
+Here $w$ is any bounded nonnegative nondecreasing function on $[0,1]$
+with positive integral. This includes $w=1$ and
+$w=\mathbf 1_{[\lambda,1]}$, $0\le\lambda<1$.
+\item On $\ell_n\le H<t_n$ use the uniform law, where
+$t_n-\ell_n\to\infty$ and $\ell_n/t_n\to1$.
+We call this a thin window and use the subscript $\mathrm{thin}$.
+\end{enumerate}
+Changing the lower endpoint in the first type of annulus to
+$\lambda t_n+o(t_n)$ does not affect its limits.
+We also consider the joint empirical law of $(z_{t_n}(u),b^u x)$.
+Write $\cC_w(x)$, $A_w(x)$ and $A_{O,w}(x)$ for the preceding
+statistics on the circle with the indicated average. The sequence
+$\mathcal T$ is suppressed.
+
+For $0\le s\le1$ let
+\begin{align}
+ a_w(s)&=\frac{\int_s^1 w(r)(r-s)^{d-1}\dd r}
+                    {\int_0^1 w(r) r^{d-1}\dd r},&
+ a_{\mathrm{thin}}(s)&=(1-s)^{d-1}.                 \label{eq:aw}
+\end{align}
+Both expressions are continuous and strictly decreasing from one
+to zero. For an annulus the first expression becomes
+\begin{equation}\label{eq:ann}
+         a_{[\lambda,1]}(s)
+           =\frac{(1-s)^d-(\lambda-s)_+^d}{1-\lambda^d},
+              \qquad y_+=\max(y,0).
+\end{equation}
+
+Represent $x$ by its member in $[0,1)$, with the terminating binary
+expansion when available. Let $K_t(x)$ be the Kolmogorov complexity
+of the first $\lfloor t\rfloor$ digits, for a fixed universal
+machine. Either plain or prefix-free complexity gives the same
+statements. We use only two elementary facts. A computable finite
+enumeration with $M$ outputs and a description of length $L$
+allows an index of $\lceil\log_2 M\rceil$ bits in addition to
+$L$ and logarithmic delimiters. For real $k>0$ fewer than
+$2^{\lceil k\rceil}$ strings have complexity less than $k$. Write
+\[
+ \ubar(x)=\liminf_{n\to\infty}K_n(x)/n,\qquad
+ \obar(x)=\limsup_{n\to\infty}K_n(x)/n.
+\]
+In particular, $\{\ubar<s\}$ is $\HH^s$-null for $s>0$.
+Indeed for each rational $0<p<s$ there are at most $2^{pn+1}$
+descriptions of length below $pn$ at level $n$, giving a summable
+$s$-cover.
+
+\begin{theorem}[Pointwise bound]\label{thm:upper}
+Suppose the circle laws of either type converge to $\mu$ on the
+chosen sequence. Then
+\begin{equation}\label{eq:point}
+        \sm(\mu)\le a_w\left(\limsup_n K_{t_n}(x)/t_n\right).
+\end{equation}
+In the thin case use $a_{\mathrm{thin}}$. In particular every
+cluster law dominates $(1-a_w(\ubar(x)))m$. For convergence at
+all heights one can use $\obar(x)$. There is no computability
+assumption on the weights, times or limit law.
+\end{theorem}
+
+In statements about many systems at once, a system consists of
+the list of bases and a sequence of heights. One can also specify
+countably many thin windows for each system. Write $\cI$ for the
+simplex of jointly invariant probabilities for the current list of
+bases. A probability is called Rajchman if its Fourier coefficients
+tend to zero.
+
+\begin{theorem}[Attainment]\label{thm:lower}
+Fix $0<s<1$ and any countable family of systems. In every nonempty
+open interval there is a compact set $X$ of infinite $\HH^s$ measure
+on which $\ubar=s$ and $\obar=1$. For every $x\in X$, every system,
+all its weights simultaneously and its prescribed thin windows,
+\begin{align}
+ \{(1-v)m+v\eta:\ &\eta\text{ jointly ergodic},\ 0\le v\le a_w(s)\}
+               \ \subseteq\ \cC_w(x) \nonumber\\
+               &\subseteq\ (1-a_w(s))m+a_w(s)\cI .  \label{eq:segments}
+\end{align}
+The set $X$ can support a Rajchman probability $\sigma$ with
+$\sigma(I)=o(|I|^s)$ uniformly as the length of the interval $I$
+tends to zero. It has packing dimension one.
+\end{theorem}
+
+Here and below a countable family for an exact dimension assertion
+is nonempty. All sets in \eqref{eq:segments} use the same prescribed
+sequence, though different subsequences can furnish different laws.
+The closed convex hull of the middle set is the entire set on the
+right, by ergodic decomposition. We retain the convex hull in that
+statement.
+
+\begin{corollary}\label{cor:levels}
+For either kind of average, each of $A_w$ and $A_{O,w}$ has level
+set and upper level set at $a_w(s)$ of dimension $s$, with locally
+infinite $\HH^s$ measure. The same conclusion holds if we require
+the particular limit $(1-a_w(s))m+a_w(s)\eta$ for any given
+singular jointly ergodic $\eta$.
+\end{corollary}
+\begin{proof}
+The pointwise bound on subsequences gives $\ubar\le s$ for the
+upper level sets. The set $\{\ubar\le s\}$ has dimension at most
+$s$ by the same description count with any $p>s$.
+For the lower bounds use \eqref{eq:segments}, in particular
+$\eta=\nuo$. The uniform law on the finite orbit is jointly ergodic.
+\end{proof}
+
+For any continuous real $f$, the largest limiting average on $X$
+is therefore
+\[
+     \int f\dd m+a_w(s)\left(\max_{\eta\in\cI}\int f\dd\eta
+                                        -\int f\dd m\right).
+\]
+Changing sign gives the smallest one. Section~\ref{sec:phases}
+proves the assertion with polynomial phases, including phases
+chosen anew at every cutoff.
+
+\section{A criterion for prescribed Fourier decay}\label{sec:criterion}
+
+We use integer frequencies on the circle,
+$\widehat\sigma(k)=\int e(-kx)\dd\sigma(x)$.
+Let $\Psi\colon[1,\infty)\to(0,\infty)$ be nonincreasing with
+limit zero. If given on the integers, extend by rounding down.
+For each occupied dyadic interval $[2^j,2^{j+1})$, $j\ge0$, let
+$T_j$ be the smallest member of $\mathcal T$ in it.
+Only occupied indices occur in sums involving $T_j$. The criterion is divergence of
+\begin{equation}\label{eq:condensation}
+                         \sum_j\Psi(2^{T_j}).
+\end{equation}
+One can replace $T_j$ in \eqref{eq:condensation} by $2^j$ with
+the \emph{same occupied indices}, or by any fixed positive multiple
+of $T_j$. Indeed, list the occupied indices in increasing order.
+Going forward $p$ places on this list multiplies the height by
+at least $2^{p-1}$. By monotonicity the change in the series is
+bounded above and below by finite shifts along the list.
+
+\begin{theorem}[A Fourier criterion]\label{thm:sharp}
+Fix $0\le s<1$.
+\begin{enumerate}
+\item If \eqref{eq:condensation} converges, then for every
+probability $\sigma$ with $\widehat\sigma(k)=O(\Psi(|k|))$,
+almost every $x$ has joint empirical law tending to
+$\omega\otimes m$ on the full simplex along $\mathcal T$.
+Thus all its fixed increasing weights give the Haar limit.
+\item If \eqref{eq:condensation} diverges, there is a probability
+$\sigma$ with $\widehat\sigma(k)=o(\Psi(|k|))$ and
+$\sigma(I)=o(|I|^s)$ for which almost every $x$ satisfies
+$\ubar(x)=s$, $\obar(x)=1$ and \eqref{eq:segments}
+simultaneously for all the fixed increasing weights.
+The same probability works for any countable family of systems
+for which the respective series diverge. In this direction we can
+also include their prescribed thin windows.
+\end{enumerate}
+\end{theorem}
+
+Part (i) concerns fixed weights, including all annuli of limiting
+positive relative thickness. Section~\ref{sec:four} gives a
+separate sufficient condition for equidistribution in all thin
+windows. In part (ii) we assert concentration on the indicated
+set. Preserving an arbitrary numerical bound under restriction to
+compact subsets does not enter the proof.
+
+\begin{corollary}\label{cor:gauge}
+For the full simplex averages write $A,A_O$ for the statistics
+restricted to $\mathcal T$. A probability
+with Fourier coefficients $O(\Psi)$ can give positive mass to
+$\{A\ge a\}$, $0<a\le1$, if and only if \eqref{eq:condensation}
+diverges. In this range the largest $s$ for which it can also
+satisfy $\sigma(I)\ll |I|^s$ is $1-a^{1/d}$. At that exponent the
+probability can be concentrated on $\{A=a\}$, with both bounds
+improved to little $o$. One may simultaneously prescribe this exact
+value for every $A_O$ and all the Weyl statistics of
+Theorem~\ref{thm:first}.
+\end{corollary}
+\begin{proof}
+A uniform power bound implies $\ubar\ge s$ almost everywhere by
+the description count. Use Theorems~\ref{thm:upper}
+and~\ref{thm:sharp}, the finite orbit at zero and
+Section~\ref{sec:phases}.
+\end{proof}
+
+For all initial lengths take integer heights. Moving a high cutoff
+by one changes $o(1)$ of the terms. All large dyadic intervals
+are occupied, and the series becomes $\sum_{j\ge1}\Psi(2^{2^j})$.
+The same series occurs in the single-base problem
+\cite[Theorem~1.1(i)]{Partial} of compatible normality and
+nonnormality requirements with at least one negative requirement.
+Here the tests prescribe singular mass for several generators.
+They concern full measure, with no claim on the closed support.
+The series allows $o(1/(\log\log |k|\log\log\log |k|))$ at large
+frequencies. For $\Psi(k)=1/\log\log k$ the heights $2^{j^2}$
+give convergence, while $2^j$ gives divergence.
+
+\subsection{The spatial statement used in the construction}
+
+For $v\in\Delta$ put $C(v)=\{z\in\Delta:z_i\ge v_i\ \forall i\}$.
+For $p=\omega$ or $\omega_1$ define
+\begin{equation}\label{eq:profile}
+         \Pi(p,v,\eta)=p|_{C(v)}\otimes\eta+
+                             p|_{\Delta\setminus C(v)}\otimes m .
+\end{equation}
+On the full simplex in part (ii) every such law with $s\le r(v)\le1$
+and $\eta$ jointly ergodic occurs as a limit with $p=\omega$.
+For the indicated thin windows the same holds with $p=\omega_1$.
+The claims are simultaneous. On a face of height $r>0$ the relative
+area cut out by $C(v)$ is $(1-r(v)/r)_+^{d-1}$. Thus reweighting the
+first profile by $w(r)$ gives the coefficient $a_w(r(v))$ of
+$\eta$, and the second profile gives $a_{\mathrm{thin}}(r(v))$.
+The boundary of the cone relative to the ambient simplex is null for
+both position laws, including the limiting cases $r(v)=0,1$.
+
+\section{Two counts for small targets}\label{sec:count}
+
+Let
+\[
+ V_d=\frac1{d!\prod_i c_i},\qquad L_d=dV_d .
+\]
+Cover the positive orthant with the half-open unit boxes based at
+integer vectors. The height varies by at most $\sum c_i$ on each.
+Consequently
+\begin{align}
+ \#\{H<t\}&=V_dt^d+O((1+t)^{d-1}),\nonumber\\
+ \#\{t-B\le H<t\}
+ &=L_dBt^{d-1}+O(t^{d-1}+B^2t^{d-2})             \label{eq:slab}
+\end{align}
+for $1\le B\le t$, $t\ge1$. In rank one the second count is
+$B/c_1+O(1)$. For $0\le h\le t$ the upper bound
+$O((1+B)(1+h)^{d-1})$ always holds for the layer ending at $h$.
+Fixing any one exponent lowers the power by one for $d\ge2$.
+
+For the full simplex the $z_t$ marginal tends to $\omega$, by
+Riemann sums. For a thin window it tends to $\omega_1$.
+Indeed thicken its two parallel faces by the fixed height variation
+above and replace the value of a continuous test in each box by
+its value at the vertex. The extra volume is negligible by
+\eqref{eq:slab}, and ordinary integration on parallel sections gives
+the face law. Each index set is F{\o}lner, meaning that translation by
+any fixed nonnegative integer vector changes only a vanishing
+fraction of its sites. The boundary at a coordinate hyperplane
+is covered by the fixed-coordinate estimate. The same argument
+applies after restriction to any translated orthant of positive
+limiting fraction, and to its complement if that has positive
+fraction. The perturbation of $z_t$ under fixed index shifts tends
+to zero. Thus every joint limit is invariant under each map
+$(z,y)\mapsto(z,b_i y)$.
+
+Take integers $R\to\infty$ with $R=o(t)$ and put
+$B=\lfloor\sqrt R\rfloor$. At every site $u$ a list of at most
+$2^{o(R)}$ open arcs of length at most $C2^{-R}$ is fixed.
+The constant and the little $o$ bound are uniform in $u$.
+The lists can vary with the site. We count a site once when
+$b^u x$ meets its list. A cell of height $t$ is a half-open
+dyadic interval of length $2^{-\lceil t\rceil}$.
+
+\begin{theorem}[Finite resolution]\label{thm:fine}
+Uniformly for $0\le g\le1$, the set meeting either one of the
+following requirements, considered separately, intersects at most
+$2^{(1-g)t+o(t)}$ cells of height $t$.
+\begin{enumerate}
+\item In $t-B\le H<t$ there are at least
+$L_d B(gt)^{d-1}$ hits.
+\item In $\ell\le H<t$, $0\le\ell\le t$, there are at least
+\begin{equation}\label{eq:bandcount}
+                  V_d\big((gt)^d-(gt-t+\ell)_+^d\big)
+\end{equation}
+hits, where $(t-\ell)/t$ is bounded below by a positive constant.
+\end{enumerate}
+A deficit $o(Bt^{d-1})$ in (i) or $o(t^d)$ in (ii) is allowed.
+The assertions are sequential, with no requirement on the rate
+of $R\to\infty$.
+\end{theorem}
+
+For example, divide the layer into sections by fixing the last
+coordinate. There can be many ways to score a high proportion of
+hits on each section. We will only use a precise hit count on one
+chosen section, along with coarse information on later sections.
+We do not encode the locations of the hits individually.
+
+\subsection{Adding a prefix saving to later tests}\label{sec:add}
+
+Consider words with $n$ letters, each from the same alphabet of
+size $b$. Set $w=\log_2 b$ and assume $nw=O(t)$.
+The alphabet may grow. There are groups labelled by $1,\dots,n$.
+Each word under consideration has a nonempty active set $F$ of
+groups. At an active label $i$ it has a score $C_i\ge0$. Put
+\[
+       Y=\max_{i\in F}\{C_i+w\,\#\{j\in F:j>i\}\}.
+\]
+For every integer $m\ge0$,
+\begin{equation}\label{eq:charge}
+ (m+1)w\sum_{i\in F} C_i^m
+ \le (Y+w)^{m+1}-(Y+w-w\#F)_+^{m+1}.
+\end{equation}
+Use $0^0=1$. Indeed, in reverse order the scores are bounded by
+$Y,Y-w,\ldots,Y-w(\#F-1)$, all nonnegative. The integral of
+$(m+1)x^m$ on the interval of length $w$ immediately to the right
+of each such bound dominates the corresponding summand.
+
+The two hypotheses for counting are as follows.
+\begin{enumerate}
+\item For fixed $i,c$, the words with $i\in F$ and $C_i\ge c$ have
+at most $2^{iw-c+o(t)}$ distinct prefixes up to $i$.
+We only need this uniformly for $|c|=O(t)$.
+\item Fix a block length $J$ and a shift $0\le\delta\le J$.
+Activity at $j$ tests the $J$ letters ending at $j+\delta$.
+If the block fits, conditional on the prefix preceding the block,
+at most $M$ blocks admit such activity in any continuation.
+Here $J\to\infty$, $Jw=o(t)$ and $\log_2 M=o(Jw)$.
+\end{enumerate}
+If $Y\ge Y_0$ for all the words, with $0\le Y_0=O(t)$, their
+number is at most
+\begin{equation}\label{eq:total}
+                         2^{nw-Y_0+o(t)}.
+\end{equation}
+
+To prove this, record a maximizing index $i$. Of the later active
+labels discard those whose blocks start at or before $i$ or go
+past the end. At most $2J$ labels are discarded. Keep a most
+numerous residue class of the remaining endpoints modulo $J$,
+and let $S$ be the set of endpoints in it. The blocks are disjoint.
+All possible records $(i,S)$ fit into at most
+\[
+                (n+1)J\, 2^{\lfloor n/J\rfloor+1}
+\]
+descriptions. We can take $J\le n$ in the applications. The record
+implies
+\[
+              C_i\ge Y_0-wJ(\#S+2).
+\]
+For this record the first hypothesis bounds the number of prefixes.
+Beyond $i$ there are at most $b^{n-i}(M/b^J)^{\#S}$
+continuations, by visiting the marked blocks in increasing order
+and allowing every letter in each gap. The factors $b^{J\#S}$
+cancel, leaving a loss of at most
+$2Jw+\#S\log_2 M+o(t)$ bits. Since $\#S\le n/J$, this proves
+\eqref{eq:total}. In particular the prefix estimate is used only
+once.
+
+We give one detail for checking the second hypothesis. In a group
+with $P$ sites suppose each site permits at most $K$ new blocks
+under the conditioning. Count pairs of a block and a permitted
+site. If activity requires at least $A>0$ sites, there are at most
+$PK/A$ blocks. Even if a different continuation witnesses each
+permission, this is an upper bound. Thus an active fraction
+$1/R$ can be used at a cost of just $\log_2 R$ extra bits.
+
+\section{Reading in opposite directions}\label{sec:proofcounts}
+
+\subsection{A layer read from the least significant digit}
+
+We prove Theorem~\ref{thm:fine}(i) by induction. Put $b=b_d$,
+$w=c_d$ and $n=\lceil t/w\rceil$. Write
+\[
+        x=(m_0+r)/b^n,\quad 0\le m_0<b^n,\quad 0\le r<1.
+\]
+Here $m_0$ is an integer. Read it from the right, including leading
+zeros. Group sites by $k=n-u_d$, so $1\le k\le n$. Write
+$H'(u')=\sum_{i<d}c_i u_i$. If $q=\prod_{i<d} b_i^{u_i}$, the test
+in group $k$ is at
+\begin{equation}\label{eq:low}
+ q y_k\bmod1,\qquad
+ y_k=\frac{m_0\bmod b^k+r}{b^k},\qquad
+ t_k-B\le H'(u')<t_k,\qquad t_k=t-(n-k)w .
+\end{equation}
+In particular $q\le b^k$. Rounding $r$ down to a multiple of
+$2^{-R}$ changes every observation by at most $2^{-R}$ in circle
+distance. Enlarge all arcs by this amount on both sides. We now fix
+the rounded offset, at a total cost of $R$ bits. Counting the possible
+integers $m_0$ is enough, since a full $b$-adic cell meets a bounded
+number of the dyadic cells in question.
+
+Let $N_k$ be the number of hits in the enlarged tests. Call a nonempty
+group active if $N_k$ is at least $1/R$ of the group's cardinality.
+The inactive groups account for $o(Bt^{d-1})$ hits. Take
+\[
+                 J=\lfloor R/(2w)\rfloor,\qquad \delta=0.
+\]
+After the low $k-J$ digits have been fixed, the new $J$ digits move
+$qy_k$ through a translated full grid of step $b^{-J}$.
+Indeed the new integer ranges from $0$ through $b^J-1$ and
+multiplication by $q$ permutes its residues modulo $b^J$.
+Each enlarged arc therefore allows at most one block for large $R$.
+The last paragraph of Section~\ref{sec:add} gives
+$M\le R\,2^{o(R)}$. The same rounded offset works in every group.
+
+For $d=2$ each group has at most $B/c_1+1$ sites. Hence the
+hypothesis of the theorem implies $w\#F\ge gt-o(t)$.
+Take $C_k=0$ and use \eqref{eq:charge} with $m=0$, or just start
+with the first active group. Then \eqref{eq:total} gives (i).
+If along a subsequence $g\to0$, the trivial count already suffices,
+so empty active sets cause no difficulty.
+
+For $d>2$ put
+\[
+              C_k=\left(\frac{N_k}{L_{d-1}B}\right)^{1/(d-2)}.
+\]
+These are legitimate prefix savings up to $o(t)$. Here is the
+uniformity argument. The bound for the size of a layer gives
+$C_k\le t_k+o(t)$ uniformly, interpreting the error additively.
+If $t_k=o(t)$, it suffices to use all $b^k$ prefixes. Otherwise
+pass to a subsequence with $t_k/t$ bounded below. For $C_k\ge c>0$
+use the induction hypothesis at height $t_k$, with the same $R,B$
+and with parameter $\min(c/t_k,1)$. If $c>t_k$ and the class is
+nonempty, then $c-t_k=o(t)$. A dyadic cell at height $t_k$ contains
+a bounded number of possible $y_k$, since they have spacing $b^{-k}$
+and $kw-t_k\in[0,w)$. This proves the required count
+$2^{kw-c+o(t)}$. The argument works for every sequence of indices
+and thresholds, hence uniformly. For $c\le0$ the claim is immediate.
+
+Using $L_{d-1}=(d-1)wL_d$, we obtain
+\[
+    (d-1)w\sum_{k\in F} C_k^{d-2}
+           =\frac{\sum_{k\in F}N_k}{L_d B}
+           \ \ge\ (gt)^{d-1}-o(t^{d-1}).
+\]
+By \eqref{eq:charge}, $Y\ge gt-o(t)$.
+The bound \eqref{eq:total}, together with $nw=t+O(1)$ and
+$R=o(t)$, completes the induction.
+
+\subsection{A band read from the most significant digit}
+
+Partition the height axis into $[(k-1)B,kB)$,
+$1\le k\le n=\lfloor t/B\rfloor$. Keep only complete groups inside
+$[\ell,t)$. The missed end pieces account for $O(Bt^{d-1})=o(t^d)$
+sites. Use base $b=2^B$, so $w=B$, and read ordinary prefixes.
+For each length-$n$ word admitting an $x$ with the requisite hits,
+choose one such witness. The costs below are uniform over those
+choices. At the end one word meets at most $2^{B+1}$ cells at
+height $t$.
+
+Use the same activity fraction $1/R$, now with actual hit counts
+$N_k$. Inactive groups cost $o(t^d)$. The scores
+\[
+                   C_k=\left(\frac{N_k}{L_d B}\right)^{1/(d-1)}
+\]
+give prefix savings by part (i) at height $kB$, including the same
+small-height argument. The test for group $k$ now begins at digit
+$k$, so take $J=\lfloor R/(2B)\rfloor$ and $\delta=J-1$.
+The block ends at $k+J-1$.
+
+Here a new feature is that two permitted words may use different
+tails. Inside a parent of length $1/D$, $D=b^{k-1}$, a multiplier
+$q\in[D,bD]$ maps the parent to an interval of length at most $b$
+on the line. There are at most $b+1$ relevant integer translates
+of each short open target. For one translate the preimage has
+length at most $C2^{-R}/D$, less than one child of length
+$1/(D b^J)$. Hence at most two children per translate are possible.
+This gives $M\le 2(b+1)R\,2^{o(R)}$ and
+$\log_2 M=o(JB)$. In particular we do not need to know any
+digits past the tested block.
+
+Since $w\#F\le t-\ell$, inequality \eqref{eq:charge} gives
+\begin{equation}\label{eq:powerband}
+   \frac1{V_d}\sum_{k\in F}N_k
+   \le (Y+B)^d-(Y+B-t+\ell)_+^d .
+\end{equation}
+For fixed $u>0$ the function
+$z\mapsto z^d-(z-u)_+^d$ is strictly increasing on $z\ge0$.
+After division by $t^d$, compactness with $u=(t-\ell)/t$ bounded
+below gives $Y\ge gt-o(t)$ from \eqref{eq:bandcount}.
+Apply \eqref{eq:total} once more. This proves part (ii).
+
+\subsection{Passage to a window of vanishing relative width}
+
+Suppose $t-\ell\to\infty$, $t-\ell=o(t)$, and $B=o(t-\ell)$.
+If a fraction at least $a-o(1)$ of the sites are hit, one complete
+layer of width $B$ in the window has at least
+\[
+                  (a-o(1)) L_d B t^{d-1}
+\]
+hits. This follows by subdivision and \eqref{eq:slab}. There are
+only $O(t)$ choices of that layer, and its upper height is
+$t-o(t)$. Refining its cells to the final height costs $o(t)$ bits.
+Part (i) therefore gives at most
+\begin{equation}\label{eq:thin}
+                  2^{(1-a^{1/(d-1)})t+o(t)}
+\end{equation}
+final cells. This step uses no regularity of the variation in
+window widths.
+
+\section{From weak convergence to a description}\label{sec:entropy}
+
+\subsection{The small dictionary}
+
+For a jointly invariant probability $\mu$, the Lebesgue decomposition
+is invariant term by term. Each circle multiplication carries null
+sets to null sets and preserves $m$. The absolutely continuous
+part is a multiple of $m$, by the Riemann--Lebesgue lemma applied
+to frequencies $k b_1^n$. Write $a=\sm(\mu)$ and, when $a>0$, write
+\[
+                      \mu=(1-a)m+a\nu,\qquad \nu\perp m.
+\]
+
+\begin{lemma}\label{lem:dictionary}
+The entropy of the partition into $2^R$ equal half-open arcs
+under $\nu$ is $o(R)$. There is a set of $2^{o(R)}$ such arcs
+whose union has $\nu$-mass $1-o(1)$.
+\end{lemma}
+
+\begin{proof}
+Use the joint ergodic decomposition of $\nu$ for the pair
+$b_1,b_2$. Almost every component is carried by the same $m$-null
+set of full $\nu$-measure. By Rudolph's theorem \cite{Rudolph}
+almost every component has zero entropy for $b_1$.
+
+For clarity, let $H_l$ denote the entropy of the first $l$ digits in
+base $b_1$. For each fixed $l$ split the component space into
+finitely many classes according to the distribution of these digits.
+By continuity of entropy on this finite simplex, we can arrange that
+the entropy of the mean vector in each class exceeds the mean of the
+entropies by at most one bit. Let $\nu_i$ be the averaged components
+and $p_i$ their class probabilities, omitting null classes. Each
+$\nu_i$ is invariant under $b_1$. Thus
+\[
+       H_{kl}(\nu)\le H(p)+\sum_i p_i H_{kl}(\nu_i)
+                       \le H(p)+k\sum_i p_i H_l(\nu_i).
+\]
+Divide by $kl$ and first let $k\to\infty$. The bound for the rate is
+the component average of $H_l/l$ plus at most $1/l$. Letting
+$l\to\infty$ gives zero by dominated convergence. Conversely,
+mixing $\nu$ with $m$ changes the weighted sum of their block
+entropies by at most one bit. Since the digit partition is generating,
+this proves the entropy formula of Section~\ref{sec:intro} as well, repeating
+the argument for each generator paired with any other one.
+
+Choose $l=\lceil R/c_1\rceil$. Each base-$b_1$ cell meets at most
+two dyadic cells at the required resolution. Hence the entropy of
+the dyadic partition is $o(R)$. Choose $\epsilon_R\downarrow0$
+so slowly that this entropy is $o(\epsilon_R R)$. Cells of mass
+less than $2^{-\epsilon_R R}$ carry total mass $o(1)$, by summing
+their information content. There are at most $2^{\epsilon_R R}$
+other cells.
+\end{proof}
+
+\subsection{The order of the limits}
+
+Suppose the uniform window laws converge to $\mu$ and $a>0$.
+Enlarge the dyadic cells of Lemma~\ref{lem:dictionary} by one
+cell length on either side and take open arcs. For each fixed $R$,
+the lower limit of the hit fraction is at least $a-o_R(1)$ by
+weak convergence. Let $R$ tend to infinity sufficiently slowly
+along the given sequence so that this fraction is still at least
+$a-o(1)$, $2^R=o(t)$ and, for thin windows,
+$B=o(t-\ell)$. No rate of convergence of the laws is assumed.
+
+In the annular case let $\ell/t\to\lambda<1$ and choose $s$ by
+\eqref{eq:ann} with $a_{[\lambda,1]}(s)=a$. The number of hits
+meets \eqref{eq:bandcount} with $g=1-s$ up to $o(t^d)$.
+For thin windows take $s=1-a^{1/(d-1)}$.
+In both cases there are at most $2^{st+o(t)}$ possible cells
+by Section~\ref{sec:proofcounts}.
+
+Here the passage from a cover to a description is effective. Record
+the two endpoint ranks in the increasing list of integer products,
+the integer hit threshold, the desired digit length and $R$. They
+cost $O(\log(2+t))$ bits, since the number of sites is polynomial in
+$t$. The enlarged arcs can be specified by a $2^R$-bit mask.
+Sorting the products up to a given rank requires only integer
+arithmetic, for instance by enumerating integers and testing
+membership. Preimages of our arcs have rational endpoints. Testing
+whether a fine dyadic cell contains a point with at least the stated
+number of hits is a finite calculation with intervals, including
+their endpoints. Count and list the cells in order and give the
+index of the required one. We can use $\lfloor t\rfloor$ throughout
+this enumeration by passing from the fine cells to their parents.
+All overhead is $o(t)$. Thus $K_t(x)\le st+o(t)$.
+If $a=0$ the trivial description suffices.
+
+\subsection{One exceptional set for all upper tails}
+
+It remains to prove Theorem~\ref{thm:upper} for $w$.
+Along a subsequence realizing the upper limit of complexity, write
+$s=\lim K_t(x)/t$. Pass to a further subsequence along which the
+\emph{unweighted} joint law tends to $\pi$. Its position marginal
+is $\omega$. All bounded monotone $w$ are continuous outside a
+countable set of radii, so reweighting $\pi$ gives the prescribed
+weighted limit.
+
+For any $m$-null Borel set $Z$ on the circle, the result for annuli
+gives, for all $u\in[0,1]$,
+\begin{equation}\label{eq:dom}
+       \pi\{r\ge u,\ y\in Z\}
+           \le (1-s)^d-(u-s)_+^d.
+\end{equation}
+Indeed restrict the empirical laws to the corresponding closed
+tail, whose boundary has zero position mass. Before normalization
+the fraction of sites there tends to $1-u^d$. The case $u=1$
+is immediate. The right side is the upper tail of the measure on
+$[s,1]$ with density $d(r-s)^{d-1}$.
+Integrate \eqref{eq:dom} against increasing step functions and then
+approximate $w$, or use its superlevel sets. Dividing by the weight
+integral proves \eqref{eq:point} on taking $Z$ to carry the entire
+singular part of the weighted law. In particular no union of
+exceptional sets over the weights is needed.
+
+\section{Weyl sums with varying coefficients}\label{sec:phases}
+
+A nonzero Fourier mode alone need not detect the full singular
+part of a law. We first give a test using only this mode and short
+strings of its subsequent values. Put $b=b_1$. For $h\ne0$ and
+positive integers $R,M$, let
+\[
+ \mathcal L_{R,M}(\mu)=
+ \max_{v^1,\ldots,v^M\in\overline{\mathbb D}^{\,R}}
+ \int \max_{l\le M}
+ \left|\frac1R\sum_{j=0}^{R-1} v^l_j e(h b^j y)\right|\dd\mu(y),
+\]
+where $\overline{\mathbb D}$ is the closed complex unit disk.
+For fixed $R,M$ this is continuous in the weak topology by
+compactness of the test family.
+
+\begin{proposition}\label{prop:templates}
+For every jointly invariant $\mu$,
+\begin{align}
+ \mathcal L_{R,M}(\mu)&\le
+    \sm(\mu)+2\sqrt{\log(4M)/R},                         \label{eq:template}\\
+ \sm(\mu)&=\lim_{\epsilon\downarrow0}\liminf_{R\to\infty}
+                  \mathcal L_{R,\lceil\exp(\epsilon R)\rceil}(\mu).
+                                                            \label{eq:detector}
+\end{align}
+Here $\log$ in the square root is natural. The inner lower limit
+may be replaced by an upper limit.
+\end{proposition}
+
+\begin{proof}
+For Haar measure remove the largest power of $b$ dividing $h$
+by a change of variable. Conditional on $b^{j+1}y\bmod1$, the $b$
+preimages for $b^j y$ are uniform. Thus the conditional mean of
+$e(hb^j y)$ is zero. For the real part of any one summand, of either
+sign, the conditional exponential moment at $t>0$ is at most
+$\cosh t\le\exp(t^2/2)$, by convexity on $[-1,1]$. The same holds
+for the imaginary part. Successive conditioning starting with
+$j=0$ gives the bound $\exp(Rt^2/2)$ for each real sum.
+The expected maximum of the $4M$ real sums is at most
+$\log(4M)/t+Rt/2$ by the exponential bound and Jensen's inequality.
+Use the factor $\sqrt2$ for passing to complex moduli and optimize
+$t$. The singular part contributes at most its mass.
+
+For the opposite inequality use the base-$b$ version of
+Lemma~\ref{lem:dictionary} for $R+\lceil\sqrt R\rceil$ digits.
+In each selected cell choose a representative $y_l$ and use the
+vector with entries $e(-h b^j y_l)$. The corresponding absolute
+average is at least $1-o(1)$ everywhere on the cell. Their number
+is $\exp(o(R))$. This proves \eqref{eq:detector}.
+\end{proof}
+
+For any sequence of our empirical laws $\mu_n$, one also recovers
+$A_w$ by replacing $\mathcal L(\mu)$ in \eqref{eq:detector} by
+$\limsup_n\mathcal L(\mu_n)$. Indeed for each fixed pair $R,M$ this
+is the maximum over cluster laws. The upper error is uniform and
+for the lower bound we can test any one cluster law.
+Taking a sequence of positive $\epsilon$ tending to zero also shows
+that $A_w$ is Borel. For $A_{O,w}$ take the infimum, over positive
+integers $l$, of the maximum integral of
+$(1-l\dist_{\T}(y,O))_+$ over the cluster laws. This works by
+compactness and monotonicity, and each maximum is a limsup of
+continuous averages.
+
+\begin{proposition}\label{prop:phases}
+For any sequence of the indicated averages converging to $\mu$,
+the upper limit of the moduli of the corresponding polynomially
+twisted Weyl averages of fixed degree is at most $\sm(\mu)$,
+uniformly over the coefficients.
+\end{proposition}
+
+\begin{proof}
+Write $\rho_n$ for the normalized weights on exponent vectors,
+extended by zero off their domains. Each fixed index translation
+changes them by $o(1)$ in $\ell^1$. For the increasing weights this
+follows by approximation by positive combinations of tails.
+Replace a summand at $u$ by the mean of its translates
+$u+j e_1$, $0\le j<R$, with $R$ fixed.
+This changes the average by $o(1)$ independently of the phase.
+The triangle inequality puts the resulting modulus below
+the average of the absolute block sums.
+
+For any $\epsilon>0$ all vectors $e(P(u+j e_1))$, $0\le j<R$,
+can be approximated within $\epsilon$ in sup norm by a common
+list of size $M=O_{D,\epsilon}((1+R)^{D(D+1)/2})$.
+Indeed round the coefficients of the univariate polynomial in $j$
+modulo one to a mesh of order $\epsilon R^{-l}$ in degree $l$.
+The list is independent of $u$ and $P$. Thus after $n\to\infty$
+the bound is $\epsilon+\mathcal L_{R,M}(\mu)$.
+First let $R\to\infty$, then $\epsilon\downarrow0$.
+\end{proof}
+
+The proof applies whenever the corresponding lists for each fixed
+accuracy have subexponential size in $R$. With the zero polynomial,
+the profiles using $\delta_0$ give modulus $a_w(s)$ in
+Theorem~\ref{thm:lower}, since $h$ is a nonzero integer. This proves
+the stated twisted assertions once we have the lower construction.
+
+\section{A translated cone and its complement}\label{sec:cone}
+
+We construct the joint limits \eqref{eq:profile}. Fix one sampling
+system, and choose the full simplex or one prescribed thin
+window. Write $p=\omega$ or $\omega_1$, respectively. Fix an
+ergodic law $\eta$ and a vector $v\ge0$ with
+\[
+                   0<\beta=r(v)<1.
+\]
+For a sampling height $t$ set
+\[
+ a_i=\lfloor t v_i/c_i\rfloor,\qquad
+ Q=\prod_i b_i^{a_i},\qquad \log_2Q=\beta t+O(1).
+\]
+The constants in this section need only be uniform for the fixed
+data. Denote the site set by $U_t$ and its cardinality by $N_t$.
+
+\begin{lemma}[Shifted grids]\label{lem:grid}
+There are offsets $y_t\in[0,1)$ such that for all but $o(Q)$ integers
+$0\le j<Q$, the joint empirical law of each $x$ with
+\[
+       \dist_{\T}\left(x,\frac{j+y_t}{Q}\right)\le2^{-t}
+\]
+tends uniformly to $\Pi(p,v,\eta)$ as $t\to\infty$ along the
+sampling system. Equivalently the maximum distance of the laws
+from that profile over the retained intervals tends to zero in
+any compatible weak metric.
+\end{lemma}
+
+\begin{proof}
+Call $u$ inside when $u_i\ge a_i$ for all $i$. These sites have
+limiting proportion $p(C(v))$, equal to $(1-\beta)^d$ or
+$(1-\beta)^{d-1}$. At the grid centers they see
+$b^{u-a} y_t$ modulo one, independently of $j$.
+The translated inside sets are F{\o}lner. The mean ergodic theorem
+gives a choice of $y_t$ for which the average there tends to $\eta$.
+Indeed on $L^2(\eta)$ the commuting composition isometries $U_i$
+have averages tending to zero on each difference $f-U_i f$ by
+the boundary estimate. The orthogonal complement of the span of
+these differences consists of common fixed vectors, since for
+an isometry $U$, $U^*f=f$ implies $Uf=f$. These are constants by
+ergodicity. Approximate finitely many tests in mean square and
+increase their number slowly.
+
+The normalized joint law inside must be the product of its
+position marginal and $\eta$. In any joint limit, restricting to
+any Borel set of positions produces an invariant submeasure on
+the circle by joint invariance. It is a multiple of the ergodic
+marginal. This proves the assertion for the inside part.
+
+We give a direct argument for the outside part. This permits
+positions of the cone with $\beta$ larger than the dimension one
+is trying to attain. For any fixed $h\in\Z\setminus\{0\}$ and
+weights $|z_u|\le1$, let $S$ be the outside sites. Orthogonality
+on the grid gives
+\begin{equation}\label{eq:orth}
+ \frac1Q\sum_{j=0}^{Q-1}
+  \left|\frac1{N_t}\sum_{u\in S} z_u
+            e\left(h b^u\frac{j+y_t}{Q}\right)\right|^2
+ \le\frac{\#\{u,u'\in S: Q\mid h(b^u-b^{u'})\}}{N_t^2}.
+\end{equation}
+For each $i$ let $r_i$ be the largest integer with $b_i^{r_i}\mid h$.
+Except within $O_h(1)$ coordinate slices per coordinate, an outside
+$u$ has $u_i+r_i<a_i$ for some $i$. For a collision we then have
+$u'_i=u_i$. Otherwise, on removing the lower power of $b_i$ in the
+difference, the remaining factor is coprime to $b_i$. This uses
+pairwise coprimality and also works when $b_i$ is composite.
+Every such slice contains $O(N_t/t)$ sites by \eqref{eq:slab}
+and its fixed-coordinate bound. This proves that the right side
+of \eqref{eq:orth} is $O_h(1/t)$.
+
+Take continuous weights in the positions. Markov's inequality
+followed by a diagonal choice leaves all but $o(Q)$ centers where
+the outside limit is $p|_{\Delta\setminus C(v)}\otimes m$.
+The zero mode follows from the position count. Finite linear
+combinations of these product tests are uniformly dense.
+
+For the passage to intervals discard a top strip of heights of
+width tending to infinity but negligible compared with the window
+width. This removes $o(N_t)$ sites. Elsewhere the displacement
+after multiplication is bounded by two to the negative of that
+strip width. Uniform continuity proves the claim.
+\end{proof}
+
+The offsets are allowed to change at every level. In particular,
+the construction uses no periodic approximation to an invariant
+law. For $\eta=\nuo$ an individual member of $O$ also suffices,
+by the F{\o}lner property on a finite transitive system.
+
+\section{A transfer argument at the critical dimension}\label{sec:transfer}
+
+The grids already give the dimension and the local assertion,
+independently of the quantitative Fourier criterion. We record
+a version of the transfer step which also retains Fourier decay
+without prescribing its rate. For background on mass transference
+and large intersection properties see \cite{BV,He}.
+For probabilities on the circle and $0\le s<1$ set
+\[
+ d_s(\nu,\nu')=
+ \max\left\{\sup_{k\in\Z}|\widehat\nu(k)-\widehat{\nu'}(k)|,\
+          \sup_I\frac{|\nu(I)-\nu'(I)|}{|I|^s}\right\},
+\]
+where $I$ ranges over arcs of positive length.
+
+\begin{lemma}\label{lem:local}
+Let $G_i$ be countably many open sets. For each $i$ assume there
+are smooth probability densities $g_j$ with compact support in
+$G_i$ converging weakly to $m$, with
+$g_j(I)\le C_i |I|^s$ for all arcs $I$ and all $j$.
+In every open interval there is a probability with compact support
+in $\bigcap_i G_i$ which is Rajchman and satisfies
+$\sigma(I)=o(|I|^s)$ uniformly. We can also arrange that along a
+sequence of integers $n_l\to\infty$,
+\begin{equation}\label{eq:gap}
+       \sup_{|I|=2^{-n_l}}\sigma(I)\le 2^{-n_l(1-1/l)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with a smooth probability density $f$ supported in a compact
+subinterval. At step $i$ we may use smooth probabilities $g'_j$
+supported in compact subsets of $G_i\cap\{f>0\}$, converging to
+$f$ with a uniform $s$-power bound. Indeed multiply the given
+densities by $f$, cut off smoothly inside $\{f>0\}$ losing $o(1)$
+mass, and normalize. Here $f$ is the current density.
+
+We can approximate $f$ arbitrarily closely in $d_s$ by a finite
+convex combination of the $g'_j$. For each fixed $R$, the two
+errors in the definition tend uniformly to zero on the tests
+$|k|\le R$ and $|I|^{-1}\le R$. For the second, weak convergence
+to an atomless measure gives uniform convergence on intervals,
+by subdivision. After choosing one $g'_j$, the same two errors
+tend to zero for $|k|$ and $|I|^{-1}$ large, respectively, by
+smoothness and $s<1$. Given $\epsilon>0$, select successively
+probabilities for which the errors are below $\epsilon/2$ outside
+disjoint ranges of the test size. Within each range the errors
+are bounded by a common constant, depending on $i,f$.
+Averaging sufficiently many selected probabilities gives error
+at most $\epsilon$ since each test is in at most one of the ranges.
+
+Iterate with summable errors. The supports are nested and any
+weak limit is Rajchman, since the Fourier coefficients converge
+uniformly. For $s>0$ the uniform power bound gives an atomless
+limit. For $s=0$ the uniform interval errors and bounded densities
+at finite stages give this directly, by testing open arcs. We may
+now pass to the limit on all intervals. Uniform convergence in the
+second test norm gives the little $o$ bound by comparison with
+a fixed smooth stage. To impose \eqref{eq:gap}, at stage $l$ take
+$n_l$ large enough to have half the claimed bound, then choose the
+sum of the remaining errors smaller than
+$2^{-n_l(1-1/l-s)}/2$. We can increase the $n_l$ arbitrarily.
+\end{proof}
+
+\subsection{Application to the profiles}
+
+For each system and sampling rule (full simplex or specified thin
+window), take a countable dense set of vectors with $s<r(v)<1$
+and a countable dense family in the space of jointly ergodic
+probabilities. To require a particular profile as a limit, use
+the countable open sets saying that beyond a given cutoff some
+joint empirical law is within a prescribed positive tolerance of
+the profile. All tests are continuous in the starting point.
+
+For each fixed requirement, Lemma~\ref{lem:grid} supplies all
+but $o(Q)$ of the grid centers. Put equal masses in smooth bumps
+of radius $\rho=2^{-t}/2$ about those centers. These probabilities
+tend weakly to $m$. Their masses on intervals of length $l$ are
+bounded by
+\begin{equation}\label{eq:bump}
+           O\left(\min(1,l/\rho)(l+1/Q)\right)=O(l^s),
+\end{equation}
+since $1/Q\ll\rho^s$. Thus Lemma~\ref{lem:local} applies to
+all the requirements. Continuity of \eqref{eq:profile} in $v$
+and in $\eta$, and closedness of each joint cluster set, give
+every required profile, including the endpoints. Passing to
+weights is legitimate because their discontinuity sets have
+zero position mass. This gives the first inclusion in
+\eqref{eq:segments} on the support.
+
+For the second inclusion we remove a null set. If $s>0$ the
+probability gives zero mass to $\{\ubar<s\}$. By \eqref{eq:gap},
+choosing $n_l$ sufficiently large, the events
+$K_{n_l}(x)<n_l(1-2/l)$ have summable probabilities.
+Hence $\obar=1$ almost everywhere. Theorem~\ref{thm:upper}
+now gives the second inclusion and, using the profile for zero
+on the full simplex, also $\ubar\le s$. These steps apply for
+$s=0$ as well, with the lower bound automatic.
+
+Restrict to a compact subset of positive measure where the assertions
+hold and renormalize. The small ball bound persists. So does the
+Rajchman property, since a density in $L^1(\sigma)$ can be
+approximated there by trigonometric polynomials. Any such compact
+subset has infinite $\HH^s$ measure for $s>0$, by the uniform
+little $o$ bound. Every subset of positive outer measure requires
+at least a constant times $2^{n_l(1-1/l)}$ intervals at scales
+$2^{-n_l}$, so has upper box dimension one. The countable-cover
+characterization of packing dimension gives packing dimension one.
+This proves Theorem~\ref{thm:lower} and hence
+Theorem~\ref{thm:first}. The endpoint $a=1$ has dimension zero
+and admits nonatomic probabilities by the case $s=0$.
+
+\section{When the series converges}\label{sec:conv}
+
+Assume \eqref{eq:condensation} converges and
+$\widehat\sigma(k)=O(\Psi(|k|))$. Fix $\epsilon>0$,
+$h\ne0$ an integer, and a continuous test $f$ on $\Delta$
+of modulus at most one, supported on $r\ge\epsilon$.
+For real $t$ write
+\[
+ B_t(x)=\frac1{\#\{H<t\}}
+          \sum_{H(u)<t} f(z_t(u)) e(hb^ux).
+\]
+For each multiplier $q\ge2^{\epsilon t}$, the number of other
+multipliers in the sum at distance less than $2^{\epsilon t/2}$
+from $q$ is $O(t^{d-1})$. After fixing the first $d-1$ exponents
+there are at most a bounded number of choices left, since successive
+values differ by a fixed factor. This gives
+\begin{equation}\label{eq:l2}
+          \int |B_t|^2\dd\sigma
+            \ll_{h,\epsilon} 1/t+\Psi(2^{\epsilon t/2})
+\end{equation}
+by expansion, including the diagonal in the close pairs.
+
+Subdivide each occupied dyadic interval into $J$ equal pieces and
+take one sampling height from each nonempty piece. At fixed $J$
+the right side of \eqref{eq:l2} is summable on the representatives
+by Section~\ref{sec:criterion}. The averages tend to zero there
+almost surely. Within each piece, the proportion of changed sites
+is $O(1/J+1/t)$ and positions of the common sites change by
+$O(1/J)$. Take all integer $J$ and use uniform continuity.
+Then let $\epsilon$ decrease to zero, since the discarded bottom
+has proportion at most $O(\epsilon^d)$ in the limit.
+A countable dense set of continuous tests, all $h\ne0$, and the
+position marginal now give the claimed joint convergence.
+This proves Theorem~\ref{thm:sharp}(i).
+
+\section{When the series diverges}\label{sec:div}
+
+We construct a sequence of nonnegative trigonometric polynomials
+of integral one, starting with $f=1$. At each step $f$ denotes the
+current density and $D$ its degree. We will spread a single profile
+requirement over a finite selection of levels. It is important to
+retain sufficiently many levels when arranging frequency separation.
+
+\subsection{One level}
+
+As in Section~\ref{sec:transfer}, fix a system, a profile with
+$s<\beta=r(v)<1$, a rule and an open tolerance around that profile.
+Use the integers $Q$ and offsets $y_t$ of Lemma~\ref{lem:grid}.
+Let $F_L$ be the Fej\'er kernel of integral one,
+\[
+                 F_L(y)=\frac1L\left|\sum_{k=0}^{L-1}e(ky)\right|^2.
+\]
+For a large constant $C$ fixed at this step, put
+\begin{equation}\label{eq:fejer}
+     L=\lceil C2^t/Q\rceil,\qquad
+     W_t(x)=F_L(Qx-y_t),\qquad f_t(x)=f(x)W_t(x).
+\end{equation}
+When $Q>D$, $f_t$ has integral one and
+\begin{equation}\label{eq:band}
+ \widehat{f_t-f}(k)=0
+          \quad\text{unless}\quad Q-D\le |k|\le LQ+D.
+\end{equation}
+Indeed all nonconstant modes of $W_t$ are at nonzero multiples
+of $Q$. Its integral on every periodic cell of length $1/Q$ is
+$1/Q$.
+
+For a chosen tolerance the proportion of discarded centers in
+Lemma~\ref{lem:grid} tends to zero. By the elementary bound
+$F_L(y)\ll \min(L,(L\dist_{\T}(y,0)^2)^{-1})$ the mass of $W_t$
+outside all intervals of radius $2^{-t}$ is $O(1/C)$.
+The mass on the cells at discarded centers is $o(1)$.
+Multiplying by $\|f\|_\infty$ bounds the loss for $f_t$.
+Thus the probability of meeting the requirement can be made
+arbitrarily close to one by choosing $C$ first and $t$ sufficiently
+large afterwards.
+
+We give a slightly strengthened interval estimate. Fix a positive
+nondecreasing gauge $G(l)$ for $0<l\le1$ with
+\[
+                 \lim_{l\downarrow0}\frac{\log G(l)}{\log l}=s,
+\]
+for instance $G(l)=l^s$. We can impose the estimate for both $G$
+and $l^s$ by replacing $G$ by their minimum.
+Then
+\begin{equation}\label{eq:intervalnorm}
+             \sup_I\frac{|f_t(I)-f(I)|}{G(|I|)}\longrightarrow0 .
+\end{equation}
+Indeed $\sup_I|f_t(I)-f(I)|=O_f(1/Q)$ by integrating over complete
+periods and at most two partial periods, using a derivative bound
+for $f$. On $l=|I|\le1/Q$ we also have
+\[
+          f_t(I)\ll_{C,f} Q^{-1}\min(1,2^t l).
+\]
+Choose $s<s'<\beta$. On small intervals $G(l)\ge l^{s'}$.
+Below $1/Q$ the additional estimate divided by $l^{s'}$ is
+$O_{C,f}(2^{s't}/Q)$, and the contribution of $f(I)$ is
+$O_f(Q^{s'-1})$. Above $1/Q$ use the uniform discrepancy estimate.
+This proves \eqref{eq:intervalnorm}, even if $s=0$.
+
+\subsection{Using an entire divergent tail}
+
+Restrict first to the heights $T_j$ of the chosen system. By the
+comparison after \eqref{eq:condensation},
+$\sum_j\Psi(2^{2T_j})$ diverges. Split the list of occupied
+indices into finitely many classes by their position on the list
+modulo $p$. Choose $p$ so large that $2^{p-1}\beta>3$.
+One class still has divergent sum. In that class the frequency
+bands \eqref{eq:band} are disjoint after dropping a finite initial
+part, since $\log_2(Q-D)=\beta t+O(1)$ and $LQ+D\le2^{2t}$.
+We can require every band to start past any given frequency.
+
+Given $\epsilon>0$, choose a finite selection in this class and
+nonnegative weights $\alpha_t$ with
+\[
+         \sum_t\alpha_t=1,\qquad
+               \alpha_t\le\epsilon\Psi(2^{2t}).
+\]
+It suffices to normalize a finite sum of the upper bounds exceeding
+one. The new density $f'=\sum\alpha_t f_t$ has
+\begin{equation}\label{eq:difference}
+           |\widehat{f'-f}(k)|\le\epsilon\Psi(|k|),\qquad k\ne0.
+\end{equation}
+Only one term can change a given coefficient. In its band
+$\widehat f(k)=0$ and $|\widehat f_t(k)|\le1$.
+By \eqref{eq:intervalnorm} the interval error in the gauge norm
+can independently be required to be smaller than any given
+positive number. The open event of success at \emph{some} selected
+level has probability as close to one as requested. The level that
+works can depend on the point.
+
+\subsection{Passing to a probability}
+
+List the countably many requirements of
+Section~\ref{sec:transfer} with the open tolerance and a lower
+cutoff on the sampling index included. At step $l$ arrange that the union of
+the open success events over the finite selection for the current
+requirement has probability greater than $1-2^{-l-2}$. Choose a continuous function
+between zero and one supported there with integral greater than
+$1-2^{-l-1}$. By uniform trigonometric approximation, this integral
+can be kept above $1-2^{-l}$ forever by taking all later bands
+past a finite frequency. We always start the next bands above
+the degree of the current polynomial. Thus a weak limit exists,
+all coefficients stabilize, and \eqref{eq:difference} with
+$\epsilon\to0$ gives little $o(\Psi)$. Borel--Cantelli gives
+all but finitely many successes almost surely. For each profile
+we included arbitrarily late indices with arbitrarily small
+tolerances, so every prescribed limit occurs.
+
+Use summable gauge errors, with future errors small enough for
+\eqref{eq:gap}. The limit is atomless and has $\sigma(I)=o(G(|I|))$
+by the fixed smooth stage comparison used in
+Lemma~\ref{lem:local}. We can ensure full support as well. Every
+nonzero nonnegative trigonometric polynomial has positive integral
+on every open interval. At successive steps preserve a positive
+integral against a bump in each member of a countable base by
+the same trigonometric approximation. The arguments with
+descriptions in Section~\ref{sec:transfer} give the assertions
+about $\ubar,\obar$ and the inclusions. This proves
+Theorem~\ref{thm:sharp}(ii).
+
+\begin{remark}\label{rem:gauge}
+The proof only approximates the boundary $r(v)=s$ by $r(v)>s$
+when asking for infinitely many levels. This freedom gives the
+gauge refinement in \eqref{eq:intervalnorm}. In particular every
+specified gauge of logarithmic exponent $s$ tending to zero gives
+infinite Hausdorff measure locally on the simultaneous exact set.
+For the countable family of sequences in Theorem~\ref{thm:lower}
+one can choose a common sufficiently slow $\Psi$ to obtain this
+statement. In successive finite blocks of the positive integers
+include at least one new occupied dyadic index for each of the first
+$l$ systems at step $l$, and prescribe the value $1/l$ on the
+corresponding block of double exponential frequencies. Extend
+monotonically, including the endpoints at the indicated values.
+\end{remark}
+
+\section{Uniformity for thin windows under faster decay}\label{sec:four}
+
+The convergent series proof used a grid of heights of fixed
+relative spacing. This leaves an issue for windows whose relative
+width tends to zero.
+
+\begin{proposition}\label{prop:thin}
+Suppose $\sigma$ is a probability such that for every $c>0$,
+\[
+          \sum_{n\ge1}\ \sup_{|k|\ge2^{cn}}|\widehat\sigma(k)|
+                        <\infty .
+\]
+For $\sigma$-almost every $x$ the uniform circle averages in
+\emph{all} windows $\ell\le H<t$ with $t-\ell\to\infty$ and
+$0\le\ell<t$ converge to $m$. In particular the hypothesis holds
+for $O((\log |k|)^{-1-\epsilon})$ decay with $\epsilon>0$.
+\end{proposition}
+
+\begin{proof}
+Fix $h\ne0$ and a unit slab $n\le H<n+1$.
+For large $n$ each multiplier in the slab has some coordinate
+$c_i u_i\ge n/d$. Assign it to one such $i$. Within each resulting
+set $S$ of distinct multipliers all are divisible by
+$b_i^{\lfloor n/(dc_i)\rfloor}\ge 2^{n/(2d)}$.
+Write $N=\#S$ and $M$ for the maximum number with a given first
+exponent. Then $N=O(n^{d-1})$ and $M=O(n^{d-2})$.
+
+In any relation $q_1+q_2=q_3+q_4$ in $S$ the minimum first
+exponent occurs at least twice. Otherwise divide by the common
+power of $b_1$ and reduce modulo $b_1$ to obtain a contradiction.
+Choose the two positions and their multipliers in at most
+$6NM$ ways, then choose a third multiplier freely.
+The last is determined. This gives at most $6N^2M$ ordered
+relations. In the fourth moment all other terms have frequencies
+of absolute value at least $2^{n/(2d)}$. It follows that
+\[
+  \int \left|n^{1-d}\sum_{q\in S}e(hqx)\right|^4\dd\sigma(x)
+        \ll n^{-d}+\sup_{|k|\ge 2^{n/(2d)}}|\widehat\sigma(k)|.
+\]
+Summing and taking all $h$ shows that each complete unit slab
+contributes $o(n^{d-1})$ in every nonzero mode. The two partial
+end slabs have $O((1+t)^{d-1})$ terms. The denominator for a
+window of growing width is comparable to $(t-\ell)t^{d-1}$ by
+the volume estimate. This proves the result, without restricting
+how the endpoints may vary.
+\end{proof}
+
+Consequently the positive upper level sets considered here have
+Fourier dimension zero, including in the thin case. Indeed a
+probability with any power decay would give them zero mass.
+This is consistent with the Rajchman conclusion at the critical
+Hausdorff dimension. Proposition~\ref{prop:thin} is a sufficient
+condition, and no sharp converse for general thin windows is claimed.
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/empirical-spectrum}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/empirical-spectrum/Routes.lean}{Formal statements}}\par
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BV}
+V.~Beresnevich and S.~Velani,
+\href{https://annals.math.princeton.edu/2006/164-3/p06}{A mass
+transference principle and the Duffin--Schaeffer conjecture for
+Hausdorff measures}, Annals of Mathematics \textbf{164} (2006),
+971--992.
+
+\bibitem{FQQ}
+A.~Fan, H.~Queff\'elec and M.~Queff\'elec,
+\href{https://ems.press/journals/lem/articles/8188703}{The
+Furstenberg set and its random version}, L'Enseignement
+Math\'ematique \textbf{70} (2024), 61--120.
+
+\bibitem{FQQs}
+A.~Fan, H.~Queff\'elec and M.~Queff\'elec,
+\href{https://arxiv.org/pdf/2303.06850}{Old and new results
+on the Furstenberg sets}, arXiv:2303.06850 (2023).
+
+\bibitem{He}
+Y.~He, \href{https://doi.org/10.1016/j.aim.2025.110267}{A unified
+approach to mass transference principle and large intersection property},
+Advances in Mathematics \textbf{471} (2025), 110267.
+See also \href{https://arxiv.org/pdf/2402.00513v3}{arXiv:2402.00513v3}.
+
+\bibitem{Partial}
+\href{https://github.com/AxelHu/math-research/tree/547ef3c8505e81c4068c0ec382aca77425d95f2a/preprints/partial-normality}{Partial normality and optimal Fourier decay},
+preprint, revision 1 (2027).
+
+\bibitem{Rudolph}
+D.~J.~Rudolph,
+\href{https://doi.org/10.1017/S0143385700005629}{$\times 2$ and
+$\times 3$ invariant measures and entropy}, Ergodic Theory and
+Dynamical Systems \textbf{10} (1990), 395--406.
+
+\bibitem{Usuki}
+S.~Usuki,
+\href{https://doi.org/10.1017/etds.2023.60}{$\times a$ and $\times b$
+empirical measures, the irregular set and entropy}, Ergodic Theory
+and Dynamical Systems \textbf{44} (2024), 1673--1692.
+Numbering refers to
+\href{https://arxiv.org/pdf/2205.06605v2}{arXiv:2205.06605v2}.
+\end{thebibliography}
+\end{document}

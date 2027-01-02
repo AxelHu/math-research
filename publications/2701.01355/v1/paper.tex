@@ -1,0 +1,1181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={The dimensions of countably many linear sumsets},pdfsubject={Real coefficients, Fourier dimension and independent blocks}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The dimensions of countably many linear sumsets}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\di}{\dim_{\mathrm H}}
+\newcommand{\dimF}{\dim_{\mathrm{F}}}
+\newcommand{\ddim}{\underline{\dim}_{\mathrm H}}
+\newcommand{\udim}{\overline{\dim}_{\mathrm H}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\row}{\mathcal R}
+\newcommand{\sumim}{\mathsf S}
+\newcommand{\wh}{\widehat}
+\newcommand{\ub}{\overline{\dim}_{\mathrm B}}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={The dimensions of countably many linear sumsets}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}The dimensions of countably many linear sumsets\par}
+\medskip
+{\large Real coefficients, Fourier dimension and independent blocks\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+\begin{abstract}
+Let $K$ range over compact sets of real numbers. Which Hausdorff
+dimensions can one prescribe simultaneously for countably many sets
+$a_1 K+\dots+a_r K$, with arbitrary real coefficients and any finite
+numbers of summands?
+
+There is just one rule. Identifying variables, fixing others and
+rescaling the result cannot increase the prescribed dimension.
+For example, apart from $t\leftrightarrow 1/t$, the dimensions of
+$K+tK$ at countably many nonzero slopes can be chosen independently
+between $\dim_{\mathrm H} K$ and one. Every sum of dimension one
+with at least two nonzero terms can be made to contain an interval.
+
+We allow a different compact set in each position, with repetitions.
+Prescribing also the Fourier dimension of each set adds a cost for
+the fixed positions. We determine that cost and the least possible
+dimensions seen by independent blocks of random variables.
+One family attains all the minima at once. Without the Fourier data
+we also prescribe zero or infinite measure for gauges of the given
+orders below one and zero length or intervals at dimension one.
+
+Two constructions enter the sufficiency proof. A finite set of
+digits has controlled concentration at every intermediate scale,
+while all prescribed linear combinations are small at the final
+scale. We obtain the digits from boxes of monomials, stopping at
+the first suitable covering number. We then split a common real
+parameter among several coordinates. On a long block we can cancel
+each contribution except those forced by identification of variables.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+\section{The rule for linear sumsets}\label{sec:rule}
+
+Here and below $aK$ denotes scalar multiplication. Each occurrence
+of a set in a Minkowski sum supplies a separate variable. For a row
+$v=(v_1,\ldots,v_r)$ of nonzero real numbers put
+\[
+        \sumim_v(K)=\{v_1x_1+\cdots+v_rx_r:x_1,\ldots,x_r\in K\}.
+\]
+One may always drop zero entries. Write $v\preceq w$ if there exist
+pairwise disjoint sets of positions $I_1,\ldots,I_r$ of $w$ and
+$c\in\R\setminus\{0\}$ such that
+\begin{equation}\label{eq:witness}
+                   \sum_{j\in I_l} w_j=c v_l
+                    \qquad(1\le l\le r).
+\end{equation}
+In particular the sets $I_l$ are nonempty. Unused positions are allowed.
+Taking all the $x_j$ in $I_l$ equal and fixing the remaining variables
+puts a translate of $c\sumim_v(K)$ inside $\sumim_w(K)$.
+
+\begin{theorem}\label{thm:main}
+Let $\row$ be a countable collection of finite nonempty real rows
+with nonzero entries. A function $d:\row\to[0,1]$ is of the form
+\[
+                       d(v)=\di\sumim_v(K)
+             \quad(v\in\row)
+\]
+for a nonempty compact $K\subset[0,1]$ if and only if
+\begin{equation}\label{eq:order}
+             v,w\in\row,\quad v\preceq w
+                 \quad\Longrightarrow\quad d(v)\le d(w).
+\end{equation}
+One can take $K$ perfect and nowhere dense. Every row with two or
+more entries and $d(v)=1$ can simultaneously be made to give a set
+containing a nondegenerate interval.
+\end{theorem}
+
+If one wants an interval also for a singleton of dimension one,
+then all the prescribed values must be one. A closed interval for
+$K$ suffices in that case. Even in that case one can instead impose
+Fourier dimension zero on $K$ and retain all the intervals for
+nonsingletons.
+
+\begin{example}[Slopes]\label{ex:slopes}
+Take a countable $T\subset\R\setminus\{0\}$ and $0\le a\le1$.
+A prescription
+\[
+             \di K=a,\qquad \di(K+tK)=b_t\quad(t\in T)
+\]
+is feasible precisely when $a\le b_t\le1$ and $b_t=b_{1/t}$
+whenever both are prescribed. Indeed a witness between two rows
+of length two has to be a permutation, up to scaling.
+Thus $K+K$ can contain an interval while $K+tK$ has dimension zero
+for every $t$ in a prescribed countable family avoiding $1$,
+including $t=-1$. More generally, at any fixed length, distinct rows
+modulo scaling and permutations are incomparable.
+\end{example}
+
+\begin{example}[An implication between different lengths]\label{ex:group}
+The row $(1,-1)$ embeds in $(1,1,-2)$ by grouping the first two
+positions. The row $(1,1)$ embeds there too, by discarding the
+last position. The larger sum must have dimension at least the
+larger of the two prescribed dimensions. Theorem~\ref{thm:main}
+allows equality even if further rows are specified, as long as
+\eqref{eq:order} holds for the enlarged list.
+\end{example}
+
+\subsection{Relation to earlier results}
+
+For rows of ones condition \eqref{eq:order} is ordinary monotonicity.
+K\"orner \cite[Theorems 1.2 and 1.3]{Korner} and Schmeling and Shmerkin \cite{SS} studied the
+prescription of dimensions for repeated sums. In particular
+\cite[Theorem 1]{SS} gives every nondecreasing sequence of Hausdorff
+dimensions, with simultaneous box dimension results and an interval
+when the Hausdorff dimension reaches one. Gorodetski, Luna and Wood
+\cite[Theorems 2 and 6]{GLW} obtain a full interval at a prescribed
+number of summands starting with a set of zero logarithmic capacity
+or zero measure for a prescribed gauge. We use none of these existence
+theorems. The issue here is which comparisons between \emph{different
+coefficient patterns} survive at the Hausdorff scale.
+
+In discrete additive combinatorics one can compare differently
+weighted sums by covering arguments. We use one such argument
+in Lemma~\ref{lem:triangle}. It will apply on a single scale.
+A crucial freedom in the construction is to choose a different
+sequence of scales for each requested upper bound. Even for a fixed
+row this sequence may depend on the pattern of coincidences among
+the parameters representing its inputs.
+
+\subsection{Why the list is countable}
+
+If $\di(K+tK)=0$ on a dense set of slopes, it holds on a dense
+$G_\delta$ of slopes. For fixed $s>0$, the condition
+$\HH^s(K+tK)=0$ can be tested by finite open covers of arbitrarily
+small diameter and cost. Each strict finite test is open in $t$.
+Thus, for example, the prescription of zero on the nonzero rationals
+and one on the irrationals passes the pairwise tests with $\di K=0$,
+but is impossible.
+
+\section{Colors, Fourier dimension and independence}\label{sec:color}
+
+Fix a countable set of colors $\mathcal I$. Each position of a row
+has a color in $\mathcal I$. For a row $w$ write $J_w$ for its set
+of positions and $i(j)$ for the color at $j$, with the row understood.
+The notation for a family $\mathcal K=(K_i)_{i\in\mathcal I}$ is
+\[
+              \sumim_w(\mathcal K)=\sum_{j\in J_w} w_j K_{i(j)}.
+\]
+A witness for $v\preceq w$ must now use only positions of the
+appropriate color in each $I_l$. Include the empty row $0$,
+with $\sumim_0=\{0\}$ and $d(0)=0$. It embeds in every row,
+using no positions.
+
+\subsection{Fourier data}
+
+We use $\wh\mu(\xi)=\int \exp(-2\pi i \xi x)\dd\mu(x)$ at real
+frequencies. The Fourier dimension $\dimF E$ of a nonempty compact
+subset of the line is the supremum of $f\in[0,1]$ for which
+some probability on $E$ has $\wh\mu(\xi)=O(|\xi|^{-f/2})$.
+Given $f_i\in[0,1]$, write
+\[
+               F_w(R)=\sum_{j\in R}f_{i(j)}\quad(R\subset J_w).
+\]
+For every witness \eqref{eq:witness} let $R$ be its unused positions.
+The rule with Fourier data is
+\begin{equation}\label{eq:fourrule}
+             d(w)\ \ge\ \min\{1,d(v)+F_w(R)\}.
+\end{equation}
+This includes $v=0$. We impose the rule for \emph{every} witness.
+
+\begin{theorem}\label{thm:color}
+For a countable list $\row$ of colored rows including $0$,
+$d:\row\to[0,1]$ with $d(0)=0$, and given $f_i\in[0,1]$,
+condition \eqref{eq:fourrule} is necessary and sufficient for
+nonempty compact sets $K_i\subset[0,1]$ satisfying
+\[
+   \dimF K_i=f_i,\qquad \di\sumim_v(\mathcal K)=d(v)
+                                      \quad(v\in\row).
+\]
+They can be chosen perfect. Every prescribed sum of dimension one
+using at least two positions can simultaneously contain an interval.
+For each $i$ there is a probability $\mu_i$ with support $K_i$ and
+$\wh\mu_i(\xi)=o(|\xi|^{-f_i/2})$. When $f_i=0$ one may prescribe
+$\wh\mu_i(\xi)=o(\Psi_i(|\xi|))$ for any given positive nonincreasing
+function $\Psi_i$ on $[1,\infty)$ with
+$\log(1/\Psi_i(t))=o(\log t)$.
+\end{theorem}
+
+For $f_i=0$ the rule reduces to \eqref{eq:order}. A compact
+set of Fourier dimension zero has empty interior since any open
+interval supports a smooth probability density. Thus
+Theorem~\ref{thm:color} implies Theorem~\ref{thm:main}.
+
+\begin{example}
+Given $\dimF K=f$ and $\di K=a$, with $0\le f\le a\le1$,
+the only change in Example~\ref{ex:slopes} is that $b_t$ must now
+be at least $\min(1,a+f)$. In particular a prescribed jump in
+dimension between two slopes is possible as long as it respects
+this lower bound and the reciprocal symmetry.
+\end{example}
+
+\subsection{Filling in subrows}\label{sec:extension}
+
+For any further row $w$ put
+\begin{equation}\label{eq:ext}
+ d_*(w)=\sup_{\substack{v\in\row\\ v\preceq w}}
+             \min\{1,d(v)+F_w(R)\},
+\end{equation}
+where the supremum ranges over witnesses, including the empty one.
+On $\row$ this gives $d$ by \eqref{eq:fourrule} and the identity
+witness. It is the pointwise least extension satisfying the rule.
+Indeed, for $v\preceq w\preceq z$, take in $z$ the unions of the
+groups corresponding to the positions used together in $w$.
+Scalars multiply. For every unused position in $w$, at least one
+position of the same color is now unused in $z$, in addition to all
+the originally unused positions of $z$. This pays the sum of the
+two unused costs, with truncation at one. Taking the supremum gives
+\eqref{eq:fourrule} for the extension. This argument uses no
+attainment of the supremum.
+
+We enlarge the list using \eqref{eq:ext} to include all singletons
+of coefficient one and all subrows of listed rows. Any other
+countable enlargement, closed under taking subrows, is possible.
+We continue to write $d$ for this enlarged prescription.
+
+\subsection{What independent blocks can see}
+
+For a Borel probability $\nu$ on a Euclidean space put
+\[
+   \ddim\nu=\inf_{\nu(E)>0}\di E,\qquad
+   \udim\nu=\inf_{\nu(E)=1}\di E
+\]
+with Borel $E$. For a partition $\mathcal B$ of $J_w$, require that
+the vectors $(X_j)_{j\in B}$, $B\in\mathcal B$, be independent.
+Within each block the probability may be arbitrary, subject to
+$X_j\in K_{i(j)}$. Write $\nu_w$ for the law of $\sum_jw_jX_j$
+and $w_B$ for restriction to $B$. For nonempty $w$ set
+\begin{equation}\label{eq:blockrate}
+       D(w,\mathcal B)=
+           \min\left\{1,\max_{B\in\mathcal B}
+            \big(d(w_B)+F_w(J_w\setminus B)\big)\right\}.
+\end{equation}
+
+\begin{theorem}\label{thm:ind}
+In any realization of the original data in Theorem~\ref{thm:color},
+for every nonempty row and partition in the enlarged problem,
+\[
+             \sup\ddim\nu_w\ \ge\ D(w,\mathcal B).
+\]
+The sets in that theorem can simultaneously realize the enlarged
+data and satisfy
+\begin{equation}\label{eq:min}
+         \max\ddim\nu_w=\max\udim\nu_w=D(w,\mathcal B)
+\end{equation}
+for all these rows and partitions. In each case one choice of laws
+attains both maxima.
+\end{theorem}
+
+This is a minimum over realizing sets of a maximum over probability
+laws. For instance, take one color, $\di K=\dimF K=0$, and fix
+$k\ge2$. Give the rows of ones dimension zero below length $k$ and
+one thereafter. Then the $k$-fold sum can contain an interval
+while every finite sum of independent $K$-valued variables is
+concentrated on a set of dimension zero. Even arbitrary dependence
+inside blocks of size less than $k$ is allowed. A single
+$K$ works for all these statements.
+
+\subsection{Proof of the necessary bounds}\label{sec:necessity}
+
+We recall the energy argument, including the distinction between
+the two dimensions of a probability.
+
+\begin{lemma}\label{lem:energy}
+Let $\nu$ be a compactly supported probability with $\ddim\nu\ge a$.
+If the compactly supported probabilities $\rho_j$ have Fourier decay exponents
+arbitrarily close to $b_j\in[0,1]$ for the same measures, in the
+sense that
+$|\wh\rho_j(\xi)|=O_\eta((1+|\xi|)^{-(b_j-\eta)/2})$
+for each $\eta>0$, then
+\[
+           \ddim(\nu*\rho_1*\cdots*\rho_p)
+                         \ge\min(1,a+\textstyle\sum_j b_j).
+\]
+\end{lemma}
+\begin{proof}
+Take $0<t<1$ strictly below the asserted bound and exponents with
+sum $b$ sufficiently close to $\sum b_j$ from below, allowing zero.
+If $t<b$, use $|\wh\nu|\le1$ in the Fourier formula for
+$t$-energy \cite[Theorem 3.10]{Mattila}. The tail is bounded by a
+constant times $\int_1^\infty r^{t-1-b}\dd r$.
+Otherwise choose $t-b<u<v<a$. Up to a null set, $\nu$ is the
+union of countably many restrictions with an upper $v$-power ball
+bound. Indeed the points where $\nu(B(x,r))>r^v$ for arbitrarily
+small $r$ have Hausdorff dimension at most $v$ by the disjoint
+ball covering lemma. On the rest make the starting radius uniform.
+For balls centered outside a restriction use twice the radius.
+Each restriction has finite $u$-energy. Its convolution has finite
+$t$-energy since $r^{t-1-b}\le r^{u-1}$ for $r\ge1$.
+A measure of finite $t$-energy gives no mass to sets of dimension
+less than $t$. The countable decomposition gives the claim.
+\end{proof}
+
+Apply this to a near-optimal Frostman probability on $\sumim_v$,
+scaled by the scalar in the witness, and probabilities with
+near-optimal exponents on the unused sets, dilated by their
+coefficients. When $d(v)=0$ use a point mass. This proves
+\eqref{eq:fourrule}. Similarly choose one block in
+\eqref{eq:blockrate} and a near-optimal Frostman probability on its
+sumset, which has dimension at least $d(w_B)$ by \eqref{eq:ext}.
+It lifts to an admissible block probability. For example, cover
+the compact input by a tree of nested finite closed covers of
+diameters tending to zero. At each step take the first child whose
+image still contains the requested sum. These are Borel choices
+by compactness. Use all positions outside the block independently.
+Letting the losses tend to zero proves the universal lower bound
+in Theorem~\ref{thm:ind}.
+
+\section{A finite set of digits for arbitrary weights}\label{sec:digit}
+
+Use base two logarithms. Write $N_\delta(E)$ for the number of
+half-open grid intervals of length $\delta$ meeting $E$. We can
+replace it up to constants by an interval covering number or the
+size of a maximal $c\delta$-separated subset for any fixed $c>0$.
+We will use this freedom for bounded changes of scale and translation.
+
+\begin{lemma}[One long digit]\label{lem:digit}
+Let $A\subset\R$ be finite, $r\ge1$, $0<s<1$ and $\eps>0$.
+There is $C<\infty$ such that for arbitrarily large integers $b$
+there exists a nonempty set
+$D\subset 2^{-b}\Z\cap[0,1)$ with the following properties.
+\begin{enumerate}
+\item For $0\le t\le b$ integral and $I$ any interval of length $2^{-t}$,
+\begin{equation}\label{eq:digitmass}
+                 \#(D\cap I)\le C\,2^{-st}\# D .
+\end{equation}
+\item For all $1\le l\le r$ and $c_1,\ldots,c_l\in A$,
+\begin{equation}\label{eq:digitsums}
+        N_{2^{-b}}(c_1D+\cdots+c_lD)\le 2^{(s+\eps)b}.
+\end{equation}
+\end{enumerate}
+The constant $C$ is fixed before $b$ is chosen.
+\end{lemma}
+
+The sum bound is at the final resolution of the digit.
+A bound for its exact cardinality could be much more expensive.
+We will use each digit as one whole block and make the preceding
+history short compared with that block. This is why
+\eqref{eq:digitmass} must include \emph{all} intermediate resolutions.
+
+\subsection{Covering the faces of a box}
+
+\begin{lemma}[Triangle inequality at one scale]\label{lem:triangle}
+For nonempty finite sets of real numbers,
+\[
+          N_\delta(X-Z)N_\delta(Y)
+           \lesssim N_\delta(X-Y)N_\delta(Y-Z).
+\]
+Consequently, if $B=-B$ and $B+B$ is covered by $H$ translates of $B$,
+\begin{equation}\label{eq:cross}
+ N_\delta(A+B+C) N_\delta(B)
+      \lesssim H\, N_\delta(A+B)N_\delta(B+C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the usual Ruzsa injection at resolution $\delta$.
+Take maximal $3\delta$-separated points of $X-Z$, with one fixed
+representation $x-z$ per point. Pair each with every point of a
+maximal $2\delta$-separated subset of $Y$. Record the grid intervals
+of $x-y$ and $y-z$. The pair of intervals determines $x-z$ to
+within $2\delta$, hence exactly among the selected differences.
+This fixes $x$ and $z$ and then determines $y$.
+Use $X=A+B$, $Y=-B$ and $Z=-C$ to get \eqref{eq:cross}.
+\end{proof}
+
+List the nonzero weights as $a_1,\ldots,a_p$, adjoining $1$ if
+necessary to have $p\ge1$. Let $L$ be a positive integer.
+For an integer $M\ge2$ and $0\le l_i\le L+1$, form
+\begin{equation}\label{eq:box}
+   E(\boldsymbol l)=
+        \lambda\sum_{0\le\alpha_i<l_i}
+          a^\alpha\,\frac{\{-M,\ldots,M\}}{M},
+      \qquad a^\alpha=\prod_{i=1}^p a_i^{\alpha_i}.
+\end{equation}
+Take the empty sum to be $\{0\}$. Choose $\lambda>0$, depending
+only on the weights and $L$, small enough to have all the boxes in
+$[-1/4,1/4]$. Coincidences or dependencies among the generators are
+allowed.
+
+\begin{lemma}\label{lem:face}
+With $f(\boldsymbol l)=\log N_\delta(E(\boldsymbol l))$,
+\begin{equation}\label{eq:faces}
+         f(L+1,\ldots,L+1)
+        \le (1+1/L)^p f(L,\ldots,L)+O_{A,L}(1)
+\end{equation}
+uniformly in $M$ and $\delta$.
+\end{lemma}
+\begin{proof}
+Vary just one side length, say the $i$th. Write $g(l)$ for the
+resulting function. Split the side of length $l+1$ into its
+first layer, middle $l-1$ layers and last layer. Denote their
+respective contributions in \eqref{eq:box} by $A',B,C'$.
+The middle sum satisfies $B=-B$, and $B+B$ is covered by at most
+$2^{(L+1)^p}$ translates of $B$, by splitting each doubled integer
+range in two. The two boxes of length $l$ are copies of each
+other scaled by $a_i$. The middle box is the box of length
+$l-1$ scaled by the same factor. Since $a_i\ne0$ is fixed,
+Lemma~\ref{lem:triangle} gives
+\[
+         g(l+1)+g(l-1)\le 2g(l)+O_{A,L}(1)
+                   \qquad(1\le l\le L).
+\]
+The sequence starts at $g(0)=0$. Each successive difference is
+at most the preceding one plus the displayed error. Comparing the
+last to the average of the preceding $L$ differences gives
+$g(L+1)\le(1+1/L)g(L)+O_{A,L}(1)$. Increase the sides one at a
+time to obtain \eqref{eq:faces}.
+\end{proof}
+
+\subsection{Stopping at the first crossing}
+
+\begin{proof}[Proof of Lemma~\ref{lem:digit}]
+Choose $L$ so that $(1+1/L)^p s<s+\eps/2$.
+Put $E=E(L,\ldots,L)$, $E^+=E(L+1,\ldots,L+1)$.
+The constant monomial supplies an arithmetic progression from
+$-\lambda$ to $\lambda$ of step $\lambda/M$. In particular,
+\[
+          N_{2^{-t}}(E)\gtrsim_{A,L} 2^t
+             \qquad(0\le t\le\lceil\log M\rceil).
+\]
+Let $b$ be the \emph{first} integer at or after $\lceil\log M\rceil$
+with
+\[
+                          N_{2^{-b}}(E)\le 2^{sb}.
+\]
+It exists by finiteness of $E$ and tends to infinity with $M$.
+For large $M$ the starting scale does not pass the test. By minimality,
+using monotonicity at the last step, we have
+\begin{equation}\label{eq:allcover}
+            N_{2^{-t}}(E)\gtrsim_{A,L} 2^{st}
+                        \qquad(0\le t\le b).
+\end{equation}
+The first crossing avoids any need to estimate gaps between distinct
+values of polynomials in the coefficients.
+
+Set $\delta=2^{-b}$. Take $D_0$ maximal $4\delta$-separated in $E$.
+For an interval $I$ of length $R=2^{-t}\ge\delta$, translate $D_0\cap I$
+by every point of a maximal $4R$-separated subset of $E$.
+The resulting points are $\delta$-separated in $E+E$. This last
+set is covered by a bounded number of translates of $E$, with
+bound independent of $M$. Therefore
+\[
+       \#(D_0\cap I)\,N_R(E)\lesssim_{A,L} N_\delta(E)
+                             \lesssim \# D_0.
+\]
+Now \eqref{eq:allcover} gives the required local estimate.
+Translate $D_0$ by $1/2$ and round down to the $\delta$-grid.
+No points coalesce, and enlarging $I$ by $2\delta$ costs a
+constant in \eqref{eq:digitmass}.
+
+Multiplying by a nonzero weight increments one exponent by one.
+Thus any sum of at most $r$ weighted copies of $E$ is covered by a
+bounded number of translates of $E^+$. Indeed each monomial
+in the displayed representation has an integer range enlarged at
+most $r$-fold, and there are at most $(L+1)^p$ monomials.
+By Lemma~\ref{lem:face},
+\[
+        N_\delta(E^+)\lesssim_{A,L}2^{(1+1/L)^p s b}.
+\]
+The translations and the rounding errors $O_{A,r}(\delta)$ cost
+a bounded factor. For large $M$ this proves \eqref{eq:digitsums}.
+\end{proof}
+
+When $s=0$ we can use $D=\{0\}$. Unrestricted binary words are
+used when no sum bound is needed.
+
+\section{Splitting a parameter among the summands}\label{sec:sources}
+
+We first construct compact sets $C_i$ containing zero.
+The following are the properties needed before the Fourier
+construction. All bounds hold for the enlarged row list.
+
+\begin{proposition}\label{prop:core}
+One can arrange the following simultaneously.
+\begin{enumerate}
+\item For every nonempty row $v$ there is a joint probability in
+the required colors on the $C_i$ for which the $v$-sum law has
+lower Hausdorff dimension at least $d(v)$. If $v$ has at least
+two positions and $d(v)=1$, its sumset contains an interval.
+\item For each $w$, $\di\sumim_w(\mathcal C)\le d(w)$.
+For any partition $\mathcal B$ of a nonempty $w$, every choice of
+independent blocks in the $C_i$ gives
+\begin{equation}\label{eq:coreblock}
+                      \udim \nu_w\le\max_{B\in\mathcal B}d(w_B).
+\end{equation}
+\item Each $C_i$ is a countable union of compact sets of dimension
+zero and compact sets on which no probability has Fourier
+transform tending to zero.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Source rows and output coordinates}
+
+Enumerate the nonempty rows by distinct positive integers $a$ and
+denote them by $v^a$ with lengths $r_a$. For each $a$ we specify
+a compact set $Z_a$ of binary streams and $r_a$ continuous functions
+on $Z_a$. Both binary names may be used at a dyadic boundary.
+Write $[z]=\sum_{i\ge1}z_i 2^{-i}$. The functions will satisfy
+\begin{equation}\label{eq:recover}
+            v^a\cdot f^a(z)=[z],\qquad
+              f^a=(f^a_1,\ldots,f^a_{r_a}).
+\end{equation}
+
+Choose a fixed default vector $p^a$ with $v^a\cdot p^a=1$.
+Use one division of the positive digit positions into finite
+consecutive blocks $(m,n]$ for all sources, starting at $m=0$.
+On a block choose an allocation $p=p^a_{m,n}$ as a function of
+the first $m$ input bits with $v^a\cdot p=1$. Its contribution to
+$f^a$ is
+\[
+                     p\,2^{-m}[z_{m+1}\dots z_n],
+\]
+where a finite word is padded by zeros. We sum all contributions.
+A nondefault allocation is made only with $\|p\|_\infty\le m$.
+Consequently the series converges uniformly, \eqref{eq:recover}
+holds, and the tail after a block ending at $n$ is bounded by
+$O((1+\|p^a\|_\infty+n)2^{-n})$. These estimates follow by bounding
+the coefficient of bit $l$ by $\|p^a\|_\infty+l$.
+
+Insert each compact set
+\begin{equation}\label{eq:corepiece}
+               \rho_a f^a_i(Z_a),\qquad
+          \rho_a=2^{-a}/(1+\|p^a\|_\infty),
+\end{equation}
+in the color of position $i$ of $v^a$, and include zero in every
+color. These unions $C_i$ are compact since the sizes and distances
+to zero of all the pieces tend to zero with $a$.
+A label means the pair $(a,z)$, where streams are compared digit by digit.
+
+\subsection{Cancellation for a fixed pattern}\label{sec:cancel}
+
+Fix an output row $w$ and a partition $\mathcal B$. For the
+moment consider representations of all its inputs by
+\eqref{eq:corepiece} in which any repeated label occurs within one
+block of $\mathcal B$. Partition the positions by equality of
+labels. For a class $S$ with source $a$ and used branch indices
+$\iota(j)$, define its effective row by
+\begin{equation}\label{eq:effective}
+            u_i=\rho_a\sum_{\substack{j\in S\\\iota(j)=i}}w_j
+                  \quad(1\le i\le r_a).
+\end{equation}
+In this formula $\iota(j)$ indexes a branch of that source and its
+color must be the color of $j$. On a digit block with allocation
+$p$ the coefficient of the common block value is $u\cdot p$.
+
+If $u$ is not proportional to $v^a$, choose $p$ so that
+\begin{equation}\label{eq:cancel}
+                   v^a\cdot p=1,\qquad u\cdot p=0.
+\end{equation}
+Two positions with a nonzero two-by-two determinant suffice.
+If $u=0$, the default allocation works. The remaining case is
+\begin{equation}\label{eq:survive}
+                 u=c v^a,\qquad c\ne0.
+\end{equation}
+Now the coefficient is $c$ for \emph{every} allocation.
+In the block $B$ containing $S$, the branch fibers in
+\eqref{eq:effective} give a witness $v^a\preceq w_B$ with scalar
+$c/\rho_a$. Each fiber is nonempty. Hence
+\begin{equation}\label{eq:test}
+           d(v^a)\le d(w_B)\le s,\qquad
+                     s=\max_{B'\in\mathcal B}d(w_{B'}).
+\end{equation}
+This is the step which matches the algebraic rule to the
+construction.
+
+The discrete data above, together with finite prefixes separating
+different streams in each source, form a test. More precisely, fix
+the row, partition, classes, sources, branches, and a distinct
+binary word of a common finite length for each distinct label
+within each source. Restrict to labels extending those words.
+There are countably many tests. Every tuple under consideration
+fits one since there are finitely many distinct streams.
+On one sufficiently late digit block we can enforce all the
+allocations of a test at once, by reading the separating prefixes
+and using the default elsewhere. If $s=1$ no test is needed.
+
+\begin{example}\label{ex:cancel}
+Suppose $v=(1,1)$ is to fill an interval but $w=(1,-1)$ is
+to have dimension zero. If one label supplies the two different
+branches, \eqref{eq:cancel} uses $p=(1/2,1/2)$. If the two labels
+are different, assign each label's entire digit to its unused
+branch. The case of one label supplying the same branch twice
+cancels without changing the allocation. Keeping both branches
+of a label to form $v$ recovers its whole binary expansion
+throughout these changes.
+\end{example}
+
+\subsection{Scheduling the blocks}
+
+Arrange all tests with $s<1$ in a sequence in which each occurs
+infinitely often, interleaving the two kinds of auxiliary steps below.
+Number the steps by $h$ tending to infinity. The following rules
+determine the possible binary words in each block. For each source
+all choices on different blocks are allowed independently.
+
+\begin{enumerate}
+\item At an ordinary test, take the finite collection of surviving
+scalars $c$ in \eqref{eq:survive}. Apply Lemma~\ref{lem:digit} with
+those weights, $r=\#J_w$ and error $1/h$, or use the one-point
+digit for $s=0$. For every source with $d(v^a)\le s$ take the
+same set of allowed words, namely the length $b$ binary names of
+$D$ using terminating expansions. The choices themselves are free
+to differ. All other sources use all $2^b$ words. Use the test
+allocations on the designated prefixes.
+\item For each source of length at least two and each one of
+its coordinates, schedule arbitrarily late steps assigning zero
+to that coordinate throughout the block, for all labels of this
+source. Use some other coordinate to satisfy $v^a\cdot p=1$.
+All words are free.
+\item At infinitely many steps require all singleton sources
+to have $h$ successive zero bits, with all other words free.
+\end{enumerate}
+
+Use the default allocations whenever no other assignment is made.
+If there are no steps of a given kind, omit them.
+Before step $h$ insert an unrestricted block of sufficient length
+with the default allocations. This fixes the starting depth $m_h$
+of the step. Require it to exceed all necessary prefix lengths,
+the norms of all special allocations and $h^2$. Also require
+\begin{equation}\label{eq:cost}
+        \sum_{l\le h}(\log C_l+l+1)\le m_h/h ,
+\end{equation}
+where $C_l\ge1$ is the mass bound in Lemma~\ref{lem:digit} or one
+for the other steps. This is possible since $C_h$ is known before
+the length $b_h$ is chosen. For steps (i) and (ii) take
+$b_h\ge h m_h$. For (iii) take $b_h=h$. Write $n_h=m_h+b_h$.
+The resulting stream spaces $Z_a$ are compact products of finite
+nonempty alphabets.
+
+\subsection{Lower bounds}
+
+Give the words of every block of a fixed source their uniform
+distribution and take the product over blocks. For $d_a=d(v^a)$
+every prefix of length $N$ has probability at most
+\begin{equation}\label{eq:lowercode}
+                              2^{-d_a N+o(N)}.
+\end{equation}
+Indeed an unrestricted bit has cost one in negative logarithm.
+In a digit of rate $s\ge d_a$, the first $t$ bits have cost at least
+$d_a t-\log C_h$ by \eqref{eq:digitmass}. The forced zeros lose
+at most $h$ bits. Multiplying the estimates and applying
+\eqref{eq:cost} gives \eqref{eq:lowercode} even within a block.
+In an unrestricted block one keeps only the losses from earlier
+steps. Any real interval of length $2^{-N}$ meets at most three
+closed intervals of that level, so the same bound up to a constant
+holds for the distribution of $[z]$.
+
+Use \eqref{eq:corepiece} with this common $z$ in the row $v^a$.
+By \eqref{eq:recover} the result is $\rho_a[z]$.
+This proves Proposition~\ref{prop:core}(i) by the mass distribution
+principle. When $d_a=1$ and $r_a\ge2$, none of the steps restricts
+the input words for that source, so the whole interval
+$[0,\rho_a]$ occurs.
+
+\subsection{Upper bounds for fixed coincidences}\label{sec:upper}
+
+Consider tuples fitting one fixed test with $s<1$.
+Put $r=\#J_w$. At any occurrence $h$ the initial $m=m_h$ bits of all streams give
+at most $2^{rm}$ possible histories. For each history all new
+contributions except those of \eqref{eq:survive} cancel. The sum of
+the surviving contributions belongs to
+\[
+                         2^{-m}(c_1D+\cdots+c_lD),
+\]
+or is zero when there are none. These $l$ weights, including
+multiplicities, are exactly among those used in the digit lemma.
+The tail after $n=n_h$ contributes $O((1+n)2^{-n})$, with a
+constant depending only on the fixed sources and coefficients.
+It follows that the set of sums in this test has a cover by at most
+\begin{equation}\label{eq:cover}
+              O(1+n)\, 2^{rm+(s+1/h)b_h}
+\end{equation}
+intervals of length $2^{-n}$. Since the same test recurs with
+$m/n\to0$, this is an upper bound of $s$ for its Hausdorff
+dimension. One may take a Borel hull of that dimension by using
+the countable covers just obtained.
+
+Take a countable union over tests, allowing different sources,
+branches, equality patterns and separating prefixes. We conclude that
+all sums represented with no label shared between two blocks
+are in one Borel set of dimension at most $\max_B d(w_B)$.
+The case $s=1$ is automatic. If some positions are fixed at zero,
+apply the same argument to the subrow after deleting them, discarding
+empty blocks. A subrow embeds in the original row by the identity
+on its retained positions, so the upper bound can only decrease.
+The entirely empty sum is a point. With one block this proves
+Proposition~\ref{prop:core}(ii) for the support.
+
+\subsection{Independent blocks and atoms}
+
+Select a Borel representation of each point of $C_i$.
+Use the distinguished constant for zero, otherwise the first
+compact piece containing the point. Within that piece take at
+each digit the least bit with a continuation representing this point.
+All these choices are Borel because the images of prefix cylinders
+are compact. The choices require no injectivity of any single
+coordinate function.
+
+If two coordinates are in different independent blocks, their
+selected labels are independent. Two such labels coincide with
+probability zero off their countable set of common atoms, by
+conditioning on one of them. Take the union of these atom sets over
+all pairs from different blocks. Delete all positions whose labels
+belong to this countable union, and all distinguished constants.
+The deleted coordinates have only countably many possible values,
+since a fixed label has finitely many branches. Almost surely the
+remaining labels do not occur across blocks. Apply the preceding
+support bound for this restricted class of representations,
+then take the countable union over deletions and translations.
+This proves \eqref{eq:coreblock}.
+
+\subsection{The individual pieces}
+
+For a source of length at least two, its $i$th output is constant
+during each block of type (ii) assigned to that coordinate once
+the first $m_h$ digits are specified. Thus $2^{m_h}$ intervals of
+length $O((1+n_h)2^{-n_h})$ suffice on a subsequence, giving
+dimension zero. For a singleton $(v_1^a)$, \eqref{eq:recover}
+forces $f^a_1(z)=[z]/v^a_1$. At the steps of type (iii),
+$2^{m_h}[z]$ is within $2^{-h}$ of an integer for every $z$.
+Hence at the real frequencies $2^{m_h}v^a_1/\rho_a$ the transform
+of any probability on that piece tends to one. This proves
+Proposition~\ref{prop:core}(iii), completing its proof.
+
+\section{Inserting the prescribed Fourier dimensions}\label{sec:fourier}
+
+We need the auxiliary sets to have small upper box dimension so
+that their effect on every mixed sum can be bounded on the
+scales chosen in Section~\ref{sec:sources}.
+
+\begin{lemma}\label{lem:salem}
+For $0\le f\le1$ there is a compact set $P\subset[0,1]$ of upper
+box dimension at most $f$ with a probability $\gamma$ of support
+$P$ and $\wh\gamma(\xi)=o(|\xi|^{-f/2})$. For $f=0$ we can require
+$o(\Psi(|\xi|))$ with $\Psi$ as in Theorem~\ref{thm:color}.
+\end{lemma}
+\begin{proof}
+For $f=1$ use a smooth probability density positive on $(0,1)$
+and zero off $[0,1]$. For $f<1$ we give the short random
+construction, including the small extra growth needed for little $o$.
+
+Choose integers $a_0=0$, $a_{n+1}-a_n\in\{0,1\}$, with
+$a_n=fn+o(n)$ and $a_n-fn\ge\sqrt n$ for all large $n$.
+For $f=0$, assume $\Psi\le1$ by replacing it with its minimum
+with one, and require also
+\begin{equation}\label{eq:extra}
+        a_n\ge\sqrt n+3\log(1/\Psi(2^{2n})).
+\end{equation}
+Such choices are possible. For instance, take the nondecreasing
+target $g_n=fn+2\sqrt n$, adding $3\log(1/\Psi(2^{2n}))$ in
+the zero case. Take the ceiling of
+$\sup_{l\ge n}(g_l-l+n)$, capped at $n$.
+This is nondecreasing with increments at most one, since the
+dropped term $g_n$ is at most $g_{n+1}$. The supremum is
+$fn+o(n)$ by comparison with $(f+\eps)l-l+n$ for $f+\eps<1$.
+
+At level $n$ use $2^{a_n}$ closed dyadic intervals of length
+$2^{-n}$ with uniform mass on their union. When $a_n$ increases
+keep both children of each interval. Otherwise keep one child of
+each independently, with equal probabilities. Write $\gamma_n$ for
+the level measure. The measures converge weakly since the mass of
+every retained interval is conserved by its descendants. Equivalently,
+use the infinite path distribution and the binary expansion map.
+The limiting probability has no atoms since $a_n\to\infty$,
+and its support has the asserted upper box bound.
+
+At a step with one child per parent, write $j$ for the level $n$
+integer indices of the parents. We have
+\[
+ \wh\gamma_{n+1}(\xi)-\wh\gamma_n(\xi)
+   = H(2^{-n}\xi)\,2^{-a_n}\sum_j \epsilon_j
+                     \exp(-2\pi i j2^{-n}\xi),
+\]
+where $\epsilon_j$ are independent signs and $H$ is the Fourier
+transform of $\ind_{[0,1/2]}-\ind_{[1/2,1]}$. In particular
+$|H(t)|\lesssim\min(1,1/|t|)$. The normalized sign polynomial in
+the variable $2^{-n}\xi$ is periodic of period one, with derivative
+$O(2^n)$. Applying the elementary exponential tail bound for sums
+of signs to its real and imaginary parts on a $2^{-3n}$-net, one
+can choose signs with supremum $O((1+n)2^{-a_n/2})$.
+Indeed the failure probability on the net is
+$O(2^{3n}\exp(-c(1+n)^2))$ for an appropriate absolute constant
+in the bound. Choose signs successively, adjusting the constant
+for finitely many levels.
+
+For $0<f<1$ the differences multiplied by $(1+|\xi|)^{f/2}$
+have summable suprema, bounded at large $n$ by
+$O((1+n)2^{(fn-a_n)/2})$. For $f=0$ use the weight
+$1/\Psi(\max(1,|\xi|))$. Up to $2^{2n}$ use \eqref{eq:extra}.
+Above $2^{2n}$ use $2^n/|\xi|$ and
+$1/\Psi(|\xi|)\lesssim |\xi|^{1/4}$.
+Each fixed difference and the initial interval measure vanish
+at infinity with the chosen weight. Summability proves the claim.
+\end{proof}
+
+\subsection{Assembling the sets}
+
+Start with the compact $C_i$ of Proposition~\ref{prop:core}.
+At each integer level $l\ge1$, take a finite $2^{-l}$-net in $C_i$
+and place a translate of a positive homothetic copy of $P_i$,
+of diameter at most $2^{-l}$, within $2^{-l}$ of each net point.
+Here $P_i$ is from Lemma~\ref{lem:salem} with $f=f_i$.
+Take the union with $C_i$. It is compact because the only possible
+new limit points from levels tending to infinity belong to $C_i$.
+The added copies have dense union, and each is perfect, so the
+whole compact set is perfect. Affinely move each resulting set
+into $[0,1]$ using a common positive scale for all colors and
+a translation for each color. This is possible by the uniform
+size bound in \eqref{eq:corepiece}. The common scale ensures that
+all previous sums change only by similarities.
+Call the final sets $K_i$.
+
+For $f_i=0$ use the stronger envelope $\Psi_i(t^2)$ in the lemma,
+so that after any fixed nonzero rescaling the required
+$o(\Psi_i(|\xi|))$ still holds. For each color mix the probabilities
+on all added copies with strictly positive weights summing to one.
+Take the weights small enough before normalization to make the sum
+of their weighted Fourier suprema finite, with the weight used
+in the proof of the lemma for the desired final bound.
+The resulting probability has support $K_i$ and the required decay.
+
+Conversely, a probability with any positive power decay charges
+no dimension zero set by Lemma~\ref{lem:energy}. It cannot charge
+a compact piece on which no probability is Rajchman, that is,
+has Fourier transform tending to zero. Indeed restriction of a
+Rajchman probability to a Borel set is Rajchman, by approximating
+the indicator in $L^1$ by finite linear combinations of
+exponentials on the compact support. Thus a probability with a
+positive Fourier exponent on $K_i$ is concentrated on the countable
+union of the added copies by Proposition~\ref{prop:core}(iii).
+This union has Hausdorff dimension at most $f_i$, so the exponent
+cannot exceed $f_i$. This proves the exact Fourier dimension.
+
+\subsection{Accounting for the extra positions}
+
+For a nonempty row $w$ fix a subset $J\subset J_w$ represented
+in the original sets $C_i$, with each other position represented
+in a specified added copy. We suppress the final similarities.
+There are only countably many choices. For a set $E$ and a compact
+$P$ we use
+\begin{equation}\label{eq:prod}
+                     \di(E+P)\le\di E+\ub P.
+\end{equation}
+Indeed each interval in a small cover of $E$ can be added to an
+interval cover of $P$ at its own scale, at a cost controlled by
+any exponent above $\ub P$. Thus this part of the sum has dimension
+at most $\min\{1,d(w_J)+F_w(J_w\setminus J)\}$.
+The identity witness on $J$ in \eqref{eq:fourrule} pays for it.
+The lower bound and interval assertion follow from the original sets.
+This proves Theorem~\ref{thm:color}.
+
+For independent blocks assign representations by a Borel rule
+as above. In each block condition on the assignment to the original
+sets or to specified copies. All positive-probability assignments
+are products of block events, so independence between blocks is
+preserved. By \eqref{eq:coreblock} the law of the original part is
+concentrated on a set of dimension at most
+$\max_{B\in\mathcal B}d(w_{B\cap J})$, including the empty case.
+Use \eqref{eq:prod} for the other positions regardless of their
+dependence within blocks. For each $B$,
+\[
+ \begin{aligned}
+  &\min\{1,d(w_{B\cap J})+F_w(J_w\setminus J)\}\\
+  &\qquad\le \min\{1,d(w_B)+F_w(J_w\setminus B)\}
+                    \le D(w,\mathcal B).
+ \end{aligned}
+\]
+Here the positions of $B\setminus J$ are paid for within $B$ by
+\eqref{eq:fourrule}. In using covers of images one may always
+pass to Borel hulls of the same Hausdorff dimension.
+Countable union gives the upper bound in \eqref{eq:min}.
+For equality choose a maximizing block in \eqref{eq:blockrate}.
+Use the original joint probability of Proposition~\ref{prop:core}(i)
+there, and use the constructed Fourier probabilities independently
+in all other positions. Lemma~\ref{lem:energy} gives the matching
+lower Hausdorff dimension. This proves Theorem~\ref{thm:ind}.
+
+\section{Zero and infinite measure at the prescribed dimensions}\label{sec:gauge}
+
+The same method distinguishes zero from large measure at the
+critical dimensions. In this section the sets have no prescribed
+Fourier dimension. For each dimension $0\le s<1$ in the list,
+fix a positive nondecreasing gauge $g_s$ with $g_s(t)\to0$ as
+$t\downarrow0$ and
+\begin{equation}\label{eq:gauge}
+             \lim_{t\downarrow0}\frac{\log g_s(t)}{\log t}=s .
+\end{equation}
+Use the same gauge for equal dimensions. In particular one may use
+$t^s$ for $s>0$. At zero one may take, for example,
+$1/\log(2/t)$ for small $t$. Denote Hausdorff measure for such
+a gauge by $\HH^{g_s}$.
+
+\begin{theorem}\label{thm:gauge}
+Let a countable family of nonempty colored rows have a dimension
+prescription satisfying \eqref{eq:order}. Assign each row a sign,
+subject to the single further rule
+\begin{equation}\label{eq:sign}
+  v\preceq w,\quad d(v)=d(w),\quad v\text{ has sign }+
+       \quad\Longrightarrow\quad w\text{ has sign }+.
+\end{equation}
+There are nonempty perfect compact sets $K_i\subset[0,1]$
+realizing all the prescribed dimensions with the following properties.
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Dimension & Sign $-$ & Sign $+$\\
+\hline
+$s<1$ & zero $\HH^{g_s}$ & infinite $\HH^{g_s}$\\
+$1$ & zero length & contains an interval of positive length\\
+\hline
+\end{tabular}
+\end{center}
+Conversely these conclusions require both rules.
+\end{theorem}
+
+\begin{proof}
+On the line, rescaling preserves zero and infinite gauge measure.
+Indeed a dilated interval is covered by a bounded number of intervals
+of the original length, and one can also dilate back. This proves
+necessity without any doubling condition on the gauges.
+
+Add the empty row with sign $-$ and dimension zero. Enlarge by the
+singletons and subrows as in Section~\ref{sec:extension} with all
+$f_i=0$. Give a new nonempty row sign $+$ precisely when there
+is an originally prescribed positive row of the same dimension embedding in it.
+Transitivity verifies \eqref{eq:sign} on the enlarged list.
+
+Use the construction of Section~\ref{sec:sources}, with one-block
+partitions only. Omit the two auxiliary types of step and run tests
+also for the negative rows of dimension one. Positive rows of
+dimension one require no upper test. Keep arbitrarily long free
+blocks even if there are no tests. The following change in the
+rates is decisive. In each test for $w$ put $s=d(w)$.
+Only the source rows of surviving classes in \eqref{eq:survive}
+are required to use the common digit. Give all other sources
+unrestricted words. Every surviving source row $v$ embeds in $w$.
+\begin{enumerate}
+\item For a positive row with $s<1$ choose $0<\eta<1/h$ with
+$s+2\eta<1$. Use Lemma~\ref{lem:digit} at rate $s+\eta$
+and error $\eta$.
+\item For a negative row with $s>0$ choose $0<\eta<1/h$ such
+that $s-2\eta>0$ and
+\[
+               d(v)<s-2\eta
+   \quad\text{for every surviving source row $v$ of sign $+$.}
+\]
+There are finitely many such rows in the test, and
+\eqref{eq:sign} makes all their dimensions strictly smaller
+than $s$. Use rate $s-2\eta$ and error $\eta$.
+\item For a negative row with $s=0$, take a single zero word
+for the surviving sources, which must all be negative of
+dimension zero.
+\end{enumerate}
+The word lengths are again arbitrarily large after the constants
+are fixed.
+
+For case (ii), with starting depth $m$ fixed, the bound
+\eqref{eq:cover} has $s-\eta$ in place of $s+1/h$.
+Choose the word length so large that the total cost for $g_s$
+is at most $2^{-h}$, using $g_1(t)=t$ here.
+Indeed the cost is bounded by a fixed multiple of
+\[
+                (1+n) 2^{rm+(s-\eta)(n-m)}g_s(2^{-n}).
+\]
+In case (iii) there are at most $2^{rm}$ intervals of length
+$O((1+n)2^{-n})$ if we leave the tail intervals intact. Their
+total $g_0$-cost tends to zero without a rate assumption.
+The constants may depend on the fixed test. Repetition and
+countable union give the negative assertions. Deleting constant
+positions is harmless, since a subrow of a negative row either
+has smaller dimension or is itself negative at the same dimension.
+A set of dimension strictly less than $s$ has zero $g_s$-measure
+by \eqref{eq:gauge}. For positive rows below dimension one the
+upper dimension proof is unchanged since the excess $2\eta$
+tends to zero.
+
+For every source $v$ the rate on step $h$ is at least
+$d(v)-2/h$. Equation \eqref{eq:cost} and a weighted average over
+the blocks prove \eqref{eq:lowercode} since the error per
+bit after any fixed step $h_0$ is at most $2/h_0$ apart from
+the sublinear total of the mass constants. Positive sources of
+dimension one always have unrestricted words and yield intervals.
+
+Here are the details which ensure infinite gauge measure for
+every other positive source. At step $h$, each such source among
+the first $h$ has a strict rate gain over its dimension $a$.
+Use the rate actually assigned to that source on this step,
+with rate one for unrestricted words. Choose $\delta_h>0$ so
+each of these rates is at least $a+4\delta_h$. Increase the
+preceding free block until its ending depth $m$ satisfies
+\[
+ n_{h-1}+\log C_h+h\le \delta_h m,\qquad
+            g_a(2^{-N})\ge 2^{-(a+\delta_h)N}\quad (N\ge m)
+\]
+for all the indicated dimensions. This is possible by
+\eqref{eq:gauge}. For $m\le N\le m_{h+1}$, count only the last
+free block, the step itself up to $N$, and any following free
+digits up to $N$. The largest mass of a prefix of length $N$
+is at most
+\[
+         2^{-(a+4\delta_h)N+n_{h-1}+\log C_h}
+                       \le 2^{-h} g_a(2^{-N}).
+\]
+An interval with length between $2^{-N}$ and $2^{1-N}$
+meets at most four such cylinders. Thus interval mass divided by
+the gauge tends uniformly to zero. The mass distribution argument
+gives infinite gauge measure of the parameter set and hence of
+the sum by \eqref{eq:recover}. If there are finitely many steps,
+one can repeat a free step for this estimate.
+
+Finally choose every default $p_i^a=1/(r_a v_i^a)$.
+In every prefix there are arbitrarily late free blocks ending at
+more than twice their starting depth. Changing the first bit of
+such a block and keeping the rest of the block fixed changes any
+one coordinate by more than the possible difference of the tails.
+Each compact piece is therefore perfect. The only extra point
+in each union is zero, which may be deleted if isolated. The
+lower bounds use the pieces alone. A final common rescaling and
+translations give sets in $[0,1]$.
+\end{proof}
+
+\subsection{An application to projections of a square}
+
+For a countable set of nonzero slopes, assign to each slope $t$ a
+dimension $b_t\in[0,1]$ and one of the two signs of Theorem~\ref{thm:gauge}.
+Require the data to agree at reciprocals. Fix also $0\le a\le1$ with $a\le b_t$ for all these slopes.
+There is one perfect compact $K$ of dimension $a$ giving all these
+dimensions and signs for $K+tK$. To see this, mark the singleton
+of dimension $a$ negative. The only witnesses between slopes are
+the identifications already noted in Example~\ref{ex:slopes}.
+Orthogonal projection of $K\times K$ onto the line spanned by
+$(1,t)$ differs from $K+tK$ by a similarity, so the conclusion
+applies to those projections too.
+
+For instance, we may take $a=0$ and give all listed projections
+dimension one, with any reciprocal-invariant choice between zero
+length and containing an interval. We may instead give them all
+the same dimension $0<s<1$ and choose independently on the
+reciprocal classes between zero and infinite $\HH^s$-measure.
+The construction makes these choices on one fixed square in
+each of the two examples.
+
+\par\bigskip
+\phantomsection\addcontentsline{toc}{section}{References}
+\par\medskip\noindent{\small\href{https://github.com/AxelHu/lean-formalizations/tree/046a300015f81fab80bb1286d989c0f4fc5ae1d5/linear-sums}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/046a300015f81fab80bb1286d989c0f4fc5ae1d5/linear-sums/Routes.lean}{Formal statements}}\par
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{GLW} A. Gorodetski, A. Luna and W. Wood.
+\href{https://arxiv.org/abs/2610.17005}{On sums of \textquotedblleft small\textquotedblright{} Cantor sets}.
+Preprint, arXiv:2610.17005 (2026).
+
+\bibitem{Korner} T. W. K\"orner.
+\href{https://doi.org/10.4064/sm188-3-4}{Hausdorff dimension of sums of sets with themselves}.
+Studia Math. 188 (2008), 287--295.
+
+\bibitem{Mattila} P. Mattila.
+\href{https://doi.org/10.1017/CBO9781316227619}{Fourier analysis and Hausdorff dimension}.
+Cambridge Studies in Advanced Mathematics 150, Cambridge University Press, 2015.
+
+\bibitem{SS} J. Schmeling and P. Shmerkin.
+\href{https://arxiv.org/abs/0906.1537}{On the dimension of iterated sumsets}.
+In \emph{Recent developments in fractals and related fields},
+Birkh\"auser, 2010, 55--72.
+
+\end{thebibliography}
+\end{document}

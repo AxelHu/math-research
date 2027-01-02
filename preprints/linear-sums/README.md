@@ -1,6 +1,6 @@
 # The dimensions of countably many linear sumsets
 
-[PDF](paper.pdf) · [TeX](paper.tex) · 14 pages · [Preprint index](../)
+[PDF](paper.pdf) · [TeX](paper.tex) · 14 pages · [Preprint index](../) · [Hexagon 2701.01355v1](../../publications/2701.01355/)
 
 These papers study countable families of linear sums, smooth images of Cartesian powers and the effect of prescribing jets.
 
