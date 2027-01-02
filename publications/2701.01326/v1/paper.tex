@@ -1,0 +1,3765 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={Finite distance tests for smooth Whitney extension},pdfsubject={Point configurations, Markov factors and Mityagin's problem}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Finite distance tests}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\EP}{\mathrm{EP}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\vv}{\operatorname{vec}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\PSH}{\operatorname{PSH}}
+\newcommand{\Hol}{\mathcal O}
+\newcommand{\rhoo}{\varrho}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\newcommand{\B}{\mathbb B}
+\newcommand{\seq}{\mathsf s}
+\newtheorem{definition}[theorem]{Definition}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Finite distance tests for smooth Whitney extension}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Finite distance tests for smooth Whitney extension\par}
+\medskip
+{\large Point configurations, Markov factors and Mityagin's problem\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+\begin{abstract}
+We characterize continuous linear extension of smooth Whitney
+jets by a test on distances between finitely many points of the
+closed set. At each order a single determinant inequality suffices.
+The number of points can depend on the order but is uniform in
+position and scale on compact sets. We give the weighted version
+on arbitrary closed sets. On the line two products of distances
+suffice, and the property is invariant under bi-H\"older equivalence.
+
+A second criterion uses plurisubharmonic functions on shrinking
+complex neighborhoods. It yields sharp local covering bounds on a
+logarithmic scale and determines, together with a translation
+argument, both growth boundaries for Markov factors. In every
+real dimension the logarithms of these factors on a set with
+extension are $O_\eps(n^{1+\eps})$ for every $\eps>0$. Every
+positive sequence satisfying this restriction can be exceeded by
+such a set. We give the other boundary for arbitrary, even
+oscillating, comparison sequences. We also treat holomorphic
+polynomials on plane sets.
+
+On the line we also characterize extension of smooth restrictions
+when only values are specified, and complementation of arbitrary
+closed ideals. The test deletes a bounded number of factors from
+a distance product. The least order of a dominating divided
+difference norm is invariant under bi-H\"older changes preserving
+the multiplicities. If values are given everywhere on a compact
+set, adding any bounded selection of derivative orders at the
+sites leaves the existence of an extension unchanged. The least
+dominating order can behave differently when orders are skipped.
+
+Mityagin's original question allows a different closed set for each
+derivative. In that generality we give a separate criterion by
+finite matrices of labelled points on the interval and on the line.
+\end{abstract}
+
+\medskip
+\begin{center}
+{\large\bfseries\color{ink}The same scales, two different answers}
+\end{center}
+Fix lengths $\ell_j=\exp(-2^{j+1})$ for $j=0,1,\ldots$.
+Start with an interval of length $\ell_0$ and at step $j+1$
+keep both end intervals of length $\ell_{j+1}$ in each
+surviving interval. On the limiting Cantor set one can extend
+all smooth Whitney jets by a continuous linear operator.
+On the much simpler set $\{0\}\cup\{\ell_j:j\ge0\}$ one
+cannot even extend the smooth restrictions by values alone
+by such an operator.
+
+What makes the difference? Look back $h$ scales from the
+$j$th scale and measure depths in units of
+$q_j=\log(1/\ell_j)$. In the Cantor set each step back reveals
+twice as many neighboring intervals as the previous step.
+On the sequence each step contributes just one site.
+The two sums in the corresponding criteria are
+\[
+   \sum_{i=1}^h 2^{i-1}\frac{q_{j-i}}{q_j}=\frac h2,\qquad
+   \sum_{i=1}^h \frac{q_{j-i}}{q_j}=1-2^{-h}.
+\]
+Only the first grows without bound. Theorems and proofs for
+variable scales are in Sections~\ref{sec:cantor} and
+\ref{sec:sequences}. Both answers can be read from products
+of distances. The difficulty is to find products that work
+when there is no distinguished sequence of scales.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{The questions and the tests}\label{sec:intro}
+
+A smooth function on $\R^d$ has a full jet on any closed set
+$A$. Every smooth Whitney jet on $A$ arises this way
+\cite{Whitney}. Can one choose the function by a continuous
+linear operator? We call this the \emph{extension property}
+($\EP$). Equivalently, the ideal of functions flat on $A$
+has a topological complement in $C^\infty(\R^d)$. A singleton
+fails the test, even on the line. An interval of positive length
+passes it.
+
+We first give a test for this problem, in its usual geometric
+form \cite[\S6]{Gon25}. It uses a group of points near each
+anchor $a$. One can check the inequality from their mutual
+distances and their distances to $a$, with no derivatives or
+unknown functions. The last part of the paper addresses the extra
+generality of the question as printed in
+\cite[p.~124, Problem~5]{Mit}.
+
+\subsection{A finite test in any dimension}
+Use closed real balls $B(a,r)$ and put $D_j=\binom{d+j}{d}$.
+Given $n\ge1$, $m\ge8n$, an anchor $a$, a radius $r$ and a
+list $b_1,\dots,b_s$, form
+\begin{align*}
+ h_{ij}&=\tfrac12\big(|b_i-a|^2+|b_j-a|^2-|b_i-b_j|^2\big),\\
+ G_k&=\left(\sum_{\nu=0}^k h_{ij}^{\,\nu}\right)_{i,j=1}^s,
+ & H&=G_{2m}+r^{4m}I_s .
+\end{align*}
+Use the convention $h^0=1$, including for $h=0$.
+
+\begin{theorem}[Distance test]\label{thm:distance}
+A compact $A\subset\R^d$ has $\EP$ if and only if for each
+$n\ge1$ there are an integer $m\ge8n$ and $r_0>0$ such that
+for every $a\in A$ and $0<r<r_0$ one can find
+$1\le s\le D_{2m}$ points of $A\cap B(a,r)$ satisfying
+\begin{equation}\label{eq:test}
+        \det(H+G_n)\ \ge\ 2^{D_n}(1-r^{2m})\det H .
+\end{equation}
+One may restrict the anchors to $\partial A$, the radii to
+dyadic radii, or both. One may instead prescribe exactly
+$D_{2m}$ slots and allow repetitions.
+\end{theorem}
+
+The two determinants have the same size. Their ratio can never
+exceed $2^{D_n}$. The deficit measures how accurately the samples,
+with error of order $r^{2m}$, recover the first $D_n$
+coefficients of a bounded polynomial of degree at most $2m$.
+The error term in $H$ permits the use of ill-conditioned
+configurations and of sets on which some higher coefficients
+cannot be recovered at that precision.
+
+For an arbitrary closed $A$ the parameters in the test are
+required locally uniformly in $a$. For weighted jets a single
+change to the range of $r$ suffices, even at infinity
+(Theorem~\ref{thm:weighted}). These are finite tests at each
+anchor, order and scale. There is no bound here on the function
+$n\mapsto m$, and no assertion of a finite decision procedure for
+an arbitrary closed set.
+
+\subsection{Two products on the line}
+For distinct points $b_i\in A$ write
+\[
+ R_i=\max(t,|a-b_i|),\qquad
+ L_i=\prod_{j\ne i}|b_i-b_j| .
+\]
+Empty products are one.
+
+\begin{theorem}[Product test]\label{thm:product}
+A compact $A\subset\R$ has $\EP$ if and only if for every
+integer $p\ge1$ there are $N$ and $t_0>0$ such that for
+$a\in A$ and $0<t<t_0$ one can choose $1\le s\le N$
+distinct points of $A$ with
+\begin{equation}\label{eq:products}
+                  \prod_i R_i\le t^p,\qquad
+                  L_i\ge t^p\quad(1\le i\le s).
+\end{equation}
+The following modifications preserve the equivalence.
+\begin{enumerate}
+\item One may also require $L_i\ge\prod_{j\ne i} R_j$ and that
+all the points lie in $B(a,t^{c_p})$ for some $c_p>0$.
+\item One may weaken the second inequality in
+\eqref{eq:products} to $L_i\ge t^{Bp}$ for some fixed
+$B\ge1$ independent of $p$.
+\end{enumerate}
+\end{theorem}
+
+The first product calls for many points near $a$. The second
+limits the cost of using points near one another. In particular
+$\EP$ is invariant under bi-H\"older equivalence between compact
+subsets of the line. In the plane an arbitrarily small shear of
+any prescribed finite smoothness can change the answer
+(Section~\ref{sec:metric}). The planar statement concerns all
+real jets, including derivatives transverse to a graph.
+
+\subsection{Growth of Markov factors}
+Let $A\subset\R^d$ be nonempty and compact. Write
+\begin{equation}\label{eq:markov}
+ M_n(A)=\sup\big\{\|\nabla P\|_A:
+ P\in\Pn_n(\R^d),\ \|P\|_A\le1\big\},
+\end{equation}
+where $\Pn_n$ consists of real polynomials of total degree at
+most $n$ and the norms are suprema, using Euclidean length
+for the gradient. On the line complex coefficients give the
+same answer by taking a rotated real part at the point of
+differentiation. We use $n\ge1$ and write $V\prec U$ for
+$V_n/U_n\to0$.
+
+Alpan and Goncharov \cite[Problem~4]{AG} ask for the boundaries
+of the range in which growth of Markov factors leaves $\EP$
+undecided. We use the two comparisons specified in
+\cite[p.~56]{Gon25}. A sequence is on the fast side if
+$U\prec M(A)$ forces failure of $\EP$, and on the slow side if
+$M(A)\prec U$ forces $\EP$. The following formulation describes
+the failures of these implications and gives examples whenever
+one can exist.
+
+\begin{theorem}[Both growth boundaries]\label{thm:growth}
+Fix $d\ge1$. For an arbitrary positive sequence $U$ put
+$b_n=\inf_{k\ge n}U_k/k^2$.
+\begin{enumerate}
+\item There exists a compact $A\subset\R^d$ with $\EP$ and
+$U\prec M(A)$ if and only if
+\begin{equation}\label{eq:fast}
+        \log^+U_n=O_\eps(n^{1+\eps})\quad\text{for every }\eps>0.
+\end{equation}
+\item There exists a compact $A\subset\R^d$ without $\EP$
+and with $M(A)\prec U$ if and only if $b_n$ has no polynomial
+upper bound.
+\end{enumerate}
+Both equivalences remain valid if the little-oh comparisons in
+the existence statements are replaced by big-oh comparisons.
+\end{theorem}
+
+For example, some set with $\EP$ beats $\exp(n\log^2 n)$ for
+all large $n$. This contradicts the proposed exponential upper
+boundary in \cite[p.~56]{Gon25}. On the other side, when
+$U_n/n^2$ is nondecreasing, the slow side consists exactly of
+the polynomially bounded sequences. For general sequences the
+tail infimum matters. A sequence can be enormous at most
+indices and still force extension. The two implications need
+not be mutually exclusive. For $U_n=n^2$ at even indices and
+$U_n=\exp(n^2)$ at odd indices, $b_n=1$ and
+\eqref{eq:fast} fails, so both implications hold.
+
+Two different arguments give the upper estimate in
+\eqref{eq:fast}. A complex variable argument in
+Sections~\ref{sec:psh}--\ref{sec:tubes} works in every
+dimension. On the line a metric argument
+(Section~\ref{sec:elementary}) uses only the two products.
+Section~\ref{sec:complex} gives the different boundaries
+obtained when testing real planar extension by the smaller
+class of polynomials in $z$ alone.
+
+\subsection{How the problems fit together}
+For a common closed set, the functional-analytic starting point
+is the dominating norm criterion of Tidten \cite{Tid}, with
+its weighted analogue due to Debrouwere and Van Boxstael
+\cite{DVB}. We use a power of the input and two cutoffs to
+extract local information from values alone. This reduces
+the geometry to finite-dimensional linear algebra. A second
+use of the same argument, combined with the point extension
+theorem behind Demailly's approximation of plurisubharmonic
+functions, gives estimates at many scales.
+
+There is an intermediate problem on the line. We can require
+values only, or prescribe an initial segment of the derivatives
+at each point, possibly of different lengths. This includes all
+closed ideals by Whitney's spectral theorem. The role of a
+fixed number of deletions from a product of distances is
+explained in Sections~\ref{sec:ideals}--\ref{sec:clouds}.
+The test in Theorem~\ref{thm:trim} decides the existence of a
+continuous linear extension, including for sets with isolated
+points. The proof uses the theorem on closed ideals of Frerick,
+Jord\'a and Wengenroth \cite{FJW}.
+
+A further simplification is possible even outside the class
+of ideals. Suppose values are given throughout a compact
+$K\subset\R$ and at each site some derivatives are prescribed
+as well, with arbitrary gaps between orders. There is a
+continuous linear extension exactly when
+\begin{enumerate}
+\item values on $K$ alone admit such an extension, and
+\item the orders prescribed at isolated points are bounded.
+\end{enumerate}
+This is Corollary~\ref{cor:skipclosed}, which also treats
+unbounded closed $K$. The proof moves some of the roots of a
+test polynomial to one center. In the other direction a rapid
+decay estimate decomposes the extra equations into independent
+finite problems. We obtain the least dominating order of the
+quotient norms from these finite problems. In contrast with
+the case of initial segments, the order can change under a
+bi-Lipschitz $C^1$ map carrying the same derivative labels
+(Example~\ref{ex:skips}).
+
+The original question permits different sets $F_j$ on which
+the $j$th derivative must vanish. That kernel need not be an
+ideal. In Section~\ref{sec:labels} we give a point-matrix test
+with a different quantifier structure. The proof reconstructs
+one projection from all finite tests. The common-set and
+labelled criteria can be read separately.
+
+\section{Local estimates and weights}\label{sec:analytic}
+
+\subsection{The input from extension theory}
+For a closed $A\subset\R^d$ write $F=(F^\alpha)_\alpha$ for a
+smooth Whitney jet, and set
+\[
+ T_a^j F(x)=\sum_{|\alpha|\le j}
+      F^\alpha(a)\frac{(x-a)^\alpha}{\alpha!}.
+\]
+Each component is continuous, and, for $|\alpha|\le j$,
+\[
+ R_{j,\alpha}(x,y)=F^\alpha(x)-\partial^\alpha T_y^jF(x)
+       =o(|x-y|^{j-|\alpha|})
+\]
+locally uniformly on $A$ as $|x-y|\to0$. On a compact set
+use the seminorm
+\[
+ p_j(F)=\max_{|\alpha|\le j}\sup_A|F^\alpha|
+       +\max_{|\alpha|\le j}\sup_{\substack{x,y\in A\\0<|x-y|\le1}}
+          \frac{|R_{j,\alpha}(x,y)|}{|x-y|^{j-|\alpha|}} .
+\]
+An empty supremum of nonnegative quantities is zero. On general
+closed sets the ordinary space $\E(A)$ uses these seminorms on
+compact subsets. The jet map is denoted by $j_A$. We take
+$\EP$ to mean that $j_A:C^\infty(\R^d)\to\E(A)$ has a
+continuous linear right inverse. The equivalence with
+complementability follows from surjectivity and the open mapping
+theorem.
+
+We also treat the spaces of \cite{DVB}. Let $w\ge0$ on $\R^d$
+satisfy, with $A_0,D_0>1$,
+\begin{equation}\label{eq:w}
+  w(y)\le A_0 w(x)+\log D_0\quad (|x-y|\le1).
+\end{equation}
+In both terms of $p_j$ multiply the quantity at $x$ by
+$e^{Mw(x)}$, and take the suprema over all of $A$. Denote
+the result by $p_{M,j}$, and write $\K_w(A)$ for jets for which
+all these quantities are finite. Use all $M\ge0$ and $j\ge0$.
+On $\R^d$ the function seminorms are
+\[
+      \|f\|_{M,j}=\max_{|\alpha|\le j}\sup_x
+             e^{Mw(x)}|\partial^\alpha f(x)|.
+\]
+Let $\EP_w$ denote the corresponding right inverse property.
+For compact $A$ this is equivalent to $\EP$, by multiplication
+of the output by a fixed cutoff. For general $A$, the case $w=0$
+requires bounded derivatives of every order and is different
+from the ordinary local problem.
+
+We use the following precise consequence of
+\cite[Theorems 5.3 and 5.6]{DVB}. A sufficient condition for
+$\EP_w$ is that there be one $\gamma\in(0,1)$ such that for
+every $n$ and $M$ there are $j\ge n$, $K\ge M$ and $C$ with
+\begin{equation}\label{eq:input}
+ \max_{|\alpha|\le n}\sup_{a\in\partial A}
+   e^{Mw(a)}|F^\alpha(a)|
+       \le C\|F^0\|_A^\gamma\,p_{K,j}(F)^{1-\gamma}.
+\end{equation}
+Indeed $p_{0,0}\ge\|F^0\|_A$, and the exponent of the high
+seminorm in that theorem is $1-\gamma$. The cited result concerns
+proper closed sets. For $A=\R^d$ the assertion is immediate,
+as it is for the empty set. For compact sets one can also use
+the classical dominating norm criterion \cite{Tid}. The role of
+the exponent being independent of the order is essential here.
+We allow the loss $j-n$ to be arbitrary. See
+\cite{Fre,FJJW} for the context of polynomial estimates and
+controlled losses.
+
+\begin{theorem}[Closed sets]\label{thm:weighted}
+For any closed $A$, $\EP_w$ is equivalent to the distance test
+of Theorem~\ref{thm:distance} with
+\begin{equation}\label{eq:window}
+                         0<r<r_0 e^{-w(a)}.
+\end{equation}
+For ordinary $\EP$ on any closed set one uses $0<r<r_0$ and
+lets $m,r_0$ depend also on an arbitrary compact set in which the
+anchors are required to lie. The variants concerning boundary,
+radii and list size apply in each case.
+\end{theorem}
+
+\subsection{A sufficient polynomial estimate}
+Write $|Q|_a$ for the largest absolute coefficient in the
+expansion of $Q(a+x)$ in monomials $x^\alpha$. All fixed-degree
+changes of coefficient norm below are uniform in $a$.
+
+\begin{lemma}\label{lem:box}
+Suppose that for a fixed $\gamma\in(0,1)$ and every $n\ge1$
+there are $l\ge n$, $C,r_0>0$ such that for all $a\in\partial A$
+and dyadic $r$ in \eqref{eq:window}, every $Q\in\Pn_l$ satisfies
+\begin{equation}\label{eq:box}
+ |Q|_a\le1,\quad \|Q\|_{A\cap B(a,r)}\le r^l
+ \quad\Longrightarrow\quad
+ \max_{|\alpha|\le n}|\partial^\alpha Q(a)|\le C r^{\gamma l}.
+\end{equation}
+Then $A$ has $\EP_w$.
+\end{lemma}
+
+\begin{proof}
+Shrink $r_0$ to be at most $1/2$. Fix the desired $M,n$, and
+put $v=\|F^0\|_A$. For any $L>0$ we may choose $K\ge M$ so
+that, with $Q=T_a^lF$ and
+$H=C_0 e^{-L w(a)}p_{K,l}(F)$,
+\[
+ |Q|_a\le H,\qquad
+ |F^0(x)-Q(x)|\le H |x-a|^l
+                \quad(x\in A\cap B(a,1)).
+\]
+This follows from \eqref{eq:w} with $x,a$ interchanged, using
+the weight at $x$ in the remainder. If $H=0$ there is nothing
+to show. When $v=0$, apply \eqref{eq:box} to $Q/H$ at
+arbitrarily small dyadic radii. Otherwise let
+$\rhoo=(v/H)^{1/l}$. If $2\rhoo< r_0 e^{-w(a)}$, choose a dyadic
+$r\in[\rhoo,2\rhoo)$ and apply the estimate to $Q/(2H)$.
+This gives $C' v^\gamma H^{1-\gamma}$ for the low derivatives
+of $Q$ at $a$. In the other case the trivial bound $C_l H$
+is at most
+\[
+           C'' e^{\gamma l w(a)}v^\gamma H^{1-\gamma}.
+\]
+Choose $(1-\gamma)L\ge M+\gamma l$ and apply \eqref{eq:input}.
+\end{proof}
+
+\begin{remark}\label{rem:compactDN}
+For later use on a compact set, a direct estimate
+$\max_{|\alpha|\le n}\|F^\alpha\|_A
+\lesssim \|F^0\|_A^\gamma p_j(F)^{1-\gamma}$
+for all $n$ also gives the full dominating norm condition.
+Indeed normalize a high seminorm to one, using the derivative
+estimate at order $2n$ and including order $2n+1$ in the
+normalization. Put $u=\|F^0\|_A^\gamma\le1$. For pairs at
+distance at least $u^{1/(2n)}$, the normalized remainder of
+order $n\ge1$ is $O(u^{1/2})$ by the low derivative bound.
+For closer pairs expand to order $2n$ and use the same bound
+on the added terms. The remaining error divided by
+$|x-y|^{n-|\alpha|}$ is $O(|x-y|^n)$. This proves the assertion,
+including $u=0$ by passage to the limit. As usual a fixed
+finite family of lower seminorms can be absorbed into a higher
+one by Taylor expansion.
+\end{remark}
+
+\section{Reading a small ball from values}\label{sec:read}
+
+Here and below $\B(a,R)$ denotes an open ball in $\C^d$.
+We regard $\R^d$ as its real slice. We use Euclidean norms,
+with constants allowed to depend on the dimension and the fixed
+orders. We write $X\lesssim Y$ for $X\le C Y$, specifying
+uniformity when needed.
+
+\begin{lemma}[Local reading]\label{lem:read}
+Suppose $A$ has $\EP_w$. Given an integer $p\ge1$, there
+are $k>1$, $L,C>0$ such that for $a\in A$,
+$s\ge L(1+w(a))$, $\tau=e^{-s}$, $R=\tau^{1/k}$ and
+$f$ holomorphic and bounded in $\B(a,R)$,
+\begin{equation}\label{eq:read}
+ \|f\|_{\B(a,\tau)}
+   \le C\left(\|f\|_{A\cap\B(a,R)}
+       +\tau^p\|f\|_{\B(a,R)}\right).
+\end{equation}
+Under ordinary $\EP$ the same holds with $s\ge L$, uniformly
+for anchors in an arbitrary fixed compact set.
+\end{lemma}
+
+\begin{proof}
+Write $Tg$ for the chosen extension of $j_A g$. On smooth inputs
+supported in $B(a,1)$ we have for every $q$
+\begin{equation}\label{eq:Tbound}
+    \|Tg\|_{C^q(B(a,1))}
+      \le C_q e^{H_q w(a)}\|g\|_{C^{h_q}(\R^d)}.
+\end{equation}
+In fact $T$ is continuous on the ambient function space, and
+\eqref{eq:w} bounds its finitely many input weights on the
+support. In the ordinary case take the output on a compact
+neighborhood of all the unit balls and omit the exponential.
+In both cases $Tg$ agrees to infinite order with $g$ on $A$
+and only depends on its jet there.
+
+We first establish a real-variable estimate for an integer $b\ge1$.
+There is a finite $h$ such that, for smooth real $g$ supported
+in $B(a,1)$,
+\begin{equation}\label{eq:real}
+  \|g\|_{C^h}\le1,\quad \|g\|_A\le\tau^b
+          \quad\Longrightarrow\quad
+  \|g\|_{B(a,\tau)}\lesssim\tau^b.
+\end{equation}
+We may increase $L$ after all orders have been chosen. Put
+$l=h_0$, take an integer $J>4(bl+1)$, set $\beta=1/2$
+and choose an integer $q$ with $\beta q\ge bJ+1$.
+Take $h\ge\max(h_q,l,q,2b)$, and make
+$e^{H_i w(a)}\le\tau^{-1}$ for $i=0,q$.
+
+Apply the zero-order bound to
+$\tau^{bJ}\chi(g/\tau^b)$, where $\chi$ is smooth and compactly
+supported on $\R$ and equals $u^J$ near $[-1,1]$.
+The input agrees with $g^J$ near $A$. Its $C^l$ norm is
+$O(\tau^{b(J-l)})$ by the chain rule. Apply the order $q$
+bound to $g^J$ itself. This gives both bounds on the same output.
+\[
+ \|T(g^J)\|_{B(a,1)}\lesssim \tau^{b(J-l)-1},\qquad
+ \|T(g^J)\|_{C^q(B(a,1))}\lesssim\tau^{-1}.
+\]
+Taylor's formula at $a$, where $g^J-T(g^J)$ is flat,
+now gives
+\[
+        \|g^J\|_{B(a,\tau^\beta)}
+         \lesssim \tau^{b(J-l)-1}+\tau^{\beta q-1}.
+\]
+Hence $|g|\lesssim\tau^{b-1/4}$ there. The Taylor polynomial of
+$g$ of degree $2b-1$ has the same bound there, since the
+remainder is $O(\tau^{2b\beta})=O(\tau^b)$. Equivalence of norms on polynomials
+of fixed degree on a unit ball, after rescaling, yields
+\[
+ |\partial^\alpha g(a)|\lesssim
+       \tau^{b-1/4-\beta|\alpha|}\quad (1\le|\alpha|< b).
+\]
+At radius $\tau$ the exponent for each such term is
+$b-1/4+|\alpha|/2\ge b+1/4$. There are no such terms if $b=1$.
+Since $a\in A$, the constant term is bounded by $\tau^b$.
+The remainder after degree $b-1$ completes \eqref{eq:real}.
+
+Apply \eqref{eq:real} with $b=p+1$. By homogeneity it suffices
+to prove \eqref{eq:read} under $\|f\|_{\B(a,R)}\le1$ and
+$\|f\|_{A\cap\B(a,R)}\le\tau^p$, by division by the larger
+of the two corresponding ratios. Multiply the real and imaginary
+parts on $\R^d$ by a cutoff supported in $B(a,R/2)$ and equal
+to one on $B(a,R/4)$, obtained by dilation of a fixed function.
+The $C^h$ costs are at most $C_h R^{-h}$ by Cauchy's estimates.
+Take $k\ge\max(h,p+1,2)$ and multiply each input by
+$\tau/\max(1,C_h)$. The hypotheses of \eqref{eq:real} hold,
+so on the real ball of radius $\tau$ we obtain
+$|f|\lesssim\tau^p$. On the complex ball of this radius the
+remainder after degree $p$ is $O((\tau/R)^{p+1})=O(\tau^p)$.
+The fixed-degree polynomial bound on the real unit ball
+controls the norm on the complex unit ball, proving the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:slack}
+Under the hypotheses of Lemma~\ref{lem:read}, for each $n\ge1$
+and every sufficiently large $m$ the implication
+\eqref{eq:box} holds with $l=2m$, $\gamma=7/8$,
+all anchors and all sufficiently small radii as in
+\eqref{eq:window}. In the ordinary case the assertion is
+uniform on each compact set of anchors with $0<r<r_0$.
+\end{corollary}
+
+\begin{proof}
+Take $p=8n$, $\tau=r^{m/(4n)}$, so $\tau^p=r^{2m}$.
+Choose $m$ large enough that $\tau^{1/k}\le r$ and
+$-\log\tau\ge L(1+w(a))$ whenever $r<e^{-1-w(a)}$.
+A polynomial in the hypothesis has bounded norm on the complex
+unit ball about $a$ with a bound depending on $m,d$.
+By \eqref{eq:read} it is $O(r^{2m})$ on the complex ball of
+radius $\tau$. Cauchy's estimates up to order $n$ cost at most
+a constant times $\tau^{-n}=r^{-m/4}$.
+\end{proof}
+
+Only the bounds \eqref{eq:Tbound}, matching jets and dependence
+on the restricted jet were used. For instance a continuous,
+positively homogeneous right inverse gives these same bounds
+by continuity at zero and rescaling. Thus its existence already
+implies the existence of a continuous linear one by the tests below.
+
+\section{The two determinants}\label{sec:matrix}
+
+We prove Theorems~\ref{thm:distance} and \ref{thm:weighted}.
+No unisolvence assumption on the sample points will be needed.
+Put
+\[
+ v_l(x)=\left(\sqrt{\frac{|\alpha|!}{\alpha!}}x^\alpha
+                    \right)_{|\alpha|\le l}
+       \in\R^{D_l}.
+\]
+Thus $v_l(x)\cdot v_l(y)=\sum_{j=0}^l(x\cdot y)^j$.
+Use these weighted monomials in this section. Being fixed for each
+$l$, the change of coefficient norm affects only constants.
+
+\subsection{An error formula}
+Let $X$ be any real $s$ by $D$ matrix, $U$ a $D$ by $b$ matrix
+with orthonormal columns, and $\rho>0$. Put
+\[
+ H=XX^*+\rho^2 I,\quad
+ V=I+\rho^{-2}X^*X,\quad
+ R=U^*V^{-1}U,\quad
+ \Delta=1-\frac{\det(H+XUU^*X^*)}{2^b\det H}.
+\]
+Then
+\begin{equation}\label{eq:res}
+  0\le R\le I,\qquad
+  1-\Delta=\det(I-R/2),\qquad
+  \Delta\le\tfrac12\tr R\le b\Delta .
+\end{equation}
+Indeed, $X^*H^{-1}X=I-V^{-1}$ by multiplication by $V$,
+and $\det(I+YZ)=\det(I+ZY)$ gives the determinant formula.
+For $0\le z_i\le1$, the loss $1-\prod_i(1-z_i)$ lies between
+$\max_i z_i$ and $\sum_i z_i$. Apply this to half the
+eigenvalues of $R$.
+
+The diagonal entries have the variational description
+\begin{equation}\label{eq:coord}
+ R_{ii}=\sup_{c\ne0}
+ \frac{|(U^*c)_i|^2}{|c|_2^2+\rho^{-2}|Xc|_2^2}.
+\end{equation}
+Cauchy--Schwarz in the $V$ inner product proves this, with
+equality for $c=V^{-1}Ue_i$. In particular
+\[
+           |U^*c|_2^2\le 2b\Delta
+                   (|c|_2^2+\rho^{-2}|Xc|_2^2).
+\]
+
+\subsection{Keeping only actual samples}
+Take $D=D_l$, $b=D_n$ with $l\ge n$, and take $U$ to be
+inclusion of the first $b$ coordinates. For a nonempty compact
+$E\subset B(a,1)$ choose $D$ rows of largest absolute determinant
+from
+\begin{equation}\label{eq:rows}
+       \{v_l(x-a):x\in E\}\ \cup\ \{\rho e_i:1\le i\le D\}.
+\end{equation}
+The maximum is positive since the coordinate rows alone give
+$\rho^D$. Every row in \eqref{eq:rows} is a combination of the
+selected rows with coefficients of absolute value at most one,
+by replacing a row and using Cramer's rule. Keep the actual
+samples, completing the list to $D$ by arbitrary actual samples
+from $E$ if desired. If the selected rows were all coordinate
+rows, include at least one actual sample. Let $X$ have the
+resulting sample rows. For $V$ as above we get
+\begin{equation}\label{eq:rowscost}
+  \sup_{x\in E}|v_l(x-a)\cdot c|\le
+                      D\rho (c^*Vc)^{1/2}.
+\end{equation}
+Each original coordinate row is controlled by the first part
+of the cost, each retained sample by the second. The auxiliary
+rows play no role in the two sample determinants.
+
+\begin{proof}[Proof of the distance test, necessity]
+Let $l=2m$ as in Corollary~\ref{cor:slack},
+$\rho=r^{2m}$ and $E=A\cap B(a,r)$. We may use compactness of
+this last set also when $A$ is unbounded. Apply
+\eqref{eq:rowscost} and the corollary after dividing the
+polynomial with coefficient vector $c\ne0$ by a fixed multiple
+of $(c^*Vc)^{1/2}$. Each low coordinate is bounded by
+$C r^{7m/4}(c^*Vc)^{1/2}$. By \eqref{eq:coord} and
+\eqref{eq:res}, $\Delta\lesssim r^{7m/2}\le r^{2m}/C'$
+for arbitrarily large fixed $C'$ on decreasing $r_0$.
+Now $XX^*=G_{2m}$ and $XUU^*X^*=G_n$ by polarization.
+This proves \eqref{eq:test} with either convention on list size.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in the weighted and compact cases]
+Under \eqref{eq:test}, $\Delta\le r^{2m}$. Each polynomial
+in the hypotheses of Lemma~\ref{lem:box} with $l=2m$
+has $|c|_2^2+\rho^{-2}|Xc|_2^2\le C_{d,m}$, since there
+are at most $D_{2m}$ rows. Thus the low coefficients are
+$O(r^m)$. This proves \eqref{eq:box} with $\gamma=1/2$.
+The lemma applies even with the stated restrictions on anchors
+and radii.
+\end{proof}
+
+\subsection{Ordinary closed sets}
+Let the test hold uniformly on compact sets of boundary anchors.
+For $R\ge2$ form
+\[
+       K_R=(A\cap B(0,R))\cup\{x:R\le |x|\le 2R\}.
+\]
+Below radius $R$ a boundary anchor belongs to $\partial A$
+and all its samples at distance less than one remain available
+in $K_R$. For the other anchors a ball of radius $r/4$
+in $K_R\cap B(a,r)$ is available for all small $r$. Such a ball
+gives \eqref{eq:box} for the same $l=2m$ and $\gamma=1/2$.
+Indeed after scaling about $a$ by $r$ one controls a polynomial
+on a ball of radius $1/4$ with bounded center, hence also its
+coefficients at the origin. The loss on scaling back is at most
+$r^{-n}$. Thus $K_R$ has $\EP$.
+
+Use a locally finite smooth partition of unity with compact
+supports to split a jet on $A$. For each piece take $R$ with
+the support strictly inside the inner ball, and assign zero
+jets to the annulus. This is continuous into $\E(K_R)$, by
+the positive margin and the product rule. Extend, then multiply
+by a cutoff equal to one near the support and still inside the
+inner ball. Take the cutoffs with locally finite supports, for
+instance by using a partition on successive annuli of bounded
+width. The sum is a continuous linear extension. This finishes
+Theorem~\ref{thm:weighted}.
+
+\begin{corollary}[Interior balls]\label{cor:balls}
+Suppose that near each boundary anchor of a compact $A$, the
+set $A\cap B(a,r)$ contains a real ball of radius $c r^H$,
+uniformly for all small $r$, for fixed $c>0$, $H\ge1$.
+Then $A$ has $\EP$.
+\end{corollary}
+\begin{proof}
+Take $l=\lceil4Hn\rceil$ in \eqref{eq:box}. At the center
+$y$ of the included ball the hypothesis on $Q$ gives
+$|\partial^\beta Q(y)|\lesssim r^{l-H|\beta|}$ by scaling
+on this ball. Use this estimate only through order $2n$.
+For higher orders use the a priori coefficient bound.
+Translating back to $a$ costs no negative powers for the low
+terms, and the higher terms carry a factor $r^{n+1}$
+for every derivative of order at most $n$. Consequently the
+low derivatives are $O(r^n)$ and one can take
+$\gamma=1/(4H+1)$ uniformly in $n$. This proves the familiar
+sufficient condition of \cite[p.~124]{Fre}.
+\end{proof}
+
+\section{Extremal configurations on the line}\label{sec:line}
+
+\subsection{The same threshold in both products}
+Fix $p$ and $t$ in Theorem~\ref{thm:product}, and set
+$\tau=\sqrt{t}$. Apply Lemma~\ref{lem:read} with order $2p$
+at radius $\tau$, and let $E=A\cap B(a,\tau^{1/k})$.
+For a finite set $S\subset E$ consider
+\begin{equation}\label{eq:ext}
+            t^{-p|S|}\prod_{\{x,y\}\subset S,\ x\ne y}|x-y|.
+\end{equation}
+Here each unordered pair occurs once. For fixed small $t$ the
+maximum is attained, since $\diam E\le 2\tau^{1/k}<1$ gives
+quadratic decay in the logarithm as the cardinality increases.
+For each size use compactness and give repeated tuples score
+zero. A singleton beats the empty set. Label a maximal set
+$b_1,\ldots,b_s$ and write
+\[
+    W(z)=\prod_{j=1}^s(z-b_j),\qquad
+    W_i(z)=\prod_{j\ne i}(z-b_j).
+\]
+Adding a point, deleting a point and replacing a point give,
+respectively,
+\begin{equation}\label{eq:operations}
+     \|W\|_E\le t^p,\qquad L_i\ge t^p,\qquad
+     \|W_i\|_E\le L_i.
+\end{equation}
+In particular $t^p\le(2\tau^{1/k})^{s-1}$ implies
+$s\le1+4kp$ for all sufficiently small $t$.
+The polynomials are uniformly bounded on the complex disk of
+radius $\tau^{1/k}$ about $a$ and Lemma~\ref{lem:read} gives
+\[
+           |W(a+\mathrm i\tau)|\le C t^p,\qquad
+           |W_i(a+\mathrm i\tau)|\le C L_i.
+\]
+The estimate on the circle follows by continuity.
+
+There is no need to carry $C$ into the product criterion.
+For either polynomial use the corresponding set of roots $S'$.
+If every root has distance at least $t$ from $a$, the product
+of the truncated distances is its absolute value at $a$, already
+controlled by \eqref{eq:operations}. Otherwise for at least one
+root the factor $t$ is at most $t/\tau$ times the modulus of the
+corresponding factor at $a+\mathrm i\tau$. All other factors
+are at most their moduli there. Now $C t/\tau\le1$ for small
+$t$. This proves the strongest necessity in
+Theorem~\ref{thm:product}, with $c_p=1/(2k)$.
+
+\subsection{Interpolation with a fixed loss in the exponent}
+We prove sufficiency even with the weaker lower bound $t^{Bp}$.
+For $n\ge1$ take $p\ge2n$, set $h=\max(N,p+1)$, and take any
+smooth real $f$ with $C^h$ norm at most one on a fixed interval
+containing $A+[-1,1]$. Assume that
+$\|f\|_A\le t^{(B+1)p}$. Interpolate at the given $s$ nodes.
+On $[a-t,a+t]$ the Lagrange remainder has modulus at most
+\[
+               \frac{2^s}{s!}\prod_i R_i\le C_N t^p.
+\]
+This uses the ordinary real-variable remainder, including the
+case of evaluation outside the convex hull of the nodes.
+Each term of the interpolant is bounded by
+$C_{A,N}t^{(B+1)p}/L_i\le C_{A,N}t^p$.
+Consequently $\|f\|_{[a-t,a+t]}\lesssim t^p$.
+Taylor approximation at $a$ through degree $p-1$, followed
+by rescaling, gives
+\begin{equation}\label{eq:derivline}
+       |f^{(j)}(a)|\lesssim t^{p-j}\qquad(0\le j\le n).
+\end{equation}
+
+For each jet $F$ the open mapping theorem applied to $j_A$
+bounds the infimum of the required $C^h$ norms of representatives
+by $C p_l(F)$ for some $l$. For any positive upper bound $H$
+strictly above this infimum use $f/H$ for a representative of
+norm at most $H$ and take $t=(\|F^0\|_A/H)^{1/((B+1)p)}$.
+For $t\ge t_0$ use the trivial bound, and for $\|F^0\|_A=0$
+let $t$ tend to zero in \eqref{eq:derivline}. We obtain
+\eqref{eq:input} for $w=0$ with the fixed exponent
+$\gamma=1/(2(B+1))$, proving Theorem~\ref{thm:product}.
+
+\begin{remark}\label{rem:alternatives}
+One can replace the lower bound on $L_i$ entirely by
+$\prod_{j\ne i}R_j\le C_p L_i$. Indeed this bounds each
+Lagrange basis function on $[a-t,a+t]$ by $2^{s-1}C_p$.
+One can also omit the cardinality bound from the version with
+$L_i\ge t^{Bp}$ if all nodes are required to lie within
+$t^{c_p}$ of $a$. The deletion estimate above then bounds
+the size. Without either restriction a distant interval could
+supply arbitrarily many nodes.
+\end{remark}
+
+\begin{corollary}[Weighted product test]\label{cor:wline}
+For a closed $A\subset\R$ the product test, with the nodes
+restricted to $[a-1/4,a+1/4]$ and
+$0<t<\exp(-L_p(1+w(a)))$, characterizes $\EP_w$.
+Both modifications in Theorem~\ref{thm:product} are valid.
+\end{corollary}
+\begin{proof}
+Necessity follows from the same extremal argument. For the
+converse use the weighted surjectivity theorem of \cite{DVB}
+and the open mapping theorem. For any prescribed $S$ one may
+take the upper bound for the local $C^h$ norm on
+$[a-1/2,a+1/2]$ to be
+$H=C e^{-S w(a)}p_{K,l}(F)$ with $K,l$ sufficiently large.
+Indeed use the function seminorm with weight index $A_0 S$
+and \eqref{eq:w}. On this interval repeat the interpolation
+argument, taking $t_0=\exp(-L_p(1+w(a)))$ and increasing $L_p$
+if needed. In the case $t\ge t_0$ one pays the additional factor
+$\exp(\gamma (B+1)p L_p(1+w(a)))$ in the estimate by
+$H^{1-\gamma}\|F^0\|_A^\gamma$. Increasing $S$ absorbs this
+factor and the desired output weight simultaneously.
+\end{proof}
+
+\begin{corollary}[Bi-H\"older invariance]\label{cor:holder}
+Homeomorphic compact subsets of the real line have the same
+extension property if the homeomorphism and its inverse are
+H\"older continuous.
+\end{corollary}
+\begin{proof}
+Suppose $A$ has $\EP$ and
+$c|x-y|^\beta\le |f(x)-f(y)|\le C|x-y|^\alpha$ on $A$
+with $0<\alpha\le1\le\beta$.
+For a target scale $t$ use $u=t^{1/\alpha}$ in the source
+test of order $2p$. The first product on the image is at most
+$\max(C,1)^N u^{2\alpha p}\le t^p$ for small $t$.
+Each second product is at least
+$\min(c,1)^N u^{2\beta p}\ge t^{(2\beta/\alpha+1)p}$.
+The exponent loss is uniform in $p$, even though the necessary
+smallness of $t$ depends on $p$. Apply the weak test and then
+argue in the reverse direction.
+\end{proof}
+
+\section{A finite-smoothness change of coordinates}\label{sec:metric}
+
+A $C^\infty$ diffeomorphism preserves $\EP$, by composition on
+functions and transport of jets. The next example gives a sharp
+distinction between this fact and Corollary~\ref{cor:holder}.
+
+\begin{theorem}\label{thm:shear}
+For every integer $k\ge0$ there is a shear of $\R^2$, arbitrarily
+close to the identity in $C^{k,1}$, which carries a compact set
+without $\EP$ to one with $\EP$. One can take the original set
+to be a line segment, or the closure of a bounded domain.
+\end{theorem}
+
+\begin{proof}
+Put $l=k+1$ and extend $g_0(x)=x^l(1-x)^{l+1}$ on $[0,1]$
+periodically. Define
+\[
+       g(x)=\sum_{j\ge0} 2^{-(l+1)j}g_0(2^j x).
+\]
+The terms have summable $C^{l-1,1}$ norms. At every dyadic
+rational the two one-sided derivatives of order $l$ differ.
+In fact the jump from left to right for $g_0$ at an integer
+is $l!$, and every summand having a jump there contributes
+$2^{-j}l!$. Passage to one-sided limits of difference quotients
+of order $l-1$ is justified by the summable Lipschitz bounds.
+Thus $g$ is smooth on no open interval.
+
+The graph $G$ on $[0,1]$ is a uniqueness set for polynomials.
+Otherwise choose a nonzero relation of least degree in the second
+variable. That degree is positive, and minimality implies that
+the derivative in the second variable is nonzero at some interior
+point of the graph. The implicit function theorem would give
+a smooth interval. In particular for each fixed degree the
+coefficient norm of a polynomial is bounded by a constant times
+its supremum on $G$.
+
+Fix $\xi>0$ as small as desired and use
+$\Phi(x,y)=(x,y+\xi g(x))$. The inverse is the opposite shear.
+For a dyadic interval $[x_0,x_0+s]$ of length $s=2^{-j}$
+in $[0,1]$, the exact identity
+\begin{equation}\label{eq:selfgraph}
+      g(x_0+su)=Q(u)+s^{l+1}g(u),\qquad 0\le u\le1,
+\end{equation}
+has $\deg Q\le 2l+1$ and uniformly bounded coefficients.
+Indeed each of the first $j$ summands is a polynomial there,
+their sum is uniformly bounded, and the tail is a rescaled copy.
+
+Consider an anchor $(x,\xi g(x)+h)$ with $x\in[0,1]$ and
+$0\le h\le r^{l+1}$. Take a dyadic interval containing $x$
+with $s\asymp r$, small enough that the graph piece in
+\eqref{eq:selfgraph}, with vertical factor $\xi$, is in the
+$r$-ball about the anchor. For small $r$ this is possible by
+the Lipschitz bound, also at endpoints. Suppose a polynomial
+$P$ of degree $b$ has modulus at most $r^b$ on this piece.
+The pullback by
+\[
+   (u,v)\longmapsto
+         (x_0+su,\ \xi Q(u)+\xi s^{l+1}v)
+\]
+has degree at most $(2l+1)b$ and coefficient norm
+$O_{b,\xi}(r^b)$ by uniqueness on $G$. The inverse image of
+the anchor stays bounded, including its second coordinate by
+$h\le r^{l+1}$. Each derivative of order $j\ge1$ of the inverse
+there is $O_{j,\xi}(s^{-(l+1)-j})$. The chain rule therefore
+bounds derivatives of $P$ through order $n$ at the anchor by
+\begin{equation}\label{eq:graphcost}
+                  C_{b,n,\xi}r^{b-(l+2)n}.
+\end{equation}
+Taking $b\ge2(l+2)n$ proves \eqref{eq:box} for the sheared
+segment. The original segment fails Corollary~\ref{cor:slack}
+by the polynomial $y$.
+
+For a domain take
+\[
+ K=\{(x,y):0\le x\le1,\ 0\le y\le f(x)\},\qquad
+ f(x)=e^{-1/x}\ (x>0),\quad f(0)=0 .
+\]
+Again the polynomial $y$, now at the origin, contradicts
+Corollary~\ref{cor:slack}. On $\Phi(K)$ the previous estimate
+applies for $h\le r^{l+1}$. For $h>r^{l+1}$ put
+$\delta=r^{l+1}$. There is an included ball of radius comparable
+to $\delta$ within $O(\delta)$ of the anchor. To see this before
+shearing, move down by $\delta/2$ and move the horizontal
+coordinate into $[c\delta,1-c\delta]$ by at most $c\delta$.
+A ball of radius $c\delta$ fits if $c$ is small in terms of
+the Lipschitz constant of $f$. The bi-Lipschitz shear preserves
+this assertion up to constants. The resulting ball is in the
+$r$-ball for small $r$. Scaling there costs $O(\delta^{-n})$
+at the anchor, since the scaled displacement is bounded.
+This too gives \eqref{eq:box}.
+\end{proof}
+
+The example persists in higher dimensions by taking products
+with cubes, as follows also from Corollary~\ref{cor:prod}.
+
+\section{Comparison on shrinking complex neighborhoods}\label{sec:psh}
+
+Use depth as the scale parameter from now on. Put
+$\B_s(a)=\B(a,e^{-s})$ in $\C^d$ and
+$A_s=\bigcup_{a\in A}\B_s(a)$. Balls on the real slice retain
+the notation $B(a,r)$ with the radius specified directly.
+
+\begin{definition}\label{def:tube}
+Say that $A$ satisfies comparison at $(p,c)$, where $p>1$
+and $0<c<1$, if there are $k>1$, $s_0$ such that for every
+$a\in A$ and $s\ge s_0$ every nonpositive plurisubharmonic
+function $u$ on $\B_{s/k}(a)$ satisfies
+\begin{equation}\label{eq:tube}
+     u\le-1\ \text{on } A_{ps}\cap\B_{s/k}(a)
+       \quad\Longrightarrow\quad
+     u\le-c\ \text{on } \B_s(a).
+\end{equation}
+Increasing $k$ makes the hypothesis stronger, since the test
+function must be defined and satisfy the bounds on a larger ball.
+\end{definition}
+
+\begin{theorem}[Two depths]\label{thm:psh}
+For compact $A\subset\R^d$ the following are equivalent.
+\begin{enumerate}
+\item $A$ has $\EP$.
+\item Comparison holds for every $p>1$, $c<1$ with $c>0$.
+\item Comparison holds for $p=2$ and every $0<c<1$.
+\item For some $c>0$ comparison holds for an unbounded set of $p$.
+\end{enumerate}
+\end{theorem}
+
+The auxiliary ball in Definition~\ref{def:tube} is local. In
+particular a well-behaved component some distance away cannot
+mask a failure of extension near an isolated point.
+
+\subsection{From extension to comparison}
+We use a standard consequence of the Ohsawa--Takegoshi theorem,
+in the form used in the proof of
+\cite[Theorem 14.2(a)]{Dem}. On the unit ball $D\subset\C^d$,
+if $u$ is plurisubharmonic, $m>0$, $z\in D$ and $u(z)>-\infty$,
+there is a holomorphic function $f$ such that
+\begin{equation}\label{eq:ot}
+       \int_D |f|^2 e^{-2mu}\le1,\qquad
+       |f(z)|\ge c_d e^{mu(z)}.
+\end{equation}
+The constant is independent of the weight and the evaluation point.
+On an arbitrary ball we use this statement after rescaling to the
+unit ball, so integration is with volume divided by the radius to
+the power $2d$. One may replace $u$ by $\max(u,-1)$ throughout
+the comparison problem.
+
+\begin{proof}[Proof that (i) implies (ii)]
+Fix $p,c$ and choose $H$ and an integer $q$ with
+\[
+                          cH<q<H-dp .
+\]
+For example first choose $(1-c)H>dp+2$.
+Take $k$ twice the parameter of Lemma~\ref{lem:read} for
+order $q$. Write $R=e^{-s/k}$, and apply \eqref{eq:ot} on
+$\B(a,R)$ at an arbitrary point $z\in\B_s(a)$ with $m=Hs$.
+Since $u\le0$, the mean inequality gives $|f|\le C_d$ on
+$\B(a,R/2)$. For $x\in A\cap\B(a,R/2)$ the hypothesis on
+$u$ holds throughout $\B_{ps}(x)$ for large $s$, so
+\[
+                 |f(x)|\le C_d(R e^{ps})^d e^{-Hs}
+                           \le C_d e^{-qs}.
+\]
+Now $\B_{2s/k}(a)\subset\B(a,R/2)$. Thus \eqref{eq:read}
+gives $c_d e^{Hsu(z)}\le |f(z)|\le C e^{-qs}$.
+As $q/H>c$, this proves \eqref{eq:tube} uniformly for large $s$.
+\end{proof}
+
+\subsection{Local iteration and the converse}
+We record the loss of domain in the iteration. Suppose
+comparison holds at $(2,c)$. Fix $s\ge s_0$ large enough that
+$R=e^{-s/k}\le1/2$. If $u\le0$ is plurisubharmonic on the
+complex ball about $a\in A$ of radius $4R$ and $u\le-1$ on
+its intersection with $A_{2^js}$, then
+\begin{equation}\label{eq:iter}
+                       u\le-c^j\quad\text{on }\B_s(a)
+                       \qquad(j\ge0).
+\end{equation}
+For $j=0$ this is immediate. For the inductive step one needs
+the bound $-c^{j-1}$ at each point of $A_{2s}$ in the
+ball of radius $R$ about $a$. Such a point lies in
+$\B_{2s}(b)$ for $b\in A$ with
+$|b-a|<R+e^{-2s}$. The ball of radius $4R^2$ about $b$
+fits in the original domain since $R+5R^2\le4R$.
+Apply induction at depth $2s$ about $b$, then
+\eqref{eq:tube} to $u/c^{j-1}$ about $a$.
+
+\begin{proof}[Completion of Theorem~\ref{thm:psh}]
+Clearly (ii) implies (iii). To get (iv) from (iii) fix
+$j$ and choose $c$ so close to one that $c^j\ge1/2$.
+Then \eqref{eq:iter} gives comparison at $(2^j,1/2)$,
+since $4e^{-s/k}\le e^{-s/(2k)}$ for large $s$.
+The parameter $k$ may depend on $j$.
+
+Finally assume (iv) and fix $n\ge1$. Choose an available $p$
+with $cp>2n$. Take an integer $l>pk$, $l\ge n$, and
+$r^l=e^{-ps}$. For any polynomial $Q$ satisfying the
+hypotheses of \eqref{eq:box} at an anchor $a$, a uniform
+coefficient bound gives $|Q|\le C_l$ on $\B(a,1)$.
+For large $s$,
+\[
+        A_{ps}\cap\B_{s/k}(a)
+           \subset\bigcup_{b\in A\cap B(a,r)}\B_{ps}(b),
+\]
+since $e^{-s/k}+e^{-ps}\le r$. The first derivative bound
+in the complex unit ball now gives $|Q|\le C'_l e^{-ps}$
+on the left. With $C''_l\ge\max(C_l,C'_l)$ apply comparison
+to $(ps)^{-1}\log(|Q|/C''_l)$. For $Q=0$ there is nothing
+to prove. The low derivatives at $a$ are at most
+$C e^{-(cp-n)s}\le C r^{lc/2}$ by Cauchy's estimates.
+Lemma~\ref{lem:box} proves (i).
+\end{proof}
+
+\begin{corollary}\label{cor:prod}
+A product of two nonempty compact real sets has $\EP$ if and
+only if each factor has $\EP$ in its own ambient space.
+\end{corollary}
+\begin{proof}
+Let $A,B$ have $\EP$. For fixed $p,c$ use comparison in each
+factor at $(p+1,\sqrt{c})$, with a common $k$.
+For a test on the product take outer parameter $2k$.
+The two balls of radii $e^{-s/k}$ fit as a product inside the
+outer ball for large $s$, and
+$A_{(p+1)s}\times B_{(p+1)s}\subset(A\times B)_{ps}$.
+Holding the second variable in $B_{(p+1)s}$ in its ball, apply
+comparison to the first slice. Now hold the first variable in
+the resulting inner ball, divide the function by $\sqrt c$,
+and apply comparison in the second variable. Restrictions to
+these complex slices are plurisubharmonic or identically
+$-\infty$. Conversely apply comparison for the product to
+functions depending on only one variable, choosing any fixed
+anchor in the other factor.
+\end{proof}
+
+\section{Local polynomial growth and covering numbers}\label{sec:tubes}
+
+For a bounded set $E$ write $N(E,r)$ for the least number of
+real balls of radius $r$ covering it. The following local statement
+gives the upper half of Theorem~\ref{thm:growth}(i).
+
+\begin{theorem}\label{thm:local}
+Let $A$ be compact with $\EP$ in $\R^d$. For every $g>1$
+there are constants $C,L_0$ such that for all $a\in A$,
+$L\ge L_0$, $n\ge1$ and all complex polynomials of total
+degree at most $n$,
+\begin{equation}\label{eq:localgrowth}
+       \|P\|_{\B_L(a)}\le
+       \exp(C L n^g)\,\|P\|_{A\cap B(a,e^{-L})}.
+\end{equation}
+Consequently for each $\eps>0$ there is $c_\eps>0$ with
+\begin{equation}\label{eq:cover}
+ N(A\cap B(a,e^{-L}),e^{-T})
+      \ge c_\eps (T/L)^{d-\eps}\qquad(T\ge L\ge L_0).
+\end{equation}
+The initial depth $L_0$ may depend on $\eps$.
+\end{theorem}
+
+\begin{proof}
+Take $c=2^{1/g}/2$ and choose $k,s_0$ for comparison at $(2,c)$.
+Normalize a nonzero $P$ to have norm one on $\B_L(a)$.
+Suppose its norm on $A\cap B(a,e^{-L})$ is at most $e^{-T}$.
+We will show $T\le C L n^g$ with constants independent of $P$.
+Set $s=4kL$, increasing $L_0$ so that $s\ge s_0$ and the ball of
+radius $4e^{-s/k}$ about $a$ is contained in $\B_{2L}(a)$.
+It suffices to consider $T\ge s$.
+
+For $z\in A_T\cap\B_{2L}(a)$ there is $b\in A\cap B(a,e^{-L})$
+within $e^{-T}$ of $z$. The complex derivative on the segment
+is bounded by $C_d e^L$, by Cauchy's inequalities. Therefore
+\[
+                    |P(z)|\le(1+C_d e^L)e^{-T}\le e^{-T/2}.
+\]
+In the opposite direction, on concentric complex balls we have
+\[
+            1\le e^{n(s-L)}\|P\|_{\B_s(a)} .
+\]
+Indeed on each complex line through $a$ this is the maximum
+principle for the reversed polynomial. In particular there is a
+point in $\B_s(a)$ with $\log|P|\ge-2ns$.
+
+Choose $j\ge1$ with $2^{j-1}s\le T<2^j s$. Since
+$A_{2^j s}\subset A_T$, apply \eqref{eq:iter} to
+$(2/T)\log|P|$ on $\B_{2L}(a)$. It follows that
+\[
+             (2c)^j s/4\le c^j T/2\le 2ns,
+             \qquad T\le (8n)^g s .
+\]
+This proves \eqref{eq:localgrowth}, including impossibility of
+zero norm on the real sample set.
+
+For \eqref{eq:cover} we may assume $T\ge4L$. Cover the real
+patch by $N$ balls of radius $e^{-T}$. Let $n$ be the least
+integer with $D_n>N$, and choose a nonzero polynomial of degree
+at most $n$ vanishing at one point of the patch in each
+nonempty ball. Normalize on $\B_L(a)$. On the smaller real
+patch of radius $e^{-2L}$ the same derivative estimate as
+above gives $|P|\le 2 C_d e^{L-T}$. To use
+\eqref{eq:localgrowth} at depth $2L$, the reversed-polynomial
+bound gives $\|P\|_{\B_{2L}(a)}\ge e^{-n L}$.
+Thus $T\lesssim_g L n^g$. Since $N\ge D_{n-1}\ge n^d/d!$,
+this gives the exponent $d/g$. Take $g$ close to one.
+\end{proof}
+
+Equivalently, for a nonempty set, after rescaling to diameter at most
+$e^{-2}$ the lower Assouad dimension for the metric
+$1/\log(1/|x-y|)$ is at least $d$, with the diagonal value
+defined as zero. The metric assertion follows from concavity
+of $1/\log(1/r)$ on $[0,e^{-2}]$ after continuous extension
+at zero. The difference between covering balls centered on
+the set and in the ambient space changes the scales only by
+constant factors. We give sharp examples in
+Section~\ref{sec:cantor}.
+
+\begin{corollary}\label{cor:global}
+For a nonempty compact $A$ with $\EP$, every $g>1$ admits
+a $C_g$ such that
+\begin{equation}\label{eq:global}
+                          M_n(A)\le\exp(C_g n^g)
+                   \qquad(n\ge1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Fix $L=L_0$ and apply Cauchy's inequalities at each real
+anchor in \eqref{eq:localgrowth}. The constant factor depending
+on $d,L$ is absorbed by increasing $C_g$.
+\end{proof}
+
+\section{A second proof on the line}\label{sec:elementary}
+
+Here we obtain \eqref{eq:global} directly from
+Theorem~\ref{thm:product}, with no complex extension theorem.
+The iteration itself is metric. Rescale so that
+$\diam A\le e^{-1}$, and for $T\ge1$ write
+\[
+ h_T(x,y)=-\log\max(e^{-T},|x-y|),\qquad
+ V_T(x;Z)=\sum_{z\in Z}h_T(x,z)
+\]
+for a finite list $Z$ of points of $A$, counting repetitions.
+In particular $1\le h_T\le T$ on $A^2$.
+
+\begin{proposition}[Transfer of potentials]\label{prop:transfer}
+A compact subset $A$ of the line of diameter at most $e^{-1}$
+has $\EP$ if and only if there is $C\ge1$ such that for
+each integer $p\ge2$ there exist $\beta_p>0$ and $T_p$ with
+the following property. For every $T\ge T_p$, $a\in A$ and
+finite list $Z$ in $A$ there is
+$b\in A\cap B(a,e^{-\beta_p T})$ with
+\begin{equation}\label{eq:transfer}
+                   V_{pT}(b;Z)\le C V_T(a;Z).
+\end{equation}
+For necessity one may replace the counting measure of the
+list by any finite positive measure on $A$.
+\end{proposition}
+
+\begin{proof}
+Use the product inequalities at $t=e^{-T}$ with the nodes
+localized, allowing the row budget $Bp$. Put $U=pT$,
+$s_i=h_T(a,b_i)$ and $S=\sum_i s_i\ge U$. For each row
+\[
+            \sum_i h_U(b_i,b_j)\le (B+1)U
+\]
+by the lower product bound and the diagonal term. Given
+$y\in A$ choose a nearest node $b_j$. The triangle inequality
+gives $|b_i-b_j|\le2|b_i-y|$, so
+\[
+        \sum_i h_U(b_i,y)\le (B+1)U+\#\{b_i\}
+                             \le(B+2)S .
+\]
+For each node,
+$\min(s_i,h_U(b_i,y))\le h_T(a,y)+\log 2$, again by the
+triangle inequality. Thus
+\begin{align*}
+ \sum_i s_i h_U(b_i,y)
+   &\le 2h_T(a,y)\sum_i(s_i+h_U(b_i,y))\\
+   &\le 2(B+3) S h_T(a,y).
+\end{align*}
+Integrating and taking the average with weights $s_i/S$
+proves \eqref{eq:transfer}. The constant does not involve
+the cardinality bound or $\beta_p$.
+
+Conversely fix $q\ge1$, take $p=\lceil 2C q\rceil$, and
+maximize \eqref{eq:ext} on the patch in the proposition
+with $t=e^{-T}$. The rows have product at least $e^{-pT}$ and
+the size is bounded in terms of $p,\beta_p$. For every $b$ in
+this patch the product with all the nodes is at most $e^{-pT}$
+by insertion. Hence the sum $V_{pT}(b;Z)$ with the nodes as
+list is at least $pT$. Indeed a clipped term already suffices,
+and otherwise one simply takes logarithms. By \eqref{eq:transfer}
+we get $V_T(a;Z)\ge qT$. Since $p\le(2C+1)q$, this is
+the weak product test.
+\end{proof}
+
+\begin{proof}[Direct proof of Corollary~\ref{cor:global} on the line]
+We use only the two products with a uniform row budget, with
+no restriction on the location or number of nodes beyond
+finiteness. Fix $g>1$, put $\delta=(g-1)/g$ and choose $p$
+so large that $C=2(B+3)\le p^\delta$. Start at a depth
+$T_0\ge1$ for which the estimates hold thereafter. Iteration
+gives, for any list of $n\ge1$ poles,
+\[
+        \inf_A V_{T_0 p^j}(\cdot;Z)\le C^j n T_0.
+\]
+For $T\ge1$, using $p^i\le T<p^{i+1}$ and monotonicity yields
+$\inf_A V_T(\cdot;Z)\le C T^\delta nT_0$.
+At $T=((CT_0+1)n)^g$ the right side is strictly below $T$.
+At a witnessing point no term can have been clipped. We conclude
+that for all such lists
+\begin{equation}\label{eq:poles}
+          \max_{x\in A}\prod_{z\in Z}|x-z|>\exp(-C_g n^g).
+\end{equation}
+
+Choose $n+1$ Fekete points in $A$, maximizing the absolute
+Vandermonde determinant. There are at least $n+1$ points, as
+also follows from \eqref{eq:poles} when $A$ is nonempty.
+Replacement shows that each absolute Lagrange denominator
+equals the maximum in \eqref{eq:poles} for the other $n$
+points. Each numerator is a product of $n$ linear factors
+of modulus at most one on the set. Thus for $\deg P\le n$ and
+$0\le k\le n$ simultaneous differentiation gives
+\begin{equation}\label{eq:allorders}
+  \|P^{(k)}\|_A
+      \le (n+1) k!\binom nk \exp(C_g n^g)\|P\|_A .
+\end{equation}
+This gives the asserted first derivative bound.
+\end{proof}
+
+\begin{proposition}[Above the logarithmic threshold]\label{prop:logabove}
+Suppose a compact subset of the line satisfies
+\eqref{eq:cover} with some fixed exponent strictly larger
+than one in place of $d-\eps$. Then it has $\EP$.
+\end{proposition}
+\begin{proof}
+Fix a large integer $J$ and an integer $N>2J$.
+The exponent assumption allows them to be chosen so that at
+every sufficiently large depth $s$, each patch of radius
+$e^{-s}$ centered on the set contains $N$ centers with
+pairwise distances at least $4e^{-Js}$, lying within
+$e^{-s}/2$ of its center. Indeed apply the covering bound at
+depths $s+\log2$ and $Js-\log4$ and take a maximal separated
+family. The closed child balls of radius $e^{-Js}$ fit in the
+parent and are separated by at least $e^{-Js}$.
+
+Start at $s=T$ about the anchor and iterate down $\ell$ levels,
+with $p\le N^\ell<Np$ for $p>1$. Take one node per leaf.
+The first product is at most $e^{-pT}$. In any row, at most
+$N^{\ell-i}$ other leaves first separate from it at the
+$(i+1)$st split. Thus the negative logarithm of the row product
+is at most
+\[
+       \sum_{i=0}^{\ell-1}N^{\ell-i}J^{i+1}T
+                   \le 2JNpT .
+\]
+This proves the weak product test. The case $p=1$ follows
+directly by taking the anchor.
+\end{proof}
+
+\section{The critical logarithmic dimension}\label{sec:cantor}
+
+Consider a binary Cantor set $K$ with level $j$ intervals of
+length $\ell_j=e^{-q_j}$, starting at $j=0$. Assume $q_0\ge1$
+and $\ell_{j+1}\le\ell_j/3$. At each step take the two end
+intervals. Two points first separated at the split of a level
+$j$ interval have distance between $\ell_j/3$ and $\ell_j$.
+The same proofs work when these distances are only comparable
+to $\ell_j$ with fixed constants, by bi-Lipschitz equivalence.
+
+\begin{theorem}\label{thm:cantor}
+For this model $\EP$ is equivalent to
+\begin{equation}\label{eq:windowcost}
+     \lim_{h\to\infty}\liminf_{j\to\infty}
+          \sum_{\nu=1}^h 2^{\nu-1}\frac{q_{j-\nu}}{q_j}
+             =\infty .
+\end{equation}
+\end{theorem}
+
+Writing $E_j=2^{-j}q_j$, the sum is
+$(E_{j-1}+\dots+E_{j-h})/(2E_j)$.
+This is the backward-sum condition in
+Goncharov and Ural \cite[(5), (9)]{GU}, in the present notation.
+Their result treats the polynomially defined family $K(\gamma)$.
+For binary endpoint sets Goncharov already proved this criterion
+under $\ell_{j+1}\le\ell_j/4$ and an eventual lower bound
+$1+\delta$ on the ratios of successive logarithmic depths after
+normalizing the initial length, for some $\delta>0$
+\cite[Theorem~1, (2)--(3)]{Gon07}. Indeed, in that normalization
+$\pi_{n,k}=E_{n+k}/E_n$ in his notation. The uniform limit in
+his (3) is equivalent to \eqref{eq:windowcost} by retaining
+the last $h$ terms in a longer sum. Adding a fixed constant to
+the depths does not affect the limit at fixed $h$.
+Our distance argument allows $\ell_{j+1}\le\ell_j/3$ and
+ratios of successive depths approaching one.
+
+\begin{proof}
+Suppose \eqref{eq:windowcost} holds. Fix $p\ge1$, put
+$t=e^{-T}$ and take $j$ minimal with $q_j\ge T$.
+For large $T$ there is an $h$ bounded in terms of $p$ for which
+\[
+               S_j(h)=\sum_{\nu=1}^h2^{\nu-1}q_{j-\nu}\ge pT.
+\]
+Take the first such $h$. The first summand is less than $T$
+and each subsequent summand is at most twice the preceding one.
+Thus $S_j(h)\le3pT$.
+In the level $j-h$ interval of the anchor choose a point of
+$K$ in each level $j$ interval, using the anchor in its own.
+There are $2^{\nu-1}$ other nodes at the split of the level
+$j-\nu$ ancestor of each node. The sum of the depths
+$h_T(a,b_i)$ is at least $S_j(h)$, since $q_{j-1}<T$.
+The negative logarithm of any row product is at most
+$S_j(h)+(2^h-1)\log3\le4pT$ for large $T$.
+The weak product test applies with $B=4$.
+
+If \eqref{eq:windowcost} fails, pass to a sequence $j\to\infty$
+along which the partial sums divided by $q_j$ are bounded
+through lengths tending to infinity. By diagonal extraction we
+may assume
+\begin{equation}\label{eq:limits}
+        q_{j-\nu}/q_j\longrightarrow r_\nu,\qquad
+        \sum_{\nu\ge1} 2^{\nu-1}r_\nu<\infty .
+\end{equation}
+Suppose there were certificates with a fixed budget $B$.
+For fixed $p$ take $T=q_j/(2Bp)$ and any anchor. No two nodes
+can lie in one level $j$ interval. Otherwise a row product would
+be at most $e^{-q_j}<e^{-BpT}$, since other distances are at
+most one. There are at most $N_p$ nodes. For each fixed $h$
+the anchor's own interval contributes at most $T$ to the
+depth sum. Splitting the other nodes at their common ancestors
+with the anchor gives
+\[
+ pT\le T+
+   \sum_{\nu=1}^h 2^{\nu-1}\min(T,q_{j-\nu}+\log3)
+   +N_p(q_{j-h}+\log3).
+\]
+Divide by $q_j$, first let $j\to\infty$, then $h\to\infty$
+with $p$ fixed. We obtain
+\[
+       \frac1{2B}\le
+       \frac1{2Bp}+\sum_{\nu\ge1}2^{\nu-1}
+                         \min\left(\frac1{2Bp},r_\nu\right).
+\]
+The right side tends to zero as $p\to\infty$, by
+\eqref{eq:limits}. The order of limits removes any dependence
+on how large $N_p$ needs to be.
+\end{proof}
+
+\begin{example}[Equality in the covering exponent]\label{ex:critical}
+Take $q_j=2^j E_j$ with $E_j\ge2$ nondecreasing and
+\begin{equation}\label{eq:uniformsub}
+   \log(E_{j+h}/E_j)=o(h)\qquad\text{uniformly in }j.
+\end{equation}
+Then the lower Assouad dimension in the logarithmic metric is
+exactly one. Indeed consecutive $q_j$ ratios are bounded, and
+$q_{j+h}/q_j\le C_\eta 2^{(1+\eta)h}$ for every $\eta>0$.
+For depths $T\gg L$ let $m$ be the least index with $q_m\ge L$
+and $n$ the largest with $q_n\le T-\log 7$.
+The level $m$ interval of the anchor lies in the patch, and its
+$2^{n+1-m}$ level $n+1$ intervals are separated by more than
+$2e^{-T}$. Since $q_m\lesssim L$ and $q_n\gtrsim T$, this
+gives every exponent below one. The reverse bound follows
+by covering the whole set at $T=q_j$ by $2^j$ balls, with
+$L$ fixed.
+
+Constant $E_j$ gives $\EP$, and the $d$-fold product has
+$\EP$ and logarithmic lower dimension exactly $d$ by
+Theorem~\ref{thm:local} and the product cover. To get a
+failure in dimension one, start with $E_0=E_1=2$ and on each
+block $2^{i-1}\le j\le2^i$, $i\ge1$, impose
+\[
+      \log E_{2^i}-\log E_j=\sqrt{2^i-j}.
+\]
+This defines the block from its left endpoint. A subinterval
+of length $h$ within a block has increment at most $\sqrt h$.
+For intervals crossing blocks there are at most two partial
+blocks and the square roots of the full block lengths form a
+geometric progression. Thus \eqref{eq:uniformsub} holds.
+Along $j=2^i$ the limits in \eqref{eq:limits} are
+$2^{-\nu}e^{-\sqrt\nu}$. Hence $\EP$ fails despite the
+same logarithmic dimension. In both cases the ordinary
+Hausdorff dimension is zero by the level covers.
+\end{example}
+
+\section{Realization on the fast side}\label{sec:fast}
+
+The next estimate locates a whole block of Markov factors at
+one scale. The error $O(n)$ in the logarithm is useful when the
+scales grow faster than $2^j$. For comparison see
+\cite[Theorem 4.5]{GP} for higher derivative estimates on
+$K^\alpha$.
+
+\begin{lemma}\label{lem:plateau}
+In the binary model of Section~\ref{sec:cantor}, suppose
+$q_{j+1}\ge2q_j$ and $q_0\ge2$. Uniformly for
+$2^j\le n<2^{j+1}$,
+\begin{equation}\label{eq:plateau}
+             q_j-o(1)\le\log M_n(K)\le q_j+O(n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take one root $z_i$ in $K$ in each level $j$ interval and put
+$P(x)=\prod_i(x-z_i)$. For $j\ge1$ the roots are separated
+by $\ell_{j-1}/3$. For $x$ in the interval containing $z_i$
+we have
+\[
+ |P(x)|\le \ell_j |P'(z_i)|
+           \left(1+3\ell_j/\ell_{j-1}\right)^{2^j-1}.
+\]
+The last factor tends to one since $2^j e^{-q_{j-1}}\to0$.
+This proves the lower estimate.
+
+For the upper estimate take one interpolation node in each
+level $j+1$ interval, so there are $m=2^{j+1}$ nodes. Put
+$B=\prod_{i=0}^j\ell_i^{2^{j-i}}$.
+Each absolute Lagrange denominator is at least $3^{-(m-1)}B$.
+For any $x\in K$ the list of distances to all nodes has
+upper bounds consisting of the $m-1$ factors of $B$ and
+one extra $\ell_{j+1}$. Each product in a differentiated
+numerator omits two nodes. The two smallest upper bounds are
+$\ell_{j+1},\ell_j$, so each remaining product is at most
+$B/\ell_j$. Summing gives
+$M_n(K)\le m(m-1)3^{m-1}/\ell_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}(i)]
+Necessity follows from Corollary~\ref{cor:global}.
+Assume \eqref{eq:fast} and put
+\[
+  V_j=1+2^{-j}\max_{2^j\le n<2^{j+1}}\log^+ U_n,\qquad
+  v_j=\log V_j .
+\]
+Thus $v_j=o(j)$, since \eqref{eq:fast} holds for every
+$\eps>0$. Set
+\[
+        E_j=2\exp\left(\sum_{i=1}^j
+           \left(i^{-1/2}+\sup_{h\ge i}\frac{v_h}{h}\right)\right),
+          \qquad q_j=2^j E_j .
+\]
+The increments of $\log E_j$ tend to zero. Also $E_j/V_j\to
+\infty$, since each of the first $j$ suprema is at least
+$v_j/j$. In \eqref{eq:windowcost} the limit for fixed $h$
+is $h/2$. Thus the binary set has $\EP$. The lower bound in
+\eqref{eq:plateau} shows that
+$\log M_n(K)-\log U_n\to+\infty$ through \emph{all} degrees.
+In dimension $d>1$ take the product with $[0,1]^{d-1}$ and
+use Corollaries~\ref{cor:balls} and \ref{cor:prod}, testing by
+polynomials of the first coordinate.
+\end{proof}
+
+For $q_j$ proportional to $2^j$, the growth in
+\eqref{eq:plateau} is exponential, as for the model $K^2$
+of \cite{GP} (rescaling and a finite initial change of the
+intervals do not affect these estimates). For $E_j=j+2$,
+the property persists but $\log M_n(K)$ has order $n\log n$.
+Both sets have logarithmic lower dimension one. The second
+already exceeds every fixed exponential, in particular the
+comparison $\exp(2n)$ discussed in \cite[p.~56]{Gon25}.
+
+\section{Moving the derivative to a point of contact}\label{sec:peak}
+
+The sequence $M_n$ is nondecreasing. To control comparisons
+that oscillate, we need information about $M_k/k^2$ at every
+later index $k$. Composing with a Chebyshev polynomial gains
+a square at a point where the inner polynomial attains its norm.
+The derivative being estimated can be large at a different
+point. We first arrange both properties at once.
+
+\begin{lemma}[Translation]\label{lem:peak}
+Let $P\in\Pn_n(\R^d)$ with $\|P\|_A\le1$, $a\in A$,
+$|v|=1$, and $M=|D_v P(a)|>0$. A scalar multiple $Q$ of
+a translate of $P$ and a point $x\in A$ satisfy
+\[
+            Q(x)=\|Q\|_A=1,\qquad |D_vQ(x)|\ge M/(8n).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $h=4n/M$. Bernstein's inequality at the center of
+$[-h,h]$ applied to $t\mapsto P(a+tv)$ gives
+$\max_{|t|\le h}|P(a+tv)|\ge4$. Choose $w=v$ or $-v$
+so that
+\[
+  B=\max_{y\in A,\ 0\le r\le h}|P(y+rw)|\ge 3 .
+\]
+Maximize $|P(y+rw)|-Br/(2h)$ over the same compact set,
+say at $(x,t)$. The maximum is at least $B/2>1$, hence
+$t>0$, and $P(\cdot+tw)$ attains its norm on $A$ at $x$.
+The derivative from the left at $t$ gives
+\[
+        |D_wP(x+tw)|\ge B/(2h)\ge |P(x+tw)|/(2h).
+\]
+This includes $t=h$. Divide the translate by $P(x+tw)$.
+\end{proof}
+
+\begin{proposition}\label{prop:tail}
+For any nonempty compact $A\subset\R^d$ and $k\ge n\ge1$,
+\begin{equation}\label{eq:tail}
+                    \frac{M_k(A)}{k^2}\ge
+                    \frac{M_n(A)}{32n^3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $l=\lfloor k/n\rfloor\ge k/(2n)$. With the notation
+of Lemma~\ref{lem:peak}, the polynomial $T_l(Q)$ has degree
+at most $k$ and norm at most one, where $T_l$ is the
+Chebyshev polynomial of the first kind. As $T_l'(1)=l^2$,
+its directional derivative at $x$ has modulus at least
+$l^2 M/(8n)$. Take the supremum over $a,v,P$. No existence
+of an extremizing polynomial is required.
+\end{proof}
+
+\subsection{The interval estimates used here}\label{sec:interval}
+We recall short interpolation proofs of the two classical
+estimates, to make the constants and the derivative orders
+unambiguous. For $\|P\|_{[-1,1]}\le1$ and $\deg P\le n$,
+\[
+                         |P'(0)|\le n,\qquad |P'(1)|\le n^2 .
+\]
+Use $x_i=\cos(i\pi/n)$, $0\le i\le n$, and
+$W(X)=\prod_i(X-x_i)$, $W_i=W/(X-x_i)$. The denominator
+$W_i(x_i)$ has sign $(-1)^i=T_n(x_i)$.
+At $1$ every $W_i'(1)$ is nonnegative, so the sum of the
+absolute values of the differentiated basis functions is
+$T_n'(1)$. For odd $n$, $W$ is even, no node is zero, and
+$W_i'(0)=-W(0)/x_i^2$. Again all numerator derivatives have
+the same sign, so the sum is $|T_n'(0)|=n$. For even $n$
+use the odd part of $P$, of degree at most $n-1$. Reflection
+gives the estimate at the other endpoint as well. Consequently
+on any interval of length $b>0$, using the longer of the two
+subintervals at each point, one has
+\begin{equation}\label{eq:interval}
+                  \|P'\|\le(4n^2/b)\|P\|.
+\end{equation}
+This slightly larger constant suffices below.
+
+\section{The slow side, including irregular sequences}\label{sec:slow}
+
+We include a direct localization argument for the classical
+implication from polynomial Markov growth to $\EP$
+\cite{Ple}. It explains why no information on the constants
+for increasing derivative orders is needed.
+
+\begin{lemma}\label{lem:poly}
+If $M_n(A)\le C n^b$ for all $n\ge1$, for a nonempty compact
+$A\subset\R^d$ and $b\ge1$, then $A$ has $\EP$.
+\end{lemma}
+\begin{proof}
+By a similarity assume $\diam A\le1$. Fix $n$ and take an
+integer $l\ge 6(b+1)n$. For $Q$ as in \eqref{eq:box} put
+\[
+            L=\lceil r^{-3}\rceil,\qquad
+            P(x)=Q(x)(1-|x-a|^2)^L .
+\]
+On $A$ outside $B(a,r)$ the second factor is bounded by
+$e^{-1/r}$ and $|Q|\le C_{d,l}$. Thus $\|P\|_A\lesssim r^l$.
+Iteration of the Markov inequality for the coordinate
+derivatives through order $n$ costs at most
+$C_n(l+2L)^{bn}$. This remains valid for vanishing norms by
+homogeneity. At $a$ the derivatives of $(1-|x-a|^2)^{-L}$
+through order $n$ are $O_n((L+1)^n)$ by the binomial expansion.
+Hence the derivatives of $Q$ there through order $n$ are
+$O(r^{l-3(b+1)n})$, proving \eqref{eq:box} with
+$\gamma=1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}(ii)]
+If $M_k(A)\le C U_k$ eventually, then \eqref{eq:tail} gives
+$M_n(A)\le32C n^3 b_n$ for all sufficiently large $n$.
+A polynomial bound on $b_n$ would imply $\EP$ by
+Lemma~\ref{lem:poly}.
+
+Suppose now that $b_n$ has no polynomial upper bound. Pick
+strictly increasing integers $n_j\ge2^j$, $j\ge1$, with
+\begin{equation}\label{eq:bchoice}
+                        b_{n_j}\ge n_j^{j^2+20}.
+\end{equation}
+Write $I_j=[2^{-j},2^{1-j}]$, let $a_j$ be its midpoint,
+and put $d_j=2^{-j-5}n_j^{-2}$. In each block $I_j$ remove
+the open interval of radius $d_j$ about $a_j$, then restore
+the closed interval of radius $d_j^{j+1}$ with that center.
+Let $K$ be the union of the retained pieces and $\{0\}$.
+It is compact. In the ball of radius $d_j/2$ about $a_j$
+the polynomial $x-a_j$ is bounded on $K$ by $d_j^{j+1}$
+but its derivative is one. This violates
+Corollary~\ref{cor:slack} for $n=1$ and any fixed $m$
+on taking $j$ large. Thus $K$ does not have $\EP$.
+
+Fix $n_j\le n<n_{j+1}$ and let $P$ have degree at most $n$
+and norm at most one on $K$. In the first $j$ blocks every
+retained component interval has length at least $d_j^{j+1}$.
+On each of these \eqref{eq:interval} bounds the derivative by
+$4n^2 d_j^{-(j+1)}$. On $I=[0,2^{-j}]$, every point lies
+within $d_{j+1}$ of $K\cap I$. Put $H=\|P\|_I$.
+By \eqref{eq:interval} and the mean value theorem,
+\[
+             H\le 1+4n^2\,2^j d_{j+1} H\le1+H/16.
+\]
+Hence $H\le2$ and the derivative on this whole interval is
+bounded by $8n^2 2^j$. Since $d_j^{-1}\le32 n_j^3$, we get
+\begin{equation}\label{eq:slowexample}
+     \frac{M_n(K)}{U_n}
+       \lesssim \frac{(32n_j^3)^{j+1}}{b_{n_j}}\longrightarrow0
+\end{equation}
+by \eqref{eq:bchoice}. This estimate uses the entire block
+starting at $n_j$, independently of the next selected index.
+
+For $d>1$ take $K\times[0,1]^{d-1}$, which lacks $\EP$
+by Corollary~\ref{cor:prod}. Coordinate slices give a derivative
+bound $M_n(K)$ for the first direction and $4n^2$ for each
+remaining direction. This proves the desired comparison in
+every dimension.
+\end{proof}
+
+\section{Holomorphic tests for real planar extension}\label{sec:complex}
+
+For $K\subset\C$ infinite and compact let $M_n^{\rm hol}$ be
+defined using $|P'(z)|$ for polynomials in $z$ alone. We keep
+the full real $\EP$ in the ambient plane. This distinction
+matters when interpreting a question stated using holomorphic
+polynomials, such as \cite[Problem~4]{AG}. For compact subsets
+of the real line with their one-dimensional jets,
+Theorem~\ref{thm:growth} already applies.
+
+\begin{theorem}\label{thm:hol}
+For arbitrary positive $U$ the following hold.
+\begin{enumerate}
+\item Some plane compact set $K$ with real $\EP$ satisfies
+$U\prec M^{\rm hol}(K)$ if and only if
+$\log^+U_n=O(n^\theta)$ for \emph{some} $\theta<1$.
+\item Some infinite plane compact set without real $\EP$
+satisfies $M^{\rm hol}(K)\prec U$ if and only if $n=o(U_n)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{A uniform logarithmic potential}
+We first describe the effect of the exponent two in
+\eqref{eq:cover}. For all large $s$ and $z\in K$ with
+$K$ satisfying real $\EP$, there is a probability measure
+$\mu$ supported on $K\cap B(z,e^{-s})$ such that for every
+$w\in\C$,
+\begin{equation}\label{eq:logmass}
+        \mu(B(w,e^{-t}))\le C(s/t)^\alpha \qquad(t\ge s)
+\end{equation}
+with fixed $C$ and $\alpha>1$. Indeed use the splitting
+argument of Proposition~\ref{prop:logabove} with some
+$J,N$ satisfying $N>2J$, distributing mass equally among
+the children. At depths $J^i s\le t<J^{i+1}s$ a ball
+meets at most two level $i$ pieces (one if the separation
+constant is increased). This proves \eqref{eq:logmass} with
+$\alpha=\log N/\log J$. In particular
+\[
+       \sup_w\int\log^+\frac1{|w-x|}\,d\mu(x)
+          \le s+\int_s^\infty C(s/t)^\alpha\,dt\le C_0 s .
+\]
+The omitted tail after truncation at any $T\ge s$ tends to
+zero uniformly in $w$ for fixed $s$. The logarithmic
+potential is consequently continuous, by uniform approximation
+on compact sets by continuous truncated potentials.
+
+\begin{proof}[Upper bound for Theorem~\ref{thm:hol}(i)]
+Fix $z\in K$, $L$ large, and take the measure above for
+$s=2L$. Write $D_L=\{w:|w-z|<e^{-L}\}$ and
+\[
+       W(w)=\int\log\frac{3e^{-L}}{|w-x|}\,d\mu(x).
+\]
+On $\overline D_L$ we have $W\le C_1L$. On $\partial D_L$
+we have $W\le\log6$, whereas on $D_{2L}$ we have $W\ge L$.
+The function is harmonic off the support.
+
+For $\|P\|_K\le1$, $\deg P\le n$, put
+$U_z(L)=\log^+\|P\|_{D_L}$. The maximum principle in
+$D_L\setminus K$ gives
+\[
+        \log|P|\le U_z(L)
+               \left(1-\frac{W-\log6}{C_1 L}\right).
+\]
+Indeed the factor on the right is nonnegative on $K$ and
+at least one on the outer circle. Consequently
+$U_z(2L)\le (1-c) U_z(L)$ for a fixed $0<c<1$, uniformly
+in $z$. At one fixed large $L_0$ we have
+$U_z(L_0)\lesssim n$. To see this, use a measure
+\eqref{eq:logmass} at fixed depth, integrate $\log|P|\le0$
+on $K$, and subtract the integral from $\log|P(w)|$.
+Each root $\zeta$ contributes at most a constant to
+$\log|w-\zeta|-\int\log|x-\zeta|\,d\mu(x)$ for $w$ in a
+fixed bounded neighborhood of $K$, by the potential bound for
+bounded roots and direct comparison for distant roots.
+Constants and the zero polynomial cause no difficulty.
+
+Iteration and monotonicity give
+$U_z(T)\le C n T^{-\beta}$ for some $\beta>0$.
+Cauchy's inequality at radius $e^{-T}$ gives
+$\log|P'(z)|\le T+C n T^{-\beta}$. Take
+$T=n^{1/(1+\beta)}$ for large $n$. This proves the required
+strictly sublinear power.
+\end{proof}
+
+\subsection{Disks realizing exponents near one}
+\begin{proof}[Construction for Theorem~\ref{thm:hol}(i)]
+Fix $1<\lambda<2$ and set
+\[
+   s_j=4\cdot2^j,\qquad a_j=e^{-s_j},\qquad
+   K=\{0\}\cup\bigcup_{j\ge0}
+             \overline{B}(a_j,e^{-H s_j})\subset\C ,
+\]
+where $H>2$ will be chosen large. This set has real $\EP$
+by Corollary~\ref{cor:balls}. Here are the uniform details.
+For an anchor in the $j$th disk with $a_j\ge r/4$, its
+$r$-ball contains a subdisk of radius at least a constant
+times $\min(r,(r/4)^H)$. For anchors in the remaining disks
+and for zero, take the first $i$ with $a_i\le r/4$. Then
+$a_i>(r/4)^2$ for small $r$ and that entire disk fits in
+the ball. Thus exponent $2H$ suffices.
+
+For $k\ge1$ use
+\[
+    P_k(z)=z\prod_{j<k}(1-z/a_j)^{m_j},\qquad
+    m_j=\lceil(2\lambda)^{k-j}\rceil .
+\]
+We have $P_k'(0)=1$. On the $j$th disk with $j<k$ the $j$th
+group of factors contributes at most $-(H-1)s_j m_j$ to
+$\log|P_k|$. For $\ell>j$ the total positive contribution is
+at most
+\[
+      \sum_{j<\ell<k} 2s_\ell m_\ell
+                  \le 4s_j m_j\sum_{r\ge1}\lambda^{-r}.
+\]
+For $\ell<j$ use $\log|1-z/a_\ell|\le 2 e^{s_\ell-s_j}$.
+Dividing the sum of these terms with their multiplicities by
+$m_j$ gives an upper bound
+\[
+            4\sum_{r\ge1}(2\lambda)^r
+                              \exp(-4\cdot2^{r-1})<\infty .
+\]
+This estimate retains the multiplicities of the earlier roots,
+which can be very large. Taking $H$ large in terms of $\lambda$
+gives $\log|P_k|\le -s_jm_j\le-s_k$ there. For $j\ge k$
+all groups are earlier and the same summation with
+$m_\ell\le2(2\lambda)^{j-\ell}$ gives $O(1)$ in total.
+The initial factor $z$ gives $\log|P_k|\le -s_k+O(1)$.
+
+It follows that $\log M_{n_k}^{\rm hol}(K)\ge s_k-O(1)$,
+where $n_k=\deg P_k\asymp (2\lambda)^k$. Monotonicity fills
+the intervening degrees, giving a lower bound of order
+$n^{\log 2/\log(2\lambda)}$ for the logarithm. Choose
+$\lambda$ close enough to one to exceed the prescribed exponent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hol}(ii)]
+Powers of $z-z_0$ with $z_0$ one endpoint of a diametral
+pair give $M_n^{\rm hol}\ge n/\diam K$. For the other
+direction take the unit circle. It lacks real $\EP$ by the
+polynomial $|z|^2-1$ and Corollary~\ref{cor:slack}.
+Its factors are $O(n)$, since the reversed-polynomial bound
+controls the norm on the disk of radius $1+1/n$ by $e$
+times the norm on the circle. Apply Cauchy's inequality.
+In fact the disk and the circle have identical holomorphic
+factors by the maximum principle for $P$ and $P'$, and
+opposite extension properties.
+\end{proof}
+
+\section{Values, multiplicities and a deletion test}\label{sec:ideals}
+
+\subsection{The intermediate problem}
+For a compact set $K\subset\R$ let $\mu:K\to
+\{1,2,\ldots\}\cup\{\infty\}$ be infinite at every
+accumulation point of $K$. Write
+\begin{equation}\label{eq:Imu}
+ I_\mu=\{f\in C^\infty(\R): f^{(j)}(x)=0
+                     \text{ for }x\in K,\ 0\le j<\mu(x)\}.
+\end{equation}
+Our problem is whether the quotient map by $I_\mu$ has a
+continuous linear right inverse. By the description of closed
+ideals in one dimension recalled in \cite[\S2]{FJW}, this is
+the general problem for closed ideals with compact zero set.
+At an accumulation point a smooth function vanishing on $K$ is
+automatically flat. Thus we may take multiplicity infinity
+there without changing the ideal. For \emph{values only} take
+multiplicity one at every isolated point. This is the smooth
+restriction problem of \cite{FJW}. At the other extreme the
+choice $\mu\equiv\infty$ gives full Whitney extension.
+
+Assume for convenience that $\diam K\le1$, by scaling.
+A finite multiset $S$ in $K$ is \emph{admissible} if its
+multiplicity $m_S(x)$ never exceeds $\mu(x)$. A site $x$
+is \emph{available} for $S$ if $m_S(x)<\mu(x)$.
+Define
+\[
+    P_j(x,S)=\max_{\substack{T\le S\\|T|\le j}}
+                       \prod_{z\in S-T}|x-z|,
+       \qquad
+    U_j(E,S)=\max_{\substack{x\in E\\x\ {\rm available}}} P_j(x,S)
+                   \quad(E\subset K\text{ compact}).
+\]
+Here $T\le S$ means inclusion with multiplicities. The first
+product retains the largest $(|S|-j)_+$ distances. We use
+the value one for an empty product and zero for a maximum
+over no available sites. Otherwise the latter maximum is
+attained since the unavailable sites are finitely many
+isolated points of $K$.
+
+\begin{theorem}[Deletion test]\label{thm:trim}
+The ideal \eqref{eq:Imu} is complemented if and only if
+there exists an integer $b\ge0$ with the following property.
+For every integer $n>b$ there are an integer $m\ge2n$ and
+$r_0>0$ such that for every admissible $S$ with $|S|\le4m$,
+every available $a\in K$ and every $0<r<r_0$, some available
+$y\in K\cap B(a,r)$ satisfies
+\begin{equation}\label{eq:trim}
+                       r^m P_n(a,S)^2\le P_b(y,S).
+\end{equation}
+One may use just dyadic radii. Repetitions in $S$ are subject
+only to the multiplicities. In particular in the values-only
+case one can repeat an accumulation point.
+\end{theorem}
+
+The number $b$ has intrinsic meaning. For smooth $f$ put
+\[
+   D_j(f;E)=
+    \sup_{\substack{L\ {\rm admissible\ in}\ E\\1\le |L|\le j+1}}
+              |f[L]|,\qquad D_j(f)=D_j(f;K),
+\]
+where $f[L]$ denotes the Hermite divided difference. A repeated
+site alone, $j+1$ times, gives $f^{(j)}(x)/j!$. Each seminorm
+descends to the quotient. The admissible $b$ in the theorem
+are exactly the orders for which $D_b$ is a dominating norm,
+meaning
+\begin{equation}\label{eq:dnmu}
+       \forall n>b\quad\exists h\ge n,\ C>0\quad
+                      D_n(f)^2\le C D_b(f)D_h(f)
+                        \quad\text{for all smooth }f .
+\end{equation}
+In particular, at an isolated site $\mu(x)>b+1$ is impossible
+when $D_b$ is dominating. Indeed one can use a function
+supported near this point with a zero there of order $b+1$.
+The empty set gives a zero quotient and the test is vacuous.
+
+\subsection{The quotient topology}
+For values alone the use of divided differences on the line
+is classical, see \cite[\S11]{Gon25}. We give the details
+needed for arbitrary multiplicities.
+
+\begin{lemma}\label{lem:quot}
+Take a closed bounded interval $I$ with $K$ in its interior.
+Let $q_n(f)$ be the infimum of the $C^n(I)$ norm over smooth
+representatives of $f+I_\mu$. Then
+\[
+                         D_n(f)\le q_n(f)\le C_{n,I}D_n(f).
+\]
+The constant is independent of $K$ and the multiplicities.
+In particular the $D_n$ give the quotient topology.
+\end{lemma}
+\begin{proof}
+The first bound follows from the mean value formula.
+Write $D=D_n(f)$. We first construct $g\in C^n(I)$
+of norm at most $C_{n,I}D$ matching all prescribed derivatives
+through order $n$.
+
+Take a finite set of sites and keep
+$\min(\mu(x),n+1)$ copies of each. If there are fewer than
+$n+1$ entries, ordinary Hermite interpolation on the entire
+list works, with the bound by Newton's formula. Otherwise line
+up the entries in order. At each site $x$ start from one copy
+and grow a contiguous list by adding one adjacent entry at a
+time. Choose the smaller of the two \emph{adjacent gaps},
+breaking ties to the left, until the length is $n+1$.
+The chosen list contains all the copies at $x$. Let $P_x$
+be its degree at most $n$ interpolant. Newton's formula bounds
+its $C^n(I)$ norm by $C_{n,I}D$.
+
+For distinct sites $x,y$ put $d=|x-y|$. Join neighboring entries
+with gap at most $d$. The two sites belong to one component.
+If it has fewer than $n+1$ entries, both lists first exhaust
+that component, then make identical choices. Otherwise all
+the entries of either list have distance at most $(n+1)d$
+from both sites. In this case pass from one list to the other
+by changing one entry at a time, keeping common occurrences.
+For a change from $u$ to $v$ with $n$ common entries $Z$, the
+difference of interpolants is, up to sign,
+\[
+     (f[Z,u]-f[Z,v])\prod_{z\in Z}(t-z).
+\]
+This follows from Newton's formula, and the combined multiset
+in this step is admissible. The coefficient has absolute
+value at most $2D$. It is also bounded by
+$C_n d\|f\|_{C^{n+1}(I)}$ since it equals
+$(u-v)f[Z,u,v]$. Thus on $[x,y]$ (with endpoints in either
+order), for $0\le i\le n$,
+\[
+    |P_x^{(i)}-P_y^{(i)}|
+       \le C_n d^{n-i}\min(D,d\|f\|_{C^{n+1}(I)}).
+\]
+Interpolate between the two polynomials on each successive
+gap by a smooth cutoff equal to one near one endpoint and
+zero near the other, rescaled to the gap. Differentiating the
+difference times the cutoff gives a $C^n(I)$ bound
+$C_{n,I}D$ by the first estimate and a $C^{n+1}(I)$ bound
+$C_{n,I}\|f\|_{C^{n+1}(I)}$ by the second.
+Use the first and last polynomials outside the extreme sites.
+For this fixed $f$, all the resulting functions belong to
+a fixed bounded subset of $C^{n+1}(I)$.
+Its closure in $C^n(I)$ is compact. The finite intersection
+property for the closed matching conditions gives $g$.
+
+It remains to justify taking a quotient by the \emph{smooth}
+ideal. The difference $u=f-g$ is flat through order $n$
+on the closed set $H$ of points of multiplicity greater
+than $n$. This includes every accumulation point.
+Approximate $u$ in $C^n(I)$ by cutting it to zero within
+distance $\delta$ of $H$, without changing it beyond
+$3\delta$. Derivatives of order $i$ of the cutoff cost
+$O_i(\delta^{-i})$, for instance by mollifying a distance
+neighborhood indicator. On this neighborhood
+$u^{(i)}=o(\delta^{n-i})$ uniformly by Taylor's theorem and
+continuity of $u^{(n)}$. This proves convergence. The product
+still vanishes to every prescribed order at the remaining
+sites. For each fixed cutoff only finitely many sites remain
+outside the zero neighborhood. Approximate by smooth functions
+vanishing on a slightly smaller neighborhood, then correct
+the finitely many jets by fixed disjoint local Taylor
+polynomials times cutoffs. Only derivatives through order
+$n$ are needed, so the corrections can be made arbitrarily
+small in $C^n$. This proves that $u$ lies in the $C^n(I)$
+closure of $I_\mu$ restricted to $I$. If $H$ is empty the
+finite correction alone suffices. Subtracting the approximants
+from $f$ proves the second bound. Multiplication by a fixed
+cutoff equal to one near $K$ and supported inside $I$ gives
+the assertion about the quotient topology.
+\end{proof}
+
+By \cite[Theorem~2.1]{FJW} every closed ideal in
+$C^\infty(\R)$ has property $(\Omega)$. The splitting theorem
+of Vogt and Wagner in the form used in \cite[\S1]{FJW} now
+gives complementation from $(DN)$ of the quotient.
+Conversely, multiplying a section by a fixed compactly
+supported cutoff equal to one near $K$ embeds the quotient
+into a fixed space of smooth functions of compact support,
+which has $(DN)$. By Lemma~\ref{lem:quot} this is precisely
+existence of a $b$ in \eqref{eq:dnmu}. We can equivalently
+use $D_n\le C D_b^\eta D_h^{1-\eta}$ with one fixed
+$\eta>0$ independent of $n$, $0<\eta<1$. Iterating at the
+successive higher orders gives any fixed exponent below
+one, using the monotonicity of the seminorms.
+
+\section{A root product and a greedy interpolation rule}\label{sec:trim}
+
+For a multiset $S$ put
+\[
+                   W_S(t)=\prod_{z\in S}(t-z).
+\]
+Repeated positions must be counted both when roots are removed
+and when divided differences are formed. The next lemma is
+the reason that the criterion can use only distances.
+
+\begin{lemma}[Deletion and divided differences]\label{lem:trim}
+For $|S|=s$, $|L|=j+1$ one has
+\begin{equation}\label{eq:trimmain}
+ |W_S[L]|\le \binom{s}{j}
+       \max_{\substack{m_L(y)>m_S(y)\\T\le S,\ |T|=j}}
+                          \prod_{z\in S-T}|y-z|.
+\end{equation}
+The maximum is zero if the indexing family is empty.
+Conversely for any $T\le S$, any $a$ and any smooth $\chi$,
+\begin{equation}\label{eq:lowertrim}
+                (\chi W_S)[T,a]=\chi(a)\prod_{z\in S-T}(a-z).
+\end{equation}
+The point $a$ can be a repeated entry of $T$.
+\end{lemma}
+
+\begin{proof}
+Use the identity
+\begin{equation}\label{eq:trimstep}
+       ((t-z)Q)[L]=(x-z)Q[L]+Q[L-\{x\}]\qquad (x\in L)
+\end{equation}
+with the empty divided difference zero. It follows from the
+divided difference product rule, or directly by Newton
+interpolation starting with $x$. Cancelling the entries of
+$T$ successively gives \eqref{eq:lowertrim}.
+
+For \eqref{eq:trimmain} use induction on $s$, starting with
+the constant polynomial one. Choose any occurrence $z$ in $S$
+and a closest $x$ to $z$ in $L$. In \eqref{eq:trimstep} put
+$Q=W_{S-\{z\}}$. In the first term, if $x=z$ there is
+nothing to estimate. Otherwise $z$ does not occur in $L$,
+so each site $y$ supplied by induction still has
+$m_L(y)>m_S(y)$. Use $|x-z|\le |y-z|$ to restore the
+factor corresponding to $z$. This costs at most the maximum
+in \eqref{eq:trimmain} times $\binom{s-1}{j}$.
+
+The second term is zero for $j=0$. Otherwise include $z$ in
+the deletion list. A site $y$ supplied by induction has
+$m_{L-\{x\}}(y)>m_{S-\{z\}}(y)$. This implies
+$m_L(y)>m_S(y)$ also when $y=z$, since in that case $z$
+occurs in $L$ and hence $x=z$. The cost is at most the same
+maximum times $\binom{s-1}{j-1}$. Addition proves the lemma.
+\end{proof}
+
+In particular for compact $E\subset K$ and admissible $S$,
+\begin{equation}\label{eq:Ub}
+              D_j(W_S;E)\le 2^s U_j(E,S).
+\end{equation}
+This estimate does not require that the roots lie in $E$.
+For $S$ supported in $E$, \eqref{eq:lowertrim} gives the
+reverse bound $U_j(E,S)\le D_j(W_S;E)$. Availability is
+essential in this direction. Every measure of smallness on
+a finite list of constraints should vanish for a product
+already having all the required roots.
+
+\begin{lemma}[Greedy expansion]\label{lem:greedy}
+Fix $b$ and compact $E\subset K$. Starting with $S=\varnothing$,
+one can interpolate on $E$ by adding available nodes one at a
+time. If $g$ is the current residual, the next term is
+$c_S W_S$ and
+\begin{equation}\label{eq:greedy}
+       |c_S|U_b(E,S)\le C_s D_b(f;E),\qquad
+       |c_S|\le\|f\|_{C^s(I)},\qquad s=|S|.
+\end{equation}
+The constants are independent of $f$ and of $E$.
+The process stops only when the available nodes in $E$ run
+out or a prescribed length is reached.
+\end{lemma}
+
+\begin{proof}
+At each step take an available node $x$ maximizing $P_b(x,S)$.
+The residual is divisible in smooth functions by $W_S$ since
+the previous data have already been matched, with their
+multiplicities. The Newton coefficient is
+\[
+              c_S=f[S,x]=g[S,x]=(g/W_S)(x).
+\]
+In the second equality we used that the interpolant so far has
+degree less than $s$. The mean value formula gives the second
+bound of \eqref{eq:greedy}. Take a maximizing deletion $T$
+for $P_b(x,S)$. By \eqref{eq:lowertrim} and admissibility
+of $[T,x]$,
+\[
+             |c_S|U_b(E,S)=|g[T,x]|\le D_b(g;E).
+\]
+Thus \eqref{eq:Ub} bounds $D_b(g-c_SW_S;E)$ by
+$(1+2^s)D_b(g;E)$. This gives the first bound inductively,
+with $C_s=\prod_{i<s}(1+2^i)$. If $U_b(E,S)=0$, the same
+argument works without any division by that number.
+\end{proof}
+
+The choice in Lemma~\ref{lem:greedy} depends only on the nodes
+and their allowed multiplicities. For $b=0$ it is ordinary
+maximization of the product of distances to the preceding
+points, with ties allowed.
+
+\section{Proof of the deletion test}\label{sec:trimtest}
+
+We use also a version in which the length of $S$ is unrestricted.
+
+\begin{proposition}\label{prop:allS}
+For a fixed $b$, \eqref{eq:dnmu} and the test in
+Theorem~\ref{thm:trim} are both equivalent to the following
+condition. There is a $\gamma\in(0,1)$ such that for every
+$n>b$ there exists $H_n>0$ and for every $s\ge0$ there is
+a constant $C_{n,s}$ with
+\begin{equation}\label{eq:allS}
+     P_n(a,S)\le C_{n,s}r^{-H_n}
+                    U_b(K\cap B(a,r),S)^\gamma .
+\end{equation}
+This is required for all admissible $S$ of size $s$, all
+available $a$ and $0<r\le1$. The cost $H_n$ is independent
+of $s$. If the condition holds for some $\gamma$, it holds
+for every $\gamma\in(0,1)$, allowing $H_n$ to change.
+\end{proposition}
+
+\subsection{Necessity}
+Assume \eqref{eq:dnmu} and choose $n>b$. Use a smooth cutoff
+$\chi$ equal to one near $a$ and supported in $B(a,r/2)$,
+with derivatives of order $i$ bounded by $C_i r^{-i}$.
+Apply \eqref{eq:dnmu} to $\chi W_S$. For $T$ attaining
+$P_n(a,S)$ the list $[T,a]$ is admissible in the whole of
+$K$, even if $T$ is not supported near $a$. Thus
+\eqref{eq:lowertrim} gives
+\[
+        P_n(a,S)\le D_n(\chi W_S),\qquad
+        D_h(\chi W_S)\lesssim_{s,h} r^{-h}.
+\]
+For the low norm we claim
+\begin{equation}\label{eq:cutlow}
+ D_b(\chi W_S)\le C_{b,s}r^{-b} U_b(K\cap B(a,r),S).
+\end{equation}
+In fact for order $i\le b$ we can use $r^{-i}$.
+For a list inside $B(a,r)$ use \eqref{eq:Ub} and the
+divided difference product rule, in which the two orders
+sum to $i$. This rule follows by induction from the
+recursion for distinct nodes and then by continuity for
+repetitions. A list outside the support gives zero if all
+its entries are outside. In the remaining case a list
+leaving $B(a,r)$ and meeting the support has diameter at
+least $r/2$, so the recursion at the two extremes and
+induction on $i$ give the bound as well.
+
+We obtain
+\[
+            P_n(a,S)^2\le C_{n,s}'r^{-b-h}U_b(K\cap B(a,r),S).
+\]
+Choose any $m\ge2n$ with $m>b+h$ and then absorb the constants
+for $s\le4m$ by decreasing $r_0$. This proves
+\eqref{eq:trim}. Applying instead the interpolating inequality
+with exponent $\gamma$ proves \eqref{eq:allS} with
+$H_n=b\gamma+h(1-\gamma)$, increasing it if necessary.
+
+\subsection{Sufficiency}
+Assume first \eqref{eq:trim}, even just for dyadic radii.
+Fix $n,m$ and put $l=4m$. Take a representative $f$ with
+$\|f\|_{C^{l+n}(I)}\le1$. Let $\delta=D_b(f)$, and for
+small $\delta>0$ choose a permitted $r$ with
+$r^l\le\delta<2^l r^l$.
+
+Consider an admissible list $Z$ of length at most $n+1$
+and diameter at most $r$. Choose any $x_0\in Z$ and put
+$E=K\cap B(x_0,2r)$. Apply Lemma~\ref{lem:greedy} on $E$
+for $l$ steps or until exhaustion. For every $a$ in $Z$
+available for the current $S$, the ball $B(a,r)$ is in
+$B(x_0,2r)$. Consequently
+\[
+ \begin{aligned}
+   |c_S|^2 P_n(a,S)^2
+     &\le r^{-m}|c_S|^2 U_b(E,S)\\
+     &\lesssim_l r^{-m}\delta\lesssim_l r^{3m}.
+ \end{aligned}
+\]
+Use \eqref{eq:trimmain}, taking only sites in $Z$.
+Each term of the interpolant has divided difference on $Z$
+of size $O_l(r^{3m/2})$.
+
+At exhaustion the residual divided difference is zero.
+Otherwise the residual has $l$ zeros counted with
+multiplicities in the interval of radius $2r$, and its
+$l$th derivative is that of $f$. Applying Rolle's theorem
+successively and using the mean value estimate bounds its
+derivatives of orders $i\le n$ on the interval by
+$(4r)^{l-i}$, for small $r$ with the interval inside $I$.
+This bounds the residual divided difference by
+$O_l(r^{l-n})$. These arguments also apply to lists made
+of one repeated point.
+
+For lists of larger diameter use the recursion at the
+extremes, continuing on each sublist until the diameter is
+at most $r$. This costs at most $(2/r)^n$. Thus
+\[
+      D_n(f)\lesssim_{l,n} r^{3m/2-n}\le r^m\le\delta^{1/4}
+\]
+with the fixed implicit constant on the whole bound. When
+$\delta=0$ take arbitrarily small $r$, and for $\delta$
+bounded away from zero use the trivial bound.
+Rescale and take the infimum over representatives in the high
+norm. Lemma~\ref{lem:quot} gives the interpolation inequality
+with exponent $1/4$, hence \eqref{eq:dnmu}.
+
+For \eqref{eq:allS} the same argument works with
+$l\ge\max\{4n,2(H_n+n+1)/\gamma\}$, $r=\delta^{1/l}$. For every
+term we now have
+\[
+        |c_S|P_n(a,S)
+                 \lesssim_{n,l} r^{-H_n}
+                       |c_S|^{1-\gamma}\delta^\gamma .
+\]
+After the recursion the exponent of $\delta$ is at least
+$\gamma/2$. The residual is bounded by $O_l(r^{l-2n})$
+after recursion. Here $1-2n/l\ge 1/2$. We have proved
+Proposition~\ref{prop:allS} and Theorem~\ref{thm:trim}.
+
+\begin{corollary}\label{cor:least}
+A bi-H\"older bijection of compact sets on the line which
+carries the multiplicities to one another preserves the
+set of dominating orders $b$. In particular it preserves
+existence of a continuous linear extension for values only.
+\end{corollary}
+\begin{proof}
+Use the two bounds of Corollary~\ref{cor:holder} on distances.
+For a target radius $r$ take source radius $(r/C)^{1/\alpha}$
+with $C\ge1$. The image of the source ball lies in the
+target ball. The target $P_n$ is bounded above by a fixed
+multiple of the source $P_n^\alpha$, and the target $U_b$
+is bounded below by a fixed multiple of the source
+$U_b^\beta$ on that ball. These constants may depend on $s$.
+Thus \eqref{eq:allS} transfers with exponent
+$\alpha\gamma/\beta$ and the same $H_n$. Apply the inverse
+map for the converse.
+\end{proof}
+
+\section{How to find the least dominating order}\label{sec:weak}
+
+Put $N(E)=\sum_{x\in E\cap K}\mu(x)$, allowing infinity.
+For values only, a necessary annulus condition was given in
+\cite[Theorem~4.1]{FJW}. We give a converse with a precise
+distinction between the two forms of interpolation. Continue
+to assume $K$ compact.
+
+\begin{theorem}[One step of interpolation]\label{thm:weak}
+Fix an integer $b\ge0$. The following are equivalent.
+\begin{enumerate}
+\item There are $A>1$ and $r_0>0$ such that for all $a\in K$,
+$0<r<r_0$,
+\begin{equation}\label{eq:ann}
+ N(B(a,r^A))\ge b+2
+     \quad\Longrightarrow\quad
+       \exists x\in K\quad r^A\le |x-a|\le r.
+\end{equation}
+\item For some $0<\eta<1$, $h>b$ and $C>0$ one has
+$D_{b+1}\le C D_b^\eta D_h^{1-\eta}$.
+\item For every $n>b$ there are $0<\eta_n<1$ and $C_n>0$
+such that
+\[
+                     D_n\le C_n D_b^{\eta_n} D_{n+1}^{1-\eta_n}.
+\]
+\end{enumerate}
+If the ideal is complemented, its least dominating order is
+exactly the least $b$ satisfying \eqref{eq:ann}.
+\end{theorem}
+
+\begin{proof}
+Assume (ii). If the annulus is empty but the inner ball
+contains at least $b+2$ entries, take an admissible list of
+that length there. Write it as $[S,y]$, with $|S|=b+1$.
+Use a cutoff $\chi$ as in \eqref{eq:cutlow}, centered at $a$
+and equal to one on $B(a,r/4)$. For small $r$,
+\[
+   D_{b+1}(\chi W_S)\ge 1,\qquad
+   D_b(\chi W_S)\lesssim r^{A-b},\qquad
+   D_h(\chi W_S)\lesssim r^{-h}.
+\]
+Indeed one factor remains after $b$ deletions and its absolute
+value is at most $2r^A$ on $K\cap B(a,r)$. The constants are
+independent of $a,r$. Taking $A>b+h(1-\eta)/\eta$ gives (i).
+
+For (i) implies (iii) we prove by induction on $n\ge b$ that
+if $\|f\|_{C^{n+1}(I)}\le1$ and $D_b(f)\le\delta$ for small
+$\delta>0$, then $D_n(f)\lesssim_n\delta^{\eta_n}$ for some
+$\eta_n>0$. Start with $\eta_b=1$. Given $n>b$ set
+\[
+      t_0=\delta^\eps,\qquad t_{i+1}=\tfrac12 t_i^A
+                         \quad(0\le i<n).
+\]
+Here $\eps>0$ will be made small depending on $n,A,\eta_{n-1}$.
+In particular $t_n=c_{n,A}\delta^{\eps A^n}$.
+
+For an admissible $L$ of length $n+1$ and diameter at least
+$t_n$, the recursion gives
+$|f[L]|\lesssim_n\delta^{\eta_{n-1}}/t_n$.
+Otherwise, fix $a\in L$. The entries of $L$ are counted in
+$N(B(a,t_i^A))$ for every $i<n$. Hence we have $n$ points
+in the successive annuli $[2t_{i+1},t_i]$ about $a$.
+Together with $a$ these give $n+1$ points separated by at
+least $t_n$. Interpolate $f$ there by a polynomial $Q$ of
+degree at most $n$. Lagrange's formula gives
+$|Q^{(n)}|\lesssim_n\delta t_n^{-n}$.
+On the interval of radius $t_0$ about $a$ the $n$th
+derivative of $f-Q$ has a zero by Rolle's theorem and its
+derivative is bounded by one. Thus
+\[
+        |f[L]|\lesssim_n\delta t_n^{-n}+t_0 .
+\]
+Choose $\eps A^n<\min(\eta_{n-1},1/n)$. Both estimates give
+positive powers and the induction follows. Rescaling and
+taking the infimum as in Section~\ref{sec:trimtest} prove
+(iii). The implication from (iii) to (ii) is immediate.
+
+Finally, if $D_k$ is already dominating and $b<k$ satisfies
+(i), apply (iii) at $k$ and substitute in \eqref{eq:dnmu}
+with base order $k$. This gives a fixed positive exponent
+of $D_b$ for all higher orders. The intervening orders are
+bounded by $D_k$. Thus $D_b$ is dominating. The other direction
+follows from (ii).
+\end{proof}
+
+One consequence of the proof is that the loss of uniformity
+in the exponent in (iii) is the only possible obstruction once
+(ii) holds. Section~\ref{sec:sequences} gives a compact set
+where (i) holds for $b=0$ but there is no dominating order.
+
+\section{Replacing isolated points by clusters}\label{sec:clouds}
+
+\subsection{Uniformly bounded clusters}
+A bounded number of nearly coincident conditions can affect
+the least dominating order. They are much less consequential
+for existence of a dominating order.
+
+\begin{theorem}\label{thm:clusters}
+Let $K,\widetilde K$ be compact subsets of the line and let
+$\pi\colon\widetilde K\to K$ be onto. Assume that each
+accumulation point of $K$ has a single preimage, and that
+over each isolated point the sum of the prescribed
+multiplicities in $\widetilde K$ is at most $L<\infty$.
+As before, multiplicities at accumulation points are infinite.
+Suppose for $\pi(u)\ne\pi(v)$ that
+\begin{equation}\label{eq:cluster}
+ c|\pi(u)-\pi(v)|^\beta\le |u-v|
+                  \le C|\pi(u)-\pi(v)|^\alpha ,
+          \qquad c,C>0,\quad 0<\alpha\le1\le\beta .
+\end{equation}
+Then the ideal for the prescribed multiplicities on
+$\widetilde K$ is complemented if and only if smooth
+restrictions by values on $K$ admit a continuous linear
+extension. There is no lower bound on spacings within a fiber.
+\end{theorem}
+
+\begin{proof}
+Take both diameters at most one, $c\le1\le C$ and $L$ a
+positive integer. A point over an accumulation point is
+itself an accumulation point by the upper bound in
+\eqref{eq:cluster}. On $K$ use the multiplicity for values
+only. We transfer \eqref{eq:allS} in each direction.
+
+Suppose first it holds on $K$ with $b,\gamma$.
+Set $B=L(b+1)-1$. For a multiset $\widetilde S$ of size
+$s$ on $\widetilde K$ and an available anchor $u$ write
+$a=\pi(u)$. Form $S$ by projecting, retaining repetitions
+at accumulation points but retaining just one root at each
+occupied isolated point. If $a$ is isolated discard its
+root as well. Then $a$ is available. For $n>B$,
+\[
+              P_n(u,\widetilde S)
+                \le C^s P_n(a,S)^\alpha .
+\]
+Indeed keep just one representative of each retained
+occurrence and use the upper distance estimate. The estimate
+also holds for identical points.
+
+Apply \eqref{eq:allS} at $a$ with radius $(r/C)^{1/\alpha}$.
+For the maximizing witness $y$ take its preimage $v$ if $y$
+is an accumulation point, take $u$ if $y=a$, and otherwise
+take any point above $y$. In the last case the fiber contains
+no roots. In all cases $v$ is available in $B(u,r)$. A
+deletion of at most $b$ occurrences at $y$ can be lifted by
+deleting the entire corresponding groups of roots and, if
+$a$ is isolated, the at most $L-1$ roots over $a$. Thus
+\[
+             P_B(v,\widetilde S)
+                   \ge c^s P_b(y,S)^{L\beta}.
+\]
+Each remaining group has at most $L$ members. If $y$ is
+itself a remaining root, the right side is zero. These
+two estimates give \eqref{eq:allS} upstairs with exponent
+$\alpha\gamma/(L\beta)$. The bounds on the sizes of the lists
+can enter the multiplicative constants but do not affect the
+power of $r$.
+
+Conversely suppose \eqref{eq:allS} holds on $\widetilde K$
+with $b,\gamma$. Take $S$ on $K$ of size $s$ and available
+$a$. Lift every isolated root to its \emph{entire} fiber
+with full multiplicities, and lift every other occurrence
+to its unique preimage. Take any $u$ above $a$. For $n>b$
+the resulting list has size at most $Ls$, and
+\[
+      P_{Ln}(u,\widetilde S)\ge c^{Ls} P_n(a,S)^{L\beta}.
+\]
+Use \eqref{eq:allS} upstairs with order $Ln$ and radius
+$cr^\beta$. For any available witness $v$ there, $y=\pi(v)$
+is available in $B(a,r)$. No isolated root of $S$ can lie
+under $v$. Retaining one representative for each occurrence
+of $S$ gives
+\[
+                 P_b(v,\widetilde S)\le C^{Ls}P_b(y,S)^\alpha .
+\]
+This proves \eqref{eq:allS} downstairs with exponent
+$\alpha\gamma/(L\beta)$.
+\end{proof}
+
+\subsection{All closed ideals of the line}
+Here and below local boundedness on the isolated points means
+boundedness over all such points in each compact interval,
+including intervals containing accumulation points.
+
+\begin{corollary}\label{cor:ideals}
+A closed ideal in $C^\infty(\R)$ is complemented if and only
+if the following two conditions hold.
+\begin{enumerate}
+\item Smooth restrictions by values on its zero set admit a
+continuous linear extension.
+\item The multiplicities at the isolated points of the zero
+set are locally bounded.
+\end{enumerate}
+A distance test in (i) is obtained by adjoining two intervals
+as below and using Theorem~\ref{thm:trim} for values only.
+\end{corollary}
+\begin{proof}
+For a compact zero set use Theorem~\ref{thm:clusters} with
+$\pi$ the identity. Necessity of the bound on multiplicities
+follows from \eqref{eq:dnmu}.
+
+For a general closed zero set $K$ choose arbitrarily large
+$R>1$ so that neither $R$ nor $-R$ is an isolated point of
+$K$. This avoids only countably many radii. Put
+\[
+   J_R=[-R-1,-R]\cup[R,R+1],\qquad
+   K_R=(K\cap[-R,R])\cup J_R .
+\]
+Use infinite multiplicity on $J_R$. We claim that the
+quotient by $I_\mu$ has a continuous linear section if and
+only if the compact problems have sections along an unbounded
+sequence of such radii.
+
+Given a section on $K$, let $P$ be its composition with the
+quotient map, acting on smooth functions. First extend the
+jets of $f$ on $J_R$ by a continuous linear operator, obtaining
+$g$. Such an operator exists by Corollary~\ref{cor:balls}.
+The function $u$ equal to $f-g$ inside $(-R,R)$ and zero
+elsewhere is smooth since all its derivatives vanish at the
+endpoints. Its data on $K$ depend only on the prescribed
+data of $f$ on $K_R$. Apply $P$ to $u$. At either endpoint
+in $K$ the result is flat, so it can be set equal to zero
+beyond that endpoint. At an endpoint outside $K$ cut it to
+zero smoothly within the gap, on the inside of the endpoint.
+These are continuous linear operations on the indicated
+subspaces. The resulting function plus $g$ gives the desired
+section on $K_R$ by the quotient topology.
+
+In the reverse direction, split $f$ by a smooth locally finite
+partition of unity of compact supports. For each piece choose
+$R$ so large that its support lies in $(-R,R)$. Apply the
+compact section to the data of the piece, then localize again
+inside $(-R,R)$ by a cutoff equal to one near its support.
+Choose the enlarged supports locally finite. Since the
+prescribed conditions form an ideal, the sum matches the
+data on $K$, annihilates $I_\mu$ and is continuous. This
+proves the claim. It applies also to values only, since the
+added intervals consist of accumulation points. The compact
+result gives the corollary.
+\end{proof}
+
+\subsection{A sequence criterion}\label{sec:sequences}
+We apply the test to clusters on a sequence of scales.
+For isolated points without clustering compare
+\cite[Proposition~4.4 and Examples 4.6--4.7]{FJW}.
+Let $x_j$ be real, $j\ge1$, and put
+\[
+   |x_j|=\rho_j=e^{-q_j},\qquad
+   1>\rho_1>0,\qquad 0<\rho_{j+1}\le c\rho_j,\qquad 0<c<1 .
+\]
+Both signs may occur. The criterion uses a window of fixed
+length before $k$, chosen before $k$ tends to infinity.
+
+\begin{corollary}\label{cor:seq}
+Smooth restrictions by values on $K=\{0\}\cup\{x_j:j\ge1\}$
+admit a continuous linear extension if and only if
+\begin{equation}\label{eq:back}
+     \lim_{h\to\infty}\liminf_{k\to\infty}
+                  \frac{q_{k-1}+\cdots+q_{k-h}}{q_k}
+                                  =+\infty .
+\end{equation}
+The same criterion works if every $x_j$ is replaced by a
+nonempty finite set at absolute distances in
+$[\rho_j,C\rho_j]$ from zero, $1\le C<1/c$, with uniformly
+bounded total multiplicity per set.
+\end{corollary}
+\begin{proof}
+The last assertion follows from Theorem~\ref{thm:clusters}
+since distances between different groups are comparable to
+the larger of their scales. Scaling the whole set adds only
+a constant to the $q_j$, so assume diameter at most one.
+
+For necessity take \eqref{eq:allS} with $\gamma=1/2$ and
+$n>b$. For $i=k-h\ge1$ take $a=0$, $r=\rho_i$ and as roots
+the $h$ points $x_i,\ldots,x_{k-1}$ and $n$ copies of zero.
+Writing $Q=\sum_{\ell=i}^{k-1}q_\ell$, we have
+\[
+ P_n(0,S)=e^{-Q},\qquad
+ U_b(K\cap B(0,r),S)\le 2^h e^{-Q-(n-b)q_k}.
+\]
+Indeed an available point in the ball has modulus at most
+$\rho_k$. Each earlier factor is bounded by $2\rho_\ell$
+and the $n$ other factors by $\rho_k$, so deletion costs at
+most $\rho_k^{-b}$ in the product of these bounds. Hence
+\[
+  (n-b)q_k\le Q+2H_n q_i+O_{n,h}(1)
+            \le (1+2H_n/h)Q+O_{n,h}(1).
+\]
+Take $k\to\infty$ first, then $h\to\infty$, then let $n$
+increase.
+
+Conversely assume \eqref{eq:back}. In particular $q_j/q_{j-1}$
+is bounded for $j\ge2$, since the preceding sum is at most
+$h q_{j-1}$. We prove \eqref{eq:allS} with $b=0$ and
+$\gamma=1/2$. Fix $n\ge1$ and choose $h$ such that
+\[
+              \sum_{\ell=k-h}^{k-1}q_\ell\ge2n q_k
+                     \quad\text{for all sufficiently large }k .
+\]
+Fix $S$ of size $s$ and available $a$. If $|a|\ge r/2$,
+all distances from $a$ to roots are at least $(1-c)r/2$.
+Thus $P_0(a,S)\ge((1-c)r/2)^n P_n(a,S)$.
+
+Otherwise let $j$ be the first index with $\rho_j\le r/2$.
+Let $k\ge j$ be the first index with $y=x_k$ available.
+It exists since $S$ is finite. Then $y\in B(a,r)$ and
+$|a|\le\rho_k$. For every root $z$,
+\[
+       |y-z|\ge (1-c)\max(\rho_k,|z|)
+          \ge \tfrac{1-c}{2}\max(\rho_k,|a-z|).
+\]
+Keeping a maximizing product for $P_n(a,S)$ and using the
+bound by a multiple of $\rho_k$ from below on the deleted
+factors yields
+\begin{equation}\label{eq:seqdet}
+                     P_0(y,S)\ge ((1-c)/2)^s \rho_k^n P_n(a,S).
+\end{equation}
+If $k-j\ge h$ and $k$ is sufficiently large, the preceding
+$h$ points are all roots. Since each has distance at most
+$2\rho_\ell$ from $a$ and at most $n$ can be deleted,
+\[
+  P_n(a,S)\le 2^h\exp\left(-\sum_{\ell=k-h}^{k-1}q_\ell+nq_k\right)
+                 \le 2^h\rho_k^n .
+\]
+In every other case $q_k\le C_n(1+\log(1/r))$, by the
+bounded successive ratios and the choice of $j$.
+Together with \eqref{eq:seqdet} and $P_n\le1$ these estimates
+give \eqref{eq:allS}. The power of $1/r$ is independent of $s$.
+\end{proof}
+
+For $q_j=2^j$ the sum in \eqref{eq:back} divided by $q_k$
+is less than one. Yet \eqref{eq:ann} holds with $b=0$.
+At zero a point of modulus between $r^2$ and $r$ is always
+available for small $r$. At a nonzero site $a$ with a second
+point within $r^A$, one has $|a|\le r^A/(1-c)$, so one can
+use the same observation at zero with radius $r/2$ and
+$A>2$. This separates the weak and uniform conditions.
+
+Finally every integer $b\ge0$ occurs as the least dominating
+order for a complemented values problem. Take $b+1$ distinct
+points near $2^{-j}$ in $[2^{-j},2^{-j}+e^{-j^2}]$ for each
+large $j$ and add zero. Condition \eqref{eq:back} holds and
+Theorem~\ref{thm:clusters} gives order at most $b$, using
+order zero downstairs. For $b>0$ and $r=2^{-j-3}$ the entire
+cluster lies within $r^A$ of any one of its points for each
+fixed $A>1$ and large $j$, with no other points within $r$.
+Thus \eqref{eq:ann} fails at order $b-1$.
+
+\section{Specified values with arbitrary additional derivatives}\label{sec:skips}
+
+Complementability need not behave monotonically under inclusion
+of closed subspaces. Here there is a useful implication for
+every intermediate subspace, as well as a converse for local
+constraints. For $L\ge1$ and compact $K\subset\R$ write
+\[
+      J_L(K)=\{f:f^{(i)}|_K=0\quad (0\le i<L)\}
+                 \ \subset C^\infty(\R).
+\]
+Thus $J_1(K)$ is the values ideal. At the accumulation points
+all members of $J_1(K)$ are flat.
+
+\begin{theorem}[Skipping derivatives]\label{thm:skips}
+Suppose $J_L(K)\subset J\subset J_1(K)$, with $J$ a closed
+linear subspace.
+\begin{enumerate}
+\item If $J$ is complemented then $J_1(K)$ is complemented.
+\item Suppose $J_1(K)$ is complemented. If $J$ is given by
+the value conditions together with arbitrary homogeneous
+linear equations on $(f'(x),\ldots,f^{(L-1)}(x))$ separately
+at each $x\in K$, then $J$ is complemented.
+\end{enumerate}
+The coefficients, the number of equations and the choice of
+orders in (ii) may vary from point to point.
+\end{theorem}
+
+For example one may specify first derivatives at some points
+and third derivatives at others without imposing any second
+derivatives. We will remove the a priori bound on orders in
+Corollary~\ref{cor:skipclosed}. Part (i) allows equations
+coupling different points.
+
+\subsection{Moving several roots to one center}
+
+\begin{lemma}\label{lem:swing}
+Let $T,V$ be multisets of sizes $j,v$ with all entries of
+$T$ at distance at most $\theta u$ from $a$ and all entries
+of $V$ at distance at least $u>0$ from $a$, where
+$0\le\theta\le1$. For $Q_j(t)=(t-a)^j W_V(t)$ one has
+\[
+   \big|Q_j[T,a]-W_V(a)\big|
+            \le \left(\binom{j+v}{j}-1\right)2^v\theta |W_V(a)|.
+\]
+\end{lemma}
+\begin{proof}
+The assertion is exact for $j=0$. In the induction step, pick
+$x\in T$. By \eqref{eq:trimstep},
+\[
+       Q_j[T,a]=(x-a)Q_{j-1}[T,a]+Q_{j-1}[T-\{x\},a].
+\]
+Apply \eqref{eq:trimmain} to the first divided difference on
+the right. For any of its possible sites $y$, majorize each
+factor $|y-z|$ by $2\max(u,|a-z|)$. Before the factors of
+two are inserted, the product of these bounds for the
+$j-1+v$ roots is $u^{j-1}|W_V(a)|$. Deleting $j$ of them
+costs at most $u^{-j}$ and at most $v$ factors of two remain.
+If there are too few roots, the difference is zero.
+Consequently the first term on the right is bounded by
+$\binom{j-1+v}{j}2^v\theta|W_V(a)|$. Now apply induction
+to the second term and use Pascal's identity.
+\end{proof}
+
+\subsection{Proof of (i). Concentrating the near roots}
+Scale to $\diam K\le1$. Denote by $q_i^J$ the quotient seminorm
+defined using $\|\cdot\|_{C^i(I)}$ on a fixed interval containing
+$K$ in its interior. Use $D_i^1,D_i^L$ for the divided difference
+norms for $J_1(K),J_L(K)$ respectively. By Lemma~\ref{lem:quot},
+\[
+               D_i^1\le q_i^J\le C_i D_i^L .
+\]
+The $q_i^J$ define the quotient topology, again by a fixed cutoff.
+A section gives $(DN)$ of this quotient as in
+Section~\ref{sec:ideals}. Thus there is $b\ge0$ such that
+for each $j\ge b$ and each $0<\eta<1$ there are $h,C$ with
+\begin{equation}\label{eq:between}
+       D_j^1(f)\le C D_b^L(f)^\eta\|f\|_{C^h(I)}^{1-\eta}.
+\end{equation}
+The fixed low quotient order here is $b$. We can use any
+dominating order of the intermediate quotient.
+
+We prove \eqref{eq:allS} for values with base order $B=b$.
+Fix $n>B$. Given a list $S$ admissible for values, of size $s$,
+and an available anchor $a$, put its distances from $a$ in
+nondecreasing order $d_1,\ldots,d_s$. Set $d_i=1$ for $i>s$.
+Write
+\[
+       P_i=\prod_{\ell>i}d_\ell,\quad D=P_n,\quad
+       U=U_B(K\cap B(a,r),S).
+\]
+Assume $D>0$, as otherwise there is nothing to show. Choose
+$\eta$ so that $e=L(1/\eta-1)=1/(2n)$. We first show that
+there exist $H=H_n\ge1$ and $0<\theta=\theta_{n,s}<1/4$
+such that for $B<j\le\min(2n,s)$,
+\begin{equation}\label{eq:gapbound}
+    d_j\le r/4,\quad d_j\le\theta d_{j+1},\quad d_{j+1}>0
+    \quad\Longrightarrow\quad
+    P_j^{L+e}\le C_{n,s}r^{-H}\big(U+d_jP_j^L\big).
+\end{equation}
+The constants may depend on the fixed set, $L$ and the
+interpolation estimates. The independence of $H$ from $s$
+is essential.
+
+Write $S=T+R$ with $T$ the first $j$ entries. Take
+$\chi$ as in \eqref{eq:cutlow}, equal to one on $B(a,r/4)$,
+and test \eqref{eq:between} on
+\[
+                   f(t)=\chi(t)(t-a)^j W_R(t)^L .
+\]
+First,
+\begin{equation}\label{eq:gaplower}
+                  D_j^1(f)\ge |f[T,a]|\ge \tfrac12 P_j^L .
+\end{equation}
+The list $[T,a]$ is admissible for values. Apply Lemma~\ref{lem:swing}
+with $V$ consisting of $L$ copies of $R$ and $u=d_{j+1}$.
+Taking $\theta$ small makes the relative error at most $1/2$
+for every relevant $j$. This includes $d_j=0$.
+
+To bound $D_b^L$, use the roots consisting of $j$ copies of
+$a$ and $L$ copies of each occurrence in $R$. The upper
+bound in Lemma~\ref{lem:trim} and the cutoff argument
+\eqref{eq:cutlow} apply even when this list exceeds the allowed
+multiplicity at $a$. In fact only points at which the number
+of roots is strictly below the allowed multiplicity can
+contribute. Consider such a point $x\in K\cap B(a,r)$.
+If $|x-a|\le2d_j$, the distance product after at most $b$
+deletions is bounded by
+\[
+       C_{n,s} d_j^{j-b} P_j^L \le C_{n,s}d_j P_j^L .
+\]
+Indeed, majorize the central distances by $2d_j$ and those
+to the far roots by three times the respective distances
+from $a$. The smallest of all these bounds is $2d_j$, so
+it suffices to remove $b$ of the $j$ central bounds. Here
+$j>b$, including when $d_j=0$.
+
+If $|x-a|>2d_j$, the $j$ copies of $a$ may be replaced by
+the entries of $T$ at a cost at most $2^j$. Dropping extra
+copies in $R$ only increases the product since distances are
+at most one. A deletion affecting a retained copy can be
+charged to the corresponding entry of $S$. Moreover $x$ is
+available for $S$. Indeed it is outside $T$, and an isolated
+point of $R$ already has $L$ roots in the test polynomial.
+This bounds the product by $2^j U$. We have proved
+\[
+   D_b^L(f)\le C_{n,s}r^{-b}\big(U+d_jP_j^L\big).
+\]
+Finally $\|f\|_{C^h(I)}\le C_{n,s,h}r^{-h}$. Using
+\eqref{eq:gaplower} in \eqref{eq:between} and raising to
+$1/\eta$ proves \eqref{eq:gapbound}, with $H$ chosen for
+the finitely many $j$ before $s$ is specified.
+
+\subsection{Selecting the last gap}
+Put $A=C_{n,s}r^{-H}$, taking $C_{n,s}$ large enough that
+$A\ge 2/r$ for $0<r\le1$. Choose the two scales
+\[
+               z=\frac{\theta^{2n}D^{1/n}}{2A},
+                    \qquad t=\frac{z}{2A} .
+\]
+Since $D\le d_{2n+1}^n$, we have $d_{2n+1}\ge t$. Consider
+the indices
+\[
+         B<i\le2n,\qquad d_i<\theta^{2n+1-i}t .
+\]
+Take $j$ to be the last such index, or $B$ if there is none.
+Then $d_{j+1}\ge\theta^{2n-j}t>0$. The choice of scales gives
+\begin{equation}\label{eq:gapprice}
+          P_j\ge (\theta^{2n}t)^n D=z^{2n}.
+\end{equation}
+Indeed for $j<n$ all intervening $n-j$ distances are at
+least $\theta^{2n}t$. For $j\ge n$ use $P_j\ge D$.
+
+If $j=B$, we have $U\ge P_B\ge z^{2n}$ by using the
+anchor itself. Otherwise $j\le s$, $d_j<t\le r/4$ and
+$d_j\le\theta d_{j+1}$. By \eqref{eq:gapprice},
+$P_j^e\ge z$, so \eqref{eq:gapbound} gives
+\[
+      P_j^L z\le A U+A d_jP_j^L
+                 \le A U+\tfrac12 zP_j^L .
+\]
+In either case, since $0<z\le1$,
+\[
+                    z^{2n(L+1)}\le 2A U .
+\]
+Substituting $z$ yields
+\[
+     U\ \ge\
+       \theta^{4n^2(L+1)}(2A)^{-2n(L+1)-1}D^{2L+2}.
+\]
+This is \eqref{eq:allS} with a fixed positive exponent and
+with the power of $1/r$ independent of $s$. Part (i) is proved.
+
+\subsection{Rapid decay beside an isolated point}
+
+Suppose now that $J_1(K)$ is complemented. Let $b$ be any
+dominating order for values. We can assume $K$ infinite, since
+every intermediate subspace for a finite $K$ has finite
+codimension. Define for $a\in K$
+\[
+     \rho(a)=\inf\{t>0:\#(K\cap B(a,t))\ge b+2\}.
+\]
+This function is $1$-Lipschitz by inclusion of balls. It is
+positive at isolated points and zero at all other points.
+Take the interval $I$ large enough to contain all balls below.
+
+\begin{lemma}\label{lem:rapid}
+For every $k,N\ge0$ there are $h$ and $C$ such that for
+all isolated $a$ and $f\in J_1(K)$,
+\begin{equation}\label{eq:rapid}
+      \|f\|_{C^k(B(a,\rho(a)))}\le
+                  C\rho(a)^N\|f\|_{C^h(I)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\rho=\rho(a)$ and assume it is small, as suffices.
+Use \eqref{eq:allS} at $n=b+1$ with $\gamma$ so close to one
+that $1/(2(1-\gamma))>N+k$. Choose $0<\eps<1$ with
+$\eps H_n<1/2$ and put $r=\rho^\eps$. Fix an integer
+$l>b+1+k$ with $\eps(l-k)>N$. If there are at least $l$
+other points of $K$ in $B(a,r)$, the result follows from
+repeated Rolle estimates, gaining $(2r)^{l-k}$ up to a
+constant.
+
+Otherwise take $S$ to be all points of $K\cap B(a,r/2)$
+other than $a$, once each. All are isolated by finiteness
+in the larger ball. There are at least $b+1$ of them since
+$r/2>\rho$ for small $\rho$. Use radius $r/2$ in the test.
+Only $a$ remains available and the $(b+1)$st shortest
+distance is exactly $\rho$. Hence
+\[
+       P_b(a,S)/\rho=P_{b+1}(a,S)
+                \lesssim r^{-H_n}P_b(a,S)^\gamma,\qquad
+       P_b(a,S)\lesssim \rho^{N+k}.
+\]
+
+Write $f=W_S g$. Successive divisions by $t-z$ at zeros give
+$\|g\|_{C^k(I)}\le C_{k,l}\|f\|_{C^{k+l}(I)}$, by integrating
+the derivative on each segment from $z$ to $t$. For
+$|t-a|\le\rho$, each of the first $b$ distances is at most
+$2\rho$, and each remaining distance is at most twice its
+value at $a$. Deleting at most $k$ factors from the latter
+product of bounds costs at most $\rho^{-k}$. Therefore the
+$C^k$ norm of $W_S$ on the ball is at most
+$C_{k,l}\rho^{-k}P_b(a,S)$. This proves the lemma.
+\end{proof}
+
+\subsection{Proof of (ii). Independent finite problems}
+Join two distinct isolated points $a,a'$ by an edge if
+\[
+       |a-a'|<c\max(\rho(a),\rho(a')), \qquad
+                             c=\frac{1}{100(b+2)} .
+\]
+Along an edge the ratio of the two radii is between $1-c$
+and $1/(1-c)$. A connected component has at most $b+1$
+points. Otherwise take a connected group of $b+2$ points
+and let $d$ be the least radius in the group. Every radius
+there is at most $(1-c)^{-b-1}d\le2d$. Its diameter is at
+most $2c(b+1)d<d$, contrary to the definition at a point
+of least radius. For a component $G$ put $d_G=\min_G\rho$.
+The same argument gives $\diam G<d_G/8$. The components
+are consecutive in the order on $K$, since any site strictly
+between the ends of an edge would be adjacent to the end
+of larger radius, and cannot be an accumulation point by
+the Lipschitz bound. Distances to other components are at
+least $c\max(d_G,d_{G'})$, and distances to accumulation
+points are at least $d_G$.
+
+Choose smooth cutoffs $\chi_G$ equal to one on a neighborhood
+of the convex hull of $G$, supported within distance $cd_G/4$
+of it, with derivatives of order $i$ bounded by $C_i d_G^{-i}$.
+The supports are disjoint. For $f\in J_1(K)$ form the Hermite
+polynomial $H_G$ of degree less than $L\#G$ matching $f$
+through order $L-1$ at the points of $G$. Endow this polynomial
+space with the ordinary Euclidean norm of the coefficients
+in powers of the unscaled variable. By Newton's formula and
+Lemma~\ref{lem:rapid}, for each $N$ there is $h_N$ such that
+\[
+                  \|H_G\|_{\rm coeff}
+                    \le C_N d_G^N\|f\|_{C^{h_N}(I)} .
+\]
+Indeed the degree bound is uniform and the entire hull lies
+in the ball of radius $d_G$ at a point attaining $d_G$.
+
+Project $H_G$ orthogonally onto the orthogonal complement of
+the polynomials satisfying all the zero equations of $J$
+on $G$, \emph{including} the values. Denote the projected
+polynomial by $Q_G$. It has the same readings as $H_G$ and
+the same upper norm bound, irrespective of conditioning or
+linear dependence of the equations. Thus
+\[
+                f\longmapsto \sum_G\chi_G Q_G
+\]
+is continuous and linear into $J_1(K)$. For convergence in
+each $C^i$ norm take $N>i$ and use disjoint supports together
+with finiteness of the number of components with $d_G$
+above any positive threshold. Every derivative of the sum
+vanishes at accumulation points. The map preserves every
+reading and vanishes on $J$, so it is a projection with
+kernel $J$ on $J_1(K)$. Since $J_1(K)$ is complemented,
+so is $J$. This proves Theorem~\ref{thm:skips}.
+
+\subsection{Unbounded orders and arbitrary closed value sets}
+
+\begin{corollary}\label{cor:skipclosed}
+Let $K\subset\R$ be closed and $F_m\subset K$ closed for
+$m\ge1$. Prescribe vanishing of the values on $K$ and of
+$f^{(m)}$ on $F_m$. The resulting subspace is complemented
+if and only if smooth restrictions by values on $K$ admit
+a continuous linear extension and the following condition
+holds. In each compact interval, the orders $m$ occurring
+at isolated points of $K$ have a common finite bound.
+\end{corollary}
+\begin{proof}
+If the orders are unbounded there are pairs $(x_i,m_i)$
+in a fixed compact interval with $x_i$ isolated and $m_i$
+strictly increasing. Consider the closed space of functions
+satisfying all the zero conditions except those at the
+selected pairs. Evaluation of the selected derivatives maps
+this space onto the product of countably many lines. Indeed
+each coordinate can be set independently by a Taylor monomial
+at $x_i$ times a cutoff supported where $x_i$ is the only
+site, with the norm through order $m_i-1$ made at most
+$2^{-i}$ by shrinking the support. This works even with
+repeated $x_i$. The sum converges smoothly.
+
+If the original kernel were complemented, the restriction of
+a projection with that kernel to the closed space just used
+would induce a continuous linear right inverse on the product,
+by the open mapping theorem. On an interval containing all
+$x_i$ in its interior, its supremum norm would be controlled
+by only finitely many coordinates. This contradicts the
+remaining derivative evaluations.
+
+With locally bounded orders on isolated points the compact
+case follows from Theorem~\ref{thm:skips}, since accumulation
+points require nothing beyond values. For localization as in
+Corollary~\ref{cor:ideals}, choose the two endpoints $\pm R$
+away from the boundary of $K$. Such radii are dense, since
+$\partial K$ is nowhere dense. Near these endpoints $K$ is
+either absent or fills a neighborhood. The truncation argument
+therefore applies, including to the extra derivative equations.
+For the converse, choose nested radii tending to infinity
+and smooth cutoffs equal to one inside the corresponding
+intervals and zero outside slightly larger intervals, with
+transition regions entirely inside the interior or exterior
+of $K$. Differences of successive cutoffs, with the first
+cutoff, form a locally finite partition. They preserve the
+kernel under multiplication. Indeed at isolated sites they
+are locally constant and at accumulation sites kernel elements
+are flat. The final localizations of the extensions can be
+chosen in the same way, using slightly wider shells. This
+proves the assertion.
+\end{proof}
+
+All these results also apply after shifting the orders by a
+common nonnegative integer $m_0$ when there are no earlier
+constraints. The map $f\mapsto f^{(m_0)}$ is a split
+surjection by repeated integration, so complementability
+is unchanged by passage to the inverse image.
+
+\section{The order needed when derivatives are skipped}\label{sec:order}
+
+The preceding proof also measures the price of skipping orders.
+We give an exact test using polynomial spaces of bounded dimension.
+Throughout this section $K$ is infinite and compact, $J_1(K)$ is
+complemented, and $J$ is defined by the pointwise conditions
+of Theorem~\ref{thm:skips}(ii). Use the least dominating order
+$b$ for values, and the components $G$ and numbers $d_G$ from
+the proof of that theorem.
+
+Write $\mathcal H_G=\Pn_{L\#G-1}(\R)$. For a smooth $f$ let
+$Q_G(f)$ be the polynomial of smallest coefficient norm in
+$\mathcal H_G$ with the prescribed readings of $f$ on $G$,
+including values. This is exactly the orthogonal projection
+used in that proof. In $D_k^L(P;G)$ use the full multiplicity
+$L$ at each point of the finite set $G$, even when some of
+these derivatives are not specified.
+
+\begin{theorem}\label{thm:order}
+The quotient seminorm $q_k^J$ is dominating if and only if
+$k\ge b$ and for some $C,H\ge1$,
+\begin{equation}\label{eq:order}
+       \|Q_G(P)\|_{\rm coeff}
+              \le C d_G^{-H} D_k^L(P;G)
+                  \qquad(G\text{ any component},\ P\in\mathcal H_G).
+\end{equation}
+In particular the least dominating order belongs to
+$[b,L(b+1)-1]$. Both bounds can be attained.
+\end{theorem}
+\begin{proof}
+Write $m=L(b+1)-1$. The lower bound $k\ge b$ for a
+dominating order follows from part (i) of
+Theorem~\ref{thm:skips} with that order as the low order in
+\eqref{eq:between}. For any smooth $u$, interpolation and
+orthogonal projection give, uniformly in $G$,
+\begin{equation}\label{eq:finiteprice}
+    \|Q_G(u)\|_{\rm coeff}\lesssim D_m^L(u;G)\le \|u\|_{C^m(I)} .
+\end{equation}
+In particular \eqref{eq:order} holds automatically at $m$.
+
+For necessity take $P\in\mathcal H_G$ and write
+$Q=Q_G(P)$. Normalize $\|Q\|_{\rm coeff}=1$ if it is nonzero.
+The functions $\chi_G Q$ and $\chi_G P$ have the same
+readings everywhere. By \eqref{eq:finiteprice} applied to
+each representative, $q_m^J(\chi_G Q)\gtrsim 1$. On the
+other hand
+\[
+    q_h^J(\chi_G Q)\lesssim_h d_G^{-h},\qquad
+    q_k^J(\chi_G Q)\lesssim_k d_G^{-k}D_k^L(P;G).
+\]
+For the second inequality, before applying $\chi_G$, replace
+$P$ by a smooth representative with the same full list up
+to order $L-1$ on $G$ and use Lemma~\ref{lem:quot} on that
+finite set. Interpolation with base order $k$ gives
+\eqref{eq:order}, also when $k\ge m$ by monotonicity.
+
+Conversely let $k\ge b$ and suppose \eqref{eq:order} holds.
+Let $V$ be a continuous linear extension by values on $K$.
+For a desired output order $p$ and a representative $f$ put
+$\delta=q_k^J(f)$. We will normalize $\|f\|_{C^h(I)}\le1$,
+choosing $h$ sufficiently large depending on $p$. In
+particular $0\le\delta\le1$. Write $v=V(f|_K)$ and $g=f-v$.
+For each finite order $u$ needed below,
+\[
+        \|v\|_{C^u(I)}\lesssim_u \delta^{1/2}.
+\]
+Indeed the left side is bounded by some $D_i^1(f)$ by
+continuity, and $D_b^1(f)\le\delta$. Apply domination for
+values and enlarge $h$. Thus $q_k^J(g)\lesssim\delta^{1/2}$.
+
+For each smooth representative of $g$ modulo $J$, take its
+full Hermite polynomial on $G$ and apply \eqref{eq:order}.
+All resulting $Q_G$ agree. If $k$ exceeds the interpolation
+degree, higher divided differences on the prescribed finite
+list do not occur. Taking the infimum yields
+\[
+             \|Q_G(g)\|_{\rm coeff}
+                    \lesssim d_G^{-H}\delta^{1/2}.
+\]
+Since $g\in J_1(K)$ we also have
+$\|Q_G(g)\|_{\rm coeff}\lesssim d_G^N$ by Lemma~\ref{lem:rapid}
+for $N\ge 2p+H$, choosing $h$ large enough.
+The geometric mean gives a bound by $C d_G^p\delta^{1/4}$.
+Hence the representative $v+\sum_G\chi_G Q_G(g)$ has $C^p(I)$
+norm at most $C_p\delta^{1/4}$. Rescale and take the infimum
+in the high norm. The exponent is independent of $p$,
+proving domination.
+
+For sharpness use the clusters at the end of
+Section~\ref{sec:sequences}. With only values the lower
+bound holds with equality. With all derivatives through
+order $L-1$ at the isolated sites, apply \eqref{eq:ann}
+counting multiplicities. It rules out every order below
+$L(b+1)-1$.
+\end{proof}
+
+\subsection{A change of least order under a differentiable map}
+\begin{example}\label{ex:skips}
+There are two compact sets related by a bi-Lipschitz $C^1$
+diffeomorphism of the line, with the same derivative labels at
+corresponding points, for which the least dominating orders
+are four and three.
+\end{example}
+\begin{proof}
+For all sufficiently large $j$ put $a=2^{-j}$, $w=e^{-j^2}$,
+and take the triples
+\[
+                   G=\{a-w,a,a+(1+\lambda)w\}
+\]
+together with the accumulation point zero. Require values at
+all sites and second derivatives at the centers $a$ and
+at zero. Compare $\lambda=0$ and $\lambda=2^{-j}$.
+The values problem has extension and least order $b=2$ in
+both cases, by Corollary~\ref{cor:seq},
+Theorem~\ref{thm:clusters} and \eqref{eq:ann}. Indeed
+the different triples are separated at the larger of their
+two dyadic scales, and each triple has diameter $O(w)$.
+Thus the components above are precisely the triples and
+$d_G$ is comparable to $a$.
+
+Use $L=3$, write $u=t-a$ and
+$W=(u+w)u(u-(1+\lambda)w)$. For $P\in\mathcal H_G$ let $H_2$
+interpolate its values in degree at most two. Newton's
+expansion beginning with $G$ and then two more copies of $a$
+gives
+\[
+ P=H_2+W(A+B u)+Wu^2 S,\qquad
+ A=P[G,a],\quad B=P[G,a,a]
+\]
+for a polynomial $S$. The readings are determined by $H_2$
+and
+\begin{equation}\label{eq:asymmetry}
+       -\tfrac12(P-H_2)''(a)=\lambda w A+(1+\lambda)w^2 B .
+\end{equation}
+Newton's formula bounds the coefficient norm of $H_2$ by
+$C D_2^3(P;G)$. Also $|A|\le D_3^3(P;G)$ and
+$|B|\le D_4^3(P;G)$, while $w|B|\le 2D_3^3(P;G)$ by
+the recursion at the extremes.
+
+If $\lambda=0$, $H_2+B u W$ gives \eqref{eq:order} at
+$k=4$. For $P=u W$ every polynomial with the same readings
+must have $B=1$, so its coefficient norm is bounded below
+by a positive absolute constant by the fourth derivative
+estimate. Yet $D_3^3(P;G)\lesssim w$ by scaling, and $w$
+is smaller than every fixed power of $d_G$. Order three
+therefore fails.
+
+If $\lambda=a$, the polynomial
+\[
+        H_2+\big(A+(1+\lambda)w B/\lambda\big)W
+\]
+has the required readings, proving \eqref{eq:order} at
+order three with a loss $O(1/a)$. For $P=W$ one has
+$D_2^3(P;G)\lesssim w$, whereas any representative in
+$\mathcal H_G$ satisfies $A+(1+\lambda)w B/\lambda=1$.
+Both coefficients $A,B$ are bounded by a constant times
+its coefficient norm, and $w/\lambda\to0$. Thus order two
+fails.
+
+Finally, move each rightmost site by $a w$ using a smooth
+bump equal to one at that site and supported within $w/4$
+of it, leaving all other sites fixed. The displacements have
+derivatives bounded by $O(a)$ and disjoint supports, giving
+a $C^1$ perturbation of the identity with derivative between
+$1/2$ and $3/2$ if the first index is large. The comparison
+uses the same specified orders, without transporting the
+differential operators by a chain rule.
+\end{proof}
+
+\section{Different closed sets for different derivatives}\label{sec:labels}
+
+\subsection{The original formulation}
+Let $T=[-2,2]$ or $\R$, and let $F_m\subset T$ be closed
+for $m=0,1,\ldots$. Mityagin \cite[p.~124, Problem~5]{Mit}
+asks for a condition on this sequence for
+\begin{equation}\label{eq:labelkernel}
+     I_F=\{f\in C^\infty(T): f^{(m)}(x)=0
+                       \text{ for }x\in F_m,\ m\ge0\}
+\end{equation}
+to be topologically complemented. If all $F_m$ coincide, the
+previous results give a local distance criterion. For the interval
+this follows also by restriction and extension from the interval
+itself. With general labels a value constraint at $x$ need not
+accompany a derivative constraint there.
+
+We give a test involving integers and finite matrices of the
+labelled points. On the interval the entries use only rational
+operations on the points and the integer parameters. There
+are quantifiers over integer sequences. In particular we do
+not assert a uniform bound on the highest derivative label
+that must be inspected. The distinction is visible already
+for $F_m\subset\{0\}$. Any finite list gives a complemented
+kernel, whereas taking every label at zero does not.
+
+\subsection{Fixed coordinates and rows}
+Let $\seq$ be the real space of rapidly decreasing sequences
+with seminorms $\sup_{\nu\ge0}(1+\nu)^p|x_\nu|$.
+Use $E=\seq$ on the interval and the countable product
+$E=\prod_{b\ge1}\seq$ on the line. Number the blocks starting
+at one, using the single block $b=1$ in the interval case.
+Fix an enumeration $j=1,2,\ldots$ of coordinate pairs
+$(b(j),\nu(j))$ with $\nu(j)\ge0$, and write
+$\langle j\rangle=1+\nu(j)$.
+
+Use the following synthesis functions $e_j$.
+\begin{enumerate}
+\item For $T=[-2,2]$ take $e_j(x)=T_{\nu(j)}(x/2)$.
+\item For $T=\R$ enumerate the integers as $c_b$.
+Choose once a smooth partition of unity $\chi_b$ supported
+inside $(c_b-2,c_b+2)$, for example by normalizing integer
+translates of a fixed bump supported in $[-3/2,3/2]$ and
+positive in its interior. In block $b=b(j)$ take
+\[
+                e_j(x)=\chi_b(x)T_{\nu(j)}((x-c_b)/2).
+\]
+\end{enumerate}
+Then $Sx=\sum_jx_j e_j$ is a continuous linear surjection
+$E\to C^\infty(T)$ admitting a continuous linear section $R$.
+On the interval, expand $f(2\cos\theta)$ into its cosine series.
+Repeated integration by parts gives rapid decay continuously in
+$f$, and \eqref{eq:interval} applied repeatedly gives convergence
+in every derivative on the closed interval. This also verifies
+the identity at endpoints. On the line use these coefficients on
+each translated interval before multiplication by $\chi_b$.
+Local finiteness gives the two assertions. In particular, with
+$I=S^{-1}I_F$, the splitting
+$E=\ker S\oplus R(C^\infty(T))$ identifies
+$I=\ker S\oplus R(I_F)$. A projection onto $I_F$ gives a
+projection onto $I$, and conversely one onto $I$ can be
+composed with $R$ and $S$ to give one onto $I_F$.
+
+Choose a countable dense subset of each nonempty $F_m$, and
+enumerate the resulting distinct pairs $\sigma=(x_\sigma,m_\sigma)$.
+Write $\Gamma_r$ for the first $r$ pairs, or all pairs if
+there are fewer. Use
+\begin{equation}\label{eq:entries}
+            a_{\sigma j}=e_j^{(m_\sigma)}(x_\sigma),\qquad
+            A_{r,K}=(a_{\sigma j})_{\sigma\in\Gamma_r,\ j\in K}.
+\end{equation}
+The full row is denoted by $a_\sigma$ and the column restricted
+to $\Gamma_r$ by $a_{r,j}$. Then $I=\bigcap_\sigma\ker a_\sigma$
+by continuity. We use bounds
+\begin{equation}\label{eq:D}
+        |a_{\sigma j}|\le D_{\sigma,b(j)}
+                          \langle j\rangle^{2m_\sigma}
+\end{equation}
+with finite block support for each row. Take $D_{\sigma,1}=1$
+on the interval, by \eqref{eq:interval} on an interval of
+length four. On the line one may take
+$\sum_{i=0}^{m_\sigma}\binom{m_\sigma}{i}
+       |\chi_b^{(i)}(x_\sigma)|$
+for $|x_\sigma-c_b|\le2$ and zero otherwise.
+
+\subsection{Integer parameters}
+A \emph{table} consists of integers $R_b\ge1$,
+$C_{b,p}\ge1$ and $q_{b,p}\ge0$ for all blocks $b$ and
+$p\ge0$. Define
+\begin{equation}\label{eq:table}
+ B_{jk}=
+ \begin{cases}
+ \displaystyle\min_{0\le p\le \nu(j)}
+       C_{b,p}\langle j\rangle^{-p}\langle k\rangle^{q_{b,p}},
+                          & b=b(j),\ b(k)\le R_b,\\[3pt]
+ 0,                       & b=b(j),\ b(k)> R_b .
+ \end{cases}
+\end{equation}
+On the interval $R_1=1$ suffices. Independently, for testing
+the table take a nondecreasing unbounded function
+$g:\N_0\to\N_0$ and arbitrary integers $d_b\ge0$. Set
+\[
+     W_k=2^{-d_{b(k)}}\langle k\rangle^{g(\nu(k))},
+        \qquad \alpha_j=2^{-j-\nu(j)},\qquad
+     D_{jk}^* = B_{jk}^2+\alpha_j^2 W_k^2 .
+\]
+Here $D_{jk}^*$ denotes a scalar weight, distinct from the
+row constants in \eqref{eq:D}.
+
+For $r\ge1$ let $\mathcal B_r$ be the union of the indicated
+block supports for $\sigma\in\Gamma_r$. Take the least
+nonnegative integer $L$ satisfying, with $h_r=\max_{1\le j\le r}(j+\nu(j))$,
+\begin{equation}\label{eq:L}
+   g(L)\ge 1+\max_{\sigma\in\Gamma_r}2m_\sigma,\qquad
+   L\ge r4^{h_r}\sum_{\sigma\in\Gamma_r,\ b\in\mathcal B_r}
+                          D_{\sigma b}^2\,4^{d_b}.
+\end{equation}
+Use zero for an empty maximum. For each $1\le j\le r$ put
+\begin{equation}\label{eq:gramlab}
+ G_{j,r}=\frac1r I_{\Gamma_r}+
+       \sum_{\substack{b(k)\in\mathcal B_r\\\nu(k)\le L}}
+              \frac{a_{r,k}a_{r,k}^*}{D_{jk}^*}.
+\end{equation}
+The identity term makes inversion unconditional. In particular
+the test never calls for an inverse of an infinite matrix.
+
+\begin{theorem}[Labelled-point test]\label{thm:label}
+The space \eqref{eq:labelkernel} is complemented if and only if
+there exists a table \eqref{eq:table} such that for every
+$g,(d_b)$ as above and every $n\ge1$, some $r\ge n$ satisfies
+the following finite matrix inequality. Put $K=\{1,\ldots,n\}$
+and $y=\vv A_{n,K}$, stacking successive rows as columns in
+one vector indexed by $(\sigma,k)$. Then
+\begin{equation}\label{eq:lab}
+ \boxed{\displaystyle
+  \sum_{j=1}^r a_{n,j}a_{n,j}^*
+     \otimes\left(A_{r,K}^*G_{j,r}^{-1} A_{r,K}\right)
+                     \ \succeq\  y y^* .}
+\end{equation}
+Here $\otimes$ is the Kronecker product and $\succeq$ is the
+positive semidefinite order. If there are no rows the condition
+is vacuous. The answer is independent of the dense subsets
+and the enumerations.
+\end{theorem}
+
+Only one table is allowed, chosen before the two sequences of
+test parameters. One reason for including the $W_k$ is that
+the common kernel of all the rows need not behave like a
+kernel defined by finitely many rows in a fixed Hilbert norm.
+The extra weights make all rows continuous simultaneously.
+We will remove them only after testing.
+
+\section{One simultaneous operator from a quadratic inequality}\label{sec:dual}
+
+The argument below uses only the row bounds and the topology of
+$E$. Write $e_k^{\rm seq}$ for a coordinate vector in $E$.
+For a table define the diagonal map
+$B_j f=(B_{jk}f_k)_k$ from $E$ to $\ell^2$.
+This is continuous since only finitely many blocks occur for
+each $j$, with polynomial growth in the input frequency.
+
+\begin{lemma}[Operator bounds]\label{lem:table}
+Every continuous linear $P:E\to E$ admits a table and a
+matrix $H$ with
+\begin{equation}\label{eq:H}
+               P_{jk}=H_{jk}B_{jk},\qquad
+               \sum_{j,k}|H_{jk}|^2\le 1/4 .
+\end{equation}
+Conversely, any table and any square summable $H$ define a
+continuous linear map by this formula.
+\end{lemma}
+
+\begin{proof}
+For an output block $b$, continuity into its order-zero norm
+shows that the entire block vanishes on inputs zero on some
+finite initial set of blocks, say through $R_b$. For each
+$p\ge0$ continuity into order $p$ then gives a bound
+\[
+      |P_{jk}|\le C'_{b,p}\langle j\rangle^{-p}
+                                \langle k\rangle^{q'_{b,p}}
+                      \quad(b(j)=b,\ b(k)\le R_b)
+\]
+by testing coordinate vectors. Apply these bounds to
+$2^b R_b\langle j\rangle\langle k\rangle |P_{jk}|$,
+using order $p+1$ and increasing the input exponent by one.
+Take integer upper bounds on the constants and then the
+minimum in \eqref{eq:table}. With $H_{jk}=P_{jk}/B_{jk}$
+where the denominator is positive, and zero elsewhere,
+the squares sum to at most a constant times
+$\sum_b4^{-b}/R_b$, by summing the two inverse squares of
+frequencies in each pair of blocks. Multiply all constants in
+the table by one sufficiently large integer to get
+\eqref{eq:H}.
+
+Conversely for fixed $b,p$, the bound by the $p$th term of
+the minimum holds whenever $\nu(j)\ge p$. For the finitely
+many other $j$ in this block use the zeroth term, increasing
+the constant and the input exponent. Thus
+$\langle j\rangle^p\|B_j f\|_2$ is bounded uniformly on the
+block by a constant times one continuous seminorm of $f$.
+The formula $(Pf)_j=\langle H_j,B_jf\rangle$ now proves
+continuity.
+\end{proof}
+
+Use a real matrix $\Lambda=(\lambda_{\sigma k})$ with finite
+support on rows and coordinates. For each $j$ let $w_j$ be
+the finite sequence
+\[
+          (w_j)_k=\sum_\sigma \lambda_{\sigma k}a_{\sigma j}.
+\]
+Define
+\begin{align}
+    D(\Lambda)&=\sum_j\inf_{f\in I}\|B_j(w_j-f)\|_2^2,
+       &p(\Lambda)&=\sum_{\sigma,k}\lambda_{\sigma k}a_{\sigma k}.
+       \label{eq:distlab}
+\end{align}
+The sum defining $D$ is finite in value. Indeed $w_j$ has
+polynomial growth in the output frequency on finitely many
+blocks, and $B_{jk}$ decays faster than any power there for
+each of the finitely many relevant $k$.
+
+\begin{proposition}\label{prop:dual}
+If $I$ is complemented, some table gives
+$4|p(\Lambda)|^2\le D(\Lambda)$ for all $\Lambda$.
+Conversely $|p(\Lambda)|^2\le D(\Lambda)$ for all $\Lambda$
+with a single table suffices for complementability.
+\end{proposition}
+
+\begin{proof}
+In the first case take the projection $P$ with kernel $I$
+so that $a_\sigma P=a_\sigma$. Write it in form
+\eqref{eq:H}. Every $H_j$ is orthogonal to $B_j I$.
+Expansion on coordinate vectors gives
+\begin{equation}\label{eq:pairing}
+             p(\Lambda)=\sum_j\langle H_j,B_j w_j\rangle.
+\end{equation}
+Project each $B_j w_j$ orthogonally onto
+$V_j=(B_j I)^\perp$. The squared norm of the resulting
+vector in $\bigoplus_j V_j$ is exactly $D(\Lambda)$,
+so Cauchy--Schwarz gives the bound.
+
+Conversely, the weaker bound makes the rule sending this
+vector to $p(\Lambda)$ a well-defined linear functional of
+norm at most one on the subspace of all these vectors.
+Extend by continuity to its closure and use Hilbert space
+duality. There is a single $H\in\bigoplus_jV_j$ of norm
+at most one giving \eqref{eq:pairing} for every $\Lambda$.
+Lemma~\ref{lem:table} constructs $P$. Orthogonality says
+$P|_I=0$, and testing a single entry of $\Lambda$ gives
+$a_\sigma P e_k^{\rm seq}=a_{\sigma k}$. Finite sequences
+are dense in $E$, so $a_\sigma P=a_\sigma$. Thus
+$f-Pf\in I$ for every $f$, $P^2=P$ and $\ker P=I$.
+\end{proof}
+
+\section{Eliminating the common kernel from the test}\label{sec:labelproof}
+
+\subsection{Fast weights and the order of quantifiers}
+For a fixed choice of $g,(d_b)$ use the Hilbert norms
+\[
+ \|f\|_{j,W}^2=\|B_j f\|_2^2+\alpha_j^2\sum_k W_k^2 |f_k|^2.
+\]
+Write $H_{j,W}$ for the weighted sequence space of finite norm.
+It embeds continuously in $E$, since on each fixed block $W_k$
+eventually exceeds any power of $\langle k\rangle$.
+In particular every $a_\sigma$ is continuous there. Put
+\[
+       D_W(\Lambda)=\sum_j
+          \inf_{f\in I\cap H_{j,W}}\|w_j-f\|_{j,W}^2 .
+\]
+This is finite in value by taking $f=0$. For the extra term
+use $\alpha_j=2^{-j-\nu(j)}$ and polynomial growth of the entries
+of $w_j$. The frequency in this factor allows any enumeration.
+
+\begin{lemma}\label{lem:inf}
+For each finite $\Lambda$ one has
+$D(\Lambda)=\inf_{g,(d_b)}D_W(\Lambda)$.
+\end{lemma}
+\begin{proof}
+The inequality $D\le D_W$ is immediate. For the reverse, take
+$f_j\in I$, zero except for finitely many $j$, such that
+$\sum_j\|B_j(w_j-f_j)\|_2^2<D(\Lambda)+\eps$.
+This is possible by first controlling the tail with $f_j=0$,
+as in \eqref{eq:distlab}.
+
+For these finitely many nonzero sequences, choose $g$ increasing
+to infinity slowly enough that on every block $b$,
+\[
+     \sum_{k:\,b(k)=b}
+        \langle k\rangle^{2g(\nu(k))}|(f_j)_k|^2<\infty .
+\]
+For instance choose strictly increasing cutoffs $N_p$ such
+that in blocks $b\le p$ the tails from frequency $N_p$ on,
+with exponent $2p$, are at most $2^{-p}$ for each chosen
+sequence. Use $g=p$ on $[N_p,N_{p+1})$, with $g=0$ before
+the first cutoff. Choose $d_b$ large enough to make the
+corresponding sums after multiplication by $4^{-d_b}$ at most
+$2^{-b}$ in block $b$. Then all $f_j$ belong to their
+$H_{j,W}$. The sum
+$\sum_{j,k}\alpha_j^2 W_k^2 |(w_j-f_j)_k|^2$ is finite.
+Increasing all $d_b$ by a common integer brings it below
+$\eps$. This proves the claim.
+\end{proof}
+
+\subsection{Finite Gram matrices}
+Fix $W$ and $n$, with $\Lambda$ supported on
+$\Gamma_n\times K$, $K=\{1,\ldots,n\}$. For $r\ge n$ define
+\[
+        G^\infty_{j,r}
+           =\sum_{k\ge1}\frac{a_{r,k}a_{r,k}^*}{D_{jk}^*},
+       \qquad
+        y_{j,r}= A_{r,K}(w_j|_K).
+\]
+This infinite series is used only in the proof. It is the
+finite Gram matrix of the Riesz representatives of the
+first rows on $H_{j,W}$. For $j\le r$,
+\begin{equation}\label{eq:gramorder}
+     G^\infty_{j,r}\preceq G_{j,r}
+         \preceq G^\infty_{j,r}+r^{-1}I .
+\end{equation}
+Indeed the discarded positive tail has trace at most
+\[
+  4^{h_r}\sum_{\sigma\in\Gamma_r,\ b\in\mathcal B_r}
+       D_{\sigma b}^2\,4^{d_b}\sum_{\nu>L}(1+\nu)^{-2}
+       \le 1/r
+\]
+by \eqref{eq:D} and \eqref{eq:L}. This proves both inequalities.
+
+For a positive definite matrix $G$ the identity
+\begin{equation}\label{eq:variational}
+       y^* G^{-1}y=\max_z(2z^*y-z^*Gz)
+\end{equation}
+follows by completing the square. For $G^\infty_{j,r}$ the
+supremum on the right, with $y=y_{j,r}$, is the squared
+norm of the projection of $w_j$ onto the span of these
+Riesz representatives. Indeed the variable $z$ gives the
+coefficients of the linear combination being subtracted
+from $w_j$. This reasoning also works for dependent rows.
+Increasing $r$ makes these spans dense in the orthogonal
+complement of $I\cap H_{j,W}$.
+
+Let $Q_r(\Lambda)$ be the quadratic form on the left of
+\eqref{eq:lab}. By the definition of the Kronecker product,
+\[
+       Q_r(\Lambda)=\sum_{j=1}^r y_{j,r}^*G_{j,r}^{-1} y_{j,r}.
+\]
+Define $Q_r^-$ by replacing $G_{j,r}$ here by
+$G^\infty_{j,r}+r^{-1}I$. The variational formula gives
+\begin{equation}\label{eq:sandwich}
+       Q_r^-(\Lambda)\le Q_r(\Lambda)\le D_W(\Lambda),
+       \qquad Q_r^-(\Lambda)\uparrow D_W(\Lambda).
+\end{equation}
+For monotonicity, extend a trial vector $z$ by zeros. Its
+penalty $\|z\|^2/r$ decreases and the other terms in
+\eqref{eq:variational} stay fixed. For convergence, first use
+finitely many $j$ and finite linear combinations for each,
+and then let $r$ increase to remove their penalties. Their
+supremum gives the full sum of squared distances.
+
+\begin{proof}[Proof of Theorem~\ref{thm:label}]
+If $I$ is complemented, use the table in
+Proposition~\ref{prop:dual}, so that $D_W\ge4|p|^2$.
+The increasing convergence in \eqref{eq:sandwich} is uniform
+as convergence of quadratic forms on the unit sphere of the
+finite demand space, by polarization. On the orthogonal
+complement of $\ker D_W$ the minimum of $D_W$ on that sphere
+is positive, unless the complement is zero. On the kernel
+all the forms vanish, with no cross terms by positivity.
+Consequently for some single $r$, $Q_r^-\ge D_W/2$ on the
+entire space. This proves \eqref{eq:lab}.
+
+Conversely, for each finite $\Lambda$ choose $n$ containing
+its support. For every $W$ the test and \eqref{eq:sandwich}
+give $|p(\Lambda)|^2\le D_W(\Lambda)$. Take the infimum by
+Lemma~\ref{lem:inf} and apply Proposition~\ref{prop:dual}.
+The coordinate splitting in Section~\ref{sec:labels} completes
+the proof. The equivalence with \eqref{eq:labelkernel} proves
+independence of the choices.
+\end{proof}
+
+\subsection{Differential constraints in charts}
+The same test works on a second countable smooth manifold for
+a countable collection of smooth linear differential operators,
+each required to vanish on a given closed set. To spell out
+the reduction, take a countable locally finite system of
+relatively compact coordinate cubes and a subordinate smooth
+partition with supports inside those cubes. Rescale to closed
+cubes $[-2,2]^d$ contained in larger charts. Use products of
+the Chebyshev polynomials within each block, listing the
+multi-indices in order of total degree. The degree of the
+polynomial at position $\nu$ is at most $\nu$.
+Restriction to the cubes followed by cosine expansions in all
+variables gives a continuous section. Rapid decay in the block
+index of frequency follows by integrating by parts in a
+coordinate of maximal frequency, since the number of terms up
+to total degree $l$ is polynomial in $l$. Conversely rapid
+decay gives convergence in all derivatives by the interval
+estimate in each coordinate. Multiplication by the partition
+and summation give the split synthesis map. A row of order
+$m$ has \eqref{eq:D} by the product rule in the finitely
+many charts meeting the point, with constants obtained from
+the operator and the partition at that point. All arguments
+after \eqref{eq:D} apply without change. This formulation
+specifies the operators as part of the data, since isolated
+higher derivatives by themselves need not be invariant under
+a change of chart.
+
+\subsection{A direct test for discrete derivative labels}
+There is a simple answer when every individual label set is
+locally finite. Accumulation across orders is the entire
+obstruction.
+
+\begin{proposition}\label{prop:discrete}
+Suppose each $F_m$ is locally finite in $T$. Then
+\eqref{eq:labelkernel} is complemented if and only if for
+each compact interval $J\subset T$ one has
+\[
+                        \sum_{m\ge0}\#(J\cap F_m)<\infty .
+\]
+\end{proposition}
+\begin{proof}
+The map $f\mapsto (f^{(m)}(x))_{m\ge0,\,x\in F_m}$ is onto
+the full product of lines. To see this, correct order $m$
+after all lower orders. Around the points $x\in F_m$ use
+pairwise disjoint locally finite neighborhoods containing
+no other point of $\bigcup_{i\le m}F_i$. Add a multiple of
+$(t-x)^m/m!$ times a rescaled cutoff equal to one near $x$.
+By decreasing its radius after the coefficient is fixed we
+can make the norm through order $m-1$ at most $2^{-m}$
+for $m\ge1$. The power $m$ preserves every lower order at
+the same point. Summing first over the sites and then over
+orders gives a smooth function with the required data, also
+at interval endpoints.
+
+By the open mapping theorem this identifies the quotient
+with the product topologically. A continuous linear section,
+followed by restriction in the supremum norm to any compact
+interval, can depend on only finitely many coordinates.
+On a slightly smaller interval, all its derivatives then
+depend on these same coordinates, including one-sided
+derivatives at endpoints of $T$. This proves necessity by
+enlarging the original compact interval relatively in $T$.
+Under the stated bound only finitely many entries occur
+at any site and the union of sites is locally finite.
+Disjoint local Taylor polynomials with cutoffs give a
+continuous linear section.
+\end{proof}
+
+\section*{Formal companion}
+\addcontentsline{toc}{section}{Formal companion}
+\noindent\href{https://github.com/AxelHu/lean-formalizations/tree/9e05bfa8ef8d61709523047bea3ffacd8e6ad04e/finite-whitney}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/9e05bfa8ef8d61709523047bea3ffacd8e6ad04e/finite-whitney/Routes.lean}{Formal statements}\par
+The companion Lean files use the namespace \texttt{FiniteWhitney}.
+They verify selected parts of the proofs. The following are
+entry points.
+\begin{itemize}
+\item \texttt{FWDistances} and \texttt{FWCertificate} prove the
+determinant estimates and the selection of a bounded number of
+rows from the polynomial bounds in Section~\ref{sec:matrix}.
+\item \texttt{FWChain} derives the distance products and the
+one-dimensional Markov estimate from the polynomial reading
+hypothesis. \texttt{FWPower} gives the scale iteration for
+the comparison inequalities. \texttt{FWAmplify} proves the
+uniform amplification estimate with the constant $32$.
+\item \texttt{FWDivided} and \texttt{FWTrim} give the polynomial
+identities and the binomial bound in Lemma~\ref{lem:trim}.
+\texttt{FWSwing} proves Lemma~\ref{lem:swing}.
+\texttt{FWProbe} verifies the two product estimates on
+the same polynomial for the low and high lists.
+\texttt{FWLastGap} gives the finite argument from the gap
+bounds to a uniform exponent in Theorem~\ref{thm:skips}.
+\item \texttt{FWPairing}, \texttt{FWUniform},
+\texttt{FWVariational} and \texttt{FWLabels} treat simultaneous
+Hilbert space realization, uniform truncation on a finite
+demand space, the inverse variational identity and the finite
+matrix inequality with the stated ordering of pairs.
+\end{itemize}
+The passages to and from the smooth function spaces, the
+plurisubharmonic comparison itself, the constructions of sets,
+and the infinite weighted approximation in the labelled test
+are among the arguments given in the text. The files do not
+constitute formal proofs of all the extension theorems.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{AG}
+G.~Alpan and A.~Goncharov,
+\href{https://drna.padovauniversitypress.it/system/files/papers/AlpanGoncharov_DRNA2017.pdf}
+{Some open problems concerning orthogonal polynomials on fractals
+and related questions},
+\emph{Dolomites Res. Notes Approx.} \textbf{10} (2017),
+special issue, 13--17.
+
+\bibitem{DVB}
+A.~Debrouwere and Q.~Van Boxstael,
+\href{https://arxiv.org/abs/2612.34463}
+{Extension problems for weighted spaces of smooth Whitney jets},
+arXiv:2612.34463 (2026).
+
+\bibitem{Dem}
+J.-P.~Demailly,
+\href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/analmeth_book.pdf}
+{\emph{Analytic Methods in Algebraic Geometry}},
+Surveys of Modern Mathematics, vol.~1, International Press
+and Higher Education Press, 2012.
+
+\bibitem{Fre}
+L.~Frerick,
+\href{https://doi.org/10.1515/CRELLE.2007.005}
+{Extension operators for spaces of infinite differentiable
+Whitney jets},
+\emph{J. Reine Angew. Math.} \textbf{602} (2007), 123--154.
+
+\bibitem{FJJW}
+L.~Frerick, A.~Jakobs, E.~Jord\'a and J.~Wengenroth,
+\href{https://doi.org/10.1016/j.jmaa.2020.124142}
+{Whitney extension operators with arbitrary loss of differentiability},
+\emph{J. Math. Anal. Appl.} \textbf{489} (2020), 124142.
+
+\bibitem{FJW}
+L.~Frerick, E.~Jord\'a and J.~Wengenroth,
+\href{https://doi.org/10.1007/s00209-019-02388-5}
+{Extension operators for smooth functions on compact subsets of the reals},
+\emph{Math. Z.} \textbf{295} (2020), 1537--1552.
+\href{https://arxiv.org/abs/1611.06808}{arXiv:1611.06808}.
+
+\bibitem{Gon07}
+A.~Goncharov,
+\href{https://doi.org/10.36045/bbms/1190994213}
+{On the geometric characterization of the extension property},
+\emph{Bull. Belg. Math. Soc. Simon Stevin} \textbf{14} (2007), 513--520.
+
+\bibitem{Gon25}
+A.~Goncharov,
+\href{https://doi.org/10.65135/atsf.2025.4}
+{Bases and isomorphisms of Whitney spaces},
+\emph{Approx. Theory Spec. Funct.} \textbf{1} (2025), 42--79.
+
+\bibitem{GP}
+A.~Goncharov and Y.~Paksoy,
+\href{https://doi.org/10.4064/sm221129-16-12}
+{Paw{\l}ucki--Ple\'sniak extension operator for non-Markov sets},
+\emph{Studia Math.} \textbf{274} (2024), 101--127.
+
+\bibitem{GU}
+A.~Goncharov and Z.~Ural,
+\href{https://doi.org/10.1016/j.jmaa.2016.11.001}
+{Mityagin's extension problem. Progress report},
+\emph{J. Math. Anal. Appl.} \textbf{448} (2017), 357--375.
+\href{https://arxiv.org/abs/1606.08606}{arXiv:1606.08606}.
+
+\bibitem{Mit}
+B.~S.~Mityagin,
+\href{https://doi.org/10.1070/RM1961v016n04ABEH004109}
+{Approximate dimension and bases in nuclear spaces},
+\emph{Russian Math. Surveys} \textbf{16} (1961), no.~4, 59--127.
+
+\bibitem{Ple}
+W.~Ple\'sniak,
+\href{https://doi.org/10.1016/0021-9045(90)90027-N}
+{Markov's inequality and the existence of an extension operator
+for $C^\infty$ functions},
+\emph{J. Approx. Theory} \textbf{61} (1990), 106--117.
+
+\bibitem{Tid}
+M.~Tidten, Fortsetzungen von $C^\infty$-Funktionen, welche auf
+einer abgeschlossenen Menge in $\R^n$ definiert sind,
+\emph{Manuscripta Math.} \textbf{27} (1979), 291--312.
+
+\bibitem{Whitney}
+H.~Whitney,
+\href{https://doi.org/10.1090/S0002-9947-1934-1501735-3}
+{Analytic extensions of differentiable functions defined in closed sets},
+\emph{Trans. Amer. Math. Soc.} \textbf{36} (1934), 63--89.
+
+\end{thebibliography}
+\endgroup
+\end{document}
