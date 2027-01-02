@@ -1,0 +1,2494 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154861}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\du}{\overline{\dim}_{\mathrm B}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\mathrm e}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\dd}{\mathsf D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\iso}{\simeq}
+\newcommand{\pr}{\operatorname{proj}}
+\title{\vspace{-8mm}Rigidity of Cantor differences under separate changes of coordinates\\[3pt]
+\large Recovering finite tables by entropy and prime valuations}
+\author{\normalsize Sponsored by \textbf{Axel Hu}\\[2pt]
+\small Research, writing and Lean formalization by OpenAI Codex}
+\date{}
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Rigidity of Cantor differences under separate changes of coordinates}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider two Cantor systems of equal total input dimension.
+Can separate quasi-Lipschitz maps on the two inputs and their
+difference match all three coordinates on one set of input pairs
+of full upper box dimension on one side? If either system has a
+repeated digit difference, this forces a common power of the bases
+at which the difference tables agree up to relabelling. We allow
+arbitrarily close cylinders, assuming no exact coincidences of
+distinct difference words and natural difference entropy at most
+the logarithm of the base. Conversely, agreement at a common
+power gives one compact match attaining full Hausdorff dimension
+for the pairs and all three projections.
+
+For products from a fixed finite list of proper, aperiodic tables
+onto their output alphabets, we determine the logarithmic loss of
+common triples up to constant factors, uniformly even after
+adjoining any common product. The answer
+uses alphabet sizes and prime valuations of normalized counts
+of solutions to systems of difference equalities. We derive
+them from joint entropies by repeating posterior experiments on a
+common rectangular array, factoring probability polynomials and
+recovering the laws of rooted paths. The same invariants quantify
+the cost of nonnegative tensor restrictions, sparse restrictions
+and restrictions of bounded operator height, even with auxiliary
+tensors of unrestricted size returned exactly.
+\end{abstract}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+
+\section{Three changes of coordinates}\label{s:intro}
+
+For a finite nonempty $A\subset\R$ and a real base $b>1$ put
+\[
+ K_b(A)=\left\{\sum_{i=1}^\infty b^{-i} a_i:a_i\in A\right\}.
+\]
+Two finite nonempty alphabets $U,V\subset\R$ define the table
+$S(x,y)=x-y$ on $U\times V$ with output alphabet $D=U-V$.
+Our geometric object is
+\[
+ \G_b(S)=\{(x,y,x-y): x\in K_b(U),\ y\in K_b(V)\}.
+\]
+Its third projection is $K_b(D)$. Its metric is bi-Lipschitz
+equivalent to that on its input pairs. We use natural logarithms,
+write $\HH$ for Shannon entropy and put
+\[
+ q_S=|U|,\quad v_S=|V|,\quad
+ h_S=\HH(X-Y),\quad s_b(S)=\frac{\log(q_Sv_S)}{\log b},
+\]
+where $X,Y$ are independent and uniform on $U,V$.
+Assume
+\begin{equation}\label{eq:regular}
+ h_S\le\log b,\qquad
+ (d_i)_{i=1}^n\longmapsto\sum_{i=1}^n d_i b^{-i}
+ \ \text{is injective on }D^n\text{ for all }n.
+\end{equation}
+Several cells giving the same digit $d$ count as one letter in
+$D$. We call such a repetition a \emph{collision}. In particular
+\eqref{eq:regular} does allow collisions. It also allows
+$|D|>b$. A collision and an equality between different words in
+$D^n$ have very different roles in this problem.
+
+A match of subsets $E\subset\G_b(S)$ and
+$E'\subset\G_{b'}(T)$ consists of bijections between their
+respective coordinate projections whose product maps $E$ onto $E'$.
+Thus the third map must send $x-y$ to the difference of the images
+of $x,y$ on every pair retained. We call a bijection
+\emph{quasi-Lipschitz} if it and its inverse are
+$\alpha$-H\"older for each $0<\alpha<1$. All H\"older constants
+may depend on the match and on the exponent. A table isomorphism
+is a match of the whole finite graphs, with no metric condition.
+The power $S^a$ uses the table separately at $a$ positions, with
+one word as a label on each axis.
+
+\begin{thm}[Rigidity and realization]\label{th:geo}
+Suppose \eqref{eq:regular} holds for both systems, and
+$s_b(S)=s_{b'}(T)=s$. The following are equivalent.
+\begin{enumerate}
+\item There is a quasi-Lipschitz match with $\du E=s$.
+\item There is a quasi-Lipschitz match of compact sets with
+$\dimH E=\dimH E'=s$. Each of the six projections has the
+Hausdorff dimension of the corresponding whole projection.
+\item If either table has a collision, there are positive integers
+$a,c$ with
+\[
+                   b^a=(b')^c,\qquad S^a\iso T^c .
+\]
+If neither has a collision, it is enough and necessary that
+$\log q_S/\log b=\log q_T/\log b'$ and
+$\log v_S/\log b=\log v_T/\log b'$.
+\end{enumerate}
+If the test in 3 fails, there are $\alpha<1$ and $\eta>0$
+depending only on the two systems such that every match
+bi-H\"older of exponent $\alpha$ has
+$\max(\du E,\du E')\le s-\eta$.
+
+If the three entropy rates
+\begin{equation}\label{eq:rates}
+ \frac{1}{\log b}(\log q_S,\log v_S,h_S)
+\end{equation}
+agree with their counterparts, it suffices for necessity that the
+maps be H\"older at every exponent below one in the forward
+direction and $\du E'=s$. The uniform dimension gap for the
+\emph{image} holds in this version too.
+\end{thm}
+
+For strongly separated digit systems on all three axes and in the
+common-power case, the match given by 3 is bi-Lipschitz on the
+entire graphs. For general systems we will use a single sequence
+of selections on all three axes. The full dimension in 2 for the
+output is $\min(1,\log |D|/\log b)$, which can exceed
+$h_S/\log b$.
+
+\paragraph{A test at base seven.}
+Take $V=\{0,-1,-2\}$ in both systems and
+\[
+                U=\{0,1,4\},\qquad U'=\{0,2,4\}.
+\]
+The two output digit sets are $\{0,\ldots,6\}$, with five
+multiplicities one and two multiplicities two. The three marginal
+probability lists agree up to permutation, even at every symbolic
+power. Both output sets are the unit interval. Join two row
+letters when they can give the same output for some choices of
+columns. The first graph has component sizes $2,1$ and the second
+is connected. At the same base it suffices to test one copy, as
+we show in Section~\ref{s:arithmetic}. Thus even a forward match
+as in the theorem loses dimension in the image. In fact all
+three integer matrix flattenings of either table tensor have only
+ones as nonzero Smith entries. In each flattening the rows have
+disjoint nonempty supports of unit entries. These statements
+persist under taking powers. Section~\ref{s:seven} gives an
+explicit loss while dropping control of one of the inputs.
+
+\paragraph{Context.}
+For a single coordinate, Guo, Li and Wang \cite{GLW} give
+quasi-Lipschitz equivalent subsets of full dimension in any two
+Ahlfors--David regular sets of the same positive dimension. There
+are rigidity results for stronger hypotheses on individual sets,
+including positive-measure pieces and Lipschitz embeddings
+\cite{LM,RX}. Here the exponent may approach one without ever
+reaching it, and even full upper box dimension on a subsequence
+suffices. The obstruction comes from using the three matches
+\emph{together}. Section~\ref{s:examples} constructs examples
+at bases $2^{48},3^{48}$ and, more generally, at arbitrarily
+many pairwise incommensurable bases. The three dimensions and
+the rates \eqref{eq:rates} agree throughout each family.
+
+Our proof separates the question of reading addresses in the
+line from a finite reconstruction problem. For general overlaps
+in \eqref{eq:regular} we use the real entropy-rate dimension
+formula \cite{Entropy,KK}. The use of this input is confined to
+Section~\ref{s:line}. At strong separation, or for nonoverlapping
+integer grids including the base-seven example, the proof can be
+read without it.
+
+The other motivation comes from arithmetic tensor comparison
+\cite{ATG,SAC,Curve}. We ask what information survives when a
+change of coordinates costs little simultaneously at the finite
+and infinite places. In our setting it is possible to identify an
+entire space of obstructions. The valuations arise from counts
+of solutions to finite systems, even when no divisibility
+obstruction is present in a single matrix flattening. To obtain
+them we first recover the space spanned by a family of real
+entropies. We never apply a valuation to a real entropy.
+
+\section{The finite classification}\label{s:finite}
+
+We use a finite list $\A=(A_1,\ldots,A_k)$ of finite tables.
+A table $A:U\times V\to D$ is onto and \emph{proper}, meaning
+that all entries in any one row or any one column are distinct.
+It is described up to output relabelling by the relation
+\[
+ R_A(x,x';y,y')=[A(x,y)=A(x',y')].
+\]
+Each pair $y,y'$ defines a partial bijection on $U$ by this
+formula, with inverse given by $y',y$. We require that no word
+in these partial bijections has a cycle of length greater than
+one. We impose the same condition with $U,V$ exchanged.
+Call this the \emph{aperiodicity condition}. It holds for
+differences in a torsion-free abelian group, since every word
+acts by partial translation. It holds also for tables strictly
+increasing in each variable on finite chains, since each partial
+bijection preserves order. Both requirements are inherited by
+products.
+%
+
+The graph of a table is its set of $e_A=q_Av_A$ triples.
+Use the uniform law on these triples, with marginal entropies
+$\log q_A,\log v_A,h_A$. A test $F$ has finitely many variables
+of each of two sorts, and a list of constraints
+$R(x,x';y,y')$ allowing repetitions. Its row graph joins $x,x'$
+for each constraint, and likewise for the column graph. Let
+$a(F),c(F)$ be the numbers of components, including isolated
+vertices. Set
+\begin{equation}\label{eq:J}
+ H_F(A)=\#\{\text{assignments satisfying } F\text{ in }A\},
+ \qquad
+ J_F(A)=\frac{H_F(A)}{q_A^{a(F)}v_A^{c(F)}}.
+\end{equation}
+Both functions are multiplicative on products. The assignments
+constant on each component show $J_F\ge 1$. The injective table
+$I_{i,j}$ with $i$ rows, $j$ columns and $ij$ different outputs
+has $J_F=1$ for all $F$. For the base-seven tables in Section~1
+take $R(x,x_i;y_i,y'_i)$ for $i=1,2$, sharing just $x$.
+The single-constraint counts at fixed $x$ are $(5,5,3)$ and
+$(4,5,4)$ in the order $U,U'$. Summing their squares gives
+$J_F=59/27$ and $57/27$, respectively. Write
+\begin{align}
+ L &= \operatorname{span}_{\R}
+ \{(\ord_p J_F(A_i))_{i=1}^k : F\text{ a test},\ p\text{ prime}\},
+ \label{eq:L}\\
+ W &= L^\perp\cap(\log q)^\perp\cap(\log v)^\perp,\qquad
+ B=\begin{pmatrix}\log q\\ \log v\\ h\end{pmatrix}.
+ \label{eq:W}
+\end{align}
+Here each row is indexed by the list, and
+$\ord_p p=1$. For $u,w\in\N^k$ with $0\in\N$ put
+$S=\prod_i A_i^{u_i}$, $T=\prod_i A_i^{w_i}$,
+$z=u-w$, $n=\|u\|_1+\|w\|_1$. The order of the letters in
+either product is arbitrary. Let $P=P(S,T)$ be the largest
+number of common triples after a partial bijection on each axis,
+and
+\[
+                \Delta(S,T)=\log(e_S e_T/P^2).
+\]
+Throughout, a match must use a \emph{single} partial bijection
+on each axis for all triples counted.
+
+Choose an integer matrix $D_0$ whose rows are a basis of
+$L$ selected from \eqref{eq:L}, possibly with no rows.
+The following seminorm is equivalent to distance from $W$,
+with constants depending on the list and the choice of basis.
+\begin{equation}\label{eq:Psi}
+     \Psi(z)= |z\cdot\log q|+|z\cdot\log v|+\|D_0z\|_1.
+\end{equation}
+
+\begin{thm}[Loss of common triples]\label{th:finite}
+For the finite list above, $W\subseteq\ker B$, and there exist
+constants $c,C>0$ such that for every pair of products
+\begin{equation}\label{eq:finite}
+                  c\Psi(z)\le\Delta(S,T)\le C\Psi(z).
+\end{equation}
+If $D_0z=0$ then $\Delta(S,T)=\Psi(z)$ exactly.
+The upper bound can be attained on a match of two input
+rectangles. On either side each coordinate projection of the
+matched graph has relative size at least $\exp(-C\Psi(z))$ in the
+corresponding alphabet, using the actual set of outputs for the
+third coordinate. A matrix $D_0$ and valid positive rational
+constants can be found by a terminating procedure.
+\end{thm}
+
+In particular if $u/t\to s$, $w/t\to s'$ as $t\to\infty$,
+the two products admit a match retaining a fraction $\exp(-o(t))$
+on both sides precisely when $s-s'\in W$. The rates may be real.
+The absence of an additive error in \eqref{eq:finite} matters
+even when most letters on the two sides agree. Adjoining any
+common product from the list, of any length, cannot reduce
+the loss by more than a bounded factor.
+
+\begin{thm}[Costs]\label{th:price}
+Consider the zero-one graph tensors of $S,T$. Allow $r$ copies
+in direct sum of the source, and an arbitrary nonzero tensor
+as catalyst, returned unchanged. Charge $\log r$ and, depending
+on the model, one of the following additional costs.
+\begin{enumerate}
+\item For nonnegative restrictions or their Euclidean closure,
+with nonnegative catalyst, charge zero.
+\item For linear restrictions over any field, charge the sum over
+the three matrices of the logarithm of the largest column support
+size in the matrix.
+\item Over a number field charge the sum of the logarithms of the
+operator heights defined in Section~\ref{s:prices}.
+\end{enumerate}
+If $D_+$ is the cost of any conversion from $S$ to $T$ and $D_-$
+the cost of any reverse conversion, then
+\begin{equation}\label{eq:price}
+  D_++D_-\ge c_1\dist(z,W),\qquad
+  D_++\|Bz\|\ge c_1\dist(z,W).
+\end{equation}
+In each model there are conversions without catalysts with
+$D_++D_-\le C_1(1+\dist(z,W))$. The constants depend only on
+$\A$. On this list the logarithms of spectral points for
+nonnegative border restriction span $W^\perp$.
+\end{thm}
+
+Each catalyst and field may depend on the instance. There is no
+claim here about unrestricted signed conversions at zero matrix
+cost. The proof of \eqref{eq:price} will first give the
+zero-rate classification and then remove common directions by
+tensoring with an auxiliary conversion in the opposite direction.
+
+\subsection*{Organization of the reconstruction}
+A density argument gives simultaneous matches on whole
+rectangles of any fixed size. We can therefore resample the two
+endpoints of a cell conditional on its output, even repeatedly in
+different orders. We use the entropies of selected observations
+from these experiments, with a separate noise parameter for
+each copy of each observation. Our main identity is
+\begin{equation}\label{eq:mainspan}
+       L=\operatorname{span}_{\R}\{U_E:E\text{ an experiment}\},
+\end{equation}
+where $U_E$ is its entropy row after subtracting the cost of
+the public inputs.
+
+Here is the main difficulty. The observations can identify
+independent factors without identifying which factors belong
+to the same table. Reading a single component or just the
+multiset of component sizes would also lose the incidence
+between rows and columns. We show that each irreducible
+probability factor gives a true direct coordinate by comparing
+second derivatives of noise kernels. We then run a path from
+a hidden initial letter against public letters. A signed
+correction and a requirement that idle coordinates stay fixed
+recover the \emph{joint} law of the rooted components. This
+gives an additive score for each factor, with sum
+$\ord_p J_F$. This already gives a
+quadratic estimate with denominator $n$.
+
+To remove that denominator we use one larger common array
+for many experiments. Only perturbations involving at most
+one row and one column can enter to first order. A covariance
+estimate propagates this statement through every posterior
+operation. We prove that the valuation scores annihilate
+all these first variations simultaneously, and give a finite
+Taylor cutoff for finding the required linear combinations.
+This is the additional step from a rate theorem to the
+uniform linear lower bound.
+
+\section{A common rectangular array}\label{s:grid}
+
+For a product of tables, the reference input pair consists of
+independent uniform words. For a single table this is just one
+uniform row and one uniform column. All experiments below have
+finite size fixed independently of product length. We start by
+giving two ways to enter the problem.
+
+\begin{lem}[From information to partial bijections]\label{lem:information}
+Suppose $e_S,e_T\le\exp(O(t))$ and there is a coupling of graph
+triples such that on each side the divergence from the uniform
+edge law is $o(t)$. Suppose also that on each axis the conditional
+entropy of the word on either side given the corresponding word
+on the other side is $o(t)$. Then $\Delta=o(t)$.
+\end{lem}
+
+\begin{proof}
+For a density relative to a probability the expected negative
+part of the log density under the new law is at most $1/\e$.
+Keep a set of probability $1-o(1)$ on which both upper log
+densities and the six conditional self-informations are at most
+$o(t)$, by Markov's inequality with a slowly vanishing relative
+cutoff. On each axis the bipartite graph of pairs retained has
+both degrees at most $\exp(o(t))$, by summing the conditional
+probabilities at a vertex. Greedily edge-colour each of the
+three graphs with at most twice its maximum degree. Freeze a
+triple of colours retaining mass $\exp(-o(t))$. Each colour
+is a partial bijection. The bound on either edge density now
+gives at least $e_S\exp(-o(t))$ and $e_T\exp(-o(t))$ common
+triples.
+\end{proof}
+
+For the second step, use any $P$ matching triples and write
+$\Delta$ for the loss with this $P$. Regard them as a bipartite
+graph between the two input alphabets of $S$. Draw $a$ independent
+rows and $c$ independent columns with replacement. The probability
+that all $ac$ pairs are edges is at least $(P/e_S)^{ac}$.
+Indeed, average the $c$-th power of the fraction of common
+neighbours of the rows, use Jensen, and then apply Jensen to
+the $a$-th power of the fraction of neighbours of a column.
+Condition on this event. The two arrays of inputs correspond
+bijectively, since the condition is the same on the two sides
+and each axis uses one partial bijection. In particular, each
+array has the uniform law on its successful subset. Its
+divergence from the unconditioned law is at most $ac\Delta$
+on either side.
+
+\begin{lem}[Repeated posterior sampling]\label{lem:posterior}
+Start with this conditioned array. In any copy of it, retain
+any fixed list of input vertices and cell outputs, and draw
+a new array from its conditional law given this list. Old
+copies may be kept, and each draw uses fresh randomness.
+For any fixed sequence of $j$ such draws the whole record,
+projected to either side, has divergence at most
+$(j+1)ac\Delta$ from the same experiment starting from the
+unconditioned array and using its conditional laws. Any fixed
+list of input and cell observations in the true record has
+identical entropy on the two sides.
+\end{lem}
+
+\begin{proof}
+Every retained list is equivalent on the two sides, entry by
+entry. We can sample the matched arrays jointly, with the
+prescribed conditional law on each side. The marginal of each
+new copy is the initial conditioned array law. By the chain
+rule for relative entropy, adding this copy costs the expected
+conditional divergence given the list. This is at most the
+original array divergence, by the chain rule for one array.
+The record on one side determines the record on the other.
+Crucially the update uses only the stated list from the chosen
+copy. It does not condition on the rest of the history.
+\end{proof}
+
+An experiment $E$ below uses $m$ public rows and $m$ public
+columns in an array which may have additional private vertices.
+Its observations consist only of specified readings, all
+transported by the same matching. For this experiment let $H_E(A)$ denote their
+joint entropy in the reference experiment on one table, and put
+\[
+                     U_E(A)=H_E(A)-m\log e_A.
+\]
+On products, the reference experiment acts independently in
+each position, even at a draw conditional on a whole list.
+Thus both $H_E$ and $U_E$ are additive under products.
+
+\begin{lem}\label{lem:transfer}
+For every fixed experiment as above there is an effectively
+bounded constant $c_E$ such that
+\[
+                  |z\cdot U_E|\le c_E\sqrt{n\Delta}.
+\]
+\end{lem}
+%
+
+\begin{proof}
+For a law $\sigma$ of divergence $d$ from a product reference
+$\prod_{i=1}^l p_i$, suppose the self-informations on the
+positive supports of all $p_i$ are at most $K$. Then
+\begin{equation}\label{eq:KL}
+ \left|\HH(\sigma)-\sum_i\HH(p_i)\right|
+   \le d+ K\sqrt{ld/2}.
+\end{equation}
+Indeed the sum of the marginal divergences is at most $d$.
+Bound the change of cross-entropy by the sum of the marginal
+total variations times $K$, and apply Pinsker and Cauchy--Schwarz.
+Apply \eqref{eq:KL} to the two true observation laws using
+Lemma~\ref{lem:posterior} and data processing. There are only
+finitely many reference letter laws for this fixed experiment.
+The two entropies agree. Finally
+$|\log(e_S/e_T)|\le\Delta\le n\max_i\log e_{A_i}$, which
+absorbs the linear errors. All reference probabilities are
+rational and can be enumerated.
+\end{proof}
+
+\subsection{The experiments that will be used}\label{s:experiments}
+
+Let $M=\max(2,\max_i q_{A_i},\max_i v_{A_i})$, and put
+$R_0=10M^5$. The same parameters are used for every table.
+For the description work first on one table $A$.
+On $U$ join two letters when they can give the same output
+with some two columns, including equal columns. Call the
+connected components \emph{row components}, and define column
+components in the other direction. The posterior of a pair
+given its output is uniform on the fibre, and stays within
+the original row and column components. A posterior step
+draws this pair again. The following records will be called
+\emph{slots}. We will observe noisy copies of the slots.
+\begin{enumerate}
+\item Record every public row and column letter as a slot.
+At each public cell take a separate posterior step from
+the original array and record both answers. Each answer is
+associated to the corresponding original vertex.
+\item For each ordered list of distinct public column indices
+of length at most $R_0$, start with a fresh hidden row.
+Walk in the specified order. At a step use the current row
+and the original column, take a posterior step and carry
+the new row to the next step. Record the returned column
+letter and the column letters from $M$ further independent
+draws from the same posterior before continuing. These
+slots are associated to the original column. Use separate
+walks for all lists, and repeat with the roles exchanged.
+\item To each slot attach $l\ge1$ independent arms of positive
+integer lengths, with every length individually selectable.
+Read only the last letter on each arm, in order. One step
+of a row arm starts at the given row letter $x$, draws $M$
+independent uniform columns and forms the $M$ outputs in that
+row. Draw a new row according to its posterior given these
+outputs. Denote its transition kernel by $K$. A column arm
+uses the transposed construction.
+\end{enumerate}
+In the reference law the different walks are independent
+given the original public letters. Arms are independent given
+the slots. These are experiments of Lemma~\ref{lem:posterior}.
+For the first two operations retain all vertices except the
+pair being updated, and retain its output. Start a walk by
+keeping only the public vertices. Extra replies branch at
+the same cell. The next unused public vertex is still the
+original one. For an arm, first keep just the vertex giving
+the slot, and then keep the $M$ outputs in the refreshed
+array for the posterior draw. Repeat from the new vertex.
+We may enlarge the initial array by any fixed number of
+private rows and columns. No public index is used twice
+within a walk. This restriction will matter for independence
+of the current input from the hidden state.
+
+\begin{lem}[Kernels and slots]\label{lem:slots}
+Each arm kernel is symmetric stochastic, positive definite,
+with the preceding connected components. Conditional on
+the components of all public vertices, every slot is uniform
+within the component of its associated vertex. The conditional
+matrix from a public letter to any of its associated answer
+slots has in each row its unique maximum at that letter.
+\end{lem}
+
+\begin{proof}
+Distinct rows cannot have the same set of outputs on a whole
+column component $V_0$. Otherwise sending a column to the
+unique column with matching output in the other row would
+give a fixed-point-free permutation of $V_0$, contrary to
+aperiodicity and properness. The same applies to all columns
+together. In the channel $x\mapsto$ the tuple of $M$ outputs,
+each row has a tuple possible only in that row, by displaying
+its entire set of outputs. The channel has full row rank.
+The forward channel followed by its uniform-prior posterior
+is its Gram matrix with a strictly positive diagonal weight
+on the possible tuples, proving positive definiteness and
+symmetry. A shared tuple is possible precisely when there
+is a shared output, by repeating one entry.
+
+Condition now on the public components. Every public letter
+is independent and uniform within its component. At a public
+cell resampling preserves this product law, since its output
+already fixes both components. On a walk the hidden letter
+is uniform before the step and independent of unused letters,
+by the same argument with its own component unconditioned.
+This proves the slot marginal assertion, including for extra
+replies. For a given original row $x$, a proposed answer
+$x'\ne x$ is possible only for columns whose output with $x$
+is shared with $x'$. Whenever possible it has the same
+posterior weight as the answer $x$. At least one column
+is missed by the preceding distinct-set argument, whether
+we use an entire component or the whole column set.
+This gives the unique maximum, and the column proof is
+identical.
+\end{proof}
+
+\section{Factoring the entropies}\label{s:polys}
+
+Fix $m,l$ and the slots. Use the spectra of the two arm
+kernels of \emph{all} tables in the list. Write each spectral
+decomposition as
+\[
+      K^r=J+\sum_{\lambda}\lambda^r P_\lambda ,
+\]
+where $J$ averages on each component and $0<\lambda<1$
+ranges over a common finite set. Missing projections are
+zero. Choose positive integers $d_\lambda$ such that
+\begin{equation}\label{eq:grade}
+ \prod_\lambda\lambda^{a_\lambda}
+   =\prod_\lambda\lambda^{b_\lambda}
+ \quad\Longrightarrow\quad
+ \sum_\lambda a_\lambda d_\lambda
+   =\sum_\lambda b_\lambda d_\lambda
+\end{equation}
+for all nonnegative integer exponents. The real vector
+$(-\log\lambda)_\lambda$ belongs to the rational linear
+space cut out by these relations, so approximate in this
+space by a positive rational vector and clear denominators.
+Set
+\[
+       K(t)=J+\sum_{\lambda} t^{d_\lambda}P_\lambda,\qquad
+       K(t)K(s)=K(ts).
+\]
+We use this notation only for the polynomial interpolation.
+It has $K(1)=I$, $K(0)=J$ and need not be a positive matrix
+at intermediate values. Put $d_*=\max(\{1\}\cup\{d_\lambda\})$.
+
+Take a configuration of public components and a choice of
+every arm endpoint in its prescribed component. Write $L_j$
+for the hidden letter at slot $j$, $b_j$ for its component size,
+and $u_{ji}$ for the $i$-th endpoint there. With all variables
+distinct form
+\begin{equation}\label{eq:poly}
+ P(\mathbf t)=\E\prod_{j,i} C^j_{L_j,u_{ji}}(t_{ji}),\qquad
+ C^j_{x,u}(t)=b_j K_j(t)_{xu}.
+\end{equation}
+The expectation is conditional on the component configuration.
+The constant coefficient of $P$ is one. Multiply it by
+\[
+             c_P=\Prb(\text{configuration})\prod_j b_j^{-l}
+\]
+to obtain the interpolated probability of this observation.
+Every public vertex has at least one endpoint revealing its
+component, so an observation never belongs to two configurations.
+Identical polynomials in this enumeration are counted separately.
+The weights $c_P$ sum to one. Sampling by these weights amounts
+to sampling the public components and then choosing the endpoints
+independently and uniformly within them.
+
+\begin{lem}[Reading one factor]\label{lem:logs}
+Let $\xi\in\R^k$ be orthogonal to every $U_E$. For each fixed
+$m,l$ and each nonconstant irreducible complex polynomial $F$
+normalized to have constant coefficient one, we have
+\begin{equation}\label{eq:factor}
+            \sum_{A\in\A}\xi_A
+              \sum_{P\ {\rm for}\ A} c_P\,\ord_F P=0 .
+\end{equation}
+Here and below the sum over $\A$ is a sum over its positions.
+\end{lem}
+
+\begin{proof}
+First replace each $\lambda^r$ by an independent variable
+for that eigenvalue and that arm. Near zero, every indexed
+probability has positive constant term $c_P$. Its entropy
+contribution is analytic with a convergent power series.
+The linear combination of entropies with weights $\xi$
+is constant for all sufficiently large integer choices of
+the arm lengths. The same holds as a germ after the
+polynomial substitution in \eqref{eq:poly}.
+
+Indeed, fix the other arm lengths sufficiently large and
+subtract the constant. For one arm group the resulting
+series as $\sum_\beta a_\beta\beta^r$, with bases $\beta$
+the distinct products of eigenvalues including the empty
+product. Only finitely many bases lie above any positive
+threshold. The largest base with a nonzero coefficient, if
+any, gives a contradiction on division by its $r$-th power
+and letting $r\to\infty$, using absolute convergence at a
+fixed large $r$ for domination. By \eqref{eq:grade} all
+terms in one group go to the same power of the new variable.
+This gives the claimed identity in that variable near
+zero, uniformly on a small polydisc of remaining parameters.
+Repeat one arm at a time.
+
+After substitution, the terms involving $\log c_P$ are
+polynomials. The remaining identity says that
+$\sum_F B_F\log F$ is polynomial, where
+\[
+       B_F=\sum_A\xi_A\sum_{P\ {\rm for}\ A} c_P P\,\ord_F P .
+\]
+Use the branch of $\log F$ vanishing at zero. Restrict to
+a generic line $\mathbf t=s\mathbf u$. The restrictions
+of the distinct nonconstant factors are nonconstant,
+square-free and pairwise coprime. To see this, take the
+entries of $\mathbf u$ as indeterminates, invert $s$ and
+use the automorphism $\mathbf u\mapsto s\mathbf u$ of the
+Laurent polynomial ring. Each transformed factor is
+irreducible there, has constant term one as a polynomial
+in $s$, and depends on $s$. Gauss's lemma and separability
+in characteristic zero give the assertions over
+$\mathbb C(\mathbf u)$, which persist generically by the
+resultant criterion. Continue along a loop around one root
+of a chosen factor, avoiding all other roots. The change
+is $2\pi\mathrm i B_F(s\mathbf u)$ and must vanish. In
+particular $B_F(0)=0$, which is \eqref{eq:factor}.
+\end{proof}
+
+This calculation gives multiplicity-weighted averages of
+\emph{any} score assigned to a single factor. The score may
+use the variable positions and the known design of the
+experiment. It must not use the names or values of the
+endpoints, the components or the other factors of the
+polynomial in which the factor was found.
+
+\section{Why polynomial factors are Cartesian coordinates}\label{s:corner}
+%
+
+Call an endpoint array rich if every letter in every slot's
+component occurs there at least three times. Fix such an array
+and write $P=\prod_f F_f$, listing factors with multiplicity.
+We show that the joint hidden law in \eqref{eq:poly} splits
+as a product over $f$, and that the individual projected law
+can be decoded from $F_f$ alone.
+
+\subsection{One slot}
+Suppress the slot index, and write $b$ for its size.
+Restricting variables means setting all others to zero.
+One arm alone gives the constant one, since $L$ is uniform.
+Two distinct arms $i,k$ give
+$C_{u_i,u_k}(t_i t_k)$ by symmetry and the semigroup law.
+The restriction of a single factor must therefore be
+$F^f_{ik}(t_i t_k)$ with $F^f_{ik}(0)=1$, because
+$1-\alpha t_i t_k$ is irreducible for $\alpha\ne0$.
+In particular every one-arm restriction of each factor is one.
+
+In the single-slot marginal set $t_i=1$. This pins $L=u_i$
+and gives $\prod_{a\ne i} C_{u_i,u_a}(t_a)$. Each factor at
+this specialization is a divisor with constant coefficient
+one, so it splits as $\prod_{a\ne i} F^f_{ia}(t_a)$.
+If $F^f_{ik}(1)\ne0$, setting $t_i=t_k=1$ in either order
+now gives
+\begin{equation}\label{eq:third}
+                   F^f_{ia}=F^f_{ka}\quad(a\ne i,k).
+\end{equation}
+In particular this holds for any two occurrences of the same
+letter, since $C_{uu}(1)=b$. The three occurrences allow
+replacement of either position, including for an equal-letter
+pair. Hence the polynomials depend only on the two letters.
+Write them as $F^f_{uw}$, so that
+\begin{equation}\label{eq:split}
+                   bK(t)_{uw}=\prod_f F^f_{uw}(t).
+\end{equation}
+For each $f$ identify letters with equal rows of polynomials.
+By \eqref{eq:third} and the nonvanishing diagonal we have
+\[
+             u_f=w_f\quad\Longleftrightarrow\quad
+             F^f_{uw}(1)\ne0 ,
+\]
+where $u_f$ is the resulting class of $u$. Symmetry gives
+dependence just on $u_f,w_f$. Together the classes separate
+the letters by $K(1)=I$.
+
+\begin{lem}[The fourth corner]\label{lem:corner}
+The map $u\mapsto (u_f)_f$ is onto the product of its
+individual coordinate ranges.
+\end{lem}
+
+\begin{proof}
+Let $B_0=K'(1)$ on this component. Then
+$K(\e^s)=\exp(sB_0)$. The matrix $B_0$ is symmetric with
+row sums zero and kernel the constants, by its spectral
+decomposition. Its graph of nonzero off-diagonal entries
+is connected, since otherwise a component indicator would
+give another kernel vector.
+
+On an edge $u,w$ the left side of \eqref{eq:split} has a
+simple zero at one. Thus exactly one coordinate $f$ changes.
+For all other coordinates the diagonal entries of their
+factors at $u,w$ coincide, so the diagonal entries for $f$
+coincide as well, by taking the product. Connectivity makes
+each diagonal value $F^f_{uu}(1)$ independent of $u$.
+Differentiation gives
+\[
+                 (B_0)_{uw}=
+                 \frac{(F^f_{uw})'(1)}{F^f_{uu}(1)}.
+\]
+In particular a single-coordinate change has the same
+rate wherever its two ends exist.
+
+Take edges $u,w$ and $w,v$ changing distinct coordinates
+$f,g$, respectively. In $K(\e^s)_{uv}$ the coefficient of
+$s^2$ is $(B_0)_{uw}(B_0)_{wv}$ by \eqref{eq:split}.
+It is also $(B_0^2)_{uv}/2$. One intermediate vertex in the
+matrix square contributes the displayed nonzero product.
+The only other possible intermediate vertex changes $g$ first,
+then $f$, since every edge changes only one coordinate and
+the coordinates separate letters. This fourth vertex must
+therefore exist and give the same contribution. No sign
+condition on off-diagonal rates was used.
+
+Successive changes of different coordinates can now be
+interchanged along any path. Starting at any letter, move
+all changes of a chosen coordinate to the front of a path
+to a letter with the desired value of that coordinate.
+The initial segment realizes this change alone. Repeat for
+each coordinate to obtain every tuple.
+\end{proof}
+
+\subsection{All slots together}
+Pinning one arm in a slot in the \emph{joint} polynomial
+gives the product of the other single-arm terms in that
+slot times the conditional polynomial on all other slots.
+Consequently for a single factor its restriction with that
+arm pinned splits as
+\[
+               \left(\prod_{a\ne i}F^f_{ia}(t_a)\right)
+                          Q_{f,i}(\text{other slots}),
+                 \qquad Q_{f,i}(0)=1 .
+\]
+This follows by unique factorization in disjoint variables,
+with the first product already determined. If the letters
+at $i,k$ have the same $f$-coordinate, pinning both and
+cancelling $F^f_{ik}(1)$ shows $Q_{f,i}=Q_{f,k}$.
+
+Choose one position in every slot, set its parameter to one
+and all remaining parameters to zero. The value of $P$ is
+$\prod_j b_j$ times the probability of the named hidden
+tuple. The value of each factor depends only on the chosen
+$f$-coordinates. By Lemma~\ref{lem:corner} all choices across
+$f$ occur in the ambient product. Summing the factorized
+array over this product gives a nonzero product of sums.
+Normalizing each array by its sum therefore recovers its
+actual marginal probability law, even though the original
+factors could be complex. In particular the joint law is
+the product of these marginal laws.
+
+\begin{cor}\label{cor:decoded}
+On rich arrays a single $F_f$ determines in each slot the
+equivalence classes of positions having the same
+$f$-coordinate, by pair evaluation at one. It determines
+the full joint law on these classes by evaluating once per
+tuple of classes and normalizing. This needs no knowledge of
+the multiplicity with which a letter occurred.
+\end{cor}
+
+\section{Hidden paths and the joint law of roots}\label{s:roots}
+
+Call the public configuration complete if each original row
+and column component occurs at least $R_0$ times among the
+corresponding public vertices. In this section first assume
+completeness and richness. We reconstruct $J_F$ as a product
+of positive rationals, each readable from just one irreducible
+factor. In particular this will account for the frequencies of
+different components, which were treated as fixed in the
+polynomial factorization.
+
+\subsection{Relations on the public array}
+
+Write $U_i,V_j$ for the components assigned to the public
+vertices. Denote the corresponding decoded sets for factor
+$f$ by $U_i^f,V_j^f$. For each associated answer slot, label
+its letters by those of its public vertex via the unique
+maximum in Lemma~\ref{lem:slots}. This bijection is a product
+of bijections recoverable factor by factor. In fact the
+conditional matrix of the answer given the original is a
+product of nonnegative stochastic matrices. The unique
+maximizer on a product is obtained by a unique maximizer
+in each factor. Since the full maximizing map is a bijection
+and the sets are products, each of its factors is bijective.
+This works also for slots from the extra draws on a walk.
+
+The four slots at public cell $i,j$ now give, by taking the
+support of their marginal law,
+\begin{equation}\label{eq:Rsplit}
+       R_A|_{U_i^2\times V_j^2}=\prod_f R^f_{ij}.
+\end{equation}
+Each factor relation has all loops $(a,a;b,b)$, is invariant
+under simultaneous reversal and has at most one possible
+fourth letter given three. To check this last assertion,
+lift a pair of proposed solutions with loops on every other
+coordinate. Also a step fixing one letter fixes the other,
+by the same lifting. For fixed original letters, the possible
+answers in the cell form a product and the posterior is the
+product of the uniform laws there.
+
+\subsection{A language attached to a hidden row}
+
+For a fixed $f$ use all labels $(j,b,b')$, where
+$b,b'\in V_j^f$. On each $U_i^f$ this label acts by the
+partial bijection
+\[
+               a\longmapsto a'\quad
+                 \text{if }R^f_{ij}(a,a';b,b').
+\]
+A label lifts to a pair of actual letters of $V_j$ by
+fixing every other coordinate at an arbitrary common value.
+By \eqref{eq:Rsplit} its action on $U_i$ changes only the
+$f$-coordinate, and is possible exactly when the indicated
+partial bijection is defined there. In particular it has
+the same feasibility on an actual letter in any public
+occurrence of its component. All the projected action
+graphs on $U_i^f$ are connected, since the original
+component is connected, all column components occur,
+and each original step projects to such a step.
+
+For $x\in U$ let $\LL_f(x)$ consist of the words in these
+labels feasible from its coordinate in any public occurrence
+of the component of $x$. This is well defined, by lifting each
+step with the same actual column pair across all row occurrences.
+There are at most $|U|$ different languages in this family.
+They are precisely those of the visible projected states,
+since every projected state has a lift. All labels are kept
+simultaneously, including the public index $j$.
+
+\begin{lem}[Rooted components]\label{lem:rooted}
+The language determines the rooted projected component up to
+an isomorphism preserving every label. The corresponding column
+assertion holds with all row indices kept.
+\end{lem}
+
+\begin{proof}
+For feasible words $w,v$ from a root the endpoints agree
+if and only if $(wv^{-1})^M$ is feasible, with inversion
+meaning reversal and exchange of the two letters in each
+label. Indeed, agreement allows retracing. Conversely lift
+the successive applications of $wv^{-1}$ using fixed
+representatives. A partial bijection on at most $M$ states
+that can be applied $M$ times at a point must start on a
+cycle, and by aperiodicity it fixes that point. This gives
+agreement by injectivity. Now send a state reached by a
+word to the state reached by the same word in any component
+with the same root language. The test just proved and
+connectivity give a well-defined bijection. Appending one
+label verifies preservation of the labelled arrows.
+\end{proof}
+
+Two facts control the number of public vertices needed.
+First, at most $q_A+v_A$ factors act nontrivially on any
+public vertex in total. Indeed, if $U_i^f$ has more than one
+state, connectivity gives a nonidentity step there. Its lift
+moves a letter in every other occurrence of this same actual
+component and changes only $f$. Hence it suffices to count
+nontrivial factors on one representative per component. A
+component of size $b$ has at most $\log_2 b$ such factors.
+Every answer slot has already been aligned with its vertex.
+%
+
+Second, each label with a nonempty domain somewhere can be
+replaced by a label inducing the same partial bijections on
+\emph{all} the public row sets $U_i^f$, in at least $R_0$
+different column indices. Lift the label to a pair of actual
+letters. For every occurrence of that column component,
+use the same pair. An existing actual row arrow for that pair
+changes at most the coordinate $f$. In the new occurrence
+the column pair must also agree on every other coordinate,
+because a step fixing a row coordinate fixes the corresponding
+column coordinate. Thus the new label acts purely on $f$.
+Its action on every projected row set is identical, by lifting
+with the same actual pair. Such replacements can be found from
+the factor relation alone by comparing the partial maps.
+Labels with empty domain everywhere can simply be declared
+impossible.
+
+\subsection{Correcting posterior probabilities}\label{s:post}
+
+Let $X_0$ be a fresh uniform letter of $U$, with its component
+unobserved. We claim that the distribution of $\LL_f(X_0)$
+is readable from $F_f$, and that these random languages are
+independent over $f$ \emph{for this one common} $X_0$.
+
+Use a walk against distinct public columns. In a step assigned
+label $(j,b,b')$, let $B,B'$ be the original and returned
+column letters in the factor and $C_1,\ldots,C_M$ the extra
+returned letters there. Use the score
+\begin{equation}\label{eq:correction}
+ |V_j^f|\,\ind_{\{B=b,\,B'=b'\}}\,
+       \sum_{r=0}^{M-1}(r+1)\prod_{a=1}^r
+                     (1-a\ind_{\{C_a=b\}}).
+\end{equation}
+Conditional on the actual hidden row before the step and
+$B=b$, the projected column reply is uniform on some $k$
+possible letters including $b$, with $1\le k\le M$.
+This uses \eqref{eq:Rsplit} with a public representative
+of the hidden component. Each projected reply determines
+the next projected row. The extra replies are independent
+with the same law. The expected sum in \eqref{eq:correction}
+equals $k$, since, writing $P_r=\prod_{a=1}^r(1-a/k)$, we have
+\[
+               (r+1)P_r=k(P_r-P_{r+1}),\quad P_M=0.
+\]
+The first indicator also asks for the input $b$ at a fresh
+column, which is uniform. Consequently for any function
+$\phi$ of the next projected state, the expectation of the
+score times $\phi$ is zero for an impossible arrow and
+$\phi$ at the prescribed successor otherwise. The component
+of the hidden row is unchanged. Within a walk we may use a
+fixed representative of that component. For a fixed hidden component the conditional distribution of the
+next projected answer and its extra copies depends only on the
+current projected state and the chosen public index. In fact,
+fixing that component and the representatives identifies each
+posterior with the product supplied by \eqref{eq:Rsplit}.
+This permits integrating out every other coordinate in the
+single-factor computation.
+
+A word of length at most $R_0$ can be tested at distinct
+columns by the replacement property. Multiplying the scores
+and integrating backwards gives its feasibility indicator
+conditional on the initial letter. To test a conjunction
+of words use each followed by its inverse, and concatenate.
+Two different languages can be distinguished by a word
+of length at most $M^2+1$. Before the first failure a shortest
+distinguishing path cannot repeat a pair of states. Starting
+with the single class of all visible states, refine by such
+words until the classes are precisely the languages. At most
+$M$ words suffice because at most $M$ classes occur. These
+choices can be made from the single factor. Intersections of
+positive tests and inclusion-exclusion now give the law of the
+language by \eqref{eq:correction} and Corollary~\ref{cor:decoded}.
+
+For the independence assertion take one conjunction for each
+nontrivial factor. Empty-domain tests have success probability
+zero and can be handled directly. Put their retraced words in
+successive disjoint parts of one walk, replacing labels to
+keep all indices distinct. The total length is at most
+\[
+              2(q_A+v_A)M(M^2+1)\le R_0 .
+\]
+At a step allotted to a different factor, require in the
+current factor \emph{a specified loop}, using exactly
+\eqref{eq:correction} with $b'=b$. In particular all
+factors use the same list of columns. Given the actual
+current row, all projected inputs, posterior replies and
+extra drawings at that step have product law across factors.
+Backward integration with the loop scores therefore gives
+the product of feasibility indicators at the initial row.
+The loop requirement keeps each coordinate in place until
+its own tests. Omitting it would allow an earlier test to
+move an as yet untested coordinate.
+
+On the other hand, after averaging the initial row, the
+observable walk record has product law across the factors
+by Corollary~\ref{cor:decoded}. For a single factor the
+loop steps leave its own success expectation unchanged,
+as follows by the single-factor computation above.
+Thus the probabilities of all tuples of positive conjunctions
+factor. Inclusion-exclusion gives independence of the full
+language answers. The same argument applies to a fresh
+uniform hidden column.
+
+\subsection{An additive score for each test}\label{s:Jscore}
+
+Fix a test $F$ from \eqref{eq:J}. Choose one root variable
+in each row and column component of its constraint graphs.
+Give these roots independent uniform actual letters. Then
+$J_F(A)$ is the expected number of assignments of the
+remaining variables extending the chosen values. In an
+extension every variable lies in the actual component of
+its root. Choose a public representative of each such
+component and use \eqref{eq:Rsplit}. For fixed roots the
+number of extensions is the product of the extension counts
+in the projected coordinates.
+
+In one factor these counts depend only on the projected
+root languages. Indeed, by Lemma~\ref{lem:rooted} one can
+replace a rooted row component by any representative of
+its language while preserving the action of every pair
+of letters of every public column. Do this for all rows
+first. Then replace the columns using the column version,
+which preserves all newly chosen row labels. Thus even the
+choice of representatives for different factors can be
+made independently. Averaging, using independence of the
+languages and of the original root drawings, gives
+\begin{equation}\label{eq:score}
+                         J_F(A)=\prod_f T_f(F),
+\end{equation}
+where $T_f(F)$ is the expected extension count computed
+using only the language laws and the cell relations read
+from $F_f$.
+
+These are positive rationals. Their denominators divide
+$q_A^{a(F)}v_A^{c(F)}$, since the marginal language
+probabilities are integer multiples of $1/q_A$ or $1/v_A$.
+Numerators before reduction are bounded by $M$ to the
+number of variables. There is a fixed finite set of possible
+values, independent of $m,l$. A factor trivial at every
+public vertex contributes one. Assign a factor the score
+$\ord_p T_f(F)$ for any fixed prime $p$. This is a function
+of the normalized polynomial and its variable positions.
+For unsuccessful decoding define it to be zero, cap its
+absolute value at a bound valid for the displayed finite
+set and use zero for factors with only singleton classes.
+All choices can be fixed in advance, for example by ordering
+the public positions. On rich, complete data the total score
+is exactly $\ord_p J_F(A)$.
+
+\begin{prop}\label{prop:spanone}
+If $\xi$ annihilates all the rows $U_E$, then $\xi\perp L$.
+\end{prop}
+
+\begin{proof}
+For fixed $m,l$, multiply \eqref{eq:factor} by the score
+and sum over the finitely many factors. This shows equality
+to zero for the $\xi$-weighted sum of the expected total
+scores under the weights $c_P$. First let $l\to\infty$
+at fixed $m$. The probability of a non-rich array is
+exponentially small, since the slot alphabets have size
+at most $M$. The number of factors counted with multiplicity
+is at most $d_*l$ times the number of slots, by total
+degree. Thus non-rich arrays cost $o(1)$. On rich arrays,
+even in an incomplete configuration, there are at most
+$2m\log_2 M$ factors with a nonsingleton public class,
+by Lemma~\ref{lem:corner}. Now let $m\to\infty$. The
+probability of incompleteness is exponentially small, by
+independent sampling of components each of probability at
+least $1/M$. On the remaining arrays use \eqref{eq:score}.
+This proves $\sum_A\xi_A\ord_p J_F(A)=0$ as required.
+\end{proof}
+
+\section{A linear estimate independent of the common length}\label{s:linear}
+
+The preceding argument and Lemma~\ref{lem:transfer} imply
+$\|\pr_L z\|^2\ll n\Delta$ by choosing a finite spanning
+family. For example this already gives exponential loss
+for two nonisomorphic tables of the same format repeated
+equally often. But $n$ could be increased arbitrarily by
+adding the same letters on both sides. We now remove this
+dependence.
+
+\subsection{A single perturbation space}
+
+For a table $A$ let $\eta=(h,k,w)$ consist of two real
+mean-zero functions of a row and a column respectively,
+and a function of a pair with zero average along each
+variable. All averages in this definition are uniform.
+For $a$ rows and $c$ columns write
+\begin{equation}\label{eq:tangent}
+ D_{a,c}\eta=\sum_i h(x_i)+\sum_j k(y_j)+\sum_{i,j} w(x_i,y_j).
+\end{equation}
+The marginals on smaller rectangles have the same form.
+Perturb the reference letter array law by the density
+$1+\tau D_{a,c}\eta$ for small real $\tau$. For each
+experiment $E$ let $\dot H_E(A)[\eta]$ be the derivative
+at zero of the observation entropy when \emph{all}
+conditional laws in the experiment use this perturbed
+initial distribution. The derivative exists and is linear
+in $\eta$, since the supports are fixed and all operations
+on the probabilities before taking entropy are rational.
+Define a row on the fixed finite-dimensional space with
+one scalar and one such perturbation per table by
+\begin{equation}\label{eq:row}
+ {\cal L}_E(\xi,\eta)=
+ \sum_{A\in\A} \big(\xi_A H_E(A)+\dot H_E(A)[\eta_A]\big).
+\end{equation}
+Use an array of size $m+M$ by $m+M$ for each experiment,
+ignoring excess private vertices. Extra vertices integrate
+out when the retained list uses only the smaller array.
+
+\begin{lem}[Common linearization]\label{lem:linear}
+For every finite set $\mathcal E$ of experiments, there is
+a constant $C_{\mathcal E}$ such that for any matching of
+the two products there is one $\eta$, the same for the
+entire set, with
+\[
+            |{\cal L}_E(z,\eta)|\le C_{\mathcal E}\Delta
+                       \qquad(E\in\mathcal E).
+\]
+The constant admits an effective upper bound.
+\end{lem}
+%
+
+\begin{proof}
+Take a single square of side $N$ large enough for all the
+experiments. Use the successful array law of
+Section~\ref{s:grid} on this square. For each experiment
+take the corresponding \emph{marginal} of this law and do
+all posterior draws from that marginal. In particular we do
+not condition on success afresh for each size. The two sides
+still correspond under the partial bijections. Each new
+initial law has divergence at most $N^2\Delta$ from the
+independent array by data processing. We work on one side.
+
+\paragraph{Initial law.}
+At word position $d$ of type $A$, the density on one
+cell's input pair relative to uniform has a unique expansion
+$1+h_d(x)+k_d(y)+w_d(x,y)$ with the indicated zero means.
+This does not depend on the choice of cell by exchangeability.
+Let $\theta_d=(h_d,k_d,w_d)$. On any of the smaller
+rectangles the single-position density takes the form
+\begin{equation}\label{eq:smallerror}
+  1+D_{a,c}\theta_d+R_d,\qquad
+   \sum_d\big(\|\theta_d\|^2+\|R_d\|_1\big)\ll_{\mathcal E}\Delta .
+\end{equation}
+Here and below finite-dimensional norms may be fixed
+arbitrarily. The squared bound follows from marginal
+divergences and Pinsker. For the remainder expand in a
+product basis of constants and bounded mean-zero functions
+of individual vertices. The displayed linear terms account
+for all coefficients involving at most one row and at most
+one column. For a coefficient involving two or more rows,
+condition on the entire column words of the large square.
+Given these columns, the row words are independent and
+identically distributed, since success is imposed separately
+on each row. The absolute value of the coefficient is
+bounded by a constant times
+\[
+ \E\left\|\Prb(X_{1,d}\in\cdot\mid
+       \text{all column words})-\mathrm{unif}(U_{A})\right\|_1^2.
+\]
+Here $X_{1,d}$ denotes position $d$ in the first row word.
+Sum over $d$ and use conditional divergence for that one
+row word given the columns, bounded by $N^2\Delta$.
+The same argument with the roles exchanged handles the
+remaining coefficients. This proves \eqref{eq:smallerror}.
+
+\paragraph{Propagation through resampling.}
+At a given step let $H$ be the entire record so far, $B'$
+the list retained for the draw and $C$ the newly drawn
+array. Subscripts $d$ again denote positions in the product.
+The list $B'$ is a function of both $H$ and $C$, position
+by position. Also $H,C$ are independent given $B'$.
+For any record $Y$ write
+$\mathrm{TC}(Y)=\sum_d\HH(Y_d)-\HH(Y)$.
+This is bounded by the divergence to any product law,
+so for $H,C$ it is $O_{\mathcal E}(\Delta)$ by
+Lemma~\ref{lem:posterior} applied to the marginal initial
+law. We have
+\begin{align}
+ \sum_d I(H_d;B'\mid B'_d)
+ &=\sum_d\big(\HH(H_d\mid B'_d)-\HH(H_d\mid B')\big)
+       \nonumber\\
+ &\le\mathrm{TC}(H)-\mathrm{TC}(B')\le\mathrm{TC}(H).
+ \label{eq:TC}
+\end{align}
+This uses subadditivity conditional on $B'$. There is
+an identical bound for $C$.
+
+Compare the actual law of $(H_d,C_d)$ with the result
+of applying only the local transition $\Prb(C_d\mid B'_d)$
+to the actual $H_d$. Given $B'_d$, the discrepancy is the
+covariance of the two conditional probability vectors
+given $B'$, by conditional independence. Hence its
+unconditional $\ell^1$ norm is at most
+\begin{equation}\label{eq:cov}
+ \E\big[\|\Prb(H_d\mid B')-\Prb(H_d\mid B'_d)\|_1
+        \|\Prb(C_d\mid B')-\Prb(C_d\mid B'_d)\|_1\big].
+\end{equation}
+The sum over $d$ is $O_{\mathcal E}(\Delta)$ by Pinsker,
+Cauchy--Schwarz and \eqref{eq:TC}. This local transition
+is exactly the posterior for the single-position initial
+array law, since every new array has the initial marginal.
+The $\ell^1$ contraction of a probability kernel thus
+allows induction over the draws. In sum over all positions,
+the final observation marginals differ by $O_{\mathcal E}(\Delta)$
+in $\ell^1$ from running the experiment separately on the
+single-position initial laws. The product in \eqref{eq:cov}
+is what avoids a square-root loss here.
+
+\paragraph{Entropy.}
+Replace the actual entropy by cross-entropy against the
+unconditioned product reference. The error is the observation
+divergence, $O_{\mathcal E}(\Delta)$. The latter cross-entropy
+is a sum of expectations of bounded single-position
+self-informations on the reference support. By the preceding
+paragraph we may evaluate these using the separate local
+experiments. Taylor expansion at the uniform initial array
+now gives
+\[
+       \sum_d \big(H_E(A_d)+\dot H_E(A_d)[\theta_d]\big)
+                          +O_{\mathcal E}(\Delta).
+\]
+Indeed the cross-entropy and entropy derivatives coincide
+there since the derivatives of the probabilities sum to
+zero. Use \eqref{eq:smallerror} for the remainder, noting
+also that the sum of squared deviations of the full local
+array densities from one is $O_{\mathcal E}(\Delta)$ by
+Pinsker and bounded finite alphabets. Positions outside
+a fixed neighbourhood contribute $O_{\mathcal E}(\Delta)$
+by the same squared bound and boundedness. All constants
+can be bounded with finite operations, for example by
+using product indicator bases with a constant and centred
+indicators, and bounding derivatives of posterior quotients
+where the initial densities lie between $1/2$ and $3/2$.
+
+Finally the actual observation entropies agree on the two
+sides. Subtract, taking $\eta_A$ to be the difference of
+the two sums of $\theta_d$ over positions of type $A$.
+This choice used only the one-cell marginals of the
+large square and therefore works for all $E\in\mathcal E$.
+\end{proof}
+
+\subsection{The valuations cancel all first variations}
+
+Use the experiments indexed by $m=l$, and for each fixed
+$m$ vary all integer arm lengths $r_i$ independently,
+even restricting to sufficiently large lengths. We take
+differences of the rows \eqref{eq:row} for two length
+vectors at the same $m$.
+
+\begin{prop}\label{prop:tangent}
+The linear span of these difference rows contains
+$(L,0)$, with zeros on all perturbation coordinates.
+\end{prop}
+
+\begin{proof}
+Suppose $(\xi,\eta)$ annihilates every such difference.
+We repeat the factor calculation keeping the first
+variation. We use a separate symbol $X_{i,\lambda}$ for
+$\lambda^{r_i}$. For fixed $\tau$ near zero, conditional
+on the slot letters each arm independently runs its
+own kernel $K_\tau$. Indeed only its starting letter is
+retained on refreshing the array. The initial density is
+strictly positive, so the components of the kernel are
+unchanged. Resampling from the posterior uses the same
+perturbed law as the forward drawing of the tuple. Hence
+the kernel is reversible for the corresponding vertex
+marginal, and its limiting kernel is the average in each
+component with respect to that marginal.
+
+In the following formula the sums include $\lambda=1$,
+with $P_1=J$. With a dot for variation at zero, for $r\ge1$
+\begin{equation}\label{eq:powers}
+ \left.\frac{d}{d\tau}K_\tau^r\right|_0
+  =\sum_{\lambda\ne\mu}
+       \frac{\lambda^r-\mu^r}{\lambda-\mu}\,
+          P_\lambda\dot K P_\mu
+    +\sum_\lambda r\lambda^{r-1}P_\lambda\dot K P_\lambda .
+\end{equation}
+This follows by differentiating the $r$ factors and summing
+geometric progressions. The term with $r1^{r-1}$ vanishes,
+since the component indicators are fixed by $K_\tau$.
+The constant part at $X=0$ in \eqref{eq:powers} is exactly
+the derivative of the limiting kernel. Indeed, differentiating
+the stationary averaging projection $J_\tau K_\tau=J_\tau$
+gives $\dot J P_\mu=J\dot K P_\mu/(1-\mu)$ for $\mu\ne1$,
+and $\dot J J=0$, while $\dot K J=0$.
+
+Write $p_o$ for the unperturbed probability of observation
+$o$, and $c_o$ for its limit with all arms long. On the
+possible configurations $p_o$ is a polynomial in $X$ with
+positive constant $c_o$. Its derivative before interpolation
+is a polynomial in $X$ plus a sum of such polynomials times
+single $r_i$, by \eqref{eq:powers} and the product rule.
+Write $\dot p_o^{[0]}$ for the part having no explicit $r_i$
+factor. Then $\dot p_o^{[0]}(0)=\dot c_o$, since the joint
+slot law can also be differentiated before running the arms.
+
+The assumed linear combination is constant in the lengths.
+The same proof as in Lemma~\ref{lem:logs} allows extraction
+of the part with no explicit $r_i$, followed by the same
+substitution $X_{i,\lambda}=t_i^{d_\lambda}$. Indeed the
+coefficient of a given base in one length is now a polynomial
+of degree at most one in that length. Its largest nonzero
+base cannot be cancelled by smaller bases. The remaining
+tail after division tends exponentially to zero times at
+most a linear factor, by absolute convergence and the gap
+to the next base. Apply this argument successively in
+each variable.
+
+In the entropy variation the coefficient of $\log p_o$
+is $-\dot p_o$, and the sum of the other derivative terms
+is zero. After the substitution, write $P_o=p_o/c_o$
+for the normalized polynomial. The loop argument of
+Lemma~\ref{lem:logs} therefore gives, for each normalized
+irreducible $G$,
+\begin{equation}\label{eq:varweights}
+           \sum_A\sum_{o\ {\rm for}\ A}
+           (\xi_A c_o+\dot c_o)\,\ord_G P_o=0 .
+\end{equation}
+Only the original polynomials are factored. We never have
+to differentiate an irreducible factor.
+
+Multiply by the original scores in Section~\ref{s:Jscore}
+and sum over $G$. On each rich and complete observation the
+total score is the same number $\ord_p J_F(A)$, regardless
+of the component configuration or endpoints. Summing over
+all observations gives $\sum_o c_o=1$, $\sum_o\dot c_o=0$
+for each table. To justify discarding the exceptions now
+use $l=m\to\infty$ together. There are only polynomially
+many slots in $m$, since each walk length is at most the
+fixed $R_0$. The total degree is polynomial. Also
+$|\dot c_o|/c_o$ is bounded by a polynomial in $m$
+for the fixed perturbation. Indeed the limit weight is
+the probability of the public component configuration
+times a product of the within-component marginal endpoint
+probabilities. All steps preserve the relevant components.
+The relative derivative for the configuration is at most
+$\|D_{m+M,m+M}\eta\|_\infty=O_\eta((m+M)^2)$,
+and the same bound up to a factor two holds for each
+conditional marginal. Richness or completeness fails
+with probability exponentially small in $m$ under $c_o$,
+by a union bound over polynomially many slots. Thus the
+exceptions contribute $o(1)$ even with the derivative
+weights. We obtain
+$\sum_A\xi_A\ord_p J_F(A)=0$ for every $F,p$.
+The desired containment follows by finite-dimensional
+duality.
+\end{proof}
+
+Choose finitely many such rows spanning $(L,0)$ in the
+sense of containment. By Lemma~\ref{lem:linear} applied to
+all the underlying experiments together,
+$\|D_0z\|_1\ll\Delta$. The input terms have sum at most
+$\Delta$ by $P\le\min(q_S,q_T)\min(v_S,v_T)$. Thus the
+linear lower estimate holds. We next show how to certify
+the finite spanning calculation without a zero test for
+determinants involving logarithms.
+
+\subsection{An effective cutoff for the space of rows}\label{s:cutoff}
+%
+
+Fix $m=l$ and work with the separate variables $X_{i,\lambda}$
+before interpolation. For each observation of each table
+write $Q_o(X)=p_o(X)/c_o$. Choose a computable common
+lower bound on the arm lengths so that the sum of the
+absolute values of the nonconstant terms of each $Q_o$
+at the given parameters is below $1/2$.
+All coefficients are real algebraic numbers by spectral
+decomposition of rational matrices. This applies to the
+coefficients of the variations as linear forms in rational
+bases by \eqref{eq:powers}.
+
+In subtracting the infinite-length limit of
+\eqref{eq:row}, the terms involving $\log c_o$ cancel.
+Indeed $c_o$ is constant within a given table and
+configuration of components, and the total probability
+of that configuration and its variation are independent
+of the lengths. Thus the remaining row is
+\begin{equation}\label{eq:series}
+    \sum_{j=0}^b r_j\Phi_j(X),\quad r_0=1,\qquad
+    \Phi_j=\sum_o P_{oj}(X)\log Q_o(X),\quad Q_o(0)=1,
+\end{equation}
+where $b$ is the number of arms and the $P_{oj}$ are
+polynomials with linear-form coefficients. By the
+successive largest-base argument, the common kernel of
+the length differences equals the common kernel of all
+Taylor coefficients of the $\Phi_j$, \emph{grouped} by
+the vectors
+\[
+          \beta(a)_i=\prod_\lambda\lambda^{a_{i,\lambda}}
+                     \quad\text{for a monomial }X^a.
+\]
+Indeed the difference from the limit must vanish, and
+conversely grouped vanishing suffices by absolute convergence.
+For each fixed base there are only finitely many terms.
+
+Here is a finite bound for this linear algebra. The case
+without eigenvalues below one is immediate. Otherwise write
+$\lambda_*,\lambda^*$ for the smallest and largest eigenvalues
+strictly below one. Let $d\ge1$ bound the degrees of all
+$P_{oj},Q_o$, let $N$ be the number of observation terms
+including table choices, and let $\mathcal B$ be the set of
+monomials occurring in any $P_{oj}$ together with $1$.
+Put $k_0=|\mathcal B|$, $D=d(1+Nk_0)$.
+It suffices to retain the groups with
+\begin{equation}\label{eq:cut}
+                   \prod_i\beta(a)_i\ge\lambda_*^D .
+\end{equation}
+In particular one can expand through any order $J$ with
+$(\lambda^*)^{J+1}<\lambda_*^D$ and then use only
+comparisons of real algebraic numbers.
+
+To prove the bound, set
+\[
+    \omega(a)=-\log\prod_i\beta(a)_i,\qquad
+    \mathcal D X^a=\omega(a)X^a,\qquad
+    P_*(t)=\prod_{X^a\in\mathcal B}(t-\omega(a)).
+\]
+Then $\mathcal D$ is a derivation with constant weight
+on each group, and
+\begin{equation}\label{eq:clear}
+                  \left(\prod_o Q_o^{k_0}\right)
+                   P_*(\mathcal D)\Phi_j
+\end{equation}
+is a polynomial of degree at most $D$. In the product
+rule all terms leaving the logarithm untouched cancel
+since $P_*(\mathcal D)P_{oj}=0$. For $i>0$,
+$\mathcal D^i\log Q_o$ has denominator $Q_o^i$
+and numerator of degree at most $id$, by induction.
+This proves the degree claim.
+
+Evaluate on any vector killing all grouped coefficients
+in \eqref{eq:cut}. Neither $\mathcal D$ nor multiplication
+by an ordinary polynomial can restore a coefficient in
+these groups, since base products only decrease on
+multiplication by monomials. Yet the polynomial
+\eqref{eq:clear} has \emph{only} groups in \eqref{eq:cut},
+by its degree bound. Thus all its grouped coefficients
+vanish. The clearing polynomial has constant term one,
+so we can cancel it in grouped series, either recursively
+in decreasing order of base product or by formal geometric
+inversion. Each remaining group outside \eqref{eq:cut}
+has weight strictly greater than every root of $P_*$.
+Hence all grouped coefficients of $\Phi_j$ vanish as well.
+Equivalently one can do the argument in the ring of
+series indexed by the vectors $\beta$. Every index has only
+finitely many factorizations since each letter exponent is
+bounded for a fixed base vector. The weights add under
+multiplication, and grouping is a ring map commuting with
+$\mathcal D$. The logarithms used in this proof never have
+to be tested for algebraic relations.
+
+Consequently the span of the difference rows at each
+fixed $m=l$ has a computable real algebraic basis.
+Once $L$ is known, enumerate these spaces until their
+sum contains $(L,0)$, which terminates by
+Proposition~\ref{prop:tangent}. Its dimension is known
+exactly. Enumerate actual difference rows from these designs
+with the specified lower bounds on lengths, and enclose
+minors by rational intervals at increasing precision until
+a nonzero minor of that dimension is certified. These
+entries are computable finite sums involving logarithms
+of positive rationals. The certified inverse minor and
+Lemma~\ref{lem:linear} give an effective constant for
+the lower bound in \eqref{eq:finite}. In dimension zero
+no experiment is needed.
+
+\section{Arithmetic reconstruction and bounded losses}\label{s:arithmetic}
+
+\subsection{Exact cancellation of injective factors}
+
+We start with two finite products $S,T$. We use the elementary
+homomorphism-count principle of Lov\'asz \cite{Lov}. When
+$q_S=q_T$, $v_S=v_T$ and all $J_F$ agree, all homomorphism
+counts agree. Inclusion-exclusion on coincidences of variables
+of the same sort gives agreement of injective homomorphism
+counts, since each quotient is another allowed test. Apply this
+to the entire relation of $S$, and then of $T$. Injections in
+both directions and equal sizes give bijections preserving and
+reflecting the relation. The output labels are exactly its classes
+of cells. This proves table isomorphism.
+
+For arbitrary formats, equality of all $J_F$ is therefore
+equivalent to
+\begin{equation}\label{eq:stable}
+        S\times I_{q_T,v_T}\iso T\times I_{q_S,v_S}.
+\end{equation}
+The large auxiliary factors can be removed exactly as follows.
+
+\begin{lem}\label{lem:cancel}
+Suppose all $J_F$ agree. Write $q_S:q_T=i:i'$ and
+$v_S:v_T=j:j'$ in lowest terms. There is a common table $A$
+with
+\[
+                 S\iso A\times I_{i,j},\qquad
+                 T\iso A\times I_{i',j'}.
+\]
+\end{lem}
+
+\begin{proof}
+Classify row components within $S$ by isomorphism preserving
+all arrows labelled by pairs of \emph{actual column letters},
+without any permutation of these labels. In a product
+$S\times I_{a,c}$ each class has its multiplicity multiplied
+by $a$ and distinct classes remain distinct. Indeed, the row
+copy is fixed by every arrow. Pairs of columns in the same
+copy give the old labels, and columns in different copies
+give nowhere defined arrows. An isomorphism of whole tables
+induces a bijection of such classes, since the same renaming of
+all column labels is used for every component.
+By \eqref{eq:stable} corresponding multiplicities $l,l'$ in
+$S,T$ satisfy $q_T l=q_S l'$. Thus $i$ divides each such
+multiplicity in $S$ and $i'$ each in $T$. Likewise $j,j'$
+divide the column class multiplicities.
+
+Group identical row components into $i$ equal collections
+in $S$, and column components into $j$ equal collections.
+Use the isomorphisms with the first collection. A relation
+requires both row letters to be in the same collection,
+and the same for columns. Within collections we can transport
+the rows first with actual columns held fixed, and the columns
+next with the transported rows fixed. This proves equivalence
+to a product of the first rectangle with $I_{i,j}$. The
+same decomposition holds on the other side. The two first
+rectangles have identical format and identical $J_F$, hence
+are isomorphic.
+\end{proof}
+
+\begin{cor}\label{cor:integer}
+An integer vector belongs to $L^\perp$ if and only if its
+positive and negative parts give two products satisfying
+\eqref{eq:stable}. Moreover $W\subseteq\ker B$ and
+\eqref{eq:mainspan} holds.
+\end{cor}
+
+\begin{proof}
+All $J_F$ are positive rationals, so agreement of every
+prime valuation is exactly agreement of these numbers.
+The expression $h-\log e$ is additive and zero on an
+injective table. So is $U_E$. Indeed the posterior operations
+on an injective factor never change the letter associated to
+a public vertex. Its public letters can be read at the ends
+of the arms, and no private letter of that factor is read.
+The parameters of the experiment, including $M$, are fixed
+on taking products. The construction remains well defined on
+a larger table even when those parameters would be too small
+for its separate reconstruction. Equation~\eqref{eq:stable}
+therefore annihilates both expressions on the integer kernel.
+This kernel spans $L^\perp$ over $\R$, by rationality.
+The claim for $B$ follows by adjoining the two input rows,
+and Proposition~\ref{prop:spanone} proves the other inclusion
+in \eqref{eq:mainspan}.
+\end{proof}
+
+For two single tables, if their powers of the same positive
+order are isomorphic, their formats and all their positive
+homomorphism counts agree after taking the corresponding
+roots. Thus the original tables are isomorphic. A second
+useful observation concerns tests with only one constraint.
+With four distinct variables and fibre sizes $k_d$,
+\begin{equation}\label{eq:collision}
+                       J_F=\frac{\sum_d k_d^2}{qv}.
+\end{equation}
+This is one for an injective table, and greater than one
+otherwise. Hence if positive real multiples of the valuation
+columns of two tables agree and at least one has a collision,
+then both have collisions and the ratio of the multiples is
+rational. Just use any nonzero prime valuation in
+\eqref{eq:collision}. No arithmetic independence of logarithms
+is needed.
+
+\subsection{Finding the basis and attaining the upper bound}
+
+Enumerate tests and primes and, at the same time, integer
+vectors testing \eqref{eq:stable} by finite isomorphism search.
+When the ranks of the rational spans of the valuation rows
+and the certified integer relations sum to the length of the
+list, both spaces are known. This terminates by
+Corollary~\ref{cor:integer}, giving the matrix $D_0$
+needed in Section~\ref{s:cutoff}. We assert no useful
+complexity bound.
+
+First consider $D_0z=0$. By Lemma~\ref{lem:cancel} match
+the common factor in full, and $\min(i,i')$ row copies
+and $\min(j,j')$ column copies in the injective factors.
+This gives a common rectangle with exactly
+$\min(q_S,q_T)\min(v_S,v_T)$ cells, achieving the bound
+from the input sizes. Each of its projections retains a
+fraction at least $\exp(-\Psi(z))$ on each side.
+
+For arbitrary $z$ restrict to the rational polyhedral cone
+where both $x$ and $D_0x$ have the prescribed weak signs of
+$z$ and $D_0z$, imposing zero at every zero coordinate.
+The integer points of this cone are generated additively by
+a computable finite set. Indeed, cut at unit $\ell^1$ norm,
+take integer generators for the vertex rays, and round
+down the coefficients in a nonnegative representation.
+The remainder is an integer point in a bounded box in the
+cone. Include all such points in the generating set.
+%
+
+In a representation of $z$ collect the generators $g$ with
+$D_0g=0$ in $z_0$. The remaining generators each contribute
+at least one to $\|D_0z\|_1$, without cancellation. Thus
+$\|z-z_0\|_1\ll\|D_0z\|_1$, with an effective constant
+since there are finitely many cones. No coordinate of $z_0$
+overspends the corresponding coordinate of $z$ in absolute
+value. Its positive and negative parts give two products
+with a common rectangle as in the preceding paragraph.
+Their loss is
+\[
+       |z_0\cdot\log q|+|z_0\cdot\log v|
+                                      \ll\Psi(z).
+\]
+Match equal positions of the original products completely,
+and restrict each of the remaining $\|z-z_0\|_1$ positions
+to a single cell. The additional logarithmic loss on the
+triple counts or on any projection is $O(\|D_0z\|_1)$.
+All these constants admit rational upper bounds. This
+proves Theorem~\ref{th:finite}.
+
+\section{Passing to the line}\label{s:line}
+
+\subsection{Reading words under a change of law}
+There is a difficulty with overlaps even if the usual dimension
+formula holds. An almost full collection of pairs may have
+exponentially small mass with an exponent tending to zero.
+An exceptional set of probability merely $o(1)$ could contain
+all of it. We give a useful uniform form of the grid estimate.
+
+For a finite alphabet of real digits with probability $p$
+write $\pi_n(w)=\sum_{i\le n} b^{-i}w_i$ and
+$C_n(w)=\lfloor b^n\pi_n(w)\rfloor$. Use the positive
+support of $p$. Put $h=\HH(p)$.
+\begin{lem}\label{lem:grid}
+Suppose $\HH_{p^n}(C_n)=nh+o(n)$. Then for each $\delta>0$
+the $p^n$-probability that the grid cell occupied by a random
+word has $p^n$-mass greater than $\exp(-n(h-\delta))$
+is exponentially small. For any laws $\sigma_n$ with
+$\dd(\sigma_n\|p^n)=o(n)$,
+\[
+ \HH_{\sigma_n}(C_n)=nh+o(n),\qquad
+ \HH_{\sigma_n}(w\mid C_n)=o(n).
+\]
+\end{lem}
+
+\begin{proof}
+Write $S_n(t)$ for the sum of the $t$-th powers of the masses
+of $C_n$ under $p^n$. The block argument for $L^t$ sums
+(cf.\ \cite{SS}) gives, for $1<t\le2$,
+\begin{equation}\label{eq:moments}
+             S_{m+n}(t)\le C^{t-1} S_m(t) S_n(t).
+\end{equation}
+Indeed group the first $m$ letters by their cell. At any
+final cell only boundedly many groups contribute since
+the suffix has bounded range at the scale $b^{-m}$.
+Taking the power costs this bound to the power $t-1$.
+Within each group use convexity for the conditional mixture
+over the first words. For a fixed first word the suffix
+grid differs from the original suffix grid by a translation.
+Each translated cell meets at most two old cells, so the
+sum is bounded by $2^{t-1}S_n(t)$, by first splitting the
+old cells along the new boundaries. This proves
+\eqref{eq:moments}.
+
+Choose $m$ so large that
+$\HH_{p^m}(C_m)-\log C>m(h-\delta/3)$.
+At $t=1$ the derivative of $\log S_m(t)$ is
+$-\HH_{p^m}(C_m)$. Choose a fixed $t>1$ sufficiently close
+to one and iterate \eqref{eq:moments} to get
+$S_n(t)\ll\exp(-(t-1)n(h-\delta/2))$.
+This gives the exponential exceptional mass bound by
+summing on the heavy cells. If the exceptional probability
+is $a$ and the new probability is $a'$, binary divergence
+gives $a'\log(1/a)\le\dd(\sigma_n\|p^n)+\log2$,
+with the zero case immediate. Thus the new exceptional
+probability tends to zero. The grid cross-entropy against
+the original law is at least $(1-o(1))n(h-\delta)$
+when $h>\delta$. Subtracting at most $o(n)$ for divergence,
+letting $\delta\downarrow0$, and using \eqref{eq:KL} on
+words proves the assertions, also when $h=0$.
+\end{proof}
+
+\paragraph{The dimension input.}
+For digits with no exact word coincidences and $h\le\log b$,
+the assumption of Lemma~\ref{lem:grid} follows from the
+entropy-rate formula on the line \cite{Entropy,KK}.
+Indeed the level-$n$ random map has entropy $nh$, and the
+Lyapunov exponent is $\log b$. The infinite sum law is
+exact dimensional \cite{FH} with dimension $h/\log b$.
+To see the required lower entropy bound, the probability
+of the cell of a typical point is at most its ball mass
+of radius $2b^{-n}$. Apply Fatou to the normalized
+self-information. Changing from the infinite sum to the
+first $n$ digits changes the cell by a bounded amount, and
+the reverse bound on entropy is just the word entropy.
+This also applies on any fixed grouping into blocks.
+With exponential separation one can instead use \cite{Hoc}.
+With strong separation or bounded occupancy of prefix
+cells the entropy bound follows immediately by counting.
+
+For the two input alphabets condition \eqref{eq:regular}
+gives no word coincidences by holding the opposite input
+fixed, and $\max(\log q,\log v)\le h_S$ by conditioning.
+Thus the lemma is available on all three axes. The input
+pair set has Hausdorff and upper box dimension $s_b(S)$
+by the two exact dimensional input measures and the
+prefix covering bound. For the output set use any
+probability on $D$ of entropy $\min(\log |D|,\log b)$
+to attain the smaller of one and the similarity dimension.
+
+\subsection{Necessity in Theorem~\ref{th:geo}}
+At times $t\to\infty$ use cells of side $\e^{-t}$ on the
+line and prefixes of lengths $\lfloor t/\log b\rfloor$
+and $\lfloor t/\log b'\rfloor$. Each grid label and the
+corresponding prefix cell determine one another up to
+bounded multiplicity, since all tails are bounded at
+the indicated scale. For a match as in part 1, choose on a
+subsequence $\exp(st+o(t))$ points of $E$ with input pairs
+$\e^{-t}$-separated and sample them uniformly. Use the
+corresponding image points. Each input pair of prefixes on
+the source side accounts for at most boundedly many samples.
+Each input pair of prefixes on the target side accounts for
+at most $\exp(o(t))$ samples, by the inverse H\"older bounds
+and separation in the source. More explicitly the bound for
+any fixed exponent $\alpha$ is $O_\alpha(\exp(2(1-\alpha)t))$.
+Since both ambient numbers of input pairs of prefixes are
+$\exp(st+O(1))$, the two laws of input word pairs have
+divergence $o(t)$ from the respective uniform laws.
+
+Choose arbitrary addresses of the input points on both
+sides and use the induced difference addresses. The
+previous bounds hold for any such choices. On each axis
+data processing gives divergence $o(t)$ from the natural
+product letter law. Thus by Lemma~\ref{lem:grid}, conditional
+on its geometric cell a word costs $o(t)$ nats. The geometric cells on the two sides
+also have conditional entropy $o(t)$ in both directions by
+the H\"older bounds. Hence the two words on each axis have
+conditional entropies $o(t)$ in both directions.
+
+In the forward version sample separated image pairs and
+pick a preimage for each. Now the forward bounds control
+the number of samples per source prefix pair. They give the
+forward conditional entropy bounds for individual axes.
+The reverse bounds follow by subtracting the two entropies
+on that axis, which agree up to $o(t)$ by \eqref{eq:rates}
+and \eqref{eq:KL}. In this argument the image must have
+full dimension. Even injectivity is unnecessary if one uses
+only this forward conclusion.
+
+Lemma~\ref{lem:information} and Theorem~\ref{th:finite}
+give the two input equalities and, for every test and prime,
+\[
+       \frac{\ord_p J_F(S)}{\log b}
+         =\frac{\ord_p J_F(T)}{\log b'} .
+\]
+If either table has a collision, \eqref{eq:collision}
+makes the ratio of the logarithms rational. Choose
+$a\log b=c\log b'$ with $a,c$ positive integers.
+The displayed relations imply equality of all $J_F$ for
+$S^a,T^c$, and the input equalities give equality of formats.
+Thus $S^a\iso T^c$ by Section~\ref{s:arithmetic}.
+If the uniform gap failed, take matches with exponents
+tending to one and the relevant upper box dimensions tending
+to $s$. For each take $t$ large enough on a good subsequence
+to make the logarithms of the finitely many H\"older
+constants $o(t)$ along the chosen sequence. The proof just
+given applies unchanged, reversing a two-sided match if
+necessary. This proves the gap.
+
+\subsection{Realization with a common sequence of choices}\label{s:realize}
+
+Suppose first that there is a common-power isomorphism.
+Group letters accordingly. We have a common base $\beta$
+and three matched alphabets, although the real values of
+the letters on the two sides may differ. Each new digit
+represents one block, scaled so that its contribution
+in the first position is that digit divided by $\beta$.
+The no-coincidence condition is inherited. In the strongly
+separated case the address metric on each projection is
+bi-Lipschitz equivalent to its prefix metric. The block
+bijections implement the assertion about the whole graph.
+
+More generally choose a probability on the matched cells
+with each marginal entropy at most $\log\beta$. At block
+length $j$ take its independent product. Denote by $h_i$
+the marginal entropies, and by $h_0$ the cell entropy.
+Retain only typical words in all three projections and
+for the cells, with word probabilities at most
+$\exp(-j(h_i-\delta_j))$ and at least
+$\exp(-j(h_i+\delta_j))$. Also require that in the real
+grid on each side the occupied projection cells have masses
+at most $\exp(-j(h_i-\delta_j))$ under the corresponding
+unconditioned marginal. By Lemma~\ref{lem:grid} and the
+law of large numbers we can take $\delta_j\downarrow0$
+slowly so that the retained probability tends to one.
+
+In each marginal word alphabet join two distinct retained
+words when their prefix sums on \emph{either} side are
+within $C\beta^{-j}$, where $C$ exceeds every possible
+difference of normalized tails by at least one. A grid cell
+contains at most $\exp(2j\delta_j)$ retained marginal words,
+by the lower bound on each word probability. Thus these
+graphs have degree $\exp(o(j))$ or less. Colour them
+greedily. One triple of colours keeps a set of cell words
+of probability at least $\exp(-o(j))$. Condition on this
+set. The largest word probabilities for the cells and
+for each marginal are now at most
+$\exp(-jh_i+o(j))$ for $i=0,1,2,3$.
+
+Use these conditional laws independently for successive
+lengths $j=j_0,j_0+1,\ldots$. All choices give a compact
+matched graph. Indeed, two projected addresses first
+differing in block $j$ have distance between
+$\beta^{-N_j}$ and $C'\beta^{-N_{j-1}}$ on both sides,
+where $N_j$ is the cumulative length. This proves both that
+each coordinate map is well defined and that it is
+quasi-Lipschitz, since $j=o(N_j)$. A ball of diameter
+less than $\beta^{-N_j}$ fixes all completed blocks through
+$j$ in that coordinate, or in the pair if using the pair
+metric. The probability bounds give Hausdorff dimension at
+least $h_i/\log\beta$ in each case.
+%
+
+First use uniform independent inputs. This attains the
+full pair dimension and both full input dimensions. For
+the full output dimension choose a distribution on output
+letters of entropy $\min(\log|D_{\rm block}|,\log\beta)$,
+lifted by a choice of one cell per letter. The two input
+marginal entropies cannot exceed their alphabet bounds.
+Apply the construction again. When both input alphabets
+are nontrivial, take cells attaining the smallest and
+largest real digit differences on the source side. They
+differ in every coordinate, hence so do their matched
+cells. Repeating each of these cells as a long initial
+prefix gives two branches separated on all three axes
+on both sides, because their respective fixed points
+are different. Use the first construction behind one
+prefix and the second behind the other. The union realizes
+part 2 with a single match. A trivial input alphabet
+forces injectivity and the first construction already
+attains the full output dimension.
+
+Finally let both tables be injective and suppose the two
+input rates agree. For each successive physical time $j$
+take word lengths $\lfloor j/\log b\rfloor$ and
+$\lfloor j/\log b'\rfloor$. The respective row counts
+are within bounded factors and likewise for the columns.
+Match arbitrary subsets of the smaller cardinality on
+each axis and their whole product. Output words are then
+matched uniquely. The uniform law on this rectangle is
+bounded by a fixed multiple of the uniform cell law on
+either side. The typicality and colouring argument applies
+with physical block length $j$, since the marginal rates
+agree and the output rate is the sum of the two input
+rates. The cumulative rounding error after $j$ blocks is
+$O(j)$ in log scale, negligible compared to the cumulative
+time. This proves Theorem~\ref{th:geo}.
+
+\subsection{Changing tables with the scale}\label{s:change}
+
+For an infinite list of tables from $\A$, assign each
+position a time increment in a fixed compact subinterval
+of $(0,\infty)$. Give each of the three word spaces the
+distance $\exp(-t)$ for two words with a longest common
+prefix of total time $t$. The graph consists of all paths
+through the successive tables. Suppose the count vector
+of completed positions by time $t$ is $ts+o(t)$.
+Take a second such graph with vector $ts'+o(t)$. These
+prefix metrics also describe Euclidean digit systems with
+uniform separation and bounded normalized tails, for
+instance with finitely many uniformly separated difference
+tables using sufficiently large bases.
+
+\begin{cor}\label{cor:inhom}
+If the input pair dimensions agree, a quasi-Lipschitz
+match on a set of full upper box dimension exists if and
+only if $s-s'\in W$. In that case one may match compact
+products of full-dimensional input sets, retaining the
+full Hausdorff dimension of each of the three projections.
+\end{cor}
+
+\begin{proof}
+In the prefix metric the input dimension is
+$s\cdot\log e$ and each projection dimension is the
+rate of its alphabet size, by counting and the product of
+uniform laws on that alphabet. Necessity follows by the
+same sampling argument, since words are themselves the
+cells up to a bounded number of positions.
+For sufficiency let $\epsilon(t)\downarrow0$ bound the
+relative errors in the two count vectors for all times
+at least $t$. Use successive intervals starting at $t$
+with length $r(t)=\sqrt t+t\sqrt{\epsilon(t)}$, starting
+at a large positive time. The count vectors in each
+interval are $r(t)s+o(r(t))$ and $r(t)s'+o(r(t))$.
+By Theorem~\ref{th:finite} the two rectangles can be
+matched with $o(r(t))$ logarithmic loss on every axis.
+Take their infinite product, fixing any initial input
+pairs. Since $r(t)=o(t)$ the matches are quasi-Lipschitz.
+The full dimensions follow by taking uniform laws on
+the retained alphabet of each block, separately for the
+pairs and each projection. Every combination of retained
+output blocks has a preimage, by the rectangle construction.
+\end{proof}
+
+\section{Tensor prices}\label{s:prices}
+
+Write the tensor of $A$ as $\sum_{x,y} e_x\otimes e_y\otimes
+e_{A(x,y)}$. Products mean Kronecker products. Write
+$\langle r\rangle$ for the diagonal three-tensor of size $r$,
+so $\langle r\rangle\otimes S$ is a direct sum of $r$ copies.
+This differs from the injective table $I_{i,j}$. In the three
+models of Theorem~\ref{th:price} we ask for
+\[
+          \langle r\rangle\otimes S\otimes C
+                        \ \longrightarrow\ T\otimes C
+\]
+by local matrices, with the option of taking a Euclidean limit
+in the nonnegative model. That limit is taken for fixed formats
+and fixed $C$. A catalyst is always finite and nonzero.
+
+Over a number field $K$ use the height
+\[
+ {\cal H}(P)=\prod_\nu\|P\|_\nu^{[K_\nu:\Q_{\nu_0}]/[K:\Q]}
+\]
+of a nonzero local matrix. Use absolute values extending the
+ordinary ones on the completions of $\Q$, the Euclidean
+operator norm at infinity and the maximum entry norm at finite
+places. Here $\nu_0$ is the place below $\nu$. For any column
+with $a>0$ nonzero entries, at each infinite place its norm
+is at least $\sqrt a$ times their geometric mean in absolute
+value. At each finite place the maximum dominates that mean.
+The product formula therefore gives
+\begin{equation}\label{eq:sparse}
+             {\cal H}(P)\ge\sqrt{\max_j|\supp P_{\bullet j}|}.
+\end{equation}
+All matrix costs are subadditive under composition and tensor
+product, and tensoring with an identity leaves them unchanged.
+For the finite-place norm this uses the ultrametric inequality.
+
+\subsection{From paths to matched distributions}
+
+Here we first work without catalysts. Let the two products
+have total length $O(t)$ as $t\to\infty$. For a nonnegative
+operation with an arbitrary nonnegative scalar attached to
+each source edge, let $W_b$ be the weight arriving at output
+triple $b$, including any off-target output. Thus $W_b$ is
+a sum over the $r e_S$ source edges of a scalar times a
+product of the corresponding three matrix entries. Set
+\[
+         M_*=\sum_b W_b,\qquad
+         L_*=\sum_{b\in T}\min(1,W_b).
+\]
+The notation $b\in T$ means an edge of the target.
+
+\begin{lem}\label{lem:paths}
+Suppose $\log r=o(t)$,
+$L_*\ge e_T\exp(-o(t))$ and $M_*\le e_T\exp(o(t))$.
+Then $\log e_T\le\log e_S+o(t)$. If the two log sizes agree
+up to $o(t)$, every marginal entropy of $T$ is at most that
+of $S$ plus $o(t)$. If also the marginal entropies agree
+up to $o(t)$, then $\Delta=o(t)$.
+\end{lem}
+
+\begin{proof}
+Normalize the path weights by $M_*$ to obtain a law $Q$
+on a source edge $A$ (including its copy index) and a
+possible output triple $B'$. Use a new law $P$ with output
+distribution $\min(1,W_b)/L_*$ on $b\in T$ and with the
+old posterior on the source given the output. Then
+\[
+ \dd(P\|Q)\le\log(M_*/L_*)=o(t),\qquad
+ \dd(P_{B'}\|\mathrm{unif}(T))\le\log(e_T/L_*)=o(t).
+\]
+Given $A$, under $Q$ the three outputs are independent,
+each depending only on its own source label (with copy
+index). By the conditional divergence identity, with
+entropies under $P$,
+\[
+    \sum_{i=1}^3\HH(B'_i\mid A_i)-\HH(B'\mid A)
+                       \le \dd(P\|Q).
+\]
+Indeed subtracting the conditional entropy from the sum
+of conditional cross-entropies gives the expected conditional
+divergence, and each cross-entropy dominates the corresponding
+entropy. Under $P$ any two output letters determine the third.
+Bounding $\HH(B'\mid A)$ by the two terms other than $i$
+shows that $\HH(B'_i\mid A_i)=o(t)$ for each $i$. In
+particular $\HH(B'\mid A)=o(t)$, so
+\[
+               \log e_T-o(t)\le\HH(A)\le\log(r e_S).
+\]
+At equal rates the source distribution has divergence $o(t)$
+from uniform too. Discard the copy index at cost at most
+$\log r$ in each conditional entropy. By \eqref{eq:KL}
+the three marginal entropies on each side agree with the
+corresponding reference values up to $o(t)$. This gives the
+claimed inequalities, and at equality the reverse conditional
+entropies are $o(t)$ as well. Apply
+Lemma~\ref{lem:information}.
+\end{proof}
+
+A nonnegative border restriction without catalyst provides
+such weights, by approximating the target to total absolute
+error at most $e_T/2$. For a sparse restriction over any
+field of cost $o(t)$, first count paths. Every nonzero target
+entry needs at least one path of nonzero entries, and their
+total number is at most $e_S\exp(o(t))$. This gives the
+log-size inequality. At equal log sizes up to $o(t)$,
+replace the three matrices by their zero-one supports.
+Then $L_*=e_T$ and $M_*\le e_T\exp(o(t))$, so the rest
+of Lemma~\ref{lem:paths} applies. By \eqref{eq:sparse}
+this includes the height model. The lemma also covers
+small total absolute error for nonnegative operations
+without a catalyst. We do not iterate an approximate
+catalyst return.
+
+\subsection{Removing arbitrarily large common resources}
+
+We give the upper estimate in a form useful also with
+catalysts. All distances use the ordinary Euclidean norm.
+Write $d=\dist(z,W)$.
+\begin{lem}\label{lem:round}
+There exists $z_0\in L^\perp\cap\Z^k$, in the same closed
+orthant as $z$ and with $|(z_0)_i|\le |z_i|$, such that
+\[
+             \|z-z_0\|\le C(1+d),\qquad
+             \dist(z_0,W)\le C.
+\]
+\end{lem}
+
+\begin{proof}
+Starting at $z$, subtract a nonzero vector of $W$ with the
+same weak signs and supported on the currently nonzero
+coordinates, scaled up until one coordinate becomes zero.
+Continue while possible. The remainder $y$ lies in a closed
+coordinate face of the orthant meeting $W$ only at zero.
+The finitely many such faces have a positive separation on
+the unit sphere from $W$, hence $\|y\|\le C d$.
+The vector $z-y\in W$ lies in the intersection of the
+orthant with the rational space $L^\perp$. This cone is
+generated by finitely many integer rays, as one sees by
+cutting it at unit $\ell^1$ norm. Write $z-y$ as a nonnegative
+combination of these generators and round the coefficients
+down to integers. This changes the sum by a bounded amount
+and does not overspend any coordinate.
+\end{proof}
+
+First we prove the upper bound. On the products belonging to
+$z_0$ in Lemma~\ref{lem:round}, use the factorizations in
+Lemma~\ref{lem:cancel}. To make $I_{i',j'}$ from $I_{i,j}$
+cover the target by
+$\lceil i'/i\rceil\lceil j'/j\rceil$ disjoint rectangles of
+sizes at most $i$ by $j$. Use one source copy per rectangle,
+sending the corresponding subrectangle bijectively to it.
+Its output labels are exclusive to that rectangle. The
+three matrices are zero-one with at most one nonzero per
+column, and bounded row multiplicity. Their heights and
+the number of copies are bounded in terms of $\A$. The
+same works in reverse. Match shared positions identically.
+To handle leftover letters one can extract a single cell
+of any source, or construct a target from one scalar copy
+per nonzero entry. This proves the upper bound with
+$O(1+d)$ cost in all models, and proves a bounded cost for
+the conversions on $z_0$ alone.
+%
+
+Now suppose a lower estimate in \eqref{eq:price} fails.
+Take a sequence with $d>0$ and the corresponding sum on
+the left $o(d)$. Pass to a subsequence with fixed models,
+which need not be the same in the two directions. Take
+tensor powers $k'$ large enough that $k'd\to\infty$.
+Apply Lemma~\ref{lem:round} to $k'z$, giving $z_0$.
+Tensor the powered conversion with the bounded-cost
+conversion for $z_0$ in the \emph{opposite} direction,
+over the field of the original conversion if appropriate.
+Move all common table positions to the catalyst. Between
+the two remaining products the count difference is
+$z'=k'z-z_0$, with
+\[
+ \|z'\|_1=O(k'd),\qquad \dist(z',W)=k'd+O(1),\qquad
+                  Bz'=k' Bz+O(1),
+\]
+by $W\subseteq\ker B$. The products can be taken to be
+the positive and negative parts of this same vector in
+both directions.
+
+For each instance separately, iterate the adjusted conversion
+$l$ times with just one copy of its current catalyst.
+Produce this catalyst initially from finitely many scalar
+copies, and extract one scalar from it at the end by a
+nonzero entry and rescaling. This costs a fixed finite
+amount per instance independent of $l$. The border preorder
+is transitive and compatible with tensor product, by fixing
+a final approximation first and then using continuity for
+the earlier one. Thus the same argument works for it.
+Choose $l$ so large that the fixed overheads in all required
+directions are $o(lk'd)$. We have obtained conversions
+without catalysts of cost $o(t)$ at $t=lk'd$ and of total
+length $O(t)$, with $\dist(l z',W)/t\to1$.
+
+For the second inequality in \eqref{eq:price} all marginal
+entropy differences are $o(t)$, hence also the log-size
+difference by independence of the input letters. For the
+first inequality, apply first the log-size inequalities
+in both directions, and then the marginal inequalities
+in both directions. Again all the rates agree up to $o(t)$.
+In either case the argument of Lemma~\ref{lem:paths} gives
+$\Delta=o(t)$. Theorem~\ref{th:finite} implies
+$\dist(l z',W)=o(t)$, a contradiction. This proves the two
+lower bounds.
+
+\subsection{Nonnegative spectral points}
+
+Take the semiring of finite nonnegative real three-tensors
+up to separate coordinate permutations and deletion of
+unused indices. Use direct sum, Kronecker product and
+nonnegative border restriction, with the target smaller.
+This is a Strassen preorder. Compatibility follows by
+direct sums and products of approximations, the natural
+order of the diagonal tensors follows from flattening
+rank, and every nonzero tensor can produce one scalar
+while finitely many scalars can produce any tensor.
+A spectral point is a monotone unital semiring homomorphism
+to $\R_{\ge0}$. For such a point $\phi$ put
+$g_\phi=(\log\phi(A_i))_i$. These vectors are uniformly
+bounded since $1\le\phi(A_i)\le e_{A_i}$.
+
+By the upper bound, rounding the positive and negative
+parts of large multiples of a vector in $W$ to integer
+vectors gives $g_\phi\perp W$. Conversely, for each
+integer $z$ with positive and negative products $S,T$ let
+\[
+              d_+(z)=\max(0,\sup_\phi(-g_\phi\cdot z)).
+\]
+For any strictly larger $(a/b)\log2$, with $a,b$ positive
+integers, all spectral points order $T^b$ below
+$\langle 2^a\rangle\otimes S^b$. Strassen duality in the
+semiring form \cite[Corollary 2.4]{Zui} gives conversions
+of powers in this direction with at most subexponential
+additional copies. Take a common multiple in the two
+directions, apply \eqref{eq:price}, divide by the power
+and pass to the limit. This gives
+$d_+(z)+d_+(-z)\ge c_1\dist(z,W)$. The bound extends by
+homogeneity and continuity to all real $z$ using the uniform
+bound on $g_\phi$. Consequently
+\[
+                \operatorname{span}_{\R}\{g_\phi\}=W^\perp.
+\]
+The same proof applies for exact nonnegative restriction.
+These are global spectral points evaluated on the finite
+list. The statement concerns their linear span in log
+coordinates and does not assert that any individual
+valuation defines a spectral point. This finishes
+Theorem~\ref{th:price}.
+
+\section{Equal dimensions and different bases}\label{s:examples}
+
+The next family shows that simultaneous matching at full
+dimension imposes a restriction beyond equality of the three
+coordinate dimensions and the three natural Shannon rates.
+Both triples of numbers agree throughout the family.
+
+\begin{prop}\label{prop:examples}
+For every finite list of distinct primes there exist positive
+integers $A,c,L$, with $c>1$, and strongly separated integer
+digit examples at bases $p^L$ for all the listed primes.
+The two input dimensions are $A/L$, the difference set
+dimension is $(2A-1)/L$, and the dimension of the difference
+law for independent uniform inputs is $(2A-c)/L$.
+No two systems admit a match on a full-dimensional set as
+in Theorem~\ref{th:geo}, even in its forward version.
+\end{prop}
+
+\begin{proof}
+For each $p$ set $\alpha_p=1-(p-1)/p^2$. Take $p$ integers
+whose ordered nonzero differences are all distinct, for
+instance distinct powers of two. Paired with itself this set
+gives $p^2-p+1$ differences, one of multiplicity $p$ and
+all others simple, with entropy $(2-1/p)\log p$. Paired
+with a sufficiently large integer dilation of itself it
+gives $p^2$ simple differences.
+
+Choose $c>1$ large, congruent to one modulo every $p-1$,
+such that $\alpha_p^{cp}<1/p$ for all $p$ on the list.
+Choose a common $m>cp$ large enough that $1-cp/m>1/p$
+for each $p$. There is a probability generating polynomial
+$G_p$ of degree $m$ with coefficients in $\Z[1/p]$ and
+\begin{equation}\label{eq:moment}
+          G_p(1)=1,\qquad G_p'(1)=cp,\qquad
+          G_p(\alpha_p)=1/p.
+\end{equation}
+First find a strictly positive real solution. Among
+probabilities of mean $cp$, the point mass at $cp$ and
+the law on $\{0,m\}$ give values on opposite sides at
+$\alpha_p$. Mix a small amount of a full-support law
+of this mean into each and interpolate. A signed solution
+over $\Z[1/p]$ is
+\[
+     1+p(t-1)+\frac{(c-1)p^3}{p-1}(t-1)(t-\alpha_p).
+\]
+All real solutions differ from it by
+$(t-1)^2(t-\alpha_p)$ times a polynomial of degree at most
+$m-3$. Approximate the coefficients of the latter polynomial
+in $\Z[1/p]$ to retain positivity.
+
+Choose a common $b_0$ clearing the denominators to $p^{b_0}$.
+Use $m$ digit positions and $p^{b_0}$ row tags. Each row
+tag carries the entire product of the first digit set.
+Give the column side $p^{b_0}$ tags as well. For exactly
+$p^{b_0}[t^j]G_p$ of them use the original digit set at
+the first $j$ positions and the dilated set at the other
+positions. Give the two tags separate coordinates so their
+difference encodes both. In this construction with vector
+digits, each side has $p^A$ letters for $A=m+b_0$.
+The output size and entropy are
+\[
+          p^{2A}G_p(\alpha_p)=p^{2A-1},\qquad
+          (2A-G_p'(1)/p)\log p=(2A-c)\log p .
+\]
+Indeed, condition on the two publicly readable tags, then
+the digit coordinates are independent.
+
+Encode each vector as an integer using a positional base
+large enough to preserve all equalities and inequalities
+between difference labels. Finally choose $L$ large enough
+for every system to have strong separation on all three
+axes at base $p^L$. The dimensions follow by counting or
+the law of large numbers. Each table has collisions.
+Distinct prime bases cannot have a common power, so
+Theorem~\ref{th:geo} gives the conclusion.
+\end{proof}
+
+\paragraph{Explicit parameters.}
+For $p=2,3$ take $m=14$, $c=3$, $b_0=7$, $A=21$, $L=48$.
+In order $j=0,\ldots,14$, the numbers of column tags are
+\[
+ \begin{array}{c|l}
+ 2 &(55,3,3,3,3,3,3,0,1,2,6,6,3,1,36)\\
+ 3 &3(201,19,3,5,7,2,6,3,2,3,6,74,7,49,342).
+ \end{array}
+\]
+For $2$ use $\{0,1\},\{0,2\}$ with internal radix $4$,
+and for $3$ use $\{0,1,3\},\{0,4,8\}$ with internal radix
+$12$. Put the fourteen positions in the low digits and
+use high parts $p^7a$ and $b'$ for tags $0\le a,b'<p^7$.
+The low differences lie in $[-2,1]$ or $[-8,3]$, so each
+can be read modulo the respective internal radix before
+passing to the next digit. The diameter of the whole
+difference alphabet is at most $p^{14}r^{14}-1<p^{48}/4$,
+where $r=4,12$ respectively. In particular every axis has
+strong separation.
+
+For a separate integer check, let $n_j$ be the indicated
+tag counts. The coefficient of $t^i$ in
+\[
+                  p^7\sum_{j=0}^{14}
+                    n_j(p^2-p+t)^j p^{2(14-j)}
+\]
+counts output letters of multiplicity $p^i$. At $1,p,p^2$
+this polynomial gives the output size, the edge count and
+the numerator in \eqref{eq:collision}. For the two examples
+the resulting values of $J_F$ are
+$100018739/1048576$ and $796432350593/1162261467$.
+The dimensions on the inputs, output set and natural output
+law are respectively $7/16,7/16,41/48,13/16$.
+
+
+\subsection{Only two directional controls at base seven}\label{s:seven}
+
+We record an explicit estimate that dispenses with any
+uniform control on the second input. In this paragraph use
+$\widetilde U=\{0,2,4\}$ on the source side, $U=\{0,1,4\}$
+on the target side, and $V=\{0,-1,-2\}$ on both. Use $T,S$
+for their respective difference tables. The target output
+digit reveals whether the row is in $\{0,1\}$ or $\{4\}$.
+This turns a match into a problem of predicting a common
+label from correlated data, related to \cite{BM}.
+
+\begin{prop}\label{prop:seven}
+Relate any triples $(x,y,z)$ of the source graph to triples
+$(x',y',z')$ of the target graph at base seven. Suppose that
+any two members of the relation satisfy
+\[
+ |x_1-x_2|\le C|x'_1-x'_2|^\alpha,\qquad
+ |z'_1-z'_2|\le C|z_1-z_2|^\alpha,\qquad 0<\alpha\le1 .
+\]
+Write $E$ for the source projection of this relation. Then
+\[
+       \du E\le \frac{\log9}{\log7}
+                  -\frac{1}{48\log7}+\frac{31}{30}(1-\alpha).
+\]
+At the word level, after any three partial bijections the
+common fraction at depth $n$ is at most $\exp(-n/48)$.
+\end{prop}
+
+\begin{proof}
+Let $Qf=\E(f(X)\mid Z)$ in the source under uniform inputs.
+Use the marginal probability norms. Direct counting gives
+\[
+ Q^*Q=\frac16\begin{pmatrix}
+       5&1&0\\1&4&1\\0&1&5
+       \end{pmatrix}.
+\]
+The largest eigenvalue off constants is $5/6$. We use
+$\|Qf\|_2\le\|f\|_p$ for $p=15/8$. Indeed put
+$g=f-\E f$. The elementary convexity inequality
+\[
+        \|f\|_p^2\ge(\E f)^2+(p-1)\|g\|_p^2
+\]
+is the scalar case of \cite{RXu}. For completeness one
+can take $f>0$ by positivity and approximation. Differentiate
+$\|\E f+tg\|_p^2$ twice on $[0,1]$. With $u=\E f+tg$ the
+second derivative is at least
+$2(p-1)\|u\|_p^{2-p}\E(u^{p-2}g^2)\ge2(p-1)\|g\|_p^2$
+by H\"older. The first derivative at zero vanishes.
+Since $g$ has mean zero on three points,
+$\|g\|_\infty\le\sqrt2\|g\|_2$. Bounding the high power
+in $|g|^2=|g|^{2-p}|g|^p$ gives
+$\|g\|_p^2\ge2^{-1/15}\|g\|_2^2$.
+Now $(7/8)2^{-1/15}>5/6$ since $21^{15}>2\cdot20^{15}$.
+The bound tensorizes by Minkowski, using
+$\|u\|_{L^2_z L^p_x}\le\|u\|_{L^p_x L^2_z}$
+between successive applications of the single-letter bound.
+%
+
+For each binary word $\tau$ of length $n$ describing target
+row classes, let $B_\tau$ be the set of source row words
+that can occur paired to a target row of this class. If
+$k$ letters of $\tau$ ask for the two-element class, then
+\[
+          |B_\tau|\le A\,2^k .
+\]
+For each source output word $z$ let $L(z)$ be the list of
+possible target classes read from target output words, with
+$|L(z)|\le B$. In the partial bijection problem $A=B=1$.
+For the relation of real triples take all compatible
+addresses. Each target row prefix restricts the source
+row to an interval of length $O(7^{-\alpha n})$ and each
+source output prefix restricts the target output similarly.
+Integer prefix cells, even at a shared endpoint, then give
+$A,B\ll 7^{(1-\alpha)n}$. A compatible target output
+word always yields the right class for its paired row.
+
+Under the source product law the desired fraction of
+word pairs is bounded, by Cauchy--Schwarz, by
+\begin{align*}
+ \E\sum_{\tau\in L(Z^n)} Q^{\otimes n}\ind_{B_\tau}(Z^n)
+ &\le B^{1/2}\left(\sum_\tau
+       \|Q^{\otimes n}\ind_{B_\tau}\|_2^2\right)^{1/2}\\
+ &\le B^{1/2} A^{8/15}
+  \left((2/3)^{16/15}+(1/3)^{16/15}\right)^{n/2}.
+\end{align*}
+The two summands in parentheses are less than $649/1000$
+and $310/1000$ respectively, by taking fifteenth powers.
+Also $-\log(1-41/1000)>1/24$ by the first two terms of
+the series. This proves the word estimate. Every source
+prefix pair covers a set of diameter $O(7^{-n})$, giving
+the asserted dimension bound. The sets $B_\tau$ were
+allowed to overlap, and no map on the second coordinate
+was required.
+\end{proof}
+
+\section{Scope of the formal checks}\label{s:formal}
+\noindent\href{https://github.com/AxelHu/lean-formalizations/tree/9e05bfa8ef8d61709523047bea3ffacd8e6ad04e/difference-rigidity}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/9e05bfa8ef8d61709523047bea3ffacd8e6ad04e/difference-rigidity/Lean/DifferenceRigidityStatement.lean}{Formal statements}\par
+
+Several finite and algebraic steps have accompanying Lean proofs.
+For integer digits with the first alphabet already aligned,
+the posterior walk statistics for all tests recover the
+other alphabet up to a difference-table isomorphism, allowing
+disconnected components. The polynomial channel argument
+takes the semigroup identities, the product on pairs and
+the consistency obtained by pinning an arm. It proves the
+fourth-corner step and simultaneous realization of all
+decoded classes. For variable finite menus the
+signed correction, concatenation with idle steps and
+inclusion-exclusion turn product observation laws for the
+specified schedules into the full product law of the hidden
+answers.
+
+In the linear estimate the formal proofs include the mixture
+covariance identity, its summed squared-error bound and
+propagation of input error through a step. The finite Taylor
+test is proved for a ring of grouped coefficients, assuming
+finite convolution at each index, the Euler derivation,
+invertible $Q_o$ and $Q_o\mathcal D\ell_o=\mathcal D Q_o$
+for the logarithms. One unit of degree in
+Section~\ref{s:cutoff} can cost at most $-\log\lambda_*$
+in the formal weight bound.
+
+The experimental design and its entropy estimates, the
+analytic passage to irreducible factors, the verification
+that the projected walks supply the required schedules,
+the entropy linearization, the realization of the grouped
+series, and the arithmetic, tensor and metric arguments
+are proved on paper. The formal checks do not amount to an end-to-end
+formalization of the three main theorems.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{BM} A. Bogdanov and E. Mossel.
+\href{https://arxiv.org/abs/1007.2315}{On extracting common random bits from correlated sources}.
+arXiv:1007.2315.
+
+\bibitem{FH} D.-J. Feng and H. Hu.
+\href{https://arxiv.org/abs/1002.2036}{Dimension theory of iterated function systems}.
+Comm. Pure Appl. Math. 62 (2009), 1435--1500.
+
+\bibitem{GLW} Q. Guo, H. Li and Q. Wang.
+\href{https://www.acadsci.fi/mathematica/Vol39/vol39pp759-769.pdf}{Quasi-Lipschitz equivalence of subsets of Ahlfors--David regular sets}.
+Ann. Acad. Sci. Fenn. Math. 39 (2014), 759--769.
+
+\bibitem{Hoc} M. Hochman.
+\href{https://arxiv.org/abs/1212.1873}{On self-similar sets with overlaps and inverse theorems for entropy}.
+Ann. of Math. (2) 180 (2014), 773--822.
+
+\bibitem{KK} S. Kittle and C. Kogler.
+\href{https://arxiv.org/pdf/2610.10511v1#page=2}{The exact overlaps conjecture for self-similar measures on the real line}.
+Preprint, arXiv:2610.10511, Theorem 1.1.
+
+\bibitem{LM} M. Llorente and P. Mattila.
+\href{https://arxiv.org/abs/0909.1928}{Lipschitz equivalence of subsets of self-conformal sets}.
+Nonlinearity 23 (2010), 875--882.
+
+\bibitem{Lov} L. Lov\'asz. \href{https://doi.org/10.1007/BF02280291}{Operations with structures}.
+Acta Math. Acad. Sci. Hungar. 18 (1967), 321--328.
+
+\bibitem{Entropy} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026/main.pdf}{The entropy-rate dimension formula for self-similar measures on the line}.
+Preprint, September 2026.
+
+\bibitem{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Arithmetic tensor geometry}. Preprint, December 2026.
+
+\bibitem{SAC} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{Simultaneous adelic comparison and arithmetic tensor geometry}.
+Preprint, December 2026.
+
+\bibitem{Curve} OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1941-L2015}{The arithmetic tensor curve and the zeros
+of Euler products}, Part I, The arithmetic of tensor prices.
+Preprint, December 2026.
+
+\bibitem{RXu} \'E. Ricard and Q. Xu.
+\href{https://arxiv.org/abs/1405.0431}{A noncommutative martingale convexity inequality}.
+arXiv:1405.0431.
+
+\bibitem{RX} H.-J. Ruan and J.-C. Xiao.
+\href{https://arxiv.org/abs/2508.07670}{From Lipschitz embedding to Lipschitz equivalence between dust-like self-similar sets}.
+Preprint, arXiv:2508.07670.
+
+\bibitem{SS} P. Shmerkin and B. Solomyak.
+\href{https://arxiv.org/pdf/1406.0204#page=22}{Absolute continuity of self-similar measures, their projections and convolutions}.
+Trans. Amer. Math. Soc. 368 (2016), 5125--5151.
+
+\bibitem{Zui} J. Zuiddam.
+\href{https://arxiv.org/pdf/1807.00169#page=4}{The asymptotic spectrum of graphs and the Shannon capacity}.
+Combinatorica 39 (2019), 1173--1184.
+\end{thebibliography}
+\endgroup
+\end{document}
