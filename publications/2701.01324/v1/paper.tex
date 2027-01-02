@@ -1,0 +1,1049 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,textwidth=164mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+
+\usepackage{enumitem,xcolor,fancyhdr,etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.65em}{}{\PackageError{paper}{Check section spacing}{}}
+\makeatother
+\definecolor{ink}{HTML}{132F4D}
+\definecolor{link}{HTML}{0E5167}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+% Text extraction for the size variants in the math extension font.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\def\mapsizes#1#2{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\def\mapop#1#2{%
+  \pdfglyphtounicode{#1display}{#2}\pdfglyphtounicode{#1text}{#2}}
+\mapsizes{parenleft}{0028}
+\mapsizes{parenright}{0029}
+\mapsizes{bracketleft}{005B}
+\mapsizes{bracketright}{005D}
+\mapsizes{floorleft}{230A}
+\mapsizes{floorright}{230B}
+\mapsizes{ceilingleft}{2308}
+\mapsizes{ceilingright}{2309}
+\mapsizes{braceleft}{007B}
+\mapsizes{braceright}{007D}
+\mapsizes{angbracketleft}{27E8}
+\mapsizes{angbracketright}{27E9}
+\mapsizes{slash}{002F}
+\mapsizes{radical}{221A}
+\mapop{circlemultiply}{2A02}
+\mapop{circleplus}{2A01}
+\mapop{product}{220F}
+\mapop{summation}{2211}
+\mapop{integral}{222B}
+\mapop{intersection}{22C2}
+\mapop{union}{22C3}
+\mapop{logicaland}{22C0}
+\mapop{logicalor}{22C1}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\endgroup
+\fi
+\hypersetup{pdftitle={Whitney jets without a Schauder basis},pdfsubject={Two windows for null sequences and the splitting of the value map}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Whitney jets without a basis}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlist{topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\J}{\mathcal J}
+\newcommand{\spa}{\mathrm{SpA}}
+\newcommand{\diam}{\operatorname{diam}}
+\raggedbottom
+\hypersetup{pdfauthor={Axel Hu (sponsor), OpenAI Codex (research, writing and formalization)},pdftitle={Whitney jets without a Schauder basis}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Whitney jets without a Schauder basis\par}
+\medskip
+{\large Two windows for null sequences and the splitting of the value map\par}
+\medskip
+{\normalsize Sponsored by \textbf{Axel Hu}\par}
+{\small Research, writing and Lean formalization by OpenAI Codex\par}
+\end{center}
+
+\begin{abstract}
+The space of smooth Whitney jets on
+$\{0\}\cup\{\exp(-2^j):j\ge1\}$ has no Schauder basis.
+The kernel and the range of its value map both have absolute
+bases. We also construct a rectifiable Jordan curve whose
+Whitney space has no basis.
+
+For a null sequence with geometrically separated moduli, we
+give a necessary and sufficient condition for the Whitney space
+to have a basis. It is also the exact condition for lifting values
+linearly and continuously to full jets. In logarithmic distances
+one may use points on either side of the current index.
+Extension of values to smooth functions on the whole line
+is equivalent to the backward condition (B). We give examples
+separating the two types of extension. The obstruction uses
+Vogt's necessary condition and two cutoffs of the same polynomial.
+The positive construction takes the derivatives of a single
+interpolation polynomial at each isolated point.
+\end{abstract}
+
+\section{The value map and two conditions on a sequence}\label{sec:intro}
+
+Let $K$ be a compact subset of a Euclidean space. We equip
+the space $\E(K)$ of full smooth Whitney jets on $K$ with its
+usual Fr\'echet topology. Write $\V(K)$ for the restrictions
+of smooth functions to $K$, with the quotient topology.
+The map $\pi:\E(K)\to\V(K)$ takes the value of a jet.
+Our first example concerns
+\begin{equation}\label{eq:first}
+                   K=\{0\}\cup\{e^{-2^j}:j=1,2,\ldots\}.
+\end{equation}
+
+\begin{theorem}\label{thm:first}
+For \eqref{eq:first} both outside spaces in the exact sequence
+\begin{equation}\label{eq:seq}
+     0\longrightarrow\ker\pi\longrightarrow\E(K)
+         \xrightarrow{\ \pi\ }\V(K)\longrightarrow0
+\end{equation}
+have absolute Schauder bases. The middle space has no Schauder
+basis, and cannot be a complemented subspace of a nuclear
+Fr\'echet space with a basis. In particular \eqref{eq:seq}
+does not split.
+\end{theorem}
+
+The negative answer occurs also on connected sets.
+
+\begin{theorem}\label{thm:curve}
+There is a compact arc in the plane given by an injective smooth
+parametrization, regular except at one endpoint, whose Whitney
+space has no Schauder basis. The arc can be closed up to give a
+rectifiable Jordan curve with the same conclusion.
+\end{theorem}
+
+The existence of nuclear Fr\'echet spaces without a basis goes
+back to Mityagin and Zobin \cite{MZ}. Vogt \cite{Vogt} gave
+a necessary condition $(\spa)$ and applied it to a space of
+smooth functions with extra decay requirements on a subset
+of the plane. We use this condition on the ordinary Whitney
+space itself. Our test functions have two different supports.
+The operator in $(\spa)$ has to give them the same output,
+even though a derivative at a point of $K$ distinguishes them
+by more than the continuity estimates allow.
+
+For null sequences, Goncharov \cite[\S8]{G22} constructed
+bases under a subexponential growth hypothesis on the logarithmic
+depths and additional regularity assumptions. The survey
+\cite[\S11]{G25} distinguishes two splitting questions for
+restrictions. Its sequence (11.1) asks for an extension of
+values to smooth functions, while (11.2) is \eqref{eq:seq}.
+The survey asks about the splitting of (11.2) and the existence
+of a basis in the middle space in the remaining growth regime.
+Theorem~\ref{thm:test} below answers both questions in that
+regime. We relate the hypotheses explicitly in
+Section~\ref{sec:examples}. For restriction spaces see also
+\cite{G26,FJW}.
+
+\subsection{The tests}
+Let $x_j$ be real and nonzero, $j\ge1$. Put
+\begin{equation}\label{eq:lac}
+ K=\{0\}\cup\{x_j:j\ge1\},\qquad
+ r_j=|x_j|=e^{-q_j},\qquad r_1<1,\qquad
+ r_{j+1}\le c r_j\quad(0<c<1).
+\end{equation}
+Both signs may occur. For $j>h$ set
+\[
+                  B_h(j)=\sum_{i=1}^h q_{j-i}/q_j .
+\]
+Consider the following two conditions. All parameters in the
+quantifiers are positive integers, with $J>h$.
+\begin{align}
+ &\forall L\ \exists h,J\ \forall j\ge J:
+  && B_h(j)\ge L\quad\text{or}\quad
+           q_{j+L}\le (1+1/L)q_j . \tag{W}\label{eq:W}\\
+ &\forall L\ \exists h,J\ \forall j\ge J:
+  && B_h(j)\ge L . \tag{B}\label{eq:B}
+\end{align}
+In \eqref{eq:W} the choice of alternative may depend on $j$.
+The lengths $h$ are fixed before $j$ varies. This uniformity
+is important even for sequences of subexponential growth.
+
+\begin{theorem}\label{thm:test}
+For every sequence \eqref{eq:lac}, the following assertions
+are equivalent.
+\begin{enumerate}
+\item The value map in \eqref{eq:seq} has a continuous linear
+right inverse.
+\item $\E(K)$ has a Schauder basis.
+\item $\E(K)$ has Vogt's property $(\spa)$.
+\item There are an integer $b\ge0$ and a continuous linear
+$P\colon\E(K)\to\E(K)$ such that
+\[
+        \pi P=\pi,\qquad
+        P F=0 \quad\text{if } F^{(i)}|_K=0\quad(0\le i\le b).
+\]
+\item Condition \eqref{eq:W} holds.
+\end{enumerate}
+Both $\ker\pi$ and $\V(K)$ always have absolute bases.
+\end{theorem}
+
+\begin{theorem}\label{thm:ambient}
+For \eqref{eq:lac} there is a continuous linear right inverse
+of $C^\infty(\R)\to\V(K)$ if and only if \eqref{eq:B} holds.
+\end{theorem}
+
+Condition \eqref{eq:B} implies \eqref{eq:W}, and the two
+are equivalent when $q_{j+1}/q_j$ is bounded. They differ in
+general. For $q_j=2^j$ we have $B_h(j)<1$ for every $h$ and
+$q_{j+2}=4q_j$, so \eqref{eq:W} fails. This proves the claim
+of Theorem~\ref{thm:first} after Theorem~\ref{thm:test}
+and the complemented-subspace assertion below.
+
+\section{Finite input order and the obstruction}\label{sec:sp}
+
+\subsection{Seminorms}
+Use real scalars. The same arguments work with complex scalars.
+Write $\J f$ for the full jet on $K$ and take a compact box $I$
+containing $K$ in its interior. For $f$ smooth put
+$\|f\|_u=\max_{|\alpha|\le u}\|\partial^\alpha f\|_I$.
+By Whitney's theorem \cite{Whitney} and the open mapping
+theorem, $\E(K)$ is the Fr\'echet quotient by the closed ideal
+of functions flat on $K$. In particular it is nuclear, since
+$C^\infty$ is nuclear and nuclearity passes to Hausdorff
+quotients \cite{MV}. We can use the infima of $\|f\|_u$
+over representatives, both here and on $\V(K)$.
+Indeed one may multiply by a fixed smooth cutoff supported
+in the interior of $I$ and equal to one near $K$.
+
+For the intrinsic topology, let $T_y^sF$ be the Taylor
+polynomial of order $s$ of a jet $F$ at $y$ and put
+\[
+ p_s(F)=\max_{|\alpha|\le s}\sup_{x\in K}|F^\alpha(x)|
+ +\max_{|\alpha|\le s}\sup_{\substack{x,y\in K\\x\ne y}}
+   \frac{|F^\alpha(x)-\partial^\alpha T_y^sF(x)|}
+        {|x-y|^{s-|\alpha|}} .
+\]
+The quotients in the second term tend uniformly to zero as
+$|x-y|\to0$. Together with continuity of the components these
+are the Whitney conditions. In particular $\ker p_s$ consists
+of the jets vanishing through order $s$. A continuous seminorm
+on $\E(K)$ is bounded by a constant times a finite sum of the
+$p_s$.
+
+Recall that a Fr\'echet space $E$ has $(\spa)$ if for every
+continuous seminorm $p$ there exist a continuous seminorm
+$q\ge p$ and a continuous linear $P:E\to E$ such that
+\begin{equation}\label{eq:spa}
+                 \ker q\subset\ker P,\qquad p(F-PF)=0
+                       \quad(F\in E).
+\end{equation}
+By \cite[Proposition~5]{Vogt} every nuclear Fr\'echet space
+with a basis has this property, as does every complemented
+subspace of such a space. For the first assertion one can
+use the absolute convergence of a basis in a nuclear Fr\'echet
+space \cite[28.12]{MV}. Keep just the coordinates for which
+the basis vector has nonzero $p$-seminorm. The corresponding
+projection $P$ is continuous by uniform boundedness. The
+seminorm obtained by adding to $p$ the sum of the $p$-seminorms
+of the individual terms is continuous, again by uniform
+boundedness applied to the finite sums of seminorms. Its kernel is killed by $P$.
+Restriction followed by projection gives inheritance by
+complemented subspaces.
+
+Apply \eqref{eq:spa} with $p(F)=\|F^0\|_K$, and choose $b$
+large enough to include all orders in a bound for $q$.
+This proves (ii)$\Rightarrow$(iii)$\Rightarrow$(iv) in
+Theorem~\ref{thm:test}. The same implications with multi-indices
+hold for every compact set.
+
+\subsection{A forced derivative}
+Suppose (iv) holds. Write $p=b+1$ and $\mathcal T f=P\J f$.
+There are an order $u$ and a constant $C$ such that
+\begin{equation}\label{eq:low}
+           \sup_j|(\mathcal T f)^{(p)}(x_j)|\le C\|f\|_u .
+\end{equation}
+For every $N\ge1$ there are $v=v_N$ and $C_N$ with
+\begin{equation}\label{eq:force}
+  |(\mathcal T f)^{(p)}(x_j)-f^{(p)}(x_j)|
+                     \le C_N r_j^N \|f\|_v \quad (j\ge1).
+\end{equation}
+In fact $\mathcal T f-\J f$ has zero values, hence is flat
+at $0$. A smooth representative of this difference has zeros
+tending to $0$, which precludes a first nonvanishing Taylor
+coefficient there. Apply $p_{N+p}$ to the difference using
+the pair $x_j,0$ and use continuity. Neither an estimate on
+the loss $v_N$ nor a single ambient linear choice of representatives
+is needed.
+
+\begin{proof}[Proof of (iv)$\Rightarrow$(v)]
+If \eqref{eq:W} fails, there is a fixed $L$ such that for every
+$h$ there are arbitrarily large $j$ with
+\begin{equation}\label{eq:bad}
+    \sum_{i=1}^h q_{j-i}<L q_j,\qquad
+    q_{j+L}>(1+1/L)q_j.
+\end{equation}
+First choose an integer $A>u$ so large that
+\begin{equation}\label{eq:choice}
+         (1+1/L)(A-u)>D,\qquad D=A+p(2L-1).
+\end{equation}
+Next choose $N>D+2$, obtain $v$ from \eqref{eq:force}, and
+fix $h>Lv$. Only now take $j\to\infty$ in \eqref{eq:bad}.
+
+Fix a smooth cutoff $\chi$ supported in $(-1/c,1/c)$ and
+equal to one on a neighborhood of $[-1,1]$. Use
+\begin{align}
+       f_j(t)&=\chi(t/r_{j-h})\,t^A
+                         \prod_{i=j-h}^{j+L-1}(t-x_i)^p,
+                   \label{eq:f}\\
+       g_j(t)&=\chi(t/r_{j+L}) f_j(t). \label{eq:g}
+\end{align}
+At the nodes before $j-h$ both vanish in a neighborhood.
+At the next $h+L$ nodes both vanish through order $b$.
+At all later nodes and at zero they coincide in a neighborhood.
+Therefore
+\begin{equation}\label{eq:Teq}
+                       \mathcal T f_j=\mathcal T g_j .
+\end{equation}
+
+All constants below may depend on the fixed $h$. The product in
+\eqref{eq:f} has bounded coefficients and fixed degree. On the
+support of the smaller cutoff the first one is constant for
+large $j$. Differentiating there gives
+\[
+  \|g_j\|_u\lesssim r_{j+L}^{A-u}=o(r_j^D),
+       \qquad
+  \|f_j\|_v\lesssim r_{j-h}^{-v}\le r_j^{-1}.
+\]
+The first estimate uses \eqref{eq:choice}, the second uses
+$h q_{j-h}<Lq_j$ and $h>Lv$. Combining \eqref{eq:low},
+\eqref{eq:force} and \eqref{eq:Teq} gives
+\[
+                            |f_j^{(p)}(x_j)|=o(r_j^D).
+\]
+But exactly $p$ differentiations are needed to remove the root
+at $x_j$. Hence
+\begin{align*}
+  |f_j^{(p)}(x_j)|
+   &=p!\, r_j^A
+          \prod_{\substack{j-h\le i<j+L\\i\ne j}}
+                       |x_i-x_j|^p\\
+   &\ge p!(1-c)^{p(h+L-1)} r_j^{A+p(L-1)}
+            \exp\left(-p\sum_{i=1}^h q_{j-i}\right)
+    \ \gtrsim\ r_j^D .
+\end{align*}
+Here we used
+$|x_i-x_j|\ge(1-c)\max(r_i,r_j)$ for $i\ne j$.
+This is the contradiction.
+\end{proof}
+
+The argument uses only the assumptions in (iv). There is no
+requirement that $P$ be a projection, or that it preserve any
+derivative at an isolated point.
+
+\subsection{An intrinsic proof for the squaring sequence}\label{sec:intrinsic}
+There is a second proof of the obstruction in
+Theorem~\ref{thm:first}. It uses no cutoffs or moving choice of
+window. It works whenever $0<x_1\le1/6$ and $x_{j+1}=x_j^2$.
+We record it also to specify precisely the statement proved in
+the formal companion.
+
+Normalize the entries of a jet by factorials. Write $a_k$ for
+the entries at zero and $b_{ik}$ for those at $x_i$.
+A bound $M$ through order $m$ means $|a_k|\le M$ for $k\le m$
+and
+\begin{equation}\label{eq:explicit}
+ \left|b_{ik}-\sum_{\ell<s}\binom{\ell}{k}a_\ell x_i^{\ell-k}\right|
+      \le M x_i^{s-k}\qquad(i\ge1,\ 0\le k\le s\le m).
+\end{equation}
+Terms with $\ell<k$ are zero. At $s=k$ this controls
+$|b_{ik}|$. Finiteness at every order defines the Whitney
+space and these bounds give its topology. In one direction use
+a smooth representative and Taylor's theorem. Conversely,
+to check the remainder of order $m$ replace the data at each
+of the two points by those of the same degree $m$ polynomial
+$\sum_{\ell\le m} a_\ell t^\ell$. The errors in component
+$k$ at $x_i$ are $O(x_i^{m+1-k})$ by \eqref{eq:explicit}
+at $s=m+1$. The distance between different sites is at least
+a fixed multiple of the larger modulus. Substitution in the
+remainder gives the Whitney conditions with the seminorm bound.
+The same comparison works against zero.
+
+Suppose a map preserves the isolated values, gives equal
+outputs for inputs equal through a fixed order $b$, and for
+every $m$ has an output bound of the form $C_m M$ whenever
+the input has bound $M$ through some $u_m$. These hypotheses
+include the continuous linear operators in (iv). They allow
+nonlinear maps as well. The isolated values force the same
+origin coefficients by \eqref{eq:explicit} with $k=0$ and
+successively increasing $s$.
+
+Set $p=b+1$, $u=u_p$, $A=2u+2p+1$ and $D=A+2p$.
+Use the polynomials
+\[
+                 Q_j(t)=t^A \prod_{i=1}^j(t-x_i)^p .
+\]
+Their absolute coefficients at order $\ell$ are at most
+$2^\ell$, uniformly in $j$. This holds initially and is
+preserved by multiplication by $t-x_i$ since $x_i\le1/2$.
+Their jets $F_j$ thus have bound $3\cdot4^m$ through each
+fixed order $m$. Indeed the tail in \eqref{eq:explicit} at a
+site $x$ is at most
+\[
+       \sum_{\ell\ge s}4^\ell x^{\ell-k}
+                    \le 3\cdot4^s x^{s-k}.
+\]
+Form $G_j$ by setting the entire jet to zero at the first $j$
+sites. Finite changes there preserve membership. These inputs
+agree through order $b$. Since the origin coefficients vanish
+below order $A$, on the remaining sites one can use the last
+estimate starting at $s=A$ to get a bound for $G_j$ through
+order $u$ of
+\[
+                 3\cdot4^A x_{j+1}^{A-u}
+                     =3\cdot4^A x_j^{D+1}.
+\]
+Thus component $p$ of the common output at $x_j$ is
+$O(x_j^{D+1})$. Comparing that output to $F_j$ by
+\eqref{eq:explicit} at $s=D+1+p$ gives the same estimate for
+component $p$ of $F_j$ there. Yet this component has modulus
+\[
+     x_j^A\prod_{i<j}(x_i-x_j)^p
+                \ge x_j^A\left(\prod_{i<j}x_i\right)^{2p}
+                \ge x_j^D,
+\]
+since $x_i-x_j\ge x_i^2$ for $i<j$ and
+$\prod_{i<j}x_i\ge x_j$ by induction. This is impossible.
+
+\section{One interpolation rule for all derivatives}\label{sec:rule}
+
+We prove (v)$\Rightarrow$(i). The construction will also be
+used to compare the two extension problems. Take $I$ large
+enough to contain $[-3,3]$ in its interior. Put
+\[
+ d\in\NN,\qquad \sigma=c^d<1/4,\qquad B=2/(1-\sigma).
+\]
+Thus $B\sigma<1$. For each $j$ write $x=x_j$, $r=r_j$ and
+\[
+         z_i=x_{j-di},\quad R_i=|z_i|,\quad
+         1\le i\le l_j=\lfloor(j-1)/d\rfloor .
+\]
+These are earlier points in order of increasing modulus.
+We have $r\le\sigma R_1$ when the list is nonempty, and
+$R_i/R_t\le\sigma^{t-i}$ for $i\le t$.
+
+\subsection{Choosing the nodes}
+Let $m=m_j$ be the largest positive integer at most
+$\sqrt{q_j}$ such that
+\begin{equation}\label{eq:next}
+                          q_{j+m}\le(1+1/m)q_j ,
+\end{equation}
+taking $m=0$ if there is no such integer. For data $f|_K$ form
+the interpolation polynomial $P_j$ at the following distinct
+nodes, in the indicated order,
+\begin{equation}\label{eq:list}
+             x_j,x_{j+1},\ldots,x_{j+m},z_1,\ldots,z_{l_j}.
+\end{equation}
+The first $m+1$ nodes will be called the initial block.
+The order is used only in the estimates. In particular the rule
+for $P_j$ does not depend on the derivative order or the
+desired accuracy.
+
+\begin{proposition}\label{prop:interp}
+Assume \eqref{eq:W}. For every $p\ge0$ and $N\ge1$ there are
+$v,C$ such that for all $j$ and all smooth $f$,
+\begin{equation}\label{eq:uniform}
+  \sup_{|t|\le 2r_j}|P_j^{(p)}(t)-f^{(p)}(t)|
+                     \le C r_j^N \|f\|_v.
+\end{equation}
+Under the stronger condition \eqref{eq:B}, the estimate
+also holds with the choice $m_j=0$ for all $j$.
+\end{proposition}
+
+In particular the assertion controls interpolation on the
+other side of zero from the anchor. We give the estimates
+because selecting a different sequence of polynomials for
+each accuracy would not produce a section.
+
+\subsection{Bounds for Newton terms}
+Use the usual divided differences. An order $u$ divided
+difference on $I$ has absolute value at most
+$\|f\|_u/u!$, including repetitions, by the integral
+formula or the real mean value theorem. When applying the
+recursion at distinct nodes we may choose any two nodes for
+the denominator. Choosing a largest and a smallest modulus
+among the remaining nodes gives the following estimate.
+Let $a_s$ be the coefficient of the Newton term that adds
+$z_s$. For $0\le H\le s$,
+\begin{equation}\label{eq:newton}
+    |a_s|\le
+      \frac{B^{s-H}}{\prod_{i=H+1}^s R_i}\,\|f\|_{m+H}.
+\end{equation}
+Indeed, after $k<s-H$ eliminations, at least one of
+$z_{s-k},\ldots,z_s$ remains. The largest remaining modulus
+is at least $R_{s-k}$ and every other modulus is at most
+$\sigma$ times that largest one. The recursion costs at most
+$B/R_{s-k}$. The remaining divided differences have order
+$m+H$.
+
+If $m\ge h\ge1$, continue for $m-h$ further eliminations
+after using all $s$ steps. Any two nodes in the list are at
+distance at least $(1-c)r^{1+1/m}$ by \eqref{eq:next}.
+Consequently, with $C_0=2/(1-c)$,
+\begin{equation}\label{eq:newton2}
+  |a_s|\le \frac{B^s C_0^m r^{-(1+1/m)(m-h)}}
+                    {\prod_{i=1}^s R_i}\,\|f\|_h .
+\end{equation}
+
+For $|t|\le 2r$ a factor $t-y$ with $y$ in the initial
+block is bounded by $3r$. A product of factors with roots
+among the $z_i$ is bounded by the product of the corresponding
+$R_i$ times the fixed constant
+\[
+                C_\sigma=\prod_{i\ge1}(1+2\sigma^i)<\infty.
+\]
+For the $p$th derivative of a product of $k$ linear factors
+we can use at most $k^p$ products with $p$ factors removed.
+For $k<p$ the derivative is zero. In particular, when $m\ge p$
+the Newton product multiplying $a_s$ has $p$th derivative
+bounded on this interval by
+\begin{equation}\label{eq:newprod}
+          C_\sigma (m+s)^p 3^{m+1}r^{m+1-p}
+                            \prod_{i=1}^{s-1}R_i .
+\end{equation}
+In taking the largest product of the bounds one may drop
+the smallest factors first, using $r$ and the $R_i$ as the
+sizes and keeping $3^{m+1}C_\sigma$ outside.
+
+\subsection{A long initial block}
+Fix $p,N$, and set $h=N+p+3$. Suppose $m\ge h$.
+The interpolant on the initial block is exact on the Taylor
+polynomial of $f$ through order $h-1$ at zero. Each $p$th
+derivative of a Lagrange basis function there has modulus
+at most
+\[
+     \frac{m^p (3r)^{m-p}}{((1-c)r^{1+1/m})^m}
+                  \le m^p C_1^m r^{-p-1}
+                     \qquad(|t|\le2r)
+\]
+for some $C_1$ depending on $c$. Taylor's remainder has size
+$O(r^h\|f\|_h)$ at the nodes and its $p$th derivative has
+size $O(r^{h-p}\|f\|_h)$ on the interval. Thus the error in
+the $p$th derivative for the initial block is
+$O((m+1)^{p+1}C_1^m r^{h-p-1}\|f\|_h)$.
+
+For all the added terms combine \eqref{eq:newton2} and
+\eqref{eq:newprod}. Since $1/R_s\le\sigma^s/r$, their total
+contribution is bounded by
+\[
+  C C_2^m r^{h-p-1}\|f\|_h
+                 \sum_{s\ge1}(m+s)^p (B\sigma)^s
+\]
+for a fixed $C_2$. Here we discarded a further factor
+$r^{h/m}\le1$. The sum is $O_p((m+1)^p)$. Since
+$m\le\sqrt{q_j}$, for every fixed $C_3>1$,
+$(m+1)^{p+1}C_3^m\lesssim r^{-1}$. This proves
+\eqref{eq:uniform} in this case.
+
+\subsection{A short initial block}
+Now take $m<h$. For fixed $p,N$ there is a fixed integer
+$H>p+1$ such that at all sufficiently large indices in this
+case,
+\begin{equation}\label{eq:fixedH}
+       l_j\ge H,\qquad
+       \prod_{i=p+1}^{H-1} R_i\le r^N .
+\end{equation}
+Indeed choose an integer $L>\max(h,d(N+p+2))$. For large
+$j$ it meets the bound $L\le\sqrt{q_j}$ but fails
+\eqref{eq:next} with $m=L$. Thus the first alternative in
+\eqref{eq:W} holds with a fixed window of length $w$
+corresponding to $L$. Group its terms into blocks of length
+$d$. Using $q_{j-i}\le q_j$ and monotonicity gives
+\[
+ Lq_j\le \sum_{i=1}^w q_{j-i}
+       \le d q_j+d\sum_{i=1}^{\lfloor w/d\rfloor} q_{j-di}.
+\]
+Take $H=1+\lfloor w/d\rfloor$ and drop the first $p$ terms
+in the last sum. This proves \eqref{eq:fixedH}. Under
+\eqref{eq:B} the same proof works when $m$ is set to zero
+without inspecting the later points.
+
+Interpolate first on the initial block and $z_1,\ldots,z_{H-1}$.
+At an arbitrary $|t|\le2r$ append $p+1$ copies of $t$ in the
+Hermite interpolation formula. This gives the exact $p$th
+derivative of $f$ at $t$, even if $t$ was already a node.
+Each additional term has coefficient bounded by
+$\|f\|_{m+H+p}$. In its differentiated product at most
+$p$ of the original factors are lost. Replacing their sizes by
+$r$ and $R_i$ as above, the largest possible product of
+the remaining sizes is at most
+$\prod_{i=p+1}^{H-1}R_i$. Indeed at least $H-1-p$ of the
+earlier nodes remain and all sizes are less than one.
+The constants are bounded since $m<h$. Thus the error for
+this prefix is at most $C r^N\|f\|_{h+H+p}$.
+
+For $s\ge H$ the differentiated Newton product is bounded by
+$C(m+s)^p\prod_{i=p+1}^{s-1}R_i$. By \eqref{eq:newton}
+the corresponding term is bounded by
+\[
+   C(m+s)^p B^{s-H} \|f\|_{m+H}
+           \left(\prod_{i=p+1}^{H-1}R_i\right)\frac{R_H}{R_s}.
+\]
+Use $R_H/R_s\le\sigma^{s-H}$ and sum. This proves
+\eqref{eq:uniform}. Finitely many initial indices cost only
+a larger constant, since their interpolation nodes are fixed.
+This completes the proof of Proposition~\ref{prop:interp}.
+
+\subsection{Passing to jets}
+At $x_j$ take the full jet of $P_j$. At zero take the jet
+of any representative $f$ of the data. This is independent of
+the representative by the accumulating zeros. The difference
+from $\J f$ is zero at the origin, and each fixed component
+is $O_N(r_j^N\|f\|_v)$ for every $N$, with $v$ allowed to
+depend on the component and $N$.
+
+For later use, a family $G$ of jets at the individual points,
+zero at $0$, is a Whitney jet on $K$ if and only if
+\begin{equation}\label{eq:rapid}
+     \sup_j r_j^{-N}|G^{(p)}(x_j)|<\infty
+                      \quad(p,N\ge0).
+\end{equation}
+These seminorms give the induced topology. Necessity follows
+from the remainders at $0$ through order $N+p$. For sufficiency
+use $|x_i-x_j|\ge(1-c)\max(r_i,r_j)$ in each remainder of
+order $s$, with \eqref{eq:rapid} for $p\le s$ and $N=s+1$.
+After division by the indicated power of the distance there
+is still a factor $O(\max(r_i,r_j))$. The same argument with
+one point zero proves all the assertions.
+
+Thus we have constructed a continuous linear map from smooth
+inputs to $\E(K)$ depending only on the values on $K$.
+It passes to a continuous linear map on the quotient $\V(K)$.
+The interpolation node $x_j$ is always present, so this is a
+right inverse of $\pi$. This proves (v)$\Rightarrow$(i).
+
+\section{Bases on the two sides of the sequence}\label{sec:bases}
+
+The results of this section require only \eqref{eq:lac}.
+The kernel of $\pi$ is flat at the origin. By \eqref{eq:rapid}
+it is the product over $p\ge1$ of the spaces of sequences
+$(u_j)$ with $\sup_j r_j^{-N}|u_j|<\infty$ for all $N$,
+where $u_j$ is the $p$th derivative at $x_j$. The coordinate
+vectors listed in any order give an absolute basis. Indeed
+$\sum_j r_j<\infty$ and each seminorm involves only finitely
+many derivative orders.
+
+We give a direct basis calculation for $\V(K)$. For $k\ge0$
+take
+\[
+ W_k(t)=\prod_{i=1}^k(t-x_i),\qquad
+ d_k(f)=f[x_1,\ldots,x_{k+1}].
+\]
+Denote the infimum of $\|f\|_n$ over smooth representatives
+by $|f|_n$. For $k\ge m$ the recursion at the nodes of
+extreme modulus gives
+\begin{equation}\label{eq:dcoef}
+       |d_k(f)|\le |f|_m
+              \left(\frac{2}{1-c}\right)^{k-m}
+              \left(\prod_{i=1}^{k-m}r_i\right)^{-1}.
+\end{equation}
+As in \eqref{eq:newton}, the largest remaining modulus
+after $i$ eliminations is at least $r_{i+1}$.
+
+For $k>n$ put $R=r_{k-n}$ and choose a smooth cutoff
+$\eta$ supported in $(-1,1)$ and equal to one on $[-c,c]$.
+Then $\eta(t/R)W_k(t)$ has the same values on $K$ as $W_k$.
+On its support the $i$th factor of $W_k$ is bounded by
+$2\max(R,r_i)$. Dropping one factor or differentiating the
+cutoff once costs at most a constant times $R^{-1}$ in the
+product bound. Hence
+\[
+        |W_k|_n\le C_n (k+1)^n 2^k
+                               \prod_{i=1}^{k-n} r_i ,
+\]
+since the last $n$ factors contribute $R^n$ before
+differentiation. For fixed $n$ choose $m>n$ so that
+$4c^{m-n}/(1-c)<1$. After multiplication by
+\eqref{eq:dcoef} the remaining product is at most
+$r_{k-m+1}^{m-n}\le c^{(k-m)(m-n)}$. Thus
+\[
+                  \sum_{k\ge0}|d_k(f)|\, |W_k|_n
+                                  \le C_{m,n}|f|_m
+\]
+after including the finitely many initial terms.
+Completeness gives absolute convergence. Newton interpolation
+identifies the sum at each $x_i$, then continuity gives the
+value at zero. Evaluation at the successive nodes proves
+uniqueness. This is an absolute basis on $\V(K)$.
+
+If $\pi$ has a continuous linear right inverse, the direct
+sum of these two spaces is isomorphic to $\E(K)$.
+Interleaving the two bases proves (i)$\Rightarrow$(ii) and
+finishes Theorems~\ref{thm:test} and \ref{thm:first}.
+
+\section{Extension to the ambient line}\label{sec:ambient}
+
+We prove Theorem~\ref{thm:ambient}. For the necessary estimates
+compare \cite[Proposition~4.4 and Example~4.7]{FJW}.
+Here the lengths of the windows and the order of the
+zero at the origin are separated.
+
+\subsection{Why the backward condition is necessary}
+Suppose $T$ is a continuous linear extension to smooth functions
+of the values on $K$, written as an operator on smooth inputs.
+Fix $b$ so that $\|Tf\|_0\le C\|f\|_b$. For every positive
+integer $A>b$ there are $v\ge b,C_A$ with
+\begin{equation}\label{eq:int}
+             |(Tf)^{(A)}(0)|^2
+                     \le C_A\|Tf\|_0\|f\|_v .
+\end{equation}
+Indeed, for any smooth $g$, Taylor expansion to order $2A-1$
+on $[-t,t]$ bounds $|g^{(A)}(0)|$ by
+$C_A(t^{-A}\|g\|_0+t^A\|g\|_{2A})$, by polynomial norm
+equivalence after scaling. For $g=Tf$ choose
+$t=(\|g\|_0/\|g\|_{2A})^{1/(2A)}$ when $\|g\|_0>0$,
+and use continuity.
+
+With $j>h$ and the cutoff of \eqref{eq:f} put
+\[
+ F(t)=\chi(t/r_{j-h})t^A\prod_{i=j-h}^{j-1}(t-x_i),
+      \quad G(t)=\chi(t/r_j)F(t),
+      \quad R=\prod_{i=j-h}^{j-1}r_i.
+\]
+They have the same values, so $TF=TG$. At the origin the
+output agrees with $F$ to every order. We have
+\[
+ |F^{(A)}(0)|=A!R,\qquad
+ \|F\|_v\lesssim_{A,h} r_{j-h}^{-v},\qquad
+ \|G\|_b\lesssim_{A,h} r_j^{A-b}R .
+\]
+For the last bound rescale by $r_j$. Each root factor and
+all its derivatives in the rescaled variable are bounded by
+a constant times $r_i$ on the rescaled support. Substituting
+in \eqref{eq:int} gives
+\[
+               (A-b)q_j\le
+               \sum_{i=1}^h q_{j-i} + v q_{j-h}+O_{A,h}(1).
+\]
+Since $v$ is independent of $h$, choosing $h\ge v$ gives
+$\liminf_{j\to\infty} B_h(j)\ge(A-b)/2$.
+Letting $A$ increase proves \eqref{eq:B}.
+
+\subsection{Gluing the polynomials}
+Assume \eqref{eq:B}. Already for $L=1$ it gives
+$q_j\le h q_{j-1}$ eventually, since
+$B_h(j)\le h q_{j-1}/q_j$. Thus
+\begin{equation}\label{eq:adj}
+                     q_{j+1}\le D q_j\qquad (j\ge1)
+\end{equation}
+for some $D\ge1$. Use Proposition~\ref{prop:interp} with
+$m_j=0$. Choose $1<\lambda<\min(2,1/c)$ and a smooth function
+$\eta$ equal to one on $[-1,1]$ and zero outside
+$(-\lambda,\lambda)$. Write $\eta_j(t)=\eta(t/r_j)$.
+For $t\ne0$ put
+\[
+              U(t)=\sum_{j\ge1}(\eta_j(t)-\eta_{j+1}(t))P_j(t).
+\]
+At $x_j$ the only nonzero coefficient is that of $P_j$,
+and it is one. The support of the $j$th difference lies in
+$r_{j+1}\le|t|\le\lambda r_j$. At most two terms are active.
+Near zero the differences sum to one. For fixed $p$ and
+$N>Dp$ the contribution to $(U-f)^{(p)}$ there from a single
+term is bounded by
+\[
+                    C r_{j+1}^{-p}r_j^N\|f\|_v
+       \le C r_{j+1}^{N/D-p}\|f\|_v
+       \le C |t|^{N/D-p}\|f\|_v
+\]
+by \eqref{eq:adj}. This tends to zero
+to arbitrary order on choosing $N$. Thus $U(0)=f(0)$ gives
+a smooth extension by the one-variable mean value theorem
+applied successively to the derivatives. The estimates also
+give continuity for each output seminorm, and the function
+depends only on the values on $K$. It therefore defines a
+continuous linear extension on the quotient. This proves
+Theorem~\ref{thm:ambient}.
+
+\section{Growth regimes and examples}\label{sec:examples}
+
+\begin{corollary}\label{cor:adj}
+Under \eqref{eq:adj}, conditions \eqref{eq:W} and
+\eqref{eq:B} are equivalent.
+\end{corollary}
+\begin{proof}
+Suppose \eqref{eq:B} fails. For a fixed $C\ge1$ there are
+indices $j\to\infty$ and lengths $h\to\infty$ with
+$B_h(j)< C$. Choose an integer $k>2C$.
+Then $q_j>2q_{j-k}$ whenever $h\ge k$. At some index
+$j-k\le i<j$ we have $q_{i+1}>2^{1/k}q_i$.
+At the same time
+\[
+              B_{h-k}(i)\le C q_j/q_i\le C D^k .
+\]
+Fix $L>C D^k$ large enough that $1+1/L<2^{1/k}$.
+At these indices $i$ both alternatives in \eqref{eq:W}
+fail for every fixed window length once $h$ is large enough.
+\end{proof}
+
+\begin{corollary}[At least exponential growth]\label{cor:growth}
+If $q_{j+1}/q_j\ge\lambda>1$ eventually, then $\E(K)$ has
+no Schauder basis and \eqref{eq:seq} does not split.
+\end{corollary}
+\begin{proof}
+For each fixed $h$, eventually $B_h(j)\le1/(\lambda-1)$.
+Take $L>1/(\lambda-1)$ large enough that
+$\lambda^L>1+1/L$.
+\end{proof}
+
+In the notation of \cite[\S7]{G22} take $q_j=\varphi(j)$
+with $\varphi=\exp f$, where $f$ increases to infinity and
+is either convex or concave. If $\varphi$ is outside the
+subexponential class, $f(j)/j$ does not tend to zero.
+For convex $f$ some positive secant slope is an eventual
+lower bound for its unit increments. For concave $f$ the
+unit increments decrease to the limit of $f(j)/j$, which
+here is positive. Thus $q_{j+1}/q_j$ is eventually bounded
+below by a number larger than one. This implies the separation
+in \eqref{eq:lac} after a finite initial segment and puts
+these sequences under Corollary~\ref{cor:growth}. Finite
+changes of isolated points away from zero do not affect the
+obstruction, since the tail is a complemented summand by
+restriction and extension by zero across a gap. This gives
+the negative answers for the remaining class in
+\cite[\S11, pp.~64--66, (11.2)]{G25}. The positive basis result of
+\cite[Theorem~8.1]{G22} concerns the subexponential class
+with its stated regularity hypotheses.
+
+\begin{example}[The two splittings differ]\label{ex:jump}
+Start at $q_1=2$. At the indices $k=2^s$ for $s\ge1$ set
+$q_k=q_{k-1}^2$, and otherwise use $q_k=q_{k-1}+1$.
+Then \eqref{eq:lac} holds with $c=e^{-1}$. The unbounded
+ratios rule out \eqref{eq:B}. Fix $L$ and take $h=2L+1$.
+Eventually $[j-h+1,j+L]$ contains at most one jump.
+If no jump occurs up to $j$ in this interval, the backward
+sum divided by $q_j$ tends to $h$ along those indices.
+Otherwise $q_{j+L}=q_j+L$, which gives the second alternative
+in \eqref{eq:W}. Thus there is a section into jets and a
+basis, but no extension of the values to smooth functions.
+\end{example}
+
+\begin{example}[Subexponential growth without a basis]\label{ex:slow}
+Start again at $q_1=2$. For each $s\ge3$ double the previous
+term at every index in $[2^s,2^s+s]$. Elsewhere add one.
+There are $O((\log j)^2)$ doublings through $j$, so
+$\log q_j=O((\log j)^2)=o(j)$. At the middle of the
+doubling intervals every fixed backward window eventually
+has normalized sum less than one, and the next two steps
+multiply the depth by four. This violates \eqref{eq:W}.
+For comparison $q_j=j^a$ with $a\ge1$ gives
+$B_h(j)\to h$ for every fixed $h$ and both extensions exist.
+\end{example}
+
+\section{A rectifiable curve}\label{sec:curve}
+
+It is useful to see the obstruction without any isolated
+points. Use $x_j=r_j=e^{-2^j}$ and choose a smooth
+nondecreasing function $\phi$ with
+\[
+ \phi(u)=0\ (u\le1/4),\qquad
+ \phi(u)=1\ (u\ge3/4),\qquad
+ \phi'(u)>0\ (1/4<u<3/4).
+\]
+For $s\ge1$ set
+\begin{equation}\label{eq:arc}
+ \begin{aligned}
+ y(s)&=e^{-s}\sin(\pi s),\\
+ x(s)&=x_j-(x_j-x_{j+1})\phi(s-j)\qquad (j\le s\le j+1).
+ \end{aligned}
+\end{equation}
+Adjoin the origin to the image. The points $(x_j,0)$ lie
+on the resulting set $A$. Any interval on which $x$ is
+constant is contained in $[j-1/4,j+1/4]$ for some integer
+$j$. The function $y$ is strictly monotone there with
+nonzero derivative, since its critical points have fractional
+part $\pi^{-1}\arctan\pi\in(1/4,3/4)$. Thus the parametrization
+is injective and regular for finite $s$. On each piece the
+derivatives of $x$ of any fixed order $k$ are bounded by
+$C_k e^{-2^j}$ and those of $y$ by $C_k e^{-j}$.
+The change $t=1/s$ therefore gives a smooth parametrization
+on $[0,1]$, flat at $t=0$. In particular the arc has finite
+length.
+
+The same argument below will apply to the closed curve $A'$
+obtained by adding the polygonal path
+\[
+       (0,0),\quad (0,1),\quad (1,1),\quad (1,0),
+                     \quad (x_1,0).
+\]
+Since $0<x(s)\le x_1<1$, $|y(s)|<1$ and the only point of
+the arc with $x=x_1,\ y=0$ is the initial endpoint, the
+path meets $A$ only at the two endpoints. Hence $A'$ is a
+rectifiable Jordan curve.
+
+\begin{proof}[Proof of Theorem~\ref{thm:curve}]
+Use $K=A$ or $A'$. If the Whitney space had $(\spa)$, we
+would have an operator as in Theorem~\ref{thm:test}(iv) with
+multi-indices through order $b$. Use \eqref{eq:low} and
+\eqref{eq:force} for the pure $x$ derivative of order $p=b+1$
+at $(x_j,0)$. The proof is unchanged, since the values on
+this sequence alone force the pure $x$ derivatives at the
+origin. Mixed derivatives there are immaterial.
+
+Choose $A_0>u$ so that $2(A_0-u)>D=A_0+p$,
+then $N>D+3$, $v=v_N$ and finally $h$ with $v\,2^{-h}<1$.
+Let $\chi$ be one near $[-1,1]$ and supported in $(-2,2)$,
+and let $\psi$ be smooth, one near zero and supported in
+$(-1,1)$. Take
+\begin{align*}
+ f_j(x,y)&=\chi(x/x_{j-h})\,\psi(e^{j+2}y)\,
+                   x^{A_0}\prod_{i=j-h}^j (x-x_i)^p,\\
+ g_j(x,y)&=\chi(x/x_{j+1}) f_j(x,y).
+\end{align*}
+On a part of \eqref{eq:arc} where $x$ varies between $x_i$
+and $x_{i+1}$, $i\le j$, we have
+$|y|\ge e^{-i-1}/\sqrt2>e^{-j-2}$. Thus the difference is
+zero near those parts. For $s\ge j+1$ the two functions agree
+near the arc, as $x\le x_{j+1}$. On the remaining vertical
+pieces either the first cutoff vanishes in a neighborhood or
+the factor $(x-x_i)^p$ kills all derivatives through order $b$.
+On the added path the two functions agree locally for large $j$.
+Consequently $\mathcal T f_j=\mathcal T g_j$.
+
+The new cutoff costs at most $C_v e^{v(j+2)}$ in the large
+norm, which is $o(x_j^{-\eps})$ for every $\eps>0$.
+We get $\|f_j\|_v\lesssim x_j^{-2}$ and
+$\|g_j\|_u\lesssim e^{u(j+2)}x_j^{2(A_0-u)}=o(x_j^D)$.
+On the other hand
+\[
+       |\partial_x^p f_j(x_j,0)|
+       =p!\,x_j^{A_0}\prod_{i=j-h}^{j-1}(x_i-x_j)^p
+                          \gtrsim x_j^D
+\]
+because $\sum_{i=j-h}^{j-1}2^i<2^j$.
+This contradicts \eqref{eq:low} and \eqref{eq:force},
+and proves failure of $(\spa)$ for both sets.
+\end{proof}
+
+Here the Whitney space is taken in the ambient plane.
+The single nonregular endpoint of the arc is essential
+to this example. The smooth parameter does not give a
+smooth coordinate there.
+
+\section*{Formal companion}
+\addcontentsline{toc}{section}{Formal companion}
+\noindent\href{https://github.com/AxelHu/lean-formalizations/tree/9e05bfa8ef8d61709523047bea3ffacd8e6ad04e/jet-bases}{Lean proofs and reproduction guide}\quad\textperiodcentered\quad\href{https://github.com/AxelHu/lean-formalizations/blob/9e05bfa8ef8d61709523047bea3ffacd8e6ad04e/jet-bases/JBObstruction.lean}{Formal statements}\par
+The Lean proof of Section~\ref{sec:intrinsic} uses zero-based
+indices and the bounds \eqref{eq:explicit}. The principal
+statements in the namespace \texttt{JetBases} are
+\texttt{no\_finite\_input} and \texttt{no\_value\_lift\_exp}
+in \texttt{JBObstruction}. They rule out the map on the
+specified arrays, including the sequence \eqref{eq:first}.
+The polynomial estimates, finite modifications and recovery
+of the coefficients at zero are proved there or in the four
+imported local modules. The identification of these bounds with
+the usual Whitney topology, the implication from existence of a
+basis, and the other results of the paper are proved or cited
+in the text. The formal result does not use Vogt's theorem
+as an axiom.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{FJW}
+L.~Frerick, E.~Jord\'a and J.~Wengenroth,
+\href{https://doi.org/10.1007/s00209-019-02388-5}
+{Extension operators for smooth functions on compact subsets of the reals},
+\emph{Math. Z.} \textbf{295} (2020), 1537--1552.
+\href{https://arxiv.org/abs/1611.06808}{arXiv:1611.06808}.
+
+\bibitem{G22}
+A.~Goncharov,
+\href{https://doi.org/10.1007/s43037-021-00170-6}
+{Bases in the spaces of Whitney jets},
+\emph{Banach J. Math. Anal.} \textbf{16} (2022), article 16.
+
+\bibitem{G25}
+A.~Goncharov,
+\href{https://doi.org/10.65135/atsf.2025.4}
+{Bases and isomorphisms of Whitney spaces},
+\emph{Approx. Theory Spec. Funct.} \textbf{1} (2025), 42--79.
+
+\bibitem{G26}
+A.~Goncharov,
+\href{https://doi.org/10.1007/978-3-031-93279-3_1}
+{Interpolating projections in Fr\'echet algebras},
+in \emph{Approximation Theory and Special Functions} (2026), 3--48.
+
+\bibitem{MV}
+R.~Meise and D.~Vogt, \emph{Introduction to Functional Analysis},
+Clarendon Press, Oxford, 1997.
+
+\bibitem{Vogt}
+D.~Vogt,
+\href{https://doi.org/10.1285/i15900932v25n2p187}
+{A nuclear Fr\'echet space of $C^\infty$-functions which has no basis},
+\emph{Note Mat.} \textbf{25} (2005/2006), no.~2, 187--190.
+\href{https://www2.math.uni-wuppertal.de/~vogt/reprints/nobasis_repr.pdf}
+{Author's copy}.
+
+\bibitem{Whitney}
+H.~Whitney,
+\href{https://doi.org/10.1090/S0002-9947-1934-1501735-3}
+{Analytic extensions of differentiable functions defined in closed sets},
+\emph{Trans. Amer. Math. Soc.} \textbf{36} (1934), 63--89.
+
+\bibitem{MZ}
+N.~M.~Zobin and B.~S.~Mityagin,
+\href{https://doi.org/10.1007/BF01075487}
+{Examples of nuclear metric linear spaces without a basis},
+\emph{Funct. Anal. Appl.} \textbf{8} (1974), 304--313.
+
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -8,6 +8,7 @@ several numbered preprints.
 
 | Hexagon | Paper | Files | Proofs |
 | --- | --- | --- | --- |
+| [2701.01324v1](https://hexagonmath.org/2701.01324v1) | [Whitney jets without a Schauder basis](2701.01324/) | [PDF](2701.01324/v1/paper.pdf) · [TeX](2701.01324/v1/paper.tex) | [Lean](2701.01324/#lean-proofs) |
 | [2701.00829v1](https://hexagonmath.org/2701.00829v1) | [Hausdorff dimensions of Cartesian powers](2701.00829/) | [PDF](2701.00829/v1/paper.pdf) · [TeX](2701.00829/v1/paper.tex) | [Lean](2701.00829/#lean-proofs) |
 | [2701.00825v1](https://hexagonmath.org/2701.00825v1) | [Prefix tensors and dimensions of sub-self-similar sets](2701.00825/) | [PDF](2701.00825/v1/paper.pdf) · [TeX](2701.00825/v1/paper.tex) | [Lean](2701.00825/#lean-proofs) |
 | [2612.13343v1](https://hexagonmath.org/2612.13343v1) | [Entropy on curves and Mahler measure](2612.13343/) | [PDF](2612.13343/v1/paper.pdf) · [TeX](2612.13343/v1/paper.tex) | [Lean](2612.13343/#lean-proofs) |
